@@ -1,0 +1,33 @@
+// senses. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+see|lát|SZÍ|A1|👀|I can see the sea.
+hear|hall|HÍR|A1|👂|Can you hear me?
+smell|szag, szagol|SZMEL|A2|👃|What's that smell?
+taste|íz, ízlel|TÉJSZT|A2|👅|It tastes sweet.
+touch|tapint, megérint|TACS|A2|✋|Don't touch it!
+noise|zaj|NOJZ|A2|🔊|Stop making noise!
+sound|hang|SZAUND|A2|🎵|What's that sound?
+voice|hang (emberi)|VOJSZ|A2|🗣️|She has a beautiful voice.
+loud|hangos|LAUD|A1|📢|The music is too loud.|quiet
+silence|csend|SZÁJLENSZ|B1|🤫|There was silence.
+smell good|jó illata van|SZMEL GUD|A2|🌸|The soup smells good.
+look|kinéz (vhogyan)|LUK|A2|👗|You look great.
+feel|érez, tapintásra olyan|FÍL|A2|🧸|It feels soft.
+stink|bűzlik|SZTINK|B2|🦨|The bin stinks.
+scent|illat|SZENT|B2|🌹|The scent of roses.
+glance|pillantás, rápillant|GLÁNSZ|B2|👁️|She glanced at her watch.
+stare|bámul|SZTER|B1|😳|Don't stare at people.
+notice|észrevesz|NÓTISZ|B1|🔎|Did you notice anything?
+blind|vak|BLÁJND|B1|🦯|He is blind.
+deaf|süket|DEF|B1|🦻|She's deaf in one ear.
+whisper|suttog|VISZPER|B1|🤫|Don't whisper in class.|shout
+echo|visszhang|EKÓ|B2|🏔️|I heard an echo.
+bang|durranás|BENG|B2|💥|A loud bang.
+crash|csattanás|KRES|B1|💥|I heard a crash.
+creak|nyikorog|KRÍK|C1|🚪|The old door creaks.
+rustle|zizeg, susog|RASZL|C1|🍂|Leaves rustled in the wind.
+fragrant|illatos|FRÉJGRENT|C1|🌺|Fragrant flowers.
+sniff|szimatol|SZNIF|B2|🐕|The dog sniffed the bag.
+squeak|cincog, nyikorog|SZKVÍK|C1|🐭|The mouse squeaked.
+glimpse|futó pillantás|GLIMPSZ|C1|👀|I caught a glimpse of her.
+`;
