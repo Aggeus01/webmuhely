@@ -1,0 +1,20 @@
+// airport. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+Where's the check-in desk?|Hol a check-in pult?|VERZ DZE CSEK IN DESZK|A2|🛄|Where's the check-in desk for Ryanair?
+Window or aisle?|Ablak vagy folyosó mellé?|VINDÓ OR ÁJL|B1|💺|Window or aisle seat? — Window, please.
+How many bags are you checking in?|Hány csomagot ad fel?|HAU MENI BEGZ ÁR JÚ CSEKING IN|B1|🧳|How many bags are you checking in?
+hand luggage|kézipoggyász|HEND LAGIDZS|A2|🎒|Only hand luggage.
+Your boarding pass, please.|A beszállókártyát, kérem.|JOR BORDING PÁSZ PLÍZ|A2|🎫|Your passport and boarding pass, please.
+The flight is delayed.|Késik a járat.|DZE FLÁJT IZ DILÉJD|A2|⏳|The flight is delayed by two hours.
+The flight is cancelled.|Törölték a járatot.|DZE FLÁJT IZ KENSZLD|B1|❌|Our flight is cancelled!
+gate|kapu|GÉJT|A2|🚪|Go to gate 12.
+Boarding now.|Most beszállás.|BORDING NAU|B1|📢|Flight 205 to London, boarding now.
+security check|biztonsági ellenőrzés|SZIKJÚRITI CSEK|B1|🛂|Go through the security check.
+Please remove liquids.|Kérem, vegye ki a folyadékokat.|PLÍZ RIMÚV LIKVIDZ|B2|🧴|Please remove liquids and laptops.
+baggage reclaim|poggyászkiadó|BEGIDZS RIKLÉJM|B1|🛄|Collect your bags at baggage reclaim.
+My luggage is missing.|Elveszett a csomagom.|MÁJ LAGIDZS IZ MISZING|B1|😱|My luggage is missing. Where can I report it?
+Anything to declare?|Van elvámolnivalója?|ENITING TU DIKLER|B2|🛃|Anything to declare? — No, nothing.
+connecting flight|csatlakozó járat|KONEKTING FLÁJT|B1|🔗|I have a connecting flight to Rome.
+excess baggage|túlsúly|EKSZESZ BEGIDZS|B2|⚖️|You have to pay for excess baggage.
+Fasten your seat belt.|Kapcsolja be a biztonsági övet.|FÁSZN JOR SZÍT BELT|B1|🪢|Please fasten your seat belt.
+`;

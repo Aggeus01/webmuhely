@@ -1,0 +1,18 @@
+// interview. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+Tell me about yourself.|Meséljen magáról.|TEL MÍ EBAUT JORSZELF|B1|🧑‍💼|So, tell me about yourself.
+Why do you want this job?|Miért szeretné ezt a munkát?|VÁJ DÚ JÚ VONT DZISZ DZSOB|B1|❓|Why do you want this job?
+What are your strengths?|Mik az erősségei?|VOT ÁR JOR SZTRENKTSZ|B1|💪|What are your strengths and weaknesses?
+I'm good at ...|Jó vagyok ...-ban.|ÁJM GUD ET|A2|👍|I'm good at working with people.
+I work well in a team.|Jól dolgozom csapatban.|ÁJ VÖRK VEL IN E TÍM|B1|👥|I work well in a team.
+I'm a quick learner.|Gyorsan tanulok.|ÁJM E KVIK LÖRNER|B1|⚡|I'm a quick learner and very reliable.
+I have three years' experience.|Három év tapasztalatom van.|ÁJ HEV TRÍ JÍRZ IKSZPÍRIENSZ|B1|📅|I have three years' experience in sales.
+Where do you see yourself in five years?|Hol látja magát öt év múlva?|VER DÚ JÚ SZÍ JORSZELF IN FÁJV JÍRZ|B2|🔭|Where do you see yourself in five years?
+my biggest weakness|a legnagyobb gyengeségem|MÁJ BIGESZT VÍKNESZ|B2|🙈|My biggest weakness is that I'm a perfectionist.
+I'm available to start immediately.|Azonnal kezdeni tudok.|ÁJM EVÉJLEBL TU SZTÁRT IMÍDIETLI|B2|🚀|I'm available to start immediately.
+What are the working hours?|Milyen a munkaidő?|VOT ÁR DZE VÖRKING AUERZ|B1|🕘|What are the working hours?
+Do you have any questions for us?|Van kérdése felénk?|DÚ JÚ HEV ENI KVESZCSÖNZ FOR ASZ|B1|❓|Do you have any questions for us?
+salary expectations|fizetési igény|SZELERI EKSZPEKTÉJSÖNZ|B2|💶|What are your salary expectations?
+I handled a difficult situation by ...|Egy nehéz helyzetet úgy oldottam meg, hogy ...|ÁJ HENDLD E DIFIKÖLT SZICSUÉJSÖN BÁJ|C1|🧩|I handled a difficult situation by staying calm.
+Thank you for your time.|Köszönöm, hogy időt szánt rám.|TENK JÚ FOR JOR TÁJM|A2|🙏|Thank you for your time. I look forward to hearing from you.
+`;
