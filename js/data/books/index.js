@@ -8,6 +8,11 @@ import { MEMORY } from './b2_memory_1.js';
 import { MEMORY_2 } from './b2_memory_2.js';
 import { MEMORY_3 } from './b2_memory_3.js';
 import { MEMORY_4 } from './b2_memory_4.js';
+import { TRANSLATOR } from './c1_translator_1.js';
+import { TRANSLATOR_2 } from './c1_translator_2.js';
+import { TRANSLATOR_3 } from './c1_translator_3.js';
+import { TRANSLATOR_4 } from './c1_translator_4.js';
+import { TRANSLATOR_5 } from './c1_translator_5.js';
 import { R_A1_MARKET } from './r_a1_market.js';
 import { ISLAND } from './b1_island_1.js';
 import { ISLAND_2 } from './b1_island_2.js';
@@ -17,6 +22,7 @@ import { ISLAND_4 } from './b1_island_4.js';
 export const BOOKS = [FOG_LANE, { ...DRAGON_EGG, src: DRAGON_EGG.src + DRAGON_EGG_2 + DRAGON_EGG_3 },
     { ...ISLAND, src: ISLAND.src + ISLAND_2 + ISLAND_3 + ISLAND_4 },
     { ...MEMORY, src: MEMORY.src + MEMORY_2 + MEMORY_3 + MEMORY_4 },
+    { ...TRANSLATOR, src: TRANSLATOR.src + TRANSLATOR_2 + TRANSLATOR_3 + TRANSLATOR_4 + TRANSLATOR_5 },
     // hosszu olvasmanyok (long: true): ugyanaz az olvaso, de az Olvasas listaban is megjelennek
     R_A1_MARKET].map(parseBook);
 export const BOOK_VOCAB = BOOKS.flatMap(bookVocab);
