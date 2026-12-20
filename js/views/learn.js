@@ -1,4 +1,5 @@
 // Tananyag lista es a modulok (nyelvtan, olvasas, iras, beszed) oldalai.
+import { renderGrammarMirror } from './grammirror.js';
 import * as store from '../store.js';
 import { esc, toast, norm, speak, listen, canListen, levelBadge, wordCount } from '../ui.js';
 import { MODULES, TYPES, visibleModules, moduleById, moduleFromItem } from '../modules.js';
@@ -111,7 +112,7 @@ function Grammar(main, m, head) {
             <div class="mt-3 d-flex flex-wrap gap-2">
                 <button class="btn btn-sm btn-outline-secondary" id="lp_ai_explain"><i class="fa-solid fa-robot me-1"></i>Magyarázd el másképp</button>
                 ${DRILL_OF[m.id] ? `<a class="btn btn-sm btn-ink" href="#/drill/${DRILL_OF[m.id]}"><i class="fa-solid fa-infinity me-1"></i>Végtelen gyakorlás ebből</a>` : ''}
-            </div></div></div>
+            </div><div id="lp_gmirror"></div></div></div>
         <div class="col-lg-5"><div class="lp-box" id="lp_ex_box"><h3><i class="fa-solid fa-pen me-2 text-danger"></i>Gyakorlás</h3>
             <div id="lp_ex">${m.exercises.map(ExerciseHtml).join('')}</div>
             <button class="btn btn-lp mt-2" id="lp_check">Ellenőrzés</button>
@@ -135,6 +136,7 @@ function Grammar(main, m, head) {
     });
     document.getElementById('lp_ai_explain').addEventListener('click', () => openAi(`Magyarázd el másképp, nagyon egyszerűen, magyarul ezt a nyelvtant: ${m.title}. Adj 3 hétköznapi példát.`));
     main.querySelectorAll('[data-gen]').forEach(b => b.addEventListener('click', () => Generate(m, b.dataset.gen)));
+    renderGrammarMirror(document.getElementById('lp_gmirror'), m.id, m.tag);
     WordClicks(main, m.id);
 }
 

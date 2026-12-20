@@ -414,3 +414,14 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .lp-line-part { background: #f1f3f5; border-radius: 4px; padding: 6px 10px; margin-top: 8px; }
 .lp-q-part { margin: 18px 0 6px; padding: 6px 10px; background: var(--ink-2); color: #fff; border-radius: 4px; font-weight: 600; }
 .lp-gap-in { max-width: 320px; }
+
+/* magyar tukor a nyelvtani leckeknel */
+.lp-mirror { margin-top: 18px; padding: 14px; border: 1px dashed var(--line); border-radius: 6px; background: #fbfbfd; }
+.lp-mirror h3 { font-size: 17px; margin-bottom: 10px; }
+.lp-mirror-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 576px) { .lp-mirror-cols { grid-template-columns: 1fr; } }
+.lp-mirror-cols p { margin: 4px 0 0; font-size: 14px; }
+.lp-mirror-flag { font-weight: 700; font-size: 13px; }
+.lp-mirror-q { margin: 10px 0; padding: 8px 10px; background: #fff; border-left: 3px solid var(--purple); }
+.lp-mirror-hu { font-style: italic; margin-bottom: 6px; }
+.lp-mirror-why { color: var(--muted); }
