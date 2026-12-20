@@ -414,3 +414,10 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .lp-line-part { background: #f1f3f5; border-radius: 4px; padding: 6px 10px; margin-top: 8px; }
 .lp-q-part { margin: 18px 0 6px; padding: 6px 10px; background: var(--ink-2); color: #fff; border-radius: 4px; font-weight: 600; }
 .lp-gap-in { max-width: 320px; }
+
+/* nyelvtani feladatok: szakaszcim es szavak sorba rakasa */
+.lp-ex-sec { font-weight: 700; font-size: 14px; margin: 18px 0 4px; padding-bottom: 3px; border-bottom: 1px solid var(--line); color: var(--ink, #343a40); }
+.lp-order-out { min-height: 38px; border: 1px dashed var(--line); border-radius: 6px; padding: 4px; margin: 6px 0; background: #fff; display: flex; flex-wrap: wrap; gap: 4px; }
+.lp-order-in { display: flex; flex-wrap: wrap; gap: 4px; }
+.lp-order-out:empty::before { content: 'Kattints a szavakra a helyes sorrendben…'; color: var(--muted); font-size: 13px; padding: 4px; }
+.lp-wchip { font-size: 14px; }
