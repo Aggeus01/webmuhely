@@ -5,7 +5,7 @@ export const CONFIG = {
     SUPABASE_URL: 'https://xfayrqswpipipcfwearn.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_Cn-oUzauNtcwsL6ngJDyBg_VgJLtlOY',
     // a Supabase szerverfuggveny neve, ami a Claude-ot hivja (supabase/functions/ai)
-    AI_FUNCTION: 'ai',
+    AI_FUNCTION: 'hyper-processor',
     APP_NAME: 'LinguaPort',
 };
 
