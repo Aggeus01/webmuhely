@@ -22,6 +22,7 @@ export async function viewLearn(main, type) {
             ${Object.entries(TYPES).map(([k, t]) => `<a class="btn btn-sm ${type === k ? 'btn-ink' : 'btn-outline-secondary'}" href="#/learn/${k}"><i class="fa-solid ${t.icon} me-1"></i>${t.name}</a>`).join('')}
         </div>
         ${!type ? `<div class="lp-tiles mb-3">
+            <a class="lp-tile" href="#/speak"><i class="fa-solid fa-microphone-lines fa-lg mb-2 d-block"></i><b>Beszédgyakorló</b><div class="small text-muted">vizsgatémák időre, képleírás, szerepjáték az AI-val, villámkérdések</div></a>
             <a class="lp-tile" href="#/drill"><i class="fa-solid fa-infinity fa-lg mb-2 d-block"></i><b>Végtelen mondatgyakorló</b><div class="small text-muted">szórend, igeidők, kérdések, összetett mondatok: annyiszor, ahányszor csak akarod</div></a>
             <a class="lp-tile" href="#/verbs"><i class="fa-solid fa-list-ol fa-lg mb-2 d-block"></i><b>Rendhagyó igék</b><div class="small text-muted">go – went – gone: lista kiejtéssel, gyakorló</div></a>
             <a class="lp-tile" href="#/learn/writing"><i class="fa-solid fa-envelope-open-text fa-lg mb-2 d-block"></i><b>Levélíró műhely</b><div class="small text-muted">panasz, foglalás, állás: mintalevelek, AI javítás</div></a>
