@@ -1,0 +1,17 @@
+// travelproblems. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+I've lost my passport.|Elvesztettem az útlevelem.|ÁJV LOSZT MÁJ PÁSZPORT|A2|🛂|Help! I've lost my passport.
+My wallet has been stolen.|Ellopták a tárcámat.|MÁJ VOLIT HEZ BÍN SZTÓLEN|B1|👛|My wallet has been stolen.
+I missed the last bus.|Lekéstem az utolsó buszt.|ÁJ MISZT DZE LÁSZT BASZ|A2|🚌|I missed the last bus. What can I do?
+Our train was cancelled.|Törölték a vonatunkat.|AUER TRÉJN VOZ KENSZLD|B1|🚆|Our train was cancelled.
+The hotel lost our booking.|A szálloda elvesztette a foglalásunkat.|DZE HÓTEL LOSZT AUER BUKING|B2|🏨|The hotel lost our booking!
+Where is the embassy?|Hol van a nagykövetség?|VER IZ DZI EMBESZI|B1|🏛️|Where is the Hungarian embassy?
+I need a doctor.|Orvosra van szükségem.|ÁJ NÍD E DOKTER|A1|🩺|Please, I need a doctor.
+I don't speak the language.|Nem beszélem a nyelvet.|ÁJ DÓNT SZPÍK DZE LENGVIDZS|A2|🗣️|Sorry, I don't speak the language.
+Can you write it down?|Le tudja írni?|KEN JÚ RÁJT IT DAUN|A2|✍️|Can you write the address down?
+My phone is dead.|Lemerült a telefonom.|MÁJ FÓN IZ DED|B1|🪫|My phone is dead. Can I use yours?
+I got on the wrong train.|Rossz vonatra szálltam.|ÁJ GOT ON DZE RONG TRÉJN|B1|🚆|I got on the wrong train!
+Is there a cash machine nearby?|Van a közelben bankautomata?|IZ DZER E KES MESÍN NÍRBÁJ|A2|🏧|Is there a cash machine nearby?
+The road is closed.|Le van zárva az út.|DZE RÓD IZ KLÓZD|A2|🚧|The road is closed because of snow.
+We're stuck.|Elakadtunk.|VÍR SZTAK|B1|🧱|We're stuck in traffic.
+`;
