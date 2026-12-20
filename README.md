@@ -8,6 +8,7 @@ Mobilbarát angoltanuló oldal A1-től C1-ig, magyar tanulóknak, a nulláról a
 - **Írás és beszéd**: levélíró hasznos fordulatokkal, az AI kijavítja és magyarul elmagyarázza a hibákat, az elírt szavakat a szószedetbe teszi.
 - **Hibafigyelő**: a rossz válaszok témánként gyűlnek (to/for, névelő, igeidő…), ezekből célzott gyakorlást lehet kérni.
 - **Szerepkörök**: admin (felhasználók, szerepek), tanár (diákok, modulok kiosztása, haladás, hibák, írások), diák (a szintjéig mindent lát + a kiosztottakat, vagy csak a kiosztottakat).
+- **Csak nálunk** (#/plus): AI szóbeli vizsgáztató hanggal vizsgánként (kedves/szigorú/siető), vizsganap-szimulátor szigorú idővel és hivatalos szempontú AI-javítással, „Mi lesz a jegyem?” becslés, személyes hibaprofil napi 10 perces gyakorlóval, magyar-angol tükörmondatok és Hunglish-szűrő, kiejtésjavító mikrofonnal, élő párbaj ranglistával (Supabase Realtime, `supabase/parbaj.sql`), szóbeli puska rólad, fordított óra.
 - **AI segítő** minden oldalon (jobb alsó gomb), tudja, mit nézel éppen.
 - Telefonra telepíthető (PWA), napi emlékeztető értesítéssel.
 

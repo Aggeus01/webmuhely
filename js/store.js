@@ -506,6 +506,26 @@ export async function contentRemove(id) {
     if (error) throw error;
 }
 
+// ---------- elo parbaj (Supabase Realtime) es ranglista ----------
+// a parbaj maga a Realtime "broadcast" csatornan megy (nem kell hozza tabla), az eredmenyek a duel_results tablaba
+export function realtimeChannel(name, opts = {}) {
+    if (DEMO_MODE || !sb) return null;
+    return sb.channel(name, { config: { broadcast: { self: false, ack: false }, presence: { key: me ? me.id : '' }, ...opts } });
+}
+export function realtimeRemove(ch) { if (sb && ch) { try { sb.removeChannel(ch); } catch (e) { /* */ } } }
+export async function duelSave(row) {
+    if (DEMO_MODE) { const db = DemoDb(); (db.duels = db.duels || []).push({ id: Uid(), user_id: me.id, created_at: Now(), ...row }); DemoSave(db); return; }
+    const { error } = await sb.from('duel_results').insert({ user_id: me.id, ...row });
+    if (error) throw error;
+}
+export async function duelList(days = 30) {
+    if (DEMO_MODE) return (DemoDb().duels || []);
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    const { data, error } = await sb.from('duel_results').select('user_id,name,opponent,level,score,opp_score,result,created_at').gte('created_at', since).order('created_at', { ascending: false }).limit(3000);
+    if (error) throw error;
+    return data;
+}
+
 // ---------- oldal-beallitasok: menupontok lathatosaga, AI-korlatok (Admin > Beallitasok) ----------
 // app_settings (egy sor) + user_settings (felhasznalonkenti felulbiralas). Ha a tabla meg nincs letrehozva, ures beallitas.
 let settingsCache = null; // { uid, app, mine }

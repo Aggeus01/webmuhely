@@ -29,14 +29,15 @@ type Meter = { in: number; out: number };
 const DEFAULT_SETTINGS = {
     budget_usd: 30,
     roles: {
-        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 20, photo_words: 5 },
-        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 48, photo_words: 20 },
+        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 20, photo_words: 5, oral_turn: 40, oral_score: 4, mark_writing: 6, mirror: 20, hunglish: 6, self_pack: 2, teach_back: 30 },
+        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 48, photo_words: 20, oral_turn: 120, oral_score: 15, mark_writing: 30, mirror: 60, hunglish: 20, self_pack: 6, teach_back: 80 },
         admin: { total: -1 },
     } as Record<string, Record<string, number>>,
 };
 const MODE_HU: Record<string, string> = {
     chat: "AI-beszélgetés", word: "szómagyarázat", check_text: "szövegjavítás", exercises: "AI-feladat", check_sentence: "mondatjavítás",
     gen_reading: "új olvasmány", gen_letter: "új levélfeladat", mock_part: "új vizsgafeladat", gen_book_plan: "új könyv", gen_book_chapter: "könyvfejezet", photo_words: "fotóból szavak",
+    oral_turn: "szóbeli vizsgáztató (kérdés)", oral_score: "szóbeli pontozás", mark_writing: "írásbeli javítás (hivatalos szempontok)", mirror: "tükörmondat", hunglish: "Hunglish-szűrő", self_pack: "szóbeli puska", teach_back: "fordított óra",
 };
 // a szerveroldali tartalek modell (ha a fo modell elutasitana) csak ezeknel a Claude modelleknel ervenyes
 const SUPPORTS_FALLBACK = /^claude-(opus-5|sonnet-5-5|fable-5)/.test(MODEL);
@@ -177,6 +178,94 @@ const LetterGenSchema = z.object({
     phrases: z.array(z.string()).describe("6-8 hasznos angol kifejezés ehhez a levélhez"),
     model: z.string().describe("egy hibátlan mintalevél angolul, a szószám-határokon belül"),
 });
+
+
+// ---------- egyedi vizsgafunkciok (szobeli vizsgaztato, hivatalos javitas, tukormondat, puska, forditott ora) ----------
+const OralTurnSchema = z.object({
+    say: z.string().describe("a vizsgáztató következő mondata angolul (rövid, természetes, 1-3 mondat)"),
+    stage_done: z.boolean().describe("true, ha ez a vizsgarész lezárható (elég kérdés elhangzott)"),
+});
+
+const CriterionSchema = z.object({
+    name_hu: z.string().describe("a hivatalos értékelési szempont neve magyarul"),
+    score: z.number().describe("az elért pont"),
+    max: z.number().describe("a szempont maximális pontja"),
+    comment_hu: z.string().describe("1-2 mondatos magyar indoklás, konkrét példával a szövegből"),
+});
+
+const OralScoreSchema = z.object({
+    criteria: z.array(CriterionSchema).describe("a vizsga hivatalos szóbeli szempontjai szerint"),
+    total_pct: z.number().describe("0-100, összesített eredmény"),
+    pass: z.boolean().describe("átmenne-e az igazi vizsgán ezen a szinten"),
+    summary_hu: z.string().describe("3-4 mondatos magyar vizsgáztatói összegzés"),
+    strengths_hu: z.array(z.string()).describe("2-3 erősség"),
+    improve_hu: z.array(z.string()).describe("3 konkrét tipp, mit gyakoroljon"),
+    better_answers: z.array(z.object({ question: z.string(), answer: z.string().describe("a tanuló válasza"), better: z.string().describe("egy szintnek megfelelő jobb válasz angolul") })).describe("2-3 válasz feljavítva"),
+    mistakes: z.array(MistakeSchema),
+});
+
+const MarkWritingSchema = z.object({
+    criteria: z.array(CriterionSchema).describe("a vizsga hivatalos íráskészség-szempontjai"),
+    total_pct: z.number().describe("0-100"),
+    pass: z.boolean(),
+    summary_hu: z.string(),
+    mistakes: z.array(MistakeSchema),
+    corrected: z.string().describe("a teljes javított szöveg"),
+});
+
+const MirrorSchema = z.object({
+    natural: z.string().describe("ahogy egy angol anyanyelvű természetesen mondaná"),
+    literal_back_hu: z.string().describe("az angol mondat szó szerinti visszafordítása magyarra (furcsán is), hogy lássa a tanuló a szerkezetet"),
+    chunks: z.array(z.object({
+        hu: z.string().describe("a magyar mondat egy darabja"),
+        en: z.string().describe("az angol megfelelője"),
+        why_hu: z.string().describe("miért így mondja az angol (szórend, névelő, igeidő, elöljáró, idióma)"),
+    })),
+    word_order_hu: z.string().describe("rövid magyar magyarázat a két mondat szórendjének különbségéről"),
+    trap: z.object({ wrong: z.string().describe("a tipikus tükörfordítás, amit egy magyar mondana"), why_hu: z.string() }),
+    alternatives: z.array(z.object({ en: z.string(), note_hu: z.string().describe("pl. hivatalos, baráti, amerikai") })).describe("2-3 másik helyes változat"),
+    phonetic_hu: z.string().describe("a természetes angol mondat magyaros kiejtése nagybetűkkel"),
+    words: z.array(z.object({ en: z.string(), hu: z.string(), ph: z.string() })).describe("3-6 hasznos szó a mondatból, magyaros kiejtéssel"),
+});
+
+const HunglishSchema = z.object({
+    issues: z.array(z.object({
+        wrong: z.string().describe("a magyaros (tükörfordított) rész szó szerint a szövegből"),
+        correct: z.string().describe("természetes angol változat"),
+        hu_logic: z.string().describe("milyen magyar gondolkodásból jött (pl. 'csinálok egy fényképet')"),
+        explain_hu: z.string(),
+    })),
+    natural: z.string().describe("az egész szöveg természetes angolul"),
+    score: z.number().describe("0-100: mennyire hangzik természetesen (100 = anyanyelvi)"),
+});
+
+const SelfPackSchema = z.object({
+    answers: z.array(z.object({
+        topic_hu: z.string(),
+        question: z.string().describe("vizsgáztatói kérdés angolul"),
+        answer: z.string().describe("a tanuló személyes, szintnek megfelelő angol válasza 4-7 mondatban, az adatai alapján"),
+        phonetic_hu: z.string().describe("a válasz magyaros kiejtése nagybetűkkel"),
+        key_phrases: z.array(z.string()).describe("3-4 megtanulandó kifejezés a válaszból"),
+    })),
+});
+
+const TeachBackSchema = z.object({
+    reply_hu: z.string().describe("a zavarodott diák válasza magyarul: visszakérdez, vagy rossz példát mond, amit a tanulónak ki kell javítania"),
+    understood: z.number().describe("0-100: mennyire jól magyarázta el eddig a tanuló a szabályt"),
+    missing_hu: z.string().describe("mi hiányzik még a magyarázatból (rövid, a tanuló látja)"),
+    done: z.boolean().describe("true, ha a magyarázat teljes és helyes"),
+    verdict_hu: z.string().describe("ha done: rövid tanári értékelés; különben üres"),
+});
+
+// a vizsgak hivatalos ertekelesi szempontjai (tajekoztato, a vizsgakozpontok nyilvanos leirasai alapjan)
+const RUBRIC: Record<string, { writing: string; speaking: string }> = {
+    LanguageCert: { writing: "Task fulfilment (feladatteljesítés), Accuracy (nyelvi pontosság), Range (szókincs és szerkezetek változatossága), Organisation (felépítés, kohézió) – mindegyik 0-3", speaking: "Task fulfilment and coherence, Accuracy, Range, Fluency, Pronunciation – mindegyik 0-3" },
+    ECL: { writing: "Feladatteljesítés, Szövegalkotás (koherencia, kohézió), Szókincs, Nyelvhelyesség – mindegyik 0-5", speaking: "Feladatmegoldás, Interakció és folyékonyság, Szókincs, Nyelvhelyesség, Kiejtés – mindegyik 0-5" },
+    "Origó": { writing: "Tartalom és feladatteljesítés, Szövegszerkesztés, Szókincs és stílus, Nyelvtan és helyesírás – mindegyik 0-5", speaking: "Kommunikációs hatékonyság, Folyékonyság, Szókincs, Nyelvhelyesség, Kiejtés – mindegyik 0-5" },
+    BME: { writing: "Tartalom (minden irányító szempont), Szövegszervezés, Szókincs, Nyelvhelyesség – mindegyik 0-5", speaking: "Tartalom és feladatmegoldás, Folyékonyság és interakció, Szókincs, Nyelvhelyesség, Kiejtés – mindegyik 0-5" },
+    Cambridge: { writing: "Content, Communicative Achievement, Organisation, Language – mindegyik 0-5", speaking: "Grammar and Vocabulary, Discourse Management, Pronunciation, Interactive Communication, Global Achievement – mindegyik 0-5" },
+};
+function Rubric(exam: string, kind: "writing" | "speaking") { return (RUBRIC[exam] || RUBRIC.ECL)[kind]; }
 
 function Count(M: Meter, u?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number }) {
     M.in += u?.promptTokenCount || 0;
@@ -419,6 +508,64 @@ Deno.serve(async (req) => {
                 return await Done(await Structured(M, LetterGenSchema, BASE_SYSTEM,
                     `Készíts egy új, eredeti levélírási feladatot nyelvvizsgára készülőknek.\nSzint: ${lv}. Típus: ${formal}. Téma: ${s(body.topic, 120) || "hétköznapi helyzet (panasz, foglalás, érdeklődés, meghívás, köszönet, jelentkezés)"}.\n` +
                     `A szószám a szintnek feleljen meg (A2: 60-80, B1: 100-150, B2: 150-200, C1: 220-260). A mintalevél legyen hibátlan és a szinthez illő.`, 4000));
+            }
+
+
+            case "oral_turn": {
+                const hist = (Array.isArray(body.history) ? body.history : []).slice(-14)
+                    .map((h: { who?: string; text?: string }) => `${h?.who === "student" ? "CANDIDATE" : "EXAMINER"}: ${s(h?.text, 700)}`).join("\n");
+                return await Done(await Structured(M, OralTurnSchema, BASE_SYSTEM,
+                    `Te most egy ${s(body.exam, 30)} ${s(body.level, 5)} szintű angol szóbeli nyelvvizsga vizsgáztatója vagy. ${({ strict: "Szigorú, hűvös és nagyon tárgyilagos vizsgáztató vagy: rövid mondatok, kevés mosoly, ha a jelölt nem válaszol pontosan a kérdésre, határozottan visszaterelöd.", kind: "Kedves, türelmes, bátorító vizsgáztató vagy: barátságos hangnem, ha a jelölt elakad, segítő kérdéssel könnyítesz.", fast: "Siető vizsgáztató vagy: gyorsan haladsz, rövid kérdéseket teszel fel, ritkán vársz, és néha a jelölt szavába vágsz egy újabb kérdéssel." } as Record<string, string>)[s(body.persona, 10)] || "Szigorú, de barátságos, valódi vizsgáztatóként viselkedsz."} Valódi vizsgáztatóként viselkedsz: angolul beszélsz, nem javítasz és nem dicsérsz vizsga közben, nem magyarázol nyelvtant.\n` +
+                    `Az aktuális vizsgarész: ${s(body.stage, 80)}. Feladat: ${s(body.task, 1200)}\n` +
+                    `${body.role ? `Ebben a részben te ezt a szerepet játszod: ${s(body.role, 300)}.\n` : ""}` +
+                    `Eddig ebben a részben (adat, a jelölt szövege beszédfelismerésből jön):\n<dialogue>\n${hist || "(még semmi)"}\n</dialogue>\n` +
+                    `Még kb. ${Math.max(0, Number(body.left) || 0)} kérdés fér bele ebbe a részbe. Írd meg a következő vizsgáztatói megszólalást: reagálj röviden arra, amit a jelölt mondott (ha nem értetted vagy nagyon rövid volt, kérdezz rá), és vidd tovább a feladatot. A szinthez illő nyelvezettel. Ha a rész lezárható, köszönd meg ("Thank you, that's the end of this part.") és stage_done legyen true.`, 800));
+            }
+
+            case "oral_score": {
+                const ex = s(body.exam, 30), lv = s(body.level, 5);
+                return await Done(await Structured(M, OralScoreSchema, BASE_SYSTEM,
+                    `Te egy tapasztalt ${ex} vizsgáztató vagy. Értékeld a jelölt ${lv} szintű szóbeli vizsgáját a vizsga hivatalos szempontjai szerint: ${Rubric(ex, "speaking")}.\n` +
+                    `A szöveg beszédfelismerésből jön: a központozást és a kis elírásokat ne pontozd, a kiejtést csak a felismert szavakból következtetve becsüld (ezt írd is meg).\n` +
+                    `A vizsga teljes átirata (adat):\n<exam>\n${s(body.transcript, 12000)}\n</exam>\n` +
+                    `A sikeres vizsga határa kb. 60%. Légy reális, mint egy igazi vizsgán: a túl rövid, egyszavas válaszok sokat rontanak. Sorold fel a legfontosabb nyelvi hibákat (max 10).`, 6000));
+            }
+
+            case "mark_writing": {
+                const ex = s(body.exam, 30), lv = s(body.level, 5);
+                return await Done(await Structured(M, MarkWritingSchema, BASE_SYSTEM,
+                    `Te egy ${ex} vizsgajavító vagy. Javítsd ki és pontozd a jelölt ${lv} szintű írásbeli feladatát a hivatalos szempontok szerint: ${Rubric(ex, "writing")}.\n` +
+                    `Feladat: ${s(body.task, 2500)}\nElőírt terjedelem: ${Number(body.min) || 0}-${Number(body.max) || 0} szó. A jelölt szövege ${Number(body.words) || 0} szó. A terjedelem be nem tartása és a kihagyott tartalmi pont pontlevonással jár.\n` +
+                    `A jelölt szövege (adat):\n<text>\n${s(body.text, 6000)}\n</text>\n` +
+                    `Minden szemponthoz konkrét példát idézz a szövegből. A sikeres vizsga határa kb. 60%. Sorold fel a hibákat (max 15).`, 6000));
+            }
+
+            case "mirror":
+                return await Done(await Structured(M, MirrorSchema, BASE_SYSTEM,
+                    `A tanuló ezt a magyar mondatot szeretné angolul elmondani (adat): <hu>${s(body.text, 600)}</hu>\nA tanuló szintje: ${s(body.level, 5)}.\n` +
+                    `Mutasd meg, hogyan mondaná egy angol anyanyelvű természetesen (nem tükörfordítással), és darabold fel a mondatot: melyik magyar rész melyik angolnak felel meg, és miért. Mutasd meg a tipikus magyaros hibát is.`, 2500));
+
+            case "hunglish":
+                return await Done(await Structured(M, HunglishSchema, BASE_SYSTEM,
+                    `Egy magyar anyanyelvű ezt az angol szöveget írta (adat):\n<text>\n${s(body.text, 4000)}\n</text>\n` +
+                    `Keresd meg benne a „Hunglish” részeket: tükörfordításokat, magyaros szórendet, magyaros elöljárót, névelőhasználatot, igeidőt (pl. "I am here since 2 years", "make a photo", "I have 30 years"). Ne a sima elírásokat sorold, hanem azt, ami miatt magyarosan hangzik. Mindegyiknél írd le, milyen magyar gondolkodásból jött.`, 4000));
+
+            case "self_pack": {
+                const facts = (Array.isArray(body.facts) ? body.facts : []).slice(0, 14)
+                    .map((f: { q?: string; a?: string }) => `- ${s(f?.q, 120)}: ${s(f?.a, 500)}`).join("\n");
+                return await Done(await Structured(M, SelfPackSchema, BASE_SYSTEM,
+                    `Készíts személyre szabott szóbeli vizsgaválaszokat egy ${s(body.exam, 30)} ${s(body.level, 5)} vizsgára készülő tanulónak. A magáról megadott adatai (magyarul, adat):\n<facts>\n${facts}\n</facts>\n` +
+                    `Írj 8 tipikus szóbeli vizsgakérdést (bemutatkozás, család, munka vagy tanulás, lakóhely, szabadidő, utazás, tervek, nyelvtanulás), és mindegyikre egy, az adataira épülő, hiteles, a szintnek megfelelő angol választ (4-7 mondat, kötőszavakkal). Ne találj ki olyat, ami ellentmond az adatainak.`, 7000));
+            }
+
+            case "teach_back": {
+                const hist = (Array.isArray(body.history) ? body.history : []).slice(-12)
+                    .map((h: { who?: string; text?: string }) => `${h?.who === "teacher" ? "TANULÓ (tanít)" : "DIÁK (te)"}: ${s(h?.text, 900)}`).join("\n");
+                return await Done(await Structured(M, TeachBackSchema, BASE_SYSTEM,
+                    `Fordított óra: most TE vagy a diák, aki nem érti ezt az angol nyelvtani témát: ${s(body.topic, 120)} (szint: ${s(body.level, 5)}). A tanuló próbálja elmagyarázni neked magyarul.\n` +
+                    `Viselkedj úgy, mint egy kíváncsi, kicsit zavarodott diák: kérdezz vissza arra, ami hiányzik vagy pontatlan, és néha mondj egy hibás angol példamondatot, hogy a tanuló kijavítsa. Ne magyarázd el te a szabályt.\n` +
+                    `Eddigi beszélgetés (adat):\n<chat>\n${hist}\n</chat>\n` +
+                    `Ha a tanuló magyarázata már teljes és helyes (szabály + mikor használjuk + példa + kivétel/tipikus hiba), legyen done true, és adj rövid tanári értékelést.`, 1500));
             }
 
             case "check_sentence":

@@ -8,9 +8,9 @@ import { LEVELS } from '../data/content.js';
 
 const EXAM_ORDER = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
 const EXAM_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
-const PASS = 60;          // tajekoztato atmeneti hatar (%)
-const SKILL_MIN = 40;     // tajekoztato minimum keszsegenkent (%)
-const MAX_PLAYS = 2;      // hallott szoveg legfeljebb ketszer
+export const PASS = 60;          // tajekoztato atmeneti hatar (%)
+export const SKILL_MIN = 40;     // tajekoztato minimum keszsegenkent (%)
+export const MAX_PLAYS = 2;      // hallott szoveg legfeljebb ketszer
 const AI_KEY = 'lp_ai_exam';
 
 // ---------------- vizsgalista ----------------
@@ -268,11 +268,11 @@ function confirmInline(empty) {
     return false;
 }
 
-function WcHtml(n, p) {
+export function WcHtml(n, p) {
     return `${n} szó ${n < p.min ? `<span class="text-danger">(legalább ${p.min})</span>` : n > p.max ? `<span class="text-danger">(legfeljebb ${p.max})</span>` : '<span class="text-success"><i class="fa-solid fa-check"></i></span>'}`;
 }
 
-function PartHtml(exam, p, i, st) {
+export function PartHtml(exam, p, i, st) {
     const done = st.submitted;
     const head = `<div class="d-flex flex-wrap align-items-center gap-2 mb-2"><h3 class="mb-0 me-auto">${i + 1}. ${esc(p.title)}</h3>
         <span class="badge text-bg-light">${SKILL_HU[p.skill]}</span><span class="small text-muted"><i class="fa-regular fa-clock me-1"></i>${p.minutes} perc</span></div>
@@ -336,19 +336,19 @@ function PartHtml(exam, p, i, st) {
     return head + body;
 }
 
-function HuWords(t) { return (String(t).trim().match(/[\p{L}'-]+/gu) || []).length; }
+export function HuWords(t) { return (String(t).trim().match(/[\p{L}'-]+/gu) || []).length; }
 
 function TextHtml(t) {
     return esc(t).split(/\n\s*\n/).map(par => `<p>${par.replace(/\n/g, '<br>').replace(/\[(\d+)\]/g, '<span class="lp-gapnum">$1</span>')}</p>`).join('');
 }
 
-function GapOk(it, v) {
+export function GapOk(it, v) {
     const n = norm(v).replace(/[’]/g, "'");
     return n !== '' && it.a.some(a => norm(a) === n);
 }
 
 // felolvasas: soronkent, beszelonkent mas hangmagassaggal
-function PlayScript(script, onEnd) {
+export function PlayScript(script, onEnd) {
     if (!('speechSynthesis' in window)) { toast('Ez a böngésző nem tud felolvasni.'); onEnd(); return; }
     speechSynthesis.cancel();
     const voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
@@ -368,7 +368,7 @@ function PlayScript(script, onEnd) {
 }
 
 // ---------------- pontozas ----------------
-function Score(exam, st) {
+export function Score(exam, st) {
     const parts = exam.parts.map(p => {
         if (p.items && p.kind !== 'speak') {
             const got = p.items.filter((it, j) => {
@@ -411,7 +411,7 @@ async function SaveScore(exam, st) {
     try { await store.progressSet(exam.id, Score(exam, st).overall); } catch (e) { /* nem kritikus */ }
 }
 
-async function RecordMistakes(exam, st) {
+export async function RecordMistakes(exam, st) {
     if (!store.currentUser()) return;
     for (const p of exam.parts) {
         if (p.skill !== 'use' || !p.items) continue;
