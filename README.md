@@ -25,7 +25,10 @@ Saját gépen: a mappában `python3 -m http.server 8000`, majd `http://localhost
 
 1. Regisztrálj a [supabase.com](https://supabase.com) oldalon, és hozz létre egy projektet (régió: Frankfurt).
 2. *SQL Editor → New query*: másold be a [`supabase/schema.sql`](supabase/schema.sql) teljes tartalmát, és futtasd (*Run*). Újra futtatható.
-3. *Authentication → URL Configuration*: a *Site URL* legyen a GitHub Pages címed (pl. `https://aggeus01.github.io/webmuhely/`).
+3. *Authentication → URL Configuration*: a *Site URL* és a *Redirect URLs* is legyen a GitHub Pages címed (pl. `https://aggeus01.github.io/webmuhely/`). Ide irányít vissza a megerősítő és a jelszó-visszaállító levél linkje.
+   *Authentication → Sign In / Providers → Email*: a *Confirm email* legyen bekapcsolva (alapból az), így csak megerősített e-mail címmel lehet belépni.
+   *Authentication → Emails*: a *Confirm signup* és a *Reset Password* sablonhoz bemásolhatod a magyar leveleket a [`supabase/email-templates`](supabase/email-templates) mappából.
+   A Supabase saját levélküldője óránként csak néhány levelet enged (tesztelésre jó). Éles használatra a *Project Settings → Authentication → SMTP Settings* alatt adj meg saját levélküldőt (pl. Brevo vagy Resend ingyenes csomagja).
 4. *Project Settings → API*: másold ki a *Project URL*-t és az *anon public* kulcsot a `js/config.js`-be:
    ```js
    SUPABASE_URL: 'https://xxxx.supabase.co',
