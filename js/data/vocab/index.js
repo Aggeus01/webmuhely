@@ -14,6 +14,7 @@ export const VOCAB_GROUPS = [
         { id: 'feelings', name: 'Érzések, jellem', emoji: '😊' },
         { id: 'daily', name: 'Napi rutin, gyakori igék', emoji: '🔁' },
         { id: 'clothes', name: 'Ruhák, kiegészítők', emoji: '👕' },
+        { id: 'beauty', name: 'Szépségápolás, haj, smink', emoji: '💄' },
         { id: 'home', name: 'Otthon, lakás', emoji: '🏠' },
         { id: 'talk', name: 'Beszélgetés, köszönés', emoji: '💬' },
         { id: 'relationships', name: 'Kapcsolatok, szerelem, barátság', emoji: '💞' },
@@ -35,6 +36,7 @@ export const VOCAB_GROUPS = [
         { id: 'transport', name: 'Közlekedés', emoji: '🚌' },
         { id: 'travel', name: 'Utazás, szállás', emoji: '✈️' },
         { id: 'countries', name: 'Országok, nyelvek', emoji: '🌍' },
+        { id: 'geography', name: 'Földrajz, térkép, domborzat', emoji: '🗺️' },
         { id: 'emergency', name: 'Vészhelyzet, baleset, segítség', emoji: '🚑' },
     ] },
     { group: 'Tanulás, munka, szabadidő', items: [
@@ -44,6 +46,8 @@ export const VOCAB_GROUPS = [
         { id: 'social', name: 'Közösségi média, online élet', emoji: '📱' },
         { id: 'sport', name: 'Sport', emoji: '⚽' },
         { id: 'hobbies', name: 'Szabadidő, hobbi, kultúra', emoji: '🎸' },
+        { id: 'music', name: 'Zene, hangszerek', emoji: '🎵' },
+        { id: 'cinema', name: 'Film, mozi, sorozat', emoji: '🎬' },
     ] },
     { group: 'Társadalom és világ', items: [
         { id: 'media', name: 'Média, hírek', emoji: '📰' },

@@ -35,4 +35,22 @@ reconcile|kibékít, kibékül|REKONSZÁJL|C1|🕊️|They were finally reconcil
 peer pressure|kortárs nyomás|PÍR PRESER|C1|👥|Teens often face peer pressure.
 bond|kötelék|BOND|B2|🔗|A strong bond between brothers.
 neighbour|szomszéd|NÉJBER|A1|🏡|Our neighbour is very friendly.
+couple|pár|KAPL|A2|💑|They're a lovely couple.
+engaged|jegyes|INGÉJDZSD|B1|💍|They got engaged in May.
+wedding anniversary|házassági évforduló|VEDING ENIVÖRSZERI|B1|🥂|Our tenth wedding anniversary.
+get to know|megismer|GET TU NÓ|A2|🤝|I want to get to know you better.
+have a lot in common|sok a közös bennük|HEV E LOT IN KOMÖN|B1|🧩|We have a lot in common.
+break up with|szakít vkivel|BRÉJK AP VIDZ|B1|💔|She broke up with him.
+go out with|jár vkivel|GÓ AUT VIDZ|A2|❤️|He's going out with Kate.
+fall for|beleesik vkibe|FÓL FOR|B2|😍|I fell for her immediately.
+jealousy|féltékenység|DZSELÖSZI|B2|💚|Jealousy ruined their marriage.
+apologise|bocsánatot kér|EPOLODZSÁJZ|B1|🙏|He apologised to her.
+forgive|megbocsát|FORGIV|B1|🕊️|Please forgive me.
+support|támogat|SZÖPORT|B1|🫶|My friends always support me.
+gossip|pletyka, pletykál|GOSZIP|B1|🗣️|Don't believe the gossip.
+childhood friend|gyerekkori barát|CSÁJLDHUD FREND|B1|🧸|He's my childhood friend.
+colleague|kolléga|KOLÍG|A2|👔|I had lunch with a colleague.
+mutual friend|közös barát|MJÚCSUEL FREND|B2|👥|We met through a mutual friend.
+on the rocks|válságban (kapcsolat)|ON DZE ROKSZ|C1|🪨|Their marriage is on the rocks.
+tie the knot|összeházasodik|TÁJ DZE NOT|C1|🪢|They tied the knot last summer.
 `;

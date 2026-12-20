@@ -1,0 +1,33 @@
+// beauty. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+hair|haj|HER|A1|💇|She has long hair.
+comb|fésű, fésül|KÓM|A2|🪮|Comb your hair.
+brush|kefe|BRAS|A2|🪥|A hairbrush.
+shampoo|sampon|SEMPÚ|A2|🧴|I need some shampoo.
+soap|szappan|SZÓP|A1|🧼|Wash your hands with soap.
+mirror|tükör|MIRER|A2|🪞|Look in the mirror.
+haircut|hajvágás|HERKAT|A2|✂️|I need a haircut.
+hairdresser|fodrász|HERDRESZER|A2|💇‍♀️|I'm going to the hairdresser.
+make-up|smink|MÉJK AP|A2|💄|She doesn't wear make-up.
+lipstick|rúzs|LIPSZTIK|A2|💄|Red lipstick.
+perfume|parfüm|PÖRFJÚM|B1|🌸|What perfume are you wearing?
+nail polish|körömlakk|NÉJL POLIS|B1|💅|Pink nail polish.
+cream|krém|KRÍM|A2|🧴|Hand cream.
+towel|törölköző|TAUEL|A2|🧺|A clean towel.
+razor|borotva|RÉJZER|B1|🪒|An electric razor.
+shave|borotválkozik|SÉJV|B1|🧔|He shaves every morning.
+curly|göndör|KÖRLI|A2|🌀|She has curly hair.|straight
+straight|egyenes|SZTRÉJT|A2|📏|Straight hair.|curly
+blonde|szőke|BLOND|A2|👱|A blonde girl.
+bald|kopasz|BÓLD|B1|👨‍🦲|My dad is bald.
+dye|fest (hajat)|DÁJ|B1|🎨|She dyed her hair red.
+beard|szakáll|BÍRD|A2|🧔|He's growing a beard.
+moustache|bajusz|MÖSZTÁS|B1|👨|A grey moustache.
+skin care|bőrápolás|SZKIN KER|B2|🧖|A skin care routine.
+sunscreen|naptej|SZANSZKRÍN|B1|🧴|Put on sunscreen.
+manicure|manikűr|MENIKJÚR|B2|💅|I had a manicure.
+fringe|frufru|FRINDZS|B2|💇|She cut a fringe.
+ponytail|lófarok|PÓNITÉJL|B1|🎀|She wears a ponytail.
+wrinkle|ránc|RINKL|B2|👵|Wrinkles around the eyes.
+moisturiser|hidratáló krém|MOJSZCSERÁJZER|C1|💧|Use moisturiser every day.
+`;
