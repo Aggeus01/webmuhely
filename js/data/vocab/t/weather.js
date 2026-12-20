@@ -83,4 +83,22 @@ pour down|zuhog|PÓR DAUN|B2|🌧️|It poured down all weekend.
 heat stroke|hőguta|HÍT SZTRÓUK|B2|🥵|Drink water to avoid heat stroke.
 climate change|klímaváltozás|KLÁJMIT CSÉJNDZS|B2|🌍|Climate change affects us all.
 natural disaster|természeti katasztrófa|NECSRÖL DIZÁSZTER|B2|🌋|Floods and earthquakes are natural disasters.
+precipitation|csapadék|PRISZIPITÉJSÖN|C1|🌧️|There's a 60% chance of precipitation.
+torrential|szakadó, özönvízszerű|TÖRENSÖL|C1|🌧️|Torrential rain caused floods.
+sultry|fülledt|SZALTRI|C1|🥵|A hot, sultry evening.
+balmy|enyhe, kellemes (idő)|BÁMI|C1|🌴|A balmy summer night.
+inclement|zord (időjárás)|INKLEMÖNT|C1|⛈️|The match was cancelled due to inclement weather.
+crisp|friss, csípős (levegő)|KRISZP|C1|🍂|A crisp autumn morning.
+bleak|sivár, zord|BLÍK|C1|🌫️|A bleak winter day.
+torrid|perzselő|TORID|C1|☀️|The torrid heat of the desert.
+gust|széllökés|GASZT|C1|💨|A gust of wind blew my hat off.
+cloudburst|felhőszakadás|KLAUDBÖRSZT|C1|🌧️|A sudden cloudburst soaked us.
+frostbite|fagyási sérülés|FROSZTBÁJT|C1|🥶|The climbers suffered from frostbite.
+cold snap|hirtelen lehűlés|KÓULD SZNEP|C1|❄️|A cold snap killed the early flowers.
+heat haze|hőség okozta légremegés|HÍT HÉJZ|C1|🌫️|The road shimmered in the heat haze.
+meteorologist|meteorológus|MÍTIÖROLÖDZSISZT|C1|📡|Meteorologists predict a hot summer.
+monsoon|monszun|MONSZÚN|C1|🌧️|The monsoon season starts in June.
+smog|szmog|SZMOG|C1|🏭|Smog covered the city.
+subside|csillapodik|SZÖBSZÁJD|C1|🌬️|The storm began to subside.
+abate|alábbhagy|ÖBÉJT|C1|🌧️|The rain showed no sign of abating.
 `;

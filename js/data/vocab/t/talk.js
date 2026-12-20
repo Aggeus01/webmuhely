@@ -108,4 +108,28 @@ Fair enough.|Rendben, jogos.|FER INAF|B2|👌|"I'm too tired to go." "Fair enoug
 It's not worth it.|Nem éri meg.|ITSZ NOT VÖRSZ IT|B2|🤷|Don't argue with him, it's not worth it.
 on the other hand|másrészt|ON DZSI ADZSER HEND|B2|⚖️|It's cheap. On the other hand, it's very far.
 as far as I know|amennyire tudom|EZ FÁR EZ ÁJ NÓU|B2|🤔|As far as I know, the shop is open.
+articulate|ékesszóló; világosan kifejez|ÁRTIKJULÖT|C1|🗣️|She's very articulate.|inarticulate
+eloquent|ékesszóló|ELÖKVENT|C1|🎤|An eloquent speech.
+verbose|bőbeszédű|VÖRBÓUSZ|C1|📜|His writing is too verbose.|concise
+concise|tömör|KÖNSZÁJSZ|C1|✂️|Keep your answers concise.|verbose
+blunt|nyers, kertelés nélküli|BLANT|C1|🔨|To be blunt, your work isn't good enough.|tactful
+tactful|tapintatos|TEKTFUL|C1|🤝|She gave a tactful answer.|tactless
+reiterate|megismétel (hangsúlyozva)|RÍITERÉJT|C1|🔁|Let me reiterate my main point.
+elaborate|részletez|ILEBÖRÉJT|C1|📝|Could you elaborate on that?
+digress|elkalandozik (a témától)|DÁJGRESZ|C1|↪️|Sorry, I'm digressing.
+allude to|céloz valamire|ÖLÚD TU|C1|💬|She alluded to problems at home.
+imply|sugall, burkoltan jelez|IMPLÁJ|C1|🤔|Are you implying I'm lying?
+infer|következtet|INFÖR|C1|🧠|What can we infer from his silence?
+contradict|ellentmond|KONTRÖDIKT|C1|❌|Don't contradict your mother!
+concede|elismer, belát|KÖNSZÍD|C1|🏳️|He conceded that he was wrong.
+retort|visszavág (szóban)|RITÓRT|C1|🗯️|"It's none of your business," she retorted.
+mumble|motyog|MAMBL|C1|😶|Don't mumble, speak clearly!
+stammer|dadog|SZTEMER|C1|😬|He stammered an apology.
+rant|dühöngve szónokol|RENT|C1|📢|He ranted about politics for an hour.
+banter|évődés, ugratás|BENTER|C1|😄|Friendly banter between colleagues.
+anecdote|anekdota|ENIKDÓUT|C1|📖|He told a funny anecdote about his childhood.
+rhetorical question|költői kérdés|RITORIKÖL KVESCSÖN|C1|❓|It was just a rhetorical question.
+come to think of it|ha jobban belegondolok|KAM TU SZINK OV IT|C1|💭|Come to think of it, I did see him yesterday.
+that being said|ennek ellenére, mindazonáltal|DZSET BÍING SZED|C1|⚖️|It's expensive. That being said, it's worth it.
+for what it's worth|ha ez számít valamit|FÓR VOT ITSZ VÖRSZ|C1|💬|For what it's worth, I think you're right.
 `;

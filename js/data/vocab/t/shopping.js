@@ -100,4 +100,23 @@ interest rate|kamatláb|INTRESZT RÉJT|B2|📈|Interest rates are very high.
 savings|megtakarítás|SZÉJVINGZ|B2|🐷|I spent all my savings on the trip.
 broke|leégett (pénztelen)|BRÓUK|B2|🪙|I can't come, I'm broke.
 well-off|tehetős|VEL OF|B2|💰|Her family is quite well-off.|hard up
+consumerism|fogyasztói társadalom, fogyasztás|KÖNSZJÚMERIZM|C1|🛍️|Consumerism is damaging the planet.
+merchandise|áru|MÖRCSÖNDÁJZ|C1|📦|Official team merchandise.
+commodity|áru, árucikk|KÖMODITI|C1|🛢️|Oil is a valuable commodity.
+wholesale|nagykereskedelmi|HÓULSZÉJL|C1|🏭|They buy goods at wholesale prices.|retail
+retail|kiskereskedelem|RÍTÉJL|C1|🏪|She works in retail.|wholesale
+markup|haszonkulcs, árrés|MÁRKAP|C1|📈|The markup on clothes can be 300%.
+exorbitant|horribilis (ár)|IGZÓRBITÖNT|C1|💸|Exorbitant prices.|reasonable
+extortionate|uzsorás, rablóár|IKSZTÓRSÖNÖT|C1|😡|The hotel prices were extortionate.
+frugal|takarékos|FRÚGÖL|C1|🪙|He lives a frugal life.|extravagant
+extravagant|pazarló|IKSZTREVÖGÖNT|C1|💎|An extravagant lifestyle.|frugal
+thrifty|beosztó, spórolós|SZRIFTI|C1|🐷|My grandmother was very thrifty.|wasteful
+splurge|költekezik (egyszer nagyot)|SZPLÖRDZS|C1|🛍️|I splurged on a designer bag.
+penniless|nincstelen|PENILESZ|C1|🪙|He died penniless.|wealthy
+affluent|jómódú|EFLUENT|C1|🏡|An affluent neighbourhood.|deprived
+haggling|alkudozás|HEGLING|C1|🤝|Haggling is normal in the market.
+warranty|garancia, jótállás|VORÖNTI|C1|📜|The warranty covers repairs for two years.
+counterfeit goods|hamisított áru|KAUNTERFIT GUDZ|C1|🎭|Customs seized counterfeit goods.
+bankrupt|csődbe ment|BENKRAPT|C1|📉|The company went bankrupt.
+mortgage|jelzáloghitel|MÓRGIDZS|C1|🏦|They paid off their mortgage.
 `;

@@ -104,4 +104,28 @@ exhausted|kimerült|IGZÓSZTID|B2|😩|I'm exhausted after the long trip.
 heal|begyógyul|HÍL|B2|🩹|The wound healed quickly.
 prevent|megelőz|PRIVENT|B2|🛡️|Washing your hands prevents disease.
 well-being|jóllét|VEL BÍING|B2|🧘|Exercise improves your well-being.
+ailment|betegség (kisebb)|ÉJLMENT|C1|🤒|She suffers from various minor ailments.
+affliction|szenvedés, csapás|ÖFLIKSÖN|C1|😣|Blindness is a terrible affliction.
+remedy|gyógymód, orvosság|REMÖDI|C1|🌿|Honey is a good remedy for a cough.
+prognosis|kórjóslat, prognózis|PROGNÓUSZISZ|C1|📋|The prognosis is good.
+terminal|gyógyíthatatlan (végstádiumú)|TÖRMINÖL|C1|🎗️|He has terminal cancer.
+benign|jóindulatú|BINÁJN|C1|✅|The tumour was benign.|malignant
+malignant|rosszindulatú|MÖLIGNÖNT|C1|⚠️|The tumour was malignant.|benign
+relapse|visszaesés|RILEPSZ|C1|📉|She had a relapse after two years.
+remission|javulás (betegségben)|RIMISÖN|C1|📈|His cancer is in remission.
+outbreak|kitörés (járványé)|AUTBRÉJK|C1|🦠|There was an outbreak of measles.
+pandemic|világjárvány|PENDEMIK|C1|🌍|The pandemic changed the world.
+quarantine|karantén|KVORÖNTÍN|C1|🏠|He spent two weeks in quarantine.
+immunity|védettség, immunitás|IMJÚNITI|C1|🛡️|The vaccine gives long-term immunity.
+susceptible|fogékony (betegségre)|SZÖSZEPTIBL|C1|🤧|Children are more susceptible to infections.
+fatigue|kimerültség|FÖTÍG|C1|😩|Fatigue is a common symptom.
+inflammation|gyulladás|INFLÖMÉJSÖN|C1|🔥|The cream reduces inflammation.
+sedative|nyugtató|SZEDÖTIV|C1|💊|The doctor gave him a sedative.
+painkiller|fájdalomcsillapító|PÉJNKILER|C1|💊|Take a painkiller for your headache.
+anaesthetic|érzéstelenítő|ENÖSZSZETIK|C1|💉|The operation was done under general anaesthetic.
+transplant|átültetés|TRENSZPLÁNT|C1|🫀|She had a heart transplant.
+rehabilitation|rehabilitáció|RÍHÖBILITÉJSÖN|C1|🤸|He's in rehabilitation after the accident.
+holistic|holisztikus|HÓULISZTIK|C1|🧘|A holistic approach to health.
+sedentary|ülő (életmód)|SZEDNTERI|C1|🪑|A sedentary lifestyle is unhealthy.|active
+hypochondriac|hipochonder|HÁJPÖKONDRIEK|C1|🤒|He's a hypochondriac who thinks every cough is serious.
 `;

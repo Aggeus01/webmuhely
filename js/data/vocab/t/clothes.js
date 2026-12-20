@@ -99,4 +99,23 @@ alter|átalakít (ruhát)|ÓLTER|B2|✂️|Can you alter this dress?
 tailor|szabó|TÉJLER|B2|🪡|He had his suit made by a tailor.
 fur coat|bunda|FÖR KÓUT|B2|🧥|Many people think fur coats are cruel.
 handkerchief|zsebkendő|HENKERCSÍF|B2|🤧|He took out a handkerchief.
+attire|öltözet|ÖTÁJER|C1|🤵|Formal attire is required.
+apparel|ruházat (kereskedelmi)|ÖPERÖL|C1|👕|They sell sports apparel.
+garb|viselet, öltözék|GÁRB|C1|🥻|The monks wore traditional garb.
+haute couture|divattervezés (luxus)|ÓUT KUTJÚR|C1|👗|She models for haute couture houses.
+tailor-made|méretre készült|TÉJLER MÉJD|C1|✂️|A tailor-made suit.|off-the-peg
+off-the-peg|konfekció|OF DZSÖ PEG|C1|👔|He buys off-the-peg suits.|tailor-made
+threadbare|kopott, elnyűtt|SZREDBER|C1|🧥|A threadbare old coat.
+frayed|kirojtosodott|FRÉJD|C1|🧶|The cuffs of his shirt were frayed.
+crumpled|gyűrött|KRAMPLD|C1|👕|His shirt was crumpled.|pressed
+immaculate|makulátlan|IMEKJULÖT|C1|✨|She was dressed in an immaculate white suit.
+dapper|elegáns (férfi)|DEPER|C1|🎩|He looked very dapper in his new suit.
+flamboyant|feltűnő, cicomás|FLEMBOJÖNT|C1|🦚|He wears flamboyant clothes.|understated
+understated|visszafogott|ANDERSZTÉJTID|C1|🤍|Her style is elegant and understated.|flamboyant
+drab|fakó, szürke|DREB|C1|🩶|Drab grey uniforms.
+hand-me-down|örökölt ruha (testvértől)|HEND MÍ DAUN|C1|👕|I wore my brother's hand-me-downs.
+cufflinks|mandzsettagomb|KAFLINKSZ|C1|🔗|Silver cufflinks.
+brooch|bross, kitűző|BRÓUCS|C1|📌|She wore a gold brooch.
+sustainable fashion|fenntartható divat|SZÖSZTÉJNÖBL FESÖN|C1|♻️|Sustainable fashion is growing.
+fast fashion|gyorsdivat|FÁSZT FESÖN|C1|🏭|Fast fashion creates a lot of waste.
 `;

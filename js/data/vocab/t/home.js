@@ -108,4 +108,24 @@ porch|tornác, előtető|PÓRCS|B2|🏡|We sat on the porch.
 shed|fészer|SED|B2|🛖|The bikes are in the shed.
 lawn|gyep, pázsit|LÓN|B2|🌱|Dad mows the lawn every week.
 hedge|sövény|HEDZS|B2|🌳|There's a tall hedge around the garden.
+dwelling|lakóhely, lakás|DVELING|C1|🏠|A small rural dwelling.
+abode|lakhely|ÖBÓUD|C1|🏡|Welcome to my humble abode!
+residence|lakóhely, rezidencia|REZIDENSZ|C1|🏛️|The Prime Minister's official residence.
+dilapidated|rozoga, düledező|DILEPIDÉJTID|C1|🏚️|A dilapidated old farmhouse.
+derelict|elhagyatott|DERILIKT|C1|🏚️|Derelict factories along the river.
+immaculate|makulátlan (tiszta)|IMEKJULÖT|C1|✨|The house was immaculate.|filthy
+cluttered|zsúfolt, rendetlen|KLATERD|C1|📦|A cluttered desk.|tidy
+declutter|rendet rak, megszabadul a felesleges dolgoktól|DÍKLATER|C1|🗑️|It's time to declutter the wardrobe.
+homely|otthonos|HÓUMLI|C1|🕯️|The hotel has a homely atmosphere.
+secluded|félreeső|SZIKLÚDID|C1|🌲|A secluded cottage in the woods.
+amenity|kényelmi szolgáltatás|ÖMÍNITI|C1|🏊|The flat has modern amenities.
+insulation|szigetelés|INSZJULÉJSÖN|C1|🧱|Good insulation saves energy.
+damp|nyirkos; nyirkosság|DEMP|C1|💧|The walls are damp.
+mould|penész|MÓULD|C1|🦠|There's mould in the bathroom.
+landlady|főbérlő (nő)|LENDLÉJDI|C1|👩|The landlady lives downstairs.
+eviction|kilakoltatás|IVIKSÖN|C1|🚪|They're facing eviction.
+squat|házfoglalás; házfoglaló helyen lakik|SZKVOT|C1|🏚️|They lived in a squat for a year.
+homeowner|háztulajdonos|HÓUMÓUNER|C1|🔑|Most homeowners have a mortgage.
+downsize|kisebbe költözik|DAUNSZÁJZ|C1|📦|Now the kids have left, we're downsizing.
+housewarming|házavató|HAUSZVÓRMING|C1|🎉|We're having a housewarming party.
 `;

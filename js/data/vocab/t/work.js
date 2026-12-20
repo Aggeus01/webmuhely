@@ -105,4 +105,24 @@ client|ügyfél|KLÁJENT|B2|🤝|We have clients all over the world.
 negotiation|tárgyalás|NIGÓUSIÉJSÖN|B2|🤝|The negotiations lasted all day.
 qualified|képzett|KVOLIFÁJD|B2|🎓|We need a qualified electrician.|unqualified
 punctual|pontos (időben)|PANKCSUÖL|B2|⏰|Please be punctual for the meeting.
+remuneration|díjazás, javadalmazás|RIMJÚNERÉJSÖN|C1|💶|The remuneration package is generous.
+incentive|ösztönző|INSZENTIV|C1|🎯|Bonuses are an incentive to work harder.
+delegate|átad (feladatot)|DELIGÉJT|C1|📤|A good manager knows how to delegate.
+liaise|kapcsolatot tart|LIÉJZ|C1|📞|She liaises with our clients.
+outsource|kiszervez|AUTSZÓRSZ|C1|🌏|They outsourced IT to India.
+merger|fúzió, egyesülés|MÖRDZSER|C1|🤝|The merger created a huge company.
+acquisition|felvásárlás|EKVIZISÖN|C1|🏢|The acquisition cost billions.
+stakeholder|érintett fél|SZTÉJKHÓULDER|C1|👥|We must consult all stakeholders.
+shareholder|részvényes|SERHÓULDER|C1|📈|The shareholders approved the plan.
+turnover|forgalom; fluktuáció|TÖRNÓUVER|C1|🔄|Staff turnover is very high.
+layoff|elbocsátás (leépítés)|LÉJOF|C1|📉|There were mass layoffs.
+severance pay|végkielégítés|SZEVERÖNSZ PÉJ|C1|💰|He received six months' severance pay.
+nepotism|protekció (rokoni)|NEPÖTIZM|C1|👨‍👦|He got the job through nepotism.
+glass ceiling|üvegplafon|GLÁSZ SZÍLING|C1|🚫|Women still face a glass ceiling.
+meritocracy|érdemelvűség|MERITOKRÖSZI|C1|🏆|The company is a true meritocracy.
+hierarchy|hierarchia|HÁJERÁRKI|C1|🔺|A strict hierarchy.
+bureaucracy|bürokrácia|BJUROKRÖSZI|C1|📑|Too much bureaucracy slows everything down.
+workaholic|munkamániás|VÖRKÖHOLIK|C1|💼|He's a workaholic who never takes holidays.
+moonlight|mellékállást vállal (titokban)|MÚNLÁJT|C1|🌙|He moonlights as a taxi driver.
+gig economy|alkalmi munkákra épülő gazdaság|GIG IKONÖMI|C1|🚲|Delivery riders are part of the gig economy.
 `;

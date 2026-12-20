@@ -116,4 +116,29 @@ tremendous|óriási, roppant|TRIMENDÖSZ|B2|💥|It made a tremendous noise.
 vast|hatalmas, kiterjedt|VÁSZT|B2|🌌|The Sahara is a vast desert.
 minor|kisebb, jelentéktelen|MÁJNER|B2|🔹|It's only a minor problem.|major
 major|jelentős, fő|MÉJDZSER|B2|🔷|It was a major problem.|minor
+inevitable|elkerülhetetlen|INEVITÖBL|C1|⏳|Change is inevitable.|avoidable
+plausible|hihető, elfogadható|PLÓZIBL|C1|🤔|A plausible explanation.|implausible
+feasible|megvalósítható|FÍZIBL|C1|✅|Is the plan feasible?|unfeasible
+viable|életképes|VÁJÖBL|C1|🌱|A viable business.
+coherent|összefüggő, koherens|KÓUHÍRENT|C1|🧩|A coherent argument.|incoherent
+ambiguous|kétértelmű|EMBIGJUÖSZ|C1|❔|An ambiguous answer.|clear
+explicit|kifejezett, egyértelmű|IKSZPLISZIT|C1|📢|Explicit instructions.|implicit
+implicit|ki nem mondott, hallgatólagos|IMPLISZIT|C1|🤫|An implicit agreement.|explicit
+profound|mély, mélyreható|PRÖFAUND|C1|🌊|A profound change.|superficial
+superficial|felszínes|SZÚPERFISÖL|C1|🫧|A superficial conversation.|profound
+compelling|meggyőző, lenyűgöző|KÖMPELING|C1|📢|A compelling argument.
+controversial|vitatott, ellentmondásos|KONTRÖVÖRSÖL|C1|⚖️|A controversial decision.
+unprecedented|példátlan|ANPRESZIDENTID|C1|❗|An unprecedented event.
+intricate|bonyolult, aprólékos|INTRIKÖT|C1|🕸️|An intricate pattern.|simple
+mundane|hétköznapi, prózai|MANDÉJN|C1|😐|Mundane details.
+obscure|homályos, kevéssé ismert|ÖBSZKJÚR|C1|🌫️|An obscure poet.|well-known
+prominent|kiemelkedő, kiálló|PROMINÖNT|C1|⭐|A prominent politician.
+indispensable|nélkülözhetetlen|INDISZPENSZIBL|C1|🔑|My phone is indispensable.|dispensable
+redundant|felesleges|RIDANDÖNT|C1|🗑️|Remove redundant words.
+arbitrary|önkényes|ÁRBITRÖRI|C1|🎲|An arbitrary decision.
+meticulous|aprólékos, precíz|MÖTIKJULÖSZ|C1|🔍|Meticulous planning.|sloppy
+exquisite|gyönyörű, kifinomult|IKSZKVIZIT|C1|💎|An exquisite necklace.
+ubiquitous|mindenütt jelen lévő|JÚBIKVITÖSZ|C1|📱|Smartphones are ubiquitous.
+transient|múló, átmeneti|TRENZIENT|C1|⏳|Transient happiness.|permanent
+tangible|kézzelfogható|TENDZSIBL|C1|✋|Tangible results.|intangible
 `;

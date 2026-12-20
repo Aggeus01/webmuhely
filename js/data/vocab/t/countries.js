@@ -104,4 +104,22 @@ dialect|nyelvjárás|DÁJÖLEKT|B2|🗣️|They speak a local dialect.
 slang|szleng|SZLENG|B2|😎|Teenagers use a lot of slang.
 interpreter|tolmács|INTÖRPRITER|B2|🎧|We needed an interpreter.
 stereotype|sztereotípia|SZTERIÖTÁJP|B2|🏷️|That's just a stereotype.
+sovereignty|szuverenitás|SZOVRÖNTI|C1|🏛️|The country fought for its sovereignty.
+sovereign|szuverén|SZOVRIN|C1|👑|A sovereign state.
+indigenous|őshonos, bennszülött|INDIDZSÖNÖSZ|C1|🪶|Indigenous people of Australia.
+expatriate|külföldön élő (expat)|EKSZPETRIÖT|C1|🌍|There are many expatriates in Dubai.
+assimilate|beolvad, asszimilálódik|ÖSZIMILÉJT|C1|🔄|Immigrants often assimilate within a generation.
+integration|beilleszkedés, integráció|INTIGRÉJSÖN|C1|🤝|The integration of refugees.
+xenophobia|idegengyűlölet|ZENÖFÓUBIÖ|C1|🚫|Xenophobia is on the rise.
+multicultural|multikulturális|MALTIKALCSERÖL|C1|🌈|London is a multicultural city.
+diaspora|diaszpóra|DÁJESZPERÖ|C1|🌍|The Hungarian diaspora in America.
+homeland|szülőföld, haza|HÓUMLEND|C1|🏡|They returned to their homeland.
+lingua franca|közvetítő nyelv|LINGVÖ FRENKÖ|C1|🗣️|English is the lingua franca of business.
+colloquial|köznyelvi, beszélt nyelvi|KÖLÓUKVIÖL|C1|💬|A colloquial expression.|formal
+idiom|kifejezés, idióma|IDIÖM|C1|📚|English has many idioms.
+fluency|folyékonyság|FLÚENSZI|C1|💬|Fluency comes with practice.
+proficiency|jártasság, nyelvtudás szintje|PRÖFISÖNSZI|C1|🏅|A certificate of English proficiency.
+mother country|anyaország|MADZSER KANTRI|C1|🏳️|They feel close to the mother country.
+cross-cultural|interkulturális|KROSZ KALCSERÖL|C1|🤝|Cross-cultural communication.
+globalisation|globalizáció|GLÓUBÖLÁJZÉJSÖN|C1|🌐|Globalisation has changed local cultures.
 `;

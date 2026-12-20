@@ -81,4 +81,18 @@ marble|márvány|MÁRBL|B2|🏛️|The floor is made of marble.
 copper|réz|KOPER|B2|🟠|Copper pots look beautiful.
 aluminium|alumínium|ELJUMINIÖM|B2|🥫|Recycle aluminium cans.
 cylinder|henger|SZILINDER|B2|🛢️|The tower is shaped like a cylinder.
+hue|árnyalat, színezet|HJÚ|C1|🎨|Flowers of every hue.
+tint|színárnyalat; színez|TINT|C1|🕶️|Windows with a blue tint.
+iridescent|szivárványszínű|IRIDESZNT|C1|🫧|Iridescent soap bubbles.
+translucent|áttetsző|TRENZLÚSZNT|C1|🌫️|Translucent glass.|opaque
+opaque|átlátszatlan|ÓUPÉJK|C1|⬛|Opaque curtains block the light.|transparent
+monochrome|egyszínű, fekete-fehér|MONÖKRÓUM|C1|⬛⬜|A monochrome photograph.
+garish|rikító|GERIS|C1|🟪|Garish colours.|subtle
+subdued|visszafogott, tompa|SZÖBDJÚD|C1|🩶|Subdued lighting.|bright
+malleable|alakítható|MELIÖBL|C1|🔨|Gold is a malleable metal.|rigid
+brittle|rideg, törékeny|BRITL|C1|🦴|Brittle bones.
+coarse|durva (anyag)|KÓRSZ|C1|🧱|Coarse sand.|fine
+velvet|bársony|VELVIT|C1|🟥|A velvet dress.
+tweed|tweed (gyapjúszövet)|TVÍD|C1|🧥|A tweed jacket.
+alloy|ötvözet|ELOJ|C1|⚙️|Bronze is an alloy of copper and tin.
 `;

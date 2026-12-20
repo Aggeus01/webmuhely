@@ -109,4 +109,24 @@ compulsory|kötelező|KÖMPALSZÖRI|B2|❗|English is compulsory at our school.|
 optional|választható|OPSÖNÖL|B2|☑️|Music is an optional subject.|compulsory
 academic|tanulmányi, akadémiai|EKÖDEMIK|B2|🎓|She has excellent academic results.
 assess|felmér, értékel|ÖSZESZ|B2|📊|Students are assessed every term.
+pedagogy|pedagógia|PEDÖGODZSI|C1|🧑‍🏫|Modern pedagogy focuses on the learner.
+scholar|tudós (bölcsész)|SZKOLER|C1|📜|A respected scholar of history.
+alumni|öregdiákok|ÖLAMNÁJ|C1|🎓|The university has famous alumni.
+tenure|véglegesített állás (egyetemen)|TENJER|C1|🏛️|She got tenure at Oxford.
+rote learning|magolás|RÓUT LÖRNING|C1|🔁|Rote learning isn't very effective.
+critical thinking|kritikai gondolkodás|KRITIKÖL SZINKING|C1|🧠|Schools should teach critical thinking.
+discipline|tudományág; fegyelem|DISZIPLIN|C1|📏|Physics is a demanding discipline.
+interdisciplinary|interdiszciplináris|INTÖRDISZIPLINERI|C1|🔗|An interdisciplinary research project.
+peer review|szakmai lektorálás|PÍR RIVJÚ|C1|🔍|The article went through peer review.
+citation|hivatkozás, idézet|SZÁJTÉJSÖN|C1|📑|Include citations for all your sources.
+bibliography|irodalomjegyzék|BIBLIOGRÖFI|C1|📚|Add a bibliography at the end.
+hypothesis|hipotézis|HÁJPOSZISZISZ|C1|🧪|Test your hypothesis.
+methodology|módszertan|MESZÖDOLÖDZSI|C1|🧭|Describe your research methodology.
+comprehensive|átfogó|KOMPRIHENSZIV|C1|📘|A comprehensive guide to English grammar.
+erudite|művelt, tudós|ERUDÁJT|C1|🧐|An erudite professor.
+illiterate|írástudatlan|ILITERÖT|C1|❌|Many adults are still illiterate.|literate
+numerate|számolni tudó|NJÚMERÖT|C1|🔢|Employers want numerate graduates.
+aptitude|rátermettség|EPTITJÚD|C1|🎯|She has an aptitude for languages.
+proficient|jártas, gyakorlott|PRÖFISÖNT|C1|🏅|He's proficient in three languages.
+streaming|képesség szerinti csoportbontás|SZTRÍMING|C1|📊|Some schools use streaming in maths.
 `;

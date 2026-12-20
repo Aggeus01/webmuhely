@@ -97,4 +97,25 @@ harvest|aratás, szüret|HÁRVISZT|B2|🍇|The grape harvest is in September.
 blossom|virágzik; virág (fán)|BLOSZÖM|B2|🌸|The cherry trees are in blossom.
 wilderness|vadon|VILDERNISZ|B2|🏕️|They spent a week in the wilderness.
 scenic|festői|SZÍNIK|B2|🏞️|We took the scenic route.
+flora|növényvilág|FLÓRÖ|C1|🌺|The flora of the region is unique.
+terrain|terep|TERÉJN|C1|⛰️|The terrain was rocky and difficult.
+vegetation|növényzet|VEDZSITÉJSÖN|C1|🌿|Thick vegetation covered the hills.
+lush|buja, dús|LAS|C1|🌴|Lush green valleys.|barren
+barren|kopár, terméketlen|BERÖN|C1|🏜️|A barren landscape.|fertile
+fertile|termékeny|FÖRTÁJL|C1|🌾|Fertile soil.|barren
+arid|száraz, kietlen|ERID|C1|🏜️|An arid climate.
+pristine|érintetlen|PRISZTÍN|C1|🏝️|Pristine beaches.
+ravine|szakadék, vízmosás|RÖVÍN|C1|🏞️|The car fell into a ravine.
+estuary|folyótorkolat|ESZCSUERI|C1|🌊|Birds feed in the estuary.
+erosion|erózió|IRÓUZSÖN|C1|🌊|Coastal erosion is a serious problem.
+pollutant|szennyezőanyag|PÖLÚTÖNT|C1|🏭|Cars release many pollutants.
+contaminate|beszennyez|KÖNTEMINÉJT|C1|☣️|The water was contaminated.
+depletion|kimerülés, kimerítés|DIPLÍSÖN|C1|📉|Ozone depletion.
+carbon neutral|karbonsemleges|KÁRBÖN NJÚTRÖL|C1|🌍|The company aims to be carbon neutral by 2030.
+biodegradable|lebomló|BÁJÓUDIGRÉJDÖBL|C1|♻️|Biodegradable packaging.
+conservationist|természetvédő|KONSZÖRVÉJSÖNISZT|C1|🦏|Conservationists are trying to save the rhino.
+habitat loss|élőhelyvesztés|HEBITET LOSZ|C1|🪓|Habitat loss threatens many species.
+greenhouse gas|üvegházhatású gáz|GRÍNHAUSZ GESZ|C1|🏭|Methane is a greenhouse gas.
+ecological|ökológiai|ÍKÖLODZSIKÖL|C1|🌱|An ecological disaster.
+replenish|pótol, feltölt|RIPLENIS|C1|💧|The rain replenished the reservoirs.
 `;

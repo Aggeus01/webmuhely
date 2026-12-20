@@ -99,4 +99,22 @@ screen time|képernyőidő|SZKRÍN TÁJM|B2|📱|Children's screen time should b
 virtual reality|virtuális valóság|VÖRCSUÖL RIELITI|B2|🥽|Virtual reality games are amazing.
 automation|automatizálás|ÓTÖMÉJSÖN|B2|⚙️|Automation is replacing factory jobs.
 breakthrough|áttörés|BRÉJKSZRÚ|B2|💡|Scientists made a major breakthrough.
+cybersecurity|kiberbiztonság|SZÁJBERSZIKJÚRITI|C1|🛡️|Banks invest heavily in cybersecurity.
+malware|kártevő program|MELVER|C1|🦠|Malware infected thousands of computers.
+firewall|tűzfal|FÁJERVÓL|C1|🧱|The firewall blocks suspicious traffic.
+bandwidth|sávszélesség|BENDVIDSZ|C1|📶|Video calls need a lot of bandwidth.
+interface|felület, interfész|INTERFÉJSZ|C1|🖥️|The new interface is easier to use.
+obsolete|elavult|OBSZÖLÍT|C1|📼|Video tapes are now obsolete.|state-of-the-art
+state-of-the-art|legkorszerűbb|SZTÉJT OV DZSI ÁRT|C1|🚀|A state-of-the-art laboratory.|obsolete
+innovation|innováció, újítás|INÖVÉJSÖN|C1|💡|Innovation drives economic growth.
+disruptive|felforgató, átalakító|DISZRAPTIV|C1|⚡|A disruptive technology.
+prototype|prototípus|PRÓUTÖTÁJP|C1|🛠️|They built a prototype of the car.
+glitch|hiba, zavar (kisebb)|GLICS|C1|⚠️|A technical glitch delayed the launch.
+troubleshoot|hibát elhárít|TRABLSÚT|C1|🔧|IT helped me troubleshoot the problem.
+surveillance|megfigyelés|SZÖRVÉJLÖNSZ|C1|📹|Mass surveillance raises privacy concerns.
+data breach|adatszivárgás|DÉJTÖ BRÍCS|C1|🔓|The data breach affected millions of users.
+digital footprint|digitális lábnyom|DIDZSITÖL FUTPRINT|C1|👣|Be careful of your digital footprint.
+echo chamber|visszhangkamra (véleménybuborék)|EKÓU CSÉJMBER|C1|🔁|Social media can be an echo chamber.
+misinformation|félretájékoztatás|MISZINFORMÉJSÖN|C1|❌|Misinformation spreads quickly online.
+tech-savvy|technikában jártas|TEK SZEVI|C1|🧑‍💻|My grandma is surprisingly tech-savvy.
 `;

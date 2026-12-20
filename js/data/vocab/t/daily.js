@@ -107,4 +107,22 @@ time-consuming|időigényes|TÁJM KÖNSZJÚMING|B2|⌛|Cooking every day is very
 exhausting|kimerítő|IGZÓSZTING|B2|😩|Moving house is exhausting.
 productive|termékeny, hatékony|PRÖDAKTIV|B2|📈|I'm most productive in the morning.
 monotonous|egyhangú|MÖNOTÖNÖSZ|B2|😐|The job is very monotonous.|varied
+mundane|hétköznapi, unalmas|MANDÉJN|C1|🧺|Mundane tasks like washing up.
+hectic|zsúfolt, mozgalmas|HEKTIK|C1|🌀|I had a hectic day at work.
+leisurely|ráérős|LEZSERLI|C1|🐢|We had a leisurely breakfast.|hurried
+juggle|zsonglőrködik (feladatokkal)|DZSAGL|C1|🤹|She juggles work and family.
+squeeze in|beiktat (időbe)|SZKVÍZ IN|C1|🗓️|I can squeeze you in at three.
+fit in|belefér (időbe); beilleszkedik|FIT IN|C1|🧩|I can't fit in a meeting today.
+wind down|lazít, lecsillapodik|VÁJND DAUN|C1|🛀|I read to wind down before bed.
+doze off|elbóbiskol|DÓUZ OF|C1|😴|I dozed off in front of the TV.
+lie in|sokáig alszik (reggel)|LÁJ IN|C1|🛌|I love to lie in on Sundays.
+run errands|ügyeket intéz|RAN ERÖNDZ|C1|🏃|I spent the morning running errands.
+chores|házimunka|CSÓRZ|C1|🧹|We share the household chores.
+make ends meet|kijön a pénzéből|MÉJK ENDZ MÍT|C1|💸|It's hard to make ends meet.
+pressed for time|szorítja az idő|PRESZT FÓR TÁJM|C1|⏰|I'm a bit pressed for time.
+punctuality|pontosság|PANKCSUELITI|C1|🕐|Punctuality is important in business.
+streamline|egyszerűsít, hatékonnyá tesz|SZTRÍMLÁJN|C1|⚙️|We need to streamline our morning routine.
+unwind|kikapcsolódik|ANVÁJND|C1|🧘|Yoga helps me unwind.
+dawdle|piszmog, kószál|DÓDL|C1|🐌|Don't dawdle, we're late!
+fritter away|elfecsérel|FRITER EVÉJ|C1|💸|He frittered away his savings.
 `;

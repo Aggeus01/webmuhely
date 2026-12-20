@@ -103,4 +103,22 @@ sip|kortyol|SZIP|B2|☕|She sipped her tea slowly.
 gulp|lehajt, nagyot nyel|GALP|B2|🥤|He gulped down his drink.
 chew|rág|CSÚ|B2|😬|Chew your food properly.
 dine|étkezik (elegánsan)|DÁJN|B2|🍷|We dined at a fancy restaurant.
+culinary|kulináris, konyhai|KALINERI|C1|👨‍🍳|She has great culinary skills.
+garnish|díszít (ételt); köret díszítés|GÁRNIS|C1|🌿|Garnish with fresh parsley.
+infuse|átitat, ázat|INFJÚZ|C1|🫖|Infuse the tea for three minutes.
+blend|összeturmixol|BLEND|C1|🥤|Blend the fruit with yogurt.
+knead|dagaszt|NÍD|C1|🥖|Knead the dough for ten minutes.
+sauté|pirít (kevés zsiradékon)|SZÓTÉJ|C1|🍳|Sauté the onions until golden.
+poach|buggyant|PÓUCS|C1|🥚|Poach the eggs in simmering water.
+braise|párol (hús)|BRÉJZ|C1|🍲|Braise the beef slowly in red wine.
+caramelise|karamellizál|KERÖMELÁJZ|C1|🍮|Caramelise the sugar in a pan.
+curdle|összemegy (tej)|KÖRDL|C1|🥛|The milk curdled in the heat.
+thaw|kiolvaszt; kiolvad|SZÓ|C1|🧊|Thaw the chicken overnight.|freeze
+leftover|maradék|LEFTÓUVER|C1|🍱|Use leftover rice for fried rice.
+cater|ellát (étellel)|KÉJTER|C1|🍽️|They catered for 200 guests.
+sommelier|borszakértő, szommelier|SZOMELJÉJ|C1|🍷|The sommelier recommended a Tokaji.
+connoisseur|ínyenc, szakértő|KONÖSZÖR|C1|🧐|He's a wine connoisseur.
+vintage|évjárat|VINTIDZS|C1|🍾|This is a 1999 vintage.
+à la carte|étlapról (rendelve)|Á LÁ KÁRT|C1|📋|We ordered à la carte.
+gratuity|borravaló (hivatalos)|GRÖTJÚITI|C1|💶|A 10% gratuity is added to the bill.
 `;

@@ -100,4 +100,27 @@ lean|hajol, támaszkodik|LÍN|B2|🧍|Don't lean out of the window.
 squeeze|megszorít|SZKVÍZ|B2|🤏|She squeezed my hand.
 grab|megragad|GREB|B2|✊|He grabbed my arm.
 wink|kacsint|VINK|B2|😉|He winked at me across the room.
+anatomy|anatómia|ÖNETÖMI|C1|🫀|We studied human anatomy.
+abdomen|has (orvosi)|EBDÖMEN|C1|🩺|He felt a sharp pain in his abdomen.
+torso|felsőtest, törzs|TÓRSZÓU|C1|🧍|He had bruises on his torso.
+tendon|ín|TENDÖN|C1|🦵|He tore a tendon in his ankle.
+cartilage|porc|KÁRTILIDZS|C1|🦴|The knee cartilage was damaged.
+gland|mirigy|GLEND|C1|🔬|The thyroid is a gland in your neck.
+saliva|nyál|SZÖLÁJVÖ|C1|💧|Saliva helps you digest food.
+complexion|arcbőr, arcszín|KÖMPLEKSÖN|C1|🧴|She has a pale complexion.
+dimple|gödröcske|DIMPL|C1|😊|She has dimples when she smiles.
+knuckle|ujjperc|NAKL|C1|✊|He hurt his knuckles punching the wall.
+spinal cord|gerincvelő|SZPÁJNL KÓRD|C1|🦴|The spinal cord carries messages from the brain.
+reflex|reflex|RÍFLEKSZ|C1|⚡|The doctor tested my reflexes.
+metabolism|anyagcsere|MÖTEBÖLIZM|C1|🔥|Exercise speeds up your metabolism.
+dehydrated|kiszáradt|DÍHÁJDRÉJTID|C1|💧|Drink water, you're dehydrated.
+numb|zsibbadt, érzéketlen|NAM|C1|🥶|My fingers are numb with cold.
+twitch|rángatózik|TVICS|C1|😬|My eye keeps twitching.
+clench|összeszorít|KLENCS|C1|✊|He clenched his fists in anger.
+shrug|vállat von|SRAG|C1|🤷|She just shrugged and walked away.
+squint|hunyorog|SZKVINT|C1|😑|She squinted in the bright sunlight.
+gaze|tekint, néz (hosszan)|GÉJZ|C1|👀|He gazed out of the window.
+glance|rápillant|GLÁNSZ|C1|👁️|She glanced at her watch.
+stagger|tántorog|SZTEGER|C1|🥴|He staggered home after the party.
+limp|biceg|LIMP|C1|🦯|He walked with a limp after the accident.
 `;
