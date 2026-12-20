@@ -403,3 +403,40 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 @keyframes lpPop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes lpUp { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lpTalk { from { transform: scale(1.1) translateY(0); } to { transform: scale(1.18) translateY(-4px); } }
+
+/* hallas: feladatsor-racs, reszek */
+.lp-lg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; }
+.lp-lg-grid a { display: flex; align-items: center; justify-content: center; height: 38px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; background: #fff; }
+.lp-lg-grid a:hover { border-color: var(--ink); }
+.lp-lg-grid a.ok { background: #e9f7ec; border-color: var(--green); color: #1b6b2c; }
+.lp-lg-grid a.bad { background: #fff1f1; border-color: var(--red); color: #9b1c1c; }
+.lp-lg-grid a.next { outline: 2px solid var(--red); outline-offset: 1px; }
+.lp-line-part { background: #f1f3f5; border-radius: 4px; padding: 6px 10px; margin-top: 8px; }
+.lp-q-part { margin: 18px 0 6px; padding: 6px 10px; background: var(--ink-2); color: #fff; border-radius: 4px; font-weight: 600; }
+.lp-gap-in { max-width: 320px; }
+
+/* magyar tukor a nyelvtani leckeknel */
+.lp-mirror { margin-top: 18px; padding: 14px; border: 1px dashed var(--line); border-radius: 6px; background: #fbfbfd; }
+.lp-mirror h3 { font-size: 17px; margin-bottom: 10px; }
+.lp-mirror-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 576px) { .lp-mirror-cols { grid-template-columns: 1fr; } }
+.lp-mirror-cols p { margin: 4px 0 0; font-size: 14px; }
+.lp-mirror-flag { font-weight: 700; font-size: 13px; }
+.lp-mirror-q { margin: 10px 0; padding: 8px 10px; background: #fff; border-left: 3px solid var(--purple); }
+.lp-mirror-hu { font-style: italic; margin-bottom: 6px; }
+.lp-mirror-why { color: var(--muted); }
+
+/* vizsgastressz-trener */
+.lp-stress-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-stress-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 130px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; text-align: left; }
+.lp-stress-opt i { color: var(--muted); }
+.lp-stress-opt small { color: var(--muted); font-size: 12px; }
+.lp-stress-opt.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #f6f7f9; }
+.lp-stress-bar { height: 8px; background: #eceef1; border-radius: 4px; overflow: hidden; }
+.lp-stress-bar i { display: block; height: 100%; width: 100%; background: var(--green); transition: width .1s linear; }
+.lp-stress-bar i.yellow { background: #f0ad00; }
+.lp-stress-bar i.red { background: var(--red); }
+.lp-breath { width: 120px; height: 120px; margin: 20px auto 0; border-radius: 50%; background: radial-gradient(circle, #9ec5fe, #3d7be0); transform: scale(.55); transition-property: transform; transition-timing-function: ease-in-out; }
+.lp-breath.in, .lp-breath.hold { transform: scale(1.15); }
+.lp-breath.out { transform: scale(.55); }
+.lp-journal-old summary { cursor: pointer; }

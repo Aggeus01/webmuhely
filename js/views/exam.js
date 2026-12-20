@@ -21,6 +21,7 @@ export async function viewExams(main) {
     if (user) { try { best = new Map((await store.progressList()).map(p => [p.module_id, p.score])); } catch (e) { /* */ } }
     main.innerHTML = `<div class="lp-page">
         <div class="lp-section-title"><i class="fa-solid fa-award"></i>Próbavizsgák</div>
+        <a class="lp-box d-flex align-items-center gap-2 text-reset" href="#/stress" style="text-decoration:none"><i class="fa-solid fa-heart-pulse text-danger fa-lg"></i><span><b>Vizsgastressz-tréner:</b> gyakorold a gyors döntést időnyomás és háttérzaj mellett.</span></a>
         <p class="text-muted">Minden vizsgából A1–C1 szintű próbavizsga, a vizsga saját feladattípusaival, időzítővel és pontozással. A szövegek saját, eredeti anyagok. A hivatalos mintafeladatokat a vizsgaközpontok oldalán találod (linkek lent). A pontos, aktuális szabályokat (időtartam, pontozás, díjak) mindig ott nézd meg.</p>
         ${!user ? '<div class="lp-tip"><i class="fa-solid fa-circle-info me-1"></i>Kitölteni belépés nélkül is lehet, de az eredményed és az AI-értékelés csak belépve működik. <a href="#/login">Belépés</a></div>' : ''}
         ${EXAM_ORDER.map(name => `<div class="lp-box">
