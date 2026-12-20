@@ -1,0 +1,25 @@
+// prefixes. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+un-|nem, -tlan (pl. unhappy)|AN|A2|🧬|Unhappy, unkind, unusual.
+dis-|nem, el- (pl. disagree)|DISZ|B1|🧬|Disagree, dislike, disappear.
+im- / in-|nem, -tlan (pl. impossible)|IM / IN|B1|🧬|Impossible, incorrect, invisible.
+il- / ir-|nem (pl. illegal, irregular)|IL / IR|B2|🧬|Illegal, irregular, irresponsible.
+re-|újra (pl. rewrite)|RÍ|B1|🔁|Rewrite, rebuild, reuse.
+pre-|elő- (pl. preview)|PRÍ|B2|⏮️|Preview, prehistoric, prepay.
+over-|túl- (pl. overeat)|ÓVER|B2|⬆️|Overeat, overwork, overpriced.
+under-|alul- (pl. underpaid)|ANDER|B2|⬇️|Underpaid, underestimate.
+mis-|félre-, rosszul (pl. misunderstand)|MISZ|B2|❌|Misunderstand, mislead, misspell.
+co-|társ- (pl. co-worker)|KÓ|B2|🤝|Co-worker, co-author.
+ex-|volt (pl. ex-wife)|EKSZ|B1|🔙|Ex-wife, ex-boss.
+multi-|több- (pl. multicultural)|MALTI|B2|🔢|Multicultural, multinational.
+-ful|-teli, -os (pl. careful)|FUL|A2|🧬|Careful, helpful, beautiful.
+-less|-talan, -telen (pl. careless)|LESZ|B1|🧬|Careless, homeless, useless.
+-ness|-ság, -ség (pl. kindness)|NESZ|B1|🧬|Kindness, sadness, happiness.
+-ment|-ás, -és (pl. agreement)|MENT|B2|🧬|Agreement, development, payment.
+-tion|-ás, -és (pl. information)|SÖN|B1|🧬|Information, education, decision.
+-able|-ható, -hető (pl. washable)|EBL|B2|🧬|Washable, readable, comfortable.
+-ish|-szerű, -es (pl. greenish)|IS|B2|🧬|Greenish, childish, fiftyish.
+-er / -or|-ó, -ő (cselekvő; pl. teacher)|ER|A2|🧑‍🏫|Teacher, actor, driver.
+-ly|-an, -en (határozószó; pl. quickly)|LI|A2|⚡|Quickly, slowly, carefully.
+self-|ön- (pl. self-confident)|SZELF|C1|🪞|Self-confident, self-employed.
+`;
