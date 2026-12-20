@@ -43,6 +43,7 @@ import { viewSim } from './views/sim.js';
 import { viewDuel } from './views/duel.js';
 import { viewSelfpack } from './views/selfpack.js';
 import { viewTeach } from './views/teach.js';
+import { viewVocab } from './views/vocab.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -85,6 +86,7 @@ const ROUTES = [
     { re: /^\/duel(?:\/([\w-]+))?$/, view: viewDuel },
     { re: /^\/selfpack$/, view: viewSelfpack },
     { re: /^\/teach(?:\/([\w-]+))?$/, view: viewTeach },
+    { re: /^\/vocab(?:\/([\w-]+))?$/, view: viewVocab },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },

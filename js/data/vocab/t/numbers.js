@@ -1,0 +1,70 @@
+// Szamok, ido, datum. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+one|egy|VAN|A1|1️⃣|I have one brother.
+two|kettő|TÚ|A1|2️⃣|Two coffees, please.
+three|három|SZRÍ|A1|3️⃣|I have three cats.
+four|négy|FÓR|A1|4️⃣|We are a family of four.
+five|öt|FÁJV|A1|5️⃣|The shop opens at five.
+six|hat|SZIKSZ|A1|6️⃣|I get up at six.
+seven|hét (szám)|SZEVN|A1|7️⃣|There are seven days in a week.
+eight|nyolc|ÉJT|A1|8️⃣|School starts at eight.
+nine|kilenc|NÁJN|A1|9️⃣|My son is nine years old.
+ten|tíz|TEN|A1|🔟|Count to ten.
+eleven|tizenegy|ILEVN|A1|🔢|There are eleven players in a football team.
+twelve|tizenkettő|TVELV|A1|🔢|There are twelve months in a year.
+thirteen|tizenhárom|SZÖRTÍN|A1|🔢|She's thirteen.
+fifteen|tizenöt|FIFTÍN|A1|🔢|The bus comes every fifteen minutes.
+twenty|húsz|TVENTI|A1|🔢|I'm twenty years old.
+thirty|harminc|SZÖRTI|A1|🔢|It's thirty degrees today.
+forty|negyven|FÓRTI|A1|🔢|My dad is forty.
+fifty|ötven|FIFTI|A1|🔢|It costs fifty euros.
+hundred|száz|HANDRED|A1|💯|A hundred people came to the party.
+thousand|ezer|SZAUZND|A1|🔢|It costs three thousand forints.
+million|millió|MILJÖN|A2|🔢|Budapest has nearly two million people.
+first|első|FÖRSZT|A1|🥇|This is my first time in London.|last
+second|második; másodperc|SZEKÖND|A1|🥈|Wait a second!
+third|harmadik|SZÖRD|A1|🥉|We live on the third floor.
+last|utolsó; múlt|LÁSZT|A1|🔚|This is the last bus tonight.|first
+next|következő|NEKSZT|A1|⏭️|See you next week!
+half|fél|HÁF|A1|🌓|It's half past six.
+quarter|negyed|KVÓRTER|A2|🕒|It's a quarter to three.
+time|idő|TÁJM|A1|⏰|What time is it?
+o'clock|óra (egész)|Ö KLOK|A1|🕐|It's ten o'clock.
+minute|perc|MINIT|A1|⏱️|Wait a minute.
+hour|óra (időtartam)|AUER|A1|⏳|The film is two hours long.
+day|nap|DÉJ|A1|📅|I work eight hours a day.
+week|hét (idő)|VÍK|A1|🗓️|See you next week.
+month|hónap|MANSZ|A1|📆|I'm going on holiday next month.
+year|év|JÍR|A1|📅|I've lived here for ten years.
+date|dátum; randevú|DÉJT|A1|📅|What's the date today?
+calendar|naptár|KELENDER|A2|📆|Write it in your calendar.
+today|ma|TUDÉJ|A1|📍|Today is Monday.
+tomorrow|holnap|TUMORÓU|A1|➡️|See you tomorrow!|yesterday
+yesterday|tegnap|JESZTERDÉJ|A1|⬅️|I saw her yesterday.|tomorrow
+morning|reggel, délelőtt|MÓRNING|A1|🌅|I drink coffee in the morning.
+afternoon|délután|ÁFTERNÚN|A1|🌤️|See you this afternoon.
+evening|este|ÍVNING|A1|🌆|What are you doing this evening?
+night|éjszaka|NÁJT|A1|🌙|I can't sleep at night.
+midnight|éjfél|MIDNÁJT|A2|🕛|The party ended at midnight.
+Monday|hétfő|MANDÉJ|A1|📅|I have English on Monday.
+Tuesday|kedd|TJÚZDÉJ|A1|📅|The museum is closed on Tuesday.
+Wednesday|szerda|VENZDÉJ|A1|📅|We have a test on Wednesday.
+Thursday|csütörtök|SZÖRZDÉJ|A1|📅|I go swimming on Thursday.
+Friday|péntek|FRÁJDÉJ|A1|📅|Thank goodness it's Friday!
+Saturday|szombat|SZETERDÉJ|A1|📅|I sleep late on Saturday.
+Sunday|vasárnap|SZANDÉJ|A1|📅|We visit my grandma on Sunday.
+January|január|DZSENJUERI|A1|❄️|My birthday is in January.
+February|február|FEBRUERI|A1|❄️|February is the shortest month.
+March|március|MÁRCS|A1|🌱|Spring starts in March.
+April|április|ÉJPRIL|A1|🌷|It often rains in April.
+May|május|MÉJ|A1|🌸|We have exams in May.
+June|június|DZSÚN|A1|☀️|School ends in June.
+July|július|DZSULÁJ|A1|🏖️|We go on holiday in July.
+August|augusztus|ÓGESZT|A1|🌞|August is very hot here.
+September|szeptember|SZEPTEMBER|A1|🍂|School starts in September.
+October|október|OKTÓUBER|A1|🎃|The leaves fall in October.
+November|november|NÓUVEMBER|A1|🌧️|November is grey and rainy.
+December|december|DISZEMBER|A1|🎄|Christmas is in December.
+ago|ezelőtt|ÖGÓU|A2|⏪|I met him two years ago.
+soon|hamarosan|SZÚN|A2|🔜|See you soon!
+`;

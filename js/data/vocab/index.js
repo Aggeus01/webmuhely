@@ -1,0 +1,96 @@
+// Tematikus szokincs A1-C1. A temak listaja itt van, a szavak temankent kulon fajlban (js/data/vocab/t/<id>.js),
+// es csak akkor toltodnek be, amikor valaki megnyitja a temat (igy az oldal gyors marad).
+// Sor formatum a temafajlokban:  angol | magyar | magyaros kiejtes | szint | emoji | peldamondat | ellentet
+// (az utolso harom elhagyhato). Uj tema: ide egy sor + egy fajl a t/ mappaba, majd `node js/data/vocab/count.mjs`.
+import { COUNTS } from './counts.js';
+
+export const VOCAB_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+
+export const VOCAB_GROUPS = [
+    { group: 'Emberek és mindennapok', items: [
+        { id: 'people', name: 'Család és emberek', emoji: '👨‍👩‍👧' },
+        { id: 'body', name: 'Test', emoji: '🖐️' },
+        { id: 'health', name: 'Egészség, orvos', emoji: '🩺' },
+        { id: 'feelings', name: 'Érzések, jellem', emoji: '😊' },
+        { id: 'daily', name: 'Napi rutin, gyakori igék', emoji: '🔁' },
+        { id: 'clothes', name: 'Ruhák, kiegészítők', emoji: '👕' },
+        { id: 'home', name: 'Otthon, lakás', emoji: '🏠' },
+        { id: 'talk', name: 'Beszélgetés, köszönés', emoji: '💬' },
+    ] },
+    { group: 'Étel és vásárlás', items: [
+        { id: 'food', name: 'Ételek, gyümölcs, zöldség', emoji: '🍎' },
+        { id: 'kitchen', name: 'Konyha, főzés, étterem', emoji: '🍳' },
+        { id: 'shopping', name: 'Vásárlás, pénz', emoji: '🛒' },
+    ] },
+    { group: 'Természet', items: [
+        { id: 'animals', name: 'Állatok', emoji: '🐾' },
+        { id: 'nature', name: 'Természet, táj', emoji: '🌳' },
+        { id: 'weather', name: 'Időjárás, évszakok', emoji: '🌦️' },
+    ] },
+    { group: 'Város, utazás', items: [
+        { id: 'city', name: 'Város, épületek', emoji: '🏙️' },
+        { id: 'transport', name: 'Közlekedés', emoji: '🚌' },
+        { id: 'travel', name: 'Utazás, szállás', emoji: '✈️' },
+        { id: 'countries', name: 'Országok, nyelvek', emoji: '🌍' },
+    ] },
+    { group: 'Tanulás, munka, szabadidő', items: [
+        { id: 'school', name: 'Iskola, tanulás', emoji: '🎒' },
+        { id: 'work', name: 'Munka, foglalkozások', emoji: '💼' },
+        { id: 'tech', name: 'Technika, internet', emoji: '💻' },
+        { id: 'sport', name: 'Sport', emoji: '⚽' },
+        { id: 'hobbies', name: 'Szabadidő, hobbi, kultúra', emoji: '🎸' },
+    ] },
+    { group: 'Alapok', items: [
+        { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
+        { id: 'colours', name: 'Színek, formák, anyagok', emoji: '🎨' },
+        { id: 'describe', name: 'Leíró szavak, ellentétek', emoji: '⚖️' },
+    ] },
+];
+
+export const VOCAB_TOPICS = VOCAB_GROUPS.flatMap(g => g.items.map(i => ({ ...i, group: g.group, counts: COUNTS[i.id] || {} })));
+export const topicById = (id) => VOCAB_TOPICS.find(t => t.id === id) || null;
+export const topicTotal = (t) => Object.values(t.counts || {}).reduce((a, b) => a + b, 0);
+export const vocabTotal = () => VOCAB_TOPICS.reduce((a, t) => a + topicTotal(t), 0);
+
+export function parseVocab(raw, topic) {
+    const out = [];
+    for (const line of String(raw).split('\n')) {
+        const s = line.trim();
+        if (!s || s.startsWith('#')) continue;
+        const [en, hu, ph, level, emoji, ex, opp] = s.split('|').map(x => (x || '').trim());
+        if (!en || !hu) continue;
+        out.push({ en, hu, ph: ph || '', level: level || 'A1', emoji: emoji || '', ex: ex || '', opp: opp || '', topic });
+    }
+    return out;
+}
+
+// Kulso szoforras (pl. a tanari szavak a kozos bankbol): registerExtraWords(async () => [{ en, hu, ph, level, emoji, ex, opp, topic }])
+// A forrast a temak betoltesekor egyszer hivjuk meg; a szavak a sajat temajukhoz (topic = tema-azonosito) fesulodnek,
+// az azonos angol szot a beepitett szo felulirja (a beepitett marad).
+const EXTRA = [];
+let extraWords = null;
+export function registerExtraWords(fn) { EXTRA.push(fn); extraWords = null; CACHE.clear(); }
+async function Extra() {
+    if (extraWords) return extraWords;
+    const lists = await Promise.all(EXTRA.map(fn => Promise.resolve().then(fn).catch(() => [])));
+    extraWords = lists.flat().filter(w => w && w.en && w.hu && w.topic);
+    return extraWords;
+}
+
+const CACHE = new Map();
+export async function loadTopic(id) {
+    if (CACHE.has(id)) return CACHE.get(id);
+    const m = await import(`./t/${id}.js`);
+    const words = parseVocab(m.RAW, id);
+    const have = new Set(words.map(w => w.en.toLowerCase()));
+    for (const w of await Extra()) if (w.topic === id && !have.has(w.en.toLowerCase())) {
+        have.add(w.en.toLowerCase());
+        words.push({ en: w.en, hu: w.hu, ph: w.ph || '', level: w.level || 'A1', emoji: w.emoji || '', ex: w.ex || '', opp: w.opp || '', topic: id, extra: true });
+    }
+    CACHE.set(id, words);
+    return words;
+}
+export async function loadAll() {
+    const all = await Promise.all(VOCAB_TOPICS.map(t => loadTopic(t.id).catch(() => [])));
+    return all.flat();
+}
