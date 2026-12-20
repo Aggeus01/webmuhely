@@ -35,4 +35,28 @@ resilient|ellenálló, rugalmas lelkű|RIZILIENT|C1|🌱|Children are resilient.
 assertive|határozott, magabiztos|ESZÖRTIV|C1|🗣️|Be more assertive at work.
 introvert|introvertált|INTROVÖRT|C1|📚|Introverts need time alone.|extrovert
 extrovert|extrovertált|EKSZTROVÖRT|C1|🎉|Extroverts love parties.|introvert
+brave|bátor|BRÉJV|A2|🦁|A brave firefighter.|cowardly
+cowardly|gyáva|KAUERDLI|B2|🐔|A cowardly act.|brave
+calm|nyugodt|KÁM|A2|😌|She's always calm.
+nervous|ideges|NÖRVÖSZ|A2|😬|I'm nervous before exams.
+cheerful|vidám|CSÍRFUL|B1|😄|A cheerful girl.
+serious|komoly|SZÍRIÖSZ|A2|🧐|He's very serious.
+quiet|csendes|KVÁJET|A1|🤫|A quiet boy.|loud
+talkative|beszédes|TÓKETIV|B1|🗣️|She's very talkative.|quiet
+confident|magabiztos|KONFIDENT|B1|😎|A confident speaker.|insecure
+insecure|bizonytalan|INSZIKJÚR|B2|😟|He feels insecure.|confident
+careful|óvatos, gondos|KERFUL|A2|🧤|Be careful!|careless
+careless|gondatlan|KERLESZ|B1|🙈|A careless mistake.|careful
+curious|kíváncsi|KJÚRIÖSZ|B1|🔍|Children are curious.
+creative|kreatív|KRIÉJTIV|B1|🎨|A creative person.
+loyal|hűséges|LOJÖL|B2|🐕|A loyal friend.
+mature|érett|MECSÚR|B2|🧑|Mature for her age.|immature
+immature|éretlen|IMECSÚR|B2|🧒|An immature reaction.|mature
+caring|gondoskodó|KERING|B1|🤲|A caring mother.
+grumpy|morcos|GRAMPI|B2|😠|My grumpy neighbour.
+naughty|rossz, szófogadatlan|NÓTI|A2|😈|A naughty boy.
+humble|alázatos, szerény|HAMBL|C1|🙏|A humble leader.
+decisive|határozott|DISZÁJSZIV|C1|⚡|A decisive manager.|indecisive
+indecisive|határozatlan|INDISZÁJSZIV|C1|🤷|I'm so indecisive.|decisive
+witty|szellemes|VITI|C1|😏|A witty remark.
 `;

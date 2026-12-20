@@ -28,4 +28,19 @@ streaming service|streamingszolgáltató|SZTRÍMING SZÖRVISZ|B2|📡|Which stre
 screenplay|forgatókönyv|SZKRÍNPLÉJ|C1|📜|She wrote the screenplay.
 cliffhanger|izgalmas befejezés (folytatás előtt)|KLIFHENGER|C1|🧗|The episode ended on a cliffhanger.
 plot twist|fordulat|PLOT TVISZT|B2|🌀|What a plot twist!
+actor|színész|EKTOR|A1|🎭|A famous actor.
+star|sztár|SZTÁR|A2|⭐|A Hollywood star.
+popcorn|pattogatott kukorica|POPKORN|A1|🍿|Popcorn and a cola.
+series|sorozat|SZÍRÍZ|A2|📺|A TV series.
+episode|epizód|EPISZÓD|A2|🎞️|The first episode.
+documentary|dokumentumfilm|DOKJUMENTERI|B1|🎥|A nature documentary.
+animated film|animációs film|ENIMÉJTID FILM|B1|🐻|An animated film for kids.
+role|szerep|RÓL|B1|🎭|She played the main role.
+character|szereplő|KERIKTER|B1|🧑|My favourite character.
+review|kritika|RIVJÚ|B1|📝|The film got great reviews.
+premiere|bemutató|PREMIER|B2|🎬|The premiere is tonight.
+award|díj|EVÓRD|B1|🏆|It won an award.
+Oscar|Oscar-díj|OSZKER|B1|🏆|It won three Oscars.
+soundtrack|filmzene|SZAUNDTREK|B2|🎵|A great soundtrack.
+remake|újrafeldolgozás|RÍMÉJK|B2|🔁|A remake of an old film.
 `;
