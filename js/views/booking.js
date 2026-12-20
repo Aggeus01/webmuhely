@@ -4,7 +4,11 @@ import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
 
 const DAYS = ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'];
-const state = { teacherId: null, month: null, day: null };
+const state = { teacherId: null, month: null, day: null, multi: null };
+// huzassal kijeloles: az egergomb felengedesekor rajzoljuk ujra
+let drag = null, redraw = null;
+document.addEventListener('pointerup', () => { if (drag !== null) { drag = null; redraw && redraw(); } });
+document.addEventListener('touchend', () => { if (drag !== null) { drag = null; redraw && redraw(); } });
 
 const Pad = n => String(n).padStart(2, '0');
 const DayKey = d => `${d.getFullYear()}-${Pad(d.getMonth() + 1)}-${Pad(d.getDate())}`;
@@ -40,6 +44,10 @@ export async function viewBooking(main, opts = {}) {
         teacher ? store.slotsList(teacher.id, gridStart, gridEnd) : [],
         store.slotsList(null, now, horizon),
     ]);
+    // az AI segito tudja, milyen idopontok szabadok (igy "foglalj nekem csutortok 17-re" is mukodik)
+    const freeTxt = slots.filter(s => !s.booked && new Date(s.starts_at) > now).slice(0, 60)
+        .map(s => { const d = new Date(s.starts_at); return `${DayKey(d)} ${Time(d)} (${s.minutes} perc${s.price != null ? ', ' + s.price + ' Ft' : ''})`; }).join('; ');
+    setAiContext('Időpontfoglalás (tanári órák naptára)', teacher ? `Kiválasztott tanár: ${teacher.full_name || ''}${teacher.hourly_rate != null ? ', óradíj ' + teacher.hourly_rate + ' Ft / 60 perc' : ''}. Szabad időpontok ebben a nézetben: ${freeTxt || 'nincs'}.` : 'Nincs tanár.');
     const byDay = {};
     for (const s of slots) (byDay[DayKey(new Date(s.starts_at))] = byDay[DayKey(new Date(s.starts_at))] || []).push(s);
 
@@ -51,7 +59,7 @@ export async function viewBooking(main, opts = {}) {
         const free = list.filter(s => !s.booked && new Date(s.starts_at) > now).length;
         const taken = list.filter(s => s.booked && !s.mine).length;
         const my = list.filter(s => s.mine).length;
-        const cls = ['lp-cal-day', d.getMonth() !== first.getMonth() ? 'other' : '', d < today ? 'past' : '', key === DayKey(today) ? 'today' : '', key === state.day ? 'sel' : ''].join(' ');
+        const cls = ['lp-cal-day', d.getMonth() !== first.getMonth() ? 'other' : '', d < today ? 'past' : '', key === DayKey(today) ? 'today' : '', (state.multi && own ? state.multi.has(key) : key === state.day) ? 'sel' : ''].join(' ');
         cells.push(`<button class="${cls}" data-day="${key}" aria-label="${esc(DayTitle(d))}"><span class="n">${d.getDate()}</span>
             <span class="dots">${free ? `<span class="lp-cal-free" title="szabad">${free}</span>` : ''}${taken ? `<span class="lp-cal-taken" title="foglalt">${taken}</span>` : ''}${my ? `<span class="lp-cal-mine" title="az enyém">${my}</span>` : ''}</span></button>`);
     }
@@ -59,6 +67,8 @@ export async function viewBooking(main, opts = {}) {
     const selDate = new Date(state.day + 'T00:00:00');
     const daySlots = byDay[state.day] || [];
     const upcoming = mine.filter(s => new Date(s.starts_at) > now);
+    if (!own) state.multi = null;
+    const multiOn = !!(own && state.multi);
 
     main.innerHTML = `<div class="lp-page">
         <div class="lp-section-title"><i class="fa-solid fa-calendar-days"></i>Időpontfoglalás</div>
@@ -81,13 +91,19 @@ export async function viewBooking(main, opts = {}) {
                     <b class="flex-grow-1 text-center text-capitalize">${esc(first.toLocaleDateString('hu-HU', { year: 'numeric', month: 'long' }))}</b>
                     <button class="btn btn-sm btn-light" id="lp_bnext" aria-label="Következő hónap"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
+                ${own ? `<div class="d-flex flex-wrap gap-2 mb-2">
+                    <button class="btn btn-sm ${state.multi ? 'btn-ink' : 'btn-outline-secondary'}" id="lp_bmulti"><i class="fa-regular fa-square-check me-1"></i>${state.multi ? 'Több nap kijelölése: BE' : 'Több nap kijelölése'}</button>
+                    ${state.multi ? `<button class="btn btn-sm btn-outline-secondary" id="lp_bweekdays">Hónap összes hétköznapja</button><button class="btn btn-sm btn-light" id="lp_bclear">Kijelölés törlése</button>` : ''}
+                </div>${state.multi ? '<div class="small text-muted mb-2">Kattints vagy húzd végig az egeret a napokon, aztán lent egyszerre hirdeted meg az időpontokat mindegyikre.</div>' : ''}` : ''}
                 <div class="lp-cal-grid">${DAYS.map(d => `<div class="lp-cal-head">${d}</div>`).join('')}${cells.join('')}</div>
                 <div class="small text-muted mt-2 d-flex flex-wrap gap-3"><span><span class="lp-cal-free">n</span> szabad</span><span><span class="lp-cal-taken">n</span> foglalt</span><span><span class="lp-cal-mine">n</span> az enyém</span></div>
             </div>
-            <div class="lp-box lp-cal-dayview">
+            <div class="lp-box lp-cal-dayview">${multiOn ? `<b>${state.multi.size} nap kijelölve</b>
+                <div class="small text-muted mt-1">${[...state.multi].sort().map(k => esc(new Date(k + 'T00:00:00').toLocaleDateString('hu-HU', { month: 'short', day: 'numeric', weekday: 'short' }))).join(', ') || 'Jelölj ki napokat a naptárban.'}</div>
+                ${state.multi.size ? AddForm(null, state.multi.size) : ''}` : `
                 <b class="text-capitalize">${esc(DayTitle(selDate))}</b>
                 <div class="mt-2" id="lp_bday">${daySlots.length ? daySlots.map(s => SlotRow(s, me, { own })).join('') : `<div class="text-muted small">${own ? 'Erre a napra még nem hirdettél időpontot.' : 'Erre a napra nincs meghirdetett időpont. Válassz egy napot zöld számmal!'}</div>`}</div>
-                ${own ? AddForm(selDate) : ''}
+                ${own ? AddForm(selDate) : ''}`}
             </div>
         </div>` : ''}
     </div>`;
@@ -96,7 +112,26 @@ export async function viewBooking(main, opts = {}) {
     document.getElementById('lp_bteacher')?.addEventListener('change', e => { state.teacherId = e.target.value; re(); });
     document.getElementById('lp_bprev')?.addEventListener('click', () => { state.month = new Date(first.getFullYear(), first.getMonth() - 1, 1); re(); });
     document.getElementById('lp_bnext')?.addEventListener('click', () => { state.month = new Date(first.getFullYear(), first.getMonth() + 1, 1); re(); });
-    main.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => {
+    // tobb nap kijelolese: kattintas vagy huzas
+    redraw = re;
+    const Mark = (b, on) => { if (on) state.multi.add(b.dataset.day); else state.multi.delete(b.dataset.day); b.classList.toggle('sel', on); };
+    if (multiOn) {
+        main.querySelectorAll('[data-day]').forEach(b => {
+            b.addEventListener('pointerdown', (e) => { if (b.classList.contains('past')) return; e.preventDefault(); drag = !state.multi.has(b.dataset.day); Mark(b, drag); });
+            b.addEventListener('pointerenter', () => { if (drag !== null && !b.classList.contains('past')) Mark(b, drag); });
+        });
+        main.querySelector('.lp-cal-grid').addEventListener('touchmove', (e) => {
+            const t = e.touches[0]; const el = document.elementFromPoint(t.clientX, t.clientY)?.closest('[data-day]');
+            if (el && drag !== null && !el.classList.contains('past')) { e.preventDefault(); Mark(el, drag); }
+        }, { passive: false });
+    }
+    document.getElementById('lp_bmulti')?.addEventListener('click', () => { state.multi = state.multi ? null : new Set(new Date(state.day + 'T00:00:00') >= today ? [state.day] : []); re(); });
+    document.getElementById('lp_bclear')?.addEventListener('click', () => { state.multi = new Set(); re(); });
+    document.getElementById('lp_bweekdays')?.addEventListener('click', () => {
+        for (let d = new Date(first); d.getMonth() === first.getMonth(); d.setDate(d.getDate() + 1)) if (d >= today && d.getDay() % 6 !== 0) state.multi.add(DayKey(d));
+        re();
+    });
+    if (!multiOn) main.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => {
         state.day = b.dataset.day;
         const d = new Date(state.day + 'T00:00:00');
         if (d.getMonth() !== first.getMonth()) state.month = new Date(d.getFullYear(), d.getMonth(), 1);
@@ -131,12 +166,13 @@ export async function viewBooking(main, opts = {}) {
         const [h, mi] = f.time.value.split(':').map(Number);
         const len = Number(f.len.value), count = Number(f.count.value), weeks = Number(f.weeks.value);
         const rows = [];
-        for (let w = 0; w < weeks; w++) for (let i = 0; i < count; i++) {
-            const t = new Date(selDate); t.setDate(t.getDate() + 7 * w); t.setHours(h, mi + i * len, 0, 0);
+        const days = multiOn ? [...state.multi].map(k => new Date(k + 'T00:00:00')) : [selDate];
+        for (const day of days) for (let w = 0; w < weeks; w++) for (let i = 0; i < count; i++) {
+            const t = new Date(day); t.setDate(t.getDate() + 7 * w); t.setHours(h, mi + i * len, 0, 0);
             if (t > new Date()) rows.push({ starts_at: t.toISOString(), minutes: len });
         }
         if (!rows.length) { toast('Ez az időpont már elmúlt.'); return; }
-        try { const n = await store.slotsAdd(rows); toast(n ? `${n} időpont meghirdetve.` : 'Ezek az időpontok már megvannak.'); re(); }
+        try { const n = await store.slotsAdd(rows); toast(n ? `${n} időpont meghirdetve.` : 'Ezek az időpontok már megvannak.'); if (multiOn) state.multi = null; re(); }
         catch (ex) { toast(ex.message, 4000); }
     });
     document.getElementById('lp_brate')?.addEventListener('submit', async (e) => {
@@ -191,9 +227,9 @@ function RateBox(me) {
         </form></details>`;
 }
 
-function AddForm(selDate) {
+function AddForm(selDate, nDays = 0) {
     return `<form class="lp-addslot mt-3" id="lp_badd">
-        <b class="small"><i class="fa-solid fa-plus me-1"></i>Új időpont erre a napra</b>
+        <b class="small"><i class="fa-solid fa-plus me-1"></i>${nDays ? `Új időpontok mind a ${nDays} kijelölt napra` : 'Új időpont erre a napra'}</b>
         <div class="row g-2 mt-1">
             <div class="col-6 col-md-3"><label class="small text-muted">Kezdés</label><input class="form-control form-control-sm" name="time" type="time" value="17:00" step="900" required></div>
             <div class="col-6 col-md-3"><label class="small text-muted">Hossz</label><select class="form-select form-select-sm" name="len">${[30, 45, 60, 90].map(m => `<option value="${m}" ${m === 60 ? 'selected' : ''}>${m} perc</option>`).join('')}</select></div>
@@ -201,6 +237,6 @@ function AddForm(selDate) {
             <div class="col-6 col-md-3"><label class="small text-muted">Ismétlés</label><select class="form-select form-select-sm" name="weeks">${[1, 2, 4, 8, 12].map(n => `<option value="${n}">${n === 1 ? 'csak ez a nap' : n + ' héten át'}</option>`).join('')}</select></div>
         </div>
         <button class="btn btn-ink btn-sm mt-2">Meghirdetem</button>
-        <div class="small text-muted mt-1">Pl. 17:00, 60 perc, 3 óra, 4 héten át = minden ${esc(selDate.toLocaleDateString('hu-HU', { weekday: 'long' }))} 17–20 óráig, egy hónapig.</div>
+        <div class="small text-muted mt-1">${nDays ? 'Pl. 17:00, 60 perc, 3 óra = minden kijelölt napon 17–20 óráig.' : `Pl. 17:00, 60 perc, 3 óra, 4 héten át = minden ${esc(selDate.toLocaleDateString('hu-HU', { weekday: 'long' }))} 17–20 óráig, egy hónapig.`}</div>
     </form>`;
 }
