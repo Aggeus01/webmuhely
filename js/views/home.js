@@ -8,7 +8,7 @@ import { LEVEL_NAMES } from '../data/content.js';
 function Hero(user) {
     return `<section class="lp-hero">${heroTraces()}<div class="lp-hero-inner">
         <div class="lp-overline">Angol nyelvvizsga-felkészítő · A1 – C1</div>
-        <h1 class="lp-title">${user ? `Szia, ${esc((user.full_name || '').split(' ').slice(-1)[0] || user.email)}!` : 'Tanulj angolul nulláról a nyelvvizsgáig'}</h1>
+        <h1 class="lp-title">${user ? `Szia, ${esc(GivenName(user))}!` : 'Tanulj angolul nulláról a nyelvvizsgáig'}</h1>
         <p class="lp-lead">${user
             ? `Szinted: ${levelBadge(user.level)} ${LEVEL_NAMES[user.level] || ''}. Ma is egy kicsit előrébb jutunk.`
             : 'Nyelvtan magyarul elmagyarázva, olvasás ahol minden szóra rákattinthatsz, saját szószedet magyaros kiejtéssel, levélírás és beszéd AI segítővel. Telefonon is.'}</p>
@@ -210,4 +210,14 @@ export function viewNewPassword(main) {
         try { await store.setNewPassword(e.target.p1.value); toast('Az új jelszavad elmentve.'); location.hash = '#/'; }
         catch (ex) { err.textContent = HuError(ex.message); }
     });
+}
+
+// megszolitas: magyar nevnel a keresztnev lehet elol vagy hatul is ("Bajzáth Dénes" / "Dénes Bajzáth"),
+// ezert gyakori keresztnevek alapjan valasztunk, kulonben az elso szo
+const GIVEN = new Set(('dori dani gabi zsuzsi kati evi peti feri jozsi pisti laci adam adrienn agnes agota akos albert aleksz alexandra alexa alfonz almos aliz amalia andi andras andrea aniko anita anna annamaria antal anett aron artur attila balazs barbara barnabas bela bence bendeguz bernadett bianka boglarka bálint balint benedek botond brigitta csaba csilla daniel daniella david denes dezso dora dorina dorottya edina edit elemer eniko emese emma erik erika erno erzsebet eszter eva ferenc fanni flora gabor gabriella gergely gergo gizella gyorgy gyula hajnalka hanna helga henrik ibolya ildiko ilona imre istvan ivett izabella janos jozsef judit julia julianna kamilla karoly katalin kata kinga klara kristof krisztian krisztina laszlo laura lajos lili lilla levente luca marcell marta marton maria marianna marika matyas mate melinda mihaly miklos milan monika nikolett nikoletta nora norbert oliver orsolya otto panna patrik peter petra piroska rajmund reka renata richard robert roland rozalia sandor sara sebestyen szabolcs szilard szilvia tamas tibor timea timi tunde vanda veronika viktor viktoria vilma vince zita zoltan zsofia zsolt zsuzsanna zsuzsa').split(' '));
+function GivenName(user) {
+    const parts = String(user.full_name || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return user.email || '';
+    const plain = w => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return parts.find(w => GIVEN.has(plain(w))) || parts[0];
 }

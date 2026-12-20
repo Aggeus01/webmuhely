@@ -1,11 +1,95 @@
 // AI segito panel (jobb also gomb, a PLM portal_ai mintajara). Tudja, melyik oldalon vagy.
 import * as store from './store.js';
-import { esc } from './ui.js';
+import { esc, toast } from './ui.js';
+import { MODULES, TYPES } from './modules.js';
+import { EXAMS } from './data/exams.js';
+import { phoneticHu } from './phonetic.js';
 
 let history = [];
 let pageContext = { title: 'Kezdőlap', text: '' };
 
+// az oldal fo helyei: az AI ezekre visz el, es a "Hova menjek?" gomb AI nelkul is felsorolja oket
+const PAGES = [
+    ['#/', 'Kezdőlap', 'kezdolap fooldal'],
+    ['#/learn', 'Tananyag (minden lecke)', 'tananyag lecke tanulas'],
+    ['#/learn/grammar', 'Nyelvtan', 'nyelvtan grammar igeido'],
+    ['#/learn/reading', 'Olvasás, történetek', 'olvasas tortenet konyv szoveg'],
+    ['#/learn/writing', 'Levélírás', 'level iras email panasz foglalas allas'],
+    ['#/learn/speaking', 'Beszéd', 'beszed szobeli kiejtes mikrofon'],
+    ['#/verbs', 'Rendhagyó igék', 'rendhagyo ige igek went gone'],
+    ['#/glossary', 'Szószedetem', 'szoszedet szavak szotar'],
+    ['#/review', 'Ismétlés (szókártyák)', 'ismetles kartya gyakorlas'],
+    ['#/mistakes', 'Hibáim', 'hiba hibaim'],
+    ['#/exams', 'Próbavizsgák', 'vizsga probavizsga ecl origo bme languagecert cambridge'],
+    ['#/booking', 'Órafoglalás tanárnál', 'ora foglalas idopont tanar naptar dij'],
+    ['#/placement', 'Szintfelmérő', 'szint szintfelmero teszt'],
+    ['#/profile', 'Profilom, beállítások', 'profil beallitas jelszo'],
+    ['#/contact', 'Kapcsolat, hibabejelentés', 'kapcsolat hiba bejelentes email kerdes keres panasz uzenet'],
+];
+const Plain = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+function SiteMap() {
+    const u = store.currentUser() || {};
+    const pages = [...PAGES, ...(u.role === 'teacher' || u.role === 'admin' ? [['#/teacher', 'Tanári felület: diákjaim', '']] : []), ...(u.role === 'admin' ? [['#/admin', 'Admin: felhasználók, szerepek', '']] : [])];
+    const order = ['grammar', 'writing', 'speaking', 'reading'];
+    const mods = [...MODULES].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
+    return 'Oldalak:\n' + pages.map(p => `${p[0]} = ${p[1]}`).join('\n') +
+        '\nPróbavizsgák (#/exam/ID):\n' + EXAMS.map(e => `${e.id} ${e.level} ${e.exam || ''}`).join('; ') +
+        '\nLeckék (#/m/ID), típus és szint szerint:\n' + mods.map(m => `${m.id} | ${(TYPES[m.type] || {}).name || m.type} ${m.level} | ${m.title}`).join('\n');
+}
+
+// a valaszban levo [[go:...]] es [[do:...]] jelolesek -> gombok
+function ParseActions(text) {
+    const acts = [];
+    const clean = String(text).replace(/\[\[(go|do):([^\]]{1,300})\]\]/g, (all, kind, body) => {
+        const parts = body.split('|').map(x => x.trim());
+        if (kind === 'go') {
+            const path = parts[0];
+            if (/^#\/[\w\/-]*$/.test(path)) acts.push({ kind, path, label: parts[1] || 'Megnyitás' });
+        } else {
+            const args = {};
+            for (const p of parts.slice(1)) { const i = p.indexOf('='); if (i > 0) args[p.slice(0, i).trim()] = p.slice(i + 1).trim(); }
+            if (parts[0] === 'add_word' && args.word) acts.push({ kind, type: 'add_word', args, label: `Szószedetbe: ${args.word}${args.meaning ? ' = ' + args.meaning : ''}` });
+            if (parts[0] === 'book' && /^\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}$/.test(args.when || '')) acts.push({ kind, type: 'book', args, label: `Óra foglalása: ${args.when}` });
+        }
+        return '';
+    }).trim();
+    return { text: clean, acts: acts.slice(0, 4) };
+}
+
+async function RunAction(a) {
+    if (a.type === 'add_word') {
+        const { existed } = await store.glossaryAdd({ word: a.args.word, meaning: a.args.meaning || '', phonetic: phoneticHu(a.args.word).phon, source: 'AI segítő' });
+        document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
+        return existed ? `„${a.args.word}” már benne volt a szószedetedben.` : `„${a.args.word}” bekerült a szószedetedbe.`;
+    }
+    if (a.type === 'book') {
+        const me = store.currentUser();
+        const { bookingState } = await import('./views/booking.js');
+        const teachers = await store.teachersList();
+        const teacherId = bookingState().teacherId || me.teacher_id || (teachers.find(t => t.role === 'teacher') || {}).id;
+        if (!teacherId) throw new Error('Nincs kiválasztott tanár. Nyisd meg az Órafoglalást.');
+        const [d, t] = a.args.when.split(' ');
+        const from = new Date(d + 'T00:00:00'), to = new Date(from); to.setDate(to.getDate() + 1);
+        const [h, m] = t.split(':').map(Number);
+        const slot = (await store.slotsList(teacherId, from, to)).find(s => { const x = new Date(s.starts_at); return x.getHours() === h && x.getMinutes() === m; });
+        if (!slot) throw new Error('Ebben az időpontban nincs meghirdetett óra.');
+        if (slot.booked) throw new Error('Ez az időpont már foglalt.');
+        await store.slotBook(slot.id, 'AI segítővel foglalva');
+        if (location.hash.startsWith('#/booking')) window.dispatchEvent(new HashChangeEvent('hashchange'));
+        return `Lefoglalva: ${a.args.when}, ${slot.teacher_name || ''}${slot.price != null ? ', ' + slot.price.toLocaleString('hu-HU') + ' Ft' : ''}.`;
+    }
+    throw new Error('Ismeretlen művelet.');
+}
+
+function LocalGuess(text) {
+    const q = Plain(text);
+    return PAGES.filter(p => p[2].split(' ').some(k => k.length > 2 && q.includes(k))).slice(0, 4).map(p => ({ kind: 'go', path: p[0], label: p[1] }));
+}
+
 const QUICK = [
+    ['Hová menjek?', null],
+    ['Fordíts nekem', null],
     ['Magyarázd el egyszerűen', 'Magyarázd el egyszerűen, magyarul, példákkal azt, amit most tanulok.'],
     ['Adj gyakorló mondatokat', 'Adj 5 gyakorló mondatot a mostani anyaghoz, magyarul megadva, hogy én fordítsam le angolra. A megoldást csak akkor írd meg, ha kérem.'],
     ['Mondatépítő feladat', 'Adj 4 mondatpárt, amit nekem kell összefűznöm egy-egy kötőszóval (and, but, so, because, although, which, when). A megoldást csak akkor írd meg, ha kérem.'],
@@ -33,9 +117,16 @@ function RenderMessages() {
     const b = document.getElementById('ai_body');
     if (!b) return;
     const intro = store.isDemo()
-        ? '<div class="ai-msg err">Bemutató módban az AI nem érhető el. Ha beállítod a Supabase-t és az Anthropic kulcsot (README), itt bármit kérdezhetsz.</div>'
-        : `<div class="ai-msg bot">Szia! Itt vagyok: <b>${esc(pageContext.title)}</b>. Kérdezz nyelvtant, fordítást, kérj gyakorló mondatokat, vagy írd be egy mondatodat, és kijavítom.</div>`;
-    b.innerHTML = intro + history.map(m => `<div class="ai-msg ${m.role === 'user' ? 'user' : (m.err ? 'err' : 'bot')}">${esc(m.content)}</div>`).join('');
+        ? '<div class="ai-msg err">Bemutató módban az AI nem érhető el. Ha beállítod a Supabase-t és az AI kulcsot (README), itt bármit kérdezhetsz. A „Hová menjek?” gomb így is működik.</div>'
+        : `<div class="ai-msg bot">Szia! Itt vagyok: <b>${esc(pageContext.title)}</b>. Kérdezz nyelvtant, kérj fordítást vagy gyakorló mondatokat, írd be egy mondatodat és kijavítom, vagy mondd meg, hová vigyelek (pl. „foglalj órát csütörtök 17-re”). Amit helyetted csinálnék, azt előbb jóváhagyod.</div>`;
+    b.innerHTML = intro + history.map((m, i) => {
+        if (m.role === 'user') return `<div class="ai-msg user">${esc(m.content)}</div>`;
+        const { text, acts } = m.err ? { text: m.content, acts: m.acts || [] } : ParseActions(m.content);
+        const all = [...acts, ...(m.acts && !m.err ? m.acts : [])];
+        return `<div class="ai-msg ${m.err ? 'err' : 'bot'}">${esc(text)}${all.length ? `<div class="ai-acts">${all.map((a, j) => a.kind === 'go'
+            ? `<a class="btn btn-sm btn-ink" href="${esc(a.path)}" data-go><i class="fa-solid fa-arrow-right me-1"></i>${esc(a.label)}</a>`
+            : `<button class="btn btn-sm btn-lp" data-do="${i}.${j}"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>${esc(a.label)}</button>`).join('')}</div>` : ''}${m.confirm !== undefined ? `<div class="ai-confirm" lang="hu">Megcsináljam? <b>${esc(all[m.confirm].label)}</b><div class="mt-1"><button class="btn btn-sm btn-lp" data-yes="${i}">Igen, csináld</button> <button class="btn btn-sm btn-light" data-no="${i}">Mégse</button></div></div>` : ''}</div>`;
+    }).join('');
     b.scrollTop = b.scrollHeight;
 }
 
@@ -46,11 +137,12 @@ async function Send(text) {
     history.push({ role: 'assistant', content: '…', pending: true });
     RenderMessages();
     try {
-        const msgs = history.filter(m => !m.pending && !m.err).slice(-12).map(m => ({ role: m.role, content: m.content }));
-        const r = await store.aiCall('chat', { messages: msgs, context: pageContext, level: (store.currentUser() || {}).level });
+        const msgs = history.filter(m => !m.pending && !m.err && !m.local).slice(-12).map(m => ({ role: m.role, content: m.content }));
+        const r = await store.aiCall('chat', { messages: msgs, context: pageContext, level: (store.currentUser() || {}).level, site: SiteMap() });
         history[history.length - 1] = { role: 'assistant', content: r.text };
     } catch (e) {
-        history[history.length - 1] = { role: 'assistant', content: e.message, err: true };
+        const guess = LocalGuess(text);
+        history[history.length - 1] = { role: 'assistant', content: e.message + (guess.length ? ' Ezek az oldalak illenek a kérdésedhez:' : ''), err: true, acts: guess };
     }
     RenderMessages();
 }
@@ -70,9 +162,28 @@ export function initAi() {
         else { Draw(); openAi(); }
     });
     Panel().addEventListener('click', (e) => {
-        const b = e.target.closest('[data-act],[data-quick]');
+        if (e.target.closest('[data-go]') && window.innerWidth < 768) { Panel().classList.remove('on'); document.getElementById('ai_btn').classList.remove('on'); }
+        const b = e.target.closest('[data-act],[data-quick],[data-do],[data-yes],[data-no]');
         if (!b) return;
-        if (b.dataset.quick !== undefined) return Send(QUICK[+b.dataset.quick][1]);
+        if (b.dataset.do) { const [i, j] = b.dataset.do.split('.').map(Number); history[i].confirm = j; return RenderMessages(); }
+        if (b.dataset.no) { delete history[+b.dataset.no].confirm; return RenderMessages(); }
+        if (b.dataset.yes) {
+            const m = history[+b.dataset.yes];
+            const { acts } = m.err ? { acts: m.acts || [] } : ParseActions(m.content);
+            const a = [...acts, ...(m.acts && !m.err ? m.acts : [])][m.confirm];
+            delete m.confirm;
+            b.disabled = true;
+            RunAction(a).then(msg => { history.push({ role: 'assistant', content: msg, local: true }); toast(msg); })
+                .catch(ex => history.push({ role: 'assistant', content: ex.message, err: true }))
+                .finally(RenderMessages);
+            return;
+        }
+        if (b.dataset.quick !== undefined) {
+            const q = QUICK[+b.dataset.quick];
+            if (q[0] === 'Hová menjek?') { history.push({ role: 'assistant', content: 'Ide tudlak elvinni (vagy írd le, mit szeretnél, és megkeresem):', acts: PAGES.map(p => ({ kind: 'go', path: p[0], label: p[1] })), local: true }); return RenderMessages(); }
+            if (q[0] === 'Fordíts nekem') { const i = document.getElementById('ai_input'); i.value = 'Fordítsd le (magyarról angolra vagy angolról magyarra), kiejtéssel: '; i.focus(); return; }
+            return Send(q[1]);
+        }
         if (b.dataset.act === 'close') { Panel().classList.remove('on'); document.getElementById('ai_btn').classList.remove('on'); }
         if (b.dataset.act === 'clear') { history = []; RenderMessages(); }
         if (b.dataset.act === 'send') { const i = document.getElementById('ai_input'); Send(i.value); i.value = ''; }

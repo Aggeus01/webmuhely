@@ -13,6 +13,7 @@ import { viewTeacher, viewStudent } from './views/teacher.js';
 import { viewAdmin } from './views/admin.js';
 import { viewVerbs } from './views/verbs.js';
 import { viewBooking } from './views/booking.js';
+import { viewContact } from './views/contact.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -24,6 +25,7 @@ const ROUTES = [
     { re: /^\/m\/([\w-]+)$/, view: viewModule },
     { re: /^\/verbs$/, view: viewVerbs },
     { re: /^\/booking$/, view: viewBooking },
+    { re: /^\/contact$/, view: viewContact, open: true },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },
@@ -70,9 +72,10 @@ async function DrawNav() {
              <ul class="dropdown-menu dropdown-menu-end">
                <li><a class="dropdown-item" href="#/profile"><i class="fa-solid fa-sliders me-2"></i>Beállítások (szint: ${esc(user.level)})</a></li>
                <li><a class="dropdown-item" href="#/placement"><i class="fa-solid fa-ruler me-2"></i>Szintfelmérő</a></li>
+               <li><a class="dropdown-item" href="#/contact"><i class="fa-solid fa-envelope me-2"></i>Kapcsolat, hibabejelentés</a></li>
                <li><a class="dropdown-item" href="#" id="lp_logout"><i class="fa-solid fa-right-from-bracket me-2"></i>Kilépés</a></li>
              </ul></li>`
-        : `<li class="nav-item"><a class="nav-link" href="#/login"><i class="fa-solid fa-right-to-bracket me-1"></i>Belépés</a></li>`;
+        : `<li class="nav-item"><a class="nav-link" href="#/contact"><i class="fa-solid fa-envelope me-1"></i>Kapcsolat</a></li><li class="nav-item"><a class="nav-link" href="#/login"><i class="fa-solid fa-right-to-bracket me-1"></i>Belépés</a></li>`;
     const tab = user ? [['#/', 'fa-house', 'Kezdő'], ['#/learn', 'fa-graduation-cap', 'Tanulás'], ['#/review', 'fa-repeat', 'Ismétlés'], ['#/glossary', 'fa-book', 'Szavak'], ['#/mistakes', 'fa-bug', 'Hibák']]
                      : [['#/', 'fa-house', 'Kezdő'], ['#/login', 'fa-right-to-bracket', 'Belépés']];
     document.getElementById('lp_tabbar').innerHTML = tab.map(([href, icon, label]) =>
