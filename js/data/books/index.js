@@ -1,6 +1,9 @@
 // Konyvtar: osszes hosszu konyv. Uj konyv: kulon fajl, ide importalni.
 import { parseBook, bookVocab } from './parse.js';
 import { FOG_LANE } from './a1_fog_lane.js';
+import { FOG_LANE_2 } from './a1_fog_lane_2.js';
+import { FOG_LANE_3 } from './a1_fog_lane_3.js';
+import { FOG_LANE_4 } from './a1_fog_lane_4.js';
 import { DRAGON_EGG } from './a1_dragon_egg.js';
 import { DRAGON_EGG_2 } from './a1_dragon_egg_2.js';
 import { DRAGON_EGG_3 } from './a1_dragon_egg_3.js';
@@ -39,7 +42,7 @@ import { ISLAND_2 } from './b1_island_2.js';
 import { ISLAND_3 } from './b1_island_3.js';
 import { ISLAND_4 } from './b1_island_4.js';
 
-export const BOOKS = [FOG_LANE, { ...DRAGON_EGG, src: DRAGON_EGG.src + DRAGON_EGG_2 + DRAGON_EGG_3 },
+export const BOOKS = [{ ...FOG_LANE, src: FOG_LANE.src + FOG_LANE_2 + FOG_LANE_3 + FOG_LANE_4 }, { ...DRAGON_EGG, src: DRAGON_EGG.src + DRAGON_EGG_2 + DRAGON_EGG_3 },
     { ...ISLAND, src: ISLAND.src + ISLAND_2 + ISLAND_3 + ISLAND_4 + ISLAND_5 + ISLAND_6 + ISLAND_7 + ISLAND_8 + ISLAND_9 },
     { ...MEMORY, src: MEMORY.src + MEMORY_2 + MEMORY_3 + MEMORY_4 + MEMORY_5 + MEMORY_6 + MEMORY_7 + MEMORY_8 + MEMORY_9 + MEMORY_10 + MEMORY_11 + MEMORY_12 + MEMORY_13 + MEMORY_14 + MEMORY_15 },
     { ...TRANSLATOR, src: TRANSLATOR.src + TRANSLATOR_2 + TRANSLATOR_3 + TRANSLATOR_4 + TRANSLATOR_5 },

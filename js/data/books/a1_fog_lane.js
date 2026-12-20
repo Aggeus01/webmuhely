@@ -2,7 +2,7 @@
 export const FOG_LANE = {
     id: 'bk-a1-fog-lane', level: 'A1', genre: 'horror', icon: 'fa-ghost',
     title: 'The House on Fog Lane',
-    blurb: 'Ella and her family move to an old house. At night there is music in the empty room upstairs…',
+    blurb: 'Ella and her family move to an old house. At night there is music in the empty room upstairs… A year later, a light starts to move in the old lighthouse on the rocks.',
     vocab: `fog|köd|FOG
 lane|keskeny utca, ösvény|LÉJN
 upstairs|az emeleten, fel az emeletre|APSZTEÖRZ
@@ -14,7 +14,14 @@ diary|napló|DÁJERI
 afraid|fél, megijedt|EFRÉJD
 candle|gyertya|KENDL
 whisper|suttogni|VISZPER
-piano|zongora|PIENÓ`,
+piano|zongora|PIENÓ
+lighthouse|világítótorony|LÁJTHAUSZ
+storm|vihar|SZTORM
+wave|hullám|VÉJV
+rocks|sziklák|ROKSZ
+keeper|őr (pl. toronyőr)|KÍPER
+coward|gyáva|KAUERD
+brave|bátor|BRÉJV`,
     src: `
 # A New Home
 Ella is twelve years old. She lives in a big city with her mum, her dad and her little brother, Sam. Sam is seven.
@@ -438,7 +445,7 @@ But inside the house it is warm, and there is light, and there is music.
 
 And Ella is not afraid any more.
 
-END OF PART ONE
+END OF BOOK ONE
 ? How does Ella feel at the end of the story? | Afraid | *Not afraid | Lonely
 `,
 };
