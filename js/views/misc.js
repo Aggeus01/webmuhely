@@ -77,6 +77,12 @@ export function viewProfile(main) {
         <p class="small text-muted">Ha engedélyezed, naponta egyszer szól a böngésző vagy a telefon, amikor szavak várnak ismétlésre (amikor megnyitod az oldalt, vagy telepített appként a háttérben is, ha a telefon engedi).</p>
         <button class="btn btn-ink btn-sm" id="lp_notif">${'Notification' in window && Notification.permission === 'granted' ? 'Engedélyezve ✓' : 'Értesítések engedélyezése'}</button>
         <p class="small text-muted mt-3 mb-0"><i class="fa-solid fa-mobile-screen me-1"></i>Telefonon a böngésző menüjében a „Hozzáadás a kezdőképernyőhöz” paranccsal appként is telepítheted.</p>
+        <hr><h3 class="mt-3" style="font-size:16px">Fiókom törlése</h3>
+        <p class="small text-muted">A fiókod és minden adatod (szószedet, hibák, haladás, írások) véglegesen törlődik, és nem állítható vissza. Részletek: <a href="adatvedelem.html" target="_blank" rel="noopener">Adatvédelmi tájékoztató</a>.</p>
+        <form id="lp_del" class="d-flex gap-2 flex-wrap align-items-center">
+            <input class="form-control form-control-sm" style="max-width:220px" name="ok" placeholder="Írd be: TÖRLÉS" autocomplete="off">
+            <button class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-trash me-1"></i>Fiók végleges törlése</button>
+        </form>
     </div></div>`;
     document.getElementById('lp_prof').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -84,6 +90,12 @@ export function viewProfile(main) {
         if (!e.target.level.disabled) patch.level = e.target.level.value;
         try { await store.userUpdate(u.id, patch); toast('Mentve.'); document.dispatchEvent(new CustomEvent('lp:glossary-changed')); }
         catch (ex) { toast('Nem sikerült: ' + ex.message); }
+    });
+    document.getElementById('lp_del').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (e.target.ok.value.trim().toUpperCase() !== 'TÖRLÉS') { toast('A törléshez írd be a mezőbe: TÖRLÉS'); return; }
+        try { await store.deleteMyAccount(); toast('A fiókodat és az adataidat töröltük.', 4000); location.hash = '#/'; }
+        catch (ex) { toast('Nem sikerült törölni: ' + ex.message, 5000); }
     });
     document.getElementById('lp_notif').addEventListener('click', async () => {
         if (!('Notification' in window)) { toast('Ez a böngésző nem tud értesíteni.'); return; }

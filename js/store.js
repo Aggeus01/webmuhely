@@ -125,6 +125,22 @@ export async function signOut() {
     me = null;
 }
 
+// Fiok vegleges torlese minden adattal (a Google Play eloirja).
+export async function deleteMyAccount() {
+    if (DEMO_MODE) {
+        const db = DemoDb();
+        const id = me && me.id;
+        for (const t of ['glossary', 'mistakes', 'progress', 'writings']) db[t] = db[t].filter(r => r.user_id !== id);
+        db.assignments = db.assignments.filter(r => r.student_id !== id);
+        db.users = db.users.filter(u => u.id !== id);
+        db.current = null; DemoSave(db); me = null; return;
+    }
+    const { error } = await sb.rpc('delete_my_account');
+    if (error) throw new Error(error.message);
+    try { await sb.auth.signOut(); } catch (e) { /* a fiok mar nincs meg */ }
+    me = null;
+}
+
 export function demoReset() { localStorage.removeItem(DEMO_KEY); }
 
 // ---------- altalanos tabla muveletek ----------
