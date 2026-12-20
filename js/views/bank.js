@@ -11,13 +11,16 @@ const KINDS = {
     letter: { name: 'Levélfeladatok', icon: 'fa-envelope', one: 'levélfeladat' },
     exam_part: { name: 'Vizsgafeladatok', icon: 'fa-award', one: 'vizsgafeladat' },
     book: { name: 'Könyvek', icon: 'fa-book-open-reader', one: 'könyv' },
+    words: { name: 'Szólisták', icon: 'fa-spell-check', one: 'szólista', manual: true },
+    grammar: { name: 'Nyelvtani feladatsorok', icon: 'fa-pen', one: 'feladatsor', manual: true },
+    reel: { name: 'Reels', icon: 'fa-clapperboard', one: 'reel', manual: true },
 };
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const IDEAS = {
     reading: ['rejtélyes csomag', 'első munkanap', 'elveszett kutya', 'utazás Skóciába', 'egy robot barát', 'főzőverseny', 'régi fénykép titka', 'focimeccs', 'éjszakai vonat', 'egészséges életmód', 'híres feltalálók', 'klímaváltozás a városban'],
     letter: ['késve érkezett csomag', 'szállásfoglalás nyárra', 'jelentkezés nyári munkára', 'meghívás születésnapra', 'köszönet egy barátnak', 'panasz zajos szomszédra', 'érdeklődés nyelvtanfolyamról', 'hibás termék visszaküldése'],
     exam_part: [],
-    book: [],
+    book: [], words: [], grammar: [], reel: [],
 };
 const EXAMS = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
 
@@ -36,7 +39,8 @@ export async function viewBank(main, kindArg) {
         <div class="lp-section-title"><i class="fa-solid fa-layer-group"></i>Közös feladatbank</div>
         <div class="d-flex flex-wrap gap-2 mb-3">${Object.entries(KINDS).map(([k, t]) => `<a class="btn btn-sm ${k === kind ? 'btn-ink' : 'btn-outline-secondary'}" href="#/bank/${k}"><i class="fa-solid ${t.icon} me-1"></i>${t.name}</a>`).join('')}</div>
         ${missing ? '<div class="lp-box small text-danger">A feladatbank még nincs bekapcsolva: az adminnak le kell futtatnia a supabase/bank.sql fájlt.</div>' : ''}
-        <div class="lp-box"><b><i class="fa-solid fa-wand-magic-sparkles text-danger me-1"></i>Kérj újat az AI-tól</b>
+        ${user.role === 'teacher' || isAdmin ? `<a class="lp-box d-flex align-items-center gap-2 text-decoration-none" href="#/editor/${kind === 'exam_part' ? 'exam' : kind}"><i class="fa-solid fa-pen-to-square text-danger fa-lg"></i><span class="me-auto"><b>Saját anyagot írok</b><br><span class="small text-muted">Tanári tartalomszerkesztő: bármelyik részhez felvehetsz új tételt.</span></span><span class="btn btn-sm btn-lp">Szerkesztő</span></a>` : ''}
+        ${KINDS[kind].manual ? '' : `<div class="lp-box"><b><i class="fa-solid fa-wand-magic-sparkles text-danger me-1"></i>Kérj újat az AI-tól</b>
             ${kind === 'book' ? '<div class="small text-muted mt-1">Új könyvet a <a href="#/books">Könyvtár</a> oldal alján írathatsz az AI-val, fejezetenként; minden új könyv ide is bekerül.</div>' : store.isDemo() ? '<div class="small text-muted mt-1">Bemutató módban nincs AI.</div>' : kind === 'exam_part'
                 ? `<div class="small text-muted mt-1">Vizsgafeladatot a <a href="#/exams">Vizsgák</a> oldal alján kérhetsz bármelyik vizsga formátumában; minden új feladat ide is bekerül.</div>`
                 : `<form class="row g-2 mt-1 align-items-end" id="lp_bgen">
@@ -47,7 +51,7 @@ export async function viewBank(main, kindArg) {
                 <div class="col-sm-5"><label class="small text-muted">Téma (nem kötelező)</label><input class="form-control" name="topic" maxlength="120" list="lp_bideas" placeholder="pl. ${esc(IDEAS[kind][0])}"><datalist id="lp_bideas">${IDEAS[kind].map(i => `<option value="${esc(i)}">`).join('')}</datalist></div>
                 <div class="col-sm-2"><button class="btn btn-lp w-100">Kérem</button></div>
                 <div class="col-12 small text-muted" id="lp_bmsg">${isAdmin ? 'Adminként amit kérsz, rögtön mindenkinek elérhető.' : 'Te rögtön használhatod; a többiek az admin jóváhagyása után látják.'}</div></form>`}
-        </div>
+        </div>`}
         <div class="d-flex align-items-center gap-1 mb-2"><span class="small text-muted me-1">Szint:</span><button class="btn btn-sm ${!lvFilter ? 'btn-ink' : 'btn-light'}" data-lv="">Mind</button>${LEVELS.map(l => `<button class="btn btn-sm ${lvFilter === l ? 'btn-ink' : 'btn-light'}" data-lv="${l}">${l}</button>`).join('')}
             <span class="small text-muted ms-auto">${list.filter(x => x.status === 'approved').length} jóváhagyott ${KINDS[kind].one}${isAdmin && pendingN ? ` · <b class="text-danger">${pendingN} vár jóváhagyásra</b>` : ''}</span></div>
         <div id="lp_blist"></div></div>`;
@@ -60,7 +64,7 @@ export async function viewBank(main, kindArg) {
             <div class="d-flex flex-wrap gap-1 mt-2"><button class="btn btn-sm btn-lp" data-open="${esc(x.id)}">Megnyitás</button>
             ${isAdmin && x.status !== 'approved' && !(x.meta && x.meta.done < x.meta.total) ? `<button class="btn btn-sm btn-outline-success" data-st="approved" data-id="${esc(x.id)}">Jóváhagyom</button>` : ''}
             ${isAdmin && x.status !== 'rejected' ? `<button class="btn btn-sm btn-outline-secondary" data-st="rejected" data-id="${esc(x.id)}">Elutasítom</button>` : ''}</div></div>`).join('')}</div>`
-            : '<div class="lp-box text-muted small">Még nincs itt semmi ezen a szinten. Kérj egyet az AI-tól fent!</div>';
+            : `<div class="lp-box text-muted small">Még nincs itt semmi ezen a szinten.${KINDS[kind].manual ? '' : ' Kérj egyet az AI-tól fent!'}</div>`;
         main.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => Open(b.dataset.open)));
         main.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', async () => {
             try { await store.contentSetStatus(b.dataset.id, b.dataset.st); const it = list.find(x => x.id === b.dataset.id); if (it) it.status = b.dataset.st; toast(b.dataset.st === 'approved' ? 'Jóváhagyva, mindenki látja.' : 'Elutasítva.'); Draw(); }
@@ -75,6 +79,9 @@ export async function viewBank(main, kindArg) {
             const it = await store.contentGet(id);
             if (!it) { toast('Nem található.'); return; }
             if (it.kind === 'book') { location.hash = '#/book/ai-' + it.id; return; }
+            if (it.kind === 'words') { location.hash = '#/wordlist/' + it.id; return; }
+            if (it.kind === 'reel') { location.hash = '#/reels/tc-' + it.id; return; }
+            if (it.kind === 'exam_part' && it.data?.skill === 'listening') { location.hash = '#/listening/lx-' + it.id; return; }
             if (it.kind === 'exam_part') return openExamPart({ exam: it.data.exam, level: it.level, skill: it.data.skill, r: it.data.r });
             const m = moduleFromItem(it);
             location.hash = '#/m/' + m.id;

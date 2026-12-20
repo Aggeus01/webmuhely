@@ -50,7 +50,23 @@ export async function viewLearn(main, type) {
                 <div class="lp-tiles">${ms.map(m => Tile(m, done, '', assigned.has(m.id))).join('')}</div>`;
         }).join('')}
         ${!list.length ? '<div class="lp-box">Ebben a csoportban még nincs elérhető modul.</div>' : ''}
+        <div id="lp_learn_bank"></div>
     </div>`;
+    if (['reading', 'writing', 'grammar'].includes(type)) BankTiles(document.getElementById('lp_learn_bank'), type, done, user);
+}
+
+// a tanarok (es az AI) altal a kozos bankba irt anyagok a sajat tipusuk alatt
+async function BankTiles(box, type, done, user) {
+    const kind = type === 'writing' ? 'letter' : type;
+    let rows = [];
+    try { rows = (await store.contentList(kind)).filter(r => r.status === 'approved' || r.created_by === user.id); } catch (e) { return; }
+    if (!box || !document.body.contains(box)) return;
+    const teacherLink = user.role === 'teacher' || user.role === 'admin' ? `<a class="btn btn-sm btn-outline-secondary ms-2" href="#/editor/${kind}"><i class="fa-solid fa-plus me-1"></i>Újat írok</a>` : '';
+    if (!rows.length) { box.innerHTML = teacherLink ? `<div class="mt-3 small text-muted">Tanári anyag még nincs ebben a csoportban.${teacherLink}</div>` : ''; return; }
+    box.innerHTML = `<div class="lp-section-title mt-4"><i class="fa-solid fa-chalkboard-user"></i>Tanári és AI-anyagok (${rows.length})${teacherLink}</div>
+        ${LEVELS.map(lv => { const rs = rows.filter(r => r.level === lv); return rs.length ? `<div class="small fw-bold mt-2 mb-1">${levelBadge(lv)}</div><div class="lp-tiles">${rs.slice(0, 60).map(r => { const s = done.get('ai-' + r.id); return `<a class="lp-tile ${s != null ? 'done' : ''}" href="#/m/ai-${esc(r.id)}">
+            ${s != null ? `<span class="lp-tile-flag done"><i class="fa-solid fa-check"></i> ${s}%</span>` : r.status === 'pending' ? '<span class="lp-tile-flag">jóváhagyásra vár</span>' : ''}
+            <div class="lp-tile-title">${esc(r.title)}</div><div class="lp-tile-sub">${levelBadge(r.level)} ${esc(r.topic || '')}</div></a>`; }).join('')}</div>` : ''; }).join('')}`;
 }
 
 export async function viewModule(main, id) {
@@ -61,7 +77,7 @@ export async function viewModule(main, id) {
     if (!m) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen modul.</div></div>'; return; }
     const visible = visibleModules(user, await store.assignmentsFor());
     if (!m.ai && !visible.includes(m)) { main.innerHTML = '<div class="lp-page"><div class="lp-box"><i class="fa-solid fa-lock me-2"></i>Ez a modul még nem elérhető neked. A tanárod oszthatja ki, vagy a szinted emelésével nyílik meg.</div></div>'; return; }
-    const head = `<a href="${m.ai ? (m.type === "writing" ? "#/bank/letter" : "#/bank/reading") : "#/learn/" + m.type}" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>${TYPES[m.type].name}</a>
+    const head = `<a href="${m.ai ? (m.type === "writing" ? "#/bank/letter" : m.type === "grammar" ? "#/learn/grammar" : "#/bank/reading") : "#/learn/" + m.type}" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>${TYPES[m.type].name}</a>
         <h2 class="mt-2 mb-1" style="font-weight:700">${esc(m.title)}</h2><div class="mb-3 text-muted">${levelBadge(m.level)} ${esc(m.sub || '')}</div>`;
     if (m.type === 'grammar') return Grammar(main, m, head);
     if (m.type === 'reading') return Reading(main, m, head);

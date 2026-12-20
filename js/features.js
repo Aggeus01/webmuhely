@@ -23,6 +23,7 @@ export const FEATURES = [
     { id: 'mistakes', label: 'Hibáim', icon: 'fa-bug', href: '#/mistakes', paths: ['/mistakes'] },
     { id: 'exams', label: 'Vizsgák', icon: 'fa-award', href: '#/exams', paths: ['/exams', '/exam/'] },
     { id: 'booking', label: 'Órafoglalás', icon: 'fa-calendar-days', href: '#/booking', paths: ['/booking'] },
+    { id: 'editor', label: 'Szerkesztő', icon: 'fa-pen-to-square', href: '#/editor', paths: ['/editor'], roles: ['teacher', 'admin'] },
     { id: 'teacher', label: 'Tanári', icon: 'fa-chalkboard-user', href: '#/teacher', paths: ['/teacher'], roles: ['teacher', 'admin'] },
     { id: 'bank', label: 'Közös feladatbank (AI-val új anyag kérése)', icon: 'fa-layer-group', href: '#/bank/reading', paths: ['/bank'], menu: false },
     { id: 'placement', label: 'Szintfelmérő', icon: 'fa-gauge-high', href: '#/placement', paths: ['/placement'], menu: false },

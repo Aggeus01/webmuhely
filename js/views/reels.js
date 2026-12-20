@@ -4,6 +4,7 @@ import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { REELS } from '../data/reels.js';
+import { reelFromItem } from '../teachercontent.js';
 import { castVoices, say, stopVoice, voicesReady } from '../voice.js';
 import { logActivity } from '../activity.js';
 import { levelIndex } from '../modules.js';
@@ -48,15 +49,18 @@ export async function viewReels(main, startId) {
     let rate = Number(localStorage.getItem('lp_reel_rate')) || 0.9;
     let filter = sessionStorage.getItem('lp_reel_lv') || 'auto';
     const seen = Load(SEEN), liked = Load(LIKED);
+    // a tanarok altal irt reelek a kozos bankbol (jovahagyott, vagy a sajat)
+    let ALL = REELS;
+    try { ALL = [...REELS, ...(await store.contentListFull('reel', 200)).filter(c => c.status === 'approved' || c.created_by === user.id).map(reelFromItem)]; } catch (e) { /* nincs bank */ }
 
     function List() {
         const ul = levelIndex(user.level);
-        let list = REELS.filter(r => filter === 'auto' ? levelIndex(r.level) <= ul + 1 : filter === 'all' || r.level === filter);
-        if (!list.length) list = REELS;
+        let list = ALL.filter(r => filter === 'auto' ? levelIndex(r.level) <= ul + 1 : filter === 'all' || r.level === filter);
+        if (!list.length) list = ALL;
         // ujak elol, tipusok keverve
         const fresh = Shuffle(list.filter(r => !seen[r.id])), old = Shuffle(list.filter(r => seen[r.id]));
         const out = [...fresh, ...old];
-        if (startId) { const i = out.findIndex(r => r.id === startId); if (i > 0) out.unshift(...out.splice(i, 1)); }
+        if (startId) { const i = out.findIndex(r => r.id === startId); if (i > 0) out.unshift(...out.splice(i, 1)); else if (i < 0) { const r = ALL.find(x => x.id === startId); if (r) out.unshift(r); } }
         return out;
     }
     let list = List();
