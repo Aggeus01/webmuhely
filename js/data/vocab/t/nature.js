@@ -118,4 +118,10 @@ habitat loss|élőhelyvesztés|HEBITET LOSZ|C1|🪓|Habitat loss threatens many 
 greenhouse gas|üvegházhatású gáz|GRÍNHAUSZ GESZ|C1|🏭|Methane is a greenhouse gas.
 ecological|ökológiai|ÍKÖLODZSIKÖL|C1|🌱|An ecological disaster.
 replenish|pótol, feltölt|RIPLENIS|C1|💧|The rain replenished the reservoirs.
+pebble|kavics|PEBL|B2|🪨|The beach is full of pebbles.
+swamp|mocsár|SZVOMP|B2|🐊|Crocodiles live in the swamp.
+moss|moha|MOSZ|B2|🌿|Moss grows on the north side.
+thorn|tüske|TORN|B2|🌹|Roses have thorns.
+bark|kéreg (fa)|BÁRK|B2|🪵|The bark of this tree is white.
+dew|harmat|DJÚ|C1|💧|The grass was wet with dew.
 `;

@@ -114,4 +114,23 @@ disembark|kiszáll (hajóból, gépből)|DISZIMBÁRK|C1|🛬|Passengers may dise
 customs declaration|vámnyilatkozat|KASZTÖMZ DEKLÖRÉJSÖN|C1|📄|Fill in the customs declaration.
 travel sickness|utazási betegség|TREVL SZIKNISZ|C1|🤢|I get travel sickness on buses.
 homesickness|honvágy|HÓUMSZIKNISZ|C1|🏠|Homesickness is normal at first.
+guidebook|útikönyv|GÁJDBUK|A2|📘|We bought a guidebook to Rome.
+hostel|hostel, szálló|HOSZTL|A2|🛏️|A cheap hostel near the station.
+resort|üdülőhely|RIZÓRT|B1|🏝️|A ski resort.
+villa|villa|VILÖ|B1|🏡|We rented a villa in Spain.
+cottage|kis vidéki ház|KOTIDZS|B1|🏡|A cottage by the lake.
+sunscreen|naptej|SZANSZKRÍN|A2|🧴|Put on sunscreen.
+sunburn|leégés|SZANBÖRN|B1|🔥|I got sunburn on the first day.
+deckchair|nyugágy|DEKCSER|B1|🏖️|Rent a deckchair on the beach.
+travel insurance|utasbiztosítás|TREVL INSÚRENSZ|B1|📄|Buy travel insurance before you go.
+local|helyi|LÓUKÖL|A2|📍|Try the local food.
+tour|túra, körút|TÚR|A2|🚌|A bus tour of the city.
+route|útvonal|RÚT|B1|🗺️|The best route to the coast.
+hitchhiking|stoppolás|HICSHÁJKING|B2|👍|Hitchhiking can be dangerous.
+road trip|autós körút|RÓUD TRIP|B1|🚗|A road trip across America.
+city break|városlátogatás (rövid)|SZITI BRÉJK|B1|🏙️|A city break in Prague.
+backpacking|hátizsákos utazás|BEKPEKING|B1|🎒|Backpacking in Asia.
+landmark|nevezetesség|LENDMÁRK|B1|🗼|The Eiffel Tower is a famous landmark.
+viewpoint|kilátópont|VJÚPOJNT|B1|🔭|The viewpoint at the top of the hill.
+travel light|kevés csomaggal utazik|TREVL LÁJT|B2|🎒|I always travel light.
 `;

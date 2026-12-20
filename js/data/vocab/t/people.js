@@ -141,4 +141,10 @@ stature|termet; rang|SZTECSER|C1|📏|He was small in stature.
 lanky|nyurga|LENKI|C1|🦒|A tall, lanky teenager.
 stocky|zömök|SZTOKI|C1|🧍|He's short and stocky.
 dishevelled|kócos, ziláltan|DISEVLD|C1|💇|She looked tired and dishevelled.
+in-laws|apósék, anyósék|IN-LÓZ|B2|👪|We spend Christmas with my in-laws.
+flatmate|lakótárs|FLETMÉJT|B1|🏠|My flatmate cooks every evening.
+descendant|leszármazott|DISZENDENT|C1|🌱|He is a descendant of a famous poet.|ancestor
+godmother|keresztanya|GODMADZER|B2|👩|My godmother sent me a present.
+bride|menyasszony|BRÁJD|B1|👰|The bride wore a white dress.|groom
+groom|vőlegény (esküvőn)|GRÚM|B1|🤵|The groom was nervous.|bride
 `;

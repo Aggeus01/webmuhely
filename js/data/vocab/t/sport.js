@@ -112,4 +112,26 @@ grassroots|alulról szerveződő, amatőr szintű|GRÁSZRÚTSZ|C1|🌱|Grassroot
 gruelling|kimerítő, megerőltető|GRÚELING|C1|🥵|A gruelling 100-km race.
 podium|dobogó|PÓUDIÖM|C1|🥇|Three Hungarians stood on the podium.
 hat-trick|mesterhármas|HET TRIK|C1|⚽⚽⚽|He scored a hat-trick.
+golf|golf|GOLF|A2|⛳|My dad plays golf.
+rugby|rögbi|RAGBI|A2|🏉|Rugby is popular in Wales.
+baseball|baseball|BÉJSZBÓL|A2|⚾|Baseball is popular in the USA.
+badminton|tollaslabda|BEDMINTÖN|A2|🏸|We play badminton in the garden.
+karate|karate|KÖRÁTI|A2|🥋|My son does karate.
+judo|cselgáncs|DZSÚDÓU|B1|🥋|Hungary has good judo players.
+canoeing|kenuzás|KÖNÚING|B1|🛶|We went canoeing on the Tisza.
+kayak|kajak|KÁJEK|B1|🛶|Hungarian kayak champions.
+marathon|maraton|MERÖSZÖN|B1|🏃|She ran the Budapest marathon.
+skateboard|gördeszka|SZKÉJTBÓRD|A2|🛹|He rides a skateboard.
+snowboarding|snowboardozás|SZNÓUBÓRDING|B1|🏂|Snowboarding is fun.
+bowling|bowling, teke|BÓULING|A2|🎳|Let's go bowling.
+darts|darts|DÁRTSZ|B1|🎯|They're playing darts in the pub.
+yoga|jóga|JÓUGÖ|A2|🧘|I do yoga in the morning.
+jogging|kocogás|DZSOGING|A2|🏃|I go jogging in the park.
+skis|sílécek|SZKÍZ|A2|🎿|Rent skis at the resort.
+skates|korcsolya|SZKÉJTSZ|A2|⛸️|I need new skates.
+goalkeeper|kapus|GÓULKÍPER|B1|🧤|The goalkeeper saved the penalty.
+striker|csatár|SZTRÁJKER|B1|⚽|He's the team's best striker.
+defender|védő|DIFENDER|B1|🛡️|A strong defender.
+red card|piros lap|RED KÁRD|B1|🟥|He got a red card.
+yellow card|sárga lap|JELÓU KÁRD|B1|🟨|The referee showed him a yellow card.
 `;

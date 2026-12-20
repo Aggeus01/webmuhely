@@ -128,4 +128,26 @@ rehabilitation|rehabilitáció|RÍHÖBILITÉJSÖN|C1|🤸|He's in rehabilitation
 holistic|holisztikus|HÓULISZTIK|C1|🧘|A holistic approach to health.
 sedentary|ülő (életmód)|SZEDNTERI|C1|🪑|A sedentary lifestyle is unhealthy.|active
 hypochondriac|hipochonder|HÁJPÖKONDRIEK|C1|🤒|He's a hypochondriac who thinks every cough is serious.
+thermometer|lázmérő|SZÖRMOMITER|B1|🌡️|Where's the thermometer?
+tablet|tabletta|TEBLIT|A2|💊|Take two tablets a day.
+cough syrup|köhögés elleni szirup|KOF SZIRÖP|B1|🧴|Take cough syrup before bed.
+eye drops|szemcsepp|ÁJ DROPSZ|B1|💧|Use these eye drops twice a day.
+crutches|mankó|KRACSIZ|B1|🩼|He walked on crutches for a month.
+wheelchair|kerekesszék|VÍLCSER|B1|♿|She uses a wheelchair.
+stitches|varratok|SZTICSIZ|B2|🪡|He needed five stitches.
+sore eyes|fájó szem|SZÓR ÁJZ|B1|👁️|I have sore eyes from the computer.
+earache|fülfájás|ÍRÉJK|A2|👂|The child has earache.
+backache|hátfájás|BEKÉJK|A2|🔙|I have terrible backache.
+food poisoning|ételmérgezés|FÚD POJZNING|B1|🤢|I got food poisoning on holiday.
+hay fever|szénanátha|HÉJ FÍVER|B1|🌾|I suffer from hay fever in spring.
+chickenpox|bárányhimlő|CSIKINPOKSZ|B1|🔴|My son has chickenpox.
+measles|kanyaró|MÍZLZ|B2|🔴|Measles is very contagious.
+blister|vízhólyag|BLISZTER|B1|🦶|New shoes gave me a blister.
+burn|égés; megéget|BÖRN|A2|🔥|I burned my hand on the oven.
+cut|vágás (seb)|KAT|A2|🩸|A small cut on my finger.
+first aid|elsősegély|FÖRSZT ÉJD|B1|⛑️|Do you know first aid?
+first aid kit|elsősegélydoboz|FÖRSZT ÉJD KIT|B1|🧰|There's a first aid kit in the car.
+health insurance|egészségbiztosítás|HELSZ INSÚRENSZ|B1|📄|Do you have health insurance?
+surgery|rendelő; műtét|SZÖRDZSERI|B1|🏥|The doctor's surgery opens at eight.
+waiting room|váróterem|VÉJTING RÚM|A2|🪑|Please sit in the waiting room.
 `;

@@ -117,4 +117,5 @@ digital footprint|digitális lábnyom|DIDZSITÖL FUTPRINT|C1|👣|Be careful of 
 echo chamber|visszhangkamra (véleménybuborék)|EKÓU CSÉJMBER|C1|🔁|Social media can be an echo chamber.
 misinformation|félretájékoztatás|MISZINFORMÉJSÖN|C1|❌|Misinformation spreads quickly online.
 tech-savvy|technikában jártas|TEK SZEVI|C1|🧑‍💻|My grandma is surprisingly tech-savvy.
+battery life|akkumulátor-idő|BETERI LÁJF|B2|🔋|This laptop has great battery life.
 `;
