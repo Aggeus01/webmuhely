@@ -1,0 +1,46 @@
+// Kozlekedes. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+car|autó|KÁR|A1|🚗|We went there by car.
+bus|busz|BASZ|A1|🚌|I go to school by bus.
+train|vonat|TRÉJN|A1|🚆|The train to Vienna leaves at 8.
+plane|repülőgép|PLÉJN|A1|✈️|The plane landed on time.
+bike|bicikli|BÁJK|A1|🚲|I ride my bike to work.
+bicycle|kerékpár|BÁJSZIKL|A1|🚲|Can you ride a bicycle?
+taxi|taxi|TEKSZI|A1|🚕|Let's take a taxi.
+tram|villamos|TREM|A1|🚋|Take tram number 6.
+underground|metró (brit)|ANDERGRAUND|A2|🚇|The underground is the fastest way.
+boat|hajó, csónak|BÓUT|A1|🚤|We crossed the lake by boat.
+ship|hajó (nagy)|SIP|A2|🚢|The ship sailed to America.
+motorbike|motor (jármű)|MÓUTERBÁJK|A2|🏍️|He rides a motorbike.
+lorry|teherautó|LORI|A2|🚚|The lorry blocked the road.
+on foot|gyalog|ON FUT|A1|🚶|I go to school on foot.
+walk|sétál, gyalogol|VÓK|A1|🚶|Let's walk, it's not far.
+drive|vezet (autót)|DRÁJV|A1|🚗|Can you drive?
+ride|lovagol, biciklizik, utazik|RÁJD|A2|🚴|I ride my bike every day.
+fly|repül|FLÁJ|A1|✈️|We're flying to Rome tomorrow.
+catch|elér (járművet)|KECS|A2|🏃|I have to catch the 7.30 bus.
+miss|lekésik|MISZ|A2|😩|Hurry up or we'll miss the train!|catch
+get on|felszáll|GET ON|A2|⬆️|Get on the bus at the next stop.|get off
+get off|leszáll|GET OF|A2|⬇️|Get off at the third stop.|get on
+bus stop|buszmegálló|BASZ SZTOP|A1|🚏|I'll wait at the bus stop.
+platform|peron, vágány|PLETFÓRM|A2|🚉|The train leaves from platform 4.
+ticket|jegy|TIKIT|A1|🎟️|A return ticket to Szeged, please.
+single|csak oda (jegy)|SZINGL|A2|🎫|A single ticket costs 500 forints.|return
+return|retúr (jegy)|RITÖRN|A2|🔁|Can I have a return ticket, please?|single
+timetable|menetrend|TÁJMTÉJBL|A2|🗓️|Check the timetable before you leave.
+journey|utazás, út|DZSÖRNI|A2|🧳|The journey takes two hours.
+traffic|forgalom|TREFIK|A2|🚦|There's a lot of traffic in the morning.
+traffic jam|dugó|TREFIK DZSEM|A2|🚗🚗|We were stuck in a traffic jam.
+driver|sofőr|DRÁJVER|A1|🧑‍✈️|The bus driver was very friendly.
+passenger|utas|PESZINDZSER|A2|🧳|There were fifty passengers on the bus.
+petrol|benzin|PETRÖL|A2|⛽|We need petrol.
+petrol station|benzinkút|PETRÖL SZTÉJSÖN|A2|⛽|Is there a petrol station near here?
+parking|parkolás|PÁRKING|A2|🅿️|Parking is free on Sundays.
+park|parkol|PÁRK|A2|🅿️|You can't park here.
+seat|ülés, ülőhely|SZÍT|A2|💺|Is this seat free?
+fast|gyors|FÁSZT|A1|⚡|The train is very fast.|slow
+slow|lassú|SZLÓU|A1|🐢|The bus is slow but cheap.|fast
+arrive|megérkezik|ERÁJV|A2|🛬|What time does the train arrive?|leave
+delay|késés|DILÉJ|A2|⏰|There's a 20-minute delay.
+helmet|bukósisak|HELMIT|A2|⛑️|Always wear a helmet on your bike.
+`;

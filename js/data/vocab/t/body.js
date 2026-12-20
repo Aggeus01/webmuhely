@@ -1,0 +1,45 @@
+// Test. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+body|test|BODI|A1|🧍|Exercise is good for your body.
+head|fej|HED|A1|🗣️|My head hurts.
+face|arc|FÉJSZ|A1|🙂|Wash your face.
+eye|szem|ÁJ|A1|👁️|She has blue eyes.
+ear|fül|ÍR|A1|👂|Elephants have very big ears.
+nose|orr|NÓUZ|A1|👃|My nose is red because of the cold.
+mouth|száj|MAUSZ|A1|👄|Open your mouth, please.
+tooth|fog|TÚSZ|A1|🦷|I have a bad tooth.
+teeth|fogak|TÍSZ|A1|🦷|Brush your teeth twice a day.
+tongue|nyelv (testrész)|TANG|A2|👅|Don't show your tongue, it's rude!
+lip|ajak|LIP|A2|👄|Her lips are dry because of the wind.
+neck|nyak|NEK|A1|🦒|A giraffe has a long neck.
+shoulder|váll|SÓULDER|A2|💪|He put his hand on my shoulder.
+arm|kar|ÁRM|A1|💪|I broke my arm when I was ten.
+hand|kéz|HEND|A1|✋|Wash your hands before dinner.
+finger|ujj (kézen)|FINGER|A1|☝️|She has a ring on her finger.
+thumb|hüvelykujj|SZAM|A2|👍|Thumbs up!
+nail|köröm; szög|NÉJL|A2|💅|Don't bite your nails.
+leg|láb (comb, lábszár)|LEG|A1|🦵|My legs are tired after the run.
+knee|térd|NÍ|A2|🦵|I hurt my knee playing football.
+foot|lábfej|FUT|A1|🦶|My left foot hurts.
+feet|lábfejek|FÍT|A1|🦶|My feet are cold.
+toe|lábujj|TÓU|A2|🦶|I hit my toe on the door.
+back|hát (testrész)|BEK|A1|🔙|I have a pain in my back.
+stomach|gyomor, has|SZTAMEK|A2|🤰|My stomach hurts. I ate too much.
+chest|mellkas|CSESZT|A2|🫁|He felt a pain in his chest.
+heart|szív|HÁRT|A2|❤️|Your heart beats faster when you run.
+brain|agy|BRÉJN|A2|🧠|The brain needs a lot of sleep.
+blood|vér|BLAD|A2|🩸|He lost a lot of blood in the accident.
+bone|csont|BÓUN|A2|🦴|The dog is eating a bone.
+skin|bőr|SZKIN|A2|🧴|Use sun cream to protect your skin.
+beard|szakáll|BÍRD|A2|🧔|My grandfather has a white beard.
+moustache|bajusz|MÖSZTÁS|A2|👨|He has a big black moustache.
+eyebrow|szemöldök|ÁJBRAU|A2|🤨|She raised her eyebrows in surprise.
+see|lát|SZÍ|A1|👀|I can't see without my glasses.
+hear|hall|HÍR|A1|👂|Can you hear me?
+smell|szag, illat; szagol|SZMEL|A2|👃|I can smell something burning.
+touch|megérint|TACS|A2|🤚|Please don't touch the paintings.
+smile|mosolyog; mosoly|SZMÁJL|A1|😊|She has a beautiful smile.
+cry|sír|KRÁJ|A2|😢|The baby cried all night.|laugh
+laugh|nevet|LÁF|A2|😂|We laughed at his jokes.|cry
+breathe|lélegzik|BRÍDZS|A2|😮‍💨|Breathe in slowly.
+`;
