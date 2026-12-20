@@ -21,7 +21,7 @@ export async function viewExams(main) {
     if (user) { try { best = new Map((await store.progressList()).map(p => [p.module_id, p.score])); } catch (e) { /* */ } }
     main.innerHTML = `<div class="lp-page">
         <div class="lp-section-title"><i class="fa-solid fa-award"></i>Próbavizsgák</div>
-        <p class="text-muted">Minden vizsgából B1, B2 és C1 szintű próbavizsga, és ahol a vizsga kínál ilyet, A1–A2 is (LanguageCert A1 és A2, ECL A2, Cambridge A2 Key), a vizsga saját feladattípusaival, időzítővel és pontozással. A szövegek saját, eredeti anyagok. A hivatalos mintafeladatokat a vizsgaközpontok oldalán találod (linkek lent). A pontos, aktuális szabályokat (időtartam, pontozás, díjak) mindig ott nézd meg.</p>
+        <p class="text-muted">Minden vizsgából A1–C1 szintű próbavizsga, a vizsga saját feladattípusaival, időzítővel és pontozással. A szövegek saját, eredeti anyagok. A hivatalos mintafeladatokat a vizsgaközpontok oldalán találod (linkek lent). A pontos, aktuális szabályokat (időtartam, pontozás, díjak) mindig ott nézd meg.</p>
         ${!user ? '<div class="lp-tip"><i class="fa-solid fa-circle-info me-1"></i>Kitölteni belépés nélkül is lehet, de az eredményed és az AI-értékelés csak belépve működik. <a href="#/login">Belépés</a></div>' : ''}
         ${EXAM_ORDER.map(name => `<div class="lp-box">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-1"><h3 class="mb-0 me-auto"><i class="fa-solid fa-award text-danger me-2"></i>${esc(name)}</h3>
