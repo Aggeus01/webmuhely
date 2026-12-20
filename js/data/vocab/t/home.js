@@ -81,4 +81,31 @@ decorate|feldíszít; kifest|DEKÖRÉJT|B1|🎨|We're decorating the bedroom.
 repair|megjavít|RIPER|B1|🔧|Can you repair the tap?
 mortgage|jelzáloghitel|MÓRGIDZS|B1|🏦|We have a 20-year mortgage.
 household|háztartás|HAUSZHÓULD|B1|🏠|Every household has a TV.
+property|ingatlan|PROPERTI|B2|🏠|Property prices are rising.
+estate agent|ingatlanügynök|ISZTÉJT ÉJDZSENT|B2|🧑‍💼|The estate agent showed us three flats.
+deposit|kaució, letét|DIPOZIT|B2|💶|We paid a two-month deposit.
+lease|bérleti szerződés|LÍSZ|B2|📄|We signed a one-year lease.
+utilities|rezsi, közművek|JÚTILITIZ|B2|💡|The rent doesn't include utilities.
+renovate|felújít|RENÖVÉJT|B2|🔨|We're renovating the kitchen.
+refurbish|felújít (berendez)|RÍFÖRBIS|B2|🛠️|The hotel has been completely refurbished.
+plumber|vízvezeték-szerelő|PLAMER|B2|🔧|Call a plumber, the pipe is leaking.
+electrician|villanyszerelő|ILEKTRISÖN|B2|💡|An electrician fixed the lights.
+leak|szivárog; szivárgás|LÍK|B2|💧|The roof is leaking.
+pipe|cső|PÁJP|B2|🚰|A water pipe burst in the cold.
+blocked|eldugult|BLOKT|B2|🚽|The sink is blocked.
+appliance|háztartási gép|ÖPLÁJÖNSZ|B2|🔌|All the kitchen appliances are new.
+dishcloth|konyharuha, mosogatórongy|DISKLOSZ|B2|🧽|Wipe the table with a dishcloth.
+mop|felmos; felmosó|MOP|B2|🧹|Mop the kitchen floor.
+dust|por; letöröl (port)|DASZT|B2|🪶|I dust the shelves every week.
+cramped|szűkös|KREMPT|B2|📦|The flat is a bit cramped.|spacious
+run-down|lepusztult|RAN DAUN|B2|🏚️|They bought a run-down house and renovated it.
+draughty|huzatos|DRÁFTI|B2|💨|The old windows are very draughty.
+neighbourhood watch|szomszédőrség|NÉJBERHUD VOCS|B2|👀|Our street has a neighbourhood watch.
+burglar|betörő|BÖRGLER|B2|🦹|A burglar broke into our house.
+alarm|riasztó|ELÁRM|B2|🚨|The burglar alarm went off.
+doorstep|küszöb|DÓRSZTEP|B2|🚪|There was a parcel on the doorstep.
+porch|tornác, előtető|PÓRCS|B2|🏡|We sat on the porch.
+shed|fészer|SED|B2|🛖|The bikes are in the shed.
+lawn|gyep, pázsit|LÓN|B2|🌱|Dad mows the lawn every week.
+hedge|sövény|HEDZS|B2|🌳|There's a tall hedge around the garden.
 `;

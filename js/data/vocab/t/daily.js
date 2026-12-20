@@ -82,4 +82,29 @@ drop off|kitesz (valakit autóból)|DROP OF|B1|🚗|Can you drop me off at the s
 put off|elhalaszt|PUT OF|B1|📆|Don't put off your homework.
 give up|felad, abbahagy|GIV AP|B1|🏳️|Don't give up!
 carry on|folytat|KERI ON|B1|▶️|Carry on, you're doing well!
+lifestyle|életmód|LÁJFSZTÁJL|B2|🧘|He has a very healthy lifestyle.
+work-life balance|munka és magánélet egyensúlya|VÖRK LÁJF BELÖNSZ|B2|⚖️|It's hard to find a good work-life balance.
+multitask|egyszerre több dolgot csinál|MALTITÁSZK|B2|🤹|Mothers are great at multitasking.
+procrastinate|halogat|PRÓUKRESZTINÉJT|B2|⏳|Stop procrastinating and start working!
+prioritise|fontossági sorrendet állít|PRÁJORITÁJZ|B2|📋|You need to prioritise your tasks.
+get round to|sort kerít valamire|GET RAUND TU|B2|🗓️|I finally got round to cleaning the garage.
+catch up on|bepótol|KECS AP ON|B2|😴|I need to catch up on sleep.
+tidy up|rendet rak|TÁJDI AP|B2|🧹|Tidy up before the guests arrive.
+throw away|kidob|SZRÓU EVÉJ|B2|🗑️|Don't throw away old clothes, give them away.
+sort out|elrendez, megold|SZÓRT AUT|B2|🗂️|I need to sort out my papers.
+fill in|kitölt|FIL IN|B2|📝|Fill in this form, please.
+turn up|megjelenik|TÖRN AP|B2|🚪|He turned up two hours late.
+show up|felbukkan, megjelenik|SÓU AP|B2|👋|Only five people showed up.
+hang out|lóg, időt tölt (barátokkal)|HENG AUT|B2|🛹|We hung out at the mall.
+get by|elboldogul|GET BÁJ|B2|🪙|We get by on very little money.
+come across|rábukkan|KAM ÖKROSZ|B2|🔍|I came across an old photo.
+stick to|ragaszkodik (tervhez)|SZTIK TU|B2|📌|Try to stick to your plan.
+keep up with|lépést tart|KÍP AP VISZ|B2|🏃|It's hard to keep up with the news.
+run late|késésben van|RAN LÉJT|B2|⏰|Sorry, I'm running late.
+on the go|úton, folyton rohanva|ON DZSÖ GÓU|B2|🏃|I'm always on the go.
+spare time|szabadidő|SZPER TÁJM|B2|🕰️|What do you do in your spare time?
+time-consuming|időigényes|TÁJM KÖNSZJÚMING|B2|⌛|Cooking every day is very time-consuming.
+exhausting|kimerítő|IGZÓSZTING|B2|😩|Moving house is exhausting.
+productive|termékeny, hatékony|PRÖDAKTIV|B2|📈|I'm most productive in the morning.
+monotonous|egyhangú|MÖNOTÖNÖSZ|B2|😐|The job is very monotonous.|varied
 `;

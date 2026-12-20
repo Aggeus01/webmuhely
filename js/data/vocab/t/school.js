@@ -86,4 +86,27 @@ pronunciation|kiejtés|PRÖNANSZIÉJSÖN|B1|🗣️|Your pronunciation is very g
 translation|fordítás|TRENSZLÉJSÖN|B1|🔁|Do the translation exercise.
 uniform|egyenruha (iskolai)|JÚNIFÓRM|B1|👔|British students wear a school uniform.
 strict|szigorú|SZTRIKT|B1|📏|Our maths teacher is very strict.|lenient
+curriculum|tanterv|KÖRIKJULÖM|B2|📚|Coding is now on the school curriculum.
+syllabus|tananyag (tárgyé)|SZILÖBÖSZ|B2|📋|The syllabus covers five novels.
+undergraduate|egyetemi hallgató (alapképzés)|ANDERGREDZSUÖT|B2|🎓|She's an undergraduate at Cambridge.
+postgraduate|posztgraduális|PÓUSZTGREDZSUÖT|B2|🎓|He's doing a postgraduate course.
+tuition fees|tandíj|TJUISÖN FÍZ|B2|💶|Tuition fees are very high in the UK.
+dissertation|szakdolgozat|DISZERTÉJSÖN|B2|📘|I'm writing my dissertation.
+thesis|tézis; disszertáció|SZÍSZISZ|B2|📗|Her PhD thesis is about climate.
+tutor|korrepetitor; konzulens|TJÚTER|B2|🧑‍🏫|I have a private English tutor.
+lecturer|előadó, oktató|LEKCSERER|B2|👩‍🏫|She's a lecturer in history.
+faculty|kar (egyetemi)|FEKÖLTI|B2|🏛️|He studies at the Faculty of Law.
+campus|egyetemi terület|KEMPÖSZ|B2|🏫|Students live on campus.
+plagiarism|plágium|PLÉJDZSÖRIZM|B2|🚫|Plagiarism is taken very seriously.
+deadline extension|határidő-hosszabbítás|DEDLÁJN IKSZTENSÖN|B2|📅|I asked for a deadline extension.
+drop out|abbahagyja (iskolát)|DROP AUT|B2|🚪|He dropped out of university.
+catch up|felzárkózik|KECS AP|B2|🏃|I missed a week and need to catch up.
+literacy|írni-olvasni tudás|LITERÖSZI|B2|📖|Literacy rates are rising.
+gifted|tehetséges|GIFTID|B2|🌟|She's a gifted musician.
+distance learning|távoktatás|DISZTÖNSZ LÖRNING|B2|💻|I'm doing a distance learning course.
+vocational|szakmai (képzés)|VÓKÉJSÖNÖL|B2|🔧|He went to a vocational school.
+compulsory|kötelező|KÖMPALSZÖRI|B2|❗|English is compulsory at our school.|optional
+optional|választható|OPSÖNÖL|B2|☑️|Music is an optional subject.|compulsory
+academic|tanulmányi, akadémiai|EKÖDEMIK|B2|🎓|She has excellent academic results.
+assess|felmér, értékel|ÖSZESZ|B2|📊|Students are assessed every term.
 `;

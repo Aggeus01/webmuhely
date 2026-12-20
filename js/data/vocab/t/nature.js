@@ -70,4 +70,31 @@ solar|nap-, napenergiás|SZÓULER|B1|☀️|We have solar panels on the roof.
 waste|hulladék; pazarol|VÉJSZT|B1|🗑️|Don't waste water.
 protect|véd|PRÖTEKT|B1|🛡️|We must protect the forests.
 destroy|elpusztít|DISZTROJ|B1|💥|The fire destroyed the forest.
+ecosystem|ökoszisztéma|ÍKÓUSZISZTÖM|B2|🌍|Pollution damages the ecosystem.
+biodiversity|biológiai sokféleség|BÁJÓUDÁJVÖRSZITI|B2|🦋|Rainforests have great biodiversity.
+rainforest|esőerdő|RÉJNFORISZT|B2|🌴|The Amazon rainforest is disappearing.
+deforestation|erdőirtás|DÍFORISZTÉJSÖN|B2|🪓|Deforestation is a serious problem.
+emissions|kibocsátás|IMISÖNZ|B2|🏭|We must cut carbon emissions.
+carbon footprint|ökológiai lábnyom|KÁRBÖN FUTPRINT|B2|👣|Flying increases your carbon footprint.
+renewable|megújuló|RINJÚÖBL|B2|♻️|Wind is a renewable energy source.
+fossil fuel|fosszilis tüzelőanyag|FOSZL FJÚEL|B2|⛽|Coal and oil are fossil fuels.
+sustainable|fenntartható|SZÖSZTÉJNÖBL|B2|🌱|We need sustainable farming.
+endangered species|veszélyeztetett faj|INDÉJNDZSERD SZPÍSÍZ|B2|🐼|The panda is an endangered species.
+landfill|hulladéklerakó|LENDFIL|B2|🗑️|Most plastic ends up in landfill.
+litter|szemét (eldobott)|LITER|B2|🚯|Don't drop litter in the street.
+toxic|mérgező|TOKSZIK|B2|☠️|The river is full of toxic chemicals.
+drought|aszály|DRAUT|B2|🏜️|The drought lasted three months.
+glacier|gleccser|GLESZIER|B2|🧊|The glaciers are melting.
+horizon|horizont, látóhatár|HÖRÁJZN|B2|🌅|The sun disappeared below the horizon.
+canyon|kanyon|KENJÖN|B2|🏜️|We visited the Grand Canyon.
+meadow|rét|MEDÓU|B2|🌼|Cows were grazing in the meadow.
+marsh|mocsár|MÁRS|B2|🐸|Frogs live in the marsh.
+tide|ár-apály|TÁJD|B2|🌊|The tide is coming in.
+current|áramlat|KARÖNT|B2|🌊|The current is very strong here.
+soil|talaj|SZOJL|B2|🌱|The soil here is very rich.
+crop|termény|KROP|B2|🌾|The farmers lost their crops in the flood.
+harvest|aratás, szüret|HÁRVISZT|B2|🍇|The grape harvest is in September.
+blossom|virágzik; virág (fán)|BLOSZÖM|B2|🌸|The cherry trees are in blossom.
+wilderness|vadon|VILDERNISZ|B2|🏕️|They spent a week in the wilderness.
+scenic|festői|SZÍNIK|B2|🏞️|We took the scenic route.
 `;

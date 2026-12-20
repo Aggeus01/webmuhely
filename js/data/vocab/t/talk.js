@@ -82,4 +82,30 @@ accept|elfogad|EKSZEPT|B1|✅|I accept your apology.|refuse
 refuse|visszautasít|RIFJÚZ|B1|🙅|He refused to answer.|accept
 whisper|suttog|VISZPER|B1|🤫|She whispered something in my ear.|shout
 shout|kiabál|SAUT|B1|📢|Don't shout at me!|whisper
+mention|megemlít|MENSÖN|B2|💬|She didn't mention her new job.
+point out|rámutat|POJNT AUT|B2|☝️|He pointed out a mistake in my essay.
+claim|állít|KLÉJM|B2|📢|He claims he saw a ghost.
+admit|beismer|ÖDMIT|B2|😳|I admit I was wrong.|deny
+deny|tagad|DINÁJ|B2|🙅|He denied stealing the money.|admit
+insist|ragaszkodik, erősködik|INSZISZT|B2|☝️|She insisted on paying.
+convince|meggyőz|KÖNVINSZ|B2|🤝|You've convinced me.
+emphasise|hangsúlyoz|EMFÖSZÁJZ|B2|❗|I want to emphasise this point.
+interrupt|félbeszakít|INTERAPT|B2|✋|Sorry to interrupt, but...
+gossip|pletyka; pletykál|GOSZIP|B2|🗣️|Don't listen to gossip.
+rumour|szóbeszéd|RÚMER|B2|👂|There's a rumour that the boss is leaving.
+compliment|bók|KOMPLIMENT|B2|💐|He paid me a nice compliment.
+criticise|bírál|KRITISZÁJZ|B2|👎|Don't criticise him in public.|praise
+praise|dicsér|PRÉJZ|B2|👏|The teacher praised my work.|criticise
+negotiate|tárgyal, alkudozik|NIGÓUSIÉJT|B2|🤝|We negotiated a better price.
+clarify|tisztáz|KLERIFÁJ|B2|💡|Could you clarify what you mean?
+summarise|összefoglal|SZAMÖRÁJZ|B2|📝|Let me summarise the main points.
+hint|célzás, tipp|HINT|B2|💡|Give me a hint!
+misunderstanding|félreértés|MISZANDERSZTENDING|B2|❓|It was just a misunderstanding.
+small talk|csevegés (felszínes)|SZMÓL TÓK|B2|☕|I'm not good at small talk.
+That makes sense.|Ennek van értelme.|DZSET MÉJKSZ SZENSZ|B2|💡|Oh, I see. That makes sense.
+I couldn't agree more.|Teljesen egyetértek.|ÁJ KUDNT EGRÍ MÓR|B2|🤝|"English is fun." "I couldn't agree more."
+Fair enough.|Rendben, jogos.|FER INAF|B2|👌|"I'm too tired to go." "Fair enough."
+It's not worth it.|Nem éri meg.|ITSZ NOT VÖRSZ IT|B2|🤷|Don't argue with him, it's not worth it.
+on the other hand|másrészt|ON DZSI ADZSER HEND|B2|⚖️|It's cheap. On the other hand, it's very far.
+as far as I know|amennyire tudom|EZ FÁR EZ ÁJ NÓU|B2|🤔|As far as I know, the shop is open.
 `;

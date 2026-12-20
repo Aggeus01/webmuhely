@@ -70,4 +70,27 @@ rural|vidéki|RÚRÖL|B1|🌾|She grew up in a rural area.|urban
 historic|történelmi|HISZTORIK|B1|🏛️|The historic centre is beautiful.
 lively|élénk, nyüzsgő|LÁJVLI|B1|🎉|It's a lively part of town.|quiet
 polluted|szennyezett|PÖLÚTID|B1|🏭|The air in the city is very polluted.|clean
+infrastructure|infrastruktúra|INFRÖSZTRAKCSER|B2|🏗️|The city needs better infrastructure.
+inhabitant|lakos|INHEBITÖNT|B2|👥|The town has 50,000 inhabitants.
+municipality|önkormányzat|MJÚNISZIPELITI|B2|🏛️|The municipality runs the local schools.
+council|tanács (városi)|KAUNSZL|B2|🏛️|The council decided to close the library.
+housing|lakhatás|HAUZING|B2|🏘️|There's a lack of affordable housing.
+slum|nyomornegyed|SZLAM|B2|🏚️|Millions of people live in slums.
+high-rise|toronyház|HÁJ RÁJZ|B2|🏢|They live in a high-rise building.
+pedestrian zone|sétálóutca|PIDESZTRIÖN ZÓUN|B2|🚶|Váci Street is a pedestrian zone.
+cycle lane|kerékpársáv|SZÁJKL LÉJN|B2|🚲|The city built new cycle lanes.
+congestion|torlódás|KÖNDZSESCSÖN|B2|🚗|Traffic congestion is a big problem.
+noise pollution|zajszennyezés|NOJZ PÖLÚSÖN|B2|🔊|Noise pollution affects people's sleep.
+graffiti|graffiti|GRÖFÍTI|B2|🎨|The walls were covered in graffiti.
+vandalism|rongálás|VENDÖLIZM|B2|🔨|Vandalism is a problem in the park.
+homeless|hajléktalan|HÓUMLESZ|B2|🛏️|There are many homeless people in the city.
+crime rate|bűnözési arány|KRÁJM RÉJT|B2|📈|The crime rate has fallen.
+neighbourhood|városrész, környék|NÉJBERHUD|B2|🏘️|It's a safe neighbourhood.
+cosmopolitan|kozmopolita|KOZMÖPOLITÖN|B2|🌍|London is a cosmopolitan city.
+vibrant|pezsgő|VÁJBRÖNT|B2|🎉|Budapest has a vibrant nightlife.
+picturesque|festői|PIKCSERESZK|B2|🏞️|Szentendre is a picturesque little town.
+run-down area|lepusztult környék|RAN DAUN ERIÖ|B2|🏚️|They're renovating the run-down areas.
+commuter belt|agglomeráció|KÖMJÚTER BELT|B2|🚆|Many people live in the commuter belt.
+sprawl|terjeszkedés (városé)|SZPRÓL|B2|🏙️|Urban sprawl destroys the countryside.
+amenities|szolgáltatások (helyi)|ÖMÍNITIZ|B2|🏪|The area has good amenities.
 `;

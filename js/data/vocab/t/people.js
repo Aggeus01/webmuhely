@@ -88,4 +88,33 @@ pretty|csinos|PRITI|B1|🌸|What a pretty girl!
 good-looking|jóképű, csinos|GUD LUKING|B1|😎|He's very good-looking.
 elderly|idős|ELDERLI|B1|👵|An elderly woman asked me for help.
 middle-aged|középkorú|MIDL ÉJDZSD|B1|🧔|A middle-aged man was waiting outside.
+sibling|testvér|SZIBLING|B2|👫|Do you have any siblings?
+spouse|házastárs|SZPAUSZ|B2|💍|Spouses can come to the dinner too.
+fiancé|vőlegény|FIONSZÉJ|B2|🤵|Her fiancé is a doctor.
+widow|özvegy (nő)|VIDÓU|B2|🖤|She's been a widow for ten years.
+orphan|árva|ÓRFÖN|B2|🧒|He was an orphan and grew up in a children's home.
+upbringing|neveltetés|APBRINGING|B2|🏡|She had a strict upbringing.
+acquaintance|ismerős|ÖKVÉJNTÖNSZ|B2|🤝|He's not a friend, just an acquaintance.
+colleague|munkatárs|KOLÍG|B2|🧑‍💼|My colleagues threw me a party.
+peer|kortárs, társ|PÍR|B2|🧑‍🤝‍🧑|Teenagers are influenced by their peers.
+role model|példakép|RÓUL MODL|B2|🌟|My grandmother is my role model.
+bond|kötelék|BOND|B2|🔗|There's a strong bond between the twins.
+break up|szakít|BRÉJK AP|B2|💔|They broke up after five years.
+fall out|összevesz|FÓL AUT|B2|😤|I fell out with my best friend.
+make up|kibékül|MÉJK AP|B2|🤝|They argued but made up the next day.
+fall in love|beleszeret|FÓL IN LAV|B2|😍|They fell in love in Paris.
+propose|megkéri a kezét|PRÖPÓUZ|B2|💍|He proposed to her on the beach.
+get along|jól kijön|GET ÖLONG|B2|😊|My kids get along really well.
+rely on|számít valakire|RILÁJ ON|B2|🤝|You can always rely on me.
+in common|közös (érdeklődés)|IN KOMÖN|B2|🔗|We have a lot in common.
+reunion|találkozó (régi ismerősöké)|RÍJÚNIÖN|B2|🎉|We had a class reunion after 20 years.
+anniversary|évforduló|ENIVÖRSZÖRI|B2|💐|It's our wedding anniversary.
+funeral|temetés|FJÚNERÖL|B2|⚰️|The whole village came to the funeral.
+elderly people|idősek|ELDERLI PÍPL|B2|👵|We help elderly people with their shopping.
+gender|nem (társadalmi)|DZSENDER|B2|⚧️|The job is open to all, regardless of gender.
+wrinkle|ránc|RINKL|B2|👵|She has wrinkles around her eyes.
+freckles|szeplő|FREKLZ|B2|👧|She has red hair and freckles.
+scar|heg, sebhely|SZKÁR|B2|🩹|He has a scar on his cheek.
+plump|telt, molett|PLAMP|B2|🧍|She was a plump, cheerful woman.|skinny
+skinny|sovány, cingár|SZKINI|B2|🦴|He was a skinny boy.|plump
 `;

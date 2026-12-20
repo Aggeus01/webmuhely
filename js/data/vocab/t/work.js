@@ -78,4 +78,31 @@ trade union|szakszervezet|TRÉJD JÚNIÖN|B1|✊|He's a member of a trade union.
 strike|sztrájk|SZTRÁJK|B1|🪧|The teachers are on strike.
 pension|nyugdíj|PENSÖN|B1|👴|My grandparents live on a small pension.
 volunteer|önkéntes|VOLÖNTÍR|B1|🤲|She works as a volunteer at the hospital.
+workforce|munkaerő|VÖRKFÓRSZ|B2|👷|Women make up half of the workforce.
+recruit|toboroz, felvesz|RIKRÚT|B2|📢|The company is recruiting new staff.
+headhunter|fejvadász|HEDHANTER|B2|🎯|A headhunter offered me a new job.
+shortlist|szűkített lista|SÓRTLISZT|B2|📋|You're on the shortlist for the job.
+probation|próbaidő|PRÖBÉJSÖN|B2|⏳|There's a three-month probation period.
+perks|juttatások|PÖRKSZ|B2|🎁|Free lunch is one of the perks of the job.
+benefits|juttatások; segély|BENIFITSZ|B2|🎁|The job has good benefits.
+maternity leave|szülési szabadság|MÖTÖRNITI LÍV|B2|🍼|She's on maternity leave.
+sick leave|betegszabadság|SZIK LÍV|B2|🤒|He's been on sick leave for a week.
+redundant|elbocsátott (leépítéskor)|RIDANDÖNT|B2|📉|Fifty workers were made redundant.
+dismiss|elbocsát|DISZMISZ|B2|🚪|He was dismissed for stealing.
+negotiate a salary|fizetést egyeztet|NIGÓUSIÉJT Ö SZELÖRI|B2|🤝|You should negotiate a higher salary.
+appraisal|teljesítményértékelés|ÖPRÉJZÖL|B2|📊|I have my annual appraisal next week.
+productivity|termelékenység|PRODAKTIVITI|B2|📈|Productivity rose by 10%.
+workload|munkaterhelés|VÖRKLÓUD|B2|📚|My workload is too heavy.
+burnout|kiégés|BÖRNAUT|B2|🔥|Too much overtime can lead to burnout.
+remote work|távmunka|RIMÓUT VÖRK|B2|🏠|Remote work became common after 2020.
+freelance|szabadúszó|FRÍLÁNSZ|B2|💻|She works as a freelance designer.
+entrepreneur|vállalkozó|ONTRÖPRÖNÖR|B2|🚀|He's a successful entrepreneur.
+start-up|induló vállalkozás|SZTÁRT AP|B2|🚀|She works for a tech start-up.
+profit|nyereség, profit|PROFIT|B2|💰|The company made a big profit.|loss
+loss|veszteség|LOSZ|B2|📉|The company made a loss this year.|profit
+revenue|árbevétel|REVENJÚ|B2|💵|Revenue increased by 20%.
+client|ügyfél|KLÁJENT|B2|🤝|We have clients all over the world.
+negotiation|tárgyalás|NIGÓUSIÉJSÖN|B2|🤝|The negotiations lasted all day.
+qualified|képzett|KVOLIFÁJD|B2|🎓|We need a qualified electrician.|unqualified
+punctual|pontos (időben)|PANKCSUÖL|B2|⏰|Please be punctual for the meeting.
 `;

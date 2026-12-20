@@ -87,4 +87,33 @@ fair|igazságos|FER|B1|⚖️|That's not fair!|unfair
 gentle|szelíd, gyengéd|DZSENTL|B1|🕊️|He's very gentle with animals.|rough
 fresh|friss, üde|FRES|B1|🌿|Let's get some fresh air.
 valuable|értékes|VELJUÖBL|B1|💎|This painting is very valuable.|worthless
+remarkable|figyelemre méltó|RIMÁRKÖBL|B2|🌟|She made a remarkable recovery.
+outstanding|kiemelkedő|AUTSZTENDING|B2|🏆|An outstanding performance.
+brilliant|ragyogó, zseniális|BRILJÖNT|B2|💡|What a brilliant idea!
+superb|kitűnő|SZÚPÖRB|B2|👌|The food was superb.
+dreadful|rettenetes|DREDFUL|B2|😖|We had a dreadful journey.
+horrible|borzasztó|HORIBL|B2|😣|What a horrible smell!
+ridiculous|nevetséges|RIDIKJULÖSZ|B2|🤡|That's a ridiculous price.
+absurd|abszurd|ÖBZÖRD|B2|🙃|The idea is absurd.
+essential|nélkülözhetetlen|ISZENSÖL|B2|❗|Water is essential for life.
+crucial|döntő fontosságú|KRÚSÖL|B2|🔑|This is a crucial moment.
+significant|jelentős|SZIGNIFIKÖNT|B2|📈|There's a significant difference.|insignificant
+considerable|jelentős, tekintélyes|KÖNSZIDERÖBL|B2|📊|It cost a considerable amount of money.
+reliable|megbízható|RILÁJÖBL|B2|✅|Is this information reliable?|unreliable
+rare|ritka|RER|B2|💎|This bird is very rare.|common
+common|gyakori|KOMÖN|B2|🔁|It's a common mistake.|rare
+contemporary|kortárs|KÖNTEMPERÖRI|B2|🖼️|I like contemporary art.
+traditional|hagyományos|TRÖDISÖNÖL|B2|🎎|They serve traditional Hungarian food.|modern
+relevant|releváns, idevágó|RELEVÖNT|B2|🎯|That's not relevant to the question.|irrelevant
+appropriate|megfelelő, helyénvaló|ÖPRÓUPRIÖT|B2|👔|Jeans are not appropriate for the interview.|inappropriate
+efficient|hatékony|IFISÖNT|B2|⚙️|This heater is very efficient.|inefficient
+precise|precíz, pontos|PRISZÁJSZ|B2|🎯|Give me precise instructions.|vague
+vague|homályos|VÉJG|B2|🌫️|His answer was very vague.|precise
+genuine|valódi, őszinte|DZSENJUIN|B2|💯|She showed genuine interest.|fake
+extraordinary|rendkívüli|IKSZTRÓRDINERI|B2|✨|She has an extraordinary voice.|ordinary
+peculiar|különös|PIKJÚLIER|B2|🤨|There's a peculiar smell in here.
+tremendous|óriási, roppant|TRIMENDÖSZ|B2|💥|It made a tremendous noise.
+vast|hatalmas, kiterjedt|VÁSZT|B2|🌌|The Sahara is a vast desert.
+minor|kisebb, jelentéktelen|MÁJNER|B2|🔹|It's only a minor problem.|major
+major|jelentős, fő|MÉJDZSER|B2|🔷|It was a major problem.|minor
 `;

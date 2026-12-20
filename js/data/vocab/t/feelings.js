@@ -77,4 +77,35 @@ trust|megbízik; bizalom|TRASZT|B1|🤝|I trust you completely.
 regret|megbán|RIGRET|B1|😔|I regret not studying harder.
 calm down|megnyugszik|KÁM DAUN|B1|😌|Calm down and tell me what happened.
 cheer up|felvidul|CSÍR AP|B1|🙂|Cheer up! It's not the end of the world.
+thrilled|el van ragadtatva|SZRILD|B2|🤩|I'm thrilled with my new job.
+delighted|nagyon boldog, elragadtatott|DILÁJTID|B2|😄|We're delighted to hear your news.
+overwhelmed|elárasztott (érzelmileg)|ÓUVERVELMD|B2|😵|I felt overwhelmed by all the work.
+frustrated|frusztrált|FRASZTRÉJTID|B2|😤|I get frustrated when my computer is slow.
+irritated|ingerült|IRITÉJTID|B2|😠|He was irritated by the noise.
+devastated|lesújtott|DEVÖSZTÉJTID|B2|😭|She was devastated by the news.
+desperate|kétségbeesett|DESZPERÖT|B2|😩|I'm desperate for a holiday.
+envious|irigy|ENVIÖSZ|B2|😒|I'm envious of your long holidays.
+guilty|bűnös; bűntudatos|GILTI|B2|😔|I feel guilty about forgetting her birthday.|innocent
+insecure|bizonytalan (önmagában)|INSZIKJÚR|B2|😟|She feels insecure about her looks.|secure
+nostalgic|nosztalgikus|NOSZTELDZSIK|B2|📻|Old songs make me nostalgic.
+optimistic|optimista|OPTIMISZTIK|B2|🌞|I'm optimistic about the future.|pessimistic
+pessimistic|pesszimista|PESZIMISZTIK|B2|🌧️|Don't be so pessimistic.|optimistic
+enthusiastic|lelkes|INSZJÚZIESZTIK|B2|🙌|The students were very enthusiastic.
+indifferent|közömbös|INDIFRENT|B2|😐|He seemed indifferent to the result.
+tense|feszült|TENSZ|B2|😬|The atmosphere was very tense.|relaxed
+arrogant|arrogáns, beképzelt|ERÖGÖNT|B2|😤|He's so arrogant!|modest
+modest|szerény|MODISZT|B2|🙂|She's very modest about her success.|arrogant
+considerate|figyelmes|KÖNSZIDERÖT|B2|🤗|It was considerate of you to call.|inconsiderate
+thoughtful|figyelmes, elgondolkodó|SZÓTFUL|B2|💭|What a thoughtful present!
+determined|elszánt|DITÖRMIND|B2|💪|She's determined to pass the exam.
+witty|szellemes|VITI|B2|😏|He's very witty and makes everyone laugh.
+bossy|parancsolgató|BOSZI|B2|👉|My older sister is very bossy.
+outgoing|nyitott, társaságkedvelő|AUTGÓUING|B2|🥳|She's very outgoing and loves parties.|reserved
+reserved|tartózkodó|RIZÖRVD|B2|🤐|He's quiet and reserved.|outgoing
+mature|érett|MÖCSÚR|B2|🧑|She's very mature for her age.|immature
+naive|naiv|NÁJÍV|B2|🙈|It was naive of me to believe him.
+tolerant|toleráns|TOLERÖNT|B2|🤝|We should be tolerant of other cultures.|intolerant
+cope with|megbirkózik|KÓUP VISZ|B2|💪|How do you cope with stress?
+get over|túlteszi magát|GET ÓUVER|B2|❤️‍🩹|It took her months to get over him.
+look forward to|alig várja|LUK FÓRVÖRD TU|B2|🤩|I'm looking forward to the holiday.
 `;

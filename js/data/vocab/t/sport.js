@@ -72,4 +72,27 @@ warm up|bemelegít|VÓRM AP|B1|🔥|Always warm up before you run.
 work out|edz (teremben)|VÖRK AUT|B1|🏋️|I work out at the gym three times a week.
 fitness|erőnlét|FITNISZ|B1|💪|Swimming is good for your fitness.
 spectator|néző|SZPEKTÉJTER|B1|👀|There were 50,000 spectators at the stadium.
+stamina|állóképesség|SZTEMINÖ|B2|🏃|Marathon runners need a lot of stamina.
+endurance|kitartás, állóképesség|INDJÚRÖNSZ|B2|🚴|Cycling builds endurance.
+sportsmanship|sportszerűség|SZPÓRTSZMÖNSIP|B2|🤝|He showed great sportsmanship.
+doping|dopping|DÓUPING|B2|💉|He was banned for doping.
+penalty|büntető (foci)|PENÖLTI|B2|⚽|He missed the penalty.
+foul|szabálytalanság|FAUL|B2|🟨|The referee gave a foul.
+offside|les|OFSZÁJD|B2|🚩|The goal was offside.
+half-time|félidő|HÁF TÁJM|B2|⏸️|The score at half-time was 1-1.
+extra time|hosszabbítás|EKSZTRÖ TÁJM|B2|⏱️|The match went to extra time.
+substitute|cserejátékos|SZABSZTITJÚT|B2|🔁|He came on as a substitute.
+captain|csapatkapitány|KEPTIN|B2|©️|She's the captain of the team.
+trophy|trófea, kupa|TRÓUFI|B2|🏆|They lifted the trophy.
+qualify|kvalifikálja magát|KVOLIFÁJ|B2|✅|Hungary qualified for the World Cup.
+knockout|kieséses (rendszer)|NOKAUT|B2|🥊|The knockout stage begins next week.
+underdog|esélytelenebb fél|ANDERDOG|B2|🐶|Everybody loves an underdog.|favourite
+spectacular|látványos|SZPEKTEKJULER|B2|🎆|He scored a spectacular goal.
+tackle|szerel (foci); megold|TEKL|B2|🦵|He tackled the striker.
+sprint|sprint; vágtázik|SZPRINT|B2|🏃|She sprinted to the finish line.
+finish line|célvonal|FINIS LÁJN|B2|🏁|He collapsed at the finish line.
+personal best|egyéni csúcs|PÖRSZNÖL BESZT|B2|📈|She ran a personal best in Berlin.
+cheer on|biztat, szurkol|CSÍR ON|B2|📣|The crowd cheered them on.
+retire|visszavonul|RITÁJER|B2|🏁|He retired from football at 35.
+extreme sports|extrém sportok|IKSZTRÍM SZPÓRTSZ|B2|🪂|He loves extreme sports like skydiving.
 `;
