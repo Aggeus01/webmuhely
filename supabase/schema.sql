@@ -204,3 +204,17 @@ create policy assignments_delete on public.assignments for delete
 
 drop policy if exists ai_usage_select on public.ai_usage;
 create policy ai_usage_select on public.ai_usage for select using (public.can_see(user_id));
+
+-- Jogosultsagok. Az ujabb Supabase projektekben a tablak nem kapnak automatikusan
+-- jogot a bejelentkezett szerephez, ezert itt kifejezetten megadjuk. A sorokat
+-- tovabbra is a fenti RLS szabalyok szurik. Kijelentkezett (anon) felhasznalo nem lat semmit.
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on
+    public.profiles, public.glossary, public.mistakes, public.progress,
+    public.assignments, public.writings
+    to authenticated;
+grant select on public.ai_usage to authenticated;
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
+grant execute on function public.my_role(), public.is_admin(), public.can_see(uuid),
+    public.claim_student(text) to authenticated;
