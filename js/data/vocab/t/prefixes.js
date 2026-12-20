@@ -22,4 +22,12 @@ multi-|több- (pl. multicultural)|MALTI|B2|🔢|Multicultural, multinational.
 -er / -or|-ó, -ő (cselekvő; pl. teacher)|ER|A2|🧑‍🏫|Teacher, actor, driver.
 -ly|-an, -en (határozószó; pl. quickly)|LI|A2|⚡|Quickly, slowly, carefully.
 self-|ön- (pl. self-confident)|SZELF|C1|🪞|Self-confident, self-employed.
+anti-|ellen- (pl. antivirus)|ENTI|B2|🛡️|Antivirus, antisocial.
+non-|nem- (pl. non-smoker)|NON|B2|🚭|Non-smoker, non-fiction.
+out-|felül-, túl- (pl. outrun)|AUT|C1|🏃|Outrun, outnumber, outweigh.
+semi-|fél- (pl. semi-final)|SZEMI|B2|½|Semi-final, semi-detached.
+-hood|-kor, -ság (pl. childhood)|HUD|B2|🧒|Childhood, neighbourhood.
+-ship|-ság, -ség (pl. friendship)|SIP|B2|🤝|Friendship, leadership.
+-ise / -ize|-ít, -osít (pl. modernise)|ÁJZ|C1|🔧|Modernise, organise.
+-ous|-os, -es (pl. dangerous)|ÖSZ|B1|⚠️|Dangerous, famous, nervous.
 `;

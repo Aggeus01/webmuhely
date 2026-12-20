@@ -26,4 +26,8 @@ landing|leszállás|LENDING|B1|🛬|A smooth landing.
 take-off|felszállás|TÉJK OF|B1|🛫|Take-off is in ten minutes.
 How long is the flight?|Mennyi ideig tart a repülés?|HAU LONG IZ DZE FLÁJT|A2|⏱️|How long is the flight to London?
 I missed my flight.|Lekéstem a gépet.|ÁJ MISZT MÁJ FLÁJT|B1|😩|I missed my flight. What can I do?
+Where do I check in?|Hol kell becsekkolni?|VER DÚ ÁJ CSEK IN|A2|🛄|Where do I check in for Budapest?
+Is the flight on time?|Időben indul a gép?|IZ DZE FLÁJT ON TÁJM|A2|🕒|Is the flight to Rome on time?
+How heavy is my bag?|Milyen nehéz a táskám?|HAU HEVI IZ MÁJ BEG|A2|⚖️|How heavy is my bag?
+Do I need to take off my shoes?|Le kell vennem a cipőmet?|DÚ ÁJ NÍD TU TÉJK OF MÁJ SÚZ|B1|👟|Do I need to take off my shoes?
 `;

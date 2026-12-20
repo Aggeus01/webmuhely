@@ -24,4 +24,12 @@ child – childhood – childish|gyerek – gyerekkor – gyerekes|CSÁJLD – C
 friend – friendship – friendly|barát – barátság – barátságos|FREND – FRENDSIP – FRENDLI|A2|🌳|A long friendship.
 beauty – beautiful – beautify|szépség – szép – szépít|BJÚTI – BJÚTIFUL – BJÚTIFÁJ|B2|🌳|They beautified the park.
 real – reality – realistic – realise|valódi – valóság – reális – rájön|RÍL – RIELITI – RIELISZTIK – RÍELÁJZ|B2|🌳|Be realistic.
+act – action – active – activity|cselekszik – cselekvés – aktív – tevékenység|EKT – EKSÖN – EKTIV – EKTIVITI|B1|🌳|Outdoor activities.
+care – careful – careless|gondoskodás – óvatos – gondatlan|KER – KERFUL – KERLESZ|B1|🌳|A careless driver.
+help – helpful – helpless|segítség – segítőkész – tehetetlen|HELP – HELPFUL – HELPLESZ|B1|🌳|I felt helpless.
+use – useful – useless – user|használ – hasznos – haszontalan – felhasználó|JÚZ – JÚSZFUL – JÚSZLESZ – JÚZER|B1|🌳|A useful tip.
+paint – painter – painting|fest – festő – festmény|PÉJNT – PÉJNTER – PÉJNTING|A2|🌳|A famous painting.
+science – scientist – scientific|tudomány – tudós – tudományos|SZÁJENSZ – SZÁJENTISZT – SZÁJENTIFIK|B1|🌳|Scientific research.
+politics – politician – political|politika – politikus – politikai|POLITIKSZ – POLITISÖN – PÖLITIKL|B2|🌳|A political party.
+grow – growth – grown-up|nő – növekedés – felnőtt|GRÓ – GRÓT – GRÓN AP|B1|🌳|Economic growth.
 `;

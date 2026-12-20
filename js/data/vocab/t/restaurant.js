@@ -26,4 +26,8 @@ Can I have some more bread?|Kaphatnék még kenyeret?|KEN ÁJ HEV SZAM MÓR BRED
 We'd like to split the bill.|Külön szeretnénk fizetni.|VÍD LÁJK TU SZPLIT DZE BIL|B1|➗|We'd like to split the bill.
 Do you have a vegetarian menu?|Van vegetáriánus menü?|DÚ JÚ HEV E VEDZSETERIEN MENJÚ|A2|🥗|Do you have a vegetarian menu?
 It was delicious, thank you.|Nagyon finom volt, köszönöm.|IT VOZ DILISÖSZ TENK JÚ|A2|😋|It was delicious, thank you.
+Could we have the menu, please?|Kérhetnénk az étlapot?|KUD VÍ HEV DZE MENJÚ PLÍZ|A2|📜|Could we have the menu, please?
+Is it spicy?|Csípős?|IZ IT SZPÁJSZI|A2|🌶️|Is the chicken spicy?
+What's in it?|Mi van benne?|VOTSZ IN IT|A2|🥘|What's in the salad?
+No ice, please.|Jég nélkül, kérem.|NÓ ÁJSZ PLÍZ|A2|🧊|A cola, no ice, please.
 `;

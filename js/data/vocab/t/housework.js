@@ -21,4 +21,12 @@ cleaning products|tisztítószerek|KLÍNING PRODAKTSZ|B1|🧴|Keep cleaning prod
 bucket|vödör|BAKIT|A2|🪣|A bucket of water.
 washing-up liquid|mosogatószer|VOSING AP LIKVID|B1|🧴|We need washing-up liquid.
 share the housework|megosztja a házimunkát|SER DZE HAUSZVÖRK|B2|🤝|We share the housework equally.
+wipe the table|letörli az asztalt|VÁJP DZE TÉJBL|A2|🧽|Wipe the table after lunch.
+water the plants|meglocsolja a növényeket|VÓTER DZE PLÁNTSZ|A2|🪴|Water the plants on Monday.
+take out the rubbish|kiviszi a szemetet|TÉJK AUT DZE RABIS|A2|🗑️|Take out the rubbish, please.
+put away|elpakol|PUT EVÉJ|A2|📦|Put away your clothes.
+defrost the freezer|leolvasztja a fagyasztót|DIFROSZT DZE FRÍZER|C1|🧊|We defrost the freezer twice a year.
+clean the windows|ablakot pucol|KLÍN DZE VINDÓZ|A2|🪟|I clean the windows in spring.
+fold the clothes|összehajtja a ruhát|FÓLD DZE KLÓDZ|B1|👕|Fold the clothes and put them away.
+house-proud|takarításmániás|HAUSZ PRAUD|C1|🏡|My aunt is very house-proud.
 `;

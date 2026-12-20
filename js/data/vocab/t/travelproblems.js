@@ -14,4 +14,14 @@ I got on the wrong train.|Rossz vonatra szálltam.|ÁJ GOT ON DZE RONG TRÉJN|B1
 Is there a cash machine nearby?|Van a közelben bankautomata?|IZ DZER E KES MESÍN NÍRBÁJ|A2|🏧|Is there a cash machine nearby?
 The road is closed.|Le van zárva az út.|DZE RÓD IZ KLÓZD|A2|🚧|The road is closed because of snow.
 We're stuck.|Elakadtunk.|VÍR SZTAK|B1|🧱|We're stuck in traffic.
+Our flight is delayed.|Késik a járatunk.|AUER FLÁJT IZ DILÉJD|A2|⏳|Our flight is delayed by three hours.
+I've locked myself out.|Kizártam magam.|ÁJV LOKT MÁJSZELF AUT|B1|🔒|I've locked myself out of my room.
+The car broke down.|Lerobbant az autó.|DZE KÁR BRÓK DAUN|B1|🚗|The car broke down on the motorway.
+I need to change my ticket.|Át kell cserélnem a jegyem.|ÁJ NÍD TU CSÉJNDZS MÁJ TIKIT|B1|🎫|I need to change my ticket to tomorrow.
+Is there another train?|Van másik vonat?|IZ DZER ENADZER TRÉJN|A2|🚆|Is there another train to Vienna?
+Where can I report a theft?|Hol jelenthetek be egy lopást?|VER KEN ÁJ RIPORT E TEFT|B2|🚓|Where can I report a theft?
+I feel ill.|Rosszul vagyok.|ÁJ FÍL IL|A2|🤒|I feel ill. Is there a pharmacy?
+We've been overcharged.|Túlszámláztak minket.|VÍV BÍN ÓVERCSÁRDZSD|C1|💸|I think we've been overcharged.
+Can you help us, please?|Tudna segíteni?|KEN JÚ HELP ASZ PLÍZ|A1|🆘|Excuse me, can you help us, please?
+My suitcase is damaged.|Megsérült a bőröndöm.|MÁJ SZÚTKÉJSZ IZ DEMIDZSD|B1|🧳|My suitcase is damaged.
 `;

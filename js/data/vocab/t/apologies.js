@@ -21,4 +21,10 @@ I take full responsibility.|Teljes felelősséget vállalok.|ÁJ TÉJK FUL RISZP
 No worries.|Semmi gond.|NÓ VARIZ|A2|😎|Sorry! — No worries.
 Thanks a million!|Ezer köszönet!|TENKSZ E MILIÖN|B1|🎉|Thanks a million for your help!
 It's the least I could do.|Ez a legkevesebb.|ITSZ DZE LÍSZT ÁJ KUD DÚ|B2|🤲|Thank you! — It's the least I could do.
+Sorry, my mistake.|Bocsánat, az én hibám.|SZORI MÁJ MISZTÉJK|A2|🙋|Sorry, my mistake. I'll fix it.
+I feel terrible about it.|Borzasztóan érzem magam miatta.|ÁJ FÍL TERIBL EBAUT IT|B2|😣|I forgot your birthday. I feel terrible about it.
+Can you ever forgive me?|Meg tudsz valaha bocsátani?|KEN JÚ EVER FORGIV MÍ|B2|🥺|Can you ever forgive me?
+It's no big deal.|Nem nagy ügy.|ITSZ NÓ BIG DÍL|B1|🤷|Don't worry, it's no big deal.
+Thanks for everything.|Köszönök mindent.|TENKSZ FOR EVRITING|A2|💐|Thanks for everything!
+You shouldn't have!|Nem kellett volna! (ajándéknál)|JÚ SUDNT HEV|B2|🎁|A present for me? You shouldn't have!
 `;
