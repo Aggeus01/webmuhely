@@ -37,7 +37,8 @@ export function castVoices(speakers, accent) {
 export function stopVoice() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
 
 // egy mondat egy hanggal; Promise, ami a vegen teljesul
-export function say(text, { voice = null, pitch = 1, rate = 0.95, accent = 'GB' } = {}) {
+// onStart / onWord(szo, karakterpozicio) / onEnd: a beszelo avatar szajmozgasahoz
+export function say(text, { voice = null, pitch = 1, rate = 0.95, accent = 'GB', onStart, onWord, onEnd } = {}) {
     return new Promise(resolve => {
         if (!('speechSynthesis' in window)) { resolve(); return; }
         const u = new SpeechSynthesisUtterance(text);
@@ -45,7 +46,9 @@ export function say(text, { voice = null, pitch = 1, rate = 0.95, accent = 'GB' 
         if (voice) u.voice = voice;
         u.pitch = pitch; u.rate = rate;
         let done = false;
-        const end = () => { if (!done) { done = true; clearTimeout(t); resolve(); } };
+        const end = () => { if (!done) { done = true; clearTimeout(t); onEnd && onEnd(); resolve(); } };
+        u.onstart = () => onStart && onStart();
+        u.onboundary = (e) => { if (onWord && (e.name === 'word' || !e.name)) { const rest = text.slice(e.charIndex); onWord((rest.match(/^[\w'’-]+/) || [''])[0], e.charIndex); } };
         // nehany bongeszo nem kuld onend-et: biztonsagi idozito
         const t = setTimeout(end, 2000 + text.length * 120 / rate);
         u.onend = end; u.onerror = end;

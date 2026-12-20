@@ -4,7 +4,8 @@
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
-import { say, stopVoice, voicesReady } from '../voice.js';
+import { say, stopVoice, voicesReady, castVoices } from '../voice.js';
+import { createAvatar, looksGender } from '../avatar.js';
 import { canDictate, startDictation } from '../mic.js';
 import { levelIndex } from '../modules.js';
 import { ORAL_FORMATS, EXAMINER_NAMES, MEDIATION, COLLAB, COMPARE } from '../data/oral.js';
@@ -105,11 +106,25 @@ export async function viewOral(main) {
                 <select class="form-select form-select-sm" style="max-width:260px" id="lp_or_persona">${Object.entries(PERSONAS).map(([k, p]) => `<option value="${k}" ${k === (localStorage.getItem('lp_oral_persona') || 'kind') ? 'selected' : ''}>${p.icon} ${p.name}</option>`).join('')}</select>
                 <label class="form-check"><input class="form-check-input" type="checkbox" id="lp_or_us" ${localStorage.getItem('lp_accent') === 'US' ? 'checked' : ''}> <span class="form-check-label small">Amerikai kiejtésű vizsgáztató</span></label>
             </div>
+            <div class="lp-or-prev mb-3" id="lp_or_prev">${Object.keys(PERSONAS).map(k => `<div data-pv="${k}" title="${esc(PERSONAS[k].name)}"></div>`).join('')}</div>
             ${canDictate() ? '' : '<div class="lp-tip"><i class="fa-solid fa-triangle-exclamation me-1"></i>Ez a böngésző nem ismeri fel a beszédet. A vizsgát így is végigcsinálhatod gépelve, de az igazi élményhez Chrome vagy Android kell.</div>'}
             ${store.isDemo() ? '<div class="lp-tip">Bemutató módban nincs AI: a vizsgáztató csak az előre megírt kérdéseket teszi fel, pontozás nincs.</div>' : ''}
             <button class="btn btn-lp btn-lg" id="lp_or_start"><i class="fa-solid fa-microphone-lines me-2"></i>Vizsga indítása</button>
             <div class="small text-muted mt-3">Tipp: csendes helyen, fülhallgatóval a legjobb. Ha nem érted a kérdést, nyomd meg a „Megismételné?” gombot, ezt az igazi vizsgán is szabad. A pontozás tájékoztató becslés, a hivatalos eredményt csak a vizsgaközpont adja.</div>
         </div></div>`;
+        const sel = document.getElementById('lp_or_persona');
+        const Mark = () => main.querySelectorAll('[data-pv]').forEach(d => d.firstElementChild && d.firstElementChild.classList.toggle('sel', d.dataset.pv === sel.value));
+        main.querySelectorAll('[data-pv]').forEach(d => {
+            const k = d.dataset.pv, g = looksGender(k);
+            const pv = createAvatar(d, k, PERSONAS[k].name);
+            d.addEventListener('click', async () => {
+                sel.value = k; Mark(); await voicesReady();
+                const cast = castVoices({ e: g }, document.getElementById('lp_or_us').checked ? 'US' : 'GB').e;
+                const hi = k === 'strict' ? 'Good morning. Please sit down. We will begin now.' : k === 'fast' ? "Hi there! Let's get going, shall we?" : "Hello! Don't worry, just relax and do your best.";
+                say(hi, { accent: document.getElementById('lp_or_us').checked ? 'US' : 'GB', rate: PERSONAS[k].rate, voice: cast.voice, pitch: cast.pitch || 1, ...pv.speechHooks(hi, PERSONAS[k].rate) });
+            });
+        });
+        sel.addEventListener('change', Mark); Mark();
         main.querySelectorAll('[data-fam]').forEach(b => b.addEventListener('click', () => { fam = b.dataset.fam; localStorage.setItem('lp_oral_fam', fam); Draw(); }));
         main.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { lv = b.dataset.lv; localStorage.setItem('lp_oral_lv', lv); Draw(); }));
         document.getElementById('lp_or_start').addEventListener('click', async () => {
@@ -127,10 +142,18 @@ export async function viewOral(main) {
 // mas oldal (vizsganap-szimulator) is futtathatja: onDone(eredmeny) hivodik a vegen
 export function runOral(main, family, lv, opts = {}) { return Run(main, BuildExam(family, lv), { auto: localStorage.getItem('lp_oral_auto') !== '0', accent: localStorage.getItem('lp_accent') === 'US' ? 'US' : 'GB', persona: localStorage.getItem('lp_oral_persona') || 'kind', ...opts }); }
 
+const NAMES_BY = { f: ['Helen Carter', 'Sarah Bennett', 'Emma Clarke', 'Lucy Grant'], m: ['David Moore', 'James Walsh', 'Peter Hughes', 'Tom Reed'] };
+
 function Run(main, exam, opts) {
     const { auto, accent } = opts;
     const persona = PERSONAS[opts.persona] ? opts.persona : 'kind';
     const rate = PERSONAS[persona].rate;
+    const gender = looksGender(persona);
+    exam.examiner = R(NAMES_BY[gender]);
+    const cast = castVoices({ e: gender }, accent).e || {};
+    let av = null;
+    // a vizsgaztato hangja + a szajmozgas egyutt
+    const Say = (text, r = rate) => say(text, { accent, rate: r, voice: cast.voice, pitch: cast.pitch || 1, ...(av ? av.speechHooks(text, r) : {}) });
     let si = 0, asked = 0, busy = false, dict = null, lastLine = '', alive = true, pendingSend = false;
     const t0 = Date.now(); let stageT0 = Date.now();
     const log = exam.stages.map(() => []); // [{who, text}]
@@ -139,7 +162,7 @@ function Run(main, exam, opts) {
             <span class="lp-clock" id="lp_or_clock">0:00</span><button class="btn btn-sm btn-outline-light" id="lp_or_quit"><i class="fa-solid fa-xmark me-1"></i>Kilépés</button></div>
         <div class="lp-oral-progress" id="lp_or_prog"></div>
         <div class="lp-box"><div class="d-flex align-items-center gap-2 mb-2"><h3 class="mb-0 me-auto" id="lp_or_stage"></h3><span class="small text-muted" id="lp_or_stime"></span></div>
-            <div id="lp_or_mat"></div>
+            <div class="lp-oral-stage"><div class="lp-oral-avatar" id="lp_or_av"></div><div class="lp-oral-matwrap"><div id="lp_or_mat"></div>
             <div class="lp-oral-chat" id="lp_or_chat"></div>
             <div class="lp-oral-ctrl">
                 <div class="d-flex flex-wrap gap-2 align-items-center">
@@ -149,10 +172,11 @@ function Run(main, exam, opts) {
                 </div>
                 <textarea class="form-control mt-2" rows="3" id="lp_or_text" spellcheck="false" placeholder="${canDictate() ? 'Itt jelenik meg, amit mondasz (javíthatod is)…' : 'Írd be a válaszodat angolul…'}"></textarea>
                 <div class="d-flex justify-content-end mt-2"><button class="btn btn-ink" id="lp_or_send"><i class="fa-solid fa-paper-plane me-1"></i>Válasz kész</button></div>
-            </div></div>
+            </div></div></div></div>
     </div></div>`;
     const $ = id => document.getElementById(id);
     const chat = $('lp_or_chat'), ta = $('lp_or_text'), mic = $('lp_or_mic'), hint = $('lp_or_hint');
+    av = createAvatar($('lp_or_av'), persona, exam.examiner);
     const clock = setInterval(() => {
         if (!document.body.contains(chat)) { clearInterval(clock); alive = false; stopVoice(); if (dict) dict.stop(); return; }
         const a = Math.floor((Date.now() - t0) / 1000), b = Math.floor((Date.now() - stageT0) / 1000);
@@ -168,7 +192,7 @@ function Run(main, exam, opts) {
     const Progress = () => {
         $('lp_or_prog').innerHTML = exam.stages.map((s, i) => `<span class="${i < si ? 'done' : i === si ? 'on' : ''}">${i + 1}. ${esc(s.name.replace(/^Part \d – /, ''))}</span>`).join('');
     };
-    const MicIdle = () => { mic.classList.remove('mic-on'); mic.innerHTML = '<i class="fa-solid fa-microphone me-1"></i>Beszélek'; };
+    const MicIdle = () => { if (av) av.setState('idle'); mic.classList.remove('mic-on'); mic.innerHTML = '<i class="fa-solid fa-microphone me-1"></i>Beszélek'; };
     function Listen() {
         if (!canDictate() || dict) return;
         try {
@@ -178,6 +202,7 @@ function Run(main, exam, opts) {
                 onEnd: (t, info) => { dict = null; MicIdle(); if (info.error) { toast(info.error, 4000); return; } ta.value = t; if (pendingSend || (auto && t.split(/\s+/).length >= 2)) { pendingSend = false; Send(); } },
             });
             mic.classList.add('mic-on'); mic.innerHTML = '<i class="fa-solid fa-stop me-1"></i>Kész';
+            av.setState('listen');
             hint.textContent = auto ? 'Hallgatlak… (ha 4 mp-ig csend van, elküldöm)' : 'Hallgatlak… nyomd meg a Kész gombot, ha befejezted.';
         } catch (e) { toast(e.message, 4000); }
     }
@@ -187,7 +212,7 @@ function Run(main, exam, opts) {
         log[si].push({ who: 'examiner', text });
         hint.textContent = 'A vizsgáztató beszél…';
         mic.disabled = true;
-        await say(text, { accent, rate });
+        await Say(text);
         mic.disabled = false;
         if (!alive) return;
         hint.textContent = '';
@@ -203,7 +228,7 @@ function Run(main, exam, opts) {
         const intro = st.intro.replace('{E}', exam.examiner);
         Bubble('examiner', intro); log[si].push({ who: 'examiner', text: intro });
         mic.disabled = true;
-        await say(intro, { accent, rate });
+        await Say(intro);
         asked = 1;
         await Examiner(st.questions[0]);
     }
@@ -221,6 +246,7 @@ function Run(main, exam, opts) {
         if (!done) {
             if (!store.isDemo()) {
                 hint.innerHTML = '<i class="fa-solid fa-ellipsis fa-fade"></i> A vizsgáztató figyel…';
+                av.setState('think');
                 try {
                     const r = await store.aiCall('oral_turn', { exam: exam.family, level: exam.level, stage: st.name, task: st.task, role: st.role, history: log[si], left, persona });
                     next = (r.say || '').trim(); done = !!r.stage_done && asked >= Math.min(2, st.turns);
@@ -235,7 +261,7 @@ function Run(main, exam, opts) {
             si++;
             if (si >= exam.stages.length) return Finish();
             const bye = 'Thank you. That is the end of this part.';
-            Bubble('examiner', bye); await say(bye, { accent, rate });
+            Bubble('examiner', bye); await Say(bye);
             return StartStage();
         }
         Examiner(next);
@@ -243,7 +269,7 @@ function Run(main, exam, opts) {
     async function Finish() {
         clearInterval(clock); stopVoice(); alive = false;
         const bye = 'Thank you. That is the end of the speaking test.';
-        say(bye, { accent, rate });
+        Say(bye);
         const transcript = exam.stages.map((s, i) => `### ${s.name}${s.scored === false ? ' (warm-up, not marked)' : ''}\nTask: ${s.task}\n` + log[i].map(l => `${l.who === 'student' ? 'CANDIDATE' : 'EXAMINER'}: ${l.text}`).join('\n')).join('\n\n');
         const said = log.flat().filter(l => l.who === 'student').map(l => l.text).join(' ');
         const minutes = Math.round((Date.now() - t0) / 60000);
@@ -267,7 +293,7 @@ function Run(main, exam, opts) {
     mic.addEventListener('click', () => { if (dict) dict.stop(); else Listen(); });
     $('lp_or_send').addEventListener('click', Send);
     ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) Send(); });
-    $('lp_or_rep').addEventListener('click', () => { if (lastLine) { stopVoice(); say(lastLine, { accent, rate: rate * 0.88 }); } });
+    $('lp_or_rep').addEventListener('click', () => { if (lastLine) { stopVoice(); Say(lastLine, rate * 0.88); } });
     $('lp_or_quit').addEventListener('click', () => { alive = false; stopVoice(); if (dict) dict.stop(); location.hash = opts.quitHref || '#/oral'; });
     StartStage();
 }
