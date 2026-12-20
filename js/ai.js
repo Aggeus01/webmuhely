@@ -16,6 +16,7 @@ const PAGES = [
     ['#/learn/reading', 'Olvasás, történetek', 'olvasas tortenet konyv szoveg'],
     ['#/learn/writing', 'Levélírás', 'level iras email panasz foglalas allas'],
     ['#/learn/speaking', 'Beszéd', 'beszed szobeli kiejtes mikrofon'],
+    ['#/drill', 'Végtelen mondatgyakorló (szórend, igeidők)', 'szorend mondat gyakorlo gyakorlas igeido kerdes tagadas'],
     ['#/verbs', 'Rendhagyó igék', 'rendhagyo ige igek went gone'],
     ['#/glossary', 'Szószedetem', 'szoszedet szavak szotar'],
     ['#/review', 'Ismétlés (szókártyák)', 'ismetles kartya gyakorlas'],
