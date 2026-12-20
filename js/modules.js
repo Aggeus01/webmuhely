@@ -7,6 +7,8 @@ import { STORIES } from './data/stories.js';
 import { LIBRARY } from './data/library.js';
 import { LETTER_TASKS } from './data/library/letters.js';
 import { LISTENING } from './data/listening.js';
+import { HM_TOPICS } from './data/hunmistakes.js';
+import { TOPICS as SENT_TOPICS } from './data/sentgen.js';
 
 export const TYPES = {
     grammar: { name: 'Nyelvtan', icon: 'fa-spell-check' },
@@ -46,13 +48,22 @@ export function moduleFromItem(it) {
 export function moduleById(id) {
     if (EXTRA.has(id)) return EXTRA.get(id);
     const m = MODULES.find(x => x.id === id);
-    if (m || !/^x-/.test(String(id))) return m;
+    if (m) return m;
+    const sid = String(id);
+    // tipikus magyar hibak gyakorlo (hm-to-for, hm-mix, hm-pron)
+    if (sid.startsWith('hm-')) {
+        const t = HM_TOPICS.find(x => 'hm-' + x.id === sid);
+        const title = t ? t.name : sid === 'hm-pron' ? 'Kiejtési párok' : sid === 'hm-mix' ? 'Magyar hibák – minden keverve' : '';
+        return title ? { id: sid, type: 'hunmistakes', typeName: 'Magyar hibák', icon: 'fa-flag', level: t ? t.level : 'A2', title, href: '#/hm/' + sid.slice(3) } : undefined;
+    }
+    if (sid.startsWith('drill-') && SENT_TOPICS[sid.slice(6)]) return { id: sid, type: 'drill', typeName: 'Mondatgyakorló', icon: 'fa-infinity', level: 'A1', title: 'Mondatgyakorló: ' + SENT_TOPICS[sid.slice(6)].name, href: '#/drill/' + sid.slice(6) };
+    if (!/^x-/.test(sid)) return m;
     // probavizsga (vagy annak egy resze: x-lc-b2/w1)
     const [eid, pid] = String(id).split('/');
     const e = examById(eid);
     if (!e) return undefined;
     const p = pid ? e.parts.find(q => q.id === pid) : null;
-    return { id, type: 'exam', level: e.level, title: p ? `${e.title} – ${p.title}` : e.title };
+    return { id, type: 'exam', typeName: 'Próbavizsga', icon: 'fa-award', level: e.level, title: p ? `${e.title} – ${p.title}` : e.title, href: '#/exam/' + eid };
 }
 
 export function levelIndex(lv) { return LEVELS.indexOf(lv); }

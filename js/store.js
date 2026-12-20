@@ -270,7 +270,24 @@ export async function dayList(userId = me.id) {
 
 // ---------- kiosztas (tanar -> diak) ----------
 export const assignmentsFor = (studentId = me.id) => Select('assignments', { student_id: studentId });
-export const assignmentAdd = (student_id, module_id) => Insert('assignments', { student_id, module_id, assigned_by: me.id });
+// hazi feladat: hatarido es utasitas is (ha a hazi.sql meg nem futott le, ezek nelkul menti)
+export async function assignmentAdd(student_id, module_id, extra = {}) {
+    const base = { student_id, module_id, assigned_by: me.id };
+    const full = { ...base, ...(extra.due_at ? { due_at: extra.due_at } : {}), ...(extra.note ? { note: extra.note } : {}) };
+    if (DEMO_MODE) {
+        const db = DemoDb();
+        const old = db.assignments.find(a => a.student_id === student_id && a.module_id === module_id);
+        if (old) { Object.assign(old, full, { created_at: Now() }); DemoSave(db); return old; }
+        return Insert('assignments', full);
+    }
+    const { data: old } = await sb.from('assignments').select('id').eq('student_id', student_id).eq('module_id', module_id).maybeSingle();
+    if (old) { await Remove('assignments', old.id); }
+    try { return await Insert('assignments', full); }
+    catch (e) {
+        if (full === base || !/due_at|note|column/i.test(e.message || '')) throw e;
+        return Insert('assignments', base);
+    }
+}
 export const assignmentRemove = (id) => Remove('assignments', id);
 
 // ---------- irasok ----------

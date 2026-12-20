@@ -395,3 +395,13 @@ drop policy if exists content_delete on public.content_items;
 create policy content_delete on public.content_items for delete using (public.is_admin() or (created_by = auth.uid() and status <> 'approved'));
 grant select, insert, update, delete on public.content_items to authenticated;
 grant all on public.content_items to service_role;
+
+-- ---------- hazi feladat: hatarido, utasitas (supabase/hazi.sql) ----------
+alter table public.assignments add column if not exists due_at timestamptz;
+alter table public.assignments add column if not exists note text not null default '';
+
+-- a tanar modosithatja a sajat diakjai hazijanak hataridejet, utasitasat
+drop policy if exists assignments_update on public.assignments;
+create policy assignments_update on public.assignments for update
+    using (public.my_role() in ('teacher', 'admin') and public.can_see(student_id));
+grant select, insert, update, delete on public.assignments to authenticated;

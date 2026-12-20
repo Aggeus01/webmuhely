@@ -19,6 +19,7 @@ import { viewContact } from './views/contact.js';
 import { viewDrill } from './views/drill.js';
 import { viewListeningList, viewListening } from './views/listening.js';
 import { viewHmList, viewHm } from './views/hunmistakes.js';
+import { viewHomework } from './views/homework.js';
 import { viewSpeak } from './views/speak.js';
 import { viewBank } from './views/bank.js';
 import { viewBooks, viewBook } from './views/books.js';
@@ -34,6 +35,7 @@ const ROUTES = [
     { re: /^\/m\/([\w-]+)$/, view: viewModule },
     { re: /^\/listening$/, view: viewListeningList },
     { re: /^\/hm$/, view: viewHmList },
+    { re: /^\/homework$/, view: viewHomework },
     { re: /^\/hm\/([\w-]+)$/, view: viewHm },
     { re: /^\/listening\/([\w-]+)$/, view: viewListening },
     { re: /^\/verbs$/, view: viewVerbs },
@@ -58,6 +60,7 @@ function Menu(user) {
     const items = [];
     if (user) {
         items.push(['#/', 'fa-house', 'Kezdőlap']);
+        items.push(['#/homework', 'fa-thumbtack', 'Házi', 'hw']);
         items.push(['#/learn', 'fa-graduation-cap', 'Tananyag']);
         items.push(['#/books', 'fa-book-open-reader', 'Könyvtár']);
         items.push(['#/glossary', 'fa-book', 'Szószedet']);

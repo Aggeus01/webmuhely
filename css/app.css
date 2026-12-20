@@ -329,3 +329,12 @@ button.lp-tile { width: 100%; }
 .lp-pr-word.right { border-color: var(--green); background: #ebfbee; }
 .lp-pr-word.wrong { opacity: .6; }
 .lp-drill-stats.c3 { grid-template-columns: repeat(3, 1fr); } .lp-drill-stats.c2 { grid-template-columns: repeat(2, 1fr); }
+
+/* ---------- hazi feladat ---------- */
+.lp-hw { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 8px; border: 1px solid var(--line); border-left: 4px solid var(--purple); border-radius: 4px; background: #fff; color: var(--ink) !important; text-decoration: none !important; }
+.lp-hw:hover { border-color: var(--red); }
+.lp-hw.done { border-left-color: var(--green); background: #f8fdf9; }
+.lp-hw.done .lp-plan-check { background: var(--green); color: #fff; }
+.lp-hw.late { border-left-color: var(--red); }
+.lp-hw-note { display: block; font-size: 13px; color: #4c2a85; margin-top: 2px; }
+.lp-hw-students { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 12px; max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; }

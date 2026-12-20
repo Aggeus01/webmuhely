@@ -84,8 +84,11 @@ export function buildPlan(ctx) {
     const visible = visibleModules(user, assignments);
     const items = [];
     // 1. tanar altal kiosztott, meg kesz nincs
-    const hw = assignments.map(a => moduleById(a.module_id)).filter(m => m && !done.has(m.id))[0];
-    if (hw) items.push({ id: 'hw', icon: 'fa-thumbtack', title: 'Házi feladat', sub: hw.title, href: `#/m/${hw.id}`, min: 15, done: false });
+    const hwOpen = assignments.map(a => ({ a, m: moduleById(a.module_id), p: progress.find(p => p.module_id === a.module_id) }))
+        .filter(x => x.m && !(x.p && new Date(x.p.completed_at) >= new Date(new Date(x.a.created_at).getTime() - 60000)))
+        .sort((x, y) => String(x.a.due_at || '9').localeCompare(String(y.a.due_at || '9')));
+    const hw = hwOpen[0];
+    if (hw) items.push({ id: 'hw', icon: 'fa-thumbtack', title: 'Házi feladat' + (hwOpen.length > 1 ? ` (+${hwOpen.length - 1})` : ''), sub: hw.m.title + (hw.a.due_at ? ` · határidő: ${new Date(hw.a.due_at).toLocaleDateString('hu-HU', { month: 'short', day: 'numeric' })}` : ''), href: hw.m.href || `#/m/${hw.m.id}`, min: 15, done: false });
     // 2. szoismetles
     const due = gloss.filter(isDue).length;
     if (due || kinds.review) items.push({ id: 'review', icon: 'fa-repeat', title: 'Szóismétlés', sub: due ? `${due} szó vár rád` : 'Minden esedékes szó kész', href: '#/review', min: Math.min(15, Math.max(3, Math.ceil(due / 3))), done: !due || (kinds.review || 0) >= Math.min(due + (kinds.review || 0), 10) });
