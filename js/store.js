@@ -565,17 +565,21 @@ export async function userSettingsList() {
     if (error) throw error;
     return data;
 }
-export async function userSettingsSave(user_id, ai, modules) {
-    const empty = !Object.keys(ai || {}).length && !Object.keys(modules || {}).length;
+// plan: csomag azonosito; undefined = nem nyulunk hozza (igy a csomagok.sql nelkul is mukodik), null = alapertelmezett csomag
+export async function userSettingsSave(user_id, ai, modules, plan) {
+    const empty = !Object.keys(ai || {}).length && !Object.keys(modules || {}).length && !plan;
     if (DEMO_MODE) {
         const db = DemoDb(); db.user_settings = db.user_settings || {};
-        if (empty) delete db.user_settings[user_id]; else db.user_settings[user_id] = { ai, modules };
+        if (empty) delete db.user_settings[user_id]; else db.user_settings[user_id] = { ai: ai || {}, modules: modules || {}, plan: plan || null };
         DemoSave(db);
     } else if (empty) {
         const { error } = await sb.from('user_settings').delete().eq('user_id', user_id);
         if (error) throw error;
     } else {
-        const { error } = await sb.from('user_settings').upsert({ user_id, ai: ai || {}, modules: modules || {} });
+        const row = { user_id, ai: ai || {}, modules: modules || {} };
+        if (plan !== undefined) row.plan = plan || null;
+        const { error } = await sb.from('user_settings').upsert(row);
+        if (error && /plan/.test(error.message || '')) throw new Error('A csomagokhoz futtasd le a supabase/csomagok.sql fájlt az SQL Editorban.');
         if (error) throw error;
     }
     settingsCache = null;
