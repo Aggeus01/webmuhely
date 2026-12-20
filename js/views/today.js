@@ -40,6 +40,7 @@ export async function renderToday(el, ctx) {
           </div>
         </div>
         <div class="lp-week mt-3">${st.week.map(d => { const dt = new Date(d.day + 'T12:00:00'); return `<div title="${d.day}: ${d.score} pont"><span style="height:${Math.round(d.score / maxWeek * 100)}%" class="${d.score >= STREAK_MIN ? 'ok' : ''}"></span><small>${DOW[dt.getDay()]}</small></div>`; }).join('')}</div>
+        <a class="btn btn-sm btn-outline-secondary mt-2" href="#/report"><i class="fa-solid fa-chart-line me-1"></i>Heti jelentés</a>
         <div class="small text-muted mt-2">Pont jár minden leckéért (10), ismételt szóért (1), 10 gyakorló mondatért (5), próbavizsgáért (20).</div>
       </div></div>
     </div>
