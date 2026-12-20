@@ -11,6 +11,7 @@ import { viewMistakes, viewPlacement, viewProfile } from './views/misc.js';
 import { viewExams, viewExam } from './views/exam.js';
 import { viewTeacher, viewStudent } from './views/teacher.js';
 import { viewAdmin } from './views/admin.js';
+import { viewVerbs } from './views/verbs.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -20,6 +21,7 @@ const ROUTES = [
     { re: /^\/new-password$/, view: viewNewPassword, open: true },
     { re: /^\/learn(?:\/(\w+))?$/, view: viewLearn },
     { re: /^\/m\/([\w-]+)$/, view: viewModule },
+    { re: /^\/verbs$/, view: viewVerbs },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },
@@ -37,6 +39,7 @@ function Menu(user) {
         items.push(['#/learn', 'fa-graduation-cap', 'Tananyag']);
         items.push(['#/glossary', 'fa-book', 'Szószedet']);
         items.push(['#/review', 'fa-repeat', 'Ismétlés', 'due']);
+        items.push(['#/verbs', 'fa-list-ol', 'Igék']);
         items.push(['#/mistakes', 'fa-bug', 'Hibáim']);
         items.push(['#/exams', 'fa-award', 'Vizsgák']);
         if (user.role === 'teacher' || user.role === 'admin') items.push(['#/teacher', 'fa-chalkboard-user', 'Tanári']);

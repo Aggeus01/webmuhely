@@ -543,5 +543,5 @@ export const GRAMMAR_ORDER = [
     'g-present-simple', 'g-some-any', 'g-can-imperative', 'g-linking', 'g-must-have-to', 'g-comparison',
     'g-present-continuous', 'g-past-simple', 'g-future', 'g-to-for', 'g-relative', 'g-gerund-infinitive',
     'g-do-make', 'g-used-to', 'g-conditionals', 'g-present-perfect', 'g-modals-probability', 'g-passive',
-    'g-reported-speech', 'g-inversion',
+    'g-reported-speech', 'g-inversion', 'g-letter-mistakes',
 ];
