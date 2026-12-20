@@ -91,6 +91,10 @@ export const VOCAB_GROUPS = [
         { id: 'verbs', name: 'Gyakori igék', emoji: '🏃' },
         { id: 'collocations', name: 'Szókapcsolatok (make/do/take…)', emoji: '🧲' },
         { id: 'letters', name: 'Levélírás, vizsgafordulatok', emoji: '✉️' },
+        { id: 'falsefriends', name: 'Hamis barátok (magyaroknak)', emoji: '🪤' },
+        { id: 'confusing', name: 'Gyakran összekevert szavak', emoji: '🔀' },
+        { id: 'britam', name: 'Brit és amerikai angol', emoji: '🇬🇧' },
+        { id: 'business', name: 'Üzleti angol', emoji: '📈' },
     ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },

@@ -1,0 +1,31 @@
+// falsefriends. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+actual|tényleges (NEM aktuális!)|EKCSUEL|B2|🪤|The actual price was higher.
+actually|valójában (NEM aktuálisan)|EKCSUELI|B1|🪤|Actually, I'm Hungarian.
+current|jelenlegi, aktuális|KARENT|B2|📅|The current situation.
+eventually|végül (NEM esetleg!)|IVENCSUELI|B2|🪤|Eventually, we found the hotel.
+possibly|esetleg|POSZIBLI|B1|🤷|Possibly tomorrow.
+sympathetic|együttérző (NEM szimpatikus)|SZIMPETETIK|B2|🪤|She was very sympathetic.
+nice|szimpatikus, kedves|NÁJSZ|A1|😊|He's a nice guy.
+control|irányít (NEM ellenőriz)|KONTRÓL|B1|🪤|Control your dog!
+check|ellenőriz|CSEK|A2|✅|Check your answers.
+pension|nyugdíj (NEM panzió)|PENSÖN|B1|🪤|He lives on a small pension.
+guesthouse|panzió|GESZTHAUSZ|B1|🏡|We stayed in a guesthouse.
+gymnasium|tornaterem (NEM gimnázium)|DZSIMNÉJZIÖM|B2|🪤|The school gymnasium.
+grammar school|gimnázium (kb.)|GREMER SZKÚL|B1|🏫|She goes to a grammar school.
+novel|regény (NEM novella)|NOVL|B1|🪤|A 500-page novel.
+short story|novella|SORT SZTORI|A2|📖|A short story by Kosztolányi.
+chef|szakács (NEM főnök)|SEF|B1|🪤|The chef cooked a great meal.
+boss|főnök|BOSZ|A2|👔|My boss is strict.
+fabric|anyag, szövet (NEM fabrika)|FEBRIK|B2|🪤|Cotton fabric.
+factory|gyár|FEKTORI|A2|🏭|A car factory.
+prospect|kilátás, esély (NEM prospektus)|PROSZPEKT|C1|🪤|Job prospects.
+brochure|prospektus|BRÓSER|B1|📰|A travel brochure.
+realise|rájön (NEM realizál)|RÍELÁJZ|B1|🪤|I realised I was late.
+receipt|nyugta (NEM recept)|RISZÍT|A2|🪤|Keep the receipt.
+recipe|recept (főzés)|RESZIPI|A2|📋|A recipe for pancakes.
+prescription|recept (orvosi)|PRISZKRIPSÖN|B1|💊|A doctor's prescription.
+billion|milliárd (NEM billió)|BILJÖN|B1|🪤|A billion people.
+ordinary|átlagos (NEM ordenáré)|ORDINERI|B1|🪤|An ordinary day.
+rude|durva, bunkó|RÚD|A2|😤|Don't be rude.
+`;
