@@ -42,4 +42,34 @@ smile|mosolyog; mosoly|SZMÁJL|A1|😊|She has a beautiful smile.
 cry|sír|KRÁJ|A2|😢|The baby cried all night.|laugh
 laugh|nevet|LÁF|A2|😂|We laughed at his jokes.|cry
 breathe|lélegzik|BRÍDZS|A2|😮‍💨|Breathe in slowly.
+forehead|homlok|FORID|B1|🤕|He has a scar on his forehead.
+cheek|arc (orca)|CSÍK|B1|😊|She kissed him on the cheek.
+chin|áll|CSIN|B1|🧔|He has a beard on his chin.
+jaw|állkapocs|DZSÓ|B1|🦷|He broke his jaw in a fight.
+throat|torok|SZRÓUT|B1|😷|I have a sore throat.
+elbow|könyök|ELBÓU|B1|💪|Don't put your elbows on the table.
+wrist|csukló|RISZT|B1|⌚|I wear my watch on my left wrist.
+palm|tenyér|PÁM|B1|✋|She read my palm.
+hip|csípő|HIP|B1|🧍|He hurt his hip when he fell.
+ankle|boka|ENKL|B1|🦶|I twisted my ankle.
+heel|sarok (láb)|HÍL|B1|👠|My heel hurts in these shoes.
+muscle|izom|MASZL|B1|💪|He has big muscles.
+lung|tüdő|LANG|B1|🫁|Smoking damages your lungs.
+liver|máj|LIVER|B1|🫀|Too much alcohol damages the liver.
+kidney|vese|KIDNI|B1|🫘|He needs a new kidney.
+spine|gerinc|SZPÁJN|B1|🦴|Sit up straight, it's good for your spine.
+skull|koponya|SZKAL|B1|💀|The skull protects the brain.
+nerve|ideg|NÖRV|B1|🧠|The nerve in my tooth hurts.
+sweat|izzad; izzadság|SZVET|B1|💦|I was sweating after the run.
+yawn|ásít|JÓN|B1|🥱|Stop yawning, it's rude!
+sneeze|tüsszent|SZNÍZ|B1|🤧|Cats make me sneeze.
+shiver|reszket, didereg|SIVER|B1|🥶|She was shivering with cold.
+nod|bólint|NOD|B1|🙂|He nodded and smiled.
+wave|integet|VÉJV|B1|👋|She waved goodbye.
+blink|pislog|BLINK|B1|😉|He didn't even blink.
+stare|bámul|SZTER|B1|😳|Don't stare at people.
+frown|ráncolja a homlokát|FRAUN|B1|😠|Why are you frowning?
+scratch|vakar|SZKRECS|B1|🐈|The cat scratched me.
+swallow|lenyel|SZVOLÓU|B1|💊|I can't swallow this big pill.
+bleed|vérzik|BLÍD|B1|🩸|My finger is bleeding.
 `;

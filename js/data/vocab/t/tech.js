@@ -43,4 +43,35 @@ radio|rádió|RÉJDIÓU|A1|📻|I listen to the radio in the car.
 machine|gép|MÖSÍN|A2|⚙️|This machine makes coffee.
 robot|robot|RÓUBOT|A2|🤖|Robots will do many jobs in the future.
 technology|technológia|TEKNOLÖDZSI|A2|🔬|Technology changes very fast.
+device|eszköz, készülék|DIVÁJSZ|B1|📱|Turn off all electronic devices.
+software|szoftver|SZOFTVER|B1|💿|Install the new software.
+hardware|hardver|HÁRDVER|B1|🖥️|The problem is with the hardware.
+install|telepít|INSZTÓL|B1|⬇️|Install the app on your phone.
+update|frissít; frissítés|APDÉJT|B1|🔄|Update your phone to the latest version.
+log in|bejelentkezik|LOG IN|B1|🔑|Log in with your email address.|log out
+log out|kijelentkezik|LOG AUT|B1|🚪|Don't forget to log out.|log in
+account|fiók (online)|ÖKAUNT|B1|👤|Create an account to continue.
+username|felhasználónév|JÚZERNÉJM|B1|👤|Enter your username and password.
+link|link, hivatkozás|LINK|B1|🔗|Click on the link in the email.
+attachment|csatolmány|ÖTECSMENT|B1|📎|I sent the photos as an attachment.
+browser|böngésző|BRAUZER|B1|🌐|Which browser do you use?
+search engine|keresőmotor|SZÖRCS ENDZSIN|B1|🔍|Google is the most popular search engine.
+network|hálózat|NETVÖRK|B1|🕸️|The network is down.
+connection|kapcsolat (internet)|KÖNEKSÖN|B1|📶|My internet connection is very slow.
+virus|vírus (számítógépes)|VÁJRÖSZ|B1|🦠|My computer has a virus.
+hacker|hekker|HEKER|B1|🧑‍💻|Hackers stole millions of passwords.
+data|adat(ok)|DÉJTÖ|B1|📊|Keep your data safe.
+storage|tárhely|SZTÓRIDZS|B1|💾|My phone has 128 GB of storage.
+cloud|felhő (online tárhely)|KLAUD|B1|☁️|I keep my photos in the cloud.
+screenshot|képernyőkép|SZKRÍNSOT|B1|📸|Take a screenshot and send it to me.
+selfie|szelfi|SZELFI|B1|🤳|Let's take a selfie!
+follower|követő|FOLÓUER|B1|👥|She has a million followers.
+share|megoszt|SER|B1|🔁|Share this video with your friends.
+comment|hozzászólás; hozzászól|KOMENT|B1|💬|Leave a comment below.
+subscribe|feliratkozik|SZÖBSZKRÁJB|B1|🔔|Subscribe to our channel.
+stream|közvetít, streamel|SZTRÍM|B1|📺|We stream films instead of watching TV.
+wireless|vezeték nélküli|VÁJERLESZ|B1|📶|Wireless headphones are very popular.
+digital|digitális|DIDZSITÖL|B1|💻|We live in a digital world.
+invention|találmány|INVENSÖN|B1|💡|The phone is a great invention.
+invent|feltalál|INVENT|B1|💡|Who invented the internet?
 `;

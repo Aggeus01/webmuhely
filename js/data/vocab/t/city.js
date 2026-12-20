@@ -44,4 +44,30 @@ in front of|előtt|IN FRANT OV|A1|🔜|Wait for me in front of the cinema.|behin
 noisy|zajos|NOJZI|A2|📢|The street is very noisy at night.|quiet
 quiet|csendes|KVÁJET|A1|🤫|It's a quiet street.|noisy
 crowded|zsúfolt|KRAUDID|A2|👥|The bus was very crowded.|empty
+suburb|kertváros, külváros|SZABÖRB|B1|🏘️|We live in a quiet suburb.
+outskirts|külterület, város széle|AUTSZKÖRTSZ|B1|🏭|The factory is on the outskirts of town.
+district|kerület|DISZTRIKT|B1|🗺️|I live in the 13th district.
+area|terület, környék|ERIÖ|B1|📍|This is a nice area.
+resident|lakos|REZIDENT|B1|🏠|The residents complained about the noise.
+local|helyi; helyi lakos|LÓUKÖL|B1|📍|Ask a local for directions.
+town hall|városháza|TAUN HÓL|B1|🏛️|The wedding was at the town hall.
+cathedral|székesegyház|KÖSZÍDRÖL|B1|⛪|We visited the cathedral in Esztergom.
+monument|emlékmű|MONJUMENT|B1|🗿|There's a famous monument in Heroes' Square.
+fountain|szökőkút|FAUNTIN|B1|⛲|Children are playing in the fountain.
+skyscraper|felhőkarcoló|SZKÁJSZKRÉJPER|B1|🏙️|New York is famous for its skyscrapers.
+car park|parkoló|KÁR PÁRK|B1|🅿️|The car park is full.
+pedestrian|gyalogos|PIDESZTRIÖN|B1|🚶|This street is for pedestrians only.
+crossing|átkelő, zebra|KROSZING|B1|🚸|Cross the road at the crossing.
+roundabout|körforgalom|RAUNDÖBAUT|B1|🔄|Take the second exit at the roundabout.
+sign|tábla, jel|SZÁJN|B1|🪧|Follow the signs to the centre.
+direction|irány|DIREKSÖN|B1|🧭|Can you give me directions to the station?
+landmark|nevezetesség, tájékozódási pont|LENDMÁRK|B1|🗼|The Parliament is Budapest's best-known landmark.
+nightlife|éjszakai élet|NÁJTLÁJF|B1|🌃|The city has a great nightlife.
+public transport|tömegközlekedés|PABLIK TRENSZPÓRT|B1|🚌|Public transport is cheap here.
+population|népesség|POPJULÉJSÖN|B1|👥|The population of the city is 200,000.
+urban|városi|ÖRBÖN|B1|🏙️|Urban life is very busy.|rural
+rural|vidéki|RÚRÖL|B1|🌾|She grew up in a rural area.|urban
+historic|történelmi|HISZTORIK|B1|🏛️|The historic centre is beautiful.
+lively|élénk, nyüzsgő|LÁJVLI|B1|🎉|It's a lively part of town.|quiet
+polluted|szennyezett|PÖLÚTID|B1|🏭|The air in the city is very polluted.|clean
 `;

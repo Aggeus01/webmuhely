@@ -56,4 +56,36 @@ short|alacsony; rövid|SÓRT|A1|📏|She's short and has dark hair.|tall
 beautiful|gyönyörű, szép|BJÚTIFUL|A1|🌸|What a beautiful baby!|ugly
 handsome|jóképű|HENSZÖM|A2|🤵|Her husband is very handsome.|ugly
 hair|haj|HER|A1|💇|She has long blonde hair.
+relative|rokon|RELÖTIV|B1|👪|All our relatives came to the wedding.
+relationship|kapcsolat|RILÉJSÖNSIP|B1|💞|They have a good relationship.
+partner|partner, élettárs|PÁRTNER|B1|💑|Is your partner coming to the party?
+nephew|unokaöcs|NEFJÚ|B1|👦|My nephew is starting school this year.
+niece|unokahúg|NÍSZ|B1|👧|My niece lives in Canada.
+twin|iker|TVIN|B1|👯|Are you twins? You look the same!
+stepmother|mostohaanya|SZTEPMADZSER|B1|👩|He lives with his father and stepmother.
+mother-in-law|anyós|MADZSER IN LÓ|B1|👵|My mother-in-law is a great cook.
+ancestor|ős|ENSZESZTER|B1|🌳|My ancestors came from Transylvania.
+generation|nemzedék|DZSENERÉJSÖN|B1|👴👦|Three generations live in this house.
+childhood|gyerekkor|CSÁJLDHUD|B1|🧸|I had a happy childhood.
+grow up|felnő|GRÓU AP|B1|🌱|I grew up in a small village.
+bring up|felnevel|BRING AP|B1|👪|She was brought up by her grandparents.
+look after|vigyáz valakire|LUK ÁFTER|B1|🧑‍🍼|Can you look after my children tonight?
+get on with|kijön valakivel|GET ON VISZ|B1|🤝|I get on well with my sister.
+take after|hasonlít (szülőre)|TÉJK ÁFTER|B1|👨‍👦|He takes after his father.
+get married|összeházasodik|GET MERID|B1|💍|They got married last summer.
+divorced|elvált|DIVÓRSZT|B1|💔|My parents are divorced.
+engaged|jegyes|INGÉJDZSD|B1|💍|They got engaged at Christmas.
+couple|pár|KAPL|B1|💑|They're a lovely couple.
+stranger|idegen (ember)|SZTRÉJNDZSER|B1|🕵️|Don't talk to strangers.
+crowd|tömeg|KRAUD|B1|👥|There was a huge crowd at the concert.
+appearance|külső, megjelenés|EPÍRENSZ|B1|🪞|Don't judge people by their appearance.
+curly|göndör|KÖRLI|B1|👩‍🦱|She has long curly hair.|straight
+straight|egyenes (haj)|SZTRÉJT|B1|👱|He has short straight hair.|curly
+bald|kopasz|BÓLD|B1|👨‍🦲|My grandfather is bald.
+slim|karcsú|SZLIM|B1|🧍|She's tall and slim.|overweight
+overweight|túlsúlyos|ÓUVERVÉJT|B1|⚖️|The doctor said I'm a bit overweight.|slim
+pretty|csinos|PRITI|B1|🌸|What a pretty girl!
+good-looking|jóképű, csinos|GUD LUKING|B1|😎|He's very good-looking.
+elderly|idős|ELDERLI|B1|👵|An elderly woman asked me for help.
+middle-aged|középkorú|MIDL ÉJDZSD|B1|🧔|A middle-aged man was waiting outside.
 `;

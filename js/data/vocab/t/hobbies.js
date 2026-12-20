@@ -46,4 +46,34 @@ go out|szórakozni megy|GÓU AUT|A2|🌃|We go out on Friday nights.
 meet|találkozik|MÍT|A1|🤝|Let's meet at six.
 join|csatlakozik|DZSOJN|A2|🙋|I joined a dance club.
 club|klub|KLAB|A2|🏓|I'm a member of a chess club.
+leisure|szabadidő|LEZSER|B1|🛋️|What do you do in your leisure time?
+interest|érdeklődési kör|INTRESZT|B1|❤️|What are your interests?
+take up|belekezd (hobbiba)|TÉJK AP|B1|🎸|I've taken up yoga.
+be into|odavan valamiért|BÍ INTU|B1|🤩|I'm really into jazz.
+keen on|lelkes valami iránt|KÍN ON|B1|😍|She's keen on photography.
+crazy about|megőrül valamiért|KRÉJZI ÖBAUT|B1|🤪|He's crazy about football.
+instrument|hangszer|INSZTRUMENT|B1|🎻|Do you play an instrument?
+choir|kórus|KVÁJER|B1|🎶|She sings in a choir.
+album|album|ELBÖM|B1|💿|Their new album is great.
+lyrics|dalszöveg|LIRIKSZ|B1|📝|I don't understand the lyrics.
+audience|közönség|ÓDIENSZ|B1|👏|The audience loved the show.
+performance|előadás|PÖRFÓRMENSZ|B1|🎭|The performance starts at seven.
+drama|dráma, színmű|DRÁMÖ|B1|🎭|We studied a drama by Shakespeare.
+stage|színpad|SZTÉJDZS|B1|🎤|The band came on stage.
+director|rendező|DIREKTER|B1|🎬|Who is the director of this film?
+character|szereplő|KERIKTER|B1|🦸|Who's your favourite character?
+plot|cselekmény|PLOT|B1|📖|The plot was very exciting.
+novel|regény|NOVL|B1|📕|I'm reading a novel by Jókai.
+author|szerző|ÓSZER|B1|✍️|Who is the author of this book?
+poem|vers|PÓUIM|B1|📜|We learned a poem by Petőfi.
+comedy|vígjáték|KOMEDI|B1|😂|Let's watch a comedy.
+horror film|horrorfilm|HORER FILM|B1|👻|I can't watch horror films alone.
+documentary|dokumentumfilm|DOKJUMENTERI|B1|🎥|We watched a documentary about whales.
+series|sorozat|SZÍRÍZ|B1|📺|I'm watching a new series on Netflix.
+episode|epizód, rész|EPISZÓUD|B1|📺|I watched three episodes last night.
+board game|társasjáték|BÓRD GÉJM|B1|🎲|We play board games on Sunday evenings.
+hiking|túrázás|HÁJKING|B1|🥾|We went hiking in the Bükk.
+knit|köt (kötőtűvel)|NIT|B1|🧶|My grandma taught me to knit.
+craft|kézművesség|KRÁFT|B1|✂️|The kids love arts and crafts.
+amateur|amatőr|EMÖTÖR|B1|📷|He's an amateur photographer.|professional
 `;

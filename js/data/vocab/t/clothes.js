@@ -46,4 +46,34 @@ fashionable|divatos|FESÖNÖBL|A2|🕶️|Those boots are very fashionable.|old-
 comfortable|kényelmes|KAMFTÖBL|A2|🛋️|These shoes are very comfortable.|uncomfortable
 tight|szűk|TÁJT|A2|🤏|These jeans are too tight.|loose
 loose|bő, laza|LÚSZ|A2|👘|I like loose clothes in summer.|tight
+outfit|öltözék, szett|AUTFIT|B1|👗|I love your outfit!
+blouse|blúz|BLAUZ|B1|👚|She wore a white silk blouse.
+cardigan|kardigán|KÁRDIGÖN|B1|🧥|Take a cardigan, it may get cold.
+hoodie|kapucnis pulóver|HUDI|B1|🧥|He always wears a black hoodie.
+raincoat|esőkabát|RÉJNKÓUT|B1|🧥|Wear your raincoat, it's pouring.
+underwear|alsónemű|ANDERVER|B1|🩲|Pack enough underwear for a week.
+tights|harisnyanadrág|TÁJTSZ|B1|🧦|She wore black tights.
+slippers|papucs (házi)|SZLIPERZ|B1|🥿|Put on your slippers.
+sandals|szandál|SZENDLZ|B1|🩴|I wear sandals in summer.
+high heels|magassarkú|HÁJ HÍLZ|B1|👠|She can't walk in high heels.
+sleeve|ujj (ruhán)|SZLÍV|B1|👕|A shirt with short sleeves.
+collar|gallér|KOLER|B1|👔|The collar is too tight.
+zip|cipzár|ZIP|B1|🤐|The zip on my jacket is broken.
+label|címke|LÉJBL|B1|🏷️|Read the label before you wash it.
+fit|jó (méretben) valakire|FIT|B1|👖|These jeans don't fit me.
+look good on|jól áll valakin|LUK GUD ON|B1|💃|That dress looks good on you.
+match|illik hozzá (színben)|MECS|B1|🎨|Your shoes don't match your bag.
+go with|illik valamihez|GÓU VISZ|B1|👔|Does this tie go with my shirt?
+dress up|kiöltözik|DRESZ AP|B1|🤵|We dressed up for the party.
+get changed|átöltözik|GET CSÉJNDZSD|B1|👕|I need to get changed before dinner.
+casual|hétköznapi, laza (ruha)|KEZSUÖL|B1|👕|I prefer casual clothes.|formal
+formal|elegáns, hivatalos|FÓRMÖL|B1|🤵|You need formal clothes for the wedding.|casual
+striped|csíkos|SZTRÁJPT|B1|🦓|He's wearing a striped T-shirt.
+spotted|pöttyös|SZPOTID|B1|🐞|A red spotted dress.
+checked|kockás|CSEKT|B1|🏁|A checked shirt.
+plain|egyszínű, sima|PLÉJN|B1|⬜|I prefer plain T-shirts without logos.
+second-hand|használt|SZEKÖND HEND|B1|♻️|I buy a lot of second-hand clothes.|new
+brand|márka|BREND|B1|🏷️|What's your favourite brand?
+designer|tervező; márkás|DIZÁJNER|B1|👜|She only buys designer bags.
+jewellery|ékszer|DZSÚELRI|B1|💍|She doesn't wear much jewellery.
 `;

@@ -46,4 +46,34 @@ hot|forró|HOT|A1|🔥|Be careful, the soup is very hot.|cold
 cold|hideg|KÓULD|A1|🧊|Would you like a cold drink?|hot
 empty|üres|EMPTI|A2|🫙|The bottle is empty.|full
 full|teli; jóllakott|FUL|A2|🥛|The glass is full. / I'm full, thanks.|empty
+cooker|tűzhely|KUKER|B1|🔥|Put the pan on the cooker.
+microwave|mikró|MÁJKRÓUVÉJV|B1|📦|Heat the soup in the microwave.
+dishwasher|mosogatógép|DISVOSER|B1|🍽️|Put the plates in the dishwasher.
+kettle|vízforraló|KETL|B1|🫖|Put the kettle on, let's have some tea.
+toaster|kenyérpirító|TÓUSZTER|B1|🍞|The toaster is broken.
+frying pan|serpenyő|FRÁJING PEN|B1|🍳|Heat the oil in a frying pan.
+saucepan|lábas|SZÓSZPEN|B1|🍲|Boil the milk in a small saucepan.
+tray|tálca|TRÉJ|B1|🍱|The waiter brought our drinks on a tray.
+napkin|szalvéta|NEPKIN|B1|🧻|Could I have a napkin, please?
+jar|befőttesüveg|DZSÁR|B1|🫙|A jar of honey.
+tin|konzerv(doboz)|TIN|B1|🥫|Open a tin of tomatoes.
+packet|csomag (kicsi)|PEKIT|B1|📦|A packet of biscuits, please.
+peel|meghámoz|PÍL|B1|🍎|Peel the potatoes.
+chop|felaprít|CSOP|B1|🔪|Chop the onions into small pieces.
+grate|lereszel|GRÉJT|B1|🧀|Grate some cheese on top.
+stir|megkever|SZTÖR|B1|🥄|Stir the soup from time to time.
+pour|önt|PÓR|B1|🫗|Pour the milk into the bowl.
+roast|süt (egészben, sütőben)|RÓUSZT|B1|🍗|We roast a chicken every Sunday.
+grill|grillez|GRIL|B1|🔥|Grill the fish for ten minutes.
+heat|melegít|HÍT|B1|♨️|Heat the oil in a pan.
+melt|megolvaszt; elolvad|MELT|B1|🧈|Melt the butter in a pan.
+serve|tálal, felszolgál|SZÖRV|B1|🍽️|Serve the soup hot.
+book a table|asztalt foglal|BUK Ö TÉJBL|B1|📞|I'd like to book a table for four.
+takeaway|elvitelre (étel)|TÉJKÖVÉJ|B1|🥡|Let's get a takeaway tonight.
+service|kiszolgálás|SZÖRVISZ|B1|🛎️|The food was good but the service was slow.
+diet|diéta, étrend|DÁJET|B1|🥗|I'm on a diet.
+leftovers|maradék (étel)|LEFTÓUVERZ|B1|🍱|We had the leftovers for lunch.
+recipe book|szakácskönyv|RESZIPI BUK|B1|📖|My mum has a big recipe book.
+fizzy|szénsavas|FIZI|B1|🥤|I don't drink fizzy drinks.|still
+still|szénsavmentes|SZTIL|B1|💧|Still or sparkling water?|sparkling
 `;

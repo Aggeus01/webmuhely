@@ -45,4 +45,35 @@ I'm just looking.|Csak nézelődöm.|ÁJM DZSASZT LUKING|A2|👀|"Can I help you
 return|visszavisz, visszaküld|RITÖRN|A2|↩️|I want to return these shoes.
 refund|visszatérítés|RÍFAND|A2|💶|Can I have a refund?
 online|online, interneten|ONLÁJN|A2|💻|I buy most of my books online.
+bargain|alku, jó vétel|BÁRGIN|B1|💰|This jacket was a real bargain.
+brand-new|vadonatúj|BREND NJÚ|B1|✨|I bought a brand-new laptop.
+department store|áruház|DIPÁRTMENT SZTÓR|B1|🏬|Harrods is a famous department store.
+chain|üzletlánc|CSÉJN|B1|🔗|It's a big supermarket chain.
+branch|fiók (üzlet, bank)|BRÁNCS|B1|🏦|The bank has a branch in every town.
+stock|készlet|SZTOK|B1|📦|Sorry, it's out of stock.
+deliver|kiszállít|DILIVER|B1|🚚|They deliver the next day.
+delivery|szállítás, kiszállítás|DILIVERI|B1|📦|Delivery is free over 10,000 forints.
+order|megrendel|ÓRDER|B1|🛒|I ordered a new phone online.
+complaint|panasz|KÖMPLÉJNT|B1|📝|I'd like to make a complaint.
+guarantee|garancia|GERÖNTÍ|B1|📜|The TV has a two-year guarantee.
+exchange|kicserél|IKSZCSÉJNDZS|B1|🔁|Can I exchange this for a bigger size?
+faulty|hibás|FÓLTI|B1|⚠️|The charger was faulty.
+afford|megengedheti magának (anyagilag)|EFÓRD|B1|💸|I can't afford a new car.
+budget|költségvetés, keret|BADZSIT|B1|📊|What's your budget?
+loan|kölcsön, hitel|LÓUN|B1|🏦|We took out a loan for the car.
+borrow|kölcsönkér|BORÓU|B1|🤲|Can I borrow some money?|lend
+lend|kölcsönad|LEND|B1|🤝|Can you lend me 1000 forints?|borrow
+owe|tartozik|ÓU|B1|💳|You owe me 5000 forints.
+debt|adósság|DET|B1|📉|He's in debt.
+bill|számla (rezsi)|BIL|B1|🧾|We have to pay the electricity bill.
+account|számla (bank)|ÖKAUNT|B1|🏦|I'd like to open a bank account.
+withdraw|pénzt vesz fel|VIDZSDRÓ|B1|🏧|I need to withdraw some cash.
+currency|pénznem, valuta|KARÖNSZI|B1|💱|The Hungarian currency is the forint.
+exchange rate|árfolyam|IKSZCSÉJNDZS RÉJT|B1|💱|What's the exchange rate today?
+tax|adó|TEKSZ|B1|🧾|The price includes tax.
+value|érték|VELJÚ|B1|💎|Good value for money.
+worth|ér valamennyit|VÖRSZ|B1|💰|The ring is worth a lot of money.
+reasonable|elfogadható (ár)|RÍZNÖBL|B1|👍|The prices are very reasonable.
+pricey|drágácska|PRÁJSZI|B1|💸|It's nice but a bit pricey.
+window shopping|nézelődés a kirakatoknál|VINDÓU SOPING|B1|🪟|We went window shopping.
 `;

@@ -41,4 +41,33 @@ pollution|szennyezés|PÖLÚSÖN|A2|🏭|Air pollution is a big problem in citie
 recycle|újrahasznosít|RÍSZÁJKL|A2|♻️|We recycle paper and plastic.
 rubbish|szemét|RABIS|A2|🗑️|Don't leave rubbish on the beach.
 grow|nő; termeszt|GRÓU|A2|🌱|We grow vegetables in our garden.
+landscape|táj|LENDSZKÉJP|B1|🏞️|The landscape here is beautiful.
+scenery|tájkép, látvány|SZÍNERI|B1|🌄|We stopped to admire the scenery.
+coast|tengerpart, part|KÓUSZT|B1|🌊|We drove along the coast.
+shore|part (tó, tenger)|SÓR|B1|🏖️|We walked along the shore.
+bay|öböl|BÉJ|B1|🏝️|The boat sailed into the bay.
+wave|hullám|VÉJV|B1|🌊|The waves were very high.
+stream|patak|SZTRÍM|B1|💧|A small stream runs through the garden.
+pond|tavacska|POND|B1|🦆|There are fish in the pond.
+peak|csúcs|PÍK|B1|🏔️|We reached the peak at noon.
+slope|lejtő|SZLÓUP|B1|⛷️|The ski slopes were crowded.
+cliff|szikla(fal)|KLIF|B1|🧗|Don't go too near the edge of the cliff.
+volcano|vulkán|VOLKÉJNÓU|B1|🌋|Etna is an active volcano.
+earthquake|földrengés|ÖRSZKVÉJK|B1|🌍|There was a small earthquake last night.
+flood|árvíz|FLAD|B1|🌊|The flood destroyed many houses.
+branch|ág|BRÁNCS|B1|🌿|A bird is sitting on the branch.
+root|gyökér|RÚT|B1|🌱|The roots of the tree are very deep.
+seed|mag|SZÍD|B1|🌰|Plant the seeds in spring.
+bush|bokor|BUS|B1|🌳|There's a bird's nest in that bush.
+oak|tölgy|ÓUK|B1|🌳|There's an old oak tree in the park.
+pine|fenyő|PÁJN|B1|🌲|The forest is full of pine trees.
+wildlife|vadvilág, élővilág|VÁJLDLÁJF|B1|🦌|The park is famous for its wildlife.
+natural|természetes|NECSRÖL|B1|🌿|This juice is 100% natural.|artificial
+planet|bolygó|PLENIT|B1|🪐|We must protect our planet.
+global warming|globális felmelegedés|GLÓUBÖL VÓRMING|B1|🌡️|Global warming is melting the ice.
+energy|energia|ENERDZSI|B1|⚡|Solar energy is clean.
+solar|nap-, napenergiás|SZÓULER|B1|☀️|We have solar panels on the roof.
+waste|hulladék; pazarol|VÉJSZT|B1|🗑️|Don't waste water.
+protect|véd|PRÖTEKT|B1|🛡️|We must protect the forests.
+destroy|elpusztít|DISZTROJ|B1|💥|The fire destroyed the forest.
 `;

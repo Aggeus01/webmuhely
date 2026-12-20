@@ -34,4 +34,29 @@ winter|tél|VINTER|A1|⛄|It snows in winter.
 climate|éghajlat|KLÁJMIT|A2|🌍|The climate is changing.
 umbrella|esernyő|AMBRELÖ|A1|☂️|Don't forget your umbrella.
 shine|süt (a nap), ragyog|SÁJN|A2|☀️|The sun is shining.
+shower|zápor|SAUER|B1|🌦️|There will be showers in the afternoon.
+pour|zuhog (eső)|PÓR|B1|🌧️|It's pouring with rain.
+drizzle|szemerkél|DRIZL|B1|🌦️|It's only drizzling, we don't need an umbrella.
+breeze|szellő|BRÍZ|B1|🍃|There's a nice cool breeze.
+hail|jégeső|HÉJL|B1|🧊|The hail damaged the cars.
+frost|fagy, dér|FROSZT|B1|❄️|There was frost on the grass this morning.
+heatwave|hőség, kánikula|HÍTVÉJV|B1|🥵|There's a heatwave in Europe.
+humid|párás|HJÚMID|B1|💦|It's hot and humid today.|dry
+mild|enyhe|MÁJLD|B1|🌤️|The winter was very mild this year.|severe
+chilly|hűvös, csípős|CSILI|B1|🥶|It's a bit chilly this morning.
+boiling|tűző hőség (forró)|BOJLING|B1|🔥|It's boiling today!|freezing
+clear|tiszta, derült|KLÍR|B1|🌌|The sky is clear tonight.|cloudy
+bright|napos, világos|BRÁJT|B1|☀️|It's a bright sunny day.
+gloomy|borongós|GLÚMI|B1|🌫️|It's a gloomy, grey day.
+blow|fúj (szél)|BLÓU|B1|💨|The wind is blowing hard.
+melt|elolvad|MELT|B1|☀️|The snow is melting.|freeze
+freeze|megfagy|FRÍZ|B1|🧊|The lake froze last winter.|melt
+temperature|hőmérséklet|TEMPRÖCSÖR|B1|🌡️|The temperature dropped below zero.
+below zero|fagypont alatt|BILÓU ZÍRÓU|B1|🥶|It's five degrees below zero.
+snowflake|hópehely|SZNÓUFLÉJK|B1|❄️|Every snowflake is different.
+puddle|tócsa|PADL|B1|💧|The kids love jumping in puddles.
+sunshine|napsütés|SZANSÁJN|B1|🌞|Let's enjoy the sunshine.
+mist|pára, könnyű köd|MISZT|B1|🌫️|There was mist over the lake.
+hurricane|hurrikán|HARIKÖN|B1|🌀|The hurricane hit Florida.
+drought|aszály|DRAUT|B1|🏜️|The drought killed the crops.
 `;
