@@ -110,4 +110,20 @@ road rage|közúti agresszió|RÓUD RÉJDZS|C1|😡|He was a victim of road rage
 fatality|halálos áldozat|FÖTELITI|C1|⚫|Road fatalities have fallen.
 derail|kisiklik|DIRÉJL|C1|🚆|The train derailed near the station.
 capsize|felborul (hajó)|KEPSZÁJZ|C1|🚣|The boat capsized in the storm.
+airport|repülőtér|ERPORT|A1|🛫|We arrived at the airport early.
+station|állomás|SZTÉJSÖN|A1|🚉|The station is near my house.
+traffic lights|közlekedési lámpa|TREFIK LÁJTSZ|A2|🚦|Stop at the traffic lights.
+road sign|közlekedési tábla|RÓD SZÁJN|A2|🪧|Read the road signs.
+scooter|roller|SZKÚTER|A2|🛴|He rides a scooter to school.
+helicopter|helikopter|HELIKOPTER|A2|🚁|A helicopter flew over us.
+subway|metró (US)|SZABVÉJ|A2|🚇|Take the subway downtown.
+backseat|hátsó ülés|BEKSZÍT|B1|💺|The kids sat in the backseat.
+boarding pass|beszállókártya|BORDING PÁSZ|B1|🎫|Show your boarding pass.
+departure|indulás|DIPÁRCSER|B1|🛫|Departure is at 10:15.|arrival
+arrival|érkezés|ERÁJVL|B1|🛬|The arrival hall.|departure
+turbulence|légörvény|TÖRBJULENSZ|B2|✈️|There was turbulence during the flight.
+layover|átszállás (hosszabb)|LÉJÓVER|B2|⏳|We had a six-hour layover in Dubai.
+roadside|útszél|RÓDSZÁJD|B2|🛣️|We stopped at a roadside café.
+fuel consumption|üzemanyag-fogyasztás|FJÚL KONSZAMPSÖN|C1|⛽|This car has low fuel consumption.
+public transport card|bérlet, utazókártya|PABLIK TRENSZPORT KÁRD|B1|💳|Top up your public transport card.
 `;

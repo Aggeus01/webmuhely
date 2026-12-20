@@ -35,4 +35,36 @@ It is widely believed that...|Széles körben úgy tartják…|IT IZ VÁJDLI BIL
 There is no doubt that...|Kétségtelen, hogy…|DZSER IZ NÓU DAUT DZSET|B2|✅|There is no doubt that smoking is harmful.
 All things considered...|Mindent egybevetve…|ÓL SZINGZ KÖNSZIDERD|C1|⚖️|All things considered, it was a success.
 It could be argued that...|Érvelhetünk úgy, hogy…|IT KUD BÍ ÁRGJÚD DZSET|C1|🗣️|It could be argued that tests are unfair.
+Hi Tom,|Szia Tom! (levél eleje)|HÁJ TOM|A1|👋|Hi Tom, how are you?
+How are you?|Hogy vagy?|HAU ÁR JÚ|A1|🙂|How are you? I hope you're well.
+See you soon!|Hamarosan találkozunk!|SZÍ JÚ SZÚN|A1|👋|See you soon! Love, Anna
+Thanks for your email.|Köszi az e-mailed.|TENKSZ FOR JOR ÍMÉJL|A2|📧|Thanks for your email. It was great to hear from you.
+I hope you are well.|Remélem, jól vagy.|ÁJ HÓP JÚ ÁR VEL|A2|🙏|I hope you and your family are well.
+Guess what!|Képzeld!|GESZ VOT|A2|😮|Guess what! I've got a new job.
+Let me know.|Szólj!|LET MÍ NÓ|A2|📩|Let me know if you can come.
+I can't wait to see you.|Alig várom, hogy lássalak.|ÁJ KÁNT VÉJT TU SZÍ JÚ|A2|🤗|I can't wait to see you in summer.
+Take care!|Vigyázz magadra!|TÉJK KER|A2|💛|Take care! Bye for now.
+Bye for now.|Egyelőre ennyi.|BÁJ FOR NAU|A2|✋|That's all my news. Bye for now.
+I'm sorry to hear that...|Sajnálattal hallom, hogy...|ÁJM SZORI TU HÍR DZET|B1|😔|I'm sorry to hear that you were ill.
+Congratulations on...|Gratulálok ...-hoz|KONGREJCSULÉJSÖNZ ON|B1|🎉|Congratulations on your new job!
+I'm writing to tell you...|Azért írok, hogy elmondjam...|ÁJM RÁJTING TU TEL JÚ|B1|✍️|I'm writing to tell you about my holiday.
+Would you like to...?|Lenne kedved ...?|VUD JÚ LÁJK TU|A2|❓|Would you like to come with us?
+By the way,...|Apropó, ...|BÁJ DZE VÉJ|B1|💡|By the way, have you seen Kate?
+I am writing in response to...|...-ra válaszul írok|ÁJ EM RÁJTING IN RISZPONSZ TU|B2|📨|I am writing in response to your advertisement.
+I would like to draw your attention to...|Szeretném felhívni a figyelmét ...-ra|ÁJ VUD LÁJK TU DRÓ JOR ETENSÖN TU|C1|📌|I would like to draw your attention to a problem.
+I am afraid that...|Attól tartok, hogy...|ÁJ EM EFRÉJD DZET|B1|😬|I am afraid that I cannot attend.
+I would be most grateful if you could...|Nagyon hálás lennék, ha...|ÁJ VUD BÍ MÓSZT GRÉJTFUL IF JÚ KUD|B2|🙏|I would be most grateful if you could reply soon.
+Please do not hesitate to...|Kérem, ne habozzon ...|PLÍZ DÚ NOT HEZITÉJT TU|B2|📞|Please do not hesitate to call me.
+I trust that...|Bízom benne, hogy...|ÁJ TRASZT DZET|C1|🤝|I trust that you will solve the problem.
+I would like to point out that...|Szeretném kiemelni, hogy...|ÁJ VUD LÁJK TU POJNT AUT DZET|B2|👉|I would like to point out that the room was dirty.
+Unfortunately,...|Sajnos, ...|ANFORCSUNETLI|A2|😕|Unfortunately, the hotel was full.
+Firstly,...|Először is, ...|FÖRSZTLI|B1|1️⃣|Firstly, the food was cold.
+Secondly,...|Másodszor, ...|SZEKENDLI|B1|2️⃣|Secondly, the staff were rude.
+Lastly,...|Végül, ...|LÁSZTLI|B1|🔚|Lastly, I would like a refund.
+Please accept my apologies.|Kérem, fogadja bocsánatkérésemet.|PLÍZ EKSZEPT MÁJ EPOLODZSIZ|B2|🙇|Please accept my apologies for the delay.
+I am available for an interview...|Interjúra rendelkezésre állok...|ÁJ EM EVÉJLEBL FOR EN INTERVJÚ|B2|🗓️|I am available for an interview at any time.
+I have experience in...|Tapasztalatom van ...-ban|ÁJ HEV IKSZPÍRIENSZ IN|B1|💼|I have experience in customer service.
+I am confident that...|Biztos vagyok benne, hogy...|ÁJ EM KONFIDENT DZET|B2|😎|I am confident that I would be a good fit.
+On balance,...|Mindent egybevetve, ...|ON BELENSZ|C1|⚖️|On balance, the advantages outweigh the disadvantages.
+I firmly believe that...|Szilárdan hiszem, hogy...|ÁJ FÖRMLI BILÍV DZET|B2|💪|I firmly believe that school uniforms are useful.
 `;

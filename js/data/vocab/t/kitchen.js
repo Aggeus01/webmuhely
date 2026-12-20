@@ -121,4 +121,22 @@ connoisseur|ínyenc, szakértő|KONÖSZÖR|C1|🧐|He's a wine connoisseur.
 vintage|évjárat|VINTIDZS|C1|🍾|This is a 1999 vintage.
 à la carte|étlapról (rendelve)|Á LÁ KÁRT|C1|📋|We ordered à la carte.
 gratuity|borravaló (hivatalos)|GRÖTJÚITI|C1|💶|A 10% gratuity is added to the bill.
+breakfast|reggeli|BREKFESZT|A1|🍳|I have breakfast at seven.
+lunch|ebéd|LANCS|A1|🥪|What's for lunch?
+dinner|vacsora|DINER|A1|🍝|Dinner is ready!
+snack|nassolnivaló|SZNEK|A2|🍿|A healthy snack.
+salt|só|SZÓLT|A1|🧂|Pass the salt, please.
+pepper|bors|PEPER|A1|🌶️|Add salt and pepper.
+sugar|cukor|SUGER|A1|🍬|No sugar, thanks.
+delicious|finom|DILISÖSZ|A2|😋|This cake is delicious.|disgusting
+disgusting|undorító|DISZGASZTING|B1|🤢|The food was disgusting.|delicious
+spicy|csípős|SZPÁJSZI|A2|🌶️|I love spicy food.|mild
+sour|savanyú|SZAUER|A2|🍋|Lemons are sour.|sweet
+bitter|keserű|BITER|B1|☕|Black coffee is bitter.
+lid|fedő|LID|B1|🍲|Put the lid on the pot.
+sink|mosogató|SZINK|A2|🚰|The dishes are in the sink.
+tap|csap|TEP|A2|🚿|Turn off the tap.
+bin bag|szemeteszsák|BIN BEG|B1|🗑️|We need more bin bags.
+oven glove|edényfogó kesztyű|AVN GLAV|B2|🧤|Use an oven glove!
+food processor|konyhai robotgép|FÚD PRÓSZESZER|B2|⚙️|Mix it in the food processor.
 `;

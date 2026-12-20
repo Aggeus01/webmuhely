@@ -125,4 +125,15 @@ streamline|egyszerűsít, hatékonnyá tesz|SZTRÍMLÁJN|C1|⚙️|We need to st
 unwind|kikapcsolódik|ANVÁJND|C1|🧘|Yoga helps me unwind.
 dawdle|piszmog, kószál|DÓDL|C1|🐌|Don't dawdle, we're late!
 fritter away|elfecsérel|FRITER EVÉJ|C1|💸|He frittered away his savings.
+brush your teeth|fogat mos|BRAS JOR TÍT|A1|🪥|Brush your teeth twice a day.
+have lunch|ebédel|HEV LANCS|A1|🥪|We have lunch at noon.
+take a nap|szundít|TÉJK E NEP|A2|😴|I take a nap after lunch.
+walk the dog|sétáltatja a kutyát|VÓK DZE DOG|A2|🐕|I walk the dog every morning.
+check emails|átnézi az e-maileket|CSEK ÍMÉJLZ|A2|📧|I check emails at work.
+lay the table|megteríti az asztalt|LÉJ DZE TÉJBL|B1|🍽️|Can you lay the table?
+clear the table|leszedi az asztalt|KLÍR DZE TÉJBL|B1|🧽|Clear the table after dinner.
+do the ironing|vasal|DÚ DZI ÁJENING|B1|🧺|I do the ironing on Sundays.
+stay up late|sokáig fennmarad|SZTÉJ AP LÉJT|B1|🌙|I stayed up late watching films.
+daydream|álmodozik|DÉJDRÍM|B2|💭|Stop daydreaming!
+to-do list|teendőlista|TU DÚ LISZT|B1|📝|I make a to-do list every day.
 `;

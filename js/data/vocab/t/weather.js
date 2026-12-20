@@ -109,4 +109,10 @@ it's getting dark|sötétedik|ITSZ GETING DÁRK|A2|🌆|It's getting dark early.
 dull|borongós, szürke|DAL|B2|🌥️|It was a dull, grey day.
 pleasant|kellemes|PLEZENT|B1|🙂|The weather is pleasant today.
 soaked|bőrig ázott|SZÓKT|B2|💦|I got soaked in the rain.
+sky|ég, égbolt|SZKÁJ|A1|🌤️|The sky is blue.
+sun|nap|SZAN|A1|☀️|The sun is shining.
+it's raining|esik az eső|ITSZ RÉJNING|A1|🌧️|Take an umbrella, it's raining.
+it's snowing|esik a hó|ITSZ SZNÓING|A1|🌨️|Look! It's snowing!
+weather app|időjárás-alkalmazás|VEDZER EP|A2|📱|Check the weather app.
+lightning rod|villámhárító|LÁJTNING ROD|C1|⚡|The church has a lightning rod.
 `;

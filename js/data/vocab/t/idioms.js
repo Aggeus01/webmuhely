@@ -71,4 +71,21 @@ a wild goose chase|hiábavaló hajsza|E VÁJLD GÚSZ CSÉJSZ|C1|🪿|It was a wi
 leave no stone unturned|minden követ megmozgat|LÍV NÓ SZTÓN ANTÖRND|C1|🪨|The police left no stone unturned.
 to be on the same page|egy hullámhosszon van|TU BÍ ON DZE SZÉJM PÉJDZS|B2|📄|Let's make sure we're on the same page.
 read between the lines|a sorok között olvas|RÍD BITVÍN DZE LÁJNZ|B2|📜|You have to read between the lines.
+a piece of the action|részesedés a buliból|E PÍSZ OV DZI EKSÖN|C1|🎬|Everyone wants a piece of the action.
+it's up to you|rajtad múlik|ITSZ AP TU JÚ|A2|🤷|Pizza or pasta? It's up to you.
+no way!|szó sem lehet róla! / ne már!|NÓ VÉJ|A2|🙅|No way! I don't believe you.
+take it easy|nyugi, lazíts|TÉJK IT ÍZI|A2|😌|Take it easy, it's not a problem.
+never mind|nem baj|NEVER MÁJND|A2|🤗|Never mind, we can try again.
+I'm all ears|csupa fül vagyok|ÁJM ÓL ÍRZ|B1|👂|Tell me everything, I'm all ears.
+make up your mind|döntsd el|MÉJK AP JOR MÁJND|B1|🤔|Make up your mind!
+the early bird catches the worm|ki korán kel, aranyat lel|DZI ÖRLI BÖRD KECSIZ DZE VÖRM|B1|🐦|Get up early: the early bird catches the worm.
+practice makes perfect|gyakorlat teszi a mestert|PREKTISZ MÉJKSZ PÖRFEKT|A2|🏋️|Keep trying, practice makes perfect.
+time flies|repül az idő|TÁJM FLÁJZ|A2|⏰|Time flies when you're having fun.
+a penny for your thoughts|min gondolkodsz?|E PENI FOR JOR TÓTSZ|B2|🪙|You're quiet. A penny for your thoughts?
+easier said than done|könnyebb mondani, mint megtenni|ÍZIER SZED DZEN DAN|B2|🤨|Stop smoking? Easier said than done.
+let sleeping dogs lie|ne piszkáld a dolgot|LET SZLÍPING DOGZ LÁJ|C1|🐕|Don't mention it again; let sleeping dogs lie.
+the writing is on the wall|előre látható a vég|DZE RÁJTING IZ ON DZE VÓL|C1|🧱|Sales are falling; the writing is on the wall.
+up in the air|bizonytalan, függőben|AP IN DZI ER|B2|🎈|Our holiday plans are still up in the air.
+a needle in a haystack|tű a szénakazalban|E NÍDL IN E HÉJSZTEK|B2|🪡|Finding him is like looking for a needle in a haystack.
+hold your horses|lassan a testtel|HÓLD JOR HORSZIZ|B2|🐎|Hold your horses! Let's think first.
 `;
