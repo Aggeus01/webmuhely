@@ -26,4 +26,16 @@ ethics|etika|ETIKSZ|C1|📏|Medical ethics.
 destiny|sors, végzet|DESZTINI|C1|🌟|It was destiny.
 afterlife|túlvilág|ÁFTERLÁJF|C1|🌫️|Do you believe in an afterlife?
 worship|imád, istentisztelet|VÖRSIP|C1|🛐|A place of worship.
+God|Isten|GOD|A2|✨|Oh my God!
+religion|vallás|RILIDZSÖN|B1|🕊️|Freedom of religion.
+Christian|keresztény|KRISZCSEN|B1|✝️|A Christian family.
+Buddhism|buddhizmus|BUDIZM|B2|☸️|She studies Buddhism.
+Islam|iszlám|IZLÁM|B2|☪️|Islam is a world religion.
+Judaism|judaizmus|DZSÚDÉJIZM|C1|✡️|The history of Judaism.
+miracle|csoda|MIRÖKL|B2|🌟|It's a miracle!
+blessing|áldás|BLESZING|B2|🙌|A blessing in disguise.
+ghost|szellem|GÓSZT|A2|👻|Do you believe in ghosts?
+superstitious|babonás|SZÚPERSZTISÖSZ|B2|🐈‍⬛|My gran is superstitious.
+conscience|lelkiismeret|KONSENSZ|C1|😇|A guilty conscience.
+virtue|erény|VÖRCSÚ|C1|🌿|Patience is a virtue.
 `;

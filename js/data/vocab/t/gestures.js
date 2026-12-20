@@ -30,4 +30,18 @@ eye contact|szemkontaktus|ÁJ KONTEKT|B2|👀|Make eye contact.
 body language|testbeszéd|BODI LENGVIDZS|B2|🧍|Watch his body language.
 fidget|fészkelődik|FIDZSIT|C1|🫨|Stop fidgeting!
 slouch|görnyedten ül|SZLAUCS|C1|🪑|Don't slouch!
+hold hands|kézen fog|HÓLD HENDZ|A2|👫|They held hands.
+cross your arms|keresztbe teszi a karját|KROSZ JOR ÁRMZ|B1|🙅|He crossed his arms.
+raise your hand|feltartja a kezét|RÉJZ JOR HEND|A2|🙋|Raise your hand if you know.
+bow|meghajol|BAU|B2|🙇|The actors bowed.
+salute|tiszteleg|SZELÚT|C1|🫡|The soldier saluted.
+punch|üt (ököllel)|PANCS|B2|👊|He punched the wall.
+kick|rúg|KIK|A2|🦵|Kick the ball.
+hug|megölel|HAG|A2|🤗|She hugged me.
+pat|megveregeti|PET|B2|🐶|He patted the dog.
+tap|megkopogtat|TEP|B2|👆|She tapped me on the shoulder.
+grin|vigyorog|GRIN|B2|😁|He grinned at me.
+blush|elpirul|BLAS|B2|😊|She blushed.
+gesture|gesztus|DZSESZCSER|B2|🤌|A friendly gesture.
+posture|testtartás|POSZCSER|C1|🧍|Good posture.
 `;

@@ -30,4 +30,14 @@ fragrant|illatos|FRÉJGRENT|C1|🌺|Fragrant flowers.
 sniff|szimatol|SZNIF|B2|🐕|The dog sniffed the bag.
 squeak|cincog, nyikorog|SZKVÍK|C1|🐭|The mouse squeaked.
 glimpse|futó pillantás|GLIMPSZ|C1|👀|I caught a glimpse of her.
+bright|fényes, világos|BRÁJT|A2|☀️|Bright colours.|dull
+noisy|zajos|NOJZI|A2|🔊|A noisy street.|quiet
+soft|puha; halk|SZOFT|A1|🧸|A soft pillow.|hard
+rough|érdes|RAF|B1|🪨|Rough hands.|smooth
+sticky|ragacsos|SZTIKI|B1|🍯|Sticky fingers.
+slippery|csúszós|SZLIPERI|B1|🧊|The floor is slippery.
+salty|sós|SZÓLTI|A2|🧂|Salty chips.
+mouldy|penészes|MÓLDI|B2|🧀|Mouldy bread.
+deafening|fülsiketítő|DEFENING|C1|📢|A deafening noise.
+pitch-dark|vaksötét|PICS DÁRK|C1|🌑|It was pitch-dark.
 `;

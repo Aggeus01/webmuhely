@@ -28,4 +28,18 @@ stamped|lepecsételt|SZTEMPT|B2|🔖|A stamped document.
 notary|közjegyző|NÓTERI|C1|⚖️|Sign it in front of a notary.
 residence permit|tartózkodási engedély|REZIDENSZ PÖRMIT|C1|🛂|A residence permit.
 social security number|TAJ-szám|SZÓSL SZIKJÚRITI NAMBER|C1|🔢|Your social security number.
+address|cím|EDRESZ|A1|🏠|What's your address?
+postcode|irányítószám|PÓSZTKÓD|A2|📮|Write your postcode.
+date of birth|születési dátum|DÉJT OV BÖRT|A2|🎂|Your date of birth, please.
+place of birth|születési hely|PLÉJSZ OV BÖRT|A2|📍|Place of birth: Szeged.
+surname|vezetéknév|SZÖRNÉJM|A2|🪪|What's your surname?
+first name|keresztnév|FÖRSZT NÉJM|A1|📛|My first name is Dénes.
+marital status|családi állapot|MERITL SZTÉJTÜSZ|B2|💍|Marital status: married.
+nationality|állampolgárság|NESÖNELITI|A2|🌍|Nationality: Hungarian.
+town hall|városháza|TAUN HÓL|A2|🏛️|Go to the town hall.
+post office|posta|PÓSZT OFISZ|A1|📮|The post office opens at 8.
+parcel|csomag|PÁRSZL|A2|📦|I sent a parcel.
+recorded delivery|ajánlott küldemény|RIKORDID DILIVERI|C1|✉️|Send it by recorded delivery.
+official|hivatalos; hivatalnok|EFISL|B1|🏛️|An official letter.
+complaint form|panaszlap|KOMPLÉJNT FORM|B2|📝|Ask for a complaint form.
 `;

@@ -30,4 +30,20 @@ make sense|értelme van|MÉJK SZENSZ|B1|✔️|It doesn't make sense.
 change your mind|meggondolja magát|CSÉJNDZS JOR MÁJND|B1|🔄|I've changed my mind.
 cross your mind|eszébe jut|KROSZ JOR MÁJND|C1|💭|It never crossed my mind.
 ponder|elmélkedik|PONDER|C1|🗿|She pondered the question.
+clever idea|okos ötlet|KLEVER ÁJDÍE|A2|💡|What a clever idea!
+mistake|hiba|MISZTÉJK|A1|❌|I made a mistake.
+learn|tanul|LÖRN|A1|📚|I learn English.
+plan|terv, tervez|PLEN|A2|🗺️|What's your plan?
+solve|megold|SZOLV|B1|🧩|Solve the problem.
+compare|összehasonlít|KOMPER|B1|⚖️|Compare the two pictures.
+analyse|elemez|ENELÁJZ|B2|🔬|Analyse the data.
+judge|ítél, megítél|DZSADZS|B2|⚖️|Don't judge people.
+assume|feltételez|ESZJÚM|B2|🤔|Don't assume anything.
+predict|megjósol|PRIDIKT|B1|🔮|I predict rain.
+mindset|gondolkodásmód|MÁJNDSZET|C1|🧠|A positive mindset.
+curiosity|kíváncsiság|KJÚRIOSZITI|B2|🔍|Curiosity killed the cat.
+wisdom|bölcsesség|VIZDÖM|B2|🦉|Wisdom comes with age.
+genius|zseni|DZSÍNIÖSZ|B2|🧠|Einstein was a genius.
+nonsense|hülyeség, badarság|NONSZENSZ|B1|🙄|That's nonsense!
+on second thoughts|ha jobban belegondolok|ON SZEKEND TÓTSZ|C1|🔄|On second thoughts, I'll stay.
 `;

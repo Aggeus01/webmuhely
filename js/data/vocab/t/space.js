@@ -24,4 +24,19 @@ zero gravity|súlytalanság|ZÍRÓ GREVITI|C1|🪐|Floating in zero gravity.
 spaceship|űrhajó|SZPÉJSSIP|A2|🛸|A big spaceship.
 sunrise|napfelkelte|SZANRÁJZ|A2|🌅|We watched the sunrise.|sunset
 sunset|naplemente|SZANSZET|A2|🌇|A beautiful sunset.|sunrise
+galaxy|galaxis|GELEKSZI|B1|🌌|A distant galaxy.
+universe|világegyetem|JÚNIVÖRSZ|B1|🌌|The universe is huge.
+satellite|műhold|SZETELÁJT|B1|🛰️|A weather satellite.
+Jupiter|Jupiter|DZSÚPITER|A2|🪐|Jupiter is the biggest planet.
+Saturn|Szaturnusz|SZETÖRN|A2|🪐|Saturn has rings.
+Venus|Vénusz|VÍNÖSZ|A2|✨|Venus is very hot.
+Mercury|Merkúr|MÖRKJURI|A2|☿️|Mercury is closest to the Sun.
+moon landing|holdraszállás|MÚN LENDING|B1|🌕|The first moon landing was in 1969.
+take off|felszáll|TÉJK OF|A2|🛫|The rocket took off.|land
+spacewalk|űrséta|SZPÉJSZVÓK|B2|🧑‍🚀|A six-hour spacewalk.
+mission control|irányítóközpont|MISÖN KONTRÓL|C1|🖥️|Mission control, we have a problem.
+cosmic|kozmikus|KOZMIK|C1|✨|Cosmic rays.
+supernova|szupernóva|SZÚPERNÓVE|C1|💥|A supernova explosion.
+rover|marsjáró|RÓVER|B2|🚙|The Mars rover sent photos.
+star sign|csillagjegy|SZTÁR SZÁJN|B1|♈|What's your star sign?
 `;
