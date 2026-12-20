@@ -1,0 +1,57 @@
+// Tudomany, kutatas. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+science|tudomány|SZÁJENSZ|A2|🔬|I love science.
+scientist|tudós|SZÁJENTISZT|A2|🧑‍🔬|Scientists discovered a new planet.
+experiment|kísérlet|IKSZPERIMENT|B1|⚗️|We did an experiment in class.
+laboratory|laboratórium|LÖBORÖTRI|B1|🧪|She works in a laboratory.
+research|kutatás|RISZÖRCS|B1|🔍|Medical research.
+discover|felfedez|DISZKAVER|B1|💡|Who discovered penicillin?
+discovery|felfedezés|DISZKAVERI|B1|🔭|An important discovery.
+invent|feltalál|INVENT|B1|⚙️|Who invented the telephone?
+theory|elmélet|SZÍÖRI|B1|📐|Einstein's theory of relativity.
+result|eredmény|RIZALT|B1|📊|The results were surprising.
+prove|bizonyít|PRÚV|B1|✅|Can you prove it?
+fact|tény|FEKT|A2|📌|That's a fact.
+microscope|mikroszkóp|MÁJKRÖSZKÓUP|B1|🔬|Look at it under the microscope.
+telescope|távcső, teleszkóp|TELISZKÓUP|B1|🔭|We looked at the moon through a telescope.
+space|űr, világűr|SZPÉJSZ|A2|🚀|Astronauts travel into space.
+astronaut|űrhajós|ESZTRÖNÓT|B1|👩‍🚀|She wants to be an astronaut.
+gravity|gravitáció|GREVITI|B1|🍎|Gravity pulls things down.
+atom|atom|ETÖM|B1|⚛️|Everything is made of atoms.
+cell|sejt|SZEL|B1|🦠|The human body has billions of cells.
+gene|gén|DZSÍN|B2|🧬|Eye colour is decided by genes.
+DNA|DNS|DÍ EN ÉJ|B2|🧬|DNA evidence.
+evolution|evolúció|ÍVÖLÚSÖN|B2|🐒|Darwin's theory of evolution.
+species|faj|SZPÍSÍZ|B2|🦋|A new species of frog.
+chemical|vegyi anyag; kémiai|KEMIKÖL|B2|⚗️|Dangerous chemicals.
+substance|anyag|SZABSZTÖNSZ|B2|🧪|A poisonous substance.
+oxygen|oxigén|OKSZIDZSÖN|B1|💨|We need oxygen to live.
+carbon dioxide|szén-dioxid|KÁRBÖN DÁJOKSZÁJD|B2|🏭|Cars produce carbon dioxide.
+temperature|hőmérséklet|TEMPRÖCSÖR|B1|🌡️|Water boils at a temperature of 100 degrees.
+data|adatok|DÉJTÖ|B2|📊|We collected data for two years.
+analyse|elemez|ENÖLÁJZ|B2|🔎|Scientists analysed the results.
+analysis|elemzés|ÖNELISZISZ|B2|📈|A detailed analysis.
+hypothesis|feltevés, hipotézis|HÁJPOSZISZISZ|B2|❓|Test the hypothesis.
+conclusion|következtetés|KÖNKLÚZSÖN|B2|🏁|What's your conclusion?
+sample|minta|SZÁMPL|B2|🧫|A blood sample.
+measure|mér|MEZSER|B2|📏|Measure the length.
+observe|megfigyel|ÖBZÖRV|B2|👀|Observe the reaction carefully.
+breakthrough|áttörés|BRÉJKSZRÚ|B2|💥|A scientific breakthrough.
+physics|fizika|FIZIKSZ|B1|🧲|Physics explains how the universe works.
+astronomy|csillagászat|ÖSZTRONÖMI|B2|🌌|She studies astronomy.
+universe|világegyetem|JÚNIVÖRSZ|B1|🌌|The universe is expanding.
+galaxy|galaxis|GELÖKSZI|B2|🌌|The Milky Way is our galaxy.
+orbit|kering; pálya|ÓRBIT|B2|🛰️|The Moon orbits the Earth.
+satellite|műhold|SZETÖLÁJT|B2|🛰️|A weather satellite.
+radiation|sugárzás|RÉJDIÉJSÖN|B2|☢️|Radiation from the sun.
+molecule|molekula|MOLIKJÚL|C1|🧪|A water molecule.
+particle|részecske|PÁRTIKL|C1|⚛️|Tiny particles of dust.
+empirical|empirikus, tapasztalati|IMPIRIKÖL|C1|📊|Empirical evidence.
+peer-reviewed|lektorált|PÍR RIVJÚD|C1|📑|A peer-reviewed journal.
+variable|változó|VERIÖBL|C1|🔢|Control all the variables.
+replicate|megismétel (kísérletet)|REPLIKÉJT|C1|🔁|Other scientists couldn't replicate the results.
+genetic engineering|géntechnológia|DZSÖNETIK ENDZSINÍRING|C1|🧬|Genetic engineering is controversial.
+clone|klón; klónoz|KLÓUN|C1|🐑|Dolly the sheep was the first cloned mammal.
+quantum|kvantum|KVONTÖM|C1|⚛️|Quantum physics.
+nanotechnology|nanotechnológia|NENÓUTEKNOLÖDZSI|C1|🔬|Nanotechnology in medicine.
+`;

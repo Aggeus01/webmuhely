@@ -40,6 +40,18 @@ export const VOCAB_GROUPS = [
         { id: 'sport', name: 'Sport', emoji: '⚽' },
         { id: 'hobbies', name: 'Szabadidő, hobbi, kultúra', emoji: '🎸' },
     ] },
+    { group: 'Társadalom és világ', items: [
+        { id: 'media', name: 'Média, hírek', emoji: '📰' },
+        { id: 'politics', name: 'Politika, társadalom', emoji: '🏛️' },
+        { id: 'crime', name: 'Jog, bűnözés', emoji: '⚖️' },
+        { id: 'science', name: 'Tudomány, kutatás', emoji: '🔬' },
+        { id: 'economy', name: 'Gazdaság, üzlet', emoji: '📈' },
+    ] },
+    { group: 'Nyelvi építőkockák', items: [
+        { id: 'phrasal', name: 'Phrasal verbs (igei szerkezetek)', emoji: '🧱' },
+        { id: 'linking', name: 'Kötőszavak, szövegépítés', emoji: '🔗' },
+        { id: 'idioms', name: 'Szólások, kifejezések', emoji: '💡' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'colours', name: 'Színek, formák, anyagok', emoji: '🎨' },

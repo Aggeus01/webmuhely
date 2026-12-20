@@ -1,0 +1,58 @@
+// Politika, tarsadalom. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+government|kormány|GAVERNMENT|A2|🏛️|The government raised taxes.
+president|elnök|PREZIDENT|A2|🧑‍💼|The president gave a speech.
+prime minister|miniszterelnök|PRÁJM MINISZTER|B1|🧑‍💼|The prime minister visited Brussels.
+minister|miniszter|MINISZTER|B1|👔|The minister of education.
+politics|politika|POLITIKSZ|B1|🗳️|I'm not interested in politics.
+politician|politikus|POLITISÖN|B1|🎤|Politicians often make promises.
+political|politikai|PÖLITIKÖL|B1|🏛️|A political party.
+election|választás|ILEKSÖN|B1|🗳️|The election is in April.
+vote|szavaz; szavazat|VÓUT|B1|🗳️|Did you vote in the election?
+party|párt|PÁRTI|B1|🎌|Which party do you support?
+law|törvény; jog|LÓ|B1|📜|It's against the law.
+citizen|állampolgár|SZITIZN|B1|🧑|Every citizen has the right to vote.
+democracy|demokrácia|DIMOKRÖSZI|B1|🗳️|Hungary is a democracy.
+parliament|parlament, országgyűlés|PÁRLÖMENT|B1|🏛️|The Parliament building is on the Danube.
+state|állam|SZTÉJT|B1|🏳️|The state pays for education.
+society|társadalom|SZÖSZÁJÖTI|B1|👥|Technology changes society.
+rights|jogok|RÁJTSZ|B1|✊|Human rights.
+freedom|szabadság|FRÍDÖM|B1|🕊️|Freedom of speech.
+protest|tüntetés; tiltakozik|PRÓUTESZT|B1|🪧|Thousands joined the protest.
+campaign|kampány|KEMPÉJN|B2|📣|The election campaign starts next week.
+candidate|jelölt|KENDIDÉJT|B1|🙋|There are three candidates.
+policy|irányelv, politika (intézkedés)|POLISZI|B2|📋|The government's new policy on energy.
+opposition|ellenzék|OPÖZISÖN|B2|🗣️|The opposition criticised the plan.
+majority|többség|MÖDZSORITI|B2|👥|The party won a majority.
+debate|vita|DIBÉJT|B2|🎙️|A television debate between the candidates.
+reform|reform|RIFÓRM|B2|🔄|Education reform.
+constitution|alkotmány|KONSZTITJÚSÖN|B2|📜|The constitution protects our rights.
+equality|egyenlőség|IKVOLITI|B2|⚖️|Gender equality.|inequality
+inequality|egyenlőtlenség|INIKVOLITI|B2|📊|Income inequality is growing.|equality
+poverty|szegénység|POVERTI|B2|🪙|Millions live in poverty.|wealth
+unemployment|munkanélküliség|ANIMPLOJMENT|B2|📉|Unemployment fell to 4%.
+welfare|jólét; szociális ellátás|VELFER|B2|🤝|The welfare state.
+tax|adó|TEKSZ|B1|🧾|We pay too much tax.
+taxpayer|adófizető|TEKSZPÉJER|B2|💶|Taxpayers' money.
+referendum|népszavazás|REFERENDÖM|B2|🗳️|The country held a referendum.
+mayor|polgármester|MER|B1|🏙️|The mayor opened the new bridge.
+local government|önkormányzat|LÓUKÖL GAVERNMENT|B2|🏘️|Local government runs the schools.
+ally|szövetséges|ELÁJ|B2|🤝|The two countries are allies.|enemy
+treaty|szerződés (államközi)|TRÍTI|C1|📜|The countries signed a peace treaty.
+diplomat|diplomata|DIPLÖMET|B2|🤵|A diplomat from the embassy.
+legislation|jogszabály(ok)|LEDZSISZLÉJSÖN|C1|📚|New legislation on climate.
+regime|rendszer, rezsim|RÉJZSÍM|C1|🏴|The old communist regime.
+authoritarian|tekintélyelvű|ÓSZORITERIÖN|C1|👊|An authoritarian government.|democratic
+corruption|korrupció|KÖRAPSÖN|B2|💰|The minister was accused of corruption.
+lobby|lobbizik; érdekcsoport|LOBI|C1|🗣️|They lobbied the government for lower taxes.
+coalition|koalíció|KÓUÖLISÖN|C1|🤝|A coalition government.
+manifesto|választási program|MENIFESZTÓU|C1|📄|The party published its manifesto.
+ballot|szavazócédula; szavazás|BELÖT|C1|🗳️|A secret ballot.
+turnout|részvételi arány|TÖRNAUT|C1|📊|Turnout was 70%.
+bipartisan|kétpárti|BÁJPÁRTIZEN|C1|🤝|A bipartisan agreement.
+grassroots|alulról jövő|GRÁSZRÚTSZ|C1|🌱|A grassroots movement.
+activist|aktivista|EKTIVISZT|B2|✊|Climate activists blocked the road.
+sanction|szankció|SZENKSÖN|C1|🚫|Economic sanctions.
+sovereignty|szuverenitás|SZOVRÖNTI|C1|🏳️|National sovereignty.
+civil rights|polgárjogok|SZIVL RÁJTSZ|B2|✊|The civil rights movement.
+`;
