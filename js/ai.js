@@ -22,6 +22,7 @@ const PAGES = [
     ['#/bank/letter', 'Közös feladatbank: AI-val írt levélfeladatok', 'uj level feladat ai bank'],
     ['#/books', 'Könyvtár: új könyv íratása AI-val (szint, műfaj, hossz)', 'uj konyv ai iras regeny fejezet'],
     ['#/bank/book', 'Közös feladatbank: AI-val írt könyvek', 'ai konyv bank jovahagyas'],
+    ['#/gram', 'Nyelvtan gyakorló: minden igeidő, feltételes mód, műveltetés, szenvedő külön vagy vegyesen', 'nyelvtan igeido present past perfect feltetel conditional if wish muveltetes have something done szenvedo passive'],
     ['#/drill', 'Végtelen mondatgyakorló (szórend, igeidők)', 'szorend mondat gyakorlo gyakorlas igeido kerdes tagadas'],
     ['#/verbs', 'Rendhagyó igék', 'rendhagyo ige igek went gone'],
     ['#/glossary', 'Szószedetem', 'szoszedet szavak szotar'],

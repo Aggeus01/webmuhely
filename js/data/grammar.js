@@ -2,6 +2,8 @@
 // gyakorlat tipusok: fill (beiras, a: elfogadott valaszok), choice (options + a: helyes)
 // tag: hibakategoria, ide gyulnek a rossz valaszok a hibafigyeloben
 
+import { DEEP, NEW_LESSONS } from './grammar/index.js';
+
 export const GRAMMAR = [
 {
     id: 'g-word-order', level: 'A1', icon: 'fa-arrow-right-arrow-left', tag: 'szórend',
@@ -541,7 +543,16 @@ Tagadás/kérdés: <span class="lp-en">I didn't use to… / Did you use to…?</
 export const GRAMMAR_ORDER = [
     'g-word-order', 'g-to-be', 'g-this-possessive', 'g-have-got', 'g-prepositions-time-place', 'g-articles',
     'g-present-simple', 'g-some-any', 'g-can-imperative', 'g-linking', 'g-must-have-to', 'g-comparison',
-    'g-present-continuous', 'g-past-simple', 'g-future', 'g-to-for', 'g-relative', 'g-gerund-infinitive',
-    'g-do-make', 'g-used-to', 'g-conditionals', 'g-present-perfect', 'g-modals-probability', 'g-passive',
+    'g-present-continuous', 'g-past-simple', 'g-past-continuous', 'g-future', 'g-to-for', 'g-relative', 'g-gerund-infinitive',
+    'g-do-make', 'g-used-to', 'g-conditionals', 'g-present-perfect', 'g-past-perfect', 'g-modals-probability', 'g-passive',
+    'g-future-more', 'g-wish', 'g-causative',
     'g-reported-speech', 'g-inversion', 'g-letter-mistakes',
 ];
+
+// reszletes (bovitett) leckek: a js/data/grammar/ mappabol felulirjak a magyarazatot es a feladatokat
+for (const g of GRAMMAR) if (DEEP[g.id]) {
+    const { more, ...rest } = DEEP[g.id];
+    Object.assign(g, rest);
+    if (more) g.exercises = [...g.exercises, ...more];
+}
+GRAMMAR.push(...NEW_LESSONS);

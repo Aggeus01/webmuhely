@@ -13,6 +13,7 @@ export const FEATURES = [
     { id: 'books', label: 'Könyvtár', icon: 'fa-book-open-reader', href: '#/books', paths: ['/books', '/book/'] },
     { id: 'glossary', label: 'Szószedet', icon: 'fa-book', href: '#/glossary', paths: ['/glossary'] },
     { id: 'review', label: 'Ismétlés', icon: 'fa-repeat', href: '#/review', paths: ['/review'], badge: 'due' },
+    { id: 'gram', label: 'Nyelvtan', icon: 'fa-spell-check', href: '#/gram', paths: ['/gram'] },
     { id: 'drill', label: 'Gyakorló', icon: 'fa-infinity', href: '#/drill', paths: ['/drill'] },
     { id: 'listening', label: 'Hallás', icon: 'fa-headphones', href: '#/listening', paths: ['/listening', '/m/l-'] },
     { id: 'speak', label: 'Beszéd', icon: 'fa-microphone-lines', href: '#/speak', paths: ['/speak'] },

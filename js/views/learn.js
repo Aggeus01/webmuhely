@@ -8,6 +8,8 @@ import { Tile } from './home.js';
 import { clickableText, showWordPop, SentenceOf } from '../wordpop.js';
 import { setAiContext, openAi } from '../ai.js';
 import { phoneticHu } from '../phonetic.js';
+import { makeSentence } from '../data/sentgen.js';
+import { makeExercises, TOPIC_NAME } from '../data/gramgen.js';
 
 export async function viewLearn(main, type) {
     const user = store.currentUser();
@@ -65,28 +67,65 @@ export async function viewModule(main, id) {
 }
 
 // ---------- gyakorlat blokk (nyelvtan es AI altal generalt feladatok is ezt hasznaljak) ----------
-function ExerciseHtml(ex, i) {
+// tipusok: choice (valasztos), fill (beiras), combine (osszefuzes), order (szavak sorba rakasa kattintassal)
+const OrderWords = (ex) => {
+    const w = String((Array.isArray(ex.a) ? ex.a[0] : ex.a) || '').replace(/[.?!]+$/, '').split(/\s+/).filter(Boolean);
+    if (w.length && w[0] !== 'I' && !(ex.keep || []).includes(w[0])) w[0] = w[0][0].toLowerCase() + w[0].slice(1);
+    for (let i = w.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [w[i], w[j]] = [w[j], w[i]]; }
+    return w;
+};
+export function ExerciseHtml(ex, i, num) {
+    const n = typeof num === 'number' ? num : i + 1;
     const input = ex.type === 'choice'
         ? ex.options.map(o => `<label class="d-block"><input type="radio" class="form-check-input me-2" name="ex${i}" value="${esc(o)}">${esc(o)}</label>`).join('')
-        : `<input class="form-control form-control-sm mt-1" name="ex${i}" autocomplete="off" autocapitalize="off" spellcheck="false" ${ex.type === 'combine' ? 'placeholder="Írd ide az összefűzött mondatot"' : ''}>`;
-    return `<div class="lp-ex" data-i="${i}"><div><b>${i + 1}.</b> ${esc(ex.q)}</div>${input}
+        : ex.type === 'order'
+            ? `<div class="lp-order" data-order="${i}"><div class="lp-order-out" title="Kattints egy szóra, hogy visszategyed"></div>
+                <div class="lp-order-in">${OrderWords(ex).map(w => `<button type="button" class="btn btn-sm btn-light border lp-wchip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+                <input type="hidden" name="ex${i}" value=""></div>`
+            : `<input class="form-control form-control-sm mt-1" name="ex${i}" autocomplete="off" autocapitalize="off" spellcheck="false" ${ex.type === 'combine' ? 'placeholder="Írd ide az összefűzött mondatot"' : ''}>`;
+    return `<div class="lp-ex" data-i="${i}"><div><b>${n}.</b> ${esc(ex.q)}</div>${input}
         ${ex.hint ? `<div class="hint">Tipp: ${esc(ex.hint)}</div>` : ''}<div class="fb small mt-1"></div></div>`;
+}
+// feladatlista, szakaszcimekkel (ex.sec), ha vannak
+export function ExercisesHtml(list, from = 0) {
+    let last = null;
+    return list.map((ex, k) => {
+        const h = ex.sec && ex.sec !== last ? `<div class="lp-ex-sec">${esc(ex.sec)}</div>` : '';
+        last = ex.sec || last;
+        return h + ExerciseHtml(ex, from + k, k + 1);
+    }).join('');
+}
+// sorba rakos feladatok kattintasai (egyszer kotjuk a gyokerre)
+export function OrderClicks(root) {
+    root.addEventListener('click', (e) => {
+        const chip = e.target.closest('.lp-wchip');
+        if (!chip) return;
+        const box = chip.closest('.lp-order');
+        const out = box.querySelector('.lp-order-out'), inn = box.querySelector('.lp-order-in');
+        (chip.parentElement === out ? inn : out).appendChild(chip);
+        box.querySelector('input[type=hidden]').value = [...out.querySelectorAll('.lp-wchip')].map(c => c.dataset.w).join(' ');
+    });
 }
 
 function CheckOne(ex, val) {
     if (ex.type === 'choice') return val === ex.a;
     const answers = Array.isArray(ex.a) ? ex.a : [ex.a];
     if (ex.type === 'combine') return answers.some(a => norm(a).replace(/,/g, '') === norm(val).replace(/,/g, ''));
+    if (ex.type === 'order') { const N = (t) => norm(t).replace(/[.?!,]/g, '').replace(/\s+/g, ' ').trim(); return !!val && answers.some(a => N(a) === N(val)); }
     return answers.some(a => norm(a) === norm(val));
 }
 
-async function CheckExercises(root, exercises, tag, moduleId) {
-    let ok = 0;
+export async function CheckExercises(root, exercises, tag, moduleId, opts = {}) {
+    let ok = 0, answered = 0;
     const wrongCombine = [];
-    for (const [i, ex] of exercises.entries()) {
+    for (const [k, ex] of exercises.entries()) {
+        const i = k + (opts.from || 0); // eltolas, ha egy oldalon tobb feladatsor van (a radiogombok neve ne utkozzon)
         const box = root.querySelector(`.lp-ex[data-i="${i}"]`);
+        if (!box) continue;
         const inp = ex.type === 'choice' ? root.querySelector(`input[name="ex${i}"]:checked`) : root.querySelector(`input[name="ex${i}"]`);
         const val = inp ? inp.value : '';
+        if (!val && opts.skipEmpty) { box.classList.remove('ok', 'bad'); box.querySelector('.fb').innerHTML = ''; continue; }
+        answered++;
         const good = CheckOne(ex, val);
         box.classList.toggle('ok', good);
         box.classList.toggle('bad', !good);
@@ -99,14 +138,21 @@ async function CheckExercises(root, exercises, tag, moduleId) {
             try { await store.mistakeAdd({ category: tag, wrong: `${ex.q} → ${val}`, correct: right, note: moduleId }); } catch (e) { /* nem kritikus */ }
         }
     }
-    const score = Math.round(ok / exercises.length * 100);
-    if (moduleId) { try { await store.progressSet(moduleId, score); } catch (e) { /* */ } }
-    return { ok, score, wrongCombine };
+    const total = opts.skipEmpty ? answered : exercises.length;
+    const score = total ? Math.round(ok / total * 100) : 0;
+    if (moduleId && total) { try { await store.progressSet(moduleId, score); } catch (e) { /* */ } }
+    return { ok, score, wrongCombine, total };
 }
 
 // melyik nyelvtani leckehez melyik vegtelen gyakorlo tartozik
 const DRILL_OF = { 'g-word-order': 'mixed', 'g-to-be': 'to-be', 'g-present-simple': 'present-simple', 'g-present-continuous': 'present-continuous',
     'g-past-simple': 'past-simple', 'g-future': 'future', 'g-present-perfect': 'present-perfect', 'g-can-imperative': 'can', 'g-linking': 'compound' };
+
+// melyik leckehez melyik szabalyalapu (mindig uj) feladatsor tartozik (js/data/gramgen.js)
+const GEN_OF = { 'g-word-order': 'mix-tenses', 'g-present-simple': 'ps', 'g-present-continuous': ['ps', 'pc'], 'g-past-simple': 'past',
+    'g-present-perfect': ['pp', 'ppc', 'past'], 'g-future': ['will', 'going', 'futc', 'futp'], 'g-conditionals': 'mix-cond', 'g-passive': 'passive',
+    'g-past-continuous': ['pastc', 'past'], 'g-past-perfect': ['pastp', 'past'], 'g-causative': ['caus', 'make'], 'g-wish': 'wish', 'g-future-more': ['futc', 'futp'] };
+const GramLink = (t) => Array.isArray(t) ? t[0] : t;
 
 function Grammar(main, m, head) {
     setAiContext(`Nyelvtan: ${m.title} (${m.level})`, m.html.replace(/<[^>]+>/g, ' '));
@@ -117,9 +163,20 @@ function Grammar(main, m, head) {
                 ${DRILL_OF[m.id] ? `<a class="btn btn-sm btn-ink" href="#/drill/${DRILL_OF[m.id]}"><i class="fa-solid fa-infinity me-1"></i>Végtelen gyakorlás ebből</a>` : ''}
             </div><div id="lp_gmirror"></div></div></div>
         <div class="col-lg-5"><div class="lp-box" id="lp_ex_box"><h3><i class="fa-solid fa-pen me-2 text-danger"></i>Gyakorlás</h3>
-            <div id="lp_ex">${m.exercises.map(ExerciseHtml).join('')}</div>
+            ${m.exercises.length > 8 ? `<div class="small text-muted mb-1">${m.exercises.length} feladat, témakörönként. Nem kell egyszerre mindet megoldani: az Ellenőrzés csak a kitöltötteket értékeli.</div>` : ''}
+            <div id="lp_ex">${ExercisesHtml(m.exercises)}</div>
             <button class="btn btn-lp mt-2" id="lp_check">Ellenőrzés</button>
             <div id="lp_result" class="mt-2"></div>
+            ${GEN_OF[m.id] ? `<hr><h3 class="h6" style="font-weight:700"><i class="fa-solid fa-shuffle me-2 text-danger"></i>Mindig új feladatok</h3>
+            <div class="small text-muted mb-2">Minden alkalommal más 10 feladat jön, szabályokból generálva (ingyen, végtelenül).</div>
+            <div id="lp_gen10"></div>
+            <div class="d-flex flex-wrap gap-2 mt-2"><button class="btn btn-sm btn-lp" id="lp_gen10_check">Ellenőrzés</button>
+                <button class="btn btn-sm btn-outline-secondary" id="lp_gen10_new"><i class="fa-solid fa-rotate me-1"></i>Újabb 10</button>
+                <a class="btn btn-sm btn-ink" href="#/gram/${GramLink(GEN_OF[m.id])}"><i class="fa-solid fa-spell-check me-1"></i>Gyakorló: ${esc(TOPIC_NAME[GramLink(GEN_OF[m.id])] || '')}</a></div>
+            <div id="lp_gen10_res" class="mt-2"></div>` : ''}
+            ${DRILL_OF[m.id] ? `<hr><div class="small text-muted mb-2">Még több mondat ebből, azonnal és ingyen (mindig újak):</div>
+            <button class="btn btn-sm btn-ink" id="lp_more_btn"><i class="fa-solid fa-infinity me-1"></i>+10 új mondat sorba rakásra</button>
+            <div id="lp_more" class="mt-2"></div>` : ''}
             <hr><div class="small text-muted mb-2">Kérj új feladatokat az AI-tól ugyanebből a témából:</div>
             <div class="d-flex flex-wrap gap-2">
                 <button class="btn btn-sm btn-ink" data-gen="fill"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>Új kitöltős</button>
@@ -129,18 +186,48 @@ function Grammar(main, m, head) {
             <div id="lp_gen" class="mt-3"></div>
         </div></div></div></div>`;
     document.getElementById('lp_check').addEventListener('click', async () => {
-        const r = await CheckExercises(main, m.exercises, m.tag, m.id);
-        document.getElementById('lp_result').innerHTML = `<div class="lp-tip"><b>${r.ok} / ${m.exercises.length}</b> helyes (${r.score}%).
+        const r = await CheckExercises(document.getElementById('lp_ex'), m.exercises, m.tag, m.id, { skipEmpty: m.exercises.length > 8 });
+        if (!r.total) { document.getElementById('lp_result').innerHTML = '<div class="lp-tip">Előbb oldj meg legalább egy feladatot.</div>'; return; }
+        document.getElementById('lp_result').innerHTML = `<div class="lp-tip"><b>${r.ok} / ${r.total}</b> helyes (${r.score}%).
             ${r.score === 100 ? 'Szuper! 🎉' : 'A hibákat elmentettem a „Hibáim” közé, onnan újra gyakorolhatod.'}</div>
             ${r.wrongCombine.length && !store.isDemo() ? '<button class="btn btn-sm btn-outline-secondary" id="lp_ai_combine"><i class="fa-solid fa-robot me-1"></i>Lehet, hogy az én mondatom is jó? Nézze meg az AI</button>' : ''}`;
         const b = document.getElementById('lp_ai_combine');
         if (b) b.addEventListener('click', () => openAi('Ezeket a mondatokat fűztem össze, helyesek? Ha nem, magyarázd el magyarul, mi a hiba:\n' + r.wrongCombine.map(w => `${w.q}\nAz én válaszom: ${w.val}`).join('\n\n')));
         document.getElementById('lp_result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
+    OrderClicks(main);
+    if (GEN_OF[m.id]) {
+        let gen = [];
+        const FROM = 200;
+        const New = () => { gen = makeExercises(GEN_OF[m.id], 10); document.getElementById('lp_gen10').innerHTML = ExercisesHtml(gen, FROM); document.getElementById('lp_gen10_res').innerHTML = ''; };
+        New();
+        document.getElementById('lp_gen10_new').addEventListener('click', New);
+        document.getElementById('lp_gen10_check').addEventListener('click', async () => {
+            const r = await CheckExercises(document.getElementById('lp_gen10'), gen, m.tag, null, { skipEmpty: true, from: FROM });
+            document.getElementById('lp_gen10_res').innerHTML = r.total ? `<div class="lp-tip"><b>${r.ok} / ${r.total}</b> helyes (${r.score}%).</div>` : '<div class="lp-tip">Előbb oldj meg legalább egy feladatot.</div>';
+        });
+    }
+    document.getElementById('lp_more_btn')?.addEventListener('click', () => More(m));
     document.getElementById('lp_ai_explain').addEventListener('click', () => openAi(`Magyarázd el másképp, nagyon egyszerűen, magyarul ezt a nyelvtant: ${m.title}. Adj 3 hétköznapi példát.`));
     main.querySelectorAll('[data-gen]').forEach(b => b.addEventListener('click', () => Generate(m, b.dataset.gen)));
     renderGrammarMirror(document.getElementById('lp_gmirror'), m.id, m.tag);
     WordClicks(main, m.id);
+}
+
+// +10 helyben generalt sorba rakos mondat a lecke temajabol (sentgen.js, nincs AI-koltseg)
+function More(m) {
+    const box = document.getElementById('lp_more');
+    const lv = { A1: 2, A2: 3, B1: 4, B2: 5, C1: 5 }[m.level] || 3;
+    const exs = Array.from({ length: 10 }, () => {
+        const s = makeSentence({ level: lv, topic: DRILL_OF[m.id] });
+        return { type: 'order', q: `${s.form ? s.form[0].toUpperCase() + s.form.slice(1) : 'Mondat'} · ${s.label}: ${s.hu.map(h => h[1]).join(' · ')}`, a: s.alts.map(t => t.join(' ')), hint: s.tip, keep: [s.tiles[0]].filter(w => /^[A-Z]/.test(w) && w !== s.tiles[0].toUpperCase() && !/^(The|A|An|My|Your|His|Her|Our|Their|We|You|He|She|It|They|Do|Does|Did|Is|Are|Am|Was|Were|Have|Has|Will|Can|What|Where|When|Why|How|Who|Which|Every|Last|Next|Yesterday|Tomorrow|Today|Always|Often|Usually|Sometimes|Never|In|On|At)$/.test(w)) };
+    });
+    box.innerHTML = `<div id="lp_more_ex">${exs.map(ExerciseHtml).join('')}</div><button class="btn btn-sm btn-lp" id="lp_more_check">Ellenőrzés</button> <button class="btn btn-sm btn-outline-secondary" id="lp_more_new">Újabb 10</button><div id="lp_more_res" class="mt-2"></div>`;
+    document.getElementById('lp_more_check').addEventListener('click', async () => {
+        const res = await CheckExercises(document.getElementById('lp_more_ex'), exs, m.tag, null, { skipEmpty: true });
+        document.getElementById('lp_more_res').innerHTML = `<div class="lp-tip">${res.ok} / ${res.total} helyes.</div>`;
+    });
+    document.getElementById('lp_more_new').addEventListener('click', () => More(m));
 }
 
 async function Generate(m, kind) {
