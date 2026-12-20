@@ -63,6 +63,7 @@ export async function viewHome(main) {
         <div class="lp-tiles mb-4">
             ${next ? Tile(next, done, 'Következő lecke') : ''}
             <a class="lp-tile" href="#/review"><div class="lp-tile-icon"><i class="fa-solid fa-repeat"></i></div><div class="lp-tile-title">Szóismétlés</div><div class="lp-tile-sub">${due} esedékes</div><p class="lp-tile-text">Leírás, kimondás és mondatalkotás a saját szavaiddal.</p></a>
+            <a class="lp-tile" href="#/books"><div class="lp-tile-icon"><i class="fa-solid fa-book-open-reader"></i></div><div class="lp-tile-title">Könyvtár</div><p class="lp-tile-text">Hosszú könyvek (10 000+ szó) lapozva, minden oldal után kérdéssel.</p></a>
             <a class="lp-tile" href="#/learn/reading"><div class="lp-tile-icon"><i class="fa-solid fa-book-open"></i></div><div class="lp-tile-title">Olvass valamit</div><p class="lp-tile-text">Kattints az ismeretlen szavakra, és mentsd el őket.</p></a>
             ${topMistakes.length ? `<a class="lp-tile" href="#/mistakes"><div class="lp-tile-icon"><i class="fa-solid fa-bug"></i></div><div class="lp-tile-title">Gyakori hibáid</div>
                 <p class="lp-tile-text">${topMistakes.map(([c, n]) => `${esc(c)} (${n})`).join(', ')}</p></a>` : ''}
