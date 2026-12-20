@@ -8,8 +8,8 @@ import { FEATURES } from '../features.js';
 export const AI_DEFAULTS = {
     budget_usd: 30,
     roles: {
-        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 20, photo_words: 5 },
-        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 48, photo_words: 20 },
+        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 20, photo_words: 5, oral_turn: 40, oral_score: 4, mark_writing: 6, mirror: 20, hunglish: 6, self_pack: 2, teach_back: 30 },
+        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 48, photo_words: 20, oral_turn: 120, oral_score: 15, mark_writing: 30, mirror: 60, hunglish: 20, self_pack: 6, teach_back: 80 },
         admin: { total: -1 },
     },
 };
@@ -27,6 +27,13 @@ export const AI_MODES = [
     ['gen_book_plan', 'Új könyv (terv)', [600, 1500]],
     ['gen_book_chapter', 'Könyvfejezet (12 kell egy könyvhöz)', [1800, 2500]],
     ['photo_words', 'Fotóból szókártya (képfelismerés)', [1500, 1200]],
+    ['oral_turn', 'AI szóbeli vizsgáztató: egy kérdés (egy vizsga kb. 12-16)', [900, 120]],
+    ['oral_score', 'AI szóbeli vizsga pontozása', [3500, 1500]],
+    ['mark_writing', 'Írásbeli javítás hivatalos szempontokkal (szimulátor)', [1500, 1800]],
+    ['mirror', 'Magyar-angol tükörmondat', [400, 900]],
+    ['hunglish', 'Hunglish-szűrő', [900, 1200]],
+    ['self_pack', 'Szóbeli puska rólad (8 válasz)', [700, 3500]],
+    ['teach_back', 'Fordított óra: egy válasz', [1200, 300]],
 ];
 const ROLES = [['student', 'Diák'], ['teacher', 'Tanár'], ['admin', 'Admin']];
 // Gemini 3.8 Flash ara (USD / 1M token): 2026 vegeig 0,75 / 3,75, 2027-tol 1,50 / 7,50
