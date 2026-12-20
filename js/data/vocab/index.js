@@ -98,6 +98,10 @@ export const VOCAB_GROUPS = [
         { id: 'wordfamilies', name: 'Szócsaládok (decide, decision…)', emoji: '🌳' },
         { id: 'prefixes', name: 'Előképzők, utóképzők (un-, -ful…)', emoji: '🧬' },
         { id: 'emails', name: 'E-mail fordulatok', emoji: '📧' },
+        { id: 'oralexam', name: 'Szóbeli vizsga: képleírás, összehasonlítás', emoji: '🖼️' },
+        { id: 'complaints', name: 'Panasz, reklamáció (mondatok)', emoji: '😠' },
+        { id: 'travelproblems', name: 'Utazási gondok (mondatok)', emoji: '🧳' },
+        { id: 'housework', name: 'Házimunka', emoji: '🧹' },
     ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
