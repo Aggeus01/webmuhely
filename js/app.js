@@ -25,9 +25,22 @@ import { viewHmList, viewHm } from './views/hunmistakes.js';
 import { viewHomework } from './views/homework.js';
 import { viewReport } from './views/report.js';
 import { viewReels } from './views/reels.js';
+import { viewStress } from './views/stress.js';
+import { viewJournal } from './views/journal.js';
+import { viewPhoto } from './views/photo.js';
 import { viewSpeak } from './views/speak.js';
 import { viewBank } from './views/bank.js';
 import { viewBooks, viewBook } from './views/books.js';
+import { viewPlus } from './views/plus.js';
+import { viewOral } from './views/oral.js';
+import { viewPredict } from './views/predict.js';
+import { viewErrors } from './views/errors.js';
+import { viewMirror } from './views/mirror.js';
+import { viewPron } from './views/pron.js';
+import { viewSim } from './views/sim.js';
+import { viewDuel } from './views/duel.js';
+import { viewSelfpack } from './views/selfpack.js';
+import { viewTeach } from './views/teach.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -42,6 +55,9 @@ const ROUTES = [
     { re: /^\/hm$/, view: viewHmList },
     { re: /^\/homework$/, view: viewHomework },
     { re: /^\/reels(?:\/([\w-]+))?$/, view: viewReels },
+    { re: /^\/stress$/, view: viewStress },
+    { re: /^\/journal$/, view: viewJournal },
+    { re: /^\/photo$/, view: viewPhoto },
     { re: /^\/report(?:\/([\w-]+))?(?:\/(-?\d+))?$/, view: viewReport },
     { re: /^\/hm\/([\w-]+)$/, view: viewHm },
     { re: /^\/listening\/([\w-]+)$/, view: viewListening },
@@ -54,6 +70,16 @@ const ROUTES = [
     { re: /^\/bank(?:\/([\w-]+))?$/, view: viewBank },
     { re: /^\/books$/, view: viewBooks },
     { re: /^\/book\/([\w.-]+)$/, view: viewBook },
+    { re: /^\/plus$/, view: viewPlus },
+    { re: /^\/oral$/, view: viewOral },
+    { re: /^\/predict$/, view: viewPredict },
+    { re: /^\/errors(?:\/(drill))?$/, view: viewErrors },
+    { re: /^\/mirror(?:\/(hunglish))?$/, view: viewMirror },
+    { re: /^\/pron(?:\/([\w-]+))?$/, view: viewPron },
+    { re: /^\/sim$/, view: viewSim },
+    { re: /^\/duel(?:\/([\w-]+))?$/, view: viewDuel },
+    { re: /^\/selfpack$/, view: viewSelfpack },
+    { re: /^\/teach(?:\/([\w-]+))?$/, view: viewTeach },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },

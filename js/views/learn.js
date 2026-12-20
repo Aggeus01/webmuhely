@@ -1,4 +1,5 @@
 // Tananyag lista es a modulok (nyelvtan, olvasas, iras, beszed) oldalai.
+import { renderGrammarMirror } from './grammirror.js';
 import * as store from '../store.js';
 import { esc, toast, norm, speak, listen, canListen, levelBadge, wordCount } from '../ui.js';
 import { MODULES, TYPES, visibleModules, moduleById, moduleFromItem } from '../modules.js';
@@ -27,6 +28,9 @@ export async function viewLearn(main, type) {
             <a class="lp-tile" href="#/speak"><i class="fa-solid fa-microphone-lines fa-lg mb-2 d-block"></i><b>Beszédgyakorló</b><div class="small text-muted">vizsgatémák időre, képleírás, szerepjáték az AI-val, villámkérdések</div></a>
             <a class="lp-tile" href="#/listening"><i class="fa-solid fa-headphones fa-lg mb-2 d-block"></i><b>Hallás utáni értés</b><div class="small text-muted">párbeszédek brit és amerikai hangon, lassítható, kérdésekkel és diktálással</div></a>
             <a class="lp-tile" href="#/reels"><i class="fa-solid fa-clapperboard fa-lg mb-2 d-block"></i><b>Reels: rövid tanító videók</b><div class="small text-muted">mini drámák csavarral, magyar hibák, a nap szava: lapozz, hallgasd, válaszolj</div></a>
+            <a class="lp-tile" href="#/journal"><i class="fa-solid fa-feather-pointed fa-lg mb-2 d-block"></i><b>Angolul gondolkodom – napló</b><div class="small text-muted">minden nap egy kérdés rólad, pár mondat angolul, AI-javítással és visszanézhető előzményekkel</div></a>
+            <a class="lp-tile" href="#/photo"><i class="fa-solid fa-camera fa-lg mb-2 d-block"></i><b>Fotóból szókártya</b><div class="small text-muted">fotózz le egy étlapot, táblát vagy bármit, és az AI kigyűjti a hasznos szavakat a szószedetedbe</div></a>
+            <a class="lp-tile" href="#/stress"><i class="fa-solid fa-heart-pulse fa-lg mb-2 d-block"></i><b>Vizsgastressz-tréner</b><div class="small text-muted">gyors kérdések időnyomás alatt, vizsgaterem- vagy kávézózajjal, légzőgyakorlattal</div></a>
             <a class="lp-tile" href="#/hm"><i class="fa-solid fa-flag fa-lg mb-2 d-block"></i><b>Tipikus magyar hibák</b><div class="small text-muted">to/for, which/what, make/do, hamis barátok, kiejtési párok: végtelen gyakorlás</div></a>
             <a class="lp-tile" href="#/drill"><i class="fa-solid fa-infinity fa-lg mb-2 d-block"></i><b>Végtelen mondatgyakorló</b><div class="small text-muted">szórend, igeidők, kérdések, összetett mondatok: annyiszor, ahányszor csak akarod</div></a>
             <a class="lp-tile" href="#/verbs"><i class="fa-solid fa-list-ol fa-lg mb-2 d-block"></i><b>Rendhagyó igék</b><div class="small text-muted">go – went – gone: lista kiejtéssel, gyakorló</div></a>
@@ -157,7 +161,7 @@ function Grammar(main, m, head) {
             <div class="mt-3 d-flex flex-wrap gap-2">
                 <button class="btn btn-sm btn-outline-secondary" id="lp_ai_explain"><i class="fa-solid fa-robot me-1"></i>Magyarázd el másképp</button>
                 ${DRILL_OF[m.id] ? `<a class="btn btn-sm btn-ink" href="#/drill/${DRILL_OF[m.id]}"><i class="fa-solid fa-infinity me-1"></i>Végtelen gyakorlás ebből</a>` : ''}
-            </div></div></div>
+            </div><div id="lp_gmirror"></div></div></div>
         <div class="col-lg-5"><div class="lp-box" id="lp_ex_box"><h3><i class="fa-solid fa-pen me-2 text-danger"></i>Gyakorlás</h3>
             ${m.exercises.length > 8 ? `<div class="small text-muted mb-1">${m.exercises.length} feladat, témakörönként. Nem kell egyszerre mindet megoldani: az Ellenőrzés csak a kitöltötteket értékeli.</div>` : ''}
             <div id="lp_ex">${ExercisesHtml(m.exercises)}</div>
@@ -206,6 +210,7 @@ function Grammar(main, m, head) {
     document.getElementById('lp_more_btn')?.addEventListener('click', () => More(m));
     document.getElementById('lp_ai_explain').addEventListener('click', () => openAi(`Magyarázd el másképp, nagyon egyszerűen, magyarul ezt a nyelvtant: ${m.title}. Adj 3 hétköznapi példát.`));
     main.querySelectorAll('[data-gen]').forEach(b => b.addEventListener('click', () => Generate(m, b.dataset.gen)));
+    renderGrammarMirror(document.getElementById('lp_gmirror'), m.id, m.tag);
     WordClicks(main, m.id);
 }
 

@@ -506,6 +506,26 @@ export async function contentRemove(id) {
     if (error) throw error;
 }
 
+// ---------- elo parbaj (Supabase Realtime) es ranglista ----------
+// a parbaj maga a Realtime "broadcast" csatornan megy (nem kell hozza tabla), az eredmenyek a duel_results tablaba
+export function realtimeChannel(name, opts = {}) {
+    if (DEMO_MODE || !sb) return null;
+    return sb.channel(name, { config: { broadcast: { self: false, ack: false }, presence: { key: me ? me.id : '' }, ...opts } });
+}
+export function realtimeRemove(ch) { if (sb && ch) { try { sb.removeChannel(ch); } catch (e) { /* */ } } }
+export async function duelSave(row) {
+    if (DEMO_MODE) { const db = DemoDb(); (db.duels = db.duels || []).push({ id: Uid(), user_id: me.id, created_at: Now(), ...row }); DemoSave(db); return; }
+    const { error } = await sb.from('duel_results').insert({ user_id: me.id, ...row });
+    if (error) throw error;
+}
+export async function duelList(days = 30) {
+    if (DEMO_MODE) return (DemoDb().duels || []);
+    const since = new Date(Date.now() - days * 86400000).toISOString();
+    const { data, error } = await sb.from('duel_results').select('user_id,name,opponent,level,score,opp_score,result,created_at').gte('created_at', since).order('created_at', { ascending: false }).limit(3000);
+    if (error) throw error;
+    return data;
+}
+
 // ---------- oldal-beallitasok: menupontok lathatosaga, AI-korlatok (Admin > Beallitasok) ----------
 // app_settings (egy sor) + user_settings (felhasznalonkenti felulbiralas). Ha a tabla meg nincs letrehozva, ures beallitas.
 let settingsCache = null; // { uid, app, mine }
@@ -566,5 +586,36 @@ export async function aiUsageList(days = 31) {
     if (DEMO_MODE) return (DemoDb().ai_usage || []).filter(r => r.day >= from);
     const { data, error } = await sb.from('ai_usage').select('*').gte('day', from).order('day', { ascending: false }).limit(5000);
     if (error) throw error;
+    return data;
+}
+
+// ---------- heti jelentes e-mailben (report_contacts tabla, supabase/heti-email.sql) ----------
+function DemoContacts(db) { if (!db.report_contacts) db.report_contacts = []; return db.report_contacts; }
+export async function reportContacts(studentId = me.id) {
+    if (DEMO_MODE) return DemoContacts(DemoDb()).filter(c => c.student_id === studentId);
+    const { data, error } = await sb.from('report_contacts').select('*').eq('student_id', studentId).order('created_at');
+    if (error) throw error;
+    return data;
+}
+export async function reportContactAdd(c) {
+    if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); }
+    return Insert('report_contacts', { active: true, ...c, created_by: me.id });
+}
+export async function reportContactUpdate(id, patch) {
+    if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); }
+    return Update('report_contacts', id, patch);
+}
+export async function reportContactRemove(id) {
+    if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); }
+    return Remove('report_contacts', id);
+}
+export async function reportSendNow(studentId) {
+    if (DEMO_MODE) throw new Error('Bemutató módban nem küldünk e-mailt.');
+    const { data, error } = await sb.functions.invoke(CONFIG.REPORT_FUNCTION || 'weekly-report', { body: { student_id: studentId } });
+    if (error) {
+        let msg = error.message;
+        try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (e) { /* */ }
+        throw new Error(msg);
+    }
     return data;
 }

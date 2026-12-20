@@ -219,7 +219,7 @@ export function viewNewPassword(main) {
 // megszolitas: magyar nevnel a keresztnev lehet elol vagy hatul is ("Bajzáth Dénes" / "Dénes Bajzáth"),
 // ezert gyakori keresztnevek alapjan valasztunk, kulonben az elso szo
 const GIVEN = new Set(('dori dani gabi zsuzsi kati evi peti feri jozsi pisti laci adam adrienn agnes agota akos albert aleksz alexandra alexa alfonz almos aliz amalia andi andras andrea aniko anita anna annamaria antal anett aron artur attila balazs barbara barnabas bela bence bendeguz bernadett bianka boglarka bálint balint benedek botond brigitta csaba csilla daniel daniella david denes dezso dora dorina dorottya edina edit elemer eniko emese emma erik erika erno erzsebet eszter eva ferenc fanni flora gabor gabriella gergely gergo gizella gyorgy gyula hajnalka hanna helga henrik ibolya ildiko ilona imre istvan ivett izabella janos jozsef judit julia julianna kamilla karoly katalin kata kinga klara kristof krisztian krisztina laszlo laura lajos lili lilla levente luca marcell marta marton maria marianna marika matyas mate melinda mihaly miklos milan monika nikolett nikoletta nora norbert oliver orsolya otto panna patrik peter petra piroska rajmund reka renata richard robert roland rozalia sandor sara sebestyen szabolcs szilard szilvia tamas tibor timea timi tunde vanda veronika viktor viktoria vilma vince zita zoltan zsofia zsolt zsuzsanna zsuzsa').split(' '));
-function GivenName(user) {
+export function GivenName(user) {
     const parts = String(user.full_name || '').trim().split(/\s+/).filter(Boolean);
     if (!parts.length) return user.email || '';
     const plain = w => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
