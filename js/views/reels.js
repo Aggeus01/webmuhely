@@ -17,6 +17,27 @@ const Wait = ms => new Promise(r => setTimeout(r, ms));
 const Who = n => n.replace(/_/g, ' ');
 const TYPE_HU = { drama: '🎭 Történet', mistakes: '🇭🇺 Magyar hibák', word: '💡 A nap szava', idiom: '🗣️ Kifejezés' };
 
+// a jelenet hatterehez kellekek: a helyszin emojija + kulcsszavak alapjan nehany targy
+const SCENE_PROPS = [
+    [/autó|car|showroom/i, ['🚗', '🚙', '💡', '🏷️']], [/kávé|café|cafe/i, ['☕', '🍰', '🪑', '🥐']], [/iroda|office|tárgyal|értekezlet|interjú/i, ['💼', '🖥️', '🪴', '📊']],
+    [/étterem|restaurant/i, ['🍷', '🕯️', '🍽️', '🥂']], [/otthon|home|ház|lakás/i, ['🛋️', '🖼️', '🪴', '📺']], [/bolt|shop|store/i, ['🛒', '🍎', '🥖', '🧾']],
+    [/iskola|school/i, ['📚', '✏️', '🎒', '🏫']], [/raktár|warehouse/i, ['📦', '📦', '🚚', '🏗️']], [/vonat|train/i, ['🚆', '🛤️', '🧳', '🕰️']],
+    [/taxi/i, ['🚕', '🏙️', '🚦', '🧳']], [/repül|osztály|felszáll|plane|flight/i, ['✈️', '☁️', '🧳', '🛫']], [/telefon|phone/i, ['📱', '☎️', '💬', '📞']],
+    [/folyosó|corridor/i, ['🚪', '🖼️', '💡', '🪴']], [/reggel|morning/i, ['🌅', '☀️', '🐦']], [/este|night|késő/i, ['🌙', '✨', '🌃']], [/nap később|szombat|hétfő|péntek/i, ['📅']],
+];
+const TYPE_PROPS = { mistakes: ['❌', '✅', '🇭🇺', '🇬🇧', '💬', '🤔'], word: ['💡', '📚', '✨', '🔤', '📝', '⭐'], idiom: ['🗣️', '💬', '😄', '✨', '🎯', '🧩'], drama: ['🎬', '✨', '🎭'] };
+const EMOJI = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu;
+function PropsFor(text, type) {
+    const out = [...(String(text || '').match(EMOJI) || [])];
+    for (const [re, em] of SCENE_PROPS) if (re.test(text || '')) out.push(...em);
+    for (const e of TYPE_PROPS[type] || []) if (out.length < 7) out.push(e);
+    return [...new Set(out)].slice(0, 8);
+}
+const SPOTS = [[6, 10, 84], [72, 6, 70], [38, 16, 56], [84, 36, 60], [14, 40, 50], [58, 30, 46], [28, 58, 40], [80, 60, 44]];
+function SceneHtml(props) {
+    return props.map((e, i) => { const [x, y, z] = SPOTS[i % SPOTS.length]; return `<span style="left:${x}%;top:${y}%;font-size:${z}px;animation-delay:-${(i * 1.7).toFixed(1)}s">${e}</span>`; }).join('');
+}
+
 let unlocked = false; // a bongeszo csak felhasznaloi erintes utan enged hangot
 
 export async function viewReels(main, startId) {
@@ -68,18 +89,32 @@ export async function viewReels(main, startId) {
         const bar = () => sec.querySelector('.lp-reel-bar span');
         const Say = (text, who) => say(text, { ...(cast && who ? cast[who] : {}), rate, accent });
         // lepesek: fuggveny, ami kirajzol es kimond; a lepesek kozott lehet megallitani
+        const scene = () => sec.querySelector('.lp-reel-scene');
+        const Log = (who, text) => { const l = sec.querySelector('.lp-reel-log'); if (l) { l.insertAdjacentHTML('beforeend', `<div class="${who ? '' : 'narr'}">${who ? `<b>${esc(Who(who))}:</b> ` : ''}<span class="lp-en">${esc(text)}</span></div>`); l.scrollTop = l.scrollHeight; } };
+        steps.push(async () => { const l = sec.querySelector('.lp-reel-log'); if (l) l.innerHTML = ''; });
         if (r.type === 'drama') {
+            const actors = Object.entries(r.cast).filter(([k]) => k !== 'Narrator');
+            const Cast = who => `<div class="lp-reel-cast">${actors.map(([k, c], i) => `<div class="${k === who ? 'on' : ''}" style="animation-delay:-${i * 0.7}s"><span>${c.e}</span><small>${esc(Who(k))}</small></div>`).join('')}</div>`;
             for (const sc of r.scenes) {
-                steps.push(async () => { stage().innerHTML = `<div class="lp-reel-set">${esc(sc.set)}</div>`; await Wait(1300); });
+                steps.push(async () => {
+                    scene().innerHTML = SceneHtml(PropsFor(sc.set, 'drama'));
+                    stage().innerHTML = `<div class="lp-reel-set">${esc(sc.set)}</div><div class="lp-reel-gap"></div>${Cast('')}`;
+                    const l = sec.querySelector('.lp-reel-log'); if (l) l.insertAdjacentHTML('beforeend', `<div class="set">${esc(sc.set)}</div>`);
+                    await Wait(1300);
+                });
                 for (const [who, text] of sc.lines) steps.push(async () => {
                     const narr = who === 'Narrator';
-                    stage().innerHTML = `<div class="lp-reel-cast">${Object.entries(r.cast).filter(([k]) => k !== 'Narrator').map(([k, c]) => `<div class="${k === who ? 'on' : ''}"><span>${c.e}</span><small>${esc(Who(k))}</small></div>`).join('')}</div>
-                        <div class="lp-reel-sub ${narr ? 'narr' : ''}">${narr ? '' : `<b>${esc(Who(who))}</b>`}<span class="lp-en">${esc(text)}</span></div>`;
+                    stage().innerHTML = `<div class="lp-reel-cap">${esc(sc.set)}</div>
+                        ${narr ? `<div class="lp-reel-sub narr"><span class="lp-en">${esc(text)}</span></div><div class="lp-reel-gap"></div>` : `<div class="lp-reel-gap"></div><div class="lp-reel-bubble" style="--x:${(actors.findIndex(([k]) => k === who) + 0.5) / actors.length * 100}%"><b>${esc(Who(who))}</b><span class="lp-en">${esc(text)}</span></div>`}
+                        ${Cast(narr ? '' : who)}`;
+                    Log(narr ? '' : who, text);
                     await Say(text, who); await Wait(250);
                 });
             }
             steps.push(async () => {
-                stage().innerHTML = `<div class="lp-reel-twist"><div class="lp-reel-twist-h">🤯 A csavar</div><span class="lp-en">${esc(r.twist)}</span></div>`;
+                scene().innerHTML = SceneHtml(['🤯', '✨', '💥', '⭐', '🎬', '✨']);
+                stage().innerHTML = `<div class="lp-reel-gap"></div><div class="lp-reel-twist"><div class="lp-reel-twist-h">🤯 A csavar</div><span class="lp-en">${esc(r.twist)}</span></div><div class="lp-reel-gap"></div>`;
+                Log('', '🤯 ' + r.twist);
                 await Say(r.twist, 'Narrator'); await Wait(400);
             });
         } else if (r.type === 'mistakes') {
@@ -88,11 +123,13 @@ export async function viewReels(main, startId) {
                 stage().innerHTML = `<div class="lp-reel-num">${k + 1}/${r.items.length}</div><div class="lp-reel-bad">❌ <span class="lp-en">${esc(bad)}</span></div>`;
                 await Wait(1600);
                 stage().insertAdjacentHTML('beforeend', `<div class="lp-reel-good">✅ <span class="lp-en">${esc(good)}</span></div><div class="lp-reel-why">${esc(why)}</div>`);
+                Log('', `❌ ${bad}  →  ✅ ${good}`);
                 await Say(good); await Wait(1200);
             }));
         } else {
             steps.push(async () => {
                 stage().innerHTML = `<div class="lp-reel-word"><div class="lp-reel-wtag">${r.type === 'word' ? 'A nap szava' : 'Kifejezés'}</div><div class="w lp-en">${esc(r.word)}</div>${r.ph ? `<div class="lp-phon">${esc(r.ph)}</div>` : ''}</div>`;
+                Log('', `${r.word} = ${r.hu}`);
                 await Say(r.word); await Wait(500);
                 await say(r.word, { rate: Math.max(0.6, rate - 0.25), accent }); await Wait(300);
             });
@@ -100,6 +137,7 @@ export async function viewReels(main, startId) {
             r.ex.forEach(x => steps.push(async () => {
                 const old = stage().querySelector('.lp-reel-ex'); if (old) old.remove();
                 stage().insertAdjacentHTML('beforeend', `<div class="lp-reel-ex lp-en">${esc(x)}</div>`);
+                Log('', x);
                 await Say(x); await Wait(700);
             }));
             if (r.note) steps.push(async () => { stage().insertAdjacentHTML('beforeend', `<div class="lp-reel-why">💡 ${esc(r.note)}</div>`); await Wait(2200); });
@@ -152,7 +190,10 @@ export async function viewReels(main, startId) {
 
     function Draw(sec, r) {
         const g = r.bg || ['#343a40', '#111'];
-        sec.innerHTML = `<div class="lp-reel-in" style="background:linear-gradient(160deg,${g[0]},${g[1]})">
+        const vocab = String(r.vocab || '').split('\n').map(l => l.split('|')).filter(l => l[1]);
+        sec.innerHTML = `<div class="lp-reel-box"><div class="lp-reel-in" style="background:linear-gradient(160deg,${g[0]},${g[1]})">
+            <div class="lp-reel-scene" aria-hidden="true">${SceneHtml(PropsFor(r.type === 'drama' ? (r.scenes[0] || {}).set : r.title || r.word, r.type))}</div>
+            <div class="lp-reel-floor" aria-hidden="true"></div>
             <div class="lp-reel-bar"><span></span></div>
             <div class="lp-reel-head"><span class="lp-reel-type">${TYPE_HU[r.type]}</span> ${levelBadge(r.level)}</div>
             ${r.title && r.type === 'drama' ? `<div class="lp-reel-title lp-en">${esc(r.title)}</div>` : ''}
@@ -165,7 +206,16 @@ export async function viewReels(main, startId) {
                 <button data-act="rate" title="Sebesség"><small>${rate.toFixed(2).replace(/0$/, '')}×</small></button>
             </div>
             ${!unlocked ? '<button class="lp-reel-tap" data-act="unlock"><i class="fa-solid fa-play"></i><span>Koppints az indításhoz</span><small>Kapcsold be a hangot 🔊</small></button>' : ''}
-        </div>`;
+        </div>
+        <aside class="lp-reel-side">
+            <div class="lp-reel-side-h">${TYPE_HU[r.type]} ${levelBadge(r.level)}</div>
+            <h3 class="lp-en">${esc(r.title || r.word || '')}</h3>
+            ${r.hook ? `<p class="small text-white-50">${esc(r.hook)}</p>` : ''}
+            <div class="lp-reel-side-t">Felirat</div>
+            <div class="lp-reel-log"></div>
+            ${vocab.length ? `<div class="lp-reel-side-t">Szavak</div><div class="lp-reel-svocab">${vocab.map(([e, h]) => `<div><b class="lp-en">${esc(e)}</b> <span>${esc(h)}</span></div>`).join('')}</div>` : ''}
+            <div class="small text-white-50 mt-auto pt-2"><i class="fa-solid fa-keyboard me-1"></i>↑ ↓ lapozás · szóköz: szünet</div>
+        </aside></div>`;
         sec.querySelector('.lp-reel-in').addEventListener('click', e => {
             const b = e.target.closest('[data-act]');
             if (!b) return;

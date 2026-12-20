@@ -522,3 +522,47 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
     .lp-book-title h1 { font-size: 30px; }
     .lp-runhead span:first-child { display: none; }
 }
+
+/* reels v2: jelenet-hatter, szereplok a padlon, beszedbuborek; szeles kepernyon video + oldalsav */
+.lp-reel-box { display: flex; justify-content: center; width: 100%; height: 100%; gap: 0; }
+.lp-reel-in { isolation: isolate; }
+.lp-reel-scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.lp-reel-scene::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 25% 20%, rgba(255,255,255,.18), transparent 45%), radial-gradient(circle at 80% 70%, rgba(255,255,255,.10), transparent 40%); }
+.lp-reel-scene span { position: absolute; opacity: .32; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); animation: lpFloat 9s ease-in-out infinite; }
+.lp-reel-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.35) 30%, rgba(0,0,0,.55)); border-top: 1px solid rgba(255,255,255,.08); pointer-events: none; }
+@keyframes lpFloat { 0%, 100% { transform: translate(0, 0) rotate(-3deg); } 50% { transform: translate(10px, -14px) rotate(4deg); } }
+@keyframes lpIdle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.lp-reel-stage { justify-content: flex-start; padding-bottom: 18px; }
+.lp-reel-gap { flex: 1; }
+.lp-reel-cap { align-self: flex-start; font-size: 13px; font-weight: 700; background: rgba(0,0,0,.35); padding: 4px 12px; border-radius: 14px; }
+.lp-reel-cast { margin-top: 6px; gap: 6px; justify-content: space-around; }
+.lp-reel-cast div { flex: 1; opacity: .7; animation: lpIdle 3.2s ease-in-out infinite; }
+.lp-reel-cast div.on { opacity: 1; animation: lpTalk .45s ease-in-out infinite alternate; }
+.lp-reel-cast span { font-size: 76px; }
+.lp-reel-cast small { display: inline-block; background: rgba(0,0,0,.45); padding: 1px 8px; border-radius: 10px; }
+.lp-reel-bubble { position: relative; align-self: stretch; background: #fff; color: #212529; border-radius: 18px; padding: 12px 16px; font-size: 20px; line-height: 1.35; box-shadow: 0 8px 22px rgba(0,0,0,.35); animation: lpPop .3s ease; }
+.lp-reel-bubble b { display: block; font-size: 12px; color: var(--red); text-transform: uppercase; letter-spacing: .06em; }
+.lp-reel-bubble::after { content: ''; position: absolute; bottom: -12px; left: clamp(20px, var(--x, 50%), calc(100% - 20px)); transform: translateX(-50%); border: 12px solid transparent; border-top-color: #fff; border-bottom: 0; }
+.lp-reel-side { display: none; }
+@media (min-width: 992px) {
+    .lp-reel-box { max-width: 1240px; padding: 8px 16px; gap: 16px; }
+    .lp-reel-box > .lp-reel-in { flex: 1; max-width: 820px; height: 100%; margin: 0; }
+    .lp-reel-stage { padding: 16px 84px 22px 40px; }
+    .lp-reel-title { font-size: 26px; padding: 6px 24px 0; }
+    .lp-reel-head { padding: 12px 24px 0; }
+    .lp-reel-bar { margin: 48px 24px 0; }
+    .lp-reel-cast span { font-size: 96px; }
+    .lp-reel-bubble, .lp-reel-sub { font-size: 23px; max-width: 640px; margin: 0 auto; width: 100%; }
+    .lp-reel-quiz, .lp-reel-twist { max-width: 600px; width: 100%; margin: 0 auto; }
+    .lp-reel-rail { right: 16px; }
+    .lp-reel-side { display: flex; flex-direction: column; width: 340px; flex: none; background: #16171c; color: #e9ecef; border-radius: 14px; padding: 18px; box-shadow: 0 10px 40px rgba(0,0,0,.5); overflow: hidden; }
+    .lp-reel-side h3 { font-size: 20px; font-weight: 700; margin: 6px 0; color: #fff; }
+    .lp-reel-side-h { font-size: 13px; font-weight: 700; }
+    .lp-reel-side-t { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #ffd43b; font-weight: 700; margin: 10px 0 6px; }
+    .lp-reel-log { flex: 1; min-height: 80px; overflow-y: auto; font-size: 15px; line-height: 1.45; scrollbar-width: thin; }
+    .lp-reel-log > div { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.06); animation: lpUp .3s ease; }
+    .lp-reel-log .narr { color: #adb5bd; font-style: italic; }
+    .lp-reel-log .set { color: #ffd43b; font-weight: 700; font-size: 13px; margin-top: 6px; }
+    .lp-reel-svocab { font-size: 14px; max-height: 30%; overflow-y: auto; }
+    .lp-reel-svocab div { padding: 2px 0; } .lp-reel-svocab span { color: #adb5bd; }
+}
