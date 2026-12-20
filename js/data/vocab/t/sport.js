@@ -42,4 +42,34 @@ jump|ugrik|DZSAMP|A1|🦘|How high can you jump?
 climb|mászik|KLÁJM|A2|🧗|We climbed to the top of the hill.
 train|edz|TRÉJN|A2|🏋️|The team trains every day.
 fan|szurkoló, rajongó|FEN|A2|📣|The fans were singing.
+athlete|sportoló, atléta|ETLÍT|B1|🏃|She's a professional athlete.
+athletics|atlétika|ETLETIKSZ|B1|🏟️|Athletics includes running and jumping.
+gymnastics|torna|DZSIMNESZTIKSZ|B1|🤸|She has done gymnastics since she was five.
+rowing|evezés|RÓUING|B1|🚣|Hungary is good at rowing.
+sailing|vitorlázás|SZÉJLING|B1|⛵|We go sailing on Lake Balaton.
+diving|búvárkodás, műugrás|DÁJVING|B1|🤿|Diving in the Red Sea is amazing.
+surfing|szörfözés|SZÖRFING|B1|🏄|We went surfing in Portugal.
+martial arts|harcművészetek|MÁRSÖL ÁRTSZ|B1|🥋|Karate and judo are martial arts.
+fencing|vívás|FENSZING|B1|🤺|Hungary has won many medals in fencing.
+water polo|vízilabda|VÓTER PÓULÓU|B1|🤽|Water polo is very popular in Hungary.
+referee|játékvezető, bíró|REFERÍ|B1|🧑‍⚖️|The referee gave him a red card.
+opponent|ellenfél|ÖPÓUNENT|B1|🤼|Our opponents were very strong.
+draw|döntetlen|DRÓ|B1|🤝|The match ended in a draw.
+tournament|torna, bajnokság|TÚRNÖMENT|B1|🏆|We won the tennis tournament.
+league|liga, bajnokság|LÍG|B1|📊|They're top of the league.
+championship|bajnokság|CSEMPIÖNSIP|B1|🏆|The World Championship is next month.
+Olympic Games|olimpia|ÖLIMPIK GÉJMZ|B1|🏅|The Olympic Games take place every four years.
+record|rekord|REKÓRD|B1|📈|She broke the world record.
+equipment|felszerelés|IKVIPMENT|B1|🎽|Skiing equipment is expensive.
+racket|ütő (tenisz)|REKIT|B1|🎾|I need a new tennis racket.
+net|háló|NET|B1|🥅|The ball hit the net.
+whistle|síp; sípol|VISZL|B1|📣|The referee blew the whistle.
+compete|versenyez|KÖMPÍT|B1|🏁|Over 100 countries compete in the games.
+beat|legyőz|BÍT|B1|🥊|We beat them 3-0.
+score a goal|gólt lő|SZKÓR Ö GÓUL|B1|⚽|He scored a goal in the last minute.
+injured|sérült|INDZSERD|B1|🤕|He's injured and can't play.
+warm up|bemelegít|VÓRM AP|B1|🔥|Always warm up before you run.
+work out|edz (teremben)|VÖRK AUT|B1|🏋️|I work out at the gym three times a week.
+fitness|erőnlét|FITNISZ|B1|💪|Swimming is good for your fitness.
+spectator|néző|SZPEKTÉJTER|B1|👀|There were 50,000 spectators at the stadium.
 `;

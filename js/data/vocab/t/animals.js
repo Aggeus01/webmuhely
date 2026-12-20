@@ -57,4 +57,36 @@ wild|vad|VÁJLD|A2|🐅|Wild animals live in the jungle.|tame
 feed|etet|FÍD|A2|🥣|Can you feed the cat, please?
 bark|ugat|BÁRK|A2|🐕|The dog barks at every car.
 bite|harap|BÁJT|A2|🦷|Don't worry, my dog doesn't bite.
+creature|élőlény, teremtmény|KRÍCSER|B1|🦎|Strange creatures live at the bottom of the sea.
+species|faj|SZPÍSÍZ|B1|🧬|This species of frog is very rare.
+mammal|emlős|MEMÖL|B1|🐄|Whales are mammals, not fish.
+reptile|hüllő|REPTÁJL|B1|🦎|Snakes and lizards are reptiles.
+lizard|gyík|LIZERD|B1|🦎|A small lizard was lying in the sun.
+squirrel|mókus|SZKVIREL|B1|🐿️|A squirrel ran up the tree.
+hedgehog|sün|HEDZSHOG|B1|🦔|We found a hedgehog in the garden.
+bat|denevér|BET|B1|🦇|Bats sleep during the day.
+swan|hattyú|SZVON|B1|🦢|Two white swans were swimming on the lake.
+pigeon|galamb|PIDZSIN|B1|🐦|There are hundreds of pigeons in the square.
+seagull|sirály|SZÍGAL|B1|🐦|A seagull stole my sandwich!
+snail|csiga|SZNÉJL|B1|🐌|The snail left a line on the leaf.
+worm|kukac, giliszta|VÖRM|B1|🪱|The bird caught a worm.
+octopus|polip|OKTÖPÖSZ|B1|🐙|An octopus has eight arms.
+crab|rák (tengeri)|KREB|B1|🦀|We saw crabs on the rocks.
+kangaroo|kenguru|KENGÖRÚ|B1|🦘|A kangaroo carries its baby in a pouch.
+cage|ketrec|KÉJDZS|B1|🐦|I don't like birds in cages.
+nest|fészek|NESZT|B1|🪺|The birds built a nest in our roof.
+paw|mancs|PÓ|B1|🐾|The dog gave me its paw.
+claw|karom|KLÓ|B1|🦅|Cats have sharp claws.
+beak|csőr|BÍK|B1|🐦|The bird held a worm in its beak.
+horn|szarv|HÓRN|B1|🦏|The rhino has a horn on its nose.
+herd|csorda, nyáj|HÖRD|B1|🐃|A herd of cows walked along the road.
+flock|madárraj, nyáj|FLOK|B1|🐑|A flock of birds flew south.
+hunt|vadászik|HANT|B1|🏹|Lions hunt at night.
+lay|tojik|LÉJ|B1|🥚|Our hens lay eggs every day.
+hatch|kikel (tojásból)|HECS|B1|🐣|The chicks hatched this morning.
+endangered|veszélyeztetett|INDÉJNDZSERD|B1|⚠️|Pandas are an endangered species.
+extinct|kihalt|IKSZTINKT|B1|🦖|Dinosaurs are extinct.
+vet|állatorvos|VET|B1|🩺|We took the cat to the vet.
+tame|szelíd|TÉJM|B1|🐎|This horse is very tame.|wild
+cruel|kegyetlen|KRÚEL|B1|😠|It's cruel to keep a dog on a chain.|kind
 `;

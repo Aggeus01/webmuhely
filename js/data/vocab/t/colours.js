@@ -35,4 +35,28 @@ paper|papír|PÉJPER|A1|📄|Write your answer on a piece of paper.
 cotton|pamut|KOTN|A2|👕|This T-shirt is 100% cotton.
 wool|gyapjú|VUL|A2|🧶|My scarf is made of wool.
 leather|bőr (anyag)|LEDZSER|A2|👜|He has a leather jacket.
+navy|sötétkék|NÉJVI|B1|🔵|He wore a navy suit.
+beige|bézs|BÉJZS|B1|🟫|A beige raincoat.
+turquoise|türkiz|TÖRKVOJZ|B1|🩵|The sea was turquoise.
+pale|halvány, sápadt|PÉJL|B1|🩶|You look pale. Are you OK?
+colourful|színes|KALERFUL|B1|🌈|The market is very colourful.
+oval|ovális|ÓUVÖL|B1|🥚|An oval table.
+diamond|gyémánt; rombusz|DÁJMÖND|B1|💎|She has a diamond ring.
+cube|kocka|KJÚB|B1|🧊|An ice cube.
+sphere|gömb|SZFÍR|B1|🔮|The Earth is almost a sphere.
+pattern|minta|PETERN|B1|🔷|I like the pattern on your shirt.
+material|anyag|MÖTÍRIÖL|B1|🧵|What material is this dress made of?
+silk|selyem|SZILK|B1|🧣|A silk scarf.
+steel|acél|SZTÍL|B1|🔩|The bridge is made of steel.
+iron|vas|ÁJERN|B1|⛓️|An old iron gate.
+brick|tégla|BRIK|B1|🧱|A red brick house.
+concrete|beton|KONKRÍT|B1|🏗️|The building is made of concrete.
+rubber|gumi|RABER|B1|🛞|Tyres are made of rubber.
+fabric|szövet, anyag|FEBRIK|B1|🧵|This fabric is very soft.
+smooth|sima|SZMÚDZS|B1|🪨|The stone is very smooth.|rough
+rough|érdes, durva|RAF|B1|🪵|The wood is rough.|smooth
+shiny|fényes|SÁJNI|B1|✨|Shiny new shoes.|dull
+transparent|átlátszó|TRENSZPERÖNT|B1|🪟|The bag is transparent.
+solid|szilárd; tömör|SZOLID|B1|🧱|The table is solid wood.
+liquid|folyadék|LIKVID|B1|💧|No liquids in hand luggage.
 `;

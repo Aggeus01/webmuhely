@@ -44,4 +44,37 @@ hope|remél; remény|HÓUP|A2|🤞|I hope you feel better soon.
 worry|aggódik|VARI|A2|😟|Don't worry, everything will be fine.
 miss|hiányzik; lekésik|MISZ|A2|💔|I miss my friends from school.
 enjoy|élvez|INDZSOJ|A2|😄|Did you enjoy the party?
+anxious|szorongó, aggódó|ENKSÖSZ|B1|😰|She felt anxious before the interview.
+annoyed|bosszús|ENOJD|B1|😒|I was annoyed because he was late again.
+disappointed|csalódott|DISZEPOJNTID|B1|😞|I was disappointed with my results.
+frightened|megrémült|FRÁJTND|B1|😱|The child was frightened by the noise.
+grateful|hálás|GRÉJTFUL|B1|🙏|I'm very grateful for your help.
+relieved|megkönnyebbült|RILÍVD|B1|😌|I was relieved when I passed the exam.
+satisfied|elégedett|SZETISZFÁJD|B1|😊|Are you satisfied with the service?|dissatisfied
+confused|zavarodott|KÖNFJÚZD|B1|😕|I'm confused. Can you explain again?
+curious|kíváncsi|KJÚRIÖSZ|B1|🧐|Children are curious about everything.
+furious|dühöngő|FJÚRIÖSZ|B1|🤬|My dad was furious when I crashed the car.
+ashamed|szégyelli magát|ÖSÉJMD|B1|😳|I'm ashamed of what I said.
+homesick|honvágya van|HÓUMSZIK|B1|🏠|I felt homesick during my first month abroad.
+mood|hangulat|MÚD|B1|🌤️|She's in a good mood today.
+emotion|érzelem|IMÓUSÖN|B1|🎭|He doesn't show his emotions.
+fear|félelem|FÍR|B1|😨|She has a fear of flying.
+anger|düh, harag|ENGER|B1|😡|He couldn't hide his anger.
+joy|öröm|DZSOJ|B1|😄|She cried with joy.
+pity|szánalom; kár|PITI|B1|😔|What a pity you can't come!
+cheerful|vidám|CSÍRFUL|B1|😁|She's always cheerful in the morning.
+moody|szeszélyes|MÚDI|B1|🌦️|Teenagers can be very moody.
+selfish|önző|SZELFIS|B1|🙄|Don't be so selfish!|generous
+reliable|megbízható|RILÁJÖBL|B1|🤝|He's very reliable, he's never late.|unreliable
+sensible|józan, értelmes|SZENSZIBL|B1|🧠|That's a sensible idea.|silly
+sensitive|érzékeny|SZENSZITIV|B1|🥺|She's very sensitive, don't criticise her.
+ambitious|becsvágyó, ambiciózus|EMBISÖSZ|B1|🚀|He's very ambitious and wants to be a manager.
+easy-going|lezser, könnyed|ÍZI GÓUING|B1|😎|My dad is very easy-going.
+stubborn|makacs|SZTABÖRN|B1|🐐|He's too stubborn to say sorry.
+mean|fukar; gonosz|MÍN|B1|😠|Don't be mean to your sister.|generous
+silly|buta, bolondos|SZILI|B1|🤪|Don't be silly!|sensible
+trust|megbízik; bizalom|TRASZT|B1|🤝|I trust you completely.
+regret|megbán|RIGRET|B1|😔|I regret not studying harder.
+calm down|megnyugszik|KÁM DAUN|B1|😌|Calm down and tell me what happened.
+cheer up|felvidul|CSÍR AP|B1|🙂|Cheer up! It's not the end of the world.
 `;

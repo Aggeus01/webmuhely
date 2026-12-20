@@ -67,4 +67,34 @@ November|november|NÓUVEMBER|A1|🌧️|November is grey and rainy.
 December|december|DISZEMBER|A1|🎄|Christmas is in December.
 ago|ezelőtt|ÖGÓU|A2|⏪|I met him two years ago.
 soon|hamarosan|SZÚN|A2|🔜|See you soon!
+dozen|tucat|DAZN|B1|🥚|A dozen eggs, please.
+pair|pár (kettő)|PER|B1|🧦|A pair of shoes.
+couple|pár, néhány|KAPL|B1|✌️|I'll be there in a couple of minutes.
+billion|milliárd|BILJÖN|B1|🔢|There are 8 billion people in the world.
+percent|százalék|PERSZENT|B1|💯|Fifty percent of students passed.
+average|átlag; átlagos|EVRIDZS|B1|📊|The average age is 35.
+total|teljes, összesen|TÓUTL|B1|➕|The total cost is 20,000 forints.
+amount|mennyiség, összeg|ÖMAUNT|B1|💰|A large amount of money.
+number|szám|NAMBER|B1|🔢|What's your phone number?
+twice|kétszer|TVÁJSZ|B1|✌️|I've been to London twice.
+once|egyszer|VANSZ|B1|☝️|I go swimming once a week.
+decade|évtized|DEKÉJD|B1|📆|The town changed a lot in the last decade.
+century|évszázad|SZENCSERI|B1|🏰|The castle was built in the 13th century.
+fortnight|két hét|FÓRTNÁJT|B1|🗓️|We're going on holiday for a fortnight.
+weekday|hétköznap|VÍKDÉJ|B1|📅|The shop is open on weekdays.
+daily|napi, naponta|DÉJLI|B1|📰|A daily newspaper.
+weekly|heti, hetente|VÍKLI|B1|🗓️|We have a weekly meeting.
+monthly|havi, havonta|MANSZLI|B1|📆|What's your monthly salary?
+annual|éves|ENJUÖL|B1|📅|The annual festival is in July.
+recently|mostanában, nemrég|RÍSZNTLI|B1|🕒|Have you seen any good films recently?
+lately|mostanában|LÉJTLI|B1|🕒|I've been very tired lately.
+nowadays|manapság|NAUÖDÉJZ|B1|📱|Nowadays everybody has a smartphone.
+in the past|a múltban|IN DZSÖ PÁSZT|B1|⏪|In the past, people wrote letters.
+in the future|a jövőben|IN DZSÖ FJÚCSER|B1|⏩|In the future, cars will drive themselves.
+at the moment|jelenleg|ET DZSÖ MÓUMENT|B1|⏸️|I'm busy at the moment.
+immediately|azonnal|IMÍDIÖTLI|B1|⚡|Call me immediately!
+eventually|végül (hosszú idő után)|IVENCSUÖLI|B1|🏁|Eventually we found the hotel.
+meanwhile|közben|MÍNVÁJL|B1|⏳|Meanwhile, the rain stopped.
+afterwards|utána|ÁFTERVÖRDZ|B1|➡️|We had dinner and afterwards we went for a walk.
+deadline|határidő|DEDLÁJN|B1|⏰|The deadline is Friday at noon.
 `;

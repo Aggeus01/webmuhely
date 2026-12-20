@@ -48,4 +48,36 @@ north|észak|NÓRSZ|A2|⬆️|Miskolc is in the north of Hungary.|south
 south|dél|SZAUSZ|A2|⬇️|Szeged is in the south.|north
 east|kelet|ÍSZT|A2|➡️|Debrecen is in the east of the country.|west
 west|nyugat|VESZT|A2|⬅️|Győr is in the west.|east
+Netherlands|Hollandia|NEDZSERLÖNDZ|B1|🇳🇱|Amsterdam is the capital of the Netherlands.
+Dutch|holland|DACS|B1|🇳🇱|My neighbour speaks Dutch.
+Belgium|Belgium|BELDZSÖM|B1|🇧🇪|Brussels is in Belgium.
+Switzerland|Svájc|SZVICERLÖND|B1|🇨🇭|Switzerland is famous for chocolate.
+Swiss|svájci|SZVISZ|B1|🇨🇭|I bought a Swiss watch.
+Sweden|Svédország|SZVÍDN|B1|🇸🇪|Sweden is in Scandinavia.
+Swedish|svéd|SZVÍDIS|B1|🇸🇪|IKEA is a Swedish company.
+Norway|Norvégia|NÓRVÉJ|B1|🇳🇴|Norway has beautiful fjords.
+Finland|Finnország|FINLÖND|B1|🇫🇮|Finnish and Hungarian are related languages.
+Finnish|finn|FINIS|B1|🇫🇮|Finnish is a difficult language.
+Denmark|Dánia|DENMÁRK|B1|🇩🇰|Copenhagen is the capital of Denmark.
+Portugal|Portugália|PÓRCSUGÖL|B1|🇵🇹|We had a great holiday in Portugal.
+Turkey|Törökország|TÖRKI|B1|🇹🇷|Istanbul is the biggest city in Turkey.
+Turkish|török|TÖRKIS|B1|🇹🇷|Turkish coffee is very strong.
+Czech Republic|Csehország|CSEK RIPABLIK|B1|🇨🇿|Prague is in the Czech Republic.
+Serbia|Szerbia|SZÖRBIÖ|B1|🇷🇸|Serbia is south of Hungary.
+Ukraine|Ukrajna|JÚKRÉJN|B1|🇺🇦|Ukraine is east of Hungary.
+India|India|INDIÖ|B1|🇮🇳|India has more than a billion people.
+Indian|indiai, indiai|INDIÖN|B1|🇮🇳|Indian food is very spicy.
+Brazil|Brazília|BRÖZIL|B1|🇧🇷|They speak Portuguese in Brazil.
+Mexico|Mexikó|MEKSZIKÓU|B1|🇲🇽|Mexico City is huge.
+Egypt|Egyiptom|ÍDZSIPT|B1|🇪🇬|We saw the pyramids in Egypt.
+Africa|Afrika|EFRIKÖ|B1|🌍|Lions live in Africa.
+Asia|Ázsia|ÉJZSÖ|B1|🌏|China and Japan are in Asia.
+continent|kontinens|KONTINENT|B1|🌐|Europe is a small continent.
+border|határ|BÓRDER|B1|🛂|Hungary has a border with seven countries.
+citizen|állampolgár|SZITIZN|B1|🪪|I'm a Hungarian citizen.
+native speaker|anyanyelvi beszélő|NÉJTIV SZPÍKER|B1|🗣️|Our teacher is a native speaker.
+mother tongue|anyanyelv|MADZSER TANG|B1|👄|My mother tongue is Hungarian.
+fluent|folyékony (nyelvtudás)|FLÚENT|B1|💬|She's fluent in three languages.
+bilingual|kétnyelvű|BÁJLINGVÖL|B1|🗣️|Their children are bilingual.
+translate|fordít|TRENSZLÉJT|B1|🔁|Can you translate this letter?
 `;

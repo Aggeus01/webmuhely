@@ -53,4 +53,33 @@ always|mindig|ÓLVÉJZ|A1|♾️|She always smiles.|never
 usually|általában|JÚZSUELI|A1|📅|I usually take the bus.
 every day|minden nap|EVRI DÉJ|A1|📅|I study English every day.
 weekend|hétvége|VÍKEND|A1|🎉|What are you doing at the weekend?
+routine|napirend, rutin|RÚTÍN|B1|🔁|Exercise is part of my daily routine.
+habit|szokás|HEBIT|B1|🔁|Biting your nails is a bad habit.
+oversleep|elalszik (túl sokáig alszik)|ÓUVERSZLÍP|B1|😴|I overslept and missed the bus.
+commute|ingázik|KÖMJÚT|B1|🚆|I commute to Budapest every day.
+set the alarm|beállítja az ébresztőt|SZET DZSI ELÁRM|B1|⏰|Set the alarm for six.
+make the bed|beveti az ágyat|MÉJK DZSÖ BED|B1|🛏️|Make your bed before school.
+do the laundry|mos (ruhát)|DÚ DZSÖ LÓNDRI|B1|🧺|I do the laundry on Sundays.
+iron|vasal; vasaló|ÁJERN|B1|👔|I need to iron my shirt.
+hoover|porszívózik|HÚVER|B1|🧹|Can you hoover the living room?
+take out the rubbish|kiviszi a szemetet|TÉJK AUT DZSÖ RABIS|B1|🗑️|It's your turn to take out the rubbish.
+water the plants|meglocsolja a növényeket|VÓTER DZSÖ PLÁNTSZ|B1|🪴|Don't forget to water the plants.
+feed the dog|megeteti a kutyát|FÍD DZSÖ DOG|B1|🐕|Who's going to feed the dog?
+get ready|elkészül|GET REDI|B1|💄|It takes me an hour to get ready.
+hurry|siet|HARI|B1|🏃|Hurry up, we're late!
+chat|beszélget, cseveg|CSET|B1|💬|We chatted for an hour.
+nap|szundi, rövid alvás|NEP|B1|😴|I usually have a nap after lunch.
+schedule|beosztás, menetrend|SEDJÚL|B1|🗓️|I have a busy schedule this week.
+appointment|megbeszélt időpont|EPOJNTMENT|B1|📅|I have an appointment at three.
+errand|elintéznivaló|ERÖND|B1|📋|I have a few errands to run.
+chore|házimunka (feladat)|CSÓR|B1|🧽|I hate household chores.
+manage|boldogul; sikerül|MENIDZS|B1|💪|Can you manage on your own?
+deal with|foglalkozik valamivel, elintéz|DÍL VISZ|B1|📂|I'll deal with it tomorrow.
+set off|elindul (útra)|SZET OF|B1|🚗|We set off early in the morning.
+run out of|kifogy valamiből|RAN AUT OV|B1|🥛|We've run out of milk.
+pick up|felvesz; elhoz valakit|PIK AP|B1|🚗|I'll pick you up at seven.
+drop off|kitesz (valakit autóból)|DROP OF|B1|🚗|Can you drop me off at the station?
+put off|elhalaszt|PUT OF|B1|📆|Don't put off your homework.
+give up|felad, abbahagy|GIV AP|B1|🏳️|Don't give up!
+carry on|folytat|KERI ON|B1|▶️|Carry on, you're doing well!
 `;

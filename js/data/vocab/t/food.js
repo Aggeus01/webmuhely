@@ -65,4 +65,40 @@ sweet|édes|SZVÍT|A1|🍬|This tea is too sweet.|bitter
 sour|savanyú|SZAUER|A2|🍋|Lemons are sour.|sweet
 spicy|csípős, fűszeres|SZPÁJSZI|A2|🌶️|I don't like spicy food.|mild
 fresh|friss|FRES|A2|🥖|This bread is fresh from the oven.|stale
+ingredient|hozzávaló|INGRÍDIENT|B1|🧾|What are the ingredients of this cake?
+vitamin|vitamin|VITÖMIN|B1|💊|Oranges are full of vitamin C.
+protein|fehérje|PRÓUTÍN|B1|🍗|Meat and beans contain a lot of protein.
+fat|zsír|FET|B1|🥓|This food is high in fat.
+cereal|gabonapehely; gabona|SZÍRIÖL|B1|🥣|I have cereal with milk for breakfast.
+dairy|tejtermék|DERI|B1|🧀|She doesn't eat dairy products.
+seafood|tenger gyümölcsei|SZÍFÚD|B1|🦐|This restaurant is famous for its seafood.
+lamb|bárányhús|LEM|B1|🍖|Roast lamb is popular at Easter.
+turkey|pulyka|TÖRKI|B1|🦃|Americans eat turkey at Thanksgiving.
+salmon|lazac|SZEMÖN|B1|🐟|Grilled salmon with vegetables, please.
+tuna|tonhal|TJÚNÖ|B1|🐟|I'll have a tuna salad.
+pastry|péksütemény; tészta|PÉJSZTRI|B1|🥐|French pastries are delicious.
+pancake|palacsinta|PENKÉJK|B1|🥞|We make pancakes on Sundays.
+noodles|tészta (hosszú, ázsiai)|NÚDLZ|B1|🍜|Chinese noodles with chicken.
+lettuce|fejes saláta|LETISZ|B1|🥬|Wash the lettuce before you use it.
+spinach|spenót|SZPINICS|B1|🥬|Spinach is full of iron.
+pumpkin|tök|PAMPKIN|B1|🎃|Pumpkin soup is perfect in autumn.
+apricot|sárgabarack|ÉJPRIKOT|B1|🍑|Hungarian apricot brandy is famous.
+plum|szilva|PLAM|B1|🫐|My grandma makes plum jam.
+raspberry|málna|RÁZBERI|B1|🍓|Raspberries grow in our garden.
+pineapple|ananász|PÁJNEPL|B1|🍍|Do you like pineapple on pizza?
+coconut|kókuszdió|KÓUKÖNAT|B1|🥥|Coconut milk is used in Thai food.
+herb|fűszernövény|HÖRB|B1|🌿|Add some fresh herbs to the soup.
+spice|fűszer|SZPÁJSZ|B1|🌶️|Paprika is an important Hungarian spice.
+sauce|mártás, szósz|SZÓSZ|B1|🥫|Pasta with tomato sauce.
+vinegar|ecet|VINIGER|B1|🫙|Put some oil and vinegar on the salad.
+crisps|chips|KRISZPSZ|B1|🥔|A packet of crisps, please.
+portion|adag|PÓRSÖN|B1|🍽️|The portions here are huge.
+slice|szelet|SZLÁJSZ|B1|🍕|Can I have a slice of pizza?
+raw|nyers|RÓ|B1|🥩|Don't eat raw chicken.|cooked
+ripe|érett|RÁJP|B1|🍌|These bananas aren't ripe yet.
+frozen|fagyasztott|FRÓUZN|B1|🧊|We bought frozen vegetables.|fresh
+tasty|ízletes|TÉJSZTI|B1|😋|That was a really tasty meal.|tasteless
+salty|sós|SZÓLTI|B1|🧂|The soup is too salty.
+bitter|keserű|BITER|B1|☕|Dark chocolate is a bit bitter.|sweet
+disgusting|undorító|DISZGASZTING|B1|🤮|This coffee is disgusting!|delicious
 `;

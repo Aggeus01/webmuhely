@@ -51,4 +51,34 @@ move|költözik; mozgat|MÚV|A2|📦|We're moving to a new flat next month.
 neighbourhood|környék|NÉJBERHUD|A2|🏘️|It's a quiet neighbourhood.
 upstairs|fent, az emeleten|APSZTERZ|A2|⬆️|The bathroom is upstairs.|downstairs
 downstairs|lent, a földszinten|DAUNSZTERZ|A2|⬇️|The kitchen is downstairs.|upstairs
+apartment|lakás (amerikai)|ÖPÁRTMENT|B1|🏢|They rent an apartment in New York.
+detached house|családi ház (különálló)|DITECST HAUSZ|B1|🏡|They live in a detached house with a big garden.
+semi-detached|ikerház|SZEMI DITECST|B1|🏘️|We live in a semi-detached house.
+block of flats|panelház, társasház|BLOK OV FLETSZ|B1|🏢|We live in a block of flats.
+landlord|főbérlő, bérbeadó|LENDLÓRD|B1|🧔|The landlord wants more rent.
+tenant|bérlő|TENÖNT|B1|🧑|The new tenants move in next week.
+furniture|bútor|FÖRNICSER|B1|🛋️|We need new furniture for the living room.
+furnished|bútorozott|FÖRNIST|B1|🛋️|The flat is fully furnished.
+attic|padlás|ETIK|B1|📦|We keep old toys in the attic.
+basement|alagsor, pince|BÉJSZMENT|B1|🧱|The washing machine is in the basement.
+hall|előszoba|HÓL|B1|🚪|Leave your shoes in the hall.
+fence|kerítés|FENSZ|B1|🚧|There's a high fence around the garden.
+gate|kapu|GÉJT|B1|🚪|Close the gate, the dog will run out.
+chimney|kémény|CSIMNI|B1|🏠|Smoke came out of the chimney.
+drawer|fiók|DRÓER|B1|🗄️|The knives are in the top drawer.
+tap|csap|TEP|B1|🚰|Turn off the tap!
+plug|dugó; konnektor|PLAG|B1|🔌|Put the plug in the sink.
+socket|konnektor|SZOKIT|B1|🔌|There's no socket near the bed.
+switch|kapcsoló|SZVICS|B1|💡|The light switch is next to the door.
+radiator|radiátor|RÉJDIÉJTER|B1|♨️|Put your wet gloves on the radiator.
+vacuum cleaner|porszívó|VEKJUÖM KLÍNER|B1|🧹|The vacuum cleaner is very loud.
+duvet|paplan|DJÚVÉJ|B1|🛏️|I need a warmer duvet for winter.
+sheet|lepedő|SÍT|B1|🛏️|Change the sheets once a week.
+cosy|meghitt, kényelmes|KÓUZI|B1|🕯️|It's a small but cosy flat.
+spacious|tágas|SZPÉJSÖSZ|B1|🏠|The living room is very spacious.|cramped
+messy|rendetlen|MESZI|B1|🧦|Your room is so messy!|tidy
+decorate|feldíszít; kifest|DEKÖRÉJT|B1|🎨|We're decorating the bedroom.
+repair|megjavít|RIPER|B1|🔧|Can you repair the tap?
+mortgage|jelzáloghitel|MÓRGIDZS|B1|🏦|We have a 20-year mortgage.
+household|háztartás|HAUSZHÓULD|B1|🏠|Every household has a TV.
 `;

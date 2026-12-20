@@ -47,4 +47,35 @@ part-time|részmunkaidős|PÁRT TÁJM|A2|🕐|I work part-time in a cafe.|full-t
 retire|nyugdíjba megy|RITÁJER|A2|🏖️|My grandfather retired last year.
 unemployed|munkanélküli|ANIMPLOJD|A2|📉|He has been unemployed for six months.
 uniform|egyenruha|JÚNIFÓRM|A2|👮|Nurses wear a uniform.
+career|karrier, pálya|KÖRÍR|B1|📈|She wants a career in medicine.
+profession|szakma, hivatás|PRÖFESÖN|B1|👩‍⚕️|Teaching is a difficult profession.
+employer|munkáltató|IMPLOJER|B1|🏢|My employer pays for my English lessons.|employee
+employee|alkalmazott|IMPLOJÍ|B1|🧑‍💼|The company has 500 employees.|employer
+employ|alkalmaz|IMPLOJ|B1|🤝|The factory employs 300 people.
+hire|felvesz (munkára); bérel|HÁJER|B1|📝|They hired two new nurses.
+fire|kirúg|FÁJER|B1|🔥|He was fired for being late every day.
+resign|felmond (munkavállaló)|RIZÁJN|B1|✉️|She resigned from her job.
+promotion|előléptetés|PRÖMÓUSÖN|B1|📈|He got a promotion last month.
+pay rise|fizetésemelés|PÉJ RÁJZ|B1|💶|I asked my boss for a pay rise.
+wage|bér (heti, órabér)|VÉJDZS|B1|💷|The minimum wage went up.
+income|jövedelem|INKAM|B1|💰|They live on a small income.
+contract|szerződés|KONTREKT|B1|📄|Read the contract before you sign it.
+application|jelentkezés, pályázat|EPLIKÉJSÖN|B1|📨|Send your application by Friday.
+candidate|jelölt, pályázó|KENDIDÉJT|B1|🧑|There were ten candidates for the job.
+skills|készségek|SZKILZ|B1|🛠️|What skills do you need for this job?
+deadline|határidő|DEDLÁJN|B1|⏰|The deadline is tomorrow.
+task|feladat|TÁSZK|B1|✅|I have a lot of tasks today.
+responsible|felelős|RISZPONSZIBL|B1|📋|Who is responsible for this?
+experienced|tapasztalt|IKSZPÍRIENSZT|B1|🧓|We need an experienced driver.|inexperienced
+shift|műszak|SIFT|B1|🌙|He works the night shift.
+overtime|túlóra|ÓUVERTÁJM|B1|⏰|I worked overtime this week.
+staff|személyzet, munkatársak|SZTÁF|B1|👥|The hotel staff were very friendly.
+department|osztály, részleg|DIPÁRTMENT|B1|🏢|She works in the sales department.
+customer|ügyfél|KASZTÖMER|B1|🧑|The customer is always right.
+self-employed|egyéni vállalkozó|SZELF IMPLOJD|B1|💼|My dad is self-employed.
+business|üzlet, vállalkozás|BIZNISZ|B1|📊|She started her own business.
+trade union|szakszervezet|TRÉJD JÚNIÖN|B1|✊|He's a member of a trade union.
+strike|sztrájk|SZTRÁJK|B1|🪧|The teachers are on strike.
+pension|nyugdíj|PENSÖN|B1|👴|My grandparents live on a small pension.
+volunteer|önkéntes|VOLÖNTÍR|B1|🤲|She works as a volunteer at the hospital.
 `;

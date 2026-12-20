@@ -42,4 +42,36 @@ better|jobban|BETER|A1|👍|I feel much better now.|worse
 get well|meggyógyul|GET VEL|A2|💐|Get well soon!
 blood pressure|vérnyomás|BLAD PRESER|A2|🩺|The nurse checked my blood pressure.
 allergic|allergiás|ELÖRDZSIK|A2|🤧|I'm allergic to cats.
+symptom|tünet|SZIMPTÖM|B1|📋|What are the symptoms of flu?
+disease|betegség|DIZÍZ|B1|🦠|Heart disease is very common.
+illness|betegség|ILNISZ|B1|🤒|She missed school because of illness.
+infection|fertőzés|INFEKSÖN|B1|🦠|He has an ear infection.
+virus|vírus|VÁJRÖSZ|B1|🦠|It's just a virus, it'll go away.
+treatment|kezelés|TRÍTMENT|B1|💉|The treatment takes three weeks.
+operation|műtét|OPERÉJSÖN|B1|🏥|She had an operation on her knee.
+surgeon|sebész|SZÖRDZSÖN|B1|🧑‍⚕️|The surgeon said the operation went well.
+prescription|recept (orvosi)|PRISZKRIPSÖN|B1|📝|You need a prescription for this medicine.
+injection|injekció|INDZSEKSÖN|B1|💉|The nurse gave me an injection.
+vaccine|oltóanyag|VEKSZÍN|B1|💉|Have you had the flu vaccine?
+plaster|sebtapasz; gipsz|PLÁSZTER|B1|🩹|Put a plaster on your finger.
+bandage|kötés, pólya|BENDIDZS|B1|🩹|The nurse put a bandage on my arm.
+wound|seb|VÚND|B1|🩸|Clean the wound with water.
+bruise|zúzódás, kék folt|BRÚZ|B1|🟣|I have a big bruise on my leg.
+sore|fájó|SZÓR|B1|😷|I have a sore throat.
+sprain|kificamít|SZPRÉJN|B1|🦶|I sprained my ankle playing tennis.
+sore throat|torokfájás|SZÓR SZRÓUT|B1|😷|Drink hot tea for your sore throat.
+runny nose|folyik az orra|RANI NÓUZ|B1|🤧|I've got a runny nose.
+dizzy|szédül|DIZI|B1|😵‍💫|I feel dizzy when I stand up.
+recover|felépül, meggyógyul|RIKAVER|B1|💪|He recovered quickly after the operation.
+cure|gyógyít; gyógymód|KJÚR|B1|💊|There's no cure for the common cold.
+stress|stressz|SZTRESZ|B1|😫|Too much stress is bad for you.
+depressed|levert, depressziós|DIPRESZT|B1|😞|He felt depressed after losing his job.
+mental health|lelki egészség|MENTL HELSZ|B1|🧠|Mental health is as important as physical health.
+check-up|kivizsgálás|CSEK AP|B1|🩺|I go for a check-up every year.
+pregnant|terhes, várandós|PREGNÖNT|B1|🤰|She's six months pregnant.
+disabled|fogyatékkal élő|DISZÉJBLD|B1|♿|The building has access for disabled people.
+smoke|dohányzik|SZMÓUK|B1|🚬|He stopped smoking last year.
+addicted|függő|EDIKTID|B1|📱|Many teenagers are addicted to their phones.
+balanced diet|kiegyensúlyozott étrend|BELÖNSZT DÁJET|B1|🥗|A balanced diet includes fruit and vegetables.
+sleepy|álmos|SZLÍPI|B1|😪|I feel sleepy after lunch.
 `;

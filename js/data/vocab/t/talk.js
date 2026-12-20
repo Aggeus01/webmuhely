@@ -49,4 +49,37 @@ ask|kérdez; kér|ÁSZK|A1|❓|Can I ask you a question?|answer
 answer|válasz; válaszol|ÁNSZER|A1|💬|Answer the question, please.|ask
 call|felhív; hív|KÓL|A1|📞|I'll call you tonight.
 message|üzenet|MESZIDZS|A1|💌|I sent you a message.
+How's it going?|Hogy megy?|HAUZ IT GÓUING|B1|🙂|Hi Mark, how's it going?
+What's up?|Mi újság?|VOTSZ AP|B1|👋|Hey! What's up?
+Long time no see!|Rég láttalak!|LONG TÁJM NÓU SZÍ|B1|🤗|Long time no see! How are you?
+It's up to you.|Rajtad múlik.|ITSZ AP TU JÚ|B1|🤷|Pizza or pasta? It's up to you.
+I'm afraid...|Attól tartok…|ÁJM EFRÉJD|B1|😕|I'm afraid I can't come tomorrow.
+To be honest...|Őszintén szólva…|TU BÍ ONISZT|B1|🤝|To be honest, I didn't like the film.
+In my opinion...|Véleményem szerint…|IN MÁJ ÖPINJÖN|B1|💭|In my opinion, it's too expensive.
+I'm not sure.|Nem vagyok biztos benne.|ÁJM NOT SÚR|B1|🤔|I'm not sure. Let me check.
+That sounds great!|Remekül hangzik!|DZSET SZAUNDZ GRÉJT|B1|👍|A trip to Vienna? That sounds great!
+No problem.|Semmi gond.|NÓU PROBLEM|B1|👌|"Sorry I'm late." "No problem."
+Don't mention it.|Szóra sem érdemes.|DÓUNT MENSÖN IT|B1|😊|"Thanks for your help." "Don't mention it."
+Go ahead.|Csak nyugodtan.|GÓU ÖHED|B1|👉|"Can I use your phone?" "Go ahead."
+I see.|Értem.|ÁJ SZÍ|B1|💡|"The shop is closed on Mondays." "I see."
+It depends.|Attól függ.|IT DIPENDZ|B1|⚖️|"Are you coming?" "It depends on the weather."
+By the way...|Apropó…|BÁJ DZSÖ VÉJ|B1|💬|By the way, have you seen Anna?
+Anyway...|Na mindegy, szóval…|ENIVÉJ|B1|➡️|Anyway, let's talk about something else.
+What a shame!|Milyen kár!|VOT Ö SÉJM|B1|😔|You can't come? What a shame!
+Take care!|Vigyázz magadra!|TÉJK KER|B1|💛|Bye, take care!
+Keep in touch!|Tartsuk a kapcsolatot!|KÍP IN TACS|B1|📱|Keep in touch and send me photos!
+apologise|bocsánatot kér|EPOLÖDZSÁJZ|B1|🙏|I apologise for being late.
+complain|panaszkodik|KÖMPLÉJN|B1|😤|He's always complaining about the weather.
+suggest|javasol|SZADZSESZT|B1|💡|I suggest we take a taxi.
+recommend|ajánl|REKÖMEND|B1|👍|Can you recommend a good restaurant?
+explain|elmagyaráz|IKSZPLÉJN|B1|🧑‍🏫|Can you explain this word?
+discuss|megbeszél|DISZKASZ|B1|🗣️|We need to discuss the problem.
+argue|vitatkozik|ÁRGJÚ|B1|🗯️|My parents never argue.
+persuade|meggyőz, rábeszél|PÖRSZVÉJD|B1|🤝|She persuaded me to come.
+promise|megígér; ígéret|PROMISZ|B1|🤞|I promise I'll call you.
+invite|meghív|INVÁJT|B1|💌|They invited us to their wedding.
+accept|elfogad|EKSZEPT|B1|✅|I accept your apology.|refuse
+refuse|visszautasít|RIFJÚZ|B1|🙅|He refused to answer.|accept
+whisper|suttog|VISZPER|B1|🤫|She whispered something in my ear.|shout
+shout|kiabál|SAUT|B1|📢|Don't shout at me!|whisper
 `;

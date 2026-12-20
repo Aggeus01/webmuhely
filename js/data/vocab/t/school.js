@@ -55,4 +55,35 @@ course|tanfolyam, kurzus|KÓRSZ|A2|📘|I'm doing an English course.
 degree|diploma (egyetemi)|DIGRÍ|A2|🎓|She has a degree in economics.
 example|példa|IGZÁMPL|A1|💡|Can you give me an example?
 question|kérdés|KVESCSÖN|A1|❓|Can I ask a question?
+primary school|általános iskola (alsó)|PRÁJMERI SZKÚL|B1|🏫|My son is in primary school.
+secondary school|középiskola|SZEKÖNDERI SZKÚL|B1|🏫|I went to secondary school in Győr.
+headteacher|igazgató (iskola)|HEDTÍCSER|B1|👩‍💼|The headteacher wants to see you.
+graduate|diplomát szerez; végzős|GREDZSUÉJT|B1|🎓|She graduated from university last year.
+qualification|képesítés, végzettség|KVOLIFIKÉJSÖN|B1|📜|What qualifications do you have?
+certificate|bizonyítvány, oklevél|SZÖRTIFIKÖT|B1|📜|You get a certificate at the end of the course.
+scholarship|ösztöndíj|SZKOLERSIP|B1|🎓|She got a scholarship to study in London.
+lecture|előadás (egyetemi)|LEKCSER|B1|🧑‍🏫|The lecture starts at ten.
+seminar|szeminárium|SZEMINÁR|B1|💬|We discussed the book in the seminar.
+essay|esszé, fogalmazás|ESZÉJ|B1|📝|Write an essay about your hometown.
+assignment|beadandó feladat|ESZÁJNMENT|B1|📄|The assignment is due on Friday.
+project|projekt|PRODZSEKT|B1|📊|We're doing a project on climate change.
+research|kutatás; kutat|RISZÖRCS|B1|🔬|She's doing research on languages.
+revise|átismétel (vizsgára)|RIVÁJZ|B1|📚|I need to revise for my exams.
+memorise|bemagol, megjegyez|MEMÖRÁJZ|B1|🧠|Memorise these ten words.
+cheat|puskázik, csal|CSÍT|B1|🙈|He was caught cheating in the exam.
+grade|osztályzat; évfolyam|GRÉJD|B1|🅰️|She got the top grade.
+take an exam|vizsgázik|TÉJK ÖN IGZEM|B1|📝|I'm taking an English exam in June.
+enrol|beiratkozik|INRÓUL|B1|📝|I enrolled on a Spanish course.
+attend|részt vesz (órán)|ÖTEND|B1|🙋|Did you attend the meeting?
+absent|hiányzó|EBSZENT|B1|❌|Three students were absent today.|present
+knowledge|tudás|NOLIDZS|B1|🧠|His knowledge of history is amazing.
+skill|készség|SZKIL|B1|🛠️|Reading is an important skill.
+improve|fejleszt, javul|IMPRÚV|B1|📈|I want to improve my English.
+progress|haladás|PRÓUGRESZ|B1|📈|You've made great progress!
+vocabulary|szókincs|VÖKEBJULERI|B1|📚|Read books to improve your vocabulary.
+grammar|nyelvtan|GREMER|B1|📘|English grammar isn't so hard.
+pronunciation|kiejtés|PRÖNANSZIÉJSÖN|B1|🗣️|Your pronunciation is very good.
+translation|fordítás|TRENSZLÉJSÖN|B1|🔁|Do the translation exercise.
+uniform|egyenruha (iskolai)|JÚNIFÓRM|B1|👔|British students wear a school uniform.
+strict|szigorú|SZTRIKT|B1|📏|Our maths teacher is very strict.|lenient
 `;

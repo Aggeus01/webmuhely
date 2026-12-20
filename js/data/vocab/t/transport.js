@@ -43,4 +43,33 @@ slow|lassú|SZLÓU|A1|🐢|The bus is slow but cheap.|fast
 arrive|megérkezik|ERÁJV|A2|🛬|What time does the train arrive?|leave
 delay|késés|DILÉJ|A2|⏰|There's a 20-minute delay.
 helmet|bukósisak|HELMIT|A2|⛑️|Always wear a helmet on your bike.
+vehicle|jármű|VÍIKL|B1|🚙|No vehicles are allowed in the park.
+van|furgon, kisteherautó|VEN|B1|🚐|The van delivered our new sofa.
+coach|távolsági busz|KÓUCS|B1|🚌|We went to Vienna by coach.
+ferry|komp|FERI|B1|⛴️|We took the ferry to the island.
+motorway|autópálya|MÓUTERVÉJ|B1|🛣️|Take the M1 motorway to Győr.
+lane|sáv; kis utca|LÉJN|B1|🛣️|Stay in the left lane.
+speed|sebesség|SZPÍD|B1|💨|What's the speed limit here?
+speed limit|sebességkorlát|SZPÍD LIMIT|B1|🚫|The speed limit is 50 km/h in town.
+fine|bírság|FÁJN|B1|💶|I got a fine for parking.
+licence|jogosítvány, engedély|LÁJSZENSZ|B1|🪪|Have you got a driving licence?
+crash|ütközik; karambol|KRES|B1|💥|Two cars crashed on the motorway.
+brake|fék; fékez|BRÉJK|B1|🛑|Brake slowly on ice.
+steering wheel|kormány (autó)|SZTÍRING VÍL|B1|🚗|Keep both hands on the steering wheel.
+seat belt|biztonsági öv|SZÍT BELT|B1|🔒|Fasten your seat belt.
+engine|motor|ENDZSIN|B1|⚙️|The engine won't start.
+tyre|gumiabroncs|TÁJER|B1|🛞|We had a flat tyre.
+breakdown|lerobbanás|BRÉJKDAUN|B1|🔧|We had a breakdown on the way.
+break down|lerobban|BRÉJK DAUN|B1|🔧|Our car broke down on the motorway.
+overtake|előz|ÓUVERTÉJK|B1|🏎️|Don't overtake on a bend.
+reverse|tolat|RIVÖRSZ|B1|↩️|Reverse into the parking space.
+commuter|ingázó|KÖMJÚTER|B1|🚆|The train was full of commuters.
+season ticket|bérlet|SZÍZN TIKIT|B1|🎫|I buy a monthly season ticket.
+fare|viteldíj|FER|B1|💶|The bus fare is 450 forints.
+destination|úti cél|DESZTINÉJSÖN|B1|📍|We reached our destination at noon.
+route|útvonal|RÚT|B1|🗺️|Which is the fastest route?
+connection|csatlakozás|KÖNEKSÖN|B1|🔗|I missed my connection in Vienna.
+rush hour|csúcsforgalom|RAS AUER|B1|🚗🚗|Avoid driving in rush hour.
+cancel|töröl (járatot)|KENSZL|B1|❌|The train was cancelled.
+on time|pontosan, időben|ON TÁJM|B1|⏱️|The bus was on time.|late
 `;

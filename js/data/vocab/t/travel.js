@@ -40,4 +40,34 @@ map|térkép|MEP|A1|🗺️|Let's look at the map.
 lost|eltévedt|LOSZT|A2|😵‍💫|Excuse me, I'm lost. Where is the station?
 information|információ|INFORMÉJSÖN|A2|ℹ️|Where can I get tourist information?
 view|kilátás|VJÚ|A2|🏞️|The room has a beautiful view of the sea.
+accommodation|szállás|EKOMÖDÉJSÖN|B1|🏨|The price includes accommodation.
+youth hostel|ifjúsági szálló|JÚSZ HOSZTL|B1|🛏️|We stayed in a youth hostel.
+self-catering|önellátó (szállás)|SZELF KÉJTERING|B1|🍳|We rented a self-catering apartment.
+half board|félpanzió|HÁF BÓRD|B1|🍽️|The hotel price is for half board.
+facilities|felszereltség, szolgáltatások|FÖSZILITIZ|B1|🏊|The hotel has excellent facilities.
+cruise|hajóút|KRÚZ|B1|🛳️|We went on a Mediterranean cruise.
+package holiday|társasutazás|PEKIDZS HOLIDÉJ|B1|📦|A package holiday is cheaper.
+travel agency|utazási iroda|TREVL ÉJDZSENSZI|B1|🧳|We booked the trip at a travel agency.
+destination|úti cél|DESZTINÉJSÖN|B1|🗺️|Greece is a popular holiday destination.
+itinerary|útiterv|ÁJTINERÖRI|B1|📋|Here's the itinerary for the trip.
+excursion|kirándulás (szervezett)|IKSZKÖRSÖN|B1|🚌|We went on an excursion to the castle.
+journey|utazás|DZSÖRNI|B1|🚆|Have a safe journey!
+customs|vám|KASZTÖMZ|B1|🛃|We went through customs.
+visa|vízum|VÍZÖ|B1|🛂|Do I need a visa for the USA?
+insurance|biztosítás|INSÚRENSZ|B1|📄|Don't travel without insurance.
+currency|pénznem|KARÖNSZI|B1|💱|Exchange some currency before you go.
+jet lag|időeltolódás okozta fáradtság|DZSET LEG|B1|😵|I had terrible jet lag after the flight.
+delay|késés|DILÉJ|B1|⏰|Our flight had a two-hour delay.
+departure|indulás|DIPÁRCSER|B1|🛫|Check the departure board.|arrival
+arrival|érkezés|ERÁJVÖL|B1|🛬|The arrivals hall is downstairs.|departure
+hand luggage|kézipoggyász|HEND LAGIDZS|B1|🎒|You can take one piece of hand luggage.
+check-in desk|utasfelvételi pult|CSEK IN DESZK|B1|🛄|Go to check-in desk 12.
+aisle seat|folyosó melletti ülés|ÁJL SZÍT|B1|💺|I'd like an aisle seat, please.
+window seat|ablak melletti ülés|VINDÓU SZÍT|B1|🪟|Can I have a window seat?
+explore|felfedez|IKSZPLÓR|B1|🧭|We spent the day exploring the old town.
+sunbathe|napozik|SZANBÉJDZS|B1|🏖️|We sunbathed on the beach all day.
+souvenir shop|ajándékbolt|SZÚVENÍR SOP|B1|🛍️|The souvenir shop sells postcards.
+postcard|képeslap|PÓUSZTKÁRD|B1|📮|Send me a postcard!
+crowded|zsúfolt|KRAUDID|B1|👥|The beach was very crowded.
+breathtaking|lélegzetelállító|BRESZTÉJKING|B1|🤩|The view was breathtaking.
 `;
