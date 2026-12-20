@@ -18,4 +18,12 @@ That's too expensive.|Ez túl drága.|DZETSZ TÚ IKSZPENSZIV|A2|😬|That's too 
 Have you got anything cheaper?|Van valami olcsóbb?|HEV JÚ GOT ENITING CSÍPER|B1|🏷️|Have you got anything cheaper?
 It doesn't fit.|Nem jó rám.|IT DAZNT FIT|A2|👖|It doesn't fit. It's too tight.
 It suits you.|Jól áll neked.|IT SZÚTSZ JÚ|B1|😍|That colour really suits you.
+Just looking, thanks.|Csak nézelődöm, köszönöm.|DZSASZT LUKING TENKSZ|A2|👀|Can I help you? — Just looking, thanks.
+Where's the till?|Hol a kassza?|VERZ DZE TIL|B1|💰|Excuse me, where's the till?
+Do you deliver?|Házhoz szállítanak?|DÚ JÚ DILIVER|B1|🚚|Do you deliver to Debrecen?
+Can you wrap it?|Be tudja csomagolni?|KEN JÚ REP IT|B1|🎁|It's a present. Can you wrap it?
+Is there a guarantee?|Van rá garancia?|IZ DZER E GERENTÍ|B2|📄|Is there a guarantee on this?
+buy one get one free|kettőt egy áráért|BÁJ VAN GET VAN FRÍ|B2|🎁|Buy one get one free on all juices.
+What time do you close?|Hánykor zárnak?|VOT TÁJM DÚ JÚ KLÓZ|A2|🕘|What time do you close today?
+I'll think about it.|Majd átgondolom.|ÁJL TINK EBAUT IT|A2|🤔|Thanks, I'll think about it.
 `;

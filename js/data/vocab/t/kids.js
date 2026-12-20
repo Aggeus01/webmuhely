@@ -24,4 +24,11 @@ tantrum|hiszti|TENTRÖM|B2|😫|He had a tantrum.
 spoil|elkényeztet|SZPOJL|B2|🍭|Don't spoil the child.
 bring up|felnevel|BRING AP|B1|👨‍👩‍👦|She brought up three kids.
 playdate|közös játszás (megbeszélt)|PLÉJDÉJT|C1|🤸|A playdate with friends.
+toddler|kisgyerek|TODLER|B1|🧒|A toddler learning to walk.
+cot|kiságy|KOT|B1|🛏️|The baby sleeps in a cot.
+high chair|etetőszék|HÁJ CSER|B1|🪑|Put the baby in the high chair.
+lullaby|altatódal|LALEBÁJ|B2|🎶|Sing a lullaby.
+colouring book|kifestő|KALERING BUK|A2|🖍️|A colouring book.
+rattle|csörgő|RETL|B2|🍼|The baby is playing with a rattle.
+piggyback|háton cipel (gyereket)|PIGIBEK|C1|🐷|Give me a piggyback!
 `;

@@ -17,4 +17,12 @@ I'm lost.|Eltévedtem.|ÁJM LOSZT|A2|😟|Excuse me, I'm lost.
 Could you show me on the map?|Megmutatná a térképen?|KUD JÚ SÓ MÍ ON DZE MEP|A2|🗺️|Could you show me on the map?
 Is there a ... near here?|Van itt a közelben ...?|IZ DZER E NÍR HÍR|A1|📍|Is there a pharmacy near here?
 roundabout|körforgalom|RAUNDEBAUT|B1|⭕|Take the second exit at the roundabout.
+Excuse me, is this the way to ...?|Elnézést, erre van ...?|IKSZKJÚZ MÍ IZ DZISZ DZE VÉJ TU|A2|🧭|Excuse me, is this the way to the castle?
+It's next to the bank.|A bank mellett van.|ITSZ NEKSZT TU DZE BENK|A1|🏦|The bakery is next to the bank.
+It's opposite the station.|Az állomással szemben van.|ITSZ OPOZIT DZE SZTÉJSÖN|A2|🚉|The hotel is opposite the station.
+Go up the hill.|Menjen fel a dombra.|GÓ AP DZE HIL|A2|⛰️|Go up the hill and turn left.
+Follow the signs.|Kövesse a táblákat.|FOLÓ DZE SZÁJNZ|B1|🪧|Follow the signs to the city centre.
+It's a long way.|Messze van.|ITSZ E LONG VÉJ|A2|🛣️|It's a long way. Take a bus.
+You're going the wrong way.|Rossz irányba megy.|JÚR GÓING DZE RONG VÉJ|B1|↩️|Sorry, you're going the wrong way.
+Which bus goes to ...?|Melyik busz megy ...-ba?|VICS BASZ GÓZ TU|A2|🚌|Which bus goes to the airport?
 `;

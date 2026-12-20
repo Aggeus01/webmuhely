@@ -37,4 +37,8 @@ jellyfish|medúza|DZSELIFIS|B1|🪼|Watch out for jellyfish.
 sunbathe|napozik|SZANBÉJDZ|A2|☀️|We sunbathed all day.
 sandcastle|homokvár|SZENDKÁSZL|A2|🏰|The kids built a sandcastle.
 pier|móló|PÍR|B2|🌉|We walked along the pier.
+swimming costume|fürdőruha|SZVIMING KOSZTJÚM|A2|👙|Don't forget your swimming costume.
+sunburn|leégés|SZANBÖRN|B1|🔥|I got sunburn on the beach.
+wetsuit|búvárruha|VETSZÚT|B2|🤿|Wear a wetsuit.
+seagull|sirály|SZÍGAL|B1|🐦|A seagull stole my chips.
 `;

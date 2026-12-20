@@ -36,4 +36,8 @@ helmet|sisak|HELMIT|B1|⛑️|A soldier's helmet.
 hostage|túsz|HOSZTIDZS|B2|🔗|They took hostages.
 spy|kém|SZPÁJ|B1|🕵️|A Cold War spy.
 surrender|megadja magát|SZÖRENDER|C1|🏳️|The army surrendered.
+captain|százados; kapitány|KEPTIN|B1|🎖️|Captain Smith.
+march|menetel|MÁRCS|B1|🥁|The soldiers marched.
+military service|katonai szolgálat|MILITERI SZÖRVISZ|B2|🪖|He did military service.
+air raid|légitámadás|ER RÉJD|C1|✈️|An air raid shelter.
 `;

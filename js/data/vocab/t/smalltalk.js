@@ -16,4 +16,12 @@ Are you here on holiday?|Nyaralni vagy itt?|ÁR JÚ HÍR ON HOLIDÉJ|A2|🏖️|
 How long have you been here?|Mióta vagy itt?|HAU LONG HEV JÚ BÍN HÍR|B1|⏳|How long have you been in Budapest?
 Small world!|Kicsi a világ!|SZMÓL VÖRLD|B1|🌍|You know Anna too? Small world!
 I'd better be going.|Lassan mennem kell.|ÁJD BETER BÍ GÓING|B2|🚪|Oh, look at the time! I'd better be going.
+How's work?|Hogy megy a munka?|HAUZ VÖRK|A2|💼|Hi Tom! How's work?
+Are you from around here?|Idevalósi vagy?|ÁR JÚ FROM ERAUND HÍR|B1|📍|Are you from around here?
+What a coincidence!|Micsoda véletlen!|VOT E KÓINSZIDENSZ|B2|😲|You live on my street? What a coincidence!
+Have you been here before?|Jártál már itt?|HEV JÚ BÍN HÍR BIFÓR|A2|🗺️|Have you been here before?
+Busy day?|Sűrű nap?|BIZI DÉJ|A2|🏃|Busy day? — Yes, very!
+Any plans for the weekend?|Van terved hétvégére?|ENI PLENZ FOR DZE VÍKEND|A2|📅|Any plans for the weekend?
+Say hello to ... for me.|Add át üdvözletem ...-nak.|SZÉJ HELÓ TU FOR MÍ|B1|👋|Say hello to your mum for me.
+Catch you later!|Később még beszélünk!|KECS JÚ LÉJTER|B1|✌️|Bye! Catch you later!
 `;

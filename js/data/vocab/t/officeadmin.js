@@ -42,4 +42,8 @@ parcel|csomag|PÁRSZL|A2|📦|I sent a parcel.
 recorded delivery|ajánlott küldemény|RIKORDID DILIVERI|C1|✉️|Send it by recorded delivery.
 official|hivatalos; hivatalnok|EFISL|B1|🏛️|An official letter.
 complaint form|panaszlap|KOMPLÉJNT FORM|B2|📝|Ask for a complaint form.
+fill in|kitölt|FIL IN|A2|📝|Fill in the form.
+block capitals|nyomtatott nagybetű|BLOK KEPITLZ|B2|🔠|Write in block capitals.
+copy|másolat|KOPI|A2|📄|Bring a copy of your ID.
+original|eredeti|ORIDZSINL|B1|📜|We need the original.
 `;

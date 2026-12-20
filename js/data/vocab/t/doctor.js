@@ -20,4 +20,11 @@ sick note|orvosi igazolás|SZIK NÓT|B2|📝|I need a sick note for work.
 painkiller|fájdalomcsillapító|PÉJNKILER|B1|💊|Take a painkiller.
 I've been vomiting.|Hánytam.|ÁJV BÍN VOMITING|B2|🤮|I've been vomiting all night.
 I've sprained my ankle.|Kificamítottam a bokám.|ÁJV SZPRÉJND MÁJ ENKL|B2|🦶|I've sprained my ankle.
+I've got a cough.|Köhögök.|ÁJV GOT E KOF|A2|😷|I've got a bad cough.
+I've got a stomach ache.|Fáj a hasam.|ÁJV GOT E SZTAMEK ÉJK|A2|🤢|I've got a stomach ache.
+I can't sleep.|Nem tudok aludni.|ÁJ KÁNT SZLÍP|A2|😴|I can't sleep at night.
+Is it serious?|Komoly?|IZ IT SZÍRIÖSZ|B1|😟|Is it serious, doctor?
+Lie down here, please.|Feküdjön le ide, kérem.|LÁJ DAUN HÍR PLÍZ|B1|🛏️|Lie down here, please.
+blood test|vérvétel|BLAD TESZT|B1|🩸|You need a blood test.
+X-ray|röntgen|EKSZ RÉJ|B1|🦴|We'll take an X-ray.
 `;

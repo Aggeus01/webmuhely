@@ -27,4 +27,11 @@ a couple of|egy pár, néhány|E KAPL OV|A2|✌️|A couple of days.
 loads of|rengeteg (bizalmas)|LÓDZ OV|B1|🚚|Loads of homework.
 none|egy sem|NAN|B1|⭕|None of them came.
 a fraction of|töredéke|E FREKSÖN OV|C1|➗|A fraction of the price.
+a jar of|egy üveg (befőttes)|E DZSÁR OV|B1|🫙|A jar of honey.
+a carton of|egy doboz (tej, lé)|E KÁRTN OV|B1|🧃|A carton of milk.
+a kilo of|egy kiló|E KÍLÓ OV|A2|⚖️|A kilo of potatoes.
+a spoonful of|egy kanálnyi|E SZPÚNFUL OV|B1|🥄|A spoonful of sugar.
+a dozen|egy tucat|E DAZN|A2|🥚|A dozen eggs.
+a wide range of|széles választék|E VÁJD RÉJNDZS OV|B2|🌈|A wide range of products.
+hardly any|szinte semmi|HÁRDLI ENI|B1|🤏|There's hardly any milk left.
 `;

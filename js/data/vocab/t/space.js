@@ -39,4 +39,7 @@ cosmic|kozmikus|KOZMIK|C1|✨|Cosmic rays.
 supernova|szupernóva|SZÚPERNÓVE|C1|💥|A supernova explosion.
 rover|marsjáró|RÓVER|B2|🚙|The Mars rover sent photos.
 star sign|csillagjegy|SZTÁR SZÁJN|B1|♈|What's your star sign?
+outer space|világűr|AUTER SZPÉJSZ|B1|🌌|Music from outer space.
+star|csillag|SZTÁR|A1|⭐|Look at the stars.
+moon|hold|MÚN|A1|🌙|The moon is full.
 `;

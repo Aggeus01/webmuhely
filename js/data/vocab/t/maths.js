@@ -28,4 +28,13 @@ percentage|százalék|PERSZENTIDZS|B1|💯|A high percentage.
 geometry|geometria|DZSIOMETRI|B2|📐|We study geometry.
 algebra|algebra|ELDZSIBRE|B2|🔣|Algebra is difficult.
 decimal point|tizedesvessző|DESZIML POJNT|C1|🔢|Two decimal points.
+odd|páratlan|OD|B1|1️⃣|Three is an odd number.|even
+even|páros|ÍVN|B1|2️⃣|Four is an even number.|odd
+half|fél|HÁF|A1|½|Half an hour.
+quarter|negyed|KVORTER|A2|¼|A quarter of the cake.
+average|átlag|EVERIDZS|B1|📊|The average age is 30.
+square|négyzet|SZKVER|A2|⬛|Draw a square.
+circle|kör|SZÖRKL|A2|⭕|Draw a circle.
+triangle|háromszög|TRÁJENGL|A2|🔺|A triangle has three sides.
+round up|felfelé kerekít|RAUND AP|B2|⬆️|Round up to the nearest euro.
 `;

@@ -50,4 +50,7 @@ cattle|szarvasmarha|KETL|B2|🐄|Cattle grazing.
 poultry|baromfi|PÓLTRI|C1|🐔|Poultry farming.
 organic farming|biogazdálkodás|ORGENIK FÁRMING|B2|🌾|Organic farming is growing.
 drought-resistant|szárazságtűrő|DRAUT RIZISZTENT|C1|☀️|Drought-resistant crops.
+mow the lawn|füvet nyír|MÓ DZE LÓN|B1|🌱|I mow the lawn on Saturdays.
+plant pot|virágcserép|PLÁNT POT|A2|🪴|A plant pot.
+bulb|virághagyma|BALB|B2|🌷|Plant tulip bulbs in autumn.
 `;

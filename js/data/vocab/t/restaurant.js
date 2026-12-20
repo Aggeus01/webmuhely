@@ -20,4 +20,10 @@ This isn't what I ordered.|Nem ezt rendeltem.|DZISZ IZNT VOT ÁJ ORDERD|B1|❌|E
 The food is cold.|Hideg az étel.|DZE FÚD IZ KÓLD|A2|🥶|I'm sorry, but the food is cold.
 Enjoy your meal!|Jó étvágyat!|INDZSOJ JOR MÍL|A2|😋|Here's your pasta. Enjoy your meal!
 Cheers!|Egészségedre!|CSÍRZ|A2|🥂|Cheers, everyone!
+Is this table free?|Szabad ez az asztal?|IZ DZISZ TÉJBL FRÍ|A2|🪑|Excuse me, is this table free?
+the dish of the day|napi ajánlat|DZE DIS OV DZE DÉJ|B1|🍛|What's the dish of the day?
+Can I have some more bread?|Kaphatnék még kenyeret?|KEN ÁJ HEV SZAM MÓR BRED|A2|🍞|Can I have some more bread, please?
+We'd like to split the bill.|Külön szeretnénk fizetni.|VÍD LÁJK TU SZPLIT DZE BIL|B1|➗|We'd like to split the bill.
+Do you have a vegetarian menu?|Van vegetáriánus menü?|DÚ JÚ HEV E VEDZSETERIEN MENJÚ|A2|🥗|Do you have a vegetarian menu?
+It was delicious, thank you.|Nagyon finom volt, köszönöm.|IT VOZ DILISÖSZ TENK JÚ|A2|😋|It was delicious, thank you.
 `;

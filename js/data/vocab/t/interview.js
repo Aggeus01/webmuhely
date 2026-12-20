@@ -15,4 +15,14 @@ Do you have any questions for us?|Van kérdése felénk?|DÚ JÚ HEV ENI KVESZCS
 salary expectations|fizetési igény|SZELERI EKSZPEKTÉJSÖNZ|B2|💶|What are your salary expectations?
 I handled a difficult situation by ...|Egy nehéz helyzetet úgy oldottam meg, hogy ...|ÁJ HENDLD E DIFIKÖLT SZICSUÉJSÖN BÁJ|C1|🧩|I handled a difficult situation by staying calm.
 Thank you for your time.|Köszönöm, hogy időt szánt rám.|TENK JÚ FOR JOR TÁJM|A2|🙏|Thank you for your time. I look forward to hearing from you.
+CV|önéletrajz|SZÍ VÍ|B1|📄|Send us your CV.
+cover letter|kísérőlevél, motivációs levél|KAVER LETER|B2|✉️|Write a cover letter.
+reference|ajánlás|REFRENSZ|B2|📜|Can you give me a reference?
+qualifications|képesítések|KVOLIFIKÉJSÖNZ|B2|🎓|What qualifications do you have?
+skills|készségek|SZKILZ|B1|🛠️|Computer skills.
+I'm a fast learner.|Gyorsan tanulok.|ÁJM E FÁSZT LÖRNER|B1|⚡|I'm a fast learner and hard-working.
+I'm very organised.|Nagyon szervezett vagyok.|ÁJM VERI ORGENÁJZD|B1|🗂️|I'm very organised and reliable.
+I'm fluent in English.|Folyékonyan beszélek angolul.|ÁJM FLÚENT IN INGLIS|B1|🗣️|I'm fluent in English and German.
+Why did you leave your last job?|Miért hagyta ott az előző munkahelyét?|VÁJ DID JÚ LÍV JOR LÁSZT DZSOB|B2|🚪|Why did you leave your last job?
+When can you start?|Mikor tud kezdeni?|VEN KEN JÚ SZTÁRT|A2|📅|When can you start?
 `;

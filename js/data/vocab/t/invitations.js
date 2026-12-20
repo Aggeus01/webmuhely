@@ -15,4 +15,11 @@ Something's come up.|Közbejött valami.|SZAMTINGZ KAM AP|B2|⚠️|I'm sorry, s
 Can we reschedule?|Áttehetjük másik időpontra?|KEN VÍ RÍSEDJÚL|B2|🔁|Can we reschedule for next week?
 It's a date!|Megbeszéltük!|ITSZ E DÉJT|B1|✅|Friday at eight? It's a date!
 Bring a friend.|Hozz magaddal egy barátot.|BRING E FREND|A2|👫|Bring a friend if you want.
+Do you fancy ...?|Lenne kedved ...?|DÚ JÚ FENSZI|B1|😋|Do you fancy a coffee?
+Why don't we ...?|Miért ne ...?|VÁJ DÓNT VÍ|A2|💡|Why don't we go to the beach?
+I'm afraid I'm busy.|Sajnos elfoglalt vagyok.|ÁJM EFRÉJD ÁJM BIZI|B1|😕|I'm afraid I'm busy on Friday.
+That sounds lovely.|Nagyon jól hangzik.|DZET SZAUNDZ LAVLI|A2|🌸|A picnic? That sounds lovely.
+Where shall we meet?|Hol találkozzunk?|VER SÁL VÍ MÍT|A2|📍|Where shall we meet?
+Thanks for inviting me.|Köszönöm a meghívást.|TENKSZ FOR INVÁJTING MÍ|A2|🙏|Thanks for inviting me!
+RSVP|kérjük, jelezzen vissza|ÁR ESZ VÍ PÍ|C1|📩|Please RSVP by Friday.
 `;

@@ -17,4 +17,13 @@ Anything to declare?|Van elvámolnivalója?|ENITING TU DIKLER|B2|🛃|Anything t
 connecting flight|csatlakozó járat|KONEKTING FLÁJT|B1|🔗|I have a connecting flight to Rome.
 excess baggage|túlsúly|EKSZESZ BEGIDZS|B2|⚖️|You have to pay for excess baggage.
 Fasten your seat belt.|Kapcsolja be a biztonsági övet.|FÁSZN JOR SZÍT BELT|B1|🪢|Please fasten your seat belt.
+aisle seat|folyosó melletti ülés|ÁJL SZÍT|B1|💺|I'd like an aisle seat.
+window seat|ablak melletti ülés|VINDÓ SZÍT|A2|🪟|Can I have a window seat?
+departure lounge|indulási váró|DIPÁRCSER LAUNDZS|B2|🛋️|Wait in the departure lounge.
+passport control|útlevél-ellenőrzés|PÁSZPORT KONTRÓL|B1|🛂|Go through passport control.
+final call|utolsó felhívás|FÁJNL KÓL|B1|📢|This is the final call for flight BA123.
+landing|leszállás|LENDING|B1|🛬|A smooth landing.
+take-off|felszállás|TÉJK OF|B1|🛫|Take-off is in ten minutes.
+How long is the flight?|Mennyi ideig tart a repülés?|HAU LONG IZ DZE FLÁJT|A2|⏱️|How long is the flight to London?
+I missed my flight.|Lekéstem a gépet.|ÁJ MISZT MÁJ FLÁJT|B1|😩|I missed my flight. What can I do?
 `;
