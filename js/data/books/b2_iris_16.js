@@ -279,7 +279,7 @@ Iris looked up at her.
 
 "Did you know?"
 
-"No." Mrs Bell sat down opposite her, heavily, and pulled her dressing gown tighter. "Not *know.* But I wondered. I was a midwife for twenty-five years, love. You get a nose for what people aren't telling you. And that girl has been not telling you something since the day she said your name." She reached across the table and took Iris's cold hands in her warm ones. "Are you angry with her?"
+"No." Mrs Bell sat down opposite her, heavily, and pulled her dressing gown tighter. "Not *know.* But I wondered. I was a midwife for twenty-two years, love. You get a nose for what people aren't telling you. And that girl has been not telling you something since the day she said your name." She reached across the table and took Iris's cold hands in her warm ones. "Are you angry with her?"
 
 Iris thought about it. She thought about it honestly, the way Dot had taught her to look at a balance sheet: everything on one side, everything on the other, no cheating, no wishing.
 

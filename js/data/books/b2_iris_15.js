@@ -255,7 +255,7 @@ Now Daisy sat on the bench with the wind in her hair and her stick between her k
 
 "I'm not angry with the sea."
 
-"You were. When we were little. At Southwold. You used to throw stones at it for hours, after Dad left. You said you were going to fill it up so he couldn't sail away on it." Daisy smiled faintly. "You were nine."
+"You were. When we were little. At Southwold. You threw stones at it for hours, the whole week, because Dad joked that one day he'd sail away on it. You said you were going to fill it up so he couldn't." Daisy smiled faintly. "You were nine."
 
 Iris looked at her. "You remember that?"
 

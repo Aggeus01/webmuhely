@@ -3,7 +3,7 @@
 export const IRIS = {
     id: 'bk-b2-iris-kane', level: 'B2', genre: 'drama', icon: 'fa-masks-theater',
     title: 'The Second Life of Iris Kane',
-    blurb: 'Six years ago Iris Kane lost everything: her sister, her baby, her husband and her freedom. Today she walks out of prison with nothing but a name and a key. The family that destroyed her is about to meet a woman they will not recognise. A drama in three books – Book One: The Release · Book Two: The Truth.',
+    blurb: 'Six years ago Iris Kane lost everything: her sister, her baby, her husband and her freedom. Today she walks out of prison with nothing but a name and a key. The family that destroyed her is about to meet a woman they will not recognise. A drama in three books, about 120 000 words – Book One: The Release · Book Two: The Truth · Book Three: The Reckoning.',
     vocab: `release|szabadon engedés; szabadon engedni|RILÍSZ
 sentence|ítélet; büntetés|SZENTENSZ
 manslaughter|emberölés (nem szándékos)|MENSZLÓTER
