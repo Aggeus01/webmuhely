@@ -17,6 +17,11 @@ import { BELL } from './a2_bell_1.js';
 import { BELL_2 } from './a2_bell_2.js';
 import { BELL_3 } from './a2_bell_3.js';
 import { BELL_4 } from './a2_bell_4.js';
+import { ISLAND_5 } from './b1_island_5.js';
+import { ISLAND_6 } from './b1_island_6.js';
+import { ISLAND_7 } from './b1_island_7.js';
+import { ISLAND_8 } from './b1_island_8.js';
+import { ISLAND_9 } from './b1_island_9.js';
 import { R_A1_MARKET } from './r_a1_market.js';
 import { ISLAND } from './b1_island_1.js';
 import { ISLAND_2 } from './b1_island_2.js';
@@ -24,7 +29,7 @@ import { ISLAND_3 } from './b1_island_3.js';
 import { ISLAND_4 } from './b1_island_4.js';
 
 export const BOOKS = [FOG_LANE, { ...DRAGON_EGG, src: DRAGON_EGG.src + DRAGON_EGG_2 + DRAGON_EGG_3 },
-    { ...ISLAND, src: ISLAND.src + ISLAND_2 + ISLAND_3 + ISLAND_4 },
+    { ...ISLAND, src: ISLAND.src + ISLAND_2 + ISLAND_3 + ISLAND_4 + ISLAND_5 + ISLAND_6 + ISLAND_7 + ISLAND_8 + ISLAND_9 },
     { ...MEMORY, src: MEMORY.src + MEMORY_2 + MEMORY_3 + MEMORY_4 },
     { ...TRANSLATOR, src: TRANSLATOR.src + TRANSLATOR_2 + TRANSLATOR_3 + TRANSLATOR_4 + TRANSLATOR_5 },
     { ...BELL, src: BELL.src + BELL_2 + BELL_3 + BELL_4 },
