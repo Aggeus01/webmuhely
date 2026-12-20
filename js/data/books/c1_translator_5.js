@@ -104,6 +104,6 @@ Hanna smiled. Somewhere far away, in a glass booth in Geneva, an interpreter was
 
 Here, on a bench in the sun, she was simply listening.
 
-THE END
+END OF BOOK ONE
 ? What is the meaning of the green plants by the brook? | The factory has planted a garden. | *The river is slowly beginning to recover. | Erzsébet has started farming again.
 `;
