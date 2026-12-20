@@ -93,4 +93,16 @@ bear in mind|szem előtt tart|BER IN MÁJND|C1|🧠|Bear in mind that it's expen
 strike a balance|egyensúlyt talál|SZTRÁJK E BELENSZ|C1|⚖️|Try to strike a balance between work and fun.
 come to terms with|megbékél vmivel|KAM TU TÖRMZ VIDZ|C1|🕊️|He came to terms with the loss.
 fall in love|beleszeret|FÓL IN LAV|A2|❤️|They fell in love in Paris.
+make a wish|kíván valamit|MÉJK E VIS|A2|🌠|Close your eyes and make a wish.
+make a list|listát ír|MÉJK E LISZT|A2|📝|Make a shopping list.
+do the cooking|főz|DÚ DZE KUKING|A2|🍳|Who does the cooking?
+have a rest|pihen|HEV E RESZT|A2|😴|Have a rest after lunch.
+have a dream|álma van|HEV E DRÍM|A2|💭|I had a strange dream.
+take notes|jegyzetel|TÉJK NÓTSZ|B1|📒|Take notes in class.
+take a look|megnéz|TÉJK E LUK|A2|👀|Take a look at this.
+catch fire|lángra kap|KECS FÁJER|B2|🔥|The house caught fire.
+run a business|vállalkozást vezet|RAN E BIZNISZ|B2|🏪|She runs a small business.
+set an example|példát mutat|SZET EN IGZÁMPL|B2|⭐|Parents should set an example.
+throw a party|bulit csap|TRÓ E PÁRTI|B2|🎉|Let's throw a party.
+give a hand|segít|GIV E HEND|B1|🤝|Can you give me a hand?
 `;

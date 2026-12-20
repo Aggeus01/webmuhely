@@ -123,4 +123,20 @@ take on|felvállal; felvesz (munkára)|TÉJK ON|B2|💼|The company is taking on
 pass away|elhunyt|PÁSZ EVÉJ|B2|🕯️|My grandfather passed away last year.
 do without|megvan vmi nélkül|DÚ VIDZAUT|B2|🚫|I can't do without coffee.
 account for|megmagyaráz; kitesz|EKAUNT FOR|C1|📊|Young people account for 40% of users.
+get away with|megússza|GET EVÉJ VIDZ|B2|🏃|He got away with it.
+run out|kifogy|RAN AUT|B1|⛽|We've run out of milk.
+look ahead|előre tekint|LUK EHED|B2|🔭|Let's look ahead to next year.
+come round|magához tér; átjön|KAM RAUND|B2|🔄|Come round for tea.
+drop by|beugrik|DROP BÁJ|B2|🚪|Drop by any time.
+fill up|teletölt|FIL AP|B1|⛽|Fill up the tank.
+give in|enged, feladja|GIV IN|B2|🏳️|Don't give in!
+hold up|feltart|HÓLD AP|B2|🚧|Sorry, I was held up in traffic.
+keep on|folytat|KÍP ON|B1|🔁|Keep on trying.
+mix up|összekever|MIKSZ AP|B1|🔀|I mixed up the names.
+show up|megjelenik|SÓ AP|B1|🙋|He didn't show up.
+sum up|összefoglal|SZAM AP|B2|📋|Let me sum up.
+use up|elhasznál|JÚZ AP|B1|🪫|We used up all the paper.
+warm up|bemelegít|VORM AP|A2|🔥|Warm up before running.
+wash up|elmosogat|VOS AP|B1|🍽️|I'll wash up.
+zip up|felhúzza a cipzárt|ZIP AP|B1|🧥|Zip up your coat.
 `;
