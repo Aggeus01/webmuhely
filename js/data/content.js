@@ -96,6 +96,8 @@ export const WRITINGS = [
 {
     id: 'w-a2-email-friend', level: 'A2', icon: 'fa-envelope-open-text', type: 'informális e-mail',
     title: 'E-mail egy barátnak', sub: 'Meghívás hétvégére (60–80 szó)',
+    taskEn: "Write an email to your English friend, Tom. Invite him to your home for the weekend. Write about:\n• when he should come\n• what you are going to do\n• what he should bring",
+    input: { kind: "E-mail Tomtól", text: "Hi!\nI've got a free weekend at the end of the month and I'm bored! Any ideas? Maybe I can visit you?\nTom" },
     task: 'Írj e-mailt egy angol barátodnak, Tomnak. Hívd meg hozzátok a hétvégére. Írd le: (1) mikor jöjjön, (2) mit fogtok csinálni, (3) mit hozzon magával.',
     min: 60, max: 90,
     phrases: [
@@ -111,6 +113,8 @@ export const WRITINGS = [
 {
     id: 'w-b1-complaint', level: 'B1', icon: 'fa-envelope', type: 'panaszlevél',
     title: 'Panaszlevél egy webáruháznak', sub: 'Hibás termék (100–150 szó)',
+    taskEn: "You ordered a coat from an English online shop, but you received the wrong size and the coat was damaged. Write to customer service. In your letter:\n• say what you ordered and when\n• describe the problem\n• say what you want (an exchange or a refund)",
+    input: { kind: "Az online bolt visszaigazolása", text: "Order confirmation – StyleHub Online\nItem: Women's winter coat, navy blue, size M\nPrice: £89.99 · Delivery: 3–5 working days\nQuestions? Reply to this email or write to customerservice@stylehub.co.uk" },
     task: 'Rendeltél egy kabátot egy angol webáruházból, de rossz méretet és sérült terméket kaptál. Írj levelet az ügyfélszolgálatnak: (1) mit rendeltél és mikor, (2) mi a probléma, (3) mit kérsz (csere vagy visszatérítés).',
     min: 100, max: 160,
     phrases: [
@@ -126,6 +130,8 @@ export const WRITINGS = [
 {
     id: 'w-b2-formal', level: 'B2', icon: 'fa-file-signature', type: 'hivatalos levél',
     title: 'Jelentkezés önkéntes munkára', sub: 'LanguageCert típusú hivatalos levél (150–200 szó)',
+    taskEn: "An international summer festival is looking for volunteers. Write a letter of application to the organiser, Ms Taylor. In your letter:\n• introduce yourself briefly\n• explain why you would like to be a volunteer\n• describe your experience and language skills\n• ask about accommodation and working hours",
+    input: { kind: "Hirdetés", text: "SUNFEST INTERNATIONAL MUSIC FESTIVAL – VOLUNTEERS WANTED!\nWe need friendly, reliable people to help with information desks, ticket checking and artist support, 1–10 August.\nFree festival pass · Meals provided\nApply to Ms Rachel Taylor, Volunteer Coordinator: volunteers@sunfest.org" },
     task: 'Egy nemzetközi nyári fesztivál önkénteseket keres. Írj jelentkező levelet a szervezőnek, Ms Taylornak: (1) mutatkozz be röviden, (2) miért szeretnél önkéntes lenni, (3) milyen tapasztalatod és nyelvtudásod van, (4) kérdezz rá a szállásra és a munkaidőre.',
     min: 150, max: 210,
     phrases: [
@@ -143,6 +149,7 @@ export const WRITINGS = [
 {
     id: 'w-b2-opinion', level: 'B2', icon: 'fa-pen-nib', type: 'véleménykifejtő esszé',
     title: 'Esszé: közösségi média', sub: 'Érvelő esszé (150–200 szó)',
+    taskEn: "Write an essay on the following statement: \"Social media does young people more harm than good.\" Give your opinion, present arguments for both sides and finish with a conclusion.",
     task: 'Írj esszét a következő állításról: „A közösségi média több kárt okoz a fiataloknak, mint hasznot.” Fejtsd ki a véleményed, hozz érveket mindkét oldalra, és zárd le összegzéssel.',
     min: 150, max: 210,
     phrases: [
@@ -158,6 +165,7 @@ export const WRITINGS = [
 {
     id: 'w-c1-report', level: 'C1', icon: 'fa-chart-line', type: 'jelentés',
     title: 'Jelentés: a város közlekedése', sub: 'Report (220–260 szó)',
+    taskEn: "The city council has asked for a report on local public transport. Describe the current situation and the main problems, and make specific recommendations. Use headings.",
     task: 'A városi önkormányzat jelentést kér a helyi közösségi közlekedésről. Írd le a jelenlegi helyzetet, a fő problémákat, és tegyél konkrét javaslatokat. Használj címsorokat.',
     min: 220, max: 280,
     phrases: [

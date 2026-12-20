@@ -187,33 +187,58 @@ async function Reading(main, m, head) {
 }
 
 function Writing(main, m, head) {
-    setAiContext(`Írás: ${m.title} (${m.level}) – feladat: ${m.task}`);
+    setAiContext(`Írás: ${m.title} (${m.level}) – feladat: ${m.taskEn || m.task}${m.input ? '\nA kiinduló szöveg: ' + m.input.text : ''}`);
     const key = 'lp_draft_' + m.id;
-    main.innerHTML = `<div class="lp-page"><div class="row g-3">
-        <div class="col-lg-7"><div class="lp-box">${head}
-            <div class="lp-tip"><b>Feladat:</b> ${esc(m.task)}<br><small>Terjedelem: ${m.min}–${m.max} szó</small></div>
-            ${m.model ? `<details class="mb-3"><summary class="fw-bold"><i class="fa-solid fa-envelope-open-text me-1 text-danger"></i>Mintalevél (előbb próbáld meg magad!)</summary>
-                <div class="lp-reading lp-selectable mt-2" style="white-space:pre-line;font-size:16px">${esc(m.model)}</div>
-                <button class="btn btn-sm btn-light" id="lp_model_say"><i class="fa-solid fa-volume-high"></i> Felolvasás</button></details>` : ''}
-            <textarea class="form-control" id="lp_text" rows="14" spellcheck="false" placeholder="Írd ide a leveled angolul…">${esc(localStorage.getItem(key) || '')}</textarea>
-            <div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
-                <span class="small text-muted" id="lp_wc"></span>
-                <div class="d-flex gap-2"><button class="btn btn-outline-secondary btn-sm" id="lp_tts"><i class="fa-solid fa-volume-high"></i> Felolvasás</button>
-                <button class="btn btn-lp" id="lp_check_w"><i class="fa-solid fa-robot me-1"></i>Ellenőrzés AI-val</button></div>
-            </div>
-            <div id="lp_feedback" class="mt-3"></div>
-        </div></div>
-        <div class="col-lg-5"><div class="lp-box"><h3><i class="fa-solid fa-puzzle-piece me-2 text-danger"></i>Hasznos fordulatok</h3>
+    // gyakorlo mod: minden segito latszik; vizsga mod: mint az igazi vizsgan, segito nelkul, AI ertekeles csak bekuldes utan
+    const exam = localStorage.getItem('lp_write_mode') === 'exam';
+    const known = new Set();
+    const taskHtml = m.taskEn
+        ? `<div class="lp-tip"><b>Task:</b> <span class="lp-selectable" style="white-space:pre-line">${esc(m.taskEn)}</span><br><small>Terjedelem: ${m.min}–${m.max} szó</small>
+            ${!exam && m.task ? `<details class="mt-1"><summary class="small">Magyar segítség</summary><div class="small">${esc(m.task)}</div></details>` : ''}</div>`
+        : `<div class="lp-tip"><b>Feladat:</b> ${esc(m.task)}<br><small>Terjedelem: ${m.min}–${m.max} szó</small></div>`;
+    const inputHtml = m.input ? `<div class="lp-letter-input mb-3" style="border:1px solid #dee2e6;border-left:4px solid var(--bs-danger, #dc3545);border-radius:4px;padding:10px 14px;background:#fff">
+            <div class="small text-muted mb-1"><i class="fa-solid fa-envelope me-1"></i>${esc(m.input.kind || 'A kiinduló szöveg')} ${exam ? '' : '· koppints bármelyik szóra'}</div>
+            <div class="lp-reading lp-selectable" style="white-space:pre-line;font-size:15px">${clickableText(m.input.text, known)}</div></div>` : '';
+    const modelHtml = m.model ? `<details class="mb-3" id="lp_model_box" ${exam ? 'hidden' : ''}><summary class="fw-bold"><i class="fa-solid fa-envelope-open-text me-1 text-danger"></i>Mintalevél (előbb próbáld meg magad!)</summary>
+                <div class="lp-reading lp-selectable mt-2" style="white-space:pre-line;font-size:16px">${clickableText(m.model, known)}</div>
+                <button class="btn btn-sm btn-light" id="lp_model_say"><i class="fa-solid fa-volume-high"></i> Felolvasás</button></details>` : '';
+    const templateHtml = m.template && !exam ? `<details class="mb-3"><summary class="fw-bold"><i class="fa-solid fa-clipboard-list me-1 text-danger"></i>Egyszerű sablon – tanuld meg, és csak a ___ helyeket cseréld</summary>
+                <div class="lp-reading lp-selectable mt-2" style="white-space:pre-line;font-size:16px">${clickableText(m.template, known)}</div>
+                <button class="btn btn-sm btn-light" id="lp_tpl_use"><i class="fa-solid fa-paste"></i> Sablon a szövegdobozba</button></details>` : '';
+    const helpers = exam ? `<div class="col-lg-5"><div class="lp-box"><h3><i class="fa-solid fa-stopwatch me-2 text-danger"></i>Vizsga mód</h3>
+            <p class="small">Mint az igazi vizsgán: nincs mintalevél, nincsenek kifejezések. Írd meg a levelet, aztán nyomd meg a <b>Beküldés</b> gombot: az AI csak utána értékel, és akkor nézheted meg a mintalevelet is.</p>
+            <p class="small text-muted mb-0">Tipp: figyelj, hogy minden pontra válaszolj, és a terjedelem ${m.min}–${m.max} szó legyen.</p></div></div>`
+        : `<div class="col-lg-5"><div class="lp-box"><h3><i class="fa-solid fa-puzzle-piece me-2 text-danger"></i>Hasznos fordulatok</h3>
             <p class="small text-muted">Koppints egy fordulatra, és beillesztem a szövegbe. 🔊 = kiejtés</p>
             ${m.phrases.map(([en, hu], i) => `<div class="d-flex align-items-start gap-2 mb-2"><button class="btn btn-sm btn-light" data-say="${i}"><i class="fa-solid fa-volume-high"></i></button>
                 <div><a href="#" data-ins="${i}" class="lp-en text-decoration-none">${esc(en)}</a><div class="small text-muted">${esc(hu)}</div></div></div>`).join('')}
-            ${m.frame ? `<hr><h3 class="mt-2"><i class="fa-solid fa-table-list me-2 text-danger"></i>A hivatalos levél felépítése</h3>
+            ${m.frame ? `<hr><h3 class="mt-2"><i class="fa-solid fa-table-list me-2 text-danger"></i>${esc(m.frameTitle || 'A hivatalos levél felépítése')}</h3>
                 <ol class="small ps-3">${m.frame.map(([a, b]) => `<li class="mb-1"><b>${esc(a)}</b><br><span class="text-muted">${esc(b)}</span></li>`).join('')}</ol>
                 <a href="#/m/g-letter-mistakes" class="small">A leggyakoribb levélírási hibák <i class="fa-solid fa-arrow-right"></i></a>` : ''}
             <hr><h3 class="mt-2"><i class="fa-solid fa-link me-2 text-danger"></i>Kötőszavak</h3>
             <p class="small">${['and', 'but', 'so', 'because', 'although', 'however,', 'moreover,', 'therefore,', 'as a result,', 'in addition,', 'on the other hand,', 'which', 'who', 'when', 'while'].map(w => `<a href="#" class="badge text-bg-light text-decoration-none me-1 mb-1" data-word="${w}">${w}</a>`).join('')}</p>
             <a href="#/m/g-linking" class="small">Mondatok összefűzése lecke <i class="fa-solid fa-arrow-right"></i></a>
-        </div></div></div></div>`;
+        </div></div>`;
+    main.innerHTML = `<div class="lp-page"><div class="row g-3">
+        <div class="col-lg-7"><div class="lp-box">${head}
+            <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Mód">
+                <button class="btn ${exam ? 'btn-outline-secondary' : 'btn-ink'}" data-mode="practice"><i class="fa-solid fa-graduation-cap me-1"></i>Gyakorló mód</button>
+                <button class="btn ${exam ? 'btn-ink' : 'btn-outline-secondary'}" data-mode="exam"><i class="fa-solid fa-stopwatch me-1"></i>Vizsga mód</button>
+            </div>
+            ${taskHtml}${inputHtml}${templateHtml}${modelHtml}
+            <textarea class="form-control" id="lp_text" rows="14" spellcheck="false" placeholder="Írd ide a leveled angolul…">${esc(localStorage.getItem(key) || '')}</textarea>
+            <div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
+                <span class="small text-muted" id="lp_wc"></span>
+                <div class="d-flex gap-2"><button class="btn btn-outline-secondary btn-sm" id="lp_tts"><i class="fa-solid fa-volume-high"></i> Felolvasás</button>
+                ${exam ? '<button class="btn btn-lp" id="lp_submit_w"><i class="fa-solid fa-paper-plane me-1"></i>Beküldés és értékelés</button>' : '<button class="btn btn-lp" id="lp_check_w"><i class="fa-solid fa-robot me-1"></i>Ellenőrzés AI-val</button>'}</div>
+            </div>
+            <div id="lp_feedback" class="mt-3"></div>
+        </div></div>
+        ${helpers}</div></div>`;
+    main.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+        localStorage.setItem('lp_write_mode', b.dataset.mode);
+        Writing(main, m, head);
+    }));
     const ta = document.getElementById('lp_text');
     const Wc = () => {
         const n = wordCount(ta.value);
@@ -234,7 +259,25 @@ function Writing(main, m, head) {
     document.getElementById('lp_tts').addEventListener('click', () => speak(ta.value));
     const ms = document.getElementById('lp_model_say');
     if (ms) ms.addEventListener('click', () => speak(m.model));
-    document.getElementById('lp_check_w').addEventListener('click', () => CheckText(m, ta.value, 'writing'));
+    const tu = document.getElementById('lp_tpl_use');
+    if (tu) tu.addEventListener('click', () => {
+        if (ta.value.trim()) { toast('A szövegdobozban már van szöveg. Töröld ki, és utána tedd be a sablont.'); return; }
+        ta.value = m.template; Wc(); ta.focus();
+    });
+    const ck = document.getElementById('lp_check_w');
+    if (ck) ck.addEventListener('click', () => CheckText(m, ta.value, 'writing'));
+    const sb = document.getElementById('lp_submit_w');
+    if (sb) sb.addEventListener('click', async () => {
+        if (wordCount(ta.value) < 3) { document.getElementById('lp_feedback').innerHTML = '<div class="text-danger small">Írj egy kicsit többet.</div>'; return; }
+        ta.readOnly = true;
+        sb.disabled = true;
+        const mb = document.getElementById('lp_model_box');
+        if (mb) mb.hidden = false;
+        await CheckText(m, ta.value, 'writing');
+        sb.outerHTML = '<button class="btn btn-outline-secondary btn-sm" id="lp_again_w"><i class="fa-solid fa-rotate-left me-1"></i>Újra írom</button>';
+        document.getElementById('lp_again_w').addEventListener('click', () => { ta.readOnly = false; Writing(main, m, head); });
+    });
+    WordClicks(main, m.id);
 }
 
 // iras / beszed ellenorzes AI-val: javitas, hibak a hibafigyelobe, elirt szavak a szoszedetbe
