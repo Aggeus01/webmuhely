@@ -3,6 +3,7 @@
 // kitoltos, valasztos, atalakitos es sorba rakos feladatokat general. Temankent tobb tizezer kulonbozo feladat.
 //   makeExercises(topic, n) -> [{ type, q, a, options?, hint, sec }]
 //   GRAM_TOPICS: a valaszthato temak (csoportokban)
+import { TOPICS2, TOPICS2_NAME } from './gramgen2.js';
 
 const R = (a) => a[Math.floor(Math.random() * a.length)];
 const Chance = (p) => Math.random() < p;
@@ -440,6 +441,7 @@ export const GRAM_TOPICS = [
         { id: 'make', name: 'Műveltetés: make / let / get / have someone', hu: 'make me do, let me go, get him to help' },
         { id: 'passive', name: 'Szenvedő szerkezet', hu: 'be + 3. alak' },
     ] },
+    { group: 'Alapok és egyéb nyelvtan', items: Object.entries(TOPICS2_NAME).map(([id, name]) => ({ id, name, hu: '' })) },
     { group: 'Vegyes', items: [
         { id: 'mix-tenses', name: 'Minden igeidő vegyesen', hu: '' }, { id: 'mix-cond', name: 'Minden feltételes mondat vegyesen', hu: '' }, { id: 'mix-all', name: 'Minden vegyesen', hu: '' },
     ] },
@@ -447,6 +449,7 @@ export const GRAM_TOPICS = [
 export const TOPIC_NAME = Object.fromEntries(GRAM_TOPICS.flatMap(g => g.items.map(i => [i.id, i.name])));
 
 function One(topic) {
+    if (TOPICS2[topic]) return TOPICS2[topic]();
     if (TENSES[topic]) return TenseExercise(topic);
     if (COND[topic]) return CondExercise(topic);
     if (topic === 'caus') return CausExercise('have');
@@ -454,7 +457,7 @@ function One(topic) {
     if (topic === 'passive') return PassExercise();
     if (topic === 'mix-tenses') return TenseExercise(R(Object.keys(TENSES)));
     if (topic === 'mix-cond') return CondExercise(R(Object.keys(COND)));
-    return One(R([...Object.keys(TENSES), ...Object.keys(COND), 'caus', 'make', 'passive']));
+    return One(R([...Object.keys(TENSES), ...Object.keys(COND), 'caus', 'make', 'passive', ...Object.keys(TOPICS2)]));
 }
 // n kulonbozo feladat egy temabol (vagy temak listajabol)
 export function makeExercises(topic, n = 10) {

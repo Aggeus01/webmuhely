@@ -79,3 +79,34 @@ mark.lp-hg-mark { background: #ffe3e3; color: #c92a2a; padding: 0 2px; border-ra
 .lp-vemoji { font-size: 44px; line-height: 1; }
 .lp-vopts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
 .lp-vopts .btn { text-align: left; white-space: normal; }
+
+/* Beszelo vizsgaztato arc (#/oral) */
+.lp-oral-stage { display: grid; grid-template-columns: 230px 1fr; gap: 16px; align-items: start; }
+.lp-oral-avatar { position: sticky; top: 112px; z-index: 2; }
+.lp-oral-matwrap { min-width: 0; }
+@media (max-width: 640px) {
+  .lp-oral-stage { grid-template-columns: 92px 1fr; gap: 8px; }
+  .lp-oral-avatar { top: 70px; }
+  .lp-oral-avatar .lp-av { border-radius: 12px; }
+  .lp-oral-avatar .lp-av-tag { font-size: 10px; padding: 1px 5px; left: 3px; right: 3px; bottom: 3px; gap: 4px; }
+  .lp-oral-avatar .lp-av-tag b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lp-oral-avatar .lp-av-state { display: none; }
+}
+.lp-av { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 22px rgba(0,0,0,.18); background: #dfe7ef; aspect-ratio: 4 / 5; }
+.lp-av-svg { display: block; width: 100%; height: 100%; }
+.lp-av-tag { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; align-items: center; gap: 6px; background: rgba(20,24,30,.72); color: #fff; border-radius: 10px; padding: 4px 9px; font-size: 13px; backdrop-filter: blur(3px); }
+.lp-av-tag b { font-weight: 600; }
+.lp-av-state { margin-left: auto; font-size: 12px; opacity: .85; }
+.lp-av-dot { width: 9px; height: 9px; border-radius: 50%; background: #adb5bd; flex: none; }
+.lp-av[data-state="talk"] .lp-av-dot { background: #2fb344; animation: lpAvPulse .7s ease-in-out infinite; }
+.lp-av[data-state="listen"] .lp-av-dot { background: #e03131; animation: lpAvPulse 1.2s ease-in-out infinite; }
+.lp-av[data-state="think"] .lp-av-dot { background: #f59f00; animation: lpAvPulse .5s ease-in-out infinite; }
+.lp-av[data-state="talk"] { box-shadow: 0 0 0 3px rgba(47,179,68,.45), 0 6px 22px rgba(0,0,0,.18); }
+.lp-av[data-state="listen"] { box-shadow: 0 0 0 3px rgba(224,49,49,.35), 0 6px 22px rgba(0,0,0,.18); }
+@keyframes lpAvPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .55; } }
+.lp-or-prev { display: flex; gap: 10px; flex-wrap: wrap; }
+.lp-or-prev .lp-av { width: 120px; cursor: pointer; border: 3px solid transparent; }
+.lp-or-prev .lp-av-tag { font-size: 11px; padding: 2px 6px; left: 4px; right: 4px; bottom: 4px; line-height: 1.2; }
+.lp-or-prev .lp-av-state { display: none; }
+.lp-or-prev .lp-av.sel { border-color: var(--red, #dc3545); }
+@media (prefers-reduced-motion: reduce) { .lp-av-dot { animation: none !important; } }
