@@ -4,6 +4,7 @@ import { lookupWord } from './data/words.js';
 import { phoneticHu } from './phonetic.js';
 import { esc, speak, toast } from './ui.js';
 import { remindTomorrow } from './srs.js';
+import { verbOf } from './views/verbs.js';
 
 const pop = () => document.getElementById('lp_word_pop');
 let current = null;
@@ -23,8 +24,15 @@ export async function showWordPop(word, context = '', rect = null, source = '') 
         exact: !!(hit && hit.ph) || ph.exact,
         example: context,
     };
+    // rendhagyo ige (barmelyik alakjara kattintva): mutassuk mind a harmat, es az alapalakot mentsuk
+    const v = verbOf(word);
+    if (v) {
+        current.verbNote = `Rendhagyó ige: ${v.v1} – ${v.v2} – ${v.v3}  (${v.p1} – ${v.p2} – ${v.p3})`;
+        if (!current.meaning) current.meaning = v.hu;
+        if (word.toLowerCase() !== v.v1) { current.word = v.v1; current.phonetic = v.p1; current.exact = true; }
+    }
     Render(rect);
-    if (!hit && !store.isDemo()) AskAi();
+    if (!current.meaning && !store.isDemo()) AskAi();
 }
 
 function Render(rect) {
@@ -39,6 +47,7 @@ function Render(rect) {
             <button class="btn-close" data-act="close" aria-label="Bezár"></button>
         </div>
         <div class="wp-hu">${c.meaning ? esc(c.meaning) : (c.loading ? '<i class="fa-solid fa-spinner fa-spin"></i> AI keresi a jelentést…' : '<span class="text-muted">Nincs az alapszótárban.</span>')}</div>
+        ${c.verbNote ? `<div class="small mb-1 lp-en"><b>${esc(c.verbNote)}</b></div>` : ''}
         ${c.note ? `<div class="small text-muted mb-1">${esc(c.note)}</div>` : ''}
         ${c.example ? `<div class="wp-ex">„${esc(c.example.length > 160 ? c.example.slice(0, 160) + '…' : c.example)}”</div>` : ''}
         <div class="d-flex flex-wrap gap-2 mt-2">
