@@ -88,4 +88,19 @@ the writing is on the wall|előre látható a vég|DZE RÁJTING IZ ON DZE VÓL|C
 up in the air|bizonytalan, függőben|AP IN DZI ER|B2|🎈|Our holiday plans are still up in the air.
 a needle in a haystack|tű a szénakazalban|E NÍDL IN E HÉJSZTEK|B2|🪡|Finding him is like looking for a needle in a haystack.
 hold your horses|lassan a testtel|HÓLD JOR HORSZIZ|B2|🐎|Hold your horses! Let's think first.
+a hot potato|kényes ügy|E HOT PETÉJTÓ|C1|🥔|Immigration is a political hot potato.
+born with a silver spoon|ezüstkanállal a szájában született|BORN VIDZ E SZILVER SZPÚN|C1|🥄|He was born with a silver spoon in his mouth.
+go down in flames|csúfosan megbukik|GÓ DAUN IN FLÉJMZ|C1|🔥|The project went down in flames.
+have a sweet tooth|szereti az édességet|HEV E SZVÍT TÚT|B1|🍭|I have a sweet tooth.
+be all thumbs|ügyetlen|BÍ ÓL TAMZ|C1|👍|I'm all thumbs with tools.
+cost a fortune|egy vagyonba kerül|KOSZT E FORCSÚN|B1|💰|That car cost a fortune.
+in a nutshell|dióhéjban|IN E NATSEL|B2|🥜|In a nutshell, we lost.
+get on someone's nerves|az idegeire megy|GET ON SZAMVANZ NÖRVZ|B1|😤|His music gets on my nerves.
+a white lie|kegyes hazugság|E VÁJT LÁJ|B2|🤍|I told a white lie.
+have second thoughts|kételyei vannak|HEV SZEKEND TÓTSZ|B2|🤔|I'm having second thoughts about the trip.
+like a fish out of water|mint hal a szárazon|LÁJK E FIS AUT OV VÓTER|B2|🐟|I felt like a fish out of water.
+put your foot in it|bakot lő|PUT JOR FUT IN IT|C1|🦶|I really put my foot in it.
+on the house|a ház ajándéka|ON DZE HAUSZ|B2|🍷|The drinks are on the house.
+keep a low profile|meghúzza magát|KÍP E LÓ PRÓFÁJL|C1|🕶️|He's keeping a low profile.
+a rule of thumb|ökölszabály|E RÚL OV TAM|C1|👍|As a rule of thumb, drink 2 litres a day.
 `;

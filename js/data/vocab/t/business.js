@@ -24,4 +24,14 @@ Please find attached ...|Mellékelten küldöm ...|PLÍZ FÁJND ETECST|B2|📎|P
 I look forward to working with you.|Örömmel várom az együttműködést.|ÁJ LUK FORVÖRD TU VÖRKING VIDZ JÚ|B2|🤝|I look forward to working with you.
 start-up|induló vállalkozás|SZTÁRT AP|B2|🚀|A tech start-up.
 revenue stream|bevételi forrás|REVENJÚ SZTRÍM|C1|💧|A new revenue stream.
+deal|üzlet, megállapodás|DÍL|B1|🤝|It's a deal!
+contract|szerződés|KONTREKT|B1|📃|Sign the contract.
+budget cut|költségcsökkentés|BADZSIT KAT|B2|✂️|Budget cuts hit the department.
+brainstorming session|ötletroham|BRÉJNSZTORMING SZESÖN|B2|🌪️|A brainstorming session.
+team leader|csapatvezető|TÍM LÍDER|B1|👥|She's our team leader.
+stakeholder|érintett fél|SZTÉJKHÓLDER|C1|🧩|Inform all stakeholders.
+KPI|kulcsteljesítmény-mutató|KÉJ PÍ ÁJ|C1|📊|Our main KPI is sales growth.
+quarter|negyedév|KVORTER|B2|📅|Profits rose in the third quarter.
+annual report|éves jelentés|ENJUEL RIPORT|B2|📘|The annual report is out.
+outsource|kiszervez|AUTSZORSZ|C1|🌍|They outsourced IT to India.
 `;

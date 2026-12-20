@@ -20,4 +20,18 @@ shop / store|bolt (UK/US)|SOP / SZTÓR|A1|🏪|A shop (UK) / store (US).
 football / soccer|foci (UK/US)|FUTBÓL / SZOKER|A1|⚽|Football (UK) / soccer (US).
 colour / color|szín (brit/amerikai helyesírás)|KALER|A2|🎨|Colour (UK) / color (US).
 centre / center|központ (brit/amerikai helyesírás)|SZENTER|A2|🏙️|City centre (UK) / center (US).
+lorry / truck|teherautó (UK/US)|LORI / TRAK|B1|🚚|A big lorry (UK) / truck (US).
+motorway / highway|autópálya (UK/US)|MÓTERVÉJ / HÁJVÉJ|B1|🛣️|The motorway (UK) / highway (US).
+car park / parking lot|parkoló (UK/US)|KÁR PÁRK / PÁRKING LOT|B1|🅿️|The car park (UK) / parking lot (US) is full.
+city centre / downtown|belváros (UK/US)|SZITI SZENTER / DAUNTAUN|B1|🏙️|In the city centre (UK) / downtown (US).
+return ticket / round-trip ticket|retúrjegy (UK/US)|RITÖRN TIKIT / RAUND TRIP TIKIT|B1|🎫|A return (UK) / round-trip (US) ticket.
+timetable / schedule|menetrend (UK/US)|TÁJMTÉJBL / SZKEDZSÚL|B1|🗓️|Check the timetable (UK) / schedule (US).
+torch / flashlight|zseblámpa (UK/US)|TORCS / FLESLÁJT|B1|🔦|Take a torch (UK) / flashlight (US).
+nappy / diaper|pelenka (UK/US)|NEPI / DÁJPER|B1|👶|Change the nappy (UK) / diaper (US).
+jumper / sweater|pulóver (UK/US)|DZSAMPER / SZVETER|A2|🧶|A warm jumper (UK) / sweater (US).
+bill / check|számla étteremben (UK/US)|BIL / CSEK|A2|🧾|Can we have the bill (UK) / check (US)?
+ground floor / first floor|földszint (UK/US)|GRAUND FLÓR / FÖRSZT FLÓR|B1|🏢|The ground floor (UK) = the first floor (US).
+toilet / restroom|mosdó (UK/US)|TOJLIT / RESZTRÚM|A2|🚻|Where's the toilet (UK) / restroom (US)?
+sweets / candy|cukorka (UK/US)|SZVÍTSZ / KENDI|A2|🍬|A bag of sweets (UK) / candy (US).
+maths / math|matek (UK/US)|METSZ / MET|A2|➗|I love maths (UK) / math (US).
 `;

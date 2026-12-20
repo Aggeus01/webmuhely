@@ -19,4 +19,11 @@ cc|másolatot kap (e-mailben)|SZÍ SZÍ|B2|📨|I'll cc my manager.
 reply all|válasz mindenkinek|RIPLÁJ ÓL|B1|↩️|Don't reply all!
 forward|továbbít|FORVÖRD|B1|➡️|Can you forward me the email?
 subject line|tárgy (e-mail)|SZABDZSEKT LÁJN|B2|🔤|Write a clear subject line.
+Hope you're well.|Remélem, jól vagy.|HÓP JÚR VEL|A2|🙂|Hi Kate, hope you're well.
+Thank you for your prompt reply.|Köszönöm gyors válaszát.|TENK JÚ FOR JOR PROMPT RIPLÁJ|B2|⚡|Thank you for your prompt reply.
+I'm afraid there's been a mistake.|Attól tartok, hiba történt.|ÁJM EFRÉJD DZERZ BÍN E MISZTÉJK|B2|❌|I'm afraid there's been a mistake with my order.
+Please see below.|Lásd lent.|PLÍZ SZÍ BILÓ|B1|⬇️|Please see below for details.
+Speak soon,|Hamarosan beszélünk,|SZPÍK SZÚN|A2|📞|Speak soon, Zoli
+I'd appreciate your help.|Hálás lennék a segítségért.|ÁJD EPRÍSIÉJT JOR HELP|B2|🙏|I'd appreciate your help with this.
+Apologies for any confusion.|Elnézést a félreértésért.|EPOLODZSIZ FOR ENI KONFJÚZSÖN|C1|🌀|Apologies for any confusion.
 `;
