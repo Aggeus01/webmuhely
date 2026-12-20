@@ -381,4 +381,383 @@ trivial|jelentéktelen|TRIVIÖL
 bicker|civakodik|BIKER
 imperceptibly|észrevétlenül|IMPERSZEPTIBLI`,
 },
+{
+    id: 'lib-c1-universal-income', level: 'C1', kind: 'Érvelő cikk', icon: 'fa-hand-holding-dollar',
+    title: 'Money for Nothing? The Case for Universal Basic Income',
+    text: `The idea that every citizen should receive a regular, unconditional payment from the state, regardless of whether they work, has a surprisingly long history. It was proposed in various forms by Thomas Paine in the eighteenth century and debated seriously by economists of both left and right in the twentieth. In recent years, however, universal basic income (UBI) has moved from the margins of political debate towards the mainstream, propelled by anxieties about automation and the precariousness of modern employment.
+
+Advocates advance several arguments. The first is simplicity. Existing welfare systems are frequently complex, intrusive and expensive to administer, requiring claimants to prove their eligibility repeatedly and penalising them for taking on part-time or temporary work. A universal payment would eliminate much of this bureaucracy and the stigma associated with claiming benefits.
+
+The second argument is security. If, as some forecasts suggest, artificial intelligence and robotics eliminate large numbers of jobs, a basic income could provide a floor beneath which no one would fall, allowing people to retrain, care for relatives or pursue socially valuable but unpaid activities.
+
+Critics, however, raise formidable objections. The most obvious is cost: providing every adult with a meaningful income would require either enormous tax increases or the dismantling of other public services. A payment set too low would fail to lift people out of poverty; one set high enough to do so might be fiscally unsustainable. There are also concerns about incentives. Would a guaranteed income discourage people from working, particularly in unpleasant or poorly paid jobs?
+
+The evidence from pilot schemes is suggestive but inconclusive. A two-year experiment in Finland, which gave a monthly payment to two thousand unemployed people, found that recipients reported better wellbeing and less stress, while their employment rates were slightly higher than those of a control group – though the effect was modest. Trials in Kenya, India and several North American cities have produced broadly similar findings: little evidence that people stop working, and considerable evidence of improved health and financial stability.
+
+Yet these experiments have been limited in scale and duration, and their participants knew that the payments would end. Whether a permanent, nationwide scheme would produce the same results remains genuinely uncertain. UBI may prove to be either a visionary response to a transformed economy or an expensive answer to the wrong question. What is clear is that the debate it has provoked – about the purpose of work and the obligations of society – is unlikely to disappear.`,
+    questions: [
+        { q: 'What has brought UBI into the mainstream recently?', options: ['Rising birth rates', 'Anxieties about automation and insecure jobs', 'A decline in taxes'], a: 'Anxieties about automation and insecure jobs' },
+        { q: 'Which advantage of UBI is mentioned?', options: ['It would reduce bureaucracy and stigma.', 'It would be very cheap.', 'It would replace all jobs.'], a: 'It would reduce bureaucracy and stigma.' },
+        { q: 'What did the Finnish experiment find?', options: ['People stopped working.', 'Better wellbeing and slightly higher employment', 'No effect at all'], a: 'Better wellbeing and slightly higher employment' },
+        { q: 'Why are the pilot results considered inconclusive?', options: ['They were limited in scale and duration.', 'They were not published.', 'Too many people took part.'], a: 'They were limited in scale and duration.' },
+    ],
+    vocab: `unconditional|feltétel nélküli|ANKONDISÖNÖL
+propel|előrelendít|PROPEL
+precariousness|bizonytalanság|PRIKERIÖSZNESZ
+eligibility|jogosultság|ELIDZSIBILITI
+formidable|komoly, félelmetes|FÓRMIDABL
+fiscally|költségvetési szempontból|FISZKALI`,
+},
+{
+    id: 'lib-c1-the-understudy', level: 'C1', kind: 'Történet', icon: 'fa-masks-theater',
+    title: 'The Understudy',
+    text: `For three seasons, Benedek Rácz had been the understudy for the leading role in the National Theatre's production of a celebrated Hungarian tragedy. In that time, he had learned every line, every movement and every pause of a part he had never once performed in front of an audience. The actor who played it, a beloved veteran named Zsigmond Kertész, had a constitution of iron and a fierce pride in never missing a performance.
+
+Benedek attended every evening, sitting in a cramped dressing room with a cup of cold tea and a crossword, ready for a call that never came. He had come to regard himself, with a self-mockery that only partially concealed his bitterness, as an insurance policy that would never be claimed.
+
+Then, on a Tuesday evening in November, twenty minutes before curtain-up, the stage manager burst into his dressing room. Kertész had collapsed in the wings with severe chest pain and had been taken to hospital. The performance was sold out. Benedek was going on.
+
+What he remembered afterwards was not fear, exactly, but a strange, cold clarity. He put on a costume that was slightly too large, listened to an announcement informing the audience of the change, heard a ripple of disappointment pass through the auditorium, and walked onto the stage.
+
+He did not attempt to imitate Kertész. Over three years of watching, he had developed his own understanding of the character – less monumental, more vulnerable, a man frightened by the very power he sought. In the second act, during the great monologue, he did something Kertész had never done: he delivered the final lines almost in a whisper. The silence in the auditorium was absolute.
+
+At the curtain call, the applause went on for nearly ten minutes.
+
+Kertész recovered, though his doctors advised him to retire. A week later, he asked Benedek to visit him in hospital. The old man was pale but alert, and he had heard about the performance from half a dozen friends.
+
+"They tell me you whispered the monologue," he said.
+
+"I'm sorry," said Benedek. "I know it wasn't how you played it."
+
+Kertész studied him for a long moment. "For thirty years," he said, "I shouted those lines because I was afraid that if I didn't, nobody would listen. It never occurred to me that the opposite might be true." He paused. "The part is yours now. Don't waste it."`,
+    questions: [
+        { q: 'Why had Benedek never performed the role?', options: ['He wasn\'t good enough.', 'Kertész never missed a performance.', 'The play was cancelled.'], a: 'Kertész never missed a performance.' },
+        { q: 'How did Benedek play the character?', options: ['Exactly like Kertész', 'In his own, more vulnerable way', 'As a comedy'], a: 'In his own, more vulnerable way' },
+        { q: 'What did he do differently in the monologue?', options: ['He shouted it.', 'He delivered the final lines almost in a whisper.', 'He forgot the lines.'], a: 'He delivered the final lines almost in a whisper.' },
+        { q: 'What did Kertész realise?', options: ['That being quiet could make people listen', 'That Benedek should leave the theatre', 'That he should return to the stage'], a: 'That being quiet could make people listen' },
+    ],
+    vocab: `understudy|beugró színész|ANDERSZTADI
+constitution|szervezet, alkat|KONSZTITJÚSÖN
+cramped|szűkös|KREMPT
+wings|takarás (színpad oldala)|VINGZ
+ripple|hullám, moraj|RIPL
+monumental|monumentális, hatalmas|MONJUMENTÖL`,
+},
+{
+    id: 'lib-c1-cities-heat', level: 'C1', kind: 'Ismeretterjesztő', icon: 'fa-temperature-high',
+    title: 'Cooling the Overheated City',
+    text: `On a hot summer afternoon, the centre of a large city can be as much as ten degrees warmer than the surrounding countryside. This phenomenon, known as the urban heat island effect, arises because cities are built from materials such as asphalt, concrete and brick that absorb solar radiation during the day and release it slowly at night. Dark roofs and roads, a scarcity of vegetation, heat emitted by vehicles and air-conditioning units, and the canyon-like arrangement of tall buildings that traps warm air all compound the problem.
+
+As climate change makes heatwaves more frequent and more intense, the consequences are becoming increasingly serious. Extreme heat is already the deadliest form of weather-related disaster in Europe; tens of thousands of excess deaths were recorded during recent summers, disproportionately among the elderly, the chronically ill and people living alone in poorly ventilated flats. Heat also reduces labour productivity, strains electricity grids and damages infrastructure.
+
+Cities are responding with a range of strategies, some ancient and some highly technological. The simplest and most effective is greenery. Trees provide shade and cool the surrounding air through evapotranspiration, the process by which plants release water vapour. A mature tree can have a cooling effect equivalent to several air-conditioning units, without consuming any electricity. Paris, Barcelona and Vienna have embarked on ambitious programmes to plant hundreds of thousands of trees and to convert car parks and school playgrounds into shaded green spaces.
+
+Another approach involves changing the surfaces themselves. "Cool roofs" painted white or coated with reflective materials can remain significantly cooler than conventional dark roofs. Some cities are experimenting with lighter-coloured paving and permeable surfaces that allow rainwater to soak in and evaporate.
+
+Water features, from fountains to restored urban rivers that had been buried beneath roads in the twentieth century, can also provide relief. And architects are rediscovering traditional techniques from hot climates: narrow, shaded streets, thick walls, courtyards and cross-ventilation.
+
+None of these measures will, on its own, neutralise the effects of a warming planet. But taken together, they can make the difference between a city that is merely uncomfortable during a heatwave and one that is genuinely dangerous. As one urban planner has put it, the most important infrastructure of the coming century may not be made of steel and concrete at all, but of leaves and shade.`,
+    questions: [
+        { q: 'Why are city centres warmer than the countryside?', options: ['They are closer to the sun.', 'Their materials absorb and release heat, among other factors.', 'People produce body heat.'], a: 'Their materials absorb and release heat, among other factors.' },
+        { q: 'Who is most at risk from extreme heat?', options: ['Young athletes', 'The elderly and chronically ill', 'Tourists'], a: 'The elderly and chronically ill' },
+        { q: 'Why are trees so effective?', options: ['They provide shade and cool the air through evapotranspiration.', 'They block the wind.', 'They absorb noise.'], a: 'They provide shade and cool the air through evapotranspiration.' },
+        { q: 'What does the urban planner\'s quote suggest?', options: ['Steel and concrete are most important.', 'Green infrastructure may be the most important.', 'Cities should be abandoned.'], a: 'Green infrastructure may be the most important.' },
+    ],
+    vocab: `radiation|sugárzás|RÉJDIÉJSÖN
+compound|súlyosbít|KOMPÁUND
+excess deaths|többlethalálozás|EKSZESZ DESZ
+ventilated|szellőztetett|VENTILÉJTID
+evapotranspiration|párolgás és kipárologtatás|IVEPÓTRENSZPIRÉJSÖN
+permeable|áteresztő|PÖRMIABL`,
+},
+{
+    id: 'lib-c1-the-diagnosis', level: 'C1', kind: 'Történet', icon: 'fa-stethoscope',
+    title: 'Second Opinion',
+    text: `Dr Anna Juhász had been a general practitioner in the same small town for twenty-two years, long enough to have treated three generations of some families and to have developed what she privately called her "radar" – an instinct, not always explicable, that something was wrong even when the symptoms suggested otherwise.
+
+The radar went off on a grey Wednesday morning when Gergely Szűcs, a twenty-nine-year-old mechanic, came in complaining of tiredness and occasional headaches. He was apologetic about taking up her time. He had been working long hours, he said, and his girlfriend had made the appointment. His blood pressure was normal; his blood tests, which had come back the previous day, were unremarkable. Every indication pointed to stress and overwork.
+
+And yet. There was something about the way he occasionally hesitated before finding a word, something about a slight asymmetry in his smile that she was not entirely sure she was not imagining. When she asked him to touch his nose with his eyes closed, he did so without difficulty. When she asked him to walk in a straight line, he managed that too, if perhaps a fraction less steadily than she would have liked.
+
+She knew what the protocol suggested: rest, a follow-up appointment in a month, perhaps a referral to a psychologist for stress management. She also knew that requesting an urgent brain scan for a young man with normal test results would be regarded by the regional hospital, already overwhelmed with patients, as an overreaction. She would need to justify it, and her justification consisted of little more than an intuition she could not fully articulate.
+
+She requested it anyway, and spent twenty minutes on the phone persuading a sceptical radiologist to schedule it within the week.
+
+The scan revealed a slow-growing benign tumour pressing against the language centre of Gergely's brain. It was operable, the neurosurgeon said, and because it had been caught early, the prognosis was excellent. Another six months, and the outcome might have been very different.
+
+Gergely made a full recovery. The following spring, he came into the surgery with a gift: a small, beautifully restored vintage clock he had repaired himself.
+
+Dr Juhász keeps it on her desk. When younger colleagues ask her how she knew, she tells them honestly that she didn't. "Medicine is evidence," she says. "But sometimes the evidence is a feeling you've learned, over twenty years, not to ignore."`,
+    questions: [
+        { q: 'What did all the test results suggest?', options: ['A serious illness', 'Stress and overwork', 'High blood pressure'], a: 'Stress and overwork' },
+        { q: 'What made Dr Juhász suspicious?', options: ['His blood tests', 'Small hesitations with words and a slight asymmetry in his smile', 'His girlfriend\'s comments'], a: 'Small hesitations with words and a slight asymmetry in his smile' },
+        { q: 'Why was requesting a scan difficult?', options: ['It was too expensive for Gergely.', 'The hospital might see it as an overreaction.', 'There was no scanner in the region.'], a: 'The hospital might see it as an overreaction.' },
+        { q: 'What does Dr Juhász tell younger colleagues?', options: ['Always follow the protocol.', 'Sometimes a learned feeling is evidence too.', 'Never trust test results.'], a: 'Sometimes a learned feeling is evidence too.' },
+    ],
+    vocab: `general practitioner|háziorvos|DZSENERÖL PREKTISÖNER
+explicable|megmagyarázható|EKSZPLIKABL
+asymmetry|aszimmetria|ÉJSZIMETRI
+referral|beutaló|RIFÖRÖL
+articulate|megfogalmaz|ÁRTIKJULÉJT
+prognosis|kórjóslat, kilátás|PROGNÓUSZISZ`,
+},
+{
+    id: 'lib-c1-tourism-authenticity', level: 'C1', kind: 'Esszé', icon: 'fa-camera-retro',
+    title: 'The Search for the Authentic',
+    text: `Few words are invoked as frequently in contemporary travel writing as "authentic". Guidebooks promise authentic local cuisine; websites advertise authentic experiences; travellers boast of having found an authentic village untouched by tourism. The word has become a kind of currency, conferring value on whatever it is attached to. Yet the more closely one examines it, the more elusive its meaning becomes.
+
+What, precisely, makes an experience authentic? The implicit answer is usually that it is unaffected by tourism itself: that the meal, the festival or the craft would exist in exactly the same form if no visitor had ever arrived. The authentic traveller, in this view, is an invisible observer, glimpsing a culture as it "really" is.
+
+There is an obvious paradox here. The moment a place is discovered and celebrated for its authenticity, it begins to change. Visitors arrive; locals open guesthouses; the traditional dance once performed at weddings is staged twice nightly for an audience. The authentic becomes, in the sociologist Dean MacCannell's phrase, "staged authenticity" – a performance designed to satisfy the visitor's desire for the genuine. Travellers then move on in search of somewhere more remote, and the cycle repeats.
+
+But the paradox runs deeper. The notion that a culture has a single, fixed, "real" form that tourism corrupts is itself questionable. Cultures have always evolved through contact with outsiders – through trade, migration, conquest and exchange. The tomato, now considered essential to Italian cuisine, arrived from the Americas in the sixteenth century. Paprika, the very emblem of Hungarian cooking, has a similar history. To demand that a place remain frozen in some idealised past, for the benefit of visitors seeking escape from modernity, is to deny its inhabitants the right to change that the visitors themselves take for granted.
+
+None of this means that all tourism is equally benign or that the commercialisation of culture raises no concerns. The issue is not whether a tradition has been adapted for visitors, but who controls that adaptation and who benefits from it.
+
+Perhaps the more useful question is not whether an experience is authentic, but whether it is honest – whether it is offered openly, on terms set by the people who provide it, rather than consumed as a spectacle under the illusion that one is not there at all. The most authentic thing a traveller can do may be to acknowledge their own presence.`,
+    questions: [
+        { q: 'What is usually meant by an "authentic" experience?', options: ['One that is expensive', 'One unaffected by tourism', 'One recommended in a guidebook'], a: 'One unaffected by tourism' },
+        { q: 'What is "staged authenticity"?', options: ['A performance designed to satisfy visitors\' desire for the genuine', 'A real wedding', 'A theatre review'], a: 'A performance designed to satisfy visitors\' desire for the genuine' },
+        { q: 'Why does the writer mention tomatoes and paprika?', options: ['To recommend dishes', 'To show cultures have always changed through contact', 'To criticise Italian food'], a: 'To show cultures have always changed through contact' },
+        { q: 'What question does the writer find more useful?', options: ['Whether an experience is cheap', 'Whether an experience is honest', 'Whether an experience is remote'], a: 'Whether an experience is honest' },
+    ],
+    vocab: `invoke|hivatkozik, felidéz|INVÓUK
+confer|ráruház, ad|KONFÖR
+elusive|megfoghatatlan|ILÚSZIV
+paradox|paradoxon|PERADOKSZ
+emblem|jelkép|EMBLEM
+benign|jóindulatú, ártalmatlan|BINÁJN`,
+},
+{
+    id: 'lib-c1-the-chess-machine', level: 'C1', kind: 'Ismeretterjesztő', icon: 'fa-chess-knight',
+    title: 'The Mechanical Turk',
+    text: `In 1770, a Hungarian inventor named Wolfgang von Kempelen presented a remarkable machine at the court of Empress Maria Theresa in Vienna. It consisted of a large wooden cabinet, on top of which sat a life-sized figure dressed in Ottoman robes and a turban. Before each demonstration, Kempelen would open the cabinet's doors one by one to reveal an intricate mechanism of gears, wheels and levers, apparently proving that nobody was hidden inside. Then the figure – soon known as "the Turk" – would play chess against any challenger, moving the pieces with its mechanical arm.
+
+And it won. Over the following eighty years, the Turk toured Europe and America and defeated a long list of opponents, reputedly including Napoleon Bonaparte and Benjamin Franklin. It could even complete the "knight's tour", a puzzle in which a knight must visit every square on the board exactly once.
+
+Audiences were divided. Some believed they were witnessing a genuine thinking machine; others were convinced there was a trick, but could not identify it. Numerous essays attempted to explain the mystery, among them one by Edgar Allan Poe.
+
+The truth, confirmed only after the machine was destroyed by fire in 1854, was ingenious but simple. A skilled human chess player was concealed inside the cabinet, seated on a sliding stool that allowed him to move out of sight as each door was opened in sequence. Magnets beneath the board indicated where the opponent had moved, and the hidden player operated the Turk's arm by means of a system of levers. Over the years, several strong players had taken turns inside the box.
+
+The Turk is often remembered as a mere hoax. Yet its significance is arguably greater. It provoked some of the earliest serious public debates about whether a machine could think – debates that anticipated, by nearly two centuries, the questions raised by modern computing and artificial intelligence. When a computer finally defeated the reigning world chess champion in 1997, commentators could not resist recalling Kempelen's automaton.
+
+There is a further irony. Today, a well-known online platform that pays human workers to perform small tasks that computers still struggle with – identifying images, transcribing audio, moderating content – is named after the Turk. The name is a knowing acknowledgement that much of what appears to be artificial intelligence still depends, out of sight, on human beings hidden inside the machine.`,
+    questions: [
+        { q: 'What did Kempelen do before each demonstration?', options: ['He played a game himself.', 'He opened the cabinet\'s doors to show the mechanism.', 'He blindfolded the audience.'], a: 'He opened the cabinet\'s doors to show the mechanism.' },
+        { q: 'How did the Turk really work?', options: ['It was a genuine thinking machine.', 'A human chess player was hidden inside.', 'It used magnets to guess moves.'], a: 'A human chess player was hidden inside.' },
+        { q: 'Why does the writer think the Turk is significant?', options: ['It was very valuable.', 'It provoked early debates about whether machines could think.', 'It defeated Napoleon.'], a: 'It provoked early debates about whether machines could think.' },
+        { q: 'What is the irony mentioned at the end?', options: ['A platform using hidden human workers is named after the Turk.', 'Computers still can\'t play chess.', 'The Turk was rebuilt.'], a: 'A platform using hidden human workers is named after the Turk.' },
+    ],
+    vocab: `intricate|bonyolult, aprólékos|INTRIKIT
+reputedly|állítólag|RIPJÚTIDLI
+ingenious|zseniális, ötletes|INDZSÍNIÖSZ
+conceal|elrejt|KONSZÍL
+hoax|átverés, kacsa|HÓUKSZ
+automaton|automata (gépember)|ÓTOMATON`,
+},
+{
+    id: 'lib-c1-the-translation', level: 'C1', kind: 'Történet', icon: 'fa-feather',
+    title: 'The Untranslatable Word',
+    text: `When the British publisher first approached Eszter Bánfi about translating the late poet Sándor Kovács into English, she had said no three times. It was not that she lacked the skill: she had translated a dozen Hungarian novels, two of which had won international prizes. It was that she had loved Kovács's poems since she was sixteen, and she was terrified of failing them.
+
+She finally agreed on the condition that she be given two years and no interference. The publisher, who had expected something in six months, reluctantly consented.
+
+The difficulties were formidable. Kovács wrote in dense, musical verse, full of internal rhyme, archaic rural vocabulary and puns that depended on the peculiar flexibility of Hungarian word formation. Eszter found herself spending entire days on a single stanza, filling notebooks with alternatives and crossing them out. She learned that it was impossible to preserve everything – sound, rhythm, meaning, ambiguity – and that every translation was, in effect, a series of losses chosen with care.
+
+But one word defeated her completely. In his most famous poem, Kovács used an old dialect term – "hajnalhasadás" – which literally describes the moment when dawn "splits" the night, but which, in the region where he grew up, also carried connotations of a wound beginning to heal and of the first word spoken after a long silence between estranged lovers. No English word came close. "Daybreak" was flat; "dawn" lacked the violence of the splitting; any longer phrase destroyed the rhythm of the line.
+
+For eight months, she left a blank space in her manuscript.
+
+The solution came, as such things often do, from an unexpected direction. Visiting her elderly mother in the village where Kovács had been born, Eszter asked her, almost idly, what the word had meant to people when she was young. Her mother thought for a while.
+
+"When your father and I quarrelled," she said, "and then he came into the kitchen in the morning and said 'Good morning' as if nothing had happened, that was hajnalhasadás."
+
+Eszter went home and, in the space she had left blank, wrote a single English word: "mending". It was not literally accurate. It sacrificed the image of dawn entirely. But when she read the line aloud, it carried exactly the weight it needed.
+
+The translation was published to considerable acclaim. In her afterword, Eszter thanked her mother – "who taught me, at last, what my favourite poem meant."`,
+    questions: [
+        { q: 'Why did Eszter refuse the job at first?', options: ['She was too busy.', 'She feared failing poems she loved.', 'The pay was too low.'], a: 'She feared failing poems she loved.' },
+        { q: 'What did she learn about translation?', options: ['Everything can be preserved.', 'Every translation involves chosen losses.', 'Rhyme is unimportant.'], a: 'Every translation involves chosen losses.' },
+        { q: 'What did "hajnalhasadás" also suggest in the poet\'s region?', options: ['A wound healing and reconciliation after silence', 'A harvest festival', 'A violent storm'], a: 'A wound healing and reconciliation after silence' },
+        { q: 'Where did the solution come from?', options: ['A dictionary', 'Her mother\'s explanation', 'The publisher'], a: 'Her mother\'s explanation' },
+    ],
+    vocab: `interference|beavatkozás|INTERFÍRENSZ
+consent|beleegyezik|KONSZENT
+stanza|versszak|SZTENZA
+connotation|mellékjelentés|KONOTÉJSÖN
+estranged|elhidegült|ISZTRÉJNDZSD
+acclaim|elismerés|EKLÉJM`,
+},
+{
+    id: 'lib-c1-sleep-society', level: 'C1', kind: 'Érvelő cikk', icon: 'fa-moon',
+    title: 'The Sleepless Society',
+    text: `In many professional cultures, sleep has long been treated as a sign of weakness. Business leaders boast of thriving on four or five hours a night; junior doctors and lawyers wear their exhaustion as a badge of commitment; students compete over who has stayed up latest revising. The implicit message is clear: sleep is time stolen from productivity, an inconvenience to be minimised.
+
+The scientific evidence points emphatically in the opposite direction. Over the past two decades, sleep research has established that chronic sleep deprivation is associated with a remarkable range of harms. In the short term, it impairs attention, memory, decision-making and emotional regulation. Studies have found that remaining awake for around eighteen to twenty hours produces cognitive impairment comparable to having a blood alcohol level above the legal limit for driving. In the longer term, insufficient sleep has been linked to obesity, type 2 diabetes, cardiovascular disease, weakened immunity and an increased risk of depression and dementia.
+
+The economic costs are considerable. One frequently cited analysis estimated that insufficient sleep costs several of the world's largest economies the equivalent of one to three per cent of their gross domestic product each year, through lost productivity, absenteeism and accidents.
+
+Why, then, does the culture of sleeplessness persist? Part of the explanation lies in a fundamental difficulty: sleep-deprived people are notoriously poor at recognising their own impairment. After a few days of restricted sleep, subjects in laboratory experiments report feeling only slightly tired, even as their performance on objective tests continues to deteriorate. In other words, we adapt to feeling tired long before we adapt to being tired.
+
+Structural factors also play a role. Long commutes, shift work, early school start times, the pervasive presence of illuminated screens and the expectation that employees remain reachable by email at all hours all erode the time available for rest.
+
+Addressing the problem will require more than individual willpower. Some employers have begun to recognise that well-rested staff are more productive and less error-prone, and have introduced policies limiting after-hours communication. Some healthcare systems are reconsidering the length of junior doctors' shifts, for the safety of patients as much as staff.
+
+Perhaps the most important shift, however, is cultural. Until sleep is regarded not as a luxury or a weakness but as a biological necessity as fundamental as food, the sleepless society is likely to continue paying a high price for its misplaced pride.`,
+    questions: [
+        { q: 'How has sleep often been viewed in professional cultures?', options: ['As essential', 'As a sign of weakness', 'As a reward'], a: 'As a sign of weakness' },
+        { q: 'What is 18–20 hours without sleep compared to?', options: ['A long holiday', 'Being over the legal alcohol limit for driving', 'A normal working day'], a: 'Being over the legal alcohol limit for driving' },
+        { q: 'Why does the culture of sleeplessness persist, according to the text?', options: ['Sleep-deprived people don\'t recognise their own impairment.', 'Sleep is unhealthy.', 'People enjoy being tired.'], a: 'Sleep-deprived people don\'t recognise their own impairment.' },
+        { q: 'What does the writer see as the most important change?', options: ['Better mattresses', 'A cultural shift in how sleep is regarded', 'More coffee breaks'], a: 'A cultural shift in how sleep is regarded' },
+    ],
+    vocab: `emphatically|határozottan|IMFETIKLI
+deprivation|megfosztottság, hiány|DEPRIVÉJSÖN
+impair|ront, gyengít|IMPER
+absenteeism|munkahelyi hiányzás|EBSZENTÍIZM
+deteriorate|romlik|DITÍRIORÉJT
+pervasive|mindent átható|PERVÉJSZIV`,
+},
+{
+    id: 'lib-c1-the-inheritance-vineyard', level: 'C1', kind: 'Történet', icon: 'fa-wine-bottle',
+    title: 'The Vineyard',
+    text: `When Márta Szabó inherited her grandfather's vineyard in the Tokaj region, everyone – her husband, her colleagues at the Budapest bank where she worked as a risk analyst, even her own mother – assumed she would sell it. The vines were old, the cellar was damp, the house was in a state of picturesque collapse, and the business, such as it was, had been losing money for a decade. A large wine company had already made an offer.
+
+Márta assumed so too. She drove to Tokaj one October weekend intending only to sign some papers and look round the property one last time.
+
+The elderly neighbour who had been tending the vines since her grandfather's death, a taciturn man named Dénes bácsi, met her at the gate. He did not try to persuade her of anything. He simply walked her through the rows of vines, now heavy with grapes shrivelled and darkened by the noble rot that gives Tokaji aszú its extraordinary sweetness, and told her, in a few words, which slopes received the morning sun and which the afternoon, which vines her grandfather had planted himself and which were older than anyone could remember.
+
+Then he took her into the cellar and drew a glass from a dusty barrel. It was a wine her grandfather had made in the year she was born.
+
+Márta did not sell the vineyard. Over the next three years, she cut her hours at the bank, then left it altogether. She studied oenology through evening courses, borrowed money she was not entirely sure she could repay and made every conceivable mistake. One harvest was ruined by an early frost; another by a fermentation that went catastrophically wrong. Her marriage, under the strain of weekends spent four hundred kilometres apart, very nearly ended.
+
+What sustained her, she later said, was not romance but a peculiar form of stubbornness – and the realisation that the skills she had developed as a risk analyst were surprisingly transferable. She understood cash flow, insurance and long-term planning better than most of her neighbours, and she was willing to experiment.
+
+Seven years later, a wine from her vineyard won a gold medal at an international competition in London. At the ceremony, she was asked what had made the difference.
+
+"Patience," she said. "In banking, you think a year is a long time. Here, a barrel takes ten years to tell you whether you were right."`,
+    questions: [
+        { q: 'What did everyone expect Márta to do?', options: ['Move to Tokaj', 'Sell the vineyard', 'Give it to Dénes bácsi'], a: 'Sell the vineyard' },
+        { q: 'What persuaded her to keep it?', options: ['Dénes bácsi\'s arguments', 'The walk through the vines and a wine from her birth year', 'A high offer from a company'], a: 'The walk through the vines and a wine from her birth year' },
+        { q: 'Which problem is NOT mentioned?', options: ['An early frost', 'Strain on her marriage', 'A fire in the cellar'], a: 'A fire in the cellar' },
+        { q: 'How did her banking experience help?', options: ['She understood cash flow, insurance and planning.', 'She could get cheap loans.', 'It didn\'t help at all.'], a: 'She understood cash flow, insurance and planning.' },
+    ],
+    vocab: `picturesque|festői|PIKCSERESZK
+taciturn|szűkszavú|TESZITÖRN
+shrivelled|összeaszott|SRIVLD
+noble rot|nemes rothadás (aszúsodás)|NÓUBL ROT
+oenology|borászat (tudomány)|ÍNOLODZSI
+stubbornness|makacsság|SZTABÖRNNESZ`,
+},
+{
+    id: 'lib-c1-free-will', level: 'C1', kind: 'Esszé', icon: 'fa-brain',
+    title: 'Do We Really Choose?',
+    text: `In the early 1980s, the American neuroscientist Benjamin Libet conducted an experiment that continues to provoke heated debate among philosophers and scientists. Participants were asked to flex their wrist whenever they felt the urge to do so, and to note, using a special clock, the precise moment at which they became aware of their decision. Meanwhile, electrodes recorded the electrical activity of their brains.
+
+The results appeared startling. A characteristic pattern of brain activity, known as the "readiness potential", began several hundred milliseconds before participants reported being aware of their intention to move. The brain, it seemed, had "decided" before the conscious mind knew anything about it. Later studies using brain imaging claimed to predict simple choices up to several seconds before participants were aware of making them.
+
+To some commentators, these findings constitute evidence that free will is an illusion: that our sense of consciously choosing is merely a story the brain tells itself after the real decision has already been made by unconscious processes. If this is so, the implications are profound – not only for philosophy, but for law, morality and our very understanding of responsibility.
+
+Yet the interpretation of Libet's work is far from settled. Critics have pointed out that flexing a wrist at a random moment is hardly representative of the deliberate, reasoned decisions that matter most in human life. Others have questioned the reliability of participants' reports about when exactly they became aware of an intention. More recent research has suggested that the readiness potential may not reflect a decision at all, but rather random fluctuations in neural activity that tip the balance at a moment when no particular choice is required. Libet himself, notably, did not conclude that free will was entirely absent; he argued that consciousness might retain a "veto" – the ability to cancel an action already set in motion.
+
+Philosophers have long distinguished between different conceptions of free will. If it means a choice entirely uncaused by any prior physical event, then it may indeed be difficult to reconcile with a scientific view of the world. But if it means the capacity to act according to one's own reasons, values and deliberation, free from external coercion, then the fact that such deliberation is carried out by neurons need not diminish it. After all, the brain is not something separate from us that makes decisions on our behalf; in a meaningful sense, it is us.
+
+The question, in other words, may be less whether we have free will than what we mean when we claim to.`,
+    questions: [
+        { q: 'What did Libet\'s experiment seem to show?', options: ['Brain activity began before conscious awareness of the decision.', 'People cannot move their wrists voluntarily.', 'Consciousness comes before brain activity.'], a: 'Brain activity began before conscious awareness of the decision.' },
+        { q: 'Which criticism of the experiment is mentioned?', options: ['Wrist flexing is not representative of important decisions.', 'The clock was broken.', 'Too many people took part.'], a: 'Wrist flexing is not representative of important decisions.' },
+        { q: 'What did Libet himself believe?', options: ['Free will is completely absent.', 'Consciousness might retain a "veto".', 'The brain is separate from us.'], a: 'Consciousness might retain a "veto".' },
+        { q: 'What is the writer\'s conclusion?', options: ['Free will definitely does not exist.', 'The key question is what we mean by free will.', 'Science cannot study the brain.'], a: 'The key question is what we mean by free will.' },
+    ],
+    vocab: `flex|behajlít|FLEKSZ
+startling|meghökkentő|SZTÁRTLING
+fluctuation|ingadozás|FLAKCSUÉJSÖN
+veto|vétó|VÍTÓU
+reconcile|összeegyeztet|REKONSZÁJL
+coercion|kényszer|KÓÖRSÖN`,
+},
+{
+    id: 'lib-c1-whistle-stop', level: 'C1', kind: 'Történet', icon: 'fa-train',
+    title: 'The Stationmaster\'s Daughter',
+    text: `The railway line through the village of Kisberek was closed in 1979, and for forty years the little station building stood empty at the end of a lane overgrown with acacia, its windows boarded, its clock stopped at seventeen minutes past four. Nobody in the village could remember why the clock had stopped at that particular time, though several elderly residents claimed, with varying degrees of conviction, that it had something to do with the last train.
+
+When Ilona Bárány bought the station in 2019, with the vague intention of turning it into a holiday home, the villagers regarded her with polite suspicion. She was from Budapest, she was in her fifties, she lived alone, and she asked a great many questions.
+
+The questions were not idle. Ilona's mother, who had died the previous year, had grown up in Kisberek; her grandfather had been the stationmaster. Yet her mother had never once spoken about the village and had refused, with a vehemence Ilona had never understood, ever to return. Among her mother's papers, Ilona had found a single photograph: a young girl, perhaps seventeen, standing on this very platform beside a tall young man in a railway worker's uniform. On the back, in her mother's handwriting, were a date in 1961 and the words "before the four-seventeen".
+
+Over the following months, as she restored the building, Ilona pieced together the story from fragments – a conversation with a retired teacher here, a parish register there, a reluctant confidence from an old woman who had been her mother's classmate. The young man in the photograph had been a railway apprentice named Pál. He and her mother had planned to leave the village together on the four-seventeen train to the city, against the fierce opposition of her grandfather, who had already arranged her marriage to a farmer's son.
+
+Pál had boarded the train. Her mother had not. Nobody knew whether she had changed her mind or been prevented; Ilona suspected she would never know. Pál had never returned. The stationmaster, according to village legend, had stopped the clock that afternoon and never restarted it.
+
+Ilona did not restart it either. When the restoration was complete, she left the hands at seventeen minutes past four, and beneath the clock she hung the photograph of the girl on the platform.
+
+She lives there now, all year round. On summer evenings, villagers sometimes walk down the lane to sit with her on the old platform, and talk, at last, about the things that nobody used to mention.`,
+    questions: [
+        { q: 'Why did Ilona ask so many questions?', options: ['She was a journalist.', 'Her mother had grown up there but never talked about it.', 'She wanted to buy more property.'], a: 'Her mother had grown up there but never talked about it.' },
+        { q: 'What was written on the back of the photograph?', options: ['A love poem', 'A date and "before the four-seventeen"', 'Pál\'s address'], a: 'A date and "before the four-seventeen"' },
+        { q: 'What had Pál and Ilona\'s mother planned?', options: ['To get married in the village', 'To leave together on the 4:17 train', 'To buy the station'], a: 'To leave together on the 4:17 train' },
+        { q: 'What does Ilona do with the clock?', options: ['She repairs it.', 'She leaves it at 4:17 and hangs the photo below it.', 'She sells it.'], a: 'She leaves it at 4:17 and hangs the photo below it.' },
+    ],
+    vocab: `overgrown|benőtt|ÓUVERGRÓUN
+vehemence|hevesség|VÍEMENSZ
+fragment|töredék|FREGMENT
+parish register|egyházi anyakönyv|PERIS REDZSISZTER
+apprentice|tanonc, inas|EPRENTISZ
+legend|legenda|LEDZSEND`,
+},
+{
+    id: 'lib-c1-expertise', level: 'C1', kind: 'Érvelő cikk', icon: 'fa-user-graduate',
+    title: 'Who Do We Trust? The Crisis of Expertise',
+    text: `"People in this country have had enough of experts," a British politician declared during a referendum campaign in 2016. The remark was widely mocked, but it captured a sentiment that has become increasingly visible across many democracies: a profound scepticism towards scientists, economists, doctors, academics and other professional authorities whose judgements were once accepted with relatively little question.
+
+The causes of this shift are complex. Some are technological. The internet has made specialised information universally accessible, which is in many ways a triumph; but it has also created the impression that a few hours of online research can substitute for years of training. Algorithms that reward engagement amplify confident contrarians over cautious specialists, whose conclusions are inevitably hedged with qualifications and uncertainties.
+
+Other causes are more legitimate. Experts have, on occasion, been spectacularly wrong. Few economists predicted the financial crisis of 2008; official dietary advice has shifted repeatedly; and there have been genuine scandals in which research was distorted by commercial interests. When people perceive that those who claim authority have failed without consequence, or that they belong to a remote and privileged class largely insulated from the effects of their own recommendations, distrust is a rational response rather than a symptom of ignorance.
+
+The consequences of a wholesale rejection of expertise, however, can be severe. The resurgence of measles in several countries where vaccination rates fell provides a stark illustration. Complex modern societies depend on the division of cognitive labour: none of us can personally verify the safety of the bridges we cross, the medicines we take or the aircraft we board. We must, of necessity, trust others.
+
+The question, then, is not whether to trust experts but how to calibrate that trust intelligently. Several principles may help. Consensus among many independent specialists deserves more weight than the opinion of a single individual, however eloquent. Experts deserve trust in proportion to their willingness to acknowledge uncertainty and to revise their views in the light of new evidence – the very qualities that make them appear less authoritative to an impatient public. And transparency about methods, funding and potential conflicts of interest is essential.
+
+For their part, experts might do well to communicate with greater humility, to explain not only what they know but how they know it, and to remember that public trust, once lost, is extraordinarily difficult to rebuild. Authority, in a democratic age, cannot simply be asserted. It has to be earned.`,
+    questions: [
+        { q: 'How has the internet contributed to scepticism towards experts?', options: ['It has made information harder to find.', 'It suggests online research can replace years of training.', 'It has banned experts.'], a: 'It suggests online research can replace years of training.' },
+        { q: 'Why does the writer say some distrust is "rational"?', options: ['Experts have sometimes failed without consequence.', 'Experts are always wrong.', 'People are ignorant.'], a: 'Experts have sometimes failed without consequence.' },
+        { q: 'What is the "division of cognitive labour"?', options: ['Experts working fewer hours', 'Relying on others for knowledge we cannot verify ourselves', 'Dividing schools by ability'], a: 'Relying on others for knowledge we cannot verify ourselves' },
+        { q: 'What does the writer recommend experts do?', options: ['Speak with more confidence', 'Communicate with greater humility and transparency', 'Avoid the media'], a: 'Communicate with greater humility and transparency' },
+    ],
+    vocab: `sentiment|érzület, hangulat|SZENTIMENT
+contrarian|ellenvéleményt képviselő|KONTRERIEN
+hedge|óvatosan fogalmaz, fenntartásokkal él|HEDZS
+insulated|elszigetelt, védett|INSZJULÉJTID
+resurgence|újbóli felbukkanás|RISZÖRDZSENSZ
+calibrate|kalibrál, finomhangol|KELIBRÉJT`,
+},
+{
+    id: 'lib-c1-the-gardener', level: 'C1', kind: 'Történet', icon: 'fa-seedling',
+    title: 'The Gardener of Andrássy Avenue',
+    text: `Nobody on the street knew exactly when the old man had started tending the neglected strip of earth in front of the derelict mansion at number 47. It had been a dumping ground for as long as most residents could remember – a forlorn rectangle of compacted soil, cigarette ends and discarded bottles, enclosed by a rusting iron railing. The mansion itself, once the home of a wealthy industrialist, had been confiscated in 1949, divided into flats, abandoned in the 1990s and left to decay while its ownership was disputed in the courts.
+
+Then, one spring, the rubbish disappeared. The soil was turned. Small green shoots appeared in neat rows. By midsummer, the strip was ablaze with marigolds, sunflowers and tall blue delphiniums, and passers-by had begun to stop and stare.
+
+The gardener appeared only at dawn, which is why so few people saw him: a tall, stooped man in his eighties, in a threadbare tweed jacket, carrying water in two old buckets from a public tap at the corner. He spoke to no one and, when approached, merely nodded politely and continued his work.
+
+Inevitably, the neighbourhood speculated. Some said he was a retired botanist; others, a homeless man; a few, more romantically, that he was a descendant of the industrialist's family, quietly reclaiming what had been lost. A local journalist attempted to interview him and was ignored.
+
+The truth emerged only after his death, three years later, when a woman in her fifties arrived from Vienna to collect his few possessions from a small rented room nearby. She was his daughter. Her father, she explained to the curious neighbours who gathered, had been the industrialist's gardener as a young man. In 1949, when the family was arrested and deported, he had been ordered to help clear the house. He had refused, been imprisoned for two years and afterwards forbidden to work as a gardener ever again. He had spent the rest of his working life in a factory.
+
+"He never talked about it," she said. "But when he retired, he told me there was one garden he had never finished."
+
+The mansion was eventually sold and restored as offices. The new owners, having heard the story, agreed to preserve the flower bed. Residents of the street now take turns to tend it. Beside the railing there is a small, unobtrusive plaque that bears no name, only a single line: "For the one who finished the garden."`,
+    questions: [
+        { q: 'What was the strip of earth like before the old man came?', options: ['A beautiful garden', 'A neglected dumping ground', 'A car park'], a: 'A neglected dumping ground' },
+        { q: 'Why did few people see the gardener?', options: ['He only worked at night.', 'He only appeared at dawn.', 'He wore a disguise.'], a: 'He only appeared at dawn.' },
+        { q: 'What had happened to him in 1949?', options: ['He was imprisoned for refusing to help clear the house.', 'He inherited the mansion.', 'He moved to Vienna.'], a: 'He was imprisoned for refusing to help clear the house.' },
+        { q: 'What do residents do now?', options: ['They have built offices there.', 'They take turns to tend the flower bed.', 'They have removed the plaque.'], a: 'They take turns to tend the flower bed.' },
+    ],
+    vocab: `derelict|lepusztult, elhagyatott|DERELIKT
+forlorn|elhagyatott, szomorú|FORLÓRN
+confiscate|elkoboz|KONFISZKÉJT
+ablaze|lángol, (virágoktól) pompázik|EBLÉJZ
+threadbare|kopott|SZREDBER
+unobtrusive|feltűnés nélküli, szerény|ANOBTRÚSZIV`,
+},
 ];
