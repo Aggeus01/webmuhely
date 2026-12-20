@@ -324,7 +324,21 @@ export async function claimStudent(email) {
 }
 
 // ---------- AI ----------
+// a szomagyarazatokat a bongeszo is megjegyzi, igy ugyanazt a szot nem kerdezzuk ujra (penzt sporol)
+const WORD_CACHE = 'lp_word_cache_v1';
+function WordCache() { try { return JSON.parse(localStorage.getItem(WORD_CACHE)) || {}; } catch (e) { return {}; } }
 export async function aiCall(mode, payload) {
+    const wkey = mode === 'word' ? String(payload?.word || '').trim().toLowerCase() : '';
+    if (wkey) { const c = WordCache()[wkey]; if (c) return c; }
+    const res = await AiCallRaw(mode, payload);
+    if (wkey && res && res.meaning) {
+        const c = WordCache(); c[wkey] = res;
+        const keys = Object.keys(c); if (keys.length > 3000) keys.slice(0, keys.length - 3000).forEach(k => delete c[k]);
+        try { localStorage.setItem(WORD_CACHE, JSON.stringify(c)); } catch (e) { /* tele a tarhely */ }
+    }
+    return res;
+}
+async function AiCallRaw(mode, payload) {
     if (DEMO_MODE) throw new Error('Bemutató módban nincs AI. A README leírja, hogyan kapcsold be (Supabase + Anthropic kulcs).');
     const { data, error } = await sb.functions.invoke(CONFIG.AI_FUNCTION, { body: { mode, ...payload } });
     if (error) {
@@ -490,4 +504,67 @@ export async function contentRemove(id) {
     if (DEMO_MODE) { const db = DemoDb(); db.content = DemoContent(db).filter(x => x.id !== id); DemoSave(db); return; }
     const { error } = await sb.from('content_items').delete().eq('id', id);
     if (error) throw error;
+}
+
+// ---------- oldal-beallitasok: menupontok lathatosaga, AI-korlatok (Admin > Beallitasok) ----------
+// app_settings (egy sor) + user_settings (felhasznalonkenti felulbiralas). Ha a tabla meg nincs letrehozva, ures beallitas.
+let settingsCache = null; // { uid, app, mine }
+export async function loadSettings(force = false) {
+    const uid = me?.id || '';
+    if (!force && settingsCache && settingsCache.uid === uid) return settingsCache;
+    let app = {}, mine = {};
+    if (DEMO_MODE) { const db = DemoDb(); app = db.app_settings || {}; mine = (db.user_settings || {})[uid] || {}; }
+    else if (uid) {
+        const [a, m] = await Promise.all([
+            sb.from('app_settings').select('data').eq('id', 1).maybeSingle(),
+            sb.from('user_settings').select('*').eq('user_id', uid).maybeSingle(),
+        ]);
+        app = a.data?.data || {}; mine = m.data || {};
+    }
+    settingsCache = { uid, app, mine };
+    return settingsCache;
+}
+export function settingsNow() { return settingsCache || { app: {}, mine: {} }; }
+export async function appSettingsSave(data) {
+    if (DEMO_MODE) { const db = DemoDb(); db.app_settings = data; DemoSave(db); }
+    else {
+        const { error } = await sb.from('app_settings').update({ data, updated_at: new Date().toISOString() }).eq('id', 1);
+        if (error) throw error;
+    }
+    settingsCache = null;
+}
+export async function appSettingsGet() {
+    if (DEMO_MODE) return DemoDb().app_settings || null;
+    const { data, error } = await sb.from('app_settings').select('data').eq('id', 1).maybeSingle();
+    if (error) throw error;
+    return data ? data.data : null;
+}
+export async function userSettingsList() {
+    if (DEMO_MODE) { const us = DemoDb().user_settings || {}; return Object.entries(us).map(([user_id, v]) => ({ user_id, ai: {}, modules: {}, ...v })); }
+    const { data, error } = await sb.from('user_settings').select('*');
+    if (error) throw error;
+    return data;
+}
+export async function userSettingsSave(user_id, ai, modules) {
+    const empty = !Object.keys(ai || {}).length && !Object.keys(modules || {}).length;
+    if (DEMO_MODE) {
+        const db = DemoDb(); db.user_settings = db.user_settings || {};
+        if (empty) delete db.user_settings[user_id]; else db.user_settings[user_id] = { ai, modules };
+        DemoSave(db);
+    } else if (empty) {
+        const { error } = await sb.from('user_settings').delete().eq('user_id', user_id);
+        if (error) throw error;
+    } else {
+        const { error } = await sb.from('user_settings').upsert({ user_id, ai: ai || {}, modules: modules || {} });
+        if (error) throw error;
+    }
+    settingsCache = null;
+}
+// AI-hasznalat az utolso n napban (admin mindenkiet latja)
+export async function aiUsageList(days = 31) {
+    const from = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+    if (DEMO_MODE) return (DemoDb().ai_usage || []).filter(r => r.day >= from);
+    const { data, error } = await sb.from('ai_usage').select('*').gte('day', from).order('day', { ascending: false }).limit(5000);
+    if (error) throw error;
+    return data;
 }

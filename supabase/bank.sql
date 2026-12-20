@@ -12,6 +12,8 @@ create table if not exists public.content_items (
     created_at timestamptz not null default now()
 );
 create index if not exists content_items_list on public.content_items (kind, status, level);
+-- celnyelv (kesobb mas nyelvek is jonnek); most minden angol
+alter table public.content_items add column if not exists lang text not null default 'en';
 -- tipusok (a 'book' = AI-val irt, fejezetenkent keszulo konyv); ujrafuttathato
 alter table public.content_items drop constraint if exists content_items_kind_check;
 alter table public.content_items add constraint content_items_kind_check check (kind in ('reading', 'letter', 'exam_part', 'book'));

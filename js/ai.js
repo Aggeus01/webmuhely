@@ -4,6 +4,7 @@ import { esc, toast } from './ui.js';
 import { MODULES, TYPES } from './modules.js';
 import { EXAMS } from './data/exams.js';
 import { phoneticHu } from './phonetic.js';
+import { featureOn, featureOfPath } from './features.js';
 
 let history = [];
 let pageContext = { title: 'Kezdőlap', text: '' };
@@ -36,7 +37,10 @@ const Plain = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u0
 
 function SiteMap() {
     const u = store.currentUser() || {};
-    const pages = [...PAGES, ...(u.role === 'teacher' || u.role === 'admin' ? [['#/teacher', 'Tanári felület: diákjaim', '']] : []), ...(u.role === 'admin' ? [['#/admin', 'Admin: felhasználók, szerepek', '']] : [])];
+    const pages = [...PAGES, ...(u.role === 'teacher' || u.role === 'admin' ? [['#/teacher', 'Tanári felület: diákjaim', '']] : []), ...(u.role === 'admin' ? [['#/admin', 'Admin: felhasználók, szerepek', ''], ['#/settings', 'Beállítások: ki mit lát, AI-keretek, AI-költség', '']] : [])];
+    const { app, mine } = store.settingsNow();
+    const shown = pages.filter(p => { const f = featureOfPath(p[0].slice(1)); return !f || featureOn(f.id, u, app, mine); });
+    pages.length = 0; pages.push(...shown);
     const order = ['grammar', 'writing', 'speaking', 'reading'];
     const mods = [...MODULES].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
     return 'Oldalak:\n' + pages.map(p => `${p[0]} = ${p[1]}`).join('\n') +
