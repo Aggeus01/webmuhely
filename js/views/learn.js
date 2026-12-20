@@ -21,6 +21,11 @@ export async function viewLearn(main, type) {
             <a class="btn btn-sm ${!type ? 'btn-ink' : 'btn-outline-secondary'}" href="#/learn">Mind</a>
             ${Object.entries(TYPES).map(([k, t]) => `<a class="btn btn-sm ${type === k ? 'btn-ink' : 'btn-outline-secondary'}" href="#/learn/${k}"><i class="fa-solid ${t.icon} me-1"></i>${t.name}</a>`).join('')}
         </div>
+        ${!type ? `<div class="lp-tiles mb-3">
+            <a class="lp-tile" href="#/verbs"><i class="fa-solid fa-list-ol fa-lg mb-2 d-block"></i><b>Rendhagyó igék</b><div class="small text-muted">go – went – gone: lista kiejtéssel, gyakorló</div></a>
+            <a class="lp-tile" href="#/learn/writing"><i class="fa-solid fa-envelope-open-text fa-lg mb-2 d-block"></i><b>Levélíró műhely</b><div class="small text-muted">panasz, foglalás, állás: mintalevelek, AI javítás</div></a>
+            <a class="lp-tile" href="#/learn/reading"><i class="fa-solid fa-book-open fa-lg mb-2 d-block"></i><b>Történetek szintenként</b><div class="small text-muted">rövid olvasmányok A1–C1, kérdésekkel</div></a>
+        </div>` : ''}
         ${hidden && user.role === 'student' ? `<p class="small text-muted"><i class="fa-solid fa-lock me-1"></i>${hidden} modul a szinted (${user.level}) felett van${user.only_assigned ? ', vagy a tanárod még nem osztotta ki' : ''}. Szintet a <a href="#/placement">szintfelmérővel</a> vagy a tanárodnál válthatsz.</p>` : ''}
         ${LEVELS.map(lv => {
             const ms = list.filter(m => m.level === lv);
@@ -187,6 +192,9 @@ function Writing(main, m, head) {
     main.innerHTML = `<div class="lp-page"><div class="row g-3">
         <div class="col-lg-7"><div class="lp-box">${head}
             <div class="lp-tip"><b>Feladat:</b> ${esc(m.task)}<br><small>Terjedelem: ${m.min}–${m.max} szó</small></div>
+            ${m.model ? `<details class="mb-3"><summary class="fw-bold"><i class="fa-solid fa-envelope-open-text me-1 text-danger"></i>Mintalevél (előbb próbáld meg magad!)</summary>
+                <div class="lp-reading lp-selectable mt-2" style="white-space:pre-line;font-size:16px">${esc(m.model)}</div>
+                <button class="btn btn-sm btn-light" id="lp_model_say"><i class="fa-solid fa-volume-high"></i> Felolvasás</button></details>` : ''}
             <textarea class="form-control" id="lp_text" rows="14" spellcheck="false" placeholder="Írd ide a leveled angolul…">${esc(localStorage.getItem(key) || '')}</textarea>
             <div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
                 <span class="small text-muted" id="lp_wc"></span>
@@ -199,6 +207,9 @@ function Writing(main, m, head) {
             <p class="small text-muted">Koppints egy fordulatra, és beillesztem a szövegbe. 🔊 = kiejtés</p>
             ${m.phrases.map(([en, hu], i) => `<div class="d-flex align-items-start gap-2 mb-2"><button class="btn btn-sm btn-light" data-say="${i}"><i class="fa-solid fa-volume-high"></i></button>
                 <div><a href="#" data-ins="${i}" class="lp-en text-decoration-none">${esc(en)}</a><div class="small text-muted">${esc(hu)}</div></div></div>`).join('')}
+            ${m.frame ? `<hr><h3 class="mt-2"><i class="fa-solid fa-table-list me-2 text-danger"></i>A hivatalos levél felépítése</h3>
+                <ol class="small ps-3">${m.frame.map(([a, b]) => `<li class="mb-1"><b>${esc(a)}</b><br><span class="text-muted">${esc(b)}</span></li>`).join('')}</ol>
+                <a href="#/m/g-letter-mistakes" class="small">A leggyakoribb levélírási hibák <i class="fa-solid fa-arrow-right"></i></a>` : ''}
             <hr><h3 class="mt-2"><i class="fa-solid fa-link me-2 text-danger"></i>Kötőszavak</h3>
             <p class="small">${['and', 'but', 'so', 'because', 'although', 'however,', 'moreover,', 'therefore,', 'as a result,', 'in addition,', 'on the other hand,', 'which', 'who', 'when', 'while'].map(w => `<a href="#" class="badge text-bg-light text-decoration-none me-1 mb-1" data-word="${w}">${w}</a>`).join('')}</p>
             <a href="#/m/g-linking" class="small">Mondatok összefűzése lecke <i class="fa-solid fa-arrow-right"></i></a>
@@ -221,6 +232,8 @@ function Writing(main, m, head) {
     main.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => speak(m.phrases[+b.dataset.say][0].split(' / ')[0])));
     main.querySelectorAll('[data-word]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); Insert(a.dataset.word); }));
     document.getElementById('lp_tts').addEventListener('click', () => speak(ta.value));
+    const ms = document.getElementById('lp_model_say');
+    if (ms) ms.addEventListener('click', () => speak(m.model));
     document.getElementById('lp_check_w').addEventListener('click', () => CheckText(m, ta.value, 'writing'));
 }
 

@@ -2,6 +2,8 @@
 import { GRAMMAR, GRAMMAR_ORDER } from './data/grammar.js';
 import { READINGS, WRITINGS, SPEAKING, LEVELS } from './data/content.js';
 import { examById } from './data/exams.js';
+import { LETTERS, LETTER_LESSON } from './data/letters.js';
+import { STORIES } from './data/stories.js';
 
 export const TYPES = {
     grammar: { name: 'Nyelvtan', icon: 'fa-spell-check' },
@@ -10,12 +12,14 @@ export const TYPES = {
     speaking: { name: 'Beszéd', icon: 'fa-microphone' },
 };
 
-const grammarSorted = [...GRAMMAR].sort((a, b) => GRAMMAR_ORDER.indexOf(a.id) - GRAMMAR_ORDER.indexOf(b.id));
+const grammarSorted = [...GRAMMAR, LETTER_LESSON].sort((a, b) => GRAMMAR_ORDER.indexOf(a.id) - GRAMMAR_ORDER.indexOf(b.id));
 
 export const MODULES = [
     ...grammarSorted.map(m => ({ ...m, type: 'grammar' })),
     ...READINGS.map(m => ({ ...m, type: 'reading' })),
+    ...STORIES.map(m => ({ ...m, type: 'reading' })),
     ...WRITINGS.map(m => ({ ...m, type: 'writing' })),
+    ...LETTERS.map(m => ({ ...m, type: 'writing' })),
     ...SPEAKING.map(m => ({ ...m, type: 'speaking' })),
 ];
 
