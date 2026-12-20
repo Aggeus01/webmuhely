@@ -49,7 +49,7 @@ const ROUTES = [
     { re: /^\/speak(?:\/([\w-]+))?$/, view: viewSpeak },
     { re: /^\/bank(?:\/([\w-]+))?$/, view: viewBank },
     { re: /^\/books$/, view: viewBooks },
-    { re: /^\/book\/([\w-]+)$/, view: viewBook },
+    { re: /^\/book\/([\w.-]+)$/, view: viewBook },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },

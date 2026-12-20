@@ -1,5 +1,5 @@
 // Service worker: offline is megnyilik (a sajat fajlokat elmenti), es ertesitesre kattintva megnyitja az ismetlest.
-const CACHE = 'lp-v11';
+const CACHE = 'lp-v12';
 const OWN = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(OWN)).then(() => self.skipWaiting())); });

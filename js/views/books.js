@@ -5,6 +5,7 @@ import { esc, speak, levelBadge, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { BOOKS } from '../data/books/index.js';
 import { GENRES } from '../data/books/parse.js';
+import { BookGenBox, aiBookList, loadAiBook } from '../bookgen.js';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const KEY = id => 'lp_book_' + id;
@@ -19,39 +20,65 @@ export function viewBooks(main) {
     let lv = localStorage.getItem('lp_books_level') || (user && LEVELS.includes(user.level) ? user.level : 'all');
     let gn = localStorage.getItem('lp_books_genre') || 'all';
     let kd = localStorage.getItem('lp_books_kind') || 'book';
-    const Draw = () => {
-        const list = BOOKS.filter(b => (kd === 'long') === !!b.long && (lv === 'all' || b.level === lv) && (gn === 'all' || b.genre === gn));
-        const usedGenres = Object.keys(GENRES).filter(g => BOOKS.some(b => b.genre === g));
-        main.innerHTML = `<div class="lp-page">
+    let ai = [];
+    main.innerHTML = `<div class="lp-page">
             <div class="lp-section-title"><i class="fa-solid fa-book-open-reader"></i>Könyvtár</div>
-            <p class="text-muted">Hosszú, saját írású könyvek, lapozva, mint egy igazi könyv. Minden oldal után van egy-két kérdés, és a gép megjegyzi, hol tartasz. Bármelyik szóra koppintva látod a jelentését, és el is mentheted.</p>
+            <p class="text-muted">Hosszú, saját írású könyvek, lapozva, mint egy igazi könyv. Minden oldal után van egy-két kérdés, és a gép megjegyzi, hol tartasz. Bármelyik szóra koppintva látod a jelentését, és el is mentheted. Ha mindet kiolvastad, az AI-val bármikor írathatsz újat.</p>
+            <div id="lp_bk_body"></div>
+            <div class="lp-box mt-3" id="lp_bkgen_box"></div></div>`;
+    const bodyEl = main.querySelector('#lp_bk_body');
+    const Draw = () => {
+        if (!document.body.contains(bodyEl)) return;
+        const ALL = BOOKS.concat(ai.filter(x => !x.empty && (x.status !== 'rejected' || x.mine)));
+        const list = ALL.filter(b => (kd === 'long') === !!b.long && (lv === 'all' || b.level === lv) && (gn === 'all' || b.genre === gn));
+        const usedGenres = Object.keys(GENRES).filter(g => ALL.some(b => b.genre === g));
+        bodyEl.innerHTML = `
             <div class="d-flex flex-wrap gap-1 mb-2"><button class="btn ${kd === 'book' ? 'btn-ink' : 'btn-outline-secondary'}" data-kd="book"><i class="fa-solid fa-book me-1"></i>Könyvek (10 000+ szó)</button><button class="btn ${kd === 'long' ? 'btn-ink' : 'btn-outline-secondary'}" data-kd="long"><i class="fa-solid fa-file-lines me-1"></i>Hosszú olvasmányok (2000+ szó)</button></div>
             <div class="d-flex flex-wrap gap-1 mb-2"><button class="btn btn-sm ${lv === 'all' ? 'btn-lp' : 'btn-outline-secondary'}" data-lv="all">Minden szint</button>
-                ${LEVELS.map(l => `<button class="btn btn-sm ${l === lv ? 'btn-lp' : 'btn-outline-secondary'}" data-lv="${l}">${l} (${BOOKS.filter(b => b.level === l && (kd === 'long') === !!b.long).length})</button>`).join('')}</div>
+                ${LEVELS.map(l => `<button class="btn btn-sm ${l === lv ? 'btn-lp' : 'btn-outline-secondary'}" data-lv="${l}">${l} (${ALL.filter(b => b.level === l && (kd === 'long') === !!b.long).length})</button>`).join('')}</div>
             <div class="d-flex flex-wrap gap-1 mb-3"><button class="btn btn-sm ${gn === 'all' ? 'btn-ink' : 'btn-outline-secondary'}" data-gn="all">Minden műfaj</button>
                 ${usedGenres.map(g => `<button class="btn btn-sm ${g === gn ? 'btn-ink' : 'btn-outline-secondary'}" data-gn="${g}"><i class="fa-solid ${GENRES[g][1]} me-1"></i>${GENRES[g][0]}</button>`).join('')}</div>
             ${list.length ? `<div class="lp-tiles">${list.map(b => {
                 const st = Load(b.id);
-                const pct = Math.round(100 * Math.min(st.page, b.pages.length) / b.pages.length);
+                const pct = b.pages ? Math.round(100 * Math.min(st.page, b.pages.length) / b.pages.length) : 0;
                 return `<a class="lp-tile ${st.done ? 'done' : ''}" href="#/book/${b.id}">
                     <div class="d-flex justify-content-between align-items-start"><div class="lp-tile-icon"><i class="fa-solid ${b.icon || GENRES[b.genre]?.[1] || 'fa-book'}"></i></div>${levelBadge(b.level)}</div>
                     <div class="lp-tile-title">${esc(b.title)}</div>
-                    <p class="lp-tile-text">${esc(GENRES[b.genre]?.[0] || '')} · ${b.pages.length} oldal · ${b.chapters.length} fejezet · kb. ${Math.round(b.words / 100) * 100} szó</p>
+                    <p class="lp-tile-text">${esc(GENRES[b.genre]?.[0] || '')} · ${b.pages ? `${b.pages.length} oldal · ${b.chapters.length} fejezet` : `${b.chN} fejezet`} · kb. ${Math.round(b.words / 100) * 100} szó</p>
+                    ${b.ai ? `<div class="small mb-1"><span class="badge text-bg-light border"><i class="fa-solid fa-wand-magic-sparkles text-danger me-1"></i>AI-val írt</span>${b.unfinished ? ' <span class="badge text-bg-warning">félkész</span>' : ''}${b.status === 'pending' ? ' <span class="badge text-bg-secondary">jóváhagyásra vár</span>' : ''}</div>` : ''}
                     <p class="small text-muted mb-1">${esc(b.blurb || '')}</p>
-                    ${st.page > 0 ? `<div class="progress" style="height:6px"><div class="progress-bar bg-danger" style="width:${pct}%"></div></div><div class="small text-muted mt-1">${st.done ? 'Kiolvasva' : `${pct}% – folytasd`}</div>` : ''}</a>`;
-            }).join('')}</div>` : '<div class="lp-box">Ezzel a szűréssel még nincs könyv. Hamarosan jönnek újak.</div>'}
-        </div>`;
-        main.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { lv = b.dataset.lv; localStorage.setItem('lp_books_level', lv); Draw(); }));
-        main.querySelectorAll('[data-kd]').forEach(b => b.addEventListener('click', () => { kd = b.dataset.kd; localStorage.setItem('lp_books_kind', kd); Draw(); }));
-        main.querySelectorAll('[data-gn]').forEach(b => b.addEventListener('click', () => { gn = b.dataset.gn; localStorage.setItem('lp_books_genre', gn); Draw(); }));
+                    ${st.page > 0 ? (b.pages ? `<div class="progress" style="height:6px"><div class="progress-bar bg-danger" style="width:${pct}%"></div></div><div class="small text-muted mt-1">${st.done ? 'Kiolvasva' : `${pct}% – folytasd`}</div>` : `<div class="small text-muted mt-1">${st.done ? 'Kiolvasva' : 'Elkezdted – folytasd'}</div>`) : ''}</a>`;
+            }).join('')}</div>` : '<div class="lp-box">Ezzel a szűréssel még nincs könyv. Lent az AI-val írathatsz egyet.</div>'}`;
+        bodyEl.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { lv = b.dataset.lv; localStorage.setItem('lp_books_level', lv); Draw(); }));
+        bodyEl.querySelectorAll('[data-kd]').forEach(b => b.addEventListener('click', () => { kd = b.dataset.kd; localStorage.setItem('lp_books_kind', kd); Draw(); }));
+        bodyEl.querySelectorAll('[data-gn]').forEach(b => b.addEventListener('click', () => { gn = b.dataset.gn; localStorage.setItem('lp_books_genre', gn); Draw(); }));
     };
     Draw();
+    // AI-val irt konyvek a kozos bankbol: a kesz (jovahagyott vagy sajat) konyvek csempekent, a sajat felbemaradtak folytathatok
+    const Gen = () => BookGenBox(main.querySelector('#lp_bkgen_box'), { unfinished: ai.filter(x => x.mine && x.unfinished), onDone: () => Fetch(false) });
+    const Fetch = async (withBox) => {
+        const rows = (await aiBookList()).filter(r => r.meta);
+        ai = rows.filter(r => r.meta.done >= r.meta.total || r.created_by === user?.id).map(r => ({
+            id: 'ai-' + r.id, level: r.level, genre: r.meta.genre, title: r.title, blurb: r.meta.blurb, words: r.meta.words || 0, chN: r.meta.done,
+            ai: true, status: r.status, mine: r.created_by === user?.id, unfinished: r.meta.done < r.meta.total, empty: !r.meta.done, meta: r.meta,
+        }));
+        Draw();
+        if (withBox) Gen();
+    };
+    Gen();
+    Fetch(true);
 }
 
 // ---------------- olvaso ----------------
 let keyHandler = null;
-export function viewBook(main, id) {
-    const b = BOOKS.find(x => x.id === id);
+export async function viewBook(main, id) {
+    let b = BOOKS.find(x => x.id === id);
+    if (!b && /^ai-/.test(id)) {
+        main.innerHTML = '<div class="lp-page"><div class="lp-box"><i class="fa-solid fa-spinner fa-spin me-1"></i>Könyv betöltése…</div></div>';
+        try { b = await loadAiBook(id); } catch (e) { b = null; }
+        if (b && !b.pages.length) b = null;
+    }
+    if (!document.body.contains(main)) return;
     if (!b) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen könyv. <a href="#/books">Vissza a könyvtárba</a></div></div>'; return; }
     const st = Load(id);
     st.page = Math.min(st.page || 0, b.pages.length);

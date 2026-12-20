@@ -455,8 +455,10 @@ export async function feedbackSetStatus(id, status) {
 // ---------- kozos feladatbank (AI-val generalt olvasmanyok, levelfeladatok, vizsgafeladatok) ----------
 function DemoContent(db) { if (!db.content) db.content = []; return db.content; }
 export async function contentList(kind) {
-    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
-    const { data, error } = await sb.from('content_items').select('id,kind,level,topic,title,status,created_by,created_at').eq('kind', kind).order('created_at', { ascending: false }).limit(1000);
+    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).map(c => ({ ...c, meta: c.data?.meta })).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
+    // a konyveknel a teljes szoveg helyett csak az osszefoglalo adatok (data.meta) jonnek le
+    const cols = 'id,kind,level,topic,title,status,created_by,created_at' + (kind === 'book' ? ',meta:data->meta' : '');
+    const { data, error } = await sb.from('content_items').select(cols).eq('kind', kind).order('created_at', { ascending: false }).limit(1000);
     if (error) throw error;
     return data;
 }
@@ -470,6 +472,12 @@ export async function contentAdd(item) {
     const row = { ...item, status: me.role === 'admin' ? 'approved' : 'pending' };
     if (DEMO_MODE) { const db = DemoDb(); const r = { id: Uid(), created_by: me.id, created_at: Now(), ...row }; DemoContent(db).push(r); DemoSave(db); return r; }
     const { data, error } = await sb.from('content_items').insert(row).select().single();
+    if (error) throw error;
+    return data;
+}
+export async function contentUpdate(id, patch) {
+    if (DEMO_MODE) { const db = DemoDb(); const c = DemoContent(db).find(x => x.id === id); if (c) Object.assign(c, patch); DemoSave(db); return c; }
+    const { data, error } = await sb.from('content_items').update(patch).eq('id', id).select().single();
     if (error) throw error;
     return data;
 }
