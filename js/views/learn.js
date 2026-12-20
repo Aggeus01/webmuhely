@@ -22,6 +22,7 @@ export async function viewLearn(main, type) {
             ${Object.entries(TYPES).map(([k, t]) => `<a class="btn btn-sm ${type === k ? 'btn-ink' : 'btn-outline-secondary'}" href="#/learn/${k}"><i class="fa-solid ${t.icon} me-1"></i>${t.name}</a>`).join('')}
         </div>
         ${!type ? `<div class="lp-tiles mb-3">
+            <a class="lp-tile" href="#/drill"><i class="fa-solid fa-infinity fa-lg mb-2 d-block"></i><b>Végtelen mondatgyakorló</b><div class="small text-muted">szórend, igeidők, kérdések, összetett mondatok: annyiszor, ahányszor csak akarod</div></a>
             <a class="lp-tile" href="#/verbs"><i class="fa-solid fa-list-ol fa-lg mb-2 d-block"></i><b>Rendhagyó igék</b><div class="small text-muted">go – went – gone: lista kiejtéssel, gyakorló</div></a>
             <a class="lp-tile" href="#/learn/writing"><i class="fa-solid fa-envelope-open-text fa-lg mb-2 d-block"></i><b>Levélíró műhely</b><div class="small text-muted">panasz, foglalás, állás: mintalevelek, AI javítás</div></a>
             <a class="lp-tile" href="#/learn/reading"><i class="fa-solid fa-book-open fa-lg mb-2 d-block"></i><b>Történetek szintenként</b><div class="small text-muted">rövid olvasmányok A1–C1, kérdésekkel</div></a>
@@ -91,12 +92,17 @@ async function CheckExercises(root, exercises, tag, moduleId) {
     return { ok, score, wrongCombine };
 }
 
+// melyik nyelvtani leckehez melyik vegtelen gyakorlo tartozik
+const DRILL_OF = { 'g-word-order': 'mixed', 'g-to-be': 'to-be', 'g-present-simple': 'present-simple', 'g-present-continuous': 'present-continuous',
+    'g-past-simple': 'past-simple', 'g-future': 'future', 'g-present-perfect': 'present-perfect', 'g-can-imperative': 'can', 'g-linking': 'compound' };
+
 function Grammar(main, m, head) {
     setAiContext(`Nyelvtan: ${m.title} (${m.level})`, m.html.replace(/<[^>]+>/g, ' '));
     main.innerHTML = `<div class="lp-page"><div class="row g-3">
         <div class="col-lg-7"><div class="lp-box lp-lesson lp-selectable">${head}${m.html}
             <div class="mt-3 d-flex flex-wrap gap-2">
                 <button class="btn btn-sm btn-outline-secondary" id="lp_ai_explain"><i class="fa-solid fa-robot me-1"></i>Magyarázd el másképp</button>
+                ${DRILL_OF[m.id] ? `<a class="btn btn-sm btn-ink" href="#/drill/${DRILL_OF[m.id]}"><i class="fa-solid fa-infinity me-1"></i>Végtelen gyakorlás ebből</a>` : ''}
             </div></div></div>
         <div class="col-lg-5"><div class="lp-box" id="lp_ex_box"><h3><i class="fa-solid fa-pen me-2 text-danger"></i>Gyakorlás</h3>
             <div id="lp_ex">${m.exercises.map(ExerciseHtml).join('')}</div>

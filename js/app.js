@@ -14,6 +14,7 @@ import { viewAdmin } from './views/admin.js';
 import { viewVerbs } from './views/verbs.js';
 import { viewBooking } from './views/booking.js';
 import { viewContact } from './views/contact.js';
+import { viewDrill } from './views/drill.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -26,6 +27,7 @@ const ROUTES = [
     { re: /^\/verbs$/, view: viewVerbs },
     { re: /^\/booking$/, view: viewBooking },
     { re: /^\/contact$/, view: viewContact, open: true },
+    { re: /^\/drill(?:\/([\w-]+))?$/, view: viewDrill },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },
@@ -43,6 +45,7 @@ function Menu(user) {
         items.push(['#/learn', 'fa-graduation-cap', 'Tananyag']);
         items.push(['#/glossary', 'fa-book', 'Szószedet']);
         items.push(['#/review', 'fa-repeat', 'Ismétlés', 'due']);
+        items.push(['#/drill', 'fa-infinity', 'Gyakorló']);
         items.push(['#/verbs', 'fa-list-ol', 'Igék']);
         items.push(['#/mistakes', 'fa-bug', 'Hibáim']);
         items.push(['#/exams', 'fa-award', 'Vizsgák']);
