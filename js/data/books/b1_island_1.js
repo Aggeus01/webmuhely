@@ -2,7 +2,7 @@
 export const ISLAND = {
     id: 'bk-b1-fennick-island', level: 'B1', genre: 'crime', icon: 'fa-user-secret',
     title: 'Storm on Fennick Island',
-    blurb: 'Eight guests, one small hotel, a storm that cuts the island off – and a man who disappears in the night. (Készül: az 1. rész már olvasható, a többi hamarosan.)',
+    blurb: 'Eight guests, one small hotel, a storm that cuts the island off – and a man who disappears in the night.',
     vocab: `ferry|komp|FERI
 storm|vihar|SZTORM
 guest|vendég|GESZT
@@ -108,8 +108,33 @@ She told herself it was not her business. She was on holiday. She went back to b
 It was, she thought later, the biggest mistake of her career.
 ? Where does the torch go? | To the harbour | *Towards the cliffs and the lighthouse | To the village
 ---
+# Breakfast
+In the morning the sky was dark grey and the sea was full of white waves. The storm had not arrived yet, but everybody could feel it coming. The windows of the dining room shook every time the wind blew.
+
+Laura came down at eight. Bev was already at the table with a huge plate of eggs, bacon, sausages, mushrooms, tomatoes and toast.
+
+"Full Scottish breakfast," Bev said happily. "If I'm going to be trapped on an island in a storm, I'm going to be trapped with a full stomach."
+
+Laura laughed and ordered porridge and coffee. The young waiter, Callum, brought it quickly. He was about nineteen and very shy, and his hands shook a little when he poured the coffee.
+? What does Bev have for breakfast? | Porridge | *A full Scottish breakfast | Only coffee
+---
+"Did you sleep well, love?" asked Bev.
+
+"Not really. The wind. And there were voices in the night."
+
+"Oh, I heard them too! Somebody shouting at midnight. Mr Grant, I think. Nobody else shouts like that." Bev lowered her voice. "And later, I heard the front door. Twice. Once at about half past one, and once later. My room is right above it. Old hotels – you hear everything."
+
+"Twice?" said Laura. "Are you sure?"
+
+"Sure as I'm sitting here. I thought, who goes out in this weather? Fishermen, maybe. Or lovers." She winked. "Or people with secrets."
+
+One by one, the other guests came down. The Hales sat at the end of the table and spoke quietly to each other. Ruby came in with her laptop and a worried face. Daniel came in with wet hair, as if he had been outside. Oliver came last, at almost nine, looking pale and tired, with his hands in his pockets.
+
+Only one chair stayed empty: the big chair at the top of the table.
+? How many times did Bev hear the front door in the night? | Once | *Twice | Never
+---
 # Gone
-At breakfast Charles Grant didn't come down. At nine o'clock Ruby went up to his room and knocked. There was no answer. The door was not locked.
+At nine o'clock Ruby went up to his room and knocked. There was no answer. The door was not locked.
 
 The room was empty. The bed had not been slept in. His wallet, phone and glasses were on the table. But his coat and boots were gone.
 
@@ -141,6 +166,31 @@ Laura sighed. So much for her holiday.
 
 "I'm a police officer," she said. "Detective Inspector, Edinburgh. I'll take charge."
 ? Why can't the police come? | They are too busy. | *The storm is too strong. | The phone is broken.
+---
+# The Search
+The search went on all morning. The men from the village walked along the beach in a long line, looking at the rocks and the water. The women checked the old barns and sheds. Children were sent home, because the wind was too dangerous.
+
+Laura helped too. She walked with Angus along the bottom of the cliffs, where the sea had left piles of seaweed, wood and plastic. The waves were enormous. Sometimes they came so close that the two of them had to run back up the beach.
+
+"If he went over," Angus shouted against the wind, "the sea took him. We'll never find him."
+
+Laura looked up at the black cliffs. They were very high – sixty or seventy metres. Nobody could survive a fall like that.
+
+But something was bothering her, and she didn't know what yet.
+? Where do Laura and Angus search? | In the hotel | *At the bottom of the cliffs | In the village
+---
+At the hotel, the guests waited in the lounge. Nobody knew what to do.
+
+Ruby sat by the phone, calling Mr Grant's number again and again, although his phone was upstairs on his table. Oliver walked up and down. Every few minutes he went to the window and looked at the sea. Susan Hale sat with a cup of tea that she didn't drink. Peter read the same page of a newspaper for an hour.
+
+Daniel Reed was the only one who seemed calm. He sat in a corner and wrote in his notebook.
+
+"What are you writing?" Bev asked him.
+
+"Everything," said Daniel. "That's what journalists do. We write everything down, and later we find out what was important."
+
+Laura, who had just come in, cold and wet, thought it was very good advice. Detectives did the same.
+? What does Daniel say journalists do? | They only write the important things. | *They write everything down and find out later what was important. | They never write anything down.
 ---
 # Questions
 Laura used the hotel library as an office. It was a small room with old books, a fire and a big window that looked out on the grey, angry sea.

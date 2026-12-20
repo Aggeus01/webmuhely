@@ -333,6 +333,8 @@ Leo hugs her nose. It is warm again, and smells of smoke and candles.
 
 Spark makes a sound. It is a little like a laugh.
 
+Leo wants to say more. He wants to say thank you for the winter, for the flight over the mountains, for the warm nose and the golden eyes. But the words are too big. So he only holds her nose and closes his eyes, and he tries to remember everything: the smell, the warmth, the sound of her breathing.
+
 Then she does something strange. She turns to Mira and touches the princess's hand with her nose, very gently.
 
 Mira laughs – a real laugh, loud and happy. Behind her, the king is smiling too.
@@ -435,6 +437,8 @@ But Bruno doesn't take his bag. He looks at his shoes.
 "Yes," says Leo.
 
 "Can I see one? One day?"
+
+Leo thinks for a moment. He remembers the mud and the laughing children. He remembers how bad he felt. Then he remembers Grandfather's words: a strong man doesn't need to hit anybody. Maybe a strong man doesn't need to stay angry either.
 
 Leo looks at him. Bruno doesn't look big and dangerous now. He looks like a boy who wants to believe in something.
 
