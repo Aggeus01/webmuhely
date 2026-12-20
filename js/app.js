@@ -120,10 +120,10 @@ async function DrawNav() {
         const dd = (g) => {
             const on = g.sections.some(s => s.items.includes(best)) || g.foot === best;
             const body = g.wide
-                ? `<div class="lp-mega">${g.sections.map(s => `<div class="lp-mega-col"><div class="lp-mega-head"><i class="fa-solid ${s.icon || 'fa-circle'} me-1"></i>${s.name}</div><ul class="list-unstyled mb-0">${s.items.map(item).join('')}</ul></div>`).join('')}</div>
+                ? `<div class="lp-mega">${g.sections.map(s => `<div class="lp-mega-col ${s.items.includes(best) ? 'open' : ''}"><button type="button" class="lp-mega-head lp-mega-tog"><i class="fa-solid ${s.icon || 'fa-circle'} me-1"></i>${s.name}<i class="fa-solid fa-chevron-down lp-mega-chev"></i></button><ul class="list-unstyled mb-0">${s.items.map(item).join('')}</ul></div>`).join('')}</div>
                    ${g.foot ? `<div class="lp-mega-foot"><a class="dropdown-item ${g.foot === best ? 'active' : ''}" href="${g.foot.href}"><i class="fa-solid ${g.foot.icon} fa-fw me-2"></i>${g.foot.label}</a></div>` : ''}`
                 : `<ul class="list-unstyled mb-0">${g.sections.map(s => (s.name ? `<li class="lp-mega-head">${s.name}</li>` : '') + s.items.map(item).join('')).join('')}</ul>`;
-            return `<li class="nav-item dropdown"><a class="nav-link dropdown-toggle ${on ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid ${g.icon} me-1"></i>${g.label}${g.sections.some(s => s.items.some(i => i.badge === 'due')) ? badge('due') : ''}</a>
+            return `<li class="nav-item dropdown"><a class="nav-link dropdown-toggle ${on ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" ${g.wide ? 'data-bs-auto-close="outside"' : ''} aria-expanded="false"><i class="fa-solid ${g.icon} me-1"></i>${g.label}${g.sections.some(s => s.items.some(i => i.badge === 'due')) ? badge('due') : ''}</a>
                 <div class="dropdown-menu ${g.wide ? 'lp-mega-menu' : ''}">${body}</div></li>`;
         };
         html += groups.map(dd).join('') + top.map(it => link(it.href, it.icon, it.label, it.badge)).join('');
@@ -136,6 +136,8 @@ async function DrawNav() {
         html += link('#/exams', 'fa-award', 'Vizsgák');
     }
     document.getElementById('lp_menu_items').innerHTML = html;
+    // telefonon a Tananyag csoportjai osszecsukhatok (asztali gepen mind latszik)
+    document.querySelectorAll('#lp_menu_items .lp-mega-tog').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); b.parentElement.classList.toggle('open'); }));
     document.getElementById('lp_user_menu').innerHTML = user
         ? `<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="fa-solid fa-circle-user me-1"></i>${esc(user.full_name || user.email)} <span class="lp-role">${ROLE_HU[user.role] || user.role}</span></a>
              <ul class="dropdown-menu dropdown-menu-end">
@@ -145,7 +147,7 @@ async function DrawNav() {
                <li><a class="dropdown-item" href="#" id="lp_logout"><i class="fa-solid fa-right-from-bracket me-2"></i>Kilépés</a></li>
              </ul></li>`
         : `<li class="nav-item"><a class="nav-link" href="#/contact"><i class="fa-solid fa-envelope me-1"></i>Kapcsolat</a></li><li class="nav-item"><a class="nav-link" href="#/login"><i class="fa-solid fa-right-to-bracket me-1"></i>Belépés</a></li>`;
-    const tab = user ? [['#/', 'fa-house', 'Kezdő'], ['#/learn', 'fa-graduation-cap', 'Tanulás'], ['#/review', 'fa-repeat', 'Ismétlés'], ['#/glossary', 'fa-book', 'Szavak'], ['#/reels', 'fa-clapperboard', 'Reels']]
+    const tab = user ? [['#/', 'fa-house', 'Kezdő'], ['#/learn', 'fa-graduation-cap', 'Tanulás'], ['#/review', 'fa-repeat', 'Ismétlés'], ['#/books', 'fa-book-open-reader', 'Könyvtár'], ['#/glossary', 'fa-book', 'Szavak'], ['#/reels', 'fa-clapperboard', 'Reels']]
                      : [['#/', 'fa-house', 'Kezdő'], ['#/login', 'fa-right-to-bracket', 'Belépés']];
     const { app: ap, mine: mn } = store.settingsNow();
     document.getElementById('lp_tabbar').innerHTML = tab.filter(([href]) => { const f = user && featureOfPath(href.slice(1)); return !f || featureOn(f.id, user, ap, mn); }).map(([href, icon, label]) =>

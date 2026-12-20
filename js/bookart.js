@@ -227,11 +227,38 @@ export const GENRE_SCENE = {
     horror: 'night house fog moon', fantasy: 'dusk mountains forest dragon', crime: 'storm sea island lighthouse',
     scifi: 'night city', adventure: 'day forest hills map', romance: 'dusk lake pier figures', thriller: 'night city car', mystery: 'fog village',
 };
-const GENRE_COLOR = { horror: ['#1d2333', '#8fa3c7'], fantasy: ['#2c1f4a', '#f0c75e'], crime: ['#14283a', '#e8d9a8'], scifi: ['#0b1730', '#5ad1ff'], adventure: ['#1f3d2b', '#f4d27a'], romance: ['#4a1f33', '#ffc2d1'], thriller: ['#241414', '#ff6b5a'], mystery: ['#262433', '#c9c2ff'] };
+export const GENRE_COLOR = { horror: ['#1d2333', '#8fa3c7'], fantasy: ['#2c1f4a', '#f0c75e'], crime: ['#14283a', '#e8d9a8'], scifi: ['#0b1730', '#5ad1ff'], adventure: ['#1f3d2b', '#f4d27a'], romance: ['#4a1f33', '#ffc2d1'], thriller: ['#241414', '#ff6b5a'], mystery: ['#262433', '#c9c2ff'] };
 
 // konyvborito (400x600): felul a cim, alatta a jelenet, alul a szint es a "kiado"
+// kesz jelenetek a tanari szerkesztohoz (magyar nev -> jelenet-kulcsszavak)
+export const SCENE_PRESETS = [
+    ['Kísértetház éjjel', 'night house fog moon ghost'], ['Hegyek és sárkány', 'dusk mountains forest dragon'], ['Világítótorony viharban', 'storm sea island lighthouse lightning'],
+    ['Éjszakai város', 'night city'], ['Erdő és dombok térképpel', 'day forest hills map'], ['Stég a tónál, naplemente', 'dusk lake pier figures'], ['Ködös falu', 'fog village'],
+    ['Havas hegyek', 'snow mountains forest pine'], ['Vár holdfényben', 'night castle moon'], ['Tenger, sziget, hajó', 'day sea island ship birds'], ['Falusi utca', 'day village figures birds'],
+    ['Út a dombok között', 'day road hills figures'], ['Folyó az erdőben', 'day river forest'], ['Mező és ház alkonyatkor', 'dusk field house'], ['Éjszakai út autóval', 'night road car'],
+    ['Szoba gyertyával', 'room night candle'], ['Padlás zongorával', 'attic piano candle'], ['Barlang lámpással', 'cave lampfigure'], ['Iroda', 'office lamp book'],
+    ['Konyha', 'kitchen figures'], ['Hotel', 'hotel figures lamp'], ['Labor', 'lab screen figure'], ['Templom', 'church figures'], ['Tárgyalóterem', 'court figures'],
+    ['Piac', 'day village stall figures'], ['Kincs és kard', 'cave key sword lampfigure'],
+];
+
+// sajat (feltoltott) kep SVG-be csomagolva, hogy a boritok/fejezetkepek CSS-e ugyanugy mukodjon
+export function imageSvg(src, w, h, label = '') {
+    return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(label)}" preserveAspectRatio="xMidYMid slice"><image href="${esc(src)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></svg>`;
+}
+
 export function cover(b, art = {}) {
-    const [bg, ac] = GENRE_COLOR[b.genre] || ['#23303f', '#f4d27a'];
+    if (art.img && /^data:image\/(jpeg|png|webp);base64,/.test(art.img)) {
+        if (!art.imgTitle) return imageSvg(art.img, 400, 600, b.title + ' borító').replace('</svg>', '<rect width="14" height="600" fill="#000" opacity=".22"/></svg>');
+        const t = String(b.title || '');
+        return `<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(t)} borító">
+            <image href="${esc(art.img)}" width="400" height="600" preserveAspectRatio="xMidYMid slice"/>
+            <defs><linearGradient id="ct${hash(b.id || t) % 1e6}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+            <rect width="400" height="200" fill="url(#ct${hash(b.id || t) % 1e6})"/>
+            <text x="200" y="80" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="${t.length > 22 ? 30 : 40}" fill="#fff">${esc(t)}</text>
+            <rect x="170" y="560" width="60" height="22" rx="11" fill="#fff" opacity=".9"/><text x="200" y="576" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="#222">${esc(b.level || '')}</text>
+            <rect width="14" height="600" fill="#000" opacity=".22"/></svg>`;
+    }
+    const [bg, ac] = Array.isArray(art.colors) && art.colors.length === 2 ? art.colors : GENRE_COLOR[b.genre] || ['#23303f', '#f4d27a'];
     const sc = scene(art.cover || GENRE_SCENE[b.genre] || 'day hills', { seed: b.id, label: b.title });
     const inner = sc.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
     const words = String(b.title).split(' ');

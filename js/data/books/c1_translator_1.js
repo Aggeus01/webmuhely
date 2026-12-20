@@ -2,7 +2,7 @@
 export const TRANSLATOR = {
     id: 'bk-c1-translator', level: 'C1', genre: 'thriller', icon: 'fa-language',
     title: 'The Translator',
-    blurb: 'A Geneva interpreter is hired to translate witness statements from a Hungarian village. The words are perfect – far too perfect for the people who supposedly said them.',
+    blurb: 'A Geneva interpreter is hired to translate witness statements from a Hungarian village. The words are perfect – far too perfect for the people who supposedly said them. A thriller in three books, from Geneva to Vienna, Transylvania and a London courtroom.',
     vocab: `arbitration|választottbírósági eljárás|ÁRBITRÉJSN
 tribunal|bíróság, testület|TRÁJBJÚNL
 fabricate|koholni, meghamisítani|FEBRIKÉJT
@@ -17,7 +17,15 @@ intimidate|megfélemlíteni|INTIMIDÉJT
 verbatim|szó szerint|VÖRBÉJTIM
 deposition|eskü alatti vallomás|DEPOZISN
 settlement|egyezség, kártalanítás|SZETLMENT
-conscience|lelkiismeret|KONSENSZ`,
+conscience|lelkiismeret|KONSENSZ
+synthesise|mesterségesen előállítani|SZINTÜSZÁJZ
+acquittal|felmentés|EKVITL
+cross-examine|keresztkérdéseket feltenni|KROSZ-IGZEMIN
+bail|óvadék|BÉJL
+verdict|ítélet (esküdtszéki)|VÖRDIKT
+whistle-blower|bejelentő, leleplező|VISZL-BLÓER
+register|nyelvi regiszter, stílusszint|REDZSISZTER
+subjunctive|kötőmód|SZABDZSANKTIV`,
     src: `
 # Clean Words
 There is a particular kind of silence that belongs to interpreters. It is not the silence of someone with nothing to say, but of someone waiting – listening with such intensity that their own thoughts have to stand aside. Hanna Molnár had lived inside that silence for eleven years, and she had come to think of it as a room she carried with her: small, soundproof and entirely her own.
