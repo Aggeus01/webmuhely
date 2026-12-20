@@ -232,3 +232,8 @@ table.lp-table th { background: var(--ink-2); color: #fff; font-weight: 600; }
 .lp-vforms { display: flex; justify-content: center; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
 .lp-vforms .big { font-size: 26px; }
 .lp-vdash { font-size: 26px; color: #adb5bd; padding-top: 2px; }
+
+/* lablec, kapcsolat */
+.lp-footer { text-align: center; font-size: 13px; color: #6c757d; padding: 18px 10px 90px; }
+.lp-footer a { color: #6c757d; }
+.lp-fb { border-top: 1px solid var(--line); padding-top: 8px; }
