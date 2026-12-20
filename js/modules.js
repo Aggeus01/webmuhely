@@ -4,6 +4,7 @@ import { READINGS, WRITINGS, SPEAKING, LEVELS } from './data/content.js';
 import { examById } from './data/exams.js';
 import { LETTERS, LETTER_LESSON } from './data/letters.js';
 import { STORIES } from './data/stories.js';
+import { LIBRARY } from './data/library.js';
 
 export const TYPES = {
     grammar: { name: 'Nyelvtan', icon: 'fa-spell-check' },
@@ -18,6 +19,7 @@ export const MODULES = [
     ...grammarSorted.map(m => ({ ...m, type: 'grammar' })),
     ...READINGS.map(m => ({ ...m, type: 'reading' })),
     ...STORIES.map(m => ({ ...m, type: 'reading' })),
+    ...LIBRARY.map(m => ({ ...m, type: 'reading' })),
     ...WRITINGS.map(m => ({ ...m, type: 'writing' })),
     ...LETTERS.map(m => ({ ...m, type: 'writing' })),
     ...SPEAKING.map(m => ({ ...m, type: 'speaking' })),

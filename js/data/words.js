@@ -1,3 +1,4 @@
+import { LIBRARY_VOCAB } from './library.js';
 // Alap szotar: angol | magyar jelentes | magyaros kiejtes | szint
 // Ezekre azonnal (AI nelkul) van jelentes es pontos kiejtes. Bovitheto.
 const RAW = `
@@ -264,6 +265,9 @@ for (const line of RAW.trim().split('\n')) {
     if (!en) continue;
     MAP.set(en.toLowerCase(), { en, hu, ph, level: lv });
 }
+
+// az olvasokonyvtar kulcsszavai (az alapszotarat nem irjak felul)
+for (const v of LIBRARY_VOCAB) if (!MAP.has(v.en.toLowerCase())) MAP.set(v.en.toLowerCase(), v);
 
 // ragozott alakokbol is probal (books -> book, worked -> work, going -> go)
 export function lookupWord(raw) {
