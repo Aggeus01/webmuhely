@@ -30,4 +30,19 @@ fringe|frufru|FRINDZS|B2|💇|She cut a fringe.
 ponytail|lófarok|PÓNITÉJL|B1|🎀|She wears a ponytail.
 wrinkle|ránc|RINKL|B2|👵|Wrinkles around the eyes.
 moisturiser|hidratáló krém|MOJSZCSERÁJZER|C1|💧|Use moisturiser every day.
+toothbrush|fogkefe|TÚTBRAS|A1|🪥|A new toothbrush.
+toothpaste|fogkrém|TÚTPÉJSZT|A1|🦷|Toothpaste with mint.
+shower gel|tusfürdő|SAUER DZSEL|A2|🚿|Lemon shower gel.
+deodorant|dezodor|DIÓDERENT|B1|🧴|Don't forget deodorant.
+hairdryer|hajszárító|HERDRÁJER|A2|💨|Where's the hairdryer?
+nails|köröm|NÉJLZ|A2|💅|Cut your nails.
+lotion|testápoló|LÓSÖN|B1|🧴|Body lotion.
+spa|wellness, fürdő|SZPÁ|B1|🧖|A day at the spa.
+massage|masszázs|MESZÁZS|B1|💆|A relaxing massage.
+hairstyle|frizura|HERSZTÁJL|B1|💇|A new hairstyle.
+plait|copf (fonott)|PLET|B2|👧|She wears her hair in a plait.
+mascara|szempillaspirál|MESZKÁRE|B2|👁️|Waterproof mascara.
+eyeliner|szemceruza|ÁJLÁJNER|B2|✏️|Black eyeliner.
+foundation|alapozó|FAUNDÉJSÖN|B2|🧴|Liquid foundation.
+fake tan|önbarnító|FÉJK TEN|C1|🟠|She uses fake tan.
 `;

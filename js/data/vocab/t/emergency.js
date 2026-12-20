@@ -30,4 +30,23 @@ stolen|ellopott|SZTÓLEN|A2|🦹|My phone was stolen.
 report|bejelent|RIPORT|B1|📝|I want to report a theft.
 calm|nyugodt|KÁM|A2|😌|Stay calm!|panicky
 panic|pánik, pánikol|PENIK|B1|😱|Don't panic!
+police|rendőrség|PÖLÍSZ|A1|🚓|Call the police!
+hospital|kórház|HOSZPITL|A1|🏥|Take him to hospital.
+burn|ég, megéget|BÖRN|A2|🔥|I burned my hand.
+broken|eltört|BRÓKEN|A2|🦴|My arm is broken.
+hurt|fáj, megsérül|HÖRT|A2|🤕|My leg hurts.
+danger|veszély|DÉJNDZSER|A2|⚠️|Danger! Keep out!
+warning|figyelmeztetés|VORNING|B1|🚧|A storm warning.
+siren|sziréna|SZÁJREN|B1|🚨|I heard a siren.
+flood|árvíz|FLAD|B1|🌊|The flood destroyed houses.
+storm|vihar|SZTORM|A2|⛈️|A big storm.
+power cut|áramszünet|PAUER KAT|B1|🔌|There was a power cut.
+gas leak|gázszivárgás|GESZ LÍK|B2|💨|There's a gas leak!
+trapped|csapdába esett|TREPT|B2|🧱|People were trapped in the lift.
+survivor|túlélő|SZÖRVÁJVER|B2|🧍|There were no survivors.
+casualty|sérült, áldozat|KEZSUELTI|C1|🩹|The casualty department.
+crash|ütközés, összetör|KRES|A2|💥|A car crash.
+witness|szemtanú|VITNISZ|B1|👀|Were there any witnesses?
+fire extinguisher|tűzoltó készülék|FÁJER IKSZTINGVISER|B2|🧯|Use the fire extinguisher.
+assembly point|gyülekezési pont|ESZEMBLI POJNT|C1|📍|Go to the assembly point.
 `;

@@ -30,4 +30,21 @@ echo chamber|visszhangkamra|EKÓ CSÉJMBER|C1|🔊|Social media can be an echo c
 doomscrolling|rossz hírek görgetése|DÚMSZKRÓLING|C1|📱|Stop doomscrolling before bed.
 FOMO|lemaradástól való félelem|FÓMÓ|C1|😬|I have FOMO when I miss a party.
 catfish|álprofilos csaló|KETFIS|C1|🎣|He was a catfish; the photos were fake.
+app|alkalmazás|EP|A1|📱|Download the app.
+message|üzenet|MESZIDZS|A1|✉️|Send me a message.
+video call|videóhívás|VIDIÓ KÓL|A2|📹|We had a video call.
+username|felhasználónév|JÚZERNÉJM|A2|👤|Choose a username.
+account|fiók|EKAUNT|A2|🔐|Create an account.
+delete|töröl|DILÍT|A2|🗑️|Delete the photo.
+upload|feltölt|APLÓD|B1|⬆️|Upload a video.
+filter|szűrő|FILTER|B1|🎨|She used a filter on the photo.
+trending|felkapott|TRENDING|B2|📈|What's trending today?
+meme|mém|MÍM|B1|😂|A funny meme.
+DM|privát üzenet|DÍ EM|B1|📩|Send me a DM.
+unfollow|kikövet|ANFOLÓ|B2|➖|I unfollowed him.
+fake account|álprofil|FÉJK EKAUNT|B2|🎭|That's a fake account.
+online safety|online biztonság|ONLÁJN SZÉJFTI|B2|🛡️|Lessons about online safety.
+algorithm|algoritmus|ELGORIDZM|C1|🧮|The algorithm shows you similar videos.
+sponsored|szponzorált|SZPONSZERD|C1|💰|A sponsored post.
+go viral|futótűzként terjed|GÓ VÁJRÖL|B2|🔥|The video went viral.
 `;

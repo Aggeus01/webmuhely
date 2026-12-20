@@ -30,4 +30,18 @@ altitude|tengerszint feletti magasság|ELTITJÚD|C1|🏔️|At high altitude it 
 population density|népsűrűség|POPJULÉJSÖN DENSZITI|C1|👥|Population density is high in cities.
 waterfall|vízesés|VÓTERFÓL|A2|💦|A huge waterfall.
 globe|földgömb|GLÓB|B1|🌐|Find Hungary on the globe.
+valley|völgy|VELI|A2|🏞️|A green valley.
+volcano|vulkán|VOLKÉJNÓ|B1|🌋|An active volcano.
+cliff|szirt|KLIF|B1|🪨|White cliffs.
+jungle|dzsungel|DZSANGL|A2|🌴|The jungle is hot and wet.
+glacier|gleccser|GLESZIER|B2|🧊|A huge glacier.
+rainforest|esőerdő|RÉJNFORESZT|B1|🌳|The Amazon rainforest.
+tropical|trópusi|TROPIKL|B1|🌺|A tropical island.
+countryside|vidék|KANTRISZÁJD|A2|🐄|I live in the countryside.
+hemisphere|félteke|HEMISZFÍR|C1|🌐|The southern hemisphere.
+tributary|mellékfolyó|TRIBJUTERI|C1|🏞️|The Tisza is a tributary of the Danube.
+strait|szoros|SZTRÉJT|C1|🌊|The Strait of Gibraltar.
+archipelago|szigetcsoport|ÁRKIPELEGÓ|C1|🏝️|An archipelago of 1,000 islands.
+time zone|időzóna|TÁJM ZÓN|B1|🕒|A different time zone.
+climate zone|éghajlati öv|KLÁJMIT ZÓN|B2|🌡️|A temperate climate zone.
 `;

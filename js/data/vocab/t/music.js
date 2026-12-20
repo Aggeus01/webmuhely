@@ -28,4 +28,20 @@ chorus|refrén|KÓRÖSZ|B2|🔁|Everyone sang the chorus.
 sheet music|kotta|SÍT MJÚZIK|B2|📄|Can you read sheet music?
 tone-deaf|botfülű|TÓN DEF|C1|🙉|I'm tone-deaf, so I don't sing.
 harmony|harmónia, összhang|HÁRMONI|C1|🎶|They sang in perfect harmony.
+song|dal|SZONG|A1|🎵|My favourite song.
+band|zenekar|BEND|A1|🎸|A rock band.
+concert|koncert|KONSZERT|A2|🎤|We went to a concert.
+singer|énekes|SZINGER|A1|🧑‍🎤|A great singer.
+rock|rock|ROK|A2|🤘|I like rock music.
+pop|pop|POP|A2|🎶|Pop music.
+jazz|dzsessz|DZSEZ|B1|🎷|A jazz club.
+classical|klasszikus|KLESZIKL|B1|🎻|Classical music.
+lyrics|dalszöveg|LIRIKSZ|B1|📝|I don't know the lyrics.
+festival|fesztivál|FESZTIVL|A2|🎪|Sziget is a music festival.
+stage|színpad|SZTÉJDZS|B1|🎤|The band came on stage.
+audience|közönség|ÓDIENSZ|B1|👏|The audience loved it.
+rehearse|próbál|RIHÖRSZ|B2|🔁|We rehearse every Monday.
+record|felvesz (zenét)|RIKORD|B1|🎙️|They recorded a new album.
+saxophone|szaxofon|SZEKSZOFÓN|B1|🎷|He plays the saxophone.
+cello|cselló|CSELÓ|B2|🎻|She plays the cello.
 `;
