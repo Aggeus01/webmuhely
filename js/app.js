@@ -19,6 +19,7 @@ import { viewContact } from './views/contact.js';
 import { viewDrill } from './views/drill.js';
 import { viewSpeak } from './views/speak.js';
 import { viewBank } from './views/bank.js';
+import { viewBooks, viewBook } from './views/books.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -34,6 +35,8 @@ const ROUTES = [
     { re: /^\/drill(?:\/([\w-]+))?$/, view: viewDrill },
     { re: /^\/speak(?:\/([\w-]+))?$/, view: viewSpeak },
     { re: /^\/bank(?:\/([\w-]+))?$/, view: viewBank },
+    { re: /^\/books$/, view: viewBooks },
+    { re: /^\/book\/([\w-]+)$/, view: viewBook },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },
@@ -49,6 +52,7 @@ function Menu(user) {
     if (user) {
         items.push(['#/', 'fa-house', 'Kezdőlap']);
         items.push(['#/learn', 'fa-graduation-cap', 'Tananyag']);
+        items.push(['#/books', 'fa-book-open-reader', 'Könyvtár']);
         items.push(['#/glossary', 'fa-book', 'Szószedet']);
         items.push(['#/review', 'fa-repeat', 'Ismétlés', 'due']);
         items.push(['#/drill', 'fa-infinity', 'Gyakorló']);
