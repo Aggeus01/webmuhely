@@ -54,7 +54,90 @@ Iris thought about it.
 "She'd have said it was sentimental nonsense," she said. "And then she'd have asked how much the ferries were worth. And then she'd have gone very quiet. And then she'd have asked me to take a photograph of the sign, for her cell wall." She smiled. "Yes. She'd have liked it."
 ? What is the company's new name? | Kane Shipbuilding | Southampton Ships | *Fairweather Shipbuilding, after Dot
 ---
-# Episode 121: The River
+# Episode 121: Dot's Grave
+Dorothy Fairweather was buried in a small cemetery on the edge of Guildford, under a plain grey stone that the prison service had paid for, with nothing on it but her name and two dates.
+
+Iris had been there once before, more than a year earlier, on a wet grey afternoon in the week after the funeral, alone, with a bunch of supermarket chrysanthemums. She had stood in the rain for ten minutes and not known what to say, and in the end had said nothing, and gone away feeling that she had let Dot down in some way that she could not name.
+
+This time she took Leo.
+
+It was a hot afternoon in the middle of July, a week after the meeting at the yard. The cemetery was quiet and green and full of birds, and the grass between the graves had been cut that morning and smelled sweet. Leo carried the flowers – a bunch of yellow roses from the market at Borough, which he had chosen himself because, he said, yellow was a money colour, and Dot liked money. Iris carried a small cardboard tube under her arm.
+
+They found the grave at the far end, by the fence, under a lime tree.
+
+Leo stood in front of it and read the name out loud, slowly, the way he read everything now, sounding out each part.
+
+"Dor-o-thy. Fair-weather." He looked up. "Was she your friend?"
+
+"She was my best friend. For four years. When I was in the prison."
+
+"Was she in prison too?"
+
+"Yes."
+
+"What did she do?"
+
+Iris thought about how to answer that. Grace Ogunleye's rule: *the truth he can understand.*
+
+"She helped somebody hide some money that wasn't theirs," she said. "A very long time ago. And she was sorry about it. And then, at the end, she gave all the money back. To the people at the shipyard. The people who build the boats."
+
+Leo considered this.
+
+"That's good," he said. "That she gave it back." He put the yellow roses down on the grave, very carefully, in the middle, and stood back to look at them. "Can she hear us?"
+
+"I don't know, darling. I like to think so."
+
+"Then I'll tell her." He turned to the grey stone and spoke to it, quite loudly and clearly, as if it were a person who was a little deaf. "Hello, Dot. I'm Leo. I'm Mummy's son. Mummy says you were her best friend in the prison. Thank you for giving the money back. The shipyard's got your name on it now. It's on a big sign. The letters are as tall as Uncle Dad." He paused, and thought. "And they're making three boats. For Scotland. And I'm going to see them when they're finished." He looked up at Iris. "Is that enough?"
+
+"That's perfect," said Iris.
+
+She opened the cardboard tube and took out what was inside: a large photograph, printed on stiff glossy paper, of the gates of the Southampton yard on a bright morning, with the new sign above them in letters a metre high. *FAIRWEATHER SHIPBUILDING.* Under the sign, in a long untidy row, stood three hundred welders and electricians and painters and crane drivers in their work clothes, with their hard hats in their hands, grinning at the camera. Bridget Malone was in the middle. Somebody at the back was holding up a piece of cardboard that said, in felt pen, *CHEERS DOT.*
+
+Iris knelt down on the cut grass and propped the photograph against the grey stone, behind the yellow roses, and held it there with two pebbles.
+
+"For your cell wall," she said quietly. "You asked me once, remember? The night before I got out. You said, *Send me a photograph of something good, love. Something I helped to do. I've never had one.*" Her voice shook. "I'm sorry it's late."
+? Why does Leo choose yellow roses for Dot? | Because they were cheap | Because Dot asked for them | *Because he thinks yellow is a money colour and Dot liked money
+---
+They sat on the warm grass beside the grave for a long time afterwards. Leo lay on his back and watched the birds in the lime tree and told Dot about the North Sea and the helicopter and the dinosaur bow tie he was going to wear at the wedding. Iris sat with her arms round her knees and did not say very much.
+
+She was thinking about the night before she was released. The last night in Downview. Dot had been in the hospital wing by then, very thin, with her heart failing, and they had let Iris sit with her for an hour after lights out, in the dark, holding her bony hand.
+
+*You'll want revenge*, Dot had said, in her cracked voice. *Everybody does, when they get out. I wanted it for twenty years. Don't waste your life on it, love. It's like a bank account that only takes money out. Never puts any in.*
+
+*Then why give me the key?*
+
+Dot had laughed, softly, a laugh that turned into a cough.
+
+*Because revenge and justice aren't the same thing, and you're clever enough to know the difference. Revenge is when you want her to hurt. Justice is when you want the truth to be true out loud. One of them's a bank account that only takes money out.* A long pause, in the dark. *The other one pays interest.*
+
+Iris had not understood it then. She thought she understood it now.
+
+She had wanted revenge, at the beginning. She had walked out of the gates of Downview with nothing but a key and a name and a cold, clear, burning wish to see Margaret Thorne lose everything she had. And Margaret had lost everything. Her company, her money, her house, her name, her freedom, her son, her grandson. She was sitting in a cell in Surrey and would almost certainly die there.
+
+And none of that, in the end, was what had mattered. What had mattered was the steps of the Royal Courts of Justice, and three judges saying *You did not do this.* What had mattered was Daisy at a microphone saying *It was me.* What had mattered was a letter in a trunk on an island, read aloud in front of a peat fire, and four mothers in a room in Westminster, and three hundred welders with their hands in the air. The truth, out loud.
+
+*The other one pays interest.*
+
+"Mummy," said Leo, from the grass. "Why are you crying?"
+
+"I'm not crying. It's the sun."
+
+"You're crying. Your face is all wet." He sat up and looked at her with his odd, serious eyes. "Are you sad about Dot?"
+
+Iris thought about it.
+
+"A bit," she said. "And a bit happy. Both at once. It happens sometimes, when you're grown up."
+
+"That's weird," said Leo. He lay back down on the grass. "Can we get an ice cream on the way home?"
+
+"Yes," said Iris, and wiped her face with the back of her hand, and laughed. "Yes, we can get an ice cream."
+
+When they left, half an hour later, she looked back once from the gate of the cemetery. The yellow roses were bright in the shade of the lime tree, and the photograph was still propped against the grey stone, held by its two pebbles, three hundred grinning faces under a sign a metre high.
+
+*CHEERS DOT.*
+? What did Dot say was the difference between revenge and justice? | Revenge is faster | Justice costs more money | *Revenge only takes money out; justice, the truth said out loud, pays interest
+---
+# Episode 122: The River
 Daisy Kane's first exhibition opened at Felix Amari's studios in Bermondsey on a warm Thursday evening at the end of July. It was called *The River*, and it consisted of twenty-two paintings: nineteen of the Thames, painted from the long window in Rotherhithe in every light and every weather between November and May; and three of the sea, painted on Lady Harriet's island in February, in a wind so strong that Hamish had had to hold the easel down with both hands.
 
 Felix had been right. People came because of the newspapers.
@@ -103,7 +186,7 @@ Iris put her arm round her sister's shoulders.
 "To you," said Daisy. "For ever. Obviously." She leaned her head on Iris's shoulder. "Somebody had to give you something back."
 ? Why did the old versions of the Southwold painting look empty? | Daisy had no paint | The light was wrong | *Daisy had forgotten Iris's face, so she left it out
 ---
-# Episode 122: Harriet's Birthday
+# Episode 123: Harriet's Birthday
 Lady Harriet Thorne was ninety-two on the fifteenth of August, and she celebrated it on her island with a party that lasted three days.
 
 She had invited, by her own count, "everybody who has been any use at all in the last year". That turned out to be a great many people. They came across the last grey strait from the big island in Hamish's stubborn wooden boat, eight at a time, for two whole days before the party, seasick and laughing: Iris and Lucas and Leo and Daisy; Mrs Bell, in a waterproof coat that she had bought specially and that was much too big for her; Priya, with her husband and two small daughters; Jack Morrow; Felix Amari, in a linen suit that was completely unsuitable for the Hebrides; Bridget Malone and Ravi Sharma from the yard; Godfrey Ashby; Joanna Hart in her red glasses; Grace Ogunleye, the social worker; Kerry Doyle from Leeds. And, on the last boat, by special permission of everybody, Sienna – who had asked, in a letter, if she could come for one day to see Leo, and to say something to Lady Harriet that she had been meaning to say for six years.

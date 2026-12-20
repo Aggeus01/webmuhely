@@ -37,6 +37,7 @@ import { IRIS_21 } from './b2_iris_21.js';
 import { IRIS_22 } from './b2_iris_22.js';
 import { IRIS_23 } from './b2_iris_23.js';
 import { IRIS_24 } from './b2_iris_24.js';
+import { IRIS_25 } from './b2_iris_25.js';
 import { MEMORY } from './b2_memory_1.js';
 import { MEMORY_2 } from './b2_memory_2.js';
 import { MEMORY_3 } from './b2_memory_3.js';
@@ -103,7 +104,7 @@ export const BOOKS = [{ ...FOG_LANE, src: FOG_LANE.src + FOG_LANE_2 + FOG_LANE_3
     { ...TRANSLATOR, src: TRANSLATOR.src + TRANSLATOR_2 + TRANSLATOR_3 + TRANSLATOR_4 + TRANSLATOR_5 + TRANSLATOR_6 + TRANSLATOR_7 + TRANSLATOR_8 + TRANSLATOR_9 + TRANSLATOR_10 + TRANSLATOR_11 + TRANSLATOR_12 + TRANSLATOR_13 + TRANSLATOR_14 + TRANSLATOR_15 + TRANSLATOR_16 + TRANSLATOR_17 + TRANSLATOR_18 + TRANSLATOR_19 + TRANSLATOR_20 + TRANSLATOR_21 + TRANSLATOR_22 + TRANSLATOR_23 + TRANSLATOR_30 + TRANSLATOR_24 + TRANSLATOR_25 + TRANSLATOR_26 + TRANSLATOR_27 + TRANSLATOR_28 + TRANSLATOR_29 },
     { ...BELL, src: BELL.src + BELL_2 + BELL_3 + BELL_4 },
     { ...TOWER, src: TOWER.src + TOWER_2 + TOWER_3 + TOWER_4 + TOWER_5 + TOWER_6 },
-    { ...IRIS, src: IRIS.src + IRIS_2 + IRIS_3 + IRIS_4 + IRIS_5 + IRIS_6 + IRIS_7 + IRIS_8 + IRIS_9 + IRIS_10 + IRIS_11 + IRIS_12 + IRIS_13 + IRIS_14 + IRIS_15 + IRIS_16 + IRIS_17 + IRIS_18 + IRIS_19 + IRIS_20 + IRIS_21 + IRIS_22 + IRIS_23 + IRIS_24 },
+    { ...IRIS, src: IRIS.src + IRIS_2 + IRIS_3 + IRIS_4 + IRIS_5 + IRIS_6 + IRIS_7 + IRIS_8 + IRIS_9 + IRIS_10 + IRIS_11 + IRIS_12 + IRIS_13 + IRIS_14 + IRIS_15 + IRIS_16 + IRIS_17 + IRIS_18 + IRIS_19 + IRIS_20 + IRIS_21 + IRIS_22 + IRIS_23 + IRIS_24 + IRIS_25 },
     // hosszu olvasmanyok (long: true): ugyanaz az olvaso, de az Olvasas listaban is megjelennek
     R_A1_MARKET].map(parseBook);
 export const BOOK_VOCAB = BOOKS.flatMap(bookVocab);
