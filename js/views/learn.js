@@ -24,6 +24,7 @@ export async function viewLearn(main, type) {
         ${!type ? `<div class="lp-tiles mb-3">
             <a class="lp-tile" href="#/speak"><i class="fa-solid fa-microphone-lines fa-lg mb-2 d-block"></i><b>Beszédgyakorló</b><div class="small text-muted">vizsgatémák időre, képleírás, szerepjáték az AI-val, villámkérdések</div></a>
             <a class="lp-tile" href="#/listening"><i class="fa-solid fa-headphones fa-lg mb-2 d-block"></i><b>Hallás utáni értés</b><div class="small text-muted">párbeszédek brit és amerikai hangon, lassítható, kérdésekkel és diktálással</div></a>
+            <a class="lp-tile" href="#/reels"><i class="fa-solid fa-clapperboard fa-lg mb-2 d-block"></i><b>Reels: rövid tanító videók</b><div class="small text-muted">mini drámák csavarral, magyar hibák, a nap szava: lapozz, hallgasd, válaszolj</div></a>
             <a class="lp-tile" href="#/hm"><i class="fa-solid fa-flag fa-lg mb-2 d-block"></i><b>Tipikus magyar hibák</b><div class="small text-muted">to/for, which/what, make/do, hamis barátok, kiejtési párok: végtelen gyakorlás</div></a>
             <a class="lp-tile" href="#/drill"><i class="fa-solid fa-infinity fa-lg mb-2 d-block"></i><b>Végtelen mondatgyakorló</b><div class="small text-muted">szórend, igeidők, kérdések, összetett mondatok: annyiszor, ahányszor csak akarod</div></a>
             <a class="lp-tile" href="#/verbs"><i class="fa-solid fa-list-ol fa-lg mb-2 d-block"></i><b>Rendhagyó igék</b><div class="small text-muted">go – went – gone: lista kiejtéssel, gyakorló</div></a>
