@@ -264,6 +264,6 @@ She leaned against him, and they sat at the end of the pier until the sun went d
 
 Nobody would ever edit this one.
 
-THE END
+END OF BOOK ONE
 ? What does Nora mean by "Then it's mine"? | She owns the lake. | *The memory and the words are truly hers, not written by anyone. | She wants Tom to buy her more peaches.
 `;

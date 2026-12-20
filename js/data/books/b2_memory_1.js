@@ -10,6 +10,12 @@ implant|beültetni; beültetés|IMPLÁNT
 trauma|trauma, lelki sérülés|TRÓMA
 grief|gyász|GRÍF
 surveillance|megfigyelés|SZÖRVÉJLENSZ
+testify|tanúskodni|TESZTIFÁJ
+verdict|ítélet (bírósági)|VÖRDIKT
+warehouse|raktár|VEÖRHAUSZ
+confiscate|elkobozni|KONFISZKÉJT
+suspended sentence|felfüggesztett büntetés|SZASZPENDID SZENTENSZ
+resign|lemondani (állásról)|RIZÁJN
 whistleblower|visszaélést bejelentő|VISZLBLÓER
 conspiracy|összeesküvés|KONSZPIRESZI
 identity|személyazonosság|ÁJDENTITI
