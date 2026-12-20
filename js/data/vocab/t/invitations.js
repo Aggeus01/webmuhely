@@ -22,4 +22,10 @@ That sounds lovely.|Nagyon jól hangzik.|DZET SZAUNDZ LAVLI|A2|🌸|A picnic? Th
 Where shall we meet?|Hol találkozzunk?|VER SÁL VÍ MÍT|A2|📍|Where shall we meet?
 Thanks for inviting me.|Köszönöm a meghívást.|TENKSZ FOR INVÁJTING MÍ|A2|🙏|Thanks for inviting me!
 RSVP|kérjük, jelezzen vissza|ÁR ESZ VÍ PÍ|C1|📩|Please RSVP by Friday.
+I'm having a party.|Bulit tartok.|ÁJM HEVING E PÁRTI|A2|🎉|I'm having a party on Saturday.
+Are you coming?|Jössz?|ÁR JÚ KAMING|A1|❓|We're going to the cinema. Are you coming?
+I'll be there.|Ott leszek.|ÁJL BÍ DZER|A2|✅|Seven o'clock? I'll be there.
+Let's say Friday.|Mondjuk péntek.|LETSZ SZÉJ FRÁJDÉJ|B1|📅|Let's say Friday at six.
+Some other time, maybe.|Talán máskor.|SZAM ADZER TÁJM MÉJBI|B1|🔜|Sorry, I can't. Some other time, maybe.
+It would be my pleasure.|Megtiszteltetés lenne.|IT VUD BÍ MÁJ PLEZSER|B2|🌹|It would be my pleasure to come.
 `;

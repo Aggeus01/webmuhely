@@ -25,4 +25,8 @@ The line is busy.|Foglalt a vonal.|DZE LÁJN IZ BIZI|B1|🚫|The line is busy, I
 Could you speak up?|Beszélne hangosabban?|KUD JÚ SZPÍK AP|B1|🔊|Could you speak up, please?
 I'm running out of battery.|Mindjárt lemerül a telefonom.|ÁJM RANING AUT OV BETERI|B1|🪫|Sorry, I'm running out of battery.
 text|SMS-t ír|TEKSZT|A2|💬|Text me when you arrive.
+I'll text you.|Írok SMS-t.|ÁJL TEKSZT JÚ|A2|💬|I'll text you the address.
+Can I call you later?|Hívhatlak később?|KEN ÁJ KÓL JÚ LÉJTER|A2|⏰|I'm busy now. Can I call you later?
+There's no signal.|Nincs térerő.|DZERZ NÓ SZIGNL|B1|📵|Sorry, there's no signal here.
+What's your number?|Mi a számod?|VOTSZ JOR NAMBER|A1|🔢|What's your phone number?
 `;

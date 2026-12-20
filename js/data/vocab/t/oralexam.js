@@ -20,4 +20,14 @@ Let me think for a moment.|Hadd gondolkodjak egy pillanatig.|LET MÍ TINK FOR E 
 What I mean is ...|Arra gondolok, hogy ...|VOT ÁJ MÍN IZ|B2|💡|What I mean is that it's too expensive.
 To sum up, ...|Összefoglalva ...|TU SZAM AP|B2|📋|To sum up, I prefer the city.
 I'm not sure, but I'd say ...|Nem vagyok biztos, de azt mondanám ...|ÁJM NOT SÚR BAT ÁJD SZÉJ|B1|🤷|I'm not sure, but I'd say they're friends.
+There is / There are ...|Van / vannak ...|DZER IZ / DZER ÁR|A1|👉|There are three people in the picture.
+They are probably ...|Valószínűleg ...|DZÉJ ÁR PROBEBLI|B1|🤔|They are probably on a school trip.
+It might be ...|Lehet, hogy ...|IT MÁJT BÍ|B1|❓|It might be autumn.
+The atmosphere seems ...|A hangulat ...-nak tűnik.|DZI ETMOSZFÍR SZÍMZ|B2|🌈|The atmosphere seems relaxed.
+In contrast, ...|Ezzel szemben ...|IN KONTRÁSZT|B2|↔️|In contrast, the second photo is dark.
+Similarly, ...|Hasonlóképpen ...|SZIMILERLI|B2|🔁|Similarly, both families look happy.
+I'd choose ... because ...|...-t választanám, mert ...|ÁJD CSÚZ BIKOZ|B1|☝️|I'd choose the first one because it's cheaper.
+What about you?|És te?|VOT EBAUT JÚ|A2|🙋|I like summer. What about you?
+Shall we start?|Kezdhetjük?|SÁL VÍ SZTÁRT|A2|▶️|Shall we start with the first picture?
+Do you agree?|Egyetértesz?|DÚ JÚ EGRÍ|A2|🤝|I think it's a good idea. Do you agree?
 `;

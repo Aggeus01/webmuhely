@@ -25,4 +25,8 @@ obedient|szófogadó|OBÍDIENT|B2|🐕|An obedient dog.|disobedient
 bark|ugat|BÁRK|A2|🐶|The dog barks at strangers.
 scratch post|kaparófa|SZKRECS PÓSZT|B2|🐈|The cat needs a scratch post.
 rescue dog|menhelyi kutya|RESZKJÚ DOG|B2|🏠|We adopted a rescue dog.
+adopt a pet|örökbe fogad egy állatot|EDOPT E PET|B1|🏠|We adopted a cat from the shelter.
+pet owner|gazdi|PET ÓNER|B1|🧑|Pet owners must clean up after their dogs.
+bowl|tál|BÓL|A2|🥣|Fill the dog's bowl.
+cuddle|összebújik, ölelget|KADL|B1|🤗|The cat loves to cuddle.
 `;

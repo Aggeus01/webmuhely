@@ -25,4 +25,9 @@ Follow the signs.|Kövesse a táblákat.|FOLÓ DZE SZÁJNZ|B1|🪧|Follow the si
 It's a long way.|Messze van.|ITSZ E LONG VÉJ|A2|🛣️|It's a long way. Take a bus.
 You're going the wrong way.|Rossz irányba megy.|JÚR GÓING DZE RONG VÉJ|B1|↩️|Sorry, you're going the wrong way.
 Which bus goes to ...?|Melyik busz megy ...-ba?|VICS BASZ GÓZ TU|A2|🚌|Which bus goes to the airport?
+Take the second right.|A második utcán jobbra.|TÉJK DZE SZEKEND RÁJT|A2|↗️|Take the second right after the church.
+Go along this street.|Menjen végig ezen az utcán.|GÓ ELONG DZISZ SZTRÍT|A2|🛣️|Go along this street until the end.
+It's just around the corner.|Itt van a sarkon túl.|ITSZ DZSASZT ERAUND DZE KORNER|B1|↪️|The shop is just around the corner.
+Keep going until you see ...|Menjen tovább, amíg nem lát ...|KÍP GÓING ANTIL JÚ SZÍ|B1|👀|Keep going until you see a big park.
+How far is it?|Milyen messze van?|HAU FÁR IZ IT|A1|📏|How far is it to the beach?
 `;

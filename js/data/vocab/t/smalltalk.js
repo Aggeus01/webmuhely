@@ -24,4 +24,9 @@ Busy day?|Sűrű nap?|BIZI DÉJ|A2|🏃|Busy day? — Yes, very!
 Any plans for the weekend?|Van terved hétvégére?|ENI PLENZ FOR DZE VÍKEND|A2|📅|Any plans for the weekend?
 Say hello to ... for me.|Add át üdvözletem ...-nak.|SZÉJ HELÓ TU FOR MÍ|B1|👋|Say hello to your mum for me.
 Catch you later!|Később még beszélünk!|KECS JÚ LÉJTER|B1|✌️|Bye! Catch you later!
+What do you think of ...?|Mit gondolsz ...-ról?|VOT DÚ JÚ TINK OV|A2|💭|What do you think of Budapest?
+It's freezing today!|Ma nagyon hideg van!|ITSZ FRÍZING TUDÉJ|A2|🥶|It's freezing today, isn't it?
+Have you heard about ...?|Hallottál ...-ról?|HEV JÚ HÖRD EBAUT|B1|👂|Have you heard about the new café?
+How's your family?|Hogy van a családod?|HAUZ JOR FEMILI|A2|👨‍👩‍👧|How's your family?
+Long time no see!|Rég láttalak!|LONG TÁJM NÓ SZÍ|A2|🤗|Hi! Long time no see!
 `;

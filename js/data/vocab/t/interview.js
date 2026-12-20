@@ -25,4 +25,9 @@ I'm very organised.|Nagyon szervezett vagyok.|ÁJM VERI ORGENÁJZD|B1|🗂️|I'
 I'm fluent in English.|Folyékonyan beszélek angolul.|ÁJM FLÚENT IN INGLIS|B1|🗣️|I'm fluent in English and German.
 Why did you leave your last job?|Miért hagyta ott az előző munkahelyét?|VÁJ DID JÚ LÍV JOR LÁSZT DZSOB|B2|🚪|Why did you leave your last job?
 When can you start?|Mikor tud kezdeni?|VEN KEN JÚ SZTÁRT|A2|📅|When can you start?
+I'm a team player.|Csapatjátékos vagyok.|ÁJM E TÍM PLÉJER|B1|👥|I'm a team player and I like helping others.
+I work well under pressure.|Jól dolgozom nyomás alatt.|ÁJ VÖRK VEL ANDER PRESER|B2|⏱️|I work well under pressure.
+I'm looking for a new challenge.|Új kihívást keresek.|ÁJM LUKING FOR E NJÚ CSELINDZS|B2|🧗|I'm looking for a new challenge.
+What would my main tasks be?|Mik lennének a fő feladataim?|VOT VUD MÁJ MÉJN TÁSZKSZ BÍ|B1|📋|What would my main tasks be?
+Is there training?|Van betanítás?|IZ DZER TRÉJNING|B1|🧑‍🏫|Is there training for new staff?
 `;
