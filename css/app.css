@@ -440,3 +440,10 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .lp-breath.in, .lp-breath.hold { transform: scale(1.15); }
 .lp-breath.out { transform: scale(.55); }
 .lp-journal-old summary { cursor: pointer; }
+
+/* fotobol szokartya */
+.lp-photo-drop { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 160px; border: 2px dashed var(--line); border-radius: 8px; cursor: pointer; padding: 12px; background: #fafbfc; width: 100%; }
+.lp-photo-drop:hover { border-color: var(--ink); }
+.lp-photo-img { max-width: 100%; max-height: 320px; border-radius: 6px; }
+.lp-photo-words { display: flex; flex-direction: column; gap: 6px; }
+.lp-photo-w { display: flex; align-items: flex-start; gap: 6px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
