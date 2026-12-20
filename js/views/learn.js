@@ -12,19 +12,22 @@ import { makeSentence } from '../data/sentgen.js';
 import { makeExercises, TOPIC_NAME } from '../data/gramgen.js';
 
 export async function viewLearn(main, type) {
+    // a nyelvtan sajat helyen van: lepesrol lepesre halado tanfolyam (#/course)
+    if (type === 'grammar') { location.replace('#/course'); return; }
     const user = store.currentUser();
     const [assignments, progress] = await Promise.all([store.assignmentsFor(), store.progressList()]);
     const done = new Map(progress.map(p => [p.module_id, p.score]));
     const assigned = new Set(assignments.map(a => a.module_id));
     const visible = visibleModules(user, assignments);
     const hidden = MODULES.length - visible.length;
-    const list = type && TYPES[type] ? visible.filter(m => m.type === type) : visible;
+    const list = type && TYPES[type] ? visible.filter(m => m.type === type) : visible.filter(m => m.type !== 'grammar');
     main.innerHTML = `<div class="lp-page">
         <div class="d-flex flex-wrap gap-2 mb-3">
             <a class="btn btn-sm ${!type ? 'btn-ink' : 'btn-outline-secondary'}" href="#/learn">Mind</a>
             ${Object.entries(TYPES).map(([k, t]) => `<a class="btn btn-sm ${type === k ? 'btn-ink' : 'btn-outline-secondary'}" href="#/learn/${k}"><i class="fa-solid ${t.icon} me-1"></i>${t.name}</a>`).join('')}
         </div>
         ${!type ? `<div class="lp-tiles mb-3">
+            <a class="lp-tile" href="#/course"><i class="fa-solid fa-spell-check fa-lg mb-2 d-block"></i><b>Nyelvtan tanfolyam</b><div class="small text-muted">lépésről lépésre, szintenként: magyarázat, aztán rengeteg gyakorlás, amíg tényleg megy</div></a>
             <a class="lp-tile" href="#/speak"><i class="fa-solid fa-microphone-lines fa-lg mb-2 d-block"></i><b>Beszédgyakorló</b><div class="small text-muted">vizsgatémák időre, képleírás, szerepjáték az AI-val, villámkérdések</div></a>
             <a class="lp-tile" href="#/listening"><i class="fa-solid fa-headphones fa-lg mb-2 d-block"></i><b>Hallás utáni értés</b><div class="small text-muted">párbeszédek brit és amerikai hangon, lassítható, kérdésekkel és diktálással</div></a>
             <a class="lp-tile" href="#/reels"><i class="fa-solid fa-clapperboard fa-lg mb-2 d-block"></i><b>Reels: rövid tanító videók</b><div class="small text-muted">mini drámák csavarral, magyar hibák, a nap szava: lapozz, hallgasd, válaszolj</div></a>

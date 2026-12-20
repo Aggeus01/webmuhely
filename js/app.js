@@ -20,6 +20,7 @@ import { viewBooking } from './views/booking.js';
 import { viewContact } from './views/contact.js';
 import { viewDrill } from './views/drill.js';
 import { viewGram } from './views/gram.js';
+import { viewCourse } from './views/course.js';
 import { viewListeningList, viewListening } from './views/listening.js';
 import { viewHmList, viewHm } from './views/hunmistakes.js';
 import { viewHomework } from './views/homework.js';
@@ -66,6 +67,7 @@ const ROUTES = [
     { re: /^\/contact$/, view: viewContact, open: true },
     { re: /^\/drill(?:\/([\w-]+))?$/, view: viewDrill },
     { re: /^\/gram(?:\/([\w-]+))?$/, view: viewGram },
+    { re: /^\/course(?:\/([\w-]+))?$/, view: viewCourse },
     { re: /^\/speak(?:\/([\w-]+))?$/, view: viewSpeak },
     { re: /^\/bank(?:\/([\w-]+))?$/, view: viewBank },
     { re: /^\/books$/, view: viewBooks },

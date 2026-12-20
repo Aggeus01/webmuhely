@@ -245,7 +245,13 @@ async function ProgressWrite(module_id, score) {
     if (error) throw error;
 }
 // a napi pontok (day:EEEE-HH-NN sorok) kulon listaban jonnek, ne keveredjenek a leckek koze
-export const progressList = async (userId = me.id) => (await Select('progress', { user_id: userId })).filter(p => !String(p.module_id).startsWith('day:'));
+export const progressList = async (userId = me.id) => (await Select('progress', { user_id: userId })).filter(p => !/^(day|course):/.test(String(p.module_id)));
+// nyelvtan tanfolyam: module_id = 'course:<lepes>', score = a lepes elsajatitasa szazalekban
+export async function courseList(userId = me.id) {
+    const rows = await Select('progress', { user_id: userId });
+    return Object.fromEntries(rows.filter(p => String(p.module_id).startsWith('course:')).map(p => [p.module_id.slice(7), p.score]));
+}
+export async function courseSave(stepId, pct) { if (me) await ProgressWrite('course:' + stepId, pct); }
 
 // ---------- napi aktivitas (sorozat, napi cel, heti jelentes) ----------
 // a progress tablaban taroljuk: module_id = 'day:2026-12-20', score = aznapi pontok. Igy nem kell uj tabla,

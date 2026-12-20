@@ -471,3 +471,28 @@ export function makeExercises(topic, n = 10) {
     return out;
 }
 export const _test = { V, Clause, CondExercise, CausExercise, PassExercise, TenseExercise, VERBS, PAIRS };
+
+// ---------------- tanfolyamhoz: feladatok fajtankent ----------------
+// choice = felismeres, fill = kitoltes, transform = atalakitas (tagado/kerdo/szenvedo/muveltetes), order = szorend
+export function exKind(ex) {
+    if (ex.type === 'choice') return 'choice';
+    if (ex.type === 'order') return 'order';
+    return /Írd át|tedd tagadóvá|tedd kérdővé|Mondd műveltetéssel/.test(ex.q) ? 'transform' : 'fill';
+}
+// egy feladat a megadott temakbol, lehetoleg a kert fajtabol (kind = null: barmelyik)
+export function makeOne(topics, kind = null) {
+    const list = Array.isArray(topics) ? topics : [topics];
+    let ex = null;
+    for (let k = 0; k < 60; k++) {
+        try { ex = One(R(list)); } catch (e) { continue; }
+        if (ex && (!kind || exKind(ex) === kind)) return ex;
+    }
+    return ex;
+}
+// mely fajtak fordulnak elo eleg gyakran ezeknel a temaknal
+export function kindsOf(topics) {
+    const c = { choice: 0, fill: 0, transform: 0, order: 0 };
+    const list = Array.isArray(topics) ? topics : [topics];
+    for (let k = 0; k < 300; k++) { try { c[exKind(One(R(list)))]++; } catch (e) { /* */ } }
+    return Object.keys(c).filter(k => c[k] >= 12);
+}
