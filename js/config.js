@@ -2,8 +2,8 @@
 // minden adat csak ebben a bongeszoben marad (localStorage), AI nincs.
 // A kitolteset a README.md irja le. Az anon kulcs nyilvanos kulcs, nyugodtan lehet itt.
 export const CONFIG = {
-    SUPABASE_URL: '',
-    SUPABASE_ANON_KEY: '',
+    SUPABASE_URL: 'https://xfayrqswpipipcfwearn.supabase.co',
+    SUPABASE_ANON_KEY: 'sb_publishable_Cn-oUzauNtcwsL6ngJDyBg_VgJLtlOY',
     // a Supabase szerverfuggveny neve, ami a Claude-ot hivja (supabase/functions/ai)
     AI_FUNCTION: 'ai',
     APP_NAME: 'LinguaPort',
