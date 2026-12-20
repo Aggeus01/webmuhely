@@ -1,0 +1,73 @@
+// Gyakori igek. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+be|van, lenni|BÍ|A1|🟰|I am happy.
+have|van neki|HEV|A1|🤲|I have a dog.
+do|csinál|DÚ|A1|🛠️|What do you do?
+say|mond|SZÉJ|A1|💬|She said hello.
+go|megy|GÓU|A1|🚶|I go to work by bus.
+get|kap; lesz|GET|A1|📦|I got a present.
+make|készít|MÉJK|A1|🛠️|I made a cake.
+know|tud, ismer|NÓU|A1|🧠|I know her.
+think|gondol|SZINK|A1|💭|I think it's true.
+take|visz, vesz|TÉJK|A1|🤲|Take your bag.
+see|lát|SZÍ|A1|👀|I can see you.
+come|jön|KAM|A1|👋|Come here.
+want|akar|VONT|A1|🙏|I want a coffee.
+look|néz|LUK|A1|👀|Look at me.
+use|használ|JÚZ|A1|🔧|Use a pen.
+find|talál|FÁJND|A1|🔍|I found my keys.
+give|ad|GIV|A1|🎁|Give me the book.
+tell|elmond|TEL|A1|🗣️|Tell me a story.
+work|dolgozik|VÖRK|A1|💼|I work in an office.
+feel|érez|FÍL|A1|💓|I feel tired.
+try|próbál|TRÁJ|A2|🎯|Try again.
+leave|elmegy, elhagy|LÍV|A2|🚪|I left at six.
+call|hív|KÓL|A1|📞|Call me later.
+keep|megtart|KÍP|A2|📦|Keep the change.
+let|hagy, enged|LET|A2|✋|Let me help you.
+begin|elkezd|BIGIN|A2|▶️|The film begins at eight.
+seem|tűnik valaminek|SZÍM|B1|🤔|You seem tired.
+show|mutat|SÓU|A2|👉|Show me your photos.
+hear|hall|HÍR|A1|👂|I heard a noise.
+run|fut|RAN|A1|🏃|He runs every morning.
+move|mozog; költözik|MÚV|A2|📦|We moved to Pécs.
+believe|hisz|BILÍV|A2|🙏|I believe you.
+hold|tart, fog|HÓULD|A2|✋|Hold my hand.
+bring|hoz|BRING|A2|🧺|Bring your friend.
+happen|történik|HEPN|A2|❗|What happened?
+write|ír|RÁJT|A1|✍️|Write your name.
+sit|ül|SZIT|A1|🪑|Sit down, please.
+stand|áll|SZTEND|A1|🧍|Stand in line.
+lose|elveszít|LÚZ|A2|❓|I lost my phone.
+pay|fizet|PÉJ|A1|💳|I'll pay.
+meet|találkozik|MÍT|A1|🤝|Nice to meet you.
+include|tartalmaz|INKLÚD|B1|📋|The price includes breakfast.
+continue|folytat|KÖNTINJÚ|B1|▶️|Please continue.
+learn|tanul|LÖRN|A1|📚|I'm learning English.
+change|változik; változtat|CSÉJNDZS|A2|🔄|Things change.
+lead|vezet|LÍD|B1|🧭|She leads the team.
+understand|megért|ANDERSZTEND|A1|💡|Do you understand?
+follow|követ|FOLÓU|A2|👣|Follow me.
+stop|megáll|SZTOP|A1|🛑|Stop the car.
+create|teremt, létrehoz|KRIÉJT|B1|✨|Create a new account.
+allow|enged|ÖLAU|B1|✅|Dogs aren't allowed.
+add|hozzáad|ED|A2|➕|Add some salt.
+spend|tölt (időt); költ|SZPEND|A2|💸|I spend a lot of time online.
+grow|nő; termeszt|GRÓU|A2|🌱|Children grow fast.
+offer|felajánl|OFER|B1|🤲|He offered to help.
+remember|emlékszik|RIMEMBER|A1|🧠|Remember my name.
+consider|fontolgat|KÖNSZIDER|B2|🤔|Consider all the options.
+appear|megjelenik|ÖPÍR|B1|✨|A man appeared at the door.|disappear
+expect|vár (számít rá)|IKSZPEKT|B1|⏳|I expect him to call.
+suggest|javasol|SZADZSESZT|B1|💡|I suggest a break.
+raise|emel; felnevel|RÉJZ|B2|⬆️|Raise your hand.
+pass|átad; elmegy mellette|PÁSZ|A2|🤲|Pass the salt.
+require|igényel|RIKVÁJER|B2|📋|The job requires experience.
+decide|eldönt|DISZÁJD|A2|✅|I decided to stay.
+reach|elér|RÍCS|B1|🏁|We reached the top.
+achieve|elér (célt)|ÖCSÍV|B1|🏆|She achieved her goal.
+maintain|fenntart|MÉJNTÉJN|B2|🔧|Maintain a healthy weight.
+emerge|előbukkan, felmerül|IMÖRDZS|C1|🌅|New problems emerged.
+undergo|átesik valamin|ANDERGÓU|C1|🏥|He underwent surgery.
+enhance|fokoz, javít|INHÁNSZ|C1|📈|Enhance your skills.
+`;

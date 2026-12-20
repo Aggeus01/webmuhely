@@ -46,16 +46,24 @@ export const VOCAB_GROUPS = [
         { id: 'crime', name: 'Jog, bűnözés', emoji: '⚖️' },
         { id: 'science', name: 'Tudomány, kutatás', emoji: '🔬' },
         { id: 'economy', name: 'Gazdaság, üzlet', emoji: '📈' },
+        { id: 'history', name: 'Történelem, háború, béke', emoji: '🏰' },
+        { id: 'arts', name: 'Művészet, irodalom', emoji: '🎭' },
+        { id: 'celebrations', name: 'Ünnepek, szokások, vallás', emoji: '🎄' },
+        { id: 'environment', name: 'Környezetvédelem, energia', emoji: '♻️' },
     ] },
     { group: 'Nyelvi építőkockák', items: [
         { id: 'phrasal', name: 'Phrasal verbs (igei szerkezetek)', emoji: '🧱' },
         { id: 'linking', name: 'Kötőszavak, szövegépítés', emoji: '🔗' },
         { id: 'idioms', name: 'Szólások, kifejezések', emoji: '💡' },
+        { id: 'verbs', name: 'Gyakori igék', emoji: '🏃' },
+        { id: 'collocations', name: 'Szókapcsolatok (make/do/take…)', emoji: '🧲' },
+        { id: 'letters', name: 'Levélírás, vizsgafordulatok', emoji: '✉️' },
     ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'colours', name: 'Színek, formák, anyagok', emoji: '🎨' },
         { id: 'describe', name: 'Leíró szavak, ellentétek', emoji: '⚖️' },
+        { id: 'tools', name: 'Szerszámok, barkácsolás, autó', emoji: '🔧' },
     ] },
 ];
 

@@ -1,0 +1,54 @@
+// Tortenelem, haboru, beke. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+history|történelem|HISZTRI|A2|📜|I love history.
+king|király|KING|A2|🤴|The king lived in a castle.
+queen|királynő|KVÍN|A2|👸|The Queen of England.
+prince|herceg|PRINSZ|A2|🤴|The prince married a princess.
+princess|hercegnő|PRINSZESZ|A2|👸|The princess lived in a tower.
+castle|vár|KÁSZL|A2|🏰|Eger Castle is famous.
+war|háború|VÓR|A2|⚔️|The war lasted four years.|peace
+peace|béke|PÍSZ|A2|🕊️|They signed a peace agreement.|war
+soldier|katona|SZÓULDZSER|A2|💂|My grandfather was a soldier.
+army|hadsereg|ÁRMI|B1|🪖|He joined the army.
+weapon|fegyver|VEPÖN|B1|🗡️|Nuclear weapons.
+battle|csata|BETL|B1|⚔️|The Battle of Mohács was in 1526.
+fight|harcol; harc|FÁJT|A2|🥊|They fought for freedom.
+empire|birodalom|EMPÁJER|B1|👑|The Roman Empire.
+century|évszázad|SZENCSERI|B1|📅|In the 19th century.
+ancient|ókori, ősi|ÉJNSÖNT|B1|🏛️|Ancient Greece.
+medieval|középkori|MEDIÍVÖL|B2|🛡️|A medieval town.
+revolution|forradalom|REVÖLÚSÖN|B1|🔥|The 1848 revolution.
+independence|függetlenség|INDIPENDENSZ|B1|🗽|The country gained independence.
+kingdom|királyság|KINGDÖM|B1|👑|The Kingdom of Hungary.
+emperor|császár|EMPERER|B2|👑|The Emperor Franz Joseph.
+knight|lovag|NÁJT|B1|🛡️|A knight in shining armour.
+sword|kard|SZÓRD|B1|🗡️|He pulled out his sword.
+invade|megszáll, betör|INVÉJD|B2|🪖|The Mongols invaded Hungary in 1241.
+invasion|invázió, betörés|INVÉJZSÖN|B2|🏹|The Turkish invasion.
+defeat|legyőz; vereség|DIFÍT|B2|🏳️|The army was defeated.
+victory|győzelem|VIKTÖRI|B2|🏆|A great victory.
+conquer|meghódít|KONKER|B2|🗺️|They conquered half of Europe.
+occupy|megszáll|OKJUPÁJ|B2|🪖|The city was occupied for 150 years.
+siege|ostrom|SZÍDZS|C1|🏰|The siege of Eger.
+surrender|megadja magát|SZÖRENDER|B2|🏳️|The enemy surrendered.
+enemy|ellenség|ENÖMI|B1|😠|They were enemies for centuries.|ally
+hero|hős|HÍRÓU|A2|🦸|A national hero.
+civil war|polgárháború|SZIVL VÓR|B2|💥|The American Civil War.
+world war|világháború|VÖRLD VÓR|B1|🌍|The Second World War.
+refugee|menekült|REFJUDZSÍ|B2|🧳|War refugees.
+dictator|diktátor|DIKTÉJTER|B2|👊|The dictator ruled for 30 years.
+communism|kommunizmus|KOMJUNIZM|B2|☭|The fall of communism in 1989.
+uprising|felkelés|APRÁJZING|C1|✊|The 1956 uprising.
+monarchy|monarchia|MONÖRKI|C1|👑|The Austro-Hungarian Monarchy.
+reign|uralkodás; uralkodik|RÉJN|C1|👑|During the reign of King Matthias.
+dynasty|dinasztia|DINÖSZTI|C1|👑|The Habsburg dynasty.
+colony|gyarmat|KOLÖNI|B2|🗺️|India was a British colony.
+slavery|rabszolgaság|SZLÉJVÖRI|B2|⛓️|The abolition of slavery.
+archaeology|régészet|ÁRKIOLÖDZSI|B2|🏺|She studied archaeology.
+ruins|romok|RÚINZ|B2|🏚️|The ruins of a Roman town.
+heritage|örökség|HERITIDZS|B2|🏛️|World Heritage Site.
+ceasefire|tűzszünet|SZÍSZFÁJER|C1|🕊️|Both sides agreed to a ceasefire.
+casualties|áldozatok (háborúban)|KEZSUÖLTIZ|C1|⚰️|There were heavy casualties.
+treaty|békeszerződés|TRÍTI|C1|📜|The Treaty of Trianon.
+era|korszak|ÍRÖ|B2|⏳|The Victorian era.
+`;
