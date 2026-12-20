@@ -2,7 +2,7 @@
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { MODULES } from '../modules.js';
-import { PLACEMENT, LEVELS, LEVEL_NAMES } from '../data/content.js';
+import { LEVELS, LEVEL_NAMES } from '../data/content.js';
 import { openAi, setAiContext } from '../ai.js';
 
 export async function viewMistakes(main, userId) {
@@ -29,38 +29,6 @@ export async function viewMistakes(main, userId) {
         const items = groups[b.dataset.cat].slice(-8).map(m => `- ${m.wrong} (helyes: ${m.correct})`).join('\n');
         openAi(`Ebben a témában hibázom gyakran: ${b.dataset.cat}. A hibáim:\n${items}\n\nMagyarázd el röviden magyarul, mi a szabály, aztán adj 6 gyakorló feladatot (ebből 2 legyen összefűzős mondat). A megoldásokat csak akkor írd meg, ha kérem.`);
     }));
-}
-
-export async function viewPlacement(main) {
-    setAiContext('Szintfelmérő');
-    main.innerHTML = `<div class="lp-page"><div class="lp-box" style="max-width:720px;margin:0 auto">
-        <h3><i class="fa-solid fa-ruler me-2 text-danger"></i>Szintfelmérő</h3>
-        <p class="text-muted">15 kérdés, egyre nehezebb. Ha nem tudod, hagyd üresen, ne tippelj – így pontosabb lesz. Ha teljesen kezdő vagy, nyugodtan hagyd ki, és indulj az A1-ről.</p>
-        ${PLACEMENT.map((q, i) => `<div class="lp-ex" data-i="${i}"><div><b>${i + 1}.</b> ${esc(q.q)} <small class="text-muted">(${q.level})</small></div>
-            ${q.options.map(o => `<label class="me-3"><input type="radio" class="form-check-input me-1" name="p${i}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div>`).join('')}
-        <button class="btn btn-lp mt-2" id="lp_pl">Kiértékelés</button> <a class="btn btn-outline-secondary mt-2" href="#/learn">Kihagyom, kezdő vagyok</a>
-        <div id="lp_pl_res" class="mt-3"></div></div></div>`;
-    document.getElementById('lp_pl').addEventListener('click', async () => {
-        // szintenkent szamoljuk: a legmagasabb szint, ahol legalabb 2/3 jo es az alatta levok is megvannak
-        let level = 'A1';
-        for (const lv of LEVELS) {
-            const qs = PLACEMENT.map((q, i) => ({ ...q, i })).filter(q => q.level === lv);
-            const ok = qs.filter(q => { const c = main.querySelector(`input[name="p${q.i}"]:checked`); return c && c.value === q.a; }).length;
-            if (ok >= 2) level = lv; else break;
-        }
-        PLACEMENT.forEach((q, i) => {
-            const c = main.querySelector(`input[name="p${i}"]:checked`);
-            main.querySelector(`.lp-ex[data-i="${i}"]`).classList.add(c && c.value === q.a ? 'ok' : 'bad');
-        });
-        const user = store.currentUser();
-        document.getElementById('lp_pl_res').innerHTML = `<div class="lp-tip fs-5">Javasolt szint: ${levelBadge(level)} <b>${LEVEL_NAMES[level]}</b></div>
-            ${user.role === 'student' && user.teacher_id ? '<p class="small text-muted">Tanárod is módosíthatja a szintedet.</p>' : ''}
-            <button class="btn btn-lp" id="lp_set_lv">Beállítom ezt a szintet</button>`;
-        document.getElementById('lp_set_lv').addEventListener('click', async () => {
-            try { await store.userUpdate(user.id, { level }); toast('Szint beállítva: ' + level); location.hash = '#/learn'; }
-            catch (e) { toast('Nem sikerült: ' + e.message); }
-        });
-    });
 }
 
 export function viewProfile(main) {

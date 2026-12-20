@@ -2,7 +2,7 @@
 // Objektiv feladatok: azonnali pontozas. Iras, forditas, kozvetites, beszed: AI ertekeli (0-100).
 import * as store from '../store.js';
 import { esc, toast, norm, listen, canListen, levelBadge, wordCount } from '../ui.js';
-import { EXAMS, EXAM_INFO, EXAM_LINKS, SKILL_HU, examById } from '../data/exams.js';
+import { EXAMS, EXAM_INFO, EXAM_LINKS, SKILL_HU, examById, PRACTICE } from '../data/exams.js';
 import { setAiContext } from '../ai.js';
 import { LEVELS } from '../data/content.js';
 
@@ -37,6 +37,7 @@ export async function viewExams(main) {
                     <p class="lp-tile-text">${x.parts.map(p => SKILL_HU[p.skill]).filter((v, i, a) => a.indexOf(v) === i).join(' · ')} · kb. ${x.parts.reduce((s, p) => s + p.minutes, 0)} perc</p>
                     ${sc != null ? `<div class="small text-success fw-bold"><i class="fa-solid fa-check me-1"></i>Legutóbb: ${sc}%</div>` : ''}</a>`;
             }).join('')}</div></div>`).join('')}
+        <div class="lp-box" id="lp_xp"></div>
         <div class="lp-box"><h3><i class="fa-solid fa-robot text-danger me-2"></i>Új gyakorló feladatsor AI-val</h3>
             <p class="small text-muted">Ha a fenti feladatokat már megoldottad, az AI bármelyik vizsga formátumában készít újat. Minden új feladat bekerül a <a href="#/bank/exam_part">közös feladatbankba</a>, ahol a korábbiakat is megtalálod.</p>
             ${!user || store.isDemo() ? '<div class="small text-muted">Ehhez be kell lépned (és az AI-t be kell állítani).</div>' : `<form id="lp_aigen" class="row g-2 align-items-end">
@@ -47,6 +48,7 @@ export async function viewExams(main) {
                 <div class="col-sm-3"><button class="btn btn-lp w-100"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>Készítsd el</button></div></form>
                 <div id="lp_aigen_msg" class="small mt-2"></div>`}
         </div></div>`;
+    PracticeBox(document.getElementById('lp_xp'), best, user);
     const f = document.getElementById('lp_aigen');
     if (f) f.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -73,6 +75,36 @@ export function openExamPart({ exam: name, level, skill, r }) {
     localStorage.removeItem('lp_exam_x-ai');
     location.hash = '#/exam/x-ai';
     if (location.hash === '#/exam/x-ai') window.dispatchEvent(new HashChangeEvent('hashchange'));
+}
+
+// ---------------- vizsgagyakorlo: kulon feladatok vizsgareszenkent ----------------
+const XP_SKILLS = ['reading', 'use', 'listening', 'writing', 'speaking'];
+const XP_ICON = { reading: 'fa-book-open', use: 'fa-spell-check', listening: 'fa-headphones', writing: 'fa-pen-nib', speaking: 'fa-comments' };
+function PracticeBox(box, best, user) {
+    if (!box) return;
+    let lv = localStorage.getItem('lp_xp_level') || (user && EXAM_LEVELS.includes(user.level) ? user.level : 'B1');
+    let sk = localStorage.getItem('lp_xp_skill') || 'reading';
+    const Draw = () => {
+        const count = s => PRACTICE.filter(x => x.level === lv && x.skill === s).length;
+        if (!count(sk)) sk = XP_SKILLS.find(count) || sk;
+        const list = PRACTICE.filter(x => x.level === lv && x.skill === sk);
+        const done = list.filter(x => best.has(x.id)).length;
+        box.innerHTML = `<h3><i class="fa-solid fa-dumbbell text-danger me-2"></i>Vizsgagyakorló: külön feladatok vizsgarészenként</h3>
+            <p class="small text-muted mb-2">Egy-egy vizsgarész külön, saját új szöveggel és feladattal, a vizsgák feladattípusai szerint (${PRACTICE.length} feladat). Válassz szintet és készséget, és gyakorold, ami neked nehéz.</p>
+            <div class="d-flex flex-wrap gap-1 mb-2">${EXAM_LEVELS.map(l => `<button class="btn btn-sm ${l === lv ? 'btn-lp' : 'btn-outline-secondary'}" data-xl="${l}">${l}</button>`).join('')}</div>
+            <div class="d-flex flex-wrap gap-1 mb-3">${XP_SKILLS.map(s => `<button class="btn btn-sm ${s === sk ? 'btn-ink' : 'btn-outline-secondary'}" data-xs="${s}" ${count(s) ? '' : 'disabled'}><i class="fa-solid ${XP_ICON[s]} me-1"></i>${SKILL_HU[s]} (${count(s)})</button>`).join('')}</div>
+            ${list.length ? `<div class="small text-muted mb-2">Kész: ${done} / ${list.length}</div><div class="lp-tiles">${list.map(x => {
+                const sc = best.get(x.id);
+                return `<a class="lp-tile ${sc != null ? 'done' : ''}" href="#/exam/${x.id}">
+                    <div class="d-flex justify-content-between align-items-start"><div class="lp-tile-icon"><i class="fa-solid ${XP_ICON[x.skill]}"></i></div>${levelBadge(x.level)}</div>
+                    <div class="lp-tile-title">${esc(x.title)}</div>
+                    <p class="lp-tile-text">${esc(x.exam)} típus · ${x.parts[0].minutes} perc</p>
+                    ${sc != null ? `<div class="small text-success fw-bold"><i class="fa-solid fa-check me-1"></i>Legutóbb: ${sc}%</div>` : ''}</a>`;
+            }).join('')}</div>` : '<div class="small text-muted">Ehhez a szinthez ebből még nincs feladat, hamarosan jön.</div>'}`;
+        box.querySelectorAll('[data-xl]').forEach(b => b.addEventListener('click', () => { lv = b.dataset.xl; localStorage.setItem('lp_xp_level', lv); Draw(); }));
+        box.querySelectorAll('[data-xs]').forEach(b => b.addEventListener('click', () => { sk = b.dataset.xs; localStorage.setItem('lp_xp_skill', sk); Draw(); }));
+    };
+    Draw();
 }
 
 export function PartFromAi(r, skill) {
