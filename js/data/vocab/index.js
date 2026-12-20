@@ -9,6 +9,7 @@ export const VOCAB_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 export const VOCAB_GROUPS = [
     { group: 'Emberek és mindennapok', items: [
         { id: 'people', name: 'Család és emberek', emoji: '👨‍👩‍👧' },
+        { id: 'kids', name: 'Gyerekek, játékok', emoji: '🧸' },
         { id: 'body', name: 'Test', emoji: '🖐️' },
         { id: 'gestures', name: 'Mozdulatok, testbeszéd', emoji: '🤷' },
         { id: 'mind', name: 'Gondolkodás, emlékezet', emoji: '💭' },
@@ -19,6 +20,9 @@ export const VOCAB_GROUPS = [
         { id: 'beauty', name: 'Szépségápolás, haj, smink', emoji: '💄' },
         { id: 'home', name: 'Otthon, lakás', emoji: '🏠' },
         { id: 'talk', name: 'Beszélgetés, köszönés', emoji: '💬' },
+        { id: 'phone', name: 'Telefonálás fordulatai', emoji: '☎️' },
+        { id: 'restaurant', name: 'Étteremben, kávézóban (mondatok)', emoji: '🍽️' },
+        { id: 'doctor', name: 'Orvosnál, gyógyszertárban (mondatok)', emoji: '🩺' },
         { id: 'relationships', name: 'Kapcsolatok, szerelem, barátság', emoji: '💞' },
         { id: 'personality', name: 'Személyiség, jellem', emoji: '🧠' },
     ] },
@@ -79,6 +83,8 @@ export const VOCAB_GROUPS = [
     ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
+        { id: 'maths', name: 'Matematika, mértékegységek', emoji: '📐' },
+        { id: 'quantities', name: 'Mennyiségek (a bit, a lot…)', emoji: '⚖️' },
         { id: 'colours', name: 'Színek, formák, anyagok', emoji: '🎨' },
         { id: 'describe', name: 'Leíró szavak, ellentétek', emoji: '⚖️' },
         { id: 'tools', name: 'Szerszámok, barkácsolás, autó', emoji: '🔧' },
