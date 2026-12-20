@@ -753,4 +753,96 @@ waggle|riszál, billeg|VEGL
 decline|csökken|DIKLÁJN
 pesticide|rovarirtó|PESZTISZÁJD`,
 },
+{
+    id: 'lib-b1-lost-dog-poster', level: 'B1', kind: 'Történet', icon: 'fa-dog',
+    title: 'The Dog Who Came to Work',
+    text: `On a freezing Monday morning in January, Noémi arrived at the small accounting office where she worked to find a scruffy grey dog sitting on the doorstep. It had no collar and was shivering, but it wagged its tail politely as she approached, as if it had an appointment.
+
+Her boss, Mr Lengyel, was not an animal lover. "It can't come in," he said firmly. "This is an office, not a zoo." But it was minus eight degrees outside, and when Noémi pointed out that the dog would probably freeze, he reluctantly agreed that it could stay in the corridor "until lunchtime, and not a minute longer".
+
+By lunchtime, the dog had moved from the corridor to the kitchen, where the receptionist had given it half her sandwich. By three o'clock it was asleep under Mr Lengyel's desk, and nobody dared to mention it.
+
+Noémi put up posters around the neighbourhood and posted a photo online, but nobody came forward. The vet found no microchip. The dog, it seemed, belonged to no one.
+
+Over the next few weeks, something unexpected happened in the office. People who had barely spoken to each other began to chat in the kitchen while taking turns to walk the dog at lunchtime. The atmosphere, which had always been rather tense, became noticeably more relaxed. Even clients seemed to enjoy their visits more. One elderly customer, who had always complained about everything, started bringing dog biscuits.
+
+At the end of February, Noémi asked Mr Lengyel what they should do. She had expected him to suggest an animal shelter. Instead, he cleared his throat awkwardly.
+
+"I've been thinking," he said. "My wife and I have a garden, and the children have been asking for a dog for years. If nobody claims him, perhaps he could come home with me. On the condition," he added quickly, "that he still comes to work."
+
+The dog, now called Számla – "Invoice" – has been coming to the office every day for three years. He has his own bed by the radiator and a name badge on his collar that says "Head of Staff Wellbeing".`,
+    questions: [
+        { q: 'Why did Mr Lengyel let the dog in?', options: ['He loved dogs.', 'It was freezing outside.', 'A client asked him to.'], a: 'It was freezing outside.' },
+        { q: 'What did the vet find?', options: ['A microchip with an address', 'No microchip', 'That the dog was ill'], a: 'No microchip' },
+        { q: 'How did the dog change the office?', options: ['People argued more.', 'The atmosphere became more relaxed.', 'Clients stopped coming.'], a: 'The atmosphere became more relaxed.' },
+        { q: 'What happened in the end?', options: ['The dog went to a shelter.', 'Mr Lengyel adopted the dog.', 'Noémi took the dog home.'], a: 'Mr Lengyel adopted the dog.' },
+    ],
+    vocab: `scruffy|ápolatlan, borzas|SZKRAFI
+shiver|didereg, reszket|SIVER
+wag|csóvál|VEG
+reluctantly|vonakodva|RILAKTENTLI
+claim|igényt tart, jelentkezik érte|KLÉJM
+invoice|számla|INVOJSZ`,
+},
+{
+    id: 'lib-b1-public-libraries', level: 'B1', kind: 'Cikk', icon: 'fa-book-open-reader',
+    title: 'Why Libraries Still Matter',
+    text: `When almost any book can be downloaded in seconds and any fact can be found online, do we still need public libraries? Many people assume that libraries are slowly dying. In fact, in many towns and cities, they are busier than ever – they have simply changed what they do.
+
+Of course, libraries still lend books, and for people who cannot afford to buy them, this remains essential. But modern libraries offer much more. Many provide free computers and internet access, which are vital for people who need to apply for jobs, fill in official forms or contact family abroad but do not have a computer at home. Librarians help elderly people learn to use smartphones, organise homework clubs for children and run language courses for immigrants.
+
+Libraries are also among the very few indoor public spaces where you can spend the whole day without being expected to buy anything. For students who share small flats, for people working from home who need a quiet place to concentrate, and for lonely people who simply want to be around others, this is extremely valuable. On cold winter days, some libraries become informal warm spaces for people who cannot afford to heat their homes.
+
+Many libraries have reinvented themselves in creative ways. Some lend tools, musical instruments or board games as well as books. Others have "maker spaces" with 3D printers and sewing machines, or recording studios where young people can make podcasts.
+
+However, libraries face serious challenges. In many countries, budgets have been cut, opening hours reduced and some branches closed altogether. Supporters argue that this is a false economy, because libraries help people find work, improve their skills and stay connected to their communities – which ultimately saves money elsewhere.
+
+Perhaps the best way to support your local library is the simplest: use it. You might be surprised by what you find there.`,
+    questions: [
+        { q: 'What do many people wrongly assume about libraries?', options: ['That they are expensive', 'That they are slowly dying', 'That they only have new books'], a: 'That they are slowly dying' },
+        { q: 'Why are free computers in libraries important?', options: ['For playing games', 'For people without computers who need to apply for jobs or fill in forms', 'For librarians only'], a: 'For people without computers who need to apply for jobs or fill in forms' },
+        { q: 'What makes libraries special as public spaces?', options: ['You don\'t have to buy anything.', 'They are open all night.', 'They serve free food.'], a: 'You don\'t have to buy anything.' },
+        { q: 'What do supporters say about budget cuts?', options: ['They are necessary.', 'They are a false economy.', 'They have no effect.'], a: 'They are a false economy.' },
+    ],
+    vocab: `lend|kölcsönad|LEND
+vital|létfontosságú|VÁJTÖL
+immigrant|bevándorló|IMIGRÁNT
+reinvent|újragondol, megújít|RÍINVENT
+branch|fiók(könyvtár); ág|BRÁNCS
+false economy|látszólagos spórolás|FÓLSZ IKONOMI`,
+},
+{
+    id: 'lib-b1-exam-nerves', level: 'B1', kind: 'Tanácsok', icon: 'fa-clipboard-check',
+    title: 'How to Stay Calm on Exam Day',
+    text: `Almost everyone feels nervous before an important exam, and a certain amount of stress is actually useful: it sharpens your attention and gives you energy. But too much anxiety can make your mind go blank, even when you know the material well. Here are some practical tips from teachers and psychologists for the day of a language exam.
+
+The night before
+Don't try to learn new vocabulary or grammar at the last minute; it will only make you feel that you don't know enough. Instead, look briefly over your notes, prepare everything you need – ID card, pens, a watch, a bottle of water – and go to bed at a normal time. A good night's sleep will help you more than an extra hour of studying.
+
+In the morning
+Eat a proper breakfast, even if you don't feel hungry. Leave home early so that you don't have to rush. Some people find it helpful to listen to a short English podcast or song on the way to "switch on" their English.
+
+During the written exam
+Read the instructions for each task carefully – many points are lost because candidates misunderstand what they are asked to do. Look at how many points each task is worth and plan your time accordingly. If you get stuck on a difficult question, move on and come back to it later. Always leave five minutes at the end to check your answers, especially spelling and verb tenses.
+
+During the oral exam
+Remember that the examiners are not trying to catch you out; they want to hear what you can do. If you don't understand a question, it's perfectly acceptable to ask: "Sorry, could you repeat that, please?" If you can't remember a word, don't panic – explain it in other words. Examiners value communication more than perfection.
+
+If you feel panic rising
+Stop for a moment, put your pen down and take three slow, deep breaths, breathing out for longer than you breathe in. It sounds simple, but it really does calm your nervous system.
+
+Good luck!`,
+    questions: [
+        { q: 'What should you NOT do the night before?', options: ['Prepare your ID and pens', 'Learn new vocabulary', 'Go to bed at a normal time'], a: 'Learn new vocabulary' },
+        { q: 'Why should you read the instructions carefully?', options: ['Many points are lost through misunderstanding the task.', 'They are always tricky.', 'The examiner will ask about them.'], a: 'Many points are lost through misunderstanding the task.' },
+        { q: 'What should you do if you can\'t remember a word in the oral exam?', options: ['Stay silent', 'Explain it in other words', 'Say it in Hungarian'], a: 'Explain it in other words' },
+        { q: 'How can you calm panic?', options: ['Drink coffee', 'Take three slow, deep breaths', 'Leave the room'], a: 'Take three slow, deep breaths' },
+    ],
+    vocab: `sharpen|élesít|SÁRPEN
+go blank|leblokkol, kiürül (az agy)|GÓU BLENK
+candidate|vizsgázó, jelölt|KENDIDÉJT
+accordingly|ennek megfelelően|EKÓRDINGLI
+get stuck|elakad|GET SZTAK
+catch out|rajtakap, csapdába ejt|KECS ÁUT`,
+},
 ];

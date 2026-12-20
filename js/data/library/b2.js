@@ -702,4 +702,84 @@ misleading|félrevezető|MISZLÍDING
 outlet|(média)orgánum|ÁUTLET
 bias|elfogultság|BÁJESZ`,
 },
+{
+    id: 'lib-b2-greenwashing', level: 'B2', kind: 'Cikk', icon: 'fa-leaf',
+    title: 'Don\'t Be Fooled by Green Labels',
+    text: `Walk down the aisles of any supermarket and you will be surrounded by reassuring words: "eco-friendly", "natural", "sustainable", "climate neutral". Packaging is decorated with leaves, globes and shades of green. As consumers become more concerned about the environment, companies have discovered that appearing green is good for business. The problem is that appearing green and being green are not always the same thing.
+
+The practice of making misleading claims about a product's environmental benefits is known as "greenwashing". It takes many forms. Some labels use vague terms that have no legal definition: "natural", for example, tells you very little, since arsenic is natural too. Others highlight one minor positive feature while ignoring much larger negative impacts – a plastic bottle that contains "30% recycled material" is still a single-use plastic bottle. Some companies use images and colours that suggest environmental credentials without making any specific claim at all, so that they cannot easily be held responsible.
+
+Perhaps the most controversial claims concern carbon neutrality. Many companies describe products or even entire flights as "carbon neutral" because they have paid for projects such as tree planting to "offset" their emissions. However, investigations have found that many offset schemes deliver far smaller benefits than promised: forests that were supposedly protected were never actually under threat, or trees were planted that later died or were cut down.
+
+Regulators are beginning to respond. The European Union has adopted rules that ban generic environmental claims unless they can be proven, and that restrict claims of carbon neutrality based solely on offsetting. Consumer authorities in several countries have taken action against companies whose advertising was found to be misleading.
+
+In the meantime, consumers can protect themselves by being sceptical. Look for specific, verifiable information rather than general slogans; check whether labels are certified by independent organisations; and remember that the most sustainable product is often the one you don't buy at all.`,
+    questions: [
+        { q: 'What is greenwashing?', options: ['Washing clothes with eco products', 'Making misleading environmental claims', 'Recycling plastic bottles'], a: 'Making misleading environmental claims' },
+        { q: 'Why does the writer mention arsenic?', options: ['To show that "natural" doesn\'t mean safe or green', 'To warn about dangerous food', 'As an example of recycling'], a: 'To show that "natural" doesn\'t mean safe or green' },
+        { q: 'What problem have investigations found with offset schemes?', options: ['They are too expensive.', 'They often deliver smaller benefits than promised.', 'They are illegal.'], a: 'They often deliver smaller benefits than promised.' },
+        { q: 'What is the writer\'s final piece of advice?', options: ['Only buy green products', 'The most sustainable product is often the one you don\'t buy.', 'Trust all certified labels'], a: 'The most sustainable product is often the one you don\'t buy.' },
+    ],
+    vocab: `aisle|sor (polcok között)|ÁJL
+reassuring|megnyugtató|RÍASÚRING
+vague|homályos, általános|VÉJG
+credentials|igazolás, érdemek|KREDENSÖLZ
+offset|ellentételez|OFSZET
+verifiable|ellenőrizhető|VERIFÁJABL`,
+},
+{
+    id: 'lib-b2-night-train', level: 'B2', kind: 'Történet', icon: 'fa-train',
+    title: 'The Night Train to Bucharest',
+    text: `Hanna had booked the sleeper compartment on the night train from Budapest to Bucharest because flying felt like cheating. She was writing a travel book about the old railway routes of Central and Eastern Europe, and she wanted to experience the journey slowly, as travellers had done for a century.
+
+What she had not anticipated was sharing the compartment with a retired Romanian engineer named Constantin, who was returning home after visiting his grandson in Hungary and who, within ten minutes of departure, had produced a bottle of homemade plum brandy, two small glasses and a seemingly endless supply of stories.
+
+He had worked on this very railway line for thirty-five years, he told her. He knew every bridge, every tunnel and every station. As the train rattled through the dark Hungarian plain and later climbed into the Carpathian foothills, he pointed out landmarks invisible in the darkness – "There, on the left, there is a church where my parents married" – and described the line as it had been in the 1970s, when the trains were always full, always late and always, he insisted, more fun.
+
+Hanna took notes until her hand ached. Somewhere after the border, at around two in the morning, the train came to an unexplained halt in the middle of a forest. For forty minutes nothing happened. Other passengers grew irritable; Constantin merely smiled. "Wait," he said.
+
+Then he slid open the window. The cold mountain air rushed in, smelling of pine and snow, and in the silence they heard, faint and unmistakable, the howl of a wolf, answered by another further away.
+
+"In thirty-five years," said Constantin softly, "I heard them only four times. You are lucky."
+
+The train started again shortly afterwards. They arrived in Bucharest more than two hours late. Hanna's book was published the following year. Its final chapter, describing that night, is titled "The Delay", and it is dedicated to Constantin – who, she later learned, had arranged with an old colleague still working on the line for the train to wait a little longer than strictly necessary at that particular spot.`,
+    questions: [
+        { q: 'Why did Hanna take the night train?', options: ['Flights were cancelled.', 'She was writing a book about railway routes.', 'It was cheaper.'], a: 'She was writing a book about railway routes.' },
+        { q: 'Who was Constantin?', options: ['A train conductor', 'A retired engineer who had worked on the line', 'A travel writer'], a: 'A retired engineer who had worked on the line' },
+        { q: 'What did they hear when the train stopped?', options: ['A storm', 'Wolves howling', 'Church bells'], a: 'Wolves howling' },
+        { q: 'What did Hanna learn later?', options: ['The train had broken down.', 'Constantin had arranged for the train to wait there.', 'The wolves were a recording.'], a: 'Constantin had arranged for the train to wait there.' },
+    ],
+    vocab: `sleeper compartment|hálófülke|SZLÍPER KOMPÁRTMENT
+anticipate|előre lát, számít rá|ENTISZIPÉJT
+rattle|zörög, zakatol|RETL
+foothills|hegylábi dombság|FUTHILZ
+irritable|ingerlékeny|IRITABL
+howl|üvölt, vonít|HÁUL`,
+},
+{
+    id: 'lib-b2-work-from-anywhere', level: 'B2', kind: 'Vélemények', icon: 'fa-laptop',
+    title: 'Digital Nomads: Freedom or Fantasy?',
+    text: `Working on a laptop from a beach in Bali or a café in Lisbon has become the dream of many young professionals. Thanks to fast internet and remote working, so-called "digital nomads" travel the world while earning a living online. But what is the reality? Three people share their experiences.
+
+Ákos, 31, web developer
+"I've been travelling for four years, spending two or three months in each place. The freedom is incredible – I've lived in Mexico, Georgia, Thailand and Portugal. But people imagine I spend all day on the beach, and that's not true. I work normal hours, often at strange times because of time zones, and I've had to become very disciplined. The hardest part is loneliness. You make friends everywhere, but then one of you always leaves."
+
+Lili, 27, online marketing consultant
+"I tried it for a year and came home. At first it was exciting, but I was constantly organising: finding accommodation, checking visas, looking for reliable Wi-Fi. I never felt settled, and my work suffered because I was always distracted. I also felt uncomfortable about the effect on local communities. In some popular destinations, rents have gone up so much because of foreigners like me that local people can no longer afford to live in the centre. Now I work remotely from Budapest and travel for holidays – the best of both worlds."
+
+Gábor, 45, translator
+"I started later in life, after my children left home. My wife and I now spend winters in southern Spain and summers in Hungary. It's slower than the classic nomad lifestyle, but it suits us. My advice: sort out practical things first – health insurance, taxes and a stable income. And don't expect travel to solve your problems. If you're unhappy at home, you'll probably be unhappy on a beach too, just with a better view."`,
+    questions: [
+        { q: 'What is the hardest part for Ákos?', options: ['The work', 'Loneliness', 'The heat'], a: 'Loneliness' },
+        { q: 'Why did Lili stop being a digital nomad?', options: ['She lost her job.', 'Constant organising and distraction affected her work.', 'Her visa expired.'], a: 'Constant organising and distraction affected her work.' },
+        { q: 'What ethical concern does Lili mention?', options: ['Rising rents for local people', 'Pollution from flights', 'Unfair wages'], a: 'Rising rents for local people' },
+        { q: 'What is Gábor\'s warning?', options: ['Travel won\'t solve your problems.', 'Never travel with your partner.', 'Avoid Spain.'], a: 'Travel won\'t solve your problems.' },
+    ],
+    vocab: `nomad|nomád, vándor|NÓUMED
+disciplined|fegyelmezett|DISZIPLIND
+time zone|időzóna|TÁJM ZÓUN
+settled|letelepedett, nyugodt|SZETLD
+destination|úti cél|DESZTINÉJSÖN
+sort out|elrendez|SZÓRT ÁUT`,
+},
 ];

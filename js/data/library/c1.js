@@ -760,4 +760,60 @@ ablaze|lángol, (virágoktól) pompázik|EBLÉJZ
 threadbare|kopott|SZREDBER
 unobtrusive|feltűnés nélküli, szerény|ANOBTRÚSZIV`,
 },
+{
+    id: 'lib-c1-nostalgia', level: 'C1', kind: 'Esszé', icon: 'fa-clock-rotate-left',
+    title: 'The Uses of Nostalgia',
+    text: `For much of its history, nostalgia was regarded not as a pleasant sentiment but as a disease. The term was coined in 1688 by a Swiss medical student, Johannes Hofer, who combined the Greek words for "homecoming" and "pain" to describe a condition afflicting Swiss mercenaries serving far from home. Its symptoms reportedly included melancholy, insomnia, loss of appetite and even fever, and it was occasionally said to be fatal. Military doctors debated its causes; some attributed it to the constant clanging of cowbells in the Alpine valleys, which had damaged the soldiers' eardrums and brain cells.
+
+By the twentieth century, nostalgia had largely shed its medical status but retained a faintly disreputable air. It was associated with sentimentality, with an unwillingness to face the present and with politically suspect longings for an idealised past. To call someone nostalgic was rarely a compliment.
+
+In recent decades, however, psychological research has substantially rehabilitated the emotion. Studies conducted by researchers in Britain and elsewhere suggest that nostalgia, far from being a retreat from life, serves a number of important functions. Recalling meaningful past experiences appears to increase people's sense of social connectedness, reminding them that they are loved and that they belong. It can bolster self-esteem and a sense that life has continuity and purpose. Intriguingly, experiments have found that people induced to feel nostalgic subsequently report feeling physically warmer, and that nostalgia tends to arise more frequently on cold days – as though the mind were using memory as a kind of emotional central heating.
+
+Nostalgia also appears to be particularly common during periods of transition and uncertainty: moving to a new city, starting university, entering retirement. In such moments, revisiting the past may help people maintain a stable sense of identity while everything around them changes.
+
+This is not to say that nostalgia is without risks. Collective nostalgia, in which whole societies yearn for a supposed golden age, can be exploited by those who promise to restore a past that never really existed. And individuals who dwell excessively on what has been lost may find it harder to engage with the present.
+
+But the distinction may lie in direction. Nostalgia that keeps us facing backwards is a trap; nostalgia that reminds us of what we value, and of who we have been, can give us the confidence to move forward. The Swiss soldiers, it seems, were not merely ill. They were remembering what they were fighting for.`,
+    questions: [
+        { q: 'How was nostalgia originally regarded?', options: ['As a pleasant feeling', 'As a disease', 'As a type of music'], a: 'As a disease' },
+        { q: 'What functions of nostalgia have psychologists identified?', options: ['It increases social connectedness and self-esteem.', 'It improves physical strength.', 'It cures insomnia.'], a: 'It increases social connectedness and self-esteem.' },
+        { q: 'What is said about nostalgia and temperature?', options: ['It makes people feel colder.', 'People feel warmer and it arises more on cold days.', 'There is no connection.'], a: 'People feel warmer and it arises more on cold days.' },
+        { q: 'What distinction does the writer make at the end?', options: ['Between individual and collective memory', 'Between nostalgia that traps us and nostalgia that helps us move forward', 'Between Swiss and other soldiers'], a: 'Between nostalgia that traps us and nostalgia that helps us move forward' },
+    ],
+    vocab: `coin (a term)|megalkot (kifejezést)|KOJN
+mercenary|zsoldos|MÖRSZENERI
+disreputable|rossz hírű|DISZREPJUTABL
+rehabilitate|rehabilitál, visszaállít|RÍABILITÉJT
+bolster|megerősít|BÓULSZTER
+yearn|vágyakozik|JÖRN`,
+},
+{
+    id: 'lib-c1-the-last-letterpress', level: 'C1', kind: 'Történet', icon: 'fa-print',
+    title: 'The Last Printer',
+    text: `The printing works occupied the ground floor of a crumbling building in Budapest's eighth district, and from the street it was easy to miss: a narrow doorway, a faded sign, a window so encrusted with dust that the great black machines inside were visible only as looming shapes. For fifty-three years, Ferenc Gál had set type by hand there, letter by metal letter, in the manner that had barely changed since the fifteenth century.
+
+By the time Júlia, a graphic design student, came across the workshop while researching her final-year project, Ferenc was seventy-six and had not taken a commercial order for almost a decade. He continued to come in every morning nonetheless, oiling the presses, sorting type and, occasionally, printing small cards for no one in particular.
+
+She asked if she could watch him work. He agreed with the weary courtesy of a man who had been visited by curious young people before and expected them to lose interest within a week.
+
+Júlia did not lose interest. She returned every day for three months. She learned to read type backwards and upside down, to judge the precise pressure needed to produce a crisp impression without embossing the paper, to mix ink to the right consistency on a glass slab. She learned that a skilled compositor could feel the difference between letters in the dark, and that the space between words – invisible, unremarkable – was in fact the most carefully judged element of all. "Anyone can choose a letter," Ferenc told her. "The art is in what you leave out."
+
+Her final project, a small book of Hungarian poems hand-set and printed on Ferenc's presses, won a national design award. More importantly, it attracted attention. A short documentary followed; then a newspaper article; then a stream of designers, artists and wedding couples wanting handmade invitations. Within two years, the workshop had more orders than it could handle.
+
+Ferenc died in the spring of the third year, peacefully, at the age of seventy-nine. In his will, he left the workshop, the presses and all of the type to Júlia, on a single condition: that she teach at least one apprentice every year.
+
+She now has four. On the wall above the oldest press, she has hung a card that Ferenc printed on her first day in the workshop, which she did not understand at the time. It contains a single line in elegant black type: "Some things are worth doing slowly."`,
+    questions: [
+        { q: 'What was Ferenc doing when Júlia met him?', options: ['Running a busy business', 'Coming in every day though he had few or no orders', 'Teaching at a university'], a: 'Coming in every day though he had few or no orders' },
+        { q: 'What did Ferenc say was "the art" of printing?', options: ['Choosing beautiful letters', 'What you leave out', 'Using strong colours'], a: 'What you leave out' },
+        { q: 'What happened after Júlia\'s project won an award?', options: ['The workshop closed.', 'The workshop received many new orders.', 'Ferenc retired to the countryside.'], a: 'The workshop received many new orders.' },
+        { q: 'What condition did Ferenc put in his will?', options: ['That she sell the presses', 'That she teach at least one apprentice a year', 'That she keep the shop closed'], a: 'That she teach at least one apprentice a year' },
+    ],
+    vocab: `encrusted|bevont, lerakódással borított|INKRASZTID
+looming|fenyegetően magasodó|LÚMING
+set type|szedést készít (nyomdában)|SZET TÁJP
+emboss|dombornyomással ellát|IMBOSZ
+compositor|betűszedő|KOMPOZITER
+apprentice|tanonc|EPRENTISZ`,
+},
 ];
