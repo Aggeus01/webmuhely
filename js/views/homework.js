@@ -1,5 +1,6 @@
 // Hazi feladat. Tanar: tobb diaknak egyszerre kiad barmilyen feladatot hataridovel es utasitassal,
 // es egy tablazatban latja, ki mikor, hany szazalekra csinalta meg. Diak: a sajat hazijai, hataridovel.
+import { makeListening, LG_PER_LEVEL } from '../data/listengen.js';
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
@@ -24,6 +25,7 @@ function TaskOptions() {
     const groups = Object.entries(TYPES).map(([k, t]) => [t.name, MODULES.filter(m => m.type === k).map(m => [m.id, `${m.level} · ${m.title}`])]);
     groups.push(['Magyar hibák', [...HM_TOPICS.map(t => ['hm-' + t.id, `${t.level} · ${t.name}`]), ['hm-mix', 'Minden keverve'], ['hm-pron', 'Kiejtési párok']]]);
     groups.push(['Mondatgyakorló (10 mondat)', Object.entries(SENT_TOPICS).map(([k, t]) => ['drill-' + k, t.name])]);
+    LEVELS.forEach(lv => groups.push([`Hallás feladatsorok ${lv}`, Array.from({ length: LG_PER_LEVEL }, (_, i) => { const g = makeListening(lv, i + 1); return [g.id, `${lv} · ${i + 1}. ${g.title.replace(/^\w\d feladatsor \d+: /, '')}`]; })]));
     groups.push(['Próbavizsga', LEVELS.flatMap(lv => EXAMS.filter(e => e.level === lv).map(e => [e.id, `${lv} · ${e.title}`]))]);
     return groups.map(([g, items]) => `<optgroup label="${esc(g)}">${items.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</optgroup>`).join('');
 }
