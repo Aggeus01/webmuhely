@@ -25,6 +25,16 @@ import { viewReels } from './views/reels.js';
 import { viewSpeak } from './views/speak.js';
 import { viewBank } from './views/bank.js';
 import { viewBooks, viewBook } from './views/books.js';
+import { viewPlus } from './views/plus.js';
+import { viewOral } from './views/oral.js';
+import { viewPredict } from './views/predict.js';
+import { viewErrors } from './views/errors.js';
+import { viewMirror } from './views/mirror.js';
+import { viewPron } from './views/pron.js';
+import { viewSim } from './views/sim.js';
+import { viewDuel } from './views/duel.js';
+import { viewSelfpack } from './views/selfpack.js';
+import { viewTeach } from './views/teach.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -50,6 +60,16 @@ const ROUTES = [
     { re: /^\/bank(?:\/([\w-]+))?$/, view: viewBank },
     { re: /^\/books$/, view: viewBooks },
     { re: /^\/book\/([\w.-]+)$/, view: viewBook },
+    { re: /^\/plus$/, view: viewPlus },
+    { re: /^\/oral$/, view: viewOral },
+    { re: /^\/predict$/, view: viewPredict },
+    { re: /^\/errors(?:\/(drill))?$/, view: viewErrors },
+    { re: /^\/mirror(?:\/(hunglish))?$/, view: viewMirror },
+    { re: /^\/pron(?:\/([\w-]+))?$/, view: viewPron },
+    { re: /^\/sim$/, view: viewSim },
+    { re: /^\/duel(?:\/([\w-]+))?$/, view: viewDuel },
+    { re: /^\/selfpack$/, view: viewSelfpack },
+    { re: /^\/teach(?:\/([\w-]+))?$/, view: viewTeach },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },
@@ -64,6 +84,7 @@ function Menu(user) {
     const items = [];
     if (user) {
         items.push(['#/', 'fa-house', 'Kezdőlap']);
+        items.push(['#/plus', 'fa-star', 'Csak nálunk']);
         items.push(['#/homework', 'fa-thumbtack', 'Házi', 'hw']);
         items.push(['#/learn', 'fa-graduation-cap', 'Tananyag']);
         items.push(['#/reels', 'fa-clapperboard', 'Reels']);
