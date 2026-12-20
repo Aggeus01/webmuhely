@@ -438,7 +438,7 @@ But inside the house it is warm, and there is light, and there is music.
 
 And Ella is not afraid any more.
 
-THE END
+END OF PART ONE
 ? How does Ella feel at the end of the story? | Afraid | *Not afraid | Lonely
 `,
 };
