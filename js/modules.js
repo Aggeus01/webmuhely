@@ -6,12 +6,14 @@ import { LETTERS, LETTER_LESSON } from './data/letters.js';
 import { STORIES } from './data/stories.js';
 import { LIBRARY } from './data/library.js';
 import { LETTER_TASKS } from './data/library/letters.js';
+import { LISTENING } from './data/listening.js';
 
 export const TYPES = {
     grammar: { name: 'Nyelvtan', icon: 'fa-spell-check' },
     reading: { name: 'Olvasás', icon: 'fa-book-open' },
     writing: { name: 'Írás, levél', icon: 'fa-envelope' },
     speaking: { name: 'Beszéd', icon: 'fa-microphone' },
+    listening: { name: 'Hallás', icon: 'fa-headphones' },
 };
 
 const grammarSorted = [...GRAMMAR, LETTER_LESSON].sort((a, b) => GRAMMAR_ORDER.indexOf(a.id) - GRAMMAR_ORDER.indexOf(b.id));
@@ -25,6 +27,7 @@ export const MODULES = [
     ...LETTERS.map(m => ({ ...m, type: 'writing' })),
     ...LETTER_TASKS.map(m => ({ ...m, type: 'writing' })),
     ...SPEAKING.map(m => ({ ...m, type: 'speaking' })),
+    ...LISTENING.map(m => ({ ...m, type: 'listening', sub: m.topic, lines: undefined })),
 ];
 
 // a kozos bankbol (AI-val generalt) megnyitott feladatok: ai-<uuid> azonositoval

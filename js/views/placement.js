@@ -113,7 +113,7 @@ function Run(main, startLv) {
         } else setMsg = `Maradsz a(z) ${levelBadge(level)} szinten, ez illik hozzád.`;
         const weak = Object.entries(skills).filter(([, s]) => s.ok / s.n < 0.6).map(([k]) => k);
         const wrong = answers.filter(a => a.pick !== a.q.a);
-        const tips = { grammar: ['#/learn/grammar', 'Nyelvtani leckék'], vocab: ['#/glossary', 'Szószedet és ismétlés'], reading: ['#/learn/reading', 'Olvasmányok'], listening: ['#/drill', 'Hallás utáni írás'] };
+        const tips = { grammar: ['#/learn/grammar', 'Nyelvtani leckék'], vocab: ['#/glossary', 'Szószedet és ismétlés'], reading: ['#/learn/reading', 'Olvasmányok'], listening: ['#/listening', 'Hallás utáni értés'] };
         main.innerHTML = `<div class="lp-page" style="max-width:760px">
             <div class="lp-section-title"><i class="fa-solid fa-ruler"></i>Az eredményed</div>
             <div class="lp-box lp-result text-center">

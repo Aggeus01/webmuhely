@@ -17,6 +17,7 @@ import { viewVerbs } from './views/verbs.js';
 import { viewBooking } from './views/booking.js';
 import { viewContact } from './views/contact.js';
 import { viewDrill } from './views/drill.js';
+import { viewListeningList, viewListening } from './views/listening.js';
 import { viewSpeak } from './views/speak.js';
 import { viewBank } from './views/bank.js';
 
@@ -27,7 +28,10 @@ const ROUTES = [
     { re: /^\/exam\/([\w-]+)$/, view: viewExam, open: true },
     { re: /^\/new-password$/, view: viewNewPassword, open: true },
     { re: /^\/learn(?:\/(\w+))?$/, view: viewLearn },
+    { re: /^\/m\/(l-[\w-]+)$/, view: viewListening },
     { re: /^\/m\/([\w-]+)$/, view: viewModule },
+    { re: /^\/listening$/, view: viewListeningList },
+    { re: /^\/listening\/([\w-]+)$/, view: viewListening },
     { re: /^\/verbs$/, view: viewVerbs },
     { re: /^\/booking$/, view: viewBooking },
     { re: /^\/contact$/, view: viewContact, open: true },
@@ -52,6 +56,7 @@ function Menu(user) {
         items.push(['#/glossary', 'fa-book', 'Szószedet']);
         items.push(['#/review', 'fa-repeat', 'Ismétlés', 'due']);
         items.push(['#/drill', 'fa-infinity', 'Gyakorló']);
+        items.push(['#/listening', 'fa-headphones', 'Hallás']);
         items.push(['#/speak', 'fa-microphone-lines', 'Beszéd']);
         items.push(['#/verbs', 'fa-list-ol', 'Igék']);
         items.push(['#/mistakes', 'fa-bug', 'Hibáim']);
