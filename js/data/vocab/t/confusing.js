@@ -21,4 +21,10 @@ especially vs specially|főleg vs kifejezetten (vmire)|ISZPESLI / SZPESLI|B2|�
 remember vs remind|emlékszik vs emlékeztet|RIMEMBER / RIMÁJND|B1|🔀|I remember you. Remind me to call.
 win vs earn|nyer vs keres (pénzt)|VIN / ÖRN|A2|🔀|Win a prize. Earn money.
 travel vs trip vs journey|utazás (általában) vs út (rövid) vs utazás (A-ból B-be)|TREVL / TRIP / DZSÖRNI|B1|🔀|I love travel. A day trip. A long journey.
+in time vs on time|időben (nem késve) vs pontosan|IN TÁJM / ON TÁJM|B1|🔀|We arrived in time. The train was on time.
+alone vs lonely|egyedül vs magányos|ELÓN / LÓNLI|B1|🔀|I live alone but I'm not lonely.
+until vs by|-ig (tartósan) vs -ra (határidő)|ANTIL / BÁJ|B2|🔀|Wait until 5. Finish by 5.
+other vs another|másik (több) vs egy másik|ADZER / ENADZER|A2|🔀|Other people. Another cup.
+during vs for|alatt (mikor) vs -ig (mennyi ideig)|DJÚRING / FOR|B1|🔀|During the film. For two hours.
+check vs control|ellenőriz vs irányít|CSEK / KONTRÓL|B1|🔀|Check the oil. Control the car.
 `;

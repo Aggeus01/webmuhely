@@ -95,6 +95,9 @@ export const VOCAB_GROUPS = [
         { id: 'confusing', name: 'Gyakran összekevert szavak', emoji: '🔀' },
         { id: 'britam', name: 'Brit és amerikai angol', emoji: '🇬🇧' },
         { id: 'business', name: 'Üzleti angol', emoji: '📈' },
+        { id: 'wordfamilies', name: 'Szócsaládok (decide, decision…)', emoji: '🌳' },
+        { id: 'prefixes', name: 'Előképzők, utóképzők (un-, -ful…)', emoji: '🧬' },
+        { id: 'emails', name: 'E-mail fordulatok', emoji: '📧' },
     ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },

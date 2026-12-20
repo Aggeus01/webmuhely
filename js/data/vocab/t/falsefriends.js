@@ -28,4 +28,14 @@ prescription|recept (orvosi)|PRISZKRIPSÖN|B1|💊|A doctor's prescription.
 billion|milliárd (NEM billió)|BILJÖN|B1|🪤|A billion people.
 ordinary|átlagos (NEM ordenáré)|ORDINERI|B1|🪤|An ordinary day.
 rude|durva, bunkó|RÚD|A2|😤|Don't be rude.
+lecture|előadás (egyetemi) (NEM lecke)|LEKCSER|B2|🪤|A lecture on history.
+lesson|lecke, óra|LESZN|A1|📚|An English lesson.
+camping|kempingezés (NEM kemping hely)|KEMPING|A2|🪤|We went camping.
+campsite|kemping (hely)|KEMPSZÁJT|B1|⛺|A campsite by the lake.
+smoking|dohányzás (NEM szmoking)|SZMÓKING|A2|🪤|No smoking.
+dinner jacket|szmoking|DINER DZSEKIT|C1|🤵|He wore a dinner jacket.
+chips|sült krumpli (UK) (NEM chips)|CSIPSZ|A2|🪤|Fish and chips.
+mark|jegy, osztályzat; nyom (NEM márka)|MÁRK|B1|🪤|I got a good mark.
+blanket|takaró (NEM blanketta)|BLENKIT|A2|🪤|A warm blanket.
+form|űrlap, nyomtatvány|FORM|A2|📝|Fill in the form.
 `;
