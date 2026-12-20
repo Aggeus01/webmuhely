@@ -393,7 +393,7 @@ async function Gen(M: Meter, mode: string, body: Record<string, any>): Promise<a
                 return await Structured(M, BookPlanSchema, BASE_SYSTEM,
                     `Tervezz meg egy teljesen új, eredeti angol könyvet (graded reader) nyelvtanulóknak.\nSzint: ${lv}. Műfaj: ${s(body.genre, 30)}. Téma vagy ötlet: ${s(body.topic, 160) || "szabadon választott, izgalmas"}.\n` +
                     `Pontosan ${n} fejezet legyen, végig ívelő cselekménnyel, fordulatokkal és kerek befejezéssel. Ne használj létező könyvből, filmből vagy sorozatból vett szereplőt, helyszínt vagy cselekményt.\n` +
-                    `A fülszöveg és a fejezetcímek nyelve igazodjon a szinthez. ${BOOK_DEPTH[lv] || ""}`, 6000);
+                    `A fülszöveg és a fejezetcímek nyelve igazodjon a szinthez. ${BOOK_DEPTH[lv] || ""}${DramaHint(body.genre)}`, 6000);
             }
 
             case "gen_book_chapter": {
@@ -406,7 +406,7 @@ async function Gen(M: Meter, mode: string, body: Record<string, any>): Promise<a
                 const nPages = Math.max(5, Math.round(cw / 210));
                 const rules = ({ A1: "csak jelen idő, nagyon rövid mondatok, a leggyakoribb 600 szó", A2: "jelen és múlt idő, rövid mondatok, gyakori szavak", B1: "változatos igeidők, közepes mondatok", B2: "gazdag szókincs, összetett mondatok", C1: "irodalmi stílus, idiómák, árnyalt szókincs" } as Record<string, string>)[lv] || "";
                 return await Structured(M, BookChapterSchema, BASE_SYSTEM,
-                    `Egy eredeti angol könyvet írunk nyelvtanulóknak, fejezetenként.\nCím: ${s(body.title, 120)}. Szint: ${lv} (${rules}). Műfaj: ${s(body.genre, 30)}.\nSzereplők: ${s(body.characters, 800)}\n` +
+                    `Egy eredeti angol könyvet írunk nyelvtanulóknak, fejezetenként.\nCím: ${s(body.title, 120)}. Szint: ${lv} (${rules}). Műfaj: ${s(body.genre, 30)}.${DramaHint(body.genre)}\nSzereplők: ${s(body.characters, 800)}\n` +
                     `A teljes terv:\n${outline}\n\nAz előző oldal vége (adat, folytasd innen): <prev>${s(body.prev, 1500)}</prev>\n\n` +
                     `Most írd meg a(z) ${i + 1}. fejezetet ("${s(plan[i]?.title, 120)}"), kb. ${words} szóban, ${nPages} oldalra bontva (oldalanként ${Math.round(cw / nPages) - 30}-${Math.round(cw / nPages) + 40} szó). Sok párbeszéd, élő jelenetek. ` +
                     `Ne ismételd az előző fejezetet, ne írj fejezetcímet a szövegbe. ${i === plan.length - 1 ? "Ez az utolsó fejezet: zárd le a történetet." : "A fejezet végén legyen valami, ami miatt tovább akarunk olvasni."}\n` +
@@ -432,7 +432,9 @@ async function Gen(M: Meter, mode: string, body: Record<string, any>): Promise<a
 // levelfeladatot, vizsgafeladatot vagy hallasfeladatot. A beallitas: app_settings.data.autogen (Admin > Beallitasok).
 // A tetelek rogton jovahagyottak (status approved), az admin neven kerulnek a bankba, a koltseg az admin AI-hasznalatahoz szamit.
 const AUTO_DEFAULT = { on: false, per_day: { reading: 3, letter: 1, exam_part: 2, listening: 2 }, book_every: 2, levels: ["A1", "A2", "B1", "B2", "C1"] };
-const AUTO_GENRES: Record<string, string> = { horror: "Horror", fantasy: "Fantasy", crime: "Krimi", scifi: "Sci-fi", adventure: "Kaland", romance: "Romantikus", thriller: "Thriller", mystery: "Rejtély" };
+// Drama mufaj: rovid "AI drama-short" stilusu epizodfejezetek, mindegyik csavarral zarul (sajat cselekmeny).
+const DramaHint = (g: unknown) => /dr[aá]ma|drama/i.test(String(g || "")) ? "\nDráma műfaj: sok rövid epizódfejezet, mindegyik egy meglepő fordulattal (cliffhanger) záruljon; titkos örökös, bosszú, árulás, szerelem, gazdag család, megalázás és elégtétel; erős érzelmek, gyors párbeszédek. Minden szereplő, cím és cselekmény saját legyen." : "";
+const AUTO_GENRES: Record<string, string> = { horror: "Horror", fantasy: "Fantasy", crime: "Krimi", scifi: "Sci-fi", adventure: "Kaland", romance: "Romantikus", thriller: "Thriller", mystery: "Rejtély", drama: "Dráma" };
 const AUTO_EXAMS = ["LanguageCert", "ECL", "Origó", "BME", "Cambridge"];
 const Pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
 

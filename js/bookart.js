@@ -226,8 +226,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 export const GENRE_SCENE = {
     horror: 'night house fog moon', fantasy: 'dusk mountains forest dragon', crime: 'storm sea island lighthouse',
     scifi: 'night city', adventure: 'day forest hills map', romance: 'dusk lake pier figures', thriller: 'night city car', mystery: 'fog village',
+    drama: 'night city figures',
 };
-export const GENRE_COLOR = { horror: ['#1d2333', '#8fa3c7'], fantasy: ['#2c1f4a', '#f0c75e'], crime: ['#14283a', '#e8d9a8'], scifi: ['#0b1730', '#5ad1ff'], adventure: ['#1f3d2b', '#f4d27a'], romance: ['#4a1f33', '#ffc2d1'], thriller: ['#241414', '#ff6b5a'], mystery: ['#262433', '#c9c2ff'] };
+export const GENRE_COLOR = { horror: ['#1d2333', '#8fa3c7'], fantasy: ['#2c1f4a', '#f0c75e'], crime: ['#14283a', '#e8d9a8'], scifi: ['#0b1730', '#5ad1ff'], adventure: ['#1f3d2b', '#f4d27a'], romance: ['#4a1f33', '#ffc2d1'], thriller: ['#241414', '#ff6b5a'], mystery: ['#262433', '#c9c2ff'], drama: ['#2a0f1f', '#f5c451'] };
 
 // konyvborito (400x600): felul a cim, alatta a jelenet, alul a szint es a "kiado"
 // kesz jelenetek a tanari szerkesztohoz (magyar nev -> jelenet-kulcsszavak)
@@ -271,7 +272,7 @@ export function cover(b, art = {}) {
         <rect width="400" height="600" fill="${bg}"/>
         <svg x="0" y="190" width="400" height="330" viewBox="200 0 400 450" preserveAspectRatio="xMidYMid slice">${inner}</svg>
         <rect x="0" y="186" width="400" height="6" fill="${ac}"/>
-        <text x="200" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="${ac}">${esc((GENRE_SCENE[b.genre] ? ({ horror: 'HORROR', fantasy: 'FANTASY', crime: 'KRIMI', scifi: 'SCI-FI', adventure: 'KALAND', romance: 'ROMANTIKUS', thriller: 'THRILLER', mystery: 'REJTÉLY' })[b.genre] : ''))}</text>
+        <text x="200" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="${ac}">${esc((GENRE_SCENE[b.genre] ? ({ horror: 'HORROR', fantasy: 'FANTASY', crime: 'KRIMI', scifi: 'SCI-FI', adventure: 'KALAND', romance: 'ROMANTIKUS', thriller: 'THRILLER', mystery: 'REJTÉLY', drama: 'DRÁMA' })[b.genre] : ''))}</text>
         ${lines.map((l, i) => `<text x="200" y="${(lines.length > 2 ? 86 : 100) + i * (fs + 4)}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${fs}" fill="#fff">${esc(l)}</text>`).join('')}
         <rect x="0" y="520" width="400" height="80" fill="${bg}"/>
         <text x="200" y="556" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="${ac}">LINGUAPORT ORIGINALS</text>
