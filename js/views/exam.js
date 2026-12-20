@@ -39,7 +39,7 @@ export async function viewExams(main) {
             }).join('')}</div></div>`).join('')}
         <div class="lp-box" id="lp_xp"></div>
         <div class="lp-box"><h3><i class="fa-solid fa-robot text-danger me-2"></i>Új gyakorló feladatsor AI-val</h3>
-            <p class="small text-muted">Ha a fenti feladatokat már megoldottad, az AI bármelyik vizsga formátumában készít újat.</p>
+            <p class="small text-muted">Ha a fenti feladatokat már megoldottad, az AI bármelyik vizsga formátumában készít újat. Minden új feladat bekerül a <a href="#/bank/exam_part">közös feladatbankba</a>, ahol a korábbiakat is megtalálod.</p>
             ${!user || store.isDemo() ? '<div class="small text-muted">Ehhez be kell lépned (és az AI-t be kell állítani).</div>' : `<form id="lp_aigen" class="row g-2 align-items-end">
                 <div class="col-sm-3"><label class="form-label small">Vizsga</label><select class="form-select" name="exam">${EXAM_ORDER.map(e => `<option>${esc(e)}</option>`).join('')}</select></div>
                 <div class="col-sm-2"><label class="form-label small">Szint</label><select class="form-select" name="level">${LEVELS.map(l => `<option ${l === user.level ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
@@ -59,13 +59,22 @@ export async function viewExams(main) {
         try {
             const r = await store.aiCall('mock_part', { exam: f.exam.value, level: f.level.value, skill: f.skill.value });
             const part = PartFromAi(r, f.skill.value);
-            const exam = { id: 'x-ai', exam: f.exam.value, level: f.level.value, minutes: part.minutes, title: `${f.exam.value} ${f.level.value} – AI gyakorló`, intro: r.instructions_hu || '', parts: [part] };
-            sessionStorage.setItem(AI_KEY, JSON.stringify(exam));
-            localStorage.removeItem('lp_exam_x-ai');
-            location.hash = '#/exam/x-ai';
+            // a kozos bankba is mentjuk, hogy masok is gyakorolhassanak vele (admin jovahagyas utan)
+            try { await store.contentAdd({ kind: 'exam_part', level: f.level.value, topic: `${f.exam.value} · ${f.skill.value}`, title: part.title, data: { exam: f.exam.value, skill: f.skill.value, r } }); } catch (e2) { /* a bank tabla meg nincs letrehozva */ }
+            openExamPart({ exam: f.exam.value, level: f.level.value, skill: f.skill.value, r });
         } catch (ex) { msg.innerHTML = `<span class="text-danger">${esc(ex.message)}</span>`; }
         btn.disabled = false;
     });
+}
+
+// AI-val keszult (vagy a bankbol valasztott) feladatresz megnyitasa probavizsgakent
+export function openExamPart({ exam: name, level, skill, r }) {
+    const part = PartFromAi(r, skill);
+    const exam = { id: 'x-ai', exam: name, level, minutes: part.minutes, title: `${name} ${level} – AI gyakorló`, intro: r.instructions_hu || '', parts: [part] };
+    sessionStorage.setItem(AI_KEY, JSON.stringify(exam));
+    localStorage.removeItem('lp_exam_x-ai');
+    location.hash = '#/exam/x-ai';
+    if (location.hash === '#/exam/x-ai') window.dispatchEvent(new HashChangeEvent('hashchange'));
 }
 
 // ---------------- vizsgagyakorlo: kulon feladatok vizsgareszenkent ----------------
@@ -98,7 +107,7 @@ function PracticeBox(box, best, user) {
     Draw();
 }
 
-function PartFromAi(r, skill) {
+export function PartFromAi(r, skill) {
     const items = (r.items || []).map(it => (it.options && it.options.length > 1)
         ? { q: it.q, o: it.options, a: Math.max(0, Math.min(it.options.length - 1, it.answer_index | 0)), why: it.explain_hu }
         : { q: it.q, a: (it.answers || []).filter(Boolean), why: it.explain_hu });

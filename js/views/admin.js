@@ -14,6 +14,8 @@ export async function viewAdmin(main) {
     const mailOf = id => (users.find(x => x.id === id) || {}).email || '';
     const open = fb ? fb.filter(f => f.status !== 'kész').length : 0;
     main.innerHTML = `<div class="lp-page">
+        <div class="lp-box d-flex flex-wrap gap-2 align-items-center"><i class="fa-solid fa-layer-group"></i><b>Közös feladatbank</b><span class="small text-muted">Az AI-val kért új olvasmányokat, leveleket és vizsgafeladatokat itt hagyhatod jóvá:</span>
+            <a class="btn btn-sm btn-outline-secondary" href="#/bank/reading">Olvasmányok</a><a class="btn btn-sm btn-outline-secondary" href="#/bank/letter">Levelek</a><a class="btn btn-sm btn-outline-secondary" href="#/bank/exam_part">Vizsgafeladatok</a></div>
         <div class="lp-section-title"><i class="fa-solid fa-inbox"></i>Üzenetek, hibabejelentések ${open ? `<span class="badge text-bg-danger">${open} új</span>` : ''}</div>
         <div class="lp-box">${fb === null ? '<div class="small text-muted">Az üzenetekhez futtasd le a supabase/kapcsolat.sql fájlt az SQL Editorban.</div>'
             : fb.length ? fb.map(f => `<div class="lp-fb mb-2 ${f.status === 'kész' ? 'opacity-50' : ''}">

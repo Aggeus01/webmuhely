@@ -1,7 +1,7 @@
 // Tananyag lista es a modulok (nyelvtan, olvasas, iras, beszed) oldalai.
 import * as store from '../store.js';
 import { esc, toast, norm, speak, listen, canListen, levelBadge, wordCount } from '../ui.js';
-import { MODULES, TYPES, visibleModules, moduleById } from '../modules.js';
+import { MODULES, TYPES, visibleModules, moduleById, moduleFromItem } from '../modules.js';
 import { LEVELS, LEVEL_NAMES } from '../data/content.js';
 import { Tile } from './home.js';
 import { clickableText, showWordPop, SentenceOf } from '../wordpop.js';
@@ -28,6 +28,7 @@ export async function viewLearn(main, type) {
             <a class="lp-tile" href="#/learn/writing"><i class="fa-solid fa-envelope-open-text fa-lg mb-2 d-block"></i><b>Levélíró műhely</b><div class="small text-muted">panasz, foglalás, állás: mintalevelek, AI javítás</div></a>
             <a class="lp-tile" href="#/learn/reading"><i class="fa-solid fa-book-open fa-lg mb-2 d-block"></i><b>Történetek szintenként</b><div class="small text-muted">rövid olvasmányok A1–C1, kérdésekkel</div></a>
         </div>` : ''}
+        ${type === 'reading' || type === 'writing' ? `<div class="lp-box d-flex flex-wrap align-items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-danger"></i><span>Elfogyott? Az AI bármennyi újat ír a szintedre, és ezek a közös bankban maradnak.</span><a class="btn btn-sm btn-lp ms-auto" href="#/bank/${type === 'reading' ? 'reading' : 'letter'}">${type === 'reading' ? 'Új olvasmány AI-val' : 'Új levélfeladat AI-val'}</a></div>` : ''}
         ${hidden && user.role === 'student' ? `<p class="small text-muted"><i class="fa-solid fa-lock me-1"></i>${hidden} modul a szinted (${user.level}) felett van${user.only_assigned ? ', vagy a tanárod még nem osztotta ki' : ''}. Szintet a <a href="#/placement">szintfelmérővel</a> vagy a tanárodnál válthatsz.</p>` : ''}
         ${LEVELS.map(lv => {
             const ms = list.filter(m => m.level === lv);
@@ -40,12 +41,14 @@ export async function viewLearn(main, type) {
 }
 
 export async function viewModule(main, id) {
-    const m = moduleById(id);
+    let m = moduleById(id);
     const user = store.currentUser();
+    // a kozos bank feladatai (ai-<uuid>): ha meg nincs betoltve, lekerjuk
+    if (!m && /^ai-/.test(id)) { try { const it = await store.contentGet(id.slice(3)); if (it) m = moduleFromItem(it); } catch (e) { /* */ } }
     if (!m) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen modul.</div></div>'; return; }
     const visible = visibleModules(user, await store.assignmentsFor());
-    if (!visible.includes(m)) { main.innerHTML = '<div class="lp-page"><div class="lp-box"><i class="fa-solid fa-lock me-2"></i>Ez a modul még nem elérhető neked. A tanárod oszthatja ki, vagy a szinted emelésével nyílik meg.</div></div>'; return; }
-    const head = `<a href="#/learn/${m.type}" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>${TYPES[m.type].name}</a>
+    if (!m.ai && !visible.includes(m)) { main.innerHTML = '<div class="lp-page"><div class="lp-box"><i class="fa-solid fa-lock me-2"></i>Ez a modul még nem elérhető neked. A tanárod oszthatja ki, vagy a szinted emelésével nyílik meg.</div></div>'; return; }
+    const head = `<a href="${m.ai ? (m.type === "writing" ? "#/bank/letter" : "#/bank/reading") : "#/learn/" + m.type}" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>${TYPES[m.type].name}</a>
         <h2 class="mt-2 mb-1" style="font-weight:700">${esc(m.title)}</h2><div class="mb-3 text-muted">${levelBadge(m.level)} ${esc(m.sub || '')}</div>`;
     if (m.type === 'grammar') return Grammar(main, m, head);
     if (m.type === 'reading') return Reading(main, m, head);

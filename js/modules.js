@@ -27,7 +27,21 @@ export const MODULES = [
     ...SPEAKING.map(m => ({ ...m, type: 'speaking' })),
 ];
 
+// a kozos bankbol (AI-val generalt) megnyitott feladatok: ai-<uuid> azonositoval
+const EXTRA = new Map();
+export function moduleFromItem(it) {
+    const d = it.data || {};
+    const id = 'ai-' + it.id;
+    const m = it.kind === 'letter'
+        ? { id, type: 'writing', level: it.level, title: it.title, sub: 'AI-val készült levélfeladat', task: d.task_hu, taskEn: d.task_en, min: d.min, max: d.max, phrases: d.phrases || [], model: d.model, icon: 'fa-envelope', ai: true }
+        : { id, type: 'reading', level: it.level, title: it.title, sub: d.sub_hu || 'AI-val készült olvasmány', text: d.text || '', icon: 'fa-book-open', story: true, ai: true,
+            questions: (d.questions || []).filter(q => q.options && q.options.length > 1).map(q => ({ q: q.q, options: q.options, a: q.options[Math.max(0, Math.min(q.options.length - 1, q.answer_index | 0))] })) };
+    EXTRA.set(id, m);
+    return m;
+}
+
 export function moduleById(id) {
+    if (EXTRA.has(id)) return EXTRA.get(id);
     const m = MODULES.find(x => x.id === id);
     if (m || !/^x-/.test(String(id))) return m;
     // probavizsga (vagy annak egy resze: x-lc-b2/w1)

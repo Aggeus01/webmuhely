@@ -434,3 +434,35 @@ export async function feedbackSetStatus(id, status) {
     const { error } = await sb.from('feedback').update({ status }).eq('id', id);
     if (error) throw error;
 }
+
+// ---------- kozos feladatbank (AI-val generalt olvasmanyok, levelfeladatok, vizsgafeladatok) ----------
+function DemoContent(db) { if (!db.content) db.content = []; return db.content; }
+export async function contentList(kind) {
+    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
+    const { data, error } = await sb.from('content_items').select('id,kind,level,topic,title,status,created_by,created_at').eq('kind', kind).order('created_at', { ascending: false }).limit(1000);
+    if (error) throw error;
+    return data;
+}
+export async function contentGet(id) {
+    if (DEMO_MODE) return DemoContent(DemoDb()).find(c => c.id === id) || null;
+    const { data, error } = await sb.from('content_items').select('*').eq('id', id).maybeSingle();
+    if (error) throw error;
+    return data;
+}
+export async function contentAdd(item) {
+    const row = { ...item, status: me.role === 'admin' ? 'approved' : 'pending' };
+    if (DEMO_MODE) { const db = DemoDb(); const r = { id: Uid(), created_by: me.id, created_at: Now(), ...row }; DemoContent(db).push(r); DemoSave(db); return r; }
+    const { data, error } = await sb.from('content_items').insert(row).select().single();
+    if (error) throw error;
+    return data;
+}
+export async function contentSetStatus(id, status) {
+    if (DEMO_MODE) { const db = DemoDb(); const c = DemoContent(db).find(x => x.id === id); if (c) c.status = status; DemoSave(db); return; }
+    const { error } = await sb.from('content_items').update({ status }).eq('id', id);
+    if (error) throw error;
+}
+export async function contentRemove(id) {
+    if (DEMO_MODE) { const db = DemoDb(); db.content = DemoContent(db).filter(x => x.id !== id); DemoSave(db); return; }
+    const { error } = await sb.from('content_items').delete().eq('id', id);
+    if (error) throw error;
+}

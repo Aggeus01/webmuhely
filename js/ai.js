@@ -17,6 +17,8 @@ const PAGES = [
     ['#/learn/writing', 'Levélírás', 'level iras email panasz foglalas allas'],
     ['#/learn/speaking', 'Beszéd', 'beszed szobeli kiejtes mikrofon'],
     ['#/speak', 'Beszédgyakorló (vizsgatémák, képleírás, szerepjáték)', 'beszed szobeli beszelgetes szerepjatek kepleiras kiejtes mikrofon'],
+    ['#/bank/reading', 'Közös feladatbank: AI-val írt olvasmányok', 'uj olvasmany tortenet ai bank generalas'],
+    ['#/bank/letter', 'Közös feladatbank: AI-val írt levélfeladatok', 'uj level feladat ai bank'],
     ['#/drill', 'Végtelen mondatgyakorló (szórend, igeidők)', 'szorend mondat gyakorlo gyakorlas igeido kerdes tagadas'],
     ['#/verbs', 'Rendhagyó igék', 'rendhagyo ige igek went gone'],
     ['#/glossary', 'Szószedetem', 'szoszedet szavak szotar'],
