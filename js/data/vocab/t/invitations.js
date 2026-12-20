@@ -1,0 +1,18 @@
+// invitations. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+Are you free on ...?|Ráérsz ...-n?|ÁR JÚ FRÍ ON|A2|📅|Are you free on Saturday?
+Would you like to come?|Lenne kedved eljönni?|VUD JÚ LÁJK TU KAM|A2|🎉|We're having a party. Would you like to come?
+How about ...?|Mit szólnál ...-hoz?|HAU EBAUT|A2|💡|How about a film tonight?
+Let's meet at ...|Találkozzunk ...-kor.|LETSZ MÍT ET|A1|🕖|Let's meet at seven.
+I'd love to!|Nagyon szívesen!|ÁJD LAV TU|A2|😍|Dinner on Friday? I'd love to!
+Sorry, I can't make it.|Sajnos nem tudok eljönni.|SZORI ÁJ KÁNT MÉJK IT|B1|😕|Sorry, I can't make it on Sunday.
+Maybe another time.|Talán máskor.|MÉJBI ENADZER TÁJM|A2|🔜|I'm busy tonight. Maybe another time.
+What time suits you?|Mikor jó neked?|VOT TÁJM SZÚTSZ JÚ|B1|🕒|What time suits you best?
+Shall we say ...?|Mondjuk ...?|SÁL VÍ SZÉJ|B1|🤝|Shall we say eight o'clock?
+I'll pick you up.|Érted megyek.|ÁJL PIK JÚ AP|A2|🚗|I'll pick you up at seven.
+Count me in!|Benne vagyok!|KAUNT MÍ IN|B2|🙌|A trip to the lake? Count me in!
+Something's come up.|Közbejött valami.|SZAMTINGZ KAM AP|B2|⚠️|I'm sorry, something's come up.
+Can we reschedule?|Áttehetjük másik időpontra?|KEN VÍ RÍSEDJÚL|B2|🔁|Can we reschedule for next week?
+It's a date!|Megbeszéltük!|ITSZ E DÉJT|B1|✅|Friday at eight? It's a date!
+Bring a friend.|Hozz magaddal egy barátot.|BRING E FREND|A2|👫|Bring a friend if you want.
+`;

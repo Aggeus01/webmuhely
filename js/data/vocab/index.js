@@ -29,6 +29,9 @@ export const VOCAB_GROUPS = [
         { id: 'airport', name: 'Reptéren (mondatok)', emoji: '🛫' },
         { id: 'interview', name: 'Állásinterjú (mondatok)', emoji: '🤝' },
         { id: 'opinions', name: 'Vélemény, vita (mondatok)', emoji: '🗣️' },
+        { id: 'smalltalk', name: 'Ismerkedés, small talk (mondatok)', emoji: '☕' },
+        { id: 'invitations', name: 'Meghívás, megbeszélés (mondatok)', emoji: '📅' },
+        { id: 'apologies', name: 'Bocsánatkérés, köszönet (mondatok)', emoji: '🙏' },
         { id: 'relationships', name: 'Kapcsolatok, szerelem, barátság', emoji: '💞' },
         { id: 'personality', name: 'Személyiség, jellem', emoji: '🧠' },
     ] },
@@ -40,6 +43,7 @@ export const VOCAB_GROUPS = [
     ] },
     { group: 'Természet', items: [
         { id: 'animals', name: 'Állatok', emoji: '🐾' },
+        { id: 'pets', name: 'Háziállatok, gondozás', emoji: '🐕' },
         { id: 'nature', name: 'Természet, táj', emoji: '🌳' },
         { id: 'sea', name: 'Tenger, hajózás, vízi élet', emoji: '⚓' },
         { id: 'garden', name: 'Kert, mezőgazdaság', emoji: '🌻' },
@@ -49,6 +53,7 @@ export const VOCAB_GROUPS = [
     { group: 'Város, utazás', items: [
         { id: 'city', name: 'Város, épületek', emoji: '🏙️' },
         { id: 'transport', name: 'Közlekedés', emoji: '🚌' },
+        { id: 'driving', name: 'Autózás, vezetés', emoji: '🚗' },
         { id: 'travel', name: 'Utazás, szállás', emoji: '✈️' },
         { id: 'countries', name: 'Országok, nyelvek', emoji: '🌍' },
         { id: 'geography', name: 'Földrajz, térkép, domborzat', emoji: '🗺️' },
