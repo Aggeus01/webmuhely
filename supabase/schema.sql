@@ -461,8 +461,8 @@ insert into public.app_settings (id, data) values (1, '{
   "ai": {
     "budget_usd": 30,
     "roles": {
-      "student": {"total": 60, "chat": 40, "word": 40, "check_text": 10, "exercises": 10, "check_sentence": 20, "gen_reading": 3, "gen_letter": 3, "mock_part": 3, "gen_book_plan": 1, "gen_book_chapter": 20},
-      "teacher": {"total": 200, "chat": 100, "word": 100, "check_text": 40, "exercises": 30, "check_sentence": 40, "gen_reading": 15, "gen_letter": 15, "mock_part": 15, "gen_book_plan": 3, "gen_book_chapter": 48},
+      "student": {"total": 60, "chat": 40, "word": 40, "check_text": 10, "exercises": 10, "check_sentence": 20, "gen_reading": 3, "gen_letter": 3, "mock_part": 3, "gen_book_plan": 1, "gen_book_chapter": 30},
+      "teacher": {"total": 200, "chat": 100, "word": 100, "check_text": 40, "exercises": 30, "check_sentence": 40, "gen_reading": 15, "gen_letter": 15, "mock_part": 15, "gen_book_plan": 3, "gen_book_chapter": 80},
       "admin": {"total": -1}
     }
   },

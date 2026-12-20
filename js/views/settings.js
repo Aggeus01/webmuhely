@@ -8,8 +8,8 @@ import { FEATURES } from '../features.js';
 export const AI_DEFAULTS = {
     budget_usd: 30,
     roles: {
-        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 20, photo_words: 5, oral_turn: 40, oral_score: 4, mark_writing: 6, mirror: 20, hunglish: 6, self_pack: 2, teach_back: 30 },
-        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 48, photo_words: 20, oral_turn: 120, oral_score: 15, mark_writing: 30, mirror: 60, hunglish: 20, self_pack: 6, teach_back: 80 },
+        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 30, photo_words: 5, oral_turn: 40, oral_score: 4, mark_writing: 6, mirror: 20, hunglish: 6, self_pack: 2, teach_back: 30 },
+        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 80, photo_words: 20, oral_turn: 120, oral_score: 15, mark_writing: 30, mirror: 60, hunglish: 20, self_pack: 6, teach_back: 80 },
         admin: { total: -1 },
     },
 };
@@ -25,7 +25,7 @@ export const AI_MODES = [
     ['gen_letter', 'Új levélfeladat', [500, 2000]],
     ['mock_part', 'Új vizsgafeladat', [700, 3000]],
     ['gen_book_plan', 'Új könyv (terv)', [600, 1500]],
-    ['gen_book_chapter', 'Könyvfejezet (12 kell egy könyvhöz)', [1800, 2500]],
+    ['gen_book_chapter', 'Könyvfejezet (A1: 12, C1: 26 kell egy könyvhöz)', [2500, 4500]],
     ['photo_words', 'Fotóból szókártya (képfelismerés)', [1500, 1200]],
     ['oral_turn', 'AI szóbeli vizsgáztató: egy kérdés (egy vizsga kb. 12-16)', [900, 120]],
     ['oral_score', 'AI szóbeli vizsga pontozása', [3500, 1500]],
