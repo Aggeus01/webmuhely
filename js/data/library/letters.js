@@ -457,4 +457,598 @@ I'll send you some photos!
 Love,
 Réka`,
 },
+// ================================================================ B1
+{
+    id: 'wl-b1-complaint-restaurant', level: 'B1', icon: 'fa-utensils', type: 'panaszlevél', ...F,
+    title: 'Panasz egy étteremre (hivatalos)', sub: 'Levélíró műhely · hivatalos · 120–150 szó',
+    input: { kind: 'Az étterem hirdetése', text: `THE GOLDEN SPOON
+Celebrate with us! Fresh local food, friendly service, and a free dessert for every birthday guest.
+Book a table online or call us. Manager: Mr Paul Hughes` },
+    taskEn: `You celebrated your birthday at The Golden Spoon, but you were disappointed. Write a letter of complaint to the manager. In your letter:
+• say when you went there and why
+• describe the problems with the food and the service
+• mention what the advertisement promised
+• say what you expect the restaurant to do`,
+    task: 'A Golden Spoon étteremben ünnepelted a születésnapod, de csalódtál. Írj panaszlevelet: mikor és miért voltál ott, mi volt a baj az étellel és a kiszolgálással, mit ígért a hirdetés, és mit vársz.',
+    min: 120, max: 150,
+    phrases: [
+        ['Dear Mr Hughes,', 'Tisztelt Hughes úr!'],
+        ['I am writing to complain about the meal I had at your restaurant on…', 'Azért írok, hogy panaszt tegyek az éttermükben … elfogyasztott vacsora miatt.'],
+        ['We had to wait for over an hour.', 'Több mint egy órát kellett várnunk.'],
+        ['The food was cold and the waiter was rude.', 'Az étel hideg volt, és a pincér udvariatlan volt.'],
+        ['Your advertisement promised…, however…', 'A hirdetésük azt ígérte, hogy…, azonban…'],
+        ['I was extremely disappointed.', 'Rendkívül csalódott voltam.'],
+        ['I would appreciate a refund / a voucher.', 'Értékelném, ha visszatérítenék az árat / utalványt adnának.'],
+        ['Yours sincerely,', 'Tisztelettel, (névvel megszólítás után)'],
+    ],
+    template: `Dear ___,
+
+I am writing to complain about the ___ I had at your restaurant on ___. I went there to ___.
+
+Unfortunately, there were several problems. First of all, ___. In addition, ___.
+
+Your advertisement promised ___. However, ___.
+
+I was extremely disappointed. I would appreciate ___.
+
+I look forward to hearing from you.
+
+Yours sincerely,
+___`,
+    model: `Dear Mr Hughes,
+
+I am writing to complain about the dinner I had at your restaurant on 14 March. I went there with six friends to celebrate my thirtieth birthday.
+
+Unfortunately, there were several problems. First of all, we had to wait for over an hour for our main course, and when it finally arrived, my steak was cold. In addition, the waiter was rude when we asked about the delay.
+
+Your advertisement promised friendly service and a free dessert for birthday guests. However, nobody offered us a dessert, and when I mentioned it, the waiter simply said it was "not possible tonight".
+
+I was extremely disappointed, because it was a special evening for me. I would appreciate a partial refund or a voucher for another meal.
+
+I look forward to hearing from you.
+
+Yours sincerely,
+Horváth Eszter`,
+},
+{
+    id: 'wl-b1-complaint-friend', level: 'B1', icon: 'fa-face-angry', type: 'beszámoló rossz élményről', ...I,
+    title: 'Egy rossz nyaralás – levél barátnak (baráti)', sub: 'Levélíró műhely · baráti · 120–150 szó',
+    input: { kind: 'E-mail a barátodtól', text: `Hi!
+You're back from your holiday in Spain! How was it? Your photos on Instagram look amazing. I'm thinking of booking the same hotel for August – would you recommend it?
+Speak soon,
+Laura` },
+    taskEn: `Reply to Laura. In your email:
+• thank her for her email
+• explain that the holiday was not as good as the photos
+• describe two problems you had
+• give her advice about the hotel`,
+    task: 'Laura a spanyol nyaralásodról kérdez, és ugyanazt a szállodát foglalná. Írd meg, hogy nem volt olyan jó, mint a fotók, írj két problémát, és adj tanácsot.',
+    min: 120, max: 150,
+    phrases: [
+        ['Thanks for your email – it was great to hear from you!', 'Köszi az e-mailt, jó volt hallani felőled!'],
+        ['To be honest, the holiday wasn\'t as good as it looks.', 'Őszintén szólva a nyaralás nem volt olyan jó, mint amilyennek látszik.'],
+        ['The photos don\'t show…', 'A fotókon nem látszik…'],
+        ['The worst thing was…', 'A legrosszabb az volt, hogy…'],
+        ['On top of that,…', 'Ráadásul…'],
+        ['If I were you, I wouldn\'t book that hotel.', 'A helyedben nem foglalnám azt a szállodát.'],
+        ['You\'d be better off staying in…', 'Jobban járnál, ha … szállnál meg.'],
+        ['Let me know what you decide!', 'Írd meg, mit döntöttél!'],
+    ],
+    template: `Hi ___,
+
+Thanks for your email – it was great to hear from you!
+
+To be honest, the holiday wasn't as good as the photos. The worst thing was ___. On top of that, ___.
+
+It wasn't all bad, though: ___.
+
+If I were you, I wouldn't ___. You'd be better off ___.
+
+Let me know what you decide!
+Love,
+___`,
+    model: `Hi Laura,
+
+Thanks for your email – it was great to hear from you!
+
+To be honest, the holiday wasn't as good as the photos. The worst thing was the noise: there was a nightclub next to the hotel, and the music didn't stop until four in the morning. On top of that, the "sea view" from our room was actually a view of the car park, with a tiny piece of blue sea in the corner!
+
+It wasn't all bad, though. The beach was lovely and the local restaurants were cheap and delicious.
+
+If I were you, I wouldn't book the Hotel Sol. You'd be better off staying in the old town, which is quieter and only ten minutes from the beach. I can send you the name of a nice apartment there.
+
+Let me know what you decide!
+Love,
+Bea`,
+},
+{
+    id: 'wl-b1-advice-friend', level: 'B1', icon: 'fa-lightbulb', type: 'tanácsadó levél', ...I,
+    title: 'Tanács egy barátnak (baráti)', sub: 'Levélíró műhely · baráti · 120–150 szó',
+    input: { kind: 'E-mail a barátodtól', text: `Hi,
+I need your help! I'm coming to Hungary to study for a semester, and I'm really nervous. I don't speak any Hungarian, I don't know anyone, and I've got a small budget. What should I do? Any tips?
+Thanks!
+Ben` },
+    taskEn: `Reply to Ben's email. In your email:
+• tell him not to worry
+• give advice about learning the language
+• suggest how he can meet people
+• give tips on saving money`,
+    task: 'Ben egy félévre Magyarországra jön tanulni, és aggódik. Nyugtasd meg, adj tanácsot a nyelvtanulásról, az ismerkedésről és a spórolásról.',
+    min: 120, max: 150,
+    phrases: [
+        ['Don\'t worry – you\'ll love it here!', 'Ne aggódj, imádni fogod!'],
+        ['Why don\'t you…?', 'Miért nem …?'],
+        ['You should / You could…', '…-nod kellene / …-hatnál'],
+        ['It\'s a good idea to…', 'Jó ötlet …'],
+        ['If I were you, I would…', 'A helyedben én…'],
+        ['Another tip is to…', 'Egy másik tipp, hogy…'],
+        ['Make sure you…', 'Feltétlenül…'],
+        ['I can\'t wait to show you around!', 'Alig várom, hogy körbevezesselek!'],
+    ],
+    template: `Hi ___,
+
+Thanks for your email. Don't worry – ___!
+
+First of all, ___. You could ___. It's a good idea to ___.
+
+If you want to meet people, why don't you ___?
+
+As for money, make sure you ___. Another tip is to ___.
+
+I can't wait to ___!
+Best wishes,
+___`,
+    model: `Hi Ben,
+
+Thanks for your email. Don't worry – you'll love it here, and a lot of people speak English, especially young people.
+
+First of all, learn a few basic words before you come, like "köszönöm" (thank you) and "szia" (hi). People will be very happy if you try. You could also download a language app and practise for ten minutes every day.
+
+If you want to meet people, why don't you join a sports club or the university's international student group? They organise trips and parties every week.
+
+As for money, make sure you get a student card, because it gives you cheap public transport and discounts in museums. Another tip is to buy food at the market instead of the supermarket.
+
+I can't wait to show you around Budapest!
+Best wishes,
+Ádám`,
+},
+{
+    id: 'wl-b1-apology-formal', level: 'B1', icon: 'fa-handshake', type: 'bocsánatkérés', ...F,
+    title: 'Bocsánatkérés egy elmaradt időpont miatt (hivatalos)', sub: 'Levélíró műhely · hivatalos · 120–150 szó',
+    input: { kind: 'E-mail a nyelviskolától', text: `Dear Student,
+You were booked for a speaking test with Mrs Anderson yesterday at 3 pm, but you did not attend. Please note that missed tests cannot normally be repeated free of charge. If there was a serious reason, please contact us within 3 days.
+Student Office, Oxbridge Language Centre` },
+    taskEn: `You missed your speaking test. Write a letter to the Student Office. In your letter:
+• apologise for missing the test
+• explain the reason
+• ask if you can take the test again
+• suggest a time when you are available`,
+    task: 'Lemaradtál a szóbeli tesztről. Írj levelet a tanulmányi irodának: kérj bocsánatot, magyarázd meg az okát, kérdezd meg, megismételheted-e, és javasolj időpontot.',
+    min: 120, max: 150,
+    phrases: [
+        ['I am writing to apologise for missing…', 'Azért írok, hogy bocsánatot kérjek, amiért lemaradtam…'],
+        ['Unfortunately, I was unable to attend because…', 'Sajnos nem tudtam megjelenni, mert…'],
+        ['I had no way of letting you know.', 'Nem volt módom értesíteni Önöket.'],
+        ['I would be very grateful if I could…', 'Nagyon hálás lennék, ha…'],
+        ['I am available on… / at any time after…', 'Ráérek …-n / … után bármikor.'],
+        ['I can send you a doctor\'s certificate.', 'Tudok küldeni orvosi igazolást.'],
+        ['I apologise again for any inconvenience.', 'Még egyszer elnézést a kellemetlenségért.'],
+        ['Yours faithfully,', 'Tisztelettel,'],
+    ],
+    template: `Dear Sir or Madam,
+
+I am writing to apologise for missing my ___ on ___.
+
+Unfortunately, I was unable to attend because ___. ___.
+
+I would be very grateful if I could ___. I can ___ if necessary.
+
+I am available ___.
+
+I apologise again for any inconvenience.
+
+Yours faithfully,
+___`,
+    model: `Dear Sir or Madam,
+
+I am writing to apologise for missing my speaking test with Mrs Anderson yesterday at 3 pm.
+
+Unfortunately, I was unable to attend because my train broke down between two stations, and we had to wait for more than two hours. My phone battery was also dead, so I had no way of letting you know.
+
+I would be very grateful if I could take the test again, as I need the certificate for a job application. I can send you a confirmation from the railway company about the delay if necessary.
+
+I am available every afternoon next week, and also on Saturday morning.
+
+I apologise again for any inconvenience.
+
+Yours faithfully,
+Nagy Dániel`,
+},
+{
+    id: 'wl-b1-recommend-friend', level: 'B1', icon: 'fa-thumbs-up', type: 'ajánló levél', ...I,
+    title: 'Ajánlás egy barátnak: hova menjen? (baráti)', sub: 'Levélíró műhely · baráti · 120–150 szó',
+    input: { kind: 'E-mail a barátodtól', text: `Hi!
+My parents and I are visiting Hungary in July for five days. We want to see Budapest but also something outside the city. Where should we go? What should we eat? Is there anything we should avoid?
+Thanks a lot,
+Sophie` },
+    taskEn: `Reply to Sophie. In your email:
+• recommend places to visit in Budapest
+• recommend a day trip outside the city
+• recommend some Hungarian food
+• warn her about one thing`,
+    task: 'Sophie a szüleivel jön Magyarországra. Ajánlj helyeket Budapesten, egy egynapos kirándulást, magyar ételeket, és figyelmeztesd valamire.',
+    min: 120, max: 150,
+    phrases: [
+        ['You definitely have to see…', 'Feltétlenül meg kell nézned…'],
+        ['I\'d highly recommend…', 'Nagyon ajánlom…'],
+        ['It\'s well worth visiting.', 'Nagyon megéri meglátogatni.'],
+        ['If you have a free day, you could go to…', 'Ha van egy szabad napotok, elmehetnétek …-ba/be.'],
+        ['You must try…', 'Muszáj megkóstolnod…'],
+        ['One thing to be careful about is…', 'Egy dologra figyelj oda:…'],
+        ['Have a fantastic trip!', 'Fantasztikus utat!'],
+    ],
+    template: `Hi ___,
+
+Great news that you're coming to Hungary!
+
+In Budapest, you definitely have to see ___. I'd also recommend ___, because ___.
+
+If you have a free day, you could go to ___. It's well worth visiting because ___.
+
+As for food, you must try ___ and ___.
+
+One thing to be careful about is ___.
+
+Have a fantastic trip!
+___`,
+    model: `Hi Sophie,
+
+Great news that you're coming to Hungary!
+
+In Budapest, you definitely have to see the Parliament and the view from Fisherman's Bastion. I'd also recommend a relaxing afternoon in one of the thermal baths, because it's a very Hungarian experience.
+
+If you have a free day, you could take a train to Szentendre. It's a small, colourful town by the Danube, only forty minutes from the city, and it's full of galleries and cafés.
+
+As for food, you must try fisherman's soup and lángos, which is fried dough with sour cream and cheese. It's not healthy, but it's delicious!
+
+One thing to be careful about is taxis: always use an official company or an app, or you might pay far too much.
+
+Have a fantastic trip!
+Viki`,
+},
+{
+    id: 'wl-b1-invitation-formal', level: 'B1', icon: 'fa-envelope-open', type: 'hivatalos meghívó', ...F,
+    title: 'Meghívó egy iskolai rendezvényre (hivatalos)', sub: 'Levélíró műhely · hivatalos · 120–150 szó',
+    input: { kind: 'Üzenet az igazgatótól', text: `To the Student Council:
+Our school is 50 years old this year! Please invite a famous former student to our anniversary celebration on 12 May. We suggest Dr Mark Fenton, the scientist, who studied here in the 1990s. Write to him in English, as he now lives in the UK.
+Principal` },
+    taskEn: `You are a member of the student council. Write a letter to Dr Mark Fenton. In your letter:
+• introduce yourself and explain why you are writing
+• give details of the event (date, time, programme)
+• ask him to give a short talk
+• explain how the school can help with travel and accommodation`,
+    task: 'A diákönkormányzat tagjaként hívd meg Dr Mark Fentont, az iskola egykori diákját az 50 éves évfordulóra: mutatkozz be, add meg a részleteket, kérd meg egy rövid előadásra, és írd meg, miben segít az iskola.',
+    min: 120, max: 150,
+    phrases: [
+        ['Dear Dr Fenton,', 'Tisztelt Dr Fenton!'],
+        ['I am writing on behalf of the student council of…', 'A … diákönkormányzata nevében írok.'],
+        ['We would be honoured if you could attend…', 'Megtiszteltetés lenne számunkra, ha részt venne…'],
+        ['The celebration will take place on… at…', 'Az ünnepség …-án … órakor lesz.'],
+        ['The programme will include…', 'A program része lesz…'],
+        ['Would you be willing to give a short talk about…?', 'Vállalna egy rövid előadást …-ról/ről?'],
+        ['The school will cover your travel expenses and accommodation.', 'Az iskola fedezi az utazási és szállásköltségeit.'],
+        ['We very much hope you will be able to join us.', 'Nagyon reméljük, hogy el tud jönni.'],
+    ],
+    template: `Dear ___,
+
+My name is ___ and I am writing on behalf of ___. ___, and we would be honoured if you could attend ___.
+
+The celebration will take place on ___ at ___. The programme will include ___.
+
+Would you be willing to give a short talk about ___?
+
+The school will ___.
+
+We very much hope you will be able to join us.
+
+Yours sincerely,
+___`,
+    model: `Dear Dr Fenton,
+
+My name is Kiss Anna and I am writing on behalf of the student council of Petőfi Secondary School. This year our school is celebrating its fiftieth anniversary, and we would be honoured if you could attend the celebration as our special guest.
+
+The celebration will take place on 12 May at 10 am in the school hall. The programme will include speeches, a concert by the school choir and an exhibition of old photos.
+
+Would you be willing to give a short talk about your life as a scientist and your memories of the school? Our students would find it very inspiring.
+
+The school will pay for your flight and book a hotel room for you in the town centre for two nights.
+
+We very much hope you will be able to join us.
+
+Yours sincerely,
+Kiss Anna`,
+},
+{
+    id: 'wl-b1-invitation-friend', level: 'B1', icon: 'fa-campground', type: 'meghívó', ...I,
+    title: 'Meghívó egy közös nyaralásra (baráti)', sub: 'Levélíró műhely · baráti · 120–150 szó',
+    input: { kind: 'Üzenet a barátodtól', text: `Hey! I've just finished my exams and I've got two free weeks in August. I really want to do something fun and active, but I don't have any plans yet. Any ideas?
+Mia` },
+    taskEn: `Write an email to Mia and invite her to go on holiday with you. In your email:
+• suggest where to go and why
+• describe what you could do there
+• explain the travel and accommodation plans
+• ask her to reply by a certain date`,
+    task: 'Hívd meg Miát egy közös nyaralásra: hova és miért, mit csinálhatnátok, hogyan utaznátok és hol aludnátok, és kérd, hogy egy adott időpontig válaszoljon.',
+    min: 120, max: 150,
+    phrases: [
+        ['I\'ve got a great idea!', 'Van egy szuper ötletem!'],
+        ['How about coming with me to…?', 'Mit szólnál, ha eljönnél velem …-ba/be?'],
+        ['It would be perfect for us because…', 'Tökéletes lenne nekünk, mert…'],
+        ['We could go hiking / canoeing / cycling.', 'Túrázhatnánk / kenuzhatnánk / bringázhatnánk.'],
+        ['My uncle has a cottage there, so…', 'A nagybátyámnak van ott egy házikója, így…'],
+        ['It wouldn\'t cost much.', 'Nem kerülne sokba.'],
+        ['Could you let me know by Friday?', 'Pénteking szólnál?'],
+    ],
+    template: `Hi ___,
+
+Congratulations on finishing your exams! I've got a great idea: how about coming with me to ___? It would be perfect for us because ___.
+
+We could ___ during the day, and in the evenings we could ___.
+
+We could travel by ___. As for accommodation, ___, so it wouldn't cost much.
+
+Could you let me know by ___?
+Love,
+___`,
+    model: `Hi Mia,
+
+Congratulations on finishing your exams! I've got a great idea: how about coming with me to the Őrség in western Hungary for a week? It would be perfect for us because it's green, quiet and full of things to do outdoors.
+
+We could go cycling and canoeing during the day, and in the evenings we could cook outside and look at the stars. There's also a lake where you can swim.
+
+We could travel by train to Szombathely, and my uncle would pick us up from the station. As for accommodation, he has a small wooden cottage there, so it wouldn't cost much at all.
+
+Could you let me know by Friday? My uncle needs to know how many people are coming.
+Love,
+Zsuzsi`,
+},
+{
+    id: 'wl-b1-cancel-booking', level: 'B1', icon: 'fa-calendar-xmark', type: 'foglalás módosítása', ...F,
+    title: 'Foglalás módosítása (hivatalos)', sub: 'Levélíró műhely · hivatalos · 120–150 szó',
+    input: { kind: 'Visszaigazolás', text: `BOOKING CONFIRMATION – Alpine View Apartments, Austria
+Guest: [your name] · Apartment for 4 people
+Arrival: 20 February · Departure: 27 February
+Free changes up to 14 days before arrival. Cancellation after that: 50% fee.` },
+    taskEn: `You need to change your booking. Write to the apartment owner. In your letter:
+• give your booking details
+• explain why you need to change the dates
+• suggest new dates
+• ask about one more thing (e.g. ski hire, parking)`,
+    task: 'Módosítanod kell a foglalásod. Add meg a foglalás adatait, írd meg, miért kell változtatni, javasolj új dátumot, és kérdezz meg még egy dolgot.',
+    min: 120, max: 150,
+    phrases: [
+        ['I am writing regarding my booking for…', 'A … foglalásommal kapcsolatban írok.'],
+        ['I am afraid I need to change the dates.', 'Attól tartok, módosítanom kell a dátumokat.'],
+        ['due to an unexpected change at work', 'egy váratlan munkahelyi változás miatt'],
+        ['Would it be possible to move the booking to…?', 'Át lehetne tenni a foglalást …-ra/re?'],
+        ['According to your conditions, …', 'A feltételeik szerint…'],
+        ['I would also like to know whether…', 'Azt is szeretném megtudni, hogy…'],
+        ['Thank you in advance for your help.', 'Előre is köszönöm a segítségét.'],
+    ],
+    template: `Dear ___,
+
+I am writing regarding my booking for ___ from ___ to ___.
+
+I am afraid I need to change the dates due to ___.
+
+Would it be possible to move the booking to ___? According to your conditions, ___.
+
+I would also like to know whether ___.
+
+Thank you in advance for your help.
+
+Yours sincerely,
+___`,
+    model: `Dear Mr Huber,
+
+I am writing regarding my booking for an apartment for four people from 20 to 27 February.
+
+I am afraid I need to change the dates due to an unexpected change at work: my company has scheduled an important conference for that week, and I have to attend it.
+
+Would it be possible to move the booking to 6–13 March? According to your conditions, changes are free up to fourteen days before arrival, so I hope this will not be a problem. If those dates are not available, we would also be happy with any week in March.
+
+I would also like to know whether there is a ski hire shop near the apartments, and whether we can book equipment in advance.
+
+Thank you in advance for your help.
+
+Yours sincerely,
+Varga Tamás`,
+},
+{
+    id: 'wl-b1-congratulations', level: 'B1', icon: 'fa-trophy', type: 'gratuláció', ...I,
+    title: 'Gratuláció egy barátnak (baráti)', sub: 'Levélíró műhely · baráti · 120–150 szó',
+    input: { kind: 'Üzenet a barátodtól', text: `Guess what?! I got the job at the TV company! I start in September. I can't believe it! But it means I have to move to Manchester… I'm excited and scared at the same time.
+Hannah` },
+    taskEn: `Reply to Hannah. In your email:
+• congratulate her
+• ask about the new job
+• encourage her about moving to a new city
+• suggest celebrating together`,
+    task: 'Hannah megkapta az állást, de költöznie kell. Gratulálj, kérdezz az állásról, bátorítsd a költözéssel kapcsolatban, és javasolj közös ünneplést.',
+    min: 120, max: 150,
+    phrases: [
+        ['Congratulations! That\'s fantastic news!', 'Gratulálok! Ez fantasztikus hír!'],
+        ['I\'m so proud of you.', 'Nagyon büszke vagyok rád.'],
+        ['You really deserve it.', 'Tényleg megérdemled.'],
+        ['What exactly will you be doing?', 'Pontosan mit fogsz csinálni?'],
+        ['It\'s normal to feel nervous.', 'Normális, hogy izgulsz.'],
+        ['You\'ll make new friends in no time.', 'Pillanatok alatt új barátokat szerzel.'],
+        ['We have to celebrate!', 'Ezt meg kell ünnepelnünk!'],
+    ],
+    template: `Hi ___,
+
+Congratulations! That's fantastic news! I'm so proud of you – you really deserve it after ___.
+
+Tell me more about the job! What exactly ___? Who ___?
+
+I know moving to ___ is a big step, but ___. You'll ___ in no time.
+
+We have to celebrate! How about ___?
+Love,
+___`,
+    model: `Hi Hannah,
+
+Congratulations! That's fantastic news! I'm so proud of you – you really deserve it after all those applications and interviews.
+
+Tell me more about the job! What exactly will you be doing? Will you work on a particular programme? And do you know your colleagues yet?
+
+I know moving to Manchester is a big step, and it's normal to feel nervous. But remember how scared you were before university, and then you had the best three years of your life! Manchester is a lively, friendly city, and you'll make new friends in no time. And I'll visit you, I promise.
+
+We have to celebrate before you leave! How about dinner at our favourite Thai restaurant on Saturday? My treat!
+Love,
+Noémi`,
+},
+{
+    id: 'wl-b1-favour', level: 'B1', icon: 'fa-hands-holding', type: 'szívességkérés', ...I,
+    title: 'Szívesség kérése (baráti)', sub: 'Levélíró műhely · baráti · 120–150 szó',
+    input: { kind: 'A helyzet', text: `You are moving to a new flat next Saturday. You don't have a car, and you have a lot of boxes and some furniture. Your friend Daniel has a big car and lives nearby.` },
+    taskEn: `Write an email to Daniel. In your email:
+• tell him about your news
+• ask him to help you
+• explain what exactly you need
+• offer something in return`,
+    task: 'Költözöl, és nincs autód. Írd meg Danielnek a hírt, kérd meg, hogy segítsen, írd le pontosan, mire van szükséged, és ajánlj fel valamit cserébe.',
+    min: 120, max: 150,
+    phrases: [
+        ['I\'ve got some exciting news:…', 'Van egy izgalmas hírem:…'],
+        ['I was wondering if you could help me.', 'Azon gondolkodtam, tudnál-e segíteni.'],
+        ['Would you mind…-ing?', 'Megtennéd, hogy…?'],
+        ['It would only take a couple of hours.', 'Csak pár órát venne igénybe.'],
+        ['I\'d really appreciate it.', 'Nagyon hálás lennék.'],
+        ['In return, I\'ll…', 'Cserébe…'],
+        ['No worries if you can\'t.', 'Semmi gond, ha nem tudsz.'],
+    ],
+    template: `Hi ___,
+
+How are you? I've got some exciting news: ___!
+
+The thing is, ___, so I was wondering if you could help me. Would you mind ___?
+
+I need ___. It would only take ___.
+
+In return, I'll ___. I'd really appreciate it, but no worries if you can't.
+
+Thanks,
+___`,
+    model: `Hi Daniel,
+
+How are you? I've got some exciting news: I've finally found a flat of my own! It's in Újbuda, near the university, and I'm moving in next Saturday.
+
+The thing is, I haven't got a car, and I've got about twenty boxes, a desk and a small sofa. So I was wondering if you could help me. Would you mind bringing your car and helping me carry everything?
+
+I need to take the things from my parents' house in Zugló to the new flat. It's about thirty minutes by car, so it would only take a couple of hours, maybe two trips.
+
+In return, I'll pay for the petrol and cook you dinner in my new kitchen – my famous chicken paprikash! I'd really appreciate it, but no worries if you can't.
+
+Thanks,
+Gergő`,
+},
+{
+    id: 'wl-b1-sell-advert', level: 'B1', icon: 'fa-bicycle', type: 'válasz hirdetésre', ...F,
+    title: 'Válasz egy eladási hirdetésre (hivatalos)', sub: 'Levélíró műhely · hivatalos · 120–150 szó',
+    input: { kind: 'Apróhirdetés', text: `FOR SALE: Mountain bike, 2 years old, excellent condition.
+21 gears, new tyres, lights included. £250 or best offer.
+Can deliver within 20 km. Contact: Mr J. Wilson, jwilson.bikes@mail.com` },
+    taskEn: `You are interested in the bike. Write to Mr Wilson. In your letter:
+• say where you saw the advertisement and why you are interested
+• ask two questions about the bike
+• ask about delivery
+• make an offer and suggest a time to see the bike`,
+    task: 'Érdekel a hirdetett bicikli. Írd meg, hol láttad és miért érdekel, kérdezz két dolgot róla, kérdezz a szállításról, tegyél ajánlatot és javasolj időpontot.',
+    min: 120, max: 150,
+    phrases: [
+        ['I am writing in response to your advertisement in…', 'A … megjelent hirdetésükre írok.'],
+        ['I am interested in buying…', 'Szívesen megvásárolnám…'],
+        ['Could you tell me whether…?', 'Meg tudná mondani, hogy…?'],
+        ['Has it ever been damaged or repaired?', 'Volt már sérült vagy javított?'],
+        ['Would it be possible to deliver it to…?', 'Ki tudná szállítani …-ba/be?'],
+        ['I would like to offer…', '…-t ajánlanék érte.'],
+        ['Would it be convenient to see it on…?', 'Megfelelne, ha …-n megnézném?'],
+    ],
+    template: `Dear ___,
+
+I am writing in response to your advertisement in ___. I am interested in buying ___ because ___.
+
+Could you tell me ___? I would also like to know ___.
+
+Would it be possible to deliver it to ___?
+
+I would like to offer ___. Would it be convenient to see ___ on ___?
+
+I look forward to hearing from you.
+
+Yours sincerely,
+___`,
+    model: `Dear Mr Wilson,
+
+I am writing in response to your advertisement on the local community website. I am interested in buying your mountain bike, because I have just started cycling to work and I would also like to ride in the hills at weekends.
+
+Could you tell me what size the frame is? I am quite tall, about 188 cm. I would also like to know whether the bike has ever been damaged or repaired.
+
+Would it be possible to deliver it to my address in Riverside, which is about fifteen kilometres from you?
+
+If everything is as described, I would like to offer £220. Would it be convenient to see the bike on Saturday morning, so that I can try it?
+
+I look forward to hearing from you.
+
+Yours sincerely,
+Fekete Bálint`,
+},
+{
+    id: 'wl-b1-news-friend', level: 'B1', icon: 'fa-newspaper', type: 'hírek barátnak', ...I,
+    title: 'Hírek egy régi barátnak (baráti)', sub: 'Levélíró műhely · baráti · 120–150 szó',
+    input: { kind: 'E-mail egy régi barátodtól', text: `Hi stranger!
+It's been ages since we last wrote to each other. What's new? Are you still working at the bank? Are you still living in the same flat? I want to hear everything!
+Jack` },
+    taskEn: `Reply to Jack. In your email:
+• apologise for not writing
+• tell him about a change in your work or studies
+• tell him about a change in your home life
+• ask him about his news`,
+    task: 'Egy régi barátod ír. Kérj bocsánatot, hogy rég írtál, mesélj egy változásról a munkádban vagy tanulmányaidban, egyről az otthoni életedben, és kérdezz vissza.',
+    min: 120, max: 150,
+    phrases: [
+        ['Sorry I haven\'t written for so long.', 'Bocsi, hogy olyan rég nem írtam.'],
+        ['I\'ve been really busy because…', 'Nagyon elfoglalt voltam, mert…'],
+        ['A lot has happened since…', 'Sok minden történt, mióta…'],
+        ['I\'m not working at the bank any more.', 'Már nem a bankban dolgozom.'],
+        ['I\'ve just moved / started / finished…', 'Most költöztem / kezdtem / fejeztem be…'],
+        ['Anyway, enough about me.', 'De elég rólam.'],
+        ['What about you? How\'s…?', 'És veled mi van? Hogy van…?'],
+    ],
+    template: `Hi ___,
+
+It's great to hear from you! Sorry I haven't written for so long – I've been really busy because ___.
+
+A lot has happened since ___. First of all, I'm not ___ any more. Now I ___.
+
+My home life has changed too: ___.
+
+Anyway, enough about me. What about you? ___?
+
+Write back soon!
+___`,
+    model: `Hi Jack,
+
+It's great to hear from you! Sorry I haven't written for so long – I've been really busy because of all the changes in my life.
+
+A lot has happened since we last wrote. First of all, I'm not working at the bank any more. Last spring I decided to follow my dream, and now I'm training to be a primary school teacher. It's hard work and I earn less, but I enjoy every day.
+
+My home life has changed too: I've moved out of my little flat in the city, and now I live in a house with a garden in a village near Vác. And I've got a dog called Bodza!
+
+Anyway, enough about me. What about you? Are you still playing in that band? And how is your sister's new baby?
+
+Write back soon!
+Petra`,
+},
 ];
