@@ -388,14 +388,19 @@ Deno.serve(async (req) => {
     const [prof, set, over, usage, spent] = await Promise.all([
         admin.from("profiles").select("role").eq("id", uid).maybeSingle(),
         admin.from("app_settings").select("data").eq("id", 1).maybeSingle(),
-        admin.from("user_settings").select("ai").eq("user_id", uid).maybeSingle(),
+        admin.from("user_settings").select("*").eq("user_id", uid).maybeSingle(),
         admin.from("ai_usage").select("*").eq("user_id", uid).eq("day", today).maybeSingle(),
         admin.from("ai_usage").select("cost_usd").gte("day", month),
     ]);
     const role = prof.data?.role || "student";
     const newDb = !set.error && !!set.data; // az ai-koltseg.sql le van-e futtatva
     const settings = (set.data?.data?.ai || DEFAULT_SETTINGS) as typeof DEFAULT_SETTINGS;
-    const lim: Record<string, number> = { ...(DEFAULT_SETTINGS.roles[role] || {}), ...(settings.roles?.[role] || {}), ...(over.data?.ai || {}) };
+    // elofizetesi csomag (Admin > Beallitasok > Elofizetesi csomagok): a csomag keretei a szerepkor szerintieket irjak felul,
+    // az egyeni beallitas pedig mindkettot. Az adminra nem vonatkozik.
+    type Plan = { id: string; ai?: Record<string, number> };
+    const plans = (set.data?.data?.plans || []) as Plan[];
+    const plan = role === "admin" ? undefined : (plans.find(p => p.id === over.data?.plan) || plans.find(p => p.id === set.data?.data?.default_plan));
+    const lim: Record<string, number> = { ...(DEFAULT_SETTINGS.roles[role] || {}), ...(settings.roles?.[role] || {}), ...(plan?.ai || {}), ...(over.data?.ai || {}) };
     if (!newDb) lim.total = DAILY_LIMIT;
     const calls = usage.data?.calls ?? 0;
     const used = (usage.data?.modes || {}) as Record<string, number>;

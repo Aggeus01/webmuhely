@@ -50,6 +50,15 @@ export function featureOfPath(path) {
 
 // lathato-e a funkcio ennek a felhasznalonak. Az admin mindent lat (igy nem zarhatja ki magat).
 // settings: app_settings.data, mine: a sajat user_settings sor
+// Elofizetesi csomagok (Admin > Beallitasok): settings.plans = [{ id, name, modules: { funkcio: false }, ai: { mod: napi keret } }],
+// settings.default_plan = akinek nincs sajat csomagja, ez ervenyes. Fizetes meg nincs: a csomagot az admin rendeli hozza.
+export function planOf(settings, mine) {
+    const plans = settings?.plans || [];
+    if (!plans.length) return null;
+    return plans.find(p => p.id === mine?.plan) || plans.find(p => p.id === settings.default_plan) || null;
+}
+
+// Sorrend: egyeni beallitas > csomag (ha abban ki van kapcsolva) > szerepkor szerinti beallitas.
 export function featureOn(id, user, settings, mine) {
     if (!user) return true;
     const f = FEATURES.find(x => x.id === id);
@@ -57,6 +66,7 @@ export function featureOn(id, user, settings, mine) {
     if (user.role === 'admin') return true;
     const own = mine?.modules?.[id];
     if (typeof own === 'boolean') return own;
+    if (planOf(settings, mine)?.modules?.[id] === false) return false;
     const byRole = settings?.modules?.[user.role]?.[id];
     return byRole !== false;
 }

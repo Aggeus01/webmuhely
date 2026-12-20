@@ -509,3 +509,6 @@ drop policy if exists report_contacts_all on public.report_contacts;
 create policy report_contacts_all on public.report_contacts for all
     using (public.can_see(student_id)) with check (public.can_see(student_id));
 grant select, insert, update, delete on public.report_contacts to authenticated;
+
+-- elofizetesi csomag felhasznalonkent (csomagok.sql)
+alter table public.user_settings add column if not exists plan text;
