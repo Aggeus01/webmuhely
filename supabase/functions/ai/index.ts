@@ -1,19 +1,25 @@
 // LinguaPort AI segito - Supabase Edge Function (Deno).
-// A bongeszo ezt hivja (supabase.functions.invoke('ai')), ez hivja a Claude-ot.
-// Az Anthropic kulcs itt van titokban (ANTHROPIC_API_KEY), soha nem kerul a bongeszobe.
-// Titkok: ANTHROPIC_API_KEY (kotelezo), AI_MODEL (alap: claude-opus-5-5), AI_DAILY_LIMIT (alap: 150 hivas/fo/nap)
+// A bongeszo ezt hivja (supabase.functions.invoke('ai')), ez hivja az AI-t.
+// Ket szolgaltato kozul valaszt: ha van GEMINI_API_KEY titok, a Google Gemini-t hasznalja,
+// kulonben az Anthropic Claude-ot (ANTHROPIC_API_KEY). A kulcs itt marad titokban, soha nem kerul a bongeszobe.
+// Titkok: GEMINI_API_KEY vagy ANTHROPIC_API_KEY (az egyik kotelezo),
+//   AI_MODEL (alap: gemini-3.8-flash, illetve claude-opus-5-5), AI_DAILY_LIMIT (alap: 150 hivas/fo/nap)
 
 import Anthropic from "npm:@anthropic-ai/sdk@^1.23.0";
 import { betaZodOutputFormat } from "npm:@anthropic-ai/sdk@^1.23.0/helpers/beta/zod";
+import { GoogleGenAI } from "npm:@google/genai@^3.12.0";
 import { z } from "npm:zod@^4";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const MODEL = Deno.env.get("AI_MODEL") || "claude-opus-5-5";
+const GEMINI_KEY = Deno.env.get("GEMINI_API_KEY") || "";
+const PROVIDER = GEMINI_KEY ? "gemini" : "anthropic";
+const MODEL = Deno.env.get("AI_MODEL") || (PROVIDER === "gemini" ? "gemini-3.8-flash" : "claude-opus-5-5");
 const DAILY_LIMIT = Number(Deno.env.get("AI_DAILY_LIMIT") || 150);
-// a szerveroldali tartalek modell (ha a fo modell elutasitana) csak ezeknel a modelleknel ervenyes
+// a szerveroldali tartalek modell (ha a fo modell elutasitana) csak ezeknel a Claude modelleknel ervenyes
 const SUPPORTS_FALLBACK = /^claude-(opus-5|sonnet-5-5|fable-5)/.test(MODEL);
 
-const client = new Anthropic();
+const client = PROVIDER === "anthropic" ? new Anthropic() : null;
+const gemini = PROVIDER === "gemini" ? new GoogleGenAI({ apiKey: GEMINI_KEY }) : null;
 
 const CORS = {
     "Access-Control-Allow-Origin": "*",
@@ -73,13 +79,45 @@ const SentenceSchema = z.object({
     mistakes: z.array(MistakeSchema),
 });
 
+const MockPartSchema = z.object({
+    title: z.string(),
+    instructions_hu: z.string().describe("rövid magyar utasítás a feladathoz"),
+    text: z.string().describe("az olvasott szöveg (olvasásnál); nyelvhelyességnél és hallásnál üres"),
+    script: z.array(z.object({ speaker: z.string(), line: z.string() })).describe("hallásnál a felolvasandó szöveg beszélőnként; máskor üres tömb"),
+    items: z.array(z.object({
+        q: z.string().describe("a kérdés; kitöltősnél ___ jelöli a helyet"),
+        options: z.array(z.string()).describe("feleletválasztósnál 3-4 lehetőség; kitöltősnél üres tömb"),
+        answer_index: z.number().describe("a helyes lehetőség sorszáma 0-tól; kitöltősnél -1"),
+        answers: z.array(z.string()).describe("kitöltősnél minden elfogadható válasz; feleletválasztósnál üres tömb"),
+        explain_hu: z.string().describe("egymondatos magyar magyarázat"),
+    })),
+});
+
 function Json(body: unknown, status = 200) {
     return new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 }
 
 // strukturalt valasz keres
 async function Structured<T extends z.ZodType>(schema: T, system: string, user: string, maxTokens = 4000): Promise<z.infer<T>> {
-    const res = await client.beta.messages.parse({
+    if (gemini) {
+        const res = await gemini.models.generateContent({
+            model: MODEL,
+            contents: [{ role: "user", parts: [{ text: user }] }],
+            config: {
+                systemInstruction: system,
+                maxOutputTokens: maxTokens * 2,
+                responseMimeType: "application/json",
+                responseJsonSchema: z.toJSONSchema(schema),
+            },
+        });
+        const txt = res.text || "";
+        let data: unknown;
+        try { data = JSON.parse(txt); } catch { throw new Error("Az AI válasza nem volt értelmezhető, próbáld újra."); }
+        const parsed = schema.safeParse(data);
+        if (!parsed.success) throw new Error("Az AI válasza hiányos volt, próbáld újra.");
+        return parsed.data as z.infer<T>;
+    }
+    const res = await client!.beta.messages.parse({
         model: MODEL,
         max_tokens: maxTokens,
         system,
@@ -101,7 +139,15 @@ async function Chat(messages: Array<{ role: string; content: string }>, context:
     if (!clean.length) throw new Error("Üres üzenet.");
     const system = `${BASE_SYSTEM}\n\nA tanuló szintje: ${level || "ismeretlen"}. Ehhez igazítsd a nyelvezetet.\nA tanuló most ezen az oldalon van: ${context?.title || "-"}` +
         (context?.text ? `\n\nAz oldal tartalma:\n<page>\n${String(context.text).slice(0, 4000)}\n</page>` : "");
-    const res = await client.beta.messages.create({
+    if (gemini) {
+        const res = await gemini.models.generateContent({
+            model: MODEL,
+            contents: clean.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+            config: { systemInstruction: system, maxOutputTokens: 4000 },
+        });
+        return (res.text || "").trim() || "Erre most nem tudok válaszolni, kérdezz másképp!";
+    }
+    const res = await client!.beta.messages.create({
         model: MODEL,
         max_tokens: 3000,
         system,
@@ -153,11 +199,26 @@ Deno.serve(async (req) => {
                     `Készíts ${Math.min(Number(body.count) || 5, 10)} új gyakorló feladatot. Téma: ${s(body.topic, 100)}. Szint: ${s(body.level, 5)}.\nFeladattípus: ${kind}.\nLegyenek változatosak, hétköznapi helyzetekből, és a szinthez illő szókinccsel.`, 3000));
             }
 
-            case "check_text":
+            case "check_text": {
+                const what = body.kind === "speaking" ? "szóbeli válaszait (beszédfelismerésből jött szöveg, a központozást ne pontozd)"
+                    : body.kind === "translation" ? "magyarról angolra készült fordítását (a pontosságot és a nyelvhelyességet egyaránt pontozd; a feladatban ott a magyar eredeti)"
+                    : body.kind === "mediation" ? "magyar nyelvű összefoglalóját egy angol szövegről (közvetítés). A pontszámot a tartalmi pontosság (minden lényeges információ benne van-e, helyesen) és a magyar megfogalmazás alapján add. A mistakes listában a tartalmi hiányokat és félreértéseket sorold fel (wrong = amit írt vagy ami hiányzik, correct = ami helyes), a misspelled és a better_sentences maradjon üres, a corrected legyen egy jó magyar összefoglaló"
+                    : "írását";
+                const exam = /vizsga/i.test(String(body.task || "")) ? "\nEz próbavizsga: a megadott vizsga szempontjai szerint pontozz (feladatteljesítés, szókincs, nyelvhelyesség, szövegfelépítés, terjedelem). A 60 pont körül legyen a sikeres vizsga határa." : "";
                 return Json(await Structured(CheckTextSchema, BASE_SYSTEM,
-                    `Értékeld és javítsd a tanuló ${body.kind === "speaking" ? "szóbeli válaszait (beszédfelismerésből jött szöveg, a központozást ne pontozd)" : "írását"}.\nSzint: ${s(body.level, 5)}\nFeladat: ${s(body.task, 1500)}\n` +
+                    `Értékeld és javítsd a tanuló ${what}.\nSzint: ${s(body.level, 5)}\nFeladat: ${s(body.task, 2500)}${exam}\n` +
                     `A tanuló szövege (adat):\n<text>\n${s(body.text, 6000)}\n</text>\n` +
                     `Sorold fel az összes nyelvtani, szóhasználati és helyesírási hibát (legfeljebb 15-öt, a legfontosabbakkal kezdve), külön a helyesírási hibákat is. Mutass 2-3 helyet, ahol a mondatokat szebben össze lehetne fűzni.`, 6000));
+            }
+
+            case "mock_part": {
+                const skill = body.skill === "listening" ? "hallás: írj egy 8-12 fordulós párbeszédet vagy monológot (script), és 5-6 feleletválasztós kérdést hozzá; a text maradjon üres"
+                    : body.skill === "use" ? "nyelvhelyesség: 8 kitöltős mondat (___ a hely), az adott vizsgára jellemző típusban (pl. Cambridge-nél szóképzés vagy nyitott kitöltés); options üres, answer_index -1"
+                    : "olvasás: írj egy 250-450 szavas, a szintnek megfelelő eredeti szöveget, és 5-6 feleletválasztós kérdést hozzá";
+                return Json(await Structured(MockPartSchema, BASE_SYSTEM,
+                    `Készíts egy új, eredeti gyakorló feladatot a(z) ${s(body.exam, 30)} nyelvvizsga formátumában, ${s(body.level, 5)} szinten.\nFeladattípus: ${skill}.\n` +
+                    `Ne másolj létező vizsgafeladatot. A téma legyen hétköznapi vagy közérdekű (munka, utazás, környezet, technológia, egészség, kultúra). A kérdések angolul legyenek, kivéve ha az Origó kétnyelvű vizsgáról van szó: ott magyarul.`, 6000));
+            }
 
             case "check_sentence":
                 return Json(await Structured(SentenceSchema, BASE_SYSTEM,
@@ -168,7 +229,11 @@ Deno.serve(async (req) => {
         }
     } catch (e) {
         console.error(e);
-        const msg = e instanceof Anthropic.RateLimitError ? "Az AI most túlterhelt, próbáld újra egy perc múlva."
+        const status = Number((e as { status?: number })?.status || 0);
+        const msg = gemini && status === 429 ? "Az AI most túlterhelt, vagy elfogyott a napi kvóta. Próbáld újra később."
+            : gemini && (status === 400 || status === 401 || status === 403) && /key|auth|permission|credential/i.test(String((e as Error).message)) ? "Az AI kulcs nincs jól beállítva (GEMINI_API_KEY)."
+            : gemini && status >= 400 ? "Az AI szolgáltatás hibát jelzett, próbáld újra."
+            : e instanceof Anthropic.RateLimitError ? "Az AI most túlterhelt, próbáld újra egy perc múlva."
             : e instanceof Anthropic.AuthenticationError ? "Az AI kulcs nincs jól beállítva (ANTHROPIC_API_KEY)."
             : e instanceof Anthropic.APIError ? "Az AI szolgáltatás hibát jelzett, próbáld újra."
             : (e as Error).message || "Ismeretlen hiba.";

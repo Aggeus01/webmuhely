@@ -37,19 +37,21 @@ Saját gépen: a mappában `python3 -m http.server 8000`, majd `http://localhost
    Az anon kulcs nyilvános kulcs, a jogokat az adatbázis szabályai védik. A *service_role* kulcsot soha ne tedd a kódba!
 5. **Az első regisztráló felhasználó automatikusan admin lesz.** Ő az *Admin* menüben tud tanári jogot adni. A tanár a *Tanári* menüben e-mail címmel veszi fel a diákjait, és kioszthat nekik modulokat.
 
-## 3. AI bekapcsolása (Claude)
+## 3. AI bekapcsolása (Google Gemini vagy Claude)
 
-Az AI egy Supabase szerverfüggvényen keresztül megy, így az API-kulcs nem kerül a böngészőbe.
+Az AI egy Supabase szerverfüggvényen keresztül megy, így az API-kulcs nem kerül a böngészőbe. Két szolgáltató közül választhatsz: ha a `GEMINI_API_KEY` titok be van állítva, a Gemini-t használja, különben a Claude-ot.
 
-1. Szerezz Anthropic API-kulcsot: [console.anthropic.com](https://console.anthropic.com) → *API Keys*.
+1. Kulcs:
+   - **Gemini:** [aistudio.google.com](https://aistudio.google.com) → *Get API key*. (Az új kulcsok `AQ.` kezdetűek, ez rendben van.)
+   - **Claude:** [console.anthropic.com](https://console.anthropic.com) → *API Keys*.
 2. A Supabase felületén: *Edge Functions → Deploy a new function → Via Editor*, a neve legyen **`ai`**, és másold be a [`supabase/functions/ai/index.ts`](supabase/functions/ai/index.ts) tartalmát.
    (Parancssorból: `supabase functions deploy ai`.)
 3. *Edge Functions → Secrets*: add hozzá:
-   - `ANTHROPIC_API_KEY` = a kulcsod (kötelező)
-   - `AI_MODEL` (nem kötelező) – alapból `claude-opus-5-5`. Olcsóbb, gyorsabb: `claude-haiku-5-5`.
+   - `GEMINI_API_KEY` = a Gemini kulcsod, **vagy** `ANTHROPIC_API_KEY` = a Claude kulcsod
+   - `AI_MODEL` (nem kötelező) – alapból `gemini-3.8-flash`, illetve `claude-opus-5-5`.
    - `AI_DAILY_LIMIT` (nem kötelező) – napi AI-hívás felhasználónként, alapból 150.
 
-A függvény a fő modellnél bekapcsolja az Anthropic szerveroldali tartalék modelljét (`fallbacks: "default"`): ha a fő modell egy kérést elutasítana, egy másik modell válaszol. A költség a Claude használat után fizetendő (Opus 5.5: kb. 4 $ / millió bemeneti és 20 $ / millió kimeneti token; Haiku 5.5: 0,10 $ / 0,50 $). A napi keret ezt korlátozza.
+A kulcsot soha ne írd a kódba vagy a `config.js`-be: a repó nyilvános. Claude esetén a függvény bekapcsolja az Anthropic szerveroldali tartalék modelljét (`fallbacks: "default"`). A költséget a szolgáltató számlázza a használat után; a napi keret ezt korlátozza.
 
 ## Felépítés
 

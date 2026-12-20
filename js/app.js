@@ -7,7 +7,8 @@ import { dueCount } from './srs.js';
 import { viewHome, viewLogin, viewNewPassword } from './views/home.js';
 import { viewLearn, viewModule } from './views/learn.js';
 import { viewGlossary, viewReview } from './views/glossary.js';
-import { viewMistakes, viewPlacement, viewExams, viewProfile } from './views/misc.js';
+import { viewMistakes, viewPlacement, viewProfile } from './views/misc.js';
+import { viewExams, viewExam } from './views/exam.js';
 import { viewTeacher, viewStudent } from './views/teacher.js';
 import { viewAdmin } from './views/admin.js';
 
@@ -15,6 +16,7 @@ const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
     { re: /^\/login$/, view: viewLogin, open: true },
     { re: /^\/exams$/, view: viewExams, open: true },
+    { re: /^\/exam\/([\w-]+)$/, view: viewExam, open: true },
     { re: /^\/new-password$/, view: viewNewPassword, open: true },
     { re: /^\/learn(?:\/(\w+))?$/, view: viewLearn },
     { re: /^\/m\/([\w-]+)$/, view: viewModule },

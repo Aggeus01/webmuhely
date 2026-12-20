@@ -55,7 +55,7 @@ export async function viewStudent(main, id) {
             <div class="lp-box"><h3>Kiosztott modulok</h3>
                 <div class="input-group mb-2"><select class="form-select" id="lp_s_mod">${Object.entries(TYPES).map(([k, t]) => `<optgroup label="${t.name}">${MODULES.filter(m => m.type === k && !assignedIds.has(m.id)).map(m => `<option value="${m.id}">${m.level} · ${esc(m.title)}</option>`).join('')}</optgroup>`).join('')}</select>
                     <button class="btn btn-lp" id="lp_s_add">Kioszt</button></div>
-                ${assign.map(a => { const m = moduleById(a.module_id); const p = prog.find(x => x.module_id === a.module_id); return m ? `<div class="d-flex align-items-center gap-2 border-bottom py-1">${levelBadge(m.level)}<span class="flex-grow-1">${esc(m.title)} <small class="text-muted">${TYPES[m.type].name}</small></span>
+                ${assign.map(a => { const m = moduleById(a.module_id); const p = prog.find(x => x.module_id === a.module_id); return m ? `<div class="d-flex align-items-center gap-2 border-bottom py-1">${levelBadge(m.level)}<span class="flex-grow-1">${esc(m.title)} <small class="text-muted">${(TYPES[m.type] || { name: 'Próbavizsga' }).name}</small></span>
                     ${p ? `<span class="badge text-bg-success">${p.score}%</span>` : '<span class="badge text-bg-light">még nincs kész</span>'}
                     <button class="btn btn-sm btn-light" data-del="${esc(a.id)}"><i class="fa-solid fa-xmark text-danger"></i></button></div>` : ''; }).join('') || '<div class="text-muted small">Nincs kiosztott modul.</div>'}
             </div>
