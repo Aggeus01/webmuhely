@@ -14,6 +14,7 @@ export async function viewAdmin(main) {
     const mailOf = id => (users.find(x => x.id === id) || {}).email || '';
     const open = fb ? fb.filter(f => f.status !== 'kész').length : 0;
     main.innerHTML = `<div class="lp-page">
+        <a class="lp-box d-flex flex-wrap gap-2 align-items-center text-decoration-none" href="#/settings"><i class="fa-solid fa-sliders text-danger"></i><b>Beállítások</b><span class="small text-muted">Ki mit lát a menüben, AI-keretek és havi költségplafon, AI-használat és költség, egyéni beállítás felhasználónként.</span><span class="ms-auto btn btn-sm btn-lp">Megnyitás</span></a>
         <div class="lp-box d-flex flex-wrap gap-2 align-items-center"><i class="fa-solid fa-layer-group"></i><b>Közös feladatbank</b><span class="small text-muted">Az AI-val kért új olvasmányokat, leveleket és vizsgafeladatokat itt hagyhatod jóvá:</span>
             <a class="btn btn-sm btn-outline-secondary" href="#/bank/reading">Olvasmányok</a><a class="btn btn-sm btn-outline-secondary" href="#/bank/letter">Levelek</a><a class="btn btn-sm btn-outline-secondary" href="#/bank/exam_part">Vizsgafeladatok</a><a class="btn btn-sm btn-outline-secondary" href="#/bank/book">Könyvek</a></div>
         <div class="lp-section-title"><i class="fa-solid fa-inbox"></i>Üzenetek, hibabejelentések ${open ? `<span class="badge text-bg-danger">${open} új</span>` : ''}</div>

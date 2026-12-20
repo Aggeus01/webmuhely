@@ -3,18 +3,41 @@
 // Ket szolgaltato kozul valaszt: ha van GEMINI_API_KEY titok, a Google Gemini-t hasznalja,
 // kulonben az Anthropic Claude-ot (ANTHROPIC_API_KEY). A kulcs itt marad titokban, soha nem kerul a bongeszobe.
 // Titkok: GEMINI_API_KEY vagy ANTHROPIC_API_KEY (az egyik kotelezo),
-//   AI_MODEL (alap: gemini-3.8-flash, illetve claude-opus-5-5), AI_DAILY_LIMIT (alap: 150 hivas/fo/nap)
+//   AI_MODEL (alap: gemini-3.8-flash, illetve claude-opus-5-5), AI_PRICE_IN / AI_PRICE_OUT (USD / 1M token, a koltsegbecsleshez).
+// A napi korlatokat es a havi koltsegplafont az admin az Admin oldalon allitja (app_settings, user_settings tabla).
 
 import Anthropic from "npm:@anthropic-ai/sdk@^1.23.0";
 import { betaZodOutputFormat } from "npm:@anthropic-ai/sdk@^1.23.0/helpers/beta/zod";
-import { GoogleGenAI } from "npm:@google/genai@^3.12.0";
+import { GoogleGenAI, ThinkingLevel } from "npm:@google/genai@^3.12.0";
 import { z } from "npm:zod@^4";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const GEMINI_KEY = Deno.env.get("GEMINI_API_KEY") || "";
 const PROVIDER = GEMINI_KEY ? "gemini" : "anthropic";
 const MODEL = Deno.env.get("AI_MODEL") || (PROVIDER === "gemini" ? "gemini-3.8-flash" : "claude-opus-5-5");
-const DAILY_LIMIT = Number(Deno.env.get("AI_DAILY_LIMIT") || 150);
+const DAILY_LIMIT = Number(Deno.env.get("AI_DAILY_LIMIT") || 150); // csak ha az ai-koltseg.sql meg nincs lefuttatva
+
+// arak (USD / 1M token) a koltsegbecsleshez. Gemini 3.8 Flash: 2026 vegeig 0,75 / 3,75, 2027-tol 1,50 / 7,50.
+function Prices(): [number, number] {
+    const pin = Number(Deno.env.get("AI_PRICE_IN") || 0), pout = Number(Deno.env.get("AI_PRICE_OUT") || 0);
+    if (pin && pout) return [pin, pout];
+    if (PROVIDER === "anthropic") return [4, 20];
+    return new Date() < new Date("2027-01-01") ? [0.75, 3.75] : [1.5, 7.5];
+}
+type Meter = { in: number; out: number };
+// alapertelmezett korlatok (ugyanaz, mint az ai-koltseg.sql kezdo beallitasa); -1 = korlatlan
+const DEFAULT_SETTINGS = {
+    budget_usd: 30,
+    roles: {
+        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 20 },
+        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 48 },
+        admin: { total: -1 },
+    } as Record<string, Record<string, number>>,
+};
+const MODE_HU: Record<string, string> = {
+    chat: "AI-beszélgetés", word: "szómagyarázat", check_text: "szövegjavítás", exercises: "AI-feladat", check_sentence: "mondatjavítás",
+    gen_reading: "új olvasmány", gen_letter: "új levélfeladat", mock_part: "új vizsgafeladat", gen_book_plan: "új könyv", gen_book_chapter: "könyvfejezet",
+};
 // a szerveroldali tartalek modell (ha a fo modell elutasitana) csak ezeknel a Claude modelleknel ervenyes
 const SUPPORTS_FALLBACK = /^claude-(opus-5|sonnet-5-5|fable-5)/.test(MODEL);
 
@@ -139,12 +162,17 @@ const LetterGenSchema = z.object({
     model: z.string().describe("egy hibátlan mintalevél angolul, a szószám-határokon belül"),
 });
 
+function Count(M: Meter, u?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number }) {
+    M.in += u?.promptTokenCount || 0;
+    M.out += (u?.candidatesTokenCount || 0) + (u?.thoughtsTokenCount || 0);
+}
+
 function Json(body: unknown, status = 200) {
     return new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 }
 
 // strukturalt valasz keres
-async function Structured<T extends z.ZodType>(schema: T, system: string, user: string, maxTokens = 4000): Promise<z.infer<T>> {
+async function Structured<T extends z.ZodType>(M: Meter, schema: T, system: string, user: string, maxTokens = 4000): Promise<z.infer<T>> {
     if (gemini) {
         const res = await gemini.models.generateContent({
             model: MODEL,
@@ -154,8 +182,10 @@ async function Structured<T extends z.ZodType>(schema: T, system: string, user: 
                 maxOutputTokens: maxTokens * 2,
                 responseMimeType: "application/json",
                 responseJsonSchema: z.toJSONSchema(schema),
+                thinkingConfig: { thinkingLevel: ThinkingLevel.LOW }, // kevesebb "gondolkodas" = olcsobb es gyorsabb
             },
         });
+        Count(M, res.usageMetadata);
         const txt = res.text || "";
         let data: unknown;
         try { data = JSON.parse(txt); } catch { throw new Error("Az AI válasza nem volt értelmezhető, próbáld újra."); }
@@ -171,6 +201,7 @@ async function Structured<T extends z.ZodType>(schema: T, system: string, user: 
         messages: [{ role: "user", content: user }],
         ...(SUPPORTS_FALLBACK ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
     });
+    M.in += res.usage?.input_tokens || 0; M.out += res.usage?.output_tokens || 0;
     if (res.stop_reason === "refusal") throw new Error("Erre a kérésre az AI nem tud válaszolni.");
     if (!res.parsed_output) throw new Error("Az AI válasza nem volt értelmezhető, próbáld újra.");
     return res.parsed_output as z.infer<T>;
@@ -185,7 +216,7 @@ Segíthetsz eligazodni az oldalon, és a tanuló kérésére elintézhetsz helye
 - Óra foglalása: [[do:book|when=ÉÉÉÉ-HH-NN ÓÓ:PP]] (csak az oldal tartalmában szabadként szereplő időpontra)
 Csak a lent felsorolt útvonalakat használd. A tanuló minden műveletet egy gombbal maga hagy jóvá, ezért a szövegben ne állítsd, hogy már megtörtént; írd azt, hogy "kattints a gombra". Legfeljebb 4 jelölést írj. Fordítást kérésre mindig adj (magyar–angol, angol–magyar), a kiejtést magyaros átírással is.`;
 
-async function Chat(messages: Array<{ role: string; content: string }>, context: { title?: string; text?: string }, level: string, site = "") {
+async function Chat(M: Meter, messages: Array<{ role: string; content: string }>, context: { title?: string; text?: string }, level: string, site = "") {
     const clean = messages
         .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
         .slice(-12)
@@ -199,8 +230,9 @@ async function Chat(messages: Array<{ role: string; content: string }>, context:
         const res = await gemini.models.generateContent({
             model: MODEL,
             contents: clean.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-            config: { systemInstruction: system, maxOutputTokens: 4000 },
+            config: { systemInstruction: system, maxOutputTokens: 4000, thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } },
         });
+        Count(M, res.usageMetadata);
         return (res.text || "").trim() || "Erre most nem tudok válaszolni, kérdezz másképp!";
     }
     const res = await client!.beta.messages.create({
@@ -211,6 +243,7 @@ async function Chat(messages: Array<{ role: string; content: string }>, context:
         messages: clean,
         ...(SUPPORTS_FALLBACK ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
     });
+    M.in += res.usage?.input_tokens || 0; M.out += res.usage?.output_tokens || 0;
     if (res.stop_reason === "refusal") return "Erre a kérdésre nem tudok válaszolni. Kérdezz valami mást az angoltanulással kapcsolatban!";
     return res.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("\n").trim();
 }
@@ -225,25 +258,68 @@ Deno.serve(async (req) => {
     const { data: u } = await userClient.auth.getUser();
     if (!u?.user) return Json({ error: "Jelentkezz be." }, 401);
 
-    // napi keret (service role-lal irjuk, a felhasznalo nem modosithatja)
-    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-    const today = new Date().toISOString().slice(0, 10);
-    const { data: usage } = await admin.from("ai_usage").select("calls").eq("user_id", u.user.id).eq("day", today).maybeSingle();
-    const calls = usage?.calls ?? 0;
-    if (calls >= DAILY_LIMIT) return Json({ error: `Elérted a napi AI-keretet (${DAILY_LIMIT}). Holnap folytathatod!` }, 429);
-    await admin.from("ai_usage").upsert({ user_id: u.user.id, day: today, calls: calls + 1 });
-
     let body: Record<string, any>;
     try { body = await req.json(); } catch { return Json({ error: "Hibás kérés." }, 400); }
     const s = (v: unknown, n = 2000) => String(v ?? "").slice(0, n);
+    const mode = s(body.mode, 40);
+
+    // korlatok (service role-lal olvassuk es irjuk, a felhasznalo nem modosithatja)
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const uid = u.user.id;
+    const today = new Date().toISOString().slice(0, 10);
+    const month = today.slice(0, 8) + "01";
+    const [prof, set, over, usage, spent] = await Promise.all([
+        admin.from("profiles").select("role").eq("id", uid).maybeSingle(),
+        admin.from("app_settings").select("data").eq("id", 1).maybeSingle(),
+        admin.from("user_settings").select("ai").eq("user_id", uid).maybeSingle(),
+        admin.from("ai_usage").select("*").eq("user_id", uid).eq("day", today).maybeSingle(),
+        admin.from("ai_usage").select("cost_usd").gte("day", month),
+    ]);
+    const role = prof.data?.role || "student";
+    const newDb = !set.error && !!set.data; // az ai-koltseg.sql le van-e futtatva
+    const settings = (set.data?.data?.ai || DEFAULT_SETTINGS) as typeof DEFAULT_SETTINGS;
+    const lim: Record<string, number> = { ...(DEFAULT_SETTINGS.roles[role] || {}), ...(settings.roles?.[role] || {}), ...(over.data?.ai || {}) };
+    if (!newDb) lim.total = DAILY_LIMIT;
+    const calls = usage.data?.calls ?? 0;
+    const used = (usage.data?.modes || {}) as Record<string, number>;
+    const L = (k: string) => (typeof lim[k] === "number" ? lim[k] : -1);
+    if (L("total") >= 0 && calls >= L("total")) return Json({ error: `Elérted a mai AI-keretedet (${L("total")} kérés). Holnap folytathatod!` }, 429);
+    if (L(mode) >= 0 && (used[mode] || 0) >= L(mode)) return Json({ error: `Mára elfogyott a keret ehhez: ${MODE_HU[mode] || mode} (${L(mode)} db naponta). Holnap újra kérhetsz, vagy addig használd a meglévő anyagokat.` }, 429);
+    const monthCost = (spent.data || []).reduce((a: number, r: { cost_usd: number | string }) => a + Number(r.cost_usd || 0), 0);
+    const budget = Number(settings.budget_usd || 0);
+    if (role !== "admin" && budget > 0 && monthCost >= budget) return Json({ error: "Az oldal havi AI-kerete elfogyott. Szólj az adminnak, vagy a hónap elején újra mehet." }, 429);
+
+    // szomagyarazat kozos gyorsitotarbol: egy szo csak egyszer kerul penzbe
+    const wordKey = mode === "word" ? s(body.word, 80).trim().toLowerCase() : "";
+    if (wordKey && newDb) {
+        const { data: hit } = await admin.from("ai_word_cache").select("data,hits").eq("word", wordKey).maybeSingle();
+        if (hit) { await admin.from("ai_word_cache").update({ hits: (hit.hits || 0) + 1 }).eq("word", wordKey); return Json({ ...hit.data, cached: true }); }
+    }
+
+    // a hivas konyvelese a valasz utan (tokenek es becsult koltseg)
+    const M: Meter = { in: 0, out: 0 };
+    const Book = async () => {
+        const [pin, pout] = Prices();
+        const cost = (M.in * pin + M.out * pout) / 1e6;
+        if (newDb) {
+            const { error } = await admin.rpc("ai_usage_add", { p_user: uid, p_mode: mode || "?", p_in: M.in, p_out: M.out, p_cost: cost });
+            if (!error) return;
+        }
+        await admin.from("ai_usage").upsert({ user_id: uid, day: today, calls: calls + 1 });
+    };
+    const Done = async (data: unknown) => {
+        await Book();
+        if (wordKey && newDb && data && typeof data === "object") await admin.from("ai_word_cache").upsert({ word: wordKey, data });
+        return Json(data);
+    };
 
     try {
-        switch (body.mode) {
+        switch (mode) {
             case "chat":
-                return Json({ text: await Chat(body.messages || [], body.context || {}, s(body.level, 5), s(body.site, 9000)) });
+                return await Done({ text: await Chat(M, body.messages || [], body.context || {}, s(body.level, 5), s(body.site, 9000)) });
 
             case "word":
-                return Json(await Structured(WordSchema, BASE_SYSTEM,
+                return await Done(await Structured(M, WordSchema, BASE_SYSTEM,
                     `Add meg ennek az angol szónak vagy kifejezésnek a jelentését magyarul, a magyaros kiejtését, egy rövid megjegyzést és egy példamondatot.\nSzó: ${s(body.word, 80)}\n` +
                     (body.context ? `A mondat, amiben a tanuló látta (adat): <context>${s(body.context, 400)}</context>` : ""), 800));
 
@@ -251,7 +327,7 @@ Deno.serve(async (req) => {
                 const kind = body.kind === "translate" ? "magyar mondatot kell angolra fordítani (a q a magyar mondat, az answers a jó angol fordítások)"
                     : body.kind === "combine" ? "két rövid angol mondatot kell egy összetett mondattá fűzni a megadott kötőszóval (a q-ban legyen benne a kötőszó és a két mondat; az answers-ben a jó változatok vesszővel és vessző nélkül is)"
                     : "egy szót vagy szókapcsolatot kell beírni a ___ helyére (a zárójelben megadhatod az alapszót)";
-                return Json(await Structured(ExercisesSchema, BASE_SYSTEM,
+                return await Done(await Structured(M, ExercisesSchema, BASE_SYSTEM,
                     `Készíts ${Math.min(Number(body.count) || 5, 10)} új gyakorló feladatot. Téma: ${s(body.topic, 100)}. Szint: ${s(body.level, 5)}.\nFeladattípus: ${kind}.\nLegyenek változatosak, hétköznapi helyzetekből, és a szinthez illő szókinccsel.`, 3000));
             }
 
@@ -261,7 +337,7 @@ Deno.serve(async (req) => {
                     : body.kind === "mediation" ? "magyar nyelvű összefoglalóját egy angol szövegről (közvetítés). A pontszámot a tartalmi pontosság (minden lényeges információ benne van-e, helyesen) és a magyar megfogalmazás alapján add. A mistakes listában a tartalmi hiányokat és félreértéseket sorold fel (wrong = amit írt vagy ami hiányzik, correct = ami helyes), a misspelled és a better_sentences maradjon üres, a corrected legyen egy jó magyar összefoglaló"
                     : "írását";
                 const exam = /vizsga/i.test(String(body.task || "")) ? "\nEz próbavizsga: a megadott vizsga szempontjai szerint pontozz (feladatteljesítés, szókincs, nyelvhelyesség, szövegfelépítés, terjedelem). A 60 pont körül legyen a sikeres vizsga határa." : "";
-                return Json(await Structured(CheckTextSchema, BASE_SYSTEM,
+                return await Done(await Structured(M, CheckTextSchema, BASE_SYSTEM,
                     `Értékeld és javítsd a tanuló ${what}.\nSzint: ${s(body.level, 5)}\nFeladat: ${s(body.task, 2500)}${exam}\n` +
                     `A tanuló szövege (adat):\n<text>\n${s(body.text, 6000)}\n</text>\n` +
                     `Sorold fel az összes nyelvtani, szóhasználati és helyesírási hibát (legfeljebb 15-öt, a legfontosabbakkal kezdve), külön a helyesírási hibákat is. Mutass 2-3 helyet, ahol a mondatokat szebben össze lehetne fűzni.`, 6000));
@@ -271,7 +347,7 @@ Deno.serve(async (req) => {
                 const skill = body.skill === "listening" ? "hallás: írj egy 8-12 fordulós párbeszédet vagy monológot (script), és 5-6 feleletválasztós kérdést hozzá; a text maradjon üres"
                     : body.skill === "use" ? "nyelvhelyesség: 8 kitöltős mondat (___ a hely), az adott vizsgára jellemző típusban (pl. Cambridge-nél szóképzés vagy nyitott kitöltés); options üres, answer_index -1"
                     : "olvasás: írj egy 250-450 szavas, a szintnek megfelelő eredeti szöveget, és 5-6 feleletválasztós kérdést hozzá";
-                return Json(await Structured(MockPartSchema, BASE_SYSTEM,
+                return await Done(await Structured(M, MockPartSchema, BASE_SYSTEM,
                     `Készíts egy új, eredeti gyakorló feladatot a(z) ${s(body.exam, 30)} nyelvvizsga formátumában, ${s(body.level, 5)} szinten.\nFeladattípus: ${skill}.\n` +
                     `Ne másolj létező vizsgafeladatot. A téma legyen hétköznapi vagy közérdekű (munka, utazás, környezet, technológia, egészség, kultúra). A kérdések angolul legyenek, kivéve ha az Origó kétnyelvű vizsgáról van szó: ott magyarul.`, 6000));
             }
@@ -280,7 +356,7 @@ Deno.serve(async (req) => {
                 const lv = s(body.level, 5);
                 const words = ({ A1: "150-220", A2: "220-300", B1: "300-420", B2: "420-550", C1: "550-700" } as Record<string, string>)[lv] || "300-400";
                 const kind = body.kind === "article" ? "ismeretterjesztő cikk" : body.kind === "dialogue" ? "párbeszédes jelenet (történet sok párbeszéddel)" : "rövid novella saját szereplőkkel";
-                return Json(await Structured(ReadingGenSchema, BASE_SYSTEM,
+                return await Done(await Structured(M, ReadingGenSchema, BASE_SYSTEM,
                     `Írj egy teljesen új, eredeti angol olvasmányt nyelvtanulóknak (graded reader stílusban).\nSzint: ${lv} (a szókincs és a nyelvtan ehhez igazodjon). Hossz: ${words} szó.\nMűfaj: ${kind}. Téma: ${s(body.topic, 120) || "szabadon választott, hétköznapi vagy izgalmas"}.\n` +
                     `Ne használj létező könyvből vett szereplőt vagy cselekményt. Legyen érdekes, legyen benne fordulat, és legyen kerek a vége.\nUtána írj 6 feleletválasztós szövegértési kérdést (4 lehetőség, egy helyes).`, 6000));
             }
@@ -288,7 +364,7 @@ Deno.serve(async (req) => {
             case "gen_book_plan": {
                 const lv = s(body.level, 5);
                 const n = Math.max(3, Math.min(16, Number(body.chapters) || 12));
-                return Json(await Structured(BookPlanSchema, BASE_SYSTEM,
+                return await Done(await Structured(M, BookPlanSchema, BASE_SYSTEM,
                     `Tervezz meg egy teljesen új, eredeti angol könyvet (graded reader) nyelvtanulóknak.\nSzint: ${lv}. Műfaj: ${s(body.genre, 30)}. Téma vagy ötlet: ${s(body.topic, 160) || "szabadon választott, izgalmas"}.\n` +
                     `Pontosan ${n} fejezet legyen, végig ívelő cselekménnyel, fordulatokkal és kerek befejezéssel. Ne használj létező könyvből, filmből vagy sorozatból vett szereplőt, helyszínt vagy cselekményt.\n` +
                     `A fülszöveg és a fejezetcímek nyelve igazodjon a szinthez.`, 4000));
@@ -301,7 +377,7 @@ Deno.serve(async (req) => {
                 const outline = plan.map((c: { title?: string; summary?: string }, k: number) => `${k + 1}. ${s(c?.title, 120)}: ${s(c?.summary, 500)}`).join("\n");
                 const words = ({ A1: "650-800", A2: "750-900", B1: "850-1000", B2: "900-1100", C1: "950-1200" } as Record<string, string>)[lv] || "850-1000";
                 const rules = ({ A1: "csak jelen idő, nagyon rövid mondatok, a leggyakoribb 600 szó", A2: "jelen és múlt idő, rövid mondatok, gyakori szavak", B1: "változatos igeidők, közepes mondatok", B2: "gazdag szókincs, összetett mondatok", C1: "irodalmi stílus, idiómák, árnyalt szókincs" } as Record<string, string>)[lv] || "";
-                return Json(await Structured(BookChapterSchema, BASE_SYSTEM,
+                return await Done(await Structured(M, BookChapterSchema, BASE_SYSTEM,
                     `Egy eredeti angol könyvet írunk nyelvtanulóknak, fejezetenként.\nCím: ${s(body.title, 120)}. Szint: ${lv} (${rules}). Műfaj: ${s(body.genre, 30)}.\nSzereplők: ${s(body.characters, 800)}\n` +
                     `A teljes terv:\n${outline}\n\nAz előző oldal vége (adat, folytasd innen): <prev>${s(body.prev, 1500)}</prev>\n\n` +
                     `Most írd meg a(z) ${i + 1}. fejezetet ("${s(plan[i]?.title, 120)}"), kb. ${words} szóban, 5 oldalra bontva (oldalanként 130-220 szó). Sok párbeszéd, élő jelenetek. ` +
@@ -312,13 +388,13 @@ Deno.serve(async (req) => {
             case "gen_letter": {
                 const lv = s(body.level, 5);
                 const formal = body.kind === "informal" ? "baráti (informális) levél vagy e-mail" : "hivatalos (formális) levél vagy e-mail";
-                return Json(await Structured(LetterGenSchema, BASE_SYSTEM,
+                return await Done(await Structured(M, LetterGenSchema, BASE_SYSTEM,
                     `Készíts egy új, eredeti levélírási feladatot nyelvvizsgára készülőknek.\nSzint: ${lv}. Típus: ${formal}. Téma: ${s(body.topic, 120) || "hétköznapi helyzet (panasz, foglalás, érdeklődés, meghívás, köszönet, jelentkezés)"}.\n` +
                     `A szószám a szintnek feleljen meg (A2: 60-80, B1: 100-150, B2: 150-200, C1: 220-260). A mintalevél legyen hibátlan és a szinthez illő.`, 4000));
             }
 
             case "check_sentence":
-                return Json(await Structured(SentenceSchema, BASE_SYSTEM,
+                return await Done(await Structured(M, SentenceSchema, BASE_SYSTEM,
                     `A tanuló ezzel a szóval írt mondatot: ${s(body.word, 80)} (${s(body.meaning, 200)}). Szint: ${s(body.level, 5)}.\nA mondata (adat): <sentence>${s(body.sentence, 600)}</sentence>\nHelyes-e, és jól használja-e a szót? Adj rövid magyar visszajelzést és egy szebb, összetettebb változatot.`, 1500));
 
             default:
@@ -326,6 +402,7 @@ Deno.serve(async (req) => {
         }
     } catch (e) {
         console.error(e);
+        try { if (M.in || M.out) await Book(); } catch { /* */ }
         const status = Number((e as { status?: number })?.status || 0);
         const msg = gemini && status === 429 ? "Az AI most túlterhelt, vagy elfogyott a napi kvóta. Próbáld újra később."
             : gemini && (status === 400 || status === 401 || status === 403) && /key|auth|permission|credential/i.test(String((e as Error).message)) ? "Az AI kulcs nincs jól beállítva (GEMINI_API_KEY)."

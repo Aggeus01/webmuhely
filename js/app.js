@@ -1,4 +1,6 @@
 // Belepesi pont: inditas, menu, utvalaszto (#/utvonal).
+import { viewSettings } from './views/settings.js';
+import { FEATURES, featureOn, featureOfPath } from './features.js';
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
 import { initWordPop, hideWordPop } from './wordpop.js';
@@ -58,27 +60,16 @@ const ROUTES = [
     { re: /^\/teacher$/, view: viewTeacher, roles: ['teacher', 'admin'] },
     { re: /^\/teacher\/([\w-]+)$/, view: viewStudent, roles: ['teacher', 'admin'] },
     { re: /^\/admin$/, view: viewAdmin, roles: ['admin'] },
+    { re: /^\/settings$/, view: viewSettings, roles: ['admin'] },
 ];
 
 function Menu(user) {
     const items = [];
     if (user) {
+        // a menupontok a features.js-bol jonnek; amit az admin elrejtett, nem latszik
+        const { app, mine } = store.settingsNow();
         items.push(['#/', 'fa-house', 'Kezdőlap']);
-        items.push(['#/homework', 'fa-thumbtack', 'Házi', 'hw']);
-        items.push(['#/learn', 'fa-graduation-cap', 'Tananyag']);
-        items.push(['#/reels', 'fa-clapperboard', 'Reels']);
-        items.push(['#/books', 'fa-book-open-reader', 'Könyvtár']);
-        items.push(['#/glossary', 'fa-book', 'Szószedet']);
-        items.push(['#/review', 'fa-repeat', 'Ismétlés', 'due']);
-        items.push(['#/drill', 'fa-infinity', 'Gyakorló']);
-        items.push(['#/listening', 'fa-headphones', 'Hallás']);
-        items.push(['#/speak', 'fa-microphone-lines', 'Beszéd']);
-        items.push(['#/verbs', 'fa-list-ol', 'Igék']);
-        items.push(['#/hm', 'fa-flag', 'Magyar hibák']);
-        items.push(['#/mistakes', 'fa-bug', 'Hibáim']);
-        items.push(['#/exams', 'fa-award', 'Vizsgák']);
-        items.push(['#/booking', 'fa-calendar-days', 'Órafoglalás']);
-        if (user.role === 'teacher' || user.role === 'admin') items.push(['#/teacher', 'fa-chalkboard-user', 'Tanári']);
+        for (const f of FEATURES) if (f.menu !== false && featureOn(f.id, user, app, mine)) items.push([f.href, f.icon, f.label, f.badge]);
         if (user.role === 'admin') items.push(['#/admin', 'fa-user-gear', 'Admin']);
     } else {
         items.push(['#/', 'fa-house', 'Kezdőlap']);
@@ -110,7 +101,8 @@ async function DrawNav() {
         : `<li class="nav-item"><a class="nav-link" href="#/contact"><i class="fa-solid fa-envelope me-1"></i>Kapcsolat</a></li><li class="nav-item"><a class="nav-link" href="#/login"><i class="fa-solid fa-right-to-bracket me-1"></i>Belépés</a></li>`;
     const tab = user ? [['#/', 'fa-house', 'Kezdő'], ['#/learn', 'fa-graduation-cap', 'Tanulás'], ['#/review', 'fa-repeat', 'Ismétlés'], ['#/glossary', 'fa-book', 'Szavak'], ['#/reels', 'fa-clapperboard', 'Reels']]
                      : [['#/', 'fa-house', 'Kezdő'], ['#/login', 'fa-right-to-bracket', 'Belépés']];
-    document.getElementById('lp_tabbar').innerHTML = tab.map(([href, icon, label]) =>
+    const { app: ap, mine: mn } = store.settingsNow();
+    document.getElementById('lp_tabbar').innerHTML = tab.filter(([href]) => { const f = user && featureOfPath(href.slice(1)); return !f || featureOn(f.id, user, ap, mn); }).map(([href, icon, label]) =>
         `<a href="${href}" class="${isActive(href) ? 'active' : ''}"><i class="fa-solid ${icon}"></i>${label}${href === '#/review' && due ? ` (${due})` : ''}</a>`).join('');
     const lo = document.getElementById('lp_logout');
     if (lo) lo.addEventListener('click', async (e) => { e.preventDefault(); await store.signOut(); location.hash = '#/'; Route(); });
@@ -125,11 +117,15 @@ export async function Route() {
     // telefonon becsukjuk a menut navigalas utan
     const menu = document.getElementById('lp_menu');
     if (menu.classList.contains('show') && window.bootstrap) window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
-    setAiVisible(!!user);
+    if (user) { try { await store.loadSettings(); } catch (e) { /* a beallitas-tabla meg nincs letrehozva */ } }
+    const { app, mine } = store.settingsNow();
+    setAiVisible(!!user && featureOn('ai', user, app, mine));
     setAiContext('Kezdőlap');
     await DrawNav();
     if (!r) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen oldal. <a href="#/">Vissza a kezdőlapra</a></div></div>'; return; }
     if (!r.open && !user) { location.hash = '#/login'; return; }
+    const feat = user && featureOfPath(path.split('?')[0]);
+    if (feat && !featureOn(feat.id, user, app, mine)) { main.innerHTML = `<div class="lp-page"><div class="lp-box">Ez a rész (${esc(feat.label)}) most nincs bekapcsolva neked. <a href="#/">Vissza a kezdőlapra</a></div></div>`; return; }
     if (r.roles && !r.roles.includes(user.role)) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ehhez az oldalhoz nincs jogosultságod.</div></div>'; return; }
     const m = path.split('?')[0].match(r.re);
     try {
