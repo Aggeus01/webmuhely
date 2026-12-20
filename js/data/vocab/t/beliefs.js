@@ -38,4 +38,8 @@ ghost|szellem|GÓSZT|A2|👻|Do you believe in ghosts?
 superstitious|babonás|SZÚPERSZTISÖSZ|B2|🐈‍⬛|My gran is superstitious.
 conscience|lelkiismeret|KONSENSZ|C1|😇|A guilty conscience.
 virtue|erény|VÖRCSÚ|C1|🌿|Patience is a virtue.
+believe in|hisz vmiben|BILÍV IN|A2|🙏|I believe in luck.
+Christmas Mass|karácsonyi mise|KRISZMESZ MESZ|B1|⛪|We go to Christmas Mass.
+priest|pap|PRÍSZT|B1|🧑‍🦳|The priest gave a speech.
+fate|sors|FÉJT|B2|🌀|It was fate.
 `;

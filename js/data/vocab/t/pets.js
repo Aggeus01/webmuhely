@@ -18,4 +18,11 @@ purr|dorombol|PÖR|B2|🐈|The cat is purring.
 house-trained|szobatiszta|HAUSZ TRÉJND|C1|🏡|Is the puppy house-trained?
 neuter|ivartalanít|NJÚTER|C1|🩺|We neutered our cat.
 microchip|mikrochip|MÁJKRÓCSIP|C1|💾|Every dog must have a microchip.
+goldfish bowl|aranyhalas gömb|GÓLDFIS BÓL|A2|🐟|A goldfish bowl.
+dog bed|kutyafekhely|DOG BED|A2|🛏️|A soft dog bed.
+treat|jutalomfalat|TRÍT|B1|🦴|Give the dog a treat.
+obedient|szófogadó|OBÍDIENT|B2|🐕|An obedient dog.|disobedient
+bark|ugat|BÁRK|A2|🐶|The dog barks at strangers.
+scratch post|kaparófa|SZKRECS PÓSZT|B2|🐈|The cat needs a scratch post.
+rescue dog|menhelyi kutya|RESZKJÚ DOG|B2|🏠|We adopted a rescue dog.
 `;

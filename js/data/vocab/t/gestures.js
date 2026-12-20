@@ -44,4 +44,9 @@ grin|vigyorog|GRIN|B2|😁|He grinned at me.
 blush|elpirul|BLAS|B2|😊|She blushed.
 gesture|gesztus|DZSESZCSER|B2|🤌|A friendly gesture.
 posture|testtartás|POSZCSER|C1|🧍|Good posture.
+roll your eyes|forgatja a szemét|RÓL JOR ÁJZ|B2|🙄|Don't roll your eyes at me!
+raise your eyebrows|felhúzza a szemöldökét|RÉJZ JOR ÁJBRAUZ|B2|🤨|She raised her eyebrows.
+cover your mouth|eltakarja a száját|KAVER JOR MAUT|B1|🤭|Cover your mouth when you cough.
+fold your arms|karba teszi a kezét|FÓLD JOR ÁRMZ|B2|🙅|He folded his arms.
+pull a face|grimaszt vág|PUL E FÉJSZ|B2|😝|Don't pull faces!
 `;

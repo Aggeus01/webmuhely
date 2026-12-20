@@ -15,4 +15,10 @@ That's very kind of you.|Ez nagyon kedves tőled.|DZETSZ VERI KÁJND OV JÚ|B1|�
 I owe you one.|Jövök eggyel.|ÁJ Ó JÚ VAN|B2|🤝|Thanks for the lift. I owe you one.
 Please forgive me.|Kérlek, bocsáss meg.|PLÍZ FORGIV MÍ|B1|🕊️|Please forgive me.
 I apologise for the inconvenience.|Elnézést kérek a kellemetlenségért.|ÁJ EPOLODZSÁJZ FOR DZI INKONVÍNIENSZ|C1|🙇|We apologise for the inconvenience.
+Excuse me.|Elnézést.|IKSZKJÚZ MÍ|A1|🙋|Excuse me, can I get past?
+Sorry to keep you waiting.|Elnézést a várakozásért.|SZORI TU KÍP JÚ VÉJTING|B1|⏳|Sorry to keep you waiting.
+I take full responsibility.|Teljes felelősséget vállalok.|ÁJ TÉJK FUL RISZPONSZIBILITI|C1|🙋|I take full responsibility for the mistake.
+No worries.|Semmi gond.|NÓ VARIZ|A2|😎|Sorry! — No worries.
+Thanks a million!|Ezer köszönet!|TENKSZ E MILIÖN|B1|🎉|Thanks a million for your help!
+It's the least I could do.|Ez a legkevesebb.|ITSZ DZE LÍSZT ÁJ KUD DÚ|B2|🤲|Thank you! — It's the least I could do.
 `;

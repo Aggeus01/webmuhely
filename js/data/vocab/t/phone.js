@@ -20,4 +20,9 @@ ring|cseng; felhív|RING|A2|🔔|The phone is ringing.
 engaged|foglalt (vonal)|INGÉJDZSD|B1|🚫|The line is engaged.
 speaker|kihangosító|SZPÍKER|B1|🔊|Put it on speaker.
 Thanks for calling.|Köszönöm a hívást.|TENKSZ FOR KÓLING|A2|🙏|Thanks for calling. Goodbye!
+Speaking.|Én vagyok az. (telefonon)|SZPÍKING|B1|📞|Can I speak to Anna? — Speaking.
+The line is busy.|Foglalt a vonal.|DZE LÁJN IZ BIZI|B1|🚫|The line is busy, I'll call later.
+Could you speak up?|Beszélne hangosabban?|KUD JÚ SZPÍK AP|B1|🔊|Could you speak up, please?
+I'm running out of battery.|Mindjárt lemerül a telefonom.|ÁJM RANING AUT OV BETERI|B1|🪫|Sorry, I'm running out of battery.
+text|SMS-t ír|TEKSZT|A2|💬|Text me when you arrive.
 `;

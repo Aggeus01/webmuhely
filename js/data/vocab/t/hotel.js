@@ -20,4 +20,14 @@ fully booked|teltház|FULI BUKT|B2|🈵|Sorry, we're fully booked.
 vacancies|szabad szobák|VÉJKENSZIZ|B2|🆓|Do you have any vacancies?
 Could you call me a taxi?|Hívna nekem egy taxit?|KUD JÚ KÓL MÍ E TEKSZI|A2|🚕|Could you call me a taxi, please?
 The room is very noisy.|Nagyon zajos a szoba.|DZE RÚM IZ VERI NOJZI|B1|🔊|Can I change rooms? The room is very noisy.
+key card|kulcskártya|KÍ KÁRD|B1|💳|The key card doesn't work.
+minibar|minibár|MINIBÁR|B1|🍫|Did you use the minibar?
+sea view|tengerre néző kilátás|SZÍ VJÚ|A2|🌊|A room with a sea view.
+late check-out|késői kijelentkezés|LÉJT CSEK AUT|B2|🕐|Can I have a late check-out?
+porter|hordár|PORTER|B1|🧳|The porter carried our bags.
+half board|félpanzió|HÁF BORD|B2|🍽️|We booked half board.
+full board|teljes ellátás|FUL BORD|B2|🍲|Full board includes three meals.
+There's no hot water.|Nincs meleg víz.|DZERZ NÓ HOT VÓTER|B1|🚿|Excuse me, there's no hot water.
+Could I have an extra towel?|Kaphatnék még egy törölközőt?|KUD ÁJ HEV EN EKSZTRE TAUEL|A2|🧺|Could I have an extra towel, please?
+What's the Wi-Fi password?|Mi a wifi jelszó?|VOTSZ DZE VÁJFÁJ PÁSZVÖRD|A2|📶|What's the Wi-Fi password?
 `;

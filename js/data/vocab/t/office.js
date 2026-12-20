@@ -40,4 +40,7 @@ memo|feljegyzés, körlevél|MEMÓ|B2|📝|Read the memo.
 conference call|konferenciahívás|KONFERENSZ KÓL|B2|📞|A conference call at 3.
 business card|névjegykártya|BIZNISZ KÁRD|B1|💳|Here's my business card.
 in-tray|beérkező tálca|IN TRÉJ|C1|📥|Put it in my in-tray.
+photocopy|fénymásol|FÓTOKOPI|B1|🖨️|Can you photocopy this?
+staff|személyzet|SZTÁF|B1|👥|The staff are friendly.
+nine-to-five|irodai (9-től 5-ig) munka|NÁJN TU FÁJV|B2|🕘|I hate my nine-to-five job.
 `;

@@ -46,4 +46,8 @@ wisdom|bölcsesség|VIZDÖM|B2|🦉|Wisdom comes with age.
 genius|zseni|DZSÍNIÖSZ|B2|🧠|Einstein was a genius.
 nonsense|hülyeség, badarság|NONSZENSZ|B1|🙄|That's nonsense!
 on second thoughts|ha jobban belegondolok|ON SZEKEND TÓTSZ|C1|🔄|On second thoughts, I'll stay.
+I have no idea.|Fogalmam sincs.|ÁJ HEV NÓ ÁJDÍE|A2|🤷|I have no idea where he is.
+It slipped my mind.|Kiment a fejemből.|IT SZLIPT MÁJ MÁJND|C1|🌀|Sorry, it slipped my mind.
+keep in mind|észben tart|KÍP IN MÁJND|B2|🧠|Keep in mind that it's late.
+think outside the box|kreatívan gondolkodik|TINK AUTSZÁJD DZE BOKSZ|C1|📦|We need to think outside the box.
 `;
