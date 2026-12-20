@@ -12,6 +12,7 @@ import { viewExams, viewExam } from './views/exam.js';
 import { viewTeacher, viewStudent } from './views/teacher.js';
 import { viewAdmin } from './views/admin.js';
 import { viewVerbs } from './views/verbs.js';
+import { viewBooking } from './views/booking.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -22,6 +23,7 @@ const ROUTES = [
     { re: /^\/learn(?:\/(\w+))?$/, view: viewLearn },
     { re: /^\/m\/([\w-]+)$/, view: viewModule },
     { re: /^\/verbs$/, view: viewVerbs },
+    { re: /^\/booking$/, view: viewBooking },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },
@@ -42,6 +44,7 @@ function Menu(user) {
         items.push(['#/verbs', 'fa-list-ol', 'Igék']);
         items.push(['#/mistakes', 'fa-bug', 'Hibáim']);
         items.push(['#/exams', 'fa-award', 'Vizsgák']);
+        items.push(['#/booking', 'fa-calendar-days', 'Órafoglalás']);
         if (user.role === 'teacher' || user.role === 'admin') items.push(['#/teacher', 'fa-chalkboard-user', 'Tanári']);
         if (user.role === 'admin') items.push(['#/admin', 'fa-user-gear', 'Admin']);
     } else {
