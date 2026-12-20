@@ -344,4 +344,362 @@ inconsistent|egyenetlen, változó minőségű|INKONSZISZTENT
 relapse|visszaesik|RILEPSZ
 knead|dagaszt|NÍD`,
 },
+{
+    id: 'lib-b2-memory', level: 'B2', kind: 'Ismeretterjesztő', icon: 'fa-brain',
+    title: 'Why We Forget – and How to Remember',
+    text: `In the 1880s, the German psychologist Hermann Ebbinghaus conducted a series of experiments on himself. He memorised long lists of meaningless syllables, such as "DAX" and "BUP", and then tested how many he could remember after different periods of time. The results, which he plotted as the famous "forgetting curve", were sobering: within an hour, he had forgotten more than half of what he had learned, and after a week, nearly 80%.
+
+More than a century later, Ebbinghaus's findings remain highly relevant – not least for language learners. The good news is that forgetting is not random, and it can be slowed down considerably.
+
+The most effective technique is known as spaced repetition. Instead of reviewing information many times in one session, learners revisit it at increasing intervals: after one day, then three days, then a week, then a month. Each review strengthens the memory and flattens the forgetting curve, so that the information lasts longer before it needs to be refreshed again. Many modern flashcard apps are based on this principle.
+
+A second powerful strategy is active recall. Re-reading notes feels productive, but it is surprisingly ineffective, because recognising information is much easier than retrieving it. Testing yourself – by covering the answer and trying to remember it, for instance – forces the brain to work harder, and that effort is precisely what makes memories stick.
+
+Context also matters. We remember words better when we encounter them in meaningful situations rather than in isolated lists. Learning "umbrella" while reading a story about a rainy day creates more connections in the brain than memorising it next to a translation.
+
+Finally, there is sleep. During deep sleep, the brain replays and consolidates what we have learned during the day. Students who stay up all night before an exam may be sabotaging the very memories they are trying to build.
+
+None of these techniques require special talent. They simply require us to work with the way our memory functions, rather than against it.`,
+    questions: [
+        { q: 'What did Ebbinghaus discover?', options: ['People never forget meaningful words.', 'We forget most new information quickly.', 'Memory improves with age.'], a: 'We forget most new information quickly.' },
+        { q: 'What is spaced repetition?', options: ['Reviewing many times in one session', 'Reviewing at increasing intervals', 'Learning only before sleeping'], a: 'Reviewing at increasing intervals' },
+        { q: 'Why is re-reading notes not very effective?', options: ['Recognising is easier than retrieving.', 'Notes are often wrong.', 'It takes too long.'], a: 'Recognising is easier than retrieving.' },
+        { q: 'What happens to memories during deep sleep?', options: ['They are deleted.', 'They are consolidated.', 'Nothing happens.'], a: 'They are consolidated.' },
+    ],
+    vocab: `syllable|szótag|SZILABL
+sobering|kijózanító|SZÓUBERING
+interval|időköz|INTERVÖL
+retrieve|előhív, visszakeres|RITRÍV
+consolidate|megszilárdít|KONSZOLIDÉJT
+sabotage|szabotál, alááás|SZEBOTÁZS`,
+},
+{
+    id: 'lib-b2-the-heist', level: 'B2', kind: 'Történet', icon: 'fa-gem',
+    title: 'The Perfect Plan',
+    text: `On paper, the plan was flawless. Gyula had spent eleven months studying the small jewellery shop on Andrássy Avenue: the opening hours, the shift changes, the exact model of the alarm system and even the habits of the elderly owner, who always went to the café across the road at precisely 3:15 for an espresso. His partner, a nervous young man named Pisti, would distract the assistant while Gyula opened the display case with a copied key.
+
+On the chosen Thursday, everything went according to plan – for the first ninety seconds.
+
+At 3:15, the owner left for his coffee. Pisti entered the shop and began asking the assistant detailed questions about engagement rings. Gyula followed a minute later, wearing a smart suit and glasses, and positioned himself casually beside the case containing a diamond necklace worth several million forints.
+
+That was when Pisti, in his nervousness, overacted. He described his imaginary fiancée in such loving detail, and with such obvious emotion, that the assistant – a romantic woman in her fifties – became completely absorbed. She insisted on showing him one ring after another, calling over to Gyula to ask his opinion. "Don't you think this one would suit a girl with green eyes, sir?"
+
+Gyula couldn't refuse without arousing suspicion. For twenty minutes, he found himself giving advice on rings while the key burned in his pocket. Then, to his horror, the owner returned early – the café's coffee machine had broken.
+
+"Ah, a customer!" the old man said warmly, shaking Pisti's hand. "Getting married? Congratulations! For young love, I always give a fifteen per cent discount."
+
+Pisti, overwhelmed and unable to think of a way out, bought the ring. On credit.
+
+Outside, Gyula stared at him in disbelief. "You've just spent four hundred thousand forints on a ring for a woman who doesn't exist."
+
+Pisti looked at the small velvet box in his hand. "Actually," he said slowly, "there is a girl at the bakery I've been wanting to ask out…"
+
+They never tried the plan again. Pisti, as it happens, is now married.`,
+    questions: [
+        { q: 'What did the owner do every day at 3:15?', options: ['He closed the shop.', 'He went to a café for an espresso.', 'He changed the alarm code.'], a: 'He went to a café for an espresso.' },
+        { q: 'What went wrong with Pisti\'s role?', options: ['He forgot what to say.', 'He overacted and the assistant became absorbed.', 'He arrived late.'], a: 'He overacted and the assistant became absorbed.' },
+        { q: 'Why did the owner return early?', options: ['He forgot his wallet.', 'The café\'s coffee machine had broken.', 'The alarm went off.'], a: 'The café\'s coffee machine had broken.' },
+        { q: 'How does the story end?', options: ['They are arrested.', 'They steal the necklace.', 'Pisti buys a ring and later gets married.'], a: 'Pisti buys a ring and later gets married.' },
+    ],
+    vocab: `flawless|hibátlan|FLÓLESZ
+distract|eltereli a figyelmét|DISZTREKT
+fiancée|menyasszony (jegyes)|FIONSZÉJ
+absorbed|elmerült|EBZÓRBD
+arouse suspicion|gyanút kelt|ERÁUZ SZASZPISÖN
+velvet|bársony|VELVIT`,
+},
+{
+    id: 'lib-b2-noise-pollution', level: 'B2', kind: 'Cikk', icon: 'fa-volume-xmark',
+    title: 'The Hidden Danger of Noise',
+    text: `When we think of pollution, we usually imagine smoky chimneys, dirty rivers or plastic on beaches. Yet one of the most widespread environmental threats to human health is invisible – and most of us have simply learned to ignore it. According to the World Health Organization, noise is the second most harmful environmental factor in Western Europe, after air pollution.
+
+The effects of noise go far beyond annoyance. Long-term exposure to traffic noise above around 55 decibels – roughly the level of a busy road heard from inside a flat with the windows open – has been linked to high blood pressure, heart disease and strokes. The reason is physiological: even when we are asleep and not consciously aware of it, sudden or persistent noise triggers the release of stress hormones, raising our heart rate and disturbing the deep sleep our bodies need to recover.
+
+Children are particularly vulnerable. Studies of schools located near airports have found that pupils exposed to aircraft noise perform worse on reading and memory tests than those at quieter schools. Even when the noise is temporary, it can interrupt concentration and make it harder for teachers to be heard.
+
+The problem is growing as cities expand and traffic increases. Millions of Europeans live in areas where noise levels regularly exceed recommended limits.
+
+Fortunately, solutions exist. Quieter road surfaces, lower speed limits and noise barriers along motorways can significantly reduce traffic noise. Electric vehicles are much quieter than conventional cars at low speeds. Green spaces help too: trees and hedges absorb sound, and parks provide places where people can escape the noise. Some cities have created official "quiet areas" where noise levels are protected.
+
+At an individual level, people can improve their bedroom environment with heavy curtains, well-sealed windows or earplugs. But experts stress that the main responsibility lies with planners and policy-makers. Peace and quiet, they argue, should not be a luxury.`,
+    questions: [
+        { q: 'According to the WHO, how harmful is noise in Western Europe?', options: ['The most harmful environmental factor', 'The second most harmful, after air pollution', 'Not harmful at all'], a: 'The second most harmful, after air pollution' },
+        { q: 'Why does noise affect us even when we are asleep?', options: ['It triggers stress hormones.', 'It makes us dream.', 'It wakes us up every time.'], a: 'It triggers stress hormones.' },
+        { q: 'What did studies of schools near airports find?', options: ['Pupils performed worse on reading and memory tests.', 'Pupils were more creative.', 'There was no effect.'], a: 'Pupils performed worse on reading and memory tests.' },
+        { q: 'Who has the main responsibility, according to experts?', options: ['Individuals', 'Planners and policy-makers', 'Car manufacturers'], a: 'Planners and policy-makers' },
+    ],
+    vocab: `annoyance|bosszúság|ENOJENSZ
+exposure|kitettség|IKSZPÓUZSER
+stroke|agyvérzés, sztrók|SZTRÓUK
+trigger|kivált|TRIGER
+vulnerable|sérülékeny|VALNERABL
+barrier|akadály, (zaj)védőfal|BERIER`,
+},
+{
+    id: 'lib-b2-career-change', level: 'B2', kind: 'Interjú', icon: 'fa-shuffle',
+    title: 'From Lawyer to Carpenter',
+    text: `At thirty-eight, Péter Simon had everything that is supposed to signify success: a senior position at a prestigious Budapest law firm, a large salary and a company car. Then, one morning, he handed in his resignation and enrolled in a vocational course in carpentry. We asked him why.
+
+What made you leave law?
+There wasn't a single dramatic moment. It was more like a slow realisation. I was working sixty or seventy hours a week, mostly reading contracts and writing emails. I was good at it, but at the end of each day, I couldn't point to anything I had actually made. I'd started making furniture as a hobby at weekends, and I noticed that those were the only hours when I completely forgot about time.
+
+How did people react?
+My colleagues thought I'd had a breakdown. My parents were horrified – they'd sacrificed a lot to put me through university. Even my wife, who was supportive from the start, was worried about money. We had two children and a mortgage.
+
+Was the transition difficult?
+Extremely. At the vocational school, I was twenty years older than most of my classmates, and my hands were soft. I made every beginner's mistake. Financially, the first two years were tough. We sold the car, moved to a smaller flat and cut our spending dramatically.
+
+And now?
+I run a small workshop with two employees. We make bespoke furniture – tables, bookshelves, kitchens. I earn perhaps a third of what I used to, but I've never been happier. I see my children every evening. My back hurts sometimes, but my head doesn't.
+
+What advice would you give someone considering a similar change?
+Don't romanticise it. Manual work is hard, and running a small business is stressful. Try it seriously as a hobby first, save money before you jump, and talk honestly with your family. But if you know in your heart that you're in the wrong place, don't wait until you're sixty to do something about it.`,
+    questions: [
+        { q: 'What made Péter leave law?', options: ['He was dismissed.', 'A slow realisation that he didn\'t create anything', 'His wife asked him to.'], a: 'A slow realisation that he didn\'t create anything' },
+        { q: 'How did his parents react?', options: ['They were horrified.', 'They were delighted.', 'They didn\'t care.'], a: 'They were horrified.' },
+        { q: 'What did the family do to manage financially?', options: ['They borrowed from friends.', 'They sold the car and moved to a smaller flat.', 'His wife got a second job.'], a: 'They sold the car and moved to a smaller flat.' },
+        { q: 'What is his advice?', options: ['Change careers immediately.', 'Try it as a hobby and save money first.', 'Never leave a well-paid job.'], a: 'Try it as a hobby and save money first.' },
+    ],
+    vocab: `signify|jelent, jelez|SZIGNIFÁJ
+enrol|beiratkozik|INRÓUL
+vocational|szakmai (képzés)|VÓKÉJSÖNÖL
+carpentry|asztalosság|KÁRPENTRI
+bespoke|egyedi, rendelésre készült|BISZPÓUK
+romanticise|idealizál|RÓMENTISZÁJZ`,
+},
+{
+    id: 'lib-b2-pigeon', level: 'B2', kind: 'Történet', icon: 'fa-dove',
+    title: 'The Pigeon',
+    text: `During the cold winter of 1943, a young radio operator named Tamás was stationed at a remote observation post in the mountains of northern Hungary. His job was to monitor enemy radio traffic and pass on anything significant to headquarters. The work was monotonous and lonely: apart from an old corporal who spoke only about his vegetable garden, Tamás saw no one for weeks at a time.
+
+One morning, he found an exhausted pigeon sitting on the windowsill of the hut. A small metal tube was attached to its leg. Inside was a tightly rolled piece of thin paper covered in numbers.
+
+Tamás knew that carrier pigeons were still sometimes used to carry messages when radio was considered too risky. He also knew that he should report the bird to his superiors immediately. But the numbers intrigued him. He had always loved puzzles, and the long evenings were empty.
+
+For three nights, by the light of an oil lamp, he worked on the code. On the fourth night, he cracked it. The message was not military at all. It was a love letter from a woman named Anna to a man called Miklós, who was apparently being held in a prisoner-of-war camp somewhere to the north. She wrote that their daughter had been born in October, that they were both well, and that she would wait for him, however long it took.
+
+Tamás realised that the pigeon must have been blown off course by a storm. He thought for a long time. Then he fed the bird, let it rest for two days, reattached the message and released it towards the north.
+
+He never told anyone, and he never learned whether the message arrived.
+
+Fifty-one years later, in 1994, an elderly Tamás read a short article in a local newspaper about a couple celebrating their sixtieth wedding anniversary. In the interview, the husband, Miklós, mentioned that during the war, while he was a prisoner, a pigeon had brought him a letter telling him that his daughter had been born. "It was the only thing," he said, "that kept me alive."`,
+    questions: [
+        { q: 'What was Tamás\'s job?', options: ['He trained pigeons.', 'He monitored radio traffic.', 'He grew vegetables.'], a: 'He monitored radio traffic.' },
+        { q: 'Why didn\'t Tamás report the pigeon immediately?', options: ['He was afraid.', 'The numbers intrigued him.', 'The radio was broken.'], a: 'The numbers intrigued him.' },
+        { q: 'What was the message?', options: ['Military plans', 'A love letter from Anna to Miklós', 'A weather report'], a: 'A love letter from Anna to Miklós' },
+        { q: 'How did Tamás learn the message had arrived?', options: ['Anna wrote to him.', 'He read an interview with Miklós decades later.', 'The pigeon came back.'], a: 'He read an interview with Miklós decades later.' },
+    ],
+    vocab: `observation post|megfigyelőállás|OBZERVÉJSÖN PÓUSZT
+monotonous|egyhangú|MONOTONÖSZ
+corporal|tizedes|KÓRPORÖL
+carrier pigeon|postagalamb|KERIER PIDZSIN
+intrigue|felkelti az érdeklődését|INTRÍG
+crack (a code)|feltör (kódot)|KREK`,
+},
+{
+    id: 'lib-b2-tourism-locals', level: 'B2', kind: 'Cikk', icon: 'fa-person-walking-luggage',
+    title: 'The Rise of Slow Travel',
+    text: `For decades, the typical European holiday followed a familiar pattern: fly somewhere for a week, see as many famous sights as possible, take hundreds of photos and return home more exhausted than when you left. Increasingly, however, travellers are questioning this approach and embracing what has become known as "slow travel".
+
+The idea is simple: go to fewer places, stay longer and travel in a way that allows you to experience the journey itself rather than just the destination. Slow travellers might spend a whole month in one village instead of rushing through five countries in a fortnight. They are more likely to rent an apartment than stay in a hotel, to shop at local markets, to learn a few words of the language and to take trains rather than planes.
+
+The movement has several roots. One is environmental concern: aviation is responsible for a significant and growing share of global carbon emissions, and a single long-haul return flight can produce more emissions per passenger than many people in developing countries generate in an entire year. Another is the growing reaction against overtourism, as cities like Venice and Dubrovnik struggle with crowds that overwhelm their historic centres. A third is simply the desire for a more meaningful experience.
+
+The rise of remote working has given the trend an additional boost. Professionals who can work from anywhere are increasingly choosing to spend several months in a different country, combining work with exploration.
+
+Critics point out that slow travel can be a privilege. Not everyone can take a month off work, and long train journeys are often more expensive than budget flights. For a family with limited holiday time, a short trip may be the only realistic option.
+
+Yet even within these constraints, the principles of slow travel can be applied. Choosing one destination instead of three, spending a morning in a neighbourhood café rather than queuing for a famous monument, or taking a scenic train instead of a short flight can transform a holiday from a checklist into an experience.`,
+    questions: [
+        { q: 'What is the main idea of slow travel?', options: ['Travelling only by bike', 'Going to fewer places and staying longer', 'Never leaving your own country'], a: 'Going to fewer places and staying longer' },
+        { q: 'Which is NOT given as a root of the movement?', options: ['Environmental concern', 'Reaction against overtourism', 'Cheaper flights'], a: 'Cheaper flights' },
+        { q: 'How has remote working affected the trend?', options: ['It has slowed it down.', 'It has given it a boost.', 'It has had no effect.'], a: 'It has given it a boost.' },
+        { q: 'What do critics say?', options: ['Slow travel can be a privilege.', 'Slow travel is boring.', 'Slow travel is dangerous.'], a: 'Slow travel can be a privilege.' },
+    ],
+    vocab: `embrace|felkarol, elfogad|IMBRÉJSZ
+fortnight|két hét|FÓRTNÁJT
+aviation|légi közlekedés|ÉJVIÉJSÖN
+long-haul|hosszú távú (repülés)|LONG HÓL
+overtourism|túlturizmus|ÓUVERTURIZM
+constraint|korlát|KONSZTRÉJNT`,
+},
+{
+    id: 'lib-b2-identity-theft', level: 'B2', kind: 'Történet', icon: 'fa-user-secret',
+    title: 'Someone Else\'s Life',
+    text: `The first sign that something was wrong was a letter from a bank Eszter had never heard of, thanking her for opening an account. The second was a phone call from a mobile company asking why she hadn't paid her bill for a contract she had never signed. Within a fortnight, she had discovered three credit cards, two phone contracts and an online loan of two million forints – all in her name.
+
+Eszter, a 34-year-old primary school teacher, had become a victim of identity theft.
+
+At first, she felt embarrassed. "I always thought these things happened to careless people," she says. "I never gave my password to anyone. I didn't click on suspicious links." The police later explained that her personal data – name, address, date of birth and ID number – had probably been stolen in a data breach at an online shop she had used years earlier, and then sold on the dark web.
+
+The following months were exhausting. She had to contact every company individually, fill in countless forms and prove, again and again, that she was not the person who had signed the contracts. Debt collectors phoned her at work. Her credit rating, which affects her ability to get a mortgage, was damaged. At one point, she was asked to provide a sample of her handwriting so that it could be compared with the signatures on the documents.
+
+"The worst part wasn't the money," she says. "It was the feeling that someone was walking around pretending to be me, and I couldn't stop them."
+
+It took nearly a year to clear her name completely. The person responsible was never caught.
+
+Eszter now gives talks to parents at her school about online safety. Her advice: use different, strong passwords for every account; turn on two-factor authentication; check your bank statements regularly; and be very careful about what personal information you share online, including on social media. "Your date of birth and your mother's maiden name are not just harmless details," she warns. "For a criminal, they're keys."`,
+    questions: [
+        { q: 'What was the first sign of the problem?', options: ['A call from the police', 'A letter from an unknown bank', 'An empty bank account'], a: 'A letter from an unknown bank' },
+        { q: 'How was Eszter\'s data probably stolen?', options: ['She gave her password to someone.', 'In a data breach at an online shop', 'Someone stole her wallet.'], a: 'In a data breach at an online shop' },
+        { q: 'What was the worst part for Eszter?', options: ['Losing money', 'Feeling someone was pretending to be her', 'Losing her job'], a: 'Feeling someone was pretending to be her' },
+        { q: 'Which is part of her advice?', options: ['Use the same password everywhere', 'Turn on two-factor authentication', 'Never use online banking'], a: 'Turn on two-factor authentication' },
+    ],
+    vocab: `identity theft|személyazonosság-lopás|ÁJDENTITI SZEFT
+loan|kölcsön, hitel|LÓUN
+debt collector|behajtó|DET KOLEKTER
+credit rating|hitelképesség|KREDIT RÉJTING
+two-factor authentication|kétlépcsős azonosítás|TÚ FEKTER ÓSZENTIKÉJSÖN
+maiden name|leánykori név|MÉJDN NÉJM`,
+},
+{
+    id: 'lib-b2-sport-kids', level: 'B2', kind: 'Vélemények', icon: 'fa-futbol',
+    title: 'Is Competitive Sport Good for Children?',
+    text: `Should children's sport be about winning, or simply about taking part? Three people with very different experiences share their views.
+
+Andrea, former national swimming champion
+"Competition taught me discipline, resilience and how to deal with failure – lessons I use every day as an adult. I trained twice a day from the age of eleven, and yes, it was hard. But I learned that effort leads to results, and that losing a race isn't the end of the world. Children aren't as fragile as we sometimes think. If we remove all competition from their lives, we're not protecting them; we're leaving them unprepared for reality."
+
+Gábor, youth football coach
+"I've coached children for fifteen years, and I've seen both sides. Some kids thrive on competition. But I've also seen talented eight-year-olds quit the sport completely because the pressure became too much – usually not from the coach, but from parents shouting on the sidelines. In our club, we don't keep scores in matches for under-tens. The children still try to win, believe me, but the adults can't turn it into a war. The priority at that age should be enjoyment and developing a lifelong love of sport."
+
+Zsuzsa, child psychologist
+"The research is fairly clear that early specialisation in a single sport increases the risk of injury and burnout. Children benefit from trying a range of activities and developing general physical skills before they focus on one. Competition in itself isn't harmful; what matters is how it's framed. If a child's self-worth depends entirely on winning, that's a problem. If they're praised for effort, teamwork and improvement, competition can be very positive. Ultimately, the question parents should ask is: is my child doing this for themselves, or for me?"`,
+    questions: [
+        { q: 'What did competition teach Andrea?', options: ['To avoid failure', 'Discipline and resilience', 'To swim faster than others'], a: 'Discipline and resilience' },
+        { q: 'Why don\'t Gábor\'s under-ten teams keep scores?', options: ['The children don\'t care.', 'To stop adults turning it into a war', 'It is against the rules.'], a: 'To stop adults turning it into a war' },
+        { q: 'What does Zsuzsa say about early specialisation?', options: ['It increases the risk of injury and burnout.', 'It is the best way to become a champion.', 'It has no effect.'], a: 'It increases the risk of injury and burnout.' },
+        { q: 'What question should parents ask, according to Zsuzsa?', options: ['"Will my child win?"', '"Is my child doing this for themselves or for me?"', '"Is the coach good enough?"'], a: '"Is my child doing this for themselves or for me?"' },
+    ],
+    vocab: `resilience|rugalmasság, ellenálló képesség|RIZILIENSZ
+fragile|törékeny|FREDZSÁJL
+thrive|kivirul, jól fejlődik|SZRÁJV
+sidelines|oldalvonal, pálya széle|SZÁJDLÁJNZ
+burnout|kiégés|BÖRNÁUT
+self-worth|önérték|SZELF VÖRSZ`,
+},
+{
+    id: 'lib-b2-the-translator-app', level: 'B2', kind: 'Történet', icon: 'fa-earth-asia',
+    title: 'The Translation App',
+    text: `Bálint had been in Tokyo for exactly four hours when he realised that his carefully prepared plan had a serious flaw. He had relied entirely on a translation app, which worked beautifully – until his phone was stolen on the crowded train from the airport.
+
+Without his phone, he had no map, no translation, no booking confirmation and, most alarmingly, no idea of the name of his hotel. He remembered only that it was "somewhere near a big temple" and that the reception had a large aquarium.
+
+He spent the first hour wandering around Shinjuku station, one of the busiest in the world, feeling increasingly desperate. Nobody seemed to speak English, and his attempts at sign language produced polite but confused smiles.
+
+Finally, he approached an elderly woman who was sweeping the pavement outside a small noodle shop. He drew a temple and a fish tank on a paper napkin and pointed at himself with an expression of exaggerated helplessness.
+
+The woman studied the drawing seriously. Then she laughed, called something into the shop, and a moment later a teenage boy appeared – her grandson, who spoke some English. Between the boy's English, the woman's knowledge of the neighbourhood and an extended family discussion involving several customers, they identified three temples with nearby hotels. The grandson phoned each hotel in turn. The second one had a reservation under Bálint's name – and an aquarium.
+
+But the family wouldn't let him leave immediately. The woman insisted he sit down and eat a bowl of ramen, refusing his money. The grandson, delighted to practise his English, asked him endless questions about Hungarian football. When Bálint finally left, the boy walked him all the way to the hotel, twenty minutes away.
+
+Bálint stayed in Tokyo for two weeks. He bought a cheap new phone on the second day, but he found himself using the translation app far less than he had planned. He went back to the noodle shop four times.
+
+"Losing my phone," he said later, "was the best thing that happened on that trip. Without it, I would have seen Japan. Instead, I met it."`,
+    questions: [
+        { q: 'What happened to Bálint\'s phone?', options: ['It broke.', 'It was stolen on the train.', 'He left it at the airport.'], a: 'It was stolen on the train.' },
+        { q: 'What did he remember about his hotel?', options: ['Its name', 'It was near a big temple and had an aquarium', 'Its phone number'], a: 'It was near a big temple and had an aquarium' },
+        { q: 'How did he communicate with the elderly woman?', options: ['He drew a picture.', 'He spoke Japanese.', 'He used a dictionary.'], a: 'He drew a picture.' },
+        { q: 'What does Bálint mean by his last sentence?', options: ['He saw more sights without a phone.', 'He had real contact with Japanese people.', 'He didn\'t enjoy the trip.'], a: 'He had real contact with Japanese people.' },
+    ],
+    vocab: `flaw|hiba, hiányosság|FLÓ
+rely on|támaszkodik valamire|RILÁJ ON
+alarmingly|aggasztóan|ELÁRMINGLI
+desperate|kétségbeesett|DESZPERIT
+exaggerated|túlzott, eltúlzott|IGZEDZSERÉJTID
+napkin|szalvéta|NEPKIN`,
+},
+{
+    id: 'lib-b2-cash-disappearing', level: 'B2', kind: 'Cikk', icon: 'fa-money-bill-wave',
+    title: 'A World Without Cash?',
+    text: `In Sweden, fewer than one in ten purchases are now paid for in cash. Many shops, cafés and even some banks no longer accept banknotes at all, and church collections and street musicians increasingly use mobile payment apps. Other countries are following a similar path, accelerated by the pandemic, when many people avoided handling money for hygiene reasons. Is a completely cashless society inevitable – and would it be desirable?
+
+The advantages of digital payments are obvious. They are fast and convenient, and they eliminate the need to carry coins or visit cash machines. For businesses, handling cash is expensive: it has to be counted, stored securely, transported and insured. Governments, too, have reasons to welcome the shift. Electronic transactions leave a record, which makes tax evasion, money laundering and other financial crimes significantly harder.
+
+However, a growing number of voices are warning against abandoning cash entirely. One concern is inclusion. Elderly people, people with certain disabilities and those on very low incomes are more likely to rely on cash, and some do not have a bank account or a smartphone. For them, a cashless society could mean exclusion from everyday life.
+
+Another concern is resilience. Digital payment systems depend on electricity, internet connections and functioning computer networks. A power cut, a cyberattack or a technical failure could leave people temporarily unable to buy food or medicine. For this reason, Sweden's own authorities have recently encouraged citizens to keep some cash at home for emergencies.
+
+Finally, there is privacy. Cash is anonymous; digital payments are not. Every card transaction reveals where you were, when, and what you bought. Some people are uncomfortable with the idea that banks, technology companies and potentially governments could have access to such detailed information about their lives.
+
+Several countries have now passed laws requiring shops to continue accepting cash. The future may lie not in eliminating cash, but in ensuring that people have a genuine choice.`,
+    questions: [
+        { q: 'What accelerated the move away from cash?', options: ['The pandemic', 'A new law in Sweden', 'A lack of banknotes'], a: 'The pandemic' },
+        { q: 'Why do governments welcome digital payments?', options: ['They make financial crime harder.', 'They are cheaper to print.', 'People spend more.'], a: 'They make financial crime harder.' },
+        { q: 'Why have Swedish authorities encouraged people to keep cash at home?', options: ['For emergencies like power cuts', 'Because cards are expensive', 'To avoid taxes'], a: 'For emergencies like power cuts' },
+        { q: 'What does the writer suggest about the future?', options: ['Cash will disappear completely.', 'People should have a genuine choice.', 'Digital payments should be banned.'], a: 'People should have a genuine choice.' },
+    ],
+    vocab: `inevitable|elkerülhetetlen|INEVITABL
+convenient|kényelmes|KONVÍNIENT
+tax evasion|adócsalás|TEKSZ IVÉJZSÖN
+money laundering|pénzmosás|MANI LÓNDERING
+inclusion|befogadás, bevonás|INKLÚZSÖN
+anonymous|névtelen|ENONIMÖSZ`,
+},
+{
+    id: 'lib-b2-reunion', level: 'B2', kind: 'Történet', icon: 'fa-champagne-glasses',
+    title: 'Twenty Years Later',
+    text: `The invitation to the twenty-year school reunion arrived by email, and Orsolya almost deleted it without reading it. Her memories of secondary school were not happy ones. She had been the quiet girl with thick glasses who sat at the back of the class, and a small group of popular girls, led by a confident blonde named Vivien, had made her life miserable for four years with whispered comments, cruel nicknames and laughter whenever she spoke.
+
+Orsolya had built a good life since then. She was a successful architect, happily married, with two children and a house she had designed herself. But the thought of walking into a room with Vivien still made her stomach tighten.
+
+In the end, curiosity won. She went.
+
+The reunion was held in the old school gym, decorated with balloons and photos from their final year. Orsolya recognised most faces, though some had changed beyond recognition. She chatted with old classmates, many of whom remembered her only vaguely, and slowly began to relax.
+
+Then she saw Vivien, standing alone near the drinks table. She looked older than her thirty-eight years, tired and a little nervous. Orsolya hesitated, then walked over.
+
+To her astonishment, Vivien's face went pale when she recognised her. "Orsi," she said quietly. "I've been hoping you would come. I've wanted to say something to you for a very long time."
+
+They went outside into the cool evening air. Vivien explained that her teenage years had been far from perfect. Her parents had been going through a bitter divorce, and her father had frequently humiliated her at home. "I was so unhappy," she said, "and I took it out on the person who seemed least able to fight back. That's not an excuse. I'm truly sorry."
+
+Orsolya didn't know what to say. For twenty years, she had imagined this moment as a kind of victory. Instead, she felt only a strange sadness for the two teenage girls they had been.
+
+They talked until the caretaker came to lock the gates. They are not close friends now – too much has happened for that. But they exchange messages on their birthdays, and Orsolya no longer thinks about school with a knot in her stomach.`,
+    questions: [
+        { q: 'Why did Orsolya almost delete the invitation?', options: ['She was too busy.', 'Her school memories were unhappy.', 'She didn\'t know anybody.'], a: 'Her school memories were unhappy.' },
+        { q: 'How did Vivien react when she saw Orsolya?', options: ['She ignored her.', 'She went pale and wanted to talk.', 'She laughed at her.'], a: 'She went pale and wanted to talk.' },
+        { q: 'What explanation did Vivien give?', options: ['She didn\'t remember anything.', 'She had been unhappy at home and took it out on Orsolya.', 'Someone else had started it.'], a: 'She had been unhappy at home and took it out on Orsolya.' },
+        { q: 'What is their relationship now?', options: ['Best friends', 'They never speak.', 'They exchange birthday messages.'], a: 'They exchange birthday messages.' },
+    ],
+    vocab: `reunion|(osztály)találkozó|RÍJÚNJON
+miserable|nyomorúságos|MIZERABL
+vaguely|halványan, homályosan|VÉJGLI
+astonishment|döbbenet|ESZTONISMENT
+humiliate|megaláz|HJÚMILIÉJT
+caretaker|gondnok|KERTÉJKER`,
+},
+{
+    id: 'lib-b2-fake-news', level: 'B2', kind: 'Cikk', icon: 'fa-newspaper',
+    title: 'How to Spot Fake News',
+    text: `A shocking headline appears in your social media feed: a famous actor has died, a common food has been found to cause cancer, or a politician has said something outrageous. Within minutes, it has been shared thousands of times. Hours later, it turns out to be completely false. By then, however, the damage has been done.
+
+Misinformation is not a new phenomenon, but social media has transformed the speed and scale at which it spreads. Research has found that false stories often travel faster and further online than true ones, partly because they tend to be more surprising and emotionally charged – precisely the kind of content that people feel compelled to share.
+
+So how can ordinary readers protect themselves? Fact-checkers recommend a few simple habits.
+
+First, pause before you share. Strong emotions such as anger, fear or excitement are exactly what manipulative content is designed to provoke. If a story makes you furious, that is a good reason to check it before passing it on.
+
+Second, look beyond the headline. Many people share articles without reading them, yet headlines are often misleading or exaggerated. Read the whole piece and check whether the content actually supports the claim.
+
+Third, check the source. Is it a recognised news organisation with editorial standards? Does the website have an "About us" page, a physical address and named authors? Be wary of sites with odd web addresses that imitate well-known media brands.
+
+Fourth, see whether other reliable outlets are reporting the same story. If something truly significant has happened, it will be covered widely.
+
+Fifth, be careful with images. Photos are frequently taken out of context or digitally altered. A reverse image search can reveal where a picture originally appeared.
+
+Finally, be aware of your own biases. We are all more likely to believe information that confirms what we already think. The stories we most want to be true are the ones we should examine most carefully.`,
+    questions: [
+        { q: 'Why do false stories often spread faster?', options: ['They are shorter.', 'They are more surprising and emotional.', 'They come from famous people.'], a: 'They are more surprising and emotional.' },
+        { q: 'What should you do if a story makes you furious?', options: ['Share it quickly', 'Check it before passing it on', 'Ignore all news'], a: 'Check it before passing it on' },
+        { q: 'What can a reverse image search reveal?', options: ['Who shared a photo', 'Where a picture originally appeared', 'How old a website is'], a: 'Where a picture originally appeared' },
+        { q: 'Which stories should we examine most carefully?', options: ['The ones we most want to be true', 'The longest ones', 'The ones about celebrities'], a: 'The ones we most want to be true' },
+    ],
+    vocab: `outrageous|felháborító|AUTRÉJDZSÖSZ
+misinformation|félretájékoztatás|MISZINFORMÉJSÖN
+compelled|kényszerítve érzi magát|KOMPELD
+misleading|félrevezető|MISZLÍDING
+outlet|(média)orgánum|ÁUTLET
+bias|elfogultság|BÁJESZ`,
+},
 ];
