@@ -80,11 +80,11 @@ export async function viewHome(main) {
 
 export function Tile(m, done = new Map(), flag = '', assigned = false) {
     const isDone = done.has(m.id);
-    return `<a class="lp-tile ${isDone ? 'done' : ''} ${assigned ? 'assigned' : ''}" href="#/m/${m.id}">
+    return `<a class="lp-tile ${isDone ? 'done' : ''} ${assigned ? 'assigned' : ''}" href="${m.href || '#/m/' + m.id}">
         ${isDone ? `<span class="lp-tile-flag done"><i class="fa-solid fa-check"></i> ${done.get(m.id)}%</span>` : (assigned ? '<span class="lp-tile-flag assigned">kiosztva</span>' : (flag ? `<span class="lp-tile-flag assigned">${esc(flag)}</span>` : ''))}
-        <div class="lp-tile-icon"><i class="fa-solid ${m.icon || TYPES[m.type].icon}"></i></div>
+        <div class="lp-tile-icon"><i class="fa-solid ${m.icon || (TYPES[m.type] || { icon: 'fa-list-check' }).icon}"></i></div>
         <div class="lp-tile-title">${esc(m.title)}</div>
-        <div class="lp-tile-sub">${levelBadge(m.level)} ${TYPES[m.type].name}${m.sub ? ' · ' + esc(m.sub) : ''}</div>
+        <div class="lp-tile-sub">${levelBadge(m.level)} ${(TYPES[m.type] || { name: m.typeName || 'Feladat' }).name}${m.sub ? ' · ' + esc(m.sub) : ''}</div>
     </a>`;
 }
 
