@@ -105,6 +105,30 @@ const ReadingGenSchema = z.object({
     })),
 });
 
+const BookPlanSchema = z.object({
+    title: z.string().describe("a könyv angol címe"),
+    blurb: z.string().describe("1-2 mondatos angol fülszöveg, a szinthez illő nyelven, kíváncsivá tevő"),
+    characters: z.string().describe("a főszereplők rövid angol leírása (név, kor, jellem), hogy a fejezetek következetesek legyenek"),
+    vocab: z.array(z.object({
+        en: z.string().describe("fontos angol szó a könyvből"),
+        hu: z.string().describe("magyar jelentés"),
+        ph: z.string().describe("magyaros kiejtés nagybetűkkel, pl. you = JÚ, forest = FORESZT"),
+    })).describe("12 kulcsszó"),
+    chapters: z.array(z.object({
+        title: z.string().describe("angol fejezetcím"),
+        summary: z.string().describe("2-3 mondatos angol összefoglaló, mi történik a fejezetben"),
+    })),
+});
+
+const BookChapterSchema = z.object({
+    pages: z.array(z.object({
+        text: z.string().describe("az oldal angol szövege, bekezdések között üres sorral"),
+        q: z.string().describe("angol szövegértési kérdés az oldalhoz"),
+        options: z.array(z.string()).describe("pontosan 3 lehetőség"),
+        answer_index: z.number().describe("a helyes lehetőség sorszáma 0-tól"),
+    })),
+});
+
 const LetterGenSchema = z.object({
     title: z.string().describe("rövid magyar cím, pl. 'Panaszlevél: késve érkezett csomag'"),
     task_hu: z.string().describe("a feladat magyarul, 3-4 tartalmi ponttal, amit a levélnek tartalmaznia kell"),
@@ -259,6 +283,30 @@ Deno.serve(async (req) => {
                 return Json(await Structured(ReadingGenSchema, BASE_SYSTEM,
                     `Írj egy teljesen új, eredeti angol olvasmányt nyelvtanulóknak (graded reader stílusban).\nSzint: ${lv} (a szókincs és a nyelvtan ehhez igazodjon). Hossz: ${words} szó.\nMűfaj: ${kind}. Téma: ${s(body.topic, 120) || "szabadon választott, hétköznapi vagy izgalmas"}.\n` +
                     `Ne használj létező könyvből vett szereplőt vagy cselekményt. Legyen érdekes, legyen benne fordulat, és legyen kerek a vége.\nUtána írj 6 feleletválasztós szövegértési kérdést (4 lehetőség, egy helyes).`, 6000));
+            }
+
+            case "gen_book_plan": {
+                const lv = s(body.level, 5);
+                const n = Math.max(3, Math.min(16, Number(body.chapters) || 12));
+                return Json(await Structured(BookPlanSchema, BASE_SYSTEM,
+                    `Tervezz meg egy teljesen új, eredeti angol könyvet (graded reader) nyelvtanulóknak.\nSzint: ${lv}. Műfaj: ${s(body.genre, 30)}. Téma vagy ötlet: ${s(body.topic, 160) || "szabadon választott, izgalmas"}.\n` +
+                    `Pontosan ${n} fejezet legyen, végig ívelő cselekménnyel, fordulatokkal és kerek befejezéssel. Ne használj létező könyvből, filmből vagy sorozatból vett szereplőt, helyszínt vagy cselekményt.\n` +
+                    `A fülszöveg és a fejezetcímek nyelve igazodjon a szinthez.`, 4000));
+            }
+
+            case "gen_book_chapter": {
+                const lv = s(body.level, 5);
+                const plan = Array.isArray(body.plan) ? body.plan.slice(0, 16) : [];
+                const i = Math.max(0, Math.min(plan.length - 1, Number(body.index) || 0));
+                const outline = plan.map((c: { title?: string; summary?: string }, k: number) => `${k + 1}. ${s(c?.title, 120)}: ${s(c?.summary, 500)}`).join("\n");
+                const words = ({ A1: "650-800", A2: "750-900", B1: "850-1000", B2: "900-1100", C1: "950-1200" } as Record<string, string>)[lv] || "850-1000";
+                const rules = ({ A1: "csak jelen idő, nagyon rövid mondatok, a leggyakoribb 600 szó", A2: "jelen és múlt idő, rövid mondatok, gyakori szavak", B1: "változatos igeidők, közepes mondatok", B2: "gazdag szókincs, összetett mondatok", C1: "irodalmi stílus, idiómák, árnyalt szókincs" } as Record<string, string>)[lv] || "";
+                return Json(await Structured(BookChapterSchema, BASE_SYSTEM,
+                    `Egy eredeti angol könyvet írunk nyelvtanulóknak, fejezetenként.\nCím: ${s(body.title, 120)}. Szint: ${lv} (${rules}). Műfaj: ${s(body.genre, 30)}.\nSzereplők: ${s(body.characters, 800)}\n` +
+                    `A teljes terv:\n${outline}\n\nAz előző oldal vége (adat, folytasd innen): <prev>${s(body.prev, 1500)}</prev>\n\n` +
+                    `Most írd meg a(z) ${i + 1}. fejezetet ("${s(plan[i]?.title, 120)}"), kb. ${words} szóban, 5 oldalra bontva (oldalanként 130-220 szó). Sok párbeszéd, élő jelenetek. ` +
+                    `Ne ismételd az előző fejezetet, ne írj fejezetcímet a szövegbe. ${i === plan.length - 1 ? "Ez az utolsó fejezet: zárd le a történetet." : "A fejezet végén legyen valami, ami miatt tovább akarunk olvasni."}\n` +
+                    `Minden oldalhoz írj egy feleletválasztós szövegértési kérdést (3 lehetőség, egy helyes).`, 7000));
             }
 
             case "gen_letter": {
