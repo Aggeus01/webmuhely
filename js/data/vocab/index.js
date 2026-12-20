@@ -10,6 +10,8 @@ export const VOCAB_GROUPS = [
     { group: 'Emberek és mindennapok', items: [
         { id: 'people', name: 'Család és emberek', emoji: '👨‍👩‍👧' },
         { id: 'body', name: 'Test', emoji: '🖐️' },
+        { id: 'gestures', name: 'Mozdulatok, testbeszéd', emoji: '🤷' },
+        { id: 'mind', name: 'Gondolkodás, emlékezet', emoji: '💭' },
         { id: 'health', name: 'Egészség, orvos', emoji: '🩺' },
         { id: 'feelings', name: 'Érzések, jellem', emoji: '😊' },
         { id: 'daily', name: 'Napi rutin, gyakori igék', emoji: '🔁' },
@@ -29,6 +31,7 @@ export const VOCAB_GROUPS = [
     { group: 'Természet', items: [
         { id: 'animals', name: 'Állatok', emoji: '🐾' },
         { id: 'nature', name: 'Természet, táj', emoji: '🌳' },
+        { id: 'sea', name: 'Tenger, hajózás, vízi élet', emoji: '⚓' },
         { id: 'garden', name: 'Kert, mezőgazdaság', emoji: '🌻' },
         { id: 'space', name: 'Világűr, csillagászat', emoji: '🚀' },
         { id: 'weather', name: 'Időjárás, évszakok', emoji: '🌦️' },
@@ -56,6 +59,9 @@ export const VOCAB_GROUPS = [
         { id: 'media', name: 'Média, hírek', emoji: '📰' },
         { id: 'politics', name: 'Politika, társadalom', emoji: '🏛️' },
         { id: 'crime', name: 'Jog, bűnözés', emoji: '⚖️' },
+        { id: 'officeadmin', name: 'Ügyintézés, hivatalok', emoji: '🗂️' },
+        { id: 'military', name: 'Hadsereg, honvédelem', emoji: '🪖' },
+        { id: 'beliefs', name: 'Hit, vallás, filozófia', emoji: '🕊️' },
         { id: 'science', name: 'Tudomány, kutatás', emoji: '🔬' },
         { id: 'economy', name: 'Gazdaság, üzlet', emoji: '📈' },
         { id: 'history', name: 'Történelem, háború, béke', emoji: '🏰' },
