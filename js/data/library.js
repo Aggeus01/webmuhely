@@ -16,7 +16,7 @@ const round = n => n < 100 ? n : Math.round(n / 10) * 10;
 // tobb fejezetes konyvek: a fejezetek egy szovegge fuzve, fejezetcimekkel
 const BOOKS = [...BOOKS_A, ...BOOKS_B].map(b => ({
     ...b,
-    kind: `Könyv · ${b.chapters.length} fejezet`,
+    kind: `Rövid történet · ${b.chapters.length} fejezet`,
     text: b.chapters.map(([t, x], i) => `Chapter ${i + 1}: ${t}\n\n${x}`).join('\n\n'),
 }));
 

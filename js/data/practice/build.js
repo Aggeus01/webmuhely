@@ -2,7 +2,7 @@
 // Minden feladat egy "mini vizsga" egyetlen resszel, igy ugyanaz a futtato (#/exam/:id) kezeli.
 // Tomor forrasformatum, hogy sok feladat konnyen bovitheto legyen:
 //   R(level, exam, title, text, [[kerdes, [opciok], helyes_index], ...])     olvasas, feleletvalasztos
-//   U(level, exam, title, text, [['a|b|c', helyes_index], ...])              nyelvhelyesseg, (1) ___ hianyok
+//   U(level, exam, title, text, [['a|b|c', helyes_index, 'magyar magyarazat'], ...])  nyelvhelyesseg, (1) ___ hianyok
 //   G(level, exam, title, instructions, [[mondat ___, 'valasz|masik'], ...]) nyelvhelyesseg, nyitott
 //   L(level, exam, title, [[beszelo, mondat], ...], [[kerdes, [opciok], i]]) hallas
 //   W(level, exam, title, task, min, max)                                    iras
@@ -34,7 +34,7 @@ export const R = (level, exam, title, text, qs) => mk('reading', level, exam, ti
 export const U = (level, exam, title, text, gaps) => mk('use', level, exam, title, {
     kind: 'choice', minutes: 10,
     instructions: 'Choose the word or phrase that best fits each gap. (Válaszd ki, melyik szó illik a hiányba.)',
-    text, items: gaps.map(([o, a], i) => ({ q: `(${i + 1})`, ...mix(o.split('|'), a, title + i) })),
+    text, items: gaps.map(([o, a, why], i) => ({ q: `(${i + 1})`, ...mix(o.split('|'), a, title + i), ...(why ? { why } : {}) })),
 });
 export const G = (level, exam, title, instructions, items) => mk('use', level, exam, title, {
     kind: 'gap', minutes: 10, instructions,
