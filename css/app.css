@@ -192,3 +192,33 @@ table.lp-table th { background: var(--ink-2); color: #fff; font-weight: 600; }
 .lp-result.pass .lp-result-big { color: var(--green); }
 .lp-skillbars { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 20px; }
 @media (max-width: 576px) { .lp-clock { font-size: 17px; } .lp-exam-text { max-height: none; } }
+
+/* ---------- orafoglalas ---------- */
+.lp-rate { font-weight: 600; color: var(--ink); }
+.lp-cal-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.lp-cal-wrap > .lp-box { margin-bottom: 0; }
+.lp-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.lp-cal-head { text-align: center; font-size: .75rem; font-weight: 700; color: #6c757d; padding: 4px 0; }
+.lp-cal-day { position: relative; min-height: 62px; border: 1px solid var(--line); border-radius: 4px; background: #fff; padding: 4px 5px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; transition: border-color .12s, box-shadow .12s; }
+.lp-cal-day:hover { border-color: var(--ink-2); }
+.lp-cal-day .n { font-weight: 600; font-size: .9rem; }
+.lp-cal-day .dots { display: flex; flex-wrap: wrap; gap: 2px; }
+.lp-cal-day.other { opacity: .45; }
+.lp-cal-day.past { background: #f6f7f8; }
+.lp-cal-day.today .n { color: var(--red); }
+.lp-cal-day.sel { border: 2px solid var(--red); box-shadow: 0 4px 12px rgba(226,52,58,.15); }
+.lp-cal-free, .lp-cal-taken, .lp-cal-mine { display: inline-block; min-width: 18px; padding: 0 4px; border-radius: 9px; font-size: .7rem; font-weight: 700; text-align: center; line-height: 16px; color: #fff; }
+.lp-cal-free { background: #198754; }
+.lp-cal-taken { background: #adb5bd; }
+.lp-cal-mine { background: var(--purple); }
+.lp-slot { border: 1px solid var(--line); border-left: 4px solid #198754; border-radius: 4px; padding: 8px 10px; margin-bottom: 8px; background: #fff; }
+.lp-slot.taken { border-left-color: #adb5bd; background: #fafafa; }
+.lp-slot.mine { border-left-color: var(--purple); }
+.lp-badge-mine { background: var(--purple); color: #fff; }
+.lp-addslot { border-top: 1px dashed var(--line); padding-top: 12px; }
+@media (max-width: 860px) {
+    .lp-cal-wrap { grid-template-columns: 1fr; }
+    .lp-cal-day { min-height: 48px; padding: 3px; }
+    .lp-cal-day .n { font-size: .8rem; }
+    .lp-cal-free, .lp-cal-taken, .lp-cal-mine { min-width: 14px; font-size: .62rem; line-height: 14px; padding: 0 3px; }
+}
