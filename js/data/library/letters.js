@@ -1051,4 +1051,807 @@ Anyway, enough about me. What about you? Are you still playing in that band? And
 Write back soon!
 Petra`,
 },
+// ================================================================ B2
+{
+    id: 'wl-b2-complaint-airline', level: 'B2', icon: 'fa-plane-circle-exclamation', type: 'panaszlevél', ...F,
+    title: 'Panasz egy légitársaságnak (hivatalos)', sub: 'Levélíró műhely · hivatalos · 160–200 szó',
+    input: { kind: 'E-mail a légitársaságtól', text: `Dear Passenger,
+We regret to inform you that your checked baggage did not arrive on flight SK 2047 from Copenhagen to Budapest. We are doing our best to locate it and will deliver it within 48 hours. We apologise for any inconvenience.
+SkyNord Customer Relations` },
+    taskEn: `Your luggage arrived five days late, and the airline staff were unhelpful. Write a letter of complaint to SkyNord Customer Relations. In your letter:
+• describe what happened
+• explain how the delay affected your trip
+• criticise the way the staff dealt with the problem
+• state clearly what compensation you expect`,
+    task: 'A csomagod 5 napot késett, a személyzet nem segített. Írd le, mi történt, hogyan érintette az utadat, kifogásold a személyzet hozzáállását, és írd meg pontosan, milyen kártérítést vársz.',
+    min: 160, max: 200,
+    phrases: [
+        ['I am writing to express my dissatisfaction with…', 'Azért írok, hogy kifejezzem elégedetlenségemet … miatt.'],
+        ['Despite your assurance that…, …', 'Annak ellenére, hogy biztosítottak arról, hogy…'],
+        ['As a result, I was forced to…', 'Ennek következtében kénytelen voltam…'],
+        ['To make matters worse,…', 'Hogy még rosszabb legyen,…'],
+        ['I found the attitude of your staff unacceptable.', 'Elfogadhatatlannak tartottam a munkatársaik hozzáállását.'],
+        ['I enclose copies of the receipts.', 'Mellékelem a nyugták másolatát.'],
+        ['I therefore expect full reimbursement of…', 'Ezért elvárom … teljes megtérítését.'],
+        ['Should I not receive a satisfactory reply,…', 'Amennyiben nem kapok kielégítő választ,…'],
+    ],
+    template: `Dear Sir or Madam,
+
+I am writing to express my dissatisfaction with ___ on ___.
+
+Despite your assurance that ___, ___. As a result, I was forced to ___.
+
+To make matters worse, ___. I found the attitude of your staff ___.
+
+I enclose ___. I therefore expect ___.
+
+Should I not receive a satisfactory reply within ___, I will ___.
+
+Yours faithfully,
+___`,
+    model: `Dear Sir or Madam,
+
+I am writing to express my dissatisfaction with the way my lost luggage was handled after flight SK 2047 from Copenhagen to Budapest on 3 June.
+
+Despite your assurance that my suitcase would be delivered within 48 hours, it arrived five days later. As a result, I was forced to buy clothes, toiletries and a formal suit for a business meeting, which cost me nearly 400 euros. I also missed most of the first day of the conference I was attending, because I had to go shopping.
+
+To make matters worse, every time I phoned your helpline, I waited for over thirty minutes, and the staff could not tell me where my luggage was. One employee even suggested that it was my fault for not travelling with hand luggage only. I found this attitude unacceptable.
+
+I enclose copies of all my receipts. I therefore expect full reimbursement of these costs, as well as appropriate compensation for the inconvenience.
+
+Should I not receive a satisfactory reply within fourteen days, I will refer the matter to the national consumer protection authority.
+
+Yours faithfully,
+Molnár Krisztina`,
+},
+{
+    id: 'wl-b2-complaint-neighbour-friend', level: 'B2', icon: 'fa-volume-high', type: 'panaszkodás barátnak', ...I,
+    title: 'Panaszkodás egy barátnak és tanácskérés (baráti)', sub: 'Levélíró műhely · baráti · 160–200 szó',
+    input: { kind: 'E-mail a barátodtól', text: `Hi!
+How's life in your new flat? Last time we spoke you sounded a bit stressed. Is everything OK? Tell me what's going on – maybe I can help.
+Rob` },
+    taskEn: `Reply to Rob. In your email:
+• describe the problem you have with your new neighbours
+• explain how it affects your everyday life
+• say what you have already tried
+• ask for his advice`,
+    task: 'Rob a lakásodról kérdez. Írd le a problémát az új szomszédokkal, hogyan befolyásolja a mindennapjaidat, mit próbáltál már, és kérj tanácsot.',
+    min: 160, max: 200,
+    phrases: [
+        ['You\'re right, things haven\'t been easy lately.', 'Igazad van, mostanában nem volt könnyű.'],
+        ['The thing is,…', 'A helyzet az, hogy…'],
+        ['It\'s driving me crazy.', 'Megőrjít.'],
+        ['I\'m absolutely exhausted because…', 'Teljesen ki vagyok merülve, mert…'],
+        ['I\'ve already tried…, but it didn\'t help.', 'Már próbáltam …-t, de nem segített.'],
+        ['I don\'t want to cause a scene.', 'Nem akarok jelenetet rendezni.'],
+        ['What would you do if you were me?', 'Te mit tennél a helyemben?'],
+        ['Any advice would be really welcome.', 'Bármilyen tanácsnak nagyon örülnék.'],
+    ],
+    template: `Hi ___,
+
+Thanks for asking. You're right, things haven't been easy lately. The thing is, ___.
+
+It's driving me crazy. I'm ___ because ___, and ___.
+
+I've already tried ___, but ___. I don't want to ___, but ___.
+
+What would you do if you were me? Should I ___ or ___? Any advice would be really welcome.
+
+Hope you're doing well!
+___`,
+    model: `Hi Rob,
+
+Thanks for asking. You're right, things haven't been easy lately. The thing is, the young couple who moved in upstairs a month ago are incredibly noisy. They play loud music almost every night, often until two or three in the morning, and they seem to have friends over constantly.
+
+It's driving me crazy. I'm absolutely exhausted because I have to get up at six for work, and I've started making silly mistakes in the office. I even fell asleep on the tram last week and missed my stop!
+
+I've already tried knocking on their door and asking them politely to turn it down. They apologised and were quiet for two days, but then it started again. I also left a friendly note, but nothing changed. I don't want to cause a scene, but I can't go on like this.
+
+What would you do if you were me? Should I complain to the landlord, or even call the police next time? Any advice would be really welcome.
+
+Hope you're doing well!
+Zoli`,
+},
+{
+    id: 'wl-b2-course-application', level: 'B2', icon: 'fa-user-graduate', type: 'jelentkezés ösztöndíjra', ...F,
+    title: 'Jelentkezés egy ösztöndíjas nyári kurzusra (hivatalos)', sub: 'Levélíró műhely · hivatalos · 160–200 szó',
+    input: { kind: 'Hirdetés', text: `GREEN FUTURE SUMMER ACADEMY – Edinburgh, 1–21 July
+Three weeks of lectures, workshops and field trips on climate and sustainability.
+10 full scholarships available for students from Central Europe (course fee, accommodation and meals).
+Apply by letter to Dr Fiona McLeod, explaining why you should be selected.` },
+    taskEn: `Write a letter of application to Dr McLeod. In your letter:
+• explain why you are interested in the course
+• describe relevant experience or studies
+• explain how you would use what you learn
+• explain why you need the scholarship`,
+    task: 'Jelentkezz az edinburghi nyári akadémia ösztöndíjára: miért érdekel, milyen tapasztalatod/tanulmányaid vannak, hogyan használnád a tanultakat, és miért van szükséged az ösztöndíjra.',
+    min: 160, max: 200,
+    phrases: [
+        ['I am writing to apply for one of the scholarships advertised…', 'A meghirdetett ösztöndíjak egyikére szeretnék jelentkezni.'],
+        ['I have been passionate about… since…', '… óta szenvedélyesen érdekel…'],
+        ['I am currently in my second year of…', 'Jelenleg …-on vagyok másodéves.'],
+        ['I gained valuable experience in…', 'Értékes tapasztalatot szereztem …-ban/ben.'],
+        ['On my return, I intend to…', 'Hazatérésem után szeretném…'],
+        ['Without financial support, I would not be able to…', 'Anyagi támogatás nélkül nem tudnék…'],
+        ['I would welcome the opportunity to…', 'Örömmel élnék a lehetőséggel, hogy…'],
+        ['Thank you for considering my application.', 'Köszönöm, hogy mérlegelik a jelentkezésemet.'],
+    ],
+    template: `Dear Dr ___,
+
+I am writing to apply for one of the scholarships advertised for ___.
+
+I have been passionate about ___ since ___. I am currently ___.
+
+Last year I gained valuable experience in ___, where I ___.
+
+On my return, I intend to ___.
+
+Without financial support, I would not be able to ___, as ___.
+
+Thank you for considering my application. I look forward to hearing from you.
+
+Yours sincerely,
+___`,
+    model: `Dear Dr McLeod,
+
+I am writing to apply for one of the scholarships advertised for the Green Future Summer Academy in Edinburgh.
+
+I have been passionate about environmental issues since secondary school, when I started a recycling project in my town. I am currently in my second year of Environmental Engineering at the University of Debrecen, where I am specialising in water management.
+
+Last summer I gained valuable experience as a volunteer with an organisation that cleans up rivers in eastern Hungary. I learnt a great deal about pollution, but I also realised how much I still need to learn about international solutions.
+
+On my return, I intend to share what I have learnt by organising workshops for younger students and writing articles for our university magazine. I would also like to use the knowledge in my thesis.
+
+Without financial support, I would not be able to take part, as the course fee and the cost of living in Scotland are far beyond what my family can afford.
+
+Thank you for considering my application. I look forward to hearing from you.
+
+Yours sincerely,
+Balogh Lilla`,
+},
+{
+    id: 'wl-b2-reference', level: 'B2', icon: 'fa-user-check', type: 'ajánlólevél', ...F,
+    title: 'Ajánlólevél egy kollégáról (hivatalos)', sub: 'Levélíró műhely · hivatalos · 160–200 szó',
+    input: { kind: 'Levél egy cégtől', text: `Dear Sir or Madam,
+Ms Réka Fazekas has applied for the position of Team Leader at our company and has given your name as a referee. We would be grateful if you could tell us how long you have known her, describe her main strengths and comment on whether she would be suitable for a leadership role.
+Thomas Berg, HR Director, NordTech AB` },
+    taskEn: `Réka was your colleague for three years. Write a reference letter to Mr Berg. In your letter:
+• explain how you know Réka and for how long
+• describe her main skills and personal qualities
+• give an example of something she achieved
+• say whether you recommend her for the position`,
+    task: 'Réka 3 évig a kollégád volt. Írj ajánlólevelet: honnan és mióta ismered, milyen képességei és tulajdonságai vannak, egy konkrét eredménye, és ajánlod-e.',
+    min: 160, max: 200,
+    phrases: [
+        ['I am pleased to recommend…', 'Örömmel ajánlom…'],
+        ['I have known her for…, during which time…', '… óta ismerem, és ezalatt…'],
+        ['She worked under my supervision as…', 'Az irányításom alatt dolgozott …-ként.'],
+        ['She is highly organised, reliable and…', 'Rendkívül szervezett, megbízható és…'],
+        ['One of her greatest strengths is…', 'Egyik legnagyobb erőssége…'],
+        ['A good example of this is when…', 'Jó példa erre, amikor…'],
+        ['I have no hesitation in recommending her for…', 'Habozás nélkül ajánlom … pozícióra.'],
+        ['Please do not hesitate to contact me if…', 'Kérem, keressen bátran, ha…'],
+    ],
+    template: `Dear Mr ___,
+
+I am pleased to recommend ___ for the position of ___.
+
+I have known her for ___, during which time she worked ___ as ___.
+
+She is ___, ___ and ___. One of her greatest strengths is ___.
+
+A good example of this is when ___.
+
+I have no hesitation in recommending her for ___. I am confident that she would ___.
+
+Please do not hesitate to contact me if you require any further information.
+
+Yours sincerely,
+___`,
+    model: `Dear Mr Berg,
+
+I am pleased to recommend Ms Réka Fazekas for the position of Team Leader at NordTech.
+
+I have known Réka for three years, during which time she worked in my department as a project coordinator at Danube Software Ltd.
+
+Réka is highly organised, reliable and excellent at communicating with people at every level. One of her greatest strengths is her ability to stay calm under pressure and to help others do the same. Her colleagues often turned to her for advice, even though she was not officially their manager.
+
+A good example of this is when our team lost two developers shortly before an important deadline last year. Réka reorganised the schedule, negotiated an extra week with the client and kept the team motivated. As a result, we delivered the project successfully, and the client signed a new contract with us.
+
+I have no hesitation in recommending her for a leadership role. I am confident that she would be a valuable member of your company.
+
+Please do not hesitate to contact me if you require any further information.
+
+Yours sincerely,
+Kerekes András
+Head of Development, Danube Software Ltd.`,
+},
+{
+    id: 'wl-b2-advice-career', level: 'B2', icon: 'fa-signs-post', type: 'tanácsadó levél', ...I,
+    title: 'Tanács egy fontos döntéshez (baráti)', sub: 'Levélíró műhely · baráti · 160–200 szó',
+    input: { kind: 'E-mail a barátodtól', text: `Hi,
+I need your honest opinion. I've been offered a well-paid job in Germany, but my girlfriend doesn't want to move, and my parents are getting older. Or I could stay here in a job I find boring. I've got to decide by the end of the month. What would you do?
+Alex` },
+    taskEn: `Reply to Alex. In your email:
+• show that you understand his situation
+• discuss the advantages and disadvantages of moving
+• suggest a possible compromise
+• say what you would do in his position`,
+    task: 'Alex Németországban kapott jól fizető állást, de a barátnője nem akar költözni, a szülei idősödnek. Mutasd meg, hogy megérted, mérlegeld az előnyöket és hátrányokat, javasolj kompromisszumot, és írd meg, te mit tennél.',
+    min: 160, max: 200,
+    phrases: [
+        ['I can see why you\'re torn.', 'Értem, miért őrlődsz.'],
+        ['On the one hand,… On the other hand,…', 'Egyrészt… Másrészt…'],
+        ['It\'s a once-in-a-lifetime opportunity.', 'Ez egyszeri lehetőség.'],
+        ['The downside is that…', 'A hátránya az, hogy…'],
+        ['Have you thought about…?', 'Gondoltál már arra, hogy…?'],
+        ['Maybe there\'s a middle way:…', 'Talán van középút:…'],
+        ['If I were in your shoes, I\'d…', 'A helyedben én…'],
+        ['Whatever you decide, I\'m sure…', 'Bárhogy döntesz, biztos vagyok benne, hogy…'],
+    ],
+    template: `Hi ___,
+
+Thanks for trusting me with this. I can see why you're torn – ___.
+
+On the one hand, ___. It's a once-in-a-lifetime opportunity, and ___.
+
+On the other hand, ___. The downside is that ___.
+
+Have you thought about ___? Maybe there's a middle way: ___.
+
+If I were in your shoes, I'd ___, because ___.
+
+Whatever you decide, I'm sure ___.
+Take care,
+___`,
+    model: `Hi Alex,
+
+Thanks for trusting me with this. I can see why you're torn – it's one of those decisions where every option has a price.
+
+On the one hand, the job in Germany sounds fantastic. You'd earn much more, gain international experience and finally do something that excites you. It's a once-in-a-lifetime opportunity, and you might regret it if you say no.
+
+On the other hand, your relationship and your family are important to you. The downside is that you'd see your parents only a few times a year, and long-distance relationships can be really tough.
+
+Have you thought about asking the company if you could work partly from home? Many firms allow that now. Maybe there's a middle way: you could try it for one year, and your girlfriend could visit you first to see if she likes the city.
+
+If I were in your shoes, I'd accept the job but agree on a clear trial period, because staying in a boring job for years would make you unhappy too.
+
+Whatever you decide, I'm sure you'll make it work.
+Take care,
+Dávid`,
+},
+{
+    id: 'wl-b2-apology-company', level: 'B2', icon: 'fa-headset', type: 'bocsánatkérés cég nevében', ...F,
+    title: 'Bocsánatkérés egy ügyféltől a cég nevében (hivatalos)', sub: 'Levélíró műhely · hivatalos · 160–200 szó',
+    input: { kind: 'Panaszlevél egy ügyféltől', text: `Dear Sir or Madam,
+I booked your company's "Danube Evening Cruise with Dinner" for my parents' 40th wedding anniversary. The boat left 45 minutes late, the dinner was nothing like the menu on your website, and the live music you promised never appeared. This was supposed to be a special evening. I expect an explanation.
+Mrs Karen Lewis` },
+    taskEn: `You work in the customer service department of the cruise company. Reply to Mrs Lewis. In your letter:
+• apologise and show that you understand her disappointment
+• explain what went wrong
+• describe what the company is doing to prevent it from happening again
+• offer appropriate compensation`,
+    task: 'Egy hajós cég ügyfélszolgálatán dolgozol. Válaszolj a panaszra: kérj bocsánatot, magyarázd meg, mi történt, írd le, mit tesz a cég, és ajánlj kártérítést.',
+    min: 160, max: 200,
+    phrases: [
+        ['Thank you for taking the time to write to us.', 'Köszönjük, hogy időt szánt arra, hogy írjon nekünk.'],
+        ['Please accept our sincere apologies for…', 'Kérem, fogadja őszinte bocsánatkérésünket … miatt.'],
+        ['I fully understand how disappointing…', 'Teljesen megértem, mennyire csalódást keltő…'],
+        ['Having looked into the matter, I can explain that…', 'Utánajártam a dolognak, és elmondhatom, hogy…'],
+        ['This is no excuse, however.', 'Ez azonban nem mentség.'],
+        ['To ensure this does not happen again, we have…', 'Hogy ez ne fordulhasson elő újra, …'],
+        ['As a gesture of goodwill, we would like to offer…', 'Jóindulatunk jeléül szeretnénk felajánlani…'],
+        ['We hope to have the opportunity to welcome you again.', 'Reméljük, lesz alkalmunk újra vendégül látni.'],
+    ],
+    template: `Dear Mrs ___,
+
+Thank you for taking the time to write to us. Please accept our sincere apologies for ___. I fully understand how disappointing ___.
+
+Having looked into the matter, I can explain that ___. This is no excuse, however, and ___.
+
+To ensure this does not happen again, we have ___.
+
+As a gesture of goodwill, we would like to offer ___.
+
+We hope to have the opportunity to welcome ___ again.
+
+Yours sincerely,
+___`,
+    model: `Dear Mrs Lewis,
+
+Thank you for taking the time to write to us. Please accept our sincere apologies for the problems on the Danube Evening Cruise on 18 August. I fully understand how disappointing it must have been, especially on such a special occasion for your parents.
+
+Having looked into the matter, I can explain that a technical fault was discovered shortly before departure, and our engineers needed time to repair it. Unfortunately, our regular chef was also ill that evening, and the band cancelled at the last minute. This is no excuse, however, and our staff should have informed all guests immediately and offered alternatives.
+
+To ensure this does not happen again, we have introduced a new procedure: guests will now be contacted by text message about any delay, and we have agreed with a second band that can replace the first one at short notice.
+
+As a gesture of goodwill, we would like to offer a full refund of the price you paid, as well as two free tickets for your parents for any cruise this year.
+
+We hope to have the opportunity to welcome your family again.
+
+Yours sincerely,
+Simon Péter
+Customer Service Manager`,
+},
+{
+    id: 'wl-b2-enquiry-school', level: 'B2', icon: 'fa-language', type: 'részletes érdeklődés', ...F,
+    title: 'Részletes érdeklődés egy nyelviskolánál (hivatalos)', sub: 'Levélíró műhely · hivatalos · 160–200 szó',
+    input: { kind: 'Hirdetés', text: `ATLANTIC ENGLISH COLLEGE, Dublin
+General English · Business English · Exam preparation (B2, C1)
+Courses from 2 to 12 weeks · Host family or student residence
+Small groups · Afternoon social programme
+Contact: admissions@atlanticenglish.ie` },
+    taskEn: `You want to take an exam preparation course in Dublin next summer. Write to the college. In your letter:
+• introduce yourself and say what level you are
+• ask about the exam preparation courses
+• ask about accommodation options
+• ask about one other thing that is important to you`,
+    task: 'Jövő nyáron vizsgafelkészítőre mennél Dublinba. Mutatkozz be és add meg a szinted, kérdezz a vizsgafelkészítő kurzusokról, a szállásról és még egy fontos dologról.',
+    min: 160, max: 200,
+    phrases: [
+        ['I am writing to enquire about…', 'Azért írok, hogy érdeklődjek … iránt.'],
+        ['I am a … from Hungary and my current level is…', '… vagyok Magyarországról, jelenlegi szintem…'],
+        ['I would be grateful if you could provide information on…', 'Hálás lennék, ha tájékoztatást adnának …-ról/ről.'],
+        ['In particular, I would like to know…', 'Különösen azt szeretném tudni, hogy…'],
+        ['Could you also let me know whether…?', 'Azt is meg tudnák írni, hogy…?'],
+        ['As far as accommodation is concerned,…', 'Ami a szállást illeti,…'],
+        ['Finally, it is important for me that…', 'Végül fontos számomra, hogy…'],
+        ['I look forward to your reply.', 'Várom válaszukat.'],
+    ],
+    template: `Dear Sir or Madam,
+
+I am writing to enquire about ___. I am a ___ from Hungary and my current level is ___.
+
+I would be grateful if you could provide information on ___. In particular, I would like to know ___. Could you also let me know whether ___?
+
+As far as accommodation is concerned, ___.
+
+Finally, it is important for me that ___.
+
+I look forward to your reply.
+
+Yours faithfully,
+___`,
+    model: `Dear Sir or Madam,
+
+I am writing to enquire about your exam preparation courses next summer. I am a 24-year-old nurse from Hungary and my current level of English is a strong B2. I would like to take the C1 exam in September, as I am planning to work in Ireland.
+
+I would be grateful if you could provide information on the length and timetable of your C1 preparation courses. In particular, I would like to know how many hours of lessons there are per week and whether the course includes practice tests under exam conditions. Could you also let me know whether you can register students for the exam itself?
+
+As far as accommodation is concerned, I would prefer to stay with a host family, as I would like to practise my English as much as possible. Could you tell me the price per week and whether meals are included?
+
+Finally, it is important for me that I can practise medical vocabulary. Do you offer any optional classes in English for healthcare?
+
+I look forward to your reply.
+
+Yours faithfully,
+Pintér Zsófia`,
+},
+{
+    id: 'wl-b2-editor', level: 'B2', icon: 'fa-newspaper', type: 'olvasói levél', ...F,
+    title: 'Olvasói levél egy újságnak (hivatalos)', sub: 'Levélíró műhely · hivatalos · 160–200 szó',
+    input: { kind: 'Cikk egy helyi újságban', text: `CITY TO CLOSE YOUTH CENTRE
+The council announced yesterday that the Riverside Youth Centre will close in January to save money. "Young people today spend most of their time online anyway," said a council spokesperson. The building may be sold to a private company to build a car park.` },
+    taskEn: `You have read the article and you disagree with the decision. Write a letter to the editor of the newspaper. In your letter:
+• say why you are writing
+• explain what the youth centre means to young people
+• respond to the spokesperson's comment
+• suggest an alternative solution`,
+    task: 'Olvastad, hogy bezárják az ifjúsági központot. Írj olvasói levelet: miért írsz, mit jelent a központ a fiataloknak, reagálj a szóvivő mondatára, és javasolj más megoldást.',
+    min: 160, max: 200,
+    phrases: [
+        ['I am writing in response to your article on…', 'A … szóló cikkükre reagálva írok.'],
+        ['I was shocked to read that…', 'Megdöbbenve olvastam, hogy…'],
+        ['For many young people, the centre is…', 'Sok fiatal számára a központ…'],
+        ['I strongly disagree with the claim that…', 'Határozottan nem értek egyet azzal az állítással, hogy…'],
+        ['In fact, …', 'Valójában…'],
+        ['Surely there must be another way to…', 'Biztosan van más módja is annak, hogy…'],
+        ['One possible solution would be to…', 'Egy lehetséges megoldás az lenne, hogy…'],
+        ['I urge the council to reconsider…', 'Arra kérem a képviselő-testületet, gondolja újra…'],
+    ],
+    template: `Dear Editor,
+
+I am writing in response to your article on ___. I was shocked to read that ___.
+
+For many young people, the centre is ___. ___.
+
+I strongly disagree with the claim that ___. In fact, ___.
+
+Surely there must be another way to ___. One possible solution would be to ___.
+
+I urge the council to reconsider ___.
+
+Yours faithfully,
+___`,
+    model: `Dear Editor,
+
+I am writing in response to your article on the planned closure of the Riverside Youth Centre. As a regular visitor for the past six years, I was shocked to read that the council wants to sell the building for a car park.
+
+For many young people, the centre is a second home. It offers free homework help, a music studio and sports clubs, and above all, it is a safe place where teenagers can meet in the evenings instead of hanging around on the streets.
+
+I strongly disagree with the claim that young people spend most of their time online anyway. In fact, the centre is full every afternoon, and its football and drama groups have waiting lists. If it closes, many teenagers will have nowhere else to go, and they will indeed end up spending all their free time in front of a screen.
+
+Surely there must be another way to save money. One possible solution would be to rent out some of the rooms to local businesses in the mornings, when the centre is not used.
+
+I urge the council to reconsider its decision.
+
+Yours faithfully,
+Kardos Máté`,
+},
+{
+    id: 'wl-b2-thanks-host', level: 'B2', icon: 'fa-house-chimney-user', type: 'köszönőlevél', ...I,
+    title: 'Köszönőlevél a vendéglátó családnak (baráti)', sub: 'Levélíró műhely · baráti · 160–200 szó',
+    input: { kind: 'E-mail a vendéglátó családtól', text: `Dear [your name],
+We hope you got home safely! The house feels very quiet without you. The children keep asking when you're coming back. Did you manage to finish your project? Let us know how everything is going.
+Love,
+The Millers` },
+    taskEn: `You spent a month with the Miller family in Canada. Reply to their email. In your email:
+• thank them for their hospitality
+• mention some special memories
+• explain how the stay helped you
+• invite them to visit you`,
+    task: 'Egy hónapot töltöttél a kanadai Miller családnál. Köszönd meg a vendéglátást, említs különleges emlékeket, írd meg, miben segített az ott tartózkodás, és hívd meg őket.',
+    min: 160, max: 200,
+    phrases: [
+        ['I can\'t thank you enough for…', 'Nem tudom eléggé megköszönni…'],
+        ['You made me feel like part of the family.', 'Úgy éreztem magam, mintha a család tagja lennék.'],
+        ['I\'ll never forget the day when…', 'Soha nem felejtem el azt a napot, amikor…'],
+        ['It was the highlight of my stay.', 'Ez volt az ott tartózkodásom fénypontja.'],
+        ['Thanks to you, I…', 'Nektek köszönhetően…'],
+        ['My English has improved enormously.', 'Rengeteget fejlődött az angolom.'],
+        ['You\'re always welcome to stay with us.', 'Mindig szívesen látunk titeket.'],
+        ['Give my love to…', 'Puszilom …-t.'],
+    ],
+    template: `Dear ___,
+
+Thanks for your lovely email – I got home safely, but I miss you all already!
+
+I can't thank you enough for ___. You made me feel ___.
+
+I'll never forget ___. And ___ was the highlight of my stay.
+
+Thanks to you, I ___. ___.
+
+You're always welcome to stay with us. ___.
+
+Give my love to ___!
+___`,
+    model: `Dear Millers,
+
+Thanks for your lovely email – I got home safely, but I miss you all already! My house feels quiet too, without the children's laughter and the dog barking at the postman.
+
+I can't thank you enough for the wonderful month I spent with you. From the very first evening, you made me feel like part of the family, and you were so patient with my English.
+
+I'll never forget the weekend at the lake, when Tom tried to teach me to paddle a canoe and we both fell into the water! And the Thanksgiving dinner with your whole family was the highlight of my stay.
+
+Thanks to you, I finished my research project on time, and my English has improved enormously. I'm much more confident when I speak now, and my supervisor was really impressed with my presentation.
+
+You're always welcome to stay with us in Hungary. Why don't you come next summer? I'd love to show you Lake Balaton and cook you a real Hungarian goulash.
+
+Give my love to Emma and Jack!
+Kriszta`,
+},
+// ================================================================ C1
+{
+    id: 'wl-c1-complaint-compensation', level: 'C1', icon: 'fa-scale-balanced', type: 'panaszlevél kártérítési igénnyel', ...F,
+    title: 'Panasz és kártérítési igény egy építőcégnek (hivatalos)', sub: 'Levélíró műhely · hivatalos · 220–260 szó',
+    input: { kind: 'A szerződés részlete és a cég e-mailje', text: `CONTRACT EXTRACT – BrightHome Renovations Ltd.
+"The company guarantees completion of the kitchen renovation within six weeks of the start date (1 March). In the event of delays caused by the company, the client will receive compensation of 1% of the total price per day."
+
+Email from the company, 2 May:
+"Dear Customer, due to supplier issues beyond our control, the completion date has been moved to the end of May. We thank you for your understanding."` },
+    taskEn: `The renovation of your kitchen is now seven weeks late, and the quality of the work is poor. Write a formal letter to the managing director of BrightHome Renovations. In your letter:
+• outline the history of the problem
+• challenge the company's explanation, referring to the contract
+• describe the defects in the work completed so far
+• set out clearly what you require and by when`,
+    task: 'A konyhafelújítás 7 hetet késik, a munka minősége rossz. Írj hivatalos levelet a cégvezetőnek: foglald össze az előzményeket, vitasd a cég magyarázatát a szerződésre hivatkozva, írd le a hibákat, és fogalmazd meg pontosan, mit és mikorra követelsz.',
+    min: 220, max: 260,
+    phrases: [
+        ['I am writing to draw your attention to…', 'Azért írok, hogy felhívjam a figyelmét …-ra/re.'],
+        ['Under the terms of our contract,…', 'Szerződésünk feltételei értelmében…'],
+        ['I find it difficult to accept that…', 'Nehezen tudom elfogadni, hogy…'],
+        ['At no point was I informed that…', 'Egyetlen alkalommal sem tájékoztattak arról, hogy…'],
+        ['Furthermore, the work carried out so far falls well below…', 'Ráadásul az eddig elvégzett munka messze elmarad…'],
+        ['I am therefore entitled to…', 'Ezért jogosult vagyok …-ra/re.'],
+        ['I must insist that…', 'Ragaszkodnom kell ahhoz, hogy…'],
+        ['Failing this, I shall have no choice but to…', 'Ennek hiányában nem lesz más választásom, mint…'],
+    ],
+    template: `Dear ___,
+
+I am writing to draw your attention to ___, which ___.
+
+Under the terms of our contract, ___. However, ___.
+
+I find it difficult to accept that ___. At no point was I informed that ___.
+
+Furthermore, the work carried out so far falls well below ___: ___.
+
+I am therefore entitled to ___. I must insist that ___ by ___.
+
+Failing this, I shall have no choice but to ___.
+
+Yours sincerely,
+___`,
+    model: `Dear Mr Harrison,
+
+I am writing to draw your attention to the serious delays and shortcomings in the renovation of my kitchen, which your company began on 1 March.
+
+Under the terms of our contract, the work was guaranteed to be completed within six weeks, that is, by 12 April. However, it is now seven weeks past that date, and the kitchen remains unusable. My family has been forced to rely on takeaway meals for over three months.
+
+I find it difficult to accept your explanation that the delay is due to "supplier issues beyond your control". At no point during March or April was I informed of any such problem; on the contrary, your site manager repeatedly assured me that everything was on schedule. Moreover, the contract makes no exception for supplier delays.
+
+Furthermore, the work carried out so far falls well below an acceptable standard: several wall tiles are already cracked, two cupboard doors do not close properly, and the new sink leaks whenever it is used.
+
+I am therefore entitled to compensation of 1% of the total price for each day of delay, as stated in clause 7. I must insist that the defects are repaired and the work completed by 15 June, and that the compensation is paid within thirty days.
+
+Failing this, I shall have no choice but to take legal advice and pursue the matter through the courts.
+
+Yours sincerely,
+Dr Szilágyi Márta`,
+},
+{
+    id: 'wl-c1-editor-tourism', level: 'C1', icon: 'fa-city', type: 'olvasói levél', ...F,
+    title: 'Olvasói levél: túlturizmus a városban (hivatalos)', sub: 'Levélíró műhely · hivatalos · 220–260 szó',
+    input: { kind: 'Vélemény egy újságban', text: `TOURISTS ARE THE BEST THING THAT EVER HAPPENED TO OUR CITY
+"Anyone complaining about tourism should remember where the money comes from. Hotels, restaurants and bars employ thousands of local people. Without visitors, our old town would be empty and our economy would collapse. Residents should stop moaning and start smiling."
+– Column by Martin Reeves, Tourism Board` },
+    taskEn: `Write a letter to the editor responding to Martin Reeves's column. In your letter:
+• acknowledge the benefits of tourism he mentions
+• describe the negative effects on local residents
+• challenge his tone and his conclusion
+• propose measures that could balance the interests of tourists and residents`,
+    task: 'Reagálj egy rovatvezető cikkére a turizmusról: ismerd el az előnyöket, írd le a lakókra gyakorolt negatív hatásokat, vitasd a hangnemét és következtetését, és javasolj kiegyensúlyozó intézkedéseket.',
+    min: 220, max: 260,
+    phrases: [
+        ['I read Martin Reeves\'s column with considerable interest – and some dismay.', 'Nagy érdeklődéssel – és némi megdöbbenéssel – olvastam…'],
+        ['There is no denying that…', 'Tagadhatatlan, hogy…'],
+        ['What the column fails to mention, however, is…', 'Amit a cikk viszont elmulaszt megemlíteni:…'],
+        ['Residents have been priced out of…', 'A lakókat kiszorították az árak…'],
+        ['To dismiss these concerns as "moaning" is…', 'Ezeket az aggodalmakat „nyafogásnak” titulálni…'],
+        ['A more balanced approach would involve…', 'Egy kiegyensúlyozottabb megközelítés magában foglalná…'],
+        ['Measures such as… have proved effective in…', 'Az olyan intézkedések, mint …, hatékonynak bizonyultak …-ban/ben.'],
+        ['Tourism should serve the city, not the other way round.', 'A turizmusnak a várost kell szolgálnia, nem fordítva.'],
+    ],
+    template: `Dear Editor,
+
+I read ___'s column with considerable interest – and some dismay.
+
+There is no denying that ___. ___.
+
+What the column fails to mention, however, is ___. ___.
+
+To dismiss these concerns as ___ is ___.
+
+A more balanced approach would involve ___. Measures such as ___ have proved effective in ___.
+
+___.
+
+Yours faithfully,
+___`,
+    model: `Dear Editor,
+
+I read Martin Reeves's column on tourism with considerable interest – and some dismay.
+
+There is no denying that visitors bring money and jobs to our city. Many of my neighbours work in hotels and restaurants, and the restoration of several historic buildings would hardly have been possible without income from tourism.
+
+What the column fails to mention, however, is the price residents are paying. In the old town, short-term holiday lets have pushed rents so high that young families and elderly people on fixed incomes have been forced to move out. Grocery shops have been replaced by souvenir stalls, and noise from late-night bars makes sleep almost impossible at weekends. A neighbourhood without residents is not a living city; it is a stage set.
+
+To dismiss these concerns as "moaning" is both insulting and short-sighted. If the people who live here no longer feel at home, the very atmosphere that attracts visitors will disappear.
+
+A more balanced approach would involve limiting the number of short-term rentals in the historic centre, introducing a modest tourist tax to fund local services, and enforcing existing noise regulations. Measures such as these have proved effective in cities like Amsterdam and Barcelona, without driving tourists away.
+
+Tourism should serve the city, not the other way round.
+
+Yours faithfully,
+Bodnár Gábor`,
+},
+{
+    id: 'wl-c1-proposal-council', level: 'C1', icon: 'fa-landmark', type: 'javaslat az önkormányzatnak', ...F,
+    title: 'Javaslat az önkormányzatnak (hivatalos)', sub: 'Levélíró műhely · hivatalos · 220–260 szó',
+    input: { kind: 'Felhívás az önkormányzat honlapján', text: `HAVE YOUR SAY! – Community Fund 2027
+The town council has set aside €50,000 to improve life in our town. Residents are invited to submit proposals explaining what the money should be spent on, who would benefit, and how the project would be managed. The best proposal will be funded.` },
+    taskEn: `Write a letter to the council putting forward your proposal. In your letter:
+• describe the project you are proposing
+• explain why it is needed and who would benefit
+• outline how the money would be spent and how the project would be run
+• anticipate one possible objection and respond to it`,
+    task: 'Az önkormányzat 50 000 eurót oszt ki. Írj levelet a javaslatoddal: mi a projekt, miért kell és kinek jó, hogyan költenéd el a pénzt és ki működtetné, és válaszolj előre egy lehetséges ellenvetésre.',
+    min: 220, max: 260,
+    phrases: [
+        ['I would like to put forward a proposal for…', 'Szeretnék javaslatot tenni …-ra/re.'],
+        ['The project would aim to…', 'A projekt célja … lenne.'],
+        ['At present, there is a lack of…', 'Jelenleg hiány van …-ból/ből.'],
+        ['Those who would benefit most include…', 'Leginkább … járnának jól.'],
+        ['The bulk of the funding would be allocated to…', 'A támogatás nagy része …-ra/re menne.'],
+        ['The day-to-day running would be the responsibility of…', 'A napi működtetésért … felelne.'],
+        ['It could be argued that… However,…', 'Lehet azzal érvelni, hogy… Azonban…'],
+        ['I am convinced that this project would…', 'Meggyőződésem, hogy ez a projekt…'],
+    ],
+    template: `Dear Councillors,
+
+I would like to put forward a proposal for ___. The project would aim to ___.
+
+At present, there is a lack of ___. Those who would benefit most include ___.
+
+The bulk of the funding would be allocated to ___. ___. The day-to-day running would be the responsibility of ___.
+
+It could be argued that ___. However, ___.
+
+I am convinced that this project would ___.
+
+Yours faithfully,
+___`,
+    model: `Dear Councillors,
+
+I would like to put forward a proposal for a community garden and outdoor learning space on the unused land behind the public library. The project would aim to bring together residents of all ages while promoting healthy eating and environmental awareness.
+
+At present, there is a lack of green spaces where people can meet informally, particularly in the eastern part of town, where most residents live in blocks of flats without gardens. Those who would benefit most include families with young children, elderly people who live alone, and the two primary schools nearby, which could use the garden for biology lessons.
+
+The bulk of the funding would be allocated to preparing the land, building raised beds and a small greenhouse, and installing a water supply and benches. Around €8,000 would be reserved for tools, seeds and workshops during the first two years. The day-to-day running would be the responsibility of a volunteer association, supported by the library staff, with plots allocated to residents for a small annual fee.
+
+It could be argued that such projects often fail once the initial enthusiasm fades. However, over sixty residents have already signed up to volunteer, and the fees would cover running costs, making the garden self-sustaining.
+
+I am convinced that this project would make a lasting difference to the quality of life in our town.
+
+Yours faithfully,
+Lengyel Orsolya`,
+},
+{
+    id: 'wl-c1-cover-letter', level: 'C1', icon: 'fa-file-signature', type: 'motivációs levél', ...F,
+    title: 'Motivációs levél egy nemzetközi szervezetnek (hivatalos)', sub: 'Levélíró műhely · hivatalos · 220–260 szó',
+    input: { kind: 'Álláshirdetés', text: `EUROPEAN CULTURAL EXCHANGE FOUNDATION – Brussels
+Programme Officer (full-time, 2-year contract)
+We are looking for a motivated professional to coordinate exchange programmes for young artists across Europe.
+Requirements: degree in a relevant field · project management experience · excellent English; a second EU language is an advantage · strong intercultural skills
+Please send a CV and a cover letter explaining how your profile matches the role.` },
+    taskEn: `Write a cover letter for the position. In your letter:
+• state which position you are applying for and why it appeals to you
+• show how your education and experience match the requirements
+• demonstrate your intercultural skills with an example
+• explain what you could contribute to the foundation`,
+    task: 'Írj motivációs levelet a brüsszeli alapítvány programkoordinátori állására: melyik állásra jelentkezel és miért vonz, hogyan illik hozzá a végzettséged és tapasztalatod, egy példa a kultúrák közötti készségeidre, és mivel járulnál hozzá.',
+    min: 220, max: 260,
+    phrases: [
+        ['I wish to apply for the post of…, as advertised on…', 'Szeretnék jelentkezni a … meghirdetett … állásra.'],
+        ['The role particularly appeals to me because…', 'A pozíció különösen vonz, mert…'],
+        ['I hold a degree in… from…', '… diplomám van a …-ról/ről.'],
+        ['In my current position as…, I am responsible for…', 'Jelenlegi …-i munkakörömben én felelek …-ért.'],
+        ['This experience has equipped me with…', 'Ez a tapasztalat … vértezett fel.'],
+        ['I am fluent in… and have a working knowledge of…', '… nyelven folyékonyan beszélek, és … nyelven munkaszinten.'],
+        ['I believe I could make a valuable contribution to…', 'Úgy vélem, értékesen hozzá tudnék járulni …-hoz/hez.'],
+        ['I would welcome the opportunity to discuss my application further.', 'Örömmel beszélném meg részletesebben a jelentkezésemet.'],
+    ],
+    template: `Dear Sir or Madam,
+
+I wish to apply for the post of ___, as advertised on ___. The role particularly appeals to me because ___.
+
+I hold a degree in ___ from ___. In my current position as ___, I am responsible for ___. This experience has equipped me with ___.
+
+I am fluent in ___ and have a working knowledge of ___. ___.
+
+I believe I could make a valuable contribution to ___ by ___.
+
+I would welcome the opportunity to discuss my application further.
+
+Yours faithfully,
+___`,
+    model: `Dear Sir or Madam,
+
+I wish to apply for the post of Programme Officer, as advertised on your website. The role particularly appeals to me because it combines my two professional passions: the arts and international cooperation.
+
+I hold a master's degree in Cultural Management from Eötvös Loránd University. In my current position as project coordinator at a contemporary art centre in Budapest, I am responsible for planning residencies for foreign artists, managing budgets of up to €200,000 and reporting to EU funding bodies. This experience has equipped me with strong organisational skills and the ability to meet demanding deadlines.
+
+I am fluent in English and Hungarian and have a working knowledge of French. More importantly, I have learnt that intercultural work is about more than language. Last year, for example, a joint exhibition nearly collapsed because Finnish and Italian participants had very different expectations about planning and deadlines. By arranging an informal meeting in which each group explained its working style, I helped them find a compromise, and the exhibition opened on time to excellent reviews.
+
+I believe I could make a valuable contribution to the foundation by bringing practical experience of Central European cultural networks, which are currently under-represented in many exchange programmes.
+
+I would welcome the opportunity to discuss my application further.
+
+Yours faithfully,
+Vörös Eszter`,
+},
+{
+    id: 'wl-c1-informal-catchup', level: 'C1', icon: 'fa-mug-saucer', type: 'baráti levél véleménnyel', ...I,
+    title: 'Baráti levél: vélemény egy vitás kérdésről (baráti)', sub: 'Levélíró műhely · baráti · 200–240 szó',
+    input: { kind: 'E-mail egy régi barátodtól', text: `Hey you!
+Big news here: my sister has decided to home-school her two kids. Half the family thinks she's brilliant, the other half thinks she's lost her mind. I honestly don't know what to think. You're a teacher – what's your take on it? And how are things with you? It's been far too long!
+Chloe` },
+    taskEn: `Reply to Chloe. In your email:
+• react to her news
+• give your balanced opinion on home-schooling, drawing on your experience
+• suggest what her sister should consider
+• share some news of your own`,
+    task: 'Chloe húga otthon akarja taníttatni a gyerekeit. Reagálj a hírre, mondd el kiegyensúlyozott véleményed a tapasztalataid alapján, javasold, mit vegyen figyelembe a húga, és mesélj saját hírekről.',
+    min: 200, max: 240,
+    phrases: [
+        ['Wow, that\'s quite a bombshell!', 'Hű, ez aztán a bomba hír!'],
+        ['I can see why the family is divided.', 'Értem, miért oszlik meg a család.'],
+        ['From what I\'ve seen in my job,…', 'Abból, amit a munkám során láttam,…'],
+        ['It can work brilliantly, provided that…', 'Remekül működhet, feltéve, hogy…'],
+        ['What worries me slightly is…', 'Ami egy kicsit aggaszt, az…'],
+        ['If I were her, I\'d think long and hard about…', 'A helyében alaposan átgondolnám…'],
+        ['As for me, life has been…', 'Ami engem illet, az élet…'],
+        ['We really must catch up properly soon.', 'Tényleg rendesen be kell pótolnunk mindent mihamarabb.'],
+    ],
+    template: `Hi ___,
+
+Wow, that's quite a bombshell! I can see why ___.
+
+From what I've seen in my job, ___. It can work brilliantly, provided that ___. What worries me slightly is ___.
+
+If I were her, I'd think long and hard about ___. ___.
+
+As for me, ___.
+
+We really must catch up properly soon!
+Lots of love,
+___`,
+    model: `Hi Chloe,
+
+Wow, that's quite a bombshell! I can see why the family is divided – it's the kind of decision people have very strong feelings about.
+
+From what I've seen in my job, there's no simple answer. A few of my former students were home-schooled for a couple of years, and academically they were often ahead of their classmates, because they'd had lessons tailored to their pace. It can work brilliantly, provided that the parent is organised, patient and genuinely enjoys teaching. What worries me slightly is the social side. School isn't just about maths and grammar; it's where kids learn to deal with people they didn't choose, handle conflict and cope with the odd unfair teacher!
+
+If I were her, I'd think long and hard about how the kids will spend time with other children – clubs, sports teams, home-schooling groups. I'd also make it a trial year rather than a permanent decision, and ask the kids what they think.
+
+As for me, life has been hectic but good. I've just been made head of the English department, which means more meetings and less sleep, and we've adopted a rescue cat called Pogácsa who has taken over the house.
+
+We really must catch up properly soon – maybe a video call next weekend?
+Lots of love,
+Judit`,
+},
+{
+    id: 'wl-c1-formal-apology-event', level: 'C1', icon: 'fa-calendar-minus', type: 'hivatalos lemondás', ...F,
+    title: 'Előadás lemondása és pótlás felajánlása (hivatalos)', sub: 'Levélíró műhely · hivatalos · 220–260 szó',
+    input: { kind: 'E-mail a konferencia szervezőjétől', text: `Dear Speaker,
+We are delighted to confirm your keynote presentation at the International Teaching Conference in Vienna on 14 October. Your session will open the conference, and over 400 participants have already registered. Please send us your presentation slides by 30 September.
+Kind regards,
+Prof. Ingrid Hofmann, Conference Chair` },
+    taskEn: `A serious family matter means you can no longer travel to Vienna. Write to Prof. Hofmann. In your letter:
+• apologise and explain the situation with appropriate discretion
+• acknowledge the difficulties this may cause
+• offer at least two alternative solutions
+• express your hope for future cooperation`,
+    task: 'Komoly családi ügy miatt nem tudsz Bécsbe utazni a konferenciára, ahol nyitóelőadást tartanál. Kérj bocsánatot tapintatosan, ismerd el a nehézséget, ajánlj legalább két megoldást, és fejezd ki a jövőbeli együttműködés reményét.',
+    min: 220, max: 260,
+    phrases: [
+        ['It is with great regret that I must inform you…', 'Nagy sajnálattal kell tájékoztatnom…'],
+        ['Owing to unforeseen family circumstances,…', 'Előre nem látható családi körülmények miatt…'],
+        ['I am fully aware of the inconvenience this may cause.', 'Teljesen tisztában vagyok vele, milyen kellemetlenséget okozhat ez.'],
+        ['particularly at such short notice', 'különösen ilyen rövid határidővel'],
+        ['In order to minimise the disruption, I would like to propose…', 'Hogy a lehető legkisebb legyen a fennakadás, szeretném javasolni…'],
+        ['Alternatively,…', 'Vagy pedig…'],
+        ['I would be more than happy to…', 'Több mint szívesen…'],
+        ['I very much hope that there will be an opportunity to…', 'Nagyon remélem, hogy lesz alkalom…'],
+    ],
+    template: `Dear Professor ___,
+
+It is with great regret that I must inform you that ___.
+
+Owing to unforeseen family circumstances, ___.
+
+I am fully aware of the inconvenience this may cause, particularly ___.
+
+In order to minimise the disruption, I would like to propose ___. Alternatively, ___. I would be more than happy to ___.
+
+I very much hope that there will be an opportunity to ___.
+
+Yours sincerely,
+___`,
+    model: `Dear Professor Hofmann,
+
+It is with great regret that I must inform you that I will no longer be able to travel to Vienna to deliver the keynote presentation on 14 October.
+
+Owing to unforeseen family circumstances, I need to remain in Budapest for the coming weeks to care for a close relative who has been taken seriously ill. I hope you will understand that I would prefer not to go into further detail.
+
+I am fully aware of the inconvenience this may cause, particularly at such short notice and given that my session was planned to open the conference. Please accept my sincere apologies to you and to the organising committee.
+
+In order to minimise the disruption, I would like to propose two possible solutions. First, I could deliver the presentation live via video link, provided that the venue has the necessary equipment; I would, of course, be available for questions from the audience. Alternatively, my colleague Dr Péter Kálmán, with whom I have conducted the research on which the talk is based, has kindly agreed to present it in person in my place. I would be more than happy to send you his details and the finished slides by 30 September as planned.
+
+I very much hope that there will be an opportunity to attend one of your future conferences and to thank you in person for your understanding.
+
+Yours sincerely,
+Dr Takács Ildikó`,
+},
 ];
