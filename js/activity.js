@@ -121,25 +121,29 @@ export function examsFor(family, level) { return EXAMS.filter(e => e.exam === fa
 export function readiness(family, level, ctx) {
     const { progress, gloss } = ctx;
     const score = new Map(progress.map(p => [p.module_id, p.score]));
+    // ha ennek a vizsganak nincs meg probavizsgaja ezen a szinten, a tobbi resz aranyosan szamit
     const exams = examsFor(family, level);
-    if (!exams.length) return null;
-    const mock = Math.max(0, ...exams.map(e => score.get(e.id) || 0));
+    const mock = exams.length ? Math.max(0, ...exams.map(e => score.get(e.id) || 0)) : null;
     const gram = (ctx.modules || []).filter(m => m.type === 'grammar' && levelIndex(m.level) <= levelIndex(level));
     const gramPct = gram.length ? gram.reduce((a, m) => a + (score.get(m.id) || 0), 0) / gram.length : 0;
     const learned = gloss.filter(g => (g.box || 0) >= 2).length;
     const vocabPct = Math.min(100, learned / VOCAB_TARGET[level] * 100);
-    const practiced = (ctx.modules || []).filter(m => (m.type === 'reading' || m.type === 'writing') && m.level === level && score.has(m.id)).length;
+    const practiced = (ctx.modules || []).filter(m => ['reading', 'writing', 'listening'].includes(m.type) && m.level === level && score.has(m.id)).length;
     const practicePct = Math.min(100, practiced / 6 * 100);
     const parts = [
-        { k: 'Próbavizsga', pct: Math.round(mock), w: 50, tip: mock ? (mock < 60 ? 'Írd meg újra a próbavizsgát, és nézd át a hibáidat.' : '') : 'Írj egy próbavizsgát: ez mutatja meg legjobban, hol tartasz.', href: `#/exam/${exams[0].id}` },
+        mock == null
+            ? { k: 'Próbavizsga', pct: null, w: 0, tip: '', href: '#/exams', missing: true }
+            : { k: 'Próbavizsga', pct: Math.round(mock), w: 50, tip: mock ? (mock < 60 ? 'Írd meg újra a próbavizsgát, és nézd át a hibáidat.' : '') : 'Írj egy próbavizsgát: ez mutatja meg legjobban, hol tartasz.', href: `#/exam/${exams[0].id}` },
         { k: 'Nyelvtan', pct: Math.round(gramPct), w: 25, tip: 'Végezd el a szintedig tartó nyelvtani leckéket.', href: '#/learn/grammar' },
         { k: 'Szókincs', pct: Math.round(vocabPct), w: 15, tip: `Gyűjts és ismételj szavakat (cél: ${VOCAB_TARGET[level]} megtanult szó).`, href: '#/review' },
-        { k: 'Olvasás, írás', pct: Math.round(practicePct), w: 10, tip: `Olvass és írj ${level} szintű feladatokat.`, href: '#/learn/reading' },
+        { k: 'Olvasás, írás, hallás', pct: Math.round(practicePct), w: 10, tip: `Olvass, hallgass és írj ${level} szintű feladatokat.`, href: '#/learn/reading' },
     ];
-    const pct = Math.round(parts.reduce((a, p) => a + p.pct * p.w / 100, 0));
-    const weakest = parts.filter(p => p.pct < 85).sort((a, b) => (a.pct - 70) * a.w - (b.pct - 70) * b.w)[0];
+    const used = parts.filter(p => p.pct != null);
+    const wsum = used.reduce((a, p) => a + p.w, 0);
+    const pct = Math.round(used.reduce((a, p) => a + p.pct * p.w, 0) / wsum);
+    const weakest = used.filter(p => p.pct < 85).sort((a, b) => (a.pct - 70) * a.w - (b.pct - 70) * b.w)[0];
     const label = pct >= 85 ? 'Készen állsz!' : pct >= 70 ? 'Majdnem kész' : pct >= 40 ? 'Jó úton jársz' : 'Még az elején';
-    return { family, level, pct, parts, label, tip: weakest, examId: exams[0].id, mock };
+    return { family, level, pct, parts, label, tip: weakest, examId: exams[0] ? exams[0].id : null, mock, noMock: mock == null };
 }
 
 export function targetLevel(user) {

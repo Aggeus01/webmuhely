@@ -51,11 +51,11 @@ export async function renderToday(el, ctx) {
             <span class="lp-ready-name">${esc(r.family)}</span>
             <span class="progress flex-grow-1" style="height:10px"><span class="progress-bar ${r.pct >= 70 ? 'bg-success' : r.pct >= 40 ? 'bg-warning' : 'bg-danger'}" style="width:${Math.max(2, r.pct)}%"></span></span>
             <b class="lp-ready-pct">${r.pct}%</b><span class="small text-muted d-none d-sm-inline lp-ready-lbl">${r.label}</span></summary>
-            <div class="lp-ready-parts">${r.parts.map(p => `<a href="${p.href}" class="d-flex gap-2 align-items-center small"><span style="width:110px">${p.k}</span>
+            <div class="lp-ready-parts">${r.noMock ? `<div class="small text-muted mb-1"><i class="fa-solid fa-circle-info me-1"></i>${esc(r.family)} ${r.level} próbavizsga még készül, addig a többi rész alapján számolunk.</div>` : ''}${r.parts.filter(p => p.pct != null).map(p => `<a href="${p.href}" class="d-flex gap-2 align-items-center small"><span style="width:130px">${p.k}</span>
                 <span class="progress flex-grow-1" style="height:6px"><span class="progress-bar bg-secondary" style="width:${p.pct}%"></span></span><span style="width:40px" class="text-end">${p.pct}%</span></a>`).join('')}
             ${r.tip && r.tip.tip ? `<div class="lp-tip small mb-0 mt-2"><b>Ezzel javíthatsz a legtöbbet:</b> ${esc(r.tip.tip)} <a href="${r.tip.href}">Indulás</a></div>` : ''}
             </div></details>`).join('') || `<div class="small text-muted">Ezen a szinten (${levelBadge(lv)}) nincs még próbavizsgánk.</div>`}</div>
-      <div class="small text-muted mt-2">Számítás: próbavizsga legjobb eredménye 50%, nyelvtani leckék 25%, megtanult szavak 15%, olvasás és írás gyakorlat 10%. Nyelvvizsgán általában 60% kell a sikerhez.</div>
+      <div class="small text-muted mt-2">Számítás: próbavizsga legjobb eredménye 50%, nyelvtani leckék 25%, megtanult szavak 15%, olvasás, írás, hallás 10% (ha még nincs próbavizsga az adott szinten, a többi rész számít). Nyelvvizsgán általában 60% kell a sikerhez.</div>
     </div>`;
     el.querySelectorAll('[data-tlv]').forEach(b => b.addEventListener('click', () => { localStorage.setItem('lp_target_level', b.dataset.tlv); renderToday(el, ctx); }));
 }
