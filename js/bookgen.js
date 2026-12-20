@@ -7,7 +7,8 @@ import { esc, toast } from './ui.js';
 import { GENRES, parseBook } from './data/books/parse.js';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
-export const LENGTHS = { short: [4, 'Rövid (4 fejezet, kb. 3 000 szó)'], medium: [8, 'Közepes (8 fejezet, kb. 6 500 szó)'], long: [12, 'Hosszú (12 fejezet, kb. 10 000 szó)'] };
+// minden konyv legalabb 10 000 szo (a felhasznalo szabalya), A1-en is
+export const LENGTHS = { long: [12, '12 fejezet, kb. 10 000 szó'], longer: [16, '16 fejezet, kb. 14 000 szó'] };
 const IDEAS = ['egy titokzatos sziget', 'elveszett kincs a nagyapa padlásán', 'robot, aki érezni tanul', 'nyomozás egy kisvárosi hotelben', 'barátság egy beszélő macskával', 'túlélés egy havas hegyen', 'időutazás egy régi órával', 'szellem az iskolában', 'első szerelem egy nyári táborban', 'űrhajó, ami eltéved'];
 
 const Clean = (t) => String(t || '').replace(/\r/g, '').split('\n').map(l => {
