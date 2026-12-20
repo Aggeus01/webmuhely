@@ -1,0 +1,28 @@
+// sea. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+beach|strand, part|BÍCS|A1|🏖️|Let's go to the beach.
+wave|hullám|VÉJV|A2|🌊|Big waves.
+sand|homok|SZEND|A1|⛱️|Children play in the sand.
+shell|kagyló(héj)|SEL|A2|🐚|We collected shells.
+boat|csónak, hajó|BÓT|A1|⛵|A small boat.
+ship|hajó|SIP|A1|🚢|A big ship.
+port|kikötő|PORT|B1|⚓|The ship is in port.
+harbour|kikötő (öböl)|HÁRBER|B1|🛳️|A fishing harbour.
+sailor|tengerész|SZÉJLER|A2|🧑‍✈️|An old sailor.
+captain|kapitány|KEPTIN|A2|👨‍✈️|The ship's captain.
+anchor|horgony|ENKER|B2|⚓|Drop the anchor.
+lighthouse|világítótorony|LÁJTHAUSZ|B1|🗼|A white lighthouse.
+coral reef|korallzátony|KORÖL RÍF|B2|🪸|The Great Barrier Reef.
+deep sea|mélytenger|DÍP SZÍ|B2|🌊|Deep-sea fish.
+submarine|tengeralattjáró|SZABMERÍN|B2|🛥️|A yellow submarine.
+cruise|hajóút, körutazás|KRÚZ|B1|🛳️|A Mediterranean cruise.
+yacht|jacht|JOT|B2|🛥️|A luxury yacht.
+shipwreck|hajóroncs|SIPREK|C1|⚓|Divers explored the shipwreck.
+seaweed|hínár, tengeri moszat|SZÍVÍD|B2|🌿|Seaweed on the rocks.
+life jacket|mentőmellény|LÁJF DZSEKIT|B1|🦺|Wear a life jacket.
+seasick|tengeribeteg|SZÍSZIK|B2|🤢|I get seasick on boats.
+high tide|dagály|HÁJ TÁJD|B2|🌊|At high tide the beach disappears.|low tide
+low tide|apály|LÓ TÁJD|B2|🏝️|At low tide you can walk to the island.|high tide
+current|áramlat|KARENT|B2|➡️|A strong current.
+snorkel|sznorkel|SZNORKL|B2|🤿|We snorkelled near the reef.
+`;

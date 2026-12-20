@@ -1,0 +1,31 @@
+// officeadmin. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+form|űrlap|FORM|A2|📝|Fill in this form.
+ID card|személyi igazolvány|ÁJ DÍ KÁRD|A2|🪪|Show your ID card.
+passport|útlevél|PÁSZPORT|A1|🛂|My passport has expired.
+driving licence|jogosítvány|DRÁJVING LÁJSZENSZ|A2|🚗|Have you got a driving licence?
+signature|aláírás|SZIGNECSER|B1|✍️|Your signature here, please.
+sign|aláír|SZÁJN|A2|🖊️|Sign the contract.
+apply for|kérvényez|EPLÁJ FOR|B1|📨|Apply for a visa.
+application|kérelem, jelentkezés|EPLIKÉJSÖN|B1|📄|Send your application.
+document|dokumentum, irat|DOKJUMENT|B1|📑|Bring your documents.
+certificate|bizonyítvány, igazolás|SZERTIFIKIT|B1|📜|A birth certificate.
+expire|lejár (érvényesség)|IKSZPÁJER|B2|⌛|My passport expires in May.
+renew|megújít|RINJÚ|B2|🔄|Renew your ID card.
+valid|érvényes|VELID|B2|✅|Is your ticket valid?|invalid
+appointment|időpont|EPOJNTMENT|A2|📅|Book an appointment.
+queue number|sorszám|KJÚ NAMBER|B1|🔢|Take a queue number.
+office hours|ügyfélfogadás|OFISZ AUERZ|B1|🕘|Office hours are 8 to 4.
+proof of address|lakcímigazolás|PRÚF OV EDRESZ|B2|🏠|Bring proof of address.
+registration|regisztráció, bejelentés|REDZSISZTRÉJSÖN|B2|🗂️|Car registration.
+tax return|adóbevallás|TEKSZ RITÖRN|C1|🧾|File your tax return by May.
+bureaucracy|bürokrácia|BJURÁKRESZI|C1|📚|There's so much bureaucracy.
+red tape|bürokratikus akadály|RED TÉJP|C1|🎗️|Too much red tape.
+photocopy|fénymásolat|FÓTOKOPI|B1|🖨️|Bring a photocopy of your passport.
+fee|illeték|FÍ|B1|💳|There's a small fee.
+deadline|határidő|DEDLÁJN|B1|⏰|The deadline is Friday.
+stamped|lepecsételt|SZTEMPT|B2|🔖|A stamped document.
+notary|közjegyző|NÓTERI|C1|⚖️|Sign it in front of a notary.
+residence permit|tartózkodási engedély|REZIDENSZ PÖRMIT|C1|🛂|A residence permit.
+social security number|TAJ-szám|SZÓSL SZIKJÚRITI NAMBER|C1|🔢|Your social security number.
+`;

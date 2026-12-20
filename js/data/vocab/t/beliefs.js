@@ -1,0 +1,29 @@
+// beliefs. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+pray|imádkozik|PRÉJ|A2|🙏|She prays every night.
+church|templom|CSÖRCS|A1|⛪|We go to church on Sunday.
+mosque|mecset|MOSZK|B1|🕌|A beautiful mosque.
+synagogue|zsinagóga|SZINEGOG|B1|🕍|The Dohány Street Synagogue.
+temple|templom (nem keresztény)|TEMPL|B1|🛕|A Buddhist temple.
+Bible|Biblia|BÁJBL|A2|📖|A page from the Bible.
+faith|hit|FÉJT|B2|✝️|She has strong faith.
+soul|lélek|SZÓL|B1|🕊️|Body and soul.
+heaven|menny|HEVN|B1|☁️|Heaven and hell.|hell
+hell|pokol|HEL|B1|🔥|Go to hell!|heaven
+angel|angyal|ÉJNDZSEL|A2|👼|A Christmas angel.
+devil|ördög|DEVL|B1|😈|The devil is in the detail.
+sin|bűn|SZIN|B2|🍎|The seven deadly sins.
+saint|szent|SZÉJNT|B1|😇|Saint Stephen.
+monk|szerzetes|MANK|B2|🧘|A Buddhist monk.
+nun|apáca|NAN|B2|🙏|She became a nun.
+atheist|ateista|ÉJTIISZT|B2|🚫|He's an atheist.
+spiritual|spirituális, lelki|SZPIRICSUEL|B2|✨|A spiritual journey.
+meditation|meditáció|MEDITÉJSÖN|B1|🧘|Daily meditation.
+karma|karma|KÁRME|B2|☯️|It's karma.
+philosophy|filozófia|FILOZOFI|B2|🏛️|Greek philosophy.
+moral|erkölcsi, tanulság|MORÖL|B2|⚖️|The moral of the story.
+ethics|etika|ETIKSZ|C1|📏|Medical ethics.
+destiny|sors, végzet|DESZTINI|C1|🌟|It was destiny.
+afterlife|túlvilág|ÁFTERLÁJF|C1|🌫️|Do you believe in an afterlife?
+worship|imád, istentisztelet|VÖRSIP|C1|🛐|A place of worship.
+`;

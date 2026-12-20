@@ -1,0 +1,27 @@
+// military. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+soldier|katona|SZÓLDZSER|A2|🪖|A brave soldier.
+army|hadsereg|ÁRMI|A2|🎖️|He joined the army.
+navy|haditengerészet|NÉJVI|B1|⚓|She's in the navy.
+air force|légierő|ER FORSZ|B1|✈️|The air force.
+officer|tiszt|OFISZER|B1|👮|An army officer.
+general|tábornok|DZSENERÖL|B1|⭐|A famous general.
+tank|harckocsi|TENK|B1|🛡️|Tanks in the streets.
+gun|fegyver|GAN|A2|🔫|He fired a gun.
+bomb|bomba|BOM|B1|💣|A bomb exploded.
+attack|támadás, támad|ETEK|B1|⚔️|A surprise attack.|defend
+defend|megvéd|DIFEND|B1|🛡️|Defend the city.|attack
+troops|csapatok|TRÚPSZ|B2|🪖|Troops were sent.
+missile|rakéta (fegyver)|MISZÁJL|B2|🚀|A missile attack.
+conflict|konfliktus|KONFLIKT|B2|💥|An armed conflict.
+peacekeeping|békefenntartó|PÍSZKÍPING|C1|🕊️|A peacekeeping mission.
+ally|szövetséges|ELÁJ|B2|🤝|NATO allies.|enemy
+uniform|egyenruha|JÚNIFORM|A2|🧥|A military uniform.
+base|bázis|BÉJSZ|B1|🏕️|A military base.
+war crime|háborús bűn|VÓR KRÁJM|C1|⚖️|Accused of war crimes.
+civilian|civil|SZIVILIEN|B2|🧍|Civilians were hurt.
+conscription|sorkötelesség|KONSZKRIPSÖN|C1|📜|Hungary ended conscription in 2004.
+veteran|veterán|VETERÖN|B2|🎖️|A war veteran.
+retreat|visszavonul|RITRÍT|C1|🔙|The army retreated.|advance
+truce|fegyverszünet|TRÚSZ|C1|🏳️|A Christmas truce.
+`;
