@@ -10,12 +10,14 @@ const KINDS = {
     reading: { name: 'Olvasmányok', icon: 'fa-book-open', one: 'olvasmány' },
     letter: { name: 'Levélfeladatok', icon: 'fa-envelope', one: 'levélfeladat' },
     exam_part: { name: 'Vizsgafeladatok', icon: 'fa-award', one: 'vizsgafeladat' },
+    book: { name: 'Könyvek', icon: 'fa-book-open-reader', one: 'könyv' },
 };
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const IDEAS = {
     reading: ['rejtélyes csomag', 'első munkanap', 'elveszett kutya', 'utazás Skóciába', 'egy robot barát', 'főzőverseny', 'régi fénykép titka', 'focimeccs', 'éjszakai vonat', 'egészséges életmód', 'híres feltalálók', 'klímaváltozás a városban'],
     letter: ['késve érkezett csomag', 'szállásfoglalás nyárra', 'jelentkezés nyári munkára', 'meghívás születésnapra', 'köszönet egy barátnak', 'panasz zajos szomszédra', 'érdeklődés nyelvtanfolyamról', 'hibás termék visszaküldése'],
     exam_part: [],
+    book: [],
 };
 const EXAMS = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
 
@@ -35,7 +37,7 @@ export async function viewBank(main, kindArg) {
         <div class="d-flex flex-wrap gap-2 mb-3">${Object.entries(KINDS).map(([k, t]) => `<a class="btn btn-sm ${k === kind ? 'btn-ink' : 'btn-outline-secondary'}" href="#/bank/${k}"><i class="fa-solid ${t.icon} me-1"></i>${t.name}</a>`).join('')}</div>
         ${missing ? '<div class="lp-box small text-danger">A feladatbank még nincs bekapcsolva: az adminnak le kell futtatnia a supabase/bank.sql fájlt.</div>' : ''}
         <div class="lp-box"><b><i class="fa-solid fa-wand-magic-sparkles text-danger me-1"></i>Kérj újat az AI-tól</b>
-            ${store.isDemo() ? '<div class="small text-muted mt-1">Bemutató módban nincs AI.</div>' : kind === 'exam_part'
+            ${kind === 'book' ? '<div class="small text-muted mt-1">Új könyvet a <a href="#/books">Könyvtár</a> oldal alján írathatsz az AI-val, fejezetenként; minden új könyv ide is bekerül.</div>' : store.isDemo() ? '<div class="small text-muted mt-1">Bemutató módban nincs AI.</div>' : kind === 'exam_part'
                 ? `<div class="small text-muted mt-1">Vizsgafeladatot a <a href="#/exams">Vizsgák</a> oldal alján kérhetsz bármelyik vizsga formátumában; minden új feladat ide is bekerül.</div>`
                 : `<form class="row g-2 mt-1 align-items-end" id="lp_bgen">
                 <div class="col-sm-2"><label class="small text-muted">Szint</label><select class="form-select" name="level">${LEVELS.map(l => `<option ${l === user.level ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
@@ -54,9 +56,9 @@ export async function viewBank(main, kindArg) {
         const rows = list.filter(x => !lvFilter || x.level === lvFilter).filter(x => x.status !== 'rejected' || isAdmin);
         document.getElementById('lp_blist').innerHTML = rows.length ? `<div class="lp-tiles">${rows.map(x => `<div class="lp-tile ${x.status === 'pending' ? 'assigned' : ''}">
             <div class="d-flex align-items-center gap-2">${levelBadge(x.level)}${x.status === 'pending' ? '<span class="badge text-bg-warning">jóváhagyásra vár</span>' : x.status === 'rejected' ? '<span class="badge text-bg-secondary">elutasítva</span>' : ''}</div>
-            <div class="lp-tile-title mt-2">${esc(x.title)}</div><div class="small text-muted">${esc(x.topic || '')}</div>
+            <div class="lp-tile-title mt-2">${esc(x.title)}</div><div class="small text-muted">${esc(x.topic || '')}${x.meta ? ` · ${x.meta.done}/${x.meta.total} fejezet · kb. ${Math.round((x.meta.words || 0) / 100) * 100} szó` : ''}</div>
             <div class="d-flex flex-wrap gap-1 mt-2"><button class="btn btn-sm btn-lp" data-open="${esc(x.id)}">Megnyitás</button>
-            ${isAdmin && x.status !== 'approved' ? `<button class="btn btn-sm btn-outline-success" data-st="approved" data-id="${esc(x.id)}">Jóváhagyom</button>` : ''}
+            ${isAdmin && x.status !== 'approved' && !(x.meta && x.meta.done < x.meta.total) ? `<button class="btn btn-sm btn-outline-success" data-st="approved" data-id="${esc(x.id)}">Jóváhagyom</button>` : ''}
             ${isAdmin && x.status !== 'rejected' ? `<button class="btn btn-sm btn-outline-secondary" data-st="rejected" data-id="${esc(x.id)}">Elutasítom</button>` : ''}</div></div>`).join('')}</div>`
             : '<div class="lp-box text-muted small">Még nincs itt semmi ezen a szinten. Kérj egyet az AI-tól fent!</div>';
         main.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => Open(b.dataset.open)));
@@ -72,6 +74,7 @@ export async function viewBank(main, kindArg) {
         try {
             const it = await store.contentGet(id);
             if (!it) { toast('Nem található.'); return; }
+            if (it.kind === 'book') { location.hash = '#/book/ai-' + it.id; return; }
             if (it.kind === 'exam_part') return openExamPart({ exam: it.data.exam, level: it.level, skill: it.data.skill, r: it.data.r });
             const m = moduleFromItem(it);
             location.hash = '#/m/' + m.id;

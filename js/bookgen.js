@@ -80,7 +80,10 @@ export async function createBook({ level, genre, topic, length }, onStep) {
     return await continueBook(it.id, onStep, it);
 }
 
+let lastId = null; // a legutobb elkezdett konyv (hiba eseten innen folytathato)
 export async function continueBook(id, onStep, item) {
+    id = String(id).replace(/^ai-/, '');
+    lastId = id;
     let it = item || await store.contentGet(id);
     if (!it) throw new Error('A könyv nem található.');
     const total = it.data.meta.total;
@@ -116,7 +119,7 @@ export function BookGenBox(box, { onDone, unfinished = [] } = {}) {
             <div class="col-12"><button class="btn btn-lp"><i class="fa-solid fa-feather-pointed me-1"></i>Írd meg a könyvet</button></div>
         </form>
         <div id="lp_bkgen_st" class="mt-2"></div>
-        ${unfinished.length ? `<div class="small mt-2"><b>Félbemaradt könyveid:</b> ${unfinished.map(u => `<button class="btn btn-sm btn-outline-secondary ms-1 mb-1" data-resume="${esc(u.id)}"><i class="fa-solid fa-play me-1"></i>${esc(u.title)} (${u.meta?.done || 0}/${u.meta?.total || 0})</button>`).join('')}</div>` : ''}`;
+        ${unfinished.length ? `<div class="small mt-2 lp-bk-resume"><b>Félbemaradt könyveid:</b> ${unfinished.map(u => `<button class="btn btn-sm btn-outline-secondary ms-1 mb-1" data-resume="${esc(u.id)}"><i class="fa-solid fa-play me-1"></i>${esc(u.title)} (${u.meta?.done || 0}/${u.meta?.total || 0})</button>`).join('')}</div>` : ''}`;
     const st = box.querySelector('#lp_bkgen_st');
     const form = box.querySelector('#lp_bkgen');
     let busy = false;
@@ -127,6 +130,7 @@ export function BookGenBox(box, { onDone, unfinished = [] } = {}) {
     const Run = async (fn) => {
         if (busy) return;
         busy = true;
+        lastId = null;
         box.querySelectorAll('button').forEach(b => { b.disabled = true; });
         const leave = (e) => { e.preventDefault(); e.returnValue = ''; };
         window.addEventListener('beforeunload', leave);
@@ -134,9 +138,12 @@ export function BookGenBox(box, { onDone, unfinished = [] } = {}) {
             const it = await fn();
             toast('Kész a könyv: ' + it.title);
             st.innerHTML = `<div class="small text-success mb-1"><i class="fa-solid fa-check me-1"></i>Kész: <b>${esc(it.title)}</b> (${it.data.meta.pages} oldal, kb. ${Math.round(it.data.meta.words / 100) * 100} szó)</div><a class="btn btn-sm btn-lp" href="#/book/ai-${esc(it.id)}"><i class="fa-solid fa-book-open me-1"></i>Olvasom</a>`;
+            box.querySelectorAll('[data-resume]').forEach(b => { if (b.dataset.resume.replace(/^ai-/, '') === String(it.id)) b.remove(); });
+            if (!box.querySelector('[data-resume]')) box.querySelector('.lp-bk-resume')?.remove();
             onDone?.(it);
         } catch (ex) {
-            st.insertAdjacentHTML('beforeend', `<div class="small text-danger mt-1">${esc(ex.message)} A már megírt fejezetek megmaradtak: a „Félbemaradt könyveid” gombbal folytathatod.</div>`);
+            st.insertAdjacentHTML('beforeend', `<div class="small text-danger mt-1">${esc(ex.message)}${lastId ? ' A már megírt fejezetek megmaradtak.' : ''}</div>${lastId ? `<button class="btn btn-sm btn-lp mt-1" data-again="${esc(lastId)}"><i class="fa-solid fa-rotate-right me-1"></i>Folytatás innen</button>` : ''}`);
+            st.querySelector('[data-again]')?.addEventListener('click', (e) => Run(() => continueBook(e.currentTarget.dataset.again, Step)));
         } finally {
             window.removeEventListener('beforeunload', leave);
             busy = false;

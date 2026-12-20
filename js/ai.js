@@ -19,6 +19,8 @@ const PAGES = [
     ['#/speak', 'Beszédgyakorló (vizsgatémák, képleírás, szerepjáték)', 'beszed szobeli beszelgetes szerepjatek kepleiras kiejtes mikrofon'],
     ['#/bank/reading', 'Közös feladatbank: AI-val írt olvasmányok', 'uj olvasmany tortenet ai bank generalas'],
     ['#/bank/letter', 'Közös feladatbank: AI-val írt levélfeladatok', 'uj level feladat ai bank'],
+    ['#/books', 'Könyvtár: új könyv íratása AI-val (szint, műfaj, hossz)', 'uj konyv ai iras regeny fejezet'],
+    ['#/bank/book', 'Közös feladatbank: AI-val írt könyvek', 'ai konyv bank jovahagyas'],
     ['#/drill', 'Végtelen mondatgyakorló (szórend, igeidők)', 'szorend mondat gyakorlo gyakorlas igeido kerdes tagadas'],
     ['#/verbs', 'Rendhagyó igék', 'rendhagyo ige igek went gone'],
     ['#/glossary', 'Szószedetem', 'szoszedet szavak szotar'],
