@@ -1,0 +1,53 @@
+// Szerszamok, barkacsolas, auto. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+tool|szerszám|TÚL|A2|🛠️|Where are the tools?
+hammer|kalapács|HEMER|A2|🔨|Use a hammer to hit the nail.
+nail|szög|NÉJL|A2|📌|Hit the nail with a hammer.
+screw|csavar|SZKRÚ|B1|🔩|Turn the screw to the right.
+screwdriver|csavarhúzó|SZKRÚDRÁJVER|B1|🪛|Pass me the screwdriver.
+saw|fűrész|SZÓ|B1|🪚|Cut the wood with a saw.
+drill|fúró; fúr|DRIL|B1|🛠️|Drill a hole in the wall.
+spanner|villáskulcs|SZPENER|B2|🔧|I need a spanner to fix the bike.
+ladder|létra|LEDER|B1|🪜|Climb the ladder carefully.
+glue|ragasztó; ragaszt|GLÚ|A2|🧴|Glue the pieces together.
+tape|ragasztószalag|TÉJP|A2|📼|Stick it with tape.
+scissors|olló|SZIZERZ|A2|✂️|Cut the paper with scissors.
+rope|kötél|RÓUP|B1|🪢|Tie it with a rope.
+paint|festék; fest|PÉJNT|A2|🎨|White paint for the walls.
+brush|ecset|BRAS|A2|🖌️|A wide brush.
+bucket|vödör|BAKIT|B1|🪣|A bucket of water.
+torch|zseblámpa|TÓRCS|B1|🔦|Take a torch, it's dark.
+battery|elem|BETÖRI|A2|🔋|The torch needs new batteries.
+wire|vezeték, drót|VÁJER|B1|〰️|A copper wire.
+light bulb|villanykörte|LÁJT BALB|B1|💡|Change the light bulb.
+fix|megjavít|FIKSZ|A2|🔧|Can you fix my bike?
+repair|javít; javítás|RIPER|B1|🛠️|The car needs repairs.
+build|épít|BILD|A2|🏗️|They built a new house.
+measure|megmér|MEZSER|B1|📏|Measure the window.
+tape measure|mérőszalag|TÉJP MEZSER|B2|📏|Use a tape measure.
+toolbox|szerszámosláda|TÚLBOKSZ|B1|🧰|The toolbox is in the garage.
+workshop|műhely|VÖRKSOP|B1|🏚️|Dad's workshop.
+car|autó|KÁR|A1|🚗|A red car.
+wheel|kerék|VÍL|A2|🛞|The front wheel.
+engine|motor|ENDZSIN|B1|⚙️|The engine is too loud.
+boot|csomagtartó|BÚT|B1|🧳|Put the bags in the boot.
+bonnet|motorháztető|BONIT|B2|🚗|Open the bonnet.
+windscreen|szélvédő|VINDSZKRÍN|B2|🪟|A crack in the windscreen.
+headlights|fényszóró|HEDLÁJTSZ|B2|💡|Turn on your headlights.
+gear|sebesség(fokozat)|GÍR|B2|⚙️|Change into second gear.
+flat tyre|defekt|FLET TÁJER|B1|🛞|We had a flat tyre on the motorway.
+spare tyre|pótkerék|SZPER TÁJER|B2|🛞|Put on the spare tyre.
+jack|emelő (autó)|DZSEK|B2|🚗|Lift the car with a jack.
+oil|olaj|OJL|A2|🛢️|Check the oil.
+garage|autószerviz; garázs|GERÁZS|A2|🔧|Take the car to the garage.
+service|szervizel; szerviz|SZÖRVISZ|B1|🔧|The car needs a service.
+MOT|műszaki vizsga (brit)|EM ÓU TÍ|C1|📋|My car failed its MOT.
+dent|horpadás|DENT|B2|🚗|There's a dent in the door.
+scratch|karcolás|SZKRECS|B1|🚗|A scratch on the car.
+DIY|barkácsolás|DÍ ÁJ VÁJ|B1|🔨|A DIY shop.
+assemble|összeszerel|ÖSZEMBL|B2|🪑|Assemble the furniture yourself.
+sand|csiszol|SZEND|B2|🪵|Sand the wood before you paint it.
+plank|deszka|PLENK|B2|🪵|A wooden plank.
+bolt|csavar (anyával)|BÓULT|B2|🔩|Nuts and bolts.
+pliers|fogó|PLÁJERZ|B2|🛠️|Hold it with pliers.
+`;
