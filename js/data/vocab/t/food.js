@@ -129,4 +129,27 @@ pickle|savanyúság|PIKL|B2|🥒|Hungarian pickles are delicious.
 seasoning|fűszerezés|SZÍZNING|B2|🧂|Add seasoning to taste.
 staple food|alapélelmiszer|SZTÉJPL FÚD|B2|🍚|Rice is the staple food in Asia.
 binge|zabál (túlzásba visz)|BINDZS|B2|🍕|I binged on pizza last night.
+delicacy|ínyencség|DELIKÖSZI|C1|🦪|Snails are a delicacy in France.
+gourmet|ínyenc|GURMÉJ|C1|🍷|A gourmet restaurant.
+palate|ízlés (ételben)|PELIT|C1|👅|This wine will please every palate.
+succulent|zamatos, lédús|SZAKJULÖNT|C1|🥩|A succulent roast chicken.
+aromatic|illatos, aromás|ERÖMETIK|C1|🌿|Aromatic herbs like basil and thyme.
+tangy|pikáns, savanykás|TENGI|C1|🍋|A tangy lemon sauce.
+pungent|szúrós szagú, csípős|PANDZSÖNT|C1|🧄|The pungent smell of garlic.
+palatable|élvezhető, ehető|PELÖTÖBL|C1|🍽️|The food was barely palatable.|unpalatable
+indigestion|emésztési zavar|INDIDZSESCSÖN|C1|🤢|Spicy food gives me indigestion.
+malnutrition|alultápláltság|MELNJÚTRISÖN|C1|🥣|Millions of children suffer from malnutrition.
+obesity|elhízás|ÓUBÍSZITI|C1|⚖️|Obesity is a growing problem.
+wholesome|egészséges, tápláló|HÓULSZÖM|C1|🥗|Wholesome home-made food.
+fortified|dúsított|FÓRTIFÁJD|C1|🥛|Fortified breakfast cereals contain extra vitamins.
+perishable|romlandó|PERISÖBL|C1|🥬|Keep perishable food in the fridge.
+shelf life|eltarthatóság|SELF LÁJF|C1|📅|Fresh bread has a short shelf life.
+famine|éhínség|FEMIN|C1|🏜️|The famine killed thousands.
+abstain|tartózkodik (valamitől)|ÖBSZTÉJN|C1|🚫|He abstains from alcohol.
+indulge|kényezteti magát|INDALDZS|C1|🍰|I indulged in a huge slice of cake.
+devour|felfal|DIVAUER|C1|🍔|The kids devoured the pizza.
+nibble|rágcsál, csipeget|NIBL|C1|🐭|She nibbled on a biscuit.
+feast|lakoma|FÍSZT|C1|🍗|They prepared a feast for the wedding.
+morsel|falat|MÓRSZL|C1|🍞|He didn't eat a morsel.
+condiment|ízesítő (ketchup, mustár)|KONDIMENT|C1|🧴|Ketchup and mustard are condiments.
 `;

@@ -118,4 +118,29 @@ instinct|ösztön|INSZTINKT|B2|🧭|Birds find their way by instinct.
 graze|legel|GRÉJZ|B2|🐑|Sheep were grazing in the field.
 sting|csíp, szúr (rovar)|SZTING|B2|🐝|I was stung by a bee.
 pest|kártevő|PESZT|B2|🐀|Rats are a pest in the city.
+fauna|állatvilág|FÓNÖ|C1|🦓|The island's fauna includes rare birds.
+vertebrate|gerinces|VÖRTIBRÖT|C1|🐟|Fish, birds and mammals are vertebrates.|invertebrate
+invertebrate|gerinctelen|INVÖRTIBRÖT|C1|🪼|Insects and worms are invertebrates.|vertebrate
+carnivore|húsevő|KÁRNIVÓR|C1|🦁|Lions are carnivores.|herbivore
+herbivore|növényevő|HÖRBIVÓR|C1|🐄|Cows are herbivores.|carnivore
+scavenger|dögevő|SZKEVINDZSER|C1|🦅|Vultures are scavengers.
+nocturnal|éjszakai (aktív)|NOKTÖRNÖL|C1|🦉|Owls are nocturnal animals.|diurnal
+camouflage|álcázás|KEMÖFLÁZS|C1|🦎|The lizard uses camouflage to hide.
+mate|párosodik; pár (állat)|MÉJT|C1|🦢|Swans mate for life.
+offspring|utód(ok)|OFSZPRING|C1|🐣|The female protects her offspring.
+litter|alom (kölykök)|LITER|C1|🐕|Our dog had a litter of six puppies.
+swarm|raj|SZVÓRM|C1|🐝|A swarm of bees attacked us.
+pack|falka|PEK|C1|🐺|Wolves hunt in packs.
+burrow|üreg, kotorék|BARÓU|C1|🐇|Rabbits live in burrows.
+den|barlang, odú (ragadozóé)|DEN|C1|🦊|The fox returned to its den.
+roam|kóborol|RÓUM|C1|🦬|Bison once roamed the plains.
+prowl|portyázik, lesben jár|PRAUL|C1|🐆|A leopard was prowling near the camp.
+pounce|ráveti magát|PAUNSZ|C1|🐈|The cat pounced on the mouse.
+growl|morog|GRAUL|C1|🐕|The dog growled at the stranger.
+purr|dorombol|PÖR|C1|🐈|The cat purred on my lap.
+neigh|nyerít|NÉJ|C1|🐴|We heard a horse neigh.
+extinction|kihalás|IKSZTINKSÖN|C1|🦤|Many species face extinction.
+poaching|orvvadászat|PÓUCSING|C1|🐘|Poaching threatens elephants.
+captive breeding|fogságban tenyésztés|KEPTIV BRÍDING|C1|🐼|Captive breeding saved the species.
+domesticate|háziasít|DÖMESZTIKÉJT|C1|🐕|Dogs were domesticated thousands of years ago.
 `;

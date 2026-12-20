@@ -94,4 +94,20 @@ fuel|üzemanyag|FJÚEL|B2|⛽|Fuel prices have gone up again.
 electric car|elektromos autó|ILEKTRIK KÁR|B2|🔌|Electric cars are becoming popular.
 carpool|telekocsi|KÁRPÚL|B2|🚗|We carpool to save money.
 hitchhike|stoppol|HICSHÁJK|B2|👍|We hitchhiked across France.
+infrastructure|közlekedési infrastruktúra|INFRÖSZTRAKCSER|C1|🛤️|Investment in transport infrastructure.
+gridlock|teljes forgalmi bénulás|GRIDLOK|C1|🚗|The city was in gridlock.
+bottleneck|szűk keresztmetszet|BOTLNEK|C1|🍾|The bridge is a bottleneck.
+detour|kerülőút|DÍTÚR|C1|↪️|We made a detour to avoid the traffic.
+rail network|vasúthálózat|RÉJL NETVÖRK|C1|🚆|Hungary has a dense rail network.
+freight|teherszállítás, rakomány|FRÉJT|C1|🚛|Freight trains run at night.
+haulage|fuvarozás|HÓLIDZS|C1|🚚|He runs a haulage company.
+cargo|rakomány|KÁRGÓU|C1|🚢|The ship was carrying cargo.
+pedestrianise|sétálóövezetté alakít|PIDESZTRIÖNÁJZ|C1|🚶|The council pedestrianised the main street.
+emission-free|kibocsátásmentes|IMISÖN FRÍ|C1|🔋|Emission-free buses.
+autonomous vehicle|önvezető jármű|ÓTONÖMÖSZ VÍIKL|C1|🤖|Autonomous vehicles are being tested.
+tailgate|szorosan követ (autóval)|TÉJLGÉJT|C1|🚗|Don't tailgate the car in front.
+road rage|közúti agresszió|RÓUD RÉJDZS|C1|😡|He was a victim of road rage.
+fatality|halálos áldozat|FÖTELITI|C1|⚫|Road fatalities have fallen.
+derail|kisiklik|DIRÉJL|C1|🚆|The train derailed near the station.
+capsize|felborul (hajó)|KEPSZÁJZ|C1|🚣|The boat capsized in the storm.
 `;

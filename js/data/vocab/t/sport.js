@@ -95,4 +95,21 @@ personal best|egyéni csúcs|PÖRSZNÖL BESZT|B2|📈|She ran a personal best in
 cheer on|biztat, szurkol|CSÍR ON|B2|📣|The crowd cheered them on.
 retire|visszavonul|RITÁJER|B2|🏁|He retired from football at 35.
 extreme sports|extrém sportok|IKSZTRÍM SZPÓRTSZ|B2|🪂|He loves extreme sports like skydiving.
+adrenaline|adrenalin|ÖDRENÖLIN|C1|⚡|Skydiving gives you an adrenaline rush.
+agility|fürgeség|ÖDZSILITI|C1|🐆|Tennis requires speed and agility.
+prowess|rátermettség, kiválóság|PRAUISZ|C1|💪|His athletic prowess is amazing.
+contender|esélyes versenyző|KÖNTENDER|C1|🥊|She's a strong contender for gold.
+runner-up|második helyezett|RANER AP|C1|🥈|He was runner-up in the championship.
+rival|rivális, vetélytárs|RÁJVÖL|C1|⚔️|Ferencváros and Újpest are old rivals.
+rivalry|rivalizálás|RÁJVÖLRI|C1|🔥|There's a fierce rivalry between the teams.
+defeat|vereség; legyőz|DIFÍT|C1|😞|A crushing defeat.|victory
+victory|győzelem|VIKTÖRI|C1|🏆|A historic victory.|defeat
+comeback|visszatérés|KAMBEK|C1|🔙|The team made an incredible comeback.
+disqualify|kizár (versenyből)|DISZKVOLIFÁJ|C1|🚫|He was disqualified for a false start.
+fixture|kiírt mérkőzés|FIKSZCSER|C1|📅|The fixtures for next season.
+spectator sport|nézősport|SZPEKTÉJTER SZPÓRT|C1|🏟️|Football is a popular spectator sport.
+grassroots|alulról szerveződő, amatőr szintű|GRÁSZRÚTSZ|C1|🌱|Grassroots football needs more funding.
+gruelling|kimerítő, megerőltető|GRÚELING|C1|🥵|A gruelling 100-km race.
+podium|dobogó|PÓUDIÖM|C1|🥇|Three Hungarians stood on the podium.
+hat-trick|mesterhármas|HET TRIK|C1|⚽⚽⚽|He scored a hat-trick.
 `;

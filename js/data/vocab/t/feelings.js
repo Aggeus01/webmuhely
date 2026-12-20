@@ -108,4 +108,31 @@ tolerant|toleráns|TOLERÖNT|B2|🤝|We should be tolerant of other cultures.|in
 cope with|megbirkózik|KÓUP VISZ|B2|💪|How do you cope with stress?
 get over|túlteszi magát|GET ÓUVER|B2|❤️‍🩹|It took her months to get over him.
 look forward to|alig várja|LUK FÓRVÖRD TU|B2|🤩|I'm looking forward to the holiday.
+apprehensive|aggodalmas|EPRIHENSZIV|C1|😟|I'm apprehensive about the operation.
+exhilarated|felvillanyozott|IGZILÖRÉJTID|C1|🤩|We felt exhilarated after the climb.
+elated|ujjongó|ILÉJTID|C1|🥳|She was elated by the news.
+dismayed|megdöbbent, elkeseredett|DISZMÉJD|C1|😧|We were dismayed by the results.
+indignant|felháborodott|INDIGNÖNT|C1|😤|She was indignant at the accusation.
+resentful|neheztelő|RIZENTFUL|C1|😒|He felt resentful about being ignored.
+bewildered|megzavarodott|BIVILDERD|C1|😵‍💫|She looked bewildered by the question.
+content|elégedett|KÖNTENT|C1|😌|He seemed content with his life.|discontented
+wistful|vágyakozó, mélabús|VISZTFUL|C1|🥺|She gave a wistful smile.
+melancholy|mélabú|MELÖNKOLI|C1|🌧️|A feeling of melancholy came over him.
+complacent|önelégült|KÖMPLÉJSZNT|C1|😏|We can't afford to be complacent.
+conscientious|lelkiismeretes|KONSIENSÖSZ|C1|📋|She's a conscientious worker.
+diligent|szorgalmas|DILIDZSENT|C1|🐝|A diligent student.|lazy
+meticulous|aprólékos|MÖTIKJULÖSZ|C1|🔍|He's meticulous about details.|careless
+resilient|rugalmas, ellenálló|RIZILIÖNT|C1|💪|Children are very resilient.
+compassionate|együttérző|KÖMPESÖNÖT|C1|🤗|A compassionate nurse.|callous
+empathy|empátia|EMPÖSZI|C1|💞|A good doctor shows empathy.
+assertive|határozott, magabiztos|ÖSZÖRTIV|C1|🗣️|You need to be more assertive at work.|timid
+timid|bátortalan|TIMID|C1|🐭|He was a timid child.|bold
+gullible|hiszékeny|GALIBL|C1|🙈|Don't be so gullible!
+cynical|cinikus|SZINIKÖL|C1|🙄|He's cynical about politics.
+eccentric|különc|IKSZENTRIK|C1|🎩|My eccentric uncle collects old clocks.
+temperamental|szeszélyes, lobbanékony|TEMPRÖMENTL|C1|🌋|She's very temperamental.
+impulsive|meggondolatlan, hirtelen|IMPALSZIV|C1|⚡|It was an impulsive decision.|cautious
+cautious|óvatos|KÓSÖSZ|C1|⚠️|Be cautious when you invest money.|reckless
+reckless|vakmerő, felelőtlen|REKLESZ|C1|🏎️|Reckless driving causes accidents.|careful
+vulnerable|sebezhető|VALNERÖBL|C1|🥀|She felt vulnerable and alone.
 `;

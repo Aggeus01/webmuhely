@@ -94,4 +94,24 @@ wanderlust|utazási vágy|VONDERLASZT|B2|🌍|She has a terrible case of wanderl
 in advance|előre|IN EDVÁNSZ|B2|📅|Book your tickets in advance.
 remote|eldugott, távoli|RIMÓUT|B2|🏔️|They live in a remote village.
 spectacular|látványos|SZPEKTEKJULER|B2|🎆|The views were spectacular.
+globetrotter|világjáró|GLÓUBTROTER|C1|🌍|My aunt is a real globetrotter.
+voyage|hajóút, hosszú utazás|VOJIDZS|C1|🚢|The voyage took six weeks.
+expedition|expedíció|EKSZPÖDISÖN|C1|🧭|An expedition to the North Pole.
+pilgrimage|zarándoklat|PILGRIMIDZS|C1|🚶|A pilgrimage to Santiago.
+nomad|nomád|NÓUMED|C1|🐪|Digital nomads work from anywhere.
+ecotourism|ökoturizmus|ÍKÓUTURIZM|C1|🌿|Ecotourism protects the rainforest.
+mass tourism|tömegturizmus|MESZ TURIZM|C1|📸|Mass tourism is ruining Venice.
+overtourism|túlturizmus|ÓUVERTURIZM|C1|👥|Overtourism is a problem in Barcelona.
+stopover|rövid megszakítás (utazásban)|SZTOPÓUVER|C1|🛬|We had a stopover in Singapore.
+jet-set|gazdag világutazók|DZSET SZET|C1|🛥️|A favourite destination of the jet-set.
+quaint|régies, bájos|KVÉJNT|C1|🏘️|A quaint little village.
+idyllic|idilli|IDILIK|C1|🏝️|An idyllic beach.
+unspoilt|érintetlen|ANSZPOJLT|C1|🏞️|An unspoilt island.
+touristy|turistás (túl sok turistával)|TURISZTI|C1|📸|The old town is too touristy.
+en route|útközben|ON RÚT|C1|🛣️|We stopped in Vienna en route to Prague.
+embark|behajózik; belevág|IMBÁRK|C1|🚢|We embarked at Southampton.|disembark
+disembark|kiszáll (hajóból, gépből)|DISZIMBÁRK|C1|🛬|Passengers may disembark now.|embark
+customs declaration|vámnyilatkozat|KASZTÖMZ DEKLÖRÉJSÖN|C1|📄|Fill in the customs declaration.
+travel sickness|utazási betegség|TREVL SZIKNISZ|C1|🤢|I get travel sickness on buses.
+homesickness|honvágy|HÓUMSZIKNISZ|C1|🏠|Homesickness is normal at first.
 `;

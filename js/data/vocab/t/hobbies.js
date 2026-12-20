@@ -101,4 +101,22 @@ birdwatching|madármegfigyelés|BÖRDVOCSING|B2|🦉|Birdwatching needs patience
 stargazing|csillagnézés|SZTÁRGÉJZING|B2|🔭|We went stargazing in the desert.
 socialise|társaságba jár|SZÓUSÖLÁJZ|B2|🥂|I don't have much time to socialise.
 unwind|kikapcsolódik|ANVÁJND|B2|🛀|I unwind with a hot bath.
+connoisseur|műértő|KONÖSZÖR|C1|🍷|A connoisseur of fine art.
+aficionado|nagy rajongó|ÖFISZIÖNÁDÓU|C1|🎷|A jazz aficionado.
+dabble|belekóstol (hobbiba)|DEBL|C1|🎨|I dabble in painting.
+avid|lelkes, szenvedélyes|EVID|C1|📚|He's an avid reader.
+virtuoso|virtuóz|VÖRCSUÓUSZÓU|C1|🎻|A piano virtuoso.
+repertoire|repertoár|REPERTVÁR|C1|🎶|The band has a wide repertoire.
+improvise|rögtönöz|IMPRÖVÁJZ|C1|🎹|Jazz musicians often improvise.
+encore|ráadás|ONKÓR|C1|👏|The audience shouted for an encore.
+acclaimed|elismert|ÖKLÉJMD|C1|🏅|A critically acclaimed film.
+plot twist|fordulat (történetben)|PLOT TVISZT|C1|🌀|The film has a great plot twist.
+protagonist|főszereplő|PRÖTEGÖNISZT|C1|🦸|The protagonist is a young detective.
+narrative|elbeszélés|NERÖTIV|C1|📖|A powerful narrative.
+anthology|antológia|ENSZOLÖDZSI|C1|📚|An anthology of Hungarian poetry.
+memoir|emlékirat|MEMVÁR|C1|📝|She wrote a memoir about her childhood.
+captivating|magával ragadó|KEPTIVÉJTING|C1|✨|A captivating performance.
+mediocre|középszerű|MÍDIÓUKER|C1|😐|The film was mediocre.|outstanding
+riveting|lebilincselő|RIVITING|C1|📖|A riveting thriller.
+tedious|unalmas, fárasztó|TÍDIÖSZ|C1|🥱|A long, tedious film.
 `;

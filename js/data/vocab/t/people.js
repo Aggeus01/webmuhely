@@ -117,4 +117,28 @@ freckles|szeplő|FREKLZ|B2|👧|She has red hair and freckles.
 scar|heg, sebhely|SZKÁR|B2|🩹|He has a scar on his cheek.
 plump|telt, molett|PLAMP|B2|🧍|She was a plump, cheerful woman.|skinny
 skinny|sovány, cingár|SZKINI|B2|🦴|He was a skinny boy.|plump
+kin|rokonság|KIN|C1|👪|He's my next of kin.
+offspring|utód, gyermek(ek)|OFSZPRING|C1|👶|Parents want the best for their offspring.
+ancestry|származás, ősök|ENSZESZTRI|C1|🌳|She has Irish ancestry.
+heir|örökös|ER|C1|👑|He's the heir to a huge fortune.
+inherit|örököl|INHERIT|C1|💰|She inherited the house from her aunt.
+guardian|gyám|GÁRDIÖN|C1|🛡️|Her uncle became her legal guardian.
+foster|nevel (nevelőszülőként)|FOSZTER|C1|🏠|They foster children in need.
+estranged|elidegenedett|ISZTRÉJNDZSD|C1|💔|He's estranged from his father.
+cohabit|együtt él (házasság nélkül)|KÓUHEBIT|C1|🏠|More couples now cohabit before marriage.
+breadwinner|családfenntartó|BREDVINER|C1|💼|She's the main breadwinner in the family.
+matriarch|családanya (tekintélyes)|MÉJTRIÁRK|C1|👵|Grandma is the family matriarch.
+confidant|bizalmas barát|KONFIDENT|C1|🤫|She was his closest confidant.
+companion|társ, útitárs|KÖMPENJÖN|C1|🧑‍🤝‍🧑|Her dog is her constant companion.
+rapport|jó viszony, összhang|REPÓR|C1|🤝|She has a great rapport with her students.
+kinship|rokonság, rokoni érzés|KINSIP|C1|🔗|There's a strong sense of kinship among them.
+toddler|kisgyerek (totyogó)|TODLER|C1|🧒|Toddlers need constant attention.
+adolescent|serdülő|EDÖLESZNT|C1|🧑|Adolescents need a lot of sleep.
+pensioner|nyugdíjas|PENSÖNER|C1|👴|Pensioners travel free on buses.
+the elderly|az idősek|DZSI ELDERLI|C1|👵|Care for the elderly is expensive.
+demeanour|viselkedés, fellépés|DIMÍNER|C1|🙂|She has a calm demeanour.
+stature|termet; rang|SZTECSER|C1|📏|He was small in stature.
+lanky|nyurga|LENKI|C1|🦒|A tall, lanky teenager.
+stocky|zömök|SZTOKI|C1|🧍|He's short and stocky.
+dishevelled|kócos, ziláltan|DISEVLD|C1|💇|She looked tired and dishevelled.
 `;

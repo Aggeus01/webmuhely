@@ -93,4 +93,20 @@ run-down area|lepusztult környék|RAN DAUN ERIÖ|B2|🏚️|They're renovating 
 commuter belt|agglomeráció|KÖMJÚTER BELT|B2|🚆|Many people live in the commuter belt.
 sprawl|terjeszkedés (városé)|SZPRÓL|B2|🏙️|Urban sprawl destroys the countryside.
 amenities|szolgáltatások (helyi)|ÖMÍNITIZ|B2|🏪|The area has good amenities.
+metropolis|nagyváros, világváros|MÖTROPÖLISZ|C1|🏙️|Tokyo is a huge metropolis.
+urbanisation|urbanizáció|ÖRBÖNÁJZÉJSÖN|C1|🏗️|Rapid urbanisation causes problems.
+gentrification|dzsentrifikáció|DZSENTRIFIKÉJSÖN|C1|☕|Gentrification has pushed up rents.
+regeneration|újjáépítés (városrészé)|RIDZSENERÉJSÖN|C1|🏗️|An urban regeneration project.
+zoning|övezeti besorolás|ZÓUNING|C1|🗺️|Zoning laws prevent building here.
+dilapidated buildings|romos épületek|DILEPIDÉJTID BILDINGZ|C1|🏚️|The council will demolish the dilapidated buildings.
+demolish|lebont|DIMOLIS|C1|🏗️|They demolished the old factory.
+thoroughfare|főútvonal, átjáró|SZARÖFER|C1|🛣️|Andrássy Avenue is a busy thoroughfare.
+boulevard|sugárút|BÚLÖVÁRD|C1|🌳|A wide tree-lined boulevard.
+alley|sikátor|ELI|C1|🌃|A dark alley behind the restaurant.
+overcrowded|túlzsúfolt|ÓUVERKRAUDID|C1|👥|Overcrowded schools.
+bustling|nyüzsgő|BASZLING|C1|🛍️|A bustling market.|deserted
+deserted|kihalt, elhagyatott|DIZÖRTID|C1|🌙|The streets were deserted at night.|bustling
+civic|polgári, városi|SZIVIK|C1|🏛️|It's your civic duty to vote.
+deprived|hátrányos helyzetű|DIPRÁJVD|C1|🏚️|A deprived area of the city.|affluent
+ghetto|gettó|GETÓU|C1|🏚️|He grew up in a ghetto.
 `;

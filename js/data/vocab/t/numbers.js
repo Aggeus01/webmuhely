@@ -121,4 +121,22 @@ from time to time|időnként|FROM TÁJM TU TÁJM|B2|🔁|We meet from time to ti
 in no time|pillanatok alatt|IN NÓU TÁJM|B2|⚡|We'll be there in no time.
 overdue|lejárt, késedelmes|ÓUVERDJÚ|B2|⏰|The library book is overdue.
 punctual|pontos|PANKCSUÖL|B2|🕐|The trains are very punctual here.
+negligible|elhanyagolható|NEGLIDZSIBL|C1|🤏|The difference is negligible.
+substantial|jelentős, tetemes|SZÖBSZTENSÖL|C1|💰|A substantial amount of money.
+marginal|csekély, marginális|MÁRDZSINÖL|C1|📉|A marginal increase.
+surge|hirtelen megugrás|SZÖRDZS|C1|📈|A surge in demand.
+plummet|zuhan (érték)|PLAMIT|C1|📉|Prices plummeted.|soar
+soar|szárnyal, megugrik|SZÓR|C1|🚀|House prices have soared.|plummet
+fluctuate|ingadozik|FLAKCSUÉJT|C1|〰️|Exchange rates fluctuate daily.
+peak|csúcspont; tetőzik|PÍK|C1|⛰️|Sales peaked in December.
+dwindle|megfogyatkozik|DVINDL|C1|📉|Their savings dwindled.
+exceed|meghalad|IKSZÍD|C1|⬆️|The cost must not exceed 1 million forints.
+quota|kvóta, keret|KVÓUTÖ|C1|📊|We have a monthly sales quota.
+tally|összesítés; egyezik|TELI|C1|🧮|The final tally was 52 votes.
+interim|ideiglenes, átmeneti|INTERIM|C1|⏸️|An interim report.
+imminent|küszöbön álló|IMINÖNT|C1|⏰|The storm is imminent.
+prolonged|elhúzódó|PRÖLONGD|C1|⏳|A prolonged period of drought.
+intermittent|szakaszos, időnként jelentkező|INTERMITÖNT|C1|🔁|Intermittent rain.
+simultaneously|egyidejűleg|SZIMÖLTÉJNIÖSZLI|C1|⏯️|They spoke simultaneously.
+henceforth|mostantól fogva|HENSZFÓRSZ|C1|➡️|Henceforth, all meetings will be online.
 `;
