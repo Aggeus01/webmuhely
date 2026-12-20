@@ -4,6 +4,7 @@ import { esc, toast, heroTraces, levelBadge } from '../ui.js';
 import { visibleModules, moduleById, TYPES } from '../modules.js';
 import { dueCount } from '../srs.js';
 import { LEVEL_NAMES } from '../data/content.js';
+import { renderToday } from './today.js';
 
 function Hero(user) {
     return `<section class="lp-hero">${heroTraces()}<div class="lp-hero-inner">
@@ -49,6 +50,7 @@ export async function viewHome(main) {
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs. A valódi belépéshez a README-ben leírt Supabase beállítás kell.</div></div>` : ''}
         ${due ? `<div class="lp-banner"><i class="fa-solid fa-bell"></i><div class="flex-grow-1"><b>${due} szó</b> vár ismétlésre.</div><a href="#/review" class="btn btn-sm btn-lp">Ismétlés most</a></div>` : ''}
         ${'Notification' in window && Notification.permission === 'default' ? `<div class="lp-banner"><i class="fa-regular fa-bell"></i><div class="flex-grow-1">Kérsz napi emlékeztetőt, amikor szavak várnak ismétlésre?</div><button class="btn btn-sm btn-ink" id="lp_notif">Igen, kérek</button></div>` : ''}
+        <div id="lp_today"></div>
         <div class="row g-3 mb-3">
             <div class="col-6 col-md-3"><div class="lp-box lp-stat"><div class="num">${gloss.length}</div><div class="lbl">szó a szószedetben</div></div></div>
             <div class="col-6 col-md-3"><div class="lp-box lp-stat"><div class="num">${due}</div><div class="lbl">ismétlésre vár</div></div></div>
@@ -67,6 +69,7 @@ export async function viewHome(main) {
             ${user.level === 'A1' && !done.size ? `<a class="lp-tile" href="#/placement"><div class="lp-tile-icon"><i class="fa-solid fa-ruler"></i></div><div class="lp-tile-title">Szintfelmérő</div><p class="lp-tile-text">Nem nulláról kezdesz? 15 kérdés, és beállítom a szintedet.</p></a>` : ''}
         </div>
     </div>`;
+    renderToday(document.getElementById('lp_today'), { gloss, assignments, progress, mistakes }).catch(e => console.error(e));
     const nb = document.getElementById('lp_notif');
     if (nb) nb.addEventListener('click', async () => {
         const p = await Notification.requestPermission();
