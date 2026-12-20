@@ -522,7 +522,8 @@ By the end of the year I was cooking for the whole flat twice a week. My dishes 
 
 import { EXAMS_B1 } from './exams_b1.js';
 import { EXAMS_C1 } from './exams_c1.js';
-EXAMS.push(...EXAMS_B1, ...EXAMS_C1);
+import { EXAMS_A } from './exams_a.js';
+EXAMS.push(...EXAMS_A, ...EXAMS_B1, ...EXAMS_C1);
 
 // a vizsgakozpontok hivatalos, ingyenes mintafeladatai
 export const EXAM_LINKS = {
