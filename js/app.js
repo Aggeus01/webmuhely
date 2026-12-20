@@ -25,6 +25,7 @@ import { viewHomework } from './views/homework.js';
 import { viewReport } from './views/report.js';
 import { viewReels } from './views/reels.js';
 import { viewStress } from './views/stress.js';
+import { viewJournal } from './views/journal.js';
 import { viewSpeak } from './views/speak.js';
 import { viewBank } from './views/bank.js';
 import { viewBooks, viewBook } from './views/books.js';
@@ -43,6 +44,7 @@ const ROUTES = [
     { re: /^\/homework$/, view: viewHomework },
     { re: /^\/reels(?:\/([\w-]+))?$/, view: viewReels },
     { re: /^\/stress$/, view: viewStress },
+    { re: /^\/journal$/, view: viewJournal },
     { re: /^\/report(?:\/([\w-]+))?(?:\/(-?\d+))?$/, view: viewReport },
     { re: /^\/hm\/([\w-]+)$/, view: viewHm },
     { re: /^\/listening\/([\w-]+)$/, view: viewListening },

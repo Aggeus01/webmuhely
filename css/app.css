@@ -439,3 +439,4 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .lp-breath { width: 120px; height: 120px; margin: 20px auto 0; border-radius: 50%; background: radial-gradient(circle, #9ec5fe, #3d7be0); transform: scale(.55); transition-property: transform; transition-timing-function: ease-in-out; }
 .lp-breath.in, .lp-breath.hold { transform: scale(1.15); }
 .lp-breath.out { transform: scale(.55); }
+.lp-journal-old summary { cursor: pointer; }
