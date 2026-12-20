@@ -1,6 +1,7 @@
 // Nyelvtan tanfolyam: szintenkent (A1-C1) sorba rendezett lepesek. Minden lepes: magyarazat, aztan szakaszos,
 // egyesevel jovo feladatok (felismeres -> kitoltes -> atalakitas -> szorend -> vegyes ismetles), amig tenyleg megy.
 // Kesz lepeseknel idonkent ismetlo kor jon; ha az nem sikerul, a lepes visszaesik.
+import { BankTiles } from './learn.js';
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext, openAi } from '../ai.js';
@@ -119,12 +120,15 @@ export async function viewCourse(main, stepId) {
                 }).join('')}</div>
             </div>
             <div class="lp-box small"><i class="fa-solid fa-dumbbell me-1 text-danger"></i>Csak gyakorolnál valamit, sorrend nélkül? <a href="#/gram">Szabad gyakorlás: bármelyik igeidő, feltételes mód, műveltetés, szenvedő</a>.</div>
+            <div id="lp_learn_bank"></div>
         </div>`;
         main.querySelectorAll('[data-target]').forEach(b => b.addEventListener('click', () => { st.target = b.dataset.target; Save(st); tab = st.target; sessionStorage.setItem('lp_course_tab', tab); Draw(); }));
         main.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; sessionStorage.setItem('lp_course_tab', tab); Draw(); }));
         main.querySelectorAll('[data-locked="1"]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); toast('Előbb az előző lépést fejezd be, vagy írd meg ott a „Már tudom” tesztet.', 3500); }));
     };
     Draw();
+    // a tanarok altal irt nyelvtani feladatsorok (kozos bank)
+    store.progressList().then(pr => BankTiles(document.getElementById('lp_learn_bank'), 'grammar', new Map(pr.map(p => [p.module_id, p.score])), user)).catch(() => {});
 }
 
 // ---------- egy lepes ----------
