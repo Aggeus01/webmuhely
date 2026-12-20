@@ -21,6 +21,7 @@ import { viewListeningList, viewListening } from './views/listening.js';
 import { viewHmList, viewHm } from './views/hunmistakes.js';
 import { viewHomework } from './views/homework.js';
 import { viewReport } from './views/report.js';
+import { viewReels } from './views/reels.js';
 import { viewSpeak } from './views/speak.js';
 import { viewBank } from './views/bank.js';
 import { viewBooks, viewBook } from './views/books.js';
@@ -37,6 +38,7 @@ const ROUTES = [
     { re: /^\/listening$/, view: viewListeningList },
     { re: /^\/hm$/, view: viewHmList },
     { re: /^\/homework$/, view: viewHomework },
+    { re: /^\/reels(?:\/([\w-]+))?$/, view: viewReels },
     { re: /^\/report(?:\/([\w-]+))?(?:\/(-?\d+))?$/, view: viewReport },
     { re: /^\/hm\/([\w-]+)$/, view: viewHm },
     { re: /^\/listening\/([\w-]+)$/, view: viewListening },
@@ -64,6 +66,7 @@ function Menu(user) {
         items.push(['#/', 'fa-house', 'Kezdőlap']);
         items.push(['#/homework', 'fa-thumbtack', 'Házi', 'hw']);
         items.push(['#/learn', 'fa-graduation-cap', 'Tananyag']);
+        items.push(['#/reels', 'fa-clapperboard', 'Reels']);
         items.push(['#/books', 'fa-book-open-reader', 'Könyvtár']);
         items.push(['#/glossary', 'fa-book', 'Szószedet']);
         items.push(['#/review', 'fa-repeat', 'Ismétlés', 'due']);
@@ -105,7 +108,7 @@ async function DrawNav() {
                <li><a class="dropdown-item" href="#" id="lp_logout"><i class="fa-solid fa-right-from-bracket me-2"></i>Kilépés</a></li>
              </ul></li>`
         : `<li class="nav-item"><a class="nav-link" href="#/contact"><i class="fa-solid fa-envelope me-1"></i>Kapcsolat</a></li><li class="nav-item"><a class="nav-link" href="#/login"><i class="fa-solid fa-right-to-bracket me-1"></i>Belépés</a></li>`;
-    const tab = user ? [['#/', 'fa-house', 'Kezdő'], ['#/learn', 'fa-graduation-cap', 'Tanulás'], ['#/review', 'fa-repeat', 'Ismétlés'], ['#/glossary', 'fa-book', 'Szavak'], ['#/mistakes', 'fa-bug', 'Hibák']]
+    const tab = user ? [['#/', 'fa-house', 'Kezdő'], ['#/learn', 'fa-graduation-cap', 'Tanulás'], ['#/review', 'fa-repeat', 'Ismétlés'], ['#/glossary', 'fa-book', 'Szavak'], ['#/reels', 'fa-clapperboard', 'Reels']]
                      : [['#/', 'fa-house', 'Kezdő'], ['#/login', 'fa-right-to-bracket', 'Belépés']];
     document.getElementById('lp_tabbar').innerHTML = tab.map(([href, icon, label]) =>
         `<a href="${href}" class="${isActive(href) ? 'active' : ''}"><i class="fa-solid ${icon}"></i>${label}${href === '#/review' && due ? ` (${due})` : ''}</a>`).join('');

@@ -41,6 +41,9 @@ async function Bump(kind, pts) {
     document.dispatchEvent(new CustomEvent('lp:activity', { detail: { kind } }));
 }
 
+// kozvetlen pontjovairas (pl. reels kviz), a store esemenyei nelkul
+export function logActivity(kind, pts) { return Bump(kind, pts); }
+
 export function initActivity() {
     document.addEventListener('lp:progress', e => {
         const id = String(e.detail.module_id);
