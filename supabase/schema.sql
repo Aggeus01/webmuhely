@@ -219,6 +219,17 @@ grant usage, select on all sequences in schema public to authenticated, service_
 grant execute on function public.my_role(), public.is_admin(), public.can_see(uuid),
     public.claim_student(text) to authenticated;
 
+-- Fiok torlese (a Google Play eloirja): a bejelentkezett felhasznalo a sajat fiokjat
+-- torolheti. Az auth.users sor torlese minden sajat adatat torli (on delete cascade).
+create or replace function public.delete_my_account()
+returns void language plpgsql security definer set search_path = public, auth as $$
+begin
+    if auth.uid() is null then raise exception 'Nincs bejelentkezve'; end if;
+    delete from auth.users where id = auth.uid();
+end $$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
+
 -- ---------- orafoglalas es tanari oradij (supabase/idopontok.sql) ----------
 
 -- tanari oradij (Ft / 60 perc) es rovid bemutatkozas

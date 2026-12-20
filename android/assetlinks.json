@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.aggeus01.linguaport",
+      "sha256_cert_fingerprints": [
+        "07:B7:2A:0F:27:69:7A:45:34:36:04:DE:4C:DB:99:9E:78:A7:58:38:CB:92:49:F1:6B:2A:60:C2:FD:E8:DC:6D"
+      ]
+    }
+  }
+]
