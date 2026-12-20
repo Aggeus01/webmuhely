@@ -338,3 +338,9 @@ button.lp-tile { width: 100%; }
 .lp-hw.late { border-left-color: var(--red); }
 .lp-hw-note { display: block; font-size: 13px; color: #4c2a85; margin-top: 2px; }
 .lp-hw-students { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 12px; max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; }
+
+/* ---------- heti jelentes ---------- */
+@media print {
+    .lp-nav, .lp-tabbar, .lp-footer, #ai_btn, #ai_panel, .d-print-none, .lp-report .btn { display: none !important; }
+    .lp-report .lp-box { break-inside: avoid; }
+}

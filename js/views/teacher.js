@@ -25,7 +25,7 @@ export async function viewTeacher(main) {
             <tbody>${stats.map(x => `<tr><td><b>${esc(x.s.full_name || x.s.email)}</b><br><small class="text-muted">${esc(x.s.email || '')}</small></td>
                 <td>${levelBadge(x.s.level)}</td><td class="small">${x.s.only_assigned ? 'csak kiosztott' : 'szint szerint'}</td>
                 <td>${x.done}</td><td>${x.avg === null ? '–' : x.avg + '%'}</td><td>${x.words}</td><td>${x.due}</td><td>${x.mistakes}</td>
-                <td><a class="btn btn-sm btn-ink" href="#/teacher/${esc(x.s.id)}">Megnyit</a></td></tr>`).join('') || '<tr><td colspan="9" class="text-muted p-3">Még nincs diákod.</td></tr>'}</tbody>
+                <td class="text-nowrap"><a class="btn btn-sm btn-ink" href="#/teacher/${esc(x.s.id)}">Megnyit</a> <a class="btn btn-sm btn-outline-secondary" href="#/report/${esc(x.s.id)}" title="Heti jelentés"><i class="fa-solid fa-chart-line"></i></a></td></tr>`).join('') || '<tr><td colspan="9" class="text-muted p-3">Még nincs diákod.</td></tr>'}</tbody>
         </table></div></div></div>`;
     document.getElementById('lp_claim').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -45,7 +45,7 @@ export async function viewStudent(main, id) {
     const cats = Object.entries(mist.reduce((a, m) => { a[m.category] = (a[m.category] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
     main.innerHTML = `<div class="lp-page">
         <a href="#/teacher" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Diákjaim</a>
-        <h2 class="mt-2" style="font-weight:700">${esc(s.full_name || s.email)}</h2>
+        <h2 class="mt-2" style="font-weight:700">${esc(s.full_name || s.email)} <a class="btn btn-sm btn-outline-secondary align-middle" href="#/report/${esc(s.id)}"><i class="fa-solid fa-chart-line me-1"></i>Heti jelentés</a></h2>
         <div class="row g-3"><div class="col-lg-6">
             <div class="lp-box"><h3>Beállítások</h3>
                 <div class="row g-2 align-items-end">
