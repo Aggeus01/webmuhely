@@ -583,3 +583,23 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .lp-ed-kind.on i { color: var(--red); }
 .lp-ed-help { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
 .lp-ed-help code { font-size: 11px; background: #f1f3f5; padding: 1px 4px; border-radius: 3px; }
+
+/* felso menu: legordulo almenuk (Tananyag = szeles, oszlopos) */
+.lp-nav .dropdown-menu { padding: 8px; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+.lp-nav .dropdown-item { border-radius: 6px; padding: 6px 10px; font-size: 14px; white-space: nowrap; }
+.lp-nav .dropdown-item.active, .lp-nav .dropdown-item:active { background: var(--red); color: #fff; }
+.lp-nav .dropdown-item .lp-badge-due { margin-left: 6px; }
+.lp-mega-head { color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .65; padding: 6px 10px 4px; }
+.lp-mega-foot { border-top: 1px solid #3d4349; margin-top: 6px; padding-top: 6px; }
+@media (min-width: 768px) {
+    .lp-mega-menu { min-width: 760px; }
+    .lp-mega { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 8px; }
+    .lp-mega-col .dropdown-item { white-space: normal; }
+}
+@media (max-width: 767.98px) {
+    .lp-nav .dropdown-menu { box-shadow: none; background: #23272b; }
+    .lp-mega-col + .lp-mega-col { margin-top: 4px; }
+}
+/* Tananyag oldal: csoportos attekinto */
+.lp-hub-sec { margin-bottom: 14px; }
+.lp-hub-sec h3 { font-size: 15px; font-weight: 700; margin: 0 0 8px; }

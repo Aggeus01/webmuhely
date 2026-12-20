@@ -47,6 +47,7 @@ const TIMES = {
     simple: [['every day', 'minden nap'], ['on Sundays', 'vasárnaponként'], ['in the evening', 'esténként'], ['every morning', 'minden reggel'], ['at the weekend', 'hétvégén'], ['twice a week', 'hetente kétszer']],
     cont: [['now', 'most'], ['at the moment', 'éppen most'], ['right now', 'ebben a pillanatban']],
     past: [['yesterday', 'tegnap'], ['last week', 'múlt héten'], ['two days ago', 'két napja'], ['last summer', 'tavaly nyáron'], ['on Monday', 'hétfőn'], ['last night', 'tegnap este']],
+    ppc: [['for two hours', 'két órája'], ['since morning', 'reggel óta'], ['all day', 'egész nap'], ['for a long time', 'régóta']],
     future: [['tomorrow', 'holnap'], ['next week', 'jövő héten'], ['next summer', 'jövő nyáron'], ['on Saturday', 'szombaton'], ['tonight', 'ma este']],
 };
 const FREQ = [['always', 'mindig'], ['usually', 'általában'], ['often', 'gyakran'], ['sometimes', 'néha'], ['never', 'soha']];
@@ -62,9 +63,18 @@ export const TOPICS = {
     future: { name: 'Jövő idő (will, going to)', icon: 'fa-forward' },
     can: { name: 'Can / can’t', icon: 'fa-person-swimming' },
     questions: { name: 'Kérdések (kérdőszavakkal)', icon: 'fa-circle-question' },
+    'past-continuous': { name: 'Past Continuous', icon: 'fa-film' },
+    'past-perfect': { name: 'Past Perfect (had done)', icon: 'fa-backward' },
+    'pres-perf-cont': { name: 'Present Perfect Continuous', icon: 'fa-hourglass-half' },
+    cond0: { name: '0. feltételes (If you heat ice, it melts)', icon: 'fa-flask' },
+    cond1: { name: '1. feltételes (If it rains, I will…)', icon: 'fa-code-branch' },
+    cond2: { name: '2. feltételes (If I had…, I would…)', icon: 'fa-cloud' },
+    cond3: { name: '3. feltételes (If I had known…)', icon: 'fa-clock-rotate-left' },
     compound: { name: 'Összetett mondatok', icon: 'fa-link' },
 };
-export const LEVEL_INFO = ['', 'Egyszerű kijelentő mondatok', '+ hely, idő, tagadás', '+ kérdések, múlt idő', '+ minden igeidő', '+ összetett mondatok'];
+// a gyakorlo szintjei (1–5 = A1–C1); B2-tol egy feladat tobb mondatbol is allhat
+export const LEVEL_CODES = ['', 'A1', 'A2', 'B1', 'B2', 'C1'];
+export const LEVEL_INFO = ['', 'A1: egyszerű kijelentő mondatok, to be, jelen idő', 'A2: + hely, idő, tagadás, kérdés, folyamatos jelen', 'B1: + múlt idők, befejezett jelen, 1. feltételes, összetett mondat', 'B2: + minden igeidő, 2. és 3. feltételes; néha 2 mondat egyszerre', 'C1: 2–3 mondat egy feladatban, összekeverve, minden szerkezettel'];
 
 const R = a => a[Math.floor(Math.random() * a.length)];
 const Chance = p => Math.random() < p;
@@ -101,7 +111,7 @@ function Clause(o) {
     const v = entry.v;
     const obj = !intr ? R(entry.o) : null;
     const place = entry.pl.length && (intr || (o.level >= 2 && Chance(0.5))) ? R(entry.pl) : null;
-    const tKey = { simple: 'simple', freq: 'simple', cont: 'cont', past: 'past', will: 'future', going: 'future', can: null, perfect: null }[tense];
+    const tKey = { simple: 'simple', freq: 'simple', cont: 'cont', past: 'past', will: 'future', going: 'future', can: null, perfect: null, pastcont: 'past', pastperf: null, ppc: 'ppc', would: null, wouldhave: null }[tense];
     let time = !o.noTime && tKey && (o.level >= 2 || tense !== 'simple') && Chance(tense === 'simple' ? 0.7 : 0.8) ? R(TIMES[tKey]) : null;
     let freq = tense === 'freq' ? R(FREQ) : null;
     if (freq && form !== 'st' && freq[0] === 'never') freq = R(FREQ.slice(0, 4));
@@ -126,8 +136,13 @@ function Clause(o) {
         case 'will': aux = 'will'; main = v.base; label = 'Future (will)'; break;
         case 'going': aux = BE[p]; main = 'going to ' + v.base; label = 'Future (going to)'; break;
         case 'can': aux = 'can'; main = v.base; label = 'can'; break;
+        case 'pastcont': aux = BE_PAST[p]; main = v.ing; label = 'Past Continuous'; break;
+        case 'pastperf': aux = 'had'; main = v.pp; label = 'Past Perfect'; break;
+        case 'ppc': aux = s3 ? 'has' : 'have'; main = 'been ' + v.ing; label = 'Present Perfect Continuous'; break;
+        case 'would': aux = 'would'; main = v.base; label = 'would'; break;
+        case 'wouldhave': aux = 'would'; main = 'have ' + v.pp; label = 'would have'; break;
     }
-    const NEG = { do: "don't", does: "doesn't", did: "didn't", am: "'m not", is: "isn't", are: "aren't", have: "haven't", has: "hasn't", will: "won't", can: "can't" };
+    const NEG = { do: "don't", does: "doesn't", did: "didn't", am: "'m not", is: "isn't", are: "aren't", have: "haven't", has: "hasn't", will: "won't", can: "can't", was: "wasn't", were: "weren't", had: "hadn't", would: "wouldn't" };
     const rest = [...(obj ? [obj[0]] : []), ...(place ? [place[0]] : [])];
     let w;
     let whWord = null;
@@ -174,6 +189,7 @@ const FORM_HU = { st: 'kijelentő', neg: 'tagadó', q: 'eldöntendő kérdés', 
 const TENSE_BY_TOPIC = {
     'to-be': ['be'], 'present-simple': ['simple'], frequency: ['freq'], 'present-continuous': ['cont'], 'past-simple': ['past'],
     'present-perfect': ['perfect'], future: ['will', 'going'], can: ['can'],
+    'past-continuous': ['pastcont'], 'pres-perf-cont': ['ppc'],
 };
 
 function Forms(level, topic) {
@@ -187,8 +203,8 @@ function Tenses(level, topic) {
     if (TENSE_BY_TOPIC[topic]) return TENSE_BY_TOPIC[topic];
     if (level <= 1) return ['be', 'simple', 'simple'];
     if (level === 2) return ['be', 'simple', 'freq', 'cont'];
-    if (level === 3) return ['simple', 'freq', 'cont', 'past', 'past'];
-    return ['simple', 'cont', 'past', 'perfect', 'will', 'going', 'can'];
+    if (level === 3) return ['simple', 'freq', 'cont', 'past', 'past', 'perfect', 'going', 'will'];
+    return ['simple', 'cont', 'past', 'perfect', 'will', 'going', 'can', 'pastcont', 'ppc'];
 }
 
 // osszekoto szavak: [angol, magyar, mehet-e a mondat elejere]
@@ -200,15 +216,87 @@ function Finish(words, q) {
     return { text: flat.join(' ') + (q ? '?' : '.'), tiles: flat };
 }
 
-// fo fuggveny: egy uj gyakorlo mondat
+// ugyanaz az alany masodszor: nevmassal (Anna -> she, my parents -> they)
+function Pron(s) {
+    if (['I', 'you', 'he', 'she', 'we', 'they'].includes(s.en)) return s;
+    return { ...s, en: s.p === 'pl' ? 'they' : ['Anna', 'our teacher'].includes(s.en) ? 'she' : 'he' };
+}
+// feltételes mondatok: [if-tagmondat ideje, fomondat ideje, nev, magyar sugo]
+const COND = {
+    cond0: ['simple', 'simple', '0. típusú feltételes', 'Általános igazság: If + jelen, jelen.'],
+    cond1: ['simple', 'will', '1. típusú feltételes', 'Valós lehetőség: If + jelen idő, will + ige. Az if után nincs will!'],
+    cond2: ['past', 'would', '2. típusú feltételes', 'Elképzelt jelen: If + múlt idő, would + ige.'],
+    cond3: ['pastperf', 'wouldhave', '3. típusú feltételes', 'Elképzelt múlt: If + had + 3. alak, would have + 3. alak.'],
+};
+function Conditional(kind) {
+    const [t1, t2, name, tip] = COND[kind];
+    const s1 = R(SUBJ), s2 = Chance(0.5) ? Pron(s1) : R(SUBJ);
+    const a = Clause({ level: 3, tense: t1, form: Chance(0.25) ? 'neg' : 'st', subj: s1, noTime: true });
+    const b = Clause({ level: 3, tense: t2, form: Chance(0.2) ? 'neg' : 'st', subj: s2, noTime: true });
+    // az if-es resz elol all, vesszovel (a vesszo az utolso szo kartyajan van)
+    const first = ['if', ...a.words];
+    const fin = Finish([...first.slice(0, -1), first[first.length - 1] + ',', ...b.words], false);
+    return {
+        text: fin.text, tiles: fin.tiles, alts: [fin.tiles],
+        label: name, form: 'feltételes',
+        hu: [...a.hu.map(h => ['Ha… ' + h[0], h[1]]), ...b.hu.map(h => ['akkor… ' + h[0], h[1]])],
+        tip: tip + ' Az if-es rész után vessző jön.',
+    };
+}
+// Past Perfect: ami KORABBAN tortent egy masik multbeli esemenynel
+function PastPerfect() {
+    const s1 = R(SUBJ), s2 = R(SUBJ);
+    const a = Clause({ level: 3, tense: 'pastperf', form: Chance(0.2) ? 'neg' : 'st', subj: s1, noTime: true });
+    const b = Clause({ level: 3, tense: 'past', form: 'st', subj: s2, noTime: true });
+    let words, hu;
+    if (Chance(0.5)) { words = [...a.words, 'before', ...b.words]; hu = [...a.hu.map(h => ['Előbb: ' + h[0], h[1]]), ['Kötőszó', 'before = mielőtt'], ...b.hu.map(h => ['Utána: ' + h[0], h[1]])]; }
+    else {
+        const last = b.words.length - 1;
+        const aw = [...a.words]; const hi = aw.indexOf('had'); if (hi >= 0) aw.splice(hi + 1, 0, 'already');
+        words = ['when', ...b.words.slice(0, last), b.words[last] + ',', ...aw]; hu = [['Kötőszó', 'when = amikor'], ...b.hu.map(h => ['Amikor… ' + h[0], h[1]]), ...a.hu.map(h => ['addigra már… ' + h[0], h[1]])];
+    }
+    const fin = Finish(words, false);
+    return { text: fin.text, tiles: fin.tiles, alts: [fin.tiles], label: 'Past Perfect', form: 'összetett', hu, tip: 'had + 3. alak: ami a másik múltbeli esemény ELŐTT már megtörtént.' };
+}
+
+// fo fuggveny: egy uj gyakorlo feladat. B2-tol vegyes temaban tobb mondat is lehet (C1-en 2–3), a szavaik osszekeverve.
 export function makeSentence({ level = 1, topic = 'mixed' } = {}) {
+    let n = 1;
+    if (topic === 'mixed' && level === 4 && Chance(0.4)) n = 2;
+    if (topic === 'mixed' && level >= 5) n = Chance(0.2) ? 1 : Chance(0.55) ? 2 : 3;
+    if (topic !== 'mixed' && level >= 5 && Chance(0.5)) n = 2;
+    if (n === 1) return OneSentence(level, topic);
+    const parts = Array.from({ length: n }, () => OneSentence(level, topic));
+    // minden mondat sajat irasjellel zarul (a kartyan), igy latszik, hol a mondathatar
+    const withEnd = (tiles, end) => [...tiles.slice(0, -1), tiles[tiles.length - 1] + end];
+    const ends = parts.map(p => p.text.slice(-1));
+    const tiles = parts.flatMap((p, i) => withEnd(p.tiles, ends[i]));
+    // elfogadott sorrendek: a mondatok sorrendje kotott, mondaton belul barmelyik jo valtozat
+    let alts = [[]];
+    parts.forEach((p, i) => { alts = alts.flatMap(pre => p.alts.slice(0, 2).map(a => [...pre, ...withEnd(a, ends[i])])); });
+    const starts = []; let k = 0; parts.forEach(p => { starts.push(k); k += p.tiles.length; });
+    return {
+        text: parts.map(p => p.text).join(' '), tiles, alts: alts.slice(0, 8), starts, end: '',
+        label: `${n} mondat: ${[...new Set(parts.map(p => p.label))].join(', ')}`, form: 'több mondat',
+        hu: parts.flatMap((p, i) => p.hu.map(h => [`${i + 1}. mondat · ${h[0]}`, h[1]])),
+        tip: 'Több mondat van összekeverve: minden mondat nagybetűvel kezdődik, és ponttal vagy kérdőjellel zárul. ' + parts[0].tip,
+    };
+}
+
+function OneSentence(level, topic) {
+    if (COND[topic]) return Conditional(topic);
+    if (topic === 'past-perfect') return PastPerfect();
+    if (topic === 'mixed' && level >= 3) {
+        const pool = level === 3 ? ['cond0', 'cond1'] : ['cond1', 'cond2', 'cond3', 'pp'];
+        if (Chance(level === 3 ? 0.12 : 0.22)) { const k = R(pool); return k === 'pp' ? PastPerfect() : Conditional(k); }
+    }
     const compound = topic === 'compound' || (topic === 'mixed' && level >= 5 && Chance(0.6));
     if (compound) {
         const c = R(CONJ);
         const t1 = R(['simple', 'past', 'past', 'cont', 'will']);
         const t2 = ['when', 'before', 'after'].includes(c[0]) && t1 === 'will' ? 'simple' : t1 === 'cont' ? 'simple' : t1;
         // a ket tagmondat kulon alannyal (vagy ugyanaz nevmassal), idohatarozo nelkul, hogy ertelmes maradjon
-        const s1 = R(SUBJ), s2 = Chance(0.35) ? ({ ...s1, en: { '1s': 'I', '2': 'you', pl: 'they' }[s1.p] || (['she', 'Anna', 'our teacher'].includes(s1.en) ? 'she' : 'he') }) : R(SUBJ.filter(x => x.en !== s1.en));
+        const s1 = R(SUBJ), s2 = Chance(0.35) ? Pron(s1) : R(SUBJ.filter(x => x.en !== s1.en));
         const a = Clause({ level: 3, tense: t1, form: Chance(0.25) ? 'neg' : 'st', subj: s1, noTime: true });
         const b = Clause({ level: 2, tense: t2, form: Chance(0.2) ? 'neg' : 'st', subj: s2, noTime: true });
         const main = [...a.words, c[0], ...b.words];
