@@ -18,6 +18,7 @@ import { viewBooking } from './views/booking.js';
 import { viewContact } from './views/contact.js';
 import { viewDrill } from './views/drill.js';
 import { viewListeningList, viewListening } from './views/listening.js';
+import { viewHmList, viewHm } from './views/hunmistakes.js';
 import { viewSpeak } from './views/speak.js';
 import { viewBank } from './views/bank.js';
 import { viewBooks, viewBook } from './views/books.js';
@@ -32,6 +33,8 @@ const ROUTES = [
     { re: /^\/m\/(l-[\w-]+)$/, view: viewListening },
     { re: /^\/m\/([\w-]+)$/, view: viewModule },
     { re: /^\/listening$/, view: viewListeningList },
+    { re: /^\/hm$/, view: viewHmList },
+    { re: /^\/hm\/([\w-]+)$/, view: viewHm },
     { re: /^\/listening\/([\w-]+)$/, view: viewListening },
     { re: /^\/verbs$/, view: viewVerbs },
     { re: /^\/booking$/, view: viewBooking },
@@ -63,6 +66,7 @@ function Menu(user) {
         items.push(['#/listening', 'fa-headphones', 'Hallás']);
         items.push(['#/speak', 'fa-microphone-lines', 'Beszéd']);
         items.push(['#/verbs', 'fa-list-ol', 'Igék']);
+        items.push(['#/hm', 'fa-flag', 'Magyar hibák']);
         items.push(['#/mistakes', 'fa-bug', 'Hibáim']);
         items.push(['#/exams', 'fa-award', 'Vizsgák']);
         items.push(['#/booking', 'fa-calendar-days', 'Órafoglalás']);
