@@ -1,5 +1,5 @@
 // Service worker: offline is megnyilik (a sajat fajlokat elmenti), es ertesitesre kattintva megnyitja az ismetlest.
-const CACHE = 'lp-v1';
+const CACHE = 'lp-v2';
 const OWN = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(OWN)).then(() => self.skipWaiting())); });
@@ -7,11 +7,11 @@ self.addEventListener('activate', (e) => {
     e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-// sajat fajlok: halozat elobb, ha nincs net, a mentett valtozat. Supabase / API hivasokhoz nem nyulunk.
+// sajat fajlok: halozat elobb (no-cache: mindig ellenorzi, van-e ujabb valtozat), ha nincs net, a mentett valtozat. Supabase / API hivasokhoz nem nyulunk.
 self.addEventListener('fetch', (e) => {
     const url = new URL(e.request.url);
     if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-    e.respondWith(fetch(e.request).then(r => {
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => {
         const copy = r.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));
         return r;
