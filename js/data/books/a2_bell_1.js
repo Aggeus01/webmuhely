@@ -116,6 +116,51 @@ Lili thought about three weeks of cake and gardening and one bus a day.
 "OK," she said. "Tomorrow."
 ? What does Ben think their great-grandfather probably did? | He sold the bell. | *He wrote down where the bell is and hid the information. | He forgot where the bell was.
 ---
+# The Goose
+The next morning, before breakfast, Grandma sent them to the farm next door to buy eggs.
+
+"Mrs Kiss has the best eggs in the village," she said. "Take this basket. And be careful of her goose."
+
+"Goose?" said Ben. His face went a little white.
+
+The farm next door had a big yard with a barn, a lot of chickens, two pigs, a very old dog that was asleep in the sun – and a goose. It was standing in the middle of the yard like a soldier. It was white and enormous, with orange feet and a long orange beak, and it looked at Ben with small black eyes full of hate.
+
+"Maybe I'll wait outside," said Ben.
+
+"Don't be silly," said Lili. "It's only a goose."
+
+The goose lowered its head, stretched out its long neck, opened its wings and made a terrible noise, like a broken trumpet. Then it ran at them.
+
+Ben ran. Lili ran too – she didn't decide to, her legs just did it. They ran around the barn, past the sleeping dog, past the pigs, with the goose behind them, shouting and beating its wings. Ben jumped onto a pile of wood. Lili jumped onto a cart. The goose stood between them, turning its head from one to the other, very pleased with itself.
+
+Then a woman came out of the house. She was old and small, with an apron and a wooden spoon.
+
+"Gizi!" she shouted. "Gizi, stop that at once! Go home!"
+
+The goose turned around and walked away, slowly, with great dignity, as if nothing had happened.
+? What is the name of the goose? | Mária | *Gizi | Farkas
+---
+Mrs Kiss gave them twelve eggs, a glass of milk each and a lot of advice.
+
+"You must not run," she said. "If you run, the goose thinks she is the boss. You must stand still, make yourself big, look her in the eye and say, very loudly, 'Menj innen!' Go away! Then she knows you are the boss."
+
+Lili translated for Ben. He listened very seriously.
+
+"Menj innen," he repeated. "Menj innen. Menj innen."
+
+"Good," said Mrs Kiss. "Very good. Your Hungarian is terrible, but the goose will understand."
+
+On the way home, with the basket of eggs, Ben was quiet. Then he said:
+
+"Lili? Please don't tell anyone that I jumped on the wood."
+
+"You jumped higher than me," said Lili. "I've never seen anyone jump so high. You should be in the Olympics."
+
+Ben looked at her. Then he started to laugh. And Lili started to laugh too, so much that she nearly dropped the eggs.
+
+It was, she thought later, the moment when Ben stopped being "the cousin from England" and started being just Ben.
+? What does Mrs Kiss say you must do when a goose runs at you? | Run away quickly | Give it some bread | *Stand still, look big, look it in the eye and say "Menj innen!"
+---
 # The Attic
 The attic was full of old things. There were boxes of clothes, broken chairs, old newspapers, a rocking horse with one ear and a lot of spiders. It was very hot under the roof, and the air was full of dust.
 

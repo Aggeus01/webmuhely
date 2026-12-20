@@ -65,7 +65,7 @@ export const ART = {
             'Rules': 'kitchen map oldwoman', 'The Shop': 'day village hatman car', 'The Singing Spring': 'day forest waterfall figures', 'The Sleeping King': 'day hills rock figures',
             'The Storm': 'storm forest lightning figures', 'A New Plan': 'kitchen night map figures', "The Dragon's Mouth": 'cave lampfigure lampfigure', 'Someone Else': 'cave lampfigure hatman',
             'The Narrow Place': 'cave lampfigure', 'Big Mária': 'cave bell lampfigure', 'Novák': 'cave bell hatman lamp', 'Rescue': 'night forest figures dog', 'The Other Families': 'day village figures',
-            'Bringing Her Home': 'day village bell figures', 'The Last Week': 'dusk village sheep dog figures',
+            'Bringing Her Home': 'day village bell figures', 'The Last Week': 'dusk village sheep dog figures', 'The Goose': 'day village figures', "Imre's Letter": 'kitchen night candle book figures', 'The Village Meeting': 'room figures figures', 'The Visitor': 'kitchen hatman oldwoman', "Feri Bácsi's Night": 'night village figures candle', 'The Town Library': 'room book book figures', 'Learning the Ropes': 'day hills rock figures', 'The Police Station': 'day field figures hatman', 'Getting Ready': 'day village figures stall', 'The Fifteenth of August': 'day village bell figures birds',
         },
     },
     'lr-a1-saturday-market': {
