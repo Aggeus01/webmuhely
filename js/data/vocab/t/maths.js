@@ -1,0 +1,31 @@
+// maths. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+plus|plusz, meg|PLASZ|A1|➕|Two plus two is four.|minus
+minus|mínusz, mínus|MÁJNÖSZ|A1|➖|Ten minus three is seven.|plus
+times|szorozva|TÁJMZ|A2|✖️|Three times four is twelve.
+divided by|osztva|DIVÁJDID BÁJ|A2|➗|Ten divided by two is five.
+equals|egyenlő|ÍKVELZ|A2|🟰|Five plus five equals ten.
+add|hozzáad, összead|ED|A2|➕|Add the numbers.|subtract
+subtract|kivon|SZÖBTREKT|B1|➖|Subtract five from ten.|add
+multiply|szoroz|MALTIPLÁJ|B1|✖️|Multiply by three.|divide
+divide|oszt|DIVÁJD|B1|➗|Divide by two.|multiply
+sum|összeg|SZAM|B1|🧮|The sum of the numbers.
+result|eredmény|RIZALT|A2|📊|What's the result?
+metre|méter|MÍTER|A2|📏|Two metres long.
+centimetre|centiméter|SZENTIMÍTER|A2|📏|Ten centimetres.
+kilometre|kilométer|KILOMÍTER|A2|🛣️|Five kilometres away.
+kilogram|kilogramm|KILOGREM|A2|⚖️|A kilogram of apples.
+litre|liter|LÍTER|A2|🥛|A litre of milk.
+square metre|négyzetméter|SZKVER MÍTER|B1|🏠|A 60-square-metre flat.
+length|hossz|LENKT|B1|📏|The length of the room.
+width|szélesség|VIDT|B1|↔️|The width is three metres.
+height|magasság|HÁJT|B1|📐|What's your height?
+depth|mélység|DEPT|B2|🌊|The depth of the lake.
+area|terület|ERIE|B1|🗺️|The area of a square.
+angle|szög|ENGL|B2|📐|A right angle.
+diameter|átmérő|DÁJEMITER|C1|⭕|The diameter of a circle.
+percentage|százalék|PERSZENTIDZS|B1|💯|A high percentage.
+geometry|geometria|DZSIOMETRI|B2|📐|We study geometry.
+algebra|algebra|ELDZSIBRE|B2|🔣|Algebra is difficult.
+decimal point|tizedesvessző|DESZIML POJNT|C1|🔢|Two decimal points.
+`;

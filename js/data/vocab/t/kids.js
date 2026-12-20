@@ -1,0 +1,27 @@
+// kids. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+toy|játék (tárgy)|TOJ|A1|🧸|My favourite toy.
+doll|baba|DOL|A1|🪆|She plays with her doll.
+teddy bear|plüssmaci|TEDI BER|A1|🧸|A big teddy bear.
+ball|labda|BÓL|A1|⚽|Throw the ball.
+kite|sárkány (papír)|KÁJT|A2|🪁|Fly a kite.
+swing|hinta|SZVING|A2|🛝|Push me on the swing!
+slide|csúszda|SZLÁJD|A2|🛝|Go down the slide.
+sandpit|homokozó|SZENDPIT|B1|⛱️|Kids in the sandpit.
+hide-and-seek|bújócska|HÁJD END SZÍK|A2|🙈|Let's play hide-and-seek.
+tag|fogócska|TEG|B1|🏃|Playing tag in the park.
+building blocks|építőkocka|BILDING BLOKSZ|A2|🧱|Building blocks.
+puzzle|kirakós|PAZL|A2|🧩|A 500-piece puzzle.
+crayon|zsírkréta|KRÉJON|A2|🖍️|Draw with crayons.
+nappy|pelenka|NEPI|B1|👶|Change the baby's nappy.
+pram|babakocsi|PREM|B1|👶|Push the pram.
+dummy|cumi|DAMI|B2|🍼|The baby wants a dummy.
+babysitter|bébiszitter|BÉJBISZITER|A2|👩‍🍼|We need a babysitter.
+nursery|bölcsőde, óvoda|NÖRSZERI|B1|🏫|She goes to nursery.
+fairy tale|mese|FERI TÉJL|A2|🧚|Read me a fairy tale.
+bedtime story|esti mese|BEDTÁJM SZTORI|A2|📖|A bedtime story.
+tantrum|hiszti|TENTRÖM|B2|😫|He had a tantrum.
+spoil|elkényeztet|SZPOJL|B2|🍭|Don't spoil the child.
+bring up|felnevel|BRING AP|B1|👨‍👩‍👦|She brought up three kids.
+playdate|közös játszás (megbeszélt)|PLÉJDÉJT|C1|🤸|A playdate with friends.
+`;

@@ -1,0 +1,23 @@
+// restaurant. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+A table for two, please.|Egy asztalt két főre, kérem.|E TÉJBL FOR TÚ PLÍZ|A1|🍽️|Good evening. A table for two, please.
+Can I see the menu?|Megnézhetem az étlapot?|KEN ÁJ SZÍ DZE MENJÚ|A1|📜|Excuse me, can I see the menu?
+Are you ready to order?|Rendelnének?|ÁR JÚ REDI TU ORDER|A2|📝|Are you ready to order?
+I'll have ...|...-t kérek.|ÁJL HEV|A1|🍲|I'll have the soup, please.
+What do you recommend?|Mit ajánl?|VOT DÚ JÚ REKOMEND|A2|👨‍🍳|What do you recommend today?
+Is service included?|Benne van a felszolgálási díj?|IZ SZÖRVISZ INKLÚDID|B1|💶|Is service included in the bill?
+Can we have the bill, please?|Kérhetnénk a számlát?|KEN VÍ HEV DZE BIL PLÍZ|A2|🧾|Can we have the bill, please?
+Keep the change.|A többi a magáé.|KÍP DZE CSÉJNDZS|A2|🪙|Here you are. Keep the change.
+I'm allergic to ...|Allergiás vagyok ...-ra.|ÁJM ELÖRDZSIK TU|B1|⚠️|I'm allergic to nuts.
+Still or sparkling?|Szénsavmentes vagy szénsavas?|SZTIL OR SZPÁRKLING|B1|💧|Still or sparkling water?
+How would you like your steak?|Hogyan kéri a steaket?|HAU VUD JÚ LÁJK JOR SZTÉJK|B1|🥩|How would you like your steak? — Medium, please.
+rare|véres (steak)|RER|B1|🥩|A rare steak.|well done
+well done|jól átsütött|VEL DAN|B1|🔥|Well done, please.|rare
+Could I have the recipe?|Elkérhetném a receptet?|KUD ÁJ HEV DZE RESZIPI|B2|📋|This was delicious. Could I have the recipe?
+to take away|elvitelre|TU TÉJK EVÉJ|A2|🥡|Two coffees to take away.
+to eat in|helyben fogyasztásra|TU ÍT IN|A2|🪑|Is it to eat in or take away?
+This isn't what I ordered.|Nem ezt rendeltem.|DZISZ IZNT VOT ÁJ ORDERD|B1|❌|Excuse me, this isn't what I ordered.
+The food is cold.|Hideg az étel.|DZE FÚD IZ KÓLD|A2|🥶|I'm sorry, but the food is cold.
+Enjoy your meal!|Jó étvágyat!|INDZSOJ JOR MÍL|A2|😋|Here's your pasta. Enjoy your meal!
+Cheers!|Egészségedre!|CSÍRZ|A2|🥂|Cheers, everyone!
+`;
