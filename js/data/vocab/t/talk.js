@@ -132,4 +132,27 @@ rhetorical question|költői kérdés|RITORIKÖL KVESCSÖN|C1|❓|It was just a 
 come to think of it|ha jobban belegondolok|KAM TU SZINK OV IT|C1|💭|Come to think of it, I did see him yesterday.
 that being said|ennek ellenére, mindazonáltal|DZSET BÍING SZED|C1|⚖️|It's expensive. That being said, it's worth it.
 for what it's worth|ha ez számít valamit|FÓR VOT ITSZ VÖRSZ|C1|💬|For what it's worth, I think you're right.
+Excuse me, where is...?|Elnézést, hol van...?|IKSZKJÚZ MÍ VER IZ|A1|🧭|Excuse me, where is the station?
+How much is it?|Mennyibe kerül?|HAU MACS IZ IT|A1|💶|How much is this T-shirt?
+What time is it?|Hány óra van?|VOT TÁJM IZ IT|A1|🕒|Excuse me, what time is it?
+Can I have...?|Kérhetek...?|KEN ÁJ HEV|A1|🙋|Can I have a coffee, please?
+I'd like...|Szeretnék...|ÁJD LÁJK|A1|☕|I'd like a cup of tea.
+Where are you from?|Honnan jössz?|VER ÁR JÚ FROM|A1|🌍|Where are you from? I'm from Hungary.
+What's your name?|Hogy hívnak?|VOTSZ JOR NÉJM|A1|📛|What's your name? My name is Anna.
+Speak slowly, please.|Lassabban, kérem.|SZPÍK SZLÓLI PLÍZ|A2|🐢|Speak slowly, please. I'm learning English.
+Could you spell that?|Betűzné?|KUD JÚ SZPEL DZET|A2|🔤|Could you spell your surname?
+Hang on a second.|Várj egy pillanatot.|HENG ON E SZEKEND|B1|✋|Hang on a second, I'll get my pen.
+Same here.|Én is.|SZÉJM HÍR|B1|🙌|I'm tired. — Same here.
+Sounds good.|Jól hangzik.|SZAUNDZ GUD|A2|👍|Pizza tonight? — Sounds good.
+I'm sorry to bother you.|Elnézést a zavarásért.|ÁJM SZORI TU BODZER JÚ|B1|🙇|I'm sorry to bother you, but...
+What do you mean?|Hogy érted?|VOT DÚ JÚ MÍN|A2|❓|What do you mean by that?
+Let me think.|Hadd gondolkodjak.|LET MÍ TINK|A2|🤔|Hmm, let me think.
+No way!|Ne már!|NÓ VÉJ|A2|😲|No way! That's amazing!
+I'm just looking.|Csak nézelődöm.|ÁJM DZSASZT LUKING|A2|👀|Can I help you? — No thanks, I'm just looking.
+Help yourself!|Vegyél nyugodtan!|HELP JORSZELF|B1|🍪|Help yourself to biscuits.
+It's on me.|Én fizetek.|ITSZ ON MÍ|B1|💳|Put your money away, it's on me.
+I beg your pardon?|Tessék? (nem értettem)|ÁJ BEG JOR PÁRDN|B2|🙉|I beg your pardon? Could you repeat that?
+If I were you...|A helyedben...|IF ÁJ VÖR JÚ|B1|💡|If I were you, I'd take the job.
+Correct me if I'm wrong, but...|Javíts ki, ha tévedek, de...|KOREKT MÍ IF ÁJM RONG BAT|B2|☝️|Correct me if I'm wrong, but isn't it closed?
+Let's agree to disagree.|Maradjunk annyiban, hogy nem értünk egyet.|LETSZ EGRÍ TU DISZEGRÍ|C1|🤝|We'll never agree, so let's agree to disagree.
 `;

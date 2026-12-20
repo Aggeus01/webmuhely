@@ -155,4 +155,17 @@ babysitter|bébiszitter|BÉJBISZITER|A2|👶|We need a babysitter for Saturday.
 model|modell|MODL|A2|📸|She works as a fashion model.
 photographer|fotós|FÖTOGRÖFER|A2|📷|A wedding photographer.
 designer|tervező|DIZÁJNER|B1|✏️|A graphic designer.
+deadline pressure|határidőnyomás|DEDLÁJN PRESER|B2|⏰|We work under deadline pressure.
+job security|munkahelyi biztonság|DZSOB SZIKJÚRITI|B2|🔒|Job security is important to me.
+promotion prospects|előléptetési lehetőségek|PRÖMÓSÖN PROSZPEKTSZ|C1|📈|Good promotion prospects.
+flexitime|rugalmas munkaidő|FLEKSZITÁJM|B2|🕘|We work flexitime.
+redundancy|leépítés|RIDANDENSZI|C1|📉|Fifty workers face redundancy.
+headhunt|fejvadász módjára toboroz|HEDHANT|C1|🎯|She was headhunted by Google.
+internship|szakmai gyakorlat|INTÖRNSIP|B2|🧑‍🎓|A summer internship.
+probation period|próbaidő|PRÖBÉJSÖN PÍRIÖD|C1|⏳|A three-month probation period.
+perk|juttatás, extra|PÖRK|C1|🎁|Free lunch is a nice perk.
+meet expectations|megfelel az elvárásoknak|MÍT EKSZPEKTÉJSÖNZ|B2|✅|Her work met all expectations.
+job satisfaction|munkával való elégedettség|DZSOB SZETISZFEKSÖN|B2|😊|Job satisfaction matters more than money.
+shift work|műszakos munka|SIFT VÖRK|B2|🌙|Nurses do shift work.
+take on responsibility|felelősséget vállal|TÉJK ON RISZPONSZIBILITI|B2|🎒|She took on more responsibility.
 `;

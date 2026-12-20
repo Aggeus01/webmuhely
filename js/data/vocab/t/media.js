@@ -71,4 +71,12 @@ viral|virális, futótűzként terjedő|VÁJRÖL|B2|🔥|The video went viral.
 breaking news|rendkívüli hír|BRÉJKING NJÚZ|B2|🚨|Breaking news: the president has resigned.
 misinformation|félretájékoztatás|MISZINFORMÉJSÖN|C1|❌|Misinformation spreads fast online.
 fact-check|tényellenőrzés|FEKT CSEK|C1|✅|Always fact-check before you share.
+mainstream media|fősodratú média|MÉJNSZTRÍM MÍDIE|C1|📡|Mainstream media ignored the story.
+front page|címlap|FRANT PÉJDZS|B2|🗞️|It was on the front page.
+news anchor|hírolvasó|NJÚZ ENKER|C1|📺|A famous news anchor.
+reliable source|megbízható forrás|RILÁJEBL SZORSZ|B2|✅|Check if it's a reliable source.
+freedom of the press|sajtószabadság|FRÍDÖM OV DZE PRESZ|C1|🗽|Freedom of the press is vital.
+paywall|fizetőfal|PÉJVÓL|C1|💳|The article is behind a paywall.
+go to print|nyomdába kerül|GÓ TU PRINT|C1|🖨️|The paper goes to print at midnight.
+viewer ratings|nézettség|VJÚER RÉJTINGZ|B2|📊|High viewer ratings.
 `;

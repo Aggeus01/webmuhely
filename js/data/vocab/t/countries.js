@@ -122,4 +122,28 @@ proficiency|jártasság, nyelvtudás szintje|PRÖFISÖNSZI|C1|🏅|A certificate
 mother country|anyaország|MADZSER KANTRI|C1|🏳️|They feel close to the mother country.
 cross-cultural|interkulturális|KROSZ KALCSERÖL|C1|🤝|Cross-cultural communication.
 globalisation|globalizáció|GLÓUBÖLÁJZÉJSÖN|C1|🌐|Globalisation has changed local cultures.
+Slovenia|Szlovénia|SZLÓVÍNIE|A2|🇸🇮|Slovenia is next to Hungary.
+Croatian|horvát|KRÓÉJSÖN|A2|🇭🇷|Croatian food.
+Romanian|román|RÓMÉJNIEN|A2|🇷🇴|My neighbour is Romanian.
+Slovak|szlovák|SZLÓVEK|A2|🇸🇰|He speaks Slovak.
+Ukrainian|ukrán|JUKRÉJNIEN|A2|🇺🇦|Ukrainian refugees.
+Serbian|szerb|SZÖRBIEN|A2|🇷🇸|A Serbian restaurant.
+Portuguese|portugál|PORCSUGÍZ|A2|🇵🇹|Portuguese wine.
+Norwegian|norvég|NORVÍDZSEN|B1|🇳🇴|Norwegian fjords.
+Danish|dán|DÉJNIS|B1|🇩🇰|A Danish pastry.
+Belgian|belga|BELDZSEN|B1|🇧🇪|Belgian chocolate.
+Canadian|kanadai|KENÉJDIEN|A2|🇨🇦|A Canadian city.
+Australian|ausztrál|OSZTRÉJLIEN|A2|🇦🇺|An Australian accent.
+Mexican|mexikói|MEKSZIKEN|A2|🇲🇽|Mexican food is spicy.
+Brazilian|brazil|BREZILIEN|A2|🇧🇷|Brazilian football.
+Egyptian|egyiptomi|IDZSIPSÖN|B1|🇪🇬|Egyptian pyramids.
+Korean|koreai|KÖRÍEN|A2|🇰🇷|Korean dramas.
+Vietnam|Vietnam|VIETNEM|A2|🇻🇳|Vietnam is in Asia.
+Thailand|Thaiföld|TÁJLEND|A2|🇹🇭|We went to Thailand.
+Argentina|Argentína|ÁRDZSENTÍNE|A2|🇦🇷|Argentina is famous for steak.
+South Africa|Dél-Afrika|SZAUT EFRIKE|A2|🇿🇦|Cape Town is in South Africa.
+New Zealand|Új-Zéland|NJÚ ZÍLEND|A2|🇳🇿|New Zealand has beautiful nature.
+Wales|Wales|VÉJLZ|A2|🏴|Cardiff is the capital of Wales.
+Welsh|walesi|VELS|B1|🏴|The Welsh language.
+Israel|Izrael|IZRÉJL|A2|🇮🇱|Tel Aviv is in Israel.
 `;

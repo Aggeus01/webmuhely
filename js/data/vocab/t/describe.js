@@ -167,4 +167,14 @@ temporary|ideiglenes|TEMPRERI|B2|⏳|A temporary job.|permanent
 permanent|állandó|PÖRMENENT|B2|♾️|A permanent address.|temporary
 straightforward|egyszerű, egyenes|SZTRÉJTFORVÖRD|C1|➡️|The task was straightforward.|complicated
 cumbersome|nehézkes|KAMBERSZÖM|C1|🐘|A cumbersome process.
+substantial|jelentős|SZÖBSZTENSL|C1|📦|A substantial amount.
+widespread|elterjedt|VÁJDSZPRED|B2|🌍|A widespread problem.
+adequate|megfelelő|EDIKVIT|C1|👌|Adequate food.|inadequate
+diverse|sokszínű|DÁJVÖRSZ|B2|🌈|A diverse city.
+overwhelming|elsöprő|ÓVERVELMING|C1|🌊|Overwhelming support.
+remote|távoli|RIMÓT|B2|🏔️|A remote village.
+harsh|kemény, zord|HÁRS|B2|❄️|A harsh winter.|mild
+striking|feltűnő|SZTRÁJKING|C1|✨|A striking resemblance.
+notorious|hírhedt|NÓTORIÖSZ|C1|😈|A notorious criminal.
+thorough|alapos|TARÓ|B2|🔍|A thorough check.|superficial
 `;

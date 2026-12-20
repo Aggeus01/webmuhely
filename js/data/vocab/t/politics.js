@@ -71,4 +71,16 @@ immigration|bevándorlás|IMIGRÉJSÖN|B2|🛬|Immigration is a hot topic.|emigr
 majority vote|többségi szavazás|MEDZSORITI VÓT|C1|✋|It passed by majority vote.
 veto|vétó, megvétóz|VÍTÓ|C1|🚫|The president vetoed the law.
 populism|populizmus|POPJULIZM|C1|📣|The rise of populism.
+general election|általános választás|DZSENERÖL ILEKSÖN|B2|🗳️|The general election is in April.
+left-wing|baloldali|LEFT VING|B2|⬅️|A left-wing party.|right-wing
+right-wing|jobboldali|RÁJT VING|B2|➡️|A right-wing government.|left-wing
+public opinion|közvélemény|PABLIK OPINJÖN|B2|🗣️|Public opinion is divided.
+civil servant|köztisztviselő|SZIVL SZÖRVENT|C1|🧑‍💼|She's a civil servant.
+landslide victory|elsöprő győzelem|LENDSZLÁJD VIKTERI|C1|🏆|A landslide victory.
+polling station|szavazóhelyiség|PÓLING SZTÉJSÖN|B2|🏫|Go to the polling station.
+term of office|hivatali idő|TÖRM OV OFISZ|C1|📅|A four-year term of office.
+head of state|államfő|HED OV SZTÉJT|C1|👔|The head of state.
+summit|csúcstalálkozó|SZAMIT|C1|🤝|An EU summit.
+negotiation|tárgyalás|NIGÓSIÉJSÖN|B2|💬|Peace negotiations.
+spokesperson|szóvivő|SZPÓKSZPÖRSZN|C1|🎙️|A government spokesperson.
 `;
