@@ -16,6 +16,7 @@ import { viewBooking } from './views/booking.js';
 import { viewContact } from './views/contact.js';
 import { viewDrill } from './views/drill.js';
 import { viewSpeak } from './views/speak.js';
+import { viewBank } from './views/bank.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -30,6 +31,7 @@ const ROUTES = [
     { re: /^\/contact$/, view: viewContact, open: true },
     { re: /^\/drill(?:\/([\w-]+))?$/, view: viewDrill },
     { re: /^\/speak(?:\/([\w-]+))?$/, view: viewSpeak },
+    { re: /^\/bank(?:\/([\w-]+))?$/, view: viewBank },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },

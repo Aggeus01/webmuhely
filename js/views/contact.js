@@ -6,7 +6,7 @@ import { setAiContext } from '../ai.js';
 
 const KINDS = [['hiba', 'Hibát találtam', 'fa-bug'], ['kérdés', 'Kérdésem van', 'fa-circle-question'], ['kérés', 'Kérésem, ötletem van', 'fa-lightbulb'], ['egyéb', 'Egyéb', 'fa-comment']];
 let lastPage = '';
-window.addEventListener('hashchange', (e) => { const from = new URL(e.oldURL).hash; if (!from.startsWith('#/contact')) lastPage = from; });
+window.addEventListener('hashchange', (e) => { const from = e.oldURL ? new URL(e.oldURL).hash : ''; if (!from.startsWith('#/contact')) lastPage = from; });
 
 export async function viewContact(main) {
     setAiContext('Kapcsolat, hibabejelentés');

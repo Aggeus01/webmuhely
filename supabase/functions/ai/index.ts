@@ -93,6 +93,28 @@ const MockPartSchema = z.object({
     })),
 });
 
+const ReadingGenSchema = z.object({
+    title: z.string().describe("angol cím"),
+    sub_hu: z.string().describe("rövid magyar alcím, pl. 'Történet · kb. 300 szó'"),
+    text: z.string().describe("a teljes angol szöveg, bekezdések között üres sorral"),
+    questions: z.array(z.object({
+        q: z.string().describe("angol kérdés a szövegről"),
+        options: z.array(z.string()).describe("pontosan 4 lehetőség"),
+        answer_index: z.number().describe("a helyes lehetőség sorszáma 0-tól"),
+        explain_hu: z.string().describe("egymondatos magyar magyarázat, hol van a válasz a szövegben"),
+    })),
+});
+
+const LetterGenSchema = z.object({
+    title: z.string().describe("rövid magyar cím, pl. 'Panaszlevél: késve érkezett csomag'"),
+    task_hu: z.string().describe("a feladat magyarul, 3-4 tartalmi ponttal, amit a levélnek tartalmaznia kell"),
+    task_en: z.string().describe("ugyanez a feladat angolul, vizsgaszerűen"),
+    min: z.number().describe("minimum szószám"),
+    max: z.number().describe("maximum szószám"),
+    phrases: z.array(z.string()).describe("6-8 hasznos angol kifejezés ehhez a levélhez"),
+    model: z.string().describe("egy hibátlan mintalevél angolul, a szószám-határokon belül"),
+});
+
 function Json(body: unknown, status = 200) {
     return new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 }
@@ -228,6 +250,23 @@ Deno.serve(async (req) => {
                 return Json(await Structured(MockPartSchema, BASE_SYSTEM,
                     `Készíts egy új, eredeti gyakorló feladatot a(z) ${s(body.exam, 30)} nyelvvizsga formátumában, ${s(body.level, 5)} szinten.\nFeladattípus: ${skill}.\n` +
                     `Ne másolj létező vizsgafeladatot. A téma legyen hétköznapi vagy közérdekű (munka, utazás, környezet, technológia, egészség, kultúra). A kérdések angolul legyenek, kivéve ha az Origó kétnyelvű vizsgáról van szó: ott magyarul.`, 6000));
+            }
+
+            case "gen_reading": {
+                const lv = s(body.level, 5);
+                const words = ({ A1: "150-220", A2: "220-300", B1: "300-420", B2: "420-550", C1: "550-700" } as Record<string, string>)[lv] || "300-400";
+                const kind = body.kind === "article" ? "ismeretterjesztő cikk" : body.kind === "dialogue" ? "párbeszédes jelenet (történet sok párbeszéddel)" : "rövid novella saját szereplőkkel";
+                return Json(await Structured(ReadingGenSchema, BASE_SYSTEM,
+                    `Írj egy teljesen új, eredeti angol olvasmányt nyelvtanulóknak (graded reader stílusban).\nSzint: ${lv} (a szókincs és a nyelvtan ehhez igazodjon). Hossz: ${words} szó.\nMűfaj: ${kind}. Téma: ${s(body.topic, 120) || "szabadon választott, hétköznapi vagy izgalmas"}.\n` +
+                    `Ne használj létező könyvből vett szereplőt vagy cselekményt. Legyen érdekes, legyen benne fordulat, és legyen kerek a vége.\nUtána írj 6 feleletválasztós szövegértési kérdést (4 lehetőség, egy helyes).`, 6000));
+            }
+
+            case "gen_letter": {
+                const lv = s(body.level, 5);
+                const formal = body.kind === "informal" ? "baráti (informális) levél vagy e-mail" : "hivatalos (formális) levél vagy e-mail";
+                return Json(await Structured(LetterGenSchema, BASE_SYSTEM,
+                    `Készíts egy új, eredeti levélírási feladatot nyelvvizsgára készülőknek.\nSzint: ${lv}. Típus: ${formal}. Téma: ${s(body.topic, 120) || "hétköznapi helyzet (panasz, foglalás, érdeklődés, meghívás, köszönet, jelentkezés)"}.\n` +
+                    `A szószám a szintnek feleljen meg (A2: 60-80, B1: 100-150, B2: 150-200, C1: 220-260). A mintalevél legyen hibátlan és a szinthez illő.`, 4000));
             }
 
             case "check_sentence":
