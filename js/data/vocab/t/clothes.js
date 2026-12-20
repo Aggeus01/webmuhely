@@ -118,4 +118,20 @@ cufflinks|mandzsettagomb|KAFLINKSZ|C1|🔗|Silver cufflinks.
 brooch|bross, kitűző|BRÓUCS|C1|📌|She wore a gold brooch.
 sustainable fashion|fenntartható divat|SZÖSZTÉJNÖBL FESÖN|C1|♻️|Sustainable fashion is growing.
 fast fashion|gyorsdivat|FÁSZT FESÖN|C1|🏭|Fast fashion creates a lot of waste.
+skirt suit|kosztüm|SZKÖRT SZÚT|B2|👗|She wore a grey skirt suit.
+apron|kötény|ÉJPRÖN|B1|🧑‍🍳|Put on an apron when you cook.
+nightdress|hálóing|NÁJTDRESZ|B1|🛌|A long cotton nightdress.
+bow tie|csokornyakkendő|BÓ TÁJ|B2|🎀|He wore a bow tie to the wedding.
+wellies|gumicsizma|VELIZ|B2|🥾|Put on your wellies, it's muddy.
+beanie|sapka (kötött)|BÍNI|B1|🧢|A warm beanie.
+vest|trikó (UK), mellény (US)|VESZT|B1|🎽|He wore a white vest.
+leggings|leggings|LEGINGZ|A2|🩱|Black leggings.
+flip-flops|papucs (strandi)|FLIP FLOPSZ|A2|🩴|I wear flip-flops on the beach.
+bracelet|karkötő|BRÉJSZLIT|A2|📿|A gold bracelet.
+wallet|pénztárca|VOLIT|A2|👛|I lost my wallet.
+purse|női pénztárca|PÖRSZ|A2|👛|A small leather purse.
+rucksack|hátizsák|RAKSZEK|A2|🎒|Pack your rucksack.
+iron|vasal, vasaló|ÁJEN|A2|🧺|I need to iron my shirt.
+fold|összehajt|FÓLD|B1|👕|Fold your clothes.
+hanger|vállfa|HENGER|B1|🪝|Put the coat on a hanger.
 `;

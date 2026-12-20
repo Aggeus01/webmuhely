@@ -101,4 +101,26 @@ wear off|elmúlik (hatás)|VER OF|C1|💊|The painkiller is wearing off.
 lay off|elbocsát|LÉJ OF|C1|📉|The factory laid off 200 workers.
 step down|lemond (posztról)|SZTEP DAUN|C1|🚶|The minister stepped down.
 crack down on|keményen fellép|KREK DAUN ON|C1|🚓|Police are cracking down on crime.
+come on|gyerünk! / ugyan már!|KAM ON|A2|👉|Come on, let's go!
+look around|körülnéz|LUK ERAUND|A2|👀|We looked around the town.
+go back|visszamegy|GÓ BEK|A2|🔙|Let's go back home.
+run away|elszalad, megszökik|RAN EVÉJ|A2|🏃|The dog ran away.
+pay back|visszafizet|PÉJ BEK|B1|💸|I'll pay you back tomorrow.
+fall down|leesik, elesik|FÓL DAUN|A2|🤕|She fell down the stairs.
+switch off|kikapcsol|SZVICS OF|A2|📴|Switch off your phone.|switch on
+switch on|bekapcsol|SZVICS ON|A2|🔛|Switch on the light.|switch off
+get together|összejön, találkozik|GET TUGEDZER|B1|👫|Let's get together next week.
+go off|megszólal (riasztó); megromlik|GÓ OF|B1|⏰|My alarm went off at six.
+look over|átnéz|LUK ÓVER|B1|📄|Can you look over my essay?
+think over|átgondol|TINK ÓVER|B1|🤔|I'll think it over.
+cheer up|felvidít, felvidul|CSÍR AP|B1|😄|Cheer up! It's not so bad.
+work on|dolgozik vmin|VÖRK ON|B1|🛠️|I'm working on a new project.
+deal with|foglalkozik vmivel|DÍL VIDZ|B1|🧰|I'll deal with it tomorrow.
+keep up|lépést tart|KÍP AP|B2|🏃‍♀️|Slow down, I can't keep up.
+turn out|kiderül|TÖRN AUT|B2|💡|It turned out that he was right.
+bring in|bevezet; behoz|BRING IN|B2|📥|They brought in new rules.
+take on|felvállal; felvesz (munkára)|TÉJK ON|B2|💼|The company is taking on new staff.
+pass away|elhunyt|PÁSZ EVÉJ|B2|🕯️|My grandfather passed away last year.
+do without|megvan vmi nélkül|DÚ VIDZAUT|B2|🚫|I can't do without coffee.
+account for|megmagyaráz; kitesz|EKAUNT FOR|C1|📊|Young people account for 40% of users.
 `;

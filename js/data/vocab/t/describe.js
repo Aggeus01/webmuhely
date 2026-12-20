@@ -141,4 +141,30 @@ exquisite|gyönyörű, kifinomult|IKSZKVIZIT|C1|💎|An exquisite necklace.
 ubiquitous|mindenütt jelen lévő|JÚBIKVITÖSZ|C1|📱|Smartphones are ubiquitous.
 transient|múló, átmeneti|TRENZIENT|C1|⏳|Transient happiness.|permanent
 tangible|kézzelfogható|TENDZSIBL|C1|✋|Tangible results.|intangible
+nice|kedves, szép|NÁJSZ|A1|😊|What a nice day!
+beautiful|gyönyörű|BJÚTIFUL|A1|🌸|A beautiful garden.|ugly
+ugly|csúnya|AGLI|A1|👹|An ugly building.|beautiful
+old|régi, öreg|ÓLD|A1|👴|An old house.|new
+young|fiatal|JANG|A1|👶|He is very young.|old
+short|rövid, alacsony|SORT|A1|📏|A short film.|long
+tall|magas|TÓL|A1|🦒|My brother is tall.|short
+hot|forró|HOT|A1|🔥|The soup is hot.|cold
+cold|hideg|KÓLD|A1|🥶|It's cold outside.|hot
+slow|lassú|SZLÓ|A1|🐢|A slow train.|quick
+cheap|olcsó|CSÍP|A1|🏷️|A cheap ticket.|expensive
+busy|elfoglalt, forgalmas|BIZI|A1|🏃|A busy street.|quiet
+empty|üres|EMPTI|A2|🫙|The fridge is empty.|full
+dark|sötét|DÁRK|A1|🌑|A dark room.|light
+light|világos; könnyű|LÁJT|A2|💡|A light bag.|heavy
+sharp|éles|SÁRP|B1|🔪|A sharp knife.|blunt
+blunt|tompa; nyers (stílus)|BLANT|B2|🗡️|A blunt pencil.|sharp
+smooth|sima|SZMÚDZ|B1|🪨|Smooth skin.|rough
+messy|rendetlen|MESZI|B1|🧺|A messy room.|tidy
+tidy|rendes, rendezett|TÁJDI|A2|🧹|A tidy desk.|messy
+flexible|rugalmas|FLEKSZIBL|B2|🤸|Flexible working hours.|rigid
+rigid|merev|RIDZSID|C1|🧱|Rigid rules.|flexible
+temporary|ideiglenes|TEMPRERI|B2|⏳|A temporary job.|permanent
+permanent|állandó|PÖRMENENT|B2|♾️|A permanent address.|temporary
+straightforward|egyszerű, egyenes|SZTRÉJTFORVÖRD|C1|➡️|The task was straightforward.|complicated
+cumbersome|nehézkes|KAMBERSZÖM|C1|🐘|A cumbersome process.
 `;

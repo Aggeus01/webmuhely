@@ -105,4 +105,34 @@ acknowledge|elismer|EKNOLIDZS|C1|🙇|She acknowledged the problem.
 anticipate|előre lát, számít rá|ENTISZIPÉJT|C1|🔮|We anticipate some delays.
 undermine|aláás|ANDERMÁJN|C1|⛏️|This undermines our trust.
 endorse|támogat, jóváhagy|INDORSZ|C1|✍️|The party endorsed her.
+sleep|alszik|SZLÍP|A1|😴|I sleep eight hours.
+read|olvas|RÍD|A1|📖|I read every evening.
+speak|beszél|SZPÍK|A1|🗣️|Do you speak English?
+listen|hallgat, figyel|LISZN|A1|👂|Listen to me.
+watch|néz|VOCS|A1|👀|We watch films on Fridays.
+help|segít|HELP|A1|🤝|Can you help me?
+wait|vár|VÉJT|A1|⏳|Wait for me!
+live|él, lakik|LIV|A1|🏠|I live in Budapest.
+travel|utazik|TREVL|A2|✈️|I love to travel.
+choose|választ|CSÚZ|A2|☝️|Choose a colour.
+hope|remél|HÓP|A2|🤞|I hope you can come.
+worry|aggódik|VARI|A2|😟|Don't worry!
+break|eltör|BRÉJK|A2|💔|I broke my glasses.|fix
+send|küld|SZEND|A2|📤|Send me a message.|receive
+receive|kap|RISZÍV|B1|📥|I received your letter.|send
+fail|megbukik, kudarcot vall|FÉJL|B1|❌|He failed his driving test.|succeed
+succeed|sikerül|SZÖKSZÍD|B1|✅|She succeeded in her plan.|fail
+increase|növekszik, növel|INKRÍSZ|B1|📈|Prices increased.|decrease
+reduce|csökkent|RIDJÚSZ|B1|📉|Reduce the speed.|increase
+predict|előre jelez|PRIDIKT|B1|🔮|Nobody can predict the future.
+depend|függ|DIPEND|B1|🔗|It depends on the weather.
+afford|megengedhet magának|EFORD|B1|💳|We can't afford it.
+manage|boldogul, irányít|MENIDZS|B1|🧭|I managed to finish on time.
+involve|bevon, magában foglal|INVOLV|B2|🧩|The job involves travelling.
+obtain|megszerez|OBTÉJN|B2|📜|You need to obtain a visa.
+determine|meghatároz|DITÖRMIN|B2|🎯|Genes determine eye colour.
+interpret|értelmez|INTÖRPRIT|B2|🗨️|How do you interpret this poem?
+emphasise|hangsúlyoz|EMFESZÁJZ|B2|❗|He emphasised the danger.
+justify|igazol, indokol|DZSASZTIFÁJ|C1|⚖️|Can you justify your decision?
+facilitate|elősegít|FESZILITÉJT|C1|🛠️|Technology facilitates learning.
 `;

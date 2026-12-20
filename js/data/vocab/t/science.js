@@ -76,4 +76,11 @@ findings|eredmények (kutatás)|FÁJNDINGZ|C1|📊|The findings were published l
 methodology|módszertan|METODOLODZSI|C1|📐|The methodology was criticised.
 correlation|összefüggés|KORELÉJSÖN|C1|📈|There's a correlation between sleep and health.
 placebo|placebo|PLESZÍBÓ|C1|💊|Half the group got a placebo.
+test tube|kémcső|TESZT TJÚB|B1|🧪|Fill the test tube with water.
+lens|lencse|LENZ|B2|🔍|A camera lens.
+inventor|feltaláló|INVENTOR|B1|💡|Edison was an inventor.
+robot|robot|RÓBOT|A2|🤖|A robot that cleans the floor.
+solar system|naprendszer|SZÓLER SZISZTEM|B1|☀️|There are eight planets in our solar system.
+black hole|fekete lyuk|BLEK HÓL|B2|🕳️|Nothing escapes a black hole.
+eclipse|fogyatkozás|IKLIPSZ|B2|🌒|A solar eclipse.
 `;

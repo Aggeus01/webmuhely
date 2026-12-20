@@ -68,4 +68,12 @@ depletion|kimerülés|DIPLÍSÖN|C1|📉|The depletion of natural resources.
 emission cuts|kibocsátáscsökkentés|IMISÖN KATSZ|C1|✂️|The country promised big emission cuts.
 greenwashing|zöldre mosás (álzöld)|GRÍNVOSING|C1|🎭|That advert is just greenwashing.
 reforestation|újraerdősítés|RÍFORESZTÉJSÖN|C1|🌲|Reforestation helps the climate.|deforestation
+clean energy|tiszta energia|KLÍN ENERDZSI|B1|⚡|We need more clean energy.
+paper bag|papírzacskó|PÉJPER BEG|A2|🛍️|Use a paper bag, not plastic.
+tap water|csapvíz|TEP VÓTER|A2|🚰|Drink tap water, not bottled water.
+switch off|lekapcsol|SZVICS OF|A2|📴|Switch off devices when you leave.
+heat pump|hőszivattyú|HÍT PAMP|C1|🌡️|We installed a heat pump.
+rewilding|visszavadítás|RÍVÁJLDING|C1|🦫|Rewilding brought beavers back.
+upcycling|újrahasznosítás (értékesebbé)|APSZÁJKLING|C1|♻️|Upcycling old furniture is fun.
+zero waste|hulladékmentes|ZÍRÓ VÉJSZT|B2|🫙|A zero-waste shop.
 `;
