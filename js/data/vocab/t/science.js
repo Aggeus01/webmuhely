@@ -83,4 +83,14 @@ robot|robot|RÓBOT|A2|🤖|A robot that cleans the floor.
 solar system|naprendszer|SZÓLER SZISZTEM|B1|☀️|There are eight planets in our solar system.
 black hole|fekete lyuk|BLEK HÓL|B2|🕳️|Nothing escapes a black hole.
 eclipse|fogyatkozás|IKLIPSZ|B2|🌒|A solar eclipse.
+research paper|tudományos cikk|RISZÖRCS PÉJPER|B2|📄|She published a research paper.
+clinical trial|klinikai vizsgálat|KLINIKL TRÁJEL|C1|💉|A clinical trial of a new drug.
+artificial intelligence|mesterséges intelligencia|ÁRTIFISL INTELIDZSENSZ|B2|🤖|Artificial intelligence is changing work.
+renewable|megújuló|RINJÚEBL|B2|🔋|Renewable resources.
+innovation|innováció|INOVÉJSÖN|B2|💡|Innovation drives growth.
+cutting-edge|élvonalbeli|KATING EDZS|C1|🔪|Cutting-edge technology.
+ethical|etikai|ETIKL|C1|⚖️|Ethical questions about cloning.
+theorise|elméletet felállít|TÍERÁJZ|C1|💭|Scientists theorise about dark matter.
+lab coat|laborköpeny|LEB KÓT|B1|🥼|Put on your lab coat.
+breakthrough discovery|áttörést hozó felfedezés|BRÉJKTRÚ DISZKAVERI|C1|🌟|A breakthrough discovery in medicine.
 `;

@@ -76,4 +76,12 @@ heat pump|hőszivattyú|HÍT PAMP|C1|🌡️|We installed a heat pump.
 rewilding|visszavadítás|RÍVÁJLDING|C1|🦫|Rewilding brought beavers back.
 upcycling|újrahasznosítás (értékesebbé)|APSZÁJKLING|C1|♻️|Upcycling old furniture is fun.
 zero waste|hulladékmentes|ZÍRÓ VÉJSZT|B2|🫙|A zero-waste shop.
+carbon emissions|szén-dioxid-kibocsátás|KÁRBON IMISÖNZ|B2|🏭|Cut carbon emissions.
+greenhouse gas|üvegházhatású gáz|GRÍNHAUSZ GESZ|B2|💨|Methane is a greenhouse gas.
+natural resources|természeti erőforrások|NECSERÖL RIZORSZIZ|B2|⛏️|We are using up natural resources.
+wildlife conservation|vadvédelem|VÁJLDLÁJF KONSZERVÉJSÖN|C1|🦏|Wildlife conservation projects.
+ecological footprint|ökológiai lábnyom|ÍKOLODZSIKL FUTPRINT|C1|👣|Reduce your ecological footprint.
+climate crisis|klímaválság|KLÁJMIT KRÁJSZISZ|B2|🌡️|The climate crisis is urgent.
+extreme weather|szélsőséges időjárás|IKSZTRÍM VEDZER|B2|🌪️|Extreme weather events.
+waste disposal|hulladékkezelés|VÉJSZT DISZPÓZL|C1|🚛|Waste disposal costs money.
 `;

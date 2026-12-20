@@ -177,4 +177,19 @@ mole|vakond|MÓUL|B2|🕳️|A mole dug holes in our garden.
 badger|borz|BEDZSER|B2|🦡|Badgers come out at night.
 otter|vidra|OTER|B2|🦦|Otters play in the river.
 beaver|hód|BÍVER|B2|🦫|Beavers build dams.
+puppy love|kamaszszerelem|PAPI LAV|C1|💘|It was just puppy love.
+bunny|nyuszi|BANI|A1|🐰|The Easter bunny.
+chick|csibe|CSIK|A2|🐥|A yellow chick.
+pony|póni|PÓNI|A2|🐴|She rides a pony.
+budgie|törpepapagáj|BADZSI|B1|🦜|We have a blue budgie.
+guinea pig|tengerimalac|GINI PIG|A2|🐹|My guinea pig is called Bob.
+moth|moly, éjjeli lepke|MOT|B2|🦋|A moth flew to the lamp.
+flea|bolha|FLÍ|B2|🐜|The dog has fleas.
+tick|kullancs|TIK|B2|🕷️|Check for ticks after the forest.
+starfish|tengeri csillag|SZTÁRFIS|B1|⭐|A starfish on the beach.
+seahorse|csikóhal|SZÍHORSZ|B1|🐠|A tiny seahorse.
+vulture|keselyű|VALCSER|C1|🦅|Vultures eat dead animals.
+peacock|páva|PÍKOK|B2|🦚|A beautiful peacock.
+hen|tyúk|HEN|A2|🐔|The hen laid an egg.
+rooster|kakas|RÚSZTER|B1|🐓|The rooster crows at dawn.
 `;

@@ -71,4 +71,16 @@ shareholder|részvényes|SERHÓLDER|B2|📈|The shareholders were angry.
 merger|fúzió|MÖRDZSER|C1|🤝|The merger created a giant company.
 austerity|megszorítás|OSZTERITI|C1|✂️|Austerity measures hit the poor.
 supply chain|ellátási lánc|SZÖPLÁJ CSÉJN|C1|🔗|Problems in the supply chain.
+economic growth|gazdasági növekedés|ÍKONOMIK GRÓT|B2|📈|Strong economic growth.
+unemployment rate|munkanélküliségi ráta|ANIMPLOJMENT RÉJT|B2|📊|The unemployment rate fell.
+cost of living|megélhetési költség|KOSZT OV LIVING|B2|🏠|The cost of living is rising.
+minimum wage|minimálbér|MINIMÖM VÉJDZS|B2|💶|The minimum wage went up.
+globalisation|globalizáció|GLÓBELÁJZÉJSÖN|C1|🌐|The effects of globalisation.
+consumerism|fogyasztói társadalom|KONSZJÚMERIZM|C1|🛍️|Christmas consumerism.
+black market|feketepiac|BLEK MÁRKIT|B2|🕶️|Black market cigarettes.
+boom|fellendülés|BÚM|C1|🚀|An economic boom.|slump
+slump|visszaesés|SZLAMP|C1|📉|A slump in sales.|boom
+stagnation|stagnálás|SZTEGNÉJSÖN|C1|⏸️|Years of stagnation.
+gross domestic product|bruttó hazai termék (GDP)|GRÓSZ DÖMESZTIK PRODAKT|C1|📊|Gross domestic product grew by 2%.
+privatise|privatizál|PRÁJVETÁJZ|C1|🏢|They privatised the railways.
 `;

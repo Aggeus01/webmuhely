@@ -150,4 +150,9 @@ first aid kit|elsősegélydoboz|FÖRSZT ÉJD KIT|B1|🧰|There's a first aid kit
 health insurance|egészségbiztosítás|HELSZ INSÚRENSZ|B1|📄|Do you have health insurance?
 surgery|rendelő; műtét|SZÖRDZSERI|B1|🏥|The doctor's surgery opens at eight.
 waiting room|váróterem|VÉJTING RÚM|A2|🪑|Please sit in the waiting room.
+recovery|felépülés|RIKAVERI|B2|🌱|A quick recovery.
+acute|akut, heveny|EKJÚT|C1|⚡|Acute pain.|chronic
+outpatient|járóbeteg|AUTPÉJSÖNT|C1|🚶|An outpatient clinic.
+obesity|elhízás|ÓBÍSZITI|B2|⚖️|Childhood obesity.
+life expectancy|várható élettartam|LÁJF IKSZPEKTENSZI|C1|📈|Life expectancy is rising.
 `;

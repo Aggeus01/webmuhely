@@ -135,4 +135,14 @@ interpret|értelmez|INTÖRPRIT|B2|🗨️|How do you interpret this poem?
 emphasise|hangsúlyoz|EMFESZÁJZ|B2|❗|He emphasised the danger.
 justify|igazol, indokol|DZSASZTIFÁJ|C1|⚖️|Can you justify your decision?
 facilitate|elősegít|FESZILITÉJT|C1|🛠️|Technology facilitates learning.
+assess|felmér, értékel|ESZESZ|C1|📊|Assess the risks.
+contribute|hozzájárul|KONTRIBJÚT|B2|🤲|Everyone contributed.
+ensure|biztosít|INSÚR|B2|✅|Ensure the door is locked.
+highlight|kiemel|HÁJLÁJT|B2|🖍️|The report highlights problems.
+implement|végrehajt, bevezet|IMPLIMENT|C1|⚙️|Implement the new rules.
+overcome|leküzd|ÓVERKAM|B2|🧗|She overcame her fear.
+pursue|folytat, törekszik|PÖRSZJÚ|C1|🏃|Pursue your dreams.
+tackle|kezel, megold|TEKL|B2|🔧|Tackle climate change.
+thrive|virágzik, boldogul|TRÁJV|C1|🌻|Plants thrive in sunlight.
+outweigh|felülmúl|AUTVÉJ|C1|⚖️|The benefits outweigh the costs.
 `;

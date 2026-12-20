@@ -149,4 +149,8 @@ semester|félév|SZIMESZTER|B1|📆|The spring semester.
 foreign language|idegen nyelv|FORIN LENGVIDZS|A2|🌐|I'm learning a foreign language.
 literature|irodalom (tantárgy)|LITRÖCSER|B1|📚|We study Hungarian literature.
 IT|informatika|ÁJ TÍ|A2|💻|IT is my favourite subject.
+lecture hall|előadóterem|LEKCSER HÓL|B2|🏛️|The lecture hall was full.
+assessment|értékelés|ESZESZMENT|B2|📊|Continuous assessment.
+extracurricular|tanórán kívüli|EKSZTREKERIKJULER|C1|🎭|Extracurricular activities.
+gap year|szabadév (egyetem előtt)|GEP JÍR|B2|🌍|I took a gap year.
 `;
