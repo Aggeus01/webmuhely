@@ -29,6 +29,8 @@ export const VOCAB_GROUPS = [
     { group: 'Természet', items: [
         { id: 'animals', name: 'Állatok', emoji: '🐾' },
         { id: 'nature', name: 'Természet, táj', emoji: '🌳' },
+        { id: 'garden', name: 'Kert, mezőgazdaság', emoji: '🌻' },
+        { id: 'space', name: 'Világűr, csillagászat', emoji: '🚀' },
         { id: 'weather', name: 'Időjárás, évszakok', emoji: '🌦️' },
     ] },
     { group: 'Város, utazás', items: [
@@ -42,6 +44,7 @@ export const VOCAB_GROUPS = [
     { group: 'Tanulás, munka, szabadidő', items: [
         { id: 'school', name: 'Iskola, tanulás', emoji: '🎒' },
         { id: 'work', name: 'Munka, foglalkozások', emoji: '💼' },
+        { id: 'office', name: 'Iroda, irodaszerek', emoji: '📎' },
         { id: 'tech', name: 'Technika, internet', emoji: '💻' },
         { id: 'social', name: 'Közösségi média, online élet', emoji: '📱' },
         { id: 'sport', name: 'Sport', emoji: '⚽' },
@@ -73,6 +76,9 @@ export const VOCAB_GROUPS = [
         { id: 'colours', name: 'Színek, formák, anyagok', emoji: '🎨' },
         { id: 'describe', name: 'Leíró szavak, ellentétek', emoji: '⚖️' },
         { id: 'tools', name: 'Szerszámok, barkácsolás, autó', emoji: '🔧' },
+        { id: 'grammarwords', name: 'Névmások, kérdőszók, elöljárók', emoji: '🧩' },
+        { id: 'adverbs', name: 'Határozószók (gyakran, alig…)', emoji: '⏩' },
+        { id: 'senses', name: 'Érzékek, hangok, szagok', emoji: '👃' },
     ] },
 ];
 
