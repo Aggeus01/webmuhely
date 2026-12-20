@@ -8,7 +8,10 @@ import { GENRES, parseBook } from './data/books/parse.js';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 // minden konyv legalabb 10 000 szo (a felhasznalo szabalya), A1-en is
-export const LENGTHS = { long: [12, '12 fejezet, kb. 10 000 szó'], longer: [16, '16 fejezet, kb. 14 000 szó'] };
+// konyvhossz szintenkent (a felhasznalo kerese): A1 10 000, A2 15 000, B1 25 000, B2 40 000, C1 60 000 szo.
+// [fejezetek szama, szo/fejezet] – a fejezetenkenti szoszamot a szerver is ugyanigy szamolja (edge: BOOK_SIZE)
+export const BOOK_SIZE = { A1: [12, 850], A2: [14, 1100], B1: [18, 1400], B2: [22, 1800], C1: [26, 2300] };
+export const sizeText = (lv) => { const [n, w] = BOOK_SIZE[lv] || BOOK_SIZE.A1; return `${n} fejezet, kb. ${(Math.round(n * w / 1000) * 1000).toLocaleString('hu-HU')} szó`; };
 const IDEAS = ['egy titokzatos sziget', 'elveszett kincs a nagyapa padlásán', 'robot, aki érezni tanul', 'nyomozás egy kisvárosi hotelben', 'barátság egy beszélő macskával', 'túlélés egy havas hegyen', 'időutazás egy régi órával', 'szellem az iskolában', 'első szerelem egy nyári táborban', 'űrhajó, ami eltéved'];
 
 const Clean = (t) => String(t || '').replace(/\r/g, '').split('\n').map(l => {
@@ -67,12 +70,12 @@ async function WriteNext(it) {
 }
 
 // teljes folyamat: terv + fejezetek. onStep(szoveg, kesz, osszes)
-export async function createBook({ level, genre, topic, length }, onStep) {
-    const n = LENGTHS[length]?.[0] || 12;
+export async function createBook({ level, genre, topic }, onStep) {
+    const n = (BOOK_SIZE[level] || BOOK_SIZE.A1)[0];
     onStep('Az AI megtervezi a könyvet: cím, szereplők, fejezetek…', 0, n + 1);
     const plan = await store.aiCall('gen_book_plan', { level, genre: GENRES[genre]?.[0] || genre, topic, chapters: n });
     if (!plan || !Array.isArray(plan.chapters) || !plan.chapters.length) throw new Error('Az AI nem küldött tervet, próbáld újra.');
-    const chapters = plan.chapters.slice(0, 16);
+    const chapters = plan.chapters.slice(0, 30);
     const vocab = (plan.vocab || []).map(v => [v.en, v.hu, v.ph].map(x => String(x || '').replace(/[|\n]/g, ' ').trim()).join('|')).join('\n');
     const it = await store.contentAdd({
         kind: 'book', level, topic: topic || GENRES[genre]?.[0] || '', title: String(plan.title || 'Untitled').slice(0, 120),
@@ -111,11 +114,11 @@ export function BookGenBox(box, { onDone, unfinished = [] } = {}) {
     }
     const isAdmin = user.role === 'admin';
     box.innerHTML = `<b><i class="fa-solid fa-wand-magic-sparkles text-danger me-1"></i>Új könyv AI-val</b>
-        <p class="small text-muted mb-2 mt-1">Válassz szintet, műfajt és hosszt, és az AI fejezetenként megír neked egy teljesen új könyvet, minden oldal után kérdéssel. Egy hosszú könyv 3–5 perc, maradj ezen az oldalon, amíg elkészül. ${isAdmin ? 'Adminként a könyved rögtön mindenkinek elérhető.' : 'Te rögtön olvashatod; a többiek az admin jóváhagyása után látják.'}</p>
+        <p class="small text-muted mb-2 mt-1">Válassz szintet és műfajt, és az AI fejezetenként megír neked egy teljesen új könyvet, minden oldal után kérdéssel. A hossz szintenként nő (A1 kb. 10 000, A2 15 000, B1 25 000, B2 40 000, C1 60 000 szó), egy könyv 4–15 perc; maradj ezen az oldalon, amíg elkészül. ${isAdmin ? 'Adminként a könyved rögtön mindenkinek elérhető.' : 'Te rögtön olvashatod; a többiek az admin jóváhagyása után látják.'}</p>
         <form class="row g-2 align-items-end" id="lp_bkgen">
             <div class="col-6 col-md-2"><label class="small text-muted">Szint</label><select class="form-select" name="level">${LEVELS.map(l => `<option ${l === user.level ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
             <div class="col-6 col-md-3"><label class="small text-muted">Műfaj</label><select class="form-select" name="genre">${Object.entries(GENRES).map(([k, g]) => `<option value="${k}">${esc(g[0])}</option>`).join('')}</select></div>
-            <div class="col-md-3"><label class="small text-muted">Hossz</label><select class="form-select" name="length">${Object.entries(LENGTHS).map(([k, l]) => `<option value="${k}" ${k === 'long' ? 'selected' : ''}>${esc(l[1])}</option>`).join('')}</select></div>
+            <div class="col-md-3"><label class="small text-muted">Hossz (a szinttől függ)</label><div class="form-control bg-light" id="lp_bk_size">${esc(sizeText(LEVELS.includes(user.level) ? user.level : 'A1'))}</div></div>
             <div class="col-md-4"><label class="small text-muted">Ötlet (nem kötelező)</label><input class="form-control" name="topic" maxlength="160" list="lp_bkideas" placeholder="pl. ${esc(IDEAS[0])}"><datalist id="lp_bkideas">${IDEAS.map(i => `<option value="${esc(i)}">`).join('')}</datalist></div>
             <div class="col-12"><button class="btn btn-lp"><i class="fa-solid fa-feather-pointed me-1"></i>Írd meg a könyvet</button></div>
         </form>
@@ -123,6 +126,7 @@ export function BookGenBox(box, { onDone, unfinished = [] } = {}) {
         ${unfinished.length ? `<div class="small mt-2 lp-bk-resume"><b>Félbemaradt könyveid:</b> ${unfinished.map(u => `<button class="btn btn-sm btn-outline-secondary ms-1 mb-1" data-resume="${esc(u.id)}"><i class="fa-solid fa-play me-1"></i>${esc(u.title)} (${u.meta?.done || 0}/${u.meta?.total || 0})</button>`).join('')}</div>` : ''}`;
     const st = box.querySelector('#lp_bkgen_st');
     const form = box.querySelector('#lp_bkgen');
+    form.level.addEventListener('change', () => { box.querySelector('#lp_bk_size').textContent = sizeText(form.level.value); });
     let busy = false;
     const Step = (txt, k, n) => {
         st.innerHTML = `<div class="small mb-1">${k < n ? '<i class="fa-solid fa-spinner fa-spin me-1"></i>' : '<i class="fa-solid fa-check text-success me-1"></i>'}${esc(txt)}</div>
@@ -154,7 +158,7 @@ export function BookGenBox(box, { onDone, unfinished = [] } = {}) {
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         const f = e.target;
-        Run(() => createBook({ level: f.level.value, genre: f.genre.value, topic: f.topic.value.trim(), length: f.length.value }, Step));
+        Run(() => createBook({ level: f.level.value, genre: f.genre.value, topic: f.topic.value.trim() }, Step));
     });
     box.querySelectorAll('[data-resume]').forEach(b => b.addEventListener('click', () => Run(() => continueBook(b.dataset.resume, Step))));
 }

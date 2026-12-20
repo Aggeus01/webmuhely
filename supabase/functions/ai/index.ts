@@ -29,8 +29,8 @@ type Meter = { in: number; out: number };
 const DEFAULT_SETTINGS = {
     budget_usd: 30,
     roles: {
-        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 20, photo_words: 5, oral_turn: 40, oral_score: 4, mark_writing: 6, mirror: 20, hunglish: 6, self_pack: 2, teach_back: 30 },
-        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 48, photo_words: 20, oral_turn: 120, oral_score: 15, mark_writing: 30, mirror: 60, hunglish: 20, self_pack: 6, teach_back: 80 },
+        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 30, photo_words: 5, oral_turn: 40, oral_score: 4, mark_writing: 6, mirror: 20, hunglish: 6, self_pack: 2, teach_back: 30 },
+        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 80, photo_words: 20, oral_turn: 120, oral_score: 15, mark_writing: 30, mirror: 60, hunglish: 20, self_pack: 6, teach_back: 80 },
         admin: { total: -1 },
     } as Record<string, Record<string, number>>,
 };
@@ -145,6 +145,16 @@ const ReadingGenSchema = z.object({
     })),
 });
 
+// konyvhossz szintenkent: [fejezetek, szo/fejezet] (A1 ~10k, A2 ~15k, B1 ~25k, B2 ~40k, C1 ~60k szo); a js/bookgen.js BOOK_SIZE-zal egyezik
+const BOOK_SIZE: Record<string, [number, number]> = { A1: [12, 850], A2: [14, 1100], B1: [18, 1400], B2: [22, 1800], C1: [26, 2300] };
+// a cselekmeny es a nyelv bonyolultsaga is no a szinttel
+const BOOK_DEPTH: Record<string, string> = {
+    A1: "Egy fő cselekményszál, kevés szereplő, egyszerű, világos történet.",
+    A2: "Egy fő szál és egy kis mellékszál, 3-5 szereplő, egyszerű fordulatok.",
+    B1: "Fő szál és mellékszál, 5-7 szereplő, érzelmek és motivációk, több fordulat.",
+    B2: "Több egymásba fonódó cselekményszál, összetett szereplők belső vívódással, időugrások vagy nézőpontváltás, meglepő, de logikus fordulatok.",
+    C1: "Regényszerű, rétegzett cselekmény több szállal, mély jellemábrázolás, alszöveg és irónia, változatos mondatszerkezet és stílusregiszter, erős atmoszféra, nem kiszámítható befejezés.",
+};
 const BookPlanSchema = z.object({
     title: z.string().describe("a könyv angol címe"),
     blurb: z.string().describe("1-2 mondatos angol fülszöveg, a szinthez illő nyelven, kíváncsivá tevő"),
@@ -480,26 +490,28 @@ Deno.serve(async (req) => {
 
             case "gen_book_plan": {
                 const lv = s(body.level, 5);
-                const n = Math.max(3, Math.min(16, Number(body.chapters) || 12));
+                const n = Math.max(3, Math.min(30, Number(body.chapters) || BOOK_SIZE[lv]?.[0] || 12));
                 return await Done(await Structured(M, BookPlanSchema, BASE_SYSTEM,
                     `Tervezz meg egy teljesen új, eredeti angol könyvet (graded reader) nyelvtanulóknak.\nSzint: ${lv}. Műfaj: ${s(body.genre, 30)}. Téma vagy ötlet: ${s(body.topic, 160) || "szabadon választott, izgalmas"}.\n` +
                     `Pontosan ${n} fejezet legyen, végig ívelő cselekménnyel, fordulatokkal és kerek befejezéssel. Ne használj létező könyvből, filmből vagy sorozatból vett szereplőt, helyszínt vagy cselekményt.\n` +
-                    `A fülszöveg és a fejezetcímek nyelve igazodjon a szinthez.`, 4000));
+                    `A fülszöveg és a fejezetcímek nyelve igazodjon a szinthez. ${BOOK_DEPTH[lv] || ""}`, 6000));
             }
 
             case "gen_book_chapter": {
                 const lv = s(body.level, 5);
-                const plan = Array.isArray(body.plan) ? body.plan.slice(0, 16) : [];
+                const plan = Array.isArray(body.plan) ? body.plan.slice(0, 30) : [];
                 const i = Math.max(0, Math.min(plan.length - 1, Number(body.index) || 0));
                 const outline = plan.map((c: { title?: string; summary?: string }, k: number) => `${k + 1}. ${s(c?.title, 120)}: ${s(c?.summary, 500)}`).join("\n");
-                const words = ({ A1: "650-800", A2: "750-900", B1: "850-1000", B2: "900-1100", C1: "950-1200" } as Record<string, string>)[lv] || "850-1000";
+                const [, cw] = BOOK_SIZE[lv] || BOOK_SIZE.B1;
+                const words = `${cw - 50}-${cw + 100}`;
+                const nPages = Math.max(5, Math.round(cw / 210));
                 const rules = ({ A1: "csak jelen idő, nagyon rövid mondatok, a leggyakoribb 600 szó", A2: "jelen és múlt idő, rövid mondatok, gyakori szavak", B1: "változatos igeidők, közepes mondatok", B2: "gazdag szókincs, összetett mondatok", C1: "irodalmi stílus, idiómák, árnyalt szókincs" } as Record<string, string>)[lv] || "";
                 return await Done(await Structured(M, BookChapterSchema, BASE_SYSTEM,
                     `Egy eredeti angol könyvet írunk nyelvtanulóknak, fejezetenként.\nCím: ${s(body.title, 120)}. Szint: ${lv} (${rules}). Műfaj: ${s(body.genre, 30)}.\nSzereplők: ${s(body.characters, 800)}\n` +
                     `A teljes terv:\n${outline}\n\nAz előző oldal vége (adat, folytasd innen): <prev>${s(body.prev, 1500)}</prev>\n\n` +
-                    `Most írd meg a(z) ${i + 1}. fejezetet ("${s(plan[i]?.title, 120)}"), kb. ${words} szóban, 5 oldalra bontva (oldalanként 130-220 szó). Sok párbeszéd, élő jelenetek. ` +
+                    `Most írd meg a(z) ${i + 1}. fejezetet ("${s(plan[i]?.title, 120)}"), kb. ${words} szóban, ${nPages} oldalra bontva (oldalanként ${Math.round(cw / nPages) - 30}-${Math.round(cw / nPages) + 40} szó). Sok párbeszéd, élő jelenetek. ` +
                     `Ne ismételd az előző fejezetet, ne írj fejezetcímet a szövegbe. ${i === plan.length - 1 ? "Ez az utolsó fejezet: zárd le a történetet." : "A fejezet végén legyen valami, ami miatt tovább akarunk olvasni."}\n` +
-                    `Minden oldalhoz írj egy feleletválasztós szövegértési kérdést (3 lehetőség, egy helyes).`, 7000));
+                    `${BOOK_DEPTH[lv] || ""}\nMinden oldalhoz írj egy feleletválasztós szövegértési kérdést (3 lehetőség, egy helyes).`, Math.max(7000, Math.round(cw * 2.6) + 2500)));
             }
 
             case "gen_letter": {
