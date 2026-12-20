@@ -37,6 +37,21 @@ import { TRANSLATOR_12 } from './c1_translator_12.js';
 import { TRANSLATOR_13 } from './c1_translator_13.js';
 import { TRANSLATOR_14 } from './c1_translator_14.js';
 import { TRANSLATOR_15 } from './c1_translator_15.js';
+import { TRANSLATOR_16 } from './c1_translator_16.js';
+import { TRANSLATOR_17 } from './c1_translator_17.js';
+import { TRANSLATOR_18 } from './c1_translator_18.js';
+import { TRANSLATOR_19 } from './c1_translator_19.js';
+import { TRANSLATOR_20 } from './c1_translator_20.js';
+import { TRANSLATOR_21 } from './c1_translator_21.js';
+import { TRANSLATOR_22 } from './c1_translator_22.js';
+import { TRANSLATOR_23 } from './c1_translator_23.js';
+import { TRANSLATOR_24 } from './c1_translator_24.js';
+import { TRANSLATOR_25 } from './c1_translator_25.js';
+import { TRANSLATOR_26 } from './c1_translator_26.js';
+import { TRANSLATOR_27 } from './c1_translator_27.js';
+import { TRANSLATOR_28 } from './c1_translator_28.js';
+import { TRANSLATOR_29 } from './c1_translator_29.js';
+import { TRANSLATOR_30 } from './c1_translator_30.js';
 import { BELL } from './a2_bell_1.js';
 import { BELL_2 } from './a2_bell_2.js';
 import { BELL_3 } from './a2_bell_3.js';
@@ -55,7 +70,7 @@ import { ISLAND_4 } from './b1_island_4.js';
 export const BOOKS = [{ ...FOG_LANE, src: FOG_LANE.src + FOG_LANE_2 + FOG_LANE_3 + FOG_LANE_4 }, { ...DRAGON_EGG, src: DRAGON_EGG.src + DRAGON_EGG_2 + DRAGON_EGG_3 },
     { ...ISLAND, src: ISLAND.src + ISLAND_2 + ISLAND_3 + ISLAND_4 + ISLAND_5 + ISLAND_6 + ISLAND_7 + ISLAND_8 + ISLAND_9 },
     { ...MEMORY, src: MEMORY.src + MEMORY_2 + MEMORY_3 + MEMORY_4 + MEMORY_5 + MEMORY_6 + MEMORY_7 + MEMORY_8 + MEMORY_9 + MEMORY_10 + MEMORY_11 + MEMORY_12 + MEMORY_13 + MEMORY_14 + MEMORY_15 },
-    { ...TRANSLATOR, src: TRANSLATOR.src + TRANSLATOR_2 + TRANSLATOR_3 + TRANSLATOR_4 + TRANSLATOR_5 + TRANSLATOR_6 + TRANSLATOR_7 + TRANSLATOR_8 + TRANSLATOR_9 + TRANSLATOR_10 + TRANSLATOR_11 + TRANSLATOR_12 + TRANSLATOR_13 + TRANSLATOR_14 + TRANSLATOR_15 },
+    { ...TRANSLATOR, src: TRANSLATOR.src + TRANSLATOR_2 + TRANSLATOR_3 + TRANSLATOR_4 + TRANSLATOR_5 + TRANSLATOR_6 + TRANSLATOR_7 + TRANSLATOR_8 + TRANSLATOR_9 + TRANSLATOR_10 + TRANSLATOR_11 + TRANSLATOR_12 + TRANSLATOR_13 + TRANSLATOR_14 + TRANSLATOR_15 + TRANSLATOR_16 + TRANSLATOR_17 + TRANSLATOR_18 + TRANSLATOR_19 + TRANSLATOR_20 + TRANSLATOR_21 + TRANSLATOR_22 + TRANSLATOR_23 + TRANSLATOR_30 + TRANSLATOR_24 + TRANSLATOR_25 + TRANSLATOR_26 + TRANSLATOR_27 + TRANSLATOR_28 + TRANSLATOR_29 },
     { ...BELL, src: BELL.src + BELL_2 + BELL_3 + BELL_4 },
     // hosszu olvasmanyok (long: true): ugyanaz az olvaso, de az Olvasas listaban is megjelennek
     R_A1_MARKET].map(parseBook);
