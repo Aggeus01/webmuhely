@@ -7,6 +7,12 @@ export const ART = {
             'A New Home': 'day city car figures', 'The Room at the Top': 'room fog lamp', 'Tom': 'day village sea figures', 'The Second Night': 'room night candle',
             'The Attic': 'attic piano candle', 'Footsteps': 'attic night ghost candle', "Rose's Story": 'attic piano ghost child', 'Mum and Dad': 'dusk house car figures',
             'Music Again': 'room piano figures', 'Winter': 'snow village sea house', 'The House on Fog Lane': 'day house birds figures',
+            'Book Two: The Light on the Rocks': 'night sea lighthouse', 'The Old Lighthouse': 'day sea lighthouse rock figures', 'Grandma Peg': 'kitchen figures',
+            'Footprints in the Sand': 'day sea lighthouse rock figures', 'Biscuit': 'fog sea lighthouse dog lampfigure', 'Questions': 'night room fire figures dog',
+            'The Newspaper': 'day room book figures', 'The Green Door': 'day sea lighthouse door figures', 'Inside the Tower': 'room lamp figures',
+            "Danny's Story": 'night sea lighthouse boat', "Grandma Peg's Secret": 'kitchen oldwoman figures', 'The Storm': 'storm sea lighthouse lightning',
+            'The Lamp': 'storm night lighthouse lampfigure', 'The Boat in the Fog': 'fog night sea boat lighthouse', 'The Truth': 'day room figures',
+            'Rose and Danny': 'room piano figures dog', 'Christmas on Fog Lane': 'snow night house lighthouse',
         },
     },
     'bk-a1-dragon-egg': {
