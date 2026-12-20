@@ -135,4 +135,5 @@ impulsive|meggondolatlan, hirtelen|IMPALSZIV|C1|⚡|It was an impulsive decision
 cautious|óvatos|KÓSÖSZ|C1|⚠️|Be cautious when you invest money.|reckless
 reckless|vakmerő, felelőtlen|REKLESZ|C1|🏎️|Reckless driving causes accidents.|careful
 vulnerable|sebezhető|VALNERÖBL|C1|🥀|She felt vulnerable and alone.
+miserable|nyomorult, boldogtalan|MIZERÖBL|B2|😢|The weather made me miserable.|cheerful
 `;

@@ -128,4 +128,33 @@ squat|házfoglalás; házfoglaló helyen lakik|SZKVOT|C1|🏚️|They lived in a
 homeowner|háztulajdonos|HÓUMÓUNER|C1|🔑|Most homeowners have a mortgage.
 downsize|kisebbe költözik|DAUNSZÁJZ|C1|📦|Now the kids have left, we're downsizing.
 housewarming|házavató|HAUSZVÓRMING|C1|🎉|We're having a housewarming party.
+cooker hood|páraelszívó|KUKER HUD|B2|🌬️|Turn on the cooker hood.
+freezer|fagyasztó|FRÍZER|A2|🧊|The ice cream is in the freezer.
+dryer|szárítógép|DRÁJER|B1|🌀|Put the clothes in the dryer.
+iron|vasaló|ÁJERN|A2|👔|The iron is hot.
+ironing board|vasalódeszka|ÁJERNING BÓRD|B1|👔|Fold the ironing board.
+bin|szemetes|BIN|A2|🗑️|Put it in the bin.
+broom|seprű|BRÚM|B1|🧹|Sweep the floor with a broom.
+sponge|szivacs|SZPANDZS|B1|🧽|Wash it with a sponge.
+cushion|díszpárna|KUSÖN|B1|🛋️|Put the cushions on the sofa.
+rug|kisszőnyeg|RAG|B1|🟫|A small rug by the bed.
+bookcase|könyvespolc|BUKKÉJSZ|A2|📚|A tall bookcase.
+bedside table|éjjeliszekrény|BEDSZÁJD TÉJBL|B1|🛏️|My phone is on the bedside table.
+chest of drawers|komód|CSESZT OV DRÓERZ|B1|🗄️|My socks are in the chest of drawers.
+coat hook|fogas|KÓUT HUK|B1|🧥|Hang your coat on the hook.
+doorbell|csengő|DÓRBEL|A2|🔔|The doorbell rang.
+letterbox|postaláda|LETERBOKSZ|B1|📬|There's a letter in the letterbox.
+doormat|lábtörlő|DÓRMET|B1|🟫|Wipe your feet on the doormat.
+corridor|folyosó|KORIDÓR|B1|🚪|Walk down the corridor.
+floorboard|padlódeszka|FLÓRBÓRD|B2|🪵|The floorboards creak.
+tile|csempe|TÁJL|B1|🟦|White tiles in the bathroom.
+wallpaper|tapéta|VÓLPÉJPER|B1|🖼️|New wallpaper in the bedroom.
+lock|zár; bezár|LOK|A2|🔒|Lock the door.
+doorknob|kilincs, ajtógomb|DÓRNOB|B1|🚪|Turn the doorknob.
+staircase|lépcsőház|SZTERKÉJSZ|B1|🪜|A wooden staircase.
+greenhouse|üvegház|GRÍNHAUSZ|B1|🌱|We grow tomatoes in the greenhouse.
+patio|terasz (kövezett)|PETIÓU|B1|🪴|We had lunch on the patio.
+swimming pool|úszómedence|SZVIMING PÚL|A2|🏊|The villa has a swimming pool.
+flatmate|lakótárs|FLETMÉJT|B1|🧑‍🤝‍🧑|My flatmate is from Spain.
+studio flat|garzonlakás|SZTJÚDIÓU FLET|B1|🏢|A small studio flat.
 `;

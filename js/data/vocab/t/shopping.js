@@ -119,4 +119,9 @@ warranty|garancia, jótállás|VORÖNTI|C1|📜|The warranty covers repairs for 
 counterfeit goods|hamisított áru|KAUNTERFIT GUDZ|C1|🎭|Customs seized counterfeit goods.
 bankrupt|csődbe ment|BENKRAPT|C1|📉|The company went bankrupt.
 mortgage|jelzáloghitel|MÓRGIDZS|C1|🏦|They paid off their mortgage.
+aisle|sor (polcok közt)|ÁJL|B1|🛍️|Milk is in aisle five.
+brand|márka|BREND|B1|🏷️|What's your favourite brand?
+second-hand|használt|SZEKEND HEND|B1|♻️|I bought a second-hand bike.|brand-new
+window-shopping|nézelődés (kirakatok)|VINDÓ SOPING|B2|🪟|We went window-shopping.
+out of stock|elfogyott|AUT OV SZTOK|B1|❌|Sorry, it's out of stock.|in stock
 `;

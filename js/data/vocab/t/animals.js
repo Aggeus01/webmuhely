@@ -143,4 +143,38 @@ extinction|kihalás|IKSZTINKSÖN|C1|🦤|Many species face extinction.
 poaching|orvvadászat|PÓUCSING|C1|🐘|Poaching threatens elephants.
 captive breeding|fogságban tenyésztés|KEPTIV BRÍDING|C1|🐼|Captive breeding saved the species.
 domesticate|háziasít|DÖMESZTIKÉJT|C1|🐕|Dogs were domesticated thousands of years ago.
+hamster|hörcsög|HEMSZTER|A2|🐹|My little brother has a hamster.
+goldfish|aranyhal|GÓULDFIS|A2|🐠|We have two goldfish.
+rat|patkány|RET|A2|🐀|A rat ran across the kitchen.
+gorilla|gorilla|GÖRILÖ|A2|🦍|The gorilla is very strong.
+panda|panda|PENDÖ|A2|🐼|Pandas eat bamboo.
+koala|koala|KÓUÁLÖ|A2|🐨|Koalas sleep most of the day.
+hippo|víziló|HIPÓU|A2|🦛|A hippo can be very dangerous.
+rhino|orrszarvú|RÁJNÓU|A2|🦏|The rhino has a big horn.
+leopard|leopárd|LEPERD|B1|🐆|A leopard climbed the tree.
+cheetah|gepárd|CSÍTÖ|B1|🐆|The cheetah is the fastest land animal.
+polar bear|jegesmedve|PÓULER BER|A2|🐻‍❄️|Polar bears live in the Arctic.
+seal|fóka|SZÍL|B1|🦭|A seal was lying on the rocks.
+jellyfish|medúza|DZSELIFIS|B1|🪼|I was stung by a jellyfish.
+lobster|homár|LOBSZTER|B1|🦞|Lobster is very expensive.
+oyster|osztriga|OJSZTER|B2|🦪|Oysters can make pearls.
+cockroach|csótány|KOKRÓUCS|B1|🪳|There's a cockroach in the kitchen!
+beetle|bogár|BÍTL|B1|🪲|A black beetle.
+ladybird|katicabogár|LÉJDIBÖRD|B1|🐞|A ladybird landed on my hand.
+caterpillar|hernyó|KETERPILER|B1|🐛|A caterpillar becomes a butterfly.
+wasp|darázs|VOSZP|B1|🐝|A wasp stung me.
+crow|varjú|KRÓU|B1|🐦‍⬛|A crow sat on the fence.
+sparrow|veréb|SZPERÓU|B1|🐦|Sparrows are small brown birds.
+stork|gólya|SZTÓRK|B1|🪿|Storks build nests on chimneys.
+goose|liba|GÚSZ|A2|🪿|Geese are very noisy.
+turkey|pulyka|TÖRKI|A2|🦃|The farmer has twenty turkeys.
+bull|bika|BUL|B1|🐂|Be careful of the bull!
+calf|borjú|KÁF|B1|🐄|The cow had a calf.
+foal|csikó|FÓUL|B2|🐴|The foal stood up an hour after birth.
+lamb|bárány|LEM|A2|🐑|The lambs were playing in the field.
+piglet|malacka|PIGLIT|B1|🐖|Five little piglets.
+mole|vakond|MÓUL|B2|🕳️|A mole dug holes in our garden.
+badger|borz|BEDZSER|B2|🦡|Badgers come out at night.
+otter|vidra|OTER|B2|🦦|Otters play in the river.
+beaver|hód|BÍVER|B2|🦫|Beavers build dams.
 `;

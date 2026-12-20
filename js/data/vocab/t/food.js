@@ -152,4 +152,40 @@ nibble|rágcsál, csipeget|NIBL|C1|🐭|She nibbled on a biscuit.
 feast|lakoma|FÍSZT|C1|🍗|They prepared a feast for the wedding.
 morsel|falat|MÓRSZL|C1|🍞|He didn't eat a morsel.
 condiment|ízesítő (ketchup, mustár)|KONDIMENT|C1|🧴|Ketchup and mustard are condiments.
+yoghurt|joghurt|JOGERT|A2|🥛|I eat yoghurt with honey.
+cream|tejszín|KRÍM|A2|🥛|Strawberries and cream.
+sour cream|tejföl|SZAUER KRÍM|B1|🥣|Hungarian dishes often have sour cream.
+cottage cheese|túró|KOTIDZS CSÍZ|B1|🧀|Túrós csusza is pasta with cottage cheese.
+roll|zsemle|RÓUL|A2|🥯|I bought six rolls.
+croissant|kifli, croissant|KRVÁSZON|A2|🥐|A coffee and a croissant, please.
+dumpling|galuska, gombóc|DAMPLING|B1|🥟|Chicken paprika with dumplings.
+stew|ragu, pörkölt|SZTJÚ|B1|🍲|Beef stew with potatoes.
+goulash|gulyás|GÚLES|A2|🍲|Goulash is a Hungarian soup.
+steak|steak, hússzelet|SZTÉJK|A2|🥩|How would you like your steak?
+burger|hamburger|BÖRGER|A1|🍔|A burger and chips.
+chips|sült krumpli|CSIPSZ|A1|🍟|Fish and chips.
+mashed potatoes|krumplipüré|MEST PÖTÉJTÓUZ|B1|🥔|Sausages with mashed potatoes.
+olive|olajbogyó|OLIV|A2|🫒|Greek salad with olives.
+avocado|avokádó|EVÖKÁDÓU|A2|🥑|Avocado on toast.
+broccoli|brokkoli|BROKÖLI|A2|🥦|Steamed broccoli.
+pea|borsó|PÍ|A2|🟢|Green peas.
+lentils|lencse|LENTILZ|B1|🫘|Lentil soup on New Year's Day.
+cauliflower|karfiol|KOLIFLAUER|B1|🥦|Cauliflower cheese.
+aubergine|padlizsán|ÓBERZSÍN|B1|🍆|Grilled aubergine.
+courgette|cukkini|KURZSET|B1|🥒|Courgette soup.
+radish|retek|REDIS|B1|🔴|Radishes are crunchy.
+celery|zeller|SZELÖRI|B1|🥬|Add some celery to the soup.
+poppy seed|mák|POPI SZÍD|B2|⚫|Poppy seed cake is a Hungarian favourite.
+walnut|dió|VÓLNAT|B1|🌰|Walnut cake.
+almond|mandula|ÁMÖND|B1|🌰|Almond milk.
+cinnamon|fahéj|SZINÖMÖN|B1|🍂|Apple pie with cinnamon.
+paprika|pirospaprika (őrölt)|PEPRÍKÖ|A2|🌶️|Hungarian paprika is famous.
+mustard|mustár|MASZTERD|B1|🌭|Sausage with mustard.
+mayonnaise|majonéz|MÉJÖNÉJZ|B1|🥚|Chips with mayonnaise.
+ketchup|ketchup|KECSAP|A2|🍅|Do you want ketchup?
+popcorn|pattogatott kukorica|POPKÓRN|A2|🍿|Popcorn at the cinema.
+muffin|muffin|MAFIN|A2|🧁|A chocolate muffin.
+doughnut|fánk|DÓUNAT|A2|🍩|A jam doughnut.
+lemonade|limonádé|LEMÖNÉJD|A2|🍋|Homemade lemonade.
+smoothie|turmix|SZMÚDZSI|B1|🥤|A banana smoothie.
 `;

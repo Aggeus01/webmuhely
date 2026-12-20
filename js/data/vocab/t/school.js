@@ -129,4 +129,24 @@ numerate|számolni tudó|NJÚMERÖT|C1|🔢|Employers want numerate graduates.
 aptitude|rátermettség|EPTITJÚD|C1|🎯|She has an aptitude for languages.
 proficient|jártas, gyakorlott|PRÖFISÖNT|C1|🏅|He's proficient in three languages.
 streaming|képesség szerinti csoportbontás|SZTRÍMING|C1|📊|Some schools use streaming in maths.
+kindergarten|óvoda|KINDERGÁRTN|A2|🧸|My daughter goes to kindergarten.
+nursery|bölcsőde|NÖRSZERI|B1|🍼|The baby goes to nursery.
+high school|középiskola (amerikai)|HÁJ SZKÚL|A2|🏫|She's in high school.
+schoolbag|iskolatáska|SZKÚLBEG|A1|🎒|My schoolbag is heavy.
+pencil case|tolltartó|PENSZL KÉJSZ|A1|✏️|Put your pens in your pencil case.
+sharpener|hegyező|SÁRPNER|A2|✏️|Can I borrow your sharpener?
+glue stick|ragasztóstift|GLÚ SZTIK|A2|🧴|A glue stick.
+calculator|számológép|KELKJULÉJTER|A2|🧮|You can use a calculator.
+textbook|tankönyv|TEKSZTBUK|A2|📘|Open your textbooks.
+workbook|munkafüzet|VÖRKBUK|A2|📒|Do exercise 3 in your workbook.
+library card|olvasójegy|LÁJBRERI KÁRD|B1|💳|I need a library card.
+playground|játszótér; iskolaudvar|PLÉJGRAUND|A2|🛝|The kids are in the playground.
+canteen|menza|KENTÍN|B1|🍽️|We eat lunch in the canteen.
+gym|tornaterem|DZSIM|A2|🏀|We have PE in the gym.
+report|bizonyítvány (iskolai)|RIPÓRT|B1|📄|I got a good school report.
+detention|bent tartás (büntetés)|DITENSÖN|B2|⏳|He got detention for being late.
+semester|félév|SZIMESZTER|B1|📆|The spring semester.
+foreign language|idegen nyelv|FORIN LENGVIDZS|A2|🌐|I'm learning a foreign language.
+literature|irodalom (tantárgy)|LITRÖCSER|B1|📚|We study Hungarian literature.
+IT|informatika|ÁJ TÍ|A2|💻|IT is my favourite subject.
 `;

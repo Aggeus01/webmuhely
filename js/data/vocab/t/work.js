@@ -125,4 +125,34 @@ bureaucracy|bürokrácia|BJUROKRÖSZI|C1|📑|Too much bureaucracy slows everyth
 workaholic|munkamániás|VÖRKÖHOLIK|C1|💼|He's a workaholic who never takes holidays.
 moonlight|mellékállást vállal (titokban)|MÚNLÁJT|C1|🌙|He moonlights as a taxi driver.
 gig economy|alkalmi munkákra épülő gazdaság|GIG IKONÖMI|C1|🚲|Delivery riders are part of the gig economy.
+accountant|könyvelő|ÖKAUNTÖNT|B1|🧮|My sister is an accountant.
+architect|építész|ÁRKITEKT|B1|📐|The architect designed our house.
+electrician|villanyszerelő|ILEKTRISÖN|B1|💡|Call an electrician.
+plumber|vízvezeték-szerelő|PLAMER|B1|🔧|The plumber fixed the pipe.
+carpenter|asztalos, ács|KÁRPINTER|B1|🪚|The carpenter made a table.
+cleaner|takarító|KLÍNER|A2|🧹|The cleaner comes on Fridays.
+gardener|kertész|GÁRDNER|A2|🌻|The gardener cut the grass.
+baker|pék|BÉJKER|A2|🥖|The baker starts work at 4 am.
+butcher|hentes|BUCSER|B1|🥩|The butcher sells fresh meat.
+postman|postás|PÓUSZTMÖN|A2|📮|The postman brought a parcel.
+soldier|katona|SZÓULDZSER|A2|💂|He's a soldier in the army.
+judge|bíró|DZSADZS|B1|🧑‍⚖️|The judge made a decision.
+vet|állatorvos|VET|A2|🐕|The vet looked at my cat.
+pharmacist|gyógyszerész|FÁRMÖSZISZT|B1|💊|Ask the pharmacist.
+psychologist|pszichológus|SZÁJKOLÖDZSISZT|B1|🧠|She works as a psychologist.
+translator|fordító|TRENSZLÉJTER|B1|🔁|She works as a translator.
+secretary|titkár(nő)|SZEKRETRI|A2|📋|The secretary answered the phone.
+security guard|biztonsági őr|SZIKJÚRITI GÁRD|B1|💂|The security guard checked our bags.
+flight attendant|légiutas-kísérő|FLÁJT ÖTENDÖNT|B1|🧑‍✈️|The flight attendant brought drinks.
+tour guide|idegenvezető|TÚR GÁJD|A2|🗺️|Our tour guide was very funny.
+lecturer|egyetemi oktató|LEKCSERER|B1|🎓|A university lecturer.
+civil servant|köztisztviselő|SZIVL SZÖRVÖNT|B2|🏛️|He's a civil servant.
+estate agent|ingatlanügynök|ISZTÉJT ÉJDZSENT|B2|🏠|An estate agent sold our flat.
+miner|bányász|MÁJNER|B1|⛏️|His grandfather was a miner.
+fisherman|halász|FISERMÖN|B1|🎣|The fisherman caught a big fish.
+cashier|pénztáros|KESÍR|A2|🧾|The cashier gave me my change.
+babysitter|bébiszitter|BÉJBISZITER|A2|👶|We need a babysitter for Saturday.
+model|modell|MODL|A2|📸|She works as a fashion model.
+photographer|fotós|FÖTOGRÖFER|A2|📷|A wedding photographer.
+designer|tervező|DIZÁJNER|B1|✏️|A graphic designer.
 `;

@@ -123,4 +123,5 @@ gaze|tekint, néz (hosszan)|GÉJZ|C1|👀|He gazed out of the window.
 glance|rápillant|GLÁNSZ|C1|👁️|She glanced at her watch.
 stagger|tántorog|SZTEGER|C1|🥴|He staggered home after the party.
 limp|biceg|LIMP|C1|🦯|He walked with a limp after the accident.
+bruise|zúzódás, kék folt|BRÚZ|B2|🟣|I have a bruise on my leg.
 `;

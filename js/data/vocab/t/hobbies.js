@@ -119,4 +119,19 @@ captivating|magával ragadó|KEPTIVÉJTING|C1|✨|A captivating performance.
 mediocre|középszerű|MÍDIÓUKER|C1|😐|The film was mediocre.|outstanding
 riveting|lebilincselő|RIVITING|C1|📖|A riveting thriller.
 tedious|unalmas, fárasztó|TÍDIÖSZ|C1|🥱|A long, tedious film.
+sewing|varrás|SZÓUING|B1|🪡|Sewing is my mum's hobby.
+embroidery|hímzés|IMBROJDERI|B2|🧵|Hungarian embroidery is beautiful.
+origami|origami|ORIGÁMI|B1|📄|She makes origami animals.
+model kit|makett|MODL KIT|B1|✈️|He builds model planes.
+video game|videojáték|VIDIÓU GÉJM|A2|🎮|He plays video games all day.
+karaoke|karaoke|KERIÓUKI|A2|🎤|We sang karaoke.
+cinema|mozi|SZINIMÖ|A1|🎬|Let's go to the cinema.
+quiz|kvíz|KVIZ|A2|❓|A pub quiz on Tuesday.
+crossword|keresztrejtvény|KROSZVÖRD|B1|📰|My grandpa does a crossword every day.
+sudoku|szudoku|SZUDÓUKU|B1|🔢|I do sudoku on the train.
+magic trick|bűvésztrükk|MEDZSIK TRIK|B1|🎩|He showed us a magic trick.
+picnic|piknik|PIKNIK|A2|🧺|We had a picnic in the park.
+barbecue|grillezés|BÁRBIKJÚ|A2|🍖|A barbecue in the garden.
+blog|blog|BLOG|A2|💻|She writes a travel blog.
+volunteering|önkéntes munka|VOLÖNTÍRING|B1|🤲|I do volunteering at weekends.
 `;
