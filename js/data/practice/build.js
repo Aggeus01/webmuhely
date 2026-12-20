@@ -12,6 +12,7 @@ const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 // determinisztikus keveres: a helyes valasz ne mindig ugyanott legyen, de minden betolteskor ugyanott maradjon
 const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const mix = (o, a, seed) => {
+    if (o[0] === 'True') return { o, a };   // igaz/hamis/nincs benne: fix sorrend
     const idx = o.map((_, i) => i);
     let h = hash(seed);
     for (let i = idx.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
