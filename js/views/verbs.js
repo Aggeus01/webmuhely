@@ -78,7 +78,7 @@ async function AddToGlossary(v) {
 function Shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
 
 // "bought" vagy "burnt / burned": barmelyik elfogadott
-function FormOk(form, val) {
+export function FormOk(form, val) {
     const n = norm(val);
     if (!n) return false;
     const opts = form.split('/').map(s => norm(s.replace(/[()]/g, '')));
@@ -135,4 +135,11 @@ function Practice(freq, known, redraw) {
     };
     Card();
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// szoszedet / ismetles: ha a szo rendhagyo ige (barmelyik alakja), visszaadja mind a harom alakot
+export function verbOf(word) {
+    const w = norm(String(word || '').replace(/^to\s+/i, ''));
+    if (!w) return null;
+    return VERBS.find(v => norm(v.v1) === w) || VERBS.find(v => [v.v2, v.v3].some(f => f.split('/').some(x => norm(x) === w))) || null;
 }

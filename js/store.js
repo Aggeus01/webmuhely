@@ -384,3 +384,23 @@ export async function slotCancel(id) {
     if (error) throw error;
     return data;
 }
+
+// ---------- kapcsolat, hibabejelentes ----------
+function DemoFeedback(db) { if (!db.feedback) db.feedback = []; return db.feedback; }
+export async function feedbackAdd(kind, message, page) {
+    if (DEMO_MODE) { const db = DemoDb(); const r = { id: Uid(), user_id: me.id, kind, message, page, status: 'új', created_at: Now() }; DemoFeedback(db).push(r); DemoSave(db); return r; }
+    const { data, error } = await sb.from('feedback').insert({ kind, message, page }).select().single();
+    if (error) throw error;
+    return data;
+}
+export async function feedbackList() {
+    if (DEMO_MODE) { const db = DemoDb(); return DemoFeedback(db).filter(f => me.role === 'admin' || f.user_id === me.id).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
+    const { data, error } = await sb.from('feedback').select('*').order('created_at', { ascending: false });
+    if (error) throw error;
+    return data;
+}
+export async function feedbackSetStatus(id, status) {
+    if (DEMO_MODE) { const db = DemoDb(); const f = DemoFeedback(db).find(x => x.id === id); if (f) f.status = status; DemoSave(db); return f; }
+    const { error } = await sb.from('feedback').update({ status }).eq('id', id);
+    if (error) throw error;
+}
