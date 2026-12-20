@@ -265,6 +265,7 @@ table.lp-table th { background: var(--ink-2); color: #fff; font-weight: 600; }
 .lp-pl-start, .lp-pl-answers { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .lp-pl-opt { text-align: left; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--ink-2); border-radius: 4px; padding: 12px 14px; font-size: 16px; transition: border-color .15s, background .15s; }
 .lp-pl-opt:hover, .lp-pl-opt:focus { border-left-color: var(--red); background: #fafbfc; }
+.lp-pl-start .lp-pl-opt b { display: block; }
 .lp-pl-opt small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
 .lp-pl-q { font-size: 20px; font-weight: 600; margin: 6px 0 14px; }
 .lp-pl-level { font-size: 34px; font-weight: 700; margin-top: 4px; }
@@ -319,7 +320,7 @@ button.lp-tile { width: 100%; }
 
 /* ---------- tipikus magyar hibak ---------- */
 .lp-hm-gap { color: var(--red); font-weight: 700; }
-.lp-pl-opt > small { display: inline-block; width: 22px; color: var(--muted); font-size: 12px; margin: 0 6px 0 0; }
+.lp-pl-answers .lp-pl-opt > small { display: inline-block; width: 22px; color: var(--muted); font-size: 12px; margin: 0 6px 0 0; }
 .lp-pl-opt.right { border-color: var(--green); border-left-color: var(--green); background: #ebfbee; font-weight: 700; }
 .lp-pl-opt.wrong { border-color: #ffa8a8; border-left-color: var(--red); background: #fff5f5; }
 .lp-pl-opt.dim { opacity: .55; }
@@ -603,3 +604,11 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 /* Tananyag oldal: csoportos attekinto */
 .lp-hub-sec { margin-bottom: 14px; }
 .lp-hub-sec h3 { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
+
+/* tanari konyvszerkeszto: borito- es fejezetkep-valaszto */
+.lp-ed-cover { display: flex; gap: 18px; align-items: flex-start; }
+.lp-ed-cover-prev { flex: 0 0 160px; width: 160px; }
+.lp-ed-ch { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #eee; }
+.lp-ed-ch-img { flex: 0 0 160px; width: 160px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+.lp-ed-ch-img svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 575px) { .lp-ed-cover { flex-direction: column; align-items: center; } .lp-ed-ch-img { flex-basis: 110px; width: 110px; } }

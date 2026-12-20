@@ -44,7 +44,7 @@ const PrevTail = (src) => { const t = String(src).replace(/^\?.*$/gm, '').replac
 // a bankbeli tetelbol olvashato konyv
 export function bookFromItem(it) {
     const d = it.data || {};
-    return parseBook({ id: 'ai-' + it.id, level: it.level, genre: d.genre || 'adventure', icon: GENRES[d.genre]?.[1], title: it.title, blurb: d.blurb || '', vocab: d.vocab || '', src: d.src || '', ai: true, status: it.status, unfinished: (d.meta?.done || 0) < (d.meta?.total || 0) });
+    return parseBook({ id: 'ai-' + it.id, level: it.level, genre: d.genre || 'adventure', icon: GENRES[d.genre]?.[1], title: it.title, blurb: d.blurb || '', vocab: d.vocab || '', src: d.src || '', ai: true, teacher: !!d.teacher, art: { ...(d.meta?.art || {}), ...(d.art || {}) }, status: it.status, unfinished: (d.meta?.done || 0) < (d.meta?.total || 0) });
 }
 
 export async function loadAiBook(bookId) {

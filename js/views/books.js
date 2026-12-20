@@ -7,7 +7,7 @@ import { setAiContext } from '../ai.js';
 import { BOOKS } from '../data/books/index.js';
 import { GENRES } from '../data/books/parse.js';
 import { ART } from '../data/books/art.js';
-import { scene, cover, GENRE_SCENE } from '../bookart.js';
+import { scene, cover, GENRE_SCENE, imageSvg } from '../bookart.js';
 import { BookGenBox, aiBookList, loadAiBook } from '../bookgen.js';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -16,8 +16,9 @@ const Load = id => { try { return JSON.parse(localStorage.getItem(KEY(id))) || {
 const Store = (id, st) => localStorage.setItem(KEY(id), JSON.stringify(st));
 const Paras = (t, drop) => esc(t).split(/\n\s*\n/).map((p, i) => `<p${drop && i === 0 ? ' class="lp-drop"' : ''}>${p.replace(/\n/g, ' ')}</p>`).join('');
 const coverCache = new Map();
-const Cover = b => { if (!coverCache.has(b.id)) coverCache.set(b.id, cover(b, ART[b.id] || {})); return coverCache.get(b.id); };
-const ChapterScene = (b, ch) => scene((ART[b.id]?.ch || {})[ch] || GENRE_SCENE[b.genre] || 'day hills', { seed: b.id + ch, label: ch });
+const ArtOf = b => ART[b.id] || b.art || {};
+const Cover = b => { const a0 = b.art || {}, k = [b.id, b.title, b.genre, a0.cover, a0.colors, a0.imgTitle, a0.img?.length].join('|'); if (!coverCache.has(k)) coverCache.set(k, cover(b, ArtOf(b))); return coverCache.get(k); };
+const ChapterScene = (b, ch) => { const a = ArtOf(b), img = a.chImg?.[ch]; return img ? imageSvg(img, 800, 450, ch) : scene((a.ch || {})[ch] || GENRE_SCENE[b.genre] || 'day hills', { seed: b.id + ch, label: ch }); };
 const Genre = g => GENRES[g]?.[0] || '';
 const Pct = (b, st) => b.pages ? Math.round(100 * Math.min(Math.max(st.page, 0), b.pages.length) / b.pages.length) : 0;
 const ReadLabel = st => st.done ? 'Újraolvasom' : st.page > 0 ? 'Folytatom' : 'Olvasom';
@@ -99,7 +100,7 @@ export function viewBooks(main) {
         const rows = (await aiBookList()).filter(r => r.meta);
         ai = rows.filter(r => r.meta.done >= r.meta.total || r.created_by === user?.id).map(r => ({
             id: 'ai-' + r.id, level: r.level, genre: r.meta.genre, title: r.title, blurb: r.meta.blurb, words: r.meta.words || 0, chN: r.meta.done,
-            ai: true, status: r.status, mine: r.created_by === user?.id, unfinished: r.meta.done < r.meta.total, empty: !r.meta.done, meta: r.meta,
+            ai: true, art: r.meta.art, status: r.status, mine: r.created_by === user?.id, unfinished: r.meta.done < r.meta.total, empty: !r.meta.done, meta: r.meta,
         }));
         Draw();
         if (withBox) Gen();
@@ -163,8 +164,8 @@ export async function viewBook(main, id) {
         main.innerHTML = Shell(`<div class="lp-book-title">
             <div class="text-uppercase small text-muted" style="letter-spacing:3px">${esc(Genre(b.genre))} · ${esc(b.level)}</div>
             <h1>${esc(b.title)}</h1>
-            <div class="lp-book-imprint">${b.ai ? 'AI-val írt könyv · LinguaPort' : 'LinguaPort Originals'}</div>
-            <div class="lp-book-art">${scene((ART[b.id] || {}).cover || GENRE_SCENE[b.genre] || 'day hills', { seed: b.id + 'title', label: b.title })}</div>
+            <div class="lp-book-imprint">${b.teacher ? 'Tanári könyv · LinguaPort' : b.ai ? 'AI-val írt könyv · LinguaPort' : 'LinguaPort Originals'}</div>
+            <div class="lp-book-art">${ArtOf(b).img ? imageSvg(ArtOf(b).img, 800, 450, b.title) : scene(ArtOf(b).cover || GENRE_SCENE[b.genre] || 'day hills', { seed: b.id + 'title', label: b.title })}</div>
             <h3 class="lp-toc-h">Tartalom</h3>
             <ol class="lp-toc">${b.chapters.map(c => `<li data-go="${chStart[c] ?? 0}" role="button"><span>${esc(c)}</span><span class="lp-toc-dots"></span><span>${(chStart[c] ?? 0) + 1}</span></li>`).join('')}</ol>
             <div class="d-flex justify-content-between mt-4">
