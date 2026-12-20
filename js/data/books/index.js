@@ -8,6 +8,17 @@ import { MEMORY } from './b2_memory_1.js';
 import { MEMORY_2 } from './b2_memory_2.js';
 import { MEMORY_3 } from './b2_memory_3.js';
 import { MEMORY_4 } from './b2_memory_4.js';
+import { MEMORY_5 } from './b2_memory_5.js';
+import { MEMORY_6 } from './b2_memory_6.js';
+import { MEMORY_7 } from './b2_memory_7.js';
+import { MEMORY_8 } from './b2_memory_8.js';
+import { MEMORY_9 } from './b2_memory_9.js';
+import { MEMORY_10 } from './b2_memory_10.js';
+import { MEMORY_11 } from './b2_memory_11.js';
+import { MEMORY_12 } from './b2_memory_12.js';
+import { MEMORY_13 } from './b2_memory_13.js';
+import { MEMORY_14 } from './b2_memory_14.js';
+import { MEMORY_15 } from './b2_memory_15.js';
 import { TRANSLATOR } from './c1_translator_1.js';
 import { TRANSLATOR_2 } from './c1_translator_2.js';
 import { TRANSLATOR_3 } from './c1_translator_3.js';
@@ -30,7 +41,7 @@ import { ISLAND_4 } from './b1_island_4.js';
 
 export const BOOKS = [FOG_LANE, { ...DRAGON_EGG, src: DRAGON_EGG.src + DRAGON_EGG_2 + DRAGON_EGG_3 },
     { ...ISLAND, src: ISLAND.src + ISLAND_2 + ISLAND_3 + ISLAND_4 + ISLAND_5 + ISLAND_6 + ISLAND_7 + ISLAND_8 + ISLAND_9 },
-    { ...MEMORY, src: MEMORY.src + MEMORY_2 + MEMORY_3 + MEMORY_4 },
+    { ...MEMORY, src: MEMORY.src + MEMORY_2 + MEMORY_3 + MEMORY_4 + MEMORY_5 + MEMORY_6 + MEMORY_7 + MEMORY_8 + MEMORY_9 + MEMORY_10 + MEMORY_11 + MEMORY_12 + MEMORY_13 + MEMORY_14 + MEMORY_15 },
     { ...TRANSLATOR, src: TRANSLATOR.src + TRANSLATOR_2 + TRANSLATOR_3 + TRANSLATOR_4 + TRANSLATOR_5 },
     { ...BELL, src: BELL.src + BELL_2 + BELL_3 + BELL_4 },
     // hosszu olvasmanyok (long: true): ugyanaz az olvaso, de az Olvasas listaban is megjelennek
