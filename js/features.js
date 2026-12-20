@@ -6,30 +6,30 @@
 //   roles        -> csak ezeknek a szerepkoroknek (pl. Tanari)
 //   badge        -> a menupont mellett szamlalo ('due' = esedekes szavak, 'hw' = hazi)
 export const FEATURES = [
-    { id: 'plus', label: 'Csak nálunk', icon: 'fa-star', href: '#/plus', paths: ['/plus'] },
-    { id: 'homework', label: 'Házi', icon: 'fa-thumbtack', href: '#/homework', paths: ['/homework'], badge: 'hw' },
+    { id: 'plus', label: 'Csak nálunk', icon: 'fa-star', href: '#/plus', paths: ['/plus'], desc: 'AI vizsgáztató, jegybecslés, párbaj és a többi' },
+    { id: 'homework', label: 'Házi', icon: 'fa-thumbtack', href: '#/homework', paths: ['/homework'], badge: 'hw', desc: 'amit a tanárod kiosztott' },
     { id: 'learn', label: 'Tananyag', icon: 'fa-graduation-cap', href: '#/learn', paths: ['/learn', '/m/'] },
-    { id: 'reels', label: 'Reels', icon: 'fa-clapperboard', href: '#/reels', paths: ['/reels'] },
-    { id: 'books', label: 'Könyvtár', icon: 'fa-book-open-reader', href: '#/books', paths: ['/books', '/book/'] },
-    { id: 'vocab', label: 'Szavak témánként', icon: 'fa-shapes', href: '#/vocab', paths: ['/vocab'] },
-    { id: 'glossary', label: 'Szószedet', icon: 'fa-book', href: '#/glossary', paths: ['/glossary'] },
-    { id: 'review', label: 'Ismétlés', icon: 'fa-repeat', href: '#/review', paths: ['/review'], badge: 'due' },
-    { id: 'course', label: 'Nyelvtan', icon: 'fa-spell-check', href: '#/course', paths: ['/course'] },
-    { id: 'gram', label: 'Nyelvtan: szabad gyakorlás', icon: 'fa-dumbbell', href: '#/gram', paths: ['/gram'], menu: false },
-    { id: 'drill', label: 'Gyakorló', icon: 'fa-infinity', href: '#/drill', paths: ['/drill'] },
-    { id: 'listening', label: 'Hallás', icon: 'fa-headphones', href: '#/listening', paths: ['/listening', '/m/l-'] },
-    { id: 'speak', label: 'Beszéd', icon: 'fa-microphone-lines', href: '#/speak', paths: ['/speak'] },
-    { id: 'verbs', label: 'Igék', icon: 'fa-list-ol', href: '#/verbs', paths: ['/verbs'] },
-    { id: 'hm', label: 'Magyar hibák', icon: 'fa-flag', href: '#/hm', paths: ['/hm'] },
-    { id: 'mistakes', label: 'Hibáim', icon: 'fa-bug', href: '#/mistakes', paths: ['/mistakes'] },
-    { id: 'exams', label: 'Vizsgák', icon: 'fa-award', href: '#/exams', paths: ['/exams', '/exam/'] },
-    { id: 'booking', label: 'Órafoglalás', icon: 'fa-calendar-days', href: '#/booking', paths: ['/booking'] },
+    { id: 'reels', label: 'Reels', icon: 'fa-clapperboard', href: '#/reels', paths: ['/reels'], desc: 'rövid tanító videók: drámák, magyar hibák, a nap szava' },
+    { id: 'books', label: 'Könyvtár', icon: 'fa-book-open-reader', href: '#/books', paths: ['/books', '/book/'], desc: 'hosszú könyvek lapozós olvasóval, oldalankénti kérdéssel' },
+    { id: 'vocab', label: 'Szavak témánként', icon: 'fa-shapes', href: '#/vocab', paths: ['/vocab'], desc: '26 téma, több mint 1200 alapszó kiejtéssel, gyakorlóval' },
+    { id: 'glossary', label: 'Szószedet', icon: 'fa-book', href: '#/glossary', paths: ['/glossary'], desc: 'a saját szavaid, magyaros kiejtéssel' },
+    { id: 'review', label: 'Ismétlés', icon: 'fa-repeat', href: '#/review', paths: ['/review'], badge: 'due', desc: 'ami ma esedékes, hogy ne felejtsd el' },
+    { id: 'course', label: 'Nyelvtan tanfolyam', icon: 'fa-spell-check', href: '#/course', paths: ['/course'], desc: 'lépésről lépésre, szintenként, rengeteg gyakorlással' },
+    { id: 'gram', label: 'Nyelvtan: szabad gyakorlás', short: 'Szabad gyakorlás témánként', icon: 'fa-dumbbell', href: '#/gram', paths: ['/gram'], desc: 'bármelyik igeidő, feltételes, műveltetés: mindig új feladat' },
+    { id: 'drill', label: 'Mondatgyakorló', icon: 'fa-infinity', href: '#/drill', paths: ['/drill'], desc: 'végtelen mondatgyakorló: szórend, kérdés, összetett mondat' },
+    { id: 'listening', label: 'Hallás', icon: 'fa-headphones', href: '#/listening', paths: ['/listening', '/m/l-'], desc: 'párbeszédek brit és amerikai hangon, kérdésekkel' },
+    { id: 'speak', label: 'Beszéd', icon: 'fa-microphone-lines', href: '#/speak', paths: ['/speak'], desc: 'vizsgatémák időre, képleírás, szerepjáték' },
+    { id: 'verbs', label: 'Igék', icon: 'fa-list-ol', href: '#/verbs', paths: ['/verbs'], desc: 'go – went – gone: lista kiejtéssel, gyakorló' },
+    { id: 'hm', label: 'Magyar hibák', icon: 'fa-flag', href: '#/hm', paths: ['/hm'], desc: 'to/for, which/what, make/do, hamis barátok' },
+    { id: 'mistakes', label: 'Hibáim', icon: 'fa-bug', href: '#/mistakes', paths: ['/mistakes'], desc: 'a hibáidból összerakott gyakorlás' },
+    { id: 'exams', label: 'Vizsgák', icon: 'fa-award', href: '#/exams', paths: ['/exams', '/exam/'], desc: 'próbavizsgák és vizsgagyakorló feladatok' },
+    { id: 'booking', label: 'Órafoglalás', icon: 'fa-calendar-days', href: '#/booking', paths: ['/booking'], desc: 'órát foglalhatsz a tanárodhoz' },
     { id: 'editor', label: 'Szerkesztő', icon: 'fa-pen-to-square', href: '#/editor', paths: ['/editor'], roles: ['teacher', 'admin'] },
     { id: 'teacher', label: 'Tanári', icon: 'fa-chalkboard-user', href: '#/teacher', paths: ['/teacher'], roles: ['teacher', 'admin'] },
     { id: 'bank', label: 'Közös feladatbank (AI-val új anyag kérése)', icon: 'fa-layer-group', href: '#/bank/reading', paths: ['/bank'], menu: false },
     { id: 'placement', label: 'Szintfelmérő', icon: 'fa-gauge-high', href: '#/placement', paths: ['/placement'], menu: false },
-    { id: 'journal', label: 'Napló', icon: 'fa-feather-pointed', href: '#/journal', paths: ['/journal'] },
-    { id: 'photo', label: 'Fotóból szókártya', icon: 'fa-camera', href: '#/photo', paths: ['/photo'], menu: false },
+    { id: 'journal', label: 'Napló', icon: 'fa-feather-pointed', href: '#/journal', paths: ['/journal'], desc: 'minden nap pár mondat angolul, AI-javítással' },
+    { id: 'photo', label: 'Fotóból szókártya', icon: 'fa-camera', href: '#/photo', paths: ['/photo'], menu: false, desc: 'fotózz le egy táblát, és az AI kigyűjti a szavakat' },
     { id: 'stress', label: 'Vizsgastressz-tréner', icon: 'fa-heart-pulse', href: '#/stress', paths: ['/stress'], menu: false },
     { id: 'report', label: 'Heti jelentés', icon: 'fa-chart-line', href: '#/report', paths: ['/report'], menu: false },
     { id: 'oral', label: 'AI szóbeli vizsgáztató', icon: 'fa-user-tie', href: '#/oral', paths: ['/oral'], menu: false },
@@ -43,6 +43,34 @@ export const FEATURES = [
     { id: 'teach', label: 'Fordított óra', icon: 'fa-person-chalkboard', href: '#/teach', paths: ['/teach'], menu: false },
     { id: 'ai', label: 'AI segítő (lebegő gomb)', icon: 'fa-robot', href: '', paths: [], menu: false },
 ];
+
+// A felso menu csoportjai (legordulo almenuk). Egy elem: funkcio-azonosito (a FEATURES-bol, a lathatosag
+// azzal egyutt allithato) vagy { href, icon, label, feat, desc } egy alutvonalhoz (feat: melyik funkcio lathatosaga
+// vonatkozik ra). Ami FEATURES-elem menu: true, de egyik csoportban sincs, az "Egyéb" ala kerul, igy nem vesz el.
+export const MENU_GROUPS = [
+    { id: 'learn', label: 'Tananyag', icon: 'fa-graduation-cap', wide: true, sections: [
+        { name: 'Nyelvtan', icon: 'fa-spell-check', items: [
+            'course', 'gram', 'drill', 'verbs', 'hm'] },
+        { name: 'Szavak, ismétlés', icon: 'fa-book', items: [
+            'vocab', 'glossary', 'review', 'mistakes', 'photo'] },
+        { name: 'Készségek', icon: 'fa-headphones', items: [
+            'listening', 'speak',
+            { href: '#/learn/writing', icon: 'fa-envelope-open-text', label: 'Levélírás', feat: 'learn', desc: 'panasz, foglalás, állás: mintalevelek, AI-javítás' },
+            'journal'] },
+        { name: 'Olvasás, videó', icon: 'fa-book-open', items: [
+            'books',
+            { href: '#/learn/reading', icon: 'fa-book-open', label: 'Rövid olvasmányok', feat: 'learn', desc: 'történetek és cikkek A1–C1, kérdésekkel' },
+            'reels'] },
+    ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden tananyag egy oldalon', feat: 'learn' } },
+    { id: 'exam', label: 'Vizsga', icon: 'fa-award', sections: [
+        { items: ['exams', 'plus', 'sim', 'predict', 'oral', 'stress', 'placement'] },
+    ] },
+    { id: 'lessons', label: 'Órák', icon: 'fa-chalkboard', sections: [
+        { items: ['homework', 'booking', 'teacher', 'editor'] },
+    ] },
+];
+// ami kulon, csoport nelkul all a felso sorban (a napi ismetles a szamlalojaval)
+export const MENU_TOP = [];
 
 // az utvonalhoz tartozo funkcio (a leghosszabb illeszkedo elotag nyer, pl. /m/l- a Hallas, /m/ a Tananyag)
 export function featureOfPath(path) {
@@ -72,4 +100,31 @@ export function featureOn(id, user, settings, mine) {
     if (planOf(settings, mine)?.modules?.[id] === false) return false;
     const byRole = settings?.modules?.[user.role]?.[id];
     return byRole !== false;
+}
+
+// A menu felepitese a lathatosag szerint: [{ id, label, icon, wide, sections: [{ name, icon, items: [{ href, icon, label, desc, badge }] }], foot }]
+// es a csoport nelkuli elemek. Ures csoport nem jelenik meg.
+export function menuModel(user, settings, mine) {
+    const byId = Object.fromEntries(FEATURES.map(f => [f.id, f]));
+    const used = new Set();
+    const res = (it) => {
+        if (typeof it === 'string') {
+            const f = byId[it];
+            used.add(it);
+            if (!f || !featureOn(f.id, user, settings, mine)) return null;
+            return { href: f.href, icon: f.icon, label: f.short || f.label, desc: f.desc || '', badge: f.badge };
+        }
+        if (it.feat && !featureOn(it.feat, user, settings, mine)) return null;
+        return { ...it };
+    };
+    const groups = MENU_GROUPS.map(g => ({
+        ...g,
+        sections: g.sections.map(s => ({ ...s, items: s.items.map(res).filter(Boolean) })).filter(s => s.items.length),
+        foot: g.foot ? res(g.foot) : null,
+    }));
+    const top = MENU_TOP.map(res).filter(Boolean);
+    // amit nem soroltunk be sehova, de menupont: "Egyéb" csoport (pl. egy kesobb felvett uj funkcio)
+    const rest = FEATURES.filter(f => f.menu !== false && f.href && !used.has(f.id) && f.id !== 'learn').map(f => res(f.id)).filter(Boolean);
+    if (rest.length) groups.push({ id: 'other', label: 'Egyéb', icon: 'fa-ellipsis', sections: [{ items: rest }] });
+    return { groups: groups.filter(g => g.sections.length), top };
 }

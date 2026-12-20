@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import { esc, toast, norm, speak, listen, canListen } from '../ui.js';
 import { setAiContext } from '../ai.js';
-import { makeSentence, TOPICS, LEVEL_INFO } from '../data/sentgen.js';
+import { makeSentence, TOPICS, LEVEL_INFO, LEVEL_CODES } from '../data/sentgen.js';
 
 const MODES = [['order', 'Rakd sorba', 'fa-arrows-left-right'], ['dictation', 'Hallás után', 'fa-headphones'], ['speak', 'Mondd ki', 'fa-microphone']];
 const LV = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
@@ -40,7 +40,7 @@ export async function viewDrill(main, topicArg) {
             <div class="d-flex flex-wrap gap-2 mb-2">${Object.entries(TOPICS).map(([k, t]) => `<a class="btn btn-sm ${k === topic ? 'btn-ink' : 'btn-outline-secondary'}" href="#/drill/${k}"><i class="fa-solid ${t.icon} me-1"></i>${t.name}</a>`).join('')}</div>
             <div class="d-flex flex-wrap gap-3 align-items-center">
                 <div class="btn-group btn-group-sm">${MODES.map(([k, l, ic]) => `<button class="btn btn-outline-secondary ${k === mode ? 'active' : ''}" data-mode="${k}" ${k === 'speak' && !canListen() ? 'disabled title="Ez a böngésző nem tud beszédet felismerni"' : ''}><i class="fa-solid ${ic} me-1"></i>${l}</button>`).join('')}</div>
-                <div class="d-flex align-items-center gap-1"><span class="small text-muted">Nehézség:</span>${[1, 2, 3, 4, 5].map(n => `<button class="btn btn-sm lp-lvbtn ${n === level ? 'btn-lp' : 'btn-light'}" data-lv="${n}" title="${LEVEL_INFO[n]}">${n}</button>`).join('')}</div>
+                <div class="d-flex align-items-center gap-1"><span class="small text-muted">Szint:</span>${[1, 2, 3, 4, 5].map(n => `<button class="btn btn-sm lp-lvbtn ${n === level ? 'btn-lp' : 'btn-light'}" data-lv="${n}" title="${LEVEL_INFO[n]}">${LEVEL_CODES[n]}</button>`).join('')}</div>
             </div>
             <div class="small text-muted mt-1" id="lp_lvinfo">${LEVEL_INFO[level]}${topic !== 'mixed' && topic !== 'compound' ? '' : ''}</div>
         </div>
@@ -74,11 +74,13 @@ export async function viewDrill(main, topicArg) {
     function Show() {
         checked = false;
         built = [];
-        pool = Shuffle(cur.tiles.map((w, i) => ({ w: i === 0 && !/^(I|I'm|Anna|Tom|London)$/.test(w) && !/^I /.test(w) ? w.charAt(0).toLowerCase() + w.slice(1) : w, id: i })));
+        // a mondatkezdo nagybetu elarulna a sorrendet: kisbetuvel mutatjuk (kiveve I es a nevek)
+        const starts = cur.starts || [0];
+        pool = Shuffle(cur.tiles.map((w, i) => ({ w: starts.includes(i) && !/^(I|I'm|I'd|I've|Anna|Tom|London)[.,?]?$/.test(w) && !/^I /.test(w) ? w.charAt(0).toLowerCase() + w.slice(1) : w, id: i })));
         // ha veletlenul eppen jo sorrendben jott, keverjuk ujra
         if (pool.length > 2 && pool.every((t, i) => t.id === i)) pool.reverse();
         const box = document.getElementById('lp_drill');
-        const end = cur.text.slice(-1);
+        const end = cur.end ?? cur.text.slice(-1);
         if (mode === 'order') {
             box.innerHTML = `<div class="small text-muted mb-1">Rakd helyes sorrendbe a szavakat!</div>${HintHtml()}
                 <div class="lp-built" id="lp_built" aria-label="A mondatod"></div><div class="lp-end">${esc(end)}</div>
@@ -176,10 +178,10 @@ export async function viewDrill(main, topicArg) {
         document.getElementById('lp_dres').innerHTML = `<div class="lp-drill-res ${ok ? 'ok' : 'bad'}">
             <div class="fw-bold">${ok ? (hinted ? '<i class="fa-solid fa-check"></i> Jó, súgóval' : `<i class="fa-solid fa-check"></i> Tökéletes!${stats.streak >= 3 ? ` ${stats.streak} egymás után!` : ''}`) : '<i class="fa-solid fa-xmark"></i> Nem egészen. A helyes mondat:'}</div>
             <div class="lp-en fs-5 mt-1">${esc(cur.text)} <button class="btn btn-sm btn-light" id="lp_dsay"><i class="fa-solid fa-volume-high"></i></button></div>
-            ${cur.alts.length > 1 ? `<div class="small text-muted">Így is jó: ${esc(cur.alts[1].join(' '))}${cur.text.slice(-1)}</div>` : ''}
+            ${cur.alts.length > 1 ? `<div class="small text-muted">Így is jó: ${esc(cur.alts[1].join(' '))}${cur.end ?? cur.text.slice(-1)}</div>` : ''}
             ${extra ? `<div class="small text-muted">${esc(extra)}${given && mode === 'speak' ? ` · ezt hallottam: „${esc(given)}”` : ''}</div>` : ''}
             ${!ok ? `<div class="small mt-1"><i class="fa-regular fa-lightbulb me-1"></i>${esc(cur.tip)}</div>` : ''}
-            ${up ? `<div class="mt-2"><button class="btn btn-sm btn-ink" id="lp_dup"><i class="fa-solid fa-arrow-up me-1"></i>Ügyes vagy! Jöhet a ${level + 1}. nehézség?</button></div>` : ''}
+            ${up ? `<div class="mt-2"><button class="btn btn-sm btn-ink" id="lp_dup"><i class="fa-solid fa-arrow-up me-1"></i>Ügyes vagy! Jöhet a ${LEVEL_CODES[level + 1]} szint?</button></div>` : ''}
             <button class="btn btn-ink mt-2" id="lp_dnext">Következő <i class="fa-solid fa-arrow-right"></i></button></div>`;
         document.getElementById('lp_dsay').addEventListener('click', () => speak(cur.text, 0.85));
         document.getElementById('lp_dnext').addEventListener('click', Next);

@@ -10,6 +10,7 @@ import { setAiContext, openAi } from '../ai.js';
 import { phoneticHu } from '../phonetic.js';
 import { makeSentence } from '../data/sentgen.js';
 import { makeExercises, TOPIC_NAME } from '../data/gramgen.js';
+import { menuModel } from '../features.js';
 
 export async function viewLearn(main, type) {
     // a nyelvtan sajat helyen van: lepesrol lepesre halado tanfolyam (#/course)
@@ -24,25 +25,13 @@ export async function viewLearn(main, type) {
     main.innerHTML = `<div class="lp-page">
         <div class="d-flex flex-wrap gap-2 mb-3">
             <a class="btn btn-sm ${!type ? 'btn-ink' : 'btn-outline-secondary'}" href="#/learn">Mind</a>
-            ${Object.entries(TYPES).map(([k, t]) => `<a class="btn btn-sm ${type === k ? 'btn-ink' : 'btn-outline-secondary'}" href="#/learn/${k}"><i class="fa-solid ${t.icon} me-1"></i>${t.name}</a>`).join('')}
+            ${Object.entries(TYPES).filter(([k]) => k !== 'grammar').map(([k, t]) => `<a class="btn btn-sm ${type === k ? 'btn-ink' : 'btn-outline-secondary'}" href="#/learn/${k}"><i class="fa-solid ${t.icon} me-1"></i>${t.name}</a>`).join('')}
         </div>
-        ${!type ? `<div class="lp-tiles mb-3">
-            <a class="lp-tile" href="#/course"><i class="fa-solid fa-spell-check fa-lg mb-2 d-block"></i><b>Nyelvtan tanfolyam</b><div class="small text-muted">lépésről lépésre, szintenként: magyarázat, aztán rengeteg gyakorlás, amíg tényleg megy</div></a>
-            <a class="lp-tile" href="#/speak"><i class="fa-solid fa-microphone-lines fa-lg mb-2 d-block"></i><b>Beszédgyakorló</b><div class="small text-muted">vizsgatémák időre, képleírás, szerepjáték az AI-val, villámkérdések</div></a>
-            <a class="lp-tile" href="#/listening"><i class="fa-solid fa-headphones fa-lg mb-2 d-block"></i><b>Hallás utáni értés</b><div class="small text-muted">párbeszédek brit és amerikai hangon, lassítható, kérdésekkel és diktálással</div></a>
-            <a class="lp-tile" href="#/reels"><i class="fa-solid fa-clapperboard fa-lg mb-2 d-block"></i><b>Reels: rövid tanító videók</b><div class="small text-muted">mini drámák csavarral, magyar hibák, a nap szava: lapozz, hallgasd, válaszolj</div></a>
-            <a class="lp-tile" href="#/journal"><i class="fa-solid fa-feather-pointed fa-lg mb-2 d-block"></i><b>Angolul gondolkodom – napló</b><div class="small text-muted">minden nap egy kérdés rólad, pár mondat angolul, AI-javítással és visszanézhető előzményekkel</div></a>
-            <a class="lp-tile" href="#/photo"><i class="fa-solid fa-camera fa-lg mb-2 d-block"></i><b>Fotóból szókártya</b><div class="small text-muted">fotózz le egy étlapot, táblát vagy bármit, és az AI kigyűjti a hasznos szavakat a szószedetedbe</div></a>
-            <a class="lp-tile" href="#/stress"><i class="fa-solid fa-heart-pulse fa-lg mb-2 d-block"></i><b>Vizsgastressz-tréner</b><div class="small text-muted">gyors kérdések időnyomás alatt, vizsgaterem- vagy kávézózajjal, légzőgyakorlattal</div></a>
-            <a class="lp-tile" href="#/hm"><i class="fa-solid fa-flag fa-lg mb-2 d-block"></i><b>Tipikus magyar hibák</b><div class="small text-muted">to/for, which/what, make/do, hamis barátok, kiejtési párok: végtelen gyakorlás</div></a>
-            <a class="lp-tile" href="#/drill"><i class="fa-solid fa-infinity fa-lg mb-2 d-block"></i><b>Végtelen mondatgyakorló</b><div class="small text-muted">szórend, igeidők, kérdések, összetett mondatok: annyiszor, ahányszor csak akarod</div></a>
-            <a class="lp-tile" href="#/verbs"><i class="fa-solid fa-list-ol fa-lg mb-2 d-block"></i><b>Rendhagyó igék</b><div class="small text-muted">go – went – gone: lista kiejtéssel, gyakorló</div></a>
-            <a class="lp-tile" href="#/learn/writing"><i class="fa-solid fa-envelope-open-text fa-lg mb-2 d-block"></i><b>Levélíró műhely</b><div class="small text-muted">panasz, foglalás, állás: mintalevelek, AI javítás</div></a>
-            <a class="lp-tile" href="#/learn/reading"><i class="fa-solid fa-book-open fa-lg mb-2 d-block"></i><b>Történetek szintenként</b><div class="small text-muted">rövid olvasmányok A1–C1, kérdésekkel</div></a>
-        </div>` : ''}
-        ${type === 'reading' || !type ? `<a class="lp-box d-flex flex-wrap align-items-center gap-3 text-decoration-none" href="#/books" style="border-left:4px solid var(--red,#dc3545)"><i class="fa-solid fa-book-open-reader fa-2x text-danger"></i><span class="me-auto"><b style="font-size:18px">Könyvtár: hosszú könyvek (10 000+ szó)</b><br><span class="small text-muted">Lapozós olvasó, minden oldal után kérdés, a gép megjegyzi, hol tartasz. Horror, fantasy, krimi, kaland…</span></span><span class="btn btn-lp">Megnyitom</span></a>` : ''}
+        ${!type ? Hub(user) : ''}
+        ${type === 'reading' ? `<a class="lp-box d-flex flex-wrap align-items-center gap-3 text-decoration-none" href="#/books" style="border-left:4px solid var(--red,#dc3545)"><i class="fa-solid fa-book-open-reader fa-2x text-danger"></i><span class="me-auto"><b style="font-size:18px">Könyvtár: hosszú könyvek (10 000+ szó)</b><br><span class="small text-muted">Lapozós olvasó, minden oldal után kérdés, a gép megjegyzi, hol tartasz. Horror, fantasy, krimi, kaland…</span></span><span class="btn btn-lp">Megnyitom</span></a>` : ''}
         ${type === 'reading' || type === 'writing' ? `<div class="lp-box d-flex flex-wrap align-items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-danger"></i><span>Elfogyott? Az AI bármennyi újat ír a szintedre, és ezek a közös bankban maradnak.</span><a class="btn btn-sm btn-lp ms-auto" href="#/bank/${type === 'reading' ? 'reading' : 'letter'}">${type === 'reading' ? 'Új olvasmány AI-val' : 'Új levélfeladat AI-val'}</a></div>` : ''}
         ${hidden && user.role === 'student' ? `<p class="small text-muted"><i class="fa-solid fa-lock me-1"></i>${hidden} modul a szinted (${user.level}) felett van${user.only_assigned ? ', vagy a tanárod még nem osztotta ki' : ''}. Szintet a <a href="#/placement">szintfelmérővel</a> vagy a tanárodnál válthatsz.</p>` : ''}
+        ${!type ? '<h2 class="h5 fw-bold mt-4 mb-1">Leckék szintenként: olvasás, írás, beszéd, hallás</h2>' : ''}
         ${LEVELS.map(lv => {
             const ms = list.filter(m => m.level === lv);
             if (!ms.length) return '';
@@ -53,6 +42,15 @@ export async function viewLearn(main, type) {
         <div id="lp_learn_bank"></div>
     </div>`;
     if (['reading', 'writing', 'grammar'].includes(type)) BankTiles(document.getElementById('lp_learn_bank'), type, done, user);
+}
+
+// A Tananyag attekintoje: ugyanazok a csoportok, mint a felso menu "Tananyag" almenujeben, leirassal
+function Hub(user) {
+    const { app, mine } = store.settingsNow();
+    const g = menuModel(user, app, mine).groups.find(x => x.id === 'learn');
+    if (!g) return '';
+    return `<div class="mb-2">${g.sections.map(s => `<div class="lp-hub-sec"><h3><i class="fa-solid ${s.icon} me-1 text-danger"></i>${s.name}</h3>
+        <div class="lp-tiles">${s.items.map(it => `<a class="lp-tile" href="${it.href}"><i class="fa-solid ${it.icon} fa-lg mb-2 d-block"></i><b>${esc(it.label)}</b>${it.desc ? `<div class="small text-muted">${esc(it.desc)}</div>` : ''}</a>`).join('')}</div></div>`).join('')}</div>`;
 }
 
 // a tanarok (es az AI) altal a kozos bankba irt anyagok a sajat tipusuk alatt
