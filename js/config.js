@@ -1,0 +1,12 @@
+// Beallitasok. Ha a ket Supabase mezo ures, az oldal BEMUTATO modban fut:
+// minden adat csak ebben a bongeszoben marad (localStorage), AI nincs.
+// A kitolteset a README.md irja le. Az anon kulcs nyilvanos kulcs, nyugodtan lehet itt.
+export const CONFIG = {
+    SUPABASE_URL: '',
+    SUPABASE_ANON_KEY: '',
+    // a Supabase szerverfuggveny neve, ami a Claude-ot hivja (supabase/functions/ai)
+    AI_FUNCTION: 'ai',
+    APP_NAME: 'LinguaPort',
+};
+
+export const DEMO_MODE = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY;

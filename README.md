@@ -1,1 +1,77 @@
-# webmuhely
+# LinguaPort – angol nyelvvizsga-felkészítő
+
+Mobilbarát angoltanuló oldal A1-től C1-ig, magyar tanulóknak, a nulláról a nyelvvizsgáig.
+
+- **Nyelvtan magyarul**: 26 lecke a szórendtől az inverzióig, azonnali ellenőrzéssel, mondatépítő (összefűzős) gyakorlással.
+- **Olvasás**: minden szóra rá lehet koppintani: jelentés, magyaros kiejtés (pl. *you = JÚ*), felolvasás, „Szószedetbe” és „Emlékeztess” gomb.
+- **Saját szószedet és ismétlés**: időzített ismétlés (1, 3, 7, 14, 30 nap), gyakorlás leírással, kimondással (mikrofon) és mondatalkotással.
+- **Írás és beszéd**: levélíró hasznos fordulatokkal, az AI kijavítja és magyarul elmagyarázza a hibákat, az elírt szavakat a szószedetbe teszi.
+- **Hibafigyelő**: a rossz válaszok témánként gyűlnek (to/for, névelő, igeidő…), ezekből célzott gyakorlást lehet kérni.
+- **Szerepkörök**: admin (felhasználók, szerepek), tanár (diákok, modulok kiosztása, haladás, hibák, írások), diák (a szintjéig mindent lát + a kiosztottakat, vagy csak a kiosztottakat).
+- **AI segítő** minden oldalon (jobb alsó gomb), tudja, mit nézel éppen.
+- Telefonra telepíthető (PWA), napi emlékeztető értesítéssel.
+
+A kinézet a PLM portál stílusát követi (sötét fejléc, piros kiemelés, csempék, lebegő AI gomb).
+
+## 1. Kipróbálás azonnal (bemutató mód)
+
+Ha a `js/config.js`-ben a Supabase mezők üresek, az oldal bemutató módban fut: belépés helyett szerepkört választasz (admin, tanár, két diák), az adatok csak a böngésződben maradnak, AI nincs.
+
+**GitHub Pages bekapcsolása:** a repó *Settings → Pages* oldalán *Source: Deploy from a branch*, *Branch: main*, mappa: */ (root)*. Pár perc múlva elérhető: `https://aggeus01.github.io/webmuhely/`
+
+Saját gépen: a mappában `python3 -m http.server 8000`, majd `http://localhost:8000`.
+
+## 2. Valódi belépés és adatbázis (Supabase, ingyenes)
+
+1. Regisztrálj a [supabase.com](https://supabase.com) oldalon, és hozz létre egy projektet (régió: Frankfurt).
+2. *SQL Editor → New query*: másold be a [`supabase/schema.sql`](supabase/schema.sql) teljes tartalmát, és futtasd (*Run*). Újra futtatható.
+3. *Authentication → URL Configuration*: a *Site URL* legyen a GitHub Pages címed (pl. `https://aggeus01.github.io/webmuhely/`).
+4. *Project Settings → API*: másold ki a *Project URL*-t és az *anon public* kulcsot a `js/config.js`-be:
+   ```js
+   SUPABASE_URL: 'https://xxxx.supabase.co',
+   SUPABASE_ANON_KEY: 'eyJ...',
+   ```
+   Az anon kulcs nyilvános kulcs, a jogokat az adatbázis szabályai védik. A *service_role* kulcsot soha ne tedd a kódba!
+5. **Az első regisztráló felhasználó automatikusan admin lesz.** Ő az *Admin* menüben tud tanári jogot adni. A tanár a *Tanári* menüben e-mail címmel veszi fel a diákjait, és kioszthat nekik modulokat.
+
+## 3. AI bekapcsolása (Claude)
+
+Az AI egy Supabase szerverfüggvényen keresztül megy, így az API-kulcs nem kerül a böngészőbe.
+
+1. Szerezz Anthropic API-kulcsot: [console.anthropic.com](https://console.anthropic.com) → *API Keys*.
+2. A Supabase felületén: *Edge Functions → Deploy a new function → Via Editor*, a neve legyen **`ai`**, és másold be a [`supabase/functions/ai/index.ts`](supabase/functions/ai/index.ts) tartalmát.
+   (Parancssorból: `supabase functions deploy ai`.)
+3. *Edge Functions → Secrets*: add hozzá:
+   - `ANTHROPIC_API_KEY` = a kulcsod (kötelező)
+   - `AI_MODEL` (nem kötelező) – alapból `claude-opus-5-5`. Olcsóbb, gyorsabb: `claude-haiku-5-5`.
+   - `AI_DAILY_LIMIT` (nem kötelező) – napi AI-hívás felhasználónként, alapból 150.
+
+A függvény a fő modellnél bekapcsolja az Anthropic szerveroldali tartalék modelljét (`fallbacks: "default"`): ha a fő modell egy kérést elutasítana, egy másik modell válaszol. A költség a Claude használat után fizetendő (Opus 5.5: kb. 4 $ / millió bemeneti és 20 $ / millió kimeneti token; Haiku 5.5: 0,10 $ / 0,50 $). A napi keret ezt korlátozza.
+
+## Felépítés
+
+```
+index.html            egyetlen oldal, a menü és a tartalom JavaScriptből jön (#/utvonal)
+css/app.css           kinézet (PLM stílus)
+js/app.js             indulás, menü, útválasztó
+js/store.js           adatréteg: Supabase vagy bemutató mód (localStorage)
+js/config.js          Supabase beállítások
+js/phonetic.js        angol szó -> magyaros kiejtés (szótár + szabályok, "kb." jelöléssel)
+js/wordpop.js         felugró szókártya (jelentés, kiejtés, felolvasás, szószedetbe)
+js/ai.js              AI segítő panel
+js/srs.js             időzített ismétlés
+js/data/              tananyag: nyelvtan, olvasmányok, írás, beszéd, szintfelmérő, alapszótár
+js/views/             oldalak: kezdőlap, tananyag, szószedet, hibák, tanári, admin
+supabase/schema.sql   adatbázis + jogosultságok
+supabase/functions/ai Claude hívás (Edge Function)
+```
+
+Új tananyag: a `js/data/grammar.js` és `js/data/content.js` fájlokba kell új elemet tenni ugyanabban a formában. A nyelvtani útvonal sorrendjét a `GRAMMAR_ORDER` adja.
+
+## Tananyag forrása
+
+A nyelvtani leckék sorrendje egy magyar nyelvtani jegyzet (Londinium A füzet) témasorrendjét követi, de minden magyarázat és feladat saját, átfogalmazott szöveg. Az olvasmányok és vizsgafeladatok saját szövegek, a LanguageCert B2 vizsga felépítéséhez és témaköreihez igazodva; jogvédett könyvből nem tartalmaznak szöveget.
+
+## Böngészők
+
+Felolvasás minden modern böngészőben működik. A beszédfelismerés (kimondás gyakorlása) Chrome-ban, Edge-ben és Androidon a legjobb; iPhone-on korlátozottabb, ott be is gépelhető a válasz.

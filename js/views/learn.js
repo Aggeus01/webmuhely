@@ -1,0 +1,302 @@
+// Tananyag lista es a modulok (nyelvtan, olvasas, iras, beszed) oldalai.
+import * as store from '../store.js';
+import { esc, toast, norm, speak, listen, canListen, levelBadge, wordCount } from '../ui.js';
+import { MODULES, TYPES, visibleModules, moduleById } from '../modules.js';
+import { LEVELS, LEVEL_NAMES } from '../data/content.js';
+import { Tile } from './home.js';
+import { clickableText, showWordPop, SentenceOf } from '../wordpop.js';
+import { setAiContext, openAi } from '../ai.js';
+import { phoneticHu } from '../phonetic.js';
+
+export async function viewLearn(main, type) {
+    const user = store.currentUser();
+    const [assignments, progress] = await Promise.all([store.assignmentsFor(), store.progressList()]);
+    const done = new Map(progress.map(p => [p.module_id, p.score]));
+    const assigned = new Set(assignments.map(a => a.module_id));
+    const visible = visibleModules(user, assignments);
+    const hidden = MODULES.length - visible.length;
+    const list = type && TYPES[type] ? visible.filter(m => m.type === type) : visible;
+    main.innerHTML = `<div class="lp-page">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <a class="btn btn-sm ${!type ? 'btn-ink' : 'btn-outline-secondary'}" href="#/learn">Mind</a>
+            ${Object.entries(TYPES).map(([k, t]) => `<a class="btn btn-sm ${type === k ? 'btn-ink' : 'btn-outline-secondary'}" href="#/learn/${k}"><i class="fa-solid ${t.icon} me-1"></i>${t.name}</a>`).join('')}
+        </div>
+        ${hidden && user.role === 'student' ? `<p class="small text-muted"><i class="fa-solid fa-lock me-1"></i>${hidden} modul a szinted (${user.level}) felett van${user.only_assigned ? ', vagy a tanárod még nem osztotta ki' : ''}. Szintet a <a href="#/placement">szintfelmérővel</a> vagy a tanárodnál válthatsz.</p>` : ''}
+        ${LEVELS.map(lv => {
+            const ms = list.filter(m => m.level === lv);
+            if (!ms.length) return '';
+            return `<div class="lp-section-title mt-3">${levelBadge(lv)} ${LEVEL_NAMES[lv]}</div>
+                <div class="lp-tiles">${ms.map(m => Tile(m, done, '', assigned.has(m.id))).join('')}</div>`;
+        }).join('')}
+        ${!list.length ? '<div class="lp-box">Ebben a csoportban még nincs elérhető modul.</div>' : ''}
+    </div>`;
+}
+
+export async function viewModule(main, id) {
+    const m = moduleById(id);
+    const user = store.currentUser();
+    if (!m) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen modul.</div></div>'; return; }
+    const visible = visibleModules(user, await store.assignmentsFor());
+    if (!visible.includes(m)) { main.innerHTML = '<div class="lp-page"><div class="lp-box"><i class="fa-solid fa-lock me-2"></i>Ez a modul még nem elérhető neked. A tanárod oszthatja ki, vagy a szinted emelésével nyílik meg.</div></div>'; return; }
+    const head = `<a href="#/learn/${m.type}" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>${TYPES[m.type].name}</a>
+        <h2 class="mt-2 mb-1" style="font-weight:700">${esc(m.title)}</h2><div class="mb-3 text-muted">${levelBadge(m.level)} ${esc(m.sub || '')}</div>`;
+    if (m.type === 'grammar') return Grammar(main, m, head);
+    if (m.type === 'reading') return Reading(main, m, head);
+    if (m.type === 'writing') return Writing(main, m, head);
+    if (m.type === 'speaking') return Speaking(main, m, head);
+}
+
+// ---------- gyakorlat blokk (nyelvtan es AI altal generalt feladatok is ezt hasznaljak) ----------
+function ExerciseHtml(ex, i) {
+    const input = ex.type === 'choice'
+        ? ex.options.map(o => `<label class="d-block"><input type="radio" class="form-check-input me-2" name="ex${i}" value="${esc(o)}">${esc(o)}</label>`).join('')
+        : `<input class="form-control form-control-sm mt-1" name="ex${i}" autocomplete="off" autocapitalize="off" spellcheck="false" ${ex.type === 'combine' ? 'placeholder="Írd ide az összefűzött mondatot"' : ''}>`;
+    return `<div class="lp-ex" data-i="${i}"><div><b>${i + 1}.</b> ${esc(ex.q)}</div>${input}
+        ${ex.hint ? `<div class="hint">Tipp: ${esc(ex.hint)}</div>` : ''}<div class="fb small mt-1"></div></div>`;
+}
+
+function CheckOne(ex, val) {
+    if (ex.type === 'choice') return val === ex.a;
+    const answers = Array.isArray(ex.a) ? ex.a : [ex.a];
+    if (ex.type === 'combine') return answers.some(a => norm(a).replace(/,/g, '') === norm(val).replace(/,/g, ''));
+    return answers.some(a => norm(a) === norm(val));
+}
+
+async function CheckExercises(root, exercises, tag, moduleId) {
+    let ok = 0;
+    const wrongCombine = [];
+    for (const [i, ex] of exercises.entries()) {
+        const box = root.querySelector(`.lp-ex[data-i="${i}"]`);
+        const inp = ex.type === 'choice' ? root.querySelector(`input[name="ex${i}"]:checked`) : root.querySelector(`input[name="ex${i}"]`);
+        const val = inp ? inp.value : '';
+        const good = CheckOne(ex, val);
+        box.classList.toggle('ok', good);
+        box.classList.toggle('bad', !good);
+        const right = Array.isArray(ex.a) ? ex.a[0] : ex.a;
+        box.querySelector('.fb').innerHTML = good ? '<span class="text-success"><i class="fa-solid fa-check"></i> Helyes!</span>'
+            : `<span class="text-danger"><i class="fa-solid fa-xmark"></i> Helyesen: <b>${esc(right)}</b></span>${ex.explain ? ` <span class="text-muted">– ${esc(ex.explain)}</span>` : ''}`;
+        if (good) ok++;
+        else if (val) {
+            if (ex.type === 'combine') wrongCombine.push({ q: ex.q, val });
+            try { await store.mistakeAdd({ category: tag, wrong: `${ex.q} → ${val}`, correct: right, note: moduleId }); } catch (e) { /* nem kritikus */ }
+        }
+    }
+    const score = Math.round(ok / exercises.length * 100);
+    if (moduleId) { try { await store.progressSet(moduleId, score); } catch (e) { /* */ } }
+    return { ok, score, wrongCombine };
+}
+
+function Grammar(main, m, head) {
+    setAiContext(`Nyelvtan: ${m.title} (${m.level})`, m.html.replace(/<[^>]+>/g, ' '));
+    main.innerHTML = `<div class="lp-page"><div class="row g-3">
+        <div class="col-lg-7"><div class="lp-box lp-lesson lp-selectable">${head}${m.html}
+            <div class="mt-3 d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-outline-secondary" id="lp_ai_explain"><i class="fa-solid fa-robot me-1"></i>Magyarázd el másképp</button>
+            </div></div></div>
+        <div class="col-lg-5"><div class="lp-box" id="lp_ex_box"><h3><i class="fa-solid fa-pen me-2 text-danger"></i>Gyakorlás</h3>
+            <div id="lp_ex">${m.exercises.map(ExerciseHtml).join('')}</div>
+            <button class="btn btn-lp mt-2" id="lp_check">Ellenőrzés</button>
+            <div id="lp_result" class="mt-2"></div>
+            <hr><div class="small text-muted mb-2">Kérj új feladatokat az AI-tól ugyanebből a témából:</div>
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-ink" data-gen="fill"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>Új kitöltős</button>
+                <button class="btn btn-sm btn-ink" data-gen="translate"><i class="fa-solid fa-language me-1"></i>Fordítós (magyar → angol)</button>
+                <button class="btn btn-sm btn-ink" data-gen="combine"><i class="fa-solid fa-link me-1"></i>Mondatépítő</button>
+            </div>
+            <div id="lp_gen" class="mt-3"></div>
+        </div></div></div></div>`;
+    document.getElementById('lp_check').addEventListener('click', async () => {
+        const r = await CheckExercises(main, m.exercises, m.tag, m.id);
+        document.getElementById('lp_result').innerHTML = `<div class="lp-tip"><b>${r.ok} / ${m.exercises.length}</b> helyes (${r.score}%).
+            ${r.score === 100 ? 'Szuper! 🎉' : 'A hibákat elmentettem a „Hibáim” közé, onnan újra gyakorolhatod.'}</div>
+            ${r.wrongCombine.length && !store.isDemo() ? '<button class="btn btn-sm btn-outline-secondary" id="lp_ai_combine"><i class="fa-solid fa-robot me-1"></i>Lehet, hogy az én mondatom is jó? Nézze meg az AI</button>' : ''}`;
+        const b = document.getElementById('lp_ai_combine');
+        if (b) b.addEventListener('click', () => openAi('Ezeket a mondatokat fűztem össze, helyesek? Ha nem, magyarázd el magyarul, mi a hiba:\n' + r.wrongCombine.map(w => `${w.q}\nAz én válaszom: ${w.val}`).join('\n\n')));
+        document.getElementById('lp_result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    document.getElementById('lp_ai_explain').addEventListener('click', () => openAi(`Magyarázd el másképp, nagyon egyszerűen, magyarul ezt a nyelvtant: ${m.title}. Adj 3 hétköznapi példát.`));
+    main.querySelectorAll('[data-gen]').forEach(b => b.addEventListener('click', () => Generate(m, b.dataset.gen)));
+    WordClicks(main, m.id);
+}
+
+async function Generate(m, kind) {
+    const box = document.getElementById('lp_gen');
+    if (store.isDemo()) { box.innerHTML = '<div class="small text-danger">Bemutató módban nincs AI.</div>'; return; }
+    box.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Készítem a feladatokat…';
+    try {
+        const r = await store.aiCall('exercises', { topic: m.title, level: m.level, kind, count: 5 });
+        const exs = (r.exercises || []).map(e => ({ type: kind === 'combine' ? 'combine' : 'fill', q: e.q, a: e.answers, explain: e.explain_hu }));
+        if (!exs.length) throw new Error('Nem jött feladat, próbáld újra.');
+        box.innerHTML = `<div id="lp_gen_ex">${exs.map(ExerciseHtml).join('')}</div><button class="btn btn-sm btn-lp" id="lp_gen_check">Ellenőrzés</button><div id="lp_gen_res" class="mt-2"></div>`;
+        document.getElementById('lp_gen_check').addEventListener('click', async () => {
+            const res = await CheckExercises(document.getElementById('lp_gen_ex'), exs, m.tag, null);
+            document.getElementById('lp_gen_res').innerHTML = `<div class="lp-tip">${res.ok} / ${exs.length} helyes.</div>`;
+        });
+    } catch (e) { box.innerHTML = `<div class="small text-danger">${esc(e.message)}</div>`; }
+}
+
+// kattintas egy szora az olvasoban / leckeben
+function WordClicks(root, source) {
+    root.addEventListener('click', (e) => {
+        const w = e.target.closest('.lp-reading .w');
+        if (w) {
+            root.querySelectorAll('.w.sel').forEach(x => x.classList.remove('sel'));
+            w.classList.add('sel');
+            const par = w.closest('p');
+            showWordPop(w.textContent, SentenceOf(par ? par.textContent : '', w.textContent), w.getBoundingClientRect(), source);
+            return;
+        }
+        const en = e.target.closest('.lp-lesson .lp-en');
+        if (en && !window.getSelection().toString()) speak(en.textContent);
+    });
+}
+
+async function Reading(main, m, head) {
+    setAiContext(`Olvasmány: ${m.title} (${m.level})`, m.text);
+    const known = new Set((await store.glossaryList()).map(g => g.word));
+    main.innerHTML = `<div class="lp-page"><div class="row g-3">
+        <div class="col-lg-8"><div class="lp-box">${head}
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button class="btn btn-sm btn-ink" id="lp_read_all"><i class="fa-solid fa-volume-high me-1"></i>Felolvasás</button>
+                <button class="btn btn-sm btn-outline-secondary" id="lp_read_slow"><i class="fa-solid fa-gauge-simple me-1"></i>Lassan</button>
+                <button class="btn btn-sm btn-outline-secondary" id="lp_read_stop"><i class="fa-solid fa-stop"></i></button>
+                <button class="btn btn-sm btn-outline-secondary" id="lp_read_ai"><i class="fa-solid fa-robot me-1"></i>Fordítsd le / magyarázd</button>
+            </div>
+            <div class="small text-muted mb-2"><i class="fa-solid fa-hand-pointer me-1"></i>Koppints bármelyik szóra (vagy jelölj ki több szót), és látod a jelentését és a kiejtését. A sárgák már a szószedetedben vannak.</div>
+            <div class="lp-reading lp-selectable">${clickableText(m.text, known)}</div>
+        </div></div>
+        <div class="col-lg-4"><div class="lp-box"><h3><i class="fa-solid fa-circle-question me-2 text-danger"></i>Kérdések</h3>
+            <div id="lp_q">${m.questions.map((q, i) => ExerciseHtml({ type: 'choice', q: q.q, options: q.options, a: q.a }, i)).join('')}</div>
+            <button class="btn btn-lp mt-2" id="lp_check">Ellenőrzés</button><div id="lp_result" class="mt-2"></div>
+        </div></div></div></div>`;
+    document.getElementById('lp_read_all').addEventListener('click', () => speak(m.text, 0.95));
+    document.getElementById('lp_read_slow').addEventListener('click', () => speak(m.text, 0.7));
+    document.getElementById('lp_read_stop').addEventListener('click', () => speechSynthesis.cancel());
+    document.getElementById('lp_read_ai').addEventListener('click', () => openAi('Fordítsd le magyarra ezt a szöveget bekezdésenként, és emeld ki a 8 legfontosabb szót kiejtéssel (magyaros átírással).'));
+    document.getElementById('lp_check').addEventListener('click', async () => {
+        const exs = m.questions.map(q => ({ type: 'choice', q: q.q, options: q.options, a: q.a }));
+        const r = await CheckExercises(main, exs, 'olvasásértés', m.id);
+        document.getElementById('lp_result').innerHTML = `<div class="lp-tip"><b>${r.ok} / ${exs.length}</b> helyes (${r.score}%).</div>`;
+    });
+    WordClicks(main, m.id);
+}
+
+function Writing(main, m, head) {
+    setAiContext(`Írás: ${m.title} (${m.level}) – feladat: ${m.task}`);
+    const key = 'lp_draft_' + m.id;
+    main.innerHTML = `<div class="lp-page"><div class="row g-3">
+        <div class="col-lg-7"><div class="lp-box">${head}
+            <div class="lp-tip"><b>Feladat:</b> ${esc(m.task)}<br><small>Terjedelem: ${m.min}–${m.max} szó</small></div>
+            <textarea class="form-control" id="lp_text" rows="14" spellcheck="false" placeholder="Írd ide a leveled angolul…">${esc(localStorage.getItem(key) || '')}</textarea>
+            <div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
+                <span class="small text-muted" id="lp_wc"></span>
+                <div class="d-flex gap-2"><button class="btn btn-outline-secondary btn-sm" id="lp_tts"><i class="fa-solid fa-volume-high"></i> Felolvasás</button>
+                <button class="btn btn-lp" id="lp_check_w"><i class="fa-solid fa-robot me-1"></i>Ellenőrzés AI-val</button></div>
+            </div>
+            <div id="lp_feedback" class="mt-3"></div>
+        </div></div>
+        <div class="col-lg-5"><div class="lp-box"><h3><i class="fa-solid fa-puzzle-piece me-2 text-danger"></i>Hasznos fordulatok</h3>
+            <p class="small text-muted">Koppints egy fordulatra, és beillesztem a szövegbe. 🔊 = kiejtés</p>
+            ${m.phrases.map(([en, hu], i) => `<div class="d-flex align-items-start gap-2 mb-2"><button class="btn btn-sm btn-light" data-say="${i}"><i class="fa-solid fa-volume-high"></i></button>
+                <div><a href="#" data-ins="${i}" class="lp-en text-decoration-none">${esc(en)}</a><div class="small text-muted">${esc(hu)}</div></div></div>`).join('')}
+            <hr><h3 class="mt-2"><i class="fa-solid fa-link me-2 text-danger"></i>Kötőszavak</h3>
+            <p class="small">${['and', 'but', 'so', 'because', 'although', 'however,', 'moreover,', 'therefore,', 'as a result,', 'in addition,', 'on the other hand,', 'which', 'who', 'when', 'while'].map(w => `<a href="#" class="badge text-bg-light text-decoration-none me-1 mb-1" data-word="${w}">${w}</a>`).join('')}</p>
+            <a href="#/m/g-linking" class="small">Mondatok összefűzése lecke <i class="fa-solid fa-arrow-right"></i></a>
+        </div></div></div></div>`;
+    const ta = document.getElementById('lp_text');
+    const Wc = () => {
+        const n = wordCount(ta.value);
+        document.getElementById('lp_wc').innerHTML = `${n} szó ${n < m.min ? `<span class="text-danger">(még legalább ${m.min - n})</span>` : n > m.max ? '<span class="text-danger">(túl hosszú)</span>' : '<span class="text-success"><i class="fa-solid fa-check"></i></span>'}`;
+        localStorage.setItem(key, ta.value);
+    };
+    ta.addEventListener('input', Wc);
+    Wc();
+    const Insert = (txt) => {
+        const s = ta.selectionStart ?? ta.value.length;
+        ta.value = ta.value.slice(0, s) + txt + ' ' + ta.value.slice(ta.selectionEnd ?? s);
+        ta.focus();
+        Wc();
+    };
+    main.querySelectorAll('[data-ins]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); Insert(m.phrases[+a.dataset.ins][0].split(' / ')[0].replace(/\s*\(.*?\)\s*/g, ' ').trim()); }));
+    main.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => speak(m.phrases[+b.dataset.say][0].split(' / ')[0])));
+    main.querySelectorAll('[data-word]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); Insert(a.dataset.word); }));
+    document.getElementById('lp_tts').addEventListener('click', () => speak(ta.value));
+    document.getElementById('lp_check_w').addEventListener('click', () => CheckText(m, ta.value, 'writing'));
+}
+
+// iras / beszed ellenorzes AI-val: javitas, hibak a hibafigyelobe, elirt szavak a szoszedetbe
+async function CheckText(m, text, kind) {
+    const fb = document.getElementById('lp_feedback');
+    if (wordCount(text) < 3) { fb.innerHTML = '<div class="text-danger small">Írj egy kicsit többet.</div>'; return; }
+    if (store.isDemo()) {
+        fb.innerHTML = `<div class="lp-tip">Bemutató módban nincs AI-javítás. Szószám: ${wordCount(text)}. A valódi ellenőrzéshez állítsd be a Supabase-t (README).</div>`;
+        await store.writingAdd(m.id, text, null);
+        await store.progressSet(m.id, 50);
+        return;
+    }
+    fb.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Az AI átnézi…';
+    try {
+        const r = await store.aiCall('check_text', { text, task: m.task || (m.prompts || []).join(' '), level: m.level, kind });
+        const misspelled = r.misspelled || [];
+        for (const mk of r.mistakes || []) {
+            try { await store.mistakeAdd({ category: mk.category, wrong: mk.wrong, correct: mk.correct, note: mk.explanation_hu }); } catch (e) { /* */ }
+        }
+        let added = 0;
+        for (const s of misspelled) {
+            try {
+                const { existed } = await store.glossaryAdd({ word: s.correct, meaning: s.meaning_hu || '', phonetic: s.phonetic_hu || phoneticHu(s.correct).phon, example: `Elírtad így: ${s.wrong}`, source: m.id });
+                if (!existed) added++;
+            } catch (e) { /* */ }
+        }
+        await store.writingAdd(m.id, text, r);
+        await store.progressSet(m.id, Math.max(0, Math.min(100, Math.round(r.score ?? 70))));
+        document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
+        fb.innerHTML = `<div class="lp-tip"><b>Pontszám: ${esc(r.score)}/100</b> – ${esc(r.summary_hu || '')}</div>
+            ${(r.mistakes || []).map(x => `<div class="lp-fix"><span class="wrong">${esc(x.wrong)}</span> → <span class="right">${esc(x.correct)}</span><span class="cat">${esc(x.category)}</span><div class="small mt-1">${esc(x.explanation_hu)}</div></div>`).join('')}
+            ${misspelled.length ? `<div class="small mt-2"><i class="fa-solid fa-book me-1"></i>Elírt szavak: ${misspelled.map(s => `<b>${esc(s.correct)}</b> (nem ${esc(s.wrong)})`).join(', ')}${added ? ` – ${added} bekerült a szószedetedbe.` : ''}</div>` : ''}
+            ${r.corrected ? `<h4 class="mt-3" style="font-size:16px;font-weight:700">Javított változat</h4><div class="lp-box lp-reading" style="font-size:16px">${esc(r.corrected).replace(/\n/g, '<br>')}</div>` : ''}
+            ${r.better_sentences && r.better_sentences.length ? `<h4 style="font-size:16px;font-weight:700">Összefűzve szebben</h4>${r.better_sentences.map(b => `<div class="lp-ex"><div class="text-muted small">${esc(b.original)}</div><div class="lp-en">${esc(b.improved)}</div><div class="small">${esc(b.why_hu || '')}</div></div>`).join('')}` : ''}`;
+    } catch (e) {
+        fb.innerHTML = `<div class="text-danger small">${esc(e.message)}</div>`;
+    }
+}
+
+function Speaking(main, m, head) {
+    setAiContext(`Beszéd: ${m.title} (${m.level})`, m.prompts.join('\n'));
+    let idx = 0;
+    const answers = [];
+    main.innerHTML = `<div class="lp-page"><div class="lp-box" style="max-width:760px;margin:0 auto">${head}
+        <div id="lp_sp"></div><div id="lp_feedback" class="mt-3"></div></div></div>`;
+    const Draw = () => {
+        const sp = document.getElementById('lp_sp');
+        if (idx >= m.prompts.length) {
+            sp.innerHTML = `<div class="lp-tip">Kész! Itt vannak a válaszaid:</div>${answers.map((a, i) => `<div class="lp-ex"><div class="small text-muted">${esc(m.prompts[i])}</div><div>${esc(a || '–')}</div></div>`).join('')}
+                <button class="btn btn-lp" id="lp_sp_check"><i class="fa-solid fa-robot me-1"></i>Értékelés AI-val</button> <button class="btn btn-outline-secondary" id="lp_sp_again">Újra</button>`;
+            document.getElementById('lp_sp_check').addEventListener('click', () => CheckText(m, m.prompts.map((p, i) => `Q: ${p}\nA: ${answers[i] || ''}`).join('\n'), 'speaking'));
+            document.getElementById('lp_sp_again').addEventListener('click', () => { idx = 0; answers.length = 0; Draw(); });
+            store.progressSet(m.id, 100);
+            return;
+        }
+        const q = m.prompts[idx];
+        sp.innerHTML = `<div class="lp-card"><div class="small text-muted mb-2">${idx + 1}. kérdés / ${m.prompts.length}</div>
+            <div class="big mb-3" style="font-size:22px">${esc(q)}</div>
+            <button class="btn btn-sm btn-light mb-3" id="lp_sp_say"><i class="fa-solid fa-volume-high"></i> Meghallgatom</button>
+            <div><button class="btn btn-lp btn-lg rounded-circle" id="lp_sp_mic" style="width:72px;height:72px" ${canListen() ? '' : 'disabled'}><i class="fa-solid fa-microphone"></i></button></div>
+            <div class="small text-muted mt-2">${canListen() ? 'Nyomd meg, és válaszolj angolul.' : 'Ez a böngésző nem ismeri fel a beszédet. Írd be a választ:'}</div>
+            <textarea class="form-control mt-2" id="lp_sp_text" rows="3" placeholder="A válaszod (felismerve vagy begépelve)"></textarea>
+            <button class="btn btn-ink mt-2" id="lp_sp_next">Következő <i class="fa-solid fa-arrow-right"></i></button></div>`;
+        speak(q);
+        document.getElementById('lp_sp_say').addEventListener('click', () => speak(q));
+        document.getElementById('lp_sp_mic').addEventListener('click', async (e) => {
+            const btn = e.currentTarget;
+            btn.classList.add('mic-on');
+            try {
+                const alts = await listen();
+                if (alts.length) document.getElementById('lp_sp_text').value = alts[0];
+            } catch (ex) { toast(ex.message, 4000); }
+            btn.classList.remove('mic-on');
+        });
+        document.getElementById('lp_sp_next').addEventListener('click', () => { answers[idx] = document.getElementById('lp_sp_text').value.trim(); idx++; Draw(); });
+    };
+    Draw();
+}
