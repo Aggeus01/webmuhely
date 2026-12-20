@@ -105,7 +105,7 @@ Iris found him on a bench on the embankment below Rotherhithe, looking at the bl
 
 She sat down next to him and said nothing for a while.
 
-"She cut the strap," he said at last. "My mother was going to have another baby. And Margaret Pike, the secretary, cut the strap of her saddle with a knife, nearly all the way through, so that it would hold for a few minutes and then break when she was galloping. And then she married my father, and moved into my mother's house, and sat at my mother's table, and slept in my mother's bed, and raised me." He laughed, a short, terrible sound. "She taught me to ride, Iris. Did you know that? On a pony called Biscuit. In the same field. She held the reins and walked beside me, round and round, every Saturday morning, for two years. She bought me my first riding hat."
+"She cut the strap," he said at last. "My mother was going to have another baby. And Margaret Pike, the secretary, cut the strap of her saddle with a knife, nearly all the way through, so that it would hold for a few minutes and then break when she was galloping. And then she married my father, and moved into my mother's house, and sat at my mother's table, and slept in my mother's bed, and raised me." He laughed, a short, terrible sound. "She taught me to ride, Iris. Did you know that? On a pony called Pepper. In the same field. She held the reins and walked beside me, round and round, every Saturday morning, for two years. She bought me my first riding hat."
 
 Iris took his hand. It was as cold as the river.
 
