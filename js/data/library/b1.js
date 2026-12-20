@@ -395,4 +395,362 @@ pipe|cső|PÁJP
 burst|kipukkad, szétreped|BÖRSZT
 plumber|vízvezeték-szerelő|PLAMER`,
 },
+{
+    id: 'lib-b1-electric-cars', level: 'B1', kind: 'Vélemények', icon: 'fa-charging-station',
+    title: 'Electric Cars: Are They Worth It?',
+    text: `Electric cars are becoming more common on Hungarian roads. But are they really better than petrol cars? We asked three drivers.
+
+Balázs, 38, IT consultant
+"I bought an electric car two years ago and I'd never go back. It's quiet, it accelerates fast, and it's incredibly cheap to run. I charge it at home overnight, and it costs me about a quarter of what I used to spend on petrol. I also feel better knowing I'm not producing exhaust fumes in the city. The only problem is long journeys. When I drove to Croatia last summer, I had to stop three times to charge, and once I waited forty minutes because all the chargers were busy."
+
+Margit, 61, retired
+"My son keeps telling me to buy one, but I'm not convinced. They're still much more expensive to buy than normal cars, and I live in a block of flats, so I can't charge at home. The public charging points in my area are often broken or occupied. And I've read that producing the batteries causes a lot of environmental damage, too. I think I'll keep my old car until it dies – which is better for the planet than buying a new one, isn't it?"
+
+Dóra, 27, delivery driver
+"I drive an electric van for work. I do about 150 kilometres a day around the city, so the battery is perfect for me. The company saves money on fuel and maintenance, because electric vehicles have fewer parts that can break. What I love most is how calm the drive is – no engine noise. My only complaint is that in winter, the battery range drops a lot, especially when I use the heating."`,
+    questions: [
+        { q: 'What does Balázs like most about his car?', options: ['It is cheap to run.', 'It is good for long journeys.', 'It is big.'], a: 'It is cheap to run.' },
+        { q: 'Why can\'t Margit charge a car at home?', options: ['She lives in a block of flats.', 'Her electricity is too expensive.', 'She has no licence.'], a: 'She lives in a block of flats.' },
+        { q: 'What does Margit think is better for the planet?', options: ['Buying an electric car', 'Keeping her old car', 'Using the bus'], a: 'Keeping her old car' },
+        { q: 'What is Dóra\'s complaint?', options: ['The van is noisy.', 'The battery range drops in winter.', 'Maintenance is expensive.'], a: 'The battery range drops in winter.' },
+    ],
+    vocab: `petrol|benzin|PETROL
+accelerate|gyorsul|EKSZELERÉJT
+charge|tölt (akkumulátort)|CSÁRDZS
+exhaust fumes|kipufogógáz|IGZÓSZT FJÚMZ
+occupied|foglalt|OKJUPÁJD
+range|hatótáv|RÉJNDZS`,
+},
+{
+    id: 'lib-b1-inheritance', level: 'B1', kind: 'Történet', icon: 'fa-piggy-bank',
+    title: 'Uncle Béla\'s Will',
+    text: `When their uncle Béla died at the age of ninety-one, his three nephews expected to inherit a fortune. Everyone in the family knew that Béla had worked as an engineer for fifty years, never married, never travelled and never spent any money. His old house was full of newspapers and broken furniture, and he wore the same brown coat every winter for thirty years.
+
+The lawyer invited the three brothers to his office to read the will. Ákos, the oldest, had already planned to buy a new car. Tibor wanted to pay off his mortgage. Only Zoltán, the youngest, didn't seem very interested. He was the only one who had visited Béla regularly, bringing him soup on Sundays and helping him with his shopping.
+
+The lawyer opened the envelope and began to read. "To my nephews Ákos and Tibor, who visited me once a year at Christmas, I leave my collection of newspapers. I hope you enjoy reading them as much as I did."
+
+Ákos's face went red. Tibor laughed nervously.
+
+"To my nephew Zoltán, who never asked me for anything, I leave my house and everything in it, including the brown coat."
+
+The older brothers were furious, but there was nothing they could do. Zoltán felt a little embarrassed. The house was falling apart, and he wasn't sure he wanted it.
+
+A month later, when he finally decided to clean the house, he took the old brown coat off its hook. It was surprisingly heavy. Sewn into the lining were dozens of small envelopes. Inside each one were gold coins.
+
+In the pocket was a short note: "I knew you would be the one to wear it."`,
+    questions: [
+        { q: 'What did the family know about Béla?', options: ['He spent a lot of money.', 'He never spent any money.', 'He travelled a lot.'], a: 'He never spent any money.' },
+        { q: 'How often did Ákos and Tibor visit Béla?', options: ['Every Sunday', 'Once a year at Christmas', 'Never'], a: 'Once a year at Christmas' },
+        { q: 'What did Zoltán inherit?', options: ['The newspapers', 'The house and everything in it', 'Some money'], a: 'The house and everything in it' },
+        { q: 'What was hidden in the coat?', options: ['Letters', 'Gold coins', 'A photo'], a: 'Gold coins' },
+    ],
+    vocab: `will|végrendelet|VIL
+nephew|unokaöcs|NEFJÚ
+inherit|örököl|INHERIT
+fortune|vagyon|FÓRCSÚN
+furious|dühös, mérges|FJÚRIÖSZ
+lining|bélés|LÁJNING`,
+},
+{
+    id: 'lib-b1-remote-island', level: 'B1', kind: 'Cikk', icon: 'fa-water',
+    title: 'Life on a Remote Scottish Island',
+    text: `On the island of Foula, off the north coast of Scotland, there are about thirty residents, no shops, no pubs and no doctor. The ferry to the mainland runs only twice a week – if the weather allows it. In winter, storms can cut the island off for weeks.
+
+So why would anyone choose to live there?
+
+"Freedom," says Catriona, who moved to Foula with her husband and two children six years ago. "Here, the children can run around safely all day. They know every bird and every rock. There's no traffic, no noise and no crime. We don't even lock our door."
+
+Life on the island requires a lot of planning and hard work. Families order food in large quantities and keep big freezers full of supplies. Most people grow their own vegetables and keep sheep. Everyone has several jobs: Catriona works as a part-time teacher at the tiny island school, which has only three pupils, but she also helps at the airstrip and knits jumpers that she sells online.
+
+The community is very close. When someone is ill or a boat needs repairing, everybody helps. Birthdays and holidays are celebrated together in the village hall.
+
+Of course, there are difficult times. "When a storm hits and the electricity goes off for three days, it's tough," Catriona admits. "And when the children are older, they'll have to leave the island to go to secondary school. That will be hard."
+
+The island's population has been falling for decades, and the community is now actively looking for new residents – especially young families. "We need people who are practical and who don't mind a bit of wind," Catriona laughs. "Quite a lot of wind, actually."`,
+    questions: [
+        { q: 'How often does the ferry run?', options: ['Every day', 'Twice a week', 'Once a month'], a: 'Twice a week' },
+        { q: 'What does Catriona like most about the island?', options: ['The shops', 'The freedom', 'The weather'], a: 'The freedom' },
+        { q: 'How many pupils does the island school have?', options: ['Three', 'Thirteen', 'Thirty'], a: 'Three' },
+        { q: 'What problem will the family face in the future?', options: ['The children will have to leave for secondary school.', 'The ferry will stop.', 'The school will close.'], a: 'The children will have to leave for secondary school.' },
+    ],
+    vocab: `remote|távoli, eldugott|RIMÓUT
+resident|lakos|REZIDENT
+mainland|szárazföld (sziget mellett)|MÉJNLEND
+supplies|készlet, ellátmány|SZAPLÁJZ
+airstrip|kis leszállópálya|ERSZTRIP
+knit|köt (kötőtűvel)|NIT`,
+},
+{
+    id: 'lib-b1-mentor', level: 'B1', kind: 'Történet', icon: 'fa-chess',
+    title: 'The Chess Player',
+    text: `Every afternoon, an old man sat alone at a stone chess table in the park near Márton's school. He always had a board set up, and he always played against himself, moving the white pieces and then turning to move the black ones.
+
+Márton was fourteen and had recently moved to the city. He didn't have many friends yet, so after school he often walked through the park slowly, not wanting to go home to an empty flat. One day, he stopped to watch.
+
+"Do you play?" asked the old man without looking up.
+
+"A little. My dad taught me, but I'm not very good."
+
+"Sit down."
+
+Márton lost the first game in eleven moves. And the second. And the third. But the old man – whose name, he learned, was Mr Novák – explained every mistake patiently. "You're thinking about your next move," he said. "You should be thinking about your opponent's next three moves."
+
+They started meeting every day. Mr Novák had been a mathematics teacher and a national chess champion in his youth. He told Márton stories about tournaments in Moscow and Belgrade. Márton told him about his parents' divorce and how much he missed his old friends.
+
+After six months, Márton won his first game against Mr Novák. The old man smiled widely and shook his hand. "Now," he said, "you're ready for the school tournament."
+
+Márton didn't win the tournament, but he came third. More importantly, he joined the school chess club and made several new friends there.
+
+The following winter, Mr Novák stopped coming to the park. Márton later learned he had moved to a care home. He visits him every Sunday. They still play chess – and Mr Novák still wins most of the time.`,
+    questions: [
+        { q: 'What did Mr Novák do every afternoon?', options: ['He fed the birds.', 'He played chess against himself.', 'He read the newspaper.'], a: 'He played chess against himself.' },
+        { q: 'Why did Márton walk slowly through the park?', options: ['He was tired.', 'He didn\'t want to go home to an empty flat.', 'He was looking for his dog.'], a: 'He didn\'t want to go home to an empty flat.' },
+        { q: 'What was Mr Novák\'s job before?', options: ['Mathematics teacher', 'Doctor', 'Journalist'], a: 'Mathematics teacher' },
+        { q: 'What happened in the school tournament?', options: ['Márton won.', 'Márton came third.', 'Márton didn\'t play.'], a: 'Márton came third.' },
+    ],
+    vocab: `chess|sakk|CSESZ
+piece|bábu; darab|PÍSZ
+opponent|ellenfél|OPÓUNENT
+tournament|verseny, torna|TÖRNAMENT
+divorce|válás|DIVÓRSZ
+care home|idősotthon|KER HÓUM`,
+},
+{
+    id: 'lib-b1-gap-year', level: 'B1', kind: 'Cikk', icon: 'fa-route',
+    title: 'Should You Take a Gap Year?',
+    text: `In Britain and many other countries, it is quite common for young people to take a "gap year" between finishing secondary school and starting university. In Hungary, the idea is less widespread, but it is becoming more popular. So what exactly is a gap year, and is it a good idea?
+
+A gap year is a period – usually between six and twelve months – when students take a break from formal education. Some travel, some work to save money for university, and others do volunteer work or learn new skills.
+
+Supporters say that a gap year can help young people grow up and become more independent. Living abroad, working in a real job or managing your own budget teaches you things that you can't learn in a classroom. Many students also say that after a year away from studying, they return to education with more energy and a clearer idea of what they want to study. Some even change their minds completely about their future career, which can save them from wasting years on the wrong course.
+
+On the other hand, critics point out that a gap year can be expensive, especially if it involves travel. Not every family can afford it. There is also a risk that some students lose their study habits and find it difficult to go back to books after a year of freedom. In addition, a gap year spent doing nothing useful won't impress future employers.
+
+The key, experts say, is planning. A good gap year has clear goals – for example, reaching a certain level in a foreign language, saving a specific amount of money or completing a volunteer project. "It's not a year off," says one university advisor. "It's a year on – a year of doing something different."`,
+    questions: [
+        { q: 'When do students usually take a gap year?', options: ['After university', 'Between school and university', 'In the middle of secondary school'], a: 'Between school and university' },
+        { q: 'What is one advantage mentioned?', options: ['Students become more independent.', 'It is always cheap.', 'You get a degree faster.'], a: 'Students become more independent.' },
+        { q: 'What is one risk mentioned by critics?', options: ['Students might lose their study habits.', 'Universities won\'t accept them.', 'They will get lost abroad.'], a: 'Students might lose their study habits.' },
+        { q: 'What do experts say is key?', options: ['Travelling far', 'Planning and clear goals', 'Working as much as possible'], a: 'Planning and clear goals' },
+    ],
+    vocab: `widespread|elterjedt|VÁJDSZPRED
+independent|önálló, független|INDIPENDENT
+budget|költségvetés, keret|BADZSIT
+career|pálya, karrier|KERÍR
+employer|munkáltató|IMPLOJER
+goal|cél|GÓUL`,
+},
+{
+    id: 'lib-b1-wrong-suitcase', level: 'B1', kind: 'Történet', icon: 'fa-suitcase-rolling',
+    title: 'The Wrong Suitcase',
+    text: `After a long flight from Lisbon, Katalin was exhausted. At the baggage reclaim in Budapest, she saw her black suitcase with the red ribbon on the handle, grabbed it and took a taxi home.
+
+When she opened it, she screamed. Instead of her clothes, the suitcase was full of men's shirts, a pair of enormous shoes, three books about birds and a large framed photograph of a man with a beard standing next to an ostrich.
+
+She checked the label. The name on it was "Dr H. Whitfield". There was a phone number with a British code.
+
+Katalin called the airline first, but she was told that the lost luggage office was closed until the morning. So she called the number on the label. A man with a very polite English accent answered.
+
+"I think I have your suitcase," she said. "And I suspect you have mine."
+
+There was a pause. "Oh dear. Does yours have a red ribbon on the handle?"
+
+"Yes!"
+
+"So does mine. My wife put it there so I wouldn't lose it."
+
+Dr Whitfield, it turned out, was an ornithologist who had come to Hungary to study birds on the Hortobágy plain. He was staying in a hotel only two kilometres from Katalin's flat. Half an hour later, they met in the hotel lobby and exchanged suitcases.
+
+"Who is the man with the ostrich?" asked Katalin.
+
+"That's me," he said, a little embarrassed. "In South Africa, 1998. My wife insists I take it everywhere for good luck."
+
+The next week, Katalin received a postcard with a picture of cranes flying over the Hortobágy. "Thank you for rescuing my ostrich," it said. And from then on, Katalin used a bright yellow ribbon.`,
+    questions: [
+        { q: 'Why did Katalin take the wrong suitcase?', options: ['It looked the same as hers.', 'Hers was lost.', 'She was in a hurry and didn\'t care.'], a: 'It looked the same as hers.' },
+        { q: 'What was in the suitcase?', options: ['Women\'s clothes', 'Men\'s clothes, books about birds and a photo', 'Cameras'], a: 'Men\'s clothes, books about birds and a photo' },
+        { q: 'Why was Dr Whitfield in Hungary?', options: ['On holiday', 'To study birds', 'To visit his wife'], a: 'To study birds' },
+        { q: 'What did Katalin change afterwards?', options: ['She bought a new suitcase.', 'She used a yellow ribbon.', 'She stopped flying.'], a: 'She used a yellow ribbon.' },
+    ],
+    vocab: `baggage reclaim|poggyászkiadó|BEGIDZS RIKLÉJM
+grab|megragad|GREB
+ostrich|strucc|OSZTRICS
+suspect|gyanít|SZASZPEKT
+ornithologist|madártani szakember|ÓRNISZOLODZSISZT
+crane|daru (madár és gép)|KRÉJN`,
+},
+{
+    id: 'lib-b1-ai-homework', level: 'B1', kind: 'Vélemények', icon: 'fa-robot',
+    title: 'AI and Homework: Help or Cheating?',
+    text: `Artificial intelligence tools can now write essays, solve maths problems and translate texts in seconds. Many students use them for homework. But is this a problem? We asked a teacher, a student and a parent.
+
+Mrs Horváth, secondary school teacher
+"I'm not against AI – it's a powerful tool. But I've noticed that some students hand in essays that are clearly not their own work. The language is perfect, but there are no personal ideas. The real problem is that they don't learn anything. Writing an essay is about learning to think, not producing a text. So now I ask students to write more in class, and I've started asking them to explain how they used AI in their homework."
+
+Levente, 17, student
+"Honestly, most of my friends use AI every day. I use it to explain things I didn't understand in class – it's like having a private tutor who never gets impatient. For maths, I ask it to show me the steps, not just the answer. I think it's only cheating if you copy without understanding. Schools should teach us how to use it properly instead of banning it."
+
+Ildikó, mother of two
+"I'm worried. When I was at school, if you didn't know something, you had to look it up in a book or ask someone, and that took effort. Now my daughter gets an answer immediately, and I'm not sure she remembers anything. On the other hand, my son used AI to practise English conversation before his language exam, and it really helped him. So I suppose it depends on how you use it."`,
+    questions: [
+        { q: 'What problem has Mrs Horváth noticed?', options: ['Essays with no personal ideas', 'Students don\'t do homework at all', 'AI makes many mistakes'], a: 'Essays with no personal ideas' },
+        { q: 'How does Levente use AI for maths?', options: ['He copies the answers.', 'He asks it to show the steps.', 'He doesn\'t use it for maths.'], a: 'He asks it to show the steps.' },
+        { q: 'What does Levente think schools should do?', options: ['Ban AI', 'Teach students to use it properly', 'Give less homework'], a: 'Teach students to use it properly' },
+        { q: 'How did Ildikó\'s son use AI?', options: ['To write essays', 'To practise English conversation', 'To play games'], a: 'To practise English conversation' },
+    ],
+    vocab: `artificial intelligence|mesterséges intelligencia|ÁRTIFISÖL INTELIDZSENSZ
+hand in|bead, lead|HEND IN
+tutor|magántanár|TJÚTER
+impatient|türelmetlen|IMPÉJSENT
+ban|betilt|BEN
+effort|erőfeszítés|EFÖRT`,
+},
+{
+    id: 'lib-b1-photographer-bear', level: 'B1', kind: 'Történet', icon: 'fa-camera',
+    title: 'The Photograph',
+    text: `For three years, wildlife photographer Kristóf Bálint had been trying to take one particular photograph: a brown bear crossing the river at sunrise in the Carpathian Mountains in Romania. He had spent weeks hiding in a small wooden shelter by the river, in all kinds of weather, but the bears never appeared at the right moment.
+
+That autumn, he decided to try one last time. He arrived at the shelter at four in the morning, in complete darkness, with his camera, a flask of coffee and a sandwich. He waited silently. The sun rose slowly over the hills, turning the mist on the water pink and gold. It was perfect. But there was no bear.
+
+By eight o'clock, he had given up. He was cold, tired and disappointed. He packed his camera into his bag and stepped outside to stretch his legs.
+
+That was when he saw her. A huge female bear was standing on the opposite bank, no more than thirty metres away, with two small cubs behind her. She was looking straight at him.
+
+Kristóf froze. He knew bears rarely attack humans, but a mother with cubs is unpredictable. Slowly, very slowly, he took his camera out of his bag. His hands were shaking.
+
+The bear watched him for what felt like a long time. Then, apparently deciding he wasn't a threat, she turned and walked into the river, followed by the cubs. The morning light shone on the water around them.
+
+Kristóf took seventeen photographs before they disappeared into the forest. One of them won an international wildlife photography award the following year.
+
+"After three years of planning," he says, "the best picture of my life happened when I'd already given up."`,
+    questions: [
+        { q: 'What photograph had Kristóf wanted for three years?', options: ['A wolf in the snow', 'A brown bear crossing a river at sunrise', 'Birds flying over a lake'], a: 'A brown bear crossing a river at sunrise' },
+        { q: 'When did he see the bear?', options: ['At four in the morning', 'At sunrise inside the shelter', 'After he had given up and gone outside'], a: 'After he had given up and gone outside' },
+        { q: 'Why was the situation dangerous?', options: ['The bear was a mother with cubs.', 'The river was deep.', 'He had no camera.'], a: 'The bear was a mother with cubs.' },
+        { q: 'What happened to one of the photos?', options: ['He lost it.', 'It won an international award.', 'He sold it to a newspaper.'], a: 'It won an international award.' },
+    ],
+    vocab: `wildlife|vadvilág|VÁJLDLÁJF
+shelter|búvóhely, menedék|SELTER
+mist|köd, pára|MISZT
+cub|kölyök (medve, oroszlán)|KAB
+unpredictable|kiszámíthatatlan|ANPRIDIKTABL
+threat|fenyegetés|SZRET`,
+},
+{
+    id: 'lib-b1-minimalism', level: 'B1', kind: 'Cikk', icon: 'fa-box-archive',
+    title: 'Less Is More? The Rise of Minimalism',
+    text: `Look around your home. How many of the things you own do you actually use? According to some estimates, the average European home contains around 10,000 objects. Many of them – old clothes, gadgets, souvenirs, kitchen tools – haven't been touched for years.
+
+Minimalists believe that owning fewer things can make life simpler and happier. Instead of filling their homes with possessions, they keep only what is useful or truly meaningful to them. Some minimalists take it to the extreme and own fewer than a hundred items in total. Most, however, simply try to be more careful about what they buy and to get rid of things they don't need.
+
+People who have tried minimalism often report several benefits. Their homes are easier to clean and feel more relaxing. They spend less money, which reduces financial stress. Some say that spending less time shopping and organising things gives them more time for relationships, hobbies and experiences.
+
+A popular method was developed by a Japanese organising consultant. She suggests going through your possessions by category – clothes first, then books, then papers – holding each item and asking yourself whether it "sparks joy". If it doesn't, you thank it and let it go.
+
+Critics argue that minimalism can be a luxury. It's easy to throw things away if you can afford to buy them again later; for people with less money, keeping things "just in case" is often sensible. Others point out that minimalism has become a trend in itself, with expensive "minimalist" furniture and design products – which seems to miss the point.
+
+Still, even if you don't want to live with a hundred items, asking yourself "Do I really need this?" before buying something can be a useful habit.`,
+    questions: [
+        { q: 'How many objects does the average European home contain?', options: ['About 1,000', 'About 10,000', 'About 100,000'], a: 'About 10,000' },
+        { q: 'What do most minimalists do?', options: ['Own fewer than 100 things', 'Buy more carefully and get rid of unneeded things', 'Live without furniture'], a: 'Buy more carefully and get rid of unneeded things' },
+        { q: 'What question does the Japanese method ask?', options: ['"Is it expensive?"', '"Does it spark joy?"', '"Is it new?"'], a: '"Does it spark joy?"' },
+        { q: 'Why do critics say minimalism can be a luxury?', options: ['Rich people can easily buy things again.', 'Minimalist homes are big.', 'It takes too much time.'], a: 'Rich people can easily buy things again.' },
+    ],
+    vocab: `gadget|kütyü, eszköz|GEDZSIT
+possession|tulajdon, birtok|POZESÖN
+get rid of|megszabadul valamitől|GET RID OV
+spark joy|örömet okoz|SZPÁRK DZSOJ
+luxury|luxus|LAKSÖRI
+sensible|ésszerű|SZENSZIBL`,
+},
+{
+    id: 'lib-b1-first-marathon', level: 'B1', kind: 'Történet', icon: 'fa-medal',
+    title: 'Kilometre 35',
+    text: `A year ago, Gyöngyi couldn't run for the bus without getting out of breath. She was forty-two, worked long hours in an office and hadn't done any sport since school. Then her doctor told her that her blood pressure was too high and that she needed to start exercising.
+
+She began with short walks. Then she tried running for one minute and walking for two. After a month she could run for twenty minutes without stopping. She joined a local running group, and the members encouraged her to sign up for a 10-kilometre race. When she finished it, she cried with happiness.
+
+"Why not a marathon?" asked one of her new friends.
+
+Training for the Budapest Marathon took six months. She ran four times a week, in rain, wind and summer heat. She followed a careful plan, ate healthily and went to bed early. Her family thought she was crazy.
+
+On race day, the first twenty kilometres felt wonderful. The crowds cheered, and she ran alongside the Danube with thousands of other runners. But at kilometre thirty-five, everything changed. Her legs felt like stone. Every step hurt. She started walking, then stopped completely, sure she couldn't continue.
+
+Then she heard someone shouting her name. Her teenage daughter, who had said that morning that marathons were "boring", was standing by the road holding a handmade sign: "GO MUM! YOU'RE MY HERO!"
+
+Gyöngyi started running again. The last seven kilometres were the hardest of her life, but she crossed the finish line in four hours and fifty-two minutes.
+
+Her blood pressure is now normal. And next year, her daughter has said she wants to run the 10-kilometre race with her.`,
+    questions: [
+        { q: 'Why did Gyöngyi start exercising?', options: ['Her friend asked her to.', 'Her doctor said her blood pressure was too high.', 'She wanted to win a race.'], a: 'Her doctor said her blood pressure was too high.' },
+        { q: 'How did she start?', options: ['With a 10-kilometre race', 'With short walks', 'With a personal trainer'], a: 'With short walks' },
+        { q: 'What happened at kilometre 35?', options: ['She fell over.', 'She stopped, sure she couldn\'t continue.', 'She started running faster.'], a: 'She stopped, sure she couldn\'t continue.' },
+        { q: 'What helped her continue?', options: ['A drink of water', 'Her daughter\'s sign', 'Music'], a: 'Her daughter\'s sign' },
+    ],
+    vocab: `out of breath|kifulladva|ÁUT OV BRESZ
+blood pressure|vérnyomás|BLAD PRESER
+encourage|bátorít|INKARIDZS
+sign up for|jelentkezik valamire|SZÁJN AP FÓR
+crowd|tömeg|KRÁUD
+finish line|célvonal|FINIS LÁJN`,
+},
+{
+    id: 'lib-b1-tourist-trap', level: 'B1', kind: 'Útikalauz', icon: 'fa-map',
+    title: 'How to Avoid Tourist Traps',
+    text: `Nobody likes to feel cheated on holiday. Yet every year, millions of travellers pay too much for bad food, fake souvenirs and disappointing tours. Here's how to avoid the most common tourist traps.
+
+Restaurants
+Be careful of restaurants right next to famous sights, especially those with menus in six languages, photos of every dish and staff standing outside trying to persuade you to come in. They usually charge high prices for average food. Walk two or three streets away from the main square, and look for places where local people are eating. Always check whether a service charge has already been added to your bill.
+
+Money
+Avoid changing money at airports or at exchange offices in tourist areas, which often have poor rates and hidden fees. It's usually cheaper to pay by card or withdraw cash from a bank's ATM. If a cash machine asks whether you want to be charged in your home currency, always say no – the exchange rate will be much worse.
+
+Taxis
+In some cities, taxi drivers take tourists on long routes or don't use the meter. Use official taxi ranks or a reputable app, and check the approximate price before you get in.
+
+Tours and attractions
+Book tickets for popular museums directly on the official website rather than from people selling them on the street. Be careful of "free" walking tours that end in a souvenir shop where the guide receives a commission.
+
+Finally, do some research before you go, read recent reviews – and trust your instincts. If something seems too good to be true, it probably is.`,
+    questions: [
+        { q: 'Which restaurants should you be careful of?', options: ['Those far from the centre', 'Those next to famous sights with staff outside', 'Those where locals eat'], a: 'Those next to famous sights with staff outside' },
+        { q: 'What should you say if an ATM offers to charge you in your home currency?', options: ['Yes', 'No', 'It doesn\'t matter.'], a: 'No' },
+        { q: 'Where should you buy museum tickets?', options: ['From people on the street', 'On the official website', 'At your hotel'], a: 'On the official website' },
+        { q: 'What is the final advice?', options: ['Never take tours', 'Trust your instincts', 'Always use cash'], a: 'Trust your instincts' },
+    ],
+    vocab: `tourist trap|turistacsapda|TURISZT TREP
+cheat|becsap, csal|CSÍT
+persuade|rábeszél|PERSZVÉJD
+withdraw|felvesz (pénzt)|VIDZSDRÓ
+meter|taxióra, mérőóra|MÍTER
+commission|jutalék|KOMISÖN`,
+},
+{
+    id: 'lib-b1-language-of-bees', level: 'B1', kind: 'Ismeretterjesztő', icon: 'fa-bug',
+    title: 'The Secret Language of Bees',
+    text: `Bees might be small, but they are among the most fascinating creatures on the planet – and one of the most important. About a third of the food we eat depends on pollination by bees and other insects. Without them, there would be far fewer fruits, vegetables and nuts in our shops.
+
+One of the most remarkable things about honeybees is the way they communicate. When a worker bee finds a good source of flowers, she flies back to the hive and performs a special "dance" to tell the other bees where to go. This was discovered by the Austrian scientist Karl von Frisch, who received the Nobel Prize for his research in 1973.
+
+If the flowers are close to the hive, the bee performs a "round dance", moving in small circles. If they are further away, she does the "waggle dance": she runs in a straight line while shaking her body from side to side, then circles back and repeats it. The direction of the straight line shows the direction of the flowers in relation to the sun. The length of the waggle tells the other bees how far away the food is.
+
+Even more amazingly, bees adjust their dance as the sun moves across the sky during the day.
+
+Unfortunately, bee populations have been declining in many parts of the world. The main causes include pesticides, disease, climate change and the loss of wild flowers because of intensive farming and urban development.
+
+There are simple things anyone can do to help: plant flowers that bees love, such as lavender and sunflowers; avoid using chemicals in the garden; and buy honey from local beekeepers. Even a few flowerpots on a balcony can make a difference.`,
+    questions: [
+        { q: 'How much of our food depends on bees and other insects?', options: ['About a tenth', 'About a third', 'Almost all'], a: 'About a third' },
+        { q: 'What does the waggle dance show?', options: ['The direction and distance of food', 'That the hive is in danger', 'Where the queen is'], a: 'The direction and distance of food' },
+        { q: 'Who discovered the bees\' dance?', options: ['A Hungarian beekeeper', 'Karl von Frisch', 'Charles Darwin'], a: 'Karl von Frisch' },
+        { q: 'Which is NOT mentioned as a cause of bee decline?', options: ['Pesticides', 'Climate change', 'Too much honey production'], a: 'Too much honey production' },
+    ],
+    vocab: `pollination|beporzás|POLINÉJSÖN
+hive|kaptár|HÁJV
+source|forrás|SZÓRSZ
+waggle|riszál, billeg|VEGL
+decline|csökken|DIKLÁJN
+pesticide|rovarirtó|PESZTISZÁJD`,
+},
 ];
