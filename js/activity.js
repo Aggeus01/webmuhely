@@ -15,7 +15,7 @@ export function kindOf(moduleId) {
     if (id.startsWith('x-')) return 'exam';
     if (id.startsWith('drill-')) return 'drill';
     if (id.startsWith('verbs-')) return 'verbs';
-    if (id.startsWith('listen-') || id.startsWith('l-')) return 'listening';
+    if (id.startsWith('listen-') || id.startsWith('l-') || id.startsWith('lg-') || id.startsWith('lx-')) return 'listening';
     if (id.startsWith('hm-')) return 'hunmistakes';
     if (id === 'placement') return 'placement';
     const m = moduleById(id);
@@ -128,7 +128,8 @@ export function readiness(family, level, ctx) {
     const gramPct = gram.length ? gram.reduce((a, m) => a + (score.get(m.id) || 0), 0) / gram.length : 0;
     const learned = gloss.filter(g => (g.box || 0) >= 2).length;
     const vocabPct = Math.min(100, learned / VOCAB_TARGET[level] * 100);
-    const practiced = (ctx.modules || []).filter(m => ['reading', 'writing', 'listening'].includes(m.type) && m.level === level && score.has(m.id)).length;
+    const practiced = (ctx.modules || []).filter(m => ['reading', 'writing', 'listening'].includes(m.type) && m.level === level && score.has(m.id)).length
+        + Math.min(3, [...score.keys()].filter(k => String(k).startsWith('lg-' + level.toLowerCase() + '-')).length);
     const practicePct = Math.min(100, practiced / 6 * 100);
     const parts = [
         mock == null

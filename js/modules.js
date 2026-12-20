@@ -8,6 +8,7 @@ import { LIBRARY } from './data/library.js';
 import { BOOKS } from './data/books/index.js';
 import { LETTER_TASKS } from './data/library/letters.js';
 import { LISTENING } from './data/listening.js';
+import { listeningGenById } from './data/listengen.js';
 import { HM_TOPICS } from './data/hunmistakes.js';
 import { TOPICS as SENT_TOPICS } from './data/sentgen.js';
 
@@ -59,6 +60,7 @@ export function moduleById(id) {
         const title = t ? t.name : sid === 'hm-pron' ? 'Kiejtési párok' : sid === 'hm-mix' ? 'Magyar hibák – minden keverve' : '';
         return title ? { id: sid, type: 'hunmistakes', typeName: 'Magyar hibák', icon: 'fa-flag', level: t ? t.level : 'A2', title, href: '#/hm/' + sid.slice(3) } : undefined;
     }
+    if (sid.startsWith('lg-')) { const g = listeningGenById(sid); return g ? { id: sid, type: 'listening', typeName: 'Hallás', icon: 'fa-headphones', level: g.level, title: 'Hallás: ' + g.title, href: '#/listening/' + sid } : undefined; }
     if (sid.startsWith('drill-') && SENT_TOPICS[sid.slice(6)]) return { id: sid, type: 'drill', typeName: 'Mondatgyakorló', icon: 'fa-infinity', level: 'A1', title: 'Mondatgyakorló: ' + SENT_TOPICS[sid.slice(6)].name, href: '#/drill/' + sid.slice(6) };
     if (!/^x-/.test(sid)) return m;
     // probavizsga (vagy annak egy resze: x-lc-b2/w1)
