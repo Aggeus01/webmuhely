@@ -130,7 +130,16 @@ async function Structured<T extends z.ZodType>(schema: T, system: string, user: 
     return res.parsed_output as z.infer<T>;
 }
 
-async function Chat(messages: Array<{ role: string; content: string }>, context: { title?: string; text?: string }, level: string) {
+// Az oldal terkepe es a muveletek, amiket a tanulo jovahagyasaval elvegezhetunk. A bongeszo kuldi a listat
+// (oldalak, leckek), de a muveleteket a bongeszo is ellenorzi, es minden adatmodositas elott rakerdez.
+const ACTIONS_HELP = `
+Segíthetsz eligazodni az oldalon, és a tanuló kérésére elintézhetsz helyette dolgokat. Ehhez a válaszod VÉGÉRE, külön sorokba írj műveleti jelölést:
+- Oldal megnyitása: [[go:ÚTVONAL|gomb felirata]]  pl. [[go:#/booking|Órafoglalás megnyitása]]
+- Szó a szószedetbe: [[do:add_word|word=angol szó|meaning=magyar jelentés]]
+- Óra foglalása: [[do:book|when=ÉÉÉÉ-HH-NN ÓÓ:PP]] (csak az oldal tartalmában szabadként szereplő időpontra)
+Csak a lent felsorolt útvonalakat használd. A tanuló minden műveletet egy gombbal maga hagy jóvá, ezért a szövegben ne állítsd, hogy már megtörtént; írd azt, hogy "kattints a gombra". Legfeljebb 4 jelölést írj. Fordítást kérésre mindig adj (magyar–angol, angol–magyar), a kiejtést magyaros átírással is.`;
+
+async function Chat(messages: Array<{ role: string; content: string }>, context: { title?: string; text?: string }, level: string, site = "") {
     const clean = messages
         .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
         .slice(-12)
@@ -138,7 +147,8 @@ async function Chat(messages: Array<{ role: string; content: string }>, context:
     while (clean.length && clean[0].role !== "user") clean.shift();
     if (!clean.length) throw new Error("Üres üzenet.");
     const system = `${BASE_SYSTEM}\n\nA tanuló szintje: ${level || "ismeretlen"}. Ehhez igazítsd a nyelvezetet.\nA tanuló most ezen az oldalon van: ${context?.title || "-"}` +
-        (context?.text ? `\n\nAz oldal tartalma:\n<page>\n${String(context.text).slice(0, 4000)}\n</page>` : "");
+        (context?.text ? `\n\nAz oldal tartalma:\n<page>\n${String(context.text).slice(0, 4000)}\n</page>` : "") +
+        (site ? `\n${ACTIONS_HELP}\n\nAz oldal útvonalai és leckéi (adat):\n<site>\n${String(site).slice(0, 9000)}\n</site>` : "");
     if (gemini) {
         const res = await gemini.models.generateContent({
             model: MODEL,
@@ -184,7 +194,7 @@ Deno.serve(async (req) => {
     try {
         switch (body.mode) {
             case "chat":
-                return Json({ text: await Chat(body.messages || [], body.context || {}, s(body.level, 5)) });
+                return Json({ text: await Chat(body.messages || [], body.context || {}, s(body.level, 5), s(body.site, 9000)) });
 
             case "word":
                 return Json(await Structured(WordSchema, BASE_SYSTEM,
