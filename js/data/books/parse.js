@@ -10,6 +10,7 @@ export const GENRES = {
     horror: ['Horror', 'fa-ghost'], fantasy: ['Fantasy', 'fa-dragon'], crime: ['Krimi', 'fa-user-secret'],
     scifi: ['Sci-fi', 'fa-user-astronaut'], adventure: ['Kaland', 'fa-compass'], romance: ['Romantikus', 'fa-heart'],
     thriller: ['Thriller', 'fa-bolt'], mystery: ['Rejtély', 'fa-magnifying-glass'],
+    drama: ['Dráma', 'fa-masks-theater'],
 };
 
 const PAGE_WORDS = { A1: 250, A2: 300, B1: 350, B2: 400, C1: 450 };
