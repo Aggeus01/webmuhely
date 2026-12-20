@@ -261,6 +261,14 @@ table.lp-table th { background: var(--ink-2); color: #fff; font-weight: 600; }
 .lp-say-target.lp-blur { filter: blur(7px); }
 @media (max-width: 600px) { .lp-drill-stats { grid-template-columns: repeat(3, 1fr); } .lp-drill-stats > div:nth-child(n+4) { display: none; } .lp-wtile { font-size: 16px; padding: 5px 9px; } }
 
+/* ---------- szintfelmero ---------- */
+.lp-pl-start, .lp-pl-answers { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.lp-pl-opt { text-align: left; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--ink-2); border-radius: 4px; padding: 12px 14px; font-size: 16px; transition: border-color .15s, background .15s; }
+.lp-pl-opt:hover, .lp-pl-opt:focus { border-left-color: var(--red); background: #fafbfc; }
+.lp-pl-opt small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.lp-pl-q { font-size: 20px; font-weight: 600; margin: 6px 0 14px; }
+.lp-pl-level { font-size: 34px; font-weight: 700; margin-top: 4px; }
+.lp-pl-level .lp-level { font-size: 26px; padding: 4px 12px; vertical-align: middle; }
 /* beszedgyakorlo */
 .lp-rec { margin-top: 14px; }
 .lp-rec .lp-clock { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 48px; }
