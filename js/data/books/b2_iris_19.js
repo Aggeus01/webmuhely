@@ -176,7 +176,7 @@ Lucas and Hamish drove down at five o'clock in the morning. Iris went with them.
 
 Mr Haddon was a short, square, grey-bearded man of about seventy, in an oily jumper, who was drinking tea out of a flask in a wooden office that smelled of paraffin and dog. He was not pleased to be visited before dawn by three strangers, one of whom said he was a retired detective inspector from Inverness, which in Mr Haddon's opinion was not a real place. But when Lucas said the name of the yacht, his face changed.
 
-"*Daisy Chain*," he said. "Aye. She's here. Shed three." He put down his tea. "Funny you should ask. She's been a nice little job, the *Saltwind.* Mast replaced, new sails, new engine, all the electronics. Forty thousand pounds' worth. Paid in advance, in full, by bank transfer. I've never had a customer like it." He scratched his beard. "And she's ready, as it happens. Finished on Tuesday. Back in the water tomorrow morning, eight o'clock, on the high tide. The customer was very particular about that. The high tide. Tomorrow."
+"*Daisy Chain*," he said. "Aye. She's here. Shed three." He put down his tea. "Funny you should ask. She's been a nice little job, the *Daisy Chain.* Mast replaced, new sails, new engine, all the electronics. Forty thousand pounds' worth. Paid in advance, in full, by bank transfer. I've never had a customer like it." He scratched his beard. "And she's ready, as it happens. Finished on Tuesday. Back in the water tomorrow morning, eight o'clock, on the high tide. The customer was very particular about that. The high tide. Tomorrow."
 
 Iris felt the floor of the wooden office move under her feet, like a deck.
 
