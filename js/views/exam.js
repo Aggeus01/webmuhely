@@ -415,7 +415,7 @@ async function Evaluate(exam, i, st, Save) {
     }
 }
 
-function EvalHtml(r) {
+export function EvalHtml(r) {
     return `<div class="lp-tip mt-3"><b>AI pontszám: ${esc(Math.round(r.score))}/100</b> – ${esc(r.summary_hu || '')}</div>
         ${(r.mistakes || []).map(x => `<div class="lp-fix"><span class="wrong">${esc(x.wrong)}</span> → <span class="right">${esc(x.correct)}</span><span class="cat">${esc(x.category)}</span><div class="small mt-1">${esc(x.explanation_hu)}</div></div>`).join('')}
         ${r.corrected ? `<details class="mt-2"><summary class="small fw-bold">Javított változat</summary><div class="lp-reading small" style="white-space:pre-line">${esc(r.corrected)}</div></details>` : ''}
