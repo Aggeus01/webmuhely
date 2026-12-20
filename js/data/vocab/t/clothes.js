@@ -76,4 +76,27 @@ second-hand|használt|SZEKÖND HEND|B1|♻️|I buy a lot of second-hand clothes
 brand|márka|BREND|B1|🏷️|What's your favourite brand?
 designer|tervező; márkás|DIZÁJNER|B1|👜|She only buys designer bags.
 jewellery|ékszer|DZSÚELRI|B1|💍|She doesn't wear much jewellery.
+garment|ruhadarab|GÁRMÖNT|B2|👚|Wash this garment by hand.
+wardrobe|ruhatár (összes ruha)|VÓRDRÓUB|B2|👗|She has a huge wardrobe.
+waistcoat|mellény|VÉJSZTKÓUT|B2|🦺|He wore a suit with a waistcoat.
+overalls|overall, munkaruha|ÓUVERÓLZ|B2|👷|The painter wore white overalls.
+lace|csipke; cipőfűző|LÉJSZ|B2|🥿|Your shoelace is undone.
+hem|szegély|HEM|B2|🪡|Can you take up the hem of my trousers?
+fasten|bekapcsol, rögzít|FÁSZN|B2|🔒|Fasten your coat, it's windy.
+unbutton|kigombol|ANBATN|B2|👔|He unbuttoned his shirt.
+shrink|összemegy (mosásban)|SRINK|B2|👕|My jumper shrank in the wash.
+fade|kifakul|FÉJD|B2|👖|My jeans have faded.
+stain|folt|SZTÉJN|B2|🟤|There's a coffee stain on my shirt.
+torn|szakadt|TÓRN|B2|👖|His jeans were torn at the knee.
+baggy|bő (lógó)|BEGI|B2|👖|He wears baggy trousers.|tight-fitting
+trendy|trendi, divatos|TRENDI|B2|🕶️|She always wears trendy clothes.|old-fashioned
+elegant|elegáns|ELIGÖNT|B2|💃|She looked very elegant in her black dress.
+scruffy|ápolatlan, kopott|SZKRAFI|B2|🧥|He looked a bit scruffy.|smart
+accessory|kiegészítő|ÖKSZESZÖRI|B2|👜|A scarf is a great accessory.
+dress code|öltözködési szabály|DRESZ KÓUD|B2|🤵|What's the dress code for the party?
+dressing room|próbafülke; öltöző|DRESZING RÚM|B2|🚪|The dressing rooms are at the back of the shop.
+alter|átalakít (ruhát)|ÓLTER|B2|✂️|Can you alter this dress?
+tailor|szabó|TÉJLER|B2|🪡|He had his suit made by a tailor.
+fur coat|bunda|FÖR KÓUT|B2|🧥|Many people think fur coats are cruel.
+handkerchief|zsebkendő|HENKERCSÍF|B2|🤧|He took out a handkerchief.
 `;

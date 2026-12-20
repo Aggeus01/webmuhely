@@ -72,4 +72,26 @@ connection|csatlakozás|KÖNEKSÖN|B1|🔗|I missed my connection in Vienna.
 rush hour|csúcsforgalom|RAS AUER|B1|🚗🚗|Avoid driving in rush hour.
 cancel|töröl (járatot)|KENSZL|B1|❌|The train was cancelled.
 on time|pontosan, időben|ON TÁJM|B1|⏱️|The bus was on time.|late
+commute|ingázás|KÖMJÚT|B2|🚆|My daily commute takes an hour.
+congestion charge|dugódíj|KÖNDZSESCSÖN CSÁRDZS|B2|💷|London has a congestion charge.
+toll|útdíj|TÓUL|B2|🛣️|You have to pay a toll on this road.
+diversion|terelés|DÁJVÖRZSÖN|B2|↪️|There's a diversion because of the roadworks.
+roadworks|útfelújítás|RÓUDVÖRKSZ|B2|🚧|Roadworks are causing delays.
+pedestrian crossing|gyalogátkelő|PIDESZTRIÖN KROSZING|B2|🚸|Always use the pedestrian crossing.
+junction|csomópont, kereszteződés|DZSANKSÖN|B2|➕|Turn right at the next junction.
+hard shoulder|leállósáv|HÁRD SÓULDER|B2|🛣️|He stopped on the hard shoulder.
+collision|ütközés|KÖLIZSÖN|B2|💥|There was a collision between a bus and a car.
+pile-up|tömeges karambol|PÁJL AP|B2|🚗💥|There was a pile-up on the motorway in the fog.
+skid|megcsúszik (jármű)|SZKID|B2|🛞|The car skidded on the ice.
+pull over|félreáll|PUL ÓUVER|B2|🚓|The police told me to pull over.
+speed camera|traffipax|SZPÍD KEMRÖ|B2|📸|There's a speed camera on this road.
+breathalyser|szonda (alkohol)|BRESZÖLÁJZER|B2|🍺|The police asked him to take a breathalyser test.
+drink-driving|ittas vezetés|DRINK DRÁJVING|B2|🚫|Drink-driving is a serious crime.
+commuter train|elővárosi vonat|KÖMJÚTER TRÉJN|B2|🚆|I take the commuter train to work.
+carriage|vasúti kocsi|KERIDZS|B2|🚃|The first-class carriage is at the front.
+sleeper|hálókocsi|SZLÍPER|B2|🛏️|We took the sleeper to Kraków.
+fuel|üzemanyag|FJÚEL|B2|⛽|Fuel prices have gone up again.
+electric car|elektromos autó|ILEKTRIK KÁR|B2|🔌|Electric cars are becoming popular.
+carpool|telekocsi|KÁRPÚL|B2|🚗|We carpool to save money.
+hitchhike|stoppol|HICSHÁJK|B2|👍|We hitchhiked across France.
 `;

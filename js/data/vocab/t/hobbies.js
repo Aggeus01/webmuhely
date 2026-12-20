@@ -76,4 +76,29 @@ hiking|túrázás|HÁJKING|B1|🥾|We went hiking in the Bükk.
 knit|köt (kötőtűvel)|NIT|B1|🧶|My grandma taught me to knit.
 craft|kézművesség|KRÁFT|B1|✂️|The kids love arts and crafts.
 amateur|amatőr|EMÖTÖR|B1|📷|He's an amateur photographer.|professional
+pastime|időtöltés|PÁSZTÁJM|B2|🎣|Fishing is his favourite pastime.
+passion|szenvedély|PESÖN|B2|❤️‍🔥|Music is her great passion.
+enthusiast|rajongó, lelkes híve|INSZJÚZIESZT|B2|🚂|He's a railway enthusiast.
+masterpiece|mestermű|MÁSZTERPÍSZ|B2|🖼️|The Mona Lisa is a masterpiece.
+sculpture|szobor; szobrászat|SZKALPCSER|B2|🗿|The museum has a sculpture garden.
+portrait|portré|PÓRTRIT|B2|🖼️|She painted a portrait of her grandmother.
+landscape painting|tájkép|LENDSZKÉJP PÉJNTING|B2|🏞️|He's famous for his landscape paintings.
+gig|koncert (kisebb)|GIG|B2|🎸|The band has a gig on Friday.
+rehearsal|próba (színház, zene)|RIHÖRSZÖL|B2|🎭|We have a rehearsal tonight.
+premiere|bemutató, premier|PREMIER|B2|🎬|The film's premiere is in London.
+review|kritika|RIVJÚ|B2|⭐|The film got great reviews.
+critic|kritikus|KRITIK|B2|🧐|Critics loved the new play.
+bestseller|sikerkönyv|BESZTSZELER|B2|📚|Her novel became a bestseller.
+genre|műfaj|ZSONRÖ|B2|📚|What's your favourite film genre?
+sequel|folytatás (film, könyv)|SZÍKVÖL|B2|🎞️|The sequel was better than the first film.
+subtitles|felirat (filmen)|SZABTÁJTLZ|B2|💬|I watch films with English subtitles.
+soundtrack|filmzene|SZAUNDTREK|B2|🎵|The soundtrack was amazing.
+binge-watch|sorozatot darál|BINDZS VOCS|B2|📺|We binge-watched the whole series at the weekend.
+DIY|barkácsolás|DÍ ÁJ VÁJ|B2|🔨|My dad loves DIY.
+scrapbook|emlékkönyv (ragasztott)|SZKREPBUK|B2|📒|She made a scrapbook of her holiday.
+pottery|fazekasság|POTERI|B2|🏺|I'm doing a pottery course.
+birdwatching|madármegfigyelés|BÖRDVOCSING|B2|🦉|Birdwatching needs patience.
+stargazing|csillagnézés|SZTÁRGÉJZING|B2|🔭|We went stargazing in the desert.
+socialise|társaságba jár|SZÓUSÖLÁJZ|B2|🥂|I don't have much time to socialise.
+unwind|kikapcsolódik|ANVÁJND|B2|🛀|I unwind with a hot bath.
 `;

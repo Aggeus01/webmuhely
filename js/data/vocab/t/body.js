@@ -72,4 +72,32 @@ frown|ráncolja a homlokát|FRAUN|B1|😠|Why are you frowning?
 scratch|vakar|SZKRECS|B1|🐈|The cat scratched me.
 swallow|lenyel|SZVOLÓU|B1|💊|I can't swallow this big pill.
 bleed|vérzik|BLÍD|B1|🩸|My finger is bleeding.
+limb|végtag|LIM|B2|🦾|He lost a limb in the war.
+organ|szerv|ÓRGÖN|B2|🫀|The heart is a vital organ.
+vein|véna, ér|VÉJN|B2|🩸|The nurse found a vein in my arm.
+artery|artéria, ütőér|ÁRTERI|B2|❤️|Fat can block your arteries.
+joint|ízület|DZSOJNT|B2|🦴|My joints hurt when it's cold.
+rib|borda|RIB|B2|🦴|He broke two ribs in the accident.
+waist|derék|VÉJSZT|B2|📏|She has a narrow waist.
+thigh|comb|SZÁJ|B2|🦵|I pulled a muscle in my thigh.
+calf|vádli|KÁF|B2|🦵|My calves hurt after the run.
+fist|ököl|FISZT|B2|✊|He hit the table with his fist.
+eyelash|szempilla|ÁJLES|B2|👁️|She has long eyelashes.
+eyelid|szemhéj|ÁJLID|B2|😌|My eyelids feel heavy.
+pulse|pulzus|PALSZ|B2|💓|The nurse checked my pulse.
+digest|megemészt|DÁJDZSESZT|B2|🍽️|Some people can't digest milk.
+posture|testtartás|POSZCSER|B2|🧍|Good posture prevents back pain.
+gesture|gesztus, mozdulat|DZSESZCSER|B2|👋|Italians use a lot of gestures.
+grin|vigyorog|GRIN|B2|😁|He grinned at me.
+giggle|kuncog|GIGL|B2|🤭|The girls giggled at the back of the class.
+sigh|sóhajt|SZÁJ|B2|😮‍💨|She sighed and closed the book.
+gasp|levegő után kapkod|GÁSZP|B2|😮|We gasped in surprise.
+tremble|remeg|TREMBL|B2|🫨|Her hands were trembling.
+stretch|nyújtózkodik|SZTRECS|B2|🙆|Stretch your arms above your head.
+bend|hajol|BEND|B2|🙇|Bend your knees, not your back.
+kneel|térdel|NÍL|B2|🧎|He knelt down to tie his shoe.
+lean|hajol, támaszkodik|LÍN|B2|🧍|Don't lean out of the window.
+squeeze|megszorít|SZKVÍZ|B2|🤏|She squeezed my hand.
+grab|megragad|GREB|B2|✊|He grabbed my arm.
+wink|kacsint|VINK|B2|😉|He winked at me across the room.
 `;

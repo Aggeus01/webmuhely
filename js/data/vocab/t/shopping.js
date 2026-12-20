@@ -76,4 +76,28 @@ worth|ér valamennyit|VÖRSZ|B1|💰|The ring is worth a lot of money.
 reasonable|elfogadható (ár)|RÍZNÖBL|B1|👍|The prices are very reasonable.
 pricey|drágácska|PRÁJSZI|B1|💸|It's nice but a bit pricey.
 window shopping|nézelődés a kirakatoknál|VINDÓU SOPING|B1|🪟|We went window shopping.
+consumer|fogyasztó|KÖNSZJÚMER|B2|🛍️|Consumers are spending less this year.
+retailer|kiskereskedő|RÍTÉJLER|B2|🏪|Online retailers sell everything.
+purchase|vásárlás; megvásárol|PÖRCSÖSZ|B2|🧾|Keep the receipt as proof of purchase.
+refundable|visszatéríthető|RIFANDÖBL|B2|💶|The ticket is not refundable.
+voucher|utalvány|VAUCSER|B2|🎟️|I got a gift voucher for my birthday.
+loyalty card|törzsvásárlói kártya|LOJÖLTI KÁRD|B2|💳|Do you have a loyalty card?
+bulk|nagy tétel|BALK|B2|📦|It's cheaper to buy in bulk.
+haggle|alkudozik|HEGL|B2|🤝|You can haggle at the market.
+rip-off|átverés (túl drága)|RIP OF|B2|😠|20 euros for a coffee? What a rip-off!
+overpriced|túlárazott|ÓUVERPRÁJSZT|B2|💸|The food at the airport is overpriced.
+good value|jó ár-érték|GUD VELJÚ|B2|👍|The menu is good value for money.
+splash out|sokat költ (kedvtelésből)|SZPLES AUT|B2|💸|We splashed out on a new TV.
+impulse buy|hirtelen vásárlás|IMPALSZ BÁJ|B2|🛒|These shoes were an impulse buy.
+shopaholic|vásárlásfüggő|SOPÖHOLIK|B2|🛍️|She's a real shopaholic.
+browse|nézelődik, böngészik|BRAUZ|B2|👀|I like browsing in bookshops.
+in stock|raktáron|IN SZTOK|B2|📦|Is this item in stock?|out of stock
+sold out|elfogyott|SZÓULD AUT|B2|🚫|The concert tickets are sold out.
+counterfeit|hamisított|KAUNTERFIT|B2|🎭|Don't buy counterfeit bags.|genuine
+genuine|eredeti, valódi|DZSENJUIN|B2|✅|Is this genuine leather?|fake
+instalment|részlet (fizetés)|INSZTÓLMENT|B2|📆|I'm paying for the car in monthly instalments.
+interest rate|kamatláb|INTRESZT RÉJT|B2|📈|Interest rates are very high.
+savings|megtakarítás|SZÉJVINGZ|B2|🐷|I spent all my savings on the trip.
+broke|leégett (pénztelen)|BRÓUK|B2|🪙|I can't come, I'm broke.
+well-off|tehetős|VEL OF|B2|💰|Her family is quite well-off.|hard up
 `;

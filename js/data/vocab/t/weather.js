@@ -59,4 +59,28 @@ sunshine|napsütés|SZANSÁJN|B1|🌞|Let's enjoy the sunshine.
 mist|pára, könnyű köd|MISZT|B1|🌫️|There was mist over the lake.
 hurricane|hurrikán|HARIKÖN|B1|🌀|The hurricane hit Florida.
 drought|aszály|DRAUT|B1|🏜️|The drought killed the crops.
+mild climate|enyhe éghajlat|MÁJLD KLÁJMIT|B2|🌤️|The south of England has a mild climate.
+tropical|trópusi|TROPIKÖL|B2|🌴|It was a tropical storm.
+overcast|borult, felhős|ÓUVERKÁSZT|B2|☁️|The sky was overcast all day.
+showery|záporos|SAUERI|B2|🌦️|It will be showery in the afternoon.
+sleet|ónos eső, havas eső|SZLÍT|B2|🌨️|Rain turned to sleet in the evening.
+blizzard|hóvihar|BLIZERD|B2|🌨️|The blizzard closed the roads.
+gale|viharos szél|GÉJL|B2|💨|Gales are expected on the coast.
+tornado|tornádó|TÓRNÉJDÓU|B2|🌪️|A tornado destroyed several houses.
+thunderstorm|zivatar|SZANDERSZTÓRM|B2|⛈️|There was a thunderstorm last night.
+downpour|felhőszakadás|DAUNPÓR|B2|🌧️|We got caught in a downpour.
+scorching|perzselő|SZKÓRCSING|B2|🔥|It was a scorching hot day.
+sweltering|fullasztó (hőség)|SZVELTERING|B2|🥵|It's sweltering in the office.
+icy|jeges|ÁJSZI|B2|🧊|The roads are icy this morning.
+slippery|csúszós|SZLIPERI|B2|⚠️|Be careful, the floor is slippery.
+visibility|látótávolság|VIZIBILITI|B2|🌫️|Visibility was poor because of the fog.
+humidity|páratartalom|HJÚMIDITI|B2|💦|The humidity is 90% today.
+unpredictable|kiszámíthatatlan|ANPRIDIKTÖBL|B2|🎲|British weather is very unpredictable.|predictable
+changeable|változékony|CSÉJNDZSÖBL|B2|🌦️|The weather is changeable in April.
+clear up|kitisztul (idő)|KLÍR AP|B2|🌤️|It will clear up in the afternoon.
+brighten up|kiderül|BRÁJTN AP|B2|☀️|Let's hope it brightens up later.
+pour down|zuhog|PÓR DAUN|B2|🌧️|It poured down all weekend.
+heat stroke|hőguta|HÍT SZTRÓUK|B2|🥵|Drink water to avoid heat stroke.
+climate change|klímaváltozás|KLÁJMIT CSÉJNDZS|B2|🌍|Climate change affects us all.
+natural disaster|természeti katasztrófa|NECSRÖL DIZÁSZTER|B2|🌋|Floods and earthquakes are natural disasters.
 `;

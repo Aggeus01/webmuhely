@@ -74,4 +74,34 @@ smoke|dohányzik|SZMÓUK|B1|🚬|He stopped smoking last year.
 addicted|függő|EDIKTID|B1|📱|Many teenagers are addicted to their phones.
 balanced diet|kiegyensúlyozott étrend|BELÖNSZT DÁJET|B1|🥗|A balanced diet includes fruit and vegetables.
 sleepy|álmos|SZLÍPI|B1|😪|I feel sleepy after lunch.
+diagnosis|diagnózis|DÁJÖGNÓUSZISZ|B2|🩺|The doctor made a quick diagnosis.
+chronic|krónikus|KRONIK|B2|📆|He suffers from chronic back pain.|acute
+contagious|ragályos|KÖNTÉJDZSÖSZ|B2|🦠|Flu is very contagious.
+epidemic|járvány|EPIDEMIK|B2|🦠|There was a flu epidemic last winter.
+immune system|immunrendszer|IMJÚN SZISZTÖM|B2|🛡️|Vitamin C helps your immune system.
+side effect|mellékhatás|SZÁJD IFEKT|B2|⚠️|This medicine has no side effects.
+dose|adag (gyógyszer)|DÓUSZ|B2|💊|Don't take more than the recommended dose.
+therapy|terápia|SZERÖPI|B2|🛋️|She's having therapy for her depression.
+physiotherapy|gyógytorna|FIZIÓUSZERÖPI|B2|🤸|I need physiotherapy for my knee.
+paramedic|mentős|PERÖMEDIK|B2|🚑|The paramedics arrived in five minutes.
+ward|kórterem, osztály|VÓRD|B2|🛏️|He's in the children's ward.
+GP|háziorvos|DZSÍ PÍ|B2|👨‍⚕️|Make an appointment with your GP.
+specialist|szakorvos|SZPESÖLISZT|B2|🩺|My GP sent me to a specialist.
+x-ray|röntgen|EKSZ RÉJ|B2|🩻|The x-ray showed a broken bone.
+blood test|vérvizsgálat|BLAD TESZT|B2|🩸|I need to have a blood test.
+heart attack|szívroham|HÁRT ÖTEK|B2|💔|He had a heart attack at 50.
+stroke|agyvérzés, sztrók|SZTRÓUK|B2|🧠|My grandfather had a stroke.
+cancer|rák (betegség)|KENSZER|B2|🎗️|Smoking causes cancer.
+diabetes|cukorbetegség|DÁJÖBÍTÍZ|B2|🩸|She has diabetes and can't eat sugar.
+asthma|asztma|ESZMÖ|B2|🫁|He uses an inhaler for his asthma.
+rash|kiütés|RES|B2|🔴|I have a rash on my arm.
+swollen|dagadt, duzzadt|SZVÓULN|B2|🦶|My ankle is swollen.
+unconscious|eszméletlen|ANKONSÖSZ|B2|😵|He was unconscious for two minutes.|conscious
+faint|elájul|FÉJNT|B2|😵‍💫|She fainted because of the heat.
+vomit|hány|VOMIT|B2|🤮|The child vomited in the car.
+insomnia|álmatlanság|INSZOMNIÖ|B2|🌙|She suffers from insomnia.
+exhausted|kimerült|IGZÓSZTID|B2|😩|I'm exhausted after the long trip.
+heal|begyógyul|HÍL|B2|🩹|The wound healed quickly.
+prevent|megelőz|PRIVENT|B2|🛡️|Washing your hands prevents disease.
+well-being|jóllét|VEL BÍING|B2|🧘|Exercise improves your well-being.
 `;

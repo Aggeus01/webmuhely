@@ -97,4 +97,28 @@ eventually|végül (hosszú idő után)|IVENCSUÖLI|B1|🏁|Eventually we found 
 meanwhile|közben|MÍNVÁJL|B1|⏳|Meanwhile, the rain stopped.
 afterwards|utána|ÁFTERVÖRDZ|B1|➡️|We had dinner and afterwards we went for a walk.
 deadline|határidő|DEDLÁJN|B1|⏰|The deadline is Friday at noon.
+approximately|körülbelül|ÖPROKSZIMÖTLI|B2|≈|The trip takes approximately three hours.
+roughly|nagyjából|RAFLI|B2|≈|Roughly 200 people came.
+majority|többség|MÖDZSORITI|B2|📊|The majority of students passed.
+proportion|arány, rész|PRÖPÓRSÖN|B2|🥧|A large proportion of the money went on rent.
+ratio|arány (számarány)|RÉJSIÓU|B2|➗|The ratio of teachers to students is 1 to 10.
+figure|szám, adat|FIGER|B2|📈|The latest figures show a rise in prices.
+statistics|statisztika|SZTÖTISZTIKSZ|B2|📊|According to statistics, women live longer.
+double|kétszeres; megduplázódik|DABL|B2|✖️|Prices have doubled.
+triple|háromszoros|TRIPL|B2|3️⃣|Sales tripled last year.
+increase|növekedés; növekszik|INKRÍSZ|B2|📈|There was a 10% increase in sales.|decrease
+decrease|csökkenés; csökken|DIKRÍSZ|B2|📉|The number of smokers has decreased.|increase
+fraction|tört, töredék|FREKSÖN|B2|➗|Only a fraction of the money was found.
+odd number|páratlan szám|OD NAMBER|B2|1️⃣|Three is an odd number.|even number
+even number|páros szám|ÍVN NAMBER|B2|2️⃣|Eight is an even number.|odd number
+calculate|kiszámol|KELKJULÉJT|B2|🧮|Calculate the total cost.
+estimate|becslés; megbecsül|ESZTIMÉJT|B2|🤔|Can you estimate the cost?
+measure|mér|MEZSER|B2|📏|Measure the room before you buy a carpet.
+millennium|évezred|MILENIÖM|B2|🎆|We celebrated the new millennium.
+in the long run|hosszú távon|IN DZSÖ LONG RAN|B2|🛤️|It'll be cheaper in the long run.
+for the time being|egyelőre|FÓR DZSÖ TÁJM BÍING|B2|⏸️|I'm staying here for the time being.
+from time to time|időnként|FROM TÁJM TU TÁJM|B2|🔁|We meet from time to time.
+in no time|pillanatok alatt|IN NÓU TÁJM|B2|⚡|We'll be there in no time.
+overdue|lejárt, késedelmes|ÓUVERDJÚ|B2|⏰|The library book is overdue.
+punctual|pontos|PANKCSUÖL|B2|🕐|The trains are very punctual here.
 `;

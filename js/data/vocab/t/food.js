@@ -101,4 +101,32 @@ tasty|ízletes|TÉJSZTI|B1|😋|That was a really tasty meal.|tasteless
 salty|sós|SZÓLTI|B1|🧂|The soup is too salty.
 bitter|keserű|BITER|B1|☕|Dark chocolate is a bit bitter.|sweet
 disgusting|undorító|DISZGASZTING|B1|🤮|This coffee is disgusting!|delicious
+cuisine|konyha (főzési stílus)|KVIZÍN|B2|🍝|I love Italian cuisine.
+appetite|étvágy|EPÖTÁJT|B2|🍽️|I've lost my appetite.
+nutritious|tápláló|NJÚTRISÖSZ|B2|🥦|Vegetables are very nutritious.
+nutrition|táplálkozás|NJÚTRISÖN|B2|🍎|Good nutrition is important for children.
+calorie|kalória|KELÖRI|B2|🔢|This cake has 500 calories.
+organic|bio, organikus|ÓRGENIK|B2|🌱|We only buy organic vegetables.
+processed food|feldolgozott élelmiszer|PRÓUSZESZT FÚD|B2|🥫|Processed food is often unhealthy.
+additive|adalékanyag|EDITIV|B2|🧪|This juice contains no additives.
+vegan|vegán|VÍGÖN|B2|🌱|She's been vegan for two years.
+gluten-free|gluténmentes|GLÚTN FRÍ|B2|🍞|Do you have any gluten-free bread?
+craving|sóvárgás (étel után)|KRÉJVING|B2|🍫|I have a craving for chocolate.
+starving|éhen hal (nagyon éhes)|SZTÁRVING|B2|😫|I'm starving! What's for dinner?
+mouth-watering|ínycsiklandó|MAUSZ VÓTERING|B2|🤤|The cakes looked mouth-watering.
+bland|ízetlen|BLEND|B2|😐|The soup was rather bland.|spicy
+greasy|zsíros, olajos|GRÍSZI|B2|🍟|I don't like greasy chips.
+stale|állott (kenyér)|SZTÉJL|B2|🍞|The bread is stale.|fresh
+rotten|rothadt|ROTN|B2|🍎|There's a rotten apple in the bag.
+crunchy|ropogós|KRANCSI|B2|🥕|I love crunchy vegetables.|soggy
+juicy|lédús, szaftos|DZSÚSZI|B2|🍑|The steak was tender and juicy.
+tender|puha (hús)|TENDER|B2|🥩|The meat was very tender.|tough
+creamy|krémes|KRÍMI|B2|🍦|A creamy mushroom sauce.
+savoury|sós, nem édes|SZÉJVÖRI|B2|🧀|I prefer savoury snacks to sweets.|sweet
+crumb|morzsa|KRAM|B2|🍞|There are crumbs all over the table.
+loaf|vekni, cipó|LÓUF|B2|🍞|A loaf of bread, please.
+pickle|savanyúság|PIKL|B2|🥒|Hungarian pickles are delicious.
+seasoning|fűszerezés|SZÍZNING|B2|🧂|Add seasoning to taste.
+staple food|alapélelmiszer|SZTÉJPL FÚD|B2|🍚|Rice is the staple food in Asia.
+binge|zabál (túlzásba visz)|BINDZS|B2|🍕|I binged on pizza last night.
 `;

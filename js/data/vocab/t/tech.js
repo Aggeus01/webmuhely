@@ -74,4 +74,29 @@ wireless|vezeték nélküli|VÁJERLESZ|B1|📶|Wireless headphones are very popu
 digital|digitális|DIDZSITÖL|B1|💻|We live in a digital world.
 invention|találmány|INVENSÖN|B1|💡|The phone is a great invention.
 invent|feltalál|INVENT|B1|💡|Who invented the internet?
+artificial intelligence|mesterséges intelligencia|ÁRTIFISÖL INTELIDZSENSZ|B2|🤖|Artificial intelligence is changing many jobs.
+algorithm|algoritmus|ELGÖRIDZSM|B2|🧮|The algorithm decides what videos you see.
+database|adatbázis|DÉJTÖBÉJSZ|B2|🗄️|All customer details are in the database.
+encryption|titkosítás|INKRIPSÖN|B2|🔐|Encryption keeps your messages safe.
+privacy|magánszféra, adatvédelem|PRIVÖSZI|B2|🔒|Social media can be a risk to your privacy.
+cybercrime|kiberbűnözés|SZÁJBERKRÁJM|B2|🦹|Cybercrime is growing fast.
+scam|csalás, átverés|SZKEM|B2|🎣|That email is a scam.
+phishing|adathalászat|FISING|B2|🎣|Be careful of phishing emails.
+backup|biztonsági mentés|BEKAP|B2|💾|Always make a backup of your files.
+crash|lefagy, összeomlik|KRES|B2|💥|My laptop crashed and I lost everything.
+bug|programhiba|BAG|B2|🐛|There's a bug in the app.
+gadget|kütyü|GEDZSIT|B2|📟|He loves the latest gadgets.
+user-friendly|felhasználóbarát|JÚZER FRENDLI|B2|👍|The app is very user-friendly.
+cutting-edge|élvonalbeli|KATING EDZS|B2|🚀|They use cutting-edge technology.|outdated
+outdated|elavult|AUTDÉJTID|B2|📼|This software is outdated.|up-to-date
+compatible|kompatibilis|KÖMPETIBL|B2|🔌|Is this charger compatible with my phone?
+navigate|navigál|NEVIGÉJT|B2|🧭|The website is easy to navigate.
+influencer|influenszer|INFLUENSZER|B2|🤳|She's a famous fashion influencer.
+viral|virális|VÁJRÖL|B2|📈|The video went viral.
+troll|troll (internetes)|TROUL|B2|👹|Don't feed the trolls.
+notification|értesítés|NÓUTIFIKÉJSÖN|B2|🔔|Turn off your notifications.
+screen time|képernyőidő|SZKRÍN TÁJM|B2|📱|Children's screen time should be limited.
+virtual reality|virtuális valóság|VÖRCSUÖL RIELITI|B2|🥽|Virtual reality games are amazing.
+automation|automatizálás|ÓTÖMÉJSÖN|B2|⚙️|Automation is replacing factory jobs.
+breakthrough|áttörés|BRÉJKSZRÚ|B2|💡|Scientists made a major breakthrough.
 `;

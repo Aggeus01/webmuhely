@@ -80,4 +80,28 @@ mother tongue|anyanyelv|MADZSER TANG|B1|👄|My mother tongue is Hungarian.
 fluent|folyékony (nyelvtudás)|FLÚENT|B1|💬|She's fluent in three languages.
 bilingual|kétnyelvű|BÁJLINGVÖL|B1|🗣️|Their children are bilingual.
 translate|fordít|TRENSZLÉJT|B1|🔁|Can you translate this letter?
+nation|nemzet|NÉJSÖN|B2|🏳️|The whole nation watched the match.
+nationwide|országos|NÉJSÖNVÁJD|B2|🗺️|There will be a nationwide strike.
+ethnic|etnikai|ESZNIK|B2|🧑‍🤝‍🧑|The city has many ethnic groups.
+minority|kisebbség|MÁJNORITI|B2|👥|Hungarian is a minority language in Slovakia.|majority
+majority|többség|MÖDZSORITI|B2|👥|The majority of people agreed.|minority
+immigrant|bevándorló|IMIGRÖNT|B2|🧳|Many immigrants came to the USA.
+emigrate|kivándorol|EMIGRÉJT|B2|✈️|My uncle emigrated to Australia.
+refugee|menekült|REFJUDZSÍ|B2|⛺|Thousands of refugees crossed the border.
+heritage|örökség|HERITIDZS|B2|🏛️|The castle is part of our national heritage.
+tradition|hagyomány|TRÖDISÖN|B2|🎎|It's a Hungarian tradition.
+custom|szokás (népszokás)|KASZTÖM|B2|🎭|It's a local custom to give flowers.
+cultural|kulturális|KALCSERÖL|B2|🎨|There are big cultural differences.
+diverse|sokszínű|DÁJVÖRSZ|B2|🌈|London is a very diverse city.
+patriotic|hazafias|PÉJTRIOTIK|B2|🇭🇺|He's very patriotic.
+anthem|himnusz|ENSZÖM|B2|🎶|They sang the national anthem.
+flag|zászló|FLEG|B2|🏁|The flag is red, white and green.
+Scandinavia|Skandinávia|SZKENDINÉJVIÖ|B2|🇸🇪|Sweden and Norway are in Scandinavia.
+Middle East|Közel-Kelet|MIDL ÍSZT|B2|🕌|He works in the Middle East.
+the Balkans|a Balkán|DZSÖ BÓLKÖNZ|B2|🗺️|We travelled around the Balkans.
+the Mediterranean|a Földközi-tenger (vidéke)|DZSÖ MEDITERÉJNIÖN|B2|🌊|The Mediterranean diet is healthy.
+dialect|nyelvjárás|DÁJÖLEKT|B2|🗣️|They speak a local dialect.
+slang|szleng|SZLENG|B2|😎|Teenagers use a lot of slang.
+interpreter|tolmács|INTÖRPRITER|B2|🎧|We needed an interpreter.
+stereotype|sztereotípia|SZTERIÖTÁJP|B2|🏷️|That's just a stereotype.
 `;

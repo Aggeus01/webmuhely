@@ -70,4 +70,28 @@ souvenir shop|ajándékbolt|SZÚVENÍR SOP|B1|🛍️|The souvenir shop sells po
 postcard|képeslap|PÓUSZTKÁRD|B1|📮|Send me a postcard!
 crowded|zsúfolt|KRAUDID|B1|👥|The beach was very crowded.
 breathtaking|lélegzetelállító|BRESZTÉJKING|B1|🤩|The view was breathtaking.
+getaway|kiruccanás|GETÖVÉJ|B2|🏝️|We had a romantic getaway in Venice.
+off the beaten track|eldugott helyen|OF DZSÖ BÍTN TREK|B2|🗺️|We found a village off the beaten track.
+backpacker|hátizsákos utazó|BEKPEKER|B2|🎒|The hostel was full of backpackers.
+tourist trap|turistacsapda|TURISZT TREP|B2|🪤|That restaurant is a real tourist trap.
+all-inclusive|all inclusive|ÓL INKLÚSZIV|B2|🍹|We booked an all-inclusive holiday.
+peak season|főszezon|PÍK SZÍZN|B2|📈|Hotels are expensive in peak season.|off-season
+off-season|elő- vagy utószezon|OF SZÍZN|B2|📉|It's cheaper to travel off-season.|peak season
+layover|átszállás (hosszabb)|LÉJÓUVER|B2|⏳|We had a six-hour layover in Dubai.
+long-haul|hosszú távú (repülés)|LONG HÓL|B2|✈️|Long-haul flights are tiring.
+turbulence|légörvény|TÖRBJULENSZ|B2|🌀|There was some turbulence over the Alps.
+upgrade|magasabb osztályba sorol|APGRÉJD|B2|⬆️|We got a free upgrade to business class.
+overbooked|túlfoglalt|ÓUVERBUKT|B2|📋|The flight was overbooked.
+excess baggage|túlsúlyos poggyász|EKSZESZ BEGIDZS|B2|🧳|I had to pay for excess baggage.
+baggage reclaim|poggyászkiadó|BEGIDZS RIKLÉJM|B2|🛄|Wait for your bags at baggage reclaim.
+duty-free|vámmentes|DJÚTI FRÍ|B2|🛍️|I bought perfume in the duty-free shop.
+embassy|nagykövetség|EMBÖSZI|B2|🏛️|I lost my passport, so I went to the embassy.
+expire|lejár (érvényesség)|IKSZPÁJER|B2|📅|My passport expires next year.
+valid|érvényes|VELID|B2|✅|Is your ticket still valid?|invalid
+vaccination|védőoltás|VEKSZINÉJSÖN|B2|💉|You need vaccinations for this trip.
+culture shock|kultúrsokk|KALCSER SOK|B2|😵|I had a culture shock in Japan.
+wanderlust|utazási vágy|VONDERLASZT|B2|🌍|She has a terrible case of wanderlust.
+in advance|előre|IN EDVÁNSZ|B2|📅|Book your tickets in advance.
+remote|eldugott, távoli|RIMÓUT|B2|🏔️|They live in a remote village.
+spectacular|látványos|SZPEKTEKJULER|B2|🎆|The views were spectacular.
 `;

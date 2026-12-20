@@ -59,4 +59,26 @@ shiny|fényes|SÁJNI|B1|✨|Shiny new shoes.|dull
 transparent|átlátszó|TRENSZPERÖNT|B1|🪟|The bag is transparent.
 solid|szilárd; tömör|SZOLID|B1|🧱|The table is solid wood.
 liquid|folyadék|LIKVID|B1|💧|No liquids in hand luggage.
+vivid|élénk|VIVID|B2|🌈|The painting is full of vivid colours.
+faded|kifakult|FÉJDID|B2|👖|He wore faded jeans.
+pastel|pasztell|PESZTL|B2|🩷|She painted the room in pastel colours.
+neutral|semleges|NJÚTRÖL|B2|🤍|Beige is a neutral colour.
+scarlet|skarlátvörös|SZKÁRLIT|B2|🔴|She wore a scarlet dress.
+violet|ibolyaszín|VÁJÖLIT|B2|🟣|The sky turned violet at sunset.
+crimson|bíborvörös|KRIMZN|B2|❤️|Her face turned crimson.
+cream|krémszínű|KRÍM|B2|🤍|A cream-coloured sofa.
+ivory|elefántcsontszínű|ÁJVÖRI|B2|🦷|An ivory wedding dress.
+shade|árnyalat; árnyék|SÉJD|B2|🎨|A lovely shade of blue.
+texture|textúra, tapintás|TEKSZCSER|B2|🧶|I love the texture of this fabric.
+hollow|üreges|HOLÓU|B2|🪵|The tree trunk is hollow.|solid
+flexible|rugalmas, hajlékony|FLEKSZIBL|B2|🤸|Rubber is flexible.|rigid
+fragile|törékeny|FREDZSÁJL|B2|🥚|Be careful, it's fragile.|sturdy
+sturdy|erős, strapabíró|SZTÖRDI|B2|🪑|A sturdy wooden table.|fragile
+waterproof|vízálló|VÓTERPRÚF|B2|☔|Is your jacket waterproof?
+synthetic|műszálas, szintetikus|SZINSZETIK|B2|🧪|Synthetic fabrics don't breathe.|natural
+porcelain|porcelán|PÓRSZÖLIN|B2|🫖|Herend porcelain is world-famous.
+marble|márvány|MÁRBL|B2|🏛️|The floor is made of marble.
+copper|réz|KOPER|B2|🟠|Copper pots look beautiful.
+aluminium|alumínium|ELJUMINIÖM|B2|🥫|Recycle aluminium cans.
+cylinder|henger|SZILINDER|B2|🛢️|The tower is shaped like a cylinder.
 `;

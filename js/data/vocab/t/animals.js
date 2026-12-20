@@ -89,4 +89,33 @@ extinct|kihalt|IKSZTINKT|B1|🦖|Dinosaurs are extinct.
 vet|állatorvos|VET|B1|🩺|We took the cat to the vet.
 tame|szelíd|TÉJM|B1|🐎|This horse is very tame.|wild
 cruel|kegyetlen|KRÚEL|B1|😠|It's cruel to keep a dog on a chain.|kind
+predator|ragadozó|PREDÖTER|B2|🦈|Sharks are dangerous predators.|prey
+prey|zsákmány|PRÉJ|B2|🐇|The eagle watched its prey from above.|predator
+habitat|élőhely|HEBITET|B2|🌳|The forest is the natural habitat of the bear.
+livestock|haszonállatok|LÁJVSZTOK|B2|🐄|Farmers keep livestock such as cows and sheep.
+breed|fajta; tenyészt|BRÍD|B2|🐕|What breed is your dog?
+domestic|háziasított; hazai|DÖMESZTIK|B2|🐈|Cats are domestic animals.|wild
+migrate|vándorol (madár)|MÁJGRÉJT|B2|🦢|Many birds migrate south in winter.
+hibernate|téli álmot alszik|HÁJBERNÉJT|B2|🐻|Bears hibernate during the winter.
+scales|pikkely|SZKÉJLZ|B2|🐟|Fish are covered in scales.
+fin|uszony|FIN|B2|🦈|We saw the shark's fin above the water.
+tusk|agyar|TASZK|B2|🐘|Elephants are killed for their tusks.
+antlers|agancs|ENTLERZ|B2|🦌|The deer has huge antlers.
+shell|páncél, kagyló|SEL|B2|🐢|The turtle hid inside its shell.
+venom|méreg (állati)|VENÖM|B2|🐍|The snake's venom can kill a man.
+poisonous|mérges|POJZNÖSZ|B2|☠️|Some mushrooms and frogs are poisonous.
+fierce|vad, heves|FÍRSZ|B2|🐅|A fierce dog guarded the gate.|gentle
+loyal|hűséges|LOJÖL|B2|🐕|Dogs are very loyal animals.|disloyal
+stray|kóbor|SZTRÉJ|B2|🐈|We adopted a stray cat.
+adopt|örökbe fogad|ÖDOPT|B2|🏠|We adopted a dog from the shelter.
+shelter|menhely; menedék|SELTER|B2|🏠|The animal shelter is full of dogs.
+leash|póráz|LÍS|B2|🦮|Keep your dog on a leash in the park.
+poacher|orvvadász|PÓUCSER|B2|🔫|Poachers kill rhinos for their horns.
+wildlife reserve|természetvédelmi terület|VÁJLDLÁJF RIZÖRV|B2|🦓|We saw lions in a wildlife reserve.
+conservation|természetvédelem|KONSZÖRVÉJSÖN|B2|🌿|Wildlife conservation is very important.
+captivity|fogság|KEPTIVITI|B2|🔒|Animals in captivity often live longer.
+instinct|ösztön|INSZTINKT|B2|🧭|Birds find their way by instinct.
+graze|legel|GRÉJZ|B2|🐑|Sheep were grazing in the field.
+sting|csíp, szúr (rovar)|SZTING|B2|🐝|I was stung by a bee.
+pest|kártevő|PESZT|B2|🐀|Rats are a pest in the city.
 `;

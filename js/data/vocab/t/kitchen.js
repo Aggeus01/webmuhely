@@ -76,4 +76,31 @@ leftovers|maradék (étel)|LEFTÓUVERZ|B1|🍱|We had the leftovers for lunch.
 recipe book|szakácskönyv|RESZIPI BUK|B1|📖|My mum has a big recipe book.
 fizzy|szénsavas|FIZI|B1|🥤|I don't drink fizzy drinks.|still
 still|szénsavmentes|SZTIL|B1|💧|Still or sparkling water?|sparkling
+utensil|konyhai eszköz|JÚTENSZL|B2|🥄|Keep the utensils in the drawer.
+cutlery|evőeszköz|KATLERI|B2|🍴|Put the cutlery on the table.
+crockery|edények, étkészlet|KROKERI|B2|🍽️|We need new crockery.
+chopping board|vágódeszka|CSOPING BÓRD|B2|🪵|Cut the vegetables on a chopping board.
+whisk|habverő; felver|VISZK|B2|🥚|Whisk the eggs and sugar together.
+rolling pin|sodrófa|RÓULING PIN|B2|🥧|Roll the dough with a rolling pin.
+dough|tészta (nyers)|DÓU|B2|🥖|Leave the dough to rise for an hour.
+simmer|lassú tűzön főz|SZIMER|B2|🍲|Let the soup simmer for twenty minutes.
+steam|párol|SZTÍM|B2|♨️|Steam the vegetables for five minutes.
+season|fűszerez|SZÍZN|B2|🧂|Season the meat with salt and pepper.
+marinate|pácol|MERINÉJT|B2|🍖|Marinate the chicken overnight.
+drain|leszűr|DRÉJN|B2|🍝|Drain the pasta and add the sauce.
+sprinkle|megszór|SZPRINKL|B2|🧀|Sprinkle some cheese on top.
+spread|megken|SZPRED|B2|🧈|Spread butter on the bread.
+burnt|odaégett|BÖRNT|B2|🔥|The toast is burnt.
+undercooked|nyers maradt (alulsütött)|ANDERKUKT|B2|🍗|The chicken was undercooked.|overcooked
+overcooked|túlfőtt|ÓUVERKUKT|B2|🍝|The pasta was overcooked.|undercooked
+appetiser|előétel, étvágygerjesztő|EPITÁJZER|B2|🥗|We ordered two appetisers.
+specialty|specialitás|SZPESÖLTI|B2|⭐|Fish soup is the specialty of the house.
+service charge|felszolgálási díj|SZÖRVISZ CSÁRDZS|B2|🧾|Is the service charge included?
+reservation|asztalfoglalás|REZERVÉJSÖN|B2|📞|We have a reservation for eight o'clock.
+helping|adag (ételből)|HELPING|B2|🍽️|Would you like a second helping?
+spill|kiönt, kilöttyent|SZPIL|B2|🥛|I spilled coffee on my shirt.
+sip|kortyol|SZIP|B2|☕|She sipped her tea slowly.
+gulp|lehajt, nagyot nyel|GALP|B2|🥤|He gulped down his drink.
+chew|rág|CSÚ|B2|😬|Chew your food properly.
+dine|étkezik (elegánsan)|DÁJN|B2|🍷|We dined at a fancy restaurant.
 `;
