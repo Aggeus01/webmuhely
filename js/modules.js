@@ -1,6 +1,7 @@
 // Az osszes tananyag egy listaban, es hogy ki mit lat.
 import { GRAMMAR, GRAMMAR_ORDER } from './data/grammar.js';
 import { READINGS, WRITINGS, SPEAKING, LEVELS } from './data/content.js';
+import { examById } from './data/exams.js';
 
 export const TYPES = {
     grammar: { name: 'Nyelvtan', icon: 'fa-spell-check' },
@@ -18,7 +19,16 @@ export const MODULES = [
     ...SPEAKING.map(m => ({ ...m, type: 'speaking' })),
 ];
 
-export function moduleById(id) { return MODULES.find(m => m.id === id); }
+export function moduleById(id) {
+    const m = MODULES.find(x => x.id === id);
+    if (m || !/^x-/.test(String(id))) return m;
+    // probavizsga (vagy annak egy resze: x-lc-b2/w1)
+    const [eid, pid] = String(id).split('/');
+    const e = examById(eid);
+    if (!e) return undefined;
+    const p = pid ? e.parts.find(q => q.id === pid) : null;
+    return { id, type: 'exam', level: e.level, title: p ? `${e.title} – ${p.title}` : e.title };
+}
 
 export function levelIndex(lv) { return LEVELS.indexOf(lv); }
 

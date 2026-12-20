@@ -1,0 +1,423 @@
+// Probavizsgak: vizsgalista (#/exams) es a vizsga futtatasa (#/exam/:id).
+// Objektiv feladatok: azonnali pontozas. Iras, forditas, kozvetites, beszed: AI ertekeli (0-100).
+import * as store from '../store.js';
+import { esc, toast, norm, listen, canListen, levelBadge, wordCount } from '../ui.js';
+import { EXAMS, EXAM_INFO, EXAM_LINKS, SKILL_HU, examById } from '../data/exams.js';
+import { setAiContext } from '../ai.js';
+import { LEVELS } from '../data/content.js';
+
+const EXAM_ORDER = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
+const EXAM_LEVELS = ['B1', 'B2', 'C1'];
+const PASS = 60;          // tajekoztato atmeneti hatar (%)
+const SKILL_MIN = 40;     // tajekoztato minimum keszsegenkent (%)
+const MAX_PLAYS = 2;      // hallott szoveg legfeljebb ketszer
+const AI_KEY = 'lp_ai_exam';
+
+// ---------------- vizsgalista ----------------
+export async function viewExams(main) {
+    setAiContext('Nyelvvizsgák, próbavizsgák');
+    const user = store.currentUser();
+    let best = new Map();
+    if (user) { try { best = new Map((await store.progressList()).map(p => [p.module_id, p.score])); } catch (e) { /* */ } }
+    main.innerHTML = `<div class="lp-page">
+        <div class="lp-section-title"><i class="fa-solid fa-award"></i>Próbavizsgák</div>
+        <p class="text-muted">Minden vizsgából B1, B2 és C1 szintű próbavizsga, a vizsga saját feladattípusaival, időzítővel és pontozással. A szövegek saját, eredeti anyagok. A hivatalos mintafeladatokat a vizsgaközpontok oldalán találod (linkek lent). A pontos, aktuális szabályokat (időtartam, pontozás, díjak) mindig ott nézd meg.</p>
+        ${!user ? '<div class="lp-tip"><i class="fa-solid fa-circle-info me-1"></i>Kitölteni belépés nélkül is lehet, de az eredményed és az AI-értékelés csak belépve működik. <a href="#/login">Belépés</a></div>' : ''}
+        ${EXAM_ORDER.map(name => `<div class="lp-box">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1"><h3 class="mb-0 me-auto"><i class="fa-solid fa-award text-danger me-2"></i>${esc(name)}</h3>
+                ${EXAM_LINKS[name] ? `<a class="small" href="${EXAM_LINKS[name]}" target="_blank" rel="noopener">Hivatalos mintafeladatok <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}</div>
+            <p class="small text-muted mb-2">${esc(EXAM_INFO[name] || '')}</p>
+            <div class="lp-tiles">${EXAM_LEVELS.map(lv => {
+                const x = EXAMS.find(e => e.exam === name && e.level === lv);
+                if (!x) return '';
+                const sc = best.get(x.id);
+                return `<a class="lp-tile ${sc != null ? 'done' : ''}" href="#/exam/${x.id}">
+                    <div class="d-flex justify-content-between align-items-start"><div class="lp-tile-icon"><i class="fa-solid fa-file-pen"></i></div>${levelBadge(lv)}</div>
+                    <div class="lp-tile-title">${esc(x.title)}</div>
+                    <p class="lp-tile-text">${x.parts.map(p => SKILL_HU[p.skill]).filter((v, i, a) => a.indexOf(v) === i).join(' · ')} · kb. ${x.parts.reduce((s, p) => s + p.minutes, 0)} perc</p>
+                    ${sc != null ? `<div class="small text-success fw-bold"><i class="fa-solid fa-check me-1"></i>Legutóbb: ${sc}%</div>` : ''}</a>`;
+            }).join('')}</div></div>`).join('')}
+        <div class="lp-box"><h3><i class="fa-solid fa-robot text-danger me-2"></i>Új gyakorló feladatsor AI-val</h3>
+            <p class="small text-muted">Ha a fenti feladatokat már megoldottad, az AI bármelyik vizsga formátumában készít újat.</p>
+            ${!user || store.isDemo() ? '<div class="small text-muted">Ehhez be kell lépned (és az AI-t be kell állítani).</div>' : `<form id="lp_aigen" class="row g-2 align-items-end">
+                <div class="col-sm-3"><label class="form-label small">Vizsga</label><select class="form-select" name="exam">${EXAM_ORDER.map(e => `<option>${esc(e)}</option>`).join('')}</select></div>
+                <div class="col-sm-2"><label class="form-label small">Szint</label><select class="form-select" name="level">${LEVELS.map(l => `<option ${l === user.level ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+                <div class="col-sm-4"><label class="form-label small">Feladat</label><select class="form-select" name="skill">
+                    <option value="reading">Olvasás (szöveg + kérdések)</option><option value="use">Nyelvhelyesség (kitöltős)</option><option value="listening">Hallás (felolvasott szöveg + kérdések)</option></select></div>
+                <div class="col-sm-3"><button class="btn btn-lp w-100"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>Készítsd el</button></div></form>
+                <div id="lp_aigen_msg" class="small mt-2"></div>`}
+        </div></div>`;
+    const f = document.getElementById('lp_aigen');
+    if (f) f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('lp_aigen_msg');
+        const btn = f.querySelector('button');
+        btn.disabled = true;
+        msg.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Az AI összeállítja a feladatsort (fél perc is lehet)…';
+        try {
+            const r = await store.aiCall('mock_part', { exam: f.exam.value, level: f.level.value, skill: f.skill.value });
+            const part = PartFromAi(r, f.skill.value);
+            const exam = { id: 'x-ai', exam: f.exam.value, level: f.level.value, minutes: part.minutes, title: `${f.exam.value} ${f.level.value} – AI gyakorló`, intro: r.instructions_hu || '', parts: [part] };
+            sessionStorage.setItem(AI_KEY, JSON.stringify(exam));
+            localStorage.removeItem('lp_exam_x-ai');
+            location.hash = '#/exam/x-ai';
+        } catch (ex) { msg.innerHTML = `<span class="text-danger">${esc(ex.message)}</span>`; }
+        btn.disabled = false;
+    });
+}
+
+function PartFromAi(r, skill) {
+    const items = (r.items || []).map(it => (it.options && it.options.length > 1)
+        ? { q: it.q, o: it.options, a: Math.max(0, Math.min(it.options.length - 1, it.answer_index | 0)), why: it.explain_hu }
+        : { q: it.q, a: (it.answers || []).filter(Boolean), why: it.explain_hu });
+    const kind = items.length && items.every(i => i.o) ? 'choice' : 'gap';
+    return {
+        id: 'ai1', skill, kind: kind === 'choice' && items.some(i => !i.o) ? 'gap' : kind, minutes: skill === 'use' ? 15 : 20,
+        title: r.title || 'AI gyakorló feladat', instructions: r.instructions_hu || '',
+        text: skill === 'listening' ? '' : (r.text || ''),
+        script: skill === 'listening' ? (r.script || []).map(s => [s.speaker || 'Speaker', s.line]) : undefined,
+        items: items.filter(i => i.o || (i.a && i.a.length)),
+    };
+}
+
+// ---------------- vizsga futtatasa ----------------
+export async function viewExam(main, id) {
+    let exam = id === 'x-ai' ? JSON.parse(sessionStorage.getItem(AI_KEY) || 'null') : examById(id);
+    if (!exam) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen próbavizsga. <a href="#/exams">Vissza a vizsgákhoz</a></div></div>'; return; }
+    setAiContext(`Próbavizsga: ${exam.title}. Vizsga közben ne add meg a helyes választ, csak magyarázz.`);
+    const key = 'lp_exam_' + exam.id;
+    const saved = JSON.parse(localStorage.getItem(key) || 'null');
+    const st = saved || { started: null, answers: {}, plays: {}, submitted: false, ai: {} };
+    const Save = () => localStorage.setItem(key, JSON.stringify(st));
+
+    if (!st.started) { Intro(main, exam, st, Save); return; }
+    Run(main, exam, st, Save);
+}
+
+function Intro(main, exam, st, Save) {
+    main.innerHTML = `<div class="lp-page"><div class="lp-box" style="max-width:820px;margin:0 auto">
+        <a href="#/exams" class="small"><i class="fa-solid fa-arrow-left me-1"></i>Vizsgák</a>
+        <h2 class="mt-2" style="font-size:24px;font-weight:700">${esc(exam.title)} ${levelBadge(exam.level)}</h2>
+        <p>${esc(exam.intro || '')}</p>
+        <table class="table table-sm"><thead><tr><th>Rész</th><th>Készség</th><th class="text-end">Javasolt idő</th></tr></thead><tbody>
+        ${exam.parts.map(p => `<tr><td>${esc(p.title)}</td><td>${SKILL_HU[p.skill]}</td><td class="text-end">${p.minutes} perc</td></tr>`).join('')}
+        </tbody><tfoot><tr><th colspan="2">Összesen</th><th class="text-end">${exam.parts.reduce((s, p) => s + p.minutes, 0)} perc</th></tr></tfoot></table>
+        <div class="lp-tip"><b>Így működik:</b> az óra az indításkor elindul. A hallott szöveget a böngésző olvassa fel, legfeljebb ${MAX_PLAYS}-szer (kapcsold be a hangot). A válaszaid ebben a böngészőben mentődnek, így félbe is hagyhatod. A végén a <b>Beadás</b> gomb pontoz. Az írást és a szóbelit az AI értékeli. Tájékoztató sikerhatár: összesen ${PASS}%, és minden készségből legalább ${SKILL_MIN}%.</div>
+        <button class="btn btn-lp btn-lg" id="lp_exam_start"><i class="fa-solid fa-play me-2"></i>Indítás</button>
+    </div></div>`;
+    document.getElementById('lp_exam_start').addEventListener('click', () => { st.started = Date.now(); Save(); Run(main, exam, st, Save); });
+}
+
+let timer = null;
+function Run(main, exam, st, Save) {
+    clearInterval(timer);
+    const total = exam.parts.reduce((s, p) => s + p.minutes, 0) * 60;
+    main.innerHTML = `<div class="lp-page">
+        <div class="lp-exam-bar"><div class="me-auto"><b>${esc(exam.title)}</b> ${levelBadge(exam.level)}</div>
+            <span id="lp_clock" class="lp-clock"></span>
+            ${st.submitted ? `<button class="btn btn-sm btn-outline-light" id="lp_exam_restart"><i class="fa-solid fa-rotate-left me-1"></i>Újrakezdés</button>`
+                           : `<button class="btn btn-sm btn-lp" id="lp_exam_submit"><i class="fa-solid fa-flag-checkered me-1"></i>Beadás</button>`}</div>
+        <div class="lp-exam-nav">${exam.parts.map((p, i) => `<a href="#" data-goto="${i}">${i + 1}. ${SKILL_HU[p.skill]}</a>`).join('')}</div>
+        <div id="lp_result"></div>
+        ${exam.parts.map((p, i) => `<div class="lp-box lp-exam-part" id="lp_part_${i}">${PartHtml(exam, p, i, st)}</div>`).join('')}
+        ${st.submitted ? '' : `<div class="text-center mb-4"><button class="btn btn-lp btn-lg" id="lp_exam_submit2"><i class="fa-solid fa-flag-checkered me-2"></i>Beadás</button></div>`}
+    </div>`;
+
+    const clock = document.getElementById('lp_clock');
+    const Tick = () => {
+        if (!document.body.contains(clock)) { clearInterval(timer); return; }
+        if (st.submitted) { clock.textContent = 'Beadva'; return; }
+        const left = total - Math.floor((Date.now() - st.started) / 1000);
+        const a = Math.abs(left);
+        clock.textContent = `${left < 0 ? '-' : ''}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`;
+        clock.classList.toggle('late', left < 0);
+        clock.title = left < 0 ? 'Lejárt az idő – a valódi vizsgán már beszednék a lapot.' : 'Hátralévő idő';
+    };
+    Tick();
+    timer = setInterval(Tick, 1000);
+
+    main.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('lp_part_' + a.dataset.goto).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+
+    // valaszok mentese
+    main.querySelectorAll('[data-ans]').forEach(el => {
+        const ev = el.tagName === 'SELECT' || el.type === 'radio' ? 'change' : 'input';
+        el.addEventListener(ev, () => {
+            if (st.submitted) return;
+            st.answers[el.dataset.ans] = el.type === 'radio' ? Number(el.value) : el.value;
+            Save();
+            if (el.dataset.wc) {
+                const p = exam.parts[+el.dataset.wc];
+                const n = wordCount(el.value);
+                document.getElementById('lp_wc_' + el.dataset.wc).innerHTML = WcHtml(n, p);
+            }
+        });
+    });
+
+    // hallas
+    main.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => {
+        const i = +b.dataset.play;
+        const p = exam.parts[i];
+        const n = st.plays[p.id] || 0;
+        if (!st.submitted && n >= MAX_PLAYS) { toast('A vizsgán is csak kétszer hallod.'); return; }
+        if (!st.submitted) { st.plays[p.id] = n + 1; Save(); }
+        b.disabled = true;
+        PlayScript(p.script, () => {
+            b.disabled = false;
+            const left = MAX_PLAYS - (st.plays[p.id] || 0);
+            b.innerHTML = `<i class="fa-solid fa-play me-1"></i>${st.submitted ? 'Újra meghallgatom' : left > 0 ? `Meghallgatom (még ${left}×)` : 'Elfogyott'}`;
+        });
+        b.innerHTML = '<i class="fa-solid fa-volume-high fa-beat me-1"></i>Szól…';
+    }));
+    main.querySelectorAll('[data-stop]').forEach(b => b.addEventListener('click', () => { speechSynthesis.cancel(); }));
+
+    // beszed: mikrofon
+    main.querySelectorAll('[data-mic]').forEach(b => b.addEventListener('click', async () => {
+        b.classList.add('mic-on');
+        try {
+            const alts = await listen();
+            if (alts.length) {
+                const ta = document.querySelector(`[data-ans="${b.dataset.mic}"]`);
+                ta.value = (ta.value ? ta.value + ' ' : '') + alts[0];
+                ta.dispatchEvent(new Event('input'));
+            }
+        } catch (ex) { toast(ex.message, 4000); }
+        b.classList.remove('mic-on');
+    }));
+
+    // AI ertekeles
+    main.querySelectorAll('[data-eval]').forEach(b => b.addEventListener('click', () => Evaluate(exam, +b.dataset.eval, st, Save)));
+
+    const Submit = async () => {
+        const empty = exam.parts.flatMap((p, i) => (p.items || []).map((_, j) => `${p.id}.${j}`)).filter(k => st.answers[k] == null || st.answers[k] === '').length;
+        if (empty && !confirmInline(empty)) return;
+        st.submitted = true;
+        st.finished = Date.now();
+        Save();
+        speechSynthesis.cancel();
+        await RecordMistakes(exam, st);
+        Run(main, exam, st, Save);
+        SaveScore(exam, st);
+        document.getElementById('lp_result').scrollIntoView({ behavior: 'smooth' });
+    };
+    const s1 = document.getElementById('lp_exam_submit');
+    if (s1) s1.addEventListener('click', Submit);
+    const s2 = document.getElementById('lp_exam_submit2');
+    if (s2) s2.addEventListener('click', Submit);
+    const rs = document.getElementById('lp_exam_restart');
+    if (rs) rs.addEventListener('click', () => {
+        localStorage.removeItem('lp_exam_' + exam.id);
+        Intro(main, exam, { started: null, answers: {}, plays: {}, submitted: false, ai: {} }, function () { localStorage.setItem('lp_exam_' + exam.id, JSON.stringify(this)); });
+        // az Intro sajat allapotot kap; ujratoltes a legegyszerubb
+        location.reload();
+    });
+
+    if (st.submitted) DrawResult(exam, st);
+}
+
+// a "biztosan beadod?" kerdes: elso kattintasra csak figyelmeztet, masodikra bead
+let confirmArmed = 0;
+function confirmInline(empty) {
+    if (Date.now() - confirmArmed < 8000) { confirmArmed = 0; return true; }
+    confirmArmed = Date.now();
+    toast(`${empty} kérdésre még nem válaszoltál. Ha így is beadod, kattints újra a Beadás gombra.`, 5000);
+    return false;
+}
+
+function WcHtml(n, p) {
+    return `${n} szó ${n < p.min ? `<span class="text-danger">(legalább ${p.min})</span>` : n > p.max ? `<span class="text-danger">(legfeljebb ${p.max})</span>` : '<span class="text-success"><i class="fa-solid fa-check"></i></span>'}`;
+}
+
+function PartHtml(exam, p, i, st) {
+    const done = st.submitted;
+    const head = `<div class="d-flex flex-wrap align-items-center gap-2 mb-2"><h3 class="mb-0 me-auto">${i + 1}. ${esc(p.title)}</h3>
+        <span class="badge text-bg-light">${SKILL_HU[p.skill]}</span><span class="small text-muted"><i class="fa-regular fa-clock me-1"></i>${p.minutes} perc</span></div>
+        ${p.instructions ? `<p class="lp-instr">${esc(p.instructions)}</p>` : ''}`;
+    let body = '';
+    if (p.script) {
+        const left = MAX_PLAYS - (st.plays[p.id] || 0);
+        body += `<div class="mb-3"><button class="btn btn-ink" data-play="${i}" ${!done && left <= 0 ? 'disabled' : ''}><i class="fa-solid fa-play me-1"></i>${done ? 'Újra meghallgatom' : left > 0 ? `Meghallgatom (még ${left}×)` : 'Elfogyott'}</button>
+            <button class="btn btn-outline-secondary btn-sm ms-1" data-stop="1"><i class="fa-solid fa-stop"></i></button>
+            ${done ? `<details class="mt-2"><summary class="small">A hallott szöveg leírva</summary><div class="lp-reading small">${p.script.map(([s, l]) => `<div><b>${esc(s)}:</b> ${esc(l)}</div>`).join('')}</div></details>` : ''}</div>`;
+    }
+    if (p.text) body += `<div class="lp-reading lp-exam-text">${TextHtml(p.text)}</div>`;
+    if (p.bank) body += `<div class="lp-bank">${p.bank.map(([k, t]) => `<div><b>${esc(k)}</b> ${esc(t)}</div>`).join('')}</div>`;
+    if (p.kind === 'choice') {
+        body += p.items.map((it, j) => {
+            const k = `${p.id}.${j}`;
+            const v = st.answers[k];
+            const ok = done ? v === it.a : null;
+            return `<div class="lp-ex ${done ? (ok ? 'ok' : 'bad') : ''}"><div class="mb-1"><b>${j + 1}.</b> ${esc(it.q)}</div>
+                ${it.o.map((o, n) => `<label class="lp-opt ${done && n === it.a ? 'right' : ''}"><input type="radio" name="${esc(k)}" value="${n}" data-ans="${esc(k)}" ${v === n ? 'checked' : ''} ${done ? 'disabled' : ''}> ${it.o.length > 2 ? String.fromCharCode(65 + n) + ') ' : ''}${esc(o)}</label>`).join('')}
+                ${done && it.why ? `<div class="hint">${esc(it.why)}</div>` : ''}</div>`;
+        }).join('');
+    } else if (p.kind === 'pick') {
+        body += `<div class="lp-pick-grid">${p.items.map((it, j) => {
+            const k = `${p.id}.${j}`;
+            const v = st.answers[k] || '';
+            const ok = done ? v === it.a : null;
+            return `<div class="lp-ex ${done ? (ok ? 'ok' : 'bad') : ''}"><div class="mb-1">${/^\[\d+\]$/.test(it.q) ? `<b>${esc(it.q)}</b> hely` : `<b>${j + 1}.</b> ${esc(it.q)}`}</div>
+                <select class="form-select form-select-sm" data-ans="${esc(k)}" ${done ? 'disabled' : ''}><option value="">–</option>${p.bank.map(([b]) => `<option ${v === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+                ${done && !ok ? `<div class="hint">Helyes: <b>${esc(it.a)}</b></div>` : ''}</div>`;
+        }).join('')}</div>`;
+    } else if (p.kind === 'gap') {
+        body += p.items.map((it, j) => {
+            const k = `${p.id}.${j}`;
+            const v = st.answers[k] || '';
+            const ok = done ? GapOk(it, v) : null;
+            const lines = String(it.q).split('\n');
+            const last = lines.pop();
+            return `<div class="lp-ex ${done ? (ok ? 'ok' : 'bad') : ''}"><div class="mb-1"><b>${j + 1}.</b> ${lines.map(l => `${esc(l)}<br>`).join('')}${esc(last).replace('___', '<span class="lp-gapmark">______</span>')}</div>
+                <input class="form-control form-control-sm" style="max-width:420px" data-ans="${esc(k)}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" ${done ? 'disabled' : ''}>
+                ${done && !ok ? `<div class="hint">Helyes: <b>${esc(it.a[0])}</b>${it.a.length > 1 ? ` (vagy: ${it.a.slice(1).map(esc).join(', ')})` : ''}</div>` : ''}${done && it.why ? `<div class="hint">${esc(it.why)}</div>` : ''}</div>`;
+        }).join('');
+    } else if (p.kind === 'text') {
+        const k = `${p.id}.text`;
+        const v = st.answers[k] || '';
+        body += `<div class="lp-tip" style="white-space:pre-line">${esc(p.task)}</div>
+            <textarea class="form-control" rows="12" spellcheck="false" lang="${p.lang === 'hu' ? 'hu' : 'en'}" data-ans="${k}" data-wc="${i}" placeholder="${p.lang === 'hu' ? 'Írd ide magyarul…' : 'Write your answer here…'}">${esc(v)}</textarea>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-2"><span class="small text-muted" id="lp_wc_${i}">${WcHtml(p.lang === 'hu' ? HuWords(v) : wordCount(v), p)}</span>
+            ${done ? `<button class="btn btn-lp btn-sm" data-eval="${i}"><i class="fa-solid fa-robot me-1"></i>${st.ai[p.id] ? 'Újraértékelés' : 'Értékelés AI-val'}</button>` : '<span class="small text-muted">Beadás után az AI értékeli.</span>'}</div>
+            <div id="lp_eval_${i}">${st.ai[p.id] ? EvalHtml(st.ai[p.id]) : ''}</div>`;
+    } else if (p.kind === 'speak') {
+        body += p.prompts.map((q, j) => {
+            const k = `${p.id}.${j}`;
+            return `<div class="lp-ex"><div class="mb-1"><b>${j + 1}.</b> ${esc(q)}</div>
+                <div class="d-flex gap-2 align-items-start"><button class="btn btn-lp btn-sm rounded-circle" style="width:38px;height:38px" data-mic="${esc(k)}" ${canListen() ? '' : 'disabled'} title="Beszéd felvétele"><i class="fa-solid fa-microphone"></i></button>
+                <textarea class="form-control form-control-sm" rows="2" data-ans="${esc(k)}" placeholder="${canListen() ? 'Nyomd meg a mikrofont, és válaszolj angolul (vagy gépeld be)' : 'Gépeld be, amit mondanál'}">${esc(st.answers[k] || '')}</textarea></div></div>`;
+        }).join('') + `<div class="small text-muted mb-2">Tipp: mondd hangosan, legalább 4–6 mondatban. Válaszolj egész mondatokban, és használj kötőszavakat (because, although, however).</div>
+            ${done ? `<button class="btn btn-lp btn-sm" data-eval="${i}"><i class="fa-solid fa-robot me-1"></i>${st.ai[p.id] ? 'Újraértékelés' : 'Értékelés AI-val'}</button>` : '<span class="small text-muted">Beadás után az AI értékeli.</span>'}
+            <div id="lp_eval_${i}">${st.ai[p.id] ? EvalHtml(st.ai[p.id]) : ''}</div>`;
+    }
+    return head + body;
+}
+
+function HuWords(t) { return (String(t).trim().match(/[\p{L}'-]+/gu) || []).length; }
+
+function TextHtml(t) {
+    return esc(t).split(/\n\s*\n/).map(par => `<p>${par.replace(/\n/g, '<br>').replace(/\[(\d+)\]/g, '<span class="lp-gapnum">$1</span>')}</p>`).join('');
+}
+
+function GapOk(it, v) {
+    const n = norm(v).replace(/[’]/g, "'");
+    return n !== '' && it.a.some(a => norm(a) === n);
+}
+
+// felolvasas: soronkent, beszelonkent mas hangmagassaggal
+function PlayScript(script, onEnd) {
+    if (!('speechSynthesis' in window)) { toast('Ez a böngésző nem tud felolvasni.'); onEnd(); return; }
+    speechSynthesis.cancel();
+    const voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+    const gb = voices.filter(v => /en-GB/i.test(v.lang));
+    const pool = (gb.length ? gb : voices);
+    const speakers = [...new Set(script.map(s => s[0]))];
+    script.forEach(([who, line], n) => {
+        const u = new SpeechSynthesisUtterance(line);
+        const si = speakers.indexOf(who);
+        const v = pool.length ? pool[si % pool.length] : null;
+        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+        u.rate = 0.92;
+        u.pitch = pool.length > 1 ? 1 : (si % 2 ? 0.8 : 1.15);
+        if (n === script.length - 1) { u.onend = onEnd; u.onerror = onEnd; }
+        speechSynthesis.speak(u);
+    });
+}
+
+// ---------------- pontozas ----------------
+function Score(exam, st) {
+    const parts = exam.parts.map(p => {
+        if (p.items && p.kind !== 'speak') {
+            const got = p.items.filter((it, j) => {
+                const v = st.answers[`${p.id}.${j}`];
+                return p.kind === 'gap' ? GapOk(it, v || '') : v === it.a;
+            }).length;
+            return { p, got, max: p.items.length, pct: Math.round(got / p.items.length * 100) };
+        }
+        const ai = st.ai[p.id];
+        return { p, pct: ai ? Math.max(0, Math.min(100, Math.round(ai.score))) : null };
+    });
+    const bySkill = {};
+    for (const r of parts) {
+        if (r.pct == null) continue;
+        (bySkill[r.p.skill] = bySkill[r.p.skill] || []).push(r.pct);
+    }
+    const skills = Object.entries(bySkill).map(([k, v]) => [k, Math.round(v.reduce((a, b) => a + b, 0) / v.length)]);
+    const overall = skills.length ? Math.round(skills.reduce((s, [, v]) => s + v, 0) / skills.length) : 0;
+    const pending = parts.filter(r => r.pct == null).map(r => r.p);
+    return { parts, skills, overall, pending };
+}
+
+function DrawResult(exam, st) {
+    const r = Score(exam, st);
+    const pass = r.overall >= PASS && r.skills.every(([, v]) => v >= SKILL_MIN);
+    const mins = st.finished ? Math.round((st.finished - st.started) / 60000) : null;
+    document.getElementById('lp_result').innerHTML = `<div class="lp-box lp-result ${pass ? 'pass' : 'fail'}">
+        <div class="d-flex flex-wrap align-items-center gap-3"><div class="lp-result-big">${r.overall}%</div>
+            <div><b>${r.pending.length ? 'Részeredmény' : pass ? 'Ez átmenne! 🎉' : 'Most még nem lenne meg'}</b>
+            <div class="small text-muted">Tájékoztató becslés: ${PASS}% kell összesen, és minden készségből legalább ${SKILL_MIN}%.${mins != null ? ` Időd: ${mins} perc.` : ''}</div></div></div>
+        <div class="lp-skillbars mt-3">${r.skills.map(([k, v]) => `<div><div class="d-flex justify-content-between small"><span>${SKILL_HU[k]}</span><b>${v}%</b></div>
+            <div class="progress" style="height:8px"><div class="progress-bar ${v >= PASS ? 'bg-success' : v >= SKILL_MIN ? 'bg-warning' : 'bg-danger'}" style="width:${v}%"></div></div></div>`).join('')}</div>
+        ${r.pending.length ? `<div class="lp-tip mt-3"><i class="fa-solid fa-robot me-1"></i>Még nincs értékelve: ${r.pending.map(p => esc(p.title)).join(', ')}. Görgess le, és nyomd meg az <b>Értékelés AI-val</b> gombot${store.isDemo() || !store.currentUser() ? ' (ehhez belépés és beállított AI kell)' : ''}.</div>` : ''}
+        <div class="small text-muted mt-2">A rossz válaszokat pirossal jelöltem, mellettük a helyes megoldás. A nyelvhelyességi hibák a <a href="#/mistakes">Hibáim</a> oldalra is bekerültek.</div>
+    </div>`;
+}
+
+async function SaveScore(exam, st) {
+    if (!store.currentUser() || exam.id === 'x-ai') return;
+    try { await store.progressSet(exam.id, Score(exam, st).overall); } catch (e) { /* nem kritikus */ }
+}
+
+async function RecordMistakes(exam, st) {
+    if (!store.currentUser()) return;
+    for (const p of exam.parts) {
+        if (p.skill !== 'use' || !p.items) continue;
+        for (const [j, it] of p.items.entries()) {
+            const v = st.answers[`${p.id}.${j}`];
+            const ok = p.kind === 'gap' ? GapOk(it, v || '') : v === it.a;
+            if (ok || v == null || v === '') continue;
+            const right = p.kind === 'gap' ? it.a[0] : it.o[it.a];
+            const wrong = p.kind === 'gap' ? v : it.o[v];
+            try { await store.mistakeAdd({ category: 'nyelvhelyesség (vizsga)', wrong: `${String(it.q).replace(/\n/g, ' ')} → ${wrong}`, correct: right, note: exam.title }); } catch (e) { /* */ }
+        }
+    }
+}
+
+async function Evaluate(exam, i, st, Save) {
+    const p = exam.parts[i];
+    const box = document.getElementById('lp_eval_' + i);
+    if (!store.currentUser() || store.isDemo()) { box.innerHTML = '<div class="lp-tip">Az AI-értékeléshez be kell lépned, és az AI-t be kell állítani.</div>'; return; }
+    let text = '';
+    if (p.kind === 'text') text = st.answers[`${p.id}.text`] || '';
+    else text = p.prompts.map((q, j) => `Q: ${q}\nA: ${st.answers[`${p.id}.${j}`] || ''}`).join('\n');
+    const n = p.kind === 'text' ? (p.lang === 'hu' ? HuWords(text) : wordCount(text)) : wordCount(text.replace(/^Q:.*$/gm, ''));
+    if (n < 5) { box.innerHTML = '<div class="text-danger small">Ehhez még túl kevés a szöveg.</div>'; return; }
+    box.innerHTML = '<div class="mt-2"><i class="fa-solid fa-spinner fa-spin"></i> Az AI a vizsga szempontjai szerint értékel…</div>';
+    const kind = { writing: 'writing', speaking: 'speaking', translation: 'translation', mediation: 'mediation' }[p.skill] || 'writing';
+    try {
+        const r = await store.aiCall('check_text', {
+            text, level: exam.level, kind,
+            task: `${exam.exam} ${exam.level} vizsga, ${p.title}. ${p.task || p.prompts.join(' ')}${p.min ? ` (Terjedelem: ${p.min}-${p.max} szó.)` : ''}`,
+        });
+        st.ai[p.id] = r;
+        Save();
+        for (const mk of (r.mistakes || []).slice(0, 10)) {
+            if (kind === 'mediation') break;
+            try { await store.mistakeAdd({ category: mk.category, wrong: mk.wrong, correct: mk.correct, note: mk.explanation_hu }); } catch (e) { /* */ }
+        }
+        try { await store.writingAdd(`${exam.id}/${p.id}`, text, r); } catch (e) { /* */ }
+        box.innerHTML = EvalHtml(r);
+        DrawResult(exam, st);
+        SaveScore(exam, st);
+    } catch (e) {
+        box.innerHTML = `<div class="text-danger small mt-2">${esc(e.message)}</div>`;
+    }
+}
+
+function EvalHtml(r) {
+    return `<div class="lp-tip mt-3"><b>AI pontszám: ${esc(Math.round(r.score))}/100</b> – ${esc(r.summary_hu || '')}</div>
+        ${(r.mistakes || []).map(x => `<div class="lp-fix"><span class="wrong">${esc(x.wrong)}</span> → <span class="right">${esc(x.correct)}</span><span class="cat">${esc(x.category)}</span><div class="small mt-1">${esc(x.explanation_hu)}</div></div>`).join('')}
+        ${r.corrected ? `<details class="mt-2"><summary class="small fw-bold">Javított változat</summary><div class="lp-reading small" style="white-space:pre-line">${esc(r.corrected)}</div></details>` : ''}
+        ${r.better_sentences && r.better_sentences.length ? `<details class="mt-2"><summary class="small fw-bold">Összefűzve szebben</summary>${r.better_sentences.map(b => `<div class="lp-ex"><div class="text-muted small">${esc(b.original)}</div><div class="lp-en">${esc(b.improved)}</div><div class="small">${esc(b.why_hu || '')}</div></div>`).join('')}</details>` : ''}`;
+}

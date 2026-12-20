@@ -63,28 +63,6 @@ export async function viewPlacement(main) {
     });
 }
 
-export function viewExams(main) {
-    setAiContext('Nyelvvizsgák');
-    const exams = [
-        ['LanguageCert', 'Angol (brit) vizsgaközpont, Magyarországon államilag elismert. Írásbeli: Listening, Reading, Writing; szóbeli: Speaking. A kettő külön is letehető. Az oldal B2-es moduljai ehhez a felépítéshez igazodnak.'],
-        ['ECL', 'Európai nyelvvizsga-rendszer, A2–C1. Négy készség: olvasás, írás, hallás, beszéd.'],
-        ['Origó (ELTE)', 'Hazai vizsga B1–C1 szinten, egynyelvű és kétnyelvű (fordítással) változatban is.'],
-        ['BME', 'Hazai vizsga, általános és szaknyelvi változatban is, egy- és kétnyelvű formában.'],
-        ['Cambridge', 'Nemzetközi vizsgák (B1 Preliminary, B2 First, C1 Advanced). Nincs lejárata.'],
-    ];
-    main.innerHTML = `<div class="lp-page">
-        <div class="lp-section-title"><i class="fa-solid fa-award"></i>Nyelvvizsgák</div>
-        <p class="text-muted">A pontos, aktuális szabályokat (időtartam, pontozás, díjak) mindig a vizsgaközpont saját honlapján nézd meg.</p>
-        <div class="lp-tiles">${exams.map(([t, d]) => `<div class="lp-tile"><div class="lp-tile-icon"><i class="fa-solid fa-award"></i></div><div class="lp-tile-title">${t}</div><p class="lp-tile-text">${d}</p></div>`).join('')}</div>
-        <div class="lp-box mt-4"><h3>Mit gyakorolj a B2 vizsgához?</h3>
-            <ul><li><b>Olvasás:</b> <a href="#/m/r-b2-plastic">Can we live without plastic?</a>, <a href="#/m/r-b2-travel">Slow travel</a></li>
-            <li><b>Írás:</b> <a href="#/m/w-b2-formal">hivatalos levél</a>, <a href="#/m/w-b2-opinion">esszé</a></li>
-            <li><b>Beszéd:</b> <a href="#/m/s-b2-discussion">vizsga típusú kérdések</a></li>
-            <li><b>Nyelvtan:</b> <a href="#/m/g-passive">szenvedő szerkezet</a>, <a href="#/m/g-reported-speech">függő beszéd</a>, <a href="#/m/g-modals-probability">valószínűség</a></li></ul>
-            <p class="small text-muted mb-0">Témakörök, amelyek a vizsgán gyakran előjönnek: személyes adatok, oktatás, otthon, környezet; szabadidő és művészet; utazás és helyek; mindennapi élet, egészség, kapcsolatok; időjárás, tudomány, technológia; vásárlás, ételek, szolgáltatások.</p>
-        </div></div>`;
-}
-
 export function viewProfile(main) {
     const u = store.currentUser();
     main.innerHTML = `<div class="lp-page"><div class="lp-box" style="max-width:560px;margin:0 auto">
