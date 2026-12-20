@@ -620,3 +620,9 @@ button.lp-mega-head { background: none; border: 0; width: 100%; text-align: left
 .lp-ed-ch-img { flex: 0 0 160px; width: 160px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
 .lp-ed-ch-img svg { display: block; width: 100%; height: 100%; }
 @media (max-width: 575px) { .lp-ed-cover { flex-direction: column; align-items: center; } .lp-ed-ch-img { flex-basis: 110px; width: 110px; } }
+
+/* nyelvtan: vezetett tanulas */
+.lp-gdot { width: 9px; height: 9px; border-radius: 50%; background: #d5d8dc; display: inline-block; }
+.lp-gdot.done { background: #198754; }
+.lp-gdot.cur { background: var(--red); }
+.lp-guide-chunk h4 { font-size: 1.15rem; font-weight: 700; }
