@@ -29,6 +29,7 @@ import { viewReels } from './views/reels.js';
 import { viewStress } from './views/stress.js';
 import { viewJournal } from './views/journal.js';
 import { viewPhoto } from './views/photo.js';
+import { viewEditor, viewWordList } from './views/editor.js';
 import { viewSpeak } from './views/speak.js';
 import { viewBank } from './views/bank.js';
 import { viewBooks, viewBook } from './views/books.js';
@@ -59,6 +60,8 @@ const ROUTES = [
     { re: /^\/stress$/, view: viewStress },
     { re: /^\/journal$/, view: viewJournal },
     { re: /^\/photo$/, view: viewPhoto },
+    { re: /^\/editor(?:\/([\w]+))?(?:\/([\w-]+))?$/, view: viewEditor },
+    { re: /^\/wordlist\/([\w-]+)$/, view: viewWordList },
     { re: /^\/report(?:\/([\w-]+))?(?:\/(-?\d+))?$/, view: viewReport },
     { re: /^\/hm\/([\w-]+)$/, view: viewHm },
     { re: /^\/listening\/([\w-]+)$/, view: viewListening },

@@ -488,8 +488,12 @@ export async function contentGet(id) {
     if (error) throw error;
     return data;
 }
+// jovahagyott allapotban mentheti-e: az admin mindig, a tanar ha az admin a Beallitasokban engedi
+export function contentAutoApproved() {
+    return me.role === 'admin' || (me.role === 'teacher' && !!settingsNow().app?.content?.teacher_autoapprove);
+}
 export async function contentAdd(item) {
-    const row = { ...item, status: me.role === 'admin' ? 'approved' : 'pending' };
+    const row = { ...item, status: contentAutoApproved() ? 'approved' : 'pending' };
     if (DEMO_MODE) { const db = DemoDb(); const r = { id: Uid(), created_by: me.id, created_at: Now(), ...row }; DemoContent(db).push(r); DemoSave(db); return r; }
     const { data, error } = await sb.from('content_items').insert(row).select().single();
     if (error) throw error;
@@ -628,4 +632,22 @@ export async function reportSendNow(studentId) {
         throw new Error(msg);
     }
     return data;
+}
+
+// tanari tartalomszerkeszto: a teljes tetelek (adatokkal) es a sajat tetelek listaja
+export async function contentListFull(kind, limit = 300) {
+    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, limit); }
+    const { data, error } = await sb.from('content_items').select('*').eq('kind', kind).order('created_at', { ascending: false }).limit(limit);
+    if (error) throw error;
+    return data;
+}
+export async function contentMine() {
+    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.created_by === me.id).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
+    const { data, error } = await sb.from('content_items').select('id,kind,level,topic,title,status,created_at').eq('created_by', me.id).order('created_at', { ascending: false }).limit(500);
+    if (error) throw error;
+    return data;
+}
+// szerkesztes: a modositas utan ujra jovahagyasra var (kiveve admin / automatikus jovahagyas)
+export async function contentSave(id, patch) {
+    return contentUpdate(id, { ...patch, status: contentAutoApproved() ? 'approved' : 'pending', ...(DEMO_MODE ? {} : { updated_at: new Date().toISOString() }) });
 }
