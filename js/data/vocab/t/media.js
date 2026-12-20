@@ -55,4 +55,20 @@ leak|kiszivárogtat|LÍK|C1|💧|Someone leaked the report to the press.
 anonymous|névtelen|ÖNONIMÖSZ|B2|🎭|An anonymous source told the paper.
 investigative journalism|oknyomozó újságírás|INVESZTIGÖTIV DZSÖRNÖLIZM|C1|🕵️|Investigative journalism uncovered the scandal.
 clickbait|kattintásvadász cím|KLIKBÉJT|C1|🎣|That headline is pure clickbait.
+TV|tévé|TÍ VÍ|A1|📺|What's on TV?
+radio|rádió|RÉJDIÓ|A1|📻|I listen to the radio.
+magazine|magazin|MEGEZÍN|A2|📰|A fashion magazine.
+cartoon|rajzfilm|KÁRTÚN|A2|📺|Kids love cartoons.
+the news|a hírek|DZE NJÚZ|A2|🗞️|I watch the news every night.
+weather forecast|időjárás-előrejelzés|VEDZER FORKÁSZT|A2|🌦️|What's the weather forecast?
+documentary|dokumentumfilm|DOKJUMENTERI|B1|🎥|A documentary about whales.
+series|sorozat|SZÍRÍZ|B1|🎞️|A new Netflix series.
+episode|epizód, rész|EPISZÓD|B1|📼|I watched three episodes.
+soap opera|szappanopera|SZÓP OPERE|B1|🧼|My gran loves soap operas.
+influencer|influenszer|INFLUENSZER|B1|🤳|She's a fashion influencer.
+subscriber|feliratkozó, előfizető|SZÖBSZKRÁJBER|B2|🔔|The channel has a million subscribers.
+viral|virális, futótűzként terjedő|VÁJRÖL|B2|🔥|The video went viral.
+breaking news|rendkívüli hír|BRÉJKING NJÚZ|B2|🚨|Breaking news: the president has resigned.
+misinformation|félretájékoztatás|MISZINFORMÉJSÖN|C1|❌|Misinformation spreads fast online.
+fact-check|tényellenőrzés|FEKT CSEK|C1|✅|Always fact-check before you share.
 `;

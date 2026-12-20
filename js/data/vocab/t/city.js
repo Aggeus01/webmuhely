@@ -109,4 +109,11 @@ deserted|kihalt, elhagyatott|DIZÖRTID|C1|🌙|The streets were deserted at nigh
 civic|polgári, városi|SZIVIK|C1|🏛️|It's your civic duty to vote.
 deprived|hátrányos helyzetű|DIPRÁJVD|C1|🏚️|A deprived area of the city.|affluent
 ghetto|gettó|GETÓU|C1|🏚️|He grew up in a ghetto.
+bakery|pékség|BÉJKERI|A1|🥐|The bakery opens at six.
+bank|bank|BENK|A1|🏦|Is there a bank near here?
+supermarket|szupermarket|SZÚPERMÁRKIT|A1|🛒|I go to the supermarket on Fridays.
+zoo|állatkert|ZÚ|A1|🦁|We went to the zoo.
+playground|játszótér|PLÉJGRAUND|A2|🛝|The children are in the playground.
+chemist's|gyógyszertár|KEMISZTSZ|A2|💊|I need to go to the chemist's.
+underpass|aluljáró|ANDERPÁSZ|B2|🚇|Use the underpass to cross the road.
 `;

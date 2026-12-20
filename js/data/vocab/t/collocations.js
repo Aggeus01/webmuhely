@@ -65,4 +65,32 @@ meet a deadline|tartja a határidőt|MÍT Ö DEDLÁJN|B2|⏰|We must meet the de
 reach an agreement|megállapodásra jut|RÍCS ÖN EGRÍMENT|B2|🤝|They reached an agreement.
 draw a conclusion|következtetést von le|DRÓ Ö KÖNKLÚZSÖN|C1|🧩|What conclusion can we draw?
 pose a threat|fenyegetést jelent|PÓUZ Ö SZRET|C1|⚠️|Climate change poses a threat to us all.
+make a cake|tortát süt|MÉJK E KÉJK|A1|🎂|Let's make a cake for Mum.
+make dinner|vacsorát készít|MÉJK DINER|A1|🍝|Dad makes dinner on Sundays.
+do the dishes|elmosogat|DÚ DZE DISIZ|A2|🍽️|It's your turn to do the dishes.
+do the shopping|bevásárol|DÚ DZE SOPING|A2|🛒|I do the shopping on Saturdays.
+have a bath|fürdik (kádban)|HEV E BÁT|A1|🛁|I have a bath every evening.
+have a party|bulit tart|HEV E PÁRTI|A1|🎉|We're having a party on Friday.
+take a bus|busszal megy|TÉJK E BASZ|A1|🚌|We took a bus to the centre.
+take medicine|gyógyszert szed|TÉJK MEDSZIN|A2|💊|Take this medicine twice a day.
+get married|megházasodik|GET MERID|A2|💍|They got married in June.
+get lost|eltéved|GET LOSZT|A2|🗺️|We got lost in the forest.
+get a job|munkát kap|GET E DZSOB|A2|💼|She got a job at a bank.
+go shopping|vásárolni megy|GÓ SOPING|A1|🛍️|Let's go shopping.
+go for a walk|sétálni megy|GÓ FOR E VÓK|A1|🚶|We went for a walk after lunch.
+save money|pénzt spórol|SZÉJV MANI|A2|🐷|I'm saving money for a car.|waste money
+spend money|pénzt költ|SZPEND MANI|A2|💸|She spends a lot of money on clothes.
+make a plan|tervet készít|MÉJK E PLEN|A2|📋|Let's make a plan for the weekend.
+make a suggestion|javaslatot tesz|MÉJK E SZEDZSESZCSÖN|B1|💡|Can I make a suggestion?
+make a complaint|panaszt tesz|MÉJK E KOMPLÉJNT|B1|📢|I'd like to make a complaint.
+make a difference|számít, változást hoz|MÉJK E DIFRENSZ|B1|🌍|Small changes make a difference.
+take a risk|kockáztat|TÉJK E RISZK|B1|🎲|Sometimes you have to take a risk.
+take action|lépéseket tesz|TÉJK EKSÖN|B2|🏃|We must take action now.
+have an impact|hatással van|HEV EN IMPEKT|B2|💥|The film had a big impact on me.
+miss a deadline|lekési a határidőt|MISZ E DEDLÁJN|B2|⌛|He missed the deadline again.|meet a deadline
+gain experience|tapasztalatot szerez|GÉJN IKSZPÍRIENSZ|B2|📚|I gained experience abroad.
+bear in mind|szem előtt tart|BER IN MÁJND|C1|🧠|Bear in mind that it's expensive.
+strike a balance|egyensúlyt talál|SZTRÁJK E BELENSZ|C1|⚖️|Try to strike a balance between work and fun.
+come to terms with|megbékél vmivel|KAM TU TÖRMZ VIDZ|C1|🕊️|He came to terms with the loss.
+fall in love|beleszeret|FÓL IN LAV|A2|❤️|They fell in love in Paris.
 `;

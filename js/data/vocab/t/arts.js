@@ -48,4 +48,26 @@ critique|kritika, elemzés|KRITÍK|C1|📝|A critique of the novel.
 portray|ábrázol|PÓRTRÉJ|C1|🎭|The film portrays life in the 1950s.
 evocative|érzéseket felidéző|IVOKÖTIV|C1|🌅|An evocative description.
 avant-garde|avantgárd|EVONG GÁRD|C1|🌀|Avant-garde art.
+song|dal|SZONG|A1|🎵|This is my favourite song.
+singer|énekes|SZINGER|A1|🎤|She is a famous singer.
+dance|tánc, táncol|DÁNSZ|A1|💃|Let's dance!
+draw|rajzol|DRÓ|A1|✏️|Can you draw a cat?
+picture|kép|PIKCSER|A1|🖼️|Look at this picture.
+concert|koncert|KONSZERT|A2|🎶|We went to a rock concert.
+band|zenekar|BEND|A2|🎸|He plays in a band.
+photograph|fénykép|FÓTOGRÁF|A2|📷|An old photograph of my family.
+poem|vers|PÓIM|A2|📜|She wrote a poem.
+actor|színész|EKTOR|A2|🎭|He's a great actor.
+audience|közönség|ÓDIENSZ|B1|👏|The audience loved the show.
+performance|előadás|PERFORMENSZ|B1|🎬|A wonderful performance.
+rehearsal|próba (színház)|RIHÖRSZL|B2|🎭|The rehearsal starts at five.
+stage|színpad|SZTÉJDZS|B1|🎪|The band came on stage.
+review|kritika|RIVJÚ|B1|⭐|The film got great reviews.
+portrait|portré|PORTRIT|B2|🖼️|A portrait of the queen.
+landscape|tájkép|LENDSZKÉJP|B2|🏞️|He paints landscapes.
+sculpture|szobor|SZKALPCSER|B2|🗿|A bronze sculpture.
+illustration|illusztráció|ILÖSZTRÉJSÖN|B2|🎨|The book has lovely illustrations.
+lyrics|dalszöveg|LIRIKSZ|B1|📝|I don't know the lyrics.
+encore|ráadás|ONKOR|C1|👏|The band played an encore.
+prose|próza|PRÓZ|C1|📖|Her prose is simple and clear.
 `;

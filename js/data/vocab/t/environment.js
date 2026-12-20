@@ -48,4 +48,24 @@ ecosystem|ökoszisztéma|ÍKÓUSZISZTÖM|B2|🌍|A fragile ecosystem.
 contamination|szennyeződés|KÖNTEMINÉJSÖN|C1|☣️|Water contamination.
 mitigate|enyhít, mérsékel|MITIGÉJT|C1|🛡️|Mitigate the effects of climate change.
 irreversible|visszafordíthatatlan|IRIVÖRSZIBL|C1|⛔|Irreversible damage.|reversible
+nature reserve|természetvédelmi terület|NÉJCSER RIZÖRV|B1|🌳|We visited a nature reserve.
+litter|szemét (eldobált)|LITER|B1|🗑️|Don't drop litter in the park.
+bin|kuka|BIN|A2|🗑️|Put it in the bin.
+glass bottle|üvegpalack|GLÁSZ BOTL|A2|🍾|Recycle glass bottles.
+plant a tree|fát ültet|PLÁNT E TRÍ|A2|🌱|We planted a tree at school.
+turn off the lights|lekapcsolja a villanyt|TÖRN OF DZE LÁJTSZ|A2|💡|Turn off the lights to save energy.
+air pollution|légszennyezés|ER PÖLÚSÖN|B1|🏭|Air pollution is bad in big cities.
+water shortage|vízhiány|VÓTER SORTIDZS|B2|🚱|Many countries face water shortage.
+wildlife|vadvilág|VÁJLDLÁJF|B1|🦌|We must protect wildlife.
+rainforest|esőerdő|RÉJNFORESZT|B1|🌴|The Amazon rainforest is huge.
+habitat|élőhely|HEBITET|B2|🏞️|Animals are losing their habitat.
+oil spill|olajszennyezés|OJL SZPIL|B2|🛢️|The oil spill killed many birds.
+acid rain|savas eső|ESZID RÉJN|B2|🌧️|Acid rain damages forests.
+smog alert|szmogriadó|SZMOG ELÖRT|B2|😷|There's a smog alert today.
+energy-saving|energiatakarékos|ENERDZSI SZÉJVING|B2|💡|Use energy-saving bulbs.
+overpopulation|túlnépesedés|ÓVERPOPJULÉJSÖN|C1|👥|Overpopulation puts pressure on resources.
+depletion|kimerülés|DIPLÍSÖN|C1|📉|The depletion of natural resources.
+emission cuts|kibocsátáscsökkentés|IMISÖN KATSZ|C1|✂️|The country promised big emission cuts.
+greenwashing|zöldre mosás (álzöld)|GRÍNVOSING|C1|🎭|That advert is just greenwashing.
+reforestation|újraerdősítés|RÍFORESZTÉJSÖN|C1|🌲|Reforestation helps the climate.|deforestation
 `;

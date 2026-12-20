@@ -70,4 +70,39 @@ maintain|fenntart|MÉJNTÉJN|B2|🔧|Maintain a healthy weight.
 emerge|előbukkan, felmerül|IMÖRDZS|C1|🌅|New problems emerged.
 undergo|átesik valamin|ANDERGÓU|C1|🏥|He underwent surgery.
 enhance|fokoz, javít|INHÁNSZ|C1|📈|Enhance your skills.
+put|tesz, rak|PUT|A1|📥|Put the book on the table.
+ask|kérdez, kér|ÁSZK|A1|❓|Can I ask a question?|answer
+answer|válaszol|ÁNSZER|A1|💬|Please answer the phone.|ask
+open|kinyit|ÓPEN|A1|🔓|Open the window, please.|close
+close|bezár|KLÓZ|A1|🔒|Close the door.|open
+buy|vásárol|BÁJ|A1|🛍️|I want to buy a new phone.|sell
+sell|elad|SZEL|A1|💰|They sell fresh bread.|buy
+carry|visz, cipel|KERI|A2|🎒|Can you carry this bag?
+win|nyer|VIN|A2|🏆|Our team won the match.|lose
+forget|elfelejt|FORGET|A2|🤔|Don't forget your keys.|remember
+explain|elmagyaráz|IKSZPLÉJN|A2|🧑‍🏫|Can you explain this word?
+borrow|kölcsönkér|BORÓ|A2|🤲|Can I borrow your pen?|lend
+lend|kölcsönad|LEND|A2|🫴|I can lend you some money.|borrow
+agree|egyetért|EGRÍ|A2|👍|I agree with you.|disagree
+describe|leír, jellemez|DISZKRÁJB|A2|📝|Describe your best friend.
+prefer|jobban szeret|PRIFÖR|A2|❤️|I prefer tea to coffee.
+avoid|elkerül|EVOJD|B1|🙅|Avoid fast food.
+admit|beismer|EDMIT|B1|🙋|He admitted his mistake.|deny
+deny|tagad|DINÁJ|B1|🙅‍♂️|She denied everything.|admit
+refuse|visszautasít|RIFJÚZ|B1|✋|He refused to help.|accept
+accept|elfogad|EKSZEPT|B1|🤝|I accept your offer.|refuse
+complain|panaszkodik|KOMPLÉJN|B1|😠|She complained about the noise.
+encourage|bátorít|INKARIDZS|B1|💪|My teacher encouraged me.|discourage
+improve|javít, fejlődik|IMPRÚV|B1|📈|I want to improve my English.
+mention|megemlít|MENSÖN|B1|💬|He didn't mention it.
+persuade|meggyőz|PÖRSZVÉJD|B2|🗣️|She persuaded me to come.
+insist|ragaszkodik|INSZISZT|B2|☝️|He insisted on paying.
+assume|feltételez|ESZJÚM|B2|🤔|I assume you're tired.
+recognise|felismer|REKOGNÁJZ|B2|👀|I didn't recognise you.
+convince|meggyőz (vmiről)|KONVINSZ|B2|✅|I'm convinced he's right.
+hesitate|habozik|HEZITÉJT|B2|⏸️|Don't hesitate to call me.
+acknowledge|elismer|EKNOLIDZS|C1|🙇|She acknowledged the problem.
+anticipate|előre lát, számít rá|ENTISZIPÉJT|C1|🔮|We anticipate some delays.
+undermine|aláás|ANDERMÁJN|C1|⛏️|This undermines our trust.
+endorse|támogat, jóváhagy|INDORSZ|C1|✍️|The party endorsed her.
 `;
