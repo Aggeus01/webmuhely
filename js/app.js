@@ -3,6 +3,7 @@ import * as store from './store.js';
 import { esc, toast } from './ui.js';
 import { initWordPop, hideWordPop } from './wordpop.js';
 import { initAi, setAiContext, setAiVisible } from './ai.js';
+import { initActivity } from './activity.js';
 import { dueCount } from './srs.js';
 import { viewHome, viewLogin, viewNewPassword } from './views/home.js';
 import { viewLearn, viewModule } from './views/learn.js';
@@ -134,6 +135,7 @@ async function Start() {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     initWordPop();
     initAi();
+    initActivity();
     try { await store.init(); } catch (e) { toast('Nem sikerült csatlakozni: ' + e.message, 5000); }
     if (!store.isDemo() && store.currentUser()) {
         const n = store.takeAuthNotice();

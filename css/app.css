@@ -276,3 +276,32 @@ table.lp-table th { background: var(--ink-2); color: #fff; font-weight: 600; }
 .lp-chat { max-height: 420px; overflow-y: auto; background: #f6f7f8; border: 1px solid var(--line); border-radius: 6px; padding: 10px; min-height: 120px; }
 button.lp-tile { width: 100%; }
 @media (max-width: 600px) { .lp-scene { font-size: 44px; letter-spacing: 4px; } }
+
+/* ---------- napi terv, sorozat, vizsgakeszultseg ---------- */
+.lp-plan { display: grid; gap: 8px; }
+.lp-plan-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink) !important; text-decoration: none !important; background: #fff; }
+.lp-plan-item:hover { border-color: var(--red); }
+.lp-plan-item small { display: block; color: var(--muted); font-size: 13px; }
+.lp-plan-check { width: 34px; height: 34px; flex: none; border-radius: 50%; background: #f1f2f4; color: var(--red); display: flex; align-items: center; justify-content: center; }
+.lp-plan-item.done { background: #f4fcf5; }
+.lp-plan-item.done .lp-plan-check { background: var(--green); color: #fff; }
+.lp-plan-item.done b { text-decoration: line-through; color: var(--muted); }
+.lp-streak { width: 78px; height: 78px; flex: none; border-radius: 50%; background: #f1f2f4; color: #adb5bd; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.lp-streak i { font-size: 20px; }
+.lp-streak b { font-size: 24px; color: var(--ink); }
+.lp-streak small { font-size: 11px; color: var(--muted); }
+.lp-streak.on { background: #fff4e6; color: #f76707; }
+.lp-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; height: 70px; }
+.lp-week div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.lp-week span { width: 70%; min-height: 3px; background: #dee2e6; border-radius: 3px 3px 0 0; }
+.lp-week span.ok { background: var(--green); }
+.lp-week small { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.lp-ready { display: grid; gap: 4px; }
+.lp-ready-row summary { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 6px 0; list-style: none; }
+.lp-ready-row summary::-webkit-details-marker { display: none; }
+.lp-ready-name { width: 110px; font-weight: 700; flex: none; }
+.lp-ready-pct { width: 42px; text-align: right; flex: none; }
+.lp-ready-lbl { width: 110px; flex: none; }
+.lp-ready-parts { padding: 4px 0 10px; display: grid; gap: 4px; }
+.lp-ready-parts a { color: var(--ink); text-decoration: none; }
+@media (max-width: 575px) { .lp-ready-name { width: 86px; } }
