@@ -56,7 +56,7 @@ export async function viewLearn(main, type) {
 }
 
 // a tanarok (es az AI) altal a kozos bankba irt anyagok a sajat tipusuk alatt
-async function BankTiles(box, type, done, user) {
+export async function BankTiles(box, type, done, user) {
     const kind = type === 'writing' ? 'letter' : type;
     let rows = [];
     try { rows = (await store.contentList(kind)).filter(r => r.status === 'approved' || r.created_by === user.id); } catch (e) { return; }
@@ -77,7 +77,7 @@ export async function viewModule(main, id) {
     if (!m) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen modul.</div></div>'; return; }
     const visible = visibleModules(user, await store.assignmentsFor());
     if (!m.ai && !visible.includes(m)) { main.innerHTML = '<div class="lp-page"><div class="lp-box"><i class="fa-solid fa-lock me-2"></i>Ez a modul még nem elérhető neked. A tanárod oszthatja ki, vagy a szinted emelésével nyílik meg.</div></div>'; return; }
-    const head = `<a href="${m.ai ? (m.type === "writing" ? "#/bank/letter" : m.type === "grammar" ? "#/learn/grammar" : "#/bank/reading") : "#/learn/" + m.type}" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>${TYPES[m.type].name}</a>
+    const head = `<a href="${m.ai ? (m.type === "writing" ? "#/bank/letter" : m.type === "grammar" ? "#/course" : "#/bank/reading") : "#/learn/" + m.type}" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>${TYPES[m.type].name}</a>
         <h2 class="mt-2 mb-1" style="font-weight:700">${esc(m.title)}</h2><div class="mb-3 text-muted">${levelBadge(m.level)} ${esc(m.sub || '')}</div>`;
     if (m.type === 'grammar') return Grammar(main, m, head);
     if (m.type === 'reading') return Reading(main, m, head);
