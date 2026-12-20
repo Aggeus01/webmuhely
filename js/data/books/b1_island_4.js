@@ -255,6 +255,6 @@ The ferry horn blew. Laura got on, and stood on the deck as the island became sm
 
 Laura thought about Charles in his wheelchair, about Margaret's new sign, about Bev and the ashes and the lighthouse. She smiled, and began to type.
 
-THE END
+END OF BOOK ONE
 ? What does Charles say Laura saved? | His hotel | His money | *His death
 `;
