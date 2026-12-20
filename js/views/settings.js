@@ -8,8 +8,8 @@ import { FEATURES } from '../features.js';
 export const AI_DEFAULTS = {
     budget_usd: 30,
     roles: {
-        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 20 },
-        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 48 },
+        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 20, photo_words: 5 },
+        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 48, photo_words: 20 },
         admin: { total: -1 },
     },
 };
@@ -26,6 +26,7 @@ export const AI_MODES = [
     ['mock_part', 'Új vizsgafeladat', [700, 3000]],
     ['gen_book_plan', 'Új könyv (terv)', [600, 1500]],
     ['gen_book_chapter', 'Könyvfejezet (12 kell egy könyvhöz)', [1800, 2500]],
+    ['photo_words', 'Fotóból szókártya (képfelismerés)', [1500, 1200]],
 ];
 const ROLES = [['student', 'Diák'], ['teacher', 'Tanár'], ['admin', 'Admin']];
 // Gemini 3.8 Flash ara (USD / 1M token): 2026 vegeig 0,75 / 3,75, 2027-tol 1,50 / 7,50
