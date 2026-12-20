@@ -566,3 +566,20 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
     .lp-reel-svocab { font-size: 14px; max-height: 30%; overflow-y: auto; }
     .lp-reel-svocab div { padding: 2px 0; } .lp-reel-svocab span { color: #adb5bd; }
 }
+
+/* nyelvtan tanfolyam */
+.lp-course-list { display: flex; flex-direction: column; gap: 6px; }
+.lp-course-step { display: flex; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: inherit; text-decoration: none; }
+.lp-course-step:hover { border-color: var(--ink, #343a40); }
+.lp-course-step.locked { opacity: .55; }
+.lp-course-step .n, .lp-course-num { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border-radius: 50%; background: #f1f3f5; font-weight: 700; font-size: 13px; margin-right: 10px; }
+
+/* tanari tartalomszerkeszto */
+.lp-ed-kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.lp-ed-kind { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; text-align: center; }
+.lp-ed-kind i { font-size: 20px; color: var(--muted); }
+.lp-ed-kind:hover { border-color: var(--ink); }
+.lp-ed-kind.on { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+.lp-ed-kind.on i { color: var(--red); }
+.lp-ed-help { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+.lp-ed-help code { font-size: 11px; background: #f1f3f5; padding: 1px 4px; border-radius: 3px; }

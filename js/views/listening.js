@@ -57,7 +57,7 @@ export function listeningFromAi(row) {
         const ans = (it.answers || []).filter(Boolean);
         return ans.length ? { type: 'gap', q: it.q, a: ans, why: it.explain_hu } : null;
     }).filter(Boolean);
-    return { id: 'lx-' + row.id, level: row.level || 'B1', ai: true, title: r.title || row.title || 'AI hallásfeladat', topic: `${d.exam || 'AI'} · AI-val készült`,
+    return { id: 'lx-' + row.id, level: row.level || 'B1', ai: true, title: r.title || row.title || 'AI hallásfeladat', topic: d.exam === 'Tanári' ? `Tanári anyag${row.topic && row.topic.split(' · ')[2] ? ' · ' + row.topic.split(' · ')[2] : ''}` : `${d.exam || 'AI'} · AI-val készült`,
         instructions: r.instructions_hu, speakers, lines: script.map(x => [String(x.speaker || 'Speaker').trim() || 'Speaker', String(x.line)]), questions };
 }
 

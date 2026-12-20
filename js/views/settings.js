@@ -110,6 +110,13 @@ export async function viewSettings(main) {
             <div id="lp_plans"></div>
         </div>
 
+        <div class="lp-box"><h3 class="h6 fw-bold"><i class="fa-solid fa-chalkboard-user text-danger me-1"></i>Tanári anyagok jóváhagyása</h3>
+            <p class="small text-muted mb-2">A tanárok a Szerkesztőben bármikor új anyagot vehetnek fel (szólista, nyelvtan, olvasmány, hallás, levél, vizsgafeladat, reel, könyv). Alapból ezek jóváhagyásra várnak, és a Közös feladatbankban hagyhatod jóvá őket. Ha megbízol a tanáraidban, itt beállíthatod, hogy az anyaguk rögtön megjelenjen.</p>
+            <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="lp_tc_auto" ${app.content?.teacher_autoapprove ? 'checked' : ''}><label class="form-check-label" for="lp_tc_auto">A tanárok anyaga jóváhagyás nélkül, rögtön megjelenik</label></div>
+            <button class="btn btn-lp btn-sm" id="lp_tc_save"><i class="fa-solid fa-floppy-disk me-1"></i>Mentés</button>
+            <span class="small text-muted ms-2">Ehhez le kell futtatni a supabase/tanari-tartalom.sql fájlt.</span>
+        </div>
+
         <div class="lp-box"><h3 class="h6 fw-bold"><i class="fa-solid fa-moon text-danger me-1"></i>Automatikus tartalomgyártás (éjszakánként)</h3>
             <p class="small text-muted mb-2">Ha be van kapcsolva, az AI minden éjjel magától új anyagot ír a közös bankba, a kiválasztott szinteken körbe-körbe: olvasmányokat, hallás- és vizsgafeladatokat, levélfeladatokat, és néhány naponta egy teljes könyvet (fejezetenként, több éjszaka alatt is). Minden rögtön jóváhagyott, a neved alatt jelenik meg, és a költsége a te AI-használatodhoz számít. A havi plafon 85%-a felett leáll, hogy a tanulóknak is maradjon.</p>
             <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="lp_auto_on" ${auto.on ? 'checked' : ''}><label class="form-check-label fw-bold" for="lp_auto_on">Bekapcsolva</label></div>
@@ -180,6 +187,11 @@ export async function viewSettings(main) {
         const a = AutoRead();
         if (!a.levels.length) { toast('Jelölj be legalább egy szintet.'); return; }
         try { await store.appSettingsSave({ ...app, ai: app.ai || AI_DEFAULTS, autogen: a }); toast(a.on ? 'Elmentve. Az éjszakai gyártás be van kapcsolva.' : 'Elmentve.'); viewSettings(main); }
+        catch (e) { toast(e.message, 4000); }
+    });
+    main.querySelector('#lp_tc_save')?.addEventListener('click', async () => {
+        const on = main.querySelector('#lp_tc_auto').checked;
+        try { await store.appSettingsSave({ ...app, ai: app.ai || AI_DEFAULTS, content: { ...(app.content || {}), teacher_autoapprove: on } }); toast(on ? 'Elmentve: a tanárok anyaga rögtön megjelenik.' : 'Elmentve: a tanárok anyaga jóváhagyásra vár.'); viewSettings(main); }
         catch (e) { toast(e.message, 4000); }
     });
 
