@@ -93,3 +93,18 @@ A Heti jelentés oldal alján megadható e-mail címekre minden héten automatik
 5. **Időzítés:** Integrations > Cron > Create job: heti egyszer (pl. vasárnap 18:00, cron: `0 17 * * 0`, UTC), típus *Supabase Edge Function*, függvény `weekly-report`, metódus POST, fejléc `x-cron-secret: <a CRON_SECRET értéke>`.
 
 A „Küldés most (próba)” gombbal azonnal kipróbálható.
+
+## Automatikus éjszakai tartalomgyártás
+
+Az Admin → Beállítások → *Automatikus tartalomgyártás* résznél kapcsolható be. Ott állítható, hány olvasmány, hallás-, vizsga- és levélfeladat készüljön naponta, milyen szinteken, és hány naponta jöjjön egy új könyv. Az anyagok rögtön jóváhagyva kerülnek a közös bankba. A havi AI-plafon 85%-a felett a gyártás leáll.
+
+Egyszeri beállítás:
+1. Edge Functions → **hyper-processor**: másold be a `supabase/functions/ai/index.ts` új kódját, és telepítsd újra.
+2. Edge Functions → Secrets: kell egy `CRON_SECRET` (hosszú, tetszőleges jelszó; a heti e-mailhez felvett is jó).
+3. Integrations → Cron → Create job: név `linguaport-autogen`, ütemezés `*/5 0-4 * * *` (UTC), típus *Supabase Edge Function*, függvény `hyper-processor`, metódus POST, fejléc `x-cron-secret: <a CRON_SECRET értéke>`, törzs `{}`.
+
+Minden hívás egy lépést tesz: egy anyagot, egy könyvtervet vagy egy könyvfejezetet. A költség az admin AI-használatánál látszik, „Automatikus: …” néven.
+
+## Előfizetési csomagok
+
+Admin → Beállítások → *Előfizetési csomagok*. A csomagok menüpontokat kapcsolnak ki és AI-kereteket adnak. Felhasználónként hozzárendelhetők, akinek nincs, az az alapértelmezett csomagban van. Előtte futtasd le a `supabase/csomagok.sql` fájlt. Fizetés még nincs.

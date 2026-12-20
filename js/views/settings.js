@@ -36,6 +36,8 @@ export const AI_MODES = [
     ['teach_back', 'Fordított óra: egy válasz', [1200, 300]],
 ];
 const ROLES = [['student', 'Diák'], ['teacher', 'Tanár'], ['admin', 'Admin']];
+const ModeName = (k) => k.startsWith('auto_') ? 'Automatikus: ' + ((AI_MODES.find(m => m[0] === k.slice(5)) || [k, k.slice(5)])[1]) : (AI_MODES.find(m => m[0] === k) || [k, k])[1];
+const AUTO_DEFAULT = { on: false, per_day: { reading: 3, letter: 1, exam_part: 2, listening: 2 }, book_every: 2, levels: ['A1', 'A2', 'B1', 'B2', 'C1'] };
 // Gemini 3.8 Flash ara (USD / 1M token): 2026 vegeig 0,75 / 3,75, 2027-tol 1,50 / 7,50
 export function prices(d = new Date()) { return d < new Date('2027-01-01') ? [0.75, 3.75] : [1.5, 7.5]; }
 const Usd = (x) => '$' + (x < 0.1 ? x.toFixed(3) : x.toFixed(2));
@@ -50,6 +52,7 @@ export async function viewSettings(main) {
     const ai = { budget_usd: app.ai?.budget_usd ?? AI_DEFAULTS.budget_usd, roles: {} };
     for (const [r] of ROLES) ai.roles[r] = { ...AI_DEFAULTS.roles[r], ...(app.ai?.roles?.[r] || {}) };
     const modules = { student: { ...(app.modules?.student || {}) }, teacher: { ...(app.modules?.teacher || {}) } };
+    const auto = { ...AUTO_DEFAULT, ...(app.autogen || {}), per_day: { ...AUTO_DEFAULT.per_day, ...(app.autogen?.per_day || {}) } };
     let plans = JSON.parse(JSON.stringify(app.plans || []));
     let defPlan = app.default_plan || plans[0]?.id || '';
     let overrides = [];
@@ -85,7 +88,7 @@ export async function viewSettings(main) {
                 <div class="progress mb-2" style="height:8px"><div class="progress-bar ${pct >= 80 ? 'bg-danger' : 'bg-success'}" style="width:${pct}%"></div></div>` : '<div class="small text-muted mb-2">Nincs havi plafon beállítva.</div>'}
             <div class="row g-3">
                 <div class="col-md-6"><div class="small fw-bold mb-1">Funkciónként (e hónap)</div>
-                    ${Object.keys(byMode).length ? `<table class="table table-sm small mb-0"><tbody>${Object.entries(byMode).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${esc((AI_MODES.find(m => m[0] === k) || [k, k])[1])}</td><td class="text-end">${v} db</td></tr>`).join('')}</tbody></table>` : '<div class="small text-muted">Még nincs adat.</div>'}</div>
+                    ${Object.keys(byMode).length ? `<table class="table table-sm small mb-0"><tbody>${Object.entries(byMode).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${esc(ModeName(k))}</td><td class="text-end">${v} db</td></tr>`).join('')}</tbody></table>` : '<div class="small text-muted">Még nincs adat.</div>'}</div>
                 <div class="col-md-6"><div class="small fw-bold mb-1">Legtöbbet használók (e hónap)</div>
                     ${top.length ? `<table class="table table-sm small mb-0"><tbody>${top.map(([id, x]) => `<tr><td>${esc(nameOf(id))}</td><td class="text-end">${x.calls} kérés</td><td class="text-end">${Usd(x.cost)}</td></tr>`).join('')}</tbody></table>` : '<div class="small text-muted">Még nincs adat.</div>'}</div>
             </div>
@@ -105,6 +108,25 @@ export async function viewSettings(main) {
         <div class="lp-box" id="lp_plans_box"><h3 class="h6 fw-bold"><i class="fa-solid fa-layer-group text-danger me-1"></i>Előfizetési csomagok</h3>
             <p class="small text-muted mb-2">A csomagok mondják meg, ki mit lát és mennyi AI-t használhat. Fizetés még nincs: a csomagot te rendeled hozzá a felhasználóhoz, akinek nincs, az az <b>alapértelmezett</b> csomagban van. Ha egy csomagban kikapcsolsz egy menüpontot, a csomag tagjai nem látják. Az AI-keret üresen hagyva a szerepkör szerinti keret. A tanár és diák szerepkör a jogosultságokat adja (pl. Tanári oldal), az admin mindig mindent lát.</p>
             <div id="lp_plans"></div>
+        </div>
+
+        <div class="lp-box"><h3 class="h6 fw-bold"><i class="fa-solid fa-moon text-danger me-1"></i>Automatikus tartalomgyártás (éjszakánként)</h3>
+            <p class="small text-muted mb-2">Ha be van kapcsolva, az AI minden éjjel magától új anyagot ír a közös bankba, a kiválasztott szinteken körbe-körbe: olvasmányokat, hallás- és vizsgafeladatokat, levélfeladatokat, és néhány naponta egy teljes könyvet (fejezetenként, több éjszaka alatt is). Minden rögtön jóváhagyott, a neved alatt jelenik meg, és a költsége a te AI-használatodhoz számít. A havi plafon 85%-a felett leáll, hogy a tanulóknak is maradjon.</p>
+            <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="lp_auto_on" ${auto.on ? 'checked' : ''}><label class="form-check-label fw-bold" for="lp_auto_on">Bekapcsolva</label></div>
+            <div class="row g-2 mb-2">
+                ${[['reading', 'Olvasmány / nap'], ['listening', 'Hallásfeladat / nap'], ['exam_part', 'Vizsgafeladat / nap'], ['letter', 'Levélfeladat / nap']].map(([k, n]) => `<div class="col-6 col-md-3"><label class="small text-muted">${n}</label><input type="number" min="0" max="50" class="form-control form-control-sm" data-auto="${k}" value="${esc(auto.per_day[k])}"></div>`).join('')}
+                <div class="col-6 col-md-3"><label class="small text-muted">Új könyv ennyi naponta (0 = nem kell)</label><input type="number" min="0" max="60" class="form-control form-control-sm" id="lp_auto_book" value="${esc(auto.book_every)}"></div>
+                <div class="col-md-9"><label class="small text-muted d-block">Szintek</label>${['A1', 'A2', 'B1', 'B2', 'C1'].map(l => `<label class="me-3 small"><input type="checkbox" class="form-check-input me-1" data-autolv="${l}" ${auto.levels.includes(l) ? 'checked' : ''}>${l}</label>`).join('')}</div>
+            </div>
+            <div class="small text-muted mb-2" id="lp_auto_est"></div>
+            <button class="btn btn-lp btn-sm" id="lp_auto_save"><i class="fa-solid fa-floppy-disk me-1"></i>Mentés</button>
+            <details class="mt-3"><summary class="small fw-bold">Egyszeri beállítás a Supabase-ben (enélkül nem indul el)</summary>
+                <ol class="small mt-2 mb-0">
+                    <li>Edge Functions → <b>hyper-processor</b>: másold be az új kódot (supabase/functions/ai/index.ts), és telepítsd újra.</li>
+                    <li>Edge Functions → Secrets: legyen egy <code>CRON_SECRET</code> nevű titok (egy hosszú, tetszőleges jelszó). Ha a heti e-mailhez már felvetted, ugyanaz jó.</li>
+                    <li>Integrations → Cron → Create job: név <code>linguaport-autogen</code>, ütemezés <code>*/5 0-4 * * *</code> (UTC, azaz éjjel 1 és 6 óra között 5 percenként), típus <b>Supabase Edge Function</b>, függvény <b>hyper-processor</b>, metódus POST, fejléc <code>x-cron-secret</code> = a CRON_SECRET értéke, törzs <code>{}</code>.</li>
+                    <li>Itt kapcsold be, és mentsd el. Minden hívás egy lépést tesz (egy anyag vagy egy könyvfejezet), egy éjszaka kb. 60 lépés.</li>
+                </ol></details>
         </div>
 
         <div class="lp-box"><h3 class="h6 fw-bold"><i class="fa-solid fa-eye text-danger me-1"></i>Menüpontok láthatósága szerepkör szerint</h3>
@@ -136,6 +158,28 @@ export async function viewSettings(main) {
         const mods = { student: {}, teacher: {} };
         main.querySelectorAll('[data-mod]').forEach(i => { const [r, k] = i.dataset.mod.split('.'); if (!i.checked) mods[r][k] = false; });
         try { await store.appSettingsSave({ ...app, ai: app.ai || AI_DEFAULTS, modules: mods }); toast('Láthatóság elmentve.'); viewSettings(main); }
+        catch (e) { toast(e.message, 4000); }
+    });
+
+    // ---- automatikus gyartas ----
+    const AutoRead = () => ({
+        on: main.querySelector('#lp_auto_on').checked,
+        per_day: Object.fromEntries([...main.querySelectorAll('[data-auto]')].map(i => [i.dataset.auto, Math.max(0, Math.min(50, Math.round(Number(i.value) || 0)))])),
+        book_every: Math.max(0, Math.min(60, Math.round(Number(main.querySelector('#lp_auto_book').value) || 0))),
+        levels: [...main.querySelectorAll('[data-autolv]:checked')].map(i => i.dataset.autolv),
+    });
+    const AutoEst = () => {
+        const a = AutoRead(), pd = a.per_day;
+        const day = pd.reading * Est([700, 2500]) + pd.listening * Est([800, 2500]) + pd.exam_part * Est([800, 2500]) + pd.letter * Est([600, 1800]);
+        const book = a.book_every > 0 ? (Est([700, 2000]) + 18 * Est([2600, 2600])) / a.book_every : 0;
+        main.querySelector('#lp_auto_est').innerHTML = `Becsült költség: kb. <b>${Usd(day + book)}</b> naponta, <b>${Usd(30 * (day + book))}</b> havonta (egy átlagos könyvvel számolva; C1-es könyvnél több).`;
+    };
+    main.querySelectorAll('[data-auto], #lp_auto_book').forEach(i => i.addEventListener('input', AutoEst));
+    AutoEst();
+    main.querySelector('#lp_auto_save').addEventListener('click', async () => {
+        const a = AutoRead();
+        if (!a.levels.length) { toast('Jelölj be legalább egy szintet.'); return; }
+        try { await store.appSettingsSave({ ...app, ai: app.ai || AI_DEFAULTS, autogen: a }); toast(a.on ? 'Elmentve. Az éjszakai gyártás be van kapcsolva.' : 'Elmentve.'); viewSettings(main); }
         catch (e) { toast(e.message, 4000); }
     });
 

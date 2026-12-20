@@ -365,9 +365,210 @@ async function Chat(M: Meter, messages: Array<{ role: string; content: string }>
     return res.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("\n").trim();
 }
 
+// tartalomgyarto modok (a bongeszo es az ejszakai automatikus gyarto is ezt hasznalja)
+async function Gen(M: Meter, mode: string, body: Record<string, any>): Promise<any> {
+    const s = (v: unknown, n = 2000) => String(v ?? "").slice(0, n);
+    switch (mode) {
+            case "mock_part": {
+                const skill = body.skill === "listening" ? "hallás: írj egy 8-12 fordulós párbeszédet vagy monológot (script), és 5-6 feleletválasztós kérdést hozzá; a text maradjon üres"
+                    : body.skill === "use" ? "nyelvhelyesség: 8 kitöltős mondat (___ a hely), az adott vizsgára jellemző típusban (pl. Cambridge-nél szóképzés vagy nyitott kitöltés); options üres, answer_index -1"
+                    : "olvasás: írj egy 250-450 szavas, a szintnek megfelelő eredeti szöveget, és 5-6 feleletválasztós kérdést hozzá";
+                return await Structured(M, MockPartSchema, BASE_SYSTEM,
+                    `Készíts egy új, eredeti gyakorló feladatot a(z) ${s(body.exam, 30)} nyelvvizsga formátumában, ${s(body.level, 5)} szinten.\nFeladattípus: ${skill}.\n` +
+                    `Ne másolj létező vizsgafeladatot. A téma legyen hétköznapi vagy közérdekű (munka, utazás, környezet, technológia, egészség, kultúra). A kérdések angolul legyenek, kivéve ha az Origó kétnyelvű vizsgáról van szó: ott magyarul.`, 6000);
+            }
+
+            case "gen_reading": {
+                const lv = s(body.level, 5);
+                const words = ({ A1: "150-220", A2: "220-300", B1: "300-420", B2: "420-550", C1: "550-700" } as Record<string, string>)[lv] || "300-400";
+                const kind = body.kind === "article" ? "ismeretterjesztő cikk" : body.kind === "dialogue" ? "párbeszédes jelenet (történet sok párbeszéddel)" : "rövid novella saját szereplőkkel";
+                return await Structured(M, ReadingGenSchema, BASE_SYSTEM,
+                    `Írj egy teljesen új, eredeti angol olvasmányt nyelvtanulóknak (graded reader stílusban).\nSzint: ${lv} (a szókincs és a nyelvtan ehhez igazodjon). Hossz: ${words} szó.\nMűfaj: ${kind}. Téma: ${s(body.topic, 120) || "szabadon választott, hétköznapi vagy izgalmas"}.\n` +
+                    `Ne használj létező könyvből vett szereplőt vagy cselekményt. Legyen érdekes, legyen benne fordulat, és legyen kerek a vége.\nUtána írj 6 feleletválasztós szövegértési kérdést (4 lehetőség, egy helyes).`, 6000);
+            }
+
+            case "gen_book_plan": {
+                const lv = s(body.level, 5);
+                const n = Math.max(3, Math.min(30, Number(body.chapters) || BOOK_SIZE[lv]?.[0] || 12));
+                return await Structured(M, BookPlanSchema, BASE_SYSTEM,
+                    `Tervezz meg egy teljesen új, eredeti angol könyvet (graded reader) nyelvtanulóknak.\nSzint: ${lv}. Műfaj: ${s(body.genre, 30)}. Téma vagy ötlet: ${s(body.topic, 160) || "szabadon választott, izgalmas"}.\n` +
+                    `Pontosan ${n} fejezet legyen, végig ívelő cselekménnyel, fordulatokkal és kerek befejezéssel. Ne használj létező könyvből, filmből vagy sorozatból vett szereplőt, helyszínt vagy cselekményt.\n` +
+                    `A fülszöveg és a fejezetcímek nyelve igazodjon a szinthez. ${BOOK_DEPTH[lv] || ""}`, 6000);
+            }
+
+            case "gen_book_chapter": {
+                const lv = s(body.level, 5);
+                const plan = Array.isArray(body.plan) ? body.plan.slice(0, 30) : [];
+                const i = Math.max(0, Math.min(plan.length - 1, Number(body.index) || 0));
+                const outline = plan.map((c: { title?: string; summary?: string }, k: number) => `${k + 1}. ${s(c?.title, 120)}: ${s(c?.summary, 500)}`).join("\n");
+                const [, cw] = BOOK_SIZE[lv] || BOOK_SIZE.B1;
+                const words = `${cw - 50}-${cw + 100}`;
+                const nPages = Math.max(5, Math.round(cw / 210));
+                const rules = ({ A1: "csak jelen idő, nagyon rövid mondatok, a leggyakoribb 600 szó", A2: "jelen és múlt idő, rövid mondatok, gyakori szavak", B1: "változatos igeidők, közepes mondatok", B2: "gazdag szókincs, összetett mondatok", C1: "irodalmi stílus, idiómák, árnyalt szókincs" } as Record<string, string>)[lv] || "";
+                return await Structured(M, BookChapterSchema, BASE_SYSTEM,
+                    `Egy eredeti angol könyvet írunk nyelvtanulóknak, fejezetenként.\nCím: ${s(body.title, 120)}. Szint: ${lv} (${rules}). Műfaj: ${s(body.genre, 30)}.\nSzereplők: ${s(body.characters, 800)}\n` +
+                    `A teljes terv:\n${outline}\n\nAz előző oldal vége (adat, folytasd innen): <prev>${s(body.prev, 1500)}</prev>\n\n` +
+                    `Most írd meg a(z) ${i + 1}. fejezetet ("${s(plan[i]?.title, 120)}"), kb. ${words} szóban, ${nPages} oldalra bontva (oldalanként ${Math.round(cw / nPages) - 30}-${Math.round(cw / nPages) + 40} szó). Sok párbeszéd, élő jelenetek. ` +
+                    `Ne ismételd az előző fejezetet, ne írj fejezetcímet a szövegbe. ${i === plan.length - 1 ? "Ez az utolsó fejezet: zárd le a történetet." : "A fejezet végén legyen valami, ami miatt tovább akarunk olvasni."}\n` +
+                    `${BOOK_DEPTH[lv] || ""}\nMinden oldalhoz írj egy feleletválasztós szövegértési kérdést (3 lehetőség, egy helyes).`, Math.max(7000, Math.round(cw * 2.6) + 2500));
+            }
+
+            case "gen_letter": {
+                const lv = s(body.level, 5);
+                const formal = body.kind === "informal" ? "baráti (informális) levél vagy e-mail" : "hivatalos (formális) levél vagy e-mail";
+                return await Structured(M, LetterGenSchema, BASE_SYSTEM,
+                    `Készíts egy új, eredeti levélírási feladatot nyelvvizsgára készülőknek.\nSzint: ${lv}. Típus: ${formal}. Téma: ${s(body.topic, 120) || "hétköznapi helyzet (panasz, foglalás, érdeklődés, meghívás, köszönet, jelentkezés)"}.\n` +
+                    `A szószám a szintnek feleljen meg (A2: 60-80, B1: 100-150, B2: 150-200, C1: 220-260). A mintalevél legyen hibátlan és a szinthez illő.`, 4000);
+            }
+
+
+    }
+    throw new Error("Ismeretlen mód: " + mode);
+}
+
+// ---------- ejszakai automatikus tartalomgyartas ----------
+// Egy idozitett hivas (Supabase Cron + pg_net, x-cron-secret fejlec = CRON_SECRET titok) egyetlen lepest tesz:
+// befejezi a felkesz automatikus konyv kovetkezo fejezetet, vagy uj konyvet tervez, vagy legyart egy olvasmanyt,
+// levelfeladatot, vizsgafeladatot vagy hallasfeladatot. A beallitas: app_settings.data.autogen (Admin > Beallitasok).
+// A tetelek rogton jovahagyottak (status approved), az admin neven kerulnek a bankba, a koltseg az admin AI-hasznalatahoz szamit.
+const AUTO_DEFAULT = { on: false, per_day: { reading: 3, letter: 1, exam_part: 2, listening: 2 }, book_every: 2, levels: ["A1", "A2", "B1", "B2", "C1"] };
+const AUTO_GENRES: Record<string, string> = { horror: "Horror", fantasy: "Fantasy", crime: "Krimi", scifi: "Sci-fi", adventure: "Kaland", romance: "Romantikus", thriller: "Thriller", mystery: "Rejtély" };
+const AUTO_EXAMS = ["LanguageCert", "ECL", "Origó", "BME", "Cambridge"];
+const Pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
+
+// a js/bookgen.js chapterToSrc szerveroldali parja (a konyvek forrasformatuma)
+function ChapterSrc(title: string, pages: { text?: string; q?: string; options?: string[]; answer_index?: number }[]) {
+    const Clean = (t: unknown) => String(t || "").replace(/\r/g, "").split("\n").map(l => { const x = l.replace(/\s+$/, ""); return x.trim() === "---" ? "—" : x.replace(/^(#|\?)\s/, "$1"); }).join("\n").trim();
+    const Opt = (o: unknown) => String(o || "").replace(/[|\n]/g, "/").replace(/^\*/, "").trim();
+    let out = `\n# ${String(title || "Chapter").replace(/\n/g, " ").trim()}\n`;
+    for (const p of pages || []) {
+        const text = Clean(p.text);
+        if (!text) continue;
+        out += text + "\n";
+        const opts = (p.options || []).map(Opt).filter(Boolean);
+        if (p.q && opts.length > 1) {
+            const a = Math.max(0, Math.min(opts.length - 1, (p.answer_index ?? 0) | 0));
+            out += `? ${Opt(p.q)} | ${opts.map((o, i) => (i === a ? "*" : "") + o).join(" | ")}\n`;
+        }
+        out += "---\n";
+    }
+    return out;
+}
+const SrcWords = (src: string) => (String(src).replace(/^[#?].*$/gm, "").match(/[A-Za-z'’-]+/g) || []).length;
+const PrevTail = (src: string) => String(src).replace(/^\?.*$/gm, "").replace(/^---$/gm, "").trim().slice(-1400);
+
+async function AutoGen(): Promise<Response> {
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { data: set } = await admin.from("app_settings").select("data").eq("id", 1).maybeSingle();
+    const app = (set?.data || {}) as Record<string, any>;
+    const cfg = { ...AUTO_DEFAULT, ...(app.autogen || {}), per_day: { ...AUTO_DEFAULT.per_day, ...(app.autogen?.per_day || {}) } };
+    if (!cfg.on) return Json({ skipped: "ki van kapcsolva" });
+    const levels: string[] = (Array.isArray(cfg.levels) && cfg.levels.length ? cfg.levels : AUTO_DEFAULT.levels).filter((l: string) => BOOK_SIZE[l]);
+
+    const today = new Date().toISOString().slice(0, 10);
+    const month = today.slice(0, 8) + "01";
+    const { data: spent } = await admin.from("ai_usage").select("cost_usd").gte("day", month);
+    const monthCost = (spent || []).reduce((a: number, r: { cost_usd: number | string }) => a + Number(r.cost_usd || 0), 0);
+    const budget = Number(app.ai?.budget_usd ?? DEFAULT_SETTINGS.budget_usd);
+    // a havi plafon 85%-a felett mar nem gyart, hogy a tanuloknak is maradjon
+    if (budget > 0 && monthCost >= budget * 0.85) return Json({ skipped: "a havi AI-keret 85%-a elfogyott" });
+
+    const { data: adm } = await admin.from("profiles").select("id").eq("role", "admin").order("created_at", { ascending: true }).limit(1).maybeSingle();
+    if (!adm) return Json({ skipped: "nincs admin" });
+    const M: Meter = { in: 0, out: 0 };
+    const Book = async (mode: string) => {
+        const [pin, pout] = Prices();
+        await admin.rpc("ai_usage_add", { p_user: adm.id, p_mode: "auto_" + mode, p_in: M.in, p_out: M.out, p_cost: (M.in * pin + M.out * pout) / 1e6 });
+    };
+    const Add = async (row: Record<string, any>) => {
+        const { data, error } = await admin.from("content_items").insert({ ...row, status: "approved", created_by: adm.id }).select("id").single();
+        if (error) throw new Error(error.message);
+        return data.id;
+    };
+
+    try {
+        // 1) felkesz automatikus konyv: a kovetkezo fejezet
+        const { data: books } = await admin.from("content_items").select("id, level, title, data").eq("kind", "book").eq("data->>auto", "book").order("created_at", { ascending: false }).limit(5);
+        const open = (books || []).find((b: any) => (b.data?.meta?.done || 0) < (b.data?.meta?.total || 0));
+        if (open) {
+            const d = open.data, i = d.meta.done;
+            const r = await Gen(M, "gen_book_chapter", { level: open.level, genre: AUTO_GENRES[d.genre] || d.genre, title: open.title, characters: d.characters, plan: d.plan, index: i, prev: PrevTail(d.src || "") });
+            if (!r?.pages?.length) throw new Error("üres fejezet");
+            const src = (d.src || "") + ChapterSrc(d.plan[i]?.title, r.pages);
+            const meta = { ...d.meta, done: i + 1, words: SrcWords(src), pages: (src.match(/^---$/gm) || []).length };
+            await admin.from("content_items").update({ data: { ...d, src, meta } }).eq("id", open.id);
+            await Book("gen_book_chapter");
+            return Json({ done: "könyvfejezet", book: open.title, chapter: i + 1, of: meta.total });
+        }
+        // 2) uj konyv, ha esedekes (book_every naponta egy, 0 = soha)
+        const every = Number(cfg.book_every) || 0;
+        const last = (books || [])[0];
+        const { data: lastRow } = last ? await admin.from("content_items").select("created_at").eq("id", last.id).maybeSingle() : { data: null };
+        const lastDay = lastRow?.created_at ? String(lastRow.created_at).slice(0, 10) : "";
+        const daysSince = lastDay ? Math.floor((Date.parse(today) - Date.parse(lastDay)) / 864e5) : 999;
+        if (every > 0 && daysSince >= every) {
+            const { count } = await admin.from("content_items").select("id", { count: "exact", head: true }).eq("kind", "book").eq("data->>auto", "book");
+            const level = levels[(count || 0) % levels.length];
+            const genre = Pick(Object.keys(AUTO_GENRES));
+            const n = BOOK_SIZE[level][0];
+            const plan = await Gen(M, "gen_book_plan", { level, genre: AUTO_GENRES[genre], topic: "", chapters: n });
+            const chapters = (plan?.chapters || []).slice(0, 30);
+            if (!chapters.length) throw new Error("üres könyvterv");
+            const vocab = (plan.vocab || []).map((v: any) => [v.en, v.hu, v.ph].map((x: unknown) => String(x || "").replace(/[|\n]/g, " ").trim()).join("|")).join("\n");
+            const id = await Add({ kind: "book", level, topic: AUTO_GENRES[genre], title: String(plan.title || "Untitled").slice(0, 120),
+                data: { auto: "book", genre, blurb: plan.blurb || "", characters: plan.characters || "", vocab, plan: chapters, src: "", meta: { genre, blurb: plan.blurb || "", total: chapters.length, done: 0, words: 0, pages: 0 } } });
+            await Book("gen_book_plan");
+            return Json({ done: "új könyv terve", id, level, chapters: chapters.length });
+        }
+        // 3) a mai kvotabol, ami meg hianyzik
+        const { data: made } = await admin.from("content_items").select("kind, skill:data->>skill").eq("data->>auto", today);
+        const have: Record<string, number> = { reading: 0, letter: 0, exam_part: 0, listening: 0 };
+        for (const m of made || []) { const k = m.kind === "exam_part" && m.skill === "listening" ? "listening" : m.kind; if (k in have) have[k]++; }
+        const need = (["reading", "listening", "exam_part", "letter"] as const).filter(k => have[k] < (Number(cfg.per_day[k]) || 0));
+        if (!need.length) return Json({ skipped: "mára minden kész", have });
+        const k = need[0];
+        const level = levels[(have[k] + Object.values(have).reduce((a, b) => a + b, 0)) % levels.length];
+        if (k === "reading") {
+            const sub = Pick(["story", "dialogue", "article"]);
+            const r = await Gen(M, "gen_reading", { level, kind: sub, topic: "" });
+            if (!r?.text || !(r.questions || []).length) throw new Error("hiányos olvasmány");
+            await Add({ kind: "reading", level, topic: { story: "történet", dialogue: "párbeszéd", article: "cikk" }[sub], title: r.title || "AI olvasmány", data: { ...r, auto: today } });
+            await Book("gen_reading");
+        } else if (k === "letter") {
+            const sub = Pick(["formal", "informal"]);
+            const r = await Gen(M, "gen_letter", { level: level === "A1" ? "A2" : level, kind: sub, topic: "" });
+            await Add({ kind: "letter", level: level === "A1" ? "A2" : level, topic: sub === "formal" ? "hivatalos" : "baráti", title: r.title || "AI levélfeladat", data: { ...r, auto: today } });
+            await Book("gen_letter");
+        } else {
+            const exam = Pick(AUTO_EXAMS), skill = k === "listening" ? "listening" : Pick(["reading", "use"]);
+            const r = await Gen(M, "mock_part", { exam, level, skill });
+            if (skill === "listening" && !(r?.script || []).length) throw new Error("hiányos hallásfeladat");
+            await Add({ kind: "exam_part", level, topic: `${exam} · ${skill}`, title: r.title || `${exam} ${skill}`, data: { exam, skill, r, auto: today } });
+            await Book("mock_part");
+        }
+        return Json({ done: k, level });
+    } catch (e) {
+        if (M.in || M.out) await Book("error");
+        return Json({ error: String((e as Error)?.message || e) }, 500);
+    }
+}
+
 Deno.serve(async (req) => {
     if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
     if (req.method !== "POST") return Json({ error: "Csak POST." }, 405);
+
+    // idozitett, automatikus tartalomgyartas (nem felhasznalo hivja, hanem a Supabase Cron)
+    const cron = req.headers.get("x-cron-secret");
+    if (cron !== null) {
+        const secret = Deno.env.get("CRON_SECRET") || "";
+        if (!secret || cron !== secret) return Json({ error: "Tiltott." }, 403);
+        // a Cron rovid ideig var a valaszra: azonnal valaszolunk, a gyartas a hatterben fut tovabb (EdgeRuntime.waitUntil)
+        const job = AutoGen().then(async r => console.log("autogen", await r.clone().text())).catch(e => console.error("autogen", e));
+        const rt = (globalThis as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime;
+        if (rt?.waitUntil) { rt.waitUntil(job); return Json({ started: true }); }
+        await job;
+        return Json({ finished: true });
+    }
 
     // ki hivja? (a Supabase a JWT-t is ellenorzi, itt a felhasznalot kerjuk le)
     const auth = req.headers.get("Authorization") || "";
@@ -465,14 +666,8 @@ Deno.serve(async (req) => {
                     `Sorold fel az összes nyelvtani, szóhasználati és helyesírási hibát (legfeljebb 15-öt, a legfontosabbakkal kezdve), külön a helyesírási hibákat is. Mutass 2-3 helyet, ahol a mondatokat szebben össze lehetne fűzni.`, 6000));
             }
 
-            case "mock_part": {
-                const skill = body.skill === "listening" ? "hallás: írj egy 8-12 fordulós párbeszédet vagy monológot (script), és 5-6 feleletválasztós kérdést hozzá; a text maradjon üres"
-                    : body.skill === "use" ? "nyelvhelyesség: 8 kitöltős mondat (___ a hely), az adott vizsgára jellemző típusban (pl. Cambridge-nél szóképzés vagy nyitott kitöltés); options üres, answer_index -1"
-                    : "olvasás: írj egy 250-450 szavas, a szintnek megfelelő eredeti szöveget, és 5-6 feleletválasztós kérdést hozzá";
-                return await Done(await Structured(M, MockPartSchema, BASE_SYSTEM,
-                    `Készíts egy új, eredeti gyakorló feladatot a(z) ${s(body.exam, 30)} nyelvvizsga formátumában, ${s(body.level, 5)} szinten.\nFeladattípus: ${skill}.\n` +
-                    `Ne másolj létező vizsgafeladatot. A téma legyen hétköznapi vagy közérdekű (munka, utazás, környezet, technológia, egészség, kultúra). A kérdések angolul legyenek, kivéve ha az Origó kétnyelvű vizsgáról van szó: ott magyarul.`, 6000));
-            }
+            case "mock_part": case "gen_reading": case "gen_book_plan": case "gen_book_chapter": case "gen_letter":
+                return await Done(await Gen(M, mode, body));
 
             case "photo_words": {
                 const mime = s(body.mime, 20);
@@ -483,50 +678,6 @@ Deno.serve(async (req) => {
                     `Nézd meg, mi van a képen (tárgyak, helyzet, felirat, étlap, tábla, szöveg), és válassz ki 8-15 hasznos angol szót vagy kifejezést, amit a tanuló a szintjén megtanulhat. ` +
                     `Ha a képen angol szöveg van, abból is válassz. Ha a kép nem értelmezhető, adj üres words listát. Készíts 5 feleletválasztós feladatot a szavakhoz.`, 3000, { mime, data }));
             }
-
-            case "gen_reading": {
-                const lv = s(body.level, 5);
-                const words = ({ A1: "150-220", A2: "220-300", B1: "300-420", B2: "420-550", C1: "550-700" } as Record<string, string>)[lv] || "300-400";
-                const kind = body.kind === "article" ? "ismeretterjesztő cikk" : body.kind === "dialogue" ? "párbeszédes jelenet (történet sok párbeszéddel)" : "rövid novella saját szereplőkkel";
-                return await Done(await Structured(M, ReadingGenSchema, BASE_SYSTEM,
-                    `Írj egy teljesen új, eredeti angol olvasmányt nyelvtanulóknak (graded reader stílusban).\nSzint: ${lv} (a szókincs és a nyelvtan ehhez igazodjon). Hossz: ${words} szó.\nMűfaj: ${kind}. Téma: ${s(body.topic, 120) || "szabadon választott, hétköznapi vagy izgalmas"}.\n` +
-                    `Ne használj létező könyvből vett szereplőt vagy cselekményt. Legyen érdekes, legyen benne fordulat, és legyen kerek a vége.\nUtána írj 6 feleletválasztós szövegértési kérdést (4 lehetőség, egy helyes).`, 6000));
-            }
-
-            case "gen_book_plan": {
-                const lv = s(body.level, 5);
-                const n = Math.max(3, Math.min(30, Number(body.chapters) || BOOK_SIZE[lv]?.[0] || 12));
-                return await Done(await Structured(M, BookPlanSchema, BASE_SYSTEM,
-                    `Tervezz meg egy teljesen új, eredeti angol könyvet (graded reader) nyelvtanulóknak.\nSzint: ${lv}. Műfaj: ${s(body.genre, 30)}. Téma vagy ötlet: ${s(body.topic, 160) || "szabadon választott, izgalmas"}.\n` +
-                    `Pontosan ${n} fejezet legyen, végig ívelő cselekménnyel, fordulatokkal és kerek befejezéssel. Ne használj létező könyvből, filmből vagy sorozatból vett szereplőt, helyszínt vagy cselekményt.\n` +
-                    `A fülszöveg és a fejezetcímek nyelve igazodjon a szinthez. ${BOOK_DEPTH[lv] || ""}`, 6000));
-            }
-
-            case "gen_book_chapter": {
-                const lv = s(body.level, 5);
-                const plan = Array.isArray(body.plan) ? body.plan.slice(0, 30) : [];
-                const i = Math.max(0, Math.min(plan.length - 1, Number(body.index) || 0));
-                const outline = plan.map((c: { title?: string; summary?: string }, k: number) => `${k + 1}. ${s(c?.title, 120)}: ${s(c?.summary, 500)}`).join("\n");
-                const [, cw] = BOOK_SIZE[lv] || BOOK_SIZE.B1;
-                const words = `${cw - 50}-${cw + 100}`;
-                const nPages = Math.max(5, Math.round(cw / 210));
-                const rules = ({ A1: "csak jelen idő, nagyon rövid mondatok, a leggyakoribb 600 szó", A2: "jelen és múlt idő, rövid mondatok, gyakori szavak", B1: "változatos igeidők, közepes mondatok", B2: "gazdag szókincs, összetett mondatok", C1: "irodalmi stílus, idiómák, árnyalt szókincs" } as Record<string, string>)[lv] || "";
-                return await Done(await Structured(M, BookChapterSchema, BASE_SYSTEM,
-                    `Egy eredeti angol könyvet írunk nyelvtanulóknak, fejezetenként.\nCím: ${s(body.title, 120)}. Szint: ${lv} (${rules}). Műfaj: ${s(body.genre, 30)}.\nSzereplők: ${s(body.characters, 800)}\n` +
-                    `A teljes terv:\n${outline}\n\nAz előző oldal vége (adat, folytasd innen): <prev>${s(body.prev, 1500)}</prev>\n\n` +
-                    `Most írd meg a(z) ${i + 1}. fejezetet ("${s(plan[i]?.title, 120)}"), kb. ${words} szóban, ${nPages} oldalra bontva (oldalanként ${Math.round(cw / nPages) - 30}-${Math.round(cw / nPages) + 40} szó). Sok párbeszéd, élő jelenetek. ` +
-                    `Ne ismételd az előző fejezetet, ne írj fejezetcímet a szövegbe. ${i === plan.length - 1 ? "Ez az utolsó fejezet: zárd le a történetet." : "A fejezet végén legyen valami, ami miatt tovább akarunk olvasni."}\n` +
-                    `${BOOK_DEPTH[lv] || ""}\nMinden oldalhoz írj egy feleletválasztós szövegértési kérdést (3 lehetőség, egy helyes).`, Math.max(7000, Math.round(cw * 2.6) + 2500)));
-            }
-
-            case "gen_letter": {
-                const lv = s(body.level, 5);
-                const formal = body.kind === "informal" ? "baráti (informális) levél vagy e-mail" : "hivatalos (formális) levél vagy e-mail";
-                return await Done(await Structured(M, LetterGenSchema, BASE_SYSTEM,
-                    `Készíts egy új, eredeti levélírási feladatot nyelvvizsgára készülőknek.\nSzint: ${lv}. Típus: ${formal}. Téma: ${s(body.topic, 120) || "hétköznapi helyzet (panasz, foglalás, érdeklődés, meghívás, köszönet, jelentkezés)"}.\n` +
-                    `A szószám a szintnek feleljen meg (A2: 60-80, B1: 100-150, B2: 150-200, C1: 220-260). A mintalevél legyen hibátlan és a szinthez illő.`, 4000));
-            }
-
 
             case "oral_turn": {
                 const hist = (Array.isArray(body.history) ? body.history : []).slice(-14)
