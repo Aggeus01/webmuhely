@@ -48,4 +48,24 @@ pilgrim|zarándok|PILGRIM|C1|🚶|Pilgrims walked to the shrine.
 superstition|babona|SZÚPERSZTISÖN|B2|🐈‍⬛|It's a superstition that black cats are unlucky.
 festive|ünnepi|FESZTIV|B2|🎄|A festive atmosphere.
 commemorate|megemlékezik|KÖMEMÖRÉJT|C1|🕯️|We commemorate the 1956 revolution.
+birthday|születésnap|BÖRTDÉJ|A1|🎂|Happy birthday!
+party|buli|PÁRTI|A1|🎉|Come to my party!
+card|képeslap, üdvözlőlap|KÁRD|A1|💌|I sent her a birthday card.
+balloon|léggömb|BELÚN|A1|🎈|The room was full of balloons.
+gift|ajándék|GIFT|A2|🎁|Thank you for the gift.
+wish|kíván, kívánság|VIS|A2|🌠|Make a wish!
+Halloween|Halloween|HELOVÍN|A2|🎃|Children dress up for Halloween.
+Valentine's Day|Valentin-nap|VELENTÁJNZ DÉJ|A2|💘|He gave her roses on Valentine's Day.
+name day|névnap|NÉJM DÉJ|A2|🌷|In Hungary we celebrate name days.
+Christmas Eve|szenteste|KRISZMESZ ÍV|A2|🎄|We open presents on Christmas Eve.
+wrap|becsomagol|REP|B1|🎀|I wrapped the present.
+host|vendéglátó|HÓSZT|B1|🏡|Thank the host for the party.
+engagement|eljegyzés|INGÉJDZSMENT|B1|💍|They announced their engagement.
+honeymoon|nászút|HANIMÚN|B1|🌴|They went to Bali on their honeymoon.
+reception|fogadás (esküvői)|RISZEPSÖN|B2|🥂|The reception was in a castle.
+national holiday|nemzeti ünnep|NESÖNÖL HOLIDÉJ|B1|🇭🇺|15 March is a national holiday.
+bonfire|tábortűz, máglya|BONFÁJER|B2|🔥|We had a bonfire in the garden.
+feast|lakoma; ünnep|FÍSZT|B2|🍗|A Christmas feast.
+gathering|összejövetel|GEDZERING|B2|👨‍👩‍👧‍👦|A family gathering.
+pagan|pogány|PÉJGEN|C1|🌕|An old pagan festival.
 `;

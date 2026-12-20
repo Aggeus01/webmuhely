@@ -54,4 +54,26 @@ genetic engineering|géntechnológia|DZSÖNETIK ENDZSINÍRING|C1|🧬|Genetic en
 clone|klón; klónoz|KLÓUN|C1|🐑|Dolly the sheep was the first cloned mammal.
 quantum|kvantum|KVONTÖM|C1|⚛️|Quantum physics.
 nanotechnology|nanotechnológia|NENÓUTEKNOLÖDZSI|C1|🔬|Nanotechnology in medicine.
+planet|bolygó|PLENIT|A2|🪐|Earth is our planet.
+star|csillag|SZTÁR|A1|⭐|Look at the stars!
+moon|hold|MÚN|A1|🌙|The moon is bright tonight.
+magnet|mágnes|MEGNIT|B1|🧲|A magnet attracts metal.
+energy|energia|ENERDZSI|A2|⚡|Food gives us energy.
+liquid|folyadék|LIKVID|B1|💧|Water is a liquid.|solid
+solid|szilárd (anyag)|SZOLID|B1|🧊|Ice is a solid.|liquid
+gas|gáz|GESZ|A2|💨|Oxygen is a gas.
+weight|súly|VÉJT|A2|⚖️|What's the weight of this box?
+formula|képlet|FORMJULE|B2|🧪|The formula for water is H2O.
+equation|egyenlet|IKVÉJZSÖN|B2|➗|Solve the equation.
+biology|biológia|BÁJOLODZSI|A2|🧬|I like biology.
+chemistry|kémia|KEMISZTRI|A2|⚗️|We have chemistry on Tuesday.
+fossil|kövület|FOSZIL|B2|🦴|They found a dinosaur fossil.
+bacteria|baktériumok|BEKTÍRIÖ|B2|🦠|Some bacteria are useful.
+vaccine|oltóanyag|VEKSZÍN|B2|💉|The vaccine was tested on thousands.
+spacecraft|űrhajó|SZPÉJSZKRÁFT|B2|🚀|The spacecraft landed on Mars.
+evidence|bizonyíték|EVIDENSZ|B2|🔍|There is no evidence for it.
+findings|eredmények (kutatás)|FÁJNDINGZ|C1|📊|The findings were published last month.
+methodology|módszertan|METODOLODZSI|C1|📐|The methodology was criticised.
+correlation|összefüggés|KORELÉJSÖN|C1|📈|There's a correlation between sleep and health.
+placebo|placebo|PLESZÍBÓ|C1|💊|Half the group got a placebo.
 `;

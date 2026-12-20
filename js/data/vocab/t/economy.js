@@ -55,4 +55,20 @@ dividend|osztalék|DIVIDEND|C1|💰|Shareholders receive a dividend.
 commodity|nyersanyag, áru|KÖMODITI|C1|🛢️|Oil prices and other commodities.
 downturn|visszaesés|DAUNTÖRN|C1|📉|An economic downturn.|upturn
 outsourcing|kiszervezés|AUTSZÓRSZING|C1|🌏|Outsourcing to cheaper countries.
+money|pénz|MANI|A1|💵|I have no money.
+shop|bolt|SOP|A1|🏪|The shop is closed.
+cheap|olcsó|CSÍP|A1|🏷️|These shoes are cheap.|expensive
+expensive|drága|IKSZPENSZIV|A1|💎|Cars are expensive.|cheap
+pay|fizet|PÉJ|A1|💳|Can I pay by card?
+earn|keres (pénzt)|ÖRN|A2|💰|She earns a lot.
+afford|megenged magának|EFORD|B1|🤑|I can't afford a new car.
+owe|tartozik|Ó|B1|🧾|I owe you 10 euros.
+currency|valuta|KARENSZI|B1|💱|The Hungarian currency is the forint.
+exchange rate|árfolyam|IKSZCSÉJNDZS RÉJT|B2|📊|What's the exchange rate today?
+mortgage|jelzálog|MORGIDZS|B2|🏠|They took out a mortgage.
+wealth|vagyon, jólét|VELT|B2|💰|The wealth of a nation.
+shareholder|részvényes|SERHÓLDER|B2|📈|The shareholders were angry.
+merger|fúzió|MÖRDZSER|C1|🤝|The merger created a giant company.
+austerity|megszorítás|OSZTERITI|C1|✂️|Austerity measures hit the poor.
+supply chain|ellátási lánc|SZÖPLÁJ CSÉJN|C1|🔗|Problems in the supply chain.
 `;

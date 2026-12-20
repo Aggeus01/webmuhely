@@ -55,4 +55,20 @@ activist|aktivista|EKTIVISZT|B2|✊|Climate activists blocked the road.
 sanction|szankció|SZENKSÖN|C1|🚫|Economic sanctions.
 sovereignty|szuverenitás|SZOVRÖNTI|C1|🏳️|National sovereignty.
 civil rights|polgárjogok|SZIVL RÁJTSZ|B2|✊|The civil rights movement.
+country|ország|KANTRI|A1|🌍|Hungary is a small country.
+king|király|KING|A1|👑|The king of England.
+capital|főváros|KEPITL|A2|🏙️|Budapest is the capital of Hungary.
+flag|zászló|FLEG|A2|🏳️|Every country has a flag.
+nation|nemzet|NÉJSÖN|B1|🏛️|The whole nation celebrated.
+border|határ|BORDER|B1|🛂|We crossed the border.
+union|szövetség, unió|JÚNIÖN|B1|🇪🇺|The European Union.
+leader|vezető|LÍDER|A2|🧑‍💼|A strong leader.
+speech|beszéd|SZPÍCS|B1|🎙️|The president gave a speech.
+elect|megválaszt|ILEKT|B1|🗳️|They elected a new mayor.
+resign|lemond|RIZÁJN|B2|🚪|The minister resigned.
+human rights|emberi jogok|HJÚMEN RÁJTSZ|B2|✊|Human rights must be protected.
+immigration|bevándorlás|IMIGRÉJSÖN|B2|🛬|Immigration is a hot topic.|emigration
+majority vote|többségi szavazás|MEDZSORITI VÓT|C1|✋|It passed by majority vote.
+veto|vétó, megvétóz|VÍTÓ|C1|🚫|The president vetoed the law.
+populism|populizmus|POPJULIZM|C1|📣|The rise of populism.
 `;

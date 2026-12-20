@@ -101,4 +101,12 @@ monsoon|monszun|MONSZÚN|C1|🌧️|The monsoon season starts in June.
 smog|szmog|SZMOG|C1|🏭|Smog covered the city.
 subside|csillapodik|SZÖBSZÁJD|C1|🌬️|The storm began to subside.
 abate|alábbhagy|ÖBÉJT|C1|🌧️|The rain showed no sign of abating.
+cloudless|felhőtlen|KLAUDLESZ|B2|☀️|A cloudless sky.
+thaw|olvadás, enged (fagy)|TÓ|C1|💧|The thaw came in March.
+flood warning|árvízriasztás|FLAD VORNING|B2|🚨|There's a flood warning for the river.
+weather report|időjárás-jelentés|VEDZER RIPORT|A2|📺|Did you see the weather report?
+it's getting dark|sötétedik|ITSZ GETING DÁRK|A2|🌆|It's getting dark early.
+dull|borongós, szürke|DAL|B2|🌥️|It was a dull, grey day.
+pleasant|kellemes|PLEZENT|B1|🙂|The weather is pleasant today.
+soaked|bőrig ázott|SZÓKT|B2|💦|I got soaked in the rain.
 `;

@@ -54,4 +54,20 @@ in light of|figyelembe véve|IN LÁJT OV|C1|💡|In light of the new evidence...
 with regard to|tekintettel valamire|VISZ RIGÁRD TU|C1|📌|With regard to your letter...
 inasmuch as|amennyiben|INÖZMACS EZ|C1|🔗|He's guilty inasmuch as he knew about it.
 by the same token|ugyanígy, hasonlóképpen|BÁJ DZSÖ SZÉJM TÓUKEN|C1|🟰|By the same token, we must help others.
+next|aztán, következő|NEKSZT|A1|➡️|Next, add the eggs.
+before|előtt, mielőtt|BIFÓR|A1|⏮️|Wash your hands before you eat.|after
+after|után|ÁFTER|A1|⏭️|After school I play football.|before
+when|amikor|VEN|A1|🕒|Call me when you arrive.
+if|ha|IF|A1|❓|If it rains, we'll stay home.
+until|amíg (nem)|ANTIL|A2|⏳|Wait until I come back.
+actually|valójában|EKCSUELI|B1|💡|Actually, I don't like it.
+anyway|amúgy is, mindegy|ENIVÉJ|B1|🤷|Anyway, let's go.
+in fact|valójában, sőt|IN FEKT|B1|📌|In fact, it was cheaper.
+such as|mint például|SZACS EZ|B1|👉|Fruit such as apples and pears.
+as a matter of fact|ami azt illeti|EZ E METER OV FEKT|B2|🗣️|As a matter of fact, I've been there.
+in other words|más szóval|IN ADZER VÖRDZ|B2|🔁|In other words, we failed.
+not only ... but also|nemcsak ..., hanem ... is|NOT ÓNLI BAT ÓLSZÓ|B2|➕|Not only is it cheap, but also fast.
+all in all|mindent összevetve|ÓL IN ÓL|B2|🧮|All in all, it was a great trip.
+having said that|ezzel együtt|HEVING SZED DZET|C1|⚖️|It's expensive. Having said that, it's worth it.
+by contrast|ezzel szemben|BÁJ KONTRÁSZT|C1|↔️|By contrast, the north is cold.
 `;

@@ -50,4 +50,22 @@ sand|csiszol|SZEND|B2|🪵|Sand the wood before you paint it.
 plank|deszka|PLENK|B2|🪵|A wooden plank.
 bolt|csavar (anyával)|BÓULT|B2|🔩|Nuts and bolts.
 pliers|fogó|PLÁJERZ|B2|🛠️|Hold it with pliers.
+key|kulcs|KÍ|A1|🔑|I lost my key.
+lock|zár, bezár|LOK|A2|🔒|Lock the door.
+box|doboz|BOKSZ|A1|📦|Put it in the box.
+knife|kés|NÁJF|A1|🔪|A sharp knife.
+string|zsinór, madzag|SZTRING|A2|🧵|Tie it with string.
+needle|tű|NÍDL|B1|🪡|A needle and thread.
+thread|cérna|TRED|B1|🧵|I need white thread.
+broom|seprű|BRÚM|B1|🧹|Sweep the floor with a broom.
+shovel|lapát|SAVL|B1|🪏|Use a shovel to dig.
+axe|fejsze|EKSZ|B2|🪓|He cut the wood with an axe.
+chain|lánc|CSÉJN|B1|⛓️|A bike chain.
+hook|kampó, horog|HUK|B2|🪝|Hang your coat on the hook.
+switch|kapcsoló|SZVICS|B1|🔘|Where's the light switch?
+plug|dugó, csatlakozó|PLAG|B1|🔌|Plug in the kettle.
+socket|konnektor|SZOKIT|B2|🔌|There's no socket near the bed.
+wrench|csavarkulcs (US)|RENCS|B2|🔧|Hand me the wrench.
+padlock|lakat|PEDLOK|B2|🔐|Lock your bike with a padlock.
+lever|emelő, kar|LÍVER|C1|🕹️|Pull the lever.
 `;

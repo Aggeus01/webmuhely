@@ -55,4 +55,18 @@ bail|óvadék|BÉJL|C1|💰|He was released on bail.
 deterrent|elrettentő eszköz|DITERÖNT|C1|🛑|Prison is meant to be a deterrent.
 loophole|kiskapu (törvényben)|LÚPHÓUL|C1|🕳️|A tax loophole.
 cybercrime|kiberbűnözés|SZÁJBERKRÁJM|B2|💻|Cybercrime costs billions.
+police officer|rendőr|PÖLÍSZ OFISZER|A2|👮|Ask a police officer.
+gun|fegyver, pisztoly|GAN|B1|🔫|The robber had a gun.
+burglar|betörő|BÖRGLER|B1|🦹‍♂️|A burglar broke in at night.
+pickpocket|zsebtolvaj|PIKPOKIT|B1|👛|Watch out for pickpockets.
+handcuffs|bilincs|HENDKAFSZ|B2|⛓️|The police put on the handcuffs.
+crime scene|tetthely|KRÁJM SZÍN|B2|🚧|Don't touch anything at the crime scene.
+fingerprint|ujjlenyomat|FINGERPRINT|B2|🖐️|They found his fingerprints.
+scam|átverés|SZKEM|B2|📧|This email is a scam.
+blackmail|zsarolás|BLEKMÉJL|C1|✉️|He was arrested for blackmail.
+arson|gyújtogatás|ÁRSZN|C1|🔥|The fire was arson.
+manslaughter|emberölés (nem szándékos)|MENSZLÓTER|C1|⚖️|He was found guilty of manslaughter.
+community service|közmunka|KÖMJÚNITI SZÖRVISZ|C1|🧹|He got 100 hours of community service.
+life sentence|életfogytiglan|LÁJF SZENTENSZ|B2|🔒|He is serving a life sentence.
+release|szabadon enged|RILÍSZ|B2|🕊️|She was released from prison.
 `;

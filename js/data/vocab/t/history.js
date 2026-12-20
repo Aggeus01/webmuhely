@@ -51,4 +51,22 @@ ceasefire|tűzszünet|SZÍSZFÁJER|C1|🕊️|Both sides agreed to a ceasefire.
 casualties|áldozatok (háborúban)|KEZSUÖLTIZ|C1|⚰️|There were heavy casualties.
 treaty|békeszerződés|TRÍTI|C1|📜|The Treaty of Trianon.
 era|korszak|ÍRÖ|B2|⏳|The Victorian era.
+past|múlt|PÁSZT|A2|⏳|We learn about the past.|future
+palace|palota|PELISZ|A2|🏰|The king lived in a palace.
+crown|korona|KRAUN|B1|👑|The Holy Crown of Hungary.
+flag|zászló|FLEG|A2|🚩|The Hungarian flag is red, white and green.
+explorer|felfedező|IKSZPLÓRER|B1|🧭|A famous explorer.
+pyramid|piramis|PIRAMID|B1|🔺|The pyramids of Egypt.
+tribe|törzs|TRÁJB|B2|🏹|The seven Hungarian tribes.
+settle|letelepszik|SZETL|B2|🏕️|They settled near the river.
+nobleman|nemes|NÓBLMEN|B2|🎩|A rich nobleman.
+peasant|paraszt, jobbágy|PEZENT|B2|🌾|Peasants worked on the land.
+plague|pestis, járvány|PLÉJG|B2|☠️|The plague killed millions.
+Middle Ages|középkor|MIDL ÉJDZSIZ|B1|🛡️|Life in the Middle Ages was hard.
+Renaissance|reneszánsz|RINÉJSZENSZ|B2|🎨|King Matthias loved the Renaissance.
+Industrial Revolution|ipari forradalom|INDASZTRIÖL REVOLÚSÖN|B2|🏭|The Industrial Revolution began in Britain.
+abolish|eltöröl|EBOLIS|C1|⛓️‍💥|Slavery was abolished.
+overthrow|megdönt (hatalmat)|ÓVERTRÓ|C1|⚔️|The king was overthrown.
+annex|bekebelez|ENEKSZ|C1|🗺️|The country annexed the region.
+chronicle|krónika|KRONIKL|C1|📜|An old chronicle tells the story.
 `;

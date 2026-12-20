@@ -69,4 +69,36 @@ get across|megértet, átad|GET ÖKROSZ|C1|📢|It's hard to get the message acr
 live up to|megfelel (elvárásnak)|LIV AP TU|C1|🏆|The film didn't live up to expectations.
 stem from|ered valamiből|SZTEM FROM|C1|🌱|The problem stems from poor planning.
 come down with|elkap (betegséget)|KAM DAUN VISZ|C1|🤒|I've come down with flu.
+turn up|felhangosít; megjelenik|TÖRN AP|A2|🔊|Turn up the music!|turn down
+lie down|lefekszik|LÁJ DAUN|A2|🛌|I need to lie down.
+hurry up|siet|HARI AP|A2|🏃|Hurry up, we're late!
+slow down|lelassít|SZLÓ DAUN|A2|🐢|Slow down, please!|speed up
+calm down|megnyugszik|KÁM DAUN|A2|😌|Calm down, it's OK.
+clean up|kitakarít|KLÍN AP|A2|🧹|Clean up your room.
+try on|felpróbál|TRÁJ ON|A2|👗|Can I try on this jacket?
+write down|leír, feljegyez|RÁJT DAUN|A2|✍️|Write down the phone number.
+get back|visszaér|GET BEK|A2|🔙|When did you get back?
+go away|elmegy|GÓ EVÉJ|A2|👋|Go away, I'm busy!
+put away|elpakol|PUT EVÉJ|B1|📦|Put your toys away.
+take back|visszavisz; visszavon|TÉJK BEK|B1|↩️|I took the shoes back to the shop.
+give away|elajándékoz|GIV EVÉJ|B1|🎁|She gave away her old clothes.
+hand in|bead, lead|HEND IN|B1|📄|Hand in your homework on Monday.
+look out|vigyáz!|LUK AUT|B1|⚠️|Look out! A car!
+get through|átvészel; eléri telefonon|GET TRÚ|B1|📞|I couldn't get through to him.
+end up|végül oda jut|END AP|B1|🏁|We ended up in a small village.
+come over|átjön (látogatóba)|KAM ÓVER|B1|🏠|Come over for dinner.
+put up|felállít; elszállásol|PUT AP|B1|⛺|We put up the tent.
+take after|hasonlít (szülőre)|TÉJK ÁFTER|B1|👨‍👦|He takes after his father.
+let in|beenged|LET IN|B1|🚪|Let the cat in.
+break into|betör|BRÉJK INTU|B2|🦹|Someone broke into our house.
+look down on|lenéz vkit|LUK DAUN ON|B2|👀|Don't look down on people.|look up to
+look up to|felnéz vkire|LUK AP TU|B2|🧑‍🎓|I look up to my teacher.|look down on
+put forward|előterjeszt|PUT FORVÖRD|B2|📢|She put forward a new idea.
+back up|támogat; menti (adatot)|BEK AP|B2|💾|Back up your files.
+speak up|hangosabban beszél; kiáll|SZPÍK AP|B2|📣|Speak up, I can't hear you.
+sort out|elrendez, megold|SZORT AUT|B2|🧩|Let's sort out this problem.
+wear off|elmúlik (hatás)|VER OF|C1|💊|The painkiller is wearing off.
+lay off|elbocsát|LÉJ OF|C1|📉|The factory laid off 200 workers.
+step down|lemond (posztról)|SZTEP DAUN|C1|🚶|The minister stepped down.
+crack down on|keményen fellép|KREK DAUN ON|C1|🚓|Police are cracking down on crime.
 `;

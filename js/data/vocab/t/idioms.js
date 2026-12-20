@@ -45,4 +45,30 @@ the elephant in the room|a kínos téma, amiről senki sem beszél|DZSI ELIFENT 
 kill two birds with one stone|két legyet üt egy csapásra|KIL TÚ BÖRDZ VISZ VAN SZTÓUN|B2|🪨|I killed two birds with one stone.
 actions speak louder than words|a tettek többet mondanak a szavaknál|EKSÖNZ SZPÍK LAUDER DZSEN VÖRDZ|B2|💪|Don't promise. Actions speak louder than words.
 don't judge a book by its cover|ne ítélj a külső alapján|DÓUNT DZSADZS Ö BUK BÁJ ITSZ KAVER|B2|📕|He looks scary, but don't judge a book by its cover.
+break a leg|sok sikert! (színpad)|BRÉJK E LEG|B1|🎭|Break a leg tonight!
+over the moon|nagyon boldog|ÓVER DZE MÚN|B1|🌙|She was over the moon with her results.
+cool as a cucumber|hidegvérű, nyugodt|KÚL EZ E KJÚKAMBER|B2|🥒|He stayed cool as a cucumber.
+feel blue|szomorú|FÍL BLÚ|B1|💙|I'm feeling blue today.
+in the same boat|egy cipőben jár|IN DZE SZÉJM BÓT|B1|🚣|We're all in the same boat.
+a couch potato|tévé előtt ülő lusta ember|E KAUCS PETÉJTÓ|B1|🛋️|My brother is a couch potato.
+it's not my cup of tea|nem az én világom|ITSZ NOT MÁJ KAP OV TÍ|B1|🍵|Opera is not my cup of tea.
+learn by heart|kívülről megtanul|LÖRN BÁJ HÁRT|B1|📖|I learned the poem by heart.
+make ends meet|kijön a pénzéből|MÉJK ENDZ MÍT|B2|💶|They can hardly make ends meet.
+on the tip of my tongue|a nyelvem hegyén van|ON DZE TIP OV MÁJ TANG|B2|👅|His name is on the tip of my tongue.
+hit the road|útnak indul|HIT DZE RÓD|B2|🛣️|It's late, let's hit the road.
+cry over spilt milk|sír a kiömlött tej miatt|KRÁJ ÓVER SZPILT MILK|B2|🥛|It's done; don't cry over spilt milk.
+a dime a dozen|fillérekért kapható, tucatáru|E DÁJM E DAZN|C1|🪙|Cheap phones are a dime a dozen.
+back to square one|vissza az elejére|BEK TU SZKVER VAN|B2|🔙|The plan failed, so we're back to square one.
+keep your fingers crossed|szorít valakinek|KÍP JOR FINGERZ KROSZT|B1|🤞|Keep your fingers crossed for me!
+out of the blue|derült égből|AUT OV DZE BLÚ|B2|🌩️|He called me out of the blue.
+under pressure|nyomás alatt|ANDER PRESER|B1|🧱|I work well under pressure.
+the best of both worlds|mindkét világ előnye|DZE BESZT OV BÓT VÖRLDZ|B2|🌗|Working from home gives me the best of both worlds.
+get out of hand|kicsúszik a kézből|GET AUT OV HEND|B2|🌀|The party got out of hand.
+play it by ear|majd meglátjuk, rögtönöz|PLÉJ IT BÁJ ÍR|C1|👂|I don't have a plan; let's play it by ear.
+the ball is rolling|beindult a dolog|DZE BÓL IZ RÓLING|C1|⚽|Now the ball is rolling, we can't stop.
+bark up the wrong tree|rossz helyen keresgél|BÁRK AP DZE RONG TRÍ|C1|🌳|If you think I did it, you're barking up the wrong tree.
+a wild goose chase|hiábavaló hajsza|E VÁJLD GÚSZ CSÉJSZ|C1|🪿|It was a wild goose chase.
+leave no stone unturned|minden követ megmozgat|LÍV NÓ SZTÓN ANTÖRND|C1|🪨|The police left no stone unturned.
+to be on the same page|egy hullámhosszon van|TU BÍ ON DZE SZÉJM PÉJDZS|B2|📄|Let's make sure we're on the same page.
+read between the lines|a sorok között olvas|RÍD BITVÍN DZE LÁJNZ|B2|📜|You have to read between the lines.
 `;
