@@ -17,6 +17,8 @@ export const LETTERS = [
 {
     id: 'w-letter-thanks', level: 'B1', icon: 'fa-heart', type: 'köszönőlevél',
     title: 'Köszönőlevél egy szállodának', sub: 'Levélíró műhely · 150–180 szó',
+    taskEn: "You spent a week at the Royal Park Hotel in London and you were very satisfied. Write a letter to the hotel manager. In your letter:\n• say when you stayed there and who with\n• say what you liked most (room, restaurant, staff)\n• describe one situation when the staff helped you\n• say whether you would recommend the hotel and come back",
+    input: { kind: "Az e-mail, amit a szállodától kaptál", text: "Dear Guest,\nThank you for choosing the Royal Park Hotel. We hope you enjoyed your stay. We would be delighted to hear about your experience – your feedback helps us to improve.\nKind regards,\nHelen Watts, Hotel Manager" },
     task: 'Egy hetet töltöttél egy londoni szállodában, és nagyon elégedett voltál. Írj köszönőlevelet a szálloda vezetőjének: (1) mikor és kivel voltál ott, (2) mi tetszett a legjobban (szoba, étterem, személyzet), (3) egy konkrét eset, amikor segítettek, (4) ajánlanád-e másoknak, és visszatérnél-e.',
     min: 150, max: 180, frame: FORMAL_FRAME,
     phrases: [
@@ -48,6 +50,8 @@ András Minta`,
 {
     id: 'w-letter-complaint', level: 'B1', icon: 'fa-triangle-exclamation', type: 'panaszlevél',
     title: 'Panaszlevél egy hibás termék miatt', sub: 'Levélíró műhely · 150–180 szó',
+    taskEn: "Last week you ordered a pizza oven online, but it did not work when you switched it on. Write a letter of complaint to the company. In your letter:\n• say what you ordered, when, and why you chose it\n• describe the problem and what you tried\n• explain how this affects you\n• say what you want the company to do (replace, repair or refund)",
+    input: { kind: "A hirdetés, ami alapján rendeltél", text: "HOTSTONE PIZZA OVEN – Restaurant-quality pizza at home!\nReady in 15 minutes · 2-year guarantee · Free delivery in 3 days\nNot satisfied? Contact our customer service: help@hotstone-ovens.com" },
     task: 'Múlt héten interneten rendeltél egy pizzasütőt, de az első bekapcsoláskor nem működött. Írj panaszlevelet a cégnek: (1) mit és mikor rendeltél, miért választottad, (2) mi a hiba, és mit próbáltál, (3) hogyan érint ez téged, (4) mit kérsz (csere, javítás vagy visszatérítés).',
     min: 150, max: 180, frame: FORMAL_FRAME,
     phrases: [
@@ -78,6 +82,8 @@ András Minta`,
 {
     id: 'w-letter-booking', level: 'B1', icon: 'fa-bed', type: 'szobafoglalás',
     title: 'Szobafoglalás és érdeklődés', sub: 'Levélíró műhely · 150–180 szó',
+    taskEn: "You saw an advertisement for a hotel in a travel magazine. You would like to stay there with your family from 10 to 17 July. Write a letter to the hotel. In your letter:\n• say where you saw the advertisement\n• say what kind of room(s) and meals you would like\n• ask about activities (swimming, horse riding, sports) and whether you can bring your dog\n• ask for a price",
+    input: { kind: "Hirdetés egy utazási magazinban", text: "LAKESIDE COUNTRY HOTEL\nFamily rooms · Indoor and outdoor pools · Horse riding · Tennis courts\nHalf board or full board available\nSpecial summer offers for families!\nreservations@lakeside-country-hotel.com" },
     task: 'Egy utazási magazinban láttál egy szállodát, és a családoddal mennél oda július 10. és 17. között. Írj levelet: (1) hol láttad a hirdetést, (2) milyen szobát és ellátást szeretnél, (3) kérdezz a programokról (úszás, lovaglás, sport) és arról, hogy viheted-e a kutyádat, (4) kérj árajánlatot.',
     min: 150, max: 180, frame: FORMAL_FRAME,
     phrases: [
@@ -108,6 +114,8 @@ Anna Minta`,
 {
     id: 'w-letter-job', level: 'B2', icon: 'fa-briefcase', type: 'álláspályázat',
     title: 'Jelentkezés egy állásra', sub: 'Levélíró műhely · 160–200 szó',
+    taskEn: "You saw a job advertisement in a local newspaper. Write a letter of application. In your letter:\n• say where and when you saw the advertisement\n• explain why you are interested in the job\n• describe your experience and skills\n• ask for more information (salary, working hours, holidays)",
+    input: { kind: "Álláshirdetés egy helyi újságban", text: "INTERNATIONAL LOGISTICS COMPANY seeks\nCUSTOMER SERVICE ASSISTANT\n• good English (spoken and written) • computer skills • friendly personality\nExperience is an advantage but not essential.\nSend your application to Mr David Clarke, HR Manager: jobs@eurologix.com" },
     task: 'Egy helyi újságban láttál egy állashirdetést egy nemzetközi cégnél. Írj jelentkező levelet: (1) hol és mikor láttad a hirdetést, (2) miért érdekel az állás, (3) milyen tapasztalatod van, (4) kérj további információt (fizetés, munkaidő, szabadság).',
     min: 160, max: 200, frame: FORMAL_FRAME,
     phrases: [
@@ -140,6 +148,8 @@ András Minta`,
 {
     id: 'w-letter-info', level: 'B1', icon: 'fa-circle-info', type: 'információkérés',
     title: 'Információkérés egy étteremtől', sub: 'Levélíró műhely · 150–180 szó',
+    taskEn: "You are organising a birthday dinner for your large family (about 60 people) next weekend at an Italian restaurant you saw advertised. Write a letter to the restaurant. In your letter:\n• say where you saw the advertisement and what you are organising\n• ask about group discounts\n• ask about food and drinks (pizza, iced coffee)\n• ask if you can order a birthday cake",
+    input: { kind: "Hirdetés", text: "TRATTORIA BELLA VISTA\nAuthentic Italian food in the heart of the city\nPrivate room for up to 80 guests – perfect for parties and celebrations!\nAsk about our group menus: events@bellavista-trattoria.com" },
     task: 'Jövő hétvégén születésnapi vacsorát szervezel a nagy családodnak (kb. 60 fő) egy olasz étteremben, amelynek a hirdetését láttad. Írj levelet: (1) hol láttad a hirdetést, mit szervezel, (2) kérdezz a csoportos kedvezményről, (3) az ételekről és italokról (pizza, jeges kávé), (4) arról, hogy rendelhetsz-e tortát.',
     min: 150, max: 180, frame: FORMAL_FRAME,
     phrases: [
