@@ -263,7 +263,7 @@ Rourke said nothing. The fire made a small sound as a log collapsed into ash.
 
 Margaret looked at him for the first time.
 
-"Then the boy goes without her," she said. "You'll take him. My lawyers in Houston will do the rest. A child of six forgets very quickly, Declan. In a year he won't remember either of them."
+"Then the boy goes without her," she said. "You'll take him. My lawyers in Houston will do the rest. A child of five forgets very quickly, Declan. In a year he won't remember either of them."
 
 The library was very quiet.
 
