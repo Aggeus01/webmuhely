@@ -6,6 +6,8 @@ export const CONFIG = {
     SUPABASE_ANON_KEY: 'sb_publishable_Cn-oUzauNtcwsL6ngJDyBg_VgJLtlOY',
     // a Supabase szerverfuggveny neve, ami a Claude-ot hivja (supabase/functions/ai)
     AI_FUNCTION: 'hyper-processor',
+    // a heti jelentes e-mailt kuldo edge fuggveny neve (supabase/functions/weekly-report)
+    REPORT_FUNCTION: 'weekly-report',
     // a Kapcsolat oldalon megjeleno e-mail cim (a tulajdonos kerte, hogy nyilvanos legyen)
     CONTACT_EMAIL: 'bajzathdenes3@gmail.com',
     APP_NAME: 'LinguaPort',

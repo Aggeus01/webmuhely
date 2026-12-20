@@ -80,3 +80,15 @@ A nyelvtani leckék sorrendje egy magyar nyelvtani jegyzet (Londinium A füzet) 
 ## Böngészők
 
 Felolvasás minden modern böngészőben működik. A beszédfelismerés (kimondás gyakorlása) Chrome-ban, Edge-ben és Androidon a legjobb; iPhone-on korlátozottabb, ott be is gépelhető a válasz.
+
+## Heti jelentés e-mailben (szülőnek / tanárnak)
+
+A Heti jelentés oldal alján megadható e-mail címekre minden héten automatikus összefoglaló megy. Beállítás egyszer:
+
+1. **SQL:** a Supabase SQL Editorban futtasd le a `supabase/heti-email.sql` fájlt.
+2. **Brevo (ingyenes, napi 300 levél):** regisztrálj a brevo.com-on, a *Senders* résznél hitelesítsd a feladó címet (megerősítő levél jön rá), majd az *SMTP & API* résznél készíts egy API-kulcsot.
+3. **Titkok** (Supabase > Edge Functions > Secrets): `BREVO_API_KEY` (a Brevo kulcs), `REPORT_FROM` (a hitelesített feladó cím), `CRON_SECRET` (egy hosszú, tetszőleges jelszó), `SITE_URL` (`https://aggeus01.github.io/webmuhely/`).
+4. **Függvény:** Edge Functions > Deploy a new function > Via Editor, a neve legyen `weekly-report`, a tartalma a `supabase/functions/weekly-report/index.ts`. A beállításoknál a *Verify JWT* kapcsolót kapcsold KI (a függvény maga ellenőrzi a bejelentkezést, és a leiratkozó linknek is működnie kell).
+5. **Időzítés:** Integrations > Cron > Create job: heti egyszer (pl. vasárnap 18:00, cron: `0 17 * * 0`, UTC), típus *Supabase Edge Function*, függvény `weekly-report`, metódus POST, fejléc `x-cron-secret: <a CRON_SECRET értéke>`.
+
+A „Küldés most (próba)” gombbal azonnal kipróbálható.
