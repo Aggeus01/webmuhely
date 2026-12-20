@@ -6,9 +6,12 @@ import { DRAGON_EGG_2 } from './a1_dragon_egg_2.js';
 import { DRAGON_EGG_3 } from './a1_dragon_egg_3.js';
 import { R_A1_MARKET } from './r_a1_market.js';
 import { ISLAND } from './b1_island_1.js';
+import { ISLAND_2 } from './b1_island_2.js';
+import { ISLAND_3 } from './b1_island_3.js';
+import { ISLAND_4 } from './b1_island_4.js';
 
 export const BOOKS = [FOG_LANE, { ...DRAGON_EGG, src: DRAGON_EGG.src + DRAGON_EGG_2 + DRAGON_EGG_3 },
-    ISLAND,
+    { ...ISLAND, src: ISLAND.src + ISLAND_2 + ISLAND_3 + ISLAND_4 },
     // hosszu olvasmanyok (long: true): ugyanaz az olvaso, de az Olvasas listaban is megjelennek
     R_A1_MARKET].map(parseBook);
 export const BOOK_VOCAB = BOOKS.flatMap(bookVocab);
