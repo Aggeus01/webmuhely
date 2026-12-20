@@ -104,48 +104,110 @@ export async function viewLogin(main) {
         document.getElementById('lp_demo_reset').addEventListener('click', () => { store.demoReset(); toast('Törölve.'); viewLogin(main); });
         return;
     }
+    const notice = store.takeAuthNotice();
+    const noticeHtml = notice === 'confirmed-elsewhere' ? '<div class="alert alert-success small">Az e-mail címed megerősítve. Most jelentkezz be.</div>'
+        : notice.startsWith('error:') ? `<div class="alert alert-danger small">A link nem működött (lehet, hogy lejárt vagy már felhasználták): ${esc(notice.slice(6))}. Kérj újat lent.</div>` : '';
     main.innerHTML = `<div class="lp-page"><div class="lp-login lp-box">
+        ${noticeHtml}
         <ul class="nav nav-tabs mb-3"><li class="nav-item"><a class="nav-link active" href="#" data-tab="in">Belépés</a></li>
             <li class="nav-item"><a class="nav-link" href="#" data-tab="up">Regisztráció</a></li></ul>
-        <form id="lp_auth">
-            <div class="mb-2 d-none" id="lp_name_row"><label class="form-label">Teljes név</label><input class="form-control" name="name" autocomplete="name"></div>
+        <form id="lp_auth" novalidate>
+            <div class="mb-2 d-none up-only"><label class="form-label">Teljes név</label><input class="form-control" name="name" autocomplete="name" placeholder="pl. Kovács Anna"></div>
             <div class="mb-2"><label class="form-label">E-mail</label><input class="form-control" name="email" type="email" required autocomplete="email"></div>
-            <div class="mb-3"><label class="form-label">Jelszó</label><input class="form-control" name="password" type="password" required minlength="6" autocomplete="current-password"></div>
+            <div class="mb-2"><label class="form-label">Jelszó</label><input class="form-control" name="password" type="password" required minlength="8" autocomplete="current-password">
+                <div class="form-text d-none up-only">Legalább 8 karakter.</div></div>
+            <div class="mb-3 d-none up-only"><label class="form-label">Jelszó még egyszer</label><input class="form-control" name="password2" type="password" autocomplete="new-password"></div>
             <button class="btn btn-lp w-100" type="submit" id="lp_auth_btn">Belépés</button>
-            <div class="text-danger small mt-2" id="lp_auth_err"></div>
+            <div class="small mt-2" id="lp_auth_msg"></div>
             <button class="btn btn-link btn-sm p-0 mt-2" type="button" id="lp_forgot">Elfelejtettem a jelszavam</button>
         </form>
-        <p class="small text-muted mt-3 mb-0">Regisztráció után diákként kezdesz. Tanári jogot az admin ad.</p>
+        <p class="small text-muted mt-3 mb-0">Regisztráció után e-mailt küldünk: a benne lévő linkre kattintva igazolod, hogy a cím a tiéd. Diákként kezdesz, tanári jogot az admin ad.</p>
     </div></div>`;
     let mode = 'in';
     const f = document.getElementById('lp_auth');
+    const msg = document.getElementById('lp_auth_msg');
+    const Err = (t) => { msg.className = 'small mt-2 text-danger'; msg.textContent = t; };
+    const Ok = (html) => { msg.className = 'small mt-2'; msg.innerHTML = html; };
+    const ResendButton = (email) => {
+        const b = document.getElementById('lp_resend');
+        if (b) b.addEventListener('click', async () => {
+            try { await store.resendConfirm(email); toast('Újra elküldtük a megerősítő levelet.'); } catch (e) { Err(HuError(e.message)); }
+        });
+    };
     main.querySelectorAll('[data-tab]').forEach(a => a.addEventListener('click', (e) => {
         e.preventDefault();
         mode = a.dataset.tab;
         main.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === a));
-        document.getElementById('lp_name_row').classList.toggle('d-none', mode === 'in');
+        main.querySelectorAll('.up-only').forEach(x => x.classList.toggle('d-none', mode === 'in'));
+        f.password.autocomplete = mode === 'in' ? 'current-password' : 'new-password';
         document.getElementById('lp_auth_btn').textContent = mode === 'in' ? 'Belépés' : 'Regisztráció';
+        msg.textContent = '';
     }));
     document.getElementById('lp_forgot').addEventListener('click', async () => {
         const email = f.email.value.trim();
-        if (!email) { document.getElementById('lp_auth_err').textContent = 'Írd be az e-mail címed.'; return; }
-        try { await store.resetPassword(email); toast('Elküldtük a jelszó-visszaállító levelet.'); } catch (e) { document.getElementById('lp_auth_err').textContent = e.message; }
+        if (!email) { Err('Írd be fent az e-mail címed, aztán kattints ide újra.'); return; }
+        try { await store.resetPassword(email); Ok('<span class="text-success">Elküldtük a jelszó-visszaállító levelet. Nézd meg a postafiókodat (a Spam mappát is).</span>'); }
+        catch (e) { Err(HuError(e.message)); }
     });
     f.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const err = document.getElementById('lp_auth_err');
-        err.textContent = '';
+        msg.textContent = '';
+        const email = f.email.value.trim().toLowerCase();
+        const pw = f.password.value;
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { Err('Adj meg egy érvényes e-mail címet.'); return; }
+        const btn = document.getElementById('lp_auth_btn');
+        btn.disabled = true;
         try {
             if (mode === 'in') {
-                await store.signIn(f.email.value.trim(), f.password.value);
+                await store.signIn(email, pw);
                 location.hash = '#/';
             } else {
-                const r = await store.signUp(f.email.value.trim(), f.password.value, f.name.value.trim());
-                if (r.needsConfirm) err.innerHTML = '<span class="text-success">Elküldtük a megerősítő levelet. Kattints a benne lévő linkre, utána be tudsz lépni.</span>';
-                else location.hash = '#/placement';
+                const name = f.name.value.trim();
+                if (name.length < 3) { Err('Add meg a teljes neved.'); return; }
+                if (pw.length < 8) { Err('A jelszó legalább 8 karakter legyen.'); return; }
+                if (pw !== f.password2.value) { Err('A két jelszó nem egyezik.'); return; }
+                const r = await store.signUp(email, pw, name);
+                if (r.needsConfirm) {
+                    f.querySelectorAll('input').forEach(i => { i.value = ''; });
+                    Ok(`<div class="alert alert-success mb-0"><b>Már csak egy lépés!</b> Küldtünk egy levelet ide: <b>${esc(email)}</b>. Kattints a benne lévő <b>megerősítő linkre</b>, és utána be tudsz lépni.<br>
+                        <small>Nem jött meg pár perc alatt? Nézd meg a Spam / Promóciók mappát, vagy <button type="button" class="btn btn-link btn-sm p-0 align-baseline" id="lp_resend">küldd el újra</button>.</small></div>`);
+                    ResendButton(email);
+                } else location.hash = '#/placement';
             }
         } catch (ex) {
-            err.textContent = /Invalid login/i.test(ex.message) ? 'Hibás e-mail vagy jelszó.' : ex.message;
-        }
+            if (/not confirmed/i.test(ex.message)) {
+                Ok(`<span class="text-danger">Ez az e-mail cím még nincs megerősítve. Kattints a regisztrációs levélben lévő linkre.</span> <button type="button" class="btn btn-link btn-sm p-0 align-baseline" id="lp_resend">Levél újraküldése</button>`);
+                ResendButton(email);
+            } else Err(HuError(ex.message));
+        } finally { btn.disabled = false; }
+    });
+}
+
+// a Supabase angol hibauzenetei magyarul
+function HuError(m) {
+    if (/Invalid login/i.test(m)) return 'Hibás e-mail vagy jelszó.';
+    if (/already registered|already been registered/i.test(m)) return 'Ezzel az e-mail címmel már regisztráltak. Lépj be, vagy kérj új jelszót.';
+    if (/rate limit|too many|seconds/i.test(m)) return 'Túl sok próbálkozás vagy levél rövid idő alatt. Várj pár percet, és próbáld újra.';
+    if (/Password should|weak/i.test(m)) return 'Túl gyenge jelszó. Legyen legalább 8 karakter, és ne legyen túl egyszerű.';
+    if (/invalid.*email|Unable to validate email/i.test(m)) return 'Ez az e-mail cím nem tűnik érvényesnek.';
+    return m;
+}
+
+// uj jelszo megadasa a jelszo-visszaallito link utan
+export function viewNewPassword(main) {
+    const user = store.currentUser();
+    if (!user) { location.hash = '#/login'; return; }
+    main.innerHTML = `<div class="lp-page"><div class="lp-login lp-box">
+        <h3><i class="fa-solid fa-key me-2 text-danger"></i>Új jelszó</h3>
+        <form id="lp_np"><div class="mb-2"><label class="form-label">Új jelszó</label><input class="form-control" name="p1" type="password" minlength="8" required autocomplete="new-password"></div>
+        <div class="mb-3"><label class="form-label">Még egyszer</label><input class="form-control" name="p2" type="password" required autocomplete="new-password"></div>
+        <button class="btn btn-lp w-100">Mentés</button><div class="small text-danger mt-2" id="lp_np_err"></div></form></div></div>`;
+    document.getElementById('lp_np').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = document.getElementById('lp_np_err');
+        if (e.target.p1.value.length < 8) { err.textContent = 'Legalább 8 karakter legyen.'; return; }
+        if (e.target.p1.value !== e.target.p2.value) { err.textContent = 'A két jelszó nem egyezik.'; return; }
+        try { await store.setNewPassword(e.target.p1.value); toast('Az új jelszavad elmentve.'); location.hash = '#/'; }
+        catch (ex) { err.textContent = HuError(ex.message); }
     });
 }

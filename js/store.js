@@ -41,11 +41,43 @@ export async function init() {
         return me;
     }
     const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-    sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+    // pkce: a megerosito / jelszo-visszaallito link ?code=... formaban jon vissza, igy nem zavarja a #/ utvonalakat
+    sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
+    const params = new URLSearchParams(location.search);
+    const hadCode = params.has('code');
+    const linkError = params.get('error_description');
+    sb.auth.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY') authNotice = 'recovery';
+    });
     const { data } = await sb.auth.getSession();
+    if (hadCode || linkError) {
+        // a link adatait levesszuk a cimsorbol
+        history.replaceState(null, '', location.pathname + (authNotice === 'recovery' ? '#/new-password' : (location.hash || '#/')));
+        if (linkError) authNotice = 'error:' + linkError;
+        else if (data.session && authNotice !== 'recovery') authNotice = 'confirmed';
+        else if (!data.session) authNotice = 'confirmed-elsewhere';
+    }
     if (data.session) await LoadProfile();
     return me;
 }
+
+// a megerosito link utan mit irjunk ki (egyszer)
+let authNotice = '';
+export function takeAuthNotice() { const n = authNotice; if (n !== 'recovery') authNotice = ''; return n; }
+
+export async function setNewPassword(password) {
+    const { error } = await sb.auth.updateUser({ password });
+    if (error) throw error;
+    authNotice = '';
+    await LoadProfile();
+}
+
+export async function resendConfirm(email) {
+    const { error } = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: RedirectUrl() } });
+    if (error) throw error;
+}
+
+function RedirectUrl() { return location.origin + location.pathname; }
 
 async function LoadProfile() {
     const { data: u } = await sb.auth.getUser();
@@ -66,14 +98,14 @@ export async function signIn(email, password) {
 }
 
 export async function signUp(email, password, full_name) {
-    const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name } } });
+    const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name }, emailRedirectTo: RedirectUrl() } });
     if (error) throw error;
     if (data.session) await LoadProfile();
     return { needsConfirm: !data.session };
 }
 
 export async function resetPassword(email) {
-    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: RedirectUrl() });
     if (error) throw error;
 }
 

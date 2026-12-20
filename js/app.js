@@ -4,7 +4,7 @@ import { esc, toast } from './ui.js';
 import { initWordPop, hideWordPop } from './wordpop.js';
 import { initAi, setAiContext, setAiVisible } from './ai.js';
 import { dueCount } from './srs.js';
-import { viewHome, viewLogin } from './views/home.js';
+import { viewHome, viewLogin, viewNewPassword } from './views/home.js';
 import { viewLearn, viewModule } from './views/learn.js';
 import { viewGlossary, viewReview } from './views/glossary.js';
 import { viewMistakes, viewPlacement, viewExams, viewProfile } from './views/misc.js';
@@ -15,6 +15,7 @@ const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
     { re: /^\/login$/, view: viewLogin, open: true },
     { re: /^\/exams$/, view: viewExams, open: true },
+    { re: /^\/new-password$/, view: viewNewPassword, open: true },
     { re: /^\/learn(?:\/(\w+))?$/, view: viewLearn },
     { re: /^\/m\/([\w-]+)$/, view: viewModule },
     { re: /^\/glossary$/, view: viewGlossary },
@@ -116,6 +117,10 @@ async function Start() {
     initWordPop();
     initAi();
     try { await store.init(); } catch (e) { toast('Nem sikerült csatlakozni: ' + e.message, 5000); }
+    if (!store.isDemo() && store.currentUser()) {
+        const n = store.takeAuthNotice();
+        if (n === 'confirmed') { toast('Sikeres megerősítés, üdv a LinguaPortban!', 4000); if (location.hash === '#/' || !location.hash) location.hash = '#/placement'; }
+    }
     window.addEventListener('hashchange', Route);
     document.addEventListener('lp:glossary-changed', DrawNav);
     document.addEventListener('lp:auth-changed', Route);
