@@ -344,3 +344,62 @@ button.lp-tile { width: 100%; }
     .lp-nav, .lp-tabbar, .lp-footer, #ai_btn, #ai_panel, .d-print-none, .lp-report .btn { display: none !important; }
     .lp-report .lp-box { break-inside: avoid; }
 }
+
+/* ---------- reels ---------- */
+body.lp-reels-on { overflow: hidden; }
+body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
+.lp-reels { position: fixed; left: 0; right: 0; top: 56px; bottom: 0; overflow-y: scroll; scroll-snap-type: y mandatory; background: #0b0b0f; z-index: 5; scrollbar-width: none; }
+.lp-reels::-webkit-scrollbar { display: none; }
+.lp-reels-top { position: sticky; top: 0; height: 0; z-index: 4; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 12px; color: #fff; pointer-events: none; }
+.lp-reels-top > * { pointer-events: auto; margin-top: 10px; }
+.lp-reels-top select { width: auto; background-color: rgba(0,0,0,.45); color: #fff; border-color: rgba(255,255,255,.3); }
+.lp-reel { height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; justify-content: center; }
+.lp-reel-in { position: relative; height: 100%; width: 100%; max-width: 480px; overflow: hidden; color: #fff; display: flex; flex-direction: column; }
+@media (min-width: 768px) { .lp-reel-in { border-radius: 14px; margin: 8px 0; height: calc(100% - 16px); box-shadow: 0 10px 40px rgba(0,0,0,.5); } }
+.lp-reel-bar { height: 3px; background: rgba(255,255,255,.2); margin: 48px 14px 0; border-radius: 2px; }
+.lp-reel-bar span { display: block; height: 100%; width: 0; background: #fff; border-radius: 2px; transition: width .4s; }
+.lp-reel-head { padding: 10px 16px 0; font-size: 13px; }
+.lp-reel-type { font-weight: 700; opacity: .9; margin-right: 4px; }
+.lp-reel-title { padding: 4px 16px 0; font-size: 20px; font-weight: 700; line-height: 1.2; text-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.lp-reel-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 12px 64px 24px 18px; gap: 14px; }
+.lp-reel-hook { font-size: 19px; font-weight: 600; text-align: center; opacity: .95; }
+.lp-reel-set { align-self: center; font-size: 22px; font-weight: 700; background: rgba(0,0,0,.35); padding: 10px 18px; border-radius: 30px; animation: lpPop .5s ease; }
+.lp-reel-set.big { font-size: 24px; text-align: center; border-radius: 12px; line-height: 1.25; }
+.lp-reel-cast { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.lp-reel-cast div { text-align: center; opacity: .45; transition: all .25s; transform: scale(.9); }
+.lp-reel-cast div.on { opacity: 1; transform: scale(1.15); animation: lpTalk .6s ease-in-out infinite alternate; }
+.lp-reel-cast span { display: block; font-size: 50px; line-height: 1.1; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
+.lp-reel-cast small { font-size: 12px; font-weight: 700; }
+.lp-reel-sub { background: rgba(255,255,255,.96); color: #212529; border-radius: 14px; padding: 12px 16px; font-size: 20px; line-height: 1.35; animation: lpUp .35s ease; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.lp-reel-sub b { display: block; font-size: 12px; color: var(--red); text-transform: uppercase; letter-spacing: .06em; }
+.lp-reel-sub.narr { background: rgba(0,0,0,.5); color: #fff; font-style: italic; text-align: center; }
+.lp-reel-twist, .lp-reel-quiz { background: rgba(0,0,0,.45); border-radius: 14px; padding: 18px; font-size: 19px; line-height: 1.4; animation: lpPop .5s ease; }
+.lp-reel-twist-h { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #ffd43b; margin-bottom: 6px; }
+.lp-reel-quiz .qq { font-weight: 700; margin-bottom: 10px; }
+.lp-reel-opt { display: block; width: 100%; text-align: left; background: rgba(255,255,255,.95); color: #212529; border: 0; border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; font-size: 16px; font-weight: 600; }
+.lp-reel-opt.right { background: #2f9e44; color: #fff; }
+.lp-reel-opt.wrong { background: #e03131; color: #fff; }
+.lp-reel-opt.dim { opacity: .5; }
+.lp-reel-vocab { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 13px; }
+.lp-reel-vocab span { background: rgba(255,255,255,.15); border-radius: 12px; padding: 3px 9px; }
+.lp-reel-num { font-weight: 700; opacity: .8; }
+.lp-reel-bad { background: rgba(224,49,49,.25); border-left: 4px solid #ff6b6b; border-radius: 8px; padding: 12px 14px; font-size: 20px; text-decoration: line-through; text-decoration-color: rgba(255,107,107,.8); animation: lpUp .35s ease; }
+.lp-reel-good { background: rgba(47,158,68,.3); border-left: 4px solid #69db7c; border-radius: 8px; padding: 12px 14px; font-size: 21px; font-weight: 700; animation: lpPop .45s ease; }
+.lp-reel-why { font-size: 16px; opacity: .9; animation: lpUp .4s ease; }
+.lp-reel-word { text-align: center; animation: lpPop .5s ease; }
+.lp-reel-word .w { font-size: 44px; font-weight: 800; line-height: 1.1; text-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.lp-reel-word .lp-phon { color: #ffd43b; font-size: 20px; }
+.lp-reel-word .hu { font-size: 22px; margin-top: 8px; animation: lpUp .4s ease; }
+.lp-reel-wtag { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; background: rgba(0,0,0,.3); border-radius: 12px; padding: 3px 10px; margin-bottom: 8px; }
+.lp-reel-ex { background: rgba(255,255,255,.95); color: #212529; border-radius: 12px; padding: 12px 16px; font-size: 19px; animation: lpUp .35s ease; }
+.lp-reel-rail { position: absolute; right: 8px; bottom: 90px; display: flex; flex-direction: column; gap: 12px; z-index: 3; }
+.lp-reel-rail button { width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(0,0,0,.4); color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+.lp-reel-rail button.on { color: #ff4d6d; }
+.lp-reel-rail small { font-size: 12px; font-weight: 700; }
+.lp-reel-tap { position: absolute; inset: 0; z-index: 5; background: rgba(0,0,0,.55); border: 0; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.lp-reel-tap i { font-size: 54px; width: 96px; height: 96px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; padding-left: 6px; }
+.lp-reel-tap span { font-size: 20px; font-weight: 700; }
+.lp-reel-center { margin: auto; padding: 24px; }
+@keyframes lpPop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes lpUp { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lpTalk { from { transform: scale(1.1) translateY(0); } to { transform: scale(1.18) translateY(-4px); } }

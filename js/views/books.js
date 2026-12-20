@@ -18,14 +18,16 @@ export function viewBooks(main) {
     const user = store.currentUser();
     let lv = localStorage.getItem('lp_books_level') || (user && LEVELS.includes(user.level) ? user.level : 'all');
     let gn = localStorage.getItem('lp_books_genre') || 'all';
+    let kd = localStorage.getItem('lp_books_kind') || 'book';
     const Draw = () => {
-        const list = BOOKS.filter(b => (lv === 'all' || b.level === lv) && (gn === 'all' || b.genre === gn));
+        const list = BOOKS.filter(b => (kd === 'long') === !!b.long && (lv === 'all' || b.level === lv) && (gn === 'all' || b.genre === gn));
         const usedGenres = Object.keys(GENRES).filter(g => BOOKS.some(b => b.genre === g));
         main.innerHTML = `<div class="lp-page">
             <div class="lp-section-title"><i class="fa-solid fa-book-open-reader"></i>Könyvtár</div>
             <p class="text-muted">Hosszú, saját írású könyvek, lapozva, mint egy igazi könyv. Minden oldal után van egy-két kérdés, és a gép megjegyzi, hol tartasz. Bármelyik szóra koppintva látod a jelentését, és el is mentheted.</p>
+            <div class="d-flex flex-wrap gap-1 mb-2"><button class="btn ${kd === 'book' ? 'btn-ink' : 'btn-outline-secondary'}" data-kd="book"><i class="fa-solid fa-book me-1"></i>Könyvek (10 000+ szó)</button><button class="btn ${kd === 'long' ? 'btn-ink' : 'btn-outline-secondary'}" data-kd="long"><i class="fa-solid fa-file-lines me-1"></i>Hosszú olvasmányok (2000+ szó)</button></div>
             <div class="d-flex flex-wrap gap-1 mb-2"><button class="btn btn-sm ${lv === 'all' ? 'btn-lp' : 'btn-outline-secondary'}" data-lv="all">Minden szint</button>
-                ${LEVELS.map(l => `<button class="btn btn-sm ${l === lv ? 'btn-lp' : 'btn-outline-secondary'}" data-lv="${l}">${l} (${BOOKS.filter(b => b.level === l).length})</button>`).join('')}</div>
+                ${LEVELS.map(l => `<button class="btn btn-sm ${l === lv ? 'btn-lp' : 'btn-outline-secondary'}" data-lv="${l}">${l} (${BOOKS.filter(b => b.level === l && (kd === 'long') === !!b.long).length})</button>`).join('')}</div>
             <div class="d-flex flex-wrap gap-1 mb-3"><button class="btn btn-sm ${gn === 'all' ? 'btn-ink' : 'btn-outline-secondary'}" data-gn="all">Minden műfaj</button>
                 ${usedGenres.map(g => `<button class="btn btn-sm ${g === gn ? 'btn-ink' : 'btn-outline-secondary'}" data-gn="${g}"><i class="fa-solid ${GENRES[g][1]} me-1"></i>${GENRES[g][0]}</button>`).join('')}</div>
             ${list.length ? `<div class="lp-tiles">${list.map(b => {
@@ -40,6 +42,7 @@ export function viewBooks(main) {
             }).join('')}</div>` : '<div class="lp-box">Ezzel a szűréssel még nincs könyv. Hamarosan jönnek újak.</div>'}
         </div>`;
         main.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { lv = b.dataset.lv; localStorage.setItem('lp_books_level', lv); Draw(); }));
+        main.querySelectorAll('[data-kd]').forEach(b => b.addEventListener('click', () => { kd = b.dataset.kd; localStorage.setItem('lp_books_kind', kd); Draw(); }));
         main.querySelectorAll('[data-gn]').forEach(b => b.addEventListener('click', () => { gn = b.dataset.gn; localStorage.setItem('lp_books_genre', gn); Draw(); }));
     };
     Draw();
@@ -61,18 +64,20 @@ export function viewBook(main, id) {
         speechSynthesis?.cancel?.();
         if (st.page >= b.pages.length) return End();
         const i = st.page, p = b.pages[i];
-        const chNo = b.chapters.indexOf(p.chapter) + 1;
         setAiContext(`Könyv: ${b.title} (${b.level}), ${i + 1}. oldal. Az oldal szövege:\n${p.text}`);
         main.innerHTML = `<div class="lp-page"><div class="lp-box" style="max-width:760px;margin:0 auto">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                 <a href="#/books" class="small me-auto"><i class="fa-solid fa-arrow-left me-1"></i>Könyvtár</a>
                 <span class="small text-muted">${esc(b.title)} ${levelBadge(b.level)}</span></div>
             <div class="progress mb-3" style="height:4px"><div class="progress-bar bg-danger" style="width:${Math.round(100 * (i + 1) / b.pages.length)}%"></div></div>
-            ${p.chapterStart ? `<div class="text-muted small text-uppercase mb-1">${chNo}. fejezet</div><h2 style="font-size:24px;font-weight:700" class="mb-3">${esc(p.chapter)}</h2>` : `<div class="small text-muted mb-2">${chNo}. fejezet · ${esc(p.chapter)}</div>`}
-            <div class="lp-reading lp-selectable">${Paras(p.text)}</div>
+            ${p.segments.map((g, n) => {
+                const no = b.chapters.indexOf(g.chapter) + 1;
+                return (g.chapterStart ? `<div class="text-muted small text-uppercase mb-1 ${n ? 'mt-4' : ''}">${no}. fejezet</div><h2 style="font-size:24px;font-weight:700" class="mb-3">${esc(g.chapter)}</h2>`
+                    : n === 0 ? `<div class="small text-muted mb-2">${no}. fejezet · ${esc(g.chapter)}</div>` : '') + `<div class="lp-reading lp-selectable">${Paras(g.text)}</div>`;
+            }).join('')}
             <div class="d-flex gap-2 mb-3"><button class="btn btn-sm btn-outline-secondary" id="lp_bk_say" data-noword><i class="fa-solid fa-volume-high me-1"></i>Felolvasás</button>
                 <button class="btn btn-sm btn-outline-secondary" id="lp_bk_slow" data-noword><i class="fa-solid fa-gauge-simple me-1"></i>Lassan</button></div>
-            ${p.q.length ? `<div class="mb-3"><div class="fw-bold small mb-1"><i class="fa-solid fa-circle-question text-danger me-1"></i>Kérdés az oldalhoz</div>${p.q.map((q, j) => {
+            ${p.q.length ? `<div class="mb-3"><div class="fw-bold small mb-1"><i class="fa-solid fa-circle-question text-danger me-1"></i>Kérdések az oldalhoz</div>${p.q.map((q, j) => {
                 const k = `${i}.${j}`, v = st.ans[k];
                 const done = v != null;
                 return `<div class="lp-ex ${done ? (v === q.a ? 'ok' : 'bad') : ''}"><div class="mb-1">${esc(q.q)}</div>

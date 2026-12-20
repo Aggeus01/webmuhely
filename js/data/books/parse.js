@@ -12,6 +12,8 @@ export const GENRES = {
     thriller: ['Thriller', 'fa-bolt'], mystery: ['Rejtély', 'fa-magnifying-glass'],
 };
 
+const PAGE_WORDS = { A1: 250, A2: 300, B1: 350, B2: 400, C1: 450 };
+
 export function parseBook(b) {
     const pages = [];
     let chapter = '', page = null;
@@ -32,8 +34,20 @@ export function parseBook(b) {
         } else page.text += line + '\n';
     }
     Flush();
-    const words = pages.reduce((s, p) => s + (p.text.match(/[A-Za-z'’-]+/g) || []).length, 0);
     const chapters = [...new Set(pages.map(p => p.chapter))];
+    // rovid forras-oldalak osszefuzese valodi konyvoldalnyi hosszra (szintenkent egyre hosszabb), 1–3 kerdessel
+    const target = PAGE_WORDS[b.level] || 300;
+    const merged = [];
+    let cur = null;
+    for (const p of pages) {
+        const n = (p.text.match(/[A-Za-z'’-]+/g) || []).length;
+        if (!cur || cur.n + n / 2 > target || cur.q.length >= 3) { cur = { segments: [], q: [], n: 0 }; merged.push(cur); }
+        cur.segments.push({ chapter: p.chapter, chapterStart: p.chapterStart, text: p.text });
+        cur.q.push(...p.q); cur.n += n;
+    }
+    pages.length = 0;
+    for (const m of merged) pages.push({ segments: m.segments, q: m.q, chapter: m.segments[0].chapter, text: m.segments.map(x => x.text).join('\n\n') });
+    const words = pages.reduce((s, p) => s + (p.text.match(/[A-Za-z'’-]+/g) || []).length, 0);
     return { ...b, pages, words, chapters, questions: pages.reduce((s, p) => s + p.q.length, 0) };
 }
 
