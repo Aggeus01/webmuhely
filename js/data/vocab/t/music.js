@@ -1,0 +1,31 @@
+// music. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+music|zene|MJÚZIK|A1|🎵|I listen to music every day.
+sing|énekel|SZING|A1|🎤|She sings in a choir.
+guitar|gitár|GITÁR|A1|🎸|I play the guitar.
+piano|zongora|PIENÓ|A1|🎹|He plays the piano.
+drums|dob|DRAMZ|A2|🥁|My brother plays the drums.
+violin|hegedű|VÁJOLIN|A2|🎻|She practises the violin.
+trumpet|trombita|TRAMPIT|B1|🎺|He plays the trumpet in a band.
+flute|fuvola|FLÚT|B1|🪈|A silver flute.
+choir|kórus|KVÁJER|B1|🎶|I sing in the school choir.
+musician|zenész|MJÚZISÖN|A2|👨‍🎤|A talented musician.
+album|album|ELBÖM|A2|💿|Their new album is great.
+tune|dallam|TJÚN|B1|🎼|A catchy tune.
+rhythm|ritmus|RIDZM|B1|🥁|Feel the rhythm.
+melody|dallam|MELODI|B1|🎶|A beautiful melody.
+headphones|fejhallgató|HEDFÓNZ|A2|🎧|Put on your headphones.
+playlist|lejátszási lista|PLÉJLISZT|A2|📃|My workout playlist.
+hit|sláger|HIT|B1|🔥|Their first hit was in 1999.
+gig|koncert (kisebb)|GIG|B2|🎸|They played a gig in a small pub.
+live music|élő zene|LÁJV MJÚZIK|B1|🎤|A bar with live music.
+folk music|népzene|FÓK MJÚZIK|B1|🪕|Hungarian folk music.
+conductor|karmester|KONDAKTER|B2|🎼|The conductor raised his baton.
+instrument|hangszer|INSZTRUMENT|A2|🎻|Do you play an instrument?
+out of tune|hamis|AUT OV TJÚN|B2|😖|The piano is out of tune.
+compose|zenét szerez|KOMPÓZ|B2|✍️|Mozart composed many operas.
+chorus|refrén|KÓRÖSZ|B2|🔁|Everyone sang the chorus.
+sheet music|kotta|SÍT MJÚZIK|B2|📄|Can you read sheet music?
+tone-deaf|botfülű|TÓN DEF|C1|🙉|I'm tone-deaf, so I don't sing.
+harmony|harmónia, összhang|HÁRMONI|C1|🎶|They sang in perfect harmony.
+`;

@@ -1,0 +1,33 @@
+// geography. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+map|térkép|MEP|A1|🗺️|Look at the map.
+north|észak|NORT|A2|⬆️|Scotland is in the north.|south
+south|dél|SZAUT|A2|⬇️|Italy is in the south of Europe.|north
+east|kelet|ÍSZT|A2|➡️|The sun rises in the east.|west
+west|nyugat|VESZT|A2|⬅️|The sun sets in the west.|east
+mountain|hegy|MAUNTIN|A1|⛰️|The highest mountain in Hungary is Kékes.
+river|folyó|RIVER|A1|🏞️|The Danube is a long river.
+lake|tó|LÉJK|A1|🏞️|Lake Balaton is beautiful.
+sea|tenger|SZÍ|A1|🌊|We swam in the sea.
+ocean|óceán|ÓSÖN|A2|🌊|The Pacific Ocean is huge.
+island|sziget|ÁJLEND|A2|🏝️|Crete is a Greek island.
+continent|kontinens, földrész|KONTINENT|B1|🌍|Africa is a big continent.
+coast|tengerpart|KÓSZT|B1|🏖️|A town on the coast.
+desert|sivatag|DEZERT|A2|🏜️|The Sahara is a desert.
+forest|erdő|FORISZT|A1|🌲|A dark forest.
+hill|domb|HIL|A2|⛰️|Our house is on a hill.
+plain|síkság|PLÉJN|B2|🌾|The Great Hungarian Plain.
+equator|egyenlítő|IKVÉJTER|B2|🌐|Countries near the equator are hot.
+capital city|főváros|KEPITL SZITI|A2|🏙️|Vienna is the capital city of Austria.
+border|határ|BORDER|B1|🛂|The border with Austria.
+region|régió, vidék|RÍDZSÖN|B1|📍|A wine region.
+peninsula|félsziget|PENINSZULE|B2|🗾|The Tihany peninsula.
+bay|öböl|BÉJ|B2|⛵|A quiet bay.
+landlocked|tengerparttal nem rendelkező|LENDLOKT|C1|🔒|Hungary is a landlocked country.
+latitude|szélességi fok|LETITJÚD|C1|🧭|Budapest is at a latitude of 47 degrees.
+longitude|hosszúsági fok|LONDZSITJÚD|C1|🧭|Longitude is measured east or west.
+altitude|tengerszint feletti magasság|ELTITJÚD|C1|🏔️|At high altitude it is hard to breathe.
+population density|népsűrűség|POPJULÉJSÖN DENSZITI|C1|👥|Population density is high in cities.
+waterfall|vízesés|VÓTERFÓL|A2|💦|A huge waterfall.
+globe|földgömb|GLÓB|B1|🌐|Find Hungary on the globe.
+`;

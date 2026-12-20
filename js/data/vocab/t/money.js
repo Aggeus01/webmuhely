@@ -30,4 +30,20 @@ broke|leégett (nincs pénze)|BRÓK|B2|🪫|I'm broke until payday.
 payday|fizetésnap|PÉJDÉJ|B2|📅|Payday is on the 10th.
 instalment|részlet (fizetés)|INSZTÓLMENT|C1|📆|We pay in monthly instalments.
 collateral|fedezet (hitelhez)|KOLETERÖL|C1|🏠|The house was collateral for the loan.
+price|ár|PRÁJSZ|A1|🏷️|What's the price?
+change|visszajáró, apró|CSÉJNDZS|A2|🪙|Keep the change.
+wallet|pénztárca|VOLIT|A2|👛|My wallet is empty.
+spend|költ|SZPEND|A2|💸|Don't spend too much.|save
+save|spórol|SZÉJV|A2|🐷|I save 10% of my salary.|spend
+waste|elpazarol|VÉJSZT|B1|🗑️|Don't waste your money.
+wealthy|gazdag|VELTI|B2|💎|A wealthy family.|poor
+salary|fizetés|SZELERI|B1|💼|A good salary.
+income|jövedelem|INKAM|B1|💰|A low income.
+expenses|kiadások|IKSZPENSZIZ|B2|📉|Our monthly expenses are high.
+receipt|blokk|RISZÍT|A2|🧾|Keep the receipt.
+fee|díj|FÍ|B1|💳|A small fee.
+contactless|érintésmentes|KONTEKTLESZ|B1|📶|Pay contactless.
+exchange office|pénzváltó|IKSZCSÉJNDZS OFISZ|B1|💱|Change money at the exchange office.
+in the red|mínuszban|IN DZE RED|C1|🔴|Our account is in the red.
+make a fortune|vagyont keres|MÉJK E FORCSÚN|B2|🤑|He made a fortune in IT.
 `;
