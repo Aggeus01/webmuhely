@@ -36,4 +36,22 @@ obviously|nyilvánvalóan|OBVIÖSZLI|B2|👀|Obviously, he was lying.
 fortunately|szerencsére|FORCSUNETLI|B1|🍀|Fortunately, nobody was hurt.|unfortunately
 merely|csupán|MÍRLI|C1|🤏|It was merely a joke.
 seemingly|látszólag|SZÍMINGLI|C1|🎭|A seemingly simple task.
+here|itt|HÍR|A1|📍|Come here!|there
+there|ott|DZER|A1|👉|Put it there.|here
+now|most|NAU|A1|⏰|Do it now!
+then|akkor, aztán|DZEN|A1|➡️|And then we left.
+later|később|LÉJTER|A1|⏳|See you later.
+early|korán|ÖRLI|A1|🌅|I get up early.|late
+late|későn|LÉJT|A1|🌙|Don't be late!|early
+well|jól|VEL|A1|👍|She sings well.|badly
+badly|rosszul|BEDLI|A2|👎|He plays badly.|well
+fast|gyorsan|FÁSZT|A1|🏎️|He runs fast.
+hard|keményen|HÁRD|A2|💪|Work hard!
+soon|hamarosan|SZÚN|A2|🔜|See you soon.
+once|egyszer|VANSZ|A2|1️⃣|I've been there once.
+twice|kétszer|TVÁJSZ|A2|2️⃣|Twice a week.
+anymore|már nem|ENIMÓR|B1|🛑|I don't live there anymore.
+instead|helyette|INSZTED|B1|🔁|Let's walk instead.
+otherwise|különben|ADZERVÁJZ|B2|⚠️|Hurry, otherwise we'll be late.
+likewise|hasonlóképpen|LÁJKVÁJZ|C1|🔁|Nice to meet you. — Likewise.
 `;

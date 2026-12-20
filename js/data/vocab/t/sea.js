@@ -25,4 +25,16 @@ high tide|dagály|HÁJ TÁJD|B2|🌊|At high tide the beach disappears.|low tide
 low tide|apály|LÓ TÁJD|B2|🏝️|At low tide you can walk to the island.|high tide
 current|áramlat|KARENT|B2|➡️|A strong current.
 snorkel|sznorkel|SZNORKL|B2|🤿|We snorkelled near the reef.
+fisherman|halász|FISERMEN|A2|🎣|An old fisherman.
+fishing boat|halászhajó|FISING BÓT|A2|🚤|A fishing boat.
+sail|vitorla, vitorlázik|SZÉJL|B1|⛵|We sailed to the island.
+ferry|komp|FERI|A2|⛴️|Take the ferry.
+deck|fedélzet|DEK|B2|🛳️|Go up on deck.
+cabin|kabin|KEBIN|B1|🛏️|Our cabin was small.
+dolphin|delfin|DOLFIN|A2|🐬|Dolphins swam next to the boat.
+whale|bálna|VÉJL|A2|🐋|A blue whale.
+jellyfish|medúza|DZSELIFIS|B1|🪼|Watch out for jellyfish.
+sunbathe|napozik|SZANBÉJDZ|A2|☀️|We sunbathed all day.
+sandcastle|homokvár|SZENDKÁSZL|A2|🏰|The kids built a sandcastle.
+pier|móló|PÍR|B2|🌉|We walked along the pier.
 `;

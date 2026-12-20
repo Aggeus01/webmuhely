@@ -24,4 +24,16 @@ conscription|sorkötelesség|KONSZKRIPSÖN|C1|📜|Hungary ended conscription in
 veteran|veterán|VETERÖN|B2|🎖️|A war veteran.
 retreat|visszavonul|RITRÍT|C1|🔙|The army retreated.|advance
 truce|fegyverszünet|TRÚSZ|C1|🏳️|A Christmas truce.
+war|háború|VÓR|A2|⚔️|The war ended in 1945.|peace
+peace|béke|PÍSZ|A2|🕊️|We want peace.|war
+battle|csata|BETL|B1|⚔️|A famous battle.
+enemy|ellenség|ENIMI|B1|👿|The enemy attacked.|ally
+victory|győzelem|VIKTERI|B1|🏆|A great victory.|defeat
+invade|megszáll|INVÉJD|B2|🗺️|They invaded the country.
+weapon|fegyver|VEPÖN|B1|🗡️|Nuclear weapons.
+shield|pajzs|SÍLD|B2|🛡️|A knight's shield.
+helmet|sisak|HELMIT|B1|⛑️|A soldier's helmet.
+hostage|túsz|HOSZTIDZS|B2|🔗|They took hostages.
+spy|kém|SZPÁJ|B1|🕵️|A Cold War spy.
+surrender|megadja magát|SZÖRENDER|C1|🏳️|The army surrendered.
 `;

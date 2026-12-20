@@ -50,4 +50,26 @@ during|alatt, során|DJÚRING|B1|🎬|Don't talk during the film.
 since|óta|SZINSZ|A2|📅|I've lived here since 2010.
 for|-ig (időtartam), -ért|FOR|A2|⏱️|I've waited for two hours.
 ago|ezelőtt|EGÓ|A2|⏪|Three years ago.
+this|ez|DZISZ|A1|👇|This is my bag.
+that|az|DZET|A1|👉|That is your seat.
+these|ezek|DZÍZ|A1|👇|These are my shoes.
+those|azok|DZÓZ|A1|👉|Those are your keys.
+some|néhány, egy kis|SZAM|A1|🍪|Some cookies.
+any|bármi, semennyi (kérdés, tagadás)|ENI|A1|❓|Have you got any money?
+every|minden|EVRI|A1|🔁|Every day.
+each|mindegyik|ÍCS|A2|☝️|Each student has a book.
+both|mindkettő|BÓT|A2|✌️|Both answers are correct.
+either|bármelyik (kettő közül)|ÁJDZER|B1|↔️|Either day is fine.
+neither|egyik sem|NÁJDZER|B1|🚫|Neither of them came.
+nobody|senki|NÓBODI|A2|🙅|Nobody knows.|everybody
+everybody|mindenki|EVRIBODI|A1|👥|Everybody is here.|nobody
+something|valami|SZAMTING|A1|🎁|I want something to eat.
+nothing|semmi|NATING|A1|⭕|I have nothing.|everything
+anything|bármi|ENITING|A2|❓|Do you need anything?
+without|nélkül|VIDZAUT|A2|🚫|Coffee without sugar.|with
+with|-val, -vel|VIDZ|A1|🤝|I live with my parents.|without
+by|által; mellett; -ig|BÁJ|A2|🚌|By bus. By Monday.
+about|-ról, -ről; körülbelül|EBAUT|A1|💬|A book about dogs.
+despite|ellenére|DISZPÁJT|B2|💪|Despite the rain, we went out.
+beyond|túl|BIJOND|C1|🌄|Beyond the mountains.
 `;

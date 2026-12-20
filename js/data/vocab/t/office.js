@@ -25,4 +25,19 @@ shredder|iratmegsemmisítő|SREDER|C1|🗑️|Put it in the shredder.
 agenda|napirend|EDZSENDE|B2|📋|What's on the agenda?
 minutes|jegyzőkönyv|MINITSZ|C1|📝|Who's taking the minutes?
 spreadsheet|táblázat|SZPREDSÍT|B2|📊|An Excel spreadsheet.
+desk|íróasztal|DESZK|A1|🗄️|My desk is near the window.
+printer|nyomtató|PRINTER|A2|🖨️|The printer is out of ink.
+ink|tinta|INK|B1|🖋️|Black ink.
+scissors|olló|SZIZERZ|A2|✂️|Pass me the scissors.
+glue stick|ragasztóstift|GLÚ SZTIK|A2|🧴|A glue stick.
+whiteboard|tábla (fehér)|VÁJTBORD|A2|📋|Write it on the whiteboard.
+projector|projektor|PRODZSEKTER|B1|📽️|Turn on the projector.
+colleague|munkatárs|KOLÍG|A2|👔|My colleague is on holiday.
+manager|vezető, menedzser|MENIDZSER|A2|🧑‍💼|Ask the manager.
+coffee break|kávészünet|KOFI BRÉJK|A2|☕|Let's have a coffee break.
+inbox|bejövő levelek|INBOKSZ|B1|📥|My inbox is full.
+memo|feljegyzés, körlevél|MEMÓ|B2|📝|Read the memo.
+conference call|konferenciahívás|KONFERENSZ KÓL|B2|📞|A conference call at 3.
+business card|névjegykártya|BIZNISZ KÁRD|B1|💳|Here's my business card.
+in-tray|beérkező tálca|IN TRÉJ|C1|📥|Put it in my in-tray.
 `;

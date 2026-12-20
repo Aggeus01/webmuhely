@@ -30,4 +30,24 @@ fertiliser|műtrágya|FÖRTILÁJZER|C1|🧪|Organic fertiliser.
 irrigation|öntözés|IRIGÉJSÖN|C1|💦|An irrigation system.
 wheat|búza|VÍT|B1|🌾|Wheat fields.
 bloom|virágzik|BLÚM|B2|🌼|The roses are in bloom.
+bush|bokor|BUS|A2|🌳|Roses grow on this bush.
+hedge|sövény|HEDZS|B1|🌿|Cut the hedge.
+pot|cserép (virág)|POT|A2|🪴|A plant in a pot.
+seed|mag|SZÍD|B1|🌱|Plant the seeds.
+grow|termeszt, nő|GRÓ|A2|🍅|We grow tomatoes.
+pick|leszed (gyümölcsöt)|PIK|A2|🍒|Let's pick cherries.
+prune|metsz|PRÚN|C1|✂️|Prune the roses in March.
+compost heap|komposztdomb|KOMPOSZT HÍP|B2|🍂|Put the peel on the compost heap.
+scarecrow|madárijesztő|SZKERKRÓ|B2|🎃|A scarecrow in the field.
+wheelbarrow|talicska|VÍLBERÓ|B2|🛒|Use the wheelbarrow.
+pesticide-free|vegyszermentes|PESZTISZÁJD FRÍ|C1|🌿|Pesticide-free vegetables.
+allotment|bérelt kiskert|ELOTMENT|C1|🥕|He grows carrots on his allotment.
+blossom|virágzás, virág (fán)|BLOSZÖM|B2|🌸|Cherry blossom.
+daisy|százszorszép|DÉJZI|A2|🌼|A field of daisies.
+lily|liliom|LILI|B1|🪷|A white lily.
+ivy|borostyán|ÁJVI|B2|🍃|Ivy on the wall.
+cattle|szarvasmarha|KETL|B2|🐄|Cattle grazing.
+poultry|baromfi|PÓLTRI|C1|🐔|Poultry farming.
+organic farming|biogazdálkodás|ORGENIK FÁRMING|B2|🌾|Organic farming is growing.
+drought-resistant|szárazságtűrő|DRAUT RIZISZTENT|C1|☀️|Drought-resistant crops.
 `;
