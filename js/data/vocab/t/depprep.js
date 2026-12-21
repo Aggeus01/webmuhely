@@ -1,0 +1,27 @@
+// depprep. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+interested in|érdeklődik valami iránt|INTRESZTID IN|A2|🤔|I'm interested in history.
+good at|jó valamiben|GUD ET|A2|👍|She's good at maths.|bad at
+bad at|rossz valamiben|BED ET|A2|👎|I'm bad at remembering names.|good at
+afraid of|fél valamitől|EFRÉJD OV|A2|😨|He's afraid of dogs.
+proud of|büszke valamire|PRAUD OV|B1|🦚|I'm proud of you.
+tired of|elege van valamiből|TÁJÖD OV|B1|😩|I'm tired of waiting.
+famous for|híres valamiről|FÉJMÖSZ FÓR|A2|⭐|Hungary is famous for paprika.
+different from|különbözik valamitől|DIFRENT FROM|A2|↔️|This is different from what I expected.
+similar to|hasonló valamihez|SZIMILÖ TU|B1|🔁|Your bag is similar to mine.
+responsible for|felelős valamiért|RISZPONSZIBL FÓR|B1|📋|Who's responsible for this mess?
+keen on|lelkes valami iránt|KÍN ON|B1|😃|I'm not keen on spicy food.
+aware of|tudatában van|EVER OV|B2|💡|Are you aware of the risks?
+capable of|képes valamire|KÉJPÖBL OV|B2|💪|She's capable of anything.
+fond of|kedvel|FOND OV|B2|💕|I'm very fond of my aunt.
+married to|házas valakivel|MERID TU|A2|💍|She's married to a Scot.
+depend on|függ valamitől|DIPEND ON|B1|🔗|It depends on the weather.
+apologise for|bocsánatot kér valamiért|EPOLÖDZSÁJZ FÓR|B1|🙏|I apologise for being late.
+believe in|hisz valamiben|BILÍV IN|B1|✨|Do you believe in ghosts?
+concentrate on|koncentrál valamire|KONSZENTRÉJT ON|B1|🎯|Concentrate on your work.
+insist on|ragaszkodik valamihez|INSZISZT ON|B2|☝️|He insisted on paying.
+succeed in|sikerül valami|SZAKSZÍD IN|B2|🏆|She succeeded in passing the exam.
+complain about|panaszkodik valamiről|KOMPLÉJN EBAUT|B1|😤|They complained about the noise.
+consist of|áll valamiből|KONSZISZT OV|B2|🧩|The test consists of four parts.
+congratulate on|gratulál valamihez|KONGRECSULÉJT ON|B2|🎉|I congratulated her on her new job.
+`;
