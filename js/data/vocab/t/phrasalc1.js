@@ -1,0 +1,25 @@
+// phrasalc1. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+brush aside|félresöpör|BRAS ESZÁJD|C1|🧹|He brushed aside my concerns.
+come to terms with|megbékél valamivel|KAM TU TÖRMZ VIDZS|C1|🕊️|She came to terms with her loss.
+do away with|eltöröl, megszüntet|DU EVÉJ VIDZS|C1|🗑️|They did away with the old rules.
+drag on|elhúzódik|DREG ON|C1|🐢|The meeting dragged on for hours.
+fend off|elhárít|FEND OF|C1|🛡️|She fended off the attack.
+gloss over|elken, átsiklik|GLOSZ ÓVÖ|C1|🖌️|He glossed over the problems.
+hold back|visszatart|HÓLD BEK|B2|✋|She held back her tears.
+jump at|kapva kap valamin|DZSAMP ET|C1|🐸|I'd jump at the chance.
+kick off|elkezdődik|KIK OF|B2|⚽|The festival kicks off on Friday.
+lash out|nekiront, kirohan|LES AUT|C1|😡|He lashed out at the journalists.
+mull over|fontolgat|MAL ÓVÖ|C1|🤔|I'll mull it over.
+opt out|kimarad, nem vesz részt|OPT AUT|C1|🚪|You can opt out of the scheme.
+pan out|alakul|PEN AUT|C1|🍳|Let's see how things pan out.
+rake in|bezsebel (pénzt)|RÉJK IN|C1|💰|The film raked in millions.
+shrug off|elbagatellizál|SRAG OF|C1|🤷|He shrugged off the criticism.
+single out|kiemel, kiszemel|SZINGL AUT|C1|☝️|She was singled out for praise.
+stave off|elhárít, elodáz|SZTÉJV OF|C1|🛑|They staved off bankruptcy.
+tip off|füles ad, figyelmeztet|TIP OF|C1|🤫|Someone tipped off the police.
+weed out|kiszűr, kigyomlál|VÍD AUT|C1|🌿|We need to weed out the weak candidates.
+wind down|lazít; leépít|VÁJND DAUN|C1|🌙|I read to wind down at night.
+zero in on|rá összpontosít|ZÍRÓ IN ON|C1|🎯|The police zeroed in on the suspect.
+bounce back|talpra áll|BAUNSZ BEK|B2|🏀|She bounced back after the injury.
+`;
