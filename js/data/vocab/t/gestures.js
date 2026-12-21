@@ -49,4 +49,10 @@ raise your eyebrows|felhúzza a szemöldökét|RÉJZ JOR ÁJBRAUZ|B2|🤨|She ra
 cover your mouth|eltakarja a száját|KAVER JOR MAUT|B1|🤭|Cover your mouth when you cough.
 fold your arms|karba teszi a kezét|FÓLD JOR ÁRMZ|B2|🙅|He folded his arms.
 pull a face|grimaszt vág|PUL E FÉJSZ|B2|😝|Don't pull faces!
+high five|pacsi|HÁJ FÁJV|A2|✋|Give me a high five!
+fist bump|ökölpacsi|FISZT BAMP|B2|👊|A fist bump.
+cross your fingers|szorít (ujjait keresztbe)|KROSZ JOR FINGERZ|B1|🤞|Cross your fingers for me.
+beckon|int, hogy jöjjön|BEKN|C1|🫴|She beckoned me over.
+turn around|megfordul|TÖRN ERAUND|A2|🔄|Turn around!
+jump up and down|ugrál|DZSAMP AP END DAUN|A2|🦘|The kids jumped up and down.
 `;

@@ -49,4 +49,13 @@ crash|ütközés, összetör|KRES|A2|💥|A car crash.
 witness|szemtanú|VITNISZ|B1|👀|Were there any witnesses?
 fire extinguisher|tűzoltó készülék|FÁJER IKSZTINGVISER|B2|🧯|Use the fire extinguisher.
 assembly point|gyülekezési pont|ESZEMBLI POJNT|C1|📍|Go to the assembly point.
+emergency room|sürgősségi osztály|IMÖRDZSENSZI RÚM|B1|🏥|Take him to the emergency room.
+call for help|segítséget hív|KÓL FOR HELP|A2|📞|Call for help!
+heart attack|szívroham|HÁRT ETEK|B1|💔|He had a heart attack.
+stroke|agyvérzés, sztrók|SZTRÓK|B2|🧠|She had a stroke.
+allergic reaction|allergiás reakció|ELÖRDZSIK RIEKSÖN|B2|⚠️|A severe allergic reaction.
+bandage|kötés, pólya|BENDIDZS|B1|🩹|Put a bandage on it.
+plaster|sebtapasz|PLÁSZTER|A2|🩹|A plaster for my finger.
+wound|seb|VÚND|B2|🩸|A deep wound.
+escape|menekül|ISZKÉJP|B1|🏃|They escaped from the fire.
 `;
