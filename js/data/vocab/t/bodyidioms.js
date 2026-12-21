@@ -1,0 +1,25 @@
+// bodyidioms. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+keep your chin up|fel a fejjel|KÍP JÓR CSIN AP|B2|🙂|Keep your chin up, things will get better.
+give someone a hand|segít valakinek|GIV SZAMVAN E HEND|A2|🤝|Can you give me a hand with these boxes?
+have a big mouth|nagy szája van, nem tud titkot tartani|HEV E BIG MAUSZ|B2|👄|Don't tell Jack, he has a big mouth.
+pay through the nose|túl sokat fizet|PÉJ SZRÚ DZSE NÓZ|C1|👃|We paid through the nose for the tickets.
+by heart|kívülről, fejből|BÁJ HÁRT|B1|❤️|I know the poem by heart.
+turn a blind eye|szemet huny|TÖRN E BLÁJND ÁJ|C1|🙈|The teacher turned a blind eye to it.
+a pain in the neck|nagyon idegesítő (dolog/ember)|E PÉJN IN DZSE NEK|B2|😖|This printer is a pain in the neck.
+get something off your chest|kibeszél magából valamit|GET SZAMSZING OF JÓR CSESZT|C1|🫁|Talk to me. Get it off your chest.
+have a sweet tooth|édesszájú|HEV E SZVÍT TÚSZ|B1|🍬|I have a sweet tooth – I love cake.
+pull someone's leg|ugrat valakit|PUL SZAMVANZ LEG|B2|🦵|Don't worry, I'm just pulling your leg.
+keep an eye on|szemmel tart|KÍP EN ÁJ ON|B1|👀|Can you keep an eye on my bag?
+see eye to eye|egyetért|SZÍ ÁJ TU ÁJ|B2|👁️|We don't always see eye to eye.
+cold feet|inába száll a bátorsága|KÓLD FÍT|B2|🦶|He got cold feet before the wedding.
+be all ears|csupa fül|BÍ ÓL ÍRZ|B2|👂|Tell me the news, I'm all ears.
+break someone's heart|összetöri valaki szívét|BRÉJK SZAMVANZ HÁRT|B1|💔|She broke his heart when she left.
+head over heels in love|fülig szerelmes|HED ÓVÖ HÍLZ IN LAV|B2|😍|They're head over heels in love.
+put your foot down|határozottan fellép|PUT JÓR FUT DAUN|C1|🦶|Mum put her foot down: no more phones at dinner.
+not lift a finger|a kisujját sem mozdítja|NOT LIFT E FINGÖ|B2|☝️|He didn't lift a finger to help.
+cost an arm and a leg|egy vagyonba kerül|KOSZT EN ÁRM END E LEG|B2|💸|The new car cost an arm and a leg.
+get on someone's nerves|idegesít valakit|GET ON SZAMVANZ NÖRVZ|B1|😤|His music gets on my nerves.
+have your hands full|tele van a keze (munkával)|HEV JÓR HENDZ FUL|B2|🙌|I can't help, I've got my hands full.
+see something with your own eyes|a saját szemével látja|SZÍ SZAMSZING VIDZS JÓR ÓN ÁJZ|B1|👁️|I saw it with my own eyes!
+`;
