@@ -1,0 +1,25 @@
+// register. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+buy → purchase|vesz → vásárol (hivatalos)|BÁJ / PÖRCSESZ|B2|🛒|Tickets can be purchased online.
+get → receive|kap → kézhez vesz (hivatalos)|GET / RISZÍV|B2|📬|We received your letter.
+help → assist|segít → segítséget nyújt|HELP / ESZISZT|B2|🤝|How may I assist you?
+ask for → request|kér → kérelmez|ÁSZK FÓR / RIKVESZT|B2|📝|I would like to request a refund.
+tell → inform|mond → tájékoztat|TEL / INFÓRM|B2|📢|We regret to inform you that...
+start → commence|kezd → megkezd|SZTÁRT / KÖMENSZ|C1|▶️|The ceremony will commence at 10.
+end → terminate|befejez → megszüntet|END / TÖRMINÉJT|C1|⏹️|The contract was terminated.
+need → require|kell → igényel|NÍD / RIKVÁJÖ|B2|📋|Passengers are required to show ID.
+check → verify|ellenőriz → igazol|CSEK / VERIFÁJ|C1|✅|Please verify your email address.
+enough → sufficient|elég → elegendő|INAF / SZÖFISNT|C1|📏|There is not sufficient evidence.
+try → attempt|próbál → megkísérel|TRÁJ / ETEMPT|B2|💪|He attempted to escape.
+show → demonstrate|mutat → bemutat, bizonyít|SÓ / DEMÖNSZTRÉJT|B2|🧑‍🏫|The data demonstrates a clear trend.
+about → approximately|körülbelül → megközelítőleg|EBAUT / EPROKSZIMÖTLI|B2|≈|Approximately 200 people attended.
+sorry → we apologise|bocs → elnézést kérünk|SZORI / VÍ EPOLÖDZSÁJZ|B1|🙏|We apologise for the delay.
+mistake → error|hiba → tévedés (hivatalos)|MISZTÉJK / ERÖ|B2|❌|There was an error in the invoice.
+answer → reply|válasz → válasz (levélre)|ÁNSZÖ / RIPLÁJ|B1|💬|I look forward to your reply.
+give → provide|ad → biztosít|GIV / PRÖVÁJD|B2|🎁|We provide free parking.
+keep → retain|megtart → megőriz|KÍP / RITÉJN|C1|🗃️|Please retain your receipt.
+go up → increase|felmegy → növekszik|GÓ AP / INKRÍSZ|B2|📈|Prices have increased.
+put off → postpone|elhalaszt (közvetlen) → elhalaszt (hivatalos)|PUT OF / PÓSZTPÓN|B2|📅|The meeting has been postponed.
+find out → discover|kideríti → felfedez, megállapít|FÁJND AUT / DISZKAVÖ|B2|🔍|We discovered the cause of the problem.
+Hi → Dear Sir or Madam|Szia → Tisztelt Hölgyem/Uram|HÁJ / DÍR SZÖR ÓR MEDÖM|B1|✉️|Dear Sir or Madam, I am writing to...
+`;
