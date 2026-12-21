@@ -44,6 +44,7 @@ import { viewDuel } from './views/duel.js';
 import { viewSelfpack } from './views/selfpack.js';
 import { viewTeach } from './views/teach.js';
 import { viewVocab } from './views/vocab.js';
+import { viewAiJobs, initJobChip } from './aijobs.js';
 import { viewEssay } from './views/essay.js';
 
 const ROUTES = [
@@ -94,6 +95,7 @@ const ROUTES = [
     { re: /^\/mistakes$/, view: viewMistakes },
     { re: /^\/placement$/, view: viewPlacement },
     { re: /^\/profile$/, view: viewProfile },
+    { re: /^\/ai-jobs$/, view: viewAiJobs },
     { re: /^\/teacher$/, view: viewTeacher, roles: ['teacher', 'admin'] },
     { re: /^\/teacher\/([\w-]+)$/, view: viewStudent, roles: ['teacher', 'admin'] },
     { re: /^\/admin$/, view: viewAdmin, roles: ['admin'] },
@@ -133,6 +135,7 @@ async function DrawNav() {
             <div class="dropdown-menu"><ul class="list-unstyled mb-0">
               <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin"><i class="fa-solid fa-users fa-fw me-2"></i>Felhasználók, üzenetek</a></li>
               <li><a class="dropdown-item ${hash === '/settings' ? 'active' : ''}" href="#/settings"><i class="fa-solid fa-sliders fa-fw me-2"></i>Beállítások, csomagok, AI-keret</a></li>
+              <li><a class="dropdown-item ${hash === '/ai-jobs' ? 'active' : ''}" href="#/ai-jobs"><i class="fa-solid fa-list-check fa-fw me-2"></i>AI-kérések (mindenkié)</a></li>
             </ul></div></li>`;
     } else {
         html += link('#/exams', 'fa-award', 'Vizsgák');
@@ -145,6 +148,7 @@ async function DrawNav() {
              <ul class="dropdown-menu dropdown-menu-end">
                <li><a class="dropdown-item" href="#/profile"><i class="fa-solid fa-sliders me-2"></i>Beállítások (szint: ${esc(user.level)})</a></li>
                <li><a class="dropdown-item" href="#/report"><i class="fa-solid fa-chart-line me-2"></i>Heti jelentés</a></li>
+               <li><a class="dropdown-item" href="#/ai-jobs"><i class="fa-solid fa-list-check me-2"></i>AI-kéréseim (mi hol tart)</a></li>
                <li><a class="dropdown-item" href="#/contact"><i class="fa-solid fa-envelope me-2"></i>Kapcsolat, hibabejelentés</a></li>
                <li><a class="dropdown-item" href="#" id="lp_logout"><i class="fa-solid fa-right-from-bracket me-2"></i>Kilépés</a></li>
              </ul></li>`
@@ -206,6 +210,7 @@ async function Start() {
     initWordPop();
     initAi();
     initActivity();
+    initJobChip();
     try { await store.init(); } catch (e) { toast('Nem sikerült csatlakozni: ' + e.message, 5000); }
     if (!store.isDemo() && store.currentUser()) {
         const n = store.takeAuthNotice();
