@@ -133,6 +133,9 @@ export async function viewExam(main, id) {
     const Save = () => localStorage.setItem(key, JSON.stringify(st));
 
     if (!st.started) { Intro(main, exam, st, Save); return; }
+    if (st.submitted && !st.keys && needsServer(exam)) {
+        try { await GradeOnServer(exam, st, false); Save(); } catch (e) { toast(e.message, 6000); }
+    }
     Run(main, exam, st, Save);
 }
 
@@ -235,6 +238,13 @@ function Run(main, exam, st, Save) {
     const Submit = async () => {
         const empty = exam.parts.flatMap((p, i) => (p.items || []).map((_, j) => `${p.id}.${j}`)).filter(k => st.answers[k] == null || st.answers[k] === '').length;
         if (empty && !confirmInline(empty)) return;
+        const btns = [document.getElementById('lp_exam_submit'), document.getElementById('lp_exam_submit2')].filter(Boolean);
+        btns.forEach(b => { b.disabled = true; });
+        try { await GradeOnServer(exam, st); } catch (e) {
+            btns.forEach(b => { b.disabled = false; });
+            toast(e.message, 7000);
+            return;
+        }
         st.submitted = true;
         st.finished = Date.now();
         Save();
@@ -290,30 +300,33 @@ export function PartHtml(exam, p, i, st) {
         body += p.items.map((it, j) => {
             const k = `${p.id}.${j}`;
             const v = st.answers[k];
-            const ok = done ? v === it.a : null;
-            return `<div class="lp-ex ${done ? (ok ? 'ok' : 'bad') : ''}"><div class="mb-1"><b>${j + 1}.</b> ${esc(it.q)}</div>
-                ${it.o.map((o, n) => `<label class="lp-opt ${done && n === it.a ? 'right' : ''}"><input type="radio" name="${esc(k)}" value="${n}" data-ans="${esc(k)}" ${v === n ? 'checked' : ''} ${done ? 'disabled' : ''}> ${it.o.length > 2 ? String.fromCharCode(65 + n) + ') ' : ''}${esc(o)}</label>`).join('')}
-                ${done && it.why ? `<div class="hint">${esc(it.why)}</div>` : ''}</div>`;
+            const K = done ? Key(st, p, j, it) : null;
+            const ok = K ? v === K.a : null;
+            return `<div class="lp-ex ${K ? (ok ? 'ok' : 'bad') : ''}"><div class="mb-1"><b>${j + 1}.</b> ${esc(it.q)}</div>
+                ${it.o.map((o, n) => `<label class="lp-opt ${K && n === K.a ? 'right' : ''}"><input type="radio" name="${esc(k)}" value="${n}" data-ans="${esc(k)}" ${v === n ? 'checked' : ''} ${done ? 'disabled' : ''}> ${it.o.length > 2 ? String.fromCharCode(65 + n) + ') ' : ''}${esc(o)}</label>`).join('')}
+                ${K && K.why ? `<div class="hint">${esc(K.why)}</div>` : ''}</div>`;
         }).join('');
     } else if (p.kind === 'pick') {
         body += `<div class="lp-pick-grid">${p.items.map((it, j) => {
             const k = `${p.id}.${j}`;
             const v = st.answers[k] || '';
-            const ok = done ? v === it.a : null;
-            return `<div class="lp-ex ${done ? (ok ? 'ok' : 'bad') : ''}"><div class="mb-1">${/^\[\d+\]$/.test(it.q) ? `<b>${esc(it.q)}</b> hely` : `<b>${j + 1}.</b> ${esc(it.q)}`}</div>
+            const K = done ? Key(st, p, j, it) : null;
+            const ok = K ? v === K.a : null;
+            return `<div class="lp-ex ${K ? (ok ? 'ok' : 'bad') : ''}"><div class="mb-1">${/^\[\d+\]$/.test(it.q) ? `<b>${esc(it.q)}</b> hely` : `<b>${j + 1}.</b> ${esc(it.q)}`}</div>
                 <select class="form-select form-select-sm" data-ans="${esc(k)}" ${done ? 'disabled' : ''}><option value="">–</option>${p.bank.map(([b]) => `<option ${v === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
-                ${done && !ok ? `<div class="hint">Helyes: <b>${esc(it.a)}</b></div>` : ''}</div>`;
+                ${K && !ok ? `<div class="hint">Helyes: <b>${esc(K.a)}</b></div>` : ''}</div>`;
         }).join('')}</div>`;
     } else if (p.kind === 'gap') {
         body += p.items.map((it, j) => {
             const k = `${p.id}.${j}`;
             const v = st.answers[k] || '';
-            const ok = done ? GapOk(it, v) : null;
+            const K = done ? Key(st, p, j, it) : null;
+            const ok = K ? GapOk(K, v) : null;
             const lines = String(it.q).split('\n');
             const last = lines.pop();
-            return `<div class="lp-ex ${done ? (ok ? 'ok' : 'bad') : ''}"><div class="mb-1"><b>${j + 1}.</b> ${lines.map(l => `${esc(l)}<br>`).join('')}${esc(last).replace('___', '<span class="lp-gapmark">______</span>')}</div>
+            return `<div class="lp-ex ${K ? (ok ? 'ok' : 'bad') : ''}"><div class="mb-1"><b>${j + 1}.</b> ${lines.map(l => `${esc(l)}<br>`).join('')}${esc(last).replace('___', '<span class="lp-gapmark">______</span>')}</div>
                 <input class="form-control form-control-sm" style="max-width:420px" data-ans="${esc(k)}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" ${done ? 'disabled' : ''}>
-                ${done && !ok ? `<div class="hint">Helyes: <b>${esc(it.a[0])}</b>${it.a.length > 1 ? ` (vagy: ${it.a.slice(1).map(esc).join(', ')})` : ''}</div>` : ''}${done && it.why ? `<div class="hint">${esc(it.why)}</div>` : ''}</div>`;
+                ${K && !ok ? `<div class="hint">Helyes: <b>${esc(K.a[0])}</b>${K.a.length > 1 ? ` (vagy: ${K.a.slice(1).map(esc).join(', ')})` : ''}</div>` : ''}${K && K.why ? `<div class="hint">${esc(K.why)}</div>` : ''}</div>`;
         }).join('');
     } else if (p.kind === 'text') {
         const k = `${p.id}.text`;
@@ -340,6 +353,36 @@ export function HuWords(t) { return (String(t).trim().match(/[\p{L}'-]+/gu) || [
 
 function TextHtml(t) {
     return esc(t).split(/\n\s*\n/).map(par => `<p>${par.replace(/\n/g, '<br>').replace(/\[(\d+)\]/g, '<span class="lp-gapnum">$1</span>')}</p>`).join('');
+}
+
+// A helyes valasz egy kerdeshez. A vizsgagyakorlo es az AI-feladatok kulcsa az elemben van (it.a),
+// a probavizsgake nincs a bongeszoben: beadaskor a szerver adja vissza (st.keys, lasd store.examGrade).
+export function Key(st, p, j, it) {
+    if (it.a !== undefined) return it;
+    return (st && st.keys && st.keys[`${p.id}.${j}`]) || null;
+}
+export function needsServer(exam) {
+    return exam.parts.some(p => p.kind !== 'speak' && (p.items || []).some(it => it.a === undefined));
+}
+// beadas a szervernek: pontoz, rogzit, es visszaadja a megoldast (st.keys). record=false: csak a megoldas kell ujra.
+export async function GradeOnServer(exam, st, record = true) {
+    if (!needsServer(exam) || st.keys) return true;
+    const g = await store.examGrade(exam.id, st.answers, record);
+    st.keys = g.keys || {};
+    if (record) st.server = { score: g.score, attempts: g.attempts, recorded: !!g.recorded, at: Date.now() };
+    return true;
+}
+// korabban (a valtozas elott) beadott vizsgak megoldasa: egyszer lekerjuk, hogy a jegybecsles es az eredmeny latszodjon
+export async function hydrateExamKeys() {
+    for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const m = /^lp_(exam|sim)_(x-.+)$/.exec(k || '');
+        if (!m) continue;
+        const exam = examById(m[2]);
+        let st; try { st = JSON.parse(localStorage.getItem(k)); } catch (e) { continue; }
+        if (!exam || !st || !st.submitted || st.keys || !needsServer(exam)) continue;
+        try { await GradeOnServer(exam, st, false); localStorage.setItem(k, JSON.stringify(st)); } catch (e) { return; }
+    }
 }
 
 export function GapOk(it, v) {
@@ -371,9 +414,12 @@ export function PlayScript(script, onEnd) {
 export function Score(exam, st) {
     const parts = exam.parts.map(p => {
         if (p.items && p.kind !== 'speak') {
+            // a megoldas meg nem jott meg a szervertol: ezt a reszt nem tudjuk pontozni
+            if (p.items.some((it, j) => !Key(st, p, j, it))) return { p, pct: null, nokey: true };
             const got = p.items.filter((it, j) => {
                 const v = st.answers[`${p.id}.${j}`];
-                return p.kind === 'gap' ? GapOk(it, v || '') : v === it.a;
+                const K = Key(st, p, j, it);
+                return p.kind === 'gap' ? GapOk(K, v || '') : v === K.a;
             }).length;
             return { p, got, max: p.items.length, pct: Math.round(got / p.items.length * 100) };
         }
@@ -387,8 +433,9 @@ export function Score(exam, st) {
     }
     const skills = Object.entries(bySkill).map(([k, v]) => [k, Math.round(v.reduce((a, b) => a + b, 0) / v.length)]);
     const overall = skills.length ? Math.round(skills.reduce((s, [, v]) => s + v, 0) / skills.length) : 0;
-    const pending = parts.filter(r => r.pct == null).map(r => r.p);
-    return { parts, skills, overall, pending };
+    const pending = parts.filter(r => r.pct == null && !r.nokey).map(r => r.p);
+    const missing = parts.filter(r => r.nokey).map(r => r.p);
+    return { parts, skills, overall, pending, missing };
 }
 
 function DrawResult(exam, st) {
@@ -397,11 +444,13 @@ function DrawResult(exam, st) {
     const mins = st.finished ? Math.round((st.finished - st.started) / 60000) : null;
     document.getElementById('lp_result').innerHTML = `<div class="lp-box lp-result ${pass ? 'pass' : 'fail'}">
         <div class="d-flex flex-wrap align-items-center gap-3"><div class="lp-result-big">${r.overall}%</div>
-            <div><b>${r.pending.length ? 'Részeredmény' : pass ? 'Ez átmenne! 🎉' : 'Most még nem lenne meg'}</b>
+            <div><b>${r.pending.length || r.missing.length ? 'Részeredmény' : pass ? 'Ez átmenne! 🎉' : 'Most még nem lenne meg'}</b>
             <div class="small text-muted">Tájékoztató becslés: ${PASS}% kell összesen, és minden készségből legalább ${SKILL_MIN}%.${mins != null ? ` Időd: ${mins} perc.` : ''}</div></div></div>
         <div class="lp-skillbars mt-3">${r.skills.map(([k, v]) => `<div><div class="d-flex justify-content-between small"><span>${SKILL_HU[k]}</span><b>${v}%</b></div>
             <div class="progress" style="height:8px"><div class="progress-bar ${v >= PASS ? 'bg-success' : v >= SKILL_MIN ? 'bg-warning' : 'bg-danger'}" style="width:${v}%"></div></div></div>`).join('')}</div>
         ${r.pending.length ? `<div class="lp-tip mt-3"><i class="fa-solid fa-robot me-1"></i>Még nincs értékelve: ${r.pending.map(p => esc(p.title)).join(', ')}. Görgess le, és nyomd meg az <b>Értékelés AI-val</b> gombot${store.isDemo() || !store.currentUser() ? ' (ehhez belépés és beállított AI kell)' : ''}.</div>` : ''}
+        ${r.missing.length ? `<div class="lp-tip mt-3"><i class="fa-solid fa-triangle-exclamation me-1"></i>A megoldást most nem sikerült letölteni a szerverről, ezért ezek a részek még nincsenek pontozva: ${r.missing.map(p => esc(p.title)).join(', ')}. Frissítsd az oldalt később.</div>` : ''}
+        ${st.server && st.server.recorded ? `<div class="small mt-2"><i class="fa-solid fa-shield-halved text-success me-1"></i>A feleletválasztós és beírós részeket a szerver pontozta és rögzítette (${st.server.score}%${st.server.attempts > 1 ? `, ${st.server.attempts}. beadásod ennél a vizsgánál` : ''}). A tanárod ezt az eredményt látja.</div>` : ''}
         <div class="small text-muted mt-2">A rossz válaszokat pirossal jelöltem, mellettük a helyes megoldás. A nyelvhelyességi hibák a <a href="#/mistakes">Hibáim</a> oldalra is bekerültek.</div>
     </div>`;
 }
@@ -417,10 +466,12 @@ export async function RecordMistakes(exam, st) {
         if (p.skill !== 'use' || !p.items) continue;
         for (const [j, it] of p.items.entries()) {
             const v = st.answers[`${p.id}.${j}`];
-            const ok = p.kind === 'gap' ? GapOk(it, v || '') : v === it.a;
+            const K = Key(st, p, j, it);
+            if (!K) continue;
+            const ok = p.kind === 'gap' ? GapOk(K, v || '') : v === K.a;
             if (ok || v == null || v === '') continue;
-            const right = p.kind === 'gap' ? it.a[0] : it.o[it.a];
-            const wrong = p.kind === 'gap' ? v : it.o[v];
+            const right = p.kind === 'gap' ? K.a[0] : p.kind === 'pick' ? K.a : it.o[K.a];
+            const wrong = p.kind === 'choice' ? it.o[v] : v;
             try { await store.mistakeAdd({ category: 'nyelvhelyesség (vizsga)', wrong: `${String(it.q).replace(/\n/g, ' ')} → ${wrong}`, correct: right, note: exam.title }); } catch (e) { /* */ }
         }
     }

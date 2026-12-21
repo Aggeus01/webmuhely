@@ -107,6 +107,18 @@ Egyszeri beállítás:
 
 Amíg az 1–2. lépés nincs kész, az oldal a régi módon működik: a könyvet a böngésző írja, és a kérések csak abban a böngészőben látszanak.
 
+## Próbavizsgák: a helyes válaszok a szerveren
+
+A próbavizsgák (#/exam/…, vizsganap-szimulátor) helyes válaszai **nincsenek** a weboldal kódjában, így a böngésző fejlesztői eszközével (Inspector) sem lehet megnézni őket. Beadáskor a Supabase `grade_exam` függvénye pontoz, rögzíti az eredményt (`exam_results`), és csak ekkor küldi vissza a megoldást. A tanár a házi feladatoknál ezt a szerveren rögzített pontszámot is látja (első beadás, beadások száma).
+
+Egyszeri beállítás:
+1. SQL Editor: futtasd le a `supabase/valaszkulcs.sql` fájlt.
+2. SQL Editor: futtasd le a válaszkulcsokat feltöltő **titkos** SQL-t (nincs a repóban, a projekt privát mappájában van).
+
+A próbavizsgák teljes forrása (válaszokkal) a privát mappában van. Módosítás után: `node tools/vizsgakulcs.mjs <forrás-mappa> <kulcsok.sql>` – ez újragenerálja a `js/data/exams_list.js`-t (válaszok nélkül) és a kulcsok SQL-jét, amit újra le kell futtatni.
+
+A vizsgagyakorló rövid feladatai, a nyelvtani és szókincs gyakorlók és az AI által készített feladatok megoldása továbbra is a böngészőben van: ezek gyakorlásra valók, és azonnal visszajeleznek.
+
 ## Automatikus éjszakai tartalomgyártás
 
 Az Admin → Beállítások → *Automatikus tartalomgyártás* résznél kapcsolható be. Ott állítható, hány olvasmány, hallás-, vizsga- és levélfeladat készüljön naponta, milyen szinteken, és hány naponta jöjjön egy új könyv. Az anyagok rögtön jóváhagyva kerülnek a közös bankba. A havi AI-plafon 85%-a felett a gyártás leáll.
