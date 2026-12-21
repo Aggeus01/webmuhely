@@ -1,0 +1,25 @@
+// museum. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+museum|múzeum|MJÚZÍÖM|A1|🏛️|Let's visit the museum.
+art gallery|képtár, galéria|ÁRT GELÖRI|A2|🖼️|The art gallery is free on Sundays.
+exhibition|kiállítás|EKSZIBISN|B1|🖼️|A new exhibition about Van Gogh.
+exhibit|kiállítási tárgy|IGZIBIT|B2|🏺|Don't touch the exhibits.
+painting|festmény|PÉJNTING|A2|🎨|A famous painting by Monet.
+sculpture|szobor|SZKALPCSÖ|B1|🗿|A bronze sculpture.
+masterpiece|remekmű|MÁSZTÖPÍSZ|B2|🌟|The Mona Lisa is a masterpiece.
+audio guide|audioguide|ÓDIÓ GÁJD|B1|🎧|You can rent an audio guide.
+admission fee|belépődíj|EDMISN FÍ|B2|🎟️|The admission fee is £10.
+free entry|ingyenes belépés|FRÍ ENTRI|A2|🆓|Free entry for children.
+opening hours|nyitvatartás|ÓPNING AUÖZ|A2|🕘|What are the opening hours?
+gift shop|ajándékbolt|GIFT SOP|A2|🎁|We bought postcards in the gift shop.
+no photography|fényképezni tilos|NÓ FÖTOGRÖFI|B1|📵|No photography in this room.
+curator|kurátor|KJURÉJTÖ|C1|🧑‍🏫|The curator explained the paintings.
+ancient|ókori, ősi|ÉJNSÖNT|B1|🏺|Ancient Greek vases.
+artefact|lelet, tárgyi emlék|ÁRTIFEKT|C1|⚱️|Roman artefacts.
+portrait|portré|PÓRTRIT|B1|👤|A portrait of the queen.
+landscape painting|tájkép|LENDSZKÉJP PÉJNTING|B1|🏞️|I love landscape paintings.
+collection|gyűjtemény|KÖLEKSN|B1|📚|The museum has a huge collection.
+on display|kiállítva|ON DISZPLÉJ|B2|👀|The crown is on display.
+guided tour|tárlatvezetés|GÁJDID TÚR|B1|🚩|There's a guided tour at 2 pm.
+cloakroom|ruhatár|KLÓKRÚM|B1|🧥|Leave your coat in the cloakroom.
+`;

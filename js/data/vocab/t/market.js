@@ -1,0 +1,25 @@
+// market. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+market|piac|MÁRKIT|A1|🏪|We buy vegetables at the market.
+market stall|piaci stand|MÁRKIT SZTÓL|B1|🍅|She has a market stall.
+stallholder|árus|SZTÓLHÓLDÖ|C1|🧑‍🌾|The stallholder gave us a discount.
+bargain|alku; jó vétel|BÁRGIN|B1|💰|These shoes were a bargain.
+haggle|alkudozik|HEGL|C1|🤝|You can haggle at the market.
+How much is this?|Mennyibe kerül ez?|HAU MACS IZ DZSISZ|A1|❓|Excuse me, how much is this?
+a kilo of apples|egy kiló alma|E KÍLÓ OV EPLZ|A1|🍎|A kilo of apples, please.
+fresh|friss|FRES|A1|🥬|The fish is very fresh.
+homemade|házi készítésű|HÓMMÉJD|A2|🫙|Homemade jam.
+local produce|helyi termék|LÓKL PRODJÚSZ|B2|🥕|We sell local produce.
+flea market|bolhapiac|FLÍ MÁRKIT|B1|🧸|I found this lamp at a flea market.
+farmers' market|termelői piac|FÁRMÖZ MÁRKIT|B1|🧺|There's a farmers' market on Saturdays.
+Christmas market|karácsonyi vásár|KRISZMÖSZ MÁRKIT|A2|🎄|Mulled wine at the Christmas market.
+Can I taste it?|Megkóstolhatom?|KEN ÁJ TÉJSZT IT|A2|😋|This cheese looks good. Can I taste it?
+That's a good price.|Ez jó ár.|DZSETSZ E GUD PRÁJSZ|A2|👍|Five euros? That's a good price.
+Can you do it for less?|Adná olcsóbban?|KEN JÚ DU IT FÓR LESZ|B1|🤑|Can you do it for less?
+Keep the change.|Tartsa meg az aprót.|KÍP DZSE CSÉJNDZS|A2|🪙|Here's ten. Keep the change.
+ripe|érett|RÁJP|B1|🍑|Are these peaches ripe?
+in season|szezonja van|IN SZÍZN|B1|🍓|Strawberries are in season.
+by the kilo|kilóra|BÁJ DZSE KÍLÓ|B1|⚖️|Potatoes are sold by the kilo.
+a bunch of flowers|egy csokor virág|E BANCS OV FLAUÖZ|A2|💐|I bought a bunch of flowers.
+cash only|csak készpénz|KES ÓNLI|A2|💵|Sorry, cash only.
+`;
