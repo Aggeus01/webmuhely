@@ -1,0 +1,25 @@
+// classroom. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+How do you say ... in English?|Hogy mondják angolul, hogy ...?|HAU DU JÚ SZÉJ IN INGLIS|A1|🗣️|How do you say 'alma' in English?
+What does ... mean?|Mit jelent az, hogy ...?|VOT DAZ MÍN|A1|❓|What does 'careless' mean?
+How do you spell it?|Hogy kell betűzni?|HAU DU JÚ SZPEL IT|A1|🔤|How do you spell 'necessary'?
+Can you say that again?|Megismételnéd?|KEN JÚ SZÉJ DZSET EGEN|A1|🔁|Sorry, can you say that again?
+Could you speak more slowly?|Lassabban beszélne?|KUD JÚ SZPÍK MÓR SZLÓLI|A2|🐢|Could you speak more slowly, please?
+I don't understand.|Nem értem.|ÁJ DÓNT ANDÖSZTEND|A1|🤷|Sorry, I don't understand.
+Can you write it on the board?|Felírná a táblára?|KEN JÚ RÁJT IT ON DZSE BÓRD|A2|🧑‍🏫|Can you write it on the board?
+What page are we on?|Melyik oldalon tartunk?|VOT PÉJDZS Á VÍ ON|A2|📖|Sorry, what page are we on?
+Can I go to the toilet?|Kimehetek a mosdóba?|KEN ÁJ GÓ TU DZSE TOJLIT|A1|🚻|Excuse me, can I go to the toilet?
+I've finished.|Kész vagyok.|ÁJV FINIST|A1|✅|I've finished the exercise.
+Work in pairs.|Dolgozzatok párban.|VÖRK IN PERZ|A2|👫|Work in pairs and ask each other.
+Open your books at page 20.|Nyissátok ki a könyvet a 20. oldalon.|ÓPN JÓR BUKSZ ET PÉJDZS TVENTI|A1|📘|Open your books at page 20.
+Is this correct?|Ez helyes?|IZ DZSISZ KOREKT|A1|✔️|Is this sentence correct?
+What's the difference between ... and ...?|Mi a különbség ... és ... között?|VOTSZ DZSE DIFRENSZ BITVÍN|B1|⚖️|What's the difference between 'say' and 'tell'?
+Can you give me an example?|Mondana egy példát?|KEN JÚ GIV MÍ EN IGZÁMPL|A2|💡|Can you give me an example, please?
+I forgot my homework.|Elfelejtettem a házit.|ÁJ FÖRGOT MÁJ HÓMVÖRK|A2|😬|Sorry, I forgot my homework at home.
+Listen and repeat.|Hallgasd és ismételd.|LISZN END RIPÍT|A1|👂|Listen and repeat after me.
+Fill in the gaps.|Töltsd ki a hiányzó részeket.|FIL IN DZSE GEPSZ|A2|✏️|Fill in the gaps with the right word.
+Match the words.|Párosítsd a szavakat.|MECS DZSE VÖRDZ|A2|🔗|Match the words with the pictures.
+Underline the verbs.|Húzd alá az igéket.|ANDÖLÁJN DZSE VÖRBZ|A2|📏|Underline the verbs in the text.
+Is it formal or informal?|Ez hivatalos vagy közvetlen?|IZ IT FÓRMÖL ÓR INFÓRMÖL|B1|🎩|Is this phrase formal or informal?
+Can I ask a question?|Kérdezhetek valamit?|KEN ÁJ ÁSZK E KVESCSÖN|A1|🙋|Excuse me, can I ask a question?
+`;

@@ -1,0 +1,25 @@
+// police. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+I want to report a crime.|Bűncselekményt szeretnék bejelenteni.|ÁJ VONT TU RIPÓRT E KRÁJM|B1|🚓|I want to report a crime.
+My bag has been stolen.|Ellopták a táskámat.|MÁJ BEG HEZ BÍN SZTÓLN|A2|👜|My bag has been stolen on the tram.
+Someone broke into my car.|Valaki feltörte az autómat.|SZAMVAN BRÓK INTU MÁJ KÁR|B1|🚗|Someone broke into my car last night.
+When did it happen?|Mikor történt?|VEN DID IT HEPN|A2|🕐|When did it happen, exactly?
+Where did it happen?|Hol történt?|VER DID IT HEPN|A2|📍|Where did it happen?
+Can you describe him?|Le tudná írni őt?|KEN JÚ DISZKRÁJB HIM|B1|🧑|Can you describe the man?
+He was about thirty.|Kb. harminc éves volt.|HÍ VOZ EBAUT TÖRTI|A2|👤|He was about thirty, with short hair.
+I need a police report.|Rendőrségi jegyzőkönyv kell.|ÁJ NÍD E PÖLÍSZ RIPÓRT|B1|📄|I need a police report for my insurance.
+Fill in this form.|Töltse ki ezt az űrlapot.|FIL IN DZSISZ FÓRM|A2|📝|Please fill in this form.
+I didn't see his face.|Nem láttam az arcát.|ÁJ DIDNT SZÍ HIZ FÉJSZ|A2|🙈|It was dark, I didn't see his face.
+witness statement|tanúvallomás|VITNESZ SZTÉJTMENT|B2|🗣️|Can you give a witness statement?
+Can I see your ID, please?|Megmutatná a személyijét?|KEN ÁJ SZÍ JÓR ÁJ DÍ PLÍZ|A2|🪪|Can I see your ID, please?
+You're under arrest.|Le van tartóztatva.|JÚR ANDÖ ERESZT|B1|🚔|You're under arrest for theft.
+I'd like to call my embassy.|Szeretném felhívni a nagykövetségemet.|ÁJD LÁJK TU KÓL MÁJ EMBÖSZI|B1|🏛️|I'd like to call my embassy, please.
+I need a lawyer.|Ügyvédre van szükségem.|ÁJ NÍD E LÓJÖ|B1|⚖️|I won't answer. I need a lawyer.
+Was anything else taken?|Mást is elvittek?|VOZ ENISZING ELSZ TÉJKN|B1|❓|Was anything else taken from the flat?
+I've been attacked.|Megtámadtak.|ÁJV BÍN ETEKT|B1|⚠️|Help! I've been attacked.
+There's been an accident.|Baleset történt.|DZSERZ BÍN EN EKSZIDENT|A2|🚑|Call 112! There's been an accident.
+Stop! Thief!|Állj! Tolvaj!|SZTOP TÍF|A2|🏃|Stop! Thief! He took my phone!
+speeding ticket|gyorshajtási bírság|SZPÍDING TIKIT|B1|🎫|He got a speeding ticket on the motorway.
+Calm down, sir.|Nyugodjon meg, uram.|KÁM DAUN SZÖR|B1|🙏|Calm down, sir, and tell me what happened.
+Have you got any witnesses?|Vannak tanúk?|HEV JÚ GOT ENI VITNESZIZ|B1|👥|Have you got any witnesses?
+`;
