@@ -1,0 +1,25 @@
+// comfort. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+I'm here for you.|Itt vagyok neked.|ÁJM HÍR FÓR JÚ|B1|🤗|Whatever happens, I'm here for you.
+It's going to be OK.|Minden rendben lesz.|ITSZ GÓING TU BÍ ÓKÉJ|A2|🌈|Don't cry, it's going to be OK.
+Don't worry about it.|Ne aggódj miatta.|DÓNT VARI EBAUT IT|A2|😌|Don't worry about it, it's not your fault.
+It's not your fault.|Nem a te hibád.|ITSZ NOT JÓR FÓLT|A2|🙅|It's not your fault, it was an accident.
+I know how you feel.|Tudom, mit érzel.|ÁJ NÓ HAU JÚ FÍL|B1|💞|I know how you feel. I failed too.
+Take your time.|Nem kell sietned.|TÉJK JÓR TÁJM|A2|⏳|Take your time. Tell me when you're ready.
+Do you want to talk about it?|Akarsz beszélni róla?|DU JÚ VONT TU TÓK EBAUT IT|B1|💬|You look sad. Do you want to talk about it?
+I'm so sorry to hear that.|Nagyon sajnálom.|ÁJM SZÓ SZORI TU HÍR DZSET|B1|😔|I'm so sorry to hear that.
+That must be hard.|Ez biztos nehéz.|DZSET MASZT BÍ HÁRD|B1|💔|That must be hard for you.
+You did your best.|Mindent megtettél.|JÚ DID JÓR BESZT|A2|👍|You did your best, be proud.
+Cheer up!|Fel a fejjel!|CSÍR AP|A2|😊|Cheer up! Tomorrow is a new day.
+Look on the bright side.|Nézd a jó oldalát.|LUK ON DZSE BRÁJT SZÁJD|B2|☀️|Look on the bright side: you've learnt a lot.
+Things will get better.|Jobb lesz.|SZINGZ VIL GET BETÖ|B1|📈|Hang in there, things will get better.
+Hang in there.|Tarts ki.|HENG IN DZSER|B2|💪|Hang in there, it's almost over.
+I'm proud of you.|Büszke vagyok rád.|ÁJM PRAUD OV JÚ|A2|🥹|You did it! I'm proud of you.
+Call me if you need anything.|Hívj, ha bármi kell.|KÓL MÍ IF JÚ NÍD ENISZING|A2|📞|Call me if you need anything.
+You're not alone.|Nem vagy egyedül.|JÚR NOT ELÓN|A2|🤝|You're not alone in this.
+Let it out.|Engedd ki magadból.|LET IT AUT|B2|😢|It's OK to cry. Let it out.
+Everything happens for a reason.|Mindennek oka van.|EVRISZING HEPNZ FÓR E RÍZN|B2|🍀|Everything happens for a reason.
+Give it time.|Adj neki időt.|GIV IT TÁJM|B1|⌛|You'll feel better. Give it time.
+I've got your back.|Számíthatsz rám.|ÁJV GOT JÓR BEK|C1|🛡️|Don't worry, I've got your back.
+Chin up!|Fel a fejjel!|CSIN AP|B2|🙂|Chin up! You'll pass next time.
+`;

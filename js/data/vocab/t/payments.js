@@ -1,0 +1,25 @@
+// payments. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+pay by card|kártyával fizet|PÉJ BÁJ KÁRD|A1|💳|Can I pay by card?
+pay in cash|készpénzzel fizet|PÉJ IN KES|A1|💵|I'll pay in cash.
+contactless|érintés nélküli|KONTEKTLESZ|B1|📶|You can pay contactless.
+debit card|bankkártya (betéti)|DEBIT KÁRD|B1|💳|I use my debit card.
+credit card|hitelkártya|KREDIT KÁRD|A2|💳|Do you accept credit cards?
+Enter your PIN.|Írja be a PIN-kódját.|ENTÖ JÓR PIN|A2|🔢|Please enter your PIN.
+Insert your card.|Helyezze be a kártyát.|INSZÖRT JÓR KÁRD|A2|💳|Insert your card here.
+Your card has been declined.|A kártyáját elutasították.|JÓR KÁRD HEZ BÍN DIKLÁJND|B1|❌|Sorry, your card has been declined.
+pay online|online fizet|PÉJ ONLÁJN|A2|💻|You can pay online.
+mobile payment|mobilfizetés|MÓBÁJL PÉJMENT|B1|📱|I use mobile payment on my phone.
+bank transfer|banki átutalás|BENK TRENSZFÖR|B1|🏦|Pay by bank transfer.
+in instalments|részletekben|IN INSZTÓLMENTSZ|B2|📆|We paid for the sofa in instalments.
+split the bill|felezi a számlát|SZPLIT DZSE BIL|B1|➗|Let's split the bill.
+change|visszajáró, apró|CSÉJNDZS|A1|🪙|Here's your change.
+Do you have anything smaller?|Nincs kisebb?|DU JÚ HEV ENISZING SZMÓLÖ|A2|💶|A 20,000 note? Do you have anything smaller?
+VAT|ÁFA|VÍ ÉJ TÍ|B2|🧾|Prices include VAT.
+receipt|blokk|RISZÍT|A2|🧾|Would you like a receipt?
+invoice|számla (cégnek)|INVOJSZ|B2|📄|Can I have an invoice for my company?
+refund|visszatérítés|RÍFAND|B1|💸|I'd like a refund.
+cash machine fee|ATM-díj|KES MÖSÍN FÍ|B1|🏧|There's a cash machine fee.
+currency|pénznem|KARÖNSZI|B1|💱|What currency do they use in Croatia?
+tap your card|odaérinti a kártyát|TEP JÓR KÁRD|B1|👆|Just tap your card here.
+`;
