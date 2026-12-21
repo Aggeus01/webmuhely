@@ -1,0 +1,25 @@
+// injuries. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+injury|sérülés|INDZSÖRI|B1|🤕|He has a knee injury.
+injured|sérült|INDZSÖD|B1|🩼|Two people were injured in the crash.
+bruise|zúzódás, kék folt|BRÚZ|B1|🟣|I've got a bruise on my leg.
+cut|vágás, vágott seb|KAT|A2|🩸|It's only a small cut.
+burn|égés; megéget|BÖRN|B1|🔥|I burnt my hand on the oven.
+sprain|kificamít, meghúz|SZPRÉJN|B2|🦶|I sprained my ankle playing football.
+twist|kicsavar, kificamít|TVISZT|B1|🦵|She twisted her knee.
+break|eltör|BRÉJK|A2|🦴|He broke his arm skiing.
+swollen|dagadt, duzzadt|SZVÓLN|B2|🎈|My ankle is really swollen.
+bleed|vérzik|BLÍD|B1|🩸|Your nose is bleeding.
+scratch|karcolás|SZKRECS|A2|🐈|The cat gave me a scratch.
+blister|vízhólyag|BLISZTÖ|B1|🦶|New shoes gave me blisters.
+sting|csípés; csíp|SZTING|B1|🐝|A bee sting.
+bump|dudor, púp; beüti|BAMP|B1|🤕|I bumped my head on the door.
+concussion|agyrázkódás|KÖNKASN|C1|🧠|He had concussion after the fall.
+stitches|varrat, öltés|SZTICSIZ|B1|🪡|I needed five stitches.
+plaster cast|gipsz|PLÁSZTÖ KÁSZT|B1|🦾|Her arm is in a plaster cast.
+crutches|mankó|KRACSIZ|B1|🩼|He's on crutches for six weeks.
+dislocate|kificamít (ízületet)|DISZLÖKÉJT|C1|🦴|He dislocated his shoulder.
+fall off|leesik valamiről|FÓL OF|A2|🚲|She fell off her bike.
+hurt yourself|megüti magát|HÖRT JÓRSZELF|A2|😣|Be careful, don't hurt yourself.
+first aid|elsősegély|FÖRSZT ÉJD|B1|⛑️|Do you know first aid?
+`;

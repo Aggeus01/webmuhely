@@ -1,0 +1,25 @@
+// fantasy. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+dragon|sárkány|DREGÖN|A2|🐉|The dragon guarded the gold.
+witch|boszorkány|VICS|A2|🧙‍♀️|The witch lived in the forest.
+wizard|varázsló|VIZÖD|A2|🧙|The old wizard had a long beard.
+spell|varázsige, varázslat|SZPEL|B1|✨|She cast a spell on the prince.
+magic wand|varázspálca|MEDZSIK VOND|A2|🪄|He waved his magic wand.
+fairy|tündér|FERI|A2|🧚|A fairy granted her three wishes.
+giant|óriás|DZSÁJÖNT|A2|🗿|The giant lived in a castle in the clouds.
+dwarf|törpe|DVÓRF|B1|⛏️|Snow White and the seven dwarfs.
+elf|manó, tünde|ELF|B1|🧝|The elf had pointed ears.
+ghost|szellem|GÓSZT|A2|👻|They say the house has a ghost.
+monster|szörny|MONSZTÖ|A1|👾|There's a monster under my bed!
+curse|átok|KÖRSZ|B2|🌑|The castle was under a curse.
+quest|küldetés|KVESZT|B2|🗺️|The hero went on a quest.
+sword|kard|SZÓRD|B1|⚔️|He pulled the sword from the stone.
+kingdom|királyság|KINGDÖM|B1|🏰|A faraway kingdom.
+prince|herceg|PRINSZ|A2|🤴|The prince rode a white horse.
+princess|hercegnő|PRINSZESZ|A2|👸|The princess escaped from the tower.
+potion|bájital, főzet|PÓSN|B2|🧪|She drank the magic potion.
+unicorn|egyszarvú|JÚNIKÓRN|B1|🦄|A white unicorn appeared.
+once upon a time|egyszer volt, hol nem volt|VANSZ EPON E TÁJM|A2|📖|Once upon a time, there was a king.
+happily ever after|boldogan éltek, míg meg nem haltak|HEPILI EVÖR ÁFTÖ|A2|💖|And they lived happily ever after.
+enchanted|elvarázsolt|INCSÁNTID|B2|🌲|An enchanted forest.
+`;

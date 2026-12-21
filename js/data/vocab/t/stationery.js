@@ -1,0 +1,25 @@
+// stationery. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+stationery|írószer|SZTÉJSÖNÖRI|B1|✏️|We sell stationery and books.
+pencil|ceruza|PENSZL|A1|✏️|Write your name in pencil.
+pen|toll|PEN|A1|🖊️|Can I borrow a pen?
+rubber|radír|RABÖ|A1|🧽|I need a rubber, I made a mistake.
+pencil sharpener|hegyező|PENSZL SÁRPNÖ|A2|✏️|Where's the pencil sharpener?
+ruler|vonalzó|RÚLÖ|A1|📏|Use a ruler to draw the line.
+notebook|füzet, jegyzetfüzet|NÓTBUK|A1|📓|Write it in your notebook.
+stapler|tűzőgép|SZTÉJPLÖ|B1|📎|The stapler is empty.
+paper clip|gemkapocs|PÉJPÖ KLIP|A2|📎|Hold the pages together with a paper clip.
+highlighter|szövegkiemelő|HÁJLÁJTÖ|B1|🖍️|I've got a yellow highlighter.
+sticky notes|öntapadós jegyzet|SZTIKI NÓTSZ|B1|🗒️|Her desk is covered in sticky notes.
+folder|mappa|FÓLDÖ|A2|📁|Put the documents in a folder.
+envelope|boríték|ENVÖLÓP|A2|✉️|Write the address on the envelope.
+glue stick|ragasztóstift|GLÚ SZTIK|A2|🧴|Stick the picture with a glue stick.
+sellotape|cellux|SZELÖTÉJP|B1|🎞️|Fix the poster with sellotape.
+scissors|olló|SZIZÖZ|A1|✂️|Cut the paper with scissors.
+felt-tip pen|filctoll|FELT TIP PEN|A2|🖍️|The kids draw with felt-tip pens.
+pencil case|tolltartó|PENSZL KÉJSZ|A1|👝|What's in your pencil case?
+hole punch|lyukasztó|HÓL PANCS|B1|🕳️|Use the hole punch before filing.
+calculator|számológép|KELKJULÉJTÖ|A2|🧮|Can we use a calculator?
+diary|határidőnapló|DÁJERI|A2|📔|Write the date in your diary.
+whiteboard marker|táblafilc|VÁJTBÓRD MÁRKÖ|B1|🖊️|The whiteboard marker is dry.
+`;
