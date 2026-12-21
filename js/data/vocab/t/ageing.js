@@ -1,0 +1,25 @@
+// ageing. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+old age|időskor|ÓLD ÉJDZS|B1|👴|He lived to a great old age.
+pensioner|nyugdíjas|PENSÖNÖ|B1|👵|Pensioners travel free on buses.
+retire|nyugdíjba megy|RITÁJÖ|B1|🏖️|My dad retired last year.
+retirement|nyugdíjazás|RITÁJÖMENT|B1|🎊|What will you do in retirement?
+care home|idősotthon|KER HÓM|B2|🏠|My grandma lives in a care home.
+life expectancy|várható élettartam|LÁJF IKSZPEKTENSZI|C1|📈|Life expectancy is over 80 in Japan.
+generation gap|generációs szakadék|DZSENÖRÉJSN GEP|B2|👨‍👩‍👧|There's a big generation gap in our family.
+grow old|megöregszik|GRÓ ÓLD|B1|⏳|We want to grow old together.
+elderly|idős|ELDÖLI|B1|🧓|Help elderly people cross the road.
+wrinkles|ráncok|RINKLZ|B1|👵|She has a few wrinkles around her eyes.
+grey hair|ősz haj|GRÉJ HER|A2|🧑‍🦳|My dad has grey hair.
+memory loss|emlékezetkiesés|MEMÖRI LOSZ|B2|🧠|Memory loss can be a sign of illness.
+carer|gondozó|KERÖ|B2|🤲|She's a full-time carer for her mother.
+look after|gondoskodik|LUK ÁFTÖ|A2|❤️|We look after Grandpa at weekends.
+walking stick|sétabot|VÓKING SZTIK|B1|🦯|He walks with a walking stick.
+hearing aid|hallókészülék|HÍRING ÉJD|B2|🦻|Grandma wears a hearing aid.
+youth|ifjúság|JÚSZ|B1|🧑|In my youth I loved dancing.
+middle-aged|középkorú|MIDL ÉJDZSD|B1|🧔|A middle-aged man.
+the ageing population|az elöregedő társadalom|DZSI ÉJDZSING POPJULÉJSN|C1|📊|The ageing population is a challenge for Europe.
+grandparents|nagyszülők|GRENDPERENTSZ|A1|👴👵|My grandparents live in the country.
+golden years|időskor szép évei|GÓLDN JÍRZ|C1|🌅|Enjoy your golden years!
+young at heart|lélekben fiatal|JANG ET HÁRT|B2|💖|She's 80 but young at heart.
+`;

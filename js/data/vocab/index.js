@@ -9,6 +9,7 @@ export const VOCAB_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 export const VOCAB_GROUPS = [
     { group: 'Emberek és mindennapok', items: [
         { id: 'people', name: 'Család és emberek', emoji: '👨‍👩‍👧' },
+        { id: 'ageing', name: 'Időskor, generációk', emoji: '👵' },
         { id: 'kids', name: 'Gyerekek, játékok', emoji: '🧸' },
         { id: 'body', name: 'Test', emoji: '🖐️' },
         { id: 'movement', name: 'Mozgás, testhelyzet', emoji: '🧎' },
@@ -74,6 +75,7 @@ export const VOCAB_GROUPS = [
         { id: 'driving', name: 'Autózás, vezetés', emoji: '🚗' },
         { id: 'garage', name: 'Autószerelőnél (mondatok)', emoji: '🔧' },
         { id: 'travel', name: 'Utazás, szállás', emoji: '✈️' },
+        { id: 'tourism', name: 'Turizmus', emoji: '🗽' },
         { id: 'countries', name: 'Országok, nyelvek', emoji: '🌍' },
         { id: 'hungary', name: 'Magyarország angolul', emoji: '🇭🇺' },
         { id: 'ukculture', name: 'Brit szokások, kultúra', emoji: '🇬🇧' },
@@ -103,6 +105,8 @@ export const VOCAB_GROUPS = [
     { group: 'Társadalom és világ', items: [
         { id: 'media', name: 'Média, hírek', emoji: '📰' },
         { id: 'politics', name: 'Politika, társadalom', emoji: '🏛️' },
+        { id: 'socialissues', name: 'Társadalmi problémák', emoji: '⚖️' },
+        { id: 'migration', name: 'Migráció, külföldön élni', emoji: '🧳' },
         { id: 'crime', name: 'Jog, bűnözés', emoji: '⚖️' },
         { id: 'police', name: 'Rendőrségen (mondatok)', emoji: '🚓' },
         { id: 'officeadmin', name: 'Ügyintézés, hivatalok', emoji: '🗂️' },

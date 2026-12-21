@@ -1,0 +1,25 @@
+// tourism. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+tourist attraction|turistalátványosság|TÚRISZT ETREKSN|B1|🗽|The castle is a popular tourist attraction.
+mass tourism|tömegturizmus|MESZ TÚRIZM|C1|👥|Mass tourism damages old cities.
+overcrowded|túlzsúfolt|ÓVÖKRAUDID|B2|🧑‍🤝‍🧑|Venice is overcrowded in summer.
+sightseeing|városnézés|SZÁJTSZÍING|A2|📸|We went sightseeing in Rome.
+package holiday|társasutazás (csomag)|PEKIDZS HOLIDÉJ|B1|📦|A cheap package holiday to Spain.
+all-inclusive|all inclusive|ÓL INKLÚSZIV|B1|🍹|An all-inclusive hotel.
+eco-tourism|ökoturizmus|ÍKÓ TÚRIZM|C1|🌿|Eco-tourism protects nature.
+off the beaten track|eldugott helyen|OF DZSE BÍTN TREK|C1|🛤️|We stayed in a village off the beaten track.
+tourist trap|turistacsapda|TÚRISZT TREP|B2|🪤|That restaurant is a tourist trap.
+local economy|helyi gazdaság|LÓKL IKONÖMI|B2|🏪|Tourism helps the local economy.
+souvenir|szuvenír, emléktárgy|SZÚVÖNÍR|A2|🧲|I bought a souvenir for my mum.
+guided tour|idegenvezetéses túra|GÁJDID TÚR|B1|🗣️|We took a guided tour of the museum.
+tour guide|idegenvezető|TÚR GÁJD|A2|🚩|Our tour guide spoke five languages.
+peak season|főszezon|PÍK SZÍZN|B1|☀️|Prices are higher in peak season.|off season
+off season|holtszezon|OF SZÍZN|B2|🍂|It's cheaper in the off season.|peak season
+budget travel|olcsó utazás|BADZSIT TREVL|B1|💰|Budget travel is popular with students.
+backpacker|hátizsákos turista|BEKPEKÖ|B1|🎒|The hostel was full of backpackers.
+hostel|hostel, ifjúsági szálló|HOSZTL|A2|🛏️|We stayed in a cheap hostel.
+itinerary|útiterv|ÁJTINERÖRI|C1|🗓️|Here's our itinerary for the week.
+breathtaking view|lélegzetelállító kilátás|BRESZTÉJKING VJÚ|B2|🏔️|There's a breathtaking view from the top.
+must-see|kihagyhatatlan|MASZT SZÍ|B2|⭐|The Parliament is a must-see.
+spoil the environment|tönkreteszi a környezetet|SZPOJL DZSI INVÁJRÖNMENT|B2|🌍|Too many tourists spoil the environment.
+`;
