@@ -7,6 +7,10 @@ import { FOG_LANE_4 } from './a1_fog_lane_4.js';
 import { DRAGON_EGG } from './a1_dragon_egg.js';
 import { DRAGON_EGG_2 } from './a1_dragon_egg_2.js';
 import { DRAGON_EGG_3 } from './a1_dragon_egg_3.js';
+import { ROBOT } from './a1_robot_1.js';
+import { ROBOT_2 } from './a1_robot_2.js';
+import { ROBOT_3 } from './a1_robot_3.js';
+import { ROBOT_4 } from './a1_robot_4.js';
 import { TOWER } from './b1_tower_1.js';
 import { TOWER_2 } from './b1_tower_2.js';
 import { TOWER_3 } from './b1_tower_3.js';
@@ -98,7 +102,7 @@ import { ISLAND_2 } from './b1_island_2.js';
 import { ISLAND_3 } from './b1_island_3.js';
 import { ISLAND_4 } from './b1_island_4.js';
 
-export const BOOKS = [{ ...FOG_LANE, src: FOG_LANE.src + FOG_LANE_2 + FOG_LANE_3 + FOG_LANE_4 }, { ...DRAGON_EGG, src: DRAGON_EGG.src + DRAGON_EGG_2 + DRAGON_EGG_3 },
+export const BOOKS = [{ ...FOG_LANE, src: FOG_LANE.src + FOG_LANE_2 + FOG_LANE_3 + FOG_LANE_4 }, { ...DRAGON_EGG, src: DRAGON_EGG.src + DRAGON_EGG_2 + DRAGON_EGG_3 }, { ...ROBOT, src: ROBOT.src + ROBOT_2 + ROBOT_3 + ROBOT_4 },
     { ...ISLAND, src: ISLAND.src + ISLAND_2 + ISLAND_3 + ISLAND_4 + ISLAND_5 + ISLAND_6 + ISLAND_7 + ISLAND_8 + ISLAND_9 },
     { ...MEMORY, src: MEMORY.src + MEMORY_2 + MEMORY_3 + MEMORY_4 + MEMORY_5 + MEMORY_6 + MEMORY_7 + MEMORY_8 + MEMORY_9 + MEMORY_10 + MEMORY_11 + MEMORY_12 + MEMORY_13 + MEMORY_14 + MEMORY_15 },
     { ...TRANSLATOR, src: TRANSLATOR.src + TRANSLATOR_2 + TRANSLATOR_3 + TRANSLATOR_4 + TRANSLATOR_5 + TRANSLATOR_6 + TRANSLATOR_7 + TRANSLATOR_8 + TRANSLATOR_9 + TRANSLATOR_10 + TRANSLATOR_11 + TRANSLATOR_12 + TRANSLATOR_13 + TRANSLATOR_14 + TRANSLATOR_15 + TRANSLATOR_16 + TRANSLATOR_17 + TRANSLATOR_18 + TRANSLATOR_19 + TRANSLATOR_20 + TRANSLATOR_21 + TRANSLATOR_22 + TRANSLATOR_23 + TRANSLATOR_30 + TRANSLATOR_24 + TRANSLATOR_25 + TRANSLATOR_26 + TRANSLATOR_27 + TRANSLATOR_28 + TRANSLATOR_29 },
