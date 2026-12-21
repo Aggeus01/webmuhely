@@ -1,0 +1,25 @@
+// winter. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+ski|síel; síléc|SZKÍ|A2|⛷️|We go skiing in Austria every year.
+ski slope|sípálya|SZKÍ SZLÓP|B1|🏔️|The ski slopes are busy.
+ski lift|sífelvonó|SZKÍ LIFT|B1|🚡|We took the ski lift to the top.
+snowboard|snowboard|SZNÓBÓRD|A2|🏂|He prefers snowboarding.
+sledge|szánkó; szánkózik|SZLEDZS|B1|🛷|The kids went sledging.
+ice skating|korcsolyázás|ÁJSZ SZKÉJTING|A2|⛸️|Ice skating in the City Park.
+snowman|hóember|SZNÓMEN|A1|☃️|Let's build a snowman.
+snowball fight|hógolyócsata|SZNÓBÓL FÁJT|A2|❄️|We had a snowball fight.
+gloves|kesztyű|GLAVZ|A1|🧤|Put on your gloves.
+scarf|sál|SZKÁRF|A1|🧣|A warm woollen scarf.
+woolly hat|kötött sapka|VULI HET|A2|🧶|Wear a woolly hat.
+frostbite|fagyási sérülés|FROSZTBÁJT|C1|🥶|Climbers can get frostbite.
+icicle|jégcsap|ÁJSZIKL|B2|🧊|Icicles hung from the roof.
+slippery|csúszós|SZLIPÖRI|B1|⚠️|The pavement is slippery.
+snowflake|hópehely|SZNÓFLÉJK|A2|❄️|Every snowflake is different.
+blizzard|hóvihar|BLIZÖD|B2|🌨️|The blizzard closed the roads.
+mulled wine|forralt bor|MALD VÁJN|B1|🍷|A glass of mulled wine.
+hot chocolate|forró csoki|HOT CSOKLIT|A1|☕|Hot chocolate with cream.
+fireplace|kandalló|FÁJÖPLÉJSZ|B1|🔥|We sat by the fireplace.
+cosy|meghitt, kényelmes|KÓZI|B1|🛋️|A cosy little cabin.
+ski instructor|síoktató|SZKÍ INSZTRAKTÖ|B1|👨‍🏫|Our ski instructor was very patient.
+après-ski|síelés utáni buli|EPRÉJ SZKÍ|C1|🍻|The après-ski was the best part.
+`;
