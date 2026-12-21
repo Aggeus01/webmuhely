@@ -1,0 +1,25 @@
+// intensifiers. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+absolutely delighted|végtelenül boldog|EBSZOLÚTLI DILÁJTID|B2|😁|I'm absolutely delighted with the result.
+deeply concerned|mélyen aggódó|DÍPLI KÖNSZÖRND|C1|😟|We are deeply concerned about the situation.
+highly recommended|erősen ajánlott|HÁJLI REKÖMENDID|B2|⭐|The restaurant is highly recommended.
+utterly ridiculous|teljesen abszurd|ATÖLI RIDIKJULÖSZ|C1|🤡|That's utterly ridiculous.
+completely different|teljesen más|KÖMPLÍTLI DIFRENT|B1|🔀|It's completely different now.
+totally agree|teljesen egyetért|TÓTÖLI EGRÍ|B1|👍|I totally agree with you.
+bitterly disappointed|keservesen csalódott|BITÖLI DISZÖPOJNTID|C1|😞|The fans were bitterly disappointed.
+painfully slow|gyötrelmesen lassú|PÉJNFULI SZLÓ|C1|🐌|The internet is painfully slow.
+fully aware|teljesen tisztában van|FULI EVER|B2|💡|I'm fully aware of the risks.
+greatly appreciated|nagyra értékelt|GRÉJTLI EPRÍSIÉJTID|B2|🙏|Your help is greatly appreciated.
+perfectly normal|teljesen normális|PÖRFIKTLI NÓRMÖL|B1|👌|It's perfectly normal to feel nervous.
+strongly believe|szilárdan hisz|SZTRONGLI BILÍV|B2|💪|I strongly believe in equality.
+seriously injured|súlyosan megsérült|SZÍRIÖSZLI INDZSÖD|B2|🚑|He was seriously injured.
+heavily influenced|erősen befolyásolt|HEVILI INFLUENSZT|C1|🎨|Her style was heavily influenced by Monet.
+widely accepted|széles körben elfogadott|VÁJDLI EKSZEPTID|C1|🌐|It's a widely accepted theory.
+desperately needed|égetően szükséges|DESZPÖRÖTLI NÍDID|C1|🆘|Desperately needed help.
+incredibly lucky|hihetetlenül szerencsés|INKREDIBLI LAKI|B1|🍀|We were incredibly lucky.
+extremely dangerous|rendkívül veszélyes|IKSZTRÍMLI DÉJNDZSÖRÖSZ|B1|⚠️|The road is extremely dangerous.
+fast asleep|mélyen alszik|FÁSZT ESZLÍP|B2|😴|The baby is fast asleep.
+wide awake|teljesen éber|VÁJD EVÉJK|B2|👀|At 3 am I was wide awake.
+stark contrast|éles ellentét|SZTÁRK KONTRÁSZT|C1|⚫|In stark contrast to last year.
+blissfully unaware|boldog tudatlanságban|BLISZFULI ANEVER|C1|😇|He was blissfully unaware of the danger.
+`;
