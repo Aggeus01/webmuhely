@@ -1,0 +1,25 @@
+// hairdresser. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+I'd like a haircut, please.|Hajvágást szeretnék.|ÁJD LÁJK E HERKAT PLÍZ|A2|💇|Hello, I'd like a haircut, please.
+Just a trim, please.|Csak egy kis igazítást kérek.|DZSASZT E TRIM PLÍZ|B1|✂️|Not too short. Just a trim, please.
+Not too short, please.|Ne túl rövidre, kérem.|NOT TÚ SÓRT PLÍZ|A2|📏|Not too short at the back, please.
+Can I book an appointment?|Foglalhatok időpontot?|KEN ÁJ BUK EN EPOJNTMENT|A2|📅|Can I book an appointment for Friday?
+I'd like to dye my hair.|Szeretném befesteni a hajam.|ÁJD LÁJK TU DÁJ MÁJ HER|B1|🎨|I'd like to dye my hair dark brown.
+highlights|melír|HÁJLÁJTSZ|B1|✨|She's got blonde highlights.
+fringe|frufru|FRINDZS|B1|💇‍♀️|Could you cut my fringe a bit shorter?
+layers|lépcsőzés (hajban)|LÉJÖZ|B2|💇|I'd like some layers to add volume.
+parting|választék|PÁRTING|B2|〰️|I have my parting on the left.
+blow-dry|beszárítás|BLÓ DRÁJ|B1|💨|A cut and blow-dry, please.
+shave|borotvál|SÉJV|A2|🪒|He shaves every morning.
+beard trim|szakálligazítás|BÍRD TRIM|B1|🧔|I'd like a beard trim too.
+Short at the sides, please.|Oldalt röviden, kérem.|SÓRT ET DZSE SZÁJDZ PLÍZ|B1|💈|Short at the sides and a bit longer on top.
+How would you like it?|Hogy szeretné?|HAU VUD JÚ LÁJK IT|A2|❓|How would you like it today?
+Could I see it at the back?|Megnézhetem hátul?|KUD ÁJ SZÍ IT ET DZSE BEK|B1|🪞|Could I see it at the back with the mirror?
+wash and cut|mosás és vágás|VOS END KAT|A2|🚿|A wash and cut costs £25.
+curly|göndör|KÖRLI|A2|🌀|She's got long curly hair.|straight
+split ends|töredezett hajvég|SZPLIT ENDZ|B2|💔|I need a cut, I've got split ends.
+hair dryer|hajszárító|HER DRÁJÖ|A2|💨|Can I borrow your hair dryer?
+hair gel|hajzselé|HER DZSEL|B1|🧴|He uses too much hair gel.
+It looks great, thank you.|Nagyon jól néz ki, köszönöm.|IT LUKSZ GRÉJT TENK JÚ|A2|😊|Wow, it looks great, thank you.
+barber|férfifodrász, borbély|BÁRBÖ|B1|💈|I go to the barber once a month.
+`;
