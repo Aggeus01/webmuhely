@@ -73,7 +73,7 @@ function Svg(L, id) {
 }
 
 // betu -> szajforma: [nyitottsag 0..1, szelesseg 0.7..1.2]
-function Shape(ch) {
+export function Shape(ch) {
     if (!ch || /[\s.,!?;:]/.test(ch)) return [0.04, 1];
     ch = ch.toLowerCase();
     if ('a'.includes(ch)) return [0.85, 1.08];

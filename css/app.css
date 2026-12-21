@@ -655,3 +655,12 @@ button.lp-mega-head { background: none; border: 0; width: 100%; text-align: left
 .lp-talk-s:hover { background: #f1f3f5; }
 .lp-talk-s.cur { background: var(--yellow); }
 .lp-talk-en { color: #1d4ed8; }
+.lp-talk-think { display: inline-block; background: #e7f1ff; color: #1d4ed8; border-radius: 10px; padding: 0 8px; font-size: .85em; }
+
+/* rajzolt tanar tablaval: szeles kepernyon a bal oldali ures savban all, kulonben a lejatszo folott */
+.lp-tch-stage { margin-bottom: 12px; }
+.lp-tch { border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.12); background: #f4efe6; }
+.lp-tch-svg { display: block; width: 100%; height: auto; }
+@media (min-width: 1500px) {
+    .lp-tch-stage { position: fixed; left: 16px; top: 50%; transform: translateY(-50%); width: calc((100vw - 1000px) / 2 - 36px); max-width: 640px; z-index: 5; margin: 0; }
+}
