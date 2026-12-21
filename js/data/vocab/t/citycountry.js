@@ -1,0 +1,25 @@
+// citycountry. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+city life|városi élet|SZITI LÁJF|A2|🏙️|City life is exciting but tiring.
+country life|vidéki élet|KANTRI LÁJF|A2|🌾|I prefer country life.
+in the countryside|vidéken|IN DZSE KANTRISZÁJD|A2|🐄|They live in the countryside.
+peaceful|békés, nyugodt|PÍSZFUL|A2|🕊️|The village is very peaceful.|noisy
+crowded|zsúfolt|KRAUDID|A2|👥|The streets are crowded.|empty
+pollution|szennyezés|PÖLÚSN|B1|🏭|Air pollution is a problem in big cities.
+traffic jam|dugó|TREFIK DZSEM|A2|🚗|We were stuck in a traffic jam.
+public transport|tömegközlekedés|PABLIK TRENSZPÓRT|A2|🚌|Public transport is good in Budapest.
+nightlife|éjszakai élet|NÁJTLÁJF|B1|🌃|The nightlife here is amazing.
+cost of living|megélhetési költségek|KOSZT OV LIVING|B2|💸|The cost of living is high in London.
+job opportunities|munkalehetőségek|DZSOB OPÖTJÚNITIZ|B1|💼|There are more job opportunities in cities.
+facilities|létesítmények|FÖSZILITIZ|B2|🏟️|The town has good sports facilities.
+isolated|elszigetelt|ÁJSZÖLÉJTID|B2|🏝️|The farm is very isolated.
+community|közösség|KÖMJÚNITI|B1|🤝|There's a strong community in the village.
+commuter|ingázó|KÖMJÚTÖ|B2|🚆|Commuters fill the trains at 8 am.
+village|falu|VILIDZS|A1|🏡|I grew up in a small village.
+suburbs|külváros, agglomeráció|SZABÖRBZ|B1|🏘️|We moved to the suburbs.
+high-rise building|toronyház|HÁJ RÁJZ BILDING|B1|🏢|They live in a high-rise building.
+green spaces|zöldterületek|GRÍN SZPÉJSZIZ|B2|🌳|Cities need more green spaces.
+fast pace of life|gyors életritmus|FÁSZT PÉJSZ OV LÁJF|B2|⚡|I don't like the fast pace of life in the city.
+there's nothing to do|nincs mit csinálni|DZSERZ NASZING TU DU|A2|😴|Teenagers say there's nothing to do in the village.
+close to nature|közel a természethez|KLÓSZ TU NÉJCSÖ|B1|🌲|I love being close to nature.
+`;

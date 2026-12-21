@@ -1,0 +1,25 @@
+// highered. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+university|egyetem|JÚNIVÖRSZITI|A2|🏛️|She goes to university in Szeged.
+degree|diploma, végzettség|DIGRÍ|B1|🎓|He has a degree in law.
+bachelor's degree|alapdiploma (BA/BSc)|BECSÖLÖRZ DIGRÍ|B2|📜|A bachelor's degree takes three years.
+master's degree|mesterdiploma (MA/MSc)|MÁSZTÖRZ DIGRÍ|B2|📜|She's doing a master's degree.
+tuition fees|tandíj|TJÚISN FÍZ|B2|💷|Tuition fees are high in England.
+student loan|diákhitel|SZTJÚDENT LÓN|B2|🏦|I took out a student loan.
+graduate|végez, diplomát szerez; diplomás|GREDZSUÉJT|B1|🎓|She graduated in 2020.
+undergraduate|egyetemi hallgató (alapképzés)|ANDÖGREDZSUÖT|C1|🧑‍🎓|Undergraduate students live on campus.
+lecture|előadás|LEKCSÖ|B1|🎤|The lecture starts at 9.
+seminar|szeminárium|SZEMINÁR|B2|👥|We discuss the texts in the seminar.
+lecturer|egyetemi oktató|LEKCSÖRÖ|B1|👨‍🏫|Our lecturer is very funny.
+dissertation|szakdolgozat|DISZÖTÉJSN|C1|📘|I'm writing my dissertation on climate change.
+campus|egyetemi kampusz|KEMPÖSZ|B1|🏫|The campus has a big library.
+halls of residence|kollégium|HÓLZ OV REZIDENSZ|B2|🏢|First-year students live in halls of residence.
+scholarship|ösztöndíj|SZKOLÖSIP|B2|🏅|She got a scholarship to study in Oxford.
+apply to university|jelentkezik egyetemre|EPLÁJ TU JÚNIVÖRSZITI|B1|📝|I'm applying to three universities.
+entrance exam|felvételi vizsga|ENTRENSZ IGZEM|B1|📋|She passed the entrance exam.
+major in|szakra jár, szakirány|MÉJDZSÖR IN|B2|📚|He's majoring in economics.
+gap year|szabadév (érettségi után)|GEP JÍR|B2|🌍|I took a gap year before university.
+Erasmus exchange|Erasmus-csere|IREZMÖSZ IKSZCSÉJNDZS|B2|✈️|I spent a semester in Spain on an Erasmus exchange.
+semester|félév|SZIMESZTÖ|B1|📅|The second semester starts in February.
+credits|kreditek|KREDITSZ|B2|🔢|You need 180 credits to graduate.
+`;

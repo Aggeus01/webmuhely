@@ -1,0 +1,25 @@
+// fashion. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+fashionable|divatos|FESNÖBL|B1|👗|She's always fashionable.|old-fashioned
+old-fashioned|régimódi|ÓLD FESÖND|B1|👴|Those glasses are old-fashioned.|fashionable
+trendy|trendi|TRENDI|B1|🕶️|A trendy café.
+in fashion|divatban van|IN FESN|B1|📈|Wide trousers are in fashion again.|out of fashion
+out of fashion|kiment a divatból|AUT OV FESN|B1|📉|That colour is out of fashion.|in fashion
+designer clothes|márkás (tervezői) ruhák|DIZÁJNÖ KLÓDZSZ|B1|👜|She only wears designer clothes.
+fashion show|divatbemutató|FESN SÓ|A2|💃|A fashion show in Milan.
+catwalk|kifutó|KETVÓK|B2|🚶‍♀️|The models walked down the catwalk.
+second-hand|használt|SZEKÖND HEND|B1|♻️|I buy second-hand clothes.
+fast fashion|gyorsdivat|FÁSZT FESN|C1|🏭|Fast fashion is bad for the planet.
+outfit|szett, öltözék|AUTFIT|B1|👕|I love your outfit!
+match|illik (egymáshoz)|MECS|A2|🎨|Your shoes match your bag.
+suit|jól áll (valakinek)|SZÚT|B1|😍|Blue really suits you.
+fit|jó (méretre)|FIT|A2|📏|These jeans don't fit.
+dress up|kiöltözik|DRESZ AP|A2|🎩|We dressed up for the party.
+casual|hétköznapi, laza|KEZSUÖL|B1|👟|Casual clothes for the weekend.|formal
+formal|alkalmi, elegáns|FÓRMÖL|B1|🤵|A formal dinner.|casual
+accessories|kiegészítők|EKSZESZÖRIZ|B1|💍|Accessories make an outfit.
+vintage|vintage, régi stílusú|VINTIDZS|B2|📻|A vintage leather jacket.
+fashion victim|divatmajom|FESN VIKTIM|C1|🤡|He's a total fashion victim.
+dress code|öltözködési szabály|DRESZ KÓD|B2|📜|The dress code is smart casual.
+look good on|jól áll valakin|LUK GUD ON|A2|👌|That hat looks good on you.
+`;

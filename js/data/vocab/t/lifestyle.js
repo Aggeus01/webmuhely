@@ -1,0 +1,25 @@
+// lifestyle. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+healthy lifestyle|egészséges életmód|HELSZI LÁJFSZTÁJL|B1|🥗|A healthy lifestyle helps you live longer.
+balanced diet|kiegyensúlyozott étrend|BELÖNSZT DÁJÖT|B1|⚖️|Eat a balanced diet.
+junk food|gyorskaja, egészségtelen étel|DZSANK FÚD|A2|🍟|Stop eating junk food.
+cut down on sugar|kevesebb cukrot eszik|KAT DAUN ON SUGÖ|B2|🍬|I'm trying to cut down on sugar.
+give up smoking|leszokik a dohányzásról|GIV AP SZMÓKING|B1|🚭|My dad gave up smoking last year.
+get enough sleep|elég alszik|GET INAF SZLÍP|A2|😴|Make sure you get enough sleep.
+stay hydrated|elég folyadékot iszik|SZTÉJ HÁJDRÉJTID|B2|💧|Stay hydrated in hot weather.
+keep fit|formában tartja magát|KÍP FIT|A2|🏃|I swim to keep fit.
+sedentary lifestyle|ülő életmód|SZEDÖNTÖRI LÁJFSZTÁJL|C1|🛋️|Office workers often have a sedentary lifestyle.
+work out regularly|rendszeresen edz|VÖRK AUT REGJULÖLI|B1|🏋️|She works out regularly.
+mental health|mentális egészség|MENTL HELSZ|B1|🧠|Exercise is good for your mental health.
+cope with stress|megbirkózik a stresszel|KÓP VIDZS SZTRESZ|B2|🧘|Yoga helps me cope with stress.
+processed food|feldolgozott élelmiszer|PRÓSZESZT FÚD|B2|🥫|Avoid processed food.
+home-cooked meals|otthon főzött ételek|HÓM KUKT MÍLZ|B1|🍲|Home-cooked meals are healthier.
+fresh air|friss levegő|FRES ER|A2|🌳|Go out and get some fresh air.
+take the stairs|lépcsőzik (lift helyett)|TÉJK DZSE SZTERZ|A2|🪜|Take the stairs instead of the lift.
+skip breakfast|kihagyja a reggelit|SZKIP BREKFESZT|B1|⏭️|Don't skip breakfast.
+eat in moderation|mértékkel eszik|ÍT IN MODÖRÉJSN|C1|🍰|You can eat cake, but in moderation.
+bad habit|rossz szokás|BED HEBIT|A2|🙈|Biting your nails is a bad habit.
+break a habit|leszokik egy szokásról|BRÉJK E HEBIT|B2|⛓️|It's hard to break a habit.
+wellbeing|jóllét|VELBÍING|C1|🌻|Employers care about staff wellbeing.
+check-up|kivizsgálás|CSEK AP|B1|🩺|Go for a check-up once a year.
+`;

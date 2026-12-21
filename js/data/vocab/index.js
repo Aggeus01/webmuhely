@@ -17,10 +17,12 @@ export const VOCAB_GROUPS = [
         { id: 'gestures', name: 'Mozdulatok, testbeszéd', emoji: '🤷' },
         { id: 'mind', name: 'Gondolkodás, emlékezet', emoji: '💭' },
         { id: 'health', name: 'Egészség, orvos', emoji: '🩺' },
+        { id: 'lifestyle', name: 'Egészséges életmód', emoji: '🥗' },
         { id: 'feelings', name: 'Érzések, jellem', emoji: '😊' },
         { id: 'feelphr', name: 'Érzések kifejezése (mondatok)', emoji: '😤' },
         { id: 'daily', name: 'Napi rutin, gyakori igék', emoji: '🔁' },
         { id: 'clothes', name: 'Ruhák, kiegészítők', emoji: '👕' },
+        { id: 'fashion', name: 'Divat', emoji: '👗' },
         { id: 'beauty', name: 'Szépségápolás, haj, smink', emoji: '💄' },
         { id: 'toiletries', name: 'Tisztálkodás, piperecikkek', emoji: '🧴' },
         { id: 'hairdresser', name: 'Fodrásznál (mondatok)', emoji: '💇' },
@@ -71,6 +73,7 @@ export const VOCAB_GROUPS = [
     ] },
     { group: 'Város, utazás', items: [
         { id: 'city', name: 'Város, épületek', emoji: '🏙️' },
+        { id: 'citycountry', name: 'Város vagy vidék', emoji: '🏘️' },
         { id: 'signs', name: 'Feliratok, táblák', emoji: '🪧' },
         { id: 'transport', name: 'Közlekedés', emoji: '🚌' },
         { id: 'driving', name: 'Autózás, vezetés', emoji: '🚗' },
@@ -86,6 +89,7 @@ export const VOCAB_GROUPS = [
     ] },
     { group: 'Tanulás, munka, szabadidő', items: [
         { id: 'school', name: 'Iskola, tanulás', emoji: '🎒' },
+        { id: 'highered', name: 'Egyetem, felsőoktatás', emoji: '🎓' },
         { id: 'classroom', name: 'Az órán (mondatok)', emoji: '🧑‍🏫' },
         { id: 'stationery', name: 'Írószerek, iskolaszerek', emoji: '✏️' },
         { id: 'study', name: 'Tanulási technikák, vizsgázás', emoji: '📝' },
