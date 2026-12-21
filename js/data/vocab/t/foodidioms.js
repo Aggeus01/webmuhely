@@ -1,0 +1,25 @@
+// foodidioms. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+the apple of my eye|a szemem fénye|DZSI EPL OV MÁJ ÁJ|C1|🍎|My daughter is the apple of my eye.
+bring home the bacon|ő keresi a kenyérre valót|BRING HÓM DZSE BÉJKÖN|C1|🥓|Who brings home the bacon in your family?
+butter someone up|hízeleg valakinek|BATÖ SZAMVAN AP|C1|🧈|He's buttering up the boss.
+go bananas|megőrül, bepörög|GÓ BÖNÁNÖZ|B2|🍌|The fans went bananas when they scored.
+a bad egg|rossz ember|E BED EG|C1|🥚|Stay away from him, he's a bad egg.
+cry over spilt milk|a kiömlött tej felett sír|KRÁJ ÓVÖ SZPILT MILK|B2|🥛|It's done. Don't cry over spilt milk.
+have bigger fish to fry|fontosabb dolga is van|HEV BIGÖ FIS TU FRÁJ|C1|🐟|I can't worry about that, I have bigger fish to fry.
+in a pickle|pácban, bajban|IN E PIKL|C1|🥒|I locked my keys in the car. I'm in a pickle.
+spill the beans|kikotyog (titkot)|SZPIL DZSE BÍNZ|B2|🫘|Come on, spill the beans! Who is he?
+take something with a pinch of salt|fenntartással kezel|TÉJK SZAMSZING VIDZS E PINCS OV SZÓLT|C1|🧂|Take his stories with a pinch of salt.
+the icing on the cake|hab a tortán|DZSI ÁJSZING ON DZSE KÉJK|B2|🎂|We won, and the icing on the cake was meeting the stars.
+a piece of cake|gyerekjáték, könnyű|E PÍSZ OV KÉJK|B1|🍰|The test was a piece of cake.
+cool as a cucumber|hidegvérű, nyugodt|KÚL EZ E KJÚKAMBÖ|B2|🥒|She was as cool as a cucumber in the interview.
+not my cup of tea|nem az én világom|NOT MÁJ KAP OV TÍ|B2|🍵|Opera is not my cup of tea.
+sell like hot cakes|kapkodják, mint a cukrot|SZEL LÁJK HOT KÉJKSZ|C1|🥞|The new phone is selling like hot cakes.
+food for thought|elgondolkodtató|FÚD FÓR SZÓT|C1|🧠|The lecture gave me food for thought.
+a couch potato|tévé előtt ülő lusta ember|E KAUCS PÖTÉJTÓ|B2|🥔|Don't be a couch potato, let's go out!
+half-baked|félig átgondolt|HÁF BÉJKT|C1|🍞|It's a half-baked idea.
+eat like a bird|keveset eszik|ÍT LÁJK E BÖRD|B2|🐦|She eats like a bird.
+eat like a horse|sokat eszik|ÍT LÁJK E HÓRSZ|B2|🐴|My son eats like a horse.
+the best thing since sliced bread|a legnagyobb találmány|DZSE BESZT SZING SZINSZ SZLÁJSZT BRED|C1|🍞|He thinks his new app is the best thing since sliced bread.
+a hot potato|kényes téma|E HOT PÖTÉJTÓ|C1|🥔|Immigration is a political hot potato.
+`;
