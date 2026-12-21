@@ -1,0 +1,25 @@
+// permission. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+May I come in?|Bejöhetek?|MÉJ ÁJ KAM IN|A2|🚪|May I come in?
+Can I sit here?|Leülhetek ide?|KEN ÁJ SZIT HÍR|A1|🪑|Excuse me, can I sit here?
+Is it OK if I ...?|Nem baj, ha ...?|IZ IT ÓKÉJ IF ÁJ|A2|👌|Is it OK if I open the window?
+Do you mind if I smoke?|Zavar, ha rágyújtok?|DU JÚ MÁJND IF ÁJ SZMÓK|B1|🚬|Do you mind if I smoke?
+Go ahead.|Csak nyugodtan.|GÓ EHED|B1|👉|"Can I use your phone?" "Go ahead."
+Of course.|Persze.|OV KÓRSZ|A1|✅|"Can I come?" "Of course."
+Feel free to ...|Nyugodtan ...|FÍL FRÍ TU|B1|🆓|Feel free to call me any time.
+I'd rather you didn't.|Jobb szeretném, ha nem.|ÁJD RÁDZSÖ JÚ DIDNT|B2|🙅|"Can I smoke?" "I'd rather you didn't."
+You're not allowed to ...|Nem szabad ...|JÚR NOT ELAUD TU|B1|⛔|You're not allowed to park here.
+It's forbidden.|Tilos.|ITSZ FÖRBIDN|B1|🚫|Taking photos is forbidden.
+Am I allowed to ...?|Szabad ...?|EM ÁJ ELAUD TU|B1|❓|Am I allowed to bring my dog?
+Could I possibly ...?|Esetleg ... lehetne?|KUD ÁJ POSZIBLI|B2|🎩|Could I possibly leave early today?
+I'm afraid not.|Sajnos nem.|ÁJM EFRÉJD NOT|B1|😐|"Can I pay later?" "I'm afraid not."
+Certainly.|Hogyne.|SZÖRTNLI|B1|🙂|"May I see the menu?" "Certainly."
+Help yourself.|Vegyél nyugodtan.|HELP JÓRSZELF|A2|🍪|There's cake in the kitchen. Help yourself.
+Can I have a look?|Megnézhetem?|KEN ÁJ HEV E LUK|A2|👀|Is that your new phone? Can I have a look?
+Is smoking allowed here?|Szabad itt dohányozni?|IZ SZMÓKING ELAUD HÍR|B1|🚭|Is smoking allowed here?
+You can't do that.|Ezt nem teheted.|JÚ KÁNT DU DZSET|A2|✋|You can't do that in a museum!
+Please don't touch.|Kérjük, ne nyúljon hozzá.|PLÍZ DÓNT TACS|A2|🖐️|Please don't touch the paintings.
+Would it be possible to ...?|Lehetséges lenne, hogy ...?|VUD IT BÍ POSZIBL TU|B2|🤔|Would it be possible to change rooms?
+Not at all.|Egyáltalán nem (bánom).|NOT ET ÓL|B1|😊|"Do you mind?" "Not at all."
+No way!|Szó sem lehet róla!|NÓ VÉJ|A2|🙅|"Can I borrow your car?" "No way!"
+`;
