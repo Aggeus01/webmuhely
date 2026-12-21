@@ -1,0 +1,25 @@
+// romance. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+fall in love|beleszeret|FÓL IN LAV|A2|💘|They fell in love in Paris.
+first date|első randi|FÖRSZT DÉJT|A2|🌹|Where did you go on your first date?
+ask someone out|randira hív|ÁSZK SZAMVAN AUT|B1|💌|He finally asked her out.
+crush|belezúgás, plátói szerelem|KRAS|B1|😳|I've got a crush on my neighbour.
+flirt|flörtöl|FLÖRT|B1|😉|Stop flirting with the waiter!
+kiss|csók; megcsókol|KISZ|A1|💋|He kissed her goodnight.
+hug|ölelés; megölel|HAG|A1|🤗|Give me a hug.
+romantic|romantikus|RÓMENTIK|A2|🕯️|A romantic dinner for two.
+soulmate|lelki társ|SZÓLMÉJT|B2|💞|I think he's my soulmate.
+love at first sight|szerelem első látásra|LAV ET FÖRSZT SZÁJT|B1|😍|It was love at first sight.
+heartbroken|összetört szívű|HÁRTBRÓKN|B2|💔|She was heartbroken when he left.
+jealous|féltékeny|DZSELÖSZ|B1|😒|He gets jealous easily.
+break up with|szakít valakivel|BRÉJK AP VIDZS|B1|💔|She broke up with him last week.
+get back together|újra összejön|GET BEK TÖGEDZSÖ|B2|🔄|They got back together after a year.
+blind date|vakrandi|BLÁJND DÉJT|B2|🙈|My friend set me up on a blind date.
+candlelit dinner|gyertyafényes vacsora|KENDLLIT DINÖ|B2|🕯️|They had a candlelit dinner.
+sweetheart|kedvesem|SZVÍTHÁRT|B1|💕|Goodnight, sweetheart.
+propose|megkéri a kezét|PRÖPÓZ|B1|💍|He proposed on one knee.
+long-distance relationship|távkapcsolat|LONG DISZTENSZ RILÉJSNSIP|B2|✈️|They're in a long-distance relationship.
+butterflies|izgatottság (pillangók a gyomorban)|BATÖFLÁJZ|B2|🦋|I get butterflies when I see him.
+love letter|szerelmes levél|LAV LETÖ|A2|💌|She kept all his love letters.
+fall head over heels|fülig beleszeret|FÓL HED ÓVÖ HÍLZ|C1|😵‍💫|He fell head over heels for her.
+`;
