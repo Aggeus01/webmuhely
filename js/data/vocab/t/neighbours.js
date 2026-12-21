@@ -1,0 +1,25 @@
+// neighbours. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+next-door neighbour|közvetlen szomszéd|NEKSZT DÓR NÉJBÖ|A2|🏠|Our next-door neighbour is very kind.
+Could you keep the noise down?|Lehetne kicsit halkabban?|KUD JÚ KÍP DZSE NOJZ DAUN|B1|🔇|Could you keep the noise down, please?
+Can I borrow some sugar?|Kölcsönkérhetek egy kis cukrot?|KEN ÁJ BORÓ SZAM SUGÖ|A2|🍬|Hi, can I borrow some sugar?
+Could you water my plants?|Meglocsolnád a virágaimat?|KUD JÚ VÓTÖ MÁJ PLÁNTSZ|A2|🪴|Could you water my plants while I'm away?
+Your dog keeps barking.|A kutyád folyton ugat.|JÓR DOG KÍPSZ BÁRKING|B1|🐕|I'm sorry, but your dog keeps barking.
+We're having a party on Saturday.|Szombaton bulit tartunk.|VÍR HEVING E PÁRTI ON SZETÖDÉJ|A2|🎉|We're having a party on Saturday. Sorry for the noise!
+Could you take in a parcel for me?|Átvennél nekem egy csomagot?|KUD JÚ TÉJK IN E PÁRSZL FÓR MÍ|B1|📦|Could you take in a parcel for me tomorrow?
+keep an eye on the house|figyel a házra|KÍP EN ÁJ ON DZSE HAUSZ|B1|👀|Can you keep an eye on the house?
+friendly|barátságos|FRENDLI|A1|😊|Our neighbours are very friendly.|unfriendly
+nosy|kíváncsiskodó|NÓZI|B2|👃|The old lady upstairs is a bit nosy.
+get on well with|jól kijön valakivel|GET ON VEL VIDZS|B1|🤝|We get on well with our neighbours.
+fall out with|összevész valakivel|FÓL AUT VIDZS|B2|😠|They fell out with the neighbours over the fence.
+block of flats|panelház, társasház|BLOK OV FLETSZ|A2|🏢|We live in a block of flats.
+residents' meeting|lakógyűlés|REZIDENTSZ MÍTING|C1|👥|There's a residents' meeting tonight.
+shared garden|közös kert|SERD GÁRDN|B1|🌳|We have a shared garden.
+parking space|parkolóhely|PÁRKING SZPÉJSZ|A2|🅿️|Someone took my parking space.
+welcome to the neighbourhood|üdv a környéken|VELKAM TU DZSE NÉJBÖHUD|B1|👋|Hi! Welcome to the neighbourhood.
+pop round|átugrik (látogatóba)|POP RAUND|B2|🚪|Pop round for coffee any time.
+look out for each other|vigyáznak egymásra|LUK AUT FÓR ÍCS ADZSÖ|B2|🤗|Neighbours here look out for each other.
+noise complaint|zajpanasz|NOJZ KOMPLÉJNT|B2|📢|We got a noise complaint.
+caretaker|gondnok, házmester|KERTÉJKÖ|B1|🔧|Ask the caretaker to fix the light.
+I've just moved in.|Most költöztem ide.|ÁJV DZSASZT MÚVD IN|A2|📦|Hello, I've just moved in next door.
+`;
