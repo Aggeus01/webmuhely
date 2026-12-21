@@ -3,6 +3,7 @@ import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { FEATURES } from '../features.js';
+import { modifyGate } from '../modify.js';
 
 // alapertelmezett AI-korlatok (ugyanaz, mint a supabase/ai-koltseg.sql kezdo beallitasa); -1 = korlatlan
 export const AI_DEFAULTS = {
@@ -96,29 +97,27 @@ export async function viewSettings(main) {
             <div class="small text-muted mt-2">A költség becslés a tokenszámokból (Gemini 3.8 Flash: $${pin} / 1M bemenő, $${pout} / 1M kimenő token). A pontos összeget a Google AI Studio számlázási oldala mutatja.</div>
         </div>
 
-        <div class="lp-box"><h3 class="h6 fw-bold"><i class="fa-solid fa-gauge text-danger me-1"></i>AI-keretek (naponta, fejenként)</h3>
+        <div class="lp-box" id="lp_g_ai"><h3 class="h6 fw-bold"><i class="fa-solid fa-gauge text-danger me-1"></i>AI-keretek (naponta, fejenként)</h3>
             <p class="small text-muted mb-2">Üres mező vagy -1 = korlátlan, 0 = tiltva. Ha valaki eléri a keretét, kedves üzenetet kap, és másnap folytathatja. A „kb. ár” egy átlagos kérés becsült költsége.</p>
             <div class="d-flex align-items-center gap-2 mb-2"><label class="small fw-bold" for="lp_budget">Havi költségplafon (USD):</label><input type="number" min="0" step="1" class="form-control form-control-sm" style="width:110px" id="lp_budget" value="${esc(ai.budget_usd)}"><span class="small text-muted">0 = nincs plafon</span></div>
             <div class="table-responsive"><table class="table table-sm align-middle small mb-2"><thead><tr><th>Funkció</th><th>kb. ár / db</th>${ROLES.map(([, n]) => `<th style="width:110px">${n}</th>`).join('')}</tr></thead><tbody>
                 ${AI_MODES.map(([k, n, tok]) => `<tr><td>${esc(n)}</td><td class="text-muted">${tok ? Usd(Est(tok)) : ''}</td>${ROLES.map(([r]) => `<td><input type="number" min="-1" class="form-control form-control-sm" data-ai="${r}.${k}" value="${ai.roles[r][k] ?? ''}" placeholder="korlátlan"></td>`).join('')}</tr>`).join('')}
             </tbody></table></div>
             <div class="small text-muted mb-2">Egy AI-könyv A1-en (12 fejezet, 10 000 szó) kb. ${Usd(Est([700, 1800]) + 12 * Est([2200, 1700]))}, C1-en (26 fejezet, 60 000 szó) kb. ${Usd(Est([700, 2200]) + 26 * Est([3000, 3600]))}, egy olvasmány kb. ${Usd(Est([600, 2500]))}, egy szövegjavítás kb. ${Usd(Est([1500, 1500]))}. Egy szó jelentése csak egyszer kerül pénzbe: utána a közös szótárból jön.</div>
-            <button class="btn btn-lp btn-sm" id="lp_ai_save"><i class="fa-solid fa-floppy-disk me-1"></i>AI-keretek mentése</button>
         </div>
 
-        <div class="lp-box" id="lp_plans_box"><h3 class="h6 fw-bold"><i class="fa-solid fa-layer-group text-danger me-1"></i>Előfizetési csomagok</h3>
+        <div class="lp-box" id="lp_g_plans"><h3 class="h6 fw-bold"><i class="fa-solid fa-layer-group text-danger me-1"></i>Előfizetési csomagok</h3>
             <p class="small text-muted mb-2">A csomagok mondják meg, ki mit lát és mennyi AI-t használhat. Fizetés még nincs: a csomagot te rendeled hozzá a felhasználóhoz, akinek nincs, az az <b>alapértelmezett</b> csomagban van. Ha egy csomagban kikapcsolsz egy menüpontot, a csomag tagjai nem látják. Az AI-keret üresen hagyva a szerepkör szerinti keret. A tanár és diák szerepkör a jogosultságokat adja (pl. Tanári oldal), az admin mindig mindent lát.</p>
             <div id="lp_plans"></div>
         </div>
 
-        <div class="lp-box"><h3 class="h6 fw-bold"><i class="fa-solid fa-chalkboard-user text-danger me-1"></i>Tanári anyagok jóváhagyása</h3>
+        <div class="lp-box" id="lp_g_tc"><h3 class="h6 fw-bold"><i class="fa-solid fa-chalkboard-user text-danger me-1"></i>Tanári anyagok jóváhagyása</h3>
             <p class="small text-muted mb-2">A tanárok a Szerkesztőben bármikor új anyagot vehetnek fel (szólista, nyelvtan, olvasmány, hallás, levél, vizsgafeladat, reel, könyv). Alapból ezek jóváhagyásra várnak, és a Közös feladatbankban hagyhatod jóvá őket. Ha megbízol a tanáraidban, itt beállíthatod, hogy az anyaguk rögtön megjelenjen.</p>
             <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="lp_tc_auto" ${app.content?.teacher_autoapprove ? 'checked' : ''}><label class="form-check-label" for="lp_tc_auto">A tanárok anyaga jóváhagyás nélkül, rögtön megjelenik</label></div>
-            <button class="btn btn-lp btn-sm" id="lp_tc_save"><i class="fa-solid fa-floppy-disk me-1"></i>Mentés</button>
-            <span class="small text-muted ms-2">Ehhez le kell futtatni a supabase/tanari-tartalom.sql fájlt.</span>
+            <span class="small text-muted">Ehhez le kell futtatni a supabase/tanari-tartalom.sql fájlt.</span>
         </div>
 
-        <div class="lp-box"><h3 class="h6 fw-bold"><i class="fa-solid fa-moon text-danger me-1"></i>Automatikus tartalomgyártás (éjszakánként)</h3>
+        <div class="lp-box" id="lp_g_auto"><h3 class="h6 fw-bold"><i class="fa-solid fa-moon text-danger me-1"></i>Automatikus tartalomgyártás (éjszakánként)</h3>
             <p class="small text-muted mb-2">Ha be van kapcsolva, az AI minden éjjel magától új anyagot ír a közös bankba, a kiválasztott szinteken körbe-körbe: olvasmányokat, hallás- és vizsgafeladatokat, levélfeladatokat, és néhány naponta egy teljes könyvet (fejezetenként, több éjszaka alatt is). Minden rögtön jóváhagyott, a neved alatt jelenik meg, és a költsége a te AI-használatodhoz számít. A havi plafon 85%-a felett leáll, hogy a tanulóknak is maradjon.</p>
             <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="lp_auto_on" ${auto.on ? 'checked' : ''}><label class="form-check-label fw-bold" for="lp_auto_on">Bekapcsolva</label></div>
             <div class="row g-2 mb-2">
@@ -127,17 +126,16 @@ export async function viewSettings(main) {
                 <div class="col-md-9"><label class="small text-muted d-block">Szintek</label>${['A1', 'A2', 'B1', 'B2', 'C1'].map(l => `<label class="me-3 small"><input type="checkbox" class="form-check-input me-1" data-autolv="${l}" ${auto.levels.includes(l) ? 'checked' : ''}>${l}</label>`).join('')}</div>
             </div>
             <div class="small text-muted mb-2" id="lp_auto_est"></div>
-            <button class="btn btn-lp btn-sm" id="lp_auto_save"><i class="fa-solid fa-floppy-disk me-1"></i>Mentés</button>
             <details class="mt-3"><summary class="small fw-bold">Egyszeri beállítás a Supabase-ben (enélkül nem indul el)</summary>
                 <ol class="small mt-2 mb-0">
                     <li>Edge Functions → <b>hyper-processor</b>: másold be az új kódot (supabase/functions/ai/index.ts), és telepítsd újra.</li>
                     <li>Edge Functions → Secrets: legyen egy <code>CRON_SECRET</code> nevű titok (egy hosszú, tetszőleges jelszó). Ha a heti e-mailhez már felvetted, ugyanaz jó.</li>
                     <li>Integrations → Cron → Create job: név <code>linguaport-autogen</code>, ütemezés <code>*/5 0-4 * * *</code> (UTC, azaz éjjel 1 és 6 óra között 5 percenként), típus <b>Supabase Edge Function</b>, függvény <b>hyper-processor</b>, metódus POST, fejléc <code>x-cron-secret</code> = a CRON_SECRET értéke, törzs <code>{}</code>.</li>
-                    <li>Itt kapcsold be, és mentsd el. Minden hívás egy lépést tesz (egy anyag vagy egy könyvfejezet), egy éjszaka kb. 60 lépés.</li>
+                    <li>Itt nyomd meg a Módosítás gombot, kapcsold be, és mentsd el. Minden hívás egy lépést tesz (egy anyag vagy egy könyvfejezet), egy éjszaka kb. 60 lépés.</li>
                 </ol></details>
         </div>
 
-        <div class="lp-box"><h3 class="h6 fw-bold"><i class="fa-solid fa-eye text-danger me-1"></i>Menüpontok láthatósága szerepkör szerint</h3>
+        <div class="lp-box" id="lp_g_mod"><h3 class="h6 fw-bold"><i class="fa-solid fa-eye text-danger me-1"></i>Menüpontok láthatósága szerepkör szerint</h3>
             <p class="small text-muted mb-2">Mit lásson a diák és a tanár. Az admin mindent lát. Ami ki van kapcsolva, eltűnik a menüből, és a címe sem nyitható meg. Egy-egy felhasználónak lent külön is beállíthatod.</p>
             <div class="table-responsive"><table class="table table-sm align-middle small mb-2"><thead><tr><th>Funkció</th><th class="text-center">Diák</th><th class="text-center">Tanár</th></tr></thead><tbody>
                 ${FEATURES.map(f => `<tr><td><i class="fa-solid ${f.icon} me-1 text-muted"></i>${esc(f.label)}</td>${['student', 'teacher'].map(r => {
@@ -145,29 +143,30 @@ export async function viewSettings(main) {
                     return `<td class="text-center">${na ? '<span class="text-muted">–</span>' : `<input type="checkbox" class="form-check-input" data-mod="${r}.${f.id}" ${modules[r][f.id] === false ? '' : 'checked'}>`}</td>`;
                 }).join('')}</tr>`).join('')}
             </tbody></table></div>
-            <button class="btn btn-lp btn-sm" id="lp_mod_save"><i class="fa-solid fa-floppy-disk me-1"></i>Láthatóság mentése</button>
         </div>
 
         <div class="lp-box"><h3 class="h6 fw-bold"><i class="fa-solid fa-user-pen text-danger me-1"></i>Egyéni beállítás egy felhasználónak</h3>
-            <p class="small text-muted mb-2">Felülírja a szerepköre szerinti beállítást (pl. egy diák több könyvet írathat, vagy nem látja a Reels-t).</p>
+            <p class="small text-muted mb-2">Felülírja a szerepköre szerinti beállítást (pl. egy diák több könyvet írathat, vagy nem látja a Reels-t). Válaszd ki a felhasználót, aztán Módosítás.</p>
             <select class="form-select form-select-sm mb-2" style="max-width:340px" id="lp_ou"><option value="">Válassz felhasználót…</option>${users.filter(u => u.role !== 'admin').map(u => `<option value="${esc(u.id)}">${esc(u.full_name || u.email)} (${u.role === 'teacher' ? 'tanár' : 'diák'})${overrides.some(o => o.user_id === u.id) ? ' ★' : ''}</option>`).join('')}</select>
-            <div id="lp_oed"></div>
+            <div id="lp_g_ou" class="d-none border rounded p-2"><div id="lp_oed"></div></div>
             ${overrides.length ? `<div class="small mt-2"><b>Egyéni beállításuk van:</b> ${overrides.map(o => esc(nameOf(o.user_id))).join(', ')}</div>` : ''}
         </div></div>`;
 
     const Num = (v) => { const t = String(v).trim(); return t === '' ? -1 : Math.max(-1, Math.round(Number(t))); };
-    main.querySelector('#lp_ai_save').addEventListener('click', async () => {
+    const Done = (msg) => { toast(msg); viewSettings(main); };
+    const Again = () => viewSettings(main);
+    modifyGate(main.querySelector('#lp_g_ai'), { resource: 'settings.ai', label: 'Beállítások › AI-keretek', onCancel: Again, onSave: async () => {
         const roles = { student: {}, teacher: {}, admin: {} };
         main.querySelectorAll('[data-ai]').forEach(i => { const [r, k] = i.dataset.ai.split('.'); roles[r][k] = Num(i.value); });
-        try { await store.appSettingsSave({ ...app, ai: { budget_usd: Math.max(0, Number(main.querySelector('#lp_budget').value) || 0), roles } }); toast('AI-keretek elmentve.'); viewSettings(main); }
-        catch (e) { toast(e.message, 4000); }
-    });
-    main.querySelector('#lp_mod_save').addEventListener('click', async () => {
+        await store.appSettingsPatch({ ai: { budget_usd: Math.max(0, Number(main.querySelector('#lp_budget').value) || 0), roles } });
+        Done('AI-keretek elmentve.');
+    } });
+    modifyGate(main.querySelector('#lp_g_mod'), { resource: 'settings.modules', label: 'Beállítások › Menüpontok láthatósága', onCancel: Again, onSave: async () => {
         const mods = { student: {}, teacher: {} };
         main.querySelectorAll('[data-mod]').forEach(i => { const [r, k] = i.dataset.mod.split('.'); if (!i.checked) mods[r][k] = false; });
-        try { await store.appSettingsSave({ ...app, ai: app.ai || AI_DEFAULTS, modules: mods }); toast('Láthatóság elmentve.'); viewSettings(main); }
-        catch (e) { toast(e.message, 4000); }
-    });
+        await store.appSettingsPatch({ modules: mods }, { ai: AI_DEFAULTS });
+        Done('Láthatóság elmentve.');
+    } });
 
     // ---- automatikus gyartas ----
     const AutoRead = () => ({
@@ -184,25 +183,23 @@ export async function viewSettings(main) {
     };
     main.querySelectorAll('[data-auto], #lp_auto_book').forEach(i => i.addEventListener('input', AutoEst));
     AutoEst();
-    main.querySelector('#lp_auto_save').addEventListener('click', async () => {
+    modifyGate(main.querySelector('#lp_g_auto'), { resource: 'settings.autogen', label: 'Beállítások › Automatikus tartalomgyártás', onCancel: Again, onSave: async () => {
         const a = AutoRead();
-        if (!a.levels.length) { toast('Jelölj be legalább egy szintet.'); return; }
-        try { await store.appSettingsSave({ ...app, ai: app.ai || AI_DEFAULTS, autogen: a }); toast(a.on ? 'Elmentve. Az éjszakai gyártás be van kapcsolva.' : 'Elmentve.'); viewSettings(main); }
-        catch (e) { toast(e.message, 4000); }
-    });
-    main.querySelector('#lp_tc_save')?.addEventListener('click', async () => {
+        if (!a.levels.length) throw new Error('Jelölj be legalább egy szintet.');
+        await store.appSettingsPatch({ autogen: a }, { ai: AI_DEFAULTS });
+        Done(a.on ? 'Elmentve. Az éjszakai gyártás be van kapcsolva.' : 'Elmentve.');
+    } });
+    modifyGate(main.querySelector('#lp_g_tc'), { resource: 'settings.content', label: 'Beállítások › Tanári anyagok jóváhagyása', onCancel: Again, onSave: async () => {
         const on = main.querySelector('#lp_tc_auto').checked;
-        try { await store.appSettingsSave({ ...app, ai: app.ai || AI_DEFAULTS, content: { ...(app.content || {}), teacher_autoapprove: on } }); toast(on ? 'Elmentve: a tanárok anyaga rögtön megjelenik.' : 'Elmentve: a tanárok anyaga jóváhagyásra vár.'); viewSettings(main); }
-        catch (e) { toast(e.message, 4000); }
-    });
+        const fresh = await store.appSettingsGet().catch(() => null);
+        await store.appSettingsPatch({ content: { ...((fresh || app).content || {}), teacher_autoapprove: on } }, { ai: AI_DEFAULTS });
+        Done(on ? 'Elmentve: a tanárok anyaga rögtön megjelenik.' : 'Elmentve: a tanárok anyaga jóváhagyásra vár.');
+    } });
 
     // ---- elofizetesi csomagok ----
     const PB = main.querySelector('#lp_plans');
     const Slug = (t) => (String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'csomag').slice(0, 30);
-    const SavePlans = async (msg) => {
-        try { await store.appSettingsSave({ ...app, ai: app.ai || AI_DEFAULTS, plans, default_plan: defPlan }); toast(msg); viewSettings(main); }
-        catch (e) { toast(e.message, 4000); }
-    };
+    const uplan = {}; // csomag-hozzarendelesek, amik a Menteskor mennek el
     const Collect = () => {
         PB.querySelectorAll('[data-pname]').forEach(i => { const p = plans[+i.dataset.pname]; if (p) p.name = i.value.trim() || p.name; });
         const d = PB.querySelector('input[name=lp_pdef]:checked'); if (d) defPlan = d.value;
@@ -217,7 +214,8 @@ export async function viewSettings(main) {
             PB.querySelector('#lp_plans_make').addEventListener('click', () => {
                 plans = [{ id: 'ingyenes', name: 'Ingyenes', modules: {}, ai: {} }, { id: 'alap', name: 'Alap', modules: {}, ai: {} }, { id: 'premium', name: 'Prémium', modules: {}, ai: {} }];
                 defPlan = 'premium';
-                SavePlans('Csomagok létrehozva. Most mindenki a Prémium csomagban van, minden be van kapcsolva.');
+                RenderPlans();
+                toast('Csomagok előkészítve (mindenki a Prémiumban, minden bekapcsolva). A Mentés gombbal véglegesítsd.', 5000);
             });
             return;
         }
@@ -230,16 +228,14 @@ export async function viewSettings(main) {
                 <tr><td colspan="${plans.length + 1}" class="fw-bold bg-light">AI-keret naponta (üres = szerepkör szerint, 0 = tiltva, -1 = korlátlan)</td></tr>
                 ${AI_MODES.map(([m, n]) => `<tr><td>${esc(n)}</td>${plans.map((p, k) => `<td><input type="number" min="-1" class="form-control form-control-sm" data-pai="${k}|${m}" value="${p.ai?.[m] ?? ''}" placeholder="szerepkör"></td>`).join('')}</tr>`).join('')}
             </tbody></table></div>
-            <div class="d-flex flex-wrap gap-2 mb-3"><button class="btn btn-lp btn-sm" id="lp_plans_save"><i class="fa-solid fa-floppy-disk me-1"></i>Csomagok mentése</button>
-                <button class="btn btn-outline-secondary btn-sm" id="lp_plans_add"><i class="fa-solid fa-plus me-1"></i>Új csomag</button></div>
+            <div class="d-flex flex-wrap gap-2 mb-3"><button class="btn btn-outline-secondary btn-sm" id="lp_plans_add"><i class="fa-solid fa-plus me-1"></i>Új csomag</button></div>
             <details><summary class="small fw-bold">Ki melyik csomagban van?</summary>
                 <table class="table table-sm small mt-2 mb-0"><tbody>${users.filter(u => u.role !== 'admin').map(u => {
                     const o = overrides.find(x => x.user_id === u.id) || {};
                     return `<tr><td>${esc(u.full_name || u.email)} <span class="text-muted">(${u.role === 'teacher' ? 'tanár' : 'diák'})</span></td><td style="width:220px"><select class="form-select form-select-sm" data-uplan="${esc(u.id)}">
                         <option value="">alapértelmezett (${esc((plans.find(p => p.id === defPlan) || {}).name || '')})</option>
-                        ${plans.map(p => `<option value="${esc(p.id)}" ${o.plan === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></td></tr>`;
+                        ${plans.map(p => `<option value="${esc(p.id)}" ${((u.id in uplan) ? uplan[u.id] : o.plan) === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></td></tr>`;
                 }).join('')}</tbody></table></details>`;
-        PB.querySelector('#lp_plans_save').addEventListener('click', () => { Collect(); SavePlans('Csomagok elmentve.'); });
         PB.querySelector('#lp_plans_add').addEventListener('click', () => {
             Collect();
             let id = Slug('csomag-' + (plans.length + 1)); while (plans.some(p => p.id === id)) id += 'x';
@@ -253,40 +249,57 @@ export async function viewSettings(main) {
             RenderPlans();
             toast(`A(z) „${gone.name}” csomag törölve. Mentsd el; a tagjai az alapértelmezett csomagba kerülnek.`, 4000);
         }));
-        PB.querySelectorAll('[data-uplan]').forEach(sel => sel.addEventListener('change', async () => {
-            const uid = sel.dataset.uplan, o = overrides.find(x => x.user_id === uid) || { ai: {}, modules: {} };
-            try { await store.userSettingsSave(uid, o.ai || {}, o.modules || {}, sel.value || null); o.plan = sel.value || null; if (!overrides.includes(o)) overrides.push({ ...o, user_id: uid }); toast('Csomag beállítva.'); }
-            catch (e) { toast(e.message, 5000); }
-        }));
+        PB.querySelectorAll('[data-uplan]').forEach(sel => sel.addEventListener('change', () => { uplan[sel.dataset.uplan] = sel.value || null; }));
     };
     RenderPlans();
+    modifyGate(main.querySelector('#lp_g_plans'), { resource: 'settings.plans', label: 'Beállítások › Előfizetési csomagok', onCancel: Again, onSave: async () => {
+        if (plans.length) Collect();
+        await store.appSettingsPatch({ plans, default_plan: defPlan }, { ai: AI_DEFAULTS });
+        for (const [uid, plan] of Object.entries(uplan)) {
+            const o = overrides.find(x => x.user_id === uid) || { ai: {}, modules: {} };
+            await store.userSettingsSave(uid, o.ai || {}, o.modules || {}, plan);
+        }
+        Done('Csomagok elmentve.');
+    } });
 
-    // egyeni szerkeszto
-    const ed = main.querySelector('#lp_oed');
-    main.querySelector('#lp_ou').addEventListener('change', (e) => {
+    // egyeni szerkeszto (felhasznalonkent kulon zar)
+    const ed = main.querySelector('#lp_oed'), ouSel = main.querySelector('#lp_ou'), ouBox = main.querySelector('#lp_g_ou');
+    let ouSave = null;
+    modifyGate(ouBox, {
+        resource: () => ouSel.value ? 'user_settings:' + ouSel.value : '',
+        label: () => 'Egyéni beállítás: ' + ((users.find(x => x.id === ouSel.value) || {}).full_name || ''),
+        onStart: () => { ouSel.disabled = true; },
+        onEnd: () => { ouSel.disabled = false; },
+        onCancel: Again,
+        onSave: async () => { await ouSave(); },
+    });
+    ouSel.addEventListener('change', (e) => {
         const uid = e.target.value;
+        ouBox.classList.toggle('d-none', !uid);
         if (!uid) { ed.innerHTML = ''; return; }
         const u = users.find(x => x.id === uid);
         const o = overrides.find(x => x.user_id === uid) || { ai: {}, modules: {} };
         const role = u.role === 'teacher' ? 'teacher' : 'student';
         const roleOn = (id) => (app.modules?.[role]?.[id] !== false);
-        ed.innerHTML = `<div class="row g-3"><div class="col-md-6"><div class="small fw-bold mb-1">Menüpontok</div>
+        ed.innerHTML = `<div class="small fw-bold mb-2">${esc(u.full_name || u.email)}</div><div class="row g-3"><div class="col-md-6"><div class="small fw-bold mb-1">Menüpontok</div>
                 <table class="table table-sm small mb-0"><tbody>${FEATURES.filter(f => !f.roles || f.roles.includes(role)).map(f => `<tr><td>${esc(f.label)}</td><td style="width:170px"><select class="form-select form-select-sm" data-om="${f.id}">
                     <option value="" ${typeof o.modules?.[f.id] !== 'boolean' ? 'selected' : ''}>szerepkör szerint (${roleOn(f.id) ? 'be' : 'ki'})</option>
                     <option value="1" ${o.modules?.[f.id] === true ? 'selected' : ''}>be</option><option value="0" ${o.modules?.[f.id] === false ? 'selected' : ''}>ki</option></select></td></tr>`).join('')}</tbody></table></div>
             <div class="col-md-6"><div class="small fw-bold mb-1">AI-keret naponta (üres = szerepkör szerint)</div>
                 <table class="table table-sm small mb-0"><tbody>${AI_MODES.map(([k, n]) => `<tr><td>${esc(n)}</td><td style="width:120px"><input type="number" min="-1" class="form-control form-control-sm" data-oa="${k}" value="${o.ai?.[k] ?? ''}" placeholder="${ai.roles[role][k] ?? 'korlátlan'}"></td></tr>`).join('')}</tbody></table></div></div>
-            <div class="d-flex gap-2 mt-2"><button class="btn btn-lp btn-sm" id="lp_o_save"><i class="fa-solid fa-floppy-disk me-1"></i>Mentés</button><button class="btn btn-outline-secondary btn-sm" id="lp_o_reset">Visszaállítás a szerepkör szerintire</button></div>`;
-        ed.querySelector('#lp_o_save').addEventListener('click', async () => {
+            <div class="mt-2"><button class="btn btn-outline-secondary btn-sm" id="lp_o_reset">Minden mező vissza a szerepkör szerintire</button></div>`;
+        ouSave = async () => {
             const aiO = {}, modO = {};
             ed.querySelectorAll('[data-oa]').forEach(i => { if (String(i.value).trim() !== '') aiO[i.dataset.oa] = Num(i.value); });
             ed.querySelectorAll('[data-om]').forEach(s => { if (s.value !== '') modO[s.dataset.om] = s.value === '1'; });
-            try { await store.userSettingsSave(uid, aiO, modO, o.plan); toast('Elmentve: ' + (u.full_name || u.email)); viewSettings(main); }
-            catch (ex) { toast(ex.message, 4000); }
-        });
-        ed.querySelector('#lp_o_reset').addEventListener('click', async () => {
-            try { await store.userSettingsSave(uid, {}, {}, o.plan); toast('Visszaállítva.'); viewSettings(main); }
-            catch (ex) { toast(ex.message, 4000); }
+            await store.userSettingsSave(uid, aiO, modO, o.plan);
+            Done('Elmentve: ' + (u.full_name || u.email));
+        };
+        ed.querySelector('#lp_o_reset').addEventListener('click', () => {
+            ed.querySelectorAll('[data-oa]').forEach(i => { i.value = ''; });
+            ed.querySelectorAll('[data-om]').forEach(s => { s.value = ''; });
+            ed.dispatchEvent(new Event('change', { bubbles: true }));
+            toast('Visszaállítva. A Mentés gombbal véglegesítsd.');
         });
     });
 }

@@ -5,6 +5,7 @@ import { MODULES, TYPES, moduleById } from '../modules.js';
 import { LEVELS } from '../data/content.js';
 import { dueCount } from '../srs.js';
 import { setAiContext } from '../ai.js';
+import { modifyGate } from '../modify.js';
 
 export async function viewTeacher(main) {
     setAiContext('Tanári felület');
@@ -47,12 +48,12 @@ export async function viewStudent(main, id) {
         <a href="#/teacher" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Diákjaim</a>
         <h2 class="mt-2" style="font-weight:700">${esc(s.full_name || s.email)} <a class="btn btn-sm btn-outline-secondary align-middle" href="#/report/${esc(s.id)}"><i class="fa-solid fa-chart-line me-1"></i>Heti jelentés</a></h2>
         <div class="row g-3"><div class="col-lg-6">
-            <div class="lp-box"><h3>Beállítások</h3>
+            <div class="lp-box" id="lp_g_stud"><h3>Beállítások</h3>
                 <div class="row g-2 align-items-end">
                     <div class="col-6"><label class="form-label small">Szint</label><select class="form-select" id="lp_s_level">${LEVELS.map(l => `<option ${l === s.level ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
                     <div class="col-6"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="lp_s_only" ${s.only_assigned ? 'checked' : ''}><label class="form-check-label small" for="lp_s_only">Csak a kiosztott modulokat látja</label></div></div>
                 </div></div>
-            <div class="lp-box"><h3>Kiosztott modulok</h3>
+            <div class="lp-box" id="lp_g_asg"><h3>Kiosztott modulok</h3><div id="lp_s_new"></div>
                 <div class="input-group mb-2"><select class="form-select" id="lp_s_mod">${Object.entries(TYPES).map(([k, t]) => `<optgroup label="${t.name}">${MODULES.filter(m => m.type === k && !assignedIds.has(m.id)).map(m => `<option value="${m.id}">${m.level} · ${esc(m.title)}</option>`).join('')}</optgroup>`).join('')}</select>
                     <button class="btn btn-lp" id="lp_s_add">Kioszt</button></div>
                 ${assign.map(a => { const m = moduleById(a.module_id); const p = prog.find(x => x.module_id === a.module_id); return m ? `<div class="d-flex align-items-center gap-2 border-bottom py-1">${levelBadge(m.level)}<span class="flex-grow-1">${esc(m.title)} <small class="text-muted">${(TYPES[m.type] || { name: 'Próbavizsga' }).name}</small></span>
@@ -68,13 +69,32 @@ export async function viewStudent(main, id) {
             <div class="lp-box"><h3>Írásai</h3>${writings.slice().reverse().map(w => { const m = moduleById(w.module_id); return `<details class="border-bottom py-2"><summary>${esc(m ? m.title : w.module_id)} · ${new Date(w.created_at).toLocaleDateString('hu-HU')}${w.feedback && w.feedback.score != null ? ` · <b>${esc(w.feedback.score)}/100</b>` : ''}</summary>
                 <div class="small mt-2" style="white-space:pre-wrap">${esc(w.text)}</div>${w.feedback && w.feedback.summary_hu ? `<div class="lp-tip small">${esc(w.feedback.summary_hu)}</div>` : ''}</details>`; }).join('') || '<div class="text-muted small">Még nem írt semmit.</div>'}</div>
         </div></div></div>`;
-    const Save = async (patch) => { try { await store.userUpdate(s.id, patch); toast('Mentve.'); } catch (e) { toast('Nem sikerült: ' + e.message); } };
-    document.getElementById('lp_s_level').addEventListener('change', (e) => Save({ level: e.target.value }));
-    document.getElementById('lp_s_only').addEventListener('change', (e) => Save({ only_assigned: e.target.checked }));
-    document.getElementById('lp_s_add').addEventListener('click', async () => {
+    // Modositas -> Mentes / Megse: a valtozasok csak a Mentes gombra mennek el
+    const Again = () => viewStudent(main, id);
+    const who = s.full_name || s.email;
+    modifyGate(document.getElementById('lp_g_stud'), { resource: 'student:' + s.id, label: 'Diák beállításai: ' + who, onCancel: Again, onSave: async () => {
+        await store.userUpdate(s.id, { level: document.getElementById('lp_s_level').value, only_assigned: document.getElementById('lp_s_only').checked });
+        toast('Mentve.'); Again();
+    } });
+    const adds = [], dels = new Set();
+    const DrawNew = () => {
+        document.getElementById('lp_s_new').innerHTML = adds.map(mid => { const m = moduleById(mid); return `<div class="d-flex align-items-center gap-2 border-bottom py-1 lp-changed"><span class="badge text-bg-warning">új</span><span class="flex-grow-1">${esc(m ? m.title : mid)}</span></div>`; }).join('');
+    };
+    document.getElementById('lp_s_add').addEventListener('click', () => {
         const mid = document.getElementById('lp_s_mod').value;
-        if (!mid) return;
-        try { await store.assignmentAdd(s.id, mid); toast('Kiosztva.'); viewStudent(main, id); } catch (e) { toast(e.message); }
+        if (!mid || adds.includes(mid)) return;
+        adds.push(mid); DrawNew();
     });
-    main.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => { await store.assignmentRemove(b.dataset.del); viewStudent(main, id); }));
+    main.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+        const row = b.closest('.d-flex');
+        if (dels.has(b.dataset.del)) { dels.delete(b.dataset.del); row.classList.remove('lp-removed'); }
+        else { dels.add(b.dataset.del); row.classList.add('lp-removed'); }
+        b.closest('.lp-box').dispatchEvent(new Event('change', { bubbles: true }));
+    }));
+    modifyGate(document.getElementById('lp_g_asg'), { resource: 'assign:' + s.id, label: 'Kiosztott modulok: ' + who, onCancel: Again, onSave: async () => {
+        for (const mid of adds) await store.assignmentAdd(s.id, mid);
+        for (const did of dels) await store.assignmentRemove(did);
+        toast(adds.length || dels.size ? 'Kiosztás mentve.' : 'Nem volt változás.'); Again();
+    } });
+
 }
