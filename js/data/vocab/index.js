@@ -11,6 +11,7 @@ export const VOCAB_GROUPS = [
         { id: 'people', name: 'Család és emberek', emoji: '👨‍👩‍👧' },
         { id: 'kids', name: 'Gyerekek, játékok', emoji: '🧸' },
         { id: 'body', name: 'Test', emoji: '🖐️' },
+        { id: 'movement', name: 'Mozgás, testhelyzet', emoji: '🧎' },
         { id: 'gestures', name: 'Mozdulatok, testbeszéd', emoji: '🤷' },
         { id: 'mind', name: 'Gondolkodás, emlékezet', emoji: '💭' },
         { id: 'health', name: 'Egészség, orvos', emoji: '🩺' },
@@ -41,6 +42,7 @@ export const VOCAB_GROUPS = [
         { id: 'kitchen', name: 'Konyha, főzés, étterem', emoji: '🍳' },
         { id: 'shopping', name: 'Vásárlás, pénz', emoji: '🛒' },
         { id: 'money', name: 'Bank, pénzügyek', emoji: '🏦' },
+        { id: 'bankpost', name: 'Bankban, postán', emoji: '📮' },
     ] },
     { group: 'Természet', items: [
         { id: 'animals', name: 'Állatok', emoji: '🐾' },
@@ -65,6 +67,7 @@ export const VOCAB_GROUPS = [
     ] },
     { group: 'Tanulás, munka, szabadidő', items: [
         { id: 'school', name: 'Iskola, tanulás', emoji: '🎒' },
+        { id: 'study', name: 'Tanulási technikák, vizsgázás', emoji: '📝' },
         { id: 'work', name: 'Munka, foglalkozások', emoji: '💼' },
         { id: 'office', name: 'Iroda, irodaszerek', emoji: '📎' },
         { id: 'tech', name: 'Technika, internet', emoji: '💻' },
@@ -87,6 +90,7 @@ export const VOCAB_GROUPS = [
         { id: 'history', name: 'Történelem, háború, béke', emoji: '🏰' },
         { id: 'arts', name: 'Művészet, irodalom', emoji: '🎭' },
         { id: 'celebrations', name: 'Ünnepek, szokások, vallás', emoji: '🎄' },
+        { id: 'wedding', name: 'Esküvő, családi események', emoji: '💒' },
         { id: 'environment', name: 'Környezetvédelem, energia', emoji: '♻️' },
     ] },
     { group: 'Nyelvi építőkockák', items: [

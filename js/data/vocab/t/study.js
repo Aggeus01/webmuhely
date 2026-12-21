@@ -1,0 +1,25 @@
+// study. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+take notes|jegyzetel|TÉJK NÓTSZ|B1|📝|Take notes during the lecture.
+revise|ismétel (vizsgára)|RIVÁJZ|B1|📚|I'm revising for my English exam.
+memorise|bemagol, megjegyez|MEMÖRÁJZ|B1|🧠|Memorise ten new words a day.
+highlight|kiemel (szövegkiemelővel)|HÁJLÁJT|B1|🖍️|Highlight the key words in the text.
+flashcards|szókártyák|FLESKÁRDZ|B1|🗂️|I learn vocabulary with flashcards.
+look up a word|kikeres egy szót|LUK AP E VÖRD|A2|🔍|Look up the word in the dictionary.
+make progress|fejlődik, halad|MÉJK PROGRESZ|B1|📈|You're making great progress!
+fall behind|lemarad|FÓL BIHÁJND|B2|🐢|I fell behind when I was ill.|keep up
+keep up with|lépést tart|KÍP AP VIDZS|B1|🏃|It's hard to keep up with the class.
+practise speaking|beszédet gyakorol|PREKTISZ SZPÍKING|A2|🗣️|Practise speaking every day.
+mock exam|próbavizsga|MOK IGZEM|B1|📋|We have a mock exam next week.
+pass an exam|átmegy a vizsgán|PÁSZ EN IGZEM|A2|✅|I passed my B2 exam!|fail an exam
+fail an exam|megbukik a vizsgán|FÉJL EN IGZEM|A2|❌|Don't worry if you fail an exam. Try again.|pass an exam
+retake|újra leteszi (vizsgát)|RÍTÉJK|B2|🔁|I have to retake the exam in June.
+cram|magol (utolsó pillanatban)|KREM|C1|📖|I crammed all night before the test.
+learn by heart|kívülről megtanul|LÖRN BÁJ HÁRT|B1|❤️|Learn this poem by heart.
+concentrate|koncentrál|KONSZENTRÉJT|B1|🎯|I can't concentrate with music on.
+study group|tanulócsoport|SZTADI GRÚP|B1|👥|We meet in a study group on Tuesdays.
+deadline|határidő|DEDLÁJN|B1|⏰|The deadline for the essay is Friday.
+brush up on|felfrissíti a tudását|BRAS AP ON|B2|🖌️|I need to brush up on my grammar.
+self-study|önálló tanulás|SZELF SZTADI|B1|🧑‍💻|I prefer self-study at home.
+exam nerves|vizsgadrukk|IGZEM NÖRVZ|B2|😬|Deep breathing helps with exam nerves.
+`;
