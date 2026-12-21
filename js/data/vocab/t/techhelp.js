@@ -1,0 +1,25 @@
+// techhelp. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+My computer has frozen.|Lefagyott a gépem.|MÁJ KOMPJÚTÖ HEZ FRÓZN|B1|🥶|My computer has frozen again.
+Have you tried restarting it?|Próbáltad újraindítani?|HEV JÚ TRÁJD RÍSZTÁRTING IT|B1|🔄|Have you tried restarting it?
+I can't log in.|Nem tudok belépni.|ÁJ KÁNT LOG IN|A2|🔐|I can't log in to my account.
+I forgot my password.|Elfelejtettem a jelszavam.|ÁJ FÖRGOT MÁJ PÁSZVÖRD|A2|🔑|I forgot my password. How can I reset it?
+reset your password|új jelszót állít be|RÍSZET JÓR PÁSZVÖRD|B1|🔁|Click here to reset your password.
+The internet is down.|Nincs internet.|DZSI INTÖNET IZ DAUN|B1|📶|The internet is down in the whole building.
+The Wi-Fi is really slow.|Nagyon lassú a wifi.|DZSE VÁJFÁJ IZ RÍLI SZLÓ|A2|🐌|The Wi-Fi is really slow today.
+update|frissítés; frissít|APDÉJT|B1|⬆️|Install the latest update.
+download|letölt|DAUNLÓD|A2|⬇️|Download the app from the store.
+upload|feltölt|APLÓD|A2|⬆️|Upload your photo here.
+back up your files|biztonsági mentést készít|BEK AP JÓR FÁJLZ|B1|💾|Always back up your files.
+virus|vírus|VÁJRÖSZ|A2|🦠|I think my laptop has a virus.
+crash|összeomlik (program)|KRES|B1|💥|The program keeps crashing.
+The screen is black.|Fekete a képernyő.|DZSE SZKRÍN IZ BLEK|A2|⬛|The screen is black, but it's on.
+It's not charging.|Nem tölt.|ITSZ NOT CSÁRDZSING|A2|🔌|My phone is not charging.
+attachment|csatolmány|ETECSMENT|B1|📎|I can't open the attachment.
+error message|hibaüzenet|ERÖ MESZIDZS|B1|⚠️|I keep getting an error message.
+plug it in|bedugja (konnektorba)|PLAG IT IN|A2|🔌|Plug it in and wait a minute.
+turn it off and on again|kikapcsolja, majd újra be|TÖRN IT OF END ON EGEN|B1|🔁|Turn it off and on again.
+storage is full|megtelt a tárhely|SZTÓRIDZS IZ FUL|B1|📦|I can't take photos, my storage is full.
+spam|kéretlen levél|SZPEM|B1|🗑️|Check your spam folder.
+two-factor authentication|kétlépcsős azonosítás|TÚ FEKTÖ ÓSZENTIKÉJSN|C1|🛡️|Turn on two-factor authentication.
+`;
