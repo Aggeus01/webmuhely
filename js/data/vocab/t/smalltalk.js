@@ -29,4 +29,16 @@ It's freezing today!|Ma nagyon hideg van!|ITSZ FRÍZING TUDÉJ|A2|🥶|It's free
 Have you heard about ...?|Hallottál ...-ról?|HEV JÚ HÖRD EBAUT|B1|👂|Have you heard about the new café?
 How's your family?|Hogy van a családod?|HAUZ JOR FEMILI|A2|👨‍👩‍👧|How's your family?
 Long time no see!|Rég láttalak!|LONG TÁJM NÓ SZÍ|A2|🤗|Hi! Long time no see!
+How's it going?|Hogy megy?|HAUZ IT GÓING|A2|👋|Hi Tom, how's it going?
+Not bad, thanks.|Nem rossz, köszi.|NOT BED TENKSZ|A1|🙂|Not bad, thanks. And you?
+What have you been up to?|Mi újság veled mostanában?|VOT HEV JÚ BÍN AP TU|B1|🗨️|Long time no see! What have you been up to?
+Did you have a good holiday?|Jó volt a nyaralás?|DID JÚ HEV E GUD HOLIDÉJ|A2|🏖️|Welcome back! Did you have a good holiday?
+It's been ages!|Ezer éve nem láttalak!|ITSZ BÍN ÉJDZSIZ|B1|⏳|Anna! It's been ages!
+I love your shoes.|Nagyon tetszik a cipőd.|ÁJ LAV JÓR SÚZ|A2|👟|I love your shoes. Where did you get them?
+Is it always this busy?|Mindig ekkora itt a forgalom?|IZ IT ÓLVÉJZ DZSISZ BIZI|B1|🚶|Is it always this busy on Fridays?
+Have you tried the cake?|Megkóstoltad a sütit?|HEV JÚ TRÁJD DZSE KÉJK|A2|🍰|Have you tried the cake? It's amazing.
+Lovely to see you.|Örülök, hogy látlak.|LAVLI TU SZÍ JÚ|A2|😊|Lovely to see you again!
+It's so hot today, isn't it?|Nagyon meleg van ma, nem?|ITSZ SZÓ HOT TUDÉJ IZNT IT|A2|🥵|It's so hot today, isn't it?
+Take care!|Vigyázz magadra!|TÉJK KER|A2|💛|Bye, take care!
+Keep in touch!|Tartsuk a kapcsolatot!|KÍP IN TACS|B1|📱|It was great to see you. Keep in touch!
 `;

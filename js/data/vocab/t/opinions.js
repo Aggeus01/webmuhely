@@ -28,4 +28,16 @@ Exactly!|Pontosan!|IGZEKTLI|A2|🎯|Exactly! That's what I think.
 I see your point.|Értem, mit mondasz.|ÁJ SZÍ JOR POJNT|B2|👀|I see your point, but I disagree.
 Let's look at it another way.|Nézzük másképp.|LETSZ LUK ET IT ENADZER VÉJ|B2|🔄|Let's look at it another way.
 Not necessarily.|Nem feltétlenül.|NOT NESZESZERILI|B2|🤷|Not necessarily. It depends.
+I'm absolutely convinced that ...|Teljesen meg vagyok győződve arról, hogy ...|ÁJM EBSZOLÚTLI KONVINSZT DZSET|B2|💯|I'm absolutely convinced that he's telling the truth.
+I have mixed feelings about it.|Vegyes érzéseim vannak ezzel kapcsolatban.|ÁJ HEV MIKSZT FÍLINGZ EBAUT IT|B2|😐|I have mixed feelings about moving abroad.
+What's your view on ...?|Mi a véleményed ...-ról?|VOTSZ JÓR VJÚ ON|B1|🤔|What's your view on school uniforms?
+I'm not convinced.|Nem vagyok meggyőzve.|ÁJM NOT KONVINSZT|B2|🤨|It sounds good, but I'm not convinced.
+That's exactly what I think.|Pontosan ezt gondolom.|DZSETSZ IGZEKTLI VOT ÁJ TINK|B1|👍|That's exactly what I think about it.
+I'm afraid I can't agree.|Attól tartok, nem értek egyet.|ÁJM EFRÉJD ÁJ KÁNT EGRÍ|B1|🙅|I'm afraid I can't agree with you there.
+You've got a point there.|Ebben van valami.|JÚV GOT E POJNT DZSER|B1|☝️|Hmm, you've got a point there.
+It's hard to say.|Nehéz megmondani.|ITSZ HÁRD TU SZÉJ|A2|🤷|Who will win? It's hard to say.
+I'd say that ...|Azt mondanám, hogy ...|ÁJD SZÉJ DZSET|B1|💬|I'd say that the film is too long.
+The way I see it, ...|Ahogy én látom, ...|DZSE VÉJ ÁJ SZÍ IT|B2|👓|The way I see it, we have no choice.
+I'm in two minds about it.|Nem tudok dönteni.|ÁJM IN TÚ MÁJNDZ EBAUT IT|C1|⚖️|I'm in two minds about accepting the job.
+Personally, I prefer ...|Én személy szerint jobban szeretem ...|PÖRSZNELI ÁJ PRIFÖR|B1|🙋|Personally, I prefer the countryside.
 `;

@@ -30,4 +30,16 @@ I work well under pressure.|Jól dolgozom nyomás alatt.|ÁJ VÖRK VEL ANDER PRE
 I'm looking for a new challenge.|Új kihívást keresek.|ÁJM LUKING FOR E NJÚ CSELINDZS|B2|🧗|I'm looking for a new challenge.
 What would my main tasks be?|Mik lennének a fő feladataim?|VOT VUD MÁJ MÉJN TÁSZKSZ BÍ|B1|📋|What would my main tasks be?
 Is there training?|Van betanítás?|IZ DZER TRÉJNING|B1|🧑‍🏫|Is there training for new staff?
+I'm applying for the position of ...|A ... pozícióra jelentkezem.|ÁJM EPLÁJING FÓR DZSE POZISN OV|B2|📝|I'm applying for the position of sales assistant.
+I'm reliable and hard-working.|Megbízható és szorgalmas vagyok.|ÁJM RILÁJÖBL END HÁRD VÖRKING|B1|💪|I'm reliable and hard-working.
+I've got experience in ...|Van tapasztalatom ...-ban.|ÁJV GOT IKSZPÍRIENSZ IN|B1|🧰|I've got experience in customer service.
+My previous job was ...|Az előző munkám ... volt.|MÁJ PRÍVIÖSZ DZSOB VOZ|B1|💼|My previous job was in a hotel.
+I'm good with people.|Jól bánok az emberekkel.|ÁJM GUD VIDZS PÍPL|B1|🤝|I'm good with people and I like helping.
+I'd like to develop my skills.|Szeretném fejleszteni a képességeimet.|ÁJD LÁJK TU DIVELÖP MÁJ SZKILZ|B1|📈|I'd like to develop my skills in marketing.
+full-time|teljes munkaidős|FUL TÁJM|A2|🕘|Is it a full-time job?|part-time
+part-time|részmunkaidős|PÁRT TÁJM|A2|🕐|I'm looking for a part-time job.|full-time
+job interview|állásinterjú|DZSOB INTÖRVJÚ|A2|🎤|I've got a job interview on Monday.
+apply for a job|jelentkezik egy állásra|EPLÁJ FÓR E DZSOB|B1|📨|She applied for a job at the bank.
+I'm a good communicator.|Jól kommunikálok.|ÁJM E GUD KOMJÚNIKÉJTÖ|B2|🗣️|I'm a good communicator and a team player.
+When will I hear from you?|Mikor kapok választ?|VEN VIL ÁJ HÍR FROM JÚ|B1|📬|Thank you. When will I hear from you?
 `;

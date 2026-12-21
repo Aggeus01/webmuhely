@@ -30,4 +30,16 @@ Where do I check in?|Hol kell becsekkolni?|VER DÚ ÁJ CSEK IN|A2|🛄|Where do 
 Is the flight on time?|Időben indul a gép?|IZ DZE FLÁJT ON TÁJM|A2|🕒|Is the flight to Rome on time?
 How heavy is my bag?|Milyen nehéz a táskám?|HAU HEVI IZ MÁJ BEG|A2|⚖️|How heavy is my bag?
 Do I need to take off my shoes?|Le kell vennem a cipőmet?|DÚ ÁJ NÍD TU TÉJK OF MÁJ SÚZ|B1|👟|Do I need to take off my shoes?
+Can I take this on board?|Felvihetem ezt a fedélzetre?|KEN ÁJ TÉJK DZSISZ ON BÓRD|A2|🎒|Can I take this bag on board?
+duty-free shop|vámmentes bolt|DJÚTI FRÍ SOP|B1|🛍️|We bought perfume in the duty-free shop.
+check-in online|online becsekkol|CSEK IN ONLÁJN|B1|💻|You can check in online 24 hours before.
+The gate is closing.|A kapu zárul.|DZSE GÉJT IZ KLÓZING|B1|🚪|Hurry up, the gate is closing!
+jet lag|időeltolódás okozta fáradtság|DZSET LEG|B1|😴|I've got terrible jet lag after the flight.
+turbulence|légörvény, turbulencia|TÖRBJULENSZ|B2|🌪️|There was some turbulence over the Alps.
+arrivals|érkezés (csarnok)|ERÁJVLZ|A2|🛬|I'll wait for you in arrivals.
+departures|indulás (csarnok)|DIPÁRCSÖRZ|A2|🛫|Check the departures board for your gate.
+weight limit|súlyhatár|VÉJT LIMIT|B1|⚖️|The weight limit is 23 kilos.
+lost property|talált tárgyak|LOSZT PROPÖTI|B1|🔎|Ask at lost property about your bag.
+Put your bag on the scales.|Tegye a táskát a mérlegre.|PUT JÓR BEG ON DZSE SZKÉJLZ|A2|🧳|Put your bag on the scales, please.
+customs|vám|KASZTÖMZ|B1|🛃|We went through customs quickly.
 `;

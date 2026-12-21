@@ -31,4 +31,16 @@ lullaby|altatódal|LALEBÁJ|B2|🎶|Sing a lullaby.
 colouring book|kifestő|KALERING BUK|A2|🖍️|A colouring book.
 rattle|csörgő|RETL|B2|🍼|The baby is playing with a rattle.
 piggyback|háton cipel (gyereket)|PIGIBEK|C1|🐷|Give me a piggyback!
+playground|játszótér|PLÉJGRAUND|A1|🛝|The children are at the playground.
+seesaw|libikóka|SZÍSZÓ|B1|⚖️|Two kids are on the seesaw.
+toy car|kisautó (játék)|TOJ KÁR|A1|🚗|He's playing with his toy car.
+jigsaw puzzle|kirakós|DZSIGSZÓ PAZL|A2|🧩|We did a 500-piece jigsaw puzzle.
+stuffed animal|plüssállat|SZTAFT ENIMÖL|A2|🧸|She sleeps with a stuffed animal.
+cartoon|rajzfilm|KÁRTÚN|A1|📺|The kids watch cartoons on Saturday morning.
+naughty|rossz (gyerek), csintalan|NÓTI|A2|😈|Don't be naughty!|well-behaved
+well-behaved|jól nevelt, jó magaviseletű|VEL BIHÉJVD|B1|😇|Her children are very well-behaved.|naughty
+skipping rope|ugrálókötél|SZKIPING RÓP|B1|🪢|The girls are playing with a skipping rope.
+grow up|felnő|GRÓ AP|A2|🌱|What do you want to be when you grow up?
+nursery rhyme|mondóka, gyerekdal|NÖRSZÖRI RÁJM|B1|🎵|Grandma taught me a nursery rhyme.
+building sandcastles|homokvárépítés|BILDING SZENDKÁSZLZ|A2|🏰|The kids spent the day building sandcastles.
 `;

@@ -30,4 +30,16 @@ Could we have the menu, please?|Kérhetnénk az étlapot?|KUD VÍ HEV DZE MENJÚ
 Is it spicy?|Csípős?|IZ IT SZPÁJSZI|A2|🌶️|Is the chicken spicy?
 What's in it?|Mi van benne?|VOTSZ IN IT|A2|🥘|What's in the salad?
 No ice, please.|Jég nélkül, kérem.|NÓ ÁJSZ PLÍZ|A2|🧊|A cola, no ice, please.
+Could we have a table by the window?|Kaphatnánk egy ablak melletti asztalt?|KUD VÍ HEV E TÉJBL BÁJ DZSE VINDÓ|B1|🪟|Could we have a table by the window?
+I've booked a table for four.|Foglaltam asztalt négy főre.|ÁJV BUKT E TÉJBL FÓR FÓR|A2|📅|I've booked a table for four at eight.
+Can I have the dessert menu?|Kérhetem a desszertlapot?|KEN ÁJ HEV DZSE DIZÖRT MENJÚ|A2|🍨|Can I have the dessert menu, please?
+starter|előétel|SZTÁRTÖ|A2|🥗|I'll have the soup as a starter.
+main course|főétel|MÉJN KÓRSZ|A2|🍝|For the main course, I'd like the fish.
+medium|közepesen átsütve|MÍDIÖM|B1|🥩|I'd like my steak medium, please.
+side dish|köret|SZÁJD DIS|B1|🍟|What side dish comes with the chicken?
+tip|borravaló|TIP|A2|💰|We left a ten percent tip.
+waiter|pincér|VÉJTÖ|A1|🤵|The waiter brought us the menu.
+It's on me.|Ezt én fizetem.|ITSZ ON MÍ|B1|💳|Put your money away, it's on me.
+Could I have a glass of tap water?|Kaphatnék egy pohár csapvizet?|KUD ÁJ HEV E GLÁSZ OV TEP VÓTÖ|B1|🚰|Could I have a glass of tap water, please?
+gluten-free|gluténmentes|GLÚTN FRÍ|B1|🌾|Do you have any gluten-free dishes?
 `;

@@ -30,4 +30,16 @@ full board|teljes ellátás|FUL BORD|B2|🍲|Full board includes three meals.
 There's no hot water.|Nincs meleg víz.|DZERZ NÓ HOT VÓTER|B1|🚿|Excuse me, there's no hot water.
 Could I have an extra towel?|Kaphatnék még egy törölközőt?|KUD ÁJ HEV EN EKSZTRE TAUEL|A2|🧺|Could I have an extra towel, please?
 What's the Wi-Fi password?|Mi a wifi jelszó?|VOTSZ DZE VÁJFÁJ PÁSZVÖRD|A2|📶|What's the Wi-Fi password?
+Could I see the room first?|Megnézhetném előbb a szobát?|KUD ÁJ SZÍ DZSE RÚM FÖRSZT|B1|👀|Could I see the room first, please?
+Is there a safe in the room?|Van széf a szobában?|IZ DZSER E SZÉJF IN DZSE RÚM|A2|🔐|Is there a safe in the room for my passport?
+How much is it per night?|Mennyibe kerül egy éjszaka?|HAU MACS IZ IT PÖR NÁJT|A2|💶|How much is it per night with breakfast?
+I'd like to extend my stay.|Szeretném meghosszabbítani a tartózkodásomat.|ÁJD LÁJK TU IKSZTEND MÁJ SZTÉJ|B1|📅|I'd like to extend my stay by two nights.
+The shower isn't working.|Nem működik a zuhany.|DZSE SAUÖ IZNT VÖRKING|A2|🚿|The shower isn't working in room 12.
+Could you change the towels?|Kicserélnék a törölközőket?|KUD JÚ CSÉJNDZS DZSE TAUÖLZ|A2|🧺|Could you change the towels, please?
+Where is breakfast served?|Hol van a reggeli?|VER IZ BREKFESZT SZÖRVD|A2|🍳|Where is breakfast served, and when?
+deposit|kaució, előleg|DIPOZIT|B1|💳|We need a deposit of fifty euros.
+cot|kiságy|KOT|B1|🛏️|Could we have a cot for the baby?
+balcony|erkély|BELKÖNI|A2|🌅|Our room has a balcony with a sea view.
+I'd like to check out.|Szeretnék kijelentkezni.|ÁJD LÁJK TU CSEK AUT|A2|🧳|Good morning, I'd like to check out.
+Can I pay the bill now?|Kifizethetem most a számlát?|KEN ÁJ PÉJ DZSE BIL NAU|A2|💳|Can I pay the bill now? We leave early.
 `;

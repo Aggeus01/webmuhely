@@ -34,4 +34,16 @@ a spoonful of|egy kanálnyi|E SZPÚNFUL OV|B1|🥄|A spoonful of sugar.
 a dozen|egy tucat|E DAZN|A2|🥚|A dozen eggs.
 a wide range of|széles választék|E VÁJD RÉJNDZS OV|B2|🌈|A wide range of products.
 hardly any|szinte semmi|HÁRDLI ENI|B1|🤏|There's hardly any milk left.
+a sheet of paper|egy papírlap|E SÍT OV PÉJPÖ|A2|📄|Can I have a sheet of paper?
+a can of cola|egy doboz kóla|E KEN OV KÓLÖ|A2|🥤|I bought a can of cola.
+a tube of toothpaste|egy tubus fogkrém|E TJÚB OV TÚSZPÉJSZT|B1|🪥|We need a tube of toothpaste.
+a lump of sugar|egy kockacukor|E LAMP OV SUGÖ|B1|🧊|One lump of sugar, please.
+a box of chocolates|egy doboz bonbon|E BOKSZ OV CSOKLITSZ|A2|🍫|He gave her a box of chocolates.
+a bag of crisps|egy zacskó chips|E BEG OV KRISZPSZ|A2|🥔|Can I have a bag of crisps?
+a litre of milk|egy liter tej|E LÍTÖ OV MILK|A1|🥛|Buy a litre of milk, please.
+half a kilo|fél kiló|HÁF E KÍLÓ|A2|⚖️|Half a kilo of tomatoes, please.
+a crowd of people|tömeg|E KRAUD OV PÍPL|B1|👥|A crowd of people was waiting outside.
+a flock of sheep|egy birkanyáj|E FLOK OV SÍP|B1|🐑|We saw a flock of sheep on the hill.
+a herd of cows|egy tehéncsorda|E HÖRD OV KAUZ|B1|🐄|A herd of cows blocked the road.
+a bit more|egy kicsit több|E BIT MÓR|A2|➕|Could I have a bit more soup?
 `;
