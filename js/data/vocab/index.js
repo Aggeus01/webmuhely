@@ -114,6 +114,7 @@ export const VOCAB_GROUPS = [
         { id: 'colouridioms', name: 'Színes és időjárásos szólások', emoji: '🌈' },
         { id: 'verbs', name: 'Gyakori igék', emoji: '🏃' },
         { id: 'collocations', name: 'Szókapcsolatok (make/do/take…)', emoji: '🧲' },
+        { id: 'preps', name: 'Elöljárós kifejezések', emoji: '📍' },
         { id: 'letters', name: 'Levélírás, vizsgafordulatok', emoji: '✉️' },
         { id: 'falsefriends', name: 'Hamis barátok (magyaroknak)', emoji: '🪤' },
         { id: 'confusing', name: 'Gyakran összekevert szavak', emoji: '🔀' },
