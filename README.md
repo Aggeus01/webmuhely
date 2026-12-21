@@ -94,6 +94,19 @@ A Heti jelentés oldal alján megadható e-mail címekre minden héten automatik
 
 A „Küldés most (próba)” gombbal azonnal kipróbálható.
 
+## AI-kérések állapota, szerveren futó könyvírás
+
+Minden AI-kérés (könyvírás, levél- és esszépontozás, AI tanár, olvasmány, szóbeli vizsgáztató stb.) bekerül egy naplóba. A felhasználó a jobb felső menüben az **AI-kéréseim** oldalon (#/ai-jobs) látja, mi fut, mi készült el, és ha valami elakadt, miért (pl. megszakadt a kapcsolat, lezárult a képernyő, elfogyott a napi keret, a függvény nincs telepítve), és mit tegyen. Elakadt könyvnél **Folytatom**, más kérésnél **Újrapróbálom** gomb van. Az admin az Admin → AI-kérések (mindenkié) alatt mindenki kéréseit látja.
+
+Az AI-könyv a **szerveren** készül fejezetről fejezetre: a böngésző bezárása vagy a telefon lezárása után is halad. Átmeneti AI-hibánál magától újrapróbálja (15, 30, 45, 60 mp múlva), utána leírja az okát.
+
+Egyszeri beállítás:
+1. SQL Editor: futtasd le a `supabase/ai-kerelmek.sql` fájlt (az `ai_requests` táblát hozza létre).
+2. Edge Functions → **hyper-processor**: másold be a `supabase/functions/ai/index.ts` új kódját, és telepítsd újra.
+3. Ajánlott biztonsági háló: Integrations → Cron → Create job: név `linguaport-jobs`, ütemezés `*/3 * * * *`, típus *Supabase Edge Function*, függvény `hyper-processor`, metódus POST, fejléc `x-cron-secret: <a CRON_SECRET értéke>`, törzs `{"task":"jobs"}`. Ez 3 percenként újraindítja az esetleg megakadt könyvírást (AI-t nem hív, ha nincs elakadt munka).
+
+Amíg az 1–2. lépés nincs kész, az oldal a régi módon működik: a könyvet a böngésző írja, és a kérések csak abban a böngészőben látszanak.
+
 ## Automatikus éjszakai tartalomgyártás
 
 Az Admin → Beállítások → *Automatikus tartalomgyártás* résznél kapcsolható be. Ott állítható, hány olvasmány, hallás-, vizsga- és levélfeladat készüljön naponta, milyen szinteken, és hány naponta jöjjön egy új könyv. Az anyagok rögtön jóváhagyva kerülnek a közös bankba. A havi AI-plafon 85%-a felett a gyártás leáll.

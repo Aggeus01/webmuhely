@@ -555,37 +555,10 @@ async function AutoGen(): Promise<Response> {
     }
 }
 
-Deno.serve(async (req) => {
-    if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
-    if (req.method !== "POST") return Json({ error: "Csak POST." }, 405);
-
-    // idozitett, automatikus tartalomgyartas (nem felhasznalo hivja, hanem a Supabase Cron)
-    const cron = req.headers.get("x-cron-secret");
-    if (cron !== null) {
-        const secret = Deno.env.get("CRON_SECRET") || "";
-        if (!secret || cron !== secret) return Json({ error: "Tiltott." }, 403);
-        // a Cron rovid ideig var a valaszra: azonnal valaszolunk, a gyartas a hatterben fut tovabb (EdgeRuntime.waitUntil)
-        const job = AutoGen().then(async r => console.log("autogen", await r.clone().text())).catch(e => console.error("autogen", e));
-        const rt = (globalThis as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime;
-        if (rt?.waitUntil) { rt.waitUntil(job); return Json({ started: true }); }
-        await job;
-        return Json({ finished: true });
-    }
-
-    // ki hivja? (a Supabase a JWT-t is ellenorzi, itt a felhasznalot kerjuk le)
-    const auth = req.headers.get("Authorization") || "";
-    const userClient = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: auth } } });
-    const { data: u } = await userClient.auth.getUser();
-    if (!u?.user) return Json({ error: "Jelentkezz be." }, 401);
-
-    let body: Record<string, any>;
-    try { body = await req.json(); } catch { return Json({ error: "Hibás kérés." }, 400); }
-    const s = (v: unknown, n = 2000) => String(v ?? "").slice(0, n);
-    const mode = s(body.mode, 40);
-
-    // korlatok (service role-lal olvassuk es irjuk, a felhasznalo nem modosithatja)
-    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-    const uid = u.user.id;
+// ---------- AI-keretek (a felhasznaloi hivas es a szerveres konyviras is ezt hasznalja) ----------
+type Lim = { role: string; lim: Record<string, number>; calls: number; used: Record<string, number>; monthCost: number; budget: number; newDb: boolean; app: Record<string, any> };
+// deno-lint-ignore no-explicit-any
+async function Limits(admin: any, uid: string): Promise<Lim> {
     const today = new Date().toISOString().slice(0, 10);
     const month = today.slice(0, 8) + "01";
     const [prof, set, over, usage, spent] = await Promise.all([
@@ -605,14 +578,248 @@ Deno.serve(async (req) => {
     const plan = role === "admin" ? undefined : (plans.find(p => p.id === over.data?.plan) || plans.find(p => p.id === set.data?.data?.default_plan));
     const lim: Record<string, number> = { ...(DEFAULT_SETTINGS.roles[role] || {}), ...(settings.roles?.[role] || {}), ...(plan?.ai || {}), ...(over.data?.ai || {}) };
     if (!newDb) lim.total = DAILY_LIMIT;
-    const calls = usage.data?.calls ?? 0;
-    const used = (usage.data?.modes || {}) as Record<string, number>;
-    const L = (k: string) => (typeof lim[k] === "number" ? lim[k] : -1);
-    if (L("total") >= 0 && calls >= L("total")) return Json({ error: `Elérted a mai AI-keretedet (${L("total")} kérés). Holnap folytathatod!` }, 429);
-    if (L(mode) >= 0 && (used[mode] || 0) >= L(mode)) return Json({ error: `Mára elfogyott a keret ehhez: ${MODE_HU[mode] || mode} (${L(mode)} db naponta). Holnap újra kérhetsz, vagy addig használd a meglévő anyagokat.` }, 429);
     const monthCost = (spent.data || []).reduce((a: number, r: { cost_usd: number | string }) => a + Number(r.cost_usd || 0), 0);
-    const budget = Number(settings.budget_usd || 0);
-    if (role !== "admin" && budget > 0 && monthCost >= budget) return Json({ error: "Az oldal havi AI-kerete elfogyott. Szólj az adminnak, vagy a hónap elején újra mehet." }, 429);
+    return { role, lim, calls: usage.data?.calls ?? 0, used: (usage.data?.modes || {}) as Record<string, number>, monthCost, budget: Number(settings.budget_usd || 0), newDb, app: set.data?.data || {} };
+}
+// ures szoveg = mehet; kulonben a magyar ok, amiert nem
+function LimitStop(x: Lim, mode: string): string {
+    const L = (k: string) => (typeof x.lim[k] === "number" ? x.lim[k] : -1);
+    if (L("total") >= 0 && x.calls >= L("total")) return `Elérted a mai AI-keretedet (${L("total")} kérés). Holnap folytathatod!`;
+    if (L(mode) >= 0 && (x.used[mode] || 0) >= L(mode)) return `Mára elfogyott a keret ehhez: ${MODE_HU[mode] || mode} (${L(mode)} db naponta). Holnap újra kérhetsz, vagy addig használd a meglévő anyagokat.`;
+    if (x.role !== "admin" && x.budget > 0 && x.monthCost >= x.budget) return "Az oldal havi AI-kerete elfogyott. Szólj az adminnak, vagy a hónap elején újra mehet.";
+    return "";
+}
+// deno-lint-ignore no-explicit-any
+async function Usage(admin: any, uid: string, mode: string, M: Meter) {
+    const [pin, pout] = Prices();
+    await admin.rpc("ai_usage_add", { p_user: uid, p_mode: mode, p_in: M.in, p_out: M.out, p_cost: (M.in * pin + M.out * pout) / 1e6 });
+}
+
+// AI-hiba -> magyar ok, kod, es hogy erdemes-e magatol ujraprobalni
+function AiErr(e: unknown): { code: string; msg: string; transient: boolean } {
+    const status = Number((e as { status?: number })?.status || 0);
+    const m = String((e as Error)?.message || e || "");
+    if ((gemini && status === 429) || e instanceof Anthropic.RateLimitError) return { code: "overload", msg: "Az AI most túlterhelt, vagy elfogyott a napi kvóta.", transient: true };
+    if ((gemini && [400, 401, 403].includes(status) && /key|auth|permission|credential/i.test(m)) || e instanceof Anthropic.AuthenticationError) return { code: "key", msg: `Az AI kulcs nincs jól beállítva (${gemini ? "GEMINI_API_KEY" : "ANTHROPIC_API_KEY"}).`, transient: false };
+    if ((gemini && status >= 400) || e instanceof Anthropic.APIError) return { code: "ai_error", msg: "Az AI szolgáltatás hibát jelzett.", transient: true };
+    if (/timed? ?out|deadline/i.test(m)) return { code: "timeout", msg: "Az AI túl sokáig nem válaszolt (időtúllépés).", transient: true };
+    return { code: "ai_error", msg: m || "Ismeretlen hiba.", transient: true };
+}
+
+// ---------- konyviras a szerveren ----------
+// A konyv a szerveren keszul, fejezetrol fejezetre, akkor is, ha a felhasznalo bezarja az oldalt vagy lezarja a telefont.
+// Minden futas egyetlen AI-hivast tesz (terv vagy egy fejezet), aztan ujrahivja ezt a fuggvenyt a kovetkezo lepesre
+// (x-lp-worker fejlec = service role kulcs, igy kivulrol nem hivhato). Az allapot az ai_requests tablaban latszik.
+// Atmeneti hiba (AI tulterhelt, rossz valasz) eseten magatol ujraprobalja (15, 30, 45, 60 mp mulva), utana feladja es leirja, miert.
+const SB_URL = Deno.env.get("SUPABASE_URL") || "";
+const SR_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+let FUNC_NAME = Deno.env.get("AI_FUNCTION_NAME") || "";
+function FuncName(req: Request) {
+    if (FUNC_NAME) return FUNC_NAME;
+    const seg = new URL(req.url).pathname.split("/").filter(Boolean);
+    const i = seg.indexOf("v1");
+    FUNC_NAME = (i >= 0 ? seg[i + 1] : seg[0]) || "hyper-processor";
+    return FUNC_NAME;
+}
+// a valasz utan is fusson tovabb (EdgeRuntime.waitUntil)
+function Bg(p: Promise<unknown>) {
+    const job = p.catch(e => console.error("bg", e));
+    const rt = (globalThis as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime;
+    if (rt?.waitUntil) rt.waitUntil(job);
+}
+async function Kick(jobId: string, delay = 0) {
+    try {
+        await fetch(`${SB_URL}/functions/v1/${FUNC_NAME || "hyper-processor"}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-lp-worker": SR_KEY },
+            body: JSON.stringify({ job_id: jobId, delay }),
+        });
+    } catch (e) { console.error("kick", e); }
+}
+const Sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+
+async function BookStep(jobId: string): Promise<void> {
+    if (!jobId) return;
+    const admin = createClient(SB_URL, SR_KEY);
+    const nowIso = new Date().toISOString();
+    // foglalas: egyszerre csak egy futas dolgozhat egy konyvon
+    const { data: job } = await admin.from("ai_requests").update({ lease_until: new Date(Date.now() + 240e3).toISOString(), updated_at: nowIso })
+        .eq("id", jobId).eq("status", "running").or(`lease_until.is.null,lease_until.lt."${nowIso}"`).select("*").maybeSingle();
+    if (!job) return;
+    const Set = (p: Record<string, unknown>) => admin.from("ai_requests").update({ ...p, updated_at: new Date().toISOString() }).eq("id", jobId);
+    const Fail = (code: string, msg: string) => Set({ status: "failed", error_code: code, error: msg, lease_until: null, finished_at: new Date().toISOString() });
+    const uid = job.user_id as string;
+    const mode = job.ref_id ? "gen_book_chapter" : "gen_book_plan";
+    const X = await Limits(admin, uid);
+    const stop = LimitStop(X, mode);
+    if (stop) { await Fail("limit", stop); return; }
+    const M: Meter = { in: 0, out: 0 };
+    try {
+        const p = (job.params || {}) as Record<string, string>;
+        if (!job.ref_id) {
+            const level = BOOK_SIZE[p.level] ? p.level : "B1";
+            const genreHu = AUTO_GENRES[p.genre] || String(p.genre_hu || p.genre || "Kaland");
+            const plan = await Gen(M, "gen_book_plan", { level, genre: genreHu, topic: p.topic || "", chapters: BOOK_SIZE[level][0] });
+            const chapters = (plan?.chapters || []).slice(0, 30);
+            if (!chapters.length) throw new Error("Az AI nem küldött könyvtervet.");
+            // deno-lint-ignore no-explicit-any
+            const vocab = (plan.vocab || []).map((v: any) => [v.en, v.hu, v.ph].map((x: unknown) => String(x || "").replace(/[|\n]/g, " ").trim()).join("|")).join("\n");
+            const title = String(plan.title || "Untitled").slice(0, 120);
+            const approved = X.role === "admin" || (X.role === "teacher" && !!X.app?.content?.teacher_autoapprove);
+            const { data: it, error } = await admin.from("content_items").insert({
+                kind: "book", level, topic: p.topic || genreHu, title, created_by: uid, status: approved ? "approved" : "pending",
+                data: { genre: p.genre || "adventure", blurb: plan.blurb || "", characters: plan.characters || "", vocab, plan: chapters, src: "", meta: { genre: p.genre || "adventure", blurb: plan.blurb || "", total: chapters.length, done: 0, words: 0, pages: 0 } },
+            }).select("id").single();
+            if (error) throw new Error("Nem sikerült menteni a könyvet: " + error.message);
+            await Usage(admin, uid, "gen_book_plan", M);
+            await Set({ ref_id: it.id, title, total: chapters.length, progress: 0, attempts: 0, error: null, error_code: null, lease_until: null });
+            await Kick(jobId);
+            return;
+        }
+        const { data: it } = await admin.from("content_items").select("id, level, title, data").eq("id", job.ref_id).maybeSingle();
+        if (!it) { await Fail("missing", "A könyv időközben törlődött."); return; }
+        const d = it.data || {};
+        const i = d.meta?.done || 0, total = d.meta?.total || 0;
+        if (i < total) {
+            const r = await Gen(M, "gen_book_chapter", { level: it.level, genre: AUTO_GENRES[d.genre] || d.genre, title: it.title, characters: d.characters, plan: d.plan, index: i, prev: PrevTail(d.src || "") });
+            if (!r?.pages?.length) throw new Error("Az AI üres fejezetet küldött.");
+            const src = (d.src || "") + ChapterSrc(d.plan[i]?.title, r.pages);
+            const meta = { ...d.meta, done: i + 1, words: SrcWords(src), pages: (src.match(/^---$/gm) || []).length };
+            const { error } = await admin.from("content_items").update({ data: { ...d, src, meta } }).eq("id", it.id);
+            if (error) throw new Error("Nem sikerült menteni a fejezetet: " + error.message);
+            await Usage(admin, uid, "gen_book_chapter", M);
+        }
+        const done = Math.min(total, i + 1);
+        if (done >= total) await Set({ status: "done", progress: total, total, title: it.title, lease_until: null, attempts: 0, error: null, error_code: null, finished_at: new Date().toISOString() });
+        else { await Set({ progress: done, total, title: it.title, lease_until: null, attempts: 0, error: null, error_code: null }); await Kick(jobId); }
+    } catch (e) {
+        console.error("book", e);
+        try { if (M.in || M.out) await Usage(admin, uid, mode, M); } catch { /* */ }
+        const { code, msg, transient } = AiErr(e);
+        const att = (job.attempts || 0) + 1;
+        if (transient && att < 5) {
+            await Set({ attempts: att, lease_until: null, error: `${msg} (${att}. hiba, ${15 * att} mp múlva magától újrapróbálja)`, error_code: code });
+            await Kick(jobId, 15000 * att);
+        } else await Fail(code, msg + (transient ? " Ötször próbálta, most feladta: a Folytatom gombbal újraindíthatod." : ""));
+    }
+}
+
+// elakadt szerveres munkak ujrainditasa (ha egy lancszem kiesett): fut, de 3 perce nem mozdult
+async function KickStale(): Promise<number> {
+    const admin = createClient(SB_URL, SR_KEY);
+    const old = new Date(Date.now() - 180e3).toISOString();
+    const { data } = await admin.from("ai_requests").select("id").eq("status", "running").eq("kind", "book").lt("updated_at", old).limit(10);
+    for (const j of data || []) await Kick(j.id);
+    return (data || []).length;
+}
+
+// a bongeszo altal inditott, egyszeri AI-keresek naplosora (ai_requests): a szerver is lezarja, ha a bongeszo kozben eltunt
+const JOBS = new WeakMap<Request, { id: string; uid: string }>();
+async function JobFinish(info: { id: string; uid: string }, r: Response) {
+    let body: Record<string, unknown> = {};
+    try { body = await r.clone().json(); } catch { /* */ }
+    const ok = r.status < 400 && !body.error;
+    const code = ok ? null : String(body.code || (r.status === 429 ? "limit" : r.status === 400 ? "bad_request" : "ai_error"));
+    const admin = createClient(SB_URL, SR_KEY);
+    await admin.from("ai_requests").update({ status: ok ? "done" : "failed", error: ok ? null : String(body.error || "Ismeretlen hiba."), error_code: code, updated_at: new Date().toISOString(), finished_at: new Date().toISOString() })
+        .eq("id", info.id).eq("user_id", info.uid).eq("status", "running");
+}
+
+Deno.serve(async (req) => {
+    const r = await Handle(req);
+    const info = JOBS.get(req);
+    if (info) { try { await JobFinish(info, r); } catch (e) { console.error("job", e); } }
+    return r;
+});
+
+async function Handle(req: Request): Promise<Response> {
+    if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+    if (req.method !== "POST") return Json({ error: "Csak POST." }, 405);
+    FuncName(req);
+
+    // szerveres konyviras kovetkezo lepese (a fuggveny sajat magat hivja)
+    const wk = req.headers.get("x-lp-worker");
+    if (wk !== null) {
+        if (!SR_KEY || wk !== SR_KEY) return Json({ error: "Tiltott." }, 403);
+        let b: Record<string, unknown> = {};
+        try { b = await req.json(); } catch { /* */ }
+        const delay = Math.max(0, Math.min(90000, Number(b.delay) || 0));
+        Bg((delay ? Sleep(delay) : Promise.resolve()).then(() => BookStep(String(b.job_id || ""))));
+        return Json({ started: true });
+    }
+
+    // idozitett hivas (Supabase Cron): ejszakai tartalomgyartas, es az elakadt konyvirasok ujrainditasa.
+    // body {"task":"jobs"} = csak az elakadt munkak ujrainditasa (ezt erdemes 2-3 percenkent futtatni)
+    const cron = req.headers.get("x-cron-secret");
+    if (cron !== null) {
+        const secret = Deno.env.get("CRON_SECRET") || "";
+        if (!secret || cron !== secret) return Json({ error: "Tiltott." }, 403);
+        let b: Record<string, unknown> = {};
+        try { b = await req.json(); } catch { /* */ }
+        if (b.task === "jobs") return Json({ kicked: await KickStale() });
+        // a Cron rovid ideig var a valaszra: azonnal valaszolunk, a gyartas a hatterben fut tovabb (EdgeRuntime.waitUntil)
+        const job = Promise.all([KickStale(), AutoGen().then(async r => console.log("autogen", await r.clone().text()))]).catch(e => console.error("autogen", e));
+        const rt = (globalThis as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime;
+        if (rt?.waitUntil) { rt.waitUntil(job); return Json({ started: true }); }
+        await job;
+        return Json({ finished: true });
+    }
+
+    // ki hivja? (a Supabase a JWT-t is ellenorzi, itt a felhasznalot kerjuk le)
+    const auth = req.headers.get("Authorization") || "";
+    const userClient = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: auth } } });
+    const { data: u } = await userClient.auth.getUser();
+    if (!u?.user) return Json({ error: "Jelentkezz be.", code: "auth" }, 401);
+
+    // deno-lint-ignore no-explicit-any
+    let body: Record<string, any>;
+    try { body = await req.json(); } catch { return Json({ error: "Hibás kérés." }, 400); }
+    const s = (v: unknown, n = 2000) => String(v ?? "").slice(0, n);
+    const mode = s(body.mode, 40);
+
+    // korlatok (service role-lal olvassuk es irjuk, a felhasznalo nem modosithatja)
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const uid = u.user.id;
+    const today = new Date().toISOString().slice(0, 10);
+    const X = await Limits(admin, uid);
+
+    // konyviras inditasa / folytatasa a szerveren: azonnal valaszol egy munka-azonositoval, a tobbi a hatterben megy
+    if (mode === "book_start") {
+        const bookId = s(body.book_id, 60);
+        let row: Record<string, unknown>;
+        if (bookId) {
+            const { data: it } = await admin.from("content_items").select("id, title, created_by, data").eq("id", bookId).maybeSingle();
+            if (!it || (it.created_by !== uid && X.role !== "admin")) return Json({ error: "A könyv nem található." }, 404);
+            const { data: ex } = await admin.from("ai_requests").select("id").eq("ref_id", bookId).eq("status", "running").order("created_at", { ascending: false }).limit(1).maybeSingle();
+            if (ex) { Bg(BookStep(ex.id)); return Json({ job_id: ex.id, resumed: true }); }
+            row = { user_id: uid, kind: "book", title: it.title, progress: it.data?.meta?.done || 0, total: it.data?.meta?.total || 0, ref_id: bookId, page: "#/books" };
+        } else {
+            const stop = LimitStop(X, "gen_book_plan");
+            if (stop) return Json({ error: stop, code: "limit" }, 429);
+            const level = BOOK_SIZE[s(body.level, 5)] ? s(body.level, 5) : "B1";
+            row = { user_id: uid, kind: "book", title: `Új könyv (${level}, ${s(body.genre_hu, 30) || s(body.genre, 30)})`, progress: 0, total: BOOK_SIZE[level][0], page: "#/books",
+                params: { level, genre: s(body.genre, 30), genre_hu: s(body.genre_hu, 30), topic: s(body.topic, 160) } };
+        }
+        const { data: j, error } = await admin.from("ai_requests").insert(row).select("id").single();
+        if (error) return Json({ error: "Az ai_requests tábla hiányzik: futtasd le a supabase/ai-kerelmek.sql-t az SQL Editorban.", code: "no_table" }, 500);
+        Bg(BookStep(j.id));
+        return Json({ job_id: j.id });
+    }
+    // a bongeszo jelzi, hogy egy szerveres munka regota nem mozdult: ujrainditjuk
+    if (mode === "job_kick") {
+        const { data: j } = await admin.from("ai_requests").select("id, user_id, status, updated_at, lease_until").eq("id", s(body.job_id, 60)).maybeSingle();
+        if (!j || (j.user_id !== uid && X.role !== "admin")) return Json({ error: "Nincs ilyen kérés." }, 404);
+        if (j.status === "running" && Date.parse(j.updated_at) < Date.now() - 120e3) { Bg(BookStep(j.id)); return Json({ kicked: true }); }
+        return Json({ kicked: false });
+    }
+
+    // a bongeszo altal naplozott keres: a szerver zarja le (kesz / hiba), akkor is, ha a bongeszo kozben eltunt
+    const jobId = s(body._job, 60);
+    if (/^[0-9a-f-]{36}$/i.test(jobId)) JOBS.set(req, { id: jobId, uid });
+
+    const stop = LimitStop(X, mode);
+    if (stop) return Json({ error: stop, code: "limit" }, 429);
+    const { newDb, calls } = X;
 
     // szomagyarazat kozos gyorsitotarbol: egy szo csak egyszer kerul penzbe
     const wordKey = mode === "word" ? s(body.word, 80).trim().toLowerCase() : "";
@@ -748,14 +955,7 @@ Deno.serve(async (req) => {
     } catch (e) {
         console.error(e);
         try { if (M.in || M.out) await Book(); } catch { /* */ }
-        const status = Number((e as { status?: number })?.status || 0);
-        const msg = gemini && status === 429 ? "Az AI most túlterhelt, vagy elfogyott a napi kvóta. Próbáld újra később."
-            : gemini && (status === 400 || status === 401 || status === 403) && /key|auth|permission|credential/i.test(String((e as Error).message)) ? "Az AI kulcs nincs jól beállítva (GEMINI_API_KEY)."
-            : gemini && status >= 400 ? "Az AI szolgáltatás hibát jelzett, próbáld újra."
-            : e instanceof Anthropic.RateLimitError ? "Az AI most túlterhelt, próbáld újra egy perc múlva."
-            : e instanceof Anthropic.AuthenticationError ? "Az AI kulcs nincs jól beállítva (ANTHROPIC_API_KEY)."
-            : e instanceof Anthropic.APIError ? "Az AI szolgáltatás hibát jelzett, próbáld újra."
-            : (e as Error).message || "Ismeretlen hiba.";
-        return Json({ error: msg }, 500);
+        const { code, msg, transient } = AiErr(e);
+        return Json({ error: msg + (transient ? " Próbáld újra." : ""), code }, 500);
     }
-});
+}

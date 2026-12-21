@@ -33,6 +33,7 @@ const PAGES = [
     ['#/booking', 'Órafoglalás tanárnál', 'ora foglalas idopont tanar naptar dij'],
     ['#/placement', 'Szintfelmérő', 'szint szintfelmero teszt'],
     ['#/profile', 'Profilom, beállítások', 'profil beallitas jelszo'],
+    ['#/ai-jobs', 'AI-kéréseim: mi készül, mi akadt el és miért (könyvírás, pontozás stb.)', 'ai keres allapot elakadt hiba konyv felkesz folytat'],
     ['#/contact', 'Kapcsolat, hibabejelentés', 'kapcsolat hiba bejelentes email kerdes keres panasz uzenet'],
 ];
 const Plain = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
