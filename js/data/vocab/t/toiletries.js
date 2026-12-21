@@ -1,0 +1,25 @@
+// toiletries. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+toothbrush|fogkefe|TÚSZBRAS|A1|🪥|I need a new toothbrush.
+toothpaste|fogkrém|TÚSZPÉJSZT|A1|🦷|Put some toothpaste on your brush.
+shampoo|sampon|SEMPÚ|A1|🧴|This shampoo smells of apples.
+conditioner|hajbalzsam|KÖNDISÖNÖ|B1|🧴|Use conditioner after shampoo.
+soap|szappan|SZÓP|A1|🧼|Wash your hands with soap.
+shower gel|tusfürdő|SAUÖ DZSEL|A2|🚿|I forgot my shower gel.
+razor|borotva|RÉJZÖ|B1|🪒|He cut himself with the razor.
+deodorant|dezodor|DIÓDÖRÖNT|A2|🧴|Don't forget your deodorant.
+comb|fésű|KÓM|A2|🪮|Use a comb, not a brush.
+hairbrush|hajkefe|HERBRAS|A2|🪮|Where's my hairbrush?
+towel|törölköző|TAUÖL|A1|🧺|Can I have a clean towel?
+toilet paper|vécépapír|TOJLIT PÉJPÖ|A1|🧻|We've run out of toilet paper.
+tissues|papírzsebkendő|TISÚZ|A2|🤧|Have you got any tissues?
+nail clippers|körömcsipesz|NÉJL KLIPÖZ|B1|💅|Can I borrow your nail clippers?
+tweezers|csipesz|TVÍZÖZ|B2|🔧|I used tweezers to get the splinter out.
+cotton buds|fültisztító pálcika|KOTN BADZ|B1|🦻|Don't put cotton buds deep in your ears.
+mouthwash|szájvíz|MAUSZVOS|B1|💧|Rinse with mouthwash after brushing.
+dental floss|fogselyem|DENTL FLOSZ|B1|🦷|Use dental floss every day.
+hand cream|kézkrém|HEND KRÍM|A2|🧴|My hands are dry, I need hand cream.
+sponge|szivacs|SZPANDZS|A2|🧽|A bath sponge.
+wash bag|neszeszer|VOS BEG|B1|👝|I packed my wash bag.
+brush your teeth|fogat mos|BRAS JÓR TÍSZ|A1|🪥|Brush your teeth twice a day.
+`;
