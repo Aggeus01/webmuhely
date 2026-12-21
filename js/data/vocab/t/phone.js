@@ -29,4 +29,16 @@ I'll text you.|Írok SMS-t.|ÁJL TEKSZT JÚ|A2|💬|I'll text you the address.
 Can I call you later?|Hívhatlak később?|KEN ÁJ KÓL JÚ LÉJTER|A2|⏰|I'm busy now. Can I call you later?
 There's no signal.|Nincs térerő.|DZERZ NÓ SZIGNL|B1|📵|Sorry, there's no signal here.
 What's your number?|Mi a számod?|VOTSZ JOR NAMBER|A1|🔢|What's your phone number?
+Could you repeat that, please?|Megismételné, kérem?|KUD JÚ RIPÍT DZSET PLÍZ|A2|🔁|Sorry, could you repeat that, please?
+Can you spell that?|Betűzné?|KEN JÚ SZPEL DZSET|A2|🔤|Can you spell your surname, please?
+I'm calling about ...|... ügyében telefonálok.|ÁJM KÓLING EBAUT|B1|📞|I'm calling about the job advert.
+The battery is low.|Lemerülőben van az akku.|DZSE BETÖRI IZ LÓ|A2|🔋|I have to go, the battery is low.
+charger|töltő|CSÁRDZSÖ|A2|🔌|Can I borrow your charger?
+video call|videóhívás|VIDIÓ KÓL|A2|📹|Let's have a video call on Sunday.
+Sorry, I've got another call.|Bocs, másik hívásom van.|SZORI ÁJV GOT ENADZSÖ KÓL|B1|📲|Sorry, I've got another call. Can I ring you back?
+Is this a good time to talk?|Most alkalmas beszélni?|IZ DZSISZ E GUD TÁJM TU TÓK|B1|🕐|Hi, is this a good time to talk?
+put on speakerphone|kihangosít|PUT ON SZPÍKÖFÓN|B1|🔊|Put me on speakerphone so everyone can hear.
+call back|visszahív|KÓL BEK|A2|↩️|I'll call back in ten minutes.
+area code|körzetszám|ERIÖ KÓD|B1|☎️|What's the area code for Budapest?
+I'll send you a message.|Küldök neked üzenetet.|ÁJL SZEND JÚ E MESZIDZS|A2|💬|I'll send you a message with the address.
 `;

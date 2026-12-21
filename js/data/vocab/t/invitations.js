@@ -28,4 +28,16 @@ I'll be there.|Ott leszek.|ÁJL BÍ DZER|A2|✅|Seven o'clock? I'll be there.
 Let's say Friday.|Mondjuk péntek.|LETSZ SZÉJ FRÁJDÉJ|B1|📅|Let's say Friday at six.
 Some other time, maybe.|Talán máskor.|SZAM ADZER TÁJM MÉJBI|B1|🔜|Sorry, I can't. Some other time, maybe.
 It would be my pleasure.|Megtiszteltetés lenne.|IT VUD BÍ MÁJ PLEZSER|B2|🌹|It would be my pleasure to come.
+Would you like to join us?|Csatlakoznál hozzánk?|VUD JÚ LÁJK TU DZSOJN ASZ|A2|🙋|We're going for a pizza. Would you like to join us?
+What are you up to this weekend?|Mit csinálsz a hétvégén?|VOT Á JÚ AP TU DZSISZ VÍKEND|B1|📅|What are you up to this weekend?
+I'd love to, but ...|Nagyon szívesen, de ...|ÁJD LAV TU BAT|A2|😊|I'd love to, but I'm working on Saturday.
+Let me check my diary.|Hadd nézzem meg a naptáramat.|LET MÍ CSEK MÁJ DÁJERI|B1|📒|Let me check my diary and I'll tell you.
+You're very welcome to come.|Nagyon szívesen látunk.|JÚR VERI VELKAM TU KAM|B1|🤗|You're very welcome to come with your family.
+Dress code: smart casual|Öltözet: elegáns hétköznapi|DRESZ KÓD SZMÁRT KEZSUÖL|B2|👔|The invitation says dress code: smart casual.
+It's my treat.|Én fizetek. / Meghívlak.|ITSZ MÁJ TRÍT|B1|💳|Put your wallet away, it's my treat.
+Shall I bring anything?|Vigyek valamit?|SEL ÁJ BRING ENISZING|A2|🍰|Thanks for inviting me. Shall I bring anything?
+I'm looking forward to it.|Már nagyon várom.|ÁJM LUKING FÓRVÖD TU IT|B1|🤩|See you on Friday, I'm looking forward to it.
+Let's grab a coffee sometime.|Igyunk meg egyszer egy kávét.|LETSZ GREB E KOFI SZAMTÁJM|B1|☕|It was nice to meet you. Let's grab a coffee sometime.
+I'll have to check with my partner.|Meg kell beszélnem a párommal.|ÁJL HEV TU CSEK VIDZS MÁJ PÁRTNÖ|B1|💑|I'll have to check with my partner first.
+housewarming party|házavató buli|HAUSZVÓRMING PÁRTI|B2|🏠|We're having a housewarming party on Saturday.
 `;

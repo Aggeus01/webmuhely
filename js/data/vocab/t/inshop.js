@@ -26,4 +26,16 @@ Is there a guarantee?|Van rá garancia?|IZ DZER E GERENTÍ|B2|📄|Is there a gu
 buy one get one free|kettőt egy áráért|BÁJ VAN GET VAN FRÍ|B2|🎁|Buy one get one free on all juices.
 What time do you close?|Hánykor zárnak?|VOT TÁJM DÚ JÚ KLÓZ|A2|🕘|What time do you close today?
 I'll think about it.|Majd átgondolom.|ÁJL TINK EBAUT IT|A2|🤔|Thanks, I'll think about it.
+Do you have this in blue?|Van ez kékben is?|DU JÚ HEV DZSISZ IN BLÚ|A2|🔵|Do you have this in blue or black?
+Can I have a receipt, please?|Kaphatok blokkot?|KEN ÁJ HEV E RISZÍT PLÍZ|A2|🧾|Can I have a receipt, please?
+Is this the right size?|Ez a jó méret?|IZ DZSISZ DZSE RÁJT SZÁJZ|A2|📏|Is this the right size for a ten-year-old?
+I'm just browsing.|Csak nézelődöm.|ÁJM DZSASZT BRAUZING|B1|👀|No, thank you, I'm just browsing.
+Do you accept cash?|Készpénzt elfogadnak?|DU JÚ EKSZEPT KES|A2|💵|Do you accept cash or only cards?
+Could you order it for me?|Megrendelné nekem?|KUD JÚ ÓRDÖ IT FÓR MÍ|B1|📦|It's out of stock. Could you order it for me?
+It's out of stock.|Kifogyott.|ITSZ AUT OV SZTOK|B1|🚫|Sorry, that model is out of stock.
+Is there a discount?|Van kedvezmény?|IZ DZSER E DISZKAUNT|A2|🏷️|Is there a discount for students?
+Where can I pay?|Hol fizethetek?|VER KEN ÁJ PÉJ|A1|💳|Excuse me, where can I pay?
+Can I have it gift-wrapped?|Becsomagolnák ajándéknak?|KEN ÁJ HEV IT GIFT REPT|B1|🎁|It's a present. Can I have it gift-wrapped?
+I'd like to return this.|Szeretném ezt visszahozni.|ÁJD LÁJK TU RITÖRN DZSISZ|A2|↩️|I'd like to return this; it's too big.
+Do you have a loyalty card?|Van törzsvásárlói kártyája?|DU JÚ HEV E LOJÖLTI KÁRD|B1|💳|Do you have a loyalty card? You get points.
 `;

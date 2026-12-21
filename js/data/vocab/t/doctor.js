@@ -27,4 +27,16 @@ Is it serious?|Komoly?|IZ IT SZÍRIÖSZ|B1|😟|Is it serious, doctor?
 Lie down here, please.|Feküdjön le ide, kérem.|LÁJ DAUN HÍR PLÍZ|B1|🛏️|Lie down here, please.
 blood test|vérvétel|BLAD TESZT|B1|🩸|You need a blood test.
 X-ray|röntgen|EKSZ RÉJ|B1|🦴|We'll take an X-ray.
+I've got a rash.|Kiütésem van.|ÁJV GOT E RES|B1|🔴|I've got a rash on my arm.
+My nose is blocked.|Eldugult az orrom.|MÁJ NÓZ IZ BLOKT|B1|👃|My nose is blocked and I can't sleep.
+I've cut my finger.|Megvágtam az ujjam.|ÁJV KAT MÁJ FINGÖ|A2|🩸|I've cut my finger with a knife.
+Are you taking any medication?|Szed valamilyen gyógyszert?|Á JÚ TÉJKING ENI MEDIKÉJSN|B1|💊|Are you taking any medication at the moment?
+Roll up your sleeve, please.|Tűrje fel az ingujját, kérem.|RÓL AP JÓR SZLÍV PLÍZ|B1|💉|Roll up your sleeve, please. Just a small injection.
+I've broken my arm.|Eltörtem a karom.|ÁJV BRÓKN MÁJ ÁRM|A2|🦴|I fell off my bike and I've broken my arm.
+I've got a runny nose.|Folyik az orrom.|ÁJV GOT E RANI NÓZ|A2|🤧|I've got a runny nose and a cough.
+Open your mouth and say 'ah'.|Nyissa ki a száját, és mondja: á.|ÓPN JÓR MAUSZ END SZÉJ Á|A2|👄|Open your mouth and say 'ah', please.
+It's nothing serious.|Semmi komoly.|ITSZ NASZING SZÍRIÖSZ|A2|😌|Don't worry, it's nothing serious.
+You need to rest.|Pihennie kell.|JÚ NÍD TU RESZT|A2|🛌|You need to rest for a few days.
+Drink plenty of fluids.|Igyon sok folyadékot.|DRINK PLENTI OV FLÚIDZ|B1|💧|Drink plenty of fluids and stay in bed.
+I've got high blood pressure.|Magas a vérnyomásom.|ÁJV GOT HÁJ BLAD PRESÖ|B1|🩺|I've got high blood pressure, so I take tablets.
 `;
