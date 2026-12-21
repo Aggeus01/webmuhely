@@ -5,6 +5,7 @@
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
+import { modifyGate } from '../modify.js';
 import { phoneticHu } from '../phonetic.js';
 import { GENRES } from '../data/books/parse.js';
 import { cover, scene, imageSvg, GENRE_SCENE, GENRE_COLOR, SCENE_PRESETS } from '../bookart.js';
@@ -181,8 +182,7 @@ export async function viewEditor(main, kindArg, editId) {
         <div class="small text-muted mb-2">Itt jelenik meg: ${EDIT_KINDS[kind].where}</div>
         <form class="row g-2" id="lp_ed_f">${body}
             <div class="col-12 d-flex flex-wrap gap-2 align-items-center mt-2">
-                <button class="btn btn-lp"><i class="fa-solid fa-floppy-disk me-1"></i>${item ? 'Mentés' : 'Mentés a közös bankba'}</button>
-                ${item ? `<a class="btn btn-outline-secondary" href="#/editor/${kind}">Új helyett</a>` : ''}
+                ${item ? `<a class="btn btn-outline-secondary btn-sm" href="#/editor/${kind}" data-free>Új anyag helyette</a>` : '<button class="btn btn-lp"><i class="fa-solid fa-floppy-disk me-1"></i>Mentés a közös bankba</button>'}
                 <span class="small" id="lp_ed_msg"></span></div>
         </form></div>`;
     const f = document.getElementById('lp_ed_f');
@@ -191,19 +191,32 @@ export async function viewEditor(main, kindArg, editId) {
         const Sh = () => { const t = f.rtype.value === 'idiom' ? 'word' : f.rtype.value; f.querySelectorAll('.lp-ed-r').forEach(x => { x.style.display = x.classList.contains('lp-ed-r-' + t) ? '' : 'none'; }); };
         f.rtype.addEventListener('change', Sh); Sh();
     }
-    f.addEventListener('submit', async e => {
-        e.preventDefault();
+    // meglevo anyag: Modositas (zar) -> Mentes / Megse; uj anyag: rogton szerkesztheto, a form gombja ment
+    const Save = async () => {
         const msg = document.getElementById('lp_ed_msg');
-        const btn = f.querySelector('button');
+        msg.innerHTML = '';
         let row;
-        try { row = Build(kind, f); } catch (ex) { msg.innerHTML = `<span class="text-danger">${esc(ex.message)}</span>`; return; }
-        btn.disabled = true;
+        try { row = Build(kind, f); } catch (ex) { msg.innerHTML = `<span class="text-danger">${esc(ex.message)}</span>`; throw ex; }
         try {
             const saved = item ? await store.contentSave(item.id, row) : await store.contentAdd(row);
             toast(saved?.status === 'approved' ? 'Elmentve, mindenki látja. ✓' : 'Elmentve. A diákok az admin jóváhagyása után látják.');
             location.hash = `#/editor/${kind}/${saved?.id || item?.id || ''}`.replace(/\/$/, '');
             if (item) viewEditor(main, kind, item.id);
-        } catch (ex) { msg.innerHTML = `<span class="text-danger">${esc(/check constraint|kind_check/i.test(ex.message) ? 'Ehhez a típushoz az adminnak le kell futtatnia a supabase/tanari-tartalom.sql fájlt.' : ex.message)}</span>`; btn.disabled = false; }
+        } catch (ex) {
+            const t = /check constraint|kind_check/i.test(ex.message) ? 'Ehhez a típushoz az adminnak le kell futtatnia a supabase/tanari-tartalom.sql fájlt.' : ex.message;
+            msg.innerHTML = `<span class="text-danger">${esc(t)}</span>`;
+            if (!item) store.logFail('tartalom', 'Új anyag mentése nem sikerült', (row.title || '') + ' (' + EDIT_KINDS[kind].name + ')', t);
+            throw new Error(t);
+        }
+    };
+    const gate = item ? modifyGate(formBox.querySelector('.lp-box'), { resource: 'content:' + item.id, label: `${EDIT_KINDS[kind].name}: ${item.title || ''}`, onSave: Save, onCancel: () => viewEditor(main, kind, item.id) }) : null;
+    f.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (gate) { gate.save(); return; }
+        const btn = f.querySelector('button.btn-lp');
+        if (btn) btn.disabled = true;
+        try { await Save(); } catch (ex) { /* a hiba kiirva */ }
+        if (btn) btn.disabled = false;
     });
 }
 

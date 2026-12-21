@@ -1,5 +1,6 @@
 // Belepesi pont: inditas, menu, utvalaszto (#/utvonal).
 import { viewSettings } from './views/settings.js';
+import { viewLog } from './views/log.js';
 import { FEATURES, featureOn, featureOfPath, menuModel } from './features.js';
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
@@ -100,6 +101,7 @@ const ROUTES = [
     { re: /^\/teacher\/([\w-]+)$/, view: viewStudent, roles: ['teacher', 'admin'] },
     { re: /^\/admin$/, view: viewAdmin, roles: ['admin'] },
     { re: /^\/settings$/, view: viewSettings, roles: ['admin'] },
+    { re: /^\/log$/, view: viewLog, roles: ['admin'] },
 ];
 
 const ROLE_HU = { admin: 'admin', teacher: 'tanár', student: 'diák' };
@@ -131,10 +133,11 @@ async function DrawNav() {
                 <div class="dropdown-menu ${g.wide ? 'lp-mega-menu' : ''}">${body}</div></li>`;
         };
         html += groups.map(dd).join('') + top.map(it => link(it.href, it.icon, it.label, it.badge)).join('');
-        if (user.role === 'admin') html += `<li class="nav-item dropdown"><a class="nav-link dropdown-toggle ${/^\/(admin|settings)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-user-gear me-1"></i>Admin</a>
+        if (user.role === 'admin') html += `<li class="nav-item dropdown"><a class="nav-link dropdown-toggle ${/^\/(admin|settings|log)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-user-gear me-1"></i>Admin</a>
             <div class="dropdown-menu"><ul class="list-unstyled mb-0">
               <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin"><i class="fa-solid fa-users fa-fw me-2"></i>Felhasználók, üzenetek</a></li>
               <li><a class="dropdown-item ${hash === '/settings' ? 'active' : ''}" href="#/settings"><i class="fa-solid fa-sliders fa-fw me-2"></i>Beállítások, csomagok, AI-keret</a></li>
+              <li><a class="dropdown-item ${hash === '/log' ? 'active' : ''}" href="#/log"><i class="fa-solid fa-clock-rotate-left fa-fw me-2"></i>Tevékenységnapló</a></li>
               <li><a class="dropdown-item ${hash === '/ai-jobs' ? 'active' : ''}" href="#/ai-jobs"><i class="fa-solid fa-list-check fa-fw me-2"></i>AI-kérések (mindenkié)</a></li>
             </ul></div></li>`;
     } else {

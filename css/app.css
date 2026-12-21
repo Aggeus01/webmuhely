@@ -637,3 +637,13 @@ button.lp-mega-head { background: none; border: 0; width: 100%; text-align: left
 .lp-es-mark sup { font-size: 9px; font-weight: 700; color: #868e96; margin-left: 1px; }
 .lp-es-mark:focus { outline: 2px solid var(--red); }
 @media print { .lp-es-pop, .navbar, #lp_es_again, #lp_es_use { display: none !important; } }
+
+/* Módosítás gomb és zár (js/modify.js): alapból csak olvasható űrlap */
+.lp-modbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem; margin: -.25rem 0 .6rem; }
+.lp-modclock { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lp-readonly input:disabled, .lp-readonly select:disabled, .lp-readonly textarea:disabled { background-color: #e9ecef; color: #212529; opacity: 1; cursor: default; }
+.lp-readonly .form-check-input:disabled { opacity: .75; }
+.lp-readonly .form-check-input:disabled ~ .form-check-label { opacity: 1; }
+.lp-editing { box-shadow: 0 0 0 2px #ffc107 inset; }
+.lp-changed { background: #fff8e1 !important; }
+.lp-removed { text-decoration: line-through; opacity: .5; }
