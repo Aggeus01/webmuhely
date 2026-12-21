@@ -1,26 +1,27 @@
 // Hangos magyarazat a nyelvtan tanfolyam lepeseihez: beszelgetos, kozvetlen szoveg, mintha egy tanar mesélne.
 // Minden sor egy bekezdes; a {kapcsos zarojelben} levo reszt angol hang olvassa fel, a tobbit magyar hang.
 // [[3]] = gondolkodasi szunet masodpercben, miutan a tanar kerdezett valamit.
+// Tabla: [[b:szoveg]] felirja (*szo* = piros), [[p:2]] ramutat a 2. sorra (0 = cim), [[clr]] letorli.
 export const TALKS = {
     ps: [
         'Szia! Na, figyelj, most nem a táblázatot fogom felolvasni neked. Inkább elmondom, hogyan gondolkodik egy angol, amikor ezt az igeidőt használja. Jó?',
         'Kezdjük egy kérdéssel. Ha valaki megkérdezi tőled egy buliban, hogy mit csinálsz, mit dolgozol, mit felelsz? [[3]] Valami olyasmit, hogy: irodában dolgozom. Ugye?',
         'Na most, te ezt nem éppen abban a pillanatban csinálod. Hiszen épp a buliban állsz. Ez egy általános dolog, a mindennapjaid része. És pont erre való az egyszerű jelen, a {Present Simple}: arra, ami úgy általában igaz rád.',
-        'Angolul ez így hangzik: {I work in an office.} Hallod? {I work.} Én dolgozom. Semmi toldalék, semmi trükk. Az ige alapalakja.',
-        'És ez a jó hír: majdnem mindenkinél így marad. {You work. We work. They work.} Te dolgozol, mi dolgozunk, ők dolgoznak. Magyarul minden személynél más a vége, angolul ugyanaz. Ez könnyebb, mint a magyar, nem?',
+        'Angolul ez így hangzik: [[b:I work]] {I work in an office.} Hallod? {I work.} Én dolgozom. Semmi toldalék, semmi trükk. Az ige alapalakja.',
+        'És ez a jó hír: majdnem mindenkinél így marad. [[b:you / we / they work]] {You work. We work. They work.} Te dolgozol, mi dolgozunk, ők dolgoznak. Magyarul minden személynél más a vége, angolul ugyanaz. Ez könnyebb, mint a magyar, nem?',
         'De van egy csavar. Egyetlen egy. Most próbáld ki: a feleségem irodában dolgozik. Szerinted hogy mondjuk? [[4]]',
-        'Így: {My wife works in an office.} Hallottad a végén? {works.} Egy kis s betű került az ige végére.',
-        'Ezt úgy jegyezd meg, mint egy szabályt a harmadik emberre. Ha nem rólam, nem rólad, nem rólunk beszélek, hanem valaki másról, egyetlen emberről vagy egy dologról, akkor az ige kap egy s-t. {He works. She works. It works.} A kutya alszik: {The dog sleeps.}',
-        'Őszintén megmondom: ezt a kis s betűt még a haladók is elfelejtik. Szóval ha te is elfelejted néha, semmi gond. Csak figyelj rá, és egyre jobban fog menni.',
+        'Így: [[b:she work*s*]] {My wife works in an office.} Hallottad a végén? {works.} Egy kis s betű került az ige végére.',
+        'Ezt úgy jegyezd meg, mint egy szabályt a harmadik emberre. [[b:he / she / it  →  *-s*]] Ha nem rólam, nem rólad, nem rólunk beszélek, hanem valaki másról, egyetlen emberről vagy egy dologról, akkor az ige kap egy s-t. {He works. She works. It works.} A kutya alszik: {The dog sleeps.}',
+        '[[p:4]] Őszintén megmondom: ezt a kis s betűt még a haladók is elfelejtik. Szóval ha te is elfelejted néha, semmi gond. Csak figyelj rá, és egyre jobban fog menni.',
         'Most jön valami, ami nekünk, magyaroknak furcsa. Mondd magyarul: dolgozom. Kell elé, hogy én? [[2]] Nem kell, a dolgozom szóból tudjuk, ki dolgozik.',
-        'Angolul viszont az ige nem árulja el, ki csinálja. Ezért az angol mindig kiteszi az alanyt. Mindig. Nem mondhatod, hogy {work in an office.} Csak úgy, hogy {I work in an office.}',
+        '[[clr]] Angolul viszont az ige nem árulja el, ki csinálja. [[b:*I* work   (nem: work)]] Ezért az angol mindig kiteszi az alanyt. Mindig. Nem mondhatod, hogy {work in an office.} Csak úgy, hogy {I work in an office.}',
         'Rendben. Most jön a tagadás. Hogy mondanád: nem szeretem a kávét? [[4]]',
-        'Így: {I don\'t like coffee.} Bejött egy segítő szó, a {don\'t}. Az angol nem teheti a {not} szót csak úgy az ige mellé, kell neki egy segítő. Ez a segítő a {do}.',
-        'És mi történik a harmadik személynél? Gondolj vissza az s betűre. Ő nem szereti a kávét. [[4]] {She doesn\'t like coffee.} A segítő itt {does} lett, és ő vitte el az s betűt. Ezért az igén már nincs: nem {likes}, hanem {like}.',
-        'Úgy képzeld el, hogy az s betű egy kis csomag. Valakinek vinnie kell, de csak egy valaki viheti. Ha ott van a {does}, ő viszi. Ha nincs ott, az ige viszi.',
-        'A kérdés is ugyanígy működik. Itt laksz? {Do you live here?} És ő itt lakik? [[3]] {Does she live here?} Látod, megint a {does} viszi az s-t, az ige meg alapalakban marad.',
-        'Még egy apróság a végére. Amikor elmondod, milyen gyakran csinálsz valamit, mondjuk mindig, általában, soha, ezek a szavak az ige elé kerülnek. {I always drink coffee in the morning.} Mindig kávét iszom reggel.',
-        'Na, foglaljuk össze, ahogy egy barátnak mondanám. Az egyszerű jelen az, ami általában igaz rád. Az ige alapalakban van, kivéve harmadik személyben, ahol kap egy s-t. Tagadáshoz és kérdéshez kell a {do} vagy a {does}. És az alany mindig ott van.',
+        'Így: [[b:I *don’t* like coffee]] {I don\'t like coffee.} Bejött egy segítő szó, a {don\'t}. Az angol nem teheti a {not} szót csak úgy az ige mellé, kell neki egy segítő. Ez a segítő a {do}.',
+        'És mi történik a harmadik személynél? Gondolj vissza az s betűre. Ő nem szereti a kávét. [[4]] [[b:she *doesn’t* like  (nem: likes!)]] {She doesn\'t like coffee.} A segítő itt {does} lett, és ő vitte el az s betűt. Ezért az igén már nincs: nem {likes}, hanem {like}.',
+        '[[p:3]] Úgy képzeld el, hogy az s betű egy kis csomag. Valakinek vinnie kell, de csak egy valaki viheti. Ha ott van a {does}, ő viszi. Ha nincs ott, az ige viszi.',
+        '[[clr]] A kérdés is ugyanígy működik. Itt laksz? [[b:*Do* you live here?]] {Do you live here?} És ő itt lakik? [[3]] [[b:*Does* she live here?]] {Does she live here?} Látod, megint a {does} viszi az s-t, az ige meg alapalakban marad.',
+        'Még egy apróság a végére. Amikor elmondod, milyen gyakran csinálsz valamit, mondjuk mindig, általában, soha, ezek a szavak az ige elé kerülnek. [[b:I *always* drink coffee]] {I always drink coffee in the morning.} Mindig kávét iszom reggel.',
+        '[[clr]] Na, foglaljuk össze, ahogy egy barátnak mondanám. [[b:I / you / we / they work]] [[b:he / she / it work*s*]] [[b:*don’t* / *doesn’t* + ige]] [[b:*Do* / *Does* ... ?]] Az egyszerű jelen az, ami általában igaz rád. Az ige alapalakban van, kivéve harmadik személyben, ahol kap egy s-t. Tagadáshoz és kérdéshez kell a {do} vagy a {does}. És az alany mindig ott van.',
         'Ennyi. Most próbáld ki a feladatokban, és ha valami nem megy, nyugodtan hallgasd meg újra.'
     ],
     be: [

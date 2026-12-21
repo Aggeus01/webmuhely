@@ -2,6 +2,7 @@
 // Lejatszas / szunet, vissza es elore mondatonkent, sebesseg, kattinthato atirat. A bongeszo sajat hangjait hasznalja,
 // es a legtermeszetesebbet valasztja (Edge: "Natural" / "Online" hangok, Android: Google hangok).
 import { esc } from './ui.js';
+import { createTeacher } from './teacher.js';
 
 const NICE = /natural|neural|online|premium|enhanced|google/i;
 function pickVoice(langRe, prefer) {
@@ -31,16 +32,21 @@ function Parse(lines) {
         for (let k = 0; k < line.length; k++) {
             const c = line[k], nx = line[k + 1];
             buf += c;
-            if (c === '{') depth++;
-            if (c === '}') depth--;
+            if (c === '{' || c === '[') depth++;
+            if (c === '}' || c === ']') depth--;
             const endHere = (nx === undefined || nx === ' ') && ((depth === 0 && /[.!?]/.test(c)) || (c === '}' && /[.!?]/.test(line[k - 1])));
             if (endHere) { joined.push(buf.trim()); buf = ''; }
         }
         if (buf.trim()) joined.push(buf.trim());
         joined.filter(Boolean).forEach(s => {
             const parts = [];
-            s.split(/(\{[^}]*\}|\[\[\d+\]\])/).forEach(p => {
+            s.split(/(\{[^}]*\}|\[\[[^\]]*\]\])/).forEach(p => {
                 if (/^\[\[\d+\]\]$/.test(p)) { parts.push({ lang: 'pause', ms: Number(p.slice(2, -2)) * 1000 }); return; }
+                // tabla: [[b:szoveg]] felir, [[p:2]] ramutat a 2. sorra, [[clr]] letorli
+                let m;
+                if ((m = p.match(/^\[\[b:(.*)\]\]$/))) { parts.push({ lang: 'board', text: m[1].trim() }); return; }
+                if ((m = p.match(/^\[\[p:(\d+)\]\]$/))) { parts.push({ lang: 'point', n: Number(m[1]) }); return; }
+                if (p === '[[clr]]') { parts.push({ lang: 'clr' }); return; }
                 if (!/[\p{L}\d]/u.test(p)) return;
                 if (p.startsWith('{')) parts.push({ lang: 'en', text: p.slice(1, -1).trim() });
                 else parts.push({ lang: 'hu', text: p.trim() });
@@ -53,15 +59,16 @@ function Parse(lines) {
     });
     return out;
 }
-const Plain = s => s.replace(/\[\[\d+\]\]/g, '').replace(/[{}]/g, '');
-const Html = s => esc(s).replace(/\{([^}]*)\}/g, '<b class="lp-talk-en">$1</b>').replace(/\[\[\d+\]\]/g, '<span class="lp-talk-think">gondolkodj…</span>');
+const Plain = s => s.replace(/\[\[[^\]]*\]\]/g, '').replace(/[{}]/g, '');
+const Html = s => esc(s).replace(/\{([^}]*)\}/g, '<b class="lp-talk-en">$1</b>').replace(/\[\[\d+\]\]/g, '<span class="lp-talk-think">gondolkodj…</span>').replace(/\[\[[^\]]*\]\]/g, '');
 
 let active = null; // egyszerre csak egy lejatszo szol
 export function stopTalk() { if (active) active.stop(); }
 window.addEventListener('hashchange', () => stopTalk());
 
 // box: ide rajzolja a lejatszot; lines: a magyarazat sorai
-export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és miért fontos' } = {}) {
+// stage: ide kerul a rajzolt tanar a tablaval; board: a tabla cime
+export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és miért fontos', stage = null, board = '' } = {}) {
     if (!box || !lines || !lines.length) return;
     const segs = Parse(lines);
     const words = Plain(lines.join(' ')).split(/\s+/).length;
@@ -90,6 +97,13 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
         <div class="small mt-1 lp-talk-note"></div><div class="small text-muted mt-1 lp-talk-warn"></div>
     </div>`;
     const $ = s => box.querySelector(s);
+    const tch = stage ? createTeacher(stage, { title: board }) : null;
+    // a tabla allapota a k. mondat elott: a cim es az addig felirt sorok
+    const BoardUpTo = (k) => {
+        const list = [];
+        segs.slice(0, k).forEach(sg => sg.parts.forEach(p => { if (p.lang === 'board') list.push({ text: p.text }); if (p.lang === 'clr') list.push({ clr: true }); }));
+        return list;
+    };
     const playBtn = $('.lp-talk-play'), bar = $('.lp-talk-bar'), pos = $('.lp-talk-pos'), note = $('.lp-talk-note');
     if (!can) { playBtn.disabled = true; box.querySelector('.lp-talk-warn').textContent = 'Ez a böngésző nem tud felolvasni. A szöveget alább elolvashatod.'; }
 
@@ -106,19 +120,22 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
         if (v) u.voice = v;
         u.rate = part.lang === 'en' ? rate * 0.92 : rate;
         let done = false;
-        const end = () => { if (!done) { done = true; clearTimeout(t); res(); } };
+        const end = () => { if (!done) { done = true; clearTimeout(t); tch && tch.quiet(); res(); } };
         const t = setTimeout(end, 3000 + part.text.length * 110 / rate);
-        u.onend = end; u.onerror = end;
+        u.onstart = () => tch && tch.speak(part.text, u.rate);
+        u.onboundary = (e) => tch && tch.word(e.charIndex);
+        u.onend = () => { tch && tch.quiet(); end(); }; u.onerror = u.onend;
         if (my !== token) return res();
         speechSynthesis.speak(u);
     });
     // gondolkodasi szunet: a tanar kerdez, a tanulo fejben valaszol, kozben fogy a visszaszamlalo
     const Think = (ms, my) => new Promise(res => {
         const end = Date.now() + ms / Math.min(rate, 1);
+        tch && tch.think(true);
         const tick = () => {
-            if (my !== token) { note.textContent = ''; return res(); }
+            if (my !== token) { note.textContent = ''; tch && tch.think(false); return res(); }
             const left = Math.ceil((end - Date.now()) / 1000);
-            if (left <= 0) { note.textContent = ''; return res(); }
+            if (left <= 0) { note.textContent = ''; tch && tch.think(false); return res(); }
             note.innerHTML = `<span class="lp-talk-think">Gondolkodj… ${left}</span>`;
             setTimeout(tick, 200);
         };
@@ -137,6 +154,9 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
             for (const p of segs[i].parts) {
                 if (my !== token) return;
                 if (p.lang === 'pause') { await Think(p.ms, my); continue; }
+                if (p.lang === 'board') { tch && tch.write(p.text, p.text.length * 85 / rate); continue; }
+                if (p.lang === 'point') { tch && tch.point(p.n); continue; }
+                if (p.lang === 'clr') { tch && tch.clear(); continue; }
                 await Speak(p, my);
             }
             if (my !== token) return;
@@ -144,12 +164,17 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
             if (my !== token) return;
             i++;
         }
-        if (i >= segs.length) { playing = false; i = 0; Show(); pos.textContent = 'Vége. Újra meghallgathatod.'; bar.style.width = '100%'; if (active === ctl) active = null; }
+        if (i >= segs.length) { playing = false; i = 0; Show(); tch && tch.freeze(true); pos.textContent = 'Vége. Újra meghallgathatod.'; bar.style.width = '100%'; if (active === ctl) active = null; }
     };
     const Halt = () => { token++; if (can) speechSynthesis.cancel(); };
-    const Play = () => { if (active && active !== ctl) active.stop(); active = ctl; playing = true; Halt(); Show(); Run(); };
-    const Pause = () => { playing = false; Halt(); Show(); };
-    const Jump = (k) => { i = Math.max(0, Math.min(segs.length - 1, k)); if (playing) Play(); else Show(); };
+    const Play = () => {
+        if (active && active !== ctl) active.stop();
+        active = ctl; playing = true; Halt(); Show();
+        if (tch) { tch.restore(BoardUpTo(i)); tch.freeze(false); tch.enter(); }
+        Run();
+    };
+    const Pause = () => { playing = false; Halt(); Show(); tch && tch.freeze(true); };
+    const Jump = (k) => { i = Math.max(0, Math.min(segs.length - 1, k)); if (playing) Play(); else { Show(); tch && tch.restore(BoardUpTo(i)); } };
     const ctl = { stop: () => { if (playing) Pause(); } };
 
     playBtn.addEventListener('click', () => playing ? Pause() : Play());
