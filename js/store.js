@@ -757,3 +757,25 @@ export async function contentMine() {
 export async function contentSave(id, patch) {
     return contentUpdate(id, { ...patch, status: contentAutoApproved() ? 'approved' : 'pending', ...(DEMO_MODE ? {} : { updated_at: new Date().toISOString() }) });
 }
+
+// ---------- probavizsgak: a helyes valaszok a szerveren vannak (supabase/valaszkulcs.sql) ----------
+// Beadaskor a szerver pontoz, rogziti az eredmenyt, es csak ekkor kuldi vissza a kulcsot { "l1.0": {a, why}, ... }.
+// record=false: mar beadott vizsga kulcsanak ujboli lekerese (nem szamit uj probalkozasnak).
+export async function examGrade(examId, answers, record = true) {
+    if (DEMO_MODE) throw Object.assign(new Error('Bemutató módban a próbavizsgák pontozása nem működik: a helyes válaszok a szerveren vannak.'), { code: 'demo' });
+    const { data, error } = await sb.rpc('grade_exam', { p_exam: examId, p_answers: answers || {}, p_record: record });
+    if (error) {
+        const m = String(error.message || '');
+        if (error.code === 'PGRST202' || /grade_exam|schema cache|does not exist/i.test(m)) throw Object.assign(new Error('A pontozás a szerveren még nincs beállítva (supabase/valaszkulcs.sql).'), { code: 'not_deployed' });
+        if (/unknown_exam/.test(m)) throw Object.assign(new Error('Ennek a vizsgának a megoldása még nincs feltöltve a szerverre.'), { code: 'unknown_exam' });
+        throw Object.assign(new Error('Nem sikerült beadni: ' + (m || 'hálózati hiba') + '. A válaszaid megmaradtak, próbáld újra.'), { code: 'network' });
+    }
+    return data;
+}
+
+// a szerver altal pontozott beadasok (tanar: a diakjaie). Ha a tabla meg nincs, ures lista.
+export async function examResults(userId) {
+    if (DEMO_MODE || !me) return [];
+    const { data, error } = await sb.from('exam_results').select('exam_id, score, created_at').eq('user_id', userId || me.id).order('created_at');
+    return error ? [] : data;
+}

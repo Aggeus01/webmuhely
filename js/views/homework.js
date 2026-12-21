@@ -9,6 +9,7 @@ import { LEVELS } from '../data/content.js';
 import { EXAMS } from '../data/exams.js';
 import { HM_TOPICS } from '../data/hunmistakes.js';
 import { TOPICS as SENT_TOPICS } from '../data/sentgen.js';
+import { needsServer } from './exam.js';
 import { aiTeacherFor, aiWeek, aiItemDone, aiScoreOf, aiFeedbackPrompt } from '../aiteacher.js';
 import { openAi } from '../ai.js';
 
@@ -21,6 +22,22 @@ export function hwStatus(a, progress) {
     const done = p && new Date(p.completed_at) >= new Date(new Date(a.created_at).getTime() - 60000);
     const late = !done && a.due_at && new Date(a.due_at) < new Date();
     return { done: !!done, score: done ? p.score : null, at: done ? p.completed_at : null, late };
+}
+
+// probavizsga hazinal: a szerver altal pontozott elso beadas a kiadas ota (ezt a diak nem tudja atirni)
+function ServerResult(a, results) {
+    const id = String(a.module_id);
+    if (!/^x-/.test(id) || id.includes('/')) return null;
+    const e = EXAMS.find(x => x.id === id);
+    if (!e || !needsServer(e)) return null;
+    const since = new Date(a.created_at).getTime() - 60000;
+    const list = (results || []).filter(x => x.exam_id === id && new Date(x.created_at).getTime() >= since);
+    return { first: list[0] || null, n: list.length, best: list.reduce((m, x) => Math.max(m, x.score), 0) };
+}
+function SvHtml(r) {
+    if (!r.sv) return '';
+    if (!r.sv.first) return r.st.done ? '<div class="small text-danger"><i class="fa-solid fa-triangle-exclamation me-1"></i>nincs szerveren pontozott beadás</div>' : '';
+    return `<div class="small text-muted" title="A feleletválasztós és beírós részek pontszáma, amit a szerver számolt beadáskor. Az írás és a szóbeli AI-értékelése nincs benne."><i class="fa-solid fa-shield-halved text-success me-1"></i>szerver: első beadás ${r.sv.first.score}%${r.sv.n > 1 ? ` · ${r.sv.n} beadás, legjobb ${r.sv.best}%` : ''}</div>`;
 }
 
 function TaskOptions() {
@@ -90,13 +107,13 @@ async function AiBlock(user, progress) {
 async function Teacher(main) {
     setAiContext('Házi feladat kiadása');
     const students = await store.myStudents();
-    const data = await Promise.all(students.map(async s => ({ s, as: await store.assignmentsFor(s.id), pr: await store.progressList(s.id) })));
+    const data = await Promise.all(students.map(async s => ({ s, as: await store.assignmentsFor(s.id), pr: await store.progressList(s.id), ex: await store.examResults(s.id) })));
     // feladatonkent csoportositva
     const byTask = new Map();
     for (const d of data) for (const a of d.as) {
         const k = a.module_id;
         if (!byTask.has(k)) byTask.set(k, []);
-        byTask.get(k).push({ s: d.s, a, st: hwStatus(a, d.pr) });
+        byTask.get(k).push({ s: d.s, a, st: hwStatus(a, d.pr), sv: ServerResult(a, d.ex) });
     }
     const tasks = [...byTask.entries()].map(([k, rows]) => ({ m: moduleById(k), rows, latest: rows.reduce((x, r) => r.a.created_at > x ? r.a.created_at : x, '') }))
         .filter(t => t.m).sort((x, y) => y.latest.localeCompare(x.latest));
@@ -120,7 +137,7 @@ async function Teacher(main) {
             <div class="table-responsive"><table class="table table-sm lp-table align-middle mb-0"><thead><tr><th>Diák</th><th>Határidő</th><th>Eredmény</th><th></th></tr></thead><tbody>
             ${t.rows.map(r => `<tr><td><a href="#/teacher/${esc(r.s.id)}">${esc(r.s.full_name || r.s.email)}</a>${r.a.note ? `<div class="small text-muted">${esc(r.a.note)}</div>` : ''}</td>
                 <td class="small">${r.a.due_at ? DayFmt(r.a.due_at) : '–'}</td>
-                <td>${r.st.done ? `<b class="text-success">${r.st.score}%</b> <small class="text-muted">${DayFmt(r.st.at)}</small>` : r.st.late ? '<span class="badge text-bg-danger">lejárt, nincs kész</span>' : '<span class="badge text-bg-light">folyamatban</span>'}</td>
+                <td>${r.st.done ? `<b class="text-success">${r.st.score}%</b> <small class="text-muted">${DayFmt(r.st.at)}</small>` : r.st.late ? '<span class="badge text-bg-danger">lejárt, nincs kész</span>' : '<span class="badge text-bg-light">folyamatban</span>'}${SvHtml(r)}</td>
                 <td class="text-end"><button class="btn btn-sm btn-light" data-del="${esc(r.a.id)}" title="Visszavonás"><i class="fa-solid fa-xmark text-danger"></i></button></td></tr>`).join('')}
             </tbody></table></div></div>`; }).join('') || '<div class="lp-box text-muted">Még nem adtál ki házi feladatot.</div>'}
     </div>`;

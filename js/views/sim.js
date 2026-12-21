@@ -5,7 +5,7 @@ import * as store from '../store.js';
 import { esc, toast, levelBadge, wordCount } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { EXAMS, SKILL_HU } from '../data/exams.js';
-import { PartHtml, PlayScript, WcHtml, HuWords, MAX_PLAYS, Score, PASS, SKILL_MIN, RecordMistakes, EvalHtml } from './exam.js';
+import { PartHtml, PlayScript, WcHtml, HuWords, MAX_PLAYS, Score, PASS, SKILL_MIN, RecordMistakes, EvalHtml, GradeOnServer } from './exam.js';
 import { runOral, CriteriaHtml } from './oral.js';
 import { ORAL_FORMATS } from '../data/oral.js';
 
@@ -199,6 +199,13 @@ function Block(main, exam, run, cur, Bar, Next, WireQuit) {
 
 async function Marking(main, exam, run, Bar, Next) {
     const st = run.st;
+    // a feleletvalasztos/beiros reszeket a szerver pontozza, a megoldas csak most jon le
+    try { await GradeOnServer(exam, st); SaveRun(run); } catch (e) {
+        main.innerHTML = `<div class="lp-page"><div style="max-width:760px;margin:0 auto">${Bar('Javítás')}<div class="lp-box">
+            <h3><i class="fa-solid fa-triangle-exclamation text-danger me-2"></i>A beadás nem ment át</h3><p>${esc(e.message)}</p>
+            <button class="btn btn-lp" onclick="location.reload()"><i class="fa-solid fa-rotate-right me-1"></i>Újra</button></div></div></div>`;
+        return;
+    }
     st.submitted = true; st.finished = Date.now(); SaveRun(run);
     const texts = exam.parts.filter(p => p.kind === 'text' && !st.ai[p.id]);
     main.innerHTML = `<div class="lp-page"><div style="max-width:760px;margin:0 auto">${Bar('Javítás')}<div class="lp-box" id="lp_sim_mk">
@@ -237,6 +244,7 @@ function Result(main, exam, run) {
     localStorage.setItem('lp_sim_' + exam.id, JSON.stringify(st));
     run.over = true; SaveRun(run);
     const sc = Score(exam, st);
+    sc.pending = [...sc.pending, ...sc.missing];
     const pass = sc.overall >= PASS && sc.skills.every(([, v]) => v >= SKILL_MIN) && !sc.pending.length;
     try { store.progressSet(exam.id, sc.overall); } catch (e) { /* */ }
     const mins = Math.round((Date.now() - st.started) / 60000);

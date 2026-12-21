@@ -12,7 +12,7 @@ import { viewLearn, viewModule } from './views/learn.js';
 import { viewGlossary, viewReview } from './views/glossary.js';
 import { viewMistakes, viewProfile } from './views/misc.js';
 import { viewPlacement } from './views/placement.js';
-import { viewExams, viewExam } from './views/exam.js';
+import { viewExams, viewExam, hydrateExamKeys } from './views/exam.js';
 import { viewTeacher, viewStudent } from './views/teacher.js';
 import { viewAdmin } from './views/admin.js';
 import { viewVerbs } from './views/verbs.js';
@@ -220,6 +220,7 @@ async function Start() {
     document.addEventListener('lp:glossary-changed', DrawNav);
     document.addEventListener('lp:auth-changed', Route);
     await Route();
+    if (!store.isDemo()) hydrateExamKeys().catch(() => {});
     Remind();
     setInterval(Remind, 30 * 60 * 1000);
 }
