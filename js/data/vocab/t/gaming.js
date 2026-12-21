@@ -1,0 +1,25 @@
+// gaming. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+video game|videójáték|VIDIÓ GÉJM|A1|🎮|He plays video games every evening.
+player|játékos|PLÉJÖ|A1|🕹️|It's a game for two players.
+level|szint, pálya|LEVL|A2|📶|I'm on level 12.
+controller|kontroller|KÖNTRÓLÖ|B1|🎮|Pass me the controller.
+console|konzol|KONSZÓL|B1|🖥️|A new games console.
+score|pontszám; pontot szerez|SZKÓR|A2|💯|What's your high score?
+high score|rekordpontszám|HÁJ SZKÓR|A2|🏆|I beat my high score!
+lives|életek|LÁJVZ|A2|❤️|You've only got one life left.
+game over|vége a játéknak|GÉJM ÓVÖ|A1|💀|Game over! Try again.
+save the game|elmenti a játékot|SZÉJV DZSE GÉJM|A2|💾|Don't forget to save the game.
+online multiplayer|online többjátékos|ONLÁJN MALTIPLÉJÖ|B1|🌐|We play online multiplayer.
+character|karakter, figura|KERIKTÖ|A2|🧝|Choose your character.
+boss|főellenség (játékban)|BOSZ|B1|👹|I can't beat the final boss.
+cheat|csal; csalókód|CSÍT|B1|🃏|Don't cheat!
+upgrade|fejleszt; fejlesztés|APGRÉJD|B1|⬆️|Upgrade your weapons.
+gamer|gamer, játékos|GÉJMÖ|A2|🧑‍💻|She's a serious gamer.
+addictive|függőséget okozó|EDIKTIV|B2|🔁|This game is so addictive.
+screen time|képernyőidő|SZKRÍN TÁJM|B1|📱|Parents limit their kids' screen time.
+board game|társasjáték|BÓRD GÉJM|A2|🎲|Let's play a board game.
+roll the dice|dob a kockával|RÓL DZSE DÁJSZ|A2|🎲|It's your turn to roll the dice.
+It's your turn.|Te jössz.|ITSZ JÓR TÖRN|A1|🔄|Come on, it's your turn.
+team up|összefog, csapatot alkot|TÍM AP|B1|🤝|Let's team up and beat them.
+`;
