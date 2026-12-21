@@ -1,0 +1,25 @@
+// moving. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+move house|költözik|MÚV HAUSZ|A2|🚚|We're moving house next month.
+rent a flat|lakást bérel|RENT E FLET|A2|🏢|I rent a flat in the city centre.
+landlord|főbérlő, bérbeadó|LENDLÓRD|B1|🧔|Our landlord is very friendly.
+tenant|bérlő|TENÖNT|B2|🧑|The tenant pays the rent every month.
+rent|lakbér; bérel|RENT|A2|💶|The rent is too high.
+deposit|kaució|DIPOZIT|B1|💰|We paid two months' deposit.
+furnished|bútorozott|FÖRNIST|B1|🛋️|Is the flat furnished?|unfurnished
+bills included|rezsivel együtt|BILZ INKLÚDID|B1|💡|The rent is £800, bills included.
+estate agent|ingatlanügynök|ISZTÉJT ÉJDZSÖNT|B1|🏠|The estate agent showed us three flats.
+flatmate|lakótárs|FLETMÉJT|B1|👫|I share a kitchen with my flatmate.
+pack|bepakol|PEK|A2|📦|I need to pack my things tonight.
+unpack|kipakol|ANPEK|A2|📦|We haven't unpacked yet.
+removal van|költöztető autó|RIMÚVL VEN|B1|🚚|The removal van arrives at eight.
+move in|beköltözik|MÚV IN|A2|🔑|When can we move in?|move out
+move out|kiköltözik|MÚV AUT|A2|🚪|She moved out last week.|move in
+lease|bérleti szerződés|LÍSZ|B2|📄|We signed a one-year lease.
+neighbour|szomszéd|NÉJBÖ|A1|👋|Our new neighbours are very nice.
+mortgage|jelzálog(hitel)|MÓRGIDZS|B2|🏦|We took out a mortgage to buy the house.
+viewing|lakásmegtekintés|VJÚING|B2|👀|We've got a viewing at five.
+spacious|tágas|SZPÉJSÖSZ|B2|🏠|The living room is very spacious.|cramped
+cramped|szűkös|KREMPT|B2|📦|The flat is a bit cramped.|spacious
+settle in|beilleszkedik, berendezkedik|SZETL IN|B1|🛋️|Have you settled in yet?
+`;

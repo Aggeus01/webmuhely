@@ -1,0 +1,25 @@
+// gym. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+gym|edzőterem|DZSIM|A2|🏋️|I go to the gym three times a week.
+work out|edz, edzést végez|VÖRK AUT|B1|💪|She works out every morning.
+workout|edzés|VÖRKAUT|B1|🏋️|That was a hard workout.
+treadmill|futópad|TREDMIL|B1|🏃|I run on the treadmill when it's raining.
+lift weights|súlyt emel|LIFT VÉJTSZ|B1|🏋️|He lifts weights to build muscle.
+personal trainer|személyi edző|PÖRSZNÖL TRÉJNÖ|B1|🧑‍🏫|My personal trainer is very strict.
+stretch|nyújt (izmot)|SZTRECS|B1|🤸|Always stretch before you run.
+warm up|bemelegít|VÓRM AP|B1|🔥|Let's warm up for ten minutes.
+cool down|levezet (edzés végén)|KÚL DAUN|B2|❄️|Walk slowly to cool down.
+sit-up|felülés|SZIT AP|B1|🧘|I do fifty sit-ups every day.
+press-up|fekvőtámasz|PRESZ AP|B1|💪|How many press-ups can you do?
+squat|guggolás|SZKVOT|B1|🦵|Do three sets of ten squats.
+muscle|izom|MASZL|A2|💪|My muscles hurt after the gym.
+sweat|izzad; izzadság|SZVET|B1|💦|I was sweating after the class.
+get fit|formába jön|GET FIT|A2|🏃|I want to get fit before summer.
+be out of shape|nincs formában|BÍ AUT OV SÉJP|B1|😮‍💨|I'm really out of shape.|be in good shape
+membership|tagság, bérlet|MEMBÖSIP|B1|💳|Gym membership costs £30 a month.
+locker|öltözőszekrény|LOKÖ|A2|🔐|Leave your things in the locker.
+changing room|öltöző|CSÉJNDZSING RÚM|A2|🚪|The changing rooms are downstairs.
+yoga class|jógaóra|JÓGÖ KLÁSZ|A2|🧘|I've joined a yoga class.
+burn calories|kalóriát éget|BÖRN KELÖRIZ|B1|🔥|Swimming burns a lot of calories.
+sore muscles|izomláz|SZÓR MASZLZ|B1|😣|I've got sore muscles from yesterday.
+`;
