@@ -39,18 +39,22 @@ function Parse(lines) {
         if (buf.trim()) joined.push(buf.trim());
         joined.filter(Boolean).forEach(s => {
             const parts = [];
-            s.split(/(\{[^}]*\})/).forEach(p => {
+            s.split(/(\{[^}]*\}|\[\[\d+\]\])/).forEach(p => {
+                if (/^\[\[\d+\]\]$/.test(p)) { parts.push({ lang: 'pause', ms: Number(p.slice(2, -2)) * 1000 }); return; }
                 if (!/[\p{L}\d]/u.test(p)) return;
                 if (p.startsWith('{')) parts.push({ lang: 'en', text: p.slice(1, -1).trim() });
                 else parts.push({ lang: 'hu', text: p.trim() });
             });
-            out.push({ line: li, text: s, parts });
+            // a gondolkodasi szunet a kerdes vegere tartozik, ne a valasz elejere
+            const prev = out[out.length - 1];
+            while (parts[0] && parts[0].lang === 'pause' && prev && prev.line === li) { prev.parts.push(parts.shift()); const m = s.match(/^\s*\[\[\d+\]\]\s*/); if (m) { prev.text += ' ' + m[0].trim(); s = s.slice(m[0].length); } }
+            if (parts.length) out.push({ line: li, text: s, parts });
         });
     });
     return out;
 }
-const Plain = s => s.replace(/[{}]/g, '');
-const Html = s => esc(s).replace(/\{([^}]*)\}/g, '<b class="lp-talk-en">$1</b>');
+const Plain = s => s.replace(/\[\[\d+\]\]/g, '').replace(/[{}]/g, '');
+const Html = s => esc(s).replace(/\{([^}]*)\}/g, '<b class="lp-talk-en">$1</b>').replace(/\[\[\d+\]\]/g, '<span class="lp-talk-think">gondolkodj…</span>');
 
 let active = null; // egyszerre csak egy lejatszo szol
 export function stopTalk() { if (active) active.stop(); }
@@ -83,11 +87,11 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
         <div class="progress mt-2" style="height:6px;cursor:pointer" title="Ugrás"><div class="progress-bar bg-danger lp-talk-bar" style="width:0%"></div></div>
         <details class="mt-2"><summary class="small text-muted">Szöveg mutatása</summary>
             <div class="lp-talk-text small mt-2">${segs.map((s, k) => `<span class="lp-talk-s" data-k="${k}">${Html(s.text)}</span>${segs[k + 1] && segs[k + 1].line !== s.line ? '<br><br>' : ' '}`).join('')}</div></details>
-        <div class="small text-muted mt-1 lp-talk-note"></div>
+        <div class="small mt-1 lp-talk-note"></div><div class="small text-muted mt-1 lp-talk-warn"></div>
     </div>`;
     const $ = s => box.querySelector(s);
     const playBtn = $('.lp-talk-play'), bar = $('.lp-talk-bar'), pos = $('.lp-talk-pos'), note = $('.lp-talk-note');
-    if (!can) { playBtn.disabled = true; note.textContent = 'Ez a böngésző nem tud felolvasni. A szöveget alább elolvashatod.'; }
+    if (!can) { playBtn.disabled = true; box.querySelector('.lp-talk-warn').textContent = 'Ez a böngésző nem tud felolvasni. A szöveget alább elolvashatod.'; }
 
     const Show = () => {
         playBtn.innerHTML = `<i class="fa-solid fa-${playing ? 'pause' : 'play'}"></i>`;
@@ -108,18 +112,31 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
         if (my !== token) return res();
         speechSynthesis.speak(u);
     });
+    // gondolkodasi szunet: a tanar kerdez, a tanulo fejben valaszol, kozben fogy a visszaszamlalo
+    const Think = (ms, my) => new Promise(res => {
+        const end = Date.now() + ms / Math.min(rate, 1);
+        const tick = () => {
+            if (my !== token) { note.textContent = ''; return res(); }
+            const left = Math.ceil((end - Date.now()) / 1000);
+            if (left <= 0) { note.textContent = ''; return res(); }
+            note.innerHTML = `<span class="lp-talk-think">Gondolkodj… ${left}</span>`;
+            setTimeout(tick, 200);
+        };
+        tick();
+    });
     const Run = async () => {
         const my = ++token;
         await voicesReady();
         hu = hu || pickVoice(/^hu/i, /no[eé]mi|tam[aá]s/i);
         en = en || pickVoice(/en[-_]GB/i, /sonia|ryan|libby/i) || pickVoice(/^en/i);
-        if (!hu) note.textContent = 'A készülékeden nincs magyar felolvasó hang, ezért furcsán szólhat. Edge böngészőben vagy Androidon a legszebb.';
+        if (!hu) box.querySelector('.lp-talk-warn').textContent = 'A készülékeden nincs magyar felolvasó hang, ezért furcsán szólhat. Edge böngészőben vagy Androidon a legszebb.';
         while (playing && my === token && i < segs.length) {
             Show();
             const el = box.querySelector(`.lp-talk-s[data-k="${i}"]`);
             if (el && box.querySelector('details').open) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
             for (const p of segs[i].parts) {
                 if (my !== token) return;
+                if (p.lang === 'pause') { await Think(p.ms, my); continue; }
                 await Speak(p, my);
             }
             if (my !== token) return;

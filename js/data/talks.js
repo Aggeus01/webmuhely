@@ -1,29 +1,41 @@
 // Hangos magyarazat a nyelvtan tanfolyam lepeseihez: beszelgetos, kozvetlen szoveg, mintha egy tanar mesélne.
 // Minden sor egy bekezdes; a {kapcsos zarojelben} levo reszt angol hang olvassa fel, a tobbit magyar hang.
+// [[3]] = gondolkodasi szunet masodpercben, miutan a tanar kerdezett valamit.
 export const TALKS = {
     ps: [
-        'Szia! Kezdjük az egyik legfontosabb igeidővel: ez az egyszerű jelen, angolul {Present Simple}.',
-        'Miért fontos? Mert ezzel mesélsz magadról. Hol laksz, mit dolgozol, mit szeretsz, mit csinálsz minden reggel. Egy beszélgetés elején szinte csak ezt használod.',
-        'Akkor használjuk, ha valami rendszeresen történik, mindig igaz, vagy tartós állapot. Például: {I work in an office.} Vagyis: irodában dolgozom. Ez nem most, ebben a percben igaz, hanem általában.',
-        'A jó hír: nagyon egyszerű a képzése. Az ige alapalakját használod: {I work, you work, we work, they work.}',
-        'Egyetlen dologra kell figyelni. Ha az alany ő, tehát {he, she} vagy {it}, akkor az ige végére egy s betű kerül: {She works in a shop.} Egy boltban dolgozik.',
-        'Ez a kis s betű az, amit a magyarok a leggyakrabban elfelejtenek. Érdemes úgy gondolni rá, mint egy kis jelzőfényre: ha egy emberről vagy egy dologról beszélsz harmadik személyben, kigyullad. {My mother works. The dog sleeps.}',
-        'És még valami, ami magyarul furcsa: az alany soha nem maradhat el. Magyarul mondhatod, hogy dolgozom. Angolul mindig kell az {I}: {I work.}',
-        'Tagadásnál és kérdésnél jön egy segítő ige, a {do}, harmadik személyben a {does}. {I don\'t like coffee.} Nem szeretem a kávét. {Does she live here?} Itt lakik?',
-        'Figyeld meg: ha már ott van a {does}, akkor az igéről eltűnik az s betű. Nem úgy mondjuk, hogy {she doesn\'t works}, hanem {she doesn\'t work}. Az s egyszer kell, nem kétszer.',
-        'Végül a gyakoriságot kifejező szavak, mint {always, usually, often, never}, általában az ige elé kerülnek: {I usually get up at seven.} Általában hétkor kelek.',
-        'Ennyi! Ha ezt megérted, már egész sok mindent el tudsz mondani magadról. Most nézd át a részeket, aztán jöhet a gyakorlás.'
+        'Szia! Na, figyelj, most nem a táblázatot fogom felolvasni neked. Inkább elmondom, hogyan gondolkodik egy angol, amikor ezt az igeidőt használja. Jó?',
+        'Kezdjük egy kérdéssel. Ha valaki megkérdezi tőled egy buliban, hogy mit csinálsz, mit dolgozol, mit felelsz? [[3]] Valami olyasmit, hogy: irodában dolgozom. Ugye?',
+        'Na most, te ezt nem éppen abban a pillanatban csinálod. Hiszen épp a buliban állsz. Ez egy általános dolog, a mindennapjaid része. És pont erre való az egyszerű jelen, a {Present Simple}: arra, ami úgy általában igaz rád.',
+        'Angolul ez így hangzik: {I work in an office.} Hallod? {I work.} Én dolgozom. Semmi toldalék, semmi trükk. Az ige alapalakja.',
+        'És ez a jó hír: majdnem mindenkinél így marad. {You work. We work. They work.} Te dolgozol, mi dolgozunk, ők dolgoznak. Magyarul minden személynél más a vége, angolul ugyanaz. Ez könnyebb, mint a magyar, nem?',
+        'De van egy csavar. Egyetlen egy. Most próbáld ki: a feleségem irodában dolgozik. Szerinted hogy mondjuk? [[4]]',
+        'Így: {My wife works in an office.} Hallottad a végén? {works.} Egy kis s betű került az ige végére.',
+        'Ezt úgy jegyezd meg, mint egy szabályt a harmadik emberre. Ha nem rólam, nem rólad, nem rólunk beszélek, hanem valaki másról, egyetlen emberről vagy egy dologról, akkor az ige kap egy s-t. {He works. She works. It works.} A kutya alszik: {The dog sleeps.}',
+        'Őszintén megmondom: ezt a kis s betűt még a haladók is elfelejtik. Szóval ha te is elfelejted néha, semmi gond. Csak figyelj rá, és egyre jobban fog menni.',
+        'Most jön valami, ami nekünk, magyaroknak furcsa. Mondd magyarul: dolgozom. Kell elé, hogy én? [[2]] Nem kell, a dolgozom szóból tudjuk, ki dolgozik.',
+        'Angolul viszont az ige nem árulja el, ki csinálja. Ezért az angol mindig kiteszi az alanyt. Mindig. Nem mondhatod, hogy {work in an office.} Csak úgy, hogy {I work in an office.}',
+        'Rendben. Most jön a tagadás. Hogy mondanád: nem szeretem a kávét? [[4]]',
+        'Így: {I don\'t like coffee.} Bejött egy segítő szó, a {don\'t}. Az angol nem teheti a {not} szót csak úgy az ige mellé, kell neki egy segítő. Ez a segítő a {do}.',
+        'És mi történik a harmadik személynél? Gondolj vissza az s betűre. Ő nem szereti a kávét. [[4]] {She doesn\'t like coffee.} A segítő itt {does} lett, és ő vitte el az s betűt. Ezért az igén már nincs: nem {likes}, hanem {like}.',
+        'Úgy képzeld el, hogy az s betű egy kis csomag. Valakinek vinnie kell, de csak egy valaki viheti. Ha ott van a {does}, ő viszi. Ha nincs ott, az ige viszi.',
+        'A kérdés is ugyanígy működik. Itt laksz? {Do you live here?} És ő itt lakik? [[3]] {Does she live here?} Látod, megint a {does} viszi az s-t, az ige meg alapalakban marad.',
+        'Még egy apróság a végére. Amikor elmondod, milyen gyakran csinálsz valamit, mondjuk mindig, általában, soha, ezek a szavak az ige elé kerülnek. {I always drink coffee in the morning.} Mindig kávét iszom reggel.',
+        'Na, foglaljuk össze, ahogy egy barátnak mondanám. Az egyszerű jelen az, ami általában igaz rád. Az ige alapalakban van, kivéve harmadik személyben, ahol kap egy s-t. Tagadáshoz és kérdéshez kell a {do} vagy a {does}. És az alany mindig ott van.',
+        'Ennyi. Most próbáld ki a feladatokban, és ha valami nem megy, nyugodtan hallgasd meg újra.'
     ],
     be: [
-        'Most egy különleges igéről beszélünk: a {to be}, vagyis a lenni ige.',
-        'Miért fontos? Mert ez az angol leggyakoribb igéje. Ezzel mondod meg, ki vagy, hány éves vagy, honnan jöttél, és hogy érzed magad.',
-        'Magyarul sokszor el sem mondjuk. Azt mondjuk: Péter tanár. Angolul viszont kötelező: {Peter is a teacher.} Ez a leggyakoribb hiba kezdőknél, ezért jegyezd meg jól: angolul a lenni ige nem maradhat ki.',
-        'Három alakja van jelen időben. {I am}, egyedül az én mellett. {He is, she is, it is}, az egy emberre vagy dologra. És {you are, we are, they are}.',
-        'Beszédben szinte mindig összevonjuk: {I\'m, she\'s, they\'re.} Így sokkal természetesebb.',
-        'A nagy különbség a többi igéhez képest: itt nem kell {do}. Tagadásnál egyszerűen jön a {not}: {I\'m not tired.} Nem vagyok fáradt.',
-        'Kérdésnél pedig csak megfordítjuk a sorrendet: {You are ready.} Kész vagy. {Are you ready?} Kész vagy?',
-        'Néhány dolgot angolul a lenni igével mondunk, amit magyarul máshogy: {I\'m twenty years old.} Húsz éves vagyok. {I\'m hungry.} Éhes vagyok. {I\'m cold.} Fázom.',
-        'Ha a lenni igét biztosan tudod, az angol mondatok fele már a kezedben van. Jöhet a gyakorlás!'
+        'Szia! Ebben a részben egy olyan igéről beszélgetünk, amit a magyarok szinte mind elrontanak az elején. Nem azért, mert nehéz, hanem mert magyarul sokszor el sem mondjuk. Ez a lenni ige, angolul {to be}.',
+        'Nézd ezt a magyar mondatot: Péter tanár. Hol van benne az ige? [[3]] Sehol, ugye? Magyarul nem mondjuk, hogy Péter tanár van. Egyszerűen kihagyjuk.',
+        'Az angol viszont nem hagyhatja ki. Egy angol mondatban mindig kell ige. Ezért így mondja: {Peter is a teacher.} Péter van tanár, ha szó szerint fordítjuk. Furcsa, de ez a lényeg.',
+        'Próbáld ki: fáradt vagyok. Hogy mondanád? [[3]] {I am tired.} Vagy beszédben rövidebben: {I\'m tired.}',
+        'A lenni igének három alakja van, és ezt tényleg érdemes egyszer jól megjegyezni. Az énhez {am} tartozik, csak ő. {I am.} Egyetlen emberhez vagy dologhoz {is}: {he is, she is, it is.} És minden máshoz {are}: {you are, we are, they are.}',
+        'Egy trükk, ami nekem segített: az {am} az én saját szavam. Az {is} az egy emberé. Az {are} meg a csapaté, a többieké, és a tiéd, mert a {you} az angolban mindig {are}-t kap, akkor is, ha csak egy emberhez beszélsz.',
+        'Most jön a jó hír. Emlékszel, a többi igénél kell a {do} a tagadáshoz meg a kérdéshez? A lenni igénél nem kell! Ő elég erős egyedül.',
+        'Tagadni úgy tudsz, hogy mögé teszed a {not}-ot. Nem vagyok éhes: [[3]] {I\'m not hungry.} Kérdezni pedig úgy, hogy megfordítod a sorrendet. Te készen vagy: {You are ready.} Készen vagy? [[3]] {Are you ready?}',
+        'Még egy fontos dolog, ami meglepő lehet. Az angol néha a lenni igét használja ott, ahol mi egészen mást mondunk. Mondd meg angolul, hány éves vagy. [[3]]',
+        'Az angol azt mondja: {I\'m thirty.} Vagyis: harminc vagyok. Nem úgy, hogy harminc évem van. Ugyanígy: éhes vagyok, {I\'m hungry}, fázom, {I\'m cold}, igazad van, {you\'re right.}',
+        'Szóval, ha egy dolgot viszel magaddal ebből: angolul a lenni ige nem maradhat ki. Ahol magyarul nincs ige, mert valaki valamilyen vagy valami, ott angolul ott van az {am, is} vagy {are}.',
+        'Hallgasd meg nyugodtan még egyszer, aztán jöhet a gyakorlás.'
     ],
     this: [
         'Ebben a leckében két apró, de mindennap használt dolgot nézünk meg: a mutató szavakat és a birtokos szavakat.',
@@ -55,14 +67,19 @@ export const TALKS = {
         'Ne ijedj meg, ez gyakorlással jön. Kezdjük el!'
     ],
     pc: [
-        'Most a folyamatos jelen jön, angolul {Present Continuous}.',
-        'Miért fontos? Mert ezzel mondod el, mi történik éppen most. Ha valaki felhív, és megkérdezi, mit csinálsz, ezzel válaszolsz: {I\'m cooking.} Éppen főzök.',
-        'A képzése két részből áll. Először a lenni ige: {am, is} vagy {are}. Utána az ige ing-es alakja: {I am working. She is reading. They are playing.}',
-        'Magyarul nincs ilyen külön igeidő, mi egyszerűen azt mondjuk: dolgozom. Ezért kell tudatosan figyelni: angolul különbség van aközött, hogy általában dolgozom, és hogy éppen most dolgozom.',
-        'Hasonlítsd össze: {I work in an office.} Ez az állandó tény. {I\'m working from home this week.} Ez a mostani, ideiglenes helyzet.',
-        'Tagadás és kérdés a lenni igével megy, nem kell {do}: {I\'m not watching TV. Are you listening?}',
-        'Van néhány ige, ami nem szeret folyamatos alakban lenni, mert állapotot jelent, nem cselekvést. Ilyen a {like, love, know, want, understand}. Nem mondjuk, hogy {I\'m knowing}, hanem {I know}.',
-        'Jó gyakorlást!'
+        'Szia! Most egy olyan dolgot nézünk meg, ami magyarul egyáltalán nincs, ezért kicsit tovább beszélgetünk róla. Ez a folyamatos jelen, angolul {Present Continuous}.',
+        'Kezdjük egy helyzettel. Csörög a telefonod, a barátod hív. Megkérdezi: mit csinálsz? Te épp a konyhában állsz, és főzöl. Mit felelsz magyarul? [[3]] Azt, hogy: főzök. Ugye?',
+        'És most gondolj vissza az előző leckére. Ha valaki azt kérdezi, mit csinálsz általában a hétvégén, arra is mondhatod: főzök. Ugyanaz a szó, magyarul nincs különbség.',
+        'Az angol viszont nagyon is különbséget tesz. Az egyik az, ami általában igaz rád. A másik az, ami éppen most, ebben a pillanatban zajlik. Mintha az angol mindig megkérdezné magától: ez a szokásom, vagy ez történik épp most?',
+        'Ha éppen most történik, akkor így mondja: {I\'m cooking.} Hallod? Két rész van benne. Az elején a lenni ige, {I\'m}, a végén pedig az ige, egy {i n g} véggel: {cooking.}',
+        'Próbáld ki: éppen olvasok. [[3]] {I\'m reading.} És: éppen tévét néz. [[4]] {She\'s watching TV.} Látod, a lenni ige igazodik az alanyhoz, ahogy tanultuk: {am, is, are.}',
+        'Most hasonlítsuk össze a kettőt, mert ez a lényeg. {I work in an office.} Ez a munkám, általában így van. {I\'m working from home today.} Ma, most éppen otthonról dolgozom. Kivételes, ideiglenes dolog.',
+        'Egy kép, ami segíthet: az egyszerű jelen olyan, mint egy fénykép az életedről. A folyamatos jelen meg olyan, mint egy élő videó: most, ebben a pillanatban mi történik.',
+        'Jó hír: itt sem kell a {do}. A lenni ige van benne, és ő megoldja a tagadást meg a kérdést. Nem figyelsz: {You aren\'t listening.} Figyelsz? [[3]] {Are you listening?}',
+        'És egy figyelmeztetés a végére. Vannak igék, amelyek nem cselekvést jelentenek, hanem állapotot. Például: tudni, szeretni, akarni, érteni. Ezek nem szeretik az {i n g} véget. Nem mondjuk, hogy {I\'m knowing}, hanem {I know.} Nem {I\'m wanting}, hanem {I want.}',
+        'Miért? Mert a tudás nem egy olyan dolog, amit most éppen csinálsz, aztán abbahagysz. Az egyszerűen van. Ugyanígy a szeretet is.',
+        'Összefoglalva: ha valami éppen most zajlik, vagy most ideiglenesen így van, akkor lenni ige plusz {i n g}. Ha általában így van, akkor egyszerű jelen. Mindig kérdezd meg magadtól: fénykép vagy videó?',
+        'Na, próbáljuk ki a feladatokban!'
     ],
     someany: [
         'Ebben a részben a mennyiségekről beszélünk: {some, any, much} és {many}.',
