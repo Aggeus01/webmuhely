@@ -38,4 +38,6 @@ chips|sült krumpli (UK) (NEM chips)|CSIPSZ|A2|🪤|Fish and chips.
 mark|jegy, osztályzat; nyom (NEM márka)|MÁRK|B1|🪤|I got a good mark.
 blanket|takaró (NEM blanketta)|BLENKIT|A2|🪤|A warm blanket.
 form|űrlap, nyomtatvány|FORM|A2|📝|Fill in the form.
+sensible|értelmes, józan (nem: szenzibilis)|SZENSZIBL|B2|🧠|That's a sensible decision.
+brand|márka|BREND|B1|🏷️|What brand is your phone?
 `;

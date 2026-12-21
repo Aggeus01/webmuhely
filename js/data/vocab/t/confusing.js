@@ -27,4 +27,16 @@ until vs by|-ig (tartósan) vs -ra (határidő)|ANTIL / BÁJ|B2|🔀|Wait until 
 other vs another|másik (több) vs egy másik|ADZER / ENADZER|A2|🔀|Other people. Another cup.
 during vs for|alatt (mikor) vs -ig (mennyi ideig)|DJÚRING / FOR|B1|🔀|During the film. For two hours.
 check vs control|ellenőriz vs irányít|CSEK / KONTRÓL|B1|🔀|Check the oil. Control the car.
+advice vs advise|tanács (főnév) – tanácsol (ige)|EDVÁJSZ / EDVÁJZ|B1|🤔|Can you give me some advice? I advise you to wait.
+practice vs practise|gyakorlás (főnév) – gyakorol (ige, brit)|PREKTISZ|B1|🎹|I need more practice. I practise every day.
+fewer vs less|kevesebb (megszámlálható) – kevesebb (megszámlálhatatlan)|FJÚÖ / LESZ|B2|➖|Fewer people, less money.
+used to vs be used to|régen szokott – hozzá van szokva|JÚSZT TU / BÍ JÚZD TU|B2|🔄|I used to smoke. I'm used to getting up early.
+lend vs loan|kölcsönad (ige) – kölcsön (főnév)|LEND / LÓN|B2|💸|Can you lend me £10? I took out a loan.
+ashamed vs embarrassed|szégyelli magát – zavarban van|ESÉJMD / IMBERÖSZT|B2|😳|I was embarrassed when I fell over.
+accept vs except|elfogad – kivéve|EKSZEPT / IKSZEPT|B1|✅|I accept all the rules except one.
+then vs than|aztán – mint (összehasonlítás)|DZSEN / DZSEN|A2|🔁|He's taller than me. Then we went home.
+it's vs its|az (it is) – annak a ...-ja|ITSZ|A2|✏️|It's a dog. Its name is Rex.
+their vs there vs they're|övék – ott – ők (they are)|DZSER|A2|📍|They're over there with their dog.
+your vs you're|tiéd – te vagy (you are)|JÓR|A2|✏️|You're right, it's your turn.
+nervous vs anxious|ideges (izgul) – aggódó|NÖRVÖSZ / ENKSÖSZ|B2|😰|I'm nervous before exams. She's anxious about her son.
 `;
