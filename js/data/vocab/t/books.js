@@ -1,0 +1,25 @@
+// books. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+novel|regény|NOVL|B1|📕|I'm reading a novel by Agatha Christie.
+author|szerző|ÓSZÖ|B1|✍️|Who's the author of this book?
+chapter|fejezet|CSEPTÖ|A2|📖|I read two chapters last night.
+plot|cselekmény|PLOT|B1|🧵|The plot is very exciting.
+main character|főszereplő|MÉJN KERIKTÖ|A2|🧑|The main character is a young girl.
+setting|helyszín, színhely|SZETING|B2|🏰|The setting is 19th-century London.
+ending|befejezés|ENDING|A2|🔚|I didn't like the ending.
+happy ending|boldog befejezés|HEPI ENDING|A2|💖|I love books with a happy ending.
+page-turner|letehetetlen könyv|PÉJDZS TÖRNÖ|C1|📗|This thriller is a real page-turner.
+bestseller|bestseller, sikerkönyv|BESZTSZELÖ|B1|🏆|Her new book is a bestseller.
+paperback|puha fedeles könyv|PÉJPÖBEK|B2|📘|It's cheaper in paperback.
+hardback|kemény fedeles könyv|HÁRDBEK|B2|📙|A beautiful hardback edition.
+e-book|e-könyv|Í BUK|A2|📱|I read e-books on my phone.
+fiction|szépirodalom (kitalált történet)|FIKSN|B1|🐉|I prefer fiction.|non-fiction
+non-fiction|ismeretterjesztő irodalom|NON FIKSN|B1|📚|History books are non-fiction.|fiction
+biography|életrajz|BÁJOGRÖFI|B1|👤|A biography of Einstein.
+series|sorozat|SZÍRIZ|A2|🔢|The Harry Potter series.
+sequel|folytatás|SZÍKVÖL|B2|2️⃣|The sequel is even better.
+narrator|elbeszélő|NÖRÉJTÖ|C1|🗣️|The narrator is the dog.
+bookworm|könyvmoly|BUKVÖRM|B1|🐛|My sister is a real bookworm.
+can't put it down|nem tudja letenni|KÁNT PUT IT DAUN|B1|🤩|It's so good, I can't put it down.
+library card|olvasójegy|LÁJBRÖRI KÁRD|A2|💳|You need a library card to borrow books.
+`;

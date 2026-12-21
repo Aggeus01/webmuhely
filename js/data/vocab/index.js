@@ -69,6 +69,7 @@ export const VOCAB_GROUPS = [
         { id: 'garden', name: 'Kert, mezőgazdaság', emoji: '🌻' },
         { id: 'space', name: 'Világűr, csillagászat', emoji: '🚀' },
         { id: 'weather', name: 'Időjárás, évszakok', emoji: '🌦️' },
+        { id: 'disasters', name: 'Természeti katasztrófák', emoji: '🌪️' },
         { id: 'weatherphr', name: 'Időjárás (mondatok)', emoji: '🌦️' },
     ] },
     { group: 'Város, utazás', items: [
@@ -102,6 +103,7 @@ export const VOCAB_GROUPS = [
         { id: 'social', name: 'Közösségi média, online élet', emoji: '📱' },
         { id: 'gym', name: 'Edzőterem, fitnesz', emoji: '🏋️' },
         { id: 'sport', name: 'Sport', emoji: '⚽' },
+        { id: 'olympics', name: 'Olimpia, versenyek', emoji: '🏅' },
         { id: 'hobbies', name: 'Szabadidő, hobbi, kultúra', emoji: '🎸' },
         { id: 'photography', name: 'Fotózás', emoji: '📷' },
         { id: 'gaming', name: 'Játékok, videójáték', emoji: '🎮' },
@@ -111,6 +113,7 @@ export const VOCAB_GROUPS = [
     ] },
     { group: 'Társadalom és világ', items: [
         { id: 'media', name: 'Média, hírek', emoji: '📰' },
+        { id: 'celebrity', name: 'Hírességek, hírnév', emoji: '⭐' },
         { id: 'advertising', name: 'Reklám, fogyasztás', emoji: '📢' },
         { id: 'politics', name: 'Politika, társadalom', emoji: '🏛️' },
         { id: 'socialissues', name: 'Társadalmi problémák', emoji: '⚖️' },
@@ -126,6 +129,7 @@ export const VOCAB_GROUPS = [
         { id: 'trends', name: 'Grafikonok, trendek leírása', emoji: '📊' },
         { id: 'history', name: 'Történelem, háború, béke', emoji: '🏰' },
         { id: 'arts', name: 'Művészet, irodalom', emoji: '🎭' },
+        { id: 'books', name: 'Könyvek, olvasás', emoji: '📚' },
         { id: 'fantasy', name: 'Mesék, fantasy', emoji: '🐉' },
         { id: 'horror', name: 'Horror, rejtély', emoji: '👻' },
         { id: 'detective', name: 'Krimi, nyomozás', emoji: '🕵️' },
