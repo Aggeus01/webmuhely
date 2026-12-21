@@ -15,6 +15,10 @@ export const ART = {
             'Rose and Danny': 'room piano figures dog', 'Christmas on Fog Lane': 'snow night house lighthouse',
         },
     },
+    'bk-a1-robot-next-door': {
+        cover: 'night house lamp child',
+        ch: { 'The New Family': 'day house car figures child', "The Boy Who Doesn't Eat": 'day room figures child', 'The Light in the Window': 'night house lamp', 'Pepper and the Fence': 'day house figure', 'Mia Knows': 'night room lamp child', 'Model Seven': 'day oak figures child', 'The Beach': 'day sea birds child', 'Evening Lessons': 'night kitchen candle figures', "Sam's Party": 'day house figures child', 'The Storm': 'storm rain house oak', 'The Man in the Grey Car': 'day city car figure', 'Sam Finds Out': 'day kitchen child figures', 'The Plan': 'day room child figures', 'Uncle Ben': 'day kitchen screen figures', 'Monday Night': 'night house car figures', 'The Chase': 'night road car figures', 'Switched Off': 'night car lamp figures', 'Tuesday': 'day village screen', 'Can Max Stay?': 'day court figures', 'Back at School': 'day room child figures', 'The Party on Apple Street': 'dusk village lamp figures', 'Summer': 'dusk sea house lamp' },
+    },
     'bk-a1-dragon-egg': {
         cover: 'snow mountains forest dragon',
         ch: {
