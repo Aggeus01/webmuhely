@@ -42,4 +42,9 @@ believe in|hisz vmiben|BILÍV IN|A2|🙏|I believe in luck.
 Christmas Mass|karácsonyi mise|KRISZMESZ MESZ|B1|⛪|We go to Christmas Mass.
 priest|pap|PRÍSZT|B1|🧑‍🦳|The priest gave a speech.
 fate|sors|FÉJT|B2|🌀|It was fate.
+Christmas carol|karácsonyi ének|KRISZMESZ KERÖL|B1|🎶|We sang Christmas carols.
+holy|szent|HÓLI|B1|✨|The Holy Bible.
+cross|kereszt|KROSZ|A2|✝️|A wooden cross.
+fasting|böjt|FÁSZTING|B2|🍽️|Fasting during Lent.
+confession|gyónás; vallomás|KONFESÖN|C1|🙏|He made a confession.
 `;

@@ -50,4 +50,10 @@ I have no idea.|Fogalmam sincs.|ÁJ HEV NÓ ÁJDÍE|A2|🤷|I have no idea where
 It slipped my mind.|Kiment a fejemből.|IT SZLIPT MÁJ MÁJND|C1|🌀|Sorry, it slipped my mind.
 keep in mind|észben tart|KÍP IN MÁJND|B2|🧠|Keep in mind that it's late.
 think outside the box|kreatívan gondolkodik|TINK AUTSZÁJD DZE BOKSZ|C1|📦|We need to think outside the box.
+memorise|memorizál|MEMERÁJZ|B2|🧠|Memorise these words.
+confused|zavarodott|KONFJÚZD|B1|😕|I'm confused.
+remind|emlékeztet|RIMÁJND|B1|⏰|Remind me tomorrow.
+suppose|feltételez, gondol|SZÖPÓZ|B1|🤔|I suppose you're right.
+expect|elvár, számít|IKSZPEKT|B1|⏳|I expect him at five.
+figure out|kitalál, rájön|FIGER AUT|B2|🧩|I can't figure it out.
 `;

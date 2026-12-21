@@ -41,4 +41,8 @@ swimming costume|fürdőruha|SZVIMING KOSZTJÚM|A2|👙|Don't forget your swimmi
 sunburn|leégés|SZANBÖRN|B1|🔥|I got sunburn on the beach.
 wetsuit|búvárruha|VETSZÚT|B2|🤿|Wear a wetsuit.
 seagull|sirály|SZÍGAL|B1|🐦|A seagull stole my chips.
+waves crash|hullámok csapódnak|VÉJVZ KRES|B2|🌊|Waves crash against the rocks.
+coastline|partvonal|KÓSZTLÁJN|B2|🏖️|A beautiful coastline.
+octopus|polip|OKTOPÖSZ|A2|🐙|An octopus has eight arms.
+shark|cápa|SÁRK|A2|🦈|A shark in the sea!
 `;

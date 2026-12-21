@@ -45,4 +45,14 @@ mascara|szempillaspirál|MESZKÁRE|B2|👁️|Waterproof mascara.
 eyeliner|szemceruza|ÁJLÁJNER|B2|✏️|Black eyeliner.
 foundation|alapozó|FAUNDÉJSÖN|B2|🧴|Liquid foundation.
 fake tan|önbarnító|FÉJK TEN|C1|🟠|She uses fake tan.
+hair gel|hajzselé|HER DZSEL|B1|💇|A bit of hair gel.
+conditioner|hajbalzsam|KONDISÖNER|B1|🧴|Shampoo and conditioner.
+lip balm|ajakbalzsam|LIP BÁM|B1|💋|Lip balm for winter.
+face mask|arcmaszk|FÉJSZ MÁSZK|B1|🧖|A face mask.
+beauty salon|szépségszalon|BJÚTI SZELON|B1|💅|She works in a beauty salon.
+barber|borbély|BÁRBER|B1|💈|I go to the barber every month.
+highlights|melír|HÁJLÁJTSZ|B2|✨|She has blonde highlights.
+tattoo|tetoválás|TETÚ|B1|🖋️|He has a tattoo on his arm.
+piercing|piercing|PÍRSZING|B2|💍|An ear piercing.
+cosmetics|kozmetikumok|KOZMETIKSZ|B2|💄|Natural cosmetics.
 `;

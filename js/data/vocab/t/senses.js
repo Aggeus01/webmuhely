@@ -40,4 +40,9 @@ salty|sós|SZÓLTI|A2|🧂|Salty chips.
 mouldy|penészes|MÓLDI|B2|🧀|Mouldy bread.
 deafening|fülsiketítő|DEFENING|C1|📢|A deafening noise.
 pitch-dark|vaksötét|PICS DÁRK|C1|🌑|It was pitch-dark.
+delicious smell|finom illat|DILISÖSZ SZMEL|A2|😋|What a delicious smell!
+taste buds|ízlelőbimbók|TÉJSZT BADZ|C1|👅|Spicy food burns my taste buds.
+sight|látás; látvány|SZÁJT|B1|👁️|A beautiful sight.
+hearing|hallás|HÍRING|B1|👂|Good hearing.
+loud noise|hangos zaj|LAUD NOJZ|A2|📢|A loud noise woke me up.
 `;

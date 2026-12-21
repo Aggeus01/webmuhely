@@ -43,4 +43,16 @@ award|díj|EVÓRD|B1|🏆|It won an award.
 Oscar|Oscar-díj|OSZKER|B1|🏆|It won three Oscars.
 soundtrack|filmzene|SZAUNDTREK|B2|🎵|A great soundtrack.
 remake|újrafeldolgozás|RÍMÉJK|B2|🔁|A remake of an old film.
+film director|filmrendező|FILM DIREKTER|B1|🎬|A famous film director.
+film star|filmsztár|FILM SZTÁR|A2|🌟|A Hollywood film star.
+romantic comedy|romantikus vígjáték|RÖMENTIK KOMEDI|B1|💕|A romantic comedy.
+thriller writer|thrillerszerző|TRILER RÁJTER|B2|✍️|A popular thriller writer.
+western|western|VESZTERN|B1|🤠|An old western.
+musical|musical|MJÚZIKL|B1|🎶|A Broadway musical.
+front row|első sor|FRANT RÓ|A2|💺|We sat in the front row.
+3D glasses|3D szemüveg|TRÍ DÍ GLÁSZIZ|A2|🕶️|Put on your 3D glasses.
+leading role|főszerep|LÍDING RÓL|B2|🎭|She played the leading role.
+supporting actor|mellékszereplő|SZÖPORTING EKTER|C1|🎭|Best supporting actor.
+film festival|filmfesztivál|FILM FESZTIVL|B1|🎪|The Cannes film festival.
+shoot a film|filmet forgat|SÚT E FILM|B2|🎥|They shot the film in Budapest.
 `;

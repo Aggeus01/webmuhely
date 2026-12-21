@@ -47,4 +47,14 @@ online safety|online biztonság|ONLÁJN SZÉJFTI|B2|🛡️|Lessons about online
 algorithm|algoritmus|ELGORIDZM|C1|🧮|The algorithm shows you similar videos.
 sponsored|szponzorált|SZPONSZERD|C1|💰|A sponsored post.
 go viral|futótűzként terjed|GÓ VÁJRÖL|B2|🔥|The video went viral.
+influencer marketing|influenszer marketing|INFLUENSZER MÁRKETING|C1|📣|Influencer marketing is big business.
+live stream|élő közvetítés|LÁJV SZTRÍM|B1|🔴|Watch the live stream.
+podcast|podcast|PODKÁSZT|B1|🎙️|I listen to podcasts.
+blogger|blogger|BLOGER|A2|✍️|A food blogger.
+vlog|videoblog|VLOG|B1|📹|She has a travel vlog.
+caption|képaláírás|KEPSÖN|B2|🏷️|Write a funny caption.
+reel|rövid videó (reel)|RÍL|B1|🎞️|She posted a reel.
+reply|válaszol|RIPLÁJ|A2|↩️|Reply to the comment.
+fake news|álhír|FÉJK NJÚZ|B1|📰|Don't share fake news.
+privacy|magánszféra|PRÁJVESZI|B2|🔒|Protect your privacy online.
 `;

@@ -42,4 +42,9 @@ star sign|csillagjegy|SZTÁR SZÁJN|B1|♈|What's your star sign?
 outer space|világűr|AUTER SZPÉJSZ|B1|🌌|Music from outer space.
 star|csillag|SZTÁR|A1|⭐|Look at the stars.
 moon|hold|MÚN|A1|🌙|The moon is full.
+Neptune|Neptunusz|NEPTJÚN|A2|🔵|Neptune is very cold.
+Uranus|Uránusz|JÚRENÖSZ|A2|🪐|Uranus is blue-green.
+shooting star|hullócsillag|SÚTING SZTÁR|A2|🌠|Make a wish on a shooting star.
+space travel|űrutazás|SZPÉJSZ TREVL|B1|🚀|Space travel is expensive.
+UFO|UFO|JÚ EF Ó|A2|🛸|Did you see a UFO?
 `;

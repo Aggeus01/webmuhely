@@ -43,4 +43,9 @@ in-tray|beérkező tálca|IN TRÉJ|C1|📥|Put it in my in-tray.
 photocopy|fénymásol|FÓTOKOPI|B1|🖨️|Can you photocopy this?
 staff|személyzet|SZTÁF|B1|👥|The staff are friendly.
 nine-to-five|irodai (9-től 5-ig) munka|NÁJN TU FÁJV|B2|🕘|I hate my nine-to-five job.
+coffee machine|kávégép|KOFI MESÍN|A2|☕|The coffee machine is broken.
+lunch break|ebédszünet|LANCS BRÉJK|A2|🥪|My lunch break is at one.
+open the file|megnyitja a fájlt|ÓPEN DZE FÁJL|A2|📂|Open the file on the desktop.
+save the document|elmenti a dokumentumot|SZÉJV DZE DOKJUMENT|A2|💾|Don't forget to save the document.
+print out|kinyomtat|PRINT AUT|B1|🖨️|Print out the report.
 `;

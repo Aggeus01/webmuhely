@@ -46,4 +46,9 @@ fill in|kitölt|FIL IN|A2|📝|Fill in the form.
 block capitals|nyomtatott nagybetű|BLOK KEPITLZ|B2|🔠|Write in block capitals.
 copy|másolat|KOPI|A2|📄|Bring a copy of your ID.
 original|eredeti|ORIDZSINL|B1|📜|We need the original.
+visa|vízum|VÍZE|B1|🛂|Do I need a visa?
+birth certificate|születési anyakönyvi kivonat|BÖRT SZERTIFIKIT|B2|📜|Bring your birth certificate.
+marriage certificate|házassági anyakönyvi kivonat|MERIDZS SZERTIFIKIT|B2|💍|A copy of your marriage certificate.
+permit|engedély|PÖRMIT|B2|📄|A work permit.
+counter|ablak, pult (hivatalban)|KAUNTER|B1|🪟|Go to counter 3.
 `;

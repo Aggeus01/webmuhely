@@ -40,4 +40,7 @@ captain|százados; kapitány|KEPTIN|B1|🎖️|Captain Smith.
 march|menetel|MÁRCS|B1|🥁|The soldiers marched.
 military service|katonai szolgálat|MILITERI SZÖRVISZ|B2|🪖|He did military service.
 air raid|légitámadás|ER RÉJD|C1|✈️|An air raid shelter.
+army base|katonai bázis|ÁRMI BÉJSZ|B1|🏕️|An army base.
+nuclear weapon|atomfegyver|NJÚKLIER VEPÖN|B2|☢️|Nuclear weapons are dangerous.
+defence|védelem|DIFENSZ|B2|🛡️|The Ministry of Defence.
 `;

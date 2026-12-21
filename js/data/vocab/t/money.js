@@ -46,4 +46,14 @@ contactless|érintésmentes|KONTEKTLESZ|B1|📶|Pay contactless.
 exchange office|pénzváltó|IKSZCSÉJNDZS OFISZ|B1|💱|Change money at the exchange office.
 in the red|mínuszban|IN DZE RED|C1|🔴|Our account is in the red.
 make a fortune|vagyont keres|MÉJK E FORCSÚN|B2|🤑|He made a fortune in IT.
+coins|érmék|KOJNZ|A2|🪙|I have some coins.
+banknote|bankjegy|BENKNÓT|B1|💵|A 20,000-forint banknote.
+interest|kamat|INTRESZT|B1|📈|The bank pays 3% interest.
+credit|hitel|KREDIT|B1|💳|Buy on credit.
+cashback|pénzvisszatérítés|KESBEK|B2|💰|2% cashback on purchases.
+bank transfer|banki átutalás|BENK TRENSZFÖR|B1|🔁|Pay by bank transfer.
+direct debit|csoportos beszedés|DIREKT DEBIT|C1|🔄|Pay bills by direct debit.
+savings account|takarékszámla|SZÉJVINGZ EKAUNT|B2|🐷|Open a savings account.
+financial advisor|pénzügyi tanácsadó|FÁJNENSL EDVÁJZER|C1|🧑‍💼|Talk to a financial advisor.
+lend money|pénzt kölcsönad|LEND MANI|A2|🤲|Can you lend me some money?
 `;

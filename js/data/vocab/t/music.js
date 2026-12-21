@@ -44,4 +44,16 @@ rehearse|próbál|RIHÖRSZ|B2|🔁|We rehearse every Monday.
 record|felvesz (zenét)|RIKORD|B1|🎙️|They recorded a new album.
 saxophone|szaxofon|SZEKSZOFÓN|B1|🎷|He plays the saxophone.
 cello|cselló|CSELÓ|B2|🎻|She plays the cello.
+rapper|rapper|REPER|A2|🎤|A famous rapper.
+DJ|DJ, lemezlovas|DÍ DZSÉJ|A2|🎧|The DJ played all night.
+speaker|hangszóró|SZPÍKER|A2|🔊|A Bluetooth speaker.
+volume|hangerő|VOLJÚM|B1|🔉|Turn down the volume.
+note|hang (zenei)|NÓT|B1|🎵|A high note.
+beat|ütem|BÍT|B1|🥁|A strong beat.
+opera singer|operaénekes|OPERE SZINGER|B1|🎭|A famous opera singer.
+orchestra|zenekar (szimfonikus)|ORKISZTRE|B1|🎻|The Budapest Festival Orchestra.
+music video|videoklip|MJÚZIK VIDIÓ|A2|📹|Their new music video.
+sing along|együtt énekel|SZING ELONG|B1|🎤|Everyone sang along.
+catchy|fülbemászó|KECSI|B2|🎶|A catchy song.
+cover version|feldolgozás|KAVER VÖRZSÖN|B2|🔁|A cover version of a Beatles song.
 `;

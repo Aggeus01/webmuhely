@@ -44,4 +44,12 @@ strait|szoros|SZTRÉJT|C1|🌊|The Strait of Gibraltar.
 archipelago|szigetcsoport|ÁRKIPELEGÓ|C1|🏝️|An archipelago of 1,000 islands.
 time zone|időzóna|TÁJM ZÓN|B1|🕒|A different time zone.
 climate zone|éghajlati öv|KLÁJMIT ZÓN|B2|🌡️|A temperate climate zone.
+the Alps|az Alpok|DZI ELPSZ|A2|🏔️|We went skiing in the Alps.
+the Danube|a Duna|DZE DENJÚB|A2|🌊|The Danube flows through Budapest.
+the Great Plain|az Alföld|DZE GRÉJT PLÉJN|B1|🌾|The Great Plain is flat.
+the Arctic|az Északi-sark vidéke|DZI ÁRKTIK|B1|🧊|Polar bears live in the Arctic.
+Antarctica|Antarktisz|ENTÁRKTIKE|B1|🐧|Penguins live in Antarctica.
+mountain range|hegylánc|MAUNTIN RÉJNDZS|B2|⛰️|The Carpathian mountain range.
+sea level|tengerszint|SZÍ LEVL|B2|🌊|1,000 metres above sea level.
+source|forrás (folyó)|SZORSZ|B2|💧|The source of the river.
 `;
