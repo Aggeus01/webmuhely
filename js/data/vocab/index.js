@@ -31,6 +31,9 @@ export const VOCAB_GROUPS = [
         { id: 'moving', name: 'Költözés, albérlet', emoji: '🚚' },
         { id: 'neighbours', name: 'Szomszédok (mondatok)', emoji: '🏘️' },
         { id: 'talk', name: 'Beszélgetés, köszönés', emoji: '💬' },
+        { id: 'introductions', name: 'Bemutatkozás (mondatok)', emoji: '👋' },
+        { id: 'questions', name: 'Alapkérdések (mondatok)', emoji: '❓' },
+        { id: 'likes', name: 'Mit szeretek, mit nem', emoji: '❤️' },
         { id: 'phone', name: 'Telefonálás fordulatai', emoji: '☎️' },
         { id: 'restaurant', name: 'Étteremben, kávézóban (mondatok)', emoji: '🍽️' },
         { id: 'doctor', name: 'Orvosnál, gyógyszertárban (mondatok)', emoji: '🩺' },
@@ -209,6 +212,7 @@ export const VOCAB_GROUPS = [
     ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
+        { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
         { id: 'timeexpr', name: 'Időhatározók', emoji: '⏳' },
         { id: 'maths', name: 'Matematika, mértékegységek', emoji: '📐' },
         { id: 'quantities', name: 'Mennyiségek (a bit, a lot…)', emoji: '⚖️' },
