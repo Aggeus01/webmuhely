@@ -87,6 +87,42 @@ import { NORTH_17 } from './b2_north_17.js';
 import { NORTH_18 } from './b2_north_18.js';
 import { NORTH_19 } from './b2_north_19.js';
 import { NORTH_20 } from './b2_north_20.js';
+import { JUROR } from './c1_juror_1.js';
+import { JUROR_2 } from './c1_juror_2.js';
+import { JUROR_3 } from './c1_juror_3.js';
+import { JUROR_4 } from './c1_juror_4.js';
+import { JUROR_5 } from './c1_juror_5.js';
+import { JUROR_6 } from './c1_juror_6.js';
+import { JUROR_7 } from './c1_juror_7.js';
+import { JUROR_8 } from './c1_juror_8.js';
+import { JUROR_9 } from './c1_juror_9.js';
+import { JUROR_10 } from './c1_juror_10.js';
+import { JUROR_11 } from './c1_juror_11.js';
+import { JUROR_12 } from './c1_juror_12.js';
+import { JUROR_13 } from './c1_juror_13.js';
+import { JUROR_14 } from './c1_juror_14.js';
+import { JUROR_15 } from './c1_juror_15.js';
+import { JUROR_16 } from './c1_juror_16.js';
+import { JUROR_17 } from './c1_juror_17.js';
+import { JUROR_18 } from './c1_juror_18.js';
+import { JUROR_19 } from './c1_juror_19.js';
+import { JUROR_20 } from './c1_juror_20.js';
+import { JUROR_21 } from './c1_juror_21.js';
+import { JUROR_22 } from './c1_juror_22.js';
+import { JUROR_23 } from './c1_juror_23.js';
+import { JUROR_24 } from './c1_juror_24.js';
+import { JUROR_25 } from './c1_juror_25.js';
+import { JUROR_26 } from './c1_juror_26.js';
+import { JUROR_27 } from './c1_juror_27.js';
+import { JUROR_28 } from './c1_juror_28.js';
+import { JUROR_29 } from './c1_juror_29.js';
+import { JUROR_30 } from './c1_juror_30.js';
+import { JUROR_31 } from './c1_juror_31.js';
+import { JUROR_32 } from './c1_juror_32.js';
+import { JUROR_33 } from './c1_juror_33.js';
+import { JUROR_34 } from './c1_juror_34.js';
+import { JUROR_35 } from './c1_juror_35.js';
+import { JUROR_36 } from './c1_juror_36.js';
 import { IRIS } from './b2_iris_1.js';
 import { IRIS_2 } from './b2_iris_2.js';
 import { IRIS_3 } from './b2_iris_3.js';
@@ -193,7 +229,7 @@ export const BOOKS = [{ ...FOG_LANE, src: FOG_LANE.src + FOG_LANE_2 + FOG_LANE_3
     { ...MEMORY, src: MEMORY.src + MEMORY_2 + MEMORY_3 + MEMORY_4 + MEMORY_5 + MEMORY_6 + MEMORY_7 + MEMORY_8 + MEMORY_9 + MEMORY_10 + MEMORY_11 + MEMORY_12 + MEMORY_13 + MEMORY_14 + MEMORY_15 },
     { ...TRANSLATOR, src: TRANSLATOR.src + TRANSLATOR_2 + TRANSLATOR_3 + TRANSLATOR_4 + TRANSLATOR_5 + TRANSLATOR_6 + TRANSLATOR_7 + TRANSLATOR_8 + TRANSLATOR_9 + TRANSLATOR_10 + TRANSLATOR_11 + TRANSLATOR_12 + TRANSLATOR_13 + TRANSLATOR_14 + TRANSLATOR_15 + TRANSLATOR_16 + TRANSLATOR_17 + TRANSLATOR_18 + TRANSLATOR_19 + TRANSLATOR_20 + TRANSLATOR_21 + TRANSLATOR_22 + TRANSLATOR_23 + TRANSLATOR_30 + TRANSLATOR_24 + TRANSLATOR_25 + TRANSLATOR_26 + TRANSLATOR_27 + TRANSLATOR_28 + TRANSLATOR_29 },
     { ...BELL, src: BELL.src + BELL_2 + BELL_3 + BELL_4 }, { ...VIOLIN, src: VIOLIN.src + VIOLIN_2 + VIOLIN_3 + VIOLIN_4 + VIOLIN_5 + VIOLIN_6 + VIOLIN_7 + VIOLIN_8 }, { ...TRAIN, src: TRAIN.src + TRAIN_2 + TRAIN_3 + TRAIN_4 + TRAIN_5 + TRAIN_6 + TRAIN_7 + TRAIN_8 },
-    { ...TOWER, src: TOWER.src + TOWER_2 + TOWER_3 + TOWER_4 + TOWER_5 + TOWER_6 }, { ...HOLLOW, src: HOLLOW.src + HOLLOW_2 + HOLLOW_3 + HOLLOW_4 + HOLLOW_5 + HOLLOW_6 + HOLLOW_7 + HOLLOW_8 + HOLLOW_9 + HOLLOW_10 + HOLLOW_11 + HOLLOW_12 + HOLLOW_13 }, { ...LANTERN, src: LANTERN.src + LANTERN_2 + LANTERN_3 + LANTERN_4 + LANTERN_5 + LANTERN_6 + LANTERN_7 + LANTERN_8 + LANTERN_9 + LANTERN_10 + LANTERN_11 + LANTERN_12 + LANTERN_13 }, { ...ATLAS, src: ATLAS.src + ATLAS_2 + ATLAS_3 + ATLAS_4 + ATLAS_5 + ATLAS_6 + ATLAS_7 + ATLAS_8 + ATLAS_9 + ATLAS_10 + ATLAS_11 + ATLAS_12 + ATLAS_13 + ATLAS_14 + ATLAS_15 + ATLAS_16 + ATLAS_17 + ATLAS_18 + ATLAS_19 + ATLAS_20 }, { ...NORTH, src: NORTH.src + NORTH_2 + NORTH_3 + NORTH_4 + NORTH_5 + NORTH_6 + NORTH_7 + NORTH_8 + NORTH_9 + NORTH_10 + NORTH_11 + NORTH_12 + NORTH_13 + NORTH_14 + NORTH_15 + NORTH_16 + NORTH_17 + NORTH_18 + NORTH_19 + NORTH_20 },
+    { ...TOWER, src: TOWER.src + TOWER_2 + TOWER_3 + TOWER_4 + TOWER_5 + TOWER_6 }, { ...HOLLOW, src: HOLLOW.src + HOLLOW_2 + HOLLOW_3 + HOLLOW_4 + HOLLOW_5 + HOLLOW_6 + HOLLOW_7 + HOLLOW_8 + HOLLOW_9 + HOLLOW_10 + HOLLOW_11 + HOLLOW_12 + HOLLOW_13 }, { ...LANTERN, src: LANTERN.src + LANTERN_2 + LANTERN_3 + LANTERN_4 + LANTERN_5 + LANTERN_6 + LANTERN_7 + LANTERN_8 + LANTERN_9 + LANTERN_10 + LANTERN_11 + LANTERN_12 + LANTERN_13 }, { ...ATLAS, src: ATLAS.src + ATLAS_2 + ATLAS_3 + ATLAS_4 + ATLAS_5 + ATLAS_6 + ATLAS_7 + ATLAS_8 + ATLAS_9 + ATLAS_10 + ATLAS_11 + ATLAS_12 + ATLAS_13 + ATLAS_14 + ATLAS_15 + ATLAS_16 + ATLAS_17 + ATLAS_18 + ATLAS_19 + ATLAS_20 }, { ...NORTH, src: NORTH.src + NORTH_2 + NORTH_3 + NORTH_4 + NORTH_5 + NORTH_6 + NORTH_7 + NORTH_8 + NORTH_9 + NORTH_10 + NORTH_11 + NORTH_12 + NORTH_13 + NORTH_14 + NORTH_15 + NORTH_16 + NORTH_17 + NORTH_18 + NORTH_19 + NORTH_20 }, { ...JUROR, src: JUROR.src + JUROR_2 + JUROR_3 + JUROR_4 + JUROR_5 + JUROR_6 + JUROR_7 + JUROR_8 + JUROR_9 + JUROR_10 + JUROR_11 + JUROR_12 + JUROR_13 + JUROR_14 + JUROR_15 + JUROR_16 + JUROR_17 + JUROR_18 + JUROR_19 + JUROR_20 + JUROR_21 + JUROR_32 + JUROR_22 + JUROR_33 + JUROR_34 + JUROR_23 + JUROR_24 + JUROR_36 + JUROR_25 + JUROR_26 + JUROR_35 + JUROR_27 + JUROR_28 + JUROR_29 + JUROR_30 + JUROR_31 },
     { ...IRIS, src: IRIS.src + IRIS_2 + IRIS_3 + IRIS_4 + IRIS_5 + IRIS_6 + IRIS_7 + IRIS_8 + IRIS_9 + IRIS_10 + IRIS_11 + IRIS_12 + IRIS_13 + IRIS_14 + IRIS_15 + IRIS_16 + IRIS_17 + IRIS_18 + IRIS_19 + IRIS_20 + IRIS_21 + IRIS_22 + IRIS_23 + IRIS_24 + IRIS_25 },
     // hosszu olvasmanyok (long: true): ugyanaz az olvaso, de az Olvasas listaban is megjelennek
     R_A1_MARKET].map(parseBook);
