@@ -1,0 +1,25 @@
+// clock. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+It's ten o'clock.|Tíz óra van.|ITSZ TEN ÖKLOK|A1|🕙|It's ten o'clock. Time for bed.
+half past two|fél három|HÁF PÁSZT TÚ|A1|🕝|The film starts at half past two.
+quarter past six|negyed hét|KVÓRTÖ PÁSZT SZIKSZ|A1|🕡|Dinner is at quarter past six.
+quarter to nine|háromnegyed kilenc|KVÓRTÖ TU NÁJN|A1|🕣|The bus leaves at quarter to nine.
+ten past three|három óra tíz|TEN PÁSZT SZRÍ|A1|🕒|It's ten past three.
+twenty to five|öt óra előtt húsz perccel (4:40)|TVENTI TU FÁJV|A2|🕓|We'll meet at twenty to five.
+in the morning|reggel, délelőtt|IN DZSE MÓRNING|A1|🌅|I get up at 7 in the morning.
+in the afternoon|délután|IN DZSI ÁFTÖNÚN|A1|🌤️|I study in the afternoon.
+in the evening|este|IN DZSI ÍVNING|A1|🌆|We watch TV in the evening.
+at night|éjjel|ET NÁJT|A1|🌙|I can't sleep at night.
+at noon|délben|ET NÚN|A2|☀️|Let's meet at noon.
+at midnight|éjfélkor|ET MIDNÁJT|A2|🌃|The party ended at midnight.
+a.m.|délelőtt (időpontnál)|ÉJ EM|A2|🌄|The shop opens at 9 a.m.
+p.m.|délután (időpontnál)|PÍ EM|A2|🌇|The train leaves at 5 p.m.
+on the dot|pontosan (időben)|ON DZSE DOT|B2|🎯|He arrived at eight on the dot.
+just after five|valamivel öt után|DZSASZT ÁFTÖ FÁJV|B1|🕔|I left just after five.
+nearly seven|majdnem hét|NÍRLI SZEVN|A2|🕖|It's nearly seven, hurry up!
+My watch is slow.|Késik az órám.|MÁJ VOCS IZ SZLÓ|B1|⌚|Sorry I'm late, my watch is slow.
+My watch is fast.|Siet az órám.|MÁJ VOCS IZ FÁSZT|B1|⌚|My watch is five minutes fast.
+What time do you get up?|Mikor kelsz?|VOT TÁJM DU JÚ GET AP|A1|⏰|What time do you get up?
+an hour and a half|másfél óra|EN AUÖR END E HÁF|A2|⏳|The film is an hour and a half long.
+in five minutes|öt perc múlva|IN FÁJV MINITSZ|A1|⏱️|I'll be ready in five minutes.
+`;
