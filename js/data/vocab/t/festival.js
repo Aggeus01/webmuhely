@@ -1,0 +1,25 @@
+// festival. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+music festival|zenei fesztivál|MJÚZIK FESZTIVL|A2|🎪|Sziget is a famous music festival.
+gig|koncert (kisebb)|GIG|B1|🎸|We went to a gig last night.
+stage|színpad|SZTÉJDZS|A2|🎤|The band came on stage at nine.
+headliner|főfellépő|HEDLÁJNÖ|C1|🌟|Who's the headliner this year?
+line-up|fellépők listája|LÁJN AP|B2|📋|The line-up is amazing.
+crowd|tömeg, közönség|KRAUD|A2|👥|The crowd went wild.
+wristband|karszalag (belépő)|RISZTBEND|B1|🎫|Show your wristband at the gate.
+camping area|kempingterület|KEMPING ERIÖ|A2|⛺|We put our tent in the camping area.
+sold out|minden jegy elkelt|SZÓLD AUT|A2|🚫|The festival sold out in an hour.
+live music|élőzene|LÁJV MJÚZIK|A2|🎶|A bar with live music.
+encore|ráadás|ONKÓR|C1|👏|The band played two encores.
+sing along|együtt énekel|SZING ELONG|B1|🎤|Everyone sang along.
+mosh pit|pogózó tömeg|MOS PIT|C1|🤘|Don't go into the mosh pit!
+food stall|ételstand|FÚD SZTÓL|B1|🌮|There are food stalls everywhere.
+fireworks|tűzijáték|FÁJÖVÖRKSZ|A2|🎆|The festival ended with fireworks.
+atmosphere|hangulat|ETMÖSZFÍR|B1|✨|The atmosphere was electric.
+support act|előzenekar|SZÖPÓRT EKT|B2|🎸|The support act was surprisingly good.
+festival-goer|fesztiválozó|FESZTIVL GÓÖ|C1|🧑‍🤝‍🧑|Thousands of festival-goers arrived.
+earplugs|füldugó|ÍRPLAGZ|B1|👂|Bring earplugs, it's loud.
+muddy|sáros|MADI|B1|🥾|After the rain, everything was muddy.
+dance all night|egész éjjel táncol|DÁNSZ ÓL NÁJT|A2|💃|We danced all night.
+it was a blast|óriási buli volt|IT VOZ E BLÁSZT|C1|🥳|The festival? It was a blast!
+`;
