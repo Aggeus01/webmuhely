@@ -123,6 +123,50 @@ import { JUROR_33 } from './c1_juror_33.js';
 import { JUROR_34 } from './c1_juror_34.js';
 import { JUROR_35 } from './c1_juror_35.js';
 import { JUROR_36 } from './c1_juror_36.js';
+import { BRIDGE } from './c1_bridge_1.js';
+import { BRIDGE_2 } from './c1_bridge_2.js';
+import { BRIDGE_3 } from './c1_bridge_3.js';
+import { BRIDGE_4 } from './c1_bridge_4.js';
+import { BRIDGE_5 } from './c1_bridge_5.js';
+import { BRIDGE_6 } from './c1_bridge_6.js';
+import { BRIDGE_7 } from './c1_bridge_7.js';
+import { BRIDGE_8 } from './c1_bridge_8.js';
+import { BRIDGE_9 } from './c1_bridge_9.js';
+import { BRIDGE_10 } from './c1_bridge_10.js';
+import { BRIDGE_11 } from './c1_bridge_11.js';
+import { BRIDGE_12 } from './c1_bridge_12.js';
+import { BRIDGE_13 } from './c1_bridge_13.js';
+import { BRIDGE_14 } from './c1_bridge_14.js';
+import { BRIDGE_15 } from './c1_bridge_15.js';
+import { BRIDGE_16 } from './c1_bridge_16.js';
+import { BRIDGE_17 } from './c1_bridge_17.js';
+import { BRIDGE_18 } from './c1_bridge_18.js';
+import { BRIDGE_19 } from './c1_bridge_19.js';
+import { BRIDGE_20 } from './c1_bridge_20.js';
+import { BRIDGE_21 } from './c1_bridge_21.js';
+import { BRIDGE_22 } from './c1_bridge_22.js';
+import { BRIDGE_23 } from './c1_bridge_23.js';
+import { BRIDGE_24 } from './c1_bridge_24.js';
+import { BRIDGE_25 } from './c1_bridge_25.js';
+import { BRIDGE_26 } from './c1_bridge_26.js';
+import { BRIDGE_27 } from './c1_bridge_27.js';
+import { BRIDGE_28 } from './c1_bridge_28.js';
+import { BRIDGE_29 } from './c1_bridge_29.js';
+import { BRIDGE_30 } from './c1_bridge_30.js';
+import { BRIDGE_31 } from './c1_bridge_31.js';
+import { BRIDGE_32 } from './c1_bridge_32.js';
+import { BRIDGE_33 } from './c1_bridge_33.js';
+import { BRIDGE_34 } from './c1_bridge_34.js';
+import { BRIDGE_35 } from './c1_bridge_35.js';
+import { BRIDGE_36 } from './c1_bridge_36.js';
+import { BRIDGE_37 } from './c1_bridge_37.js';
+import { BRIDGE_38 } from './c1_bridge_38.js';
+import { BRIDGE_39 } from './c1_bridge_39.js';
+import { BRIDGE_40 } from './c1_bridge_40.js';
+import { BRIDGE_41 } from './c1_bridge_41.js';
+import { BRIDGE_42 } from './c1_bridge_42.js';
+import { BRIDGE_43 } from './c1_bridge_43.js';
+import { BRIDGE_44 } from './c1_bridge_44.js';
 import { IRIS } from './b2_iris_1.js';
 import { IRIS_2 } from './b2_iris_2.js';
 import { IRIS_3 } from './b2_iris_3.js';
@@ -229,7 +273,7 @@ export const BOOKS = [{ ...FOG_LANE, src: FOG_LANE.src + FOG_LANE_2 + FOG_LANE_3
     { ...MEMORY, src: MEMORY.src + MEMORY_2 + MEMORY_3 + MEMORY_4 + MEMORY_5 + MEMORY_6 + MEMORY_7 + MEMORY_8 + MEMORY_9 + MEMORY_10 + MEMORY_11 + MEMORY_12 + MEMORY_13 + MEMORY_14 + MEMORY_15 },
     { ...TRANSLATOR, src: TRANSLATOR.src + TRANSLATOR_2 + TRANSLATOR_3 + TRANSLATOR_4 + TRANSLATOR_5 + TRANSLATOR_6 + TRANSLATOR_7 + TRANSLATOR_8 + TRANSLATOR_9 + TRANSLATOR_10 + TRANSLATOR_11 + TRANSLATOR_12 + TRANSLATOR_13 + TRANSLATOR_14 + TRANSLATOR_15 + TRANSLATOR_16 + TRANSLATOR_17 + TRANSLATOR_18 + TRANSLATOR_19 + TRANSLATOR_20 + TRANSLATOR_21 + TRANSLATOR_22 + TRANSLATOR_23 + TRANSLATOR_30 + TRANSLATOR_24 + TRANSLATOR_25 + TRANSLATOR_26 + TRANSLATOR_27 + TRANSLATOR_28 + TRANSLATOR_29 },
     { ...BELL, src: BELL.src + BELL_2 + BELL_3 + BELL_4 }, { ...VIOLIN, src: VIOLIN.src + VIOLIN_2 + VIOLIN_3 + VIOLIN_4 + VIOLIN_5 + VIOLIN_6 + VIOLIN_7 + VIOLIN_8 }, { ...TRAIN, src: TRAIN.src + TRAIN_2 + TRAIN_3 + TRAIN_4 + TRAIN_5 + TRAIN_6 + TRAIN_7 + TRAIN_8 },
-    { ...TOWER, src: TOWER.src + TOWER_2 + TOWER_3 + TOWER_4 + TOWER_5 + TOWER_6 }, { ...HOLLOW, src: HOLLOW.src + HOLLOW_2 + HOLLOW_3 + HOLLOW_4 + HOLLOW_5 + HOLLOW_6 + HOLLOW_7 + HOLLOW_8 + HOLLOW_9 + HOLLOW_10 + HOLLOW_11 + HOLLOW_12 + HOLLOW_13 }, { ...LANTERN, src: LANTERN.src + LANTERN_2 + LANTERN_3 + LANTERN_4 + LANTERN_5 + LANTERN_6 + LANTERN_7 + LANTERN_8 + LANTERN_9 + LANTERN_10 + LANTERN_11 + LANTERN_12 + LANTERN_13 }, { ...ATLAS, src: ATLAS.src + ATLAS_2 + ATLAS_3 + ATLAS_4 + ATLAS_5 + ATLAS_6 + ATLAS_7 + ATLAS_8 + ATLAS_9 + ATLAS_10 + ATLAS_11 + ATLAS_12 + ATLAS_13 + ATLAS_14 + ATLAS_15 + ATLAS_16 + ATLAS_17 + ATLAS_18 + ATLAS_19 + ATLAS_20 }, { ...NORTH, src: NORTH.src + NORTH_2 + NORTH_3 + NORTH_4 + NORTH_5 + NORTH_6 + NORTH_7 + NORTH_8 + NORTH_9 + NORTH_10 + NORTH_11 + NORTH_12 + NORTH_13 + NORTH_14 + NORTH_15 + NORTH_16 + NORTH_17 + NORTH_18 + NORTH_19 + NORTH_20 }, { ...JUROR, src: JUROR.src + JUROR_2 + JUROR_3 + JUROR_4 + JUROR_5 + JUROR_6 + JUROR_7 + JUROR_8 + JUROR_9 + JUROR_10 + JUROR_11 + JUROR_12 + JUROR_13 + JUROR_14 + JUROR_15 + JUROR_16 + JUROR_17 + JUROR_18 + JUROR_19 + JUROR_20 + JUROR_21 + JUROR_32 + JUROR_22 + JUROR_33 + JUROR_34 + JUROR_23 + JUROR_24 + JUROR_36 + JUROR_25 + JUROR_26 + JUROR_35 + JUROR_27 + JUROR_28 + JUROR_29 + JUROR_30 + JUROR_31 },
+    { ...TOWER, src: TOWER.src + TOWER_2 + TOWER_3 + TOWER_4 + TOWER_5 + TOWER_6 }, { ...HOLLOW, src: HOLLOW.src + HOLLOW_2 + HOLLOW_3 + HOLLOW_4 + HOLLOW_5 + HOLLOW_6 + HOLLOW_7 + HOLLOW_8 + HOLLOW_9 + HOLLOW_10 + HOLLOW_11 + HOLLOW_12 + HOLLOW_13 }, { ...LANTERN, src: LANTERN.src + LANTERN_2 + LANTERN_3 + LANTERN_4 + LANTERN_5 + LANTERN_6 + LANTERN_7 + LANTERN_8 + LANTERN_9 + LANTERN_10 + LANTERN_11 + LANTERN_12 + LANTERN_13 }, { ...ATLAS, src: ATLAS.src + ATLAS_2 + ATLAS_3 + ATLAS_4 + ATLAS_5 + ATLAS_6 + ATLAS_7 + ATLAS_8 + ATLAS_9 + ATLAS_10 + ATLAS_11 + ATLAS_12 + ATLAS_13 + ATLAS_14 + ATLAS_15 + ATLAS_16 + ATLAS_17 + ATLAS_18 + ATLAS_19 + ATLAS_20 }, { ...NORTH, src: NORTH.src + NORTH_2 + NORTH_3 + NORTH_4 + NORTH_5 + NORTH_6 + NORTH_7 + NORTH_8 + NORTH_9 + NORTH_10 + NORTH_11 + NORTH_12 + NORTH_13 + NORTH_14 + NORTH_15 + NORTH_16 + NORTH_17 + NORTH_18 + NORTH_19 + NORTH_20 }, { ...JUROR, src: JUROR.src + JUROR_2 + JUROR_3 + JUROR_4 + JUROR_5 + JUROR_6 + JUROR_7 + JUROR_8 + JUROR_9 + JUROR_10 + JUROR_11 + JUROR_12 + JUROR_13 + JUROR_14 + JUROR_15 + JUROR_16 + JUROR_17 + JUROR_18 + JUROR_19 + JUROR_20 + JUROR_21 + JUROR_32 + JUROR_22 + JUROR_33 + JUROR_34 + JUROR_23 + JUROR_24 + JUROR_36 + JUROR_25 + JUROR_26 + JUROR_35 + JUROR_27 + JUROR_28 + JUROR_29 + JUROR_30 + JUROR_31 }, { ...BRIDGE, src: BRIDGE.src + BRIDGE_2 + BRIDGE_3 + BRIDGE_4 + BRIDGE_5 + BRIDGE_6 + BRIDGE_7 + BRIDGE_8 + BRIDGE_9 + BRIDGE_10 + BRIDGE_11 + BRIDGE_40 + BRIDGE_12 + BRIDGE_13 + BRIDGE_14 + BRIDGE_15 + BRIDGE_16 + BRIDGE_17 + BRIDGE_18 + BRIDGE_19 + BRIDGE_41 + BRIDGE_20 + BRIDGE_21 + BRIDGE_22 + BRIDGE_23 + BRIDGE_24 + BRIDGE_25 + BRIDGE_26 + BRIDGE_27 + BRIDGE_28 + BRIDGE_29 + BRIDGE_42 + BRIDGE_43 + BRIDGE_30 + BRIDGE_31 + BRIDGE_32 + BRIDGE_33 + BRIDGE_34 + BRIDGE_35 + BRIDGE_36 + BRIDGE_37 + BRIDGE_44 + BRIDGE_38 + BRIDGE_39 },
     { ...IRIS, src: IRIS.src + IRIS_2 + IRIS_3 + IRIS_4 + IRIS_5 + IRIS_6 + IRIS_7 + IRIS_8 + IRIS_9 + IRIS_10 + IRIS_11 + IRIS_12 + IRIS_13 + IRIS_14 + IRIS_15 + IRIS_16 + IRIS_17 + IRIS_18 + IRIS_19 + IRIS_20 + IRIS_21 + IRIS_22 + IRIS_23 + IRIS_24 + IRIS_25 },
     // hosszu olvasmanyok (long: true): ugyanaz az olvaso, de az Olvasas listaban is megjelennek
     R_A1_MARKET].map(parseBook);
