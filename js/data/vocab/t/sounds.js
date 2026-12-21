@@ -1,0 +1,25 @@
+// sounds. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+bang|durranás, bumm|BENG|B1|💥|We heard a loud bang.
+crash|csattanás, robaj|KRES|B1|💢|The plates fell with a crash.
+buzz|zümmögés|BAZ|B1|🐝|The buzz of bees.
+click|kattanás|KLIK|A2|🖱️|I heard the click of the door.
+creak|nyikorgás|KRÍK|B2|🚪|The floor creaked.
+hiss|sziszegés|HISZ|B2|🐍|The snake hissed.
+splash|csobbanás|SZPLES|B1|💦|He jumped in with a splash.
+ring|csengés|RING|A1|🔔|The ring of the phone.
+knock|kopogás|NOK|A2|🚪|There was a knock at the door.
+beep|sípolás|BÍP|A2|📟|The microwave beeped.
+tick|ketyegés|TIK|B1|⏱️|The tick of the clock.
+rumble|morajlás, korgás|RAMBL|C1|🌩️|The rumble of thunder.
+roar|üvöltés, bőgés|RÓR|B1|🦁|The roar of a lion.
+squeak|cincogás, nyikorgás|SZKVÍK|B2|🐭|The mouse squeaked.
+thud|tompa puffanás|SZAD|C1|📦|The box fell with a thud.
+whistle|füttyszó, sípszó|VISZL|B1|😗|The referee blew the whistle.
+rustle|susogás, zizegés|RASZL|C1|🍂|The rustle of leaves.
+drip|csöpögés|DRIP|B1|💧|The drip of the tap kept me awake.
+snore|horkol|SZNÓR|B1|😴|My husband snores.
+pop|pukkanás|POP|B1|🎈|The balloon went pop.
+sizzle|sercegés|SZIZL|C1|🥓|The sizzle of bacon in the pan.
+clap|taps|KLEP|A2|👏|A clap of thunder.
+`;
