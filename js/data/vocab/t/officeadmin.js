@@ -33,7 +33,7 @@ postcode|irányítószám|PÓSZTKÓD|A2|📮|Write your postcode.
 date of birth|születési dátum|DÉJT OV BÖRT|A2|🎂|Your date of birth, please.
 place of birth|születési hely|PLÉJSZ OV BÖRT|A2|📍|Place of birth: Szeged.
 surname|vezetéknév|SZÖRNÉJM|A2|🪪|What's your surname?
-first name|keresztnév|FÖRSZT NÉJM|A1|📛|My first name is Dénes.
+first name|keresztnév|FÖRSZT NÉJM|A1|📛|My first name is Anna.
 marital status|családi állapot|MERITL SZTÉJTÜSZ|B2|💍|Marital status: married.
 nationality|állampolgárság|NESÖNELITI|A2|🌍|Nationality: Hungarian.
 town hall|városháza|TAUN HÓL|A2|🏛️|Go to the town hall.

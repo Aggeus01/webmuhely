@@ -16,6 +16,7 @@ export const VOCAB_GROUPS = [
         { id: 'mind', name: 'Gondolkodás, emlékezet', emoji: '💭' },
         { id: 'health', name: 'Egészség, orvos', emoji: '🩺' },
         { id: 'feelings', name: 'Érzések, jellem', emoji: '😊' },
+        { id: 'feelphr', name: 'Érzések kifejezése (mondatok)', emoji: '😤' },
         { id: 'daily', name: 'Napi rutin, gyakori igék', emoji: '🔁' },
         { id: 'clothes', name: 'Ruhák, kiegészítők', emoji: '👕' },
         { id: 'beauty', name: 'Szépségápolás, haj, smink', emoji: '💄' },
@@ -36,6 +37,7 @@ export const VOCAB_GROUPS = [
         { id: 'airport', name: 'Reptéren (mondatok)', emoji: '🛫' },
         { id: 'interview', name: 'Állásinterjú (mondatok)', emoji: '🤝' },
         { id: 'opinions', name: 'Vélemény, vita (mondatok)', emoji: '🗣️' },
+        { id: 'advice', name: 'Tanácsadás (mondatok)', emoji: '💡' },
         { id: 'smalltalk', name: 'Ismerkedés, small talk (mondatok)', emoji: '☕' },
         { id: 'invitations', name: 'Meghívás, megbeszélés (mondatok)', emoji: '📅' },
         { id: 'apologies', name: 'Bocsánatkérés, köszönet (mondatok)', emoji: '🙏' },
@@ -59,6 +61,7 @@ export const VOCAB_GROUPS = [
         { id: 'garden', name: 'Kert, mezőgazdaság', emoji: '🌻' },
         { id: 'space', name: 'Világűr, csillagászat', emoji: '🚀' },
         { id: 'weather', name: 'Időjárás, évszakok', emoji: '🌦️' },
+        { id: 'weatherphr', name: 'Időjárás (mondatok)', emoji: '🌦️' },
     ] },
     { group: 'Város, utazás', items: [
         { id: 'city', name: 'Város, épületek', emoji: '🏙️' },
@@ -122,6 +125,7 @@ export const VOCAB_GROUPS = [
     { group: 'Nyelvi építőkockák', items: [
         { id: 'phrasal', name: 'Phrasal verbs (igei szerkezetek)', emoji: '🧱' },
         { id: 'linking', name: 'Kötőszavak, szövegépítés', emoji: '🔗' },
+        { id: 'storytelling', name: 'Mesélés, történetmondás', emoji: '📖' },
         { id: 'debate', name: 'Érvelés, esszé', emoji: '⚖️' },
         { id: 'idioms', name: 'Szólások, kifejezések', emoji: '💡' },
         { id: 'animalidioms', name: 'Állatos szólások', emoji: '🐒' },
