@@ -1,0 +1,25 @@
+// worklife. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+work-life balance|munka és magánélet egyensúlya|VÖRK LÁJF BELÖNSZ|B2|⚖️|I want a better work-life balance.
+burnout|kiégés|BÖRNAUT|C1|🔥|Many nurses suffer from burnout.
+stressful|stresszes|SZTRESZFUL|B1|😫|My job is very stressful.
+work overtime|túlórázik|VÖRK ÓVÖTÁJM|B1|⏰|I worked overtime every day last week.
+take a day off|kivesz egy szabadnapot|TÉJK E DÉJ OF|A2|🏖️|I'm taking a day off on Friday.
+annual leave|éves szabadság|ENJUÖL LÍV|B2|📅|I have 25 days' annual leave.
+work from home|otthonról dolgozik|VÖRK FROM HÓM|A2|🏠|I work from home twice a week.
+commute|ingázik; ingázás|KÖMJÚT|B1|🚆|My commute takes an hour.
+flexible hours|rugalmas munkaidő|FLEKSZIBL AUÖZ|B1|🕘|The job has flexible hours.
+four-day week|négynapos munkahét|FÓR DÉJ VÍK|B2|📆|Some companies try a four-day week.
+workaholic|munkamániás|VÖRKÖHOLIK|B2|💼|He's a workaholic, he never stops.
+switch off|kikapcsol (lazít)|SZVICS OF|B2|📴|I can't switch off after work.
+job satisfaction|munkával való elégedettség|DZSOB SZETISZFEKSN|C1|😊|Job satisfaction is more important than money.
+deadline|határidő|DEDLÁJN|B1|⏳|I've got three deadlines this week.
+take a break|szünetet tart|TÉJK E BRÉJK|A2|☕|Take a break every hour.
+heavy workload|nagy munkateher|HEVI VÖRKLÓD|B2|📚|I have a heavy workload this month.
+unwind|kikapcsolódik|ANVÁJND|C1|🛀|I unwind with a hot bath.
+recharge your batteries|feltölti az akkumulátorait|RÍCSÁRDZS JÓR BETÖRIZ|C1|🔋|A holiday helps you recharge your batteries.
+quit your job|felmond|KVIT JÓR DZSOB|B1|🚪|She quit her job to travel.
+career break|szakmai szünet|KÖRÍR BRÉJK|C1|🌍|He took a career break for a year.
+sick leave|betegszabadság|SZIK LÍV|B1|🤒|I'm on sick leave this week.
+rat race|mókuskerék|RET RÉJSZ|C1|🐀|He left the rat race and moved to the country.
+`;

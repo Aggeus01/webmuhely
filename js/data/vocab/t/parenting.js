@@ -1,0 +1,25 @@
+// parenting. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+bring up a child|felnevel egy gyereket|BRING AP E CSÁJLD|B1|👶|It's hard to bring up a child alone.
+strict|szigorú|SZTRIKT|B1|📏|My parents were very strict.|lenient
+lenient|engedékeny|LÍNIÖNT|C1|🙂|Grandparents are often lenient.|strict
+spoil|elkényeztet|SZPOJL|B1|🍭|Don't spoil the kids with sweets.
+discipline|fegyelem; fegyelmez|DISZIPLIN|B2|📐|Children need discipline.
+pocket money|zsebpénz|POKIT MANI|A2|🪙|How much pocket money do you get?
+curfew|esti kimenő vége|KÖRFJÚ|C1|🕙|My curfew is 10 pm.
+ground|szobafogságra ítél|GRAUND|B2|🚫|You're grounded for a week!
+praise|dicsér|PRÉJZ|B1|👏|Praise your child when they try hard.
+tantrum|hiszti|TENTRÖM|B2|😭|The toddler had a tantrum in the shop.
+role model|példakép|RÓL MODL|B2|🌟|Parents are role models.
+single parent|egyedülálló szülő|SZINGL PERENT|B1|👩‍👦|She's a single parent of two.
+maternity leave|szülési szabadság|MÖTÖRNITI LÍV|B2|🍼|She's on maternity leave.
+paternity leave|apasági szabadság|PÖTÖRNITI LÍV|C1|👨‍🍼|He took two weeks' paternity leave.
+nappy|pelenka|NEPI|B1|🧷|Can you change the baby's nappy?
+babysit|vigyáz a gyerekre|BÉJBISZIT|A2|🧸|Can you babysit on Saturday?
+screen time|képernyőidő|SZKRÍN TÁJM|B1|📱|We limit our kids' screen time.
+rebellious|lázadó|RIBELJÖSZ|B2|🤘|A rebellious teenager.
+well-behaved|jól nevelt|VEL BIHÉJVD|B1|😇|Their children are well-behaved.|badly-behaved
+overprotective|túlféltő|ÓVÖPRÖTEKTIV|C1|🛡️|Overprotective parents.
+quality time|minőségi idő együtt|KVOLITI TÁJM|B2|⏰|Spend quality time with your family.
+sibling rivalry|testvérféltékenység|SZIBLING RÁJVÖLRI|C1|⚔️|Sibling rivalry is normal.
+`;

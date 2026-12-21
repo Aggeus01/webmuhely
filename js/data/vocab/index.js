@@ -10,6 +10,7 @@ export const VOCAB_GROUPS = [
     { group: 'Emberek és mindennapok', items: [
         { id: 'people', name: 'Család és emberek', emoji: '👨‍👩‍👧' },
         { id: 'ageing', name: 'Időskor, generációk', emoji: '👵' },
+        { id: 'parenting', name: 'Gyereknevelés', emoji: '👨‍👩‍👧' },
         { id: 'kids', name: 'Gyerekek, játékok', emoji: '🧸' },
         { id: 'body', name: 'Test', emoji: '🖐️' },
         { id: 'movement', name: 'Mozgás, testhelyzet', emoji: '🧎' },
@@ -89,8 +90,10 @@ export const VOCAB_GROUPS = [
         { id: 'stationery', name: 'Írószerek, iskolaszerek', emoji: '✏️' },
         { id: 'study', name: 'Tanulási technikák, vizsgázás', emoji: '📝' },
         { id: 'work', name: 'Munka, foglalkozások', emoji: '💼' },
+        { id: 'worklife', name: 'Munka és magánélet', emoji: '⚖️' },
         { id: 'office', name: 'Iroda, irodaszerek', emoji: '📎' },
         { id: 'tech', name: 'Technika, internet', emoji: '💻' },
+        { id: 'privacy', name: 'Adatvédelem, MI, online biztonság', emoji: '🔒' },
         { id: 'techhelp', name: 'Számítógépes gondok (mondatok)', emoji: '🖥️' },
         { id: 'social', name: 'Közösségi média, online élet', emoji: '📱' },
         { id: 'gym', name: 'Edzőterem, fitnesz', emoji: '🏋️' },
@@ -104,6 +107,7 @@ export const VOCAB_GROUPS = [
     ] },
     { group: 'Társadalom és világ', items: [
         { id: 'media', name: 'Média, hírek', emoji: '📰' },
+        { id: 'advertising', name: 'Reklám, fogyasztás', emoji: '📢' },
         { id: 'politics', name: 'Politika, társadalom', emoji: '🏛️' },
         { id: 'socialissues', name: 'Társadalmi problémák', emoji: '⚖️' },
         { id: 'migration', name: 'Migráció, külföldön élni', emoji: '🧳' },
