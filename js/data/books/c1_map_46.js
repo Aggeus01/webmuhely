@@ -22,7 +22,7 @@ He went very still.
 
 For a long moment he did not say anything. Then he let out a breath, slowly, and looked out into the white, not at her.
 
-"I didn't come for Thornholm," he said. "Not really. That was true — my grandmother, the fig tree, all of it. It was true. But it wasn't why." He turned the exercise book over in his hands. "I came because when I saw the list in Marrow's study, the first thing I thought wasn't *that's Grandmother's island*. It was *Wren will go there.* Because I knew you. I've known you since we were seven. I knew you'd find a way to go, and I knew it would be dangerous, and I knew — " he stopped, and started again — "I knew I couldn't stand in the Rolls Office filing papers while you went. I'd rather have been anywhere. I'd rather have been *dead*." He laughed, a little shakily. "Which very nearly happened, several times. So."
+"I didn't come for Thornholm," he said. "Not really. That was true — my grandmother, the fig tree, all of it. It was true. But it wasn't why." He turned the exercise book over in his hands. "I came because when I saw the list in Marrow's study, the first thing I thought wasn't *that's Grandmother's island*. It was *Wren will go there.* Because I knew you. I've known you since we were seven. I knew you'd find a way to go, and I knew it would be dangerous, and I knew — " he stopped, and started again — "I knew I couldn't sit in copying room four tracing coastlines while you went. I'd rather have been anywhere. I'd rather have been *dead*." He laughed, a little shakily. "Which very nearly happened, several times. So."
 
 The Heron creaked. Kael's song went on, low and steady, behind them.
 

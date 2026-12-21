@@ -26,7 +26,7 @@ There was a short silence.
 
 "You're mad," said Hollis.
 
-"Probably," said Jory. "But I'm a clerk. And I know what the Rolls Office does with a story that comes without documents." He looked at Wren. "It files it under *rumour*. And then it loses it."
+"Probably," said Jory. "But I'm a clerk's son. And I know what the Rolls Office does with a story that comes without documents." He looked at Wren. "It files it under *rumour*. And then it loses it."
 
 ? Why did Jory think Marrow had sent Aldric on the ink-ship? | To get rid of him quietly | To make him captain | *As a lesson, to show him there was no way out and make him keep quiet
 ? Why did Jory refuse to burn the log? | It was valuable | It belonged to the Guild | *It was the only proof that the Chancellor knew where the ink came from

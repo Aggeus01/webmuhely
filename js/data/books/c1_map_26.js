@@ -16,7 +16,7 @@ Wren spent the first hour of it asleep, without meaning to, on a bench in the re
 
 They went out together into the thin, bright afternoon. The village of Thornholm was small: perhaps eighty houses, most of them low and white and built of the same grey stone as the harbour wall, with thick walls and small deep windows and roofs of heavy slate held down against the winter gales with iron chains. Narrow lanes ran between them, paved with flat stones worn smooth as soap. Hens scratched in the gutters. A woman hanging out washing stopped to watch them pass, and a dog barked at them from a doorway, and two small boys followed them for a while at a safe distance and then lost interest.
 
-"She was called Hester Lowe," said Jory. "Before she married. She was born here in — I don't know exactly. Seventy years ago, about. She left when she was sixteen to go into service in Saltreach, and she married my grandfather, who was a clerk in the Rolls Office, like my father, like me." He smiled slightly. "We're a family of clerks. She used to say she'd married into a family of people who wrote things down because they were afraid of forgetting them."
+"She was called Hester Lowe," said Jory. "Before she married. She was born here in — I don't know exactly. Seventy years ago, about. She left when she was sixteen to go into service in Saltreach, and she married my grandfather, who was a clerk in the Rolls Office, like my father. I was meant to be one too, till the Guild took me for an apprentice." He smiled slightly. "We're a family of clerks. She used to say she'd married into a family of people who wrote things down because they were afraid of forgetting them."
 
 "What was her house like?"
 

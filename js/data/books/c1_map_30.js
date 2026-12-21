@@ -8,7 +8,7 @@ Then it faded too. And there was only the white, and the grey water, and the sof
 
 Kael stood at the wheel with Tamsin. He did not steer, exactly. He stood with one hand resting lightly on the spokes and his eyes half closed and sang — very quietly, almost under his breath — and every so often he would touch the wheel, a quarter-turn to port, a hand's breadth to starboard, and Tamsin would nod and adjust the sheets. The compass in the binnacle went on spinning. Nobody looked at it any more.
 
-"How do you know?" Jory asked him, on the first afternoon. He had been watching Kael for hours, with the same intense, puzzled concentration he had once given to the regulations of the Rolls Office. "When to turn. There's nothing to see."
+"How do you know?" Jory asked him, on the first afternoon. He had been watching Kael for hours, with the same intense, puzzled concentration he had once given to the regulations of the Guild copying rooms. "When to turn. There's nothing to see."
 
 Kael opened his eyes. "Can't you feel it?"
 
