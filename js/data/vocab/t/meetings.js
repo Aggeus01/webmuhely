@@ -1,0 +1,25 @@
+// meetings. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+Let's get started.|Kezdjük.|LETSZ GET SZTÁRTID|B1|▶️|OK everyone, let's get started.
+The purpose of this meeting is ...|Ennek a megbeszélésnek a célja ...|DZSE PÖRPÖSZ OV DZSISZ MÍTING IZ|B2|🎯|The purpose of this meeting is to plan the budget.
+Let's move on to the next point.|Térjünk át a következő pontra.|LETSZ MÚV ON TU DZSE NEKSZT POJNT|B1|➡️|Good. Let's move on to the next point.
+Can I just add something?|Hozzátehetek valamit?|KEN ÁJ DZSASZT ED SZAMSZING|B1|🙋|Sorry, can I just add something?
+Sorry to interrupt, but ...|Elnézést, hogy közbevágok, de ...|SZORI TU INTÖRAPT BAT|B2|✋|Sorry to interrupt, but we're running out of time.
+Could you clarify that?|Pontosítanád?|KUD JÚ KLERIFÁJ DZSET|B2|❓|Could you clarify that, please?
+I'd like to hear your thoughts.|Szeretném hallani a véleményeteket.|ÁJD LÁJK TU HÍR JÓR TÓTSZ|B2|👂|I'd like to hear your thoughts on this.
+Are we all agreed?|Mindenki egyetért?|Á VÍ ÓL EGRÍD|B2|🤝|Are we all agreed on Friday?
+Let's take a short break.|Tartsunk egy rövid szünetet.|LETSZ TÉJK E SÓRT BRÉJK|A2|☕|Let's take a short break.
+action points|teendők|EKSN POJNTSZ|C1|✅|Let's go through the action points.
+Who's going to take care of it?|Ki fog ezzel foglalkozni?|HÚZ GÓING TU TÉJK KER OV IT|B1|🙋|Who's going to take care of it?
+Let's sum up.|Foglaljuk össze.|LETSZ SZAM AP|B1|📝|Let's sum up what we've decided.
+We're running out of time.|Kifutunk az időből.|VÍR RANING AUT OV TÁJM|B1|⏰|We're running out of time, let's be quick.
+Any other business?|Egyéb?|ENI ADZSÖ BIZNISZ|C1|📋|Any other business before we finish?
+the next meeting|a következő megbeszélés|DZSE NEKSZT MÍTING|A2|📅|The next meeting is on Monday.
+take the minutes|jegyzőkönyvet vezet|TÉJK DZSE MINITSZ|B2|✍️|Could you take the minutes today?
+on the agenda|napirenden|ON DZSI EDZSENDÖ|B2|📋|What's on the agenda?
+I'll get back to you on that.|Erre még visszatérek.|ÁJL GET BEK TU JÚ ON DZSET|B2|🔙|Good question. I'll get back to you on that.
+Let's keep it short.|Legyünk rövidek.|LETSZ KÍP IT SÓRT|B1|⏱️|Let's keep it short today.
+Does anyone have any questions?|Van kérdés?|DAZ ENIVAN HEV ENI KVESCSÖNZ|A2|❓|Does anyone have any questions?
+join the call|csatlakozik a híváshoz|DZSOJN DZSE KÓL|B1|💻|Can everyone join the call at ten?
+You're on mute.|Le vagy némítva.|JÚR ON MJÚT|B1|🔇|Sorry, Peter, you're on mute.
+`;
