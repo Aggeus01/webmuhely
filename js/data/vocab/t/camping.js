@@ -1,0 +1,25 @@
+// camping. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+tent|sátor|TENT|A2|⛺|We put up the tent by the lake.
+put up a tent|felállítja a sátrat|PUT AP E TENT|B1|⛺|It took us an hour to put up the tent.
+sleeping bag|hálózsák|SZLÍPING BEG|A2|🛌|Bring a warm sleeping bag.
+campfire|tábortűz|KEMPFÁJÖ|A2|🔥|We sang songs around the campfire.
+torch|zseblámpa|TÓRCS|A2|🔦|Take a torch, it's dark at night.
+backpack|hátizsák|BEKPEK|A2|🎒|My backpack is too heavy.
+hiking boots|túrabakancs|HÁJKING BÚTSZ|B1|🥾|You need good hiking boots for the mountains.
+go hiking|túrázni megy|GÓ HÁJKING|A2|🥾|We go hiking every summer.
+trail|ösvény, turistaút|TRÉJL|B1|🗺️|Follow the red trail to the top.
+compass|iránytű|KAMPÖSZ|B1|🧭|Do you know how to use a compass?
+insect repellent|rovarriasztó|INSZEKT RIPELÖNT|B2|🦟|Don't forget the insect repellent.
+caravan|lakókocsi|KERÖVEN|B1|🚐|We spent a week in a caravan.
+campsite|kemping|KEMPSZÁJT|A2|🏕️|Is there a campsite near the beach?
+first-aid kit|elsősegélydoboz|FÖRSZT ÉJD KIT|B1|🩹|Always carry a first-aid kit.
+water bottle|kulacs|VÓTÖ BOTL|A2|🧴|Fill your water bottle before we start.
+map reading|térképolvasás|MEP RÍDING|B1|🗺️|Map reading is a useful skill.
+get lost|eltéved|GET LOSZT|A2|😵|We got lost in the forest.
+shelter|menedék|SELTÖ|B1|🛖|We found shelter from the rain.
+mosquito bite|szúnyogcsípés|MÖSZKÍTÓ BÁJT|B1|🦟|I've got mosquito bites all over my legs.
+pitch|sátorhely; felállít (sátrat)|PICS|B2|⛺|We pitched our tent near the river.
+outdoors|a szabadban|AUTDÓRZ|B1|🌲|The kids love playing outdoors.|indoors
+wildlife|vadvilág|VÁJLDLÁJF|B1|🦌|We saw a lot of wildlife on the trip.
+`;
