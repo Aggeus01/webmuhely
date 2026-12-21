@@ -1,0 +1,25 @@
+// hungary. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+stuffed cabbage|töltött káposzta|SZTAFT KEBIDZS|B1|🥬|At Christmas we always eat stuffed cabbage.
+chimney cake|kürtőskalács|CSIMNI KÉJK|B1|🥐|Chimney cake is a sweet pastry from Transylvania.
+fisherman's soup|halászlé|FISÖMENZ SZÚP|B1|🍲|Fisherman's soup is very spicy.
+thermal bath|termálfürdő|TÖRMÖL BÁSZ|B1|♨️|Budapest is famous for its thermal baths.
+name day|névnap|NÉJM DÉJ|B1|🎉|In Hungary we celebrate name days.
+the Danube|a Duna|DZSE DENJÚB|A2|🌊|The Danube divides Buda and Pest.
+Lake Balaton|a Balaton|LÉJK BELÖTON|A2|🏖️|We spend every summer at Lake Balaton.
+the Great Plain|az Alföld|DZSE GRÉJT PLÉJN|B1|🌾|The Great Plain is flat and sunny.
+Parliament Building|az Országház|PÁRLÖMENT BILDING|A2|🏛️|The Parliament Building is beautiful at night.
+fruit brandy|pálinka|FRÚT BRENDI|B1|🍑|Fruit brandy is a strong Hungarian drink.
+sweet paprika|édes paprika (fűszer)|SZVÍT PEPRIKÖ|A2|🌶️|Add a spoonful of sweet paprika.
+cottage cheese pastry|túrós táska|KOTIDZS CSÍZ PÉJSZTRI|B1|🥮|I bought a cottage cheese pastry at the bakery.
+Hungarian Rhapsody|Magyar rapszódia (Liszt)|HANGERIÖN REPSZÖDI|B2|🎹|Liszt wrote the Hungarian Rhapsodies.
+Rubik's Cube|Rubik-kocka|RÚBIKSZ KJÚB|A2|🧩|The Rubik's Cube was invented by a Hungarian.
+the 1956 Revolution|az 56-os forradalom|DZSE NÁJNTÍN FIFTI SZIKSZ REVÖLÚSN|B2|🇭🇺|The 1956 Revolution started in Budapest.
+national holiday|nemzeti ünnep|NESÖNÖL HOLIDÉJ|B1|🎗️|15 March is a national holiday.
+St Stephen's Day|Szent István-nap|SZÖNT SZTÍVNZ DÉJ|B1|🎆|There are fireworks on St Stephen's Day.
+folk dance|néptánc|FÓK DÁNSZ|B1|💃|My sister learns folk dance.
+embroidery|hímzés|IMBROJDÖRI|B2|🧵|Kalocsa embroidery has bright flowers.
+wine region|borvidék|VÁJN RÍDZSÖN|B1|🍷|Tokaj is a famous wine region.
+Hungarian is hard to learn.|A magyart nehéz megtanulni.|HANGERIÖN IZ HÁRD TU LÖRN|A2|🗣️|Many foreigners say Hungarian is hard to learn.
+I'm from Hungary.|Magyarországról jöttem.|ÁJM FROM HANGÖRI|A1|👋|Hi, I'm Dénes. I'm from Hungary.
+`;
