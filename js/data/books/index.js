@@ -21,6 +21,19 @@ import { TOWER_3 } from './b1_tower_3.js';
 import { TOWER_4 } from './b1_tower_4.js';
 import { TOWER_5 } from './b1_tower_5.js';
 import { TOWER_6 } from './b1_tower_6.js';
+import { HOLLOW } from './b1_hollow_1.js';
+import { HOLLOW_2 } from './b1_hollow_2.js';
+import { HOLLOW_3 } from './b1_hollow_3.js';
+import { HOLLOW_4 } from './b1_hollow_4.js';
+import { HOLLOW_5 } from './b1_hollow_5.js';
+import { HOLLOW_6 } from './b1_hollow_6.js';
+import { HOLLOW_7 } from './b1_hollow_7.js';
+import { HOLLOW_8 } from './b1_hollow_8.js';
+import { HOLLOW_9 } from './b1_hollow_9.js';
+import { HOLLOW_10 } from './b1_hollow_10.js';
+import { HOLLOW_11 } from './b1_hollow_11.js';
+import { HOLLOW_12 } from './b1_hollow_12.js';
+import { HOLLOW_13 } from './b1_hollow_13.js';
 import { IRIS } from './b2_iris_1.js';
 import { IRIS_2 } from './b2_iris_2.js';
 import { IRIS_3 } from './b2_iris_3.js';
@@ -127,7 +140,7 @@ export const BOOKS = [{ ...FOG_LANE, src: FOG_LANE.src + FOG_LANE_2 + FOG_LANE_3
     { ...MEMORY, src: MEMORY.src + MEMORY_2 + MEMORY_3 + MEMORY_4 + MEMORY_5 + MEMORY_6 + MEMORY_7 + MEMORY_8 + MEMORY_9 + MEMORY_10 + MEMORY_11 + MEMORY_12 + MEMORY_13 + MEMORY_14 + MEMORY_15 },
     { ...TRANSLATOR, src: TRANSLATOR.src + TRANSLATOR_2 + TRANSLATOR_3 + TRANSLATOR_4 + TRANSLATOR_5 + TRANSLATOR_6 + TRANSLATOR_7 + TRANSLATOR_8 + TRANSLATOR_9 + TRANSLATOR_10 + TRANSLATOR_11 + TRANSLATOR_12 + TRANSLATOR_13 + TRANSLATOR_14 + TRANSLATOR_15 + TRANSLATOR_16 + TRANSLATOR_17 + TRANSLATOR_18 + TRANSLATOR_19 + TRANSLATOR_20 + TRANSLATOR_21 + TRANSLATOR_22 + TRANSLATOR_23 + TRANSLATOR_30 + TRANSLATOR_24 + TRANSLATOR_25 + TRANSLATOR_26 + TRANSLATOR_27 + TRANSLATOR_28 + TRANSLATOR_29 },
     { ...BELL, src: BELL.src + BELL_2 + BELL_3 + BELL_4 }, { ...VIOLIN, src: VIOLIN.src + VIOLIN_2 + VIOLIN_3 + VIOLIN_4 + VIOLIN_5 + VIOLIN_6 + VIOLIN_7 + VIOLIN_8 }, { ...TRAIN, src: TRAIN.src + TRAIN_2 + TRAIN_3 + TRAIN_4 + TRAIN_5 + TRAIN_6 + TRAIN_7 + TRAIN_8 },
-    { ...TOWER, src: TOWER.src + TOWER_2 + TOWER_3 + TOWER_4 + TOWER_5 + TOWER_6 },
+    { ...TOWER, src: TOWER.src + TOWER_2 + TOWER_3 + TOWER_4 + TOWER_5 + TOWER_6 }, { ...HOLLOW, src: HOLLOW.src + HOLLOW_2 + HOLLOW_3 + HOLLOW_4 + HOLLOW_5 + HOLLOW_6 + HOLLOW_7 + HOLLOW_8 + HOLLOW_9 + HOLLOW_10 + HOLLOW_11 + HOLLOW_12 + HOLLOW_13 },
     { ...IRIS, src: IRIS.src + IRIS_2 + IRIS_3 + IRIS_4 + IRIS_5 + IRIS_6 + IRIS_7 + IRIS_8 + IRIS_9 + IRIS_10 + IRIS_11 + IRIS_12 + IRIS_13 + IRIS_14 + IRIS_15 + IRIS_16 + IRIS_17 + IRIS_18 + IRIS_19 + IRIS_20 + IRIS_21 + IRIS_22 + IRIS_23 + IRIS_24 + IRIS_25 },
     // hosszu olvasmanyok (long: true): ugyanaz az olvaso, de az Olvasas listaban is megjelennek
     R_A1_MARKET].map(parseBook);
