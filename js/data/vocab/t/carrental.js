@@ -1,0 +1,25 @@
+// carrental. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+I'd like to rent a car.|Szeretnék autót bérelni.|ÁJD LÁJK TU RENT E KÁR|A2|🚗|I'd like to rent a car for a week.
+car hire|autókölcsönzés|KÁR HÁJÖ|B1|🔑|Is there a car hire desk at the airport?
+How much is it per day?|Mennyi egy napra?|HAU MACS IZ IT PÖR DÉJ|A2|💶|How much is it per day?
+Is insurance included?|Benne van a biztosítás?|IZ INSÚRÖNSZ INKLÚDID|B1|🛡️|Is insurance included in the price?
+full tank|teli tank|FUL TENK|B1|⛽|Return the car with a full tank.
+automatic|automata (váltó)|ÓTÖMETIK|B1|⚙️|Do you have an automatic?
+manual|kézi váltós|MENJUÖL|B1|🕹️|I can only drive a manual.
+unlimited mileage|korlátlan kilométer|ANLIMITID MÁJLIDZS|C1|🛣️|The price includes unlimited mileage.
+drop off the car|leadja az autót|DROP OF DZSE KÁR|B1|📍|Can I drop off the car in another city?
+pick up the car|átveszi az autót|PIK AP DZSE KÁR|A2|🚙|We'll pick up the car at 10.
+driving licence|jogosítvány|DRÁJVING LÁJSZENSZ|A2|🪪|Can I see your driving licence?
+credit card deposit|kártyás kaució|KREDIT KÁRD DIPOZIT|B2|💳|We need a credit card deposit.
+scratch|karcolás|SZKRECS|B1|〰️|There's a scratch on the door.
+dent|horpadás|DENT|B2|🔨|There's a small dent here.
+child seat|gyerekülés|CSÁJLD SZÍT|A2|👶|Can we have a child seat?
+extra driver|további vezető|EKSZTRÖ DRÁJVÖ|B1|👥|Can I add an extra driver?
+sat nav|navigáció|SZET NEV|B1|🗺️|Does the car have sat nav?
+fuel policy|üzemanyag-szabály|FJÚÖL POLISZI|C1|⛽|What's the fuel policy?
+breakdown cover|autómentő-szolgáltatás|BRÉJKDAUN KAVÖ|C1|🚨|Is breakdown cover included?
+return the keys|visszaadja a kulcsot|RITÖRN DZSE KÍZ|A2|🔑|Return the keys at the desk.
+toll sticker|autópálya-matrica|TÓL SZTIKÖ|B2|🛣️|You need a toll sticker in Austria.
+What do I do if it breaks down?|Mit tegyek, ha lerobban?|VOT DU ÁJ DU IF IT BRÉJKSZ DAUN|B1|❓|What do I do if it breaks down?
+`;

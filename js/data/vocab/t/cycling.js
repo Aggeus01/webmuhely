@@ -1,0 +1,25 @@
+// cycling. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+bike|bicikli|BÁJK|A1|🚲|I ride my bike to work.
+ride a bike|biciklizik|RÁJD E BÁJK|A1|🚴|Can you ride a bike?
+cycle lane|kerékpársáv|SZÁJKL LÉJN|B1|🛣️|Use the cycle lane.
+helmet|bukósisak|HELMIT|A2|⛑️|Always wear a helmet.
+pedal|pedál; pedáloz|PEDL|B1|🦶|Pedal faster!
+brakes|fék|BRÉJKSZ|A2|🛑|My brakes don't work.
+saddle|nyereg|SZEDL|B1|🪑|The saddle is too high.
+handlebars|kormány (biciklin)|HENDLBÁRZ|B1|🚲|Hold the handlebars with both hands.
+puncture|defekt|PANKCSÖ|B2|🛞|I've got a puncture.
+pump|pumpa|PAMP|A2|💨|Have you got a pump?
+chain|lánc|CSÉJN|A2|⛓️|The chain came off.
+bike lock|biciklilakat|BÁJK LOK|A2|🔒|Don't forget your bike lock.
+mountain bike|hegyi kerékpár|MAUNTIN BÁJK|A2|🚵|I bought a mountain bike.
+electric bike|elektromos bicikli|ILEKTRIK BÁJK|A2|🔋|Electric bikes are popular.
+bike rental|kerékpárkölcsönző|BÁJK RENTL|B1|🔑|There's a bike rental by the lake.
+cyclist|kerékpáros|SZÁJKLISZT|B1|🚴|Watch out for cyclists.
+fall off your bike|leesik a bicikliről|FÓL OF JÓR BÁJK|A2|🤕|I fell off my bike yesterday.
+go for a bike ride|elmegy biciklizni|GÓ FÓR E BÁJK RÁJD|A2|🌳|Let's go for a bike ride.
+gear|sebesség(fokozat)|GÍR|B1|⚙️|Change gear before the hill.
+reflector|prizma (fényvisszaverő)|RIFLEKTÖ|B2|🔴|You need reflectors at night.
+bike path|kerékpárút|BÁJK PÁSZ|A2|🛤️|There's a bike path around Lake Balaton.
+uphill|emelkedőn felfelé|APHIL|B1|⛰️|Cycling uphill is hard work.|downhill
+`;
