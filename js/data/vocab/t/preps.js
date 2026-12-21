@@ -1,0 +1,28 @@
+// preps. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+on purpose|szándékosan|ON PÖRPÖSZ|B1|🎯|He broke it on purpose.|by accident
+by accident|véletlenül|BÁJ EKSZIDENT|B1|🍀|I deleted the file by accident.|on purpose
+in charge of|felelős valamiért|IN CSÁRDZS OV|B2|👔|Who's in charge of the project?
+at risk|veszélyben|ET RISZK|B2|⚠️|Many species are at risk.
+out of date|elavult, lejárt|AUT OV DÉJT|B1|📅|This map is out of date.|up to date
+up to date|naprakész|AP TU DÉJT|B1|🆕|Keep your software up to date.|out of date
+on fire|ég, lángokban áll|ON FÁJÖ|B1|🔥|The house is on fire!
+in danger|veszélyben|IN DÉJNDZSÖ|A2|🚨|You're in danger, run!
+by mistake|tévedésből|BÁJ MISZTÉJK|B1|❌|I took your bag by mistake.
+on time|pontosan|ON TÁJM|A2|⏰|The train left on time.
+in advance|előre|IN EDVÁNSZ|B1|🎫|Pay in advance, please.
+at first sight|első látásra|ET FÖRSZT SZÁJT|B1|😍|It was love at first sight.
+in the end|végül|IN DZSI END|A2|🏁|In the end, we stayed at home.
+on the whole|egészében véve|ON DZSE HÓL|B2|🌐|On the whole, it was a good year.
+out of order|nem működik|AUT OV ÓRDÖ|A2|🚫|The machine is out of order.
+in public|nyilvánosan|IN PABLIK|B1|👥|Don't shout in public.|in private
+in private|négyszemközt|IN PRÁJVIT|B2|🤫|Can we talk in private?|in public
+at least|legalább|ET LÍSZT|A2|✔️|It takes at least an hour.
+by heart|fejből|BÁJ HÁRT|B1|❤️|I know the song by heart.
+out of breath|kifulladva|AUT OV BRESZ|B1|😮‍💨|I was out of breath after the run.
+under control|ellenőrzés alatt|ANDÖ KÖNTRÓL|B1|🎛️|Everything is under control.|out of control
+on behalf of|... nevében|ON BIHÁF OV|B2|✍️|I'm writing on behalf of my company.
+in favour of|mellett (vki/vmi mellett)|IN FÉJVÖR OV|B2|👍|I'm in favour of the plan.|against
+for sale|eladó|FÓR SZÉJL|A2|🏷️|Is this house for sale?
+on sale|akciós; kapható|ON SZÉJL|B1|🛍️|These shoes are on sale.
+`;

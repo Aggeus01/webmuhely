@@ -139,4 +139,34 @@ use up|elhasznál|JÚZ AP|B1|🪫|We used up all the paper.
 warm up|bemelegít|VORM AP|A2|🔥|Warm up before running.
 wash up|elmosogat|VOS AP|B1|🍽️|I'll wash up.
 zip up|felhúzza a cipzárt|ZIP AP|B1|🧥|Zip up your coat.
+blow up|felrobban; felfúj|BLÓ AP|B1|💥|The kids blew up the balloons.
+break out|kitör (háború, tűz)|BRÉJK AUT|B2|🔥|A fire broke out in the kitchen.
+bring back|visszahoz; felidéz|BRING BEK|B1|🔙|This song brings back memories.
+call in|beugrik; behív|KÓL IN|B2|📞|I'll call in on my way home.
+come along|vele tart; halad|KAM ELONG|B1|🚶|Why don't you come along?
+count on|számít valakire|KAUNT ON|B2|🤝|You can always count on me.
+do up|begombol; felújít|DU AP|B2|🧥|Do up your coat, it's cold.
+dress up|kiöltözik; beöltözik|DRESZ AP|A2|🎭|We dressed up as pirates.
+fall apart|széthullik|FÓL EPÁRT|B2|🧩|My old shoes are falling apart.
+get rid of|megszabadul valamitől|GET RID OV|B1|🗑️|We need to get rid of these old chairs.
+go through|átél; átnéz|GÓ SZRÚ|B2|📄|She went through a difficult time.
+hang out|lóg (barátokkal)|HENG AUT|B1|🛹|We hang out at the park after school.
+hang up|leteszi a telefont|HENG AP|B1|📵|Don't hang up, I'm still here.
+keep away from|távol tartja magát|KÍP EVÉJ FROM|B1|🚫|Keep away from the edge!
+leave out|kihagy|LÍV AUT|B1|✂️|Don't leave out any details.
+log in|belép (fiókba)|LOG IN|A2|🔐|Log in with your email.
+look back on|visszatekint|LUK BEK ON|B2|🕰️|I look back on my school days with joy.
+make out|kivesz, kiolvas; kitalál|MÉJK AUT|C1|🔍|I can't make out what he's saying.
+move on|továbblép|MÚV ON|B1|➡️|It's time to move on.
+pass out|elájul|PÁSZ AUT|B2|😵|He passed out in the heat.
+pull over|félreáll (autóval)|PUL ÓVÖ|B2|🚗|The police told us to pull over.
+put out|elolt|PUT AUT|B1|🧯|They put out the fire quickly.
+run over|elüt (autó)|RAN ÓVÖ|B2|🚙|The cat was nearly run over.
+see off|kikísér (búcsúzni)|SZÍ OF|B2|👋|We saw her off at the airport.
+settle down|letelepedik; megnyugszik|SZETL DAUN|B2|🏡|They want to settle down and have kids.
+show around|körbevezet|SÓ ERAUND|B1|🗺️|Let me show you around the office.
+stay up|fennmarad (éjjel)|SZTÉJ AP|A2|🌙|We stayed up until 2 am.
+take apart|szétszed|TÉJK EPÁRT|B1|🔧|He took the radio apart.
+tidy up|rendet rak|TÁJDI AP|A2|🧹|Tidy up your room, please.
+turn into|valamivé válik|TÖRN INTU|B1|🦋|The caterpillar turned into a butterfly.
 `;

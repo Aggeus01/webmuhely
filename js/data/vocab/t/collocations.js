@@ -105,4 +105,34 @@ run a business|vállalkozást vezet|RAN E BIZNISZ|B2|🏪|She runs a small busin
 set an example|példát mutat|SZET EN IGZÁMPL|B2|⭐|Parents should set an example.
 throw a party|bulit csap|TRÓ E PÁRTI|B2|🎉|Let's throw a party.
 give a hand|segít|GIV E HEND|B1|🤝|Can you give me a hand?
+make a living|megélhetést biztosít|MÉJK E LIVING|B2|💼|He makes a living as a painter.
+make room|helyet csinál|MÉJK RÚM|B1|📦|Can you make room for one more?
+make a fuss|felhajtást csap|MÉJK E FASZ|B2|😤|Don't make a fuss, it's only a scratch.
+do the ironing|vasal|DU DZSI ÁJÖNING|A2|👕|I hate doing the ironing.
+do harm|árt|DU HÁRM|B2|⚠️|A little sugar won't do you any harm.
+do without|megvan valami nélkül|DU VIDZSAUT|B2|🚫|I can't do without coffee.
+take a chance|kockáztat|TÉJK E CSÁNSZ|B1|🎲|Take a chance and apply for the job.
+take your time|ráér, nem kell sietni|TÉJK JÓR TÁJM|A2|⏳|Take your time, there's no hurry.
+take offence|megsértődik|TÉJK OFENSZ|C1|😠|Don't take offence, it was a joke.
+have a go|megpróbál|HEV E GÓ|B1|👍|Can I have a go on your bike?
+have a word with|beszél valakivel (négyszemközt)|HEV E VÖRD VIDZS|B2|🗨️|Can I have a word with you?
+have difficulty|nehézsége van|HEV DIFIKÖLTI|B2|😓|I have difficulty remembering names.
+pay the price|megfizeti az árát|PÉJ DZSE PRÁJSZ|B2|💸|He's paying the price for his laziness.
+pay tribute to|tiszteleg valaki előtt|PÉJ TRIBJÚT TU|C1|🎖️|The president paid tribute to the soldiers.
+catch someone's eye|megakad rajta a szeme|KECS SZAMVANZ ÁJ|B2|👀|A red dress caught my eye.
+keep a diary|naplót vezet|KÍP E DÁJERI|B1|📔|I've kept a diary since I was ten.
+lose your temper|elveszti a türelmét|LÚZ JÓR TEMPÖ|B2|😡|He lost his temper and shouted.
+lose weight|fogy|LÚZ VÉJT|A2|⚖️|I want to lose weight before summer.|put on weight
+put on weight|hízik|PUT ON VÉJT|B1|🍔|I put on weight over Christmas.|lose weight
+give a speech|beszédet mond|GIV E SZPÍCS|B1|🎤|She gave a speech at the wedding.
+give birth|szül|GIV BÖRSZ|B2|👶|She gave birth to twins.
+run a risk|kockázatot vállal|RAN E RISZK|C1|⚠️|You run the risk of losing everything.
+hold a meeting|értekezletet tart|HÓLD E MÍTING|B2|👥|We hold a meeting every Monday.
+reach a decision|döntésre jut|RÍCS E DISZIZSN|B2|✅|We reached a decision after hours.
+bitterly cold|csontig hatoló hideg|BITÖLI KÓLD|B2|🥶|It was bitterly cold in the mountains.
+highly unlikely|nagyon valószínűtlen|HÁJLI ANLÁJKLI|B2|🙅|It's highly unlikely to rain.
+utterly ridiculous|teljesen nevetséges|ATÖLI RIDIKJULÖSZ|C1|🤡|That's utterly ridiculous!
+fall asleep|elalszik|FÓL ESZLÍP|A2|😴|I fell asleep on the sofa.
+burst into tears|sírva fakad|BÖRSZT INTU TÍRZ|B2|😭|She burst into tears when she heard the news.
+come to a conclusion|következtetésre jut|KAM TU E KÖNKLÚZSN|B2|🏁|We came to the conclusion that it was too expensive.
 `;
