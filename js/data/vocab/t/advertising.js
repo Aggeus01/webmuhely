@@ -1,0 +1,25 @@
+// advertising. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+advertisement|hirdetés, reklám|EDVÖRTISZMENT|B1|📺|I saw an advertisement for a new phone.
+advertise|reklámoz, hirdet|EDVÖTÁJZ|B1|📢|They advertise on TV.
+commercial|tévéreklám|KÖMÖRSL|B1|📺|The commercial was very funny.
+slogan|szlogen|SZLÓGÖN|B1|💬|A catchy slogan.
+brand|márka|BREND|B1|🏷️|Which brand do you prefer?
+target audience|célközönség|TÁRGIT ÓDIENSZ|C1|🎯|The target audience is teenagers.
+consumer|fogyasztó|KÖNSZJÚMÖ|B2|🛍️|Consumers want cheaper products.
+billboard|óriásplakát|BILBÓRD|B2|🪧|A huge billboard by the motorway.
+catchy|fülbemászó|KECSI|B2|🎵|A catchy jingle.
+persuade|meggyőz|PÖRSZVÉJD|B2|🗣️|Ads persuade us to buy things we don't need.
+misleading|félrevezető|MISZLÍDING|B2|🤥|The advert was misleading.
+influencer|influenszer|INFLUENSZÖ|B1|🤳|Influencers advertise products on Instagram.
+sponsored post|szponzorált bejegyzés|SZPONSZÖD PÓSZT|B2|📱|That's a sponsored post, not a real review.
+pop-up ad|felugró hirdetés|POP AP ED|B1|🪟|Pop-up ads are annoying.
+logo|logó|LÓGÓ|A2|🍎|Everyone knows that logo.
+free sample|ingyenes minta|FRÍ SZÁMPL|B1|🎁|They gave out free samples.
+marketing campaign|marketingkampány|MÁRKITING KEMPÉJN|B2|📣|A big marketing campaign.
+brand loyalty|márkahűség|BREND LOJÖLTI|C1|❤️|Apple has strong brand loyalty.
+consumerism|fogyasztói társadalom|KÖNSZJÚMÖRIZM|C1|🛒|Consumerism is bad for the planet.
+endorse|reklámarcként támogat|INDÓRSZ|C1|⭐|A famous footballer endorses the drink.
+special offer|akciós ajánlat|SZPESL OFÖ|A2|🏷️|Special offer: two for one!
+fine print|apró betű|FÁJN PRINT|C1|🔍|Always read the fine print.
+`;
