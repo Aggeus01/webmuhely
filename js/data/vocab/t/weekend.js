@@ -1,0 +1,25 @@
+// weekend. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+have a lie-in|sokáig alszik (hétvégén)|HEV E LÁJ IN|B2|😴|I love having a lie-in on Sundays.
+go out for dinner|elmegy vacsorázni|GÓ AUT FÓR DINÖ|A2|🍝|We went out for dinner on Saturday.
+meet up with friends|találkozik a barátokkal|MÍT AP VIDZS FRENDZ|A2|👫|I'm meeting up with friends tonight.
+go for a walk|sétálni megy|GÓ FÓR E VÓK|A1|🚶|Let's go for a walk in the park.
+have a barbecue|grillezik|HEV E BÁRBIKJÚ|A2|🍖|We're having a barbecue on Sunday.
+chill out|lazít|CSIL AUT|B1|😎|I just want to chill out this weekend.
+do nothing|semmit sem csinál|DU NASZING|A1|🛋️|I did nothing all weekend.
+binge-watch|sorozatot darál|BINDZS VOCS|B2|📺|We binge-watched the whole series.
+go on a day trip|egynapos kirándulásra megy|GÓ ON E DÉJ TRIP|A2|🚌|We went on a day trip to Eger.
+visit relatives|rokonokat látogat|VIZIT RELÖTIVZ|A2|👵|We visit relatives at weekends.
+do the shopping|bevásárol|DU DZSE SOPING|A1|🛒|We do the shopping on Saturday morning.
+catch up on sleep|bepótolja az alvást|KECS AP ON SZLÍP|B2|💤|I need to catch up on sleep.
+have a picnic|piknikezik|HEV E PIKNIK|A2|🧺|Let's have a picnic by the lake.
+go to the countryside|vidékre megy|GÓ TU DZSE KANTRISZÁJD|A2|🌾|We often go to the countryside.
+What are you doing this weekend?|Mit csinálsz a hétvégén?|VOT Á JÚ DÚING DZSISZ VÍKEND|A1|❓|What are you doing this weekend?
+Have a good weekend!|Jó hétvégét!|HEV E GUD VÍKEND|A1|🎉|See you Monday. Have a good weekend!
+How was your weekend?|Milyen volt a hétvégéd?|HAU VOZ JÓR VÍKEND|A1|😊|How was your weekend?
+a quiet weekend|nyugodt hétvége|E KVÁJÖT VÍKEND|A2|🕊️|I had a quiet weekend at home.
+a long weekend|hosszú hétvége|E LONG VÍKEND|A2|📅|Monday is a holiday, so it's a long weekend.
+go clubbing|bulizni megy|GÓ KLABING|B1|🪩|We went clubbing on Friday.
+sleep in|sokáig alszik|SZLÍP IN|B1|🛏️|I slept in until eleven.
+recharge|feltöltődik|RÍCSÁRDZS|B2|🔋|I need the weekend to recharge.
+`;
