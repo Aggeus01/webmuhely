@@ -189,7 +189,7 @@ async function viewStep(main, id) {
             <h2 class="mb-0" style="font-weight:700;font-size:1.4rem">${esc(step.title)}</h2> <span class="text-muted">${esc(step.en)}</span> ${levelBadge(step.level)}</div>
         <div id="lp_cs_head"></div>
         <div class="row g-3">
-            <div class="col-lg-6"><div class="lp-box lp-lesson lp-selectable" id="lp_cs_guide" style="display:none"></div><div class="lp-box lp-lesson lp-selectable" id="lp_cs_full">
+            <div class="col-lg-6"><div class="lp-box mb-3" id="lp_cs_talk" style="display:none"></div><div class="lp-box lp-lesson lp-selectable" id="lp_cs_guide" style="display:none"></div><div class="lp-box lp-lesson lp-selectable" id="lp_cs_full">
                 <details ${s.st && Object.keys(s.st).length ? '' : 'open'} id="lp_cs_expl"><summary class="fw-bold mb-2"><i class="fa-solid fa-book-open me-1 text-danger"></i>Magyarázat: hogyan néz ki, mikor használjuk</summary>
                 ${m?.html || ''}
                 <button class="btn btn-sm btn-outline-secondary mt-2" id="lp_cs_ai"><i class="fa-solid fa-robot me-1"></i>Magyarázd el másképp</button></details>
@@ -198,6 +198,13 @@ async function viewStep(main, id) {
         </div></div>`;
     const head = main.querySelector('#lp_cs_head'), box = main.querySelector('#lp_cs_box');
     const gbox = main.querySelector('#lp_cs_guide'), full = main.querySelector('#lp_cs_full');
+    // hangos magyarazat: kulon toltjuk be, hogy egy hiba itt ne akassza meg a leckét
+    Promise.all([import('../data/talks.js'), import('../talk.js')]).then(([t, p]) => {
+        const lines = t.talkOf(step.id), el = main.querySelector('#lp_cs_talk');
+        if (!lines || !el) return;
+        el.style.display = '';
+        p.mountTalk(el, lines);
+    }).catch(() => {});
     // vezetett tanulas: egy resz magyarazat balra, mellette (telefonon alatta) par konnyu probafeladat
     const Guide = () => {
         mode = 'guide';
