@@ -1,0 +1,25 @@
+// movement. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+kneel|térdel|NÍL|B1|🧎|She knelt down to tie her shoe.
+crawl|mászik (négykézláb)|KRÓL|B1|👶|The baby is learning to crawl.
+lean|támaszkodik, dől|LÍN|B1|🧍|Don't lean on the door.
+bend|hajol, hajlít|BEND|B1|🙇|Bend your knees, not your back.
+stretch|nyújtózkodik|SZTRECS|B1|🙆|The cat stretched and yawned.
+lie down|lefekszik|LÁJ DAUN|A2|🛌|I need to lie down for a bit.
+sit up|felül|SZIT AP|B1|🪑|Sit up straight!
+stand up|feláll|SZTEND AP|A1|🧍|Please stand up.|sit down
+tiptoe|lábujjhegyen jár|TIPTÓ|B2|🩰|I tiptoed past the baby's room.
+stumble|megbotlik|SZTAMBL|B2|🤕|He stumbled on the stairs.
+slip|megcsúszik|SZLIP|B1|🍌|Be careful, you might slip on the ice.
+trip over|átesik valamin|TRIP ÓVÖ|B1|🧱|I tripped over the cable.
+climb|mászik|KLÁJM|A2|🧗|We climbed to the top of the hill.
+jump|ugrik|DZSAMP|A1|🦘|The kids jumped into the pool.
+hop|szökdécsel (fél lábon)|HOP|B1|🐇|Can you hop on one leg?
+march|menetel|MÁRCS|B1|🪖|The soldiers marched through the town.
+stroll|sétálgat|SZTRÓL|B2|🚶|We strolled along the river.
+rush|rohan, siet|RAS|B1|🏃|Don't rush, we have time.
+wander|kóborol, bóklászik|VONDÖ|B2|🚶|We wandered around the old town.
+turn around|megfordul|TÖRN ERAUND|A2|🔄|Turn around and look at me.
+shiver|reszket, didereg|SIVÖ|B2|🥶|I was shivering with cold.
+nod off|elbóbiskol|NOD OF|C1|😴|Grandpa nodded off in front of the TV.
+`;

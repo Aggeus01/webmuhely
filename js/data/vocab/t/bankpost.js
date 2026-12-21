@@ -1,0 +1,25 @@
+// bankpost. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+open an account|számlát nyit|ÓPN EN EKAUNT|B1|🏦|I'd like to open an account.
+current account|folyószámla|KARÖNT EKAUNT|B1|💳|My salary goes into my current account.
+savings account|megtakarítási számla|SZÉJVINGZ EKAUNT|B1|🐷|I put £100 into my savings account every month.
+withdraw money|pénzt vesz fel|VIDZSDRÓ MANI|B1|🏧|I need to withdraw some money.
+pay in|befizet (bankba)|PÉJ IN|B1|💵|I'd like to pay in this cheque.
+transfer money|pénzt utal|TRENSZFÖR MANI|B1|🔁|I transferred the money yesterday.
+PIN number|PIN-kód|PIN NAMBÖ|A2|🔢|Enter your PIN number.
+bank statement|bankszámlakivonat|BENK SZTÉJTMENT|B2|📄|Check your bank statement every month.
+exchange rate|árfolyam|IKSZCSÉJNDZS RÉJT|B1|💱|What's the exchange rate today?
+change money|pénzt vált|CSÉJNDZS MANI|A2|💱|Where can I change money?
+loan|kölcsön, hitel|LÓN|B1|🏦|They took out a loan for a new car.
+interest|kamat|INTRESZT|B2|📈|The interest rate is 5%.
+overdrawn|túlköltött (mínuszban lévő számla)|ÓVÖDRÓN|C1|🔴|I'm £200 overdrawn this month.
+send a parcel|csomagot küld|SZEND E PÁRSZL|A2|📦|I need to send a parcel to Germany.
+stamp|bélyeg|SZTEMP|A1|📮|Two stamps for Europe, please.
+envelope|boríték|ENVÖLÓP|A2|✉️|Put the letter in an envelope.
+postbox|postaláda (utcai)|PÓSZTBOKSZ|A2|📮|There's a postbox on the corner.
+by airmail|légipostával|BÁJ ERMÉJL|B1|✈️|Send it by airmail, please.
+registered letter|ajánlott levél|REDZSISZTÖD LETÖ|B2|📨|I sent the documents by registered letter.
+tracking number|nyomkövetési szám|TREKING NAMBÖ|B1|🔎|Here's your tracking number.
+sign for a parcel|aláír egy csomag átvételéért|SZÁJN FÓR E PÁRSZL|B1|✍️|Can you sign for this parcel?
+cash machine|bankautomata|KES MÖSÍN|A2|🏧|Is there a cash machine near here?
+`;

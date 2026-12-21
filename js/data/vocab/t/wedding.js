@@ -1,0 +1,25 @@
+// wedding. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+wedding|esküvő|VEDING|A2|💒|We're going to a wedding on Saturday.
+bride|menyasszony|BRÁJD|A2|👰|The bride looked beautiful.
+groom|vőlegény (esküvőn)|GRÚM|B1|🤵|The groom was nervous.
+best man|tanú (a vőlegényé)|BESZT MEN|B1|🎩|His brother was the best man.
+bridesmaid|koszorúslány|BRÁJDZMÉJD|B1|💐|I was a bridesmaid at my sister's wedding.
+get engaged|eljegyzi egymást|GET INGÉJDZSD|B1|💍|They got engaged last Christmas.
+engagement ring|eljegyzési gyűrű|INGÉJDZSMENT RING|B1|💍|Look at her engagement ring!
+propose|megkéri a kezét|PRÖPÓZ|B1|🌹|He proposed on the beach.
+get married|összeházasodik|GET MERID|A2|💒|They got married in June.|get divorced
+wedding dress|menyasszonyi ruha|VEDING DRESZ|A2|👗|She chose a simple wedding dress.
+reception|lakodalom, fogadás|RISZEPSN|B2|🥂|The reception was in a castle.
+honeymoon|nászút|HANIMÚN|B1|🏝️|They went to Bali on their honeymoon.
+anniversary|évforduló|ENIVÖRSZÖRI|B1|🎉|It's our tenth wedding anniversary.
+vows|eskü, fogadalom|VAUZ|C1|📜|They wrote their own wedding vows.
+toast|pohárköszöntő|TÓSZT|B1|🥂|The best man made a funny toast.
+newlyweds|ifjú pár|NJÚLIVEDZ|B2|💑|The newlyweds danced first.
+christening|keresztelő|KRISZNING|B2|👶|We're going to my niece's christening.
+funeral|temetés|FJÚNERÖL|B1|🕯️|Many people came to his funeral.
+birthday party|születésnapi buli|BÖRSZDÉJ PÁRTI|A1|🎂|I'm having a birthday party on Friday.
+retirement party|nyugdíjas búcsúztató|RITÁJÖMENT PÁRTI|B2|🎊|We had a retirement party for our boss.
+congratulations|gratulálok|KONGRECSULÉJSNZ|A2|🎉|Congratulations on your wedding!
+wedding guest|esküvői vendég|VEDING GESZT|A2|🎟️|There were 150 wedding guests.
+`;
