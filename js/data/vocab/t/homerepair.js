@@ -1,0 +1,25 @@
+// homerepair. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+The tap is dripping.|Csöpög a csap.|DZSE TEP IZ DRIPING|B1|💧|The tap is dripping all night.
+The toilet is blocked.|Eldugult a vécé.|DZSE TOJLIT IZ BLOKT|B1|🚽|The toilet is blocked again.
+The light bulb has gone.|Kiégett az égő.|DZSE LÁJT BALB HEZ GON|B1|💡|The light bulb in the kitchen has gone.
+The heating isn't working.|Nem működik a fűtés.|DZSE HÍTING IZNT VÖRKING|A2|🥶|The heating isn't working.
+There's a leak.|Szivárog valami.|DZSERZ E LÍK|B1|💦|There's a leak under the sink.
+The window won't close.|Nem csukódik az ablak.|DZSE VINDÓ VÓNT KLÓZ|B1|🪟|The bedroom window won't close.
+The fridge is making a noise.|Zúg a hűtő.|DZSE FRIDZS IZ MÉJKING E NOJZ|B1|🔊|The fridge is making a strange noise.
+fix|megjavít|FIKSZ|A2|🔧|Can you fix it?
+repair|javítás; javít|RIPER|A2|🛠️|The repair cost £100.
+replace|kicserél|RIPLÉJSZ|B1|🔁|We need to replace the boiler.
+call a plumber|vízszerelőt hív|KÓL E PLAMÖ|B1|📞|We had to call a plumber.
+DIY|barkácsolás|DÍ ÁJ VÁJ|B1|🪛|He loves DIY.
+paint the walls|kifesti a falakat|PÉJNT DZSE VÓLZ|A2|🎨|We painted the walls white.
+hang a picture|felakaszt egy képet|HENG E PIKCSÖ|A2|🖼️|Can you help me hang a picture?
+put up shelves|polcot szerel fel|PUT AP SELVZ|B1|📚|He put up shelves in the study.
+damp|nyirkos, nedves|DEMP|B2|🌫️|The bathroom is damp.
+mould|penész|MÓLD|B2|🦠|There's mould on the ceiling.
+crack|repedés|KREK|B1|⚡|There's a crack in the wall.
+fuse|biztosíték|FJÚZ|B2|🔌|The fuse has blown.
+boiler|kazán, bojler|BOJLÖ|B1|🔥|The boiler is broken.
+handyman|ezermester|HENDIMEN|B2|🧰|We hired a handyman.
+It needs fixing.|Meg kell javítani.|IT NÍDZ FIKSZING|B1|🔨|The door handle needs fixing.
+`;

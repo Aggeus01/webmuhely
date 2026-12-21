@@ -1,0 +1,25 @@
+// customerservice. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+How can I help you?|Miben segíthetek?|HAU KEN ÁJ HELP JÚ|A2|🙋|Good morning, how can I help you?
+I'll look into it.|Utánanézek.|ÁJL LUK INTU IT|B1|🔍|I'll look into it straight away.
+Could I have your order number?|Megadná a rendelésszámát?|KUD ÁJ HEV JÓR ÓRDÖ NAMBÖ|B1|🔢|Could I have your order number, please?
+I'm sorry for the inconvenience.|Elnézést a kellemetlenségért.|ÁJM SZORI FÓR DZSI INKONVÍNIENSZ|B2|😔|I'm sorry for the inconvenience.
+Let me check that for you.|Hadd nézzem meg.|LET MÍ CSEK DZSET FÓR JÚ|B1|💻|Let me check that for you.
+Please hold the line.|Kérem, tartsa a vonalat.|PLÍZ HÓLD DZSE LÁJN|B1|📞|Please hold the line.
+I'll transfer you.|Kapcsolom.|ÁJL TRENSZFÖR JÚ|B1|🔀|I'll transfer you to the right department.
+Is there anything else I can help with?|Segíthetek még valamiben?|IZ DZSER ENISZING ELSZ ÁJ KEN HELP VIDZS|B1|❓|Is there anything else I can help with?
+We'll send you a replacement.|Küldünk egy cserepéldányt.|VÍL SZEND JÚ E RIPLÉJSZMENT|B2|📦|We'll send you a replacement today.
+You'll get a full refund.|Teljes visszatérítést kap.|JÚL GET E FUL RÍFAND|B1|💰|You'll get a full refund within five days.
+Thank you for your patience.|Köszönjük a türelmét.|TENK JÚ FÓR JÓR PÉJSNSZ|B1|🙏|Thank you for your patience.
+I completely understand.|Teljesen megértem.|ÁJ KÖMPLÍTLI ANDÖSZTEND|B1|💬|I completely understand your frustration.
+customer service|ügyfélszolgálat|KASZTÖMÖ SZÖRVISZ|A2|☎️|Call customer service.
+helpline|segélyvonal, ügyfélvonal|HELPLÁJN|B1|📞|The helpline is open 24/7.
+complaint|panasz|KOMPLÉJNT|B1|📝|We received your complaint.
+reference number|ügyszám|REFRENSZ NAMBÖ|B2|🔢|Your reference number is 4521.
+sort it out|elintéz|SZÓRT IT AUT|B1|🛠️|Don't worry, we'll sort it out.
+satisfied customer|elégedett vásárló|SZETISZFÁJD KASZTÖMÖ|B2|😊|We want every customer to be satisfied.
+escalate|feljebb visz (ügyet)|ESZKÖLÉJT|C1|⬆️|I'll escalate your complaint to my manager.
+within 24 hours|24 órán belül|VIDZSIN TVENTI FÓR AUÖZ|B1|⏰|We'll reply within 24 hours.
+Have a nice day!|További szép napot!|HEV E NÁJSZ DÉJ|A1|🌞|Thank you for calling. Have a nice day!
+I'll get back to you.|Visszajelzek.|ÁJL GET BEK TU JÚ|B1|🔙|I'll get back to you tomorrow.
+`;

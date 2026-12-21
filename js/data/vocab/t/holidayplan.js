@@ -1,0 +1,25 @@
+// holidayplan. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+book a flight|repülőjegyet foglal|BUK E FLÁJT|A2|✈️|We booked a flight to Rome.
+book a hotel|szállást foglal|BUK E HÓTEL|A2|🏨|I booked a hotel near the beach.
+pack your suitcase|bepakol a bőröndbe|PEK JÓR SZÚTKÉJSZ|A2|🧳|Pack your suitcase tonight.
+travel light|kevés csomaggal utazik|TREVL LÁJT|B1|🎒|I always travel light.
+plan a trip|utat tervez|PLEN E TRIP|A2|🗺️|We're planning a trip to Scotland.
+go abroad|külföldre megy|GÓ EBRÓD|A2|🌍|We go abroad every summer.
+city break|városlátogatás (rövid)|SZITI BRÉJK|B1|🏙️|A weekend city break in Prague.
+road trip|autós körutazás|RÓD TRIP|B1|🚗|A road trip across the USA.
+destination|úti cél|DESZTINÉJSN|B1|📍|What's your favourite holiday destination?
+check the weather|megnézi az időjárást|CSEK DZSE VEDZSÖ|A2|🌦️|Check the weather before you go.
+exchange money|pénzt vált|IKSZCSÉJNDZS MANI|A2|💱|Exchange money at the airport.
+renew your passport|megújítja az útlevelét|RINJÚ JÓR PÁSZPÓRT|B1|🛂|Renew your passport before it expires.
+travel agent|utazási ügynök|TREVL ÉJDZSÖNT|A2|🧑‍💼|The travel agent found a great deal.
+last-minute deal|last minute ajánlat|LÁSZT MINIT DÍL|B1|⚡|We got a last-minute deal to Crete.
+early booking|előfoglalás|ÖRLI BUKING|B1|📅|Early booking is cheaper.
+budget|költségkeret|BADZSIT|B1|💰|What's your budget for the holiday?
+read reviews|értékeléseket olvas|RÍD RIVJÚZ|B1|⭐|Read reviews before you book.
+go on holiday|nyaralni megy|GÓ ON HOLIDÉJ|A1|🏖️|When are you going on holiday?
+holiday home|nyaraló|HOLIDÉJ HÓM|B1|🏡|They have a holiday home at Balaton.
+half-term holiday|félévi szünet|HÁF TÖRM HOLIDÉJ|B2|📆|We're going away for half-term.
+I can't wait!|Alig várom!|ÁJ KÁNT VÉJT|A2|🤩|Two weeks in Greece? I can't wait!
+staycation|otthon töltött szabadság|SZTÉJKÉJSN|C1|🛋️|We're having a staycation this year.
+`;
