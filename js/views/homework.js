@@ -9,6 +9,8 @@ import { LEVELS } from '../data/content.js';
 import { EXAMS } from '../data/exams.js';
 import { HM_TOPICS } from '../data/hunmistakes.js';
 import { TOPICS as SENT_TOPICS } from '../data/sentgen.js';
+import { aiTeacherFor, aiWeek, aiItemDone, aiScoreOf, aiFeedbackPrompt } from '../aiteacher.js';
+import { openAi } from '../ai.js';
 
 const Href = m => m.href || `#/m/${m.id}`;
 const DayFmt = d => new Date(d).toLocaleDateString('hu-HU', { month: 'short', day: 'numeric', weekday: 'short' });
@@ -42,15 +44,46 @@ async function Student(main) {
     const rows = list.map(a => ({ a, m: moduleById(a.module_id), st: hwStatus(a, progress) })).filter(r => r.m)
         .sort((x, y) => (x.st.done - y.st.done) || String(x.a.due_at || '9').localeCompare(String(y.a.due_at || '9')));
     const open = rows.filter(r => !r.st.done);
+    const user = store.currentUser();
+    const ai = aiTeacherFor(user) ? await AiBlock(user, progress) : '';
     main.innerHTML = `<div class="lp-page" style="max-width:860px">
-        <div class="lp-section-title"><i class="fa-solid fa-thumbtack"></i>Házi feladataim ${open.length ? `<span class="badge text-bg-danger">${open.length}</span>` : ''}</div>
-        ${!rows.length ? '<div class="lp-box">Most nincs házi feladatod. 🙂 Ha tanárod kioszt valamit, itt látod, és a napi tervedbe is bekerül.</div>' : ''}
+        ${ai}
+        ${ai && !rows.length ? '' : `<div class="lp-section-title"><i class="fa-solid fa-thumbtack"></i>${ai ? 'Kiosztott házi feladatok' : 'Házi feladataim'} ${open.length ? `<span class="badge text-bg-danger">${open.length}</span>` : ''}</div>`}
+        ${!rows.length && !ai ? '<div class="lp-box">Most nincs házi feladatod. 🙂 Ha tanárod kioszt valamit, itt látod, és a napi tervedbe is bekerül.</div>' : ''}
         ${rows.map(({ a, m, st }) => `<a class="lp-hw ${st.done ? 'done' : st.late ? 'late' : ''}" href="${Href(m)}">
             <span class="lp-plan-check"><i class="fa-solid ${st.done ? 'fa-check' : m.icon || 'fa-thumbtack'}"></i></span>
             <span class="flex-grow-1"><b>${esc(m.title)}</b> <small class="text-muted">${levelBadge(m.level)} ${esc((TYPES[m.type] || { name: m.typeName || 'Feladat' }).name)}</small>
                 ${a.note ? `<span class="lp-hw-note"><i class="fa-solid fa-comment me-1"></i>${esc(a.note)}</span>` : ''}</span>
             <span class="text-end small text-nowrap">${st.done ? `<b class="text-success">${st.score}%</b><br>${DayFmt(st.at)}` : a.due_at ? `<span class="${st.late ? 'text-danger fw-bold' : ''}">${st.late ? 'Lejárt' : 'Határidő'}</span><br>${DayFmt(a.due_at)}` : 'nincs határidő'}</span>
         </a>`).join('')}
+    </div>`;
+    main.querySelector('#lp_ait_fb')?.addEventListener('click', async () => {
+        const [course, mistakes] = await Promise.all([store.courseList(), store.mistakeList().catch(() => [])]);
+        openAi(aiFeedbackPrompt(user, aiWeek(user, progress, course), progress, course, mistakes));
+    });
+}
+
+// AI tanar: heti hazi feladat annak, akinek nincs tanara
+async function AiBlock(user, progress) {
+    const course = await store.courseList().catch(() => ({}));
+    const week = aiWeek(user, progress, course);
+    const rows = week.items.map(it => ({ it, done: aiItemDone(it, progress, course, week.ws) }));
+    const n = rows.filter(r => r.done).length;
+    const left = Math.max(0, Math.ceil((new Date(week.due) - new Date()) / 86400000));
+    return `<div class="lp-box lp-aiteacher">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2"><span class="lp-ait-av"><i class="fa-solid fa-robot"></i></span>
+            <div class="me-auto"><div class="fw-bold" style="font-size:18px">Az AI tanárod</div>
+            <div class="small text-muted">Amíg nincs saját tanárod, én adok neked heti házi feladatot a szinted (${esc(week.level)}) és a haladásod alapján, és figyelem, mi készült el.</div></div>
+            <span class="badge ${n === rows.length ? 'text-bg-success' : 'text-bg-light'} fs-6">${n}/${rows.length} kész</span></div>
+        <div class="progress mb-3" style="height:8px"><div class="progress-bar ${n === rows.length ? 'bg-success' : 'bg-danger'}" style="width:${Math.round(n / Math.max(1, rows.length) * 100)}%"></div></div>
+        ${rows.map(({ it, done }) => { const sc = it.kind === 'mod' && done ? aiScoreOf(it, progress) : null; return `<a class="lp-hw ${done ? 'done' : ''}" href="${esc(it.href)}">
+            <span class="lp-plan-check"><i class="fa-solid ${done ? 'fa-check' : it.icon}"></i></span>
+            <span class="flex-grow-1"><b>${esc(it.title)}</b><span class="lp-hw-note"><i class="fa-solid fa-comment me-1"></i>${esc(it.why)}</span></span>
+            <span class="text-end small text-nowrap">${done ? `<b class="text-success">${sc != null ? sc + '%' : 'kész'}</b>` : `Határidő<br>${DayFmt(week.due)}`}</span></a>`; }).join('')}
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+            <button class="btn btn-ink" id="lp_ait_fb"><i class="fa-solid fa-comments me-1"></i>Heti visszajelzést kérek</button>
+            <span class="small text-muted">${n === rows.length ? 'Minden kész, ügyes vagy! Hétfőn jön az új csomag.' : `Még ${left} nap van a hétből. Hétfőn új feladatcsomagot kapsz.`}</span></div>
+        <div class="small text-muted mt-2"><i class="fa-solid fa-user-tie me-1"></i>Élő tanárral szeretnél dolgozni? Az <a href="#/booking">Órafoglalás</a> oldalon órát foglalhatsz.</div>
     </div>`;
 }
 
