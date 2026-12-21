@@ -8,6 +8,7 @@ import { oralResults } from './oral.js';
 export const PLUS = [
     ['#/oral', 'fa-user-tie', 'AI szóbeli vizsgáztató', 'Élethű szóbeli hanggal, a választott vizsga (ECL, Origó, BME, LanguageCert, Cambridge) pontos menetével. Kedves, szigorú vagy siető vizsgáztató. A végén pontszám, és megtudod, átmennél-e.', 'ai'],
     ['#/sim', 'fa-stopwatch', 'Vizsganap-szimulátor', 'A teljes vizsganap: blokkonként szigorú idő, szünetek, visszalépés nélkül. Az írást az AI a hivatalos szempontok szerint javítja, a szóbelit az AI vizsgáztató veszi fel.', 'ai'],
+    ['#/essay', 'fa-file-signature', 'Levél- és esszéjavítás pontszámmal', 'Beküldöd a leveled vagy esszéd, és az AI a választott vizsga (LanguageCert, ECL, Origó, BME, Cambridge) szempontjai szerint pontozza B1–C1 szinten: pont szempontonként, magyar magyarázat, a hibák kiemelve, javított és maximális pontos változat. Látod a fejlődésed.', 'ai'],
     ['#/predict', 'fa-chart-simple', 'Mi lesz a jegyem?', 'Egy teljes próbavizsga után megbecsüli, hány százalékot érnél el az igazi vizsgán, mekkora eséllyel mennél át, és mit gyakorolj még.', ''],
     ['#/errors', 'fa-fingerprint', 'Személyes hibaprofil', 'Az oldal minden hibádat megjegyzi, és naponta 10 perces „csak a te hibáidból” gyakorlót rak össze. Egy hiba akkor legyőzött, ha két napon is jól megy.', ''],
     ['#/mirror', 'fa-arrows-left-right', 'Magyar-angol tükörmondatok', 'Begépelsz egy magyar mondatot, és megmutatja, hogyan mondaná egy angol, darabról darabra elmagyarázva, miért úgy. Plusz Hunglish-szűrő a saját angol szövegeidre.', 'ai'],

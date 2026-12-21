@@ -45,6 +45,7 @@ import { viewSelfpack } from './views/selfpack.js';
 import { viewTeach } from './views/teach.js';
 import { viewVocab } from './views/vocab.js';
 import { viewAiJobs, initJobChip } from './aijobs.js';
+import { viewEssay } from './views/essay.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -84,6 +85,7 @@ const ROUTES = [
     { re: /^\/mirror(?:\/(hunglish))?$/, view: viewMirror },
     { re: /^\/pron(?:\/([\w-]+))?$/, view: viewPron },
     { re: /^\/sim$/, view: viewSim },
+    { re: /^\/essay(?:\/(history))?$/, view: viewEssay },
     { re: /^\/duel(?:\/([\w-]+))?$/, view: viewDuel },
     { re: /^\/selfpack$/, view: viewSelfpack },
     { re: /^\/teach(?:\/([\w-]+))?$/, view: viewTeach },

@@ -1,5 +1,6 @@
 // Tananyag lista es a modulok (nyelvtan, olvasas, iras, beszed) oldalai.
 import { renderGrammarMirror } from './grammirror.js';
+import { openEssay } from './essay.js';
 import * as store from '../store.js';
 import { esc, toast, norm, speak, listen, canListen, levelBadge, wordCount } from '../ui.js';
 import { MODULES, TYPES, visibleModules, moduleById, moduleFromItem } from '../modules.js';
@@ -352,7 +353,8 @@ function Writing(main, m, head) {
             <textarea class="form-control" id="lp_text" rows="14" spellcheck="false" placeholder="Írd ide a leveled angolul…">${esc(localStorage.getItem(key) || '')}</textarea>
             <div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
                 <span class="small text-muted" id="lp_wc"></span>
-                <div class="d-flex gap-2"><button class="btn btn-outline-secondary btn-sm" id="lp_tts"><i class="fa-solid fa-volume-high"></i> Felolvasás</button>
+                <div class="d-flex gap-2 flex-wrap"><button class="btn btn-outline-secondary btn-sm" id="lp_tts"><i class="fa-solid fa-volume-high"></i> Felolvasás</button>
+                <button class="btn btn-outline-secondary btn-sm" id="lp_grade_w" title="Pontozás a választott vizsga (ECL, Origó, BME, LanguageCert, Cambridge) hivatalos szempontjai szerint"><i class="fa-solid fa-file-signature me-1"></i>Vizsgapontozás</button>
                 ${exam ? '<button class="btn btn-lp" id="lp_submit_w"><i class="fa-solid fa-paper-plane me-1"></i>Beküldés és értékelés</button>' : '<button class="btn btn-lp" id="lp_check_w"><i class="fa-solid fa-robot me-1"></i>Ellenőrzés AI-val</button>'}</div>
             </div>
             <div id="lp_feedback" class="mt-3"></div>
@@ -387,6 +389,10 @@ function Writing(main, m, head) {
         if (ta.value.trim()) { toast('A szövegdobozban már van szöveg. Töröld ki, és utána tedd be a sablont.'); return; }
         ta.value = m.template; Wc(); ta.focus();
     });
+    document.getElementById('lp_grade_w').addEventListener('click', () => openEssay({
+        task: (m.taskEn || m.task || '') + (m.input ? `\n\n${m.input.kind || 'Input'}:\n${m.input.text}` : ''),
+        title: m.title, min: m.min, max: m.max, level: m.level, text: ta.value, type: m.type,
+    }));
     const ck = document.getElementById('lp_check_w');
     if (ck) ck.addEventListener('click', () => CheckText(m, ta.value, 'writing'));
     const sb = document.getElementById('lp_submit_w');
