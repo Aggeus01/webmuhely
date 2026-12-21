@@ -1,0 +1,25 @@
+// onlineshop. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+add to basket|kosárba tesz|ED TU BÁSZKIT|A2|🛒|Click 'Add to basket'.
+checkout|pénztár (webshopban)|CSEKAUT|A2|💳|Go to checkout to pay.
+delivery address|szállítási cím|DILIVÖRI EDRESZ|A2|📍|Enter your delivery address.
+free delivery|ingyenes szállítás|FRÍ DILIVÖRI|A2|🚚|Free delivery on orders over £30.
+next-day delivery|másnapi kiszállítás|NEKSZT DÉJ DILIVÖRI|B1|⚡|I paid for next-day delivery.
+track your order|rendelés nyomon követése|TREK JÓR ÓRDÖ|B1|🔎|You can track your order online.
+out for delivery|kiszállítás alatt|AUT FÓR DILIVÖRI|B1|📦|Your parcel is out for delivery.
+return label|visszaküldési címke|RITÖRN LÉJBL|B1|🏷️|Print the return label.
+refund|visszatérítés|RÍFAND|B1|💸|The refund takes five days.
+customer reviews|vásárlói vélemények|KASZTÖMÖ RIVJÚZ|B1|⭐|Read the customer reviews first.
+discount code|kuponkód|DISZKAUNT KÓD|B1|🎟️|Enter the discount code at checkout.
+in stock|raktáron|IN SZTOK|B1|✅|Is it in stock?|out of stock
+order confirmation|rendelés-visszaigazolás|ÓRDÖ KONFÖRMÉJSN|B1|📧|I didn't get an order confirmation.
+wish list|kívánságlista|VIS LISZT|A2|💭|I put it on my wish list.
+sign up|regisztrál|SZÁJN AP|A2|📝|Sign up to get 10% off.
+size guide|mérettáblázat|SZÁJZ GÁJD|B1|📏|Check the size guide before ordering.
+secure payment|biztonságos fizetés|SZIKJÚR PÉJMENT|B1|🔒|All payments are secure.
+it hasn't arrived|nem érkezett meg|IT HEZNT ERÁJVD|A2|😟|I ordered it two weeks ago and it hasn't arrived.
+wrong item|rossz termék|RONG ÁJTEM|A2|❌|They sent me the wrong item.
+cash on delivery|utánvét|KES ON DILIVÖRI|B1|💵|Can I pay cash on delivery?
+pick-up point|átvételi pont|PIK AP POJNT|B1|📮|Collect your parcel at a pick-up point.
+best seller|sikertermék|BESZT SZELÖ|B1|🏆|This lamp is our best seller.
+`;

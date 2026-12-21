@@ -1,0 +1,25 @@
+// ukculture. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+Bonfire Night|Guy Fawkes-éj (nov. 5.)|BONFÁJÖ NÁJT|B1|🎆|On Bonfire Night there are fireworks everywhere.
+Pancake Day|palacsintanap (húshagyó kedd)|PENKÉJK DÉJ|B1|🥞|We eat pancakes with lemon on Pancake Day.
+Boxing Day|karácsony másnapja|BOKSZING DÉJ|B1|🎁|The shops have big sales on Boxing Day.
+bank holiday|munkaszüneti nap|BENK HOLIDÉJ|B1|🏖️|Monday is a bank holiday.
+afternoon tea|délutáni tea|ÁFTÖNÚN TÍ|A2|🫖|Afternoon tea with scones and cream.
+scones|pogácsaszerű teasütemény|SZKONZ|B1|🧁|Scones with jam and clotted cream.
+pub quiz|kocsmai kvíz|PAB KVIZ|B1|🍺|We go to a pub quiz every Thursday.
+Sunday roast|vasárnapi sült|SZANDÉJ RÓSZT|B1|🍖|My gran makes a Sunday roast.
+full English breakfast|angol reggeli|FUL INGLIS BREKFESZT|B1|🍳|A full English breakfast with beans and sausages.
+the Royal Family|a királyi család|DZSE ROJÖL FEMILI|A2|👑|The Royal Family lives in Buckingham Palace.
+double-decker bus|emeletes busz|DABL DEKÖ BASZ|A2|🚌|Let's sit upstairs on the double-decker bus.
+black cab|londoni fekete taxi|BLEK KEB|B1|🚕|We took a black cab to the station.
+the Tube|a londoni metró|DZSE TJÚB|A2|🚇|Take the Tube to Oxford Circus.
+queueing|sorban állás|KJÚING|B1|🧍|The British are famous for queueing.
+small talk about the weather|csevegés az időjárásról|SZMÓL TÓK EBAUT DZSE VEDZSÖ|B1|🌦️|Small talk about the weather is very British.
+Remembrance Day|a hősök napja (nov. 11.)|RIMEMBRÖNSZ DÉJ|B2|🌺|People wear red poppies on Remembrance Day.
+cheers, mate|kösz, haver|CSÍRZ MÉJT|B1|🍻|Cheers, mate, see you later!
+fancy a cuppa?|kérsz egy teát?|FENSZI E KAPÖ|B1|☕|Fancy a cuppa? I've just boiled the kettle.
+Guy Fawkes|Guy Fawkes (összeesküvő)|GÁJ FÓKSZ|B2|🎭|Guy Fawkes tried to blow up Parliament.
+pantomime|karácsonyi vígjátékos mesejáték|PENTÖMÁJM|B2|🎭|Kids love the Christmas pantomime.
+the Highlands|a skót felföld|DZSE HÁJLÖNDZ|B1|🏔️|We went hiking in the Highlands.
+a cup of tea solves everything|egy csésze tea mindent megold|E KAP OV TÍ SZOLVZ EVRISZING|B1|🫖|Don't worry, a cup of tea solves everything.
+`;
