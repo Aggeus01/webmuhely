@@ -1,0 +1,25 @@
+// disasters. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+natural disaster|természeti katasztrófa|NECSRÖL DIZÁSZTÖ|B2|🌪️|Floods are the most common natural disaster.
+earthquake|földrengés|ÖRSZKVÉJK|B1|🌍|The earthquake destroyed the town.
+flood|árvíz|FLAD|B1|🌊|The flood damaged hundreds of homes.
+hurricane|hurrikán|HARIKÖN|B1|🌀|The hurricane hit Florida.
+tornado|tornádó|TÓRNÉJDÓ|B1|🌪️|A tornado tore the roof off.
+tsunami|cunami|SZUNÁMI|B2|🌊|A tsunami followed the earthquake.
+volcanic eruption|vulkánkitörés|VOLKENIK IRAPSN|B2|🌋|The volcanic eruption closed the airports.
+wildfire|erdőtűz|VÁJLDFÁJÖ|B2|🔥|Wildfires spread across California.
+drought|aszály|DRAUT|B2|☀️|The drought killed the crops.
+landslide|földcsuszamlás|LENDSZLÁJD|C1|⛰️|Heavy rain caused a landslide.
+avalanche|lavina|EVÖLÁNS|B2|🏔️|Skiers were caught in an avalanche.
+evacuate|kiürít, kitelepít|IVEKJUÉJT|C1|🚨|They evacuated the village.
+survivor|túlélő|SZÖRVÁJVÖ|B2|🧍|Rescuers found survivors under the rubble.
+casualties|áldozatok (halottak, sérültek)|KEZSUÖLTIZ|C1|🚑|There were no casualties.
+rescue team|mentőcsapat|RESZKJÚ TÍM|B1|⛑️|The rescue team arrived quickly.
+emergency aid|sürgősségi segély|IMÖRDZSENSZI ÉJD|B2|📦|Countries sent emergency aid.
+destroy|lerombol|DISZTROJ|B1|💥|The storm destroyed many houses.
+damage|kár; megrongál|DEMIDZS|B1|🏚️|The flood caused serious damage.
+warning|figyelmeztetés|VÓRNING|B1|⚠️|There's a storm warning for tonight.
+shelter|menedék|SELTÖ|B1|🏠|Thousands slept in shelters.
+aftershock|utórengés|ÁFTÖSOK|C1|📈|There were several aftershocks.
+rebuild|újjáépít|RÍBILD|B2|🏗️|It took years to rebuild the city.
+`;

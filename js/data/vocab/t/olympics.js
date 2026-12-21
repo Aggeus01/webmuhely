@@ -1,0 +1,25 @@
+// olympics. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+the Olympic Games|az olimpiai játékok|DZSI ÖLIMPIK GÉJMZ|A2|🏅|The Olympic Games take place every four years.
+gold medal|aranyérem|GÓLD MEDL|A2|🥇|Hungary won a gold medal in swimming.
+silver medal|ezüstérem|SZILVÖ MEDL|A2|🥈|She won the silver medal.
+bronze medal|bronzérem|BRONZ MEDL|A2|🥉|A bronze medal in fencing.
+athlete|sportoló, atléta|ESZLÍT|B1|🏃|Thousands of athletes took part.
+compete|versenyez|KÖMPÍT|B1|🏁|200 countries competed.
+competitor|versenyző|KÖMPETITÖ|B2|🎽|There are 30 competitors in the final.
+world record|világrekord|VÖRLD REKÓRD|B1|🌍|He broke the world record.
+break a record|megdönt egy rekordot|BRÉJK E REKÓRD|B1|⏱️|She broke the record by a second.
+final|döntő|FÁJNL|A2|🏆|They reached the final.
+semi-final|elődöntő|SZEMI FÁJNL|B1|🎯|We lost in the semi-final.
+opening ceremony|megnyitó ünnepség|ÓPNING SZERIMÖNI|B1|🎆|The opening ceremony was spectacular.
+podium|dobogó|PÓDIÖM|B2|🏆|Three Hungarians on the podium!
+fencing|vívás|FENSZING|B1|🤺|Hungary is strong in fencing.
+water polo|vízilabda|VÓTÖ PÓLÓ|B1|🤽|Water polo is very popular in Hungary.
+kayaking|kajakozás|KÁJEKING|B1|🛶|Kayaking and canoeing.
+gymnastics|torna|DZSIMNESZTIKSZ|B1|🤸|She does gymnastics.
+doping|dopping|DÓPING|B2|💉|He was banned for doping.
+host country|rendező ország|HÓSZT KANTRI|B2|🏟️|France was the host country.
+national anthem|himnusz|NESÖNÖL ENSZÖM|B2|🎶|They played the national anthem.
+qualify|kvalifikálja magát|KVOLIFÁJ|B2|✅|Our team qualified for the Olympics.
+cheer on|szurkol, buzdít|CSÍR ON|B1|📣|We cheered on our team.
+`;
