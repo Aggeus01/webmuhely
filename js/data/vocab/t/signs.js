@@ -1,0 +1,25 @@
+// signs. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+No entry|Behajtani tilos / Belépni tilos|NÓ ENTRI|A2|⛔|The sign on the door says 'No entry'.
+Exit|Kijárat|EKSZIT|A1|🚪|Where's the exit?
+Entrance|Bejárat|ENTRENSZ|A1|🚪|The entrance is round the corner.
+Push|Tolni|PUS|A1|👐|The door says 'Push', not 'Pull'.
+Pull|Húzni|PUL|A1|🤲|Pull the door to open it.
+Out of order|Nem működik|AUT OV ÓRDÖ|A2|🚫|The lift is out of order.
+Keep off the grass|Fűre lépni tilos|KÍP OF DZSE GRÁSZ|B1|🌱|There's a sign: 'Keep off the grass'.
+Wet paint|Frissen festve|VET PÉJNT|B1|🎨|Don't touch the bench, wet paint!
+No smoking|Tilos a dohányzás|NÓ SZMÓKING|A1|🚭|This is a no smoking area.
+Mind the gap|Vigyázat, rés (peron és vonat között)|MÁJND DZSE GEP|B1|🚇|In London you always hear 'Mind the gap'.
+Beware of the dog|Vigyázz, a kutya harap|BIVER OV DZSE DOG|B1|🐕|The gate says 'Beware of the dog'.
+Closed for refurbishment|Felújítás miatt zárva|KLÓZD FÓR RÍFÖRBISMENT|B2|🔨|The museum is closed for refurbishment.
+Sold out|Elfogyott / Minden jegy elkelt|SZÓLD AUT|A2|🎟️|The concert is sold out.
+Staff only|Csak személyzet|SZTÁF ÓNLI|A2|🧑‍🍳|You can't go in there, it's staff only.
+Fragile|Törékeny|FREDZSÁJL|B1|📦|The box is marked 'Fragile'.
+Caution: slippery floor|Vigyázat, csúszós padló|KÓSN SZLIPÖRI FLÓR|B1|⚠️|Caution: slippery floor near the pool.
+Emergency exit|Vészkijárat|IMÖRDZSENSZI EKSZIT|A2|🟩|Don't block the emergency exit.
+Please queue here|Kérjük, itt álljon sorba|PLÍZ KJÚ HÍR|B1|🧍|Please queue here for tickets.
+No parking|Parkolni tilos|NÓ PÁRKING|A2|🅿️|You can't leave the car here, it says 'No parking'.
+Opening hours|Nyitvatartás|ÓPNING AUÖZ|A2|🕘|Check the opening hours on the door.
+Do not lean out of the window|Kihajolni veszélyes|DU NOT LÍN AUT OV DZSE VINDÓ|B1|🪟|On old trains: 'Do not lean out of the window'.
+Lost and found|Talált tárgyak|LOSZT END FAUND|A2|🔎|Ask at the lost and found office.
+`;
