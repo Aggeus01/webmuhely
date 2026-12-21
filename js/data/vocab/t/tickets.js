@@ -1,0 +1,25 @@
+// tickets. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+Two tickets for tonight, please.|Két jegyet kérek ma estére.|TÚ TIKITSZ FÓR TUNÁJT PLÍZ|A2|🎟️|Two tickets for tonight's show, please.
+Are there any seats left?|Van még hely?|Á DZSER ENI SZÍTSZ LEFT|A2|💺|Are there any seats left for Saturday?
+Where would you like to sit?|Hova szeretne ülni?|VER VUD JÚ LÁJK TU SZIT|A2|🪑|Where would you like to sit, front or back?
+the front row|az első sor|DZSE FRANT RÓ|A2|1️⃣|We sat in the front row.
+the stalls|földszint (színházban)|DZSE SZTÓLZ|B2|🎭|Seats in the stalls are more expensive.
+the balcony|erkély (színházban)|DZSE BELKÖNI|B1|🎭|We had seats in the balcony.
+student discount|diákkedvezmény|SZTJÚDENT DISZKAUNT|A2|🎓|Is there a student discount?
+concession|kedvezményes jegy|KÖNSZESN|C1|🎫|Concessions are £6.
+book online|online foglal|BUK ONLÁJN|A2|💻|It's cheaper to book online.
+box office|jegypénztár|BOKSZ OFISZ|B1|🎫|Pick up your tickets at the box office.
+What time does it start?|Mikor kezdődik?|VOT TÁJM DAZ IT SZTÁRT|A1|🕗|What time does the film start?
+How long is it?|Milyen hosszú?|HAU LONG IZ IT|A2|⏳|How long is the play?
+interval|szünet (előadásban)|INTÖVL|B1|☕|There's a twenty-minute interval.
+matinee|délutáni előadás|METINÉJ|B2|🌤️|We went to the matinee on Sunday.
+season ticket|bérlet|SZÍZN TIKIT|B1|🎫|I've got a season ticket for the football.
+return ticket|retúrjegy|RITÖRN TIKIT|A2|🎟️|A return ticket to Manchester, please.
+Is this seat taken?|Foglalt ez a hely?|IZ DZSISZ SZÍT TÉJKN|A2|💺|Excuse me, is this seat taken?
+queue for tickets|sorban áll jegyért|KJÚ FÓR TIKITSZ|B1|🧍|We queued for tickets for an hour.
+e-ticket|e-jegy|Í TIKIT|A2|📱|You can show the e-ticket on your phone.
+full price|teljes ár|FUL PRÁJSZ|A2|💷|A full price ticket is £15.
+refund my ticket|visszaváltja a jegyét|RÍFAND MÁJ TIKIT|B1|💸|Can I refund my ticket if I can't come?
+front-row seats|első sori helyek|FRANT RÓ SZÍTSZ|B1|💺|We got front-row seats for the concert.
+`;

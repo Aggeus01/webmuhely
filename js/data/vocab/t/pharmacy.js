@@ -1,0 +1,25 @@
+// pharmacy. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+Have you got anything for a cold?|Van valami megfázásra?|HEV JÚ GOT ENISZING FÓR E KÓLD|A2|🤧|Have you got anything for a cold?
+I need something for a headache.|Valami fejfájásra kellene.|ÁJ NÍD SZAMSZING FÓR E HEDÉJK|A2|💊|I need something for a headache.
+Do I need a prescription for this?|Kell ehhez recept?|DU ÁJ NÍD E PRISZKRIPSN FÓR DZSISZ|B1|📝|Do I need a prescription for this?
+over the counter|recept nélkül kapható|ÓVÖ DZSE KAUNTÖ|B2|🏪|You can buy it over the counter.
+tablets|tabletták|TEBLITSZ|A2|💊|Take two tablets with water.
+cough syrup|köhögés elleni szirup|KOF SZIRÖP|B1|🍯|This cough syrup tastes awful.
+throat sweets|torokcukor|SZRÓT SZVÍTSZ|B1|🍬|Suck a throat sweet every few hours.
+plaster|sebtapasz|PLÁSZTÖ|A2|🩹|Can I have a plaster for my finger?
+bandage|kötszer, pólya|BENDIDZS|B1|🩹|The nurse put a bandage on my knee.
+cream|krém|KRÍM|A2|🧴|Put this cream on the burn twice a day.
+side effects|mellékhatások|SZÁJD IFEKTSZ|B1|⚠️|Are there any side effects?
+dose|adag (gyógyszer)|DÓSZ|B2|🥄|Don't take more than the recommended dose.
+on an empty stomach|éhgyomorra|ON EN EMPTI SZTAMÖK|B2|🍽️|Take it on an empty stomach.
+after meals|étkezés után|ÁFTÖ MÍLZ|A2|🍲|Take one tablet after meals.
+hay fever|szénanátha|HÉJ FÍVÖ|B1|🌼|I've got hay fever every spring.
+antibiotics|antibiotikum|ENTIBÁJOTIKSZ|B1|💊|Finish the whole course of antibiotics.
+vitamins|vitaminok|VITÖMINZ|A2|🍊|I take vitamins in winter.
+sun cream|naptej|SZAN KRÍM|A2|🧴|Don't forget sun cream at the beach.
+How many times a day?|Naponta hányszor?|HAU MENI TÁJMZ E DÉJ|A2|🔢|How many times a day should I take it?
+Is it suitable for children?|Gyereknek is adható?|IZ IT SZÚTÖBL FÓR CSILDRÖN|B1|🧒|Is this medicine suitable for children?
+pharmacist|gyógyszerész|FÁRMÖSZISZT|B1|👩‍⚕️|Ask the pharmacist for advice.
+allergy tablets|allergiagyógyszer|ELÖDZSI TEBLITSZ|B1|🤧|I need some allergy tablets.
+`;
