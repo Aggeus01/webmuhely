@@ -1,0 +1,25 @@
+// extremeadj. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+furious|dühös, magánkívül|FJÚRIÖSZ|B2|😡|He was furious when he saw the car.
+exhausted|kimerült|IGZÓSZTID|B1|😩|I'm exhausted after the trip.
+starving|éhen hal(ok)|SZTÁRVING|B1|🍽️|When's dinner? I'm starving!
+freezing|fagyos, jéghideg|FRÍZING|A2|🥶|It's freezing outside.|boiling
+boiling|forróság, tűzforró|BOJLING|B1|🥵|It's boiling in here.|freezing
+delighted|nagyon boldog, elragadtatott|DILÁJTID|B1|😁|I'm delighted with the result.
+terrified|halálra rémült|TERIFÁJD|B1|😱|She's terrified of spiders.
+astonished|elképedt|ESZTONIST|B2|😲|I was astonished by the price.
+filthy|mocskos|FILSZI|B2|🐷|Your shoes are filthy!|spotless
+spotless|ragyogóan tiszta|SZPOTLESZ|B2|✨|The kitchen is spotless.|filthy
+gorgeous|gyönyörű|GÓRDZSÖSZ|B1|😍|What a gorgeous dress!
+hideous|undorítóan csúnya|HIDIÖSZ|B2|👹|That jumper is hideous.
+hilarious|nagyon vicces|HILERIÖSZ|B2|🤣|The film was hilarious.
+fascinating|lenyűgöző|FESZINÉJTING|B1|🤩|It's a fascinating book.
+tiny|parányi|TÁJNI|A2|🐜|They live in a tiny flat.
+enormous|óriási|INÓRMÖSZ|B1|🐋|An enormous whale.
+ancient|ősi|ÉJNSÖNT|B1|🏛️|An ancient castle.
+brilliant|ragyogó, zseniális|BRILJÖNT|A2|🌟|That's a brilliant idea!
+awful|szörnyű|ÓFUL|A2|🤢|The food was awful.
+priceless|felbecsülhetetlen|PRÁJSZLESZ|C1|💎|A priceless painting.
+packed|zsúfolt|PEKT|B1|🧑‍🤝‍🧑|The train was packed.
+thrilled|el van ragadtatva|TRILD|B2|🥳|I'm thrilled to be here.
+`;

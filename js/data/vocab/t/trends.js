@@ -1,0 +1,25 @@
+// trends. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+rise sharply|meredeken emelkedik|RÁJZ SÁRPLI|B2|📈|Prices rose sharply in 2022.
+fall steadily|egyenletesen csökken|FÓL SZTEDILI|B2|📉|Unemployment fell steadily.
+increase|növekedés; nő|INKRÍSZ|B1|⬆️|There was an increase in tourism.|decrease
+decrease|csökkenés; csökken|DIKRÍSZ|B1|⬇️|The number of smokers has decreased.|increase
+remain stable|stabil marad|RIMÉJN SZTÉJBL|B2|➖|The price remained stable all year.
+fluctuate|ingadozik|FLAKCSUÉJT|C1|〰️|The temperature fluctuated wildly.
+peak|tetőzik; csúcs|PÍK|B2|⛰️|Sales peaked in December.
+reach a low|mélypontra ér|RÍCS E LÓ|C1|🕳️|The figure reached a low in 2009.
+double|megduplázódik|DABL|B1|✌️|The population has doubled since 1960.
+halve|megfeleződik|HÁV|B2|➗|The cost has halved.
+plummet|zuhan|PLAMIT|C1|🪂|Share prices plummeted overnight.
+soar|szárnyal, megugrik|SZÓR|C1|🚀|House prices have soared.
+gradual|fokozatos|GREDZSUÖL|B2|🐢|There was a gradual improvement.|sudden
+dramatic|drámai, jelentős|DRÖMETIK|B2|🎭|A dramatic rise in prices.
+slight|enyhe, csekély|SZLÁJT|B2|🤏|A slight fall in sales.
+level off|kiegyenlítődik, megáll|LEVL OF|C1|📏|Growth levelled off after 2015.
+the vast majority|a túlnyomó többség|DZSE VÁSZT MÖDZSORITI|B2|👥|The vast majority of people agreed.
+a quarter of|egynegyede|E KVÓRTÖ OV|B1|◔|A quarter of the students failed.
+according to the chart|a diagram szerint|EKÓRDING TU DZSE CSÁRT|B2|📊|According to the chart, sales rose.
+compared to|...-hoz képest|KOMPERD TU|B1|⚖️|Prices are high compared to last year.
+by contrast|ezzel szemben|BÁJ KONTRÁSZT|B2|↔️|By contrast, exports fell.
+on average|átlagosan|ON EVRIDZS|B1|📐|On average, people sleep seven hours.
+`;
