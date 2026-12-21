@@ -1,0 +1,25 @@
+// thriller. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+chase|üldözés; üldöz|CSÉJSZ|B1|🏃|A car chase through the city.
+spy|kém|SZPÁJ|A2|🕶️|She was a spy for the government.
+agent|ügynök|ÉJDZSÖNT|B1|🕴️|A secret agent.
+kidnap|elrabol|KIDNEP|B2|🚐|The boy was kidnapped.
+hostage|túsz|HOSZTIDZS|B2|🔗|They held ten hostages.
+ransom|váltságdíj|RENSZÖM|C1|💵|The kidnappers demanded a ransom.
+bomb|bomba|BOM|A2|💣|There's a bomb on the train!
+threat|fenyegetés|SZRET|B2|⚠️|He received a threat by email.
+hide|elrejtőzik|HÁJD|A2|🙈|Hide behind the door!
+gunshot|lövés|GANSOT|B2|🔫|We heard a gunshot.
+on the run|menekülésben|ON DZSE RAN|B2|🏃‍♂️|The prisoner is on the run.
+undercover|beépített, titkos|ANDÖKAVÖ|C1|🎭|An undercover police officer.
+double agent|kettős ügynök|DABL ÉJDZSÖNT|C1|🎭|He was a double agent.
+conspiracy|összeesküvés|KÖNSZPIRÖSZI|C1|🕸️|A government conspiracy.
+suspense|feszültség|SZÖSZPENSZ|B2|😬|The film is full of suspense.
+countdown|visszaszámlálás|KAUNTDAUN|B1|⏱️|The countdown has started.
+trust no one|senkiben se bízz|TRASZT NÓ VAN|B1|🚫|Remember: trust no one.
+code|kód|KÓD|A2|🔢|They cracked the secret code.
+escape route|menekülőút|ISZKÉJP RÚT|B2|🚪|Plan your escape route.
+fugitive|szökevény|FJÚDZSITIV|C1|🏃|The fugitive was caught at the border.
+mastermind|kitervelő, agy|MÁSZTÖMÁJND|C1|🧠|Who was the mastermind behind the robbery?
+nail-biting|izgalmas, körömrágós|NÉJL BÁJTING|C1|💅|A nail-biting finish.
+`;

@@ -1,0 +1,25 @@
+// wealth. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+billionaire|milliárdos|BILJÖNER|B1|🤑|A billionaire bought the football club.
+millionaire|milliomos|MILJÖNER|A2|💰|He became a millionaire at 25.
+mansion|kúria, villa|MENSN|B1|🏰|They live in a huge mansion.
+fortune|vagyon|FÓRCSÚN|B1|💎|She made a fortune in fashion.
+wealthy|gazdag, tehetős|VELSZI|B2|💸|A wealthy family.|poor
+luxury|luxus|LAKSÖRI|B1|🥂|A life of luxury.
+private jet|magánrepülő|PRÁJVIT DZSET|B1|🛩️|He flies in a private jet.
+yacht|jacht|JOT|B1|🛥️|They spent summer on a yacht.
+butler|komornyik|BATLÖ|B2|🤵|The butler opened the door.
+chauffeur|sofőr (magán)|SÓFÖR|B2|🚘|Her chauffeur waited outside.
+penniless|nincstelen|PENILESZ|C1|🪙|He died penniless.
+rags to riches|a nincstelenségtől a gazdagságig|REGZ TU RICSIZ|C1|📈|A real rags-to-riches story.
+spoilt|elkényeztetett|SZPOJLT|B1|👶|A spoilt rich kid.
+heiress|örökösnő|ERESZ|C1|👸|The heiress inherited a hotel chain.
+estate|birtok|ISZTÉJT|B2|🌳|A large country estate.
+servant|szolga, cseléd|SZÖRVÖNT|B1|🧹|The house had ten servants.
+greedy|kapzsi|GRÍDI|B1|🤑|A greedy businessman.|generous
+humble|alázatos, szerény|HAMBL|B2|🙏|Despite his money, he stayed humble.
+disguise oneself as|álcázza magát valaminek|DISZGÁJZ VANSZELF EZ|C1|🥸|The billionaire disguised himself as a cleaner.
+gold digger|pénzéhes partner|GÓLD DIGÖ|C1|💍|Her family thought she was a gold digger.
+the upper class|a felső osztály|DZSI APÖ KLÁSZ|B2|🎩|She married into the upper class.
+live from hand to mouth|a mából él|LIV FROM HEND TU MAUSZ|C1|🍞|They live from hand to mouth.
+`;

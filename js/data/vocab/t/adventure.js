@@ -1,0 +1,25 @@
+// adventure. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+treasure|kincs|TREZSÖ|A2|💰|They found pirate treasure.
+treasure map|kincses térkép|TREZSÖ MEP|A2|🗺️|X marks the spot on the treasure map.
+pirate|kalóz|PÁJRÖT|A2|🏴‍☠️|The pirates attacked the ship.
+explorer|felfedező|IKSZPLÓRÖ|B1|🧭|A famous explorer.
+expedition|expedíció|EKSZPÖDISN|B2|🏔️|An expedition to the North Pole.
+jungle|dzsungel|DZSANGL|A2|🌴|They were lost in the jungle.
+desert island|lakatlan sziget|DEZÖT ÁJLÖND|B1|🏝️|Shipwrecked on a desert island.
+shipwreck|hajótörés; hajóroncs|SIPREK|B2|🚢|They survived the shipwreck.
+rescue|megment; mentés|RESZKJÚ|B1|🛟|The helicopter rescued them.
+survive|túlél|SZÖRVÁJV|B1|💪|Only three people survived.
+cave|barlang|KÉJV|A2|🕳️|They hid in a dark cave.
+cliff|szikla(fal)|KLIF|B1|🧗|He climbed up the cliff.
+escape|megszökik; menekülés|ISZKÉJP|B1|🏃|They escaped through the window.
+danger|veszély|DÉJNDZSÖ|A2|⚠️|They were in great danger.
+brave|bátor|BRÉJV|A2|🦁|A brave young girl.|cowardly
+journey|utazás, út|DZSÖRNI|A2|🧳|A long journey across the sea.
+hero|hős|HÍRÓ|A2|🦸|The hero saved the village.
+villain|gonosz (szereplő)|VILÖN|B2|🦹|The villain escaped again.
+trap|csapda|TREP|B1|🪤|They fell into a trap.
+raft|tutaj|RÁFT|B1|🛶|They built a raft from wood.
+ancient ruins|ősi romok|ÉJNSÖNT RÚINZ|B2|🏛️|They found ancient ruins in the jungle.
+against all odds|minden esély ellenére|EGENSZT ÓL ODZ|C1|🎯|Against all odds, they made it home.
+`;
