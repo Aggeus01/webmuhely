@@ -1,0 +1,25 @@
+// nounsphr. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+breakdown|meghibásodás; idegösszeomlás|BRÉJKDAUN|B2|🚗|We had a breakdown on the motorway.
+outcome|kimenetel, eredmény|AUTKAM|B2|🏁|What was the outcome of the meeting?
+setback|visszaesés, kudarc|SZETBEK|C1|📉|The injury was a big setback.
+drawback|hátrány|DRÓBEK|C1|➖|The main drawback is the price.
+outbreak|kitörés (járvány)|AUTBRÉJK|C1|🦠|An outbreak of flu.
+breakthrough|áttörés|BRÉJKSZRÚ|C1|🚀|A medical breakthrough.
+income|jövedelem|INKAM|B1|💶|Their income is low.
+outlook|kilátások|AUTLUK|C1|🔭|The economic outlook is positive.
+turnout|részvételi arány|TÖRNAUT|C1|🗳️|Turnout was high in the election.
+feedback|visszajelzés|FÍDBEK|B1|💬|Thanks for your feedback.
+check-up|kivizsgálás|CSEK AP|B1|🩺|I'm going for a check-up.
+takeaway|elvitelre (étel)|TÉJKEVÉJ|A2|🥡|Let's get a takeaway tonight.
+lookout|figyelő, őrszem|LUKAUT|B2|👀|Be on the lookout for pickpockets.
+upbringing|neveltetés|APBRINGING|C1|👪|She had a strict upbringing.
+downfall|bukás|DAUNFÓL|C1|⬇️|Greed was his downfall.
+workout|edzés|VÖRKAUT|B1|🏋️|A 30-minute workout.
+standstill|leállás, holtpont|SZTENDSZTIL|C1|⏸️|Traffic came to a standstill.
+handout|kiosztott anyag; segély|HENDAUT|B2|📄|Read the handout before the lesson.
+break-in|betörés|BRÉJK IN|B2|🚪|There was a break-in next door.
+cutback|leépítés, megszorítás|KATBEK|C1|✂️|Cutbacks in the health service.
+getaway|kiruccanás; menekülés|GETEVÉJ|B2|🏝️|A weekend getaway to Vienna.
+overview|áttekintés|ÓVÖVJÚ|B2|🗺️|Here's a quick overview of the plan.
+`;

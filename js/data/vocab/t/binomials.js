@@ -1,0 +1,25 @@
+// binomials. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+salt and pepper|só és bors|SZÓLT END PEPÖ|A2|🧂|Pass the salt and pepper, please.
+black and white|fekete-fehér|BLEK END VÁJT|A2|⚫|An old black and white film.
+ladies and gentlemen|hölgyeim és uraim|LÉJDIZ END DZSENTLMEN|A2|🎩|Ladies and gentlemen, welcome!
+sooner or later|előbb-utóbb|SZÚNÖ ÓR LÉJTÖ|B1|⏳|Sooner or later you'll find out.
+more or less|többé-kevésbé|MÓR ÓR LESZ|B1|〰️|I've more or less finished.
+up and down|fel-alá|AP END DAUN|A2|↕️|He walked up and down nervously.
+back and forth|oda-vissza|BEK END FÓRSZ|B2|↔️|We emailed back and forth for days.
+peace and quiet|nyugalom, csend|PÍSZ END KVÁJÖT|B1|🕊️|I need some peace and quiet.
+safe and sound|épen és egészségesen|SZÉJF END SZAUND|B2|🏡|They arrived safe and sound.
+sick and tired|torkig van|SZIK END TÁJÖD|B2|😫|I'm sick and tired of the rain.
+pros and cons|előnyök és hátrányok|PRÓZ END KONZ|B1|⚖️|What are the pros and cons?
+ups and downs|hullámvölgyek és -hegyek|APSZ END DAUNZ|B2|🎢|Every marriage has its ups and downs.
+odds and ends|apróságok|ODZ END ENDZ|C1|🧺|The drawer is full of odds and ends.
+rock and roll|rock and roll|ROK END RÓL|A2|🎸|He loves rock and roll.
+trial and error|próba-szerencse|TRÁJÖL END ERÖ|B2|🔬|We learned it by trial and error.
+bits and pieces|apróságok, cuccok|BITSZ END PÍSZIZ|B2|🧩|I've got a few bits and pieces to buy.
+loud and clear|hangosan és érthetően|LAUD END KLÍR|B2|📢|I hear you loud and clear.
+now and then|időnként|NAU END DZSEN|B1|🔁|I see him now and then.
+here and there|itt-ott|HÍR END DZSER|A2|📍|There were people here and there.
+by and large|nagyjából, összességében|BÁJ END LÁRDZS|C1|🌐|By and large, it was a success.
+fish and chips|halas-sült krumpli|FIS END CSIPSZ|A1|🐟|We had fish and chips by the sea.
+tried and tested|bevált|TRÁJD END TESZTID|C1|✅|It's a tried and tested method.
+`;
