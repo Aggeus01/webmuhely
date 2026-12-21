@@ -1,0 +1,25 @@
+// farm. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+farmer|gazda, földműves|FÁRMÖ|A1|👨‍🌾|The farmer gets up at five every day.
+farmhouse|tanya, parasztház|FÁRMHAUSZ|B1|🏡|We stayed in an old farmhouse.
+barn|pajta, csűr|BÁRN|B1|🛖|The hay is in the barn.
+tractor|traktor|TREKTÖ|A2|🚜|The farmer drives a big tractor.
+field|szántóföld, mező|FÍLD|A1|🌾|The cows are in the field.
+crop|termés, termény|KROP|B1|🌽|Wheat is the main crop here.
+wheat|búza|VÍT|B1|🌾|Bread is made from wheat.
+corn|kukorica (US), gabona|KÓRN|A2|🌽|We had grilled corn at the barbecue.
+harvest|aratás, betakarítás|HÁRVISZT|B1|🧺|The harvest is in August.
+plough|szánt; eke|PLAU|B2|🚜|They plough the fields in autumn.
+hay|széna|HÉJ|B1|🌾|The horses eat hay in winter.
+fence|kerítés|FENSZ|A2|🚧|The sheep jumped over the fence.
+orchard|gyümölcsös|ÓRCSÖD|B2|🍎|There's an apple orchard behind the house.
+vineyard|szőlőskert, szőlő|VINJÖD|B2|🍇|Tokaj is famous for its vineyards.
+milk a cow|megfej egy tehenet|MILK E KAU|B1|🐄|My grandma could milk a cow by hand.
+pick fruit|gyümölcsöt szed|PIK FRÚT|A2|🍓|In summer we pick fruit in the garden.
+organic farming|biogazdálkodás|ÓRGENIK FÁRMING|B2|🌿|Organic farming doesn't use chemicals.
+fertiliser|műtrágya|FÖRTILÁJZÖ|B2|🧪|Too much fertiliser pollutes rivers.
+stable|istálló (lóé)|SZTÉJBL|B1|🐴|The horses are in the stable.
+pigsty|disznóól|PIGSZTÁJ|B2|🐖|Your room looks like a pigsty!
+henhouse|tyúkól|HENHAUSZ|B1|🐔|We collect eggs from the henhouse.
+scarecrow|madárijesztő|SZKERKRÓ|B1|🎃|There's a scarecrow in the middle of the field.
+`;

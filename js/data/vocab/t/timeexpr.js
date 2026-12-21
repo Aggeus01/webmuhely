@@ -1,0 +1,25 @@
+// timeexpr. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+at the moment|jelenleg, éppen most|ET DZSE MÓMENT|A2|⏱️|I'm busy at the moment.
+nowadays|manapság|NAUÖDÉJZ|B1|📱|Nowadays everyone has a smartphone.
+these days|mostanában|DZSÍZ DÉJZ|B1|📆|These days I work from home.
+recently|nemrég, mostanában|RÍSZNTLI|B1|🆕|I've recently started yoga.
+lately|mostanában, az utóbbi időben|LÉJTLI|B1|🕰️|Have you seen Peter lately?
+in the meantime|közben, időközben|IN DZSE MÍNTÁJM|B2|⏳|Dinner is at eight. In the meantime, have a drink.
+from time to time|időnként|FROM TÁJM TU TÁJM|B1|🔁|I see him from time to time.
+once in a while|néha, egyszer-egyszer|VANSZ IN E VÁJL|B2|🌙|Once in a while we eat out.
+the day before yesterday|tegnapelőtt|DZSE DÉJ BIFÓR JESZTÖDÉJ|A2|⬅️|I saw her the day before yesterday.
+the day after tomorrow|holnapután|DZSI DÉJ ÁFTÖ TUMORÓ|A2|➡️|We're leaving the day after tomorrow.
+in a fortnight|két hét múlva|IN E FÓRTNÁJT|B2|📅|The exam is in a fortnight.
+so far|eddig|SZÓ FÁR|B1|📈|So far, everything is fine.
+by the time|mire|BÁJ DZSE TÁJM|B2|⌛|By the time we arrived, the film had started.
+as soon as|amint|EZ SZÚN EZ|B1|⚡|Call me as soon as you arrive.
+in the long run|hosszú távon|IN DZSE LONG RAN|B2|🏃|In the long run, it will save money.
+for the time being|egyelőre|FÓR DZSE TÁJM BÍING|B2|⏸️|For the time being, I'm living with my parents.
+in advance|előre, előzetesen|IN EDVÁNSZ|B1|🎫|Book your tickets in advance.
+on time|pontosan (időben)|ON TÁJM|A2|⏰|The train arrived on time.|late
+in time|időben (még nem késve)|IN TÁJM|B1|🏁|We got there just in time.|too late
+at the latest|legkésőbb|ET DZSE LÉJTISZT|B2|🔚|Send it by Friday at the latest.
+sooner or later|előbb-utóbb|SZÚNÖ ÓR LÉJTÖ|B1|🔜|Sooner or later he'll find out.
+all day long|egész nap|ÓL DÉJ LONG|A2|☀️|It rained all day long.
+`;
