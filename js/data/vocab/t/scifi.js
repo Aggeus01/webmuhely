@@ -1,0 +1,25 @@
+// scifi. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+spaceship|űrhajó|SZPÉJSSIP|A2|🚀|The spaceship landed on Mars.
+alien|földönkívüli|ÉJLIÖN|A2|👽|An alien came out of the ship.
+robot|robot|RÓBOT|A1|🤖|The robot can speak ten languages.
+time travel|időutazás|TÁJM TREVL|B1|⏳|Is time travel possible?
+time machine|időgép|TÁJM MÖSÍN|B1|🕰️|He built a time machine.
+planet|bolygó|PLENIT|A2|🪐|They discovered a new planet.
+galaxy|galaxis|GELÖKSZI|B1|🌌|A galaxy far, far away.
+laser|lézer|LÉJZÖ|B1|🔦|A laser beam.
+android|android (emberszerű robot)|ENDROJD|B2|🤖|The android looked human.
+artificial intelligence|mesterséges intelligencia|ÁRTIFISL INTELIDZSENSZ|B2|🧠|The ship was controlled by artificial intelligence.
+clone|klón; klónoz|KLÓN|B2|👯|Scientists made a clone of the sheep.
+teleport|teleportál|TELIPÓRT|B2|✨|She teleported to the other side.
+gravity|gravitáció|GREVITI|B1|🍎|There's no gravity in space.
+astronaut|űrhajós|ESZTRÖNÓT|A2|👩‍🚀|The astronaut floated in the cabin.
+orbit|pálya; kering|ÓRBIT|B2|🛰️|The satellite is in orbit.
+invasion|invázió|INVÉJZSN|B2|🛸|An alien invasion.
+dystopia|disztópia|DISZTÓPIÖ|C1|🏙️|The novel is set in a dystopia.
+the future|a jövő|DZSE FJÚCSÖ|A1|🔮|In the future, cars will fly.
+mutant|mutáns|MJÚTÖNT|B2|🧬|The mutant had six arms.
+colony|kolónia|KOLÖNI|B2|🏘️|A human colony on the moon.
+spacesuit|űrruha|SZPÉJSZSZÚT|B1|🧑‍🚀|Put on your spacesuit.
+light year|fényév|LÁJT JÍR|B1|💫|The star is ten light years away.
+`;
