@@ -4,7 +4,7 @@
 import * as store from '../store.js';
 import { esc, speak, levelBadge, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
-import { BOOKS } from '../data/books/index.js';
+import { loadBooks, booksError } from '../data/books/load.js';
 import { GENRES } from '../data/books/parse.js';
 import { ART } from '../data/books/art.js';
 import { scene, cover, GENRE_SCENE, imageSvg } from '../bookart.js';
@@ -38,7 +38,18 @@ const Card = (b) => {
 };
 
 // ---------------- konyvtar (konyvesbolt) ----------------
-export function viewBooks(main) {
+const LOADING = '<div class="lp-page"><div class="lp-box"><i class="fa-solid fa-spinner fa-spin me-1"></i>Könyvtár betöltése…</div></div>';
+// a konyvtar fajljait csak itt toltjuk be; hiba eseten csak ez a resz ir ki hibat, nem lesz feher az oldal
+async function Books(main) {
+    const h = location.hash;
+    main.innerHTML = LOADING;
+    try { const m = await loadBooks(); return location.hash === h ? m.BOOKS : null; }
+    catch (e) { console.error(e); if (location.hash === h) booksError(main, e); return null; }
+}
+
+export async function viewBooks(main) {
+    const BOOKS = await Books(main);
+    if (!BOOKS) return;
     setAiContext('Könyvtár: hosszú, saját angol könyvek szintenként, oldalanként kérdésekkel.');
     const user = store.currentUser();
     let lv = localStorage.getItem('lp_books_level') || (user && LEVELS.includes(user.level) ? user.level : 'all');
@@ -113,7 +124,12 @@ export function viewBooks(main) {
 // oldalak: -2 = elso borito, -1 = cimoldal + tartalomjegyzek, 0..n-1 = szoveg, n = hatso borito (eredmeny)
 let keyHandler = null;
 export async function viewBook(main, id) {
-    let b = BOOKS.find(x => x.id === id);
+    let b = null;
+    if (!/^ai-/.test(id)) {
+        const BOOKS = await Books(main);
+        if (!BOOKS) return;
+        b = BOOKS.find(x => x.id === id);
+    }
     if (!b && /^ai-/.test(id)) {
         main.innerHTML = '<div class="lp-page"><div class="lp-box"><i class="fa-solid fa-spinner fa-spin me-1"></i>Könyv betöltése…</div></div>';
         try { b = await loadAiBook(id); } catch (e) { b = null; }

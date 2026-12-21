@@ -5,7 +5,8 @@ import { examById } from './data/exams.js';
 import { LETTERS, LETTER_LESSON } from './data/letters.js';
 import { STORIES } from './data/stories.js';
 import { LIBRARY } from './data/library.js';
-import { BOOKS } from './data/books/index.js';
+import { parseBook } from './data/books/parse.js';
+import { R_A1_MARKET } from './data/books/r_a1_market.js';
 import { LETTER_TASKS } from './data/library/letters.js';
 import { LISTENING } from './data/listening.js';
 import { listeningGenById } from './data/listengen.js';
@@ -27,7 +28,7 @@ export const MODULES = [
     ...grammarSorted.map(m => ({ ...m, type: 'grammar' })),
     ...READINGS.map(m => ({ ...m, type: 'reading' })),
     ...STORIES.map(m => ({ ...m, type: 'reading' })),
-    ...BOOKS.filter(b => b.long).map(b => ({ id: b.id, level: b.level, icon: b.icon, title: b.title, type: 'reading', story: true, href: '#/book/' + b.id,
+    ...[R_A1_MARKET].map(parseBook).map(b => ({ id: b.id, level: b.level, icon: b.icon, title: b.title, type: 'reading', story: true, href: '#/book/' + b.id,
         topic: 'Hosszú olvasmány', sub: `Hosszú olvasmány · ${b.pages.length} oldal · kb. ${Math.round(b.words / 100) * 100} szó` })),
     ...LIBRARY.map(m => ({ ...m, type: 'reading' })),
     ...WRITINGS.map(m => ({ ...m, type: 'writing' })),
