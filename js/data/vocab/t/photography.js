@@ -1,0 +1,25 @@
+// photography. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+camera|fényképezőgép|KEMRÖ|A1|📷|I bought a new camera.
+take a photo|fényképet készít|TÉJK E FÓTÓ|A1|📸|Can you take a photo of us?
+selfie|szelfi|SZELFI|A2|🤳|Let's take a selfie.
+lens|objektív, lencse|LENZ|B1|🔍|A wide-angle lens.
+zoom in|ráközelít|ZÚM IN|B1|🔎|Zoom in on her face.
+focus|élesít; fókusz|FÓKÖSZ|B1|🎯|The photo is out of focus.
+flash|vaku|FLES|A2|⚡|No flash in the museum, please.
+tripod|állvány|TRÁJPOD|B2|📐|Use a tripod at night.
+blurred|elmosódott|BLÖRD|B2|🌫️|The picture is blurred.|sharp
+portrait|portré|PÓRTRIT|B1|🧑|A black and white portrait.
+landscape|tájkép; fekvő formátum|LENDSZKÉJP|B1|🏞️|I prefer landscape photos.
+background|háttér|BEKGRAUND|A2|🖼️|There are mountains in the background.
+edit|szerkeszt|EDIT|B1|✂️|I edit my photos on my phone.
+filter|szűrő|FILTÖ|B1|🎨|Don't use too many filters.
+pose|pózol|PÓZ|B1|💃|Pose for the camera!
+Say cheese!|Mosolyogj! (Csíz!)|SZÉJ CSÍZ|A1|😁|Ready? Say cheese!
+photographer|fotós|FÖTOGRÖFÖ|A2|👩‍🎨|A wedding photographer.
+crop|kivág (képből)|KROP|B2|✂️|Crop the photo before you post it.
+exposure|expozíció, megvilágítás|IKSZPÓZSÖ|C1|☀️|The exposure is too long.
+photo album|fényképalbum|FÓTÓ ELBÖM|A2|📔|Grandma showed us her photo album.
+print|kinyomtat; nyomat|PRINT|A2|🖨️|I want to print this photo.
+memory card|memóriakártya|MEMÖRI KÁRD|B1|💾|The memory card is full.
+`;
