@@ -1,0 +1,25 @@
+// requests. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+Could you do me a favour?|Megtennél nekem egy szívességet?|KUD JÚ DU MÍ E FÉJVÖ|B1|🙏|Could you do me a favour and water my plants?
+Would you mind helping me?|Segítenél?|VUD JÚ MÁJND HELPING MÍ|B1|🤝|Would you mind helping me with this box?
+Can you pass me the salt?|Ideadnád a sót?|KEN JÚ PÁSZ MÍ DZSE SZÓLT|A1|🧂|Can you pass me the salt, please?
+Could you possibly ...?|Esetleg ... tudnál?|KUD JÚ POSZIBLI|B2|🎩|Could you possibly lend me your car?
+I was wondering if you could ...|Azon gondolkodtam, hogy esetleg ...|ÁJ VOZ VANDÖRING IF JÚ KUD|B2|💭|I was wondering if you could help me.
+Shall I open the window?|Kinyissam az ablakot?|SEL ÁJ ÓPN DZSE VINDÓ|A2|🪟|It's hot. Shall I open the window?
+Would you like me to ...?|Szeretnéd, hogy ...?|VUD JÚ LÁJK MÍ TU|B1|🙋|Would you like me to drive?
+Let me help you.|Hadd segítsek.|LET MÍ HELP JÚ|A2|🤲|Let me help you with your bags.
+Can I get you anything?|Hozhatok valamit?|KEN ÁJ GET JÚ ENISZING|A2|☕|Can I get you anything to drink?
+I'll do it.|Majd én megcsinálom.|ÁJL DU IT|A1|✋|Don't worry, I'll do it.
+Sure, no problem.|Persze, semmi gond.|SÚR NÓ PROBLÖM|A1|👍|Sure, no problem!
+I'm afraid I can't.|Sajnos nem tudok.|ÁJM EFRÉJD ÁJ KÁNT|B1|😕|I'm afraid I can't help today.
+I'd be happy to.|Szívesen.|ÁJD BÍ HEPI TU|B1|😊|Help you move? I'd be happy to.
+Could you keep it down?|Lehetne halkabban?|KUD JÚ KÍP IT DAUN|B2|🤫|Could you keep it down? The baby's asleep.
+Do you need a hand?|Kell segítség?|DU JÚ NÍD E HEND|A2|✋|That looks heavy. Do you need a hand?
+Can you give me a lift?|Elvinnél kocsival?|KEN JÚ GIV MÍ E LIFT|B1|🚗|Can you give me a lift to the station?
+Could you wait a moment?|Várnál egy pillanatot?|KUD JÚ VÉJT E MÓMENT|A2|⏳|Could you wait a moment, please?
+Would you be so kind as to ...?|Lenne olyan kedves ...?|VUD JÚ BÍ SZÓ KÁJND EZ TU|C1|🎩|Would you be so kind as to close the door?
+Leave it to me.|Bízd rám.|LÍV IT TU MÍ|B1|💪|Leave it to me, I'll sort it out.
+Can I borrow your pen?|Kölcsönkérhetem a tollad?|KEN ÁJ BORÓ JÓR PEN|A1|🖊️|Can I borrow your pen for a second?
+Could you lend me some money?|Kölcsönadnál egy kis pénzt?|KUD JÚ LEND MÍ SZAM MANI|A2|💶|Could you lend me some money till Friday?
+Don't mention it.|Szóra sem érdemes.|DÓNT MENSN IT|B1|🙂|"Thanks!" "Don't mention it."
+`;

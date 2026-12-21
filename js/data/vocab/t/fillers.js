@@ -1,0 +1,25 @@
+// fillers. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+Well, ...|Hát, ...|VEL|A2|🤔|Well, I'm not sure.
+You know, ...|Tudod, ...|JÚ NÓ|A2|🗣️|He's, you know, a bit strange.
+I mean, ...|Úgy értem, ...|ÁJ MÍN|B1|💬|It's nice. I mean, it's not perfect.
+Let me see.|Hadd gondolkozzam.|LET MÍ SZÍ|A2|🤔|Let me see... about ten people came.
+Kind of|Valahogy, amolyan|KÁJND OV|B1|〰️|I kind of like it.
+Sort of|Afféle, valamennyire|SZÓRT OV|B1|〰️|It's sort of blue.
+Basically, ...|Alapvetően, ...|BÉJSZIKLI|B1|🧱|Basically, we need more money.
+Actually, ...|Igazából, ...|EKCSUÖLI|B1|☝️|Actually, I've changed my mind.
+To be honest, ...|Őszintén szólva, ...|TU BÍ ONISZT|B1|😇|To be honest, I didn't like it.
+How shall I put it?|Hogy is mondjam?|HAU SEL ÁJ PUT IT|B2|🤷|He's... how shall I put it... difficult.
+What's the word?|Mi is a szó?|VOTSZ DZSE VÖRD|B1|❓|It's a... what's the word... a ladder!
+Hang on a second.|Várj egy pillanatot.|HENG ON E SZEKÖND|B1|✋|Hang on a second, I'll check.
+Anyway, ...|Szóval, ... / Na mindegy, ...|ENIVÉJ|A2|🔄|Anyway, let's talk about something else.
+By the way, ...|Apropó, ...|BÁJ DZSE VÉJ|A2|💡|By the way, did you call Mum?
+So, ...|Szóval, ...|SZÓ|A1|➡️|So, what do you think?
+Right, ...|Rendben, ...|RÁJT|A2|👌|Right, let's start.
+Okay, so ...|Oké, akkor ...|ÓKÉJ SZÓ|A1|👍|Okay, so where were we?
+Like, ...|Mint, ... (töltelékszó)|LÁJK|B1|🗨️|It was, like, really cool.
+Or something|Vagy valami ilyesmi|ÓR SZAMSZING|B1|🤷|Let's get a pizza or something.
+Or whatever|Vagy bármi|ÓR VOTEVÖ|B2|🤷|Bring wine, beer, or whatever.
+As I was saying, ...|Ahogy mondtam, ...|EZ ÁJ VOZ SZÉJING|B1|🔙|As I was saying, the trip was great.
+Where was I?|Hol is tartottam?|VER VOZ ÁJ|B1|🧭|Sorry, where was I?
+`;
