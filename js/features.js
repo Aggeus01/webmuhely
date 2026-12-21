@@ -33,6 +33,7 @@ export const FEATURES = [
     { id: 'stress', label: 'Vizsgastressz-tréner', icon: 'fa-heart-pulse', href: '#/stress', paths: ['/stress'], menu: false },
     { id: 'report', label: 'Heti jelentés', icon: 'fa-chart-line', href: '#/report', paths: ['/report'], menu: false },
     { id: 'oral', label: 'AI szóbeli vizsgáztató', icon: 'fa-user-tie', href: '#/oral', paths: ['/oral'], menu: false },
+    { id: 'essay', label: 'Levél- és esszéjavítás pontszámmal', short: 'Levél- és esszéjavítás', icon: 'fa-file-signature', href: '#/essay', paths: ['/essay'], menu: false, desc: 'pontozás az 5 vizsga hivatalos szempontjai szerint, B1–C1' },
     { id: 'sim', label: 'Vizsganap-szimulátor', icon: 'fa-stopwatch', href: '#/sim', paths: ['/sim'], menu: false },
     { id: 'predict', label: 'Mi lesz a jegyem?', icon: 'fa-chart-simple', href: '#/predict', paths: ['/predict'], menu: false },
     { id: 'errors', label: 'Személyes hibaprofil, napi 10 perc', icon: 'fa-fingerprint', href: '#/errors', paths: ['/errors'], menu: false },
@@ -63,7 +64,7 @@ export const MENU_GROUPS = [
             'reels'] },
     ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden tananyag egy oldalon', feat: 'learn' } },
     { id: 'exam', label: 'Vizsga', icon: 'fa-award', sections: [
-        { items: ['exams', 'plus', 'sim', 'predict', 'oral', 'stress', 'placement'] },
+        { items: ['exams', 'plus', 'essay', 'sim', 'predict', 'oral', 'stress', 'placement'] },
     ] },
     { id: 'lessons', label: 'Órák', icon: 'fa-chalkboard', sections: [
         { items: ['homework', 'booking', 'teacher', 'editor'] },
