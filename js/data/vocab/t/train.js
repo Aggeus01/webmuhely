@@ -1,0 +1,25 @@
+// train. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+platform|peron, vágány|PLETFÓRM|A2|🚉|The train leaves from platform 4.
+carriage|vagon, kocsi|KERIDZS|B1|🚃|We're in carriage C.
+ticket inspector|jegyellenőr, kalauz|TIKIT INSZPEKTÖ|B1|🎫|The ticket inspector checked our tickets.
+timetable|menetrend|TÁJMTÉJBL|A2|📅|Check the timetable online.
+delay|késés|DILÉJ|B1|⏳|There's a 20-minute delay.
+change trains|átszáll|CSÉJNDZS TRÉJNZ|A2|🔁|You have to change trains in Győr.
+direct train|közvetlen vonat|DÁJREKT TRÉJN|B1|➡️|Is there a direct train to Vienna?
+first class|első osztály|FÖRSZT KLÁSZ|A2|💺|A first-class ticket.
+seat reservation|helyjegy|SZÍT REZÖVÉJSN|B1|🪑|Do I need a seat reservation?
+sleeper train|hálókocsis vonat|SZLÍPÖ TRÉJN|B2|🛏️|We took the sleeper train to Venice.
+departure board|indulási tábla|DIPÁRCSÖ BÓRD|B1|🪧|Look at the departure board.
+miss the train|lekési a vonatot|MISZ DZSE TRÉJN|A2|🏃|Hurry or we'll miss the train!
+catch the train|eléri a vonatot|KECS DZSE TRÉJN|A2|🚆|We caught the 8:15 train.
+Is this seat free?|Szabad ez a hely?|IZ DZSISZ SZÍT FRÍ|A1|💺|Excuse me, is this seat free?
+Which platform for Szeged?|Melyik vágányról megy a szegedi?|VICS PLETFÓRM FÓR SZEGED|A2|❓|Which platform for Szeged, please?
+The next station is ...|A következő állomás ...|DZSE NEKSZT SZTÉJSN IZ|A2|🔊|The next station is Kelenföld.
+luggage rack|csomagtartó (vonaton)|LAGIDZS REK|B1|🧳|Put your bag on the luggage rack.
+dining car|étkezőkocsi|DÁJNING KÁR|B1|🍽️|Let's get coffee in the dining car.
+railway station|vasútállomás|RÉJLVÉJ SZTÉJSN|A2|🚉|The railway station is in the centre.
+season ticket|bérlet|SZÍZN TIKIT|B1|🎫|I buy a monthly season ticket.
+cancelled|törölve (járat)|KENSZLD|B1|❌|The 10:30 train is cancelled.
+rail replacement bus|vonatpótló busz|RÉJL RIPLÉJSZMENT BASZ|C1|🚌|There's a rail replacement bus this weekend.
+`;
