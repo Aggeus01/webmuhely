@@ -1,0 +1,25 @@
+// bodyreact. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+blush|elpirul|BLAS|B2|😊|She blushed when he smiled at her.
+sweat|izzad|SZVET|B1|💦|I was sweating with fear.
+shake|remeg|SÉJK|A2|🫨|My hands were shaking.
+tremble|reszket|TREMBL|C1|🥶|Her voice trembled.
+yawn|ásít|JÓN|A2|🥱|He yawned during the meeting.
+sneeze|tüsszent|SZNÍZ|A2|🤧|Bless you! – Sorry, I keep sneezing.
+cough|köhög|KOF|A2|😷|He coughed all night.
+hiccup|csuklik; csuklás|HIKAP|B1|😮|I've got hiccups.
+frown|összeráncolja a homlokát|FRAUN|B2|😠|She frowned at me.
+gasp|levegő után kapkod; felszisszen|GÁSZP|C1|😲|The audience gasped.
+sigh|sóhajt|SZÁJ|B2|😮‍💨|He sighed and closed the book.
+wink|kacsint|VINK|B1|😉|He winked at me.
+blink|pislog|BLINK|B1|👁️|Don't blink!
+shiver|didereg|SIVÖ|B2|🥶|We were shivering in the cold.
+grin|vigyorog|GRIN|B2|😁|He grinned from ear to ear.
+burp|böfög|BÖRP|B1|😳|It's rude to burp at the table.
+faint|elájul|FÉJNT|B2|😵|She fainted in the heat.
+goose pimples|libabőr|GÚSZ PIMPLZ|C1|🦢|The music gave me goose pimples.
+my mouth is watering|összefut a nyál a számban|MÁJ MAUSZ IZ VÓTÖRING|B2|🤤|That smells amazing, my mouth is watering.
+butterflies in my stomach|gombóc a gyomromban|BATÖFLÁJZ IN MÁJ SZTAMÖK|B2|🦋|I've got butterflies in my stomach.
+my heart is pounding|kalapál a szívem|MÁJ HÁRT IZ PAUNDING|B2|💓|My heart is pounding before the exam.
+lump in my throat|gombóc a torkomban|LAMP IN MÁJ SZRÓT|C1|🥲|I had a lump in my throat at the wedding.
+`;

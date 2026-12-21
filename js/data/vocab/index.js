@@ -13,6 +13,7 @@ export const VOCAB_GROUPS = [
         { id: 'parenting', name: 'Gyereknevelés', emoji: '👨‍👩‍👧' },
         { id: 'kids', name: 'Gyerekek, játékok', emoji: '🧸' },
         { id: 'body', name: 'Test', emoji: '🖐️' },
+        { id: 'bodyreact', name: 'Testi reakciók (blush, yawn)', emoji: '😳' },
         { id: 'movement', name: 'Mozgás, testhelyzet', emoji: '🧎' },
         { id: 'gestures', name: 'Mozdulatok, testbeszéd', emoji: '🤷' },
         { id: 'mind', name: 'Gondolkodás, emlékezet', emoji: '💭' },
@@ -116,6 +117,7 @@ export const VOCAB_GROUPS = [
         { id: 'worklife', name: 'Munka és magánélet', emoji: '⚖️' },
         { id: 'office', name: 'Iroda, irodaszerek', emoji: '📎' },
         { id: 'tech', name: 'Technika, internet', emoji: '💻' },
+        { id: 'computer', name: 'Számítógép-használat', emoji: '⌨️' },
         { id: 'privacy', name: 'Adatvédelem, MI, online biztonság', emoji: '🔒' },
         { id: 'techhelp', name: 'Számítógépes gondok (mondatok)', emoji: '🖥️' },
         { id: 'social', name: 'Közösségi média, online élet', emoji: '📱' },
@@ -216,7 +218,9 @@ export const VOCAB_GROUPS = [
         { id: 'timeexpr', name: 'Időhatározók', emoji: '⏳' },
         { id: 'maths', name: 'Matematika, mértékegységek', emoji: '📐' },
         { id: 'quantities', name: 'Mennyiségek (a bit, a lot…)', emoji: '⚖️' },
+        { id: 'packaging', name: 'Csomagolás, tárolóedények', emoji: '📦' },
         { id: 'colours', name: 'Színek, formák, anyagok', emoji: '🎨' },
+        { id: 'patterns', name: 'Minták, színárnyalatok', emoji: '🎨' },
         { id: 'describe', name: 'Leíró szavak, ellentétek', emoji: '⚖️' },
         { id: 'extremeadj', name: 'Erős melléknevek', emoji: '💥' },
         { id: 'tools', name: 'Szerszámok, barkácsolás, autó', emoji: '🔧' },
@@ -226,6 +230,7 @@ export const VOCAB_GROUPS = [
         { id: 'grammarwords', name: 'Névmások, kérdőszók, elöljárók', emoji: '🧩' },
         { id: 'adverbs', name: 'Határozószók (gyakran, alig…)', emoji: '⏩' },
         { id: 'senses', name: 'Érzékek, hangok, szagok', emoji: '👃' },
+        { id: 'sounds', name: 'Hangok, zajok', emoji: '🔊' },
     ] },
 ];
 

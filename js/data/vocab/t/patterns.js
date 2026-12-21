@@ -1,0 +1,25 @@
+// patterns. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+striped|csíkos|SZTRÁJPT|B1|🦓|A striped T-shirt.
+checked|kockás|CSEKT|B1|🏁|A checked shirt.
+spotted|pöttyös|SZPOTID|B1|🐞|A spotted dress.
+polka dot|pöttyös (minta)|POLKÖ DOT|B2|⚪|A polka dot skirt.
+flowery|virágmintás|FLAUÖRI|B1|🌸|A flowery summer dress.
+plain|egyszínű, minta nélküli|PLÉJN|B1|⬜|I prefer plain colours.
+patterned|mintás|PETÖND|B1|🎨|Patterned curtains.
+tartan|skótkockás|TÁRTN|B2|🏴|A tartan scarf.
+light blue|világoskék|LÁJT BLÚ|A1|🩵|Light blue jeans.|dark blue
+dark green|sötétzöld|DÁRK GRÍN|A1|🟢|A dark green jacket.|light green
+bright|élénk (szín)|BRÁJT|A2|🌈|Bright colours make me happy.|dull
+pale|halvány|PÉJL|B1|🤍|A pale pink wall.
+shiny|fényes|SÁJNI|B1|✨|Shiny shoes.|matt
+transparent|átlátszó|TRENSZPERÖNT|B2|🫙|A transparent bag.
+colourful|színes|KALÖFUL|A2|🎨|A colourful market.
+beige|bézs|BÉJZS|B1|🟫|A beige coat.
+navy|sötétkék|NÉJVI|B1|🔵|A navy suit.
+maroon|bordó|MÖRÚN|B2|🟥|A maroon sweater.
+turquoise|türkiz|TÖRKVOJZ|B2|🩵|Turquoise water.
+golden|arany színű|GÓLDN|B1|🌟|Golden hair.
+silver|ezüst színű|SZILVÖ|A2|🩶|A silver car.
+multicoloured|tarka, sokszínű|MALTIKALÖD|B2|🌈|A multicoloured umbrella.
+`;
