@@ -1,0 +1,25 @@
+// socialissues. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+poverty|szegénység|POVÖRTI|B2|🏚️|Millions of children live in poverty.
+inequality|egyenlőtlenség|INIKVOLITI|C1|⚖️|Income inequality is growing.|equality
+unemployment|munkanélküliség|ANIMPLOJMENT|B2|📉|Unemployment fell to 4%.
+discrimination|megkülönböztetés|DISZKRIMINÉJSN|C1|🚫|Discrimination at work is illegal.
+racism|rasszizmus|RÉJSZIZM|B2|✊|We must fight racism.
+equal rights|egyenlő jogok|ÍKVÖL RÁJTSZ|B2|🟰|Equal rights for men and women.
+homelessness|hajléktalanság|HÓMLESZNESZ|B2|🛏️|Homelessness is a big problem in cities.
+addiction|függőség|EDIKSN|B2|🔁|Drug addiction ruins lives.
+bullying|zaklatás, bántalmazás (iskolai)|BULIING|B2|😢|Bullying at school is serious.
+the gap between rich and poor|a gazdagok és szegények közti szakadék|DZSE GEP BITVÍN RICS END PÓR|C1|↔️|The gap between rich and poor is getting wider.
+social media addiction|közösségimédia-függőség|SZÓSL MÍDIÖ EDIKSN|B2|📱|Social media addiction is common among teenagers.
+crime rate|bűnözési arány|KRÁJM RÉJT|B2|📊|The crime rate has fallen.
+access to education|hozzáférés az oktatáshoz|EKSZESZ TU EDJUKÉJSN|C1|🎓|Every child should have access to education.
+welfare|szociális ellátás|VELFER|C1|🤲|The welfare system helps the poor.
+minimum wage|minimálbér|MINIMÖM VÉJDZS|B2|💶|The minimum wage went up.
+affordable housing|megfizethető lakhatás|EFÓRDÖBL HAUZING|C1|🏘️|There isn't enough affordable housing.
+domestic violence|családon belüli erőszak|DÖMESZTIK VÁJÖLENSZ|C1|🚨|Help for victims of domestic violence.
+peer pressure|kortárs nyomás|PÍR PRESÖ|B2|👥|Teenagers often give in to peer pressure.
+obesity|elhízás|ÓBÍSZITI|C1|🍔|Childhood obesity is rising.
+social exclusion|társadalmi kirekesztés|SZÓSL IKSZKLÚZSN|C1|🚪|Poverty can lead to social exclusion.
+tackle a problem|kezel, megold egy problémát|TEKL E PROBLÖM|C1|🛠️|The government must tackle the problem.
+raise awareness|felhívja a figyelmet|RÉJZ EVERNESZ|B2|📣|The campaign raises awareness of mental health.
+`;

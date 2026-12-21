@@ -1,0 +1,25 @@
+// migration. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+immigrant|bevándorló|IMIGRÖNT|B2|🧳|Many immigrants work in hospitals.
+emigrate|kivándorol|EMIGRÉJT|B2|✈️|They emigrated to Canada.
+immigration|bevándorlás|IMIGRÉJSN|B2|🛂|Immigration is a hot topic.
+refugee|menekült|REFJUDZSÍ|B2|⛺|Refugees fled the war.
+asylum|menedékjog|ESZÁJLÖM|C1|🛡️|He applied for asylum.
+border|határ|BÓRDÖ|B1|🚧|They crossed the border at night.
+work permit|munkavállalási engedély|VÖRK PÖRMIT|B2|📄|You need a work permit.
+visa|vízum|VÍZÖ|B1|🛂|Do I need a visa for the USA?
+citizenship|állampolgárság|SZITIZÖNSIP|C1|🪪|She got British citizenship.
+residence permit|tartózkodási engedély|REZIDENSZ PÖRMIT|C1|📇|A residence permit for two years.
+move abroad|külföldre költözik|MÚV EBRÓD|B1|🌍|Many young people move abroad.
+homesick|honvágyas|HÓMSZIK|B1|🏡|I was homesick in my first month.
+culture shock|kultúrsokk|KALCSÖ SOK|B2|😵|I had culture shock in Japan.
+integrate|beilleszkedik|INTIGRÉJT|C1|🧩|It takes time to integrate.
+brain drain|agyelszívás|BRÉJN DRÉJN|C1|🧠|Hungary suffers from brain drain.
+expat|külföldön élő, expat|EKSZPET|C1|🌐|There are many expats in Budapest.
+native country|szülőföld|NÉJTIV KANTRI|B2|🗺️|She returned to her native country.
+foreigner|külföldi|FORINÖ|A2|🧑‍🤝‍🧑|Many foreigners study in Debrecen.
+deport|kitoloncol|DIPÓRT|C1|🚔|He was deported.
+seek a better life|jobb életet keres|SZÍK E BETÖ LÁJF|C1|🌅|They came to seek a better life.
+language barrier|nyelvi akadály|LENGVIDZS BERIÖ|B2|🗣️|The language barrier was hard at first.
+settle in a new country|letelepszik egy új országban|SZETL IN E NJÚ KANTRI|B2|🏠|It took them years to settle in a new country.
+`;
