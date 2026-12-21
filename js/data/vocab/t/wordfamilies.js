@@ -32,4 +32,16 @@ paint – painter – painting|fest – festő – festmény|PÉJNT – PÉJNTER
 science – scientist – scientific|tudomány – tudós – tudományos|SZÁJENSZ – SZÁJENTISZT – SZÁJENTIFIK|B1|🌳|Scientific research.
 politics – politician – political|politika – politikus – politikai|POLITIKSZ – POLITISÖN – PÖLITIKL|B2|🌳|A political party.
 grow – growth – grown-up|nő – növekedés – felnőtt|GRÓ – GRÓT – GRÓN AP|B1|🌳|Economic growth.
+believe – belief – believable|hisz – hit – hihető|BILÍV BILÍF BILÍVÖBL|B2|🔗|I can't believe it. Her story isn't believable.
+choose – choice – choosy|választ – választás – válogatós|CSÚZ CSOJSZ CSÚZI|B1|🔗|You have a choice. Don't be so choosy!
+die – death – dead – deadly|meghal – halál – halott – halálos|DÁJ DESZ DED DEDLI|B1|🔗|The snake's bite is deadly.
+live – life – alive – lively|él – élet – élő – élénk|LIV LÁJF ELÁJV LÁJVLI|B1|🔗|The fish is still alive. It's a lively town.
+lose – loss – lost|elveszít – veszteség – elveszett|LÚZ LOSZ LOSZT|B1|🔗|The company made a big loss.
+prove – proof|bizonyít – bizonyíték|PRÚV PRÚF|B2|🔗|Can you prove it? We need proof.
+speak – speech – spoken|beszél – beszéd – beszélt|SZPÍK SZPÍCS SZPÓKN|B1|🔗|The president gave a speech.
+sell – sale – seller|elad – eladás – eladó|SZEL SZÉJL SZELÖ|A2|🔗|The house is for sale.
+hot – heat – heater|forró – hő – fűtőtest|HOT HÍT HÍTÖ|B1|🔗|Turn on the heater, I'm cold.
+weigh – weight – weighty|mér (súlyt) – súly – súlyos|VÉJ VÉJT VÉJTI|B2|🔗|How much do you weigh? I've put on weight.
+fly – flight – flyer|repül – repülés/járat – szórólap|FLÁJ FLÁJT FLÁJÖ|B1|🔗|Our flight leaves at six.
+think – thought – thoughtful|gondol – gondolat – figyelmes|TINK TÓT TÓTFUL|B1|🔗|That was a thoughtful present.
 `;

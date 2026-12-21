@@ -34,4 +34,16 @@ KPI|kulcsteljesítmény-mutató|KÉJ PÍ ÁJ|C1|📊|Our main KPI is sales growt
 quarter|negyedév|KVORTER|B2|📅|Profits rose in the third quarter.
 annual report|éves jelentés|ENJUEL RIPORT|B2|📘|The annual report is out.
 outsource|kiszervez|AUTSZORSZ|C1|🌍|They outsourced IT to India.
+launch a product|piacra dob egy terméket|LÓNCS E PRODAKT|B2|🚀|We're launching a new product in May.
+make a profit|nyereséget termel|MÉJK E PROFIT|B1|📈|The shop made a profit last year.|make a loss
+make a loss|veszteséget termel|MÉJK E LOSZ|B2|📉|The company made a loss this quarter.|make a profit
+go bankrupt|csődbe megy|GÓ BENKRAPT|B2|💥|The factory went bankrupt in 2009.
+business trip|üzleti út|BIZNISZ TRIP|A2|🧳|She's on a business trip in Vienna.
+colleague|kolléga|KOLÍG|A2|👥|My colleague helped me with the report.
+competitor|versenytárs|KOMPETITÖ|B2|🥊|Our main competitor lowered its prices.
+agenda|napirend|EDZSENDÖ|B2|📋|What's on the agenda for today's meeting?
+minutes|jegyzőkönyv (értekezleté)|MINITSZ|B2|📝|Who's taking the minutes?
+take over a company|felvásárol egy céget|TÉJK ÓVÖ E KAMPENI|C1|🏢|A big bank took over the company.
+cash flow|pénzforgalom|KES FLÓ|C1|💵|Small firms often have cash flow problems.
+trade fair|vásár, kiállítás (szakmai)|TRÉJD FER|B2|🎪|We met new clients at the trade fair.
 `;

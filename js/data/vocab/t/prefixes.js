@@ -30,4 +30,16 @@ semi-|fél- (pl. semi-final)|SZEMI|B2|½|Semi-final, semi-detached.
 -ship|-ság, -ség (pl. friendship)|SIP|B2|🤝|Friendship, leadership.
 -ise / -ize|-ít, -osít (pl. modernise)|ÁJZ|C1|🔧|Modernise, organise.
 -ous|-os, -es (pl. dangerous)|ÖSZ|B1|⚠️|Dangerous, famous, nervous.
+-ment (agreement)|-ás/-és főnévképző (megegyezés)|MENT|B1|🧬|Agree → agreement, enjoy → enjoyment.
+-ity (ability)|-ság/-ség főnévképző|ITI|B2|🧬|Able → ability, real → reality.
+-al (natural)|-i, -ális melléknévképző|ÖL|B1|🧬|Nature → natural, music → musical.
+-ive (creative)|-ó/-ő, -ív melléknévképző|IV|B2|🧬|Create → creative, act → active.
+-y (sunny)|-s melléknévképző|I|A2|🧬|Sun → sunny, rain → rainy.
+-en (darken)|-ít, -odik igeképző|EN|B2|🧬|Dark → darken, short → shorten.
+-ist (artist)|-ista, foglalkozás|ISZT|B1|🧬|Art → artist, piano → pianist.
+-ee (employee)|akivel a cselekvés történik|Í|B2|🧬|Employ → employee, train → trainee.
+-dom (freedom)|-ság/-ség állapot|DÖM|B2|🧬|Free → freedom, king → kingdom.
+mid- (midnight)|közép-|MID|B1|🧬|Midnight, midday, midweek.
+inter- (international)|nemzetközi, köz-|INTÖ|B2|🧬|International, interact, internet.
+sub- (subway)|al-, alatti|SZAB|B2|🧬|Subway, submarine, subtitle.
 `;

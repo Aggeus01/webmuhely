@@ -37,4 +37,16 @@ square|négyzet|SZKVER|A2|⬛|Draw a square.
 circle|kör|SZÖRKL|A2|⭕|Draw a circle.
 triangle|háromszög|TRÁJENGL|A2|🔺|A triangle has three sides.
 round up|felfelé kerekít|RAUND AP|B2|⬆️|Round up to the nearest euro.
+fraction|tört|FREKSN|B1|➗|Three quarters is a fraction.
+equation|egyenlet|IKVÉJZSN|B2|🟰|Solve the equation for x.
+calculate|kiszámol|KELKJULÉJT|B1|🧮|Calculate the total cost.
+calculator|számológép|KELKJULÉJTÖ|A2|🧮|You can use a calculator in the exam.
+rectangle|téglalap|REKTENGL|A2|▭|A rectangle has four right angles.
+square root|négyzetgyök|SZKVER RÚT|B2|√|The square root of 81 is 9.
+right angle|derékszög|RÁJT ENGL|B1|📐|A square has four right angles.
+ruler|vonalzó|RÚLÖ|A2|📏|Draw a line with a ruler.
+multiplication table|szorzótábla|MALTIPLIKÉJSN TÉJBL|A2|✖️|The kids are learning the multiplication table.
+volume|térfogat|VOLJÚM|B1|🧊|What's the volume of the box?
+graph|grafikon|GREF|B1|📊|The graph shows sales over five years.
+estimate|becsül|ESZTIMÉJT|B2|🤔|Can you estimate how many people came?
 `;

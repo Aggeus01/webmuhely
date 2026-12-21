@@ -30,4 +30,16 @@ I'd choose ... because ...|...-t választanám, mert ...|ÁJD CSÚZ BIKOZ|B1|☝
 What about you?|És te?|VOT EBAUT JÚ|A2|🙋|I like summer. What about you?
 Shall we start?|Kezdhetjük?|SÁL VÍ SZTÁRT|A2|▶️|Shall we start with the first picture?
 Do you agree?|Egyetértesz?|DÚ JÚ EGRÍ|A2|🤝|I think it's a good idea. Do you agree?
+I'd like to talk about ...|... -ról szeretnék beszélni.|ÁJD LÁJK TU TÓK EBAUT|B1|🎤|I'd like to talk about my last holiday.
+For example, ...|Például ...|FÓR IGZÁMPL|A2|👉|For example, I go jogging every morning.
+Another reason is that ...|Egy másik ok az, hogy ...|ENADZSÖ RÍZN IZ DZSET|B1|➕|Another reason is that it's cheaper.
+What's more, ...|Ráadásul ...|VOTSZ MÓR|B2|➕|What's more, it's good for the environment.
+On the other hand, ...|Másrészt ...|ON DZSI ADZSÖ HEND|B1|⚖️|On the other hand, it takes a lot of time.
+I'm sorry, I didn't catch that.|Elnézést, nem értettem.|ÁJM SZORI ÁJ DIDNT KECS DZSET|B1|👂|I'm sorry, I didn't catch that. Could you say it again?
+How can I put it?|Hogy is mondjam?|HAU KEN ÁJ PUT IT|B1|🤔|It's a kind of ... how can I put it ... a tool.
+I can't remember the word, but ...|Nem jut eszembe a szó, de ...|ÁJ KÁNT RIMEMBÖ DZSE VÖRD BAT|B1|💭|I can't remember the word, but it's used for cooking.
+Let's discuss ...|Beszéljük meg ...|LETSZ DISZKASZ|B1|💬|Let's discuss which present to buy.
+What do you think about ...?|Mit gondolsz ...-ról?|VOT DU JÚ TINK EBAUT|A2|🤔|What do you think about this idea?
+Shall we decide?|Döntsünk?|SEL VÍ DISZÁJD|B1|✅|We've talked about all of them. Shall we decide?
+So we agree on ...|Tehát ...-ban egyetértünk.|SZÓ VÍ EGRÍ ON|B1|🤝|So we agree on the cinema.
 `;

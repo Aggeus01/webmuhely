@@ -34,4 +34,16 @@ ground floor / first floor|földszint (UK/US)|GRAUND FLÓR / FÖRSZT FLÓR|B1|�
 toilet / restroom|mosdó (UK/US)|TOJLIT / RESZTRÚM|A2|🚻|Where's the toilet (UK) / restroom (US)?
 sweets / candy|cukorka (UK/US)|SZVÍTSZ / KENDI|A2|🍬|A bag of sweets (UK) / candy (US).
 maths / math|matek (UK/US)|METSZ / MET|A2|➗|I love maths (UK) / math (US).
+dustbin / garbage can|kuka|DASZTBIN / GÁRBIDZS KEN|B1|🗑️|Put it in the dustbin. (US: garbage can)
+tap / faucet|csap|TEP / FÓSZIT|B1|🚰|Turn off the tap. (US: faucet)
+wardrobe / closet|ruhásszekrény|VÓRDRÓB / KLOZIT|B1|👗|Hang your coat in the wardrobe. (US: closet)
+autumn term / fall semester|őszi félév|ÓTÖM TÖRM / FÓL SZEMESZTÖ|B2|🍂|The autumn term starts in September.
+chemist's / drugstore|gyógyszertár, drogéria|KEMISZTSZ / DRAGSZTÓR|B1|💊|I'm going to the chemist's. (US: drugstore)
+postcode / zip code|irányítószám|PÓSZTKÓD / ZIP KÓD|B1|📮|What's your postcode? (US: zip code)
+CV / résumé|önéletrajz|SZÍ VÍ / REZJUMÉJ|B1|📄|Send us your CV. (US: résumé)
+garden / yard|kert|GÁRDN / JÁRD|A2|🌳|The kids are playing in the garden. (US: yard)
+single ticket / one-way ticket|egyirányú jegy|SZINGL TIKIT / VAN VÉJ TIKIT|A2|🎫|A single ticket to Leeds, please. (US: one-way)
+pram / stroller|babakocsi|PREM / SZTRÓLÖ|B1|👶|She pushed the pram to the park. (US: stroller)
+tin / can|konzerv(doboz)|TIN / KEN|A2|🥫|A tin of beans. (US: a can of beans)
+fortnight / two weeks|két hét|FÓRTNÁJT / TÚ VÍKSZ|B1|📅|We're going away for a fortnight. (US: two weeks)
 `;
