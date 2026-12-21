@@ -1,0 +1,25 @@
+// academic. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+analyse|elemez|ENÖLÁJZ|B2|🔬|We need to analyse the results carefully.
+hypothesis|hipotézis, feltevés|HÁJPOSZISZISZ|C1|💡|The experiment supports the hypothesis.
+significant|jelentős|SZIGNIFIKÖNT|B2|📊|There was a significant increase in sales.
+evidence|bizonyíték|EVIDENSZ|B2|🧾|There is no evidence that it works.
+research|kutatás|RISZÖRCS|B1|🔍|Recent research shows that sleep is vital.
+approach|megközelítés|EPRÓCS|B2|🧭|We need a different approach to the problem.
+assume|feltételez|ESZJÚM|B2|🤔|I assume you've read the report.
+conclude|következtet, befejez|KÖNKLÚD|B2|🏁|We can conclude that the plan failed.
+data|adatok|DÉJTÖ|B1|📈|The data was collected over five years.
+define|meghatároz, definiál|DIFÁJN|B2|📖|How would you define success?
+factor|tényező|FEKTÖ|B2|🔢|Cost is an important factor.
+indicate|jelez, mutat|INDIKÉJT|B2|👉|The figures indicate a fall in demand.
+interpret|értelmez|INTÖRPRIT|B2|🧠|How do you interpret this graph?
+method|módszer|MESZÖD|B1|🛠️|What method did you use?
+principle|elv|PRINSZIPL|B2|⚖️|It's a matter of principle.
+relevant|releváns, idevágó|RELEVÖNT|B2|🎯|That information isn't relevant.|irrelevant
+source|forrás|SZÓRSZ|B2|📚|Always check your sources.
+theory|elmélet|SZÍÖRI|B1|🧪|In theory, it should work.
+consistent|következetes|KÖNSZISZTÖNT|C1|🔁|The results are consistent with earlier studies.|inconsistent
+derive|ered, származtat|DIRÁJV|C1|🌱|Many English words derive from Latin.
+empirical|tapasztalati, empirikus|IMPIRIKÖL|C1|🔬|There's no empirical evidence for it.
+framework|keret(rendszer)|FRÉJMVÖRK|C1|🏗️|The study uses a theoretical framework.
+`;

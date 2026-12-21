@@ -1,0 +1,25 @@
+// debate. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+argue that|amellett érvel, hogy|ÁRGJÚ DZSET|B2|🗣️|Some people argue that money can't buy happiness.
+point of view|nézőpont|POJNT OV VJÚ|B1|👁️|From my point of view, it's unfair.
+pros and cons|előnyök és hátrányok|PRÓZ END KONZ|B1|⚖️|Let's look at the pros and cons.
+convince|meggyőz|KÖNVINSZ|B2|🤝|She convinced me to come.
+persuade|rábeszél|PÖRSZVÉJD|B2|🗨️|I persuaded him to stay.
+counter-argument|ellenérv|KAUNTÖ ÁRGJUMENT|C1|🔄|Consider the main counter-argument.
+justify|igazol, megindokol|DZSASZTIFÁJ|B2|✅|How can you justify the cost?
+it could be argued that|lehet amellett érvelni, hogy|IT KUD BÍ ÁRGJÚD DZSET|C1|💬|It could be argued that tests are useless.
+there is no doubt that|kétségtelen, hogy|DZSER IZ NÓ DAUT DZSET|B2|💯|There is no doubt that smoking is harmful.
+critics claim|a kritikusok szerint|KRITIKSZ KLÉJM|C1|🧐|Critics claim the plan is too expensive.
+undeniable|tagadhatatlan|ANDINÁJÖBL|C1|🔒|It's an undeniable fact.
+valid point|jogos érv|VELID POJNT|B2|☝️|That's a valid point.
+take into account|figyelembe vesz|TÉJK INTU EKAUNT|B2|📋|We must take costs into account.
+outweigh|felülmúl (súlyban)|AUTVÉJ|C1|⚖️|The benefits outweigh the risks.
+on balance|mindent egybevetve|ON BELÖNSZ|C1|⚖️|On balance, I think it's a good idea.
+controversial|vitatott, ellentmondásos|KONTRÖVÖRSL|B2|🔥|It's a controversial topic.
+compromise|kompromisszum|KOMPRÖMÁJZ|B2|🤝|We reached a compromise.
+objection|kifogás, ellenvetés|ÖBDZSEKSN|C1|✋|Are there any objections?
+in conclusion|összegzésként|IN KÖNKLÚZSN|B1|🏁|In conclusion, both sides have a point.
+I'd like to challenge that.|Ezt szeretném megkérdőjelezni.|ÁJD LÁJK TU CSELINDZS DZSET|C1|🥊|I'd like to challenge that idea.
+weigh up|mérlegel|VÉJ AP|B2|⚖️|Weigh up the options before you decide.
+make a case for|érvel valami mellett|MÉJK E KÉJSZ FÓR|C1|📢|She made a strong case for change.
+`;
