@@ -92,13 +92,19 @@ export function createTeacher(el, { title = '' } = {}) {
             <text x="${BOARD.x + 22}" y="${LINE_Y[i]}" font-size="${i === 0 && cls === 'title' ? 30 : 27}" clip-path="url(#${cid})" ${cls === 'title' ? 'fill="#ffe08a"' : ''}>${Tspans(text)}</text>`;
         board.appendChild(g);
         const rect = g.querySelector('rect'), t = g.querySelector('text');
+        // ha nem fer ki a tablara, kisebb betuvel irja
+        try {
+            const max = BOARD.w - 40, len = t.getComputedTextLength();
+            if (len > max) t.setAttribute('font-size', Math.max(15, Math.floor(Number(t.getAttribute('font-size')) * max / len)));
+        } catch (e) { /* meg nincs a lapon */ }
         return { g, rect, t, text };
     };
     const Width = (ln) => { try { return Math.min(BOARD.w - 30, ln.t.getComputedTextLength() + 8); } catch (e) { return 200; } };
 
     // letorles: csak a cim marad fent
     function Clear() {
-        gen++; board.innerHTML = ''; lines = []; writing = null; pointing = null;
+        gen++; board.innerHTML = ''; lines = []; pointing = null;
+        if (writing) { const r = writing.res; writing = null; r(); }
         if (title) { const ln = Line(0, title, 'title'); ln.rect.setAttribute('width', BOARD.x + BOARD.w); lines.push(ln); }
     }
     // azonnal felrajzolja a sorokat (ugraskor)

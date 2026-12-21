@@ -155,7 +155,12 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
                 if (my !== token) return;
                 if (p.lang === 'pause') { await Think(p.ms, my); continue; }
                 if (p.lang === 'board') { tch && tch.write(p.text, p.text.length * 85 / rate); continue; }
-                if (p.lang === 'point') { tch && tch.point(p.n); continue; }
+                if (p.lang === 'point') {
+                    tch && tch.point(p.n);
+                    const nx = segs[i].parts[segs[i].parts.indexOf(p) + 1];
+                    if (nx && nx.lang === 'point') await new Promise(r => setTimeout(r, 1300 / rate));
+                    continue;
+                }
                 if (p.lang === 'clr') { tch && tch.clear(); continue; }
                 await Speak(p, my);
             }
@@ -164,7 +169,7 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
             if (my !== token) return;
             i++;
         }
-        if (i >= segs.length) { playing = false; i = 0; Show(); tch && tch.freeze(true); pos.textContent = 'Vége. Újra meghallgathatod.'; bar.style.width = '100%'; if (active === ctl) active = null; }
+        if (i >= segs.length) { playing = false; i = 0; Show(); tch && tch.quiet(); pos.textContent = 'Vége. Újra meghallgathatod.'; bar.style.width = '100%'; if (active === ctl) active = null; }
     };
     const Halt = () => { token++; if (can) speechSynthesis.cancel(); };
     const Play = () => {
