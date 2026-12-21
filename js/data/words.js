@@ -1,5 +1,5 @@
 import { LIBRARY_VOCAB } from './library.js';
-import { BOOK_VOCAB } from './books/index.js';
+import { loadBooks } from './books/load.js';
 // Alap szotar: angol | magyar jelentes | magyaros kiejtes | szint
 // Ezekre azonnal (AI nelkul) van jelentes es pontos kiejtes. Bovitheto.
 const RAW = `
@@ -268,7 +268,10 @@ for (const line of RAW.trim().split('\n')) {
 }
 
 // az olvasokonyvtar kulcsszavai (az alapszotarat nem irjak felul)
-for (const v of [...LIBRARY_VOCAB, ...BOOK_VOCAB]) if (!MAP.has(v.en.toLowerCase())) MAP.set(v.en.toLowerCase(), v);
+const AddVocab = list => { for (const v of list) if (!MAP.has(v.en.toLowerCase())) MAP.set(v.en.toLowerCase(), v); };
+AddVocab(LIBRARY_VOCAB);
+// a konyvek szoszedete a hatterben jon (nem tartja fel az oldal betolteset; ha nem sikerul, a szokartya enelkul is mukodik)
+setTimeout(() => loadBooks().then(m => AddVocab(m.BOOK_VOCAB)).catch(() => {}), 1500);
 
 // ragozott alakokbol is probal (books -> book, worked -> work, going -> go)
 export function lookupWord(raw) {
