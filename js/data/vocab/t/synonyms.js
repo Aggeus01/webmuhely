@@ -1,0 +1,25 @@
+// synonyms. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+big – large – huge|nagy – nagy – hatalmas|BIG / LÁRDZS / HJÚDZS|B1|🐘|A big house, a large company, a huge mistake.
+small – little – tiny|kicsi – kis – parányi|SZMÓL / LITL / TÁJNI|A2|🐜|A small car, a little boy, a tiny insect.
+happy – glad – delighted|boldog – örül – el van ragadtatva|HEPI / GLED / DILÁJTID|B1|😊|I'm glad you came. She was delighted.
+sad – unhappy – miserable|szomorú – boldogtalan – nyomorult|SZED / ANHEPI / MIZÖRÖBL|B1|😢|He looked miserable in the rain.
+angry – annoyed – furious|mérges – bosszús – dühös|ENGRI / ENOJD / FJÚRIÖSZ|B1|😠|I was annoyed, then furious.
+tired – sleepy – exhausted|fáradt – álmos – kimerült|TÁJÖD / SZLÍPI / IGZÓSZTID|B1|😴|After the marathon I was exhausted.
+clever – smart – brilliant|okos – okos – zseniális|KLEVÖ / SZMÁRT / BRILJÖNT|B1|🧠|She's a brilliant scientist.
+beautiful – pretty – gorgeous|gyönyörű – csinos – pazar|BJÚTIFUL / PRITI / GÓRDZSÖSZ|B1|😍|What a gorgeous view!
+start – begin – launch|kezd – kezd – elindít|SZTÁRT / BIGIN / LÓNCS|B1|🚀|They launched a new product.
+look – stare – glance|néz – bámul – rápillant|LUK / SZTER / GLÁNSZ|B2|👀|He glanced at his watch.
+walk – stroll – march|sétál – sétálgat – menetel|VÓK / SZTRÓL / MÁRCS|B2|🚶|We strolled along the river.
+say – whisper – shout|mond – suttog – kiabál|SZÉJ / VISZPÖ / SAUT|A2|🗣️|Don't shout, just whisper.
+laugh – giggle – chuckle|nevet – kuncog – kuncog (halkan)|LÁF / GIGL / CSAKL|B2|😂|The girls giggled at the back.
+cry – sob – weep|sír – zokog – sír (irodalmi)|KRÁJ / SZOB / VÍP|C1|😭|She sobbed all night.
+eat – nibble – devour|eszik – csipeget – fal|ÍT / NIBL / DIVAUÖ|C1|🍽️|He devoured the pizza.
+cold – chilly – freezing|hideg – hűvös – fagyos|KÓLD / CSILI / FRÍZING|B1|🥶|It's chilly today, freezing tomorrow.
+hot – warm – boiling|forró – meleg – tűzforró|HOT / VÓRM / BOJLING|A2|🥵|The soup is boiling hot.
+old – elderly – ancient|öreg – idős – ősi|ÓLD / ELDÖLI / ÉJNSÖNT|B1|🏛️|An ancient temple.
+rich – wealthy – loaded|gazdag – tehetős – pénzes (szleng)|RICS / VELSZI / LÓDID|C1|💰|His family is loaded.
+important – essential – crucial|fontos – nélkülözhetetlen – döntő|IMPÓRTÖNT / ISZENSL / KRÚSL|B2|🔑|Water is essential.
+strange – odd – weird|furcsa – különös – fura|SZTRÉJNDZS / OD / VÍRD|B1|🤨|That's weird!
+quick – fast – rapid|gyors – gyors – sebes|KVIK / FÁSZT / REPID|B2|⚡|Rapid growth.
+`;
