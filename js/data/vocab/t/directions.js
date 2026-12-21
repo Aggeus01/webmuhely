@@ -30,4 +30,16 @@ Go along this street.|Menjen végig ezen az utcán.|GÓ ELONG DZISZ SZTRÍT|A2|�
 It's just around the corner.|Itt van a sarkon túl.|ITSZ DZSASZT ERAUND DZE KORNER|B1|↪️|The shop is just around the corner.
 Keep going until you see ...|Menjen tovább, amíg nem lát ...|KÍP GÓING ANTIL JÚ SZÍ|B1|👀|Keep going until you see a big park.
 How far is it?|Milyen messze van?|HAU FÁR IZ IT|A1|📏|How far is it to the beach?
+Turn back.|Forduljon vissza.|TÖRN BEK|A2|↩️|You've gone too far. Turn back.
+at the traffic lights|a lámpánál|ET DZSE TREFIK LÁJTSZ|A2|🚦|Turn left at the traffic lights.
+between the bank and the café|a bank és a kávézó között|BITVÍN DZSE BENK END DZSE KEFÉJ|A2|🏦|The post office is between the bank and the café.
+behind the station|az állomás mögött|BIHÁJND DZSE SZTÉJSN|A2|🚉|The car park is behind the station.
+It's on the second floor.|A második emeleten van.|ITSZ ON DZSE SZEKEND FLÓR|A2|🏢|The toilets are on the second floor.
+Take the lift.|Menjen lifttel.|TÉJK DZSE LIFT|A2|🛗|Take the lift to the fifth floor.
+Go down the stairs.|Menjen le a lépcsőn.|GÓ DAUN DZSE SZTERZ|A2|🪜|Go down the stairs and turn right.
+It's within walking distance.|Gyalog is elérhető.|ITSZ VIDZSIN VÓKING DISZTENSZ|B1|🚶|The beach is within walking distance.
+Can I walk there?|Oda lehet gyalog menni?|KEN ÁJ VÓK DZSER|A2|👣|Can I walk there or should I take a taxi?
+crossroads|kereszteződés|KROSZRÓDZ|B1|✖️|Turn right at the crossroads.
+I'm looking for ...|... keresek.|ÁJM LUKING FÓR|A2|🔍|Excuse me, I'm looking for the museum.
+Get off at the third stop.|A harmadik megállónál szálljon le.|GET OF ET DZSE TÖRD SZTOP|A2|🚏|Take bus 7 and get off at the third stop.
 `;

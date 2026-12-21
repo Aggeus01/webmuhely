@@ -31,4 +31,16 @@ windscreen wiper|ablaktörlő|VINDSZKRÍN VÁJPER|B2|🌧️|Turn on the windscr
 horn|duda|HORN|B1|📯|Don't use the horn at night.
 car wash|autómosó|KÁR VOS|A2|🧽|Take the car to the car wash.
 learner driver|tanuló vezető|LÖRNER DRÁJVER|B1|🔰|A learner driver.
+driving licence|jogosítvány|DRÁJVING LÁJSZENSZ|A2|🪪|I got my driving licence when I was 18.
+pedestrian crossing|gyalogátkelő|PEDESZTRIÖN KROSZING|B1|🚸|Stop at the pedestrian crossing.
+one-way street|egyirányú utca|VAN VÉJ SZTRÍT|B1|⬆️|You can't turn here, it's a one-way street.
+speed camera|traffipax|SZPÍD KEMRÖ|B1|📸|Slow down, there's a speed camera.
+fine|bírság|FÁJN|B1|💸|He got a fine for speeding.
+headlights|fényszóró|HEDLÁJTSZ|B1|💡|Turn on your headlights, it's getting dark.
+boot|csomagtartó|BÚT|A2|🚗|Put the suitcases in the boot.
+bonnet|motorháztető|BONIT|B1|🚘|Open the bonnet and check the oil.
+change gear|sebességet vált|CSÉJNDZS GÍR|B1|⚙️|Change gear before the hill.
+toll|útdíj|TÓL|B1|🛣️|You have to pay a toll on this motorway.
+sat nav|navigáció (GPS)|SZET NEV|B1|🗺️|The sat nav took us the wrong way.
+drink-driving|ittas vezetés|DRINK DRÁJVING|B2|🍺|Drink-driving is a serious crime.
 `;
