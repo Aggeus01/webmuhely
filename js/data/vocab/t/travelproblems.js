@@ -24,4 +24,16 @@ I feel ill.|Rosszul vagyok.|ÁJ FÍL IL|A2|🤒|I feel ill. Is there a pharmacy?
 We've been overcharged.|Túlszámláztak minket.|VÍV BÍN ÓVERCSÁRDZSD|C1|💸|I think we've been overcharged.
 Can you help us, please?|Tudna segíteni?|KEN JÚ HELP ASZ PLÍZ|A1|🆘|Excuse me, can you help us, please?
 My suitcase is damaged.|Megsérült a bőröndöm.|MÁJ SZÚTKÉJSZ IZ DEMIDZSD|B1|🧳|My suitcase is damaged.
+My luggage hasn't arrived.|Nem érkezett meg a csomagom.|MÁJ LAGIDZS HEZNT ERÁJVD|B1|🧳|My luggage hasn't arrived from Paris.
+I've missed my connection.|Lekéstem a csatlakozást.|ÁJV MISZT MÁJ KONEKSN|B1|✈️|I've missed my connection in Frankfurt.
+Where is the nearest hospital?|Hol van a legközelebbi kórház?|VER IZ DZSE NÍRESZT HOSZPITL|A2|🏥|Excuse me, where is the nearest hospital?
+I've been bitten by a dog.|Megharapott egy kutya.|ÁJV BÍN BITN BÁJ E DOG|B1|🐕|I've been bitten by a dog on the beach.
+I've got sunburn.|Leégtem.|ÁJV GOT SZANBÖRN|A2|☀️|I've got terrible sunburn on my back.
+The air conditioning is broken.|Elromlott a légkondi.|DZSI ER KONDISNING IZ BRÓKN|B1|❄️|The air conditioning is broken and it's 35 degrees.
+I've got a flat tyre.|Defektem van.|ÁJV GOT E FLET TÁJÖ|B1|🛞|I've got a flat tyre on the motorway.
+We've run out of petrol.|Kifogyott a benzinünk.|VÍV RAN AUT OV PETRÖL|B1|⛽|We've run out of petrol in the middle of nowhere.
+Can you call a taxi for me?|Hívna nekem egy taxit?|KEN JÚ KÓL E TEKSZI FÓR MÍ|A2|🚕|Can you call a taxi for me, please?
+I need a translator.|Tolmácsra van szükségem.|ÁJ NÍD E TRENSZLÉJTÖ|B1|🗣️|I need a translator at the police station.
+Our booking was cancelled.|Törölték a foglalásunkat.|AUÖ BUKING VOZ KENSZLD|B1|📅|Our booking was cancelled without warning.
+I've left my bag on the train.|A vonaton hagytam a táskámat.|ÁJV LEFT MÁJ BEG ON DZSE TRÉJN|A2|👜|I've left my bag on the train to Oxford.
 `;

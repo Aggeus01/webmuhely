@@ -27,4 +27,16 @@ Can you ever forgive me?|Meg tudsz valaha bocsátani?|KEN JÚ EVER FORGIV MÍ|B2
 It's no big deal.|Nem nagy ügy.|ITSZ NÓ BIG DÍL|B1|🤷|Don't worry, it's no big deal.
 Thanks for everything.|Köszönök mindent.|TENKSZ FOR EVRITING|A2|💐|Thanks for everything!
 You shouldn't have!|Nem kellett volna! (ajándéknál)|JÚ SUDNT HEV|B2|🎁|A present for me? You shouldn't have!
+I'm terribly sorry.|Borzasztóan sajnálom.|ÁJM TERIBLI SZORI|B1|😞|I'm terribly sorry about your vase.
+Sorry I'm late.|Bocs, hogy késtem.|SZORI ÁJM LÉJT|A1|⏰|Sorry I'm late, the bus didn't come.
+I hope you're not upset.|Remélem, nem haragszol.|ÁJ HÓP JÚR NOT APSZET|B1|🙁|I hope you're not upset with me.
+I shouldn't have said that.|Ezt nem kellett volna mondanom.|ÁJ SUDNT HEV SZED DZSET|B1|🤐|I'm sorry, I shouldn't have said that.
+Never mind.|Sebaj. / Nem számít.|NEVÖ MÁJND|A2|🙂|Never mind, we can try again tomorrow.
+Thanks for your help.|Köszönöm a segítséged.|TENKSZ FÓR JÓR HELP|A1|🤝|Thanks for your help with the move.
+That's really thoughtful of you.|Ez igazán figyelmes tőled.|DZSETSZ RÍLI TÓTFUL OV JÚ|B2|💐|Flowers? That's really thoughtful of you.
+I can't thank you enough.|Nem tudom eléggé megköszönni.|ÁJ KÁNT TENK JÚ INAF|B1|🙏|I can't thank you enough for your support.
+Apology accepted.|Bocsánatkérés elfogadva.|EPOLEDZSI EKSZEPTID|B1|🤝|Apology accepted. Let's forget it.
+I didn't realise.|Nem tudtam. / Nem vettem észre.|ÁJ DIDNT RÍELÁJZ|B1|😳|Sorry, I didn't realise you were busy.
+I'm sorry for your loss.|Részvétem.|ÁJM SZORI FÓR JÓR LOSZ|B1|🕊️|I'm so sorry for your loss.
+Pardon?|Tessék? (nem hallottam)|PÁRDN|A1|👂|Pardon? Could you say that again?
 `;

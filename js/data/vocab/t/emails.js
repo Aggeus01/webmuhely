@@ -26,4 +26,16 @@ Please see below.|Lásd lent.|PLÍZ SZÍ BILÓ|B1|⬇️|Please see below for de
 Speak soon,|Hamarosan beszélünk,|SZPÍK SZÚN|A2|📞|Speak soon, Zoli
 I'd appreciate your help.|Hálás lennék a segítségért.|ÁJD EPRÍSIÉJT JOR HELP|B2|🙏|I'd appreciate your help with this.
 Apologies for any confusion.|Elnézést a félreértésért.|EPOLODZSIZ FOR ENI KONFJÚZSÖN|C1|🌀|Apologies for any confusion.
+I hope this email finds you well.|Remélem, jól van.|ÁJ HÓP DZSISZ ÍMÉJL FÁJNDZ JÚ VEL|B1|📧|I hope this email finds you well.
+I'm writing on behalf of ...|... nevében írok.|ÁJM RÁJTING ON BIHÁF OV|B2|✍️|I'm writing on behalf of my manager.
+Please find attached ...|Mellékelten küldöm ...|PLÍZ FÁJND ETECST|B1|📎|Please find attached the report.
+I would be grateful if you could ...|Hálás lennék, ha ...|ÁJ VUD BÍ GRÉJTFUL IF JÚ KUD|B2|🙏|I would be grateful if you could reply by Friday.
+Just to remind you that ...|Csak emlékeztetném, hogy ...|DZSASZT TU RIMÁJND JÚ DZSET|B1|⏰|Just to remind you that the meeting is tomorrow.
+Please don't hesitate to contact me.|Forduljon hozzám bizalommal.|PLÍZ DÓNT HEZITÉJT TU KONTEKT MÍ|B2|📞|Please don't hesitate to contact me if you need anything.
+Thanks in advance.|Előre is köszönöm.|TENKSZ IN EDVÁNSZ|B1|👍|Thanks in advance for your help.
+Best wishes,|Üdvözlettel,|BESZT VISIZ|A2|💌|Best wishes, Anna
+Yours sincerely,|Tisztelettel (név ismeretében),|JÓRZ SZINSZÍRLI|B1|🖋️|Yours sincerely, Peter Brown
+Yours faithfully,|Tisztelettel (név nélkül),|JÓRZ FÉJTFULI|B1|🖋️|Dear Sir or Madam, ... Yours faithfully
+I'm sorry for any inconvenience.|Elnézést a kellemetlenségért.|ÁJM SZORI FÓR ENI INKONVÍNIENSZ|B2|😔|I'm sorry for any inconvenience this may cause.
+To whom it may concern,|Az illetékesnek,|TU HÚM IT MÉJ KONSZÖRN|B2|📄|To whom it may concern, I am writing to recommend ...
 `;

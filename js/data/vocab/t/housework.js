@@ -29,4 +29,16 @@ defrost the freezer|leolvasztja a fagyasztót|DIFROSZT DZE FRÍZER|C1|🧊|We de
 clean the windows|ablakot pucol|KLÍN DZE VINDÓZ|A2|🪟|I clean the windows in spring.
 fold the clothes|összehajtja a ruhát|FÓLD DZE KLÓDZ|B1|👕|Fold the clothes and put them away.
 house-proud|takarításmániás|HAUSZ PRAUD|C1|🏡|My aunt is very house-proud.
+iron the clothes|kivasalja a ruhákat|ÁJÖN DZSE KLÓDZSZ|A2|👕|I iron the clothes on Sunday evening.
+do the washing-up|elmosogat|DU DZSE VOSING AP|A2|🍽️|It's your turn to do the washing-up.
+vacuum cleaner|porszívó|VEKJUÖM KLÍNÖ|A2|🧹|The vacuum cleaner is in the cupboard.
+clean the bathroom|kitakarítja a fürdőszobát|KLÍN DZSE BÁSZRÚM|A2|🛁|I clean the bathroom every Saturday.
+set the table|megteríti az asztalt|SZET DZSE TÉJBL|A2|🍴|Can you set the table for dinner?
+clear the table|leszedi az asztalt|KLÍR DZSE TÉJBL|A2|🧽|After dinner, the kids clear the table.
+sort the recycling|szétválogatja a szelektív hulladékot|SZÓRT DZSE RÍSZÁJKLING|B1|♻️|We sort the recycling into paper, glass and plastic.
+cobweb|pókháló|KOBVEB|B1|🕸️|There are cobwebs in the corner of the ceiling.
+duster|portörlő rongy|DASZTÖ|B1|🧽|Pass me the duster, please.
+rubber gloves|gumikesztyű|RABÖ GLAVZ|B1|🧤|Wear rubber gloves when you clean the oven.
+messy|rendetlen|MESZI|A2|🌪️|His room is always messy.|tidy
+it's my turn|én jövök (a sorban)|ITSZ MÁJ TÖRN|A2|🔄|It's my turn to cook tonight.
 `;

@@ -24,4 +24,16 @@ This is the third time ...|Ez már a harmadik alkalom ...|DZISZ IZ DZE TÖRD TÁ
 I would like an apology.|Bocsánatkérést szeretnék.|ÁJ VUD LÁJK EN EPOLODZSI|B2|🙇|I would like an apology from the manager.
 The staff were rude.|A személyzet udvariatlan volt.|DZE SZTÁF VÖR RÚD|B1|😤|The staff were very rude.
 It's not good enough.|Ez nem elég jó.|ITSZ NOT GUD INAF|B1|👎|I'm sorry, but it's not good enough.
+The service was very slow.|A kiszolgálás nagyon lassú volt.|DZSE SZÖRVISZ VOZ VERI SZLÓ|A2|🐢|The service was very slow and nobody apologised.
+I've been charged twice.|Kétszer vontak le tőlem.|ÁJV BÍN CSÁRDZSD TVÁJSZ|B1|💳|I've been charged twice for the same room.
+The heating doesn't work.|Nem működik a fűtés.|DZSE HÍTING DAZNT VÖRK|A2|🥶|The heating doesn't work in our room.
+I'd like to cancel my order.|Szeretném lemondani a rendelésemet.|ÁJD LÁJK TU KENSZL MÁJ ÓRDÖ|B1|❌|I'd like to cancel my order, please.
+Nobody answered my emails.|Senki nem válaszolt az e-mailjeimre.|NÓBADI ÁNSZÖD MÁJ ÍMÉJLZ|B1|📧|Nobody answered my emails for two weeks.
+I demand a full refund.|Teljes visszatérítést követelek.|ÁJ DIMÁND E FUL RÍFAND|B2|💰|I demand a full refund for the cancelled trip.
+It's still under guarantee.|Még garanciális.|ITSZ SZTIL ANDÖ GERENTÍ|B1|📜|It's still under guarantee, so it should be free.
+The description was misleading.|A leírás félrevezető volt.|DZSE DISZKRIPSN VOZ MISZLÍDING|B2|🤥|The description on the website was misleading.
+I'd like to speak to someone in charge.|Egy felelős személlyel szeretnék beszélni.|ÁJD LÁJK TU SZPÍK TU SZAMVAN IN CSÁRDZS|B1|👔|I'd like to speak to someone in charge, please.
+I'm writing to complain about ...|Azért írok, hogy panaszt tegyek ... miatt.|ÁJM RÁJTING TU KOMPLÉJN EBAUT|B1|✍️|I'm writing to complain about the noise.
+I look forward to hearing from you.|Várom válaszát.|ÁJ LUK FÓRVÖD TU HÍRING FROM JÚ|B1|📬|I look forward to hearing from you soon.
+compensation|kártérítés|KOMPENSZÉJSN|B2|💶|We asked for compensation for the delay.
 `;

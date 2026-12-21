@@ -29,4 +29,16 @@ adopt a pet|örökbe fogad egy állatot|EDOPT E PET|B1|🏠|We adopted a cat fro
 pet owner|gazdi|PET ÓNER|B1|🧑|Pet owners must clean up after their dogs.
 bowl|tál|BÓL|A2|🥣|Fill the dog's bowl.
 cuddle|összebújik, ölelget|KADL|B1|🤗|The cat loves to cuddle.
+hamster|hörcsög|HEMSZTÖ|A1|🐹|Our hamster sleeps all day.
+guinea pig|tengerimalac|GINI PIG|A2|🐹|My sister has two guinea pigs.
+parrot|papagáj|PERÖT|A1|🦜|The parrot can say 'hello'.
+tortoise|teknős (szárazföldi)|TÓRTÖSZ|A2|🐢|Our tortoise is fifty years old.
+puppy|kiskutya|PAPI|A1|🐶|We've got a new puppy.
+kitten|kiscica|KITN|A1|🐱|The kitten is playing with a ball.
+breed|fajta|BRÍD|B1|🐕|What breed is your dog?
+fur|bunda, szőr|FÖR|A2|🐾|The cat's fur is very soft.
+paw|mancs|PÓ|A2|🐾|The dog gave me its paw.
+tail|farok|TÉJL|A1|🐕|The dog is wagging its tail.
+take the dog for a walk|elviszi sétálni a kutyát|TÉJK DZSE DOG FÓR E VÓK|A2|🦮|I take the dog for a walk every morning.
+look after a pet|gondoz egy háziállatot|LUK ÁFTÖ E PET|A2|❤️|Can you look after our cat while we're away?
 `;
