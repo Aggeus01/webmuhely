@@ -1,0 +1,25 @@
+// weatherphr. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+It's pouring down.|Zuhog az eső.|ITSZ PÓRING DAUN|B1|🌧️|Take an umbrella, it's pouring down.
+It's clearing up.|Kitisztul az ég.|ITSZ KLÍRING AP|B1|🌤️|Look, it's clearing up.
+It's drizzling.|Szemerkél az eső.|ITSZ DRIZLING|B2|🌦️|It's only drizzling, we can go out.
+It's boiling today.|Kánikula van ma.|ITSZ BOJLING TUDÉJ|B1|🥵|It's boiling today, let's go swimming.
+It's freezing cold.|Fagyos hideg van.|ITSZ FRÍZING KÓLD|A2|🥶|Wear a hat, it's freezing cold.
+What's the forecast for tomorrow?|Mit mond az előrejelzés holnapra?|VOTSZ DZSE FÓRKÁSZT FÓR TUMORÓ|B1|📺|What's the forecast for tomorrow?
+It's supposed to rain.|Állítólag esni fog.|ITSZ SZÖPÓZD TU RÉJN|B1|☔|It's supposed to rain this afternoon.
+There's a storm coming.|Vihar közeleg.|DZSERZ E SZTÓRM KAMING|B1|⛈️|Close the windows, there's a storm coming.
+It's a bit chilly.|Kicsit hűvös van.|ITSZ E BIT CSILI|B1|🧥|It's a bit chilly this morning.
+It's very humid.|Nagyon párás az idő.|ITSZ VERI HJÚMID|B2|💦|It's very humid in Budapest in July.
+The sun's come out.|Kisütött a nap.|DZSE SZANZ KAM AUT|A2|☀️|Great, the sun's come out!
+It's getting dark.|Sötétedik.|ITSZ GETING DÁRK|A2|🌆|It's getting dark, let's go home.
+I got soaked.|Bőrig áztam.|ÁJ GOT SZÓKT|B1|💧|I forgot my umbrella and got soaked.
+What a lovely day!|Milyen szép nap!|VOT E LAVLI DÉJ|A2|🌞|What a lovely day for a picnic!
+It's windy.|Fúj a szél.|ITSZ VINDI|A1|💨|It's windy, hold your hat!
+It's foggy.|Ködös az idő.|ITSZ FOGI|A2|🌫️|Drive carefully, it's foggy.
+The roads are icy.|Jegesek az utak.|DZSE RÓDZ Á ÁJSZI|B1|🧊|The roads are icy this morning.
+It's snowing heavily.|Erősen havazik.|ITSZ SZNÓING HEVILI|B1|❄️|It's snowing heavily in the mountains.
+a heatwave|hőség, hőhullám|E HÍTVÉJV|B1|🔥|There's a heatwave in southern Europe.
+It's mild for December.|Enyhe az idő decemberhez képest.|ITSZ MÁJLD FÓR DISZEMBÖ|B2|🌡️|It's mild for December.
+It looks like rain.|Esőre áll.|IT LUKSZ LÁJK RÉJN|B1|🌥️|It looks like rain. Bring a jacket.
+Lovely weather for ducks!|Kacsáknak való idő! (tréfás)|LAVLI VEDZSÖ FÓR DAKSZ|C1|🦆|Lovely weather for ducks, isn't it?
+`;

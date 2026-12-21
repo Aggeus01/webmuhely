@@ -21,5 +21,5 @@ folk dance|néptánc|FÓK DÁNSZ|B1|💃|My sister learns folk dance.
 embroidery|hímzés|IMBROJDÖRI|B2|🧵|Kalocsa embroidery has bright flowers.
 wine region|borvidék|VÁJN RÍDZSÖN|B1|🍷|Tokaj is a famous wine region.
 Hungarian is hard to learn.|A magyart nehéz megtanulni.|HANGERIÖN IZ HÁRD TU LÖRN|A2|🗣️|Many foreigners say Hungarian is hard to learn.
-I'm from Hungary.|Magyarországról jöttem.|ÁJM FROM HANGÖRI|A1|👋|Hi, I'm Dénes. I'm from Hungary.
+I'm from Hungary.|Magyarországról jöttem.|ÁJM FROM HANGÖRI|A1|👋|Hi, I'm Anna. I'm from Hungary.
 `;
