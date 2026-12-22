@@ -1,7 +1,8 @@
 // Hangos magyarazat a nyelvtan tanfolyam lepeseihez: beszelgetos, kozvetlen szoveg, mintha egy tanar mesélne.
 // Minden sor egy bekezdes; a {kapcsos zarojelben} levo reszt angol hang olvassa fel, a tobbit magyar hang.
 // [[3]] = gondolkodasi szunet masodpercben, miutan a tanar kerdezett valamit.
-// Tabla: [[b:szoveg]] felirja (*szo* = piros), [[p:2]] ramutat a 2. sorra (0 = cim), [[clr]] letorli.
+// Tabla: [[b:szoveg]] felirja (*szo* = piros), [[p:2]] ramutat a 2. sorra (0 = cim), [[clr]] letorli,
+// [[c:full:I do]] bogret rajzol (full / half / empty) felirattal.
 export const TALKS = {
     ps: [
         'Szia! Na, figyelj, most nem a táblázatot fogom felolvasni neked. Inkább elmondom, hogyan gondolkodik egy angol, amikor ezt az igeidőt használja. Jó?',
@@ -21,7 +22,13 @@ export const TALKS = {
         '[[p:3]] Úgy képzeld el, hogy az s betű egy kis csomag. Valakinek vinnie kell, de csak egy valaki viheti. Ha ott van a {does}, ő viszi. Ha nincs ott, az ige viszi.',
         '[[clr]] A kérdés is ugyanígy működik. Itt laksz? [[b:*Do* you live here?]] {Do you live here?} És ő itt lakik? [[3]] [[b:*Does* she live here?]] {Does she live here?} Látod, megint a {does} viszi az s-t, az ige meg alapalakban marad.',
         'Még egy apróság a végére. Amikor elmondod, milyen gyakran csinálsz valamit, mondjuk mindig, általában, soha, ezek a szavak az ige elé kerülnek. [[b:I *always* drink coffee]] {I always drink coffee in the morning.} Mindig kávét iszom reggel.',
+        '[[clr]] Most mutatok egy képet, ami az egész angol igeidő-rendszer kulcsa. Képzelj el egy bögre teát. [[b:Hol vagy a cselekvéshez képest?]] Az a kérdés: hol vagy te a cselekvéshez képest?',
+        'Ha a bögre tele van, a cselekvést kívülről, egészben nézed, mint egy tényt vagy egy szokást. Reggelente teát iszom: [[c:full:I *do*]] {I drink tea every morning.} Ez az egyszerű jelen, és a segítője a {do}.',
+        'Ha a bögre félig van, akkor éppen benne vagy, most iszod: [[c:half:I *am*]] {I\'m drinking tea.} Ez a folyamatos jelen, a segítője az {am}. Ezt a következő leckékben alaposan megnézzük.',
+        'Ha pedig üres, akkor már kész vagy, és az eredmény most ott van előtted: egy üres bögre. [[c:empty:I *have*]] {I\'ve drunk my tea.} Ez a befejezett jelen, a segítője a {have}.',
+        'Három segítő, három kép: {do, am, have.} Ha egy angol mondatot hallasz, kérdezd meg magadtól: hol a bögre? Tele, félig, vagy üres? [[3]]',
         '[[clr]] Na, foglaljuk össze, ahogy egy barátnak mondanám. [[b:I / you / we / they work]] [[b:he / she / it work*s*]] [[b:*don’t* / *doesn’t* + ige]] [[b:*Do* / *Does* ... ?]] Az egyszerű jelen az, ami általában igaz rád. Az ige alapalakban van, kivéve harmadik személyben, ahol kap egy s-t. Tagadáshoz és kérdéshez kell a {do} vagy a {does}. És az alany mindig ott van.',
+        'Egy tipp a gyakorláshoz: ma, amikor csinálsz valamit, mondd el magadban angolul. Ne magyarból fordíts, hanem nézd, amit csinálsz, és mondd ki: {I make coffee every morning. Now I\'m making coffee.} Így az angol nem fordítás lesz, hanem a te hangod.',
         'Ennyi. Most próbáld ki a feladatokban, és ha valami nem megy, nyugodtan hallgasd meg újra.'
     ],
     be: [
@@ -78,6 +85,7 @@ export const TALKS = {
         'Ha éppen most történik, akkor így mondja: [[b:I’*m* cook*ing*.]] {I\'m cooking.} Hallod? Két rész van benne. Az elején a lenni ige, {I\'m}, a végén pedig az ige, egy {i n g} véggel: {cooking.} [[b:am / is / are + ige*-ing*]]',
         'Próbáld ki: éppen olvasok. [[3]] {I\'m reading.} És: éppen tévét néz. [[4]] [[b:She’*s* watch*ing* TV.]] {She\'s watching TV.} Látod, a lenni ige igazodik az alanyhoz, ahogy tanultuk: {am, is, are.}',
         '[[clr]] Most hasonlítsuk össze a kettőt, mert ez a lényeg. [[b:I work in an office.  (általában)]] {I work in an office.} Ez a munkám, általában így van. [[b:I’m working from home today.  (most)]] {I\'m working from home today.} Ma, most éppen otthonról dolgozom. Kivételes, ideiglenes dolog.',
+        '[[clr]] Emlékszel a bögrére? [[c:full:I do]] A tele bögre az egyszerű jelen. [[c:half:I *am*]] A folyamatos jelen a félig teli bögre: éppen iszol belőle, benne vagy a cselekvésben. {I\'m drinking.} Most éppen.',
         'Egy kép, ami segíthet: az egyszerű jelen olyan, mint egy fénykép az életedről. [[p:1]] A folyamatos jelen meg olyan, mint egy élő videó: most, ebben a pillanatban mi történik. [[p:2]]',
         '[[clr]] Jó hír: itt sem kell a {do}. A lenni ige van benne, és ő megoldja a tagadást meg a kérdést. Nem figyelsz: [[b:You *aren’t* listening.]] {You aren\'t listening.} Figyelsz? [[3]] [[b:*Are* you listening?]] {Are you listening?}',
         'És egy figyelmeztetés a végére. Vannak igék, amelyek nem cselekvést jelentenek, hanem állapotot. Például: tudni, szeretni, akarni, érteni. Ezek nem szeretik az {i n g} véget. [[b:I know  (nem: I’m knowing)]] Nem mondjuk, hogy {I\'m knowing}, hanem {I know.} Nem {I\'m wanting}, hanem {I want.}',
@@ -211,6 +219,7 @@ export const TALKS = {
         'Kezdjük egy helyzettel. Állsz az ajtó előtt, kotorászol a táskádban, és azt mondod: elvesztettem a kulcsom! Mikor vesztetted el? [[3]] Nem tudod, és nem is érdekes. Ami érdekes: most nincs meg, és nem tudsz bemenni.',
         'Ez a befejezett jelen lényege: valami a múltban történt, de a hangsúly a jelenen van, azon, hogy most mi a helyzet miatta. [[b:I’*ve lost* my keys.  (és most nincs meg!)]] {I\'ve lost my keys.}',
         'A képzése: {have} vagy {has}, és az ige harmadik alakja. [[b:have / has + 3. alak]] {I have worked. She has seen.}',
+        '[[clr]] Emlékszel a bögrére? [[c:full:I do]] [[c:half:I am]] [[c:empty:I *have*]] A befejezett jelen az üres bögre. Megittad a teát, és most az eredmény van előtted. {I\'ve drunk my tea.} Nem az számít, mikor ittad meg, hanem hogy most üres.',
         '[[clr]] Második helyzet: valaki megkérdezi, voltál-e már Londonban. Nem az érdekli, mikor, hanem hogy az életed során valaha. Ez is befejezett jelen: [[b:I’ve *been* to London.  (valaha, az életemben)]] {I\'ve been to London.} Ilyenkor jön a {ever} és a {never}: {Have you ever been to London?}',
         'Harmadik helyzet: tíz éve lakom itt. És most is itt lakom, ugye? Magyarul jelen idő. Angolul viszont, ha valami a múltban kezdődött és még most is tart, befejezett jelen: [[b:I’ve lived here *for* ten years.  (és még most is)]] {I\'ve lived here for ten years.}',
         '[[clr]] És most a legfontosabb határ, ezt jegyezd meg jól! Ha konkrét múltbeli időpontot mondasz, mint tegnap vagy tavaly, akkor már nem a jelen számít, hanem az a múltbeli pillanat. Ilyenkor egyszerű múlt kell.',
