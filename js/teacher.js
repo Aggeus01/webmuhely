@@ -1,5 +1,5 @@
 // Rajzolt tanar tablaval (SVG, ingyenes, a bongeszoben fut): besetal, beszed kozben mozog a szaja,
-// odamegy a tablahoz, kezirassal felirja a lenyeget, ramutat egy sorra. Ha a hang megall, o is megall.
+// odamegy a tablahoz, kezirassal felirja a lenyeget, bogret rajzol, ramutat egy sorra. Ha a hang megall, o is megall.
 import { Shape } from './avatar.js';
 
 const W = 640, H = 300;
@@ -92,19 +92,25 @@ export function createTeacher(el, { title = '' } = {}) {
             <text x="${BOARD.x + 22}" y="${LINE_Y[i]}" font-size="${i === 0 && cls === 'title' ? 30 : 27}" clip-path="url(#${cid})" ${cls === 'title' ? 'fill="#ffe08a"' : ''}>${Tspans(text)}</text>`;
         board.appendChild(g);
         const rect = g.querySelector('rect'), t = g.querySelector('text');
+        // ha nem fer ki a tablara, kisebb betuvel irja
+        try {
+            const max = BOARD.w - 40, len = t.getComputedTextLength();
+            if (len > max) t.setAttribute('font-size', Math.max(15, Math.floor(Number(t.getAttribute('font-size')) * max / len)));
+        } catch (e) { /* meg nincs a lapon */ }
         return { g, rect, t, text };
     };
     const Width = (ln) => { try { return Math.min(BOARD.w - 30, ln.t.getComputedTextLength() + 8); } catch (e) { return 200; } };
 
     // letorles: csak a cim marad fent
     function Clear() {
-        gen++; board.innerHTML = ''; lines = []; writing = null; pointing = null;
+        gen++; board.innerHTML = ''; lines = []; pointing = null; cups = 0;
+        if (writing) { const r = writing.res; writing = null; r(); }
         if (title) { const ln = Line(0, title, 'title'); ln.rect.setAttribute('width', BOARD.x + BOARD.w); lines.push(ln); }
     }
     // azonnal felrajzolja a sorokat (ugraskor)
     function Restore(list) {
         Clear();
-        list.forEach(c => { if (c.clr) { Clear(); return; } if (lines.length >= LINE_Y.length) Clear(); const ln = Line(lines.length, c.text); ln.rect.setAttribute('width', BOARD.x + BOARD.w); lines.push(ln); });
+        list.forEach(c => { if (c.clr) { Clear(); return; } if (c.cup) { if (cups < CUP_X.length) CupSet(CupEl(cups++, c.cup, c.text), 1); return; } if (lines.length >= LINE_Y.length) Clear(); const ln = Line(lines.length, c.text); ln.rect.setAttribute('width', BOARD.x + BOARD.w); lines.push(ln); });
     }
     function Write(text, ms, isTitle = false) {
         const myGen = gen;
@@ -115,6 +121,35 @@ export function createTeacher(el, { title = '' } = {}) {
             lines.push(ln);
             const w = Width(ln), x0 = BOARD.x + 22;
             writing = { ln, i, w, x0, done: 0, dur: Math.max(600, ms), res, gen: gen };
+        }));
+        return queue;
+    }
+    // bogre rajz: tele / felig / ures, alatta felirat (pl. I do / I am / I have)
+    const CUP_X = [60, 195, 330], CUP_Y = 116, LEVEL = { full: 1, half: 0.5, empty: 0 };
+    let cups = 0;
+    function CupEl(slot, level, label) {
+        const x = CUP_X[slot], y = CUP_Y, h = 66, lv = LEVEL[level] ?? 0;
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        const cid = `${id}cup${slot}_${gen}`;
+        const body = `M${x} ${y} L${x + 5} ${y + h} L${x + 51} ${y + h} L${x + 56} ${y}`;
+        g.innerHTML = `<clipPath id="${cid}"><path d="${body} Z"/></clipPath>
+            <rect class="tea" x="${x}" y="${y + h - (h - 8) * lv}" width="56" height="${(h - 8) * lv + 2}" fill="#d9963f" opacity="0" clip-path="url(#${cid})"/>
+            <path class="ln" d="${body} M${x + 56} ${y + 14} C${x + 76} ${y + 14} ${x + 76} ${y + 46} ${x + 53} ${y + 46}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="#f5f2ea" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="${x + 28}" y="${y + h + 30}" text-anchor="middle" font-size="24" opacity="0">${Tspans(label)}</text>`;
+        board.appendChild(g);
+        return { tea: g.querySelector('.tea'), ln: g.querySelector('.ln'), txt: g.querySelector('text'), x, y, h };
+    }
+    function CupSet(c, k) {
+        c.ln.setAttribute('stroke-dashoffset', (1 - Math.min(1, k / 0.6)).toFixed(3));
+        c.tea.setAttribute('opacity', Math.max(0, (k - 0.6) / 0.25).toFixed(2));
+        c.txt.setAttribute('opacity', k >= 0.9 ? 1 : 0);
+    }
+    function Cup(level, label, ms = 1800) {
+        const myGen = gen;
+        queue = queue.then(() => new Promise(res => {
+            if (myGen !== gen || cups >= CUP_X.length) return res();
+            const c = CupEl(cups++, level, label);
+            writing = { done: 0, dur: ms, res, gen, custom: (k) => { CupSet(c, k); const a = Math.min(1, k / 0.6) * Math.PI; return [c.x + 28 + Math.cos(a) * 28, c.y + 10 + Math.sin(a) * 50]; } };
         }));
         return queue;
     }
@@ -134,7 +169,11 @@ export function createTeacher(el, { title = '' } = {}) {
         if (!frozen) {
             if (writing) {
                 if (writing.gen !== gen) { writing.res(); writing = null; }
-                else {
+                else if (writing.custom) {
+                    writing.done = Math.min(1, writing.done + dt * 1000 / writing.dur);
+                    reach = writing.custom(writing.done);
+                    if (writing.done >= 1) { const r = writing.res; writing = null; r(); }
+                } else {
                     writing.done = Math.min(1, writing.done + dt * 1000 / writing.dur);
                     const px = writing.x0 + writing.w * writing.done;
                     writing.ln.rect.setAttribute('width', px + 4);
@@ -207,6 +246,7 @@ export function createTeacher(el, { title = '' } = {}) {
         quiet() { talk = null; },
         think(on) { think = on; },
         write: Write,
+        cup: Cup,
         point: Point,
         clear: Clear,
         restore: Restore,

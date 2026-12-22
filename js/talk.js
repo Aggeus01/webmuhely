@@ -47,6 +47,8 @@ function Parse(lines) {
                 if ((m = p.match(/^\[\[b:(.*)\]\]$/))) { parts.push({ lang: 'board', text: m[1].trim() }); return; }
                 if ((m = p.match(/^\[\[p:(\d+)\]\]$/))) { parts.push({ lang: 'point', n: Number(m[1]) }); return; }
                 if (p === '[[clr]]') { parts.push({ lang: 'clr' }); return; }
+                // [[c:full:I do]] bogre rajz (full / half / empty) felirattal
+                if ((m = p.match(/^\[\[c:(full|half|empty):(.*)\]\]$/))) { parts.push({ lang: 'cup', level: m[1], text: m[2].trim() }); return; }
                 if (!/[\p{L}\d]/u.test(p)) return;
                 if (p.startsWith('{')) parts.push({ lang: 'en', text: p.slice(1, -1).trim() });
                 else parts.push({ lang: 'hu', text: p.trim() });
@@ -101,7 +103,7 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
     // a tabla allapota a k. mondat elott: a cim es az addig felirt sorok
     const BoardUpTo = (k) => {
         const list = [];
-        segs.slice(0, k).forEach(sg => sg.parts.forEach(p => { if (p.lang === 'board') list.push({ text: p.text }); if (p.lang === 'clr') list.push({ clr: true }); }));
+        segs.slice(0, k).forEach(sg => sg.parts.forEach(p => { if (p.lang === 'board') list.push({ text: p.text }); if (p.lang === 'clr') list.push({ clr: true }); if (p.lang === 'cup') list.push({ cup: p.level, text: p.text }); }));
         return list;
     };
     const playBtn = $('.lp-talk-play'), bar = $('.lp-talk-bar'), pos = $('.lp-talk-pos'), note = $('.lp-talk-note');
@@ -155,8 +157,14 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
                 if (my !== token) return;
                 if (p.lang === 'pause') { await Think(p.ms, my); continue; }
                 if (p.lang === 'board') { tch && tch.write(p.text, p.text.length * 85 / rate); continue; }
-                if (p.lang === 'point') { tch && tch.point(p.n); continue; }
+                if (p.lang === 'point') {
+                    tch && tch.point(p.n);
+                    const nx = segs[i].parts[segs[i].parts.indexOf(p) + 1];
+                    if (nx && nx.lang === 'point') await new Promise(r => setTimeout(r, 1300 / rate));
+                    continue;
+                }
                 if (p.lang === 'clr') { tch && tch.clear(); continue; }
+                if (p.lang === 'cup') { tch && tch.cup(p.level, p.text, 1800 / rate); continue; }
                 await Speak(p, my);
             }
             if (my !== token) return;
@@ -164,7 +172,7 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
             if (my !== token) return;
             i++;
         }
-        if (i >= segs.length) { playing = false; i = 0; Show(); tch && tch.freeze(true); pos.textContent = 'Vége. Újra meghallgathatod.'; bar.style.width = '100%'; if (active === ctl) active = null; }
+        if (i >= segs.length) { playing = false; i = 0; Show(); tch && tch.quiet(); pos.textContent = 'Vége. Újra meghallgathatod.'; bar.style.width = '100%'; if (active === ctl) active = null; }
     };
     const Halt = () => { token++; if (can) speechSynthesis.cancel(); };
     const Play = () => {
