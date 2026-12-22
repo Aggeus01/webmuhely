@@ -205,7 +205,7 @@ async function viewStep(main, id) {
         el.style.display = '';
         const stage = main.querySelector('#lp_cs_stage');
         stage.style.display = '';
-        p.mountTalk(el, lines, { stage, board: step.en });
+        p.mountTalk(el, lines, { stage, board: step.en, stepId: step.id });
     }).catch(() => {});
     // vezetett tanulas: egy resz magyarazat balra, mellette (telefonon alatta) par konnyu probafeladat
     const Guide = () => {

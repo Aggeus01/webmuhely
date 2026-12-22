@@ -80,7 +80,7 @@ export function createTeacher(el, { title = '' } = {}) {
     const arm2 = q('.lp-tch-arm2'), hand2 = q('.lp-tch-hand2'), eyes = [...svg.querySelectorAll('.lp-tch-eye')];
 
     let x = W + 80, targetX = W + 80, walkPhase = 0, alive = true, frozen = true;
-    let armAng = 95, armTarget = 95, open = 0, wide = 1, talk = null, think = false;
+    let amp = null, armAng = 95, armTarget = 95, open = 0, wide = 1, talk = null, think = false;
     let lines = [], writing = null, queue = Promise.resolve(), pointing = null, gen = 0;
     let nextBlink = performance.now() + 2000, blinkT = -1, last = performance.now();
 
@@ -217,7 +217,9 @@ export function createTeacher(el, { title = '' } = {}) {
         arm2.setAttribute('transform', `rotate(${(-g2).toFixed(1)} 18 134)`); hand2.setAttribute('transform', `rotate(${(-g2).toFixed(1)} 18 134)`);
         // szaj
         let to = [0.03, 1];
-        if (talk && !frozen) {
+        if (amp !== null && !frozen) {
+            to = amp > 0.02 ? [Math.min(1, amp * 5), 0.95 + 0.15 * Math.sin(now / 90)] : [0.03, 1];
+        } else if (talk && !frozen) {
             const pos = talk.pos + (now - talk.t) / 1000 * 13 * talk.rate;
             to = pos >= talk.text.length ? [0.03, 1] : Shape(talk.text[Math.floor(pos)]);
             if (to[0] > 0.1) to[0] *= 0.8 + 0.25 * Math.sin(now / 45);
@@ -243,7 +245,9 @@ export function createTeacher(el, { title = '' } = {}) {
         freeze(on) { frozen = on; if (on) { talk = null; think = false; } },
         speak(text, rate = 1) { talk = { text, pos: 0, t: performance.now(), rate }; },
         word(i) { if (talk) { talk.pos = i; talk.t = performance.now(); } },
-        quiet() { talk = null; },
+        quiet() { talk = null; amp = null; },
+        // sajat hangfelvetelnel a hangero mozgatja a szajat
+        level(v) { amp = v; talk = talk || { text: ' ', pos: 0, t: performance.now(), rate: 1 }; },
         think(on) { think = on; },
         write: Write,
         cup: Cup,
