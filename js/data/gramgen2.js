@@ -1,15 +1,15 @@
 // Vegtelen, szabalyalapu feladatok a nem igeidos nyelvtani temakhoz (to be, nevelok, some/any, fokozas, modbeli igek...).
 // Minden fuggveny egy feladatot ad: { type: 'choice'|'fill'|'order', q, a, options?, hint?, keep? }.
 // Atalakitos feladatnal a kerdes "Írd át" -tal kezdodik (a tanfolyam ez alapjan sorolja be).
-const R = (a) => a[Math.floor(Math.random() * a.length)];
+export const R = (a) => a[Math.floor(Math.random() * a.length)];
 const Sh = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const Cap = (t) => t ? t[0].toUpperCase() + t.slice(1) : t;
-const Ch = (q, right, wrongs, hint) => ({ type: 'choice', q, options: Sh([right, ...[...new Set(wrongs)].filter(w => w !== right).slice(0, 3)]), a: right, hint });
-const Fill = (q, a, hint) => ({ type: 'fill', q, a: Array.isArray(a) ? a : [a], hint });
+export const Cap = (t) => t ? t[0].toUpperCase() + t.slice(1) : t;
+export const Ch = (q, right, wrongs, hint) => ({ type: 'choice', q, options: Sh([right, ...[...new Set(wrongs)].filter(w => w !== right).slice(0, 3)]), a: right, hint });
+export const Fill = (q, a, hint) => ({ type: 'fill', q, a: Array.isArray(a) ? a : [a], hint });
 // atalakitas: a valasz pont nelkul is jo
-const Tr = (q, answers, hint) => ({ type: 'fill', q: 'Írd át: ' + q, a: answers.flatMap(x => [x, x.replace(/[.?!]$/, '')]), hint, long: true });
+export const Tr = (q, answers, hint) => ({ type: 'fill', q: 'Írd át: ' + q, a: answers.flatMap(x => [x, x.replace(/[.?!]$/, '')]), hint, long: true });
 const PROPER = new Set(['I', 'Anna', 'Tom', 'Peter', 'Kate', 'Mr', 'Brown', 'Budapest', 'London', 'Paris', 'Hungary', 'Hungarian', 'English', 'Monday', 'Mondays', 'Sunday', 'Friday', 'July', 'May', 'Christmas', 'Easter', 'Spain', 'Italy', 'Rome', 'Vienna']);
-const Ord = (q, sentence, hint) => ({ type: 'order', q: q ? 'Rakd sorba: ' + q : 'Rakd sorba a szavakat!', a: [sentence], keep: sentence.replace(/[.?!,]/g, '').split(' ').filter(w => PROPER.has(w)), hint });
+export const Ord = (q, sentence, hint) => ({ type: 'order', q: q ? 'Rakd sorba: ' + q : 'Rakd sorba a szavakat!', a: [sentence], keep: sentence.replace(/[.?!,]/g, '').split(' ').filter(w => PROPER.has(w)), hint });
 const Neg = (t) => t.replace(/\b(is|are|was|were|has|have|can|must|does|do|did) not\b/g, (m, v) => ({ is: "isn't", are: "aren't", was: "wasn't", were: "weren't", has: "hasn't", have: "haven't", can: "can't", must: "mustn't", does: "doesn't", do: "don't", did: "didn't" })[v]);
 
 // ---------- to be ----------
