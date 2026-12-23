@@ -18,11 +18,12 @@ export function kindOf(moduleId) {
     if (id.startsWith('verbs-')) return 'verbs';
     if (id.startsWith('listen-') || id.startsWith('l-') || id.startsWith('lg-') || id.startsWith('lx-')) return 'listening';
     if (id.startsWith('hm-')) return 'hunmistakes';
+    if (id.startsWith('esc-')) return 'escape';
     if (id === 'placement') return 'placement';
     const m = moduleById(id);
     return m ? m.type : 'other';
 }
-const POINTS = { exam: 20, drill: 5, verbs: 5, listening: 8, hunmistakes: 5, placement: 10, grammar: 10, reading: 10, writing: 12, speaking: 10, other: 5 };
+const POINTS = { exam: 20, drill: 5, verbs: 5, listening: 8, hunmistakes: 5, placement: 10, escape: 10, grammar: 10, reading: 10, writing: 12, speaking: 10, other: 5 };
 
 // mai tevekenysegek fajtankent (ezen a keszuleken)
 export function todayKinds() {

@@ -8,6 +8,8 @@ import { verbOf } from './views/verbs.js';
 
 const pop = () => document.getElementById('lp_word_pop');
 let current = null;
+// jatek kozben (data-noai) a szokartya csak a szotarbol dolgozik, AI nelkul
+const AiOk = () => !store.isDemo() && !document.querySelector('[data-noai]');
 
 export function hideWordPop() { pop().classList.remove('on'); current = null; }
 
@@ -32,7 +34,7 @@ export async function showWordPop(word, context = '', rect = null, source = '') 
         if (word.toLowerCase() !== v.v1) { current.word = v.v1; current.phonetic = v.p1; current.exact = true; }
     }
     Render(rect);
-    if (!current.meaning && !store.isDemo()) AskAi();
+    if (!current.meaning && AiOk()) AskAi();
 }
 
 function Render(rect) {
@@ -53,7 +55,7 @@ function Render(rect) {
         <div class="d-flex flex-wrap gap-2 mt-2">
             <button class="btn btn-sm btn-lp" data-act="add"><i class="fa-solid fa-plus"></i> Szószedetbe</button>
             <button class="btn btn-sm btn-outline-secondary" data-act="remind"><i class="fa-regular fa-bell"></i> Emlékeztess</button>
-            ${!c.meaning && !store.isDemo() && !c.loading ? '<button class="btn btn-sm btn-outline-secondary" data-act="ai"><i class="fa-solid fa-robot"></i> AI</button>' : ''}
+            ${!c.meaning && AiOk() && !c.loading ? '<button class="btn btn-sm btn-outline-secondary" data-act="ai"><i class="fa-solid fa-robot"></i> AI</button>' : ''}
         </div>`;
     el.classList.add('on');
     if (rect && window.innerWidth > 767) {
