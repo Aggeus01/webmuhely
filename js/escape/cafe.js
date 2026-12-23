@@ -200,6 +200,7 @@ smell|szag; megszagol, illatozik|SZMEL
 `;
 
 export default {
+    rate: .8,
     voices: { Rosa: 'f', Pepper: 'm' }, notes: NOTES, items: ITEMS, hints: HINTS, step: Step, scene: Scene, ending: ROSA,
     start: 'You are alone in the kitchen. The phone light is on.',
     intro: 'You work at Rosa’s Café. You were tired and you fell asleep in the kitchen. When you woke up, it was night, and the doors were locked!',

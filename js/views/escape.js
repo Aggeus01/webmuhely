@@ -12,6 +12,7 @@ import { castVoices, say, stopVoice, voicesReady } from '../voice.js';
 export const ROOMS = [
     { id: 'study', level: 'A1', title: "Grandpa's Study", hu: 'Nagypapa dolgozószobája', minutes: '10–15', text: 'Az ajtó zárva, a kulcs valahol a szobában van. Nagypapa angol üzeneteket hagyott neked. Olvasd el őket, keress, és juss ki!', load: () => import('../escape/study.js') },
     { id: 'cafe', level: 'A2', title: "Rosa's Kitchen", hu: 'Bezárva a kávézó konyhájában', minutes: '12–18', text: 'Elaludtál a konyhában, és Rosa rád zárta a kávézót. A kódot csak a papagája tudja, ő viszont sütiért beszél.', load: () => import('../escape/cafe.js') },
+    { id: 'train', level: 'B1', title: 'The Night Train', hu: 'Bezárva egy hálókocsiban', minutes: '15–20', text: 'Rossz fülkében ébredsz, és kívülről rád zárták az ajtót. Egy nyomozónő hagyott neked segítséget, de nem könnyítette meg a dolgod.', load: () => import('../escape/train.js') },
 ];
 
 const Load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
@@ -104,6 +105,7 @@ function Play(main, info, room) {
         wrong: text => { s.wrong++; Save(); Sound('wrong'); if (text) g.cap(text); },
         cap: text => { caption = text; el('esc_cap').textContent = text; },
         sound: Sound,
+        read: id => { const n = room.notes[id]; stopVoice(); say(n.lines.join(' '), { ...(cast[n.who] || {}), rate: room.rate || .85 }); },
         close: Close,
         // felugro reszlet: title angol cim, html a tartalom, on(body) az esemenyek bekotese
         panel(title, html, on) {
@@ -201,7 +203,7 @@ function Play(main, info, room) {
         const b = e.target.closest('button'); if (!b) return;
         if (b.dataset.pan) scroll.scrollBy({ left: b.dataset.pan * scroll.clientWidth * .6, behavior: 'smooth' });
         if (b.dataset.item) room.item(b.dataset.item, g);
-        if (b.dataset.read) { const n = room.notes[b.dataset.read]; stopVoice(); say(n.lines.join(' '), { ...(cast[n.who] || {}), rate: .8 }); }
+        if (b.dataset.read) g.read(b.dataset.read);
         const go = b.dataset.go;
         if (go === 'close') { if (root.classList.contains('done')) location.hash = '#/escape'; else Close(); }
         if (go === 'notes') Notes();

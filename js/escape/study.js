@@ -405,6 +405,7 @@ const LOOK = {
 };
 
 export default {
+    rate: .8,
     voices: { Grandpa: 'm' },
     notes: NOTES, items: ITEMS, hints: HINTS, step: Step, scene: Scene, ending: GRANDPA,
     start: 'You are in Grandpa’s study. The door is locked. Look around!',

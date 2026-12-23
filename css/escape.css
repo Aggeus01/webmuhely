@@ -140,3 +140,9 @@
 .is-fridge .fr-shut, .is-heard .blink { display: none; }
 .blink { animation: escBlink 1s steps(2) infinite; }
 @keyframes escBlink { 50% { opacity: .15; } }
+/* B1: vonat */
+.esc-svg .steam, .is-shut :is(.win-open, .win-bar, .wind), .is-letter .pil-note { display: none; }
+.is-steam .steam { display: inline; }
+.moving { animation: escRide 5s linear infinite; }
+@keyframes escRide { from { transform: translateX(0); } to { transform: translateX(-400px); } }
+@media (prefers-reduced-motion: reduce) { .moving, .blink { animation: none; } }
