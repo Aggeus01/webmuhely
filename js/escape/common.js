@@ -112,4 +112,9 @@ picture|kép|PIKCSER
 clock|óra (fali)|KLOK
 turn|fordít, fordul|TÖRN
 behind|mögött|BIHÁJND
+sun|nap (az égen)|SZAN
+by|által, mellett; by mistake: véletlenül|BÁJ
+number|szám|NAMBER
+mr|úr (megszólítás)|MISZTER
+hid|elrejtett (hide)|HID
 `;

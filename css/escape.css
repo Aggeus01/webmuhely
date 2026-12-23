@@ -161,3 +161,13 @@
 .esc-sw i::after { content: ''; position: absolute; left: 6px; right: 6px; height: 38px; top: 48px; border-radius: 7px; background: var(--c); transition: top .15s; }
 .esc-sw [aria-pressed="true"] i::after { top: 6px; box-shadow: 0 0 14px var(--c); }
 @media (prefers-reduced-motion: reduce) { .is-run :is(.gr-a, .gr-b) { animation: none; } }
+/* C1: kastely */
+.esc-svg :is(.pt-hole, .sl-open) { display: none; }
+.is-port .pt-hole, .is-seals .sl-open { display: inline; }
+.is-port .pt-beatrix { transform: translate(0, 10px) rotate(9deg); transform-origin: 661px 60px; }
+.is-seals .sl-lid { display: none; }
+.flame { transform-origin: 720px 512px; animation: escFlame .9s ease-in-out infinite alternate; }
+@keyframes escFlame { from { transform: scaleY(.92); } to { transform: scaleY(1.07); } }
+.esc-books.six { gap: 5px; } .esc-books.six button { font-size: 16px; line-height: 1.1; padding: 4px 0; }
+.esc-paper.news { background: #f1eee6; border-color: #cfc9bb; } .esc-paper.news p:nth-of-type(2) { font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .flame { animation: none; } }

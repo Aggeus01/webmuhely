@@ -277,17 +277,29 @@ setTimeout(() => loadBooks().then(m => AddVocab(m.BOOK_VOCAB)).catch(() => {}), 
 export function lookupWord(raw) {
     const w = String(raw || '').toLowerCase().replace(/[^a-z' ]/g, '').trim();
     if (!w) return null;
+    if (LOCAL.has(w)) return LOCAL.get(w);
     if (MAP.has(w)) return MAP.get(w);
     const tries = [
         w.replace(/ies$/, 'y'), w.replace(/es$/, ''), w.replace(/s$/, ''),
         w.replace(/ied$/, 'y'), w.replace(/ed$/, ''), w.replace(/ed$/, 'e'), w.replace(/d$/, ''),
         w.replace(/ing$/, ''), w.replace(/ing$/, 'e'), w.replace(/([a-z])\1ing$/, '$1'), w.replace(/([a-z])\1ed$/, '$1'),
     ];
-    for (const t of tries) if (t !== w && MAP.has(t)) return { ...MAP.get(t), base: MAP.get(t).en };
+    for (const t of tries) {
+        const x = t !== w && (LOCAL.get(t) || MAP.get(t));
+        if (x) return { ...x, base: x.en };
+    }
     return null;
 }
 
-// egy oldal sajat szavai (pl. egy szabaduloszobae): 'angol|magyar|KIEJTES' sorok; a meglevo szavakat nem irja felul
-export function addWords(raw) { AddVocab(raw.split('\n').filter(l => l.includes('|')).map(l => { const [en, hu, ph, level] = l.split('|'); return { en, hu, ph, level: level || 'A1' }; })); }
+// egy oldal sajat szavai (pl. egy szabaduloszobae): 'angol|magyar|KIEJTES' sorok. Amig az oldal nyitva van, ezek az elsok,
+// mert ott mast is jelenthet egy szo (safe = szef). Uresen hivva torlodnek.
+const LOCAL = new Map();
+export function setLocalWords(raw = '') {
+    LOCAL.clear();
+    for (const line of raw.split('\n')) {
+        const [en, hu, ph] = line.split('|');
+        if (ph && !LOCAL.has(en.toLowerCase())) LOCAL.set(en.toLowerCase(), { en, hu, ph, level: '' });
+    }
+}
 
 export function allWords() { return [...MAP.values()]; }
