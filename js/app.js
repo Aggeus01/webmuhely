@@ -51,6 +51,7 @@ import { viewSelfpack } from './views/selfpack.js';
 import { viewTeach } from './views/teach.js';
 import { viewEscape } from './views/escape.js';
 import { viewVocab } from './views/vocab.js';
+import { viewPhrases, viewPhrasal, viewBase } from './views/phrases.js';
 import { viewLetters } from './views/letters.js';
 import { viewAiJobs, initJobChip } from './aijobs.js';
 import { viewEssay } from './views/essay.js';
@@ -103,6 +104,9 @@ const ROUTES = [
     { re: /^\/teach(?:\/([\w-]+))?$/, view: viewTeach },
     { re: /^\/escape(?:\/([\w-]+))?$/, view: viewEscape },
     { re: /^\/vocab(?:\/([\w-]+))?$/, view: viewVocab },
+    { re: /^\/phrases(?:\/(\w+))?$/, view: viewPhrases },
+    { re: /^\/phrasal$/, view: viewPhrasal },
+    { re: /^\/base(?:\/(\w+))?$/, view: viewBase },
     { re: /^\/letters$/, view: viewLetters },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
