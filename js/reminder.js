@@ -22,8 +22,22 @@ export function reminderAt() {
 
 const KeyBytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 
+// ha valamelyik lepes nem valaszol, ne varjunk ra orokke
+const Within = (promise, sec, msg) => {
+    let t;
+    return Promise.race([promise, new Promise((ok, no) => { t = setTimeout(() => no(new Error(msg)), sec * 1000); })]).finally(() => clearTimeout(t));
+};
+const inApp = () => matchMedia('(display-mode: standalone)').matches;
+// Az 1.1.0 elotti Android app nem tud ertesitest kuldeni: ott a Chrome kerdes nelkul elutasitja az engedelyt.
+// Magaban a Chrome-ban ilyenkor is mukodik.
+const APP_HELP = 'Az app régebbi változata még nem tud értesítést küldeni. Frissítsd a LinguaPortot a Play Áruházban. Ha nincs frissítés, nyisd meg ezt az oldalt a Chrome-ban, és ott kapcsold be. Ha már a legújabb app van fent, a telefon beállításaiban engedélyezd a LinguaPort értesítéseit.';
+const oldAppMaybe = () => inApp() && /Android/.test(navigator.userAgent);
+// a bongeszo neha csendben osszecsukja a kerdest
+const noAnswer = () => oldAppMaybe() ? APP_HELP
+    : 'Még nem engedélyezted az értesítést. Ha nem látod a kérdést, koppints a címsor bal szélén lévő ikonra, engedélyezd az értesítéseket, aztán nyomd meg újra a gombot.';
+
 async function Subscribe(key) {
-    const reg = await navigator.serviceWorker.ready;
+    const reg = await Within(navigator.serviceWorker.ready, 10, 'Az oldal még nem töltött be teljesen. Frissítsd az oldalt, és próbáld újra.');
     const want = KeyBytes(key);
     let sub = await reg.pushManager.getSubscription();
     if (sub) {
@@ -33,10 +47,21 @@ async function Subscribe(key) {
     return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: want });
 }
 
-async function TurnOn(at) {
-    if (Notification.permission === 'denied' || await Notification.requestPermission() !== 'granted') {
-        throw new Error('A telefon nem engedi az értesítést. Engedélyezd a LinguaPort értesítéseit a telefon (vagy a böngésző) beállításaiban, aztán próbáld újra.');
+// status: kiirja, eppen mire varunk
+async function TurnOn(at, status = () => {}) {
+    let p = Notification.permission;
+    if (p === 'default') {
+        status('Engedélyezd az értesítést a felugró kérdésnél…');
+        p = await Within(Notification.requestPermission(), 20, noAnswer());
+        if (p === 'default') throw new Error(noAnswer());
     }
+    if (p !== 'granted') throw new Error(oldAppMaybe() ? APP_HELP
+        : 'Az értesítés le van tiltva. Engedélyezd a LinguaPort értesítéseit a beállításokban, aztán próbáld újra.');
+    status('Bekapcsolás…');
+    await Within(Register(at), 30, 'Nem jött válasz. Nézd meg, van-e internet, és próbáld újra.');
+}
+
+async function Register(at) {
     const key = await store.reminderKey();
     if (!key) throw new Error('Az emlékeztető a szerveren még nincs beállítva. Próbáld meg később.');
     const sub = await Subscribe(key);
@@ -74,7 +99,8 @@ export async function renderReminderOffer(el) {
         <div class="flex-grow-1"><b>Szóljak minden nap, hogy gyakorolj?</b><br><small>Egy rövid értesítés a telefonodra, amikor neked jó. Bármikor kikapcsolhatod.</small></div>
         <input class="form-control form-control-sm w-auto" type="time" name="at" value="${DEFAULT_AT}" required aria-label="Az emlékeztető időpontja">
         <button class="btn btn-sm btn-ink">Igen, kérem</button>
-        <button type="button" class="btn btn-sm btn-link text-muted p-0" data-later>Most nem</button></form>`;
+        <button type="button" class="btn btn-sm btn-link text-muted p-0" data-later>Most nem</button>
+        <div class="small w-100" data-msg role="status" hidden></div></form>`;
     const f = el.firstElementChild;
     f.querySelector('[data-later]').addEventListener('click', () => {
         const d = new Date(); d.setDate(d.getDate() + 14);
@@ -85,14 +111,16 @@ export async function renderReminderOffer(el) {
     f.addEventListener('submit', async (e) => {
         e.preventDefault();
         const at = f.at.value, b = f.querySelector('.btn-ink');
+        const say = (t) => { const m = f.querySelector('[data-msg]'); m.hidden = false; m.textContent = t; };
         b.disabled = true;
-        try { await TurnOn(at); el.innerHTML = ''; toast(OnText(at), 4000); }
-        catch (ex) { b.disabled = false; toast(ex.message, 6000); }
+        try { await TurnOn(at, say); el.innerHTML = ''; toast(OnText(at), 4000); }
+        catch (ex) { b.disabled = false; say(ex.message); }
     });
 }
 
 // ---------- Beallitasok ----------
-export function renderReminderSettings(el) {
+// err, tried: sikertelen probalkozas utan az ok es a valasztott idopont
+export function renderReminderSettings(el, err = '', tried = '') {
     const at = reminderAt();
     if (store.isDemo()) { el.innerHTML = '<p class="small text-muted mb-0">A napi emlékeztető valódi belépéssel működik, bemutató módban nem.</p>'; return; }
     if (!supported()) {
@@ -104,19 +132,23 @@ export function renderReminderSettings(el) {
     el.innerHTML = `<p class="small text-muted mb-2">Minden nap szólok ezen a készüléken, hogy gyakorolj egy kicsit. Ha aznap már tanultál, nem zavarlak.</p>
         <form class="d-flex flex-wrap align-items-center gap-2">
             <label class="small" for="lp_rem_at">Mikor?</label>
-            <input class="form-control form-control-sm w-auto" type="time" id="lp_rem_at" name="at" value="${esc(at || DEFAULT_AT)}" required>
+            <input class="form-control form-control-sm w-auto" type="time" id="lp_rem_at" name="at" value="${esc(tried || at || DEFAULT_AT)}" required>
             <button class="btn btn-ink btn-sm">${at ? 'Időpont mentése' : 'Bekapcsolom'}</button>
             ${at ? `<button type="button" class="btn btn-outline-secondary btn-sm" data-a="test">Próba most</button>
             <button type="button" class="btn btn-outline-danger btn-sm" data-a="off">Kikapcsolom</button>` : ''}
         </form>
+        <p class="small text-danger mt-2 mb-0" data-msg role="status" ${err ? '' : 'hidden'}>${esc(err)}</p>
         ${at ? `<p class="small mt-2 mb-0"><i class="fa-solid fa-check text-success me-1"></i>Bekapcsolva: minden nap ${esc(at)} körül.</p>` : ''}`;
     const f = el.querySelector('form');
     const Run = async (fn, ok) => {
         f.querySelectorAll('button').forEach(b => { b.disabled = true; });
-        try { await fn(); toast(ok, 4000); } catch (ex) { toast(ex.message, 6000); }
-        renderReminderSettings(el);
+        const m = el.querySelector('[data-msg]');
+        const say = (t) => { m.hidden = false; m.className = 'small text-muted mt-2 mb-0'; m.textContent = t; };
+        const t = f.at.value;
+        try { await fn(say); toast(ok, 4000); renderReminderSettings(el); }
+        catch (ex) { renderReminderSettings(el, ex.message, t); }
     };
-    f.addEventListener('submit', (e) => { e.preventDefault(); const t = f.at.value; Run(() => TurnOn(t), OnText(t)); });
+    f.addEventListener('submit', (e) => { e.preventDefault(); const t = f.at.value; Run((say) => TurnOn(t, say), OnText(t)); });
     f.querySelector('[data-a="off"]')?.addEventListener('click', () => Run(TurnOff, 'Kikapcsolva, nem szólok többet.'));
     f.querySelector('[data-a="test"]')?.addEventListener('click', () => Run(async () => {
         const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
