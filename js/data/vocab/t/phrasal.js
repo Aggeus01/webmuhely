@@ -169,4 +169,90 @@ stay up|fennmarad (éjjel)|SZTÉJ AP|A2|🌙|We stayed up until 2 am.
 take apart|szétszed|TÉJK EPÁRT|B1|🔧|He took the radio apart.
 tidy up|rendet rak|TÁJDI AP|A2|🧹|Tidy up your room, please.
 turn into|valamivé válik|TÖRN INTU|B1|🦋|The caterpillar turned into a butterfly.
+get in|beszáll (autóba); bejut|GET IN|A2|🚗|Get in the car, we're late!|get out
+get out|kiszáll; kimegy|GET AUT|A2|🚪|Get out of the car, please.|get in
+get away|elszabadul, elmenekül|GET EVÉJ|B1|🏃|I need to get away for a few days.
+get by|megél, elboldogul|GET BÁJ|B2|🪙|We get by on one salary.
+get on with|jól kijön valakivel; folytat|GET ON VIDZ|B1|🤝|Do you get on with your sister?
+get round to|sort kerít valamire|GET RAUND TU|B2|⏳|I never get round to cleaning the garage.
+get down to|nekilát valaminek|GET DAUN TU|B2|💼|Let's get down to work.
+get into|bekerül; belejön, megszeret|GET INTU|B1|🎧|I got into jazz at university.
+take out|kivesz, kivisz; elvisz (vacsorázni)|TÉJK AUT|A2|🗑️|Can you take out the rubbish?
+take away|elvisz; elvesz|TÉJK EVÉJ|A2|🥡|Take these plates away, please.
+take down|leszed; lejegyez|TÉJK DAUN|B1|📝|She took down my phone number.
+take in|befogad, felfog; átver|TÉJK IN|B2|🧠|There was too much information to take in.
+take to|megkedvel|TÉJK TU|B2|😊|The children took to their new teacher.
+make up for|kárpótol, bepótol|MÉJK AP FOR|B2|🎁|I'll work on Saturday to make up for lost time.
+make for|elindul valamerre|MÉJK FOR|B2|🚪|When the alarm rang, everyone made for the door.
+put down|letesz; leír|PUT DAUN|A2|📥|Put down your bag and sit here.|pick up
+put through|kapcsol (telefonon)|PUT SZRÚ|B2|☎️|Can you put me through to the manager?
+put aside|félretesz|PUT ESZÁJD|B2|🐖|I put aside some money every month.
+go over|átnéz, átvesz|GÓ ÓVER|B1|📄|Let's go over the plan again.
+go ahead|megtörténik; belekezd|GÓ EHED|B1|✅|The match will go ahead despite the rain.
+go up|emelkedik, nő|GÓ AP|A2|📈|Prices have gone up again.|go down
+go down|csökken, süllyed|GÓ DAUN|A2|📉|The temperature goes down at night.|go up
+go by|elmúlik, elhalad|GÓ BÁJ|B1|🕰️|The years go by so quickly.
+go with|illik valamihez|GÓ VIDZ|B1|👔|Does this tie go with my shirt?
+go for|választ; megpróbál|GÓ FOR|B1|🎯|I'll go for the chicken, please.
+go without|megvan valami nélkül|GÓ VIDZAUT|B2|🥪|We had to go without lunch.
+come from|származik|KAM FROM|A1|🌍|I come from Hungary.
+come out|megjelenik; kiderül|KAM AUT|B1|📚|Her new book comes out in May.
+come up|szóba kerül; felmerül|KAM AP|B2|💬|Your name came up in the meeting.
+come off|leválik; sikerül|KAM OF|B2|🔘|A button came off my coat.
+come down to|végül ezen múlik|KAM DAUN TU|B2|⚖️|It all comes down to money.
+look through|átnéz, átlapoz|LUK SZRÚ|B1|🔎|I looked through the photos.
+look round|körülnéz|LUK RAUND|B1|🏠|We looked round the house before we bought it.
+turn back|visszafordul|TÖRN BEK|B1|↩️|The road was closed, so we turned back.
+turn over|megfordít; lapoz|TÖRN ÓVER|B1|📃|Turn over the page.
+turn around|megfordul|TÖRN ERAUND|A2|🔄|Turn around and look at me.
+give out|kioszt|GIV AUT|B1|📄|The teacher gave out the tests.
+give off|áraszt, kibocsát|GIV OF|B2|♨️|The fire gives off a lot of heat.
+set out|elindul; célul tűz ki|SZET AUT|B2|🥾|We set out early to avoid the traffic.
+set aside|félretesz|SZET ESZÁJD|B2|⏱️|Set aside an hour a day for English.
+break in|betör; közbevág|BRÉJK IN|B1|🦹|Someone broke in while we were away.
+break off|letörik; megszakít|BRÉJK OF|B2|🍫|He broke off a piece of chocolate.
+run after|utánafut|RAN ÁFTER|B1|🏃|The dog ran after the ball.
+run through|gyorsan átvesz|RAN SZRÚ|B2|📋|Let's run through the main points.
+run down|lemerül; becsmérel|RAN DAUN|B2|🪫|The battery has run down.
+bring along|magával hoz|BRING ELONG|B1|🧺|Bring along a friend if you like.
+bring out|kihoz; megjelentet|BRING AUT|B2|💿|The band brought out a new album.
+bring down|csökkent; megbuktat|BRING DAUN|B2|📉|The shop brought down its prices.
+keep out|kint tart; távol marad|KÍP AUT|B1|⛔|Keep out! Private property.
+keep off|nem lép rá; távol tart|KÍP OF|B1|🌱|Keep off the grass.
+keep to|tartja magát valamihez|KÍP TU|B2|📏|Please keep to the rules.
+keep up with|lépést tart valakivel|KÍP AP VIDZ|B2|🏃|I can't keep up with the news.
+call for|igényel; követel|KÓL FOR|B2|📣|This situation calls for quick action.
+call on|felkér; meglátogat|KÓL ON|B2|🙋|The teacher called on me to answer.
+hold out|kinyújt; kitart|HÓLD AUT|B2|🤲|She held out her hand.
+fall behind|lemarad|FÓL BIHÁJND|B2|🐌|He fell behind with his homework.
+fall out|összeveszik; kihullik|FÓL AUT|B2|😠|I fell out with my best friend.
+fall for|beleszeret; bedől valaminek|FÓL FOR|B2|💘|Don't fall for that old trick.
+fall over|elesik, felborul|FÓL ÓVER|B1|🤕|I fell over on the ice.
+cut off|levág; elvág|KAT OF|B2|✂️|The village was cut off by the snow.
+cut out|kivág; elhagy|KAT AUT|B1|✂️|Cut out the picture and stick it here.
+cut up|felvág, feldarabol|KAT AP|B1|🔪|Cut up the vegetables for the soup.
+pick out|kiválaszt|PIK AUT|B1|👉|Pick out the shirt you like best.
+let out|kienged|LET AUT|B1|🐕|Let the dog out, please.|let in
+check out|kijelentkezik; megnéz|CSEK AUT|B1|🧳|We have to check out by ten.|check in
+eat out|étteremben eszik|ÍT AUT|A2|🍽️|We eat out once a week.
+fill out|kitölt|FIL AUT|B1|📝|Please fill out this form.
+hear from|hírt kap valakitől|HÍR FROM|B1|📬|I look forward to hearing from you.
+join in|bekapcsolódik|DZSOJN IN|B1|🎤|Everyone joined in the song.
+leave behind|otthagy|LÍV BIHÁJND|B1|🧤|I left my gloves behind on the bus.
+move in|beköltözik|MÚV IN|B1|📦|We moved in last week.|move out
+move out|kiköltözik|MÚV AUT|B1|🚚|He moved out of his parents' house.|move in
+pay off|törleszt; kifizetődik|PÉJ OF|B2|💰|Her hard work paid off.
+plug in|bedug (konnektorba)|PLAG IN|B1|🔌|Plug in the phone, it's dying.
+read out|felolvas|RÍD AUT|B1|📢|She read out the names.
+rely on|támaszkodik valakire|RILÁJ ON|B2|🤝|You can rely on me.
+sell out|elfogy (minden darab)|SZEL AUT|B2|🎟️|The tickets sold out in an hour.
+shut down|leáll; bezár|SAT DAUN|B2|🏭|The factory shut down last year.
+speed up|gyorsít|SZPÍD AP|B1|⏩|Speed up, we'll be late!|slow down
+split up|szakít; szétválik|SZPLIT AP|B2|💔|My parents split up when I was ten.
+stand for|jelent (rövidítés); eltűr|SZTEND FOR|B2|🔤|What does EU stand for?
+stick to|kitart valami mellett|SZTIK TU|B2|📌|Let's stick to the plan.
+tell off|leszid|TEL OF|B2|😡|Mum told me off for being late.
+throw up|hány|SZRÓ AP|B1|🤢|The baby threw up on the sofa.
+try out|kipróbál|TRÁJ AUT|B1|🧪|Try out the bike before you buy it.
+watch out|vigyázz!|VOCS AUT|B1|⚠️|Watch out! The floor is wet.
 `;
