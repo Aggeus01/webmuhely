@@ -115,3 +115,28 @@
 .esc-words > div { display: grid; grid-template-columns: 1.2fr 1.2fr 1.4fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 @media (max-width: 480px) { .esc-name b { font-size: 16px; } .esc-tool span { display: none; } .esc-tool { padding: 0 14px; } .esc-cap p { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .is-clock .pendulum, .esc-flash { animation: none; } .esc-flash { filter: brightness(1.3) drop-shadow(0 0 10px #ffe27a); } .door-leaf { transition: none; } }
+/* tovabbi szobak kozos elemei */
+.esc-opts { display: grid; gap: 8px; }
+.esc-opts button { border: 1px solid #e2d1a6; border-radius: 10px; background: #f8ecd0; color: #2b2019; min-height: 48px; padding: 10px 14px; text-align: left; font-size: 17px; line-height: 1.35; }
+.esc-opts button:hover { background: #f0d9a2; }
+.esc-opts.two { grid-template-columns: 1fr 1fr; }
+.esc-opts.three { grid-template-columns: repeat(3, 1fr); } .esc-opts.three button, .esc-opts.pics button { text-align: center; padding: 8px 6px; font-size: 15px; }
+.esc-opts.pics { grid-template-columns: 1fr 1fr; }
+.esc-opts svg { display: block; width: 100%; max-width: 150px; max-height: 110px; margin: 0 auto 4px; }
+.esc-opts.three svg { max-height: 56px; }
+.esc-steps { margin: 12px 0; padding-left: 24px; min-height: 26px; font-size: 16px; }
+.esc-word { display: flex; gap: 8px; } .esc-word input { text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: 20px; }
+.esc-table { width: 100%; font-size: 16px; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+.esc-table :is(th, td) { padding: 6px 8px; border-bottom: 1px solid #e2d1a6; }
+.esc-jars { display: flex; align-items: flex-end; gap: 6px; border-bottom: 10px solid #8a5232; margin-bottom: 6px; height: 200px; }
+.esc-jars button { flex: 1; min-width: 0; height: var(--h); border: 2px solid #8fb3c9; border-top: 10px solid #b5653a; border-radius: 6px 6px 3px 3px; background: linear-gradient(transparent 20%, var(--c) 20%); color: #2b2019; padding: 0; display: flex; align-items: center; justify-content: center; }
+.esc-jars span { background: #fffdf6; border-radius: 3px; font-size: 13px; font-weight: 700; padding: 1px 3px; }
+.esc-dial { display: grid; grid-template-columns: 48px 1fr 48px; gap: 10px; align-items: center; text-align: center; margin-bottom: 12px; }
+.esc-dial b { font-size: 26px; background: #14222b; color: #8dffdf; border-radius: 8px; padding: 6px; font-variant-numeric: tabular-nums; }
+.esc-dial button { height: 44px; border: 0; border-radius: 8px; background: #3b2413; color: #fff; font-size: 22px; line-height: 1; }
+/* A2: kavezo konyhaja */
+.esc-svg :is(.fr-open, .dough, .oven-on, .fed-cake) { display: none; }
+.is-fridge .fr-open, .is-mixed .dough, .is-baked .oven-on, .is-fed .fed-cake { display: inline; }
+.is-fridge .fr-shut, .is-heard .blink { display: none; }
+.blink { animation: escBlink 1s steps(2) infinite; }
+@keyframes escBlink { 50% { opacity: .15; } }

@@ -6,10 +6,12 @@ import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext, setAiVisible } from '../ai.js';
 import { lookupWord, addWords } from '../data/words.js';
 import { phoneticHu } from '../phonetic.js';
+import { COMMON } from '../escape/common.js';
 import { castVoices, say, stopVoice, voicesReady } from '../voice.js';
 
 export const ROOMS = [
     { id: 'study', level: 'A1', title: "Grandpa's Study", hu: 'Nagypapa dolgozószobája', minutes: '10–15', text: 'Az ajtó zárva, a kulcs valahol a szobában van. Nagypapa angol üzeneteket hagyott neked. Olvasd el őket, keress, és juss ki!', load: () => import('../escape/study.js') },
+    { id: 'cafe', level: 'A2', title: "Rosa's Kitchen", hu: 'Bezárva a kávézó konyhájában', minutes: '12–18', text: 'Elaludtál a konyhában, és Rosa rád zárta a kávézót. A kódot csak a papagája tudja, ő viszont sütiért beszél.', load: () => import('../escape/cafe.js') },
 ];
 
 const Load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
@@ -42,7 +44,7 @@ export async function viewEscape(main, roomId) {
     const info = ROOMS.find(r => r.id === roomId);
     if (!info) return List(main);
     const room = (await info.load()).default;
-    if (room.vocab) addWords(room.vocab);
+    addWords(room.vocab + COMMON);
     Play(main, info, room);
 }
 
