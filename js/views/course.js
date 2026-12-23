@@ -58,6 +58,7 @@ export function pctOf(st, step) {
 function Open(st, step, user) {
     if (!user || user.role !== 'student') return true;
     if (LV(step.level) < LV(user.level)) return true;
+    if (st.free?.[step.id]) return true; // a rovid attekintesbol nyitotta meg
     const own = st.steps[step.id]; // amit mar elkezdett, az nyitva marad
     if (own && (own.done || own.test || own.ls || own.g || Object.keys(own.st || {}).length)) return true;
     const i = STEPS.indexOf(step);
@@ -65,6 +66,8 @@ function Open(st, step, user) {
     const prev = STEPS[i - 1], p = st.steps[prev.id];
     return !!(p && (p.done || p.test)) || LV(prev.level) < LV(user.level);
 }
+// a rovid attekintesbol (#/summary) barmelyik lecke megnyithato, es utana nyitva is marad
+export function unlockStep(id) { const st = Load(); st.free = { ...st.free, [id]: 1 }; Save(st); }
 // a szerverre a szazalekot mentjuk (mas eszkozon is latszik, a tanar is latja)
 const sent = {};
 async function Sync(st, step) {
@@ -113,7 +116,7 @@ export async function viewCourse(main, stepId) {
         const ICON = { done: 'fa-check', due: 'fa-rotate', lock: 'fa-lock', now: 'fa-play' };
         const WORD = { done: 'Kész', due: 'Ismétlés', lock: 'Zárva', now: 'Itt tartasz', open: '', part: '' };
         main.innerHTML = `<div class="lp-page lp-gr">
-            <h1>Nyelvtan</h1>
+            <h1>Nyelvtani leckék</h1>
             ${due.length ? `<div class="lp-gr-due"><i class="fa-solid fa-rotate me-2"></i><b>Ismétlés esedékes:</b> ${due.map(s => `<a href="#/course/${s.id}">${esc(s.title)}</a>`).join(', ')}</div>` : ''}
             <div id="lp_eq"></div>
             <h2>Részletes leckék szintenként</h2>

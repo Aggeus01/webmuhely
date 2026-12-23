@@ -737,8 +737,36 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .eq-steps .done .n, .eq-steps .done .s { color: #237a35; }
 .eq-steps .now { background: #fff5f5; } .eq-steps .now .n { color: var(--red-dark); }
 
-/* magyarazat az osszegzo alatt */
-.eq-why h2 { margin: 26px 0 8px; text-wrap: balance; } .eq-why p { font-size: 17px; margin: 0 0 6px; max-width: 66ch; } .eq-why em { font-style: normal; font-weight: 700; color: var(--red-dark); }
+/* nyelvtan roviden: tanar es magyarazat balra, egyenlet es tablazat jobbra */
+.gs { max-width: 1180px; }
+.gs-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 28px; align-items: start; margin-top: 16px; }
+.gs-l, .gs-r { min-width: 0; }
+.gs-t { padding-top: 16px; font-size: 17px; }
+.gs-t h2 { font-size: 24px; margin: 0; line-height: 1.2; } .gs-t .en { color: #59626a; margin: 0 0 10px; font-size: 16px; }
+.gs-t p { margin: 0 0 8px; text-wrap: pretty; } .gs-t em { font-style: normal; font-weight: 700; color: var(--red-dark); }
+.gs-t .use { font-weight: 700; }
+.gs-ex { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+.gs-ex b { display: block; font-size: 19px; line-height: 1.3; } .gs-ex span { color: #4d5359; }
+.gs-go { display: flex; flex-wrap: wrap; gap: 8px; } .gs-go .btn, .gs-c .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.gs-c { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.gs-c .btn-lp { flex: 1 0 100%; } .gs-c .st { flex: 1; } .gs-c .vo { min-width: 116px; }
+.gs-now { background: #fff; border: 1px solid var(--line); border-radius: 10px 10px 0 0; padding: 18px 12px 10px; text-align: center; }
+.gs-tb { background: #fafbfc; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; padding: 12px; }
+.gs-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+.gs-tabs button { min-height: 46px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); font-size: 17px; font-weight: 700; }
+.gs-tabs button[aria-selected=true] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }
+.gs-tb .eq-x button { min-height: 54px; }
+.gs-note { margin: 12px 0 0; font-size: 15px; }
+.gs-c .gs-up { display: none; }
+.gs-now .eq-hu { display: flex; align-items: center; justify-content: center; margin-top: 4px; }
+@media (max-width: 899px) {
+    .gs-g { display: flex; flex-direction: column; align-items: stretch; margin-top: 10px; }
+    .gs-l, .gs-r { display: contents; }
+    .gs-st { order: 1; scroll-margin-top: 66px; } .gs-now { order: 2; margin-top: 10px; border-radius: 10px; padding-top: 12px; } .gs-t { order: 3; } .gs-c { order: 4; }
+    .gs-tb { order: 5; margin-top: 22px; border-top: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 66px; }
+    .gs-now .eq-b b { font-size: 18px; padding: 0 9px; line-height: 38px; } .gs-now .eq-line > i { line-height: 40px; }
+    .gs-c .gs-up { display: inline-flex; }
+}
 
 /* cserelheto egyenlet */
 .eq-board { background: #fff; border: 1px solid var(--line); border-radius: 10px; margin-top: 14px; overflow: hidden; }
