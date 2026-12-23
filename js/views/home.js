@@ -4,7 +4,8 @@ import { esc, toast, heroTraces, levelBadge } from '../ui.js';
 import { visibleModules, moduleById, TYPES } from '../modules.js';
 import { dueCount } from '../srs.js';
 import { LEVEL_NAMES } from '../data/content.js';
-import { renderToday } from './today.js';
+import { renderToday, loadPlanCtx, nowCardHtml } from './today.js';
+import { needsStart, activeGoal } from '../goal.js';
 
 function Hero(user) {
     return `<section class="lp-hero">${heroTraces()}<div class="lp-hero-inner">
@@ -35,9 +36,10 @@ export async function viewHome(main) {
             <div class="footer-note">LinguaPort · nyílt forráskódú tanulóoldal</div></div>`;
         return;
     }
-    const [gloss, assignments, progress, mistakes] = await Promise.all([
-        store.glossaryList(), store.assignmentsFor(), store.progressList(), store.mistakeList(),
-    ]);
+    const ctx = await loadPlanCtx();
+    const { gloss, assignments, progress, mistakes } = ctx;
+    // az uj diak elobb a 3 kerdest kapja meg
+    if (needsStart(user, progress)) { location.replace('#/start'); return; }
     const due = dueCount(gloss);
     const done = new Map(progress.map(p => [p.module_id, p.score]));
     const visible = visibleModules(user, assignments);
@@ -46,8 +48,13 @@ export async function viewHome(main) {
     const topMistakes = Object.entries(mistakes.reduce((a, m) => { a[m.category] = (a[m.category] || 0) + 1; return a; }, {}))
         .sort((a, b) => b[1] - a[1]).slice(0, 3);
 
+    // az elso napokban csak a nagy gomb latszik, a tobbi osszecsukva
+    const fresh = user.role === 'student' && !!activeGoal(user) && done.size < 3 && !assigned.length;
+
     main.innerHTML = Hero(user) + `<div class="lp-page">
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs. A valódi belépéshez a README-ben leírt Supabase beállítás kell.</div></div>` : ''}
+        ${nowCardHtml(ctx)}
+        ${fresh ? '<details class="lp-more"><summary>Mutass mindent</summary>' : ''}
         ${due ? `<div class="lp-banner"><i class="fa-solid fa-bell"></i><div class="flex-grow-1"><b>${due} szó</b> vár ismétlésre.</div><a href="#/review" class="btn btn-sm btn-lp">Ismétlés most</a></div>` : ''}
         ${'Notification' in window && Notification.permission === 'default' ? `<div class="lp-banner"><i class="fa-regular fa-bell"></i><div class="flex-grow-1">Kérsz napi emlékeztetőt, amikor szavak várnak ismétlésre?</div><button class="btn btn-sm btn-ink" id="lp_notif">Igen, kérek</button></div>` : ''}
         <div id="lp_today"></div>
@@ -69,8 +76,9 @@ export async function viewHome(main) {
                 <p class="lp-tile-text">${topMistakes.map(([c, n]) => `${esc(c)} (${n})`).join(', ')}</p></a>` : ''}
             ${user.level === 'A1' && !done.size ? `<a class="lp-tile" href="#/placement"><div class="lp-tile-icon"><i class="fa-solid fa-ruler"></i></div><div class="lp-tile-title">Szintfelmérő</div><p class="lp-tile-text">Nem nulláról kezdesz? 15 kérdés, és beállítom a szintedet.</p></a>` : ''}
         </div>
+        ${fresh ? '</details>' : ''}
     </div>`;
-    renderToday(document.getElementById('lp_today'), { gloss, assignments, progress, mistakes }).catch(e => console.error(e));
+    renderToday(document.getElementById('lp_today'), ctx).catch(e => console.error(e));
     const nb = document.getElementById('lp_notif');
     if (nb) nb.addEventListener('click', async () => {
         const p = await Notification.requestPermission();
@@ -176,7 +184,7 @@ export async function viewLogin(main) {
                     Ok(`<div class="alert alert-success mb-0"><b>Már csak egy lépés!</b> Küldtünk egy levelet ide: <b>${esc(email)}</b>. Kattints a benne lévő <b>megerősítő linkre</b>, és utána be tudsz lépni.<br>
                         <small>Nem jött meg pár perc alatt? Nézd meg a Spam / Promóciók mappát, vagy <button type="button" class="btn btn-link btn-sm p-0 align-baseline" id="lp_resend">küldd el újra</button>.</small></div>`);
                     ResendButton(email);
-                } else location.hash = '#/placement';
+                } else location.hash = '#/start';
             }
         } catch (ex) {
             if (/not confirmed/i.test(ex.message)) {

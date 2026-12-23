@@ -671,3 +671,27 @@ button.lp-mega-head { background: none; border: 0; width: 100%; text-align: left
 .lp-rec-row.cur { background: var(--yellow); }
 .lp-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #d5d8dc; margin-top: 6px; flex-shrink: 0; }
 .lp-rec-dot.ok { background: #198754; }
+
+/* elso lepesek (3 kerdes) es a "Ma ezt csináld" nagy gomb */
+.lp-st { max-width: 760px; }
+.lp-st-q { font-size: 26px; font-weight: 700; margin-bottom: 16px; }
+.lp-st .lp-pl-opt { min-height: 64px; }
+.lp-pl-opt.on { border-color: var(--red); border-left-color: var(--red); background: #fff5f5; }
+.lp-st-lv { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.lp-st-lv .btn { padding: 6px 2px; font-weight: 700; }
+.lp-st-lv small { display: block; font-size: 11px; font-weight: 400; }
+.lp-now { background: var(--red-dark); color: #fff; border-radius: 6px; padding: 8px; margin-bottom: 18px; box-shadow: 0 8px 22px rgba(226,52,58,.25); }
+.lp-now.done { background: #237a35; box-shadow: none; padding: 20px; text-align: center; }
+.lp-now-btn { display: flex; align-items: center; gap: 16px; padding: 18px 16px; border-radius: 4px; color: #fff !important; text-decoration: none !important; }
+.lp-now-btn:hover, .lp-now-btn:focus-visible { background: #ad1f25; }
+.lp-now-btn:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.lp-now-ico { width: 58px; height: 58px; flex: none; border-radius: 50%; background: #fff; color: var(--red-dark); display: flex; align-items: center; justify-content: center; font-size: 25px; }
+.lp-now-over { display: block; font-size: 15px; font-weight: 600; }
+.lp-now-title { display: block; font-size: 26px; font-weight: 700; line-height: 1.2; }
+.lp-now-sub { display: block; font-size: 15px; margin-top: 2px; }
+.lp-now-go { font-size: 26px; }
+.lp-now-goal { font-size: 14px; padding: 4px 16px 8px; }
+.lp-now.done .lp-now-goal { padding: 14px 0 0; }
+.lp-now-goal a { color: #fff; text-decoration: underline; }
+.lp-more > summary { cursor: pointer; font-weight: 600; padding: 12px 4px; margin-bottom: 8px; }
+@media (max-width: 575px) { .lp-now-btn { gap: 12px; padding: 16px 10px; } .lp-now-ico { width: 48px; height: 48px; font-size: 21px; } .lp-now-title { font-size: 21px; } .lp-now-goal { padding: 4px 10px 8px; } .lp-st-q { font-size: 22px; } }

@@ -2,6 +2,7 @@
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { MODULES } from '../modules.js';
+import { activeGoal, goalText, leftText } from '../goal.js';
 import { LEVELS, LEVEL_NAMES } from '../data/content.js';
 import { openAi, setAiContext } from '../ai.js';
 
@@ -33,6 +34,7 @@ export async function viewMistakes(main, userId) {
 
 export function viewProfile(main) {
     const u = store.currentUser();
+    const goal = activeGoal(u);
     main.innerHTML = `<div class="lp-page"><div class="lp-box" style="max-width:560px;margin:0 auto">
         <h3><i class="fa-solid fa-sliders me-2 text-danger"></i>Beállítások</h3>
         <form id="lp_prof">
@@ -41,6 +43,9 @@ export function viewProfile(main) {
                 ${LEVELS.map(l => `<option ${l === u.level ? 'selected' : ''} value="${l}">${l} – ${LEVEL_NAMES[l]}</option>`).join('')}</select></div>
             <button class="btn btn-lp">Mentés</button>
         </form>
+        <hr><h3 class="mt-3" style="font-size:16px">Célom</h3>
+        <p class="small text-muted mb-2">${goal ? `${esc(goalText(goal))}${leftText(goal) ? ` · ${leftText(goal)}` : ''}` : 'Még nem adtad meg, melyik vizsgára készülsz és mikor.'}</p>
+        <a class="btn btn-ink btn-sm" href="#/start">${goal ? 'Cél módosítása' : 'Cél megadása'}</a>
         <hr><h3 class="mt-3" style="font-size:16px">Emlékeztető</h3>
         <p class="small text-muted">Ha engedélyezed, naponta egyszer szól a böngésző vagy a telefon, amikor szavak várnak ismétlésre (amikor megnyitod az oldalt, vagy telepített appként a háttérben is, ha a telefon engedi).</p>
         <button class="btn btn-ink btn-sm" id="lp_notif">${'Notification' in window && Notification.permission === 'granted' ? 'Engedélyezve ✓' : 'Értesítések engedélyezése'}</button>

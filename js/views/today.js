@@ -2,10 +2,49 @@
 import * as store from '../store.js';
 import { esc, levelBadge } from '../ui.js';
 import { MODULES } from '../modules.js';
+import { featureOn, featureOfPath } from '../features.js';
+import { activeGoal, goalText, leftText, daysLeft, testPending } from '../goal.js';
 import { LEVELS } from '../data/content.js';
 import { DAILY_GOAL, STREAK_MIN, streakInfo, buildPlan, readiness, EXAM_FAMILIES, targetLevel } from '../activity.js';
 
 const DOW = ['V', 'H', 'K', 'Sz', 'Cs', 'P', 'Sz'];
+
+// minden, ami a napi tervhez kell
+export async function loadPlanCtx() {
+    const [gloss, assignments, progress, mistakes, course] = await Promise.all([
+        store.glossaryList(), store.assignmentsFor(), store.progressList(), store.mistakeList(), store.courseList().catch(() => ({})),
+    ]);
+    return { gloss, assignments, progress, mistakes, course };
+}
+
+// "Ma ezt csináld": egyetlen nagy gomb, mindig a mai terv kovetkezo feladatara visz
+export function nowCardHtml(ctx, { goalLine = true } = {}) {
+    const user = store.currentUser();
+    const { app, mine } = store.settingsNow();
+    const on = (href) => { const f = featureOfPath(href.slice(1)); return !f || featureOn(f.id, user, app, mine); };
+    const goal = activeGoal(user);
+    const plan = buildPlan({ ...ctx, user }).filter(p => on(p.href));
+    const doneN = plan.filter(p => p.done).length;
+    const next = testPending(goal, ctx.progress) && on('#/placement')
+        ? { icon: 'fa-ruler', title: 'Szintfelmérő', sub: 'Megnézzük, honnan érdemes indulnod', href: '#/placement', min: 10 }
+        : plan.find(p => !p.done);
+    const over = goal && goal.plans && daysLeft(goal) != null && daysLeft(goal) < 0;
+    const line = !goalLine ? '' : `<div class="lp-now-goal">${goal
+        ? `<i class="fa-solid fa-bullseye me-1"></i>${esc(goalText(goal))}${leftText(goal) ? ` · ${leftText(goal)}` : ''} · <a href="#/start">${over ? 'Új cél megadása' : 'Módosítás'}</a>`
+        : '<a href="#/start"><i class="fa-solid fa-bullseye me-1"></i>Válaszolj 3 kérdésre, és a célodhoz igazítom</a>'}</div>`;
+    if (!next) return `<section class="lp-now done">
+        <div class="lp-now-over">Mára kész vagy</div>
+        <div class="lp-now-title"><i class="fa-solid fa-trophy me-2"></i>Szuper, mindent megcsináltál!</div>
+        <a class="btn btn-outline-light mt-3" href="#/drill">Van még kedvem: mondatgyakorló</a>${line}</section>`;
+    return `<section class="lp-now">
+        <a class="lp-now-btn" href="${next.href}">
+            <span class="lp-now-ico"><i class="fa-solid ${next.icon}"></i></span>
+            <span class="flex-grow-1"><span class="lp-now-over">Ma ezt csináld</span>
+                <span class="lp-now-title">${esc(next.title)}</span>
+                <span class="lp-now-sub">${esc(next.sub || '')} · kb. ${next.min} perc</span></span>
+            <i class="fa-solid fa-arrow-right lp-now-go"></i></a>
+        ${doneN ? `<div class="lp-now-goal"><i class="fa-solid fa-check me-1"></i>Mai feladatok: ${doneN}/${plan.length} kész</div>` : ''}${line}</section>`;
+}
 
 export async function renderToday(el, ctx) {
     const user = store.currentUser();
