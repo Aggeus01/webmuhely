@@ -664,3 +664,10 @@ button.lp-mega-head { background: none; border: 0; width: 100%; text-align: left
 @media (min-width: 1500px) {
     .lp-tch-stage { position: fixed; left: 16px; top: 50%; transform: translateY(-50%); width: calc((100vw - 1000px) / 2 - 36px); max-width: 640px; z-index: 5; margin: 0; }
 }
+
+/* sajat hang felvevo */
+.lp-rec-list { max-height: 360px; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 6px; padding: 4px 8px; }
+.lp-rec-row { border-bottom: 1px solid #f1f3f5; }
+.lp-rec-row.cur { background: var(--yellow); }
+.lp-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #d5d8dc; margin-top: 6px; flex-shrink: 0; }
+.lp-rec-dot.ok { background: #198754; }

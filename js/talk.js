@@ -3,6 +3,7 @@
 // es a legtermeszetesebbet valasztja (Edge: "Natural" / "Online" hangok, Android: Google hangok).
 import { esc } from './ui.js';
 import { createTeacher } from './teacher.js';
+import * as store from './store.js';
 
 const NICE = /natural|neural|online|premium|enhanced|google/i;
 function pickVoice(langRe, prefer) {
@@ -64,19 +65,28 @@ function Parse(lines) {
 const Plain = s => s.replace(/\[\[[^\]]*\]\]/g, '').replace(/[{}]/g, '');
 const Html = s => esc(s).replace(/\{([^}]*)\}/g, '<b class="lp-talk-en">$1</b>').replace(/\[\[\d+\]\]/g, '<span class="lp-talk-think">gondolkodj…</span>').replace(/\[\[[^\]]*\]\]/g, '');
 
+// mondat-azonosito a felvetelekhez: a kimondott szovegbol (jelolesek nelkul)
+export function segKey(seg) {
+    const t = Plain(seg.text).replace(/\s+/g, ' ').trim();
+    let h = 0x811c9dc5;
+    for (let k = 0; k < t.length; k++) { h ^= t.charCodeAt(k); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16).padStart(8, '0');
+}
+
 let active = null; // egyszerre csak egy lejatszo szol
 export function stopTalk() { if (active) active.stop(); }
 window.addEventListener('hashchange', () => stopTalk());
 
 // box: ide rajzolja a lejatszot; lines: a magyarazat sorai
 // stage: ide kerul a rajzolt tanar a tablaval; board: a tabla cime
-export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és miért fontos', stage = null, board = '' } = {}) {
+export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és miért fontos', stage = null, board = '', stepId = '' } = {}) {
     if (!box || !lines || !lines.length) return;
     const segs = Parse(lines);
     const words = Plain(lines.join(' ')).split(/\s+/).length;
     let rate = Number(localStorage.getItem('lp_talk_rate')) || 1;
     let i = 0, playing = false, token = 0, hu = null, en = null;
     const can = 'speechSynthesis' in window;
+    const isAdmin = store.currentUser()?.role === 'admin' && !!stepId;
     const mins = Math.max(1, Math.round(words / 130 / rate));
 
     box.innerHTML = `<div class="lp-talk">
@@ -97,9 +107,46 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
         <details class="mt-2"><summary class="small text-muted">Szöveg mutatása</summary>
             <div class="lp-talk-text small mt-2">${segs.map((s, k) => `<span class="lp-talk-s" data-k="${k}">${Html(s.text)}</span>${segs[k + 1] && segs[k + 1].line !== s.line ? '<br><br>' : ' '}`).join('')}</div></details>
         <div class="small mt-1 lp-talk-note"></div><div class="small text-muted mt-1 lp-talk-warn"></div>
+        <div class="small text-muted mt-1 lp-talk-recinfo"></div>
+        ${isAdmin ? '<button class="btn btn-sm btn-outline-danger mt-2 lp-talk-recbtn"><i class="fa-solid fa-microphone me-1"></i>Saját hang felvétele</button><div class="lp-talk-rec mt-2" style="display:none"></div>' : ''}
     </div>`;
     const $ = s => box.querySelector(s);
     const tch = stage ? createTeacher(stage, { title: board }) : null;
+    // sajat hangfelvetelek: ahol van, az szol a gepi hang helyett
+    let recs = new Map();
+    const audio = new Audio();
+    audio.crossOrigin = 'anonymous';
+    audio.preload = 'auto';
+    let actx = null, analyser = null, ampTimer = 0;
+    const AmpStart = () => {
+        try {
+            if (!actx) {
+                actx = new (window.AudioContext || window.webkitAudioContext)();
+                const src = actx.createMediaElementSource(audio);
+                analyser = actx.createAnalyser(); analyser.fftSize = 512;
+                src.connect(analyser); analyser.connect(actx.destination);
+            }
+            if (actx.state === 'suspended') actx.resume();
+        } catch (e) { analyser = null; }
+        const buf = new Uint8Array(256);
+        const tick = () => {
+            if (audio.paused || audio.ended) { tch && tch.quiet(); return; }
+            let v = 0.15 + 0.12 * Math.sin(performance.now() / 70);
+            if (analyser) { analyser.getByteTimeDomainData(buf); let sum = 0; for (const b of buf) { const d = (b - 128) / 128; sum += d * d; } v = Math.sqrt(sum / buf.length); }
+            tch && tch.level(v);
+            ampTimer = requestAnimationFrame(tick);
+        };
+        cancelAnimationFrame(ampTimer); tick();
+    };
+    const PlayRec = (url, my) => new Promise(res => {
+        if (my !== token) return res();
+        let done = false;
+        const end = () => { if (!done) { done = true; audio.onended = audio.onerror = null; cancelAnimationFrame(ampTimer); tch && tch.quiet(); res(); } };
+        audio.onended = end; audio.onerror = end;
+        audio.src = url; audio.playbackRate = rate;
+        audio.play().then(AmpStart).catch(end);
+    });
+    const LoadRecs = () => stepId ? store.voiceList(stepId).then(m => { recs = m; RecInfo(); }).catch(() => {}) : Promise.resolve();
     // a tabla allapota a k. mondat elott: a cim es az addig felirt sorok
     const BoardUpTo = (k) => {
         const list = [];
@@ -107,7 +154,7 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
         return list;
     };
     const playBtn = $('.lp-talk-play'), bar = $('.lp-talk-bar'), pos = $('.lp-talk-pos'), note = $('.lp-talk-note');
-    if (!can) { playBtn.disabled = true; box.querySelector('.lp-talk-warn').textContent = 'Ez a böngésző nem tud felolvasni. A szöveget alább elolvashatod.'; }
+    if (!can) { box.querySelector('.lp-talk-warn').textContent = 'Ez a böngésző nem tud felolvasni. A szöveget alább elolvashatod.'; }
 
     const Show = () => {
         playBtn.innerHTML = `<i class="fa-solid fa-${playing ? 'pause' : 'play'}"></i>`;
@@ -116,6 +163,7 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
         box.querySelectorAll('.lp-talk-s').forEach(el => el.classList.toggle('cur', Number(el.dataset.k) === i && (playing || i > 0)));
     };
     const Speak = (part, my) => new Promise(res => {
+        if (!can) return res();
         const u = new SpeechSynthesisUtterance(part.text);
         const v = part.lang === 'hu' ? hu : en;
         u.lang = v ? v.lang : (part.lang === 'hu' ? 'hu-HU' : 'en-GB');
@@ -145,7 +193,8 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
     });
     const Run = async () => {
         const my = ++token;
-        await voicesReady();
+        if (!can && !recs.size) return;
+        if (can) await voicesReady();
         hu = hu || pickVoice(/^hu/i, /no[eé]mi|tam[aá]s/i);
         en = en || pickVoice(/en[-_]GB/i, /sonia|ryan|libby/i) || pickVoice(/^en/i);
         if (!hu) box.querySelector('.lp-talk-warn').textContent = 'A készülékeden nincs magyar felolvasó hang, ezért furcsán szólhat. Edge böngészőben vagy Androidon a legszebb.';
@@ -153,7 +202,18 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
             Show();
             const el = box.querySelector(`.lp-talk-s[data-k="${i}"]`);
             if (el && box.querySelector('details').open) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-            for (const p of segs[i].parts) {
+            const rec = recs.get(segKey(segs[i]));
+            if (rec) {
+                // felvett mondat: elobb a tabla, aztan a felvetel, a vegen a gondolkodasi szunet
+                for (const p of segs[i].parts) {
+                    if (p.lang === 'board') tch && tch.write(p.text, p.text.length * 85 / rate);
+                    else if (p.lang === 'point') tch && tch.point(p.n);
+                    else if (p.lang === 'clr') tch && tch.clear();
+                    else if (p.lang === 'cup') tch && tch.cup(p.level, p.text, 1800 / rate);
+                }
+                await PlayRec(rec.url, my);
+                for (const p of segs[i].parts) if (p.lang === 'pause' && my === token) await Think(p.ms, my);
+            } else for (const p of segs[i].parts) {
                 if (my !== token) return;
                 if (p.lang === 'pause') { await Think(p.ms, my); continue; }
                 if (p.lang === 'board') { tch && tch.write(p.text, p.text.length * 85 / rate); continue; }
@@ -174,7 +234,7 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
         }
         if (i >= segs.length) { playing = false; i = 0; Show(); tch && tch.quiet(); pos.textContent = 'Vége. Újra meghallgathatod.'; bar.style.width = '100%'; if (active === ctl) active = null; }
     };
-    const Halt = () => { token++; if (can) speechSynthesis.cancel(); };
+    const Halt = () => { token++; if (can) speechSynthesis.cancel(); if (!audio.paused) audio.pause(); };
     const Play = () => {
         if (active && active !== ctl) active.stop();
         active = ctl; playing = true; Halt(); Show();
@@ -192,4 +252,82 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
     $('.lp-talk-rate').addEventListener('change', e => { rate = Number(e.target.value); localStorage.setItem('lp_talk_rate', rate); if (playing) Play(); });
     $('.progress').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); Jump(Math.floor(segs.length * (e.clientX - r.left) / r.width)); });
     box.querySelectorAll('.lp-talk-s').forEach(el => el.addEventListener('click', () => { i = Number(el.dataset.k); Play(); }));
+
+    function RecInfo() {
+        const n = segs.filter(sg => recs.has(segKey(sg))).length;
+        $('.lp-talk-recinfo').innerHTML = n ? `<i class="fa-solid fa-user me-1"></i>Emberi hang: ${n}/${segs.length} mondat felvéve${n < segs.length ? ', a többit a gép olvassa' : ''}.` : '';
+        if (isAdmin) RecList();
+    }
+    LoadRecs();
+    if (!isAdmin) return;
+
+    // ---------- felvevo (csak admin): mondatonkent, Szokoz = inditas / kesz ----------
+    const panel = $('.lp-talk-rec');
+    let stream = null, mr = null, chunks = [], recIdx = -1, cursor = 0, busy = false;
+    const recRow = (sg, k) => {
+        const has = recs.has(segKey(sg));
+        return `<div class="lp-rec-row d-flex align-items-start gap-2 py-1 ${k === cursor ? 'cur' : ''}" data-k="${k}">
+            <span class="lp-rec-dot ${has ? 'ok' : ''}" title="${has ? 'felvéve' : 'még nincs felvéve'}"></span>
+            <span class="flex-grow-1 small">${Html(sg.text)}</span>
+            <span class="btn-group btn-group-sm flex-shrink-0">
+              <button class="btn btn-outline-danger" data-a="rec" title="Felvétel (Szóköz)"><i class="fa-solid fa-${recIdx === k ? 'stop' : 'microphone'}"></i></button>
+              ${has ? '<button class="btn btn-outline-secondary" data-a="play" title="Meghallgatom"><i class="fa-solid fa-play"></i></button><button class="btn btn-outline-secondary" data-a="del" title="Törlés"><i class="fa-solid fa-trash"></i></button>' : ''}
+            </span></div>`;
+    };
+    function RecList() {
+        if (panel.style.display === 'none') return;
+        const n = segs.filter(sg => recs.has(segKey(sg))).length;
+        panel.innerHTML = `<div class="lp-tip small mb-2"><b>Így megy:</b> nyomd meg a <b>Szóközt</b>, mondd fel a kiemelt mondatot, aztán újra <b>Szóköz</b>: elmenti, és jön a következő. A <span class="lp-talk-en">kék</span> részt angolul mondd. A gondolkodási szünetet nem kell kivárnod, azt a lejátszó magától beteszi. ${n}/${segs.length} kész.</div>
+            <div class="lp-rec-list">${segs.map(recRow).join('')}</div>
+            <div class="small text-muted mt-2 lp-rec-msg"></div>`;
+        panel.querySelectorAll('.lp-rec-row').forEach(row => {
+            const k = Number(row.dataset.k);
+            row.querySelector('[data-a=rec]').addEventListener('click', () => { cursor = k; Toggle(); });
+            row.querySelector('[data-a=play]')?.addEventListener('click', () => { Pause(); const r = recs.get(segKey(segs[k])); if (r) { audio.src = r.url; audio.playbackRate = 1; audio.play(); } });
+            row.querySelector('[data-a=del]')?.addEventListener('click', async () => {
+                const r = recs.get(segKey(segs[k])); if (!r) return;
+                try { await store.voiceRemove(r.name); recs.delete(segKey(segs[k])); RecInfo(); } catch (e) { Msg('A törlés nem sikerült: ' + (e.message || e)); }
+            });
+        });
+        panel.querySelector('.lp-rec-row.cur')?.scrollIntoView({ block: 'nearest' });
+    }
+    const Msg = (t) => { const m = panel.querySelector('.lp-rec-msg'); if (m) m.textContent = t; };
+    async function Toggle() {
+        if (busy) return;
+        if (mr && mr.state === 'recording') { mr.stop(); return; }
+        Pause();
+        try {
+            stream = stream || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+        } catch (e) { Msg('Nem kaptam hozzáférést a mikrofonhoz. Engedélyezd a böngészőben, aztán próbáld újra.'); return; }
+        const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+        mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+        chunks = []; recIdx = cursor;
+        mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+        mr.onstop = async () => {
+            const k = recIdx; recIdx = -1;
+            const blob = new Blob(chunks, { type: (mr.mimeType || 'audio/webm').split(';')[0] });
+            if (blob.size < 2000) { RecList(); Msg('Túl rövid lett, próbáld újra.'); return; }
+            busy = true; Msg('Mentés…');
+            try {
+                await store.voiceSave(stepId, segKey(segs[k]), blob);
+                await LoadRecs();
+                const nx = segs.findIndex((sg, j) => j > k && !recs.has(segKey(sg)));
+                cursor = nx >= 0 ? nx : k; RecList(); Msg(nx >= 0 ? 'Elmentve. Jöhet a következő: Szóköz.' : 'Elmentve.');
+            } catch (e) { RecList(); Msg('A mentés nem sikerült: ' + (e.message || e)); }
+            busy = false;
+        };
+        mr.start();
+        RecList(); Msg('Felvétel… mondd fel a mondatot, aztán Szóköz.');
+    }
+    $('.lp-talk-recbtn').addEventListener('click', () => {
+        const open = panel.style.display === 'none';
+        panel.style.display = open ? '' : 'none';
+        if (open) { const nx = segs.findIndex(sg => !recs.has(segKey(sg))); cursor = nx >= 0 ? nx : 0; RecList(); }
+        else if (stream) { if (mr && mr.state === 'recording') mr.stop(); stream.getTracks().forEach(t => t.stop()); stream = null; }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (!document.body.contains(box)) return;
+        if (panel.style.display === 'none' || e.code !== 'Space' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+        e.preventDefault(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); Toggle();
+    });
 }
