@@ -42,6 +42,7 @@ export const FEATURES = [
     { id: 'duel', label: 'Élő párbaj', icon: 'fa-bolt', href: '#/duel', paths: ['/duel'], menu: false, desc: 'verseny egy másik diákkal, élőben' },
     { id: 'selfpack', label: 'Szóbeli puska rólad', icon: 'fa-id-card', href: '#/selfpack', paths: ['/selfpack'], menu: false, desc: 'a saját szóbeli válaszaid angolul' },
     { id: 'teach', label: 'Fordított óra', icon: 'fa-person-chalkboard', href: '#/teach', paths: ['/teach'], menu: false, desc: 'te tanítod a nyelvtant az AI-diáknak' },
+    { id: 'escape', label: 'Szabadulószoba', icon: 'fa-key', href: '#/escape', paths: ['/escape'], menu: false, desc: 'keress nyomokat, fejtsd meg az angol rejtvényeket, és juss ki' },
     { id: 'ai', label: 'AI segítő (lebegő gomb)', icon: 'fa-robot', href: '', paths: [], menu: false },
 ];
 
@@ -71,7 +72,7 @@ export const MENU_GROUPS = [
             'journal'] },
     ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden lecke egy oldalon', feat: 'learn' } },
     { id: 'fun', label: 'Szórakozás', icon: 'fa-gamepad', hub: true, sections: [
-        { items: ['reels', 'duel', 'teach'] },
+        { items: ['escape', 'reels', 'duel', 'teach'] },
     ] },
     { id: 'exam', label: 'Vizsga', icon: 'fa-award', sections: [
         { items: ['exams', 'sim', 'oral', 'selfpack', 'essay', 'predict', 'stress', 'placement'] },

@@ -287,4 +287,7 @@ export function lookupWord(raw) {
     return null;
 }
 
+// egy oldal sajat szavai (pl. egy szabaduloszobae): 'angol|magyar|KIEJTES' sorok; a meglevo szavakat nem irja felul
+export function addWords(raw) { AddVocab(raw.trim().split('\n').map(l => { const [en, hu, ph, level] = l.split('|'); return { en, hu, ph, level: level || 'A1' }; })); }
+
 export function allWords() { return [...MAP.values()]; }
