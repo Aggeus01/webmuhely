@@ -28,9 +28,12 @@ const Within = (promise, sec, msg) => {
     return Promise.race([promise, new Promise((ok, no) => { t = setTimeout(() => no(new Error(msg)), sec * 1000); })]).finally(() => clearTimeout(t));
 };
 const inApp = () => matchMedia('(display-mode: standalone)').matches;
-// a telefon neha csendben osszecsukja a kerdest, a regi Android app pedig meg sem tudja mutatni
-const noAnswer = () => inApp()
-    ? 'Az app nem tudta megkérdezni, küldhet-e értesítést. Frissítsd a LinguaPortot a Play Áruházban, vagy nyisd meg az oldalt a Chrome-ban, és ott kapcsold be.'
+// Az 1.1.0 elotti Android app nem tud ertesitest kuldeni: ott a Chrome kerdes nelkul elutasitja az engedelyt.
+// Magaban a Chrome-ban ilyenkor is mukodik.
+const APP_HELP = 'Az app régebbi változata még nem tud értesítést küldeni. Frissítsd a LinguaPortot a Play Áruházban. Ha nincs frissítés, nyisd meg ezt az oldalt a Chrome-ban, és ott kapcsold be. Ha már a legújabb app van fent, a telefon beállításaiban engedélyezd a LinguaPort értesítéseit.';
+const oldAppMaybe = () => inApp() && /Android/.test(navigator.userAgent);
+// a bongeszo neha csendben osszecsukja a kerdest
+const noAnswer = () => oldAppMaybe() ? APP_HELP
     : 'Még nem engedélyezted az értesítést. Ha nem látod a kérdést, koppints a címsor bal szélén lévő ikonra, engedélyezd az értesítéseket, aztán nyomd meg újra a gombot.';
 
 async function Subscribe(key) {
@@ -52,9 +55,8 @@ async function TurnOn(at, status = () => {}) {
         p = await Within(Notification.requestPermission(), 20, noAnswer());
         if (p === 'default') throw new Error(noAnswer());
     }
-    if (p !== 'granted') throw new Error(inApp()
-        ? 'Az app nem küldhet értesítést. Frissítsd a LinguaPortot a Play Áruházban, engedélyezd az értesítéseit a telefon beállításaiban, aztán próbáld újra.'
-        : 'Az értesítés le van tiltva. Engedélyezd a LinguaPort értesítéseit a böngésző beállításaiban, aztán próbáld újra.');
+    if (p !== 'granted') throw new Error(oldAppMaybe() ? APP_HELP
+        : 'Az értesítés le van tiltva. Engedélyezd a LinguaPort értesítéseit a beállításokban, aztán próbáld újra.');
     status('Bekapcsolás…');
     await Within(Register(at), 30, 'Nem jött válasz. Nézd meg, van-e internet, és próbáld újra.');
 }
