@@ -38,7 +38,7 @@ export function timeline(s) {
     else if (s.a === 'cont') m = bar(x - 55, x + 55);
     else if (s.a === 'perf') m = `<circle cx="${x - 75}" cy="64" r="14" fill="${R}"/><path d="M${x - 81} 64l5 5 8-10" fill="none" stroke="#fff" stroke-width="3"/><path d="M${x - 56} 64H${x - 12}M${x - 22} 55L${x - 11} 64L${x - 22} 73" fill="none" stroke="${R}" stroke-width="4"/>`;
     else m = bar(x - 100, x, true);
-    return `<svg class="eq-tl" viewBox="0 0 600 124" role="img" aria-label="${esc(meaning(s))}"><path d="M14 64H586M574 55L587 64L574 73" fill="none" stroke="#9aa1a8" stroke-width="3"/>${m}${flag}
+    return `<svg class="eq-tl" viewBox="0 ${real && !flag ? 40 : 0} 600 ${real && !flag ? 80 : 120}" role="img" aria-label="${esc(meaning(s))}"><path d="M14 64H586M574 55L587 64L574 73" fill="none" stroke="#9aa1a8" stroke-width="3"/>${m}${flag}
         <path d="M300 ${real ? 44 : 50}V88" stroke="#23272b" stroke-width="4"/><g font-weight="700"><text x="300" y="112">én, most</text></g><text x="60" y="112">mögöttem</text><text x="540" y="112">előttem</text></svg>`;
 }
 
@@ -51,8 +51,8 @@ const Eq = (s, prev) => partsHtml(tokens(s), prev, s.op === 2);
 
 function nowHtml(s, prev) {
     const n = tenseName(s), sh = shortForm(s);
-    return `<div class="eq-line">${Eq(s, prev)}<button type="button" class="eq-say" aria-label="Meghallgatom"><i class="fa-solid fa-volume-high"></i></button></div>
-        <p class="eq-hu"><b>${esc(hungarian(s))}</b>${n ? ` <span>${n[0]}, angolul ${n[1]}</span>` : ''}${sh ? ` <span>Beszédben: ${esc(sh)}</span>` : ''}</p>
+    return `<div class="eq-line">${Eq(s, prev)}</div>
+        <p class="eq-hu"><b>${esc(hungarian(s))}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button>${n ? ` <span>${n[0]}, angolul ${n[1]}</span>` : ''}${sh ? ` <span>Beszédben: ${esc(sh)}</span>` : ''}</p>
         ${timeline(s)}<p class="eq-mean">${esc(meaning(s))}</p>`;
 }
 
@@ -124,12 +124,12 @@ export async function viewEq(main, id) {
     main.innerHTML = `<div class="lp-page lp-gr eq-page">
         ${backLink(/^\/course\/./, '#/course', 'Vissza a nyelvtanhoz')}
         <h1>${esc(e.title)}</h1>
-        <p class="eq-at">${i >= 0 ? `${i + 1}. lépés a ${EQ.length}-ből` : 'Külön téma'}</p>
-        ${e.text.map(t => `<p class="lp-gr-p">${esc(t)}</p>`).join('')}
+        <p class="eq-at">${i >= 0 ? `${i + 1}. lépés a ${EQ.length}-ből` : 'Külön téma'}<button type="button" class="btn btn-outline-secondary eq-jump">Rögtön gyakorlok</button></p>
+        <div class="eq-g"><div class="eq-tx">${e.text.map(t => `<p class="lp-gr-p">${esc(t).replace(/-ing/g, '‑ing')}</p>`).join('')}</div>
         <div id="eq_board"></div>
         ${e.rule ? `<div class="eq-rule"><h2>Képlet</h2>${e.rule.map(r => `<p>${esc(r)}</p>`).join('')}</div>` : ''}
-        <section id="eq_task" class="eq-task" aria-label="Gyakorlás"></section>
-        <p class="lp-gr-p mt-4">Alaposabban, részletes leckével: ${e.more.map(m => stepById(m)).filter(Boolean).map(m => `<a href="#/course/${m.id}">${esc(m.title)}</a>`).join(', ')}.</p>
+        <section id="eq_task" class="eq-task" aria-label="Gyakorlás"></section></div>
+        <p class="lp-gr-p mt-3">Alaposabban, részletes leckével: ${e.more.map(m => stepById(m)).filter(Boolean).map(m => `<a href="#/course/${m.id}">${esc(m.title)}</a>`).join(', ')}.</p>
     </div>`;
     const bd = main.querySelector('#eq_board');
     if (e.board) mountBoard(bd, e.board, { table: e.id === 'eq10' });
@@ -137,6 +137,7 @@ export async function viewEq(main, id) {
         ${g.table ? `<table><thead><tr><th scope="col">alapalak</th><th scope="col">múlt</th><th scope="col">3. alak</th><th scope="col"></th></tr></thead>${g.table.map(r => `<tr>${r.map((c, k) => `<td${k === 3 ? ' class="m"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>` : ''}
         ${g.rows.map(r => `<div class="p"><s>${esc(r[0])}</s><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div>`).join('')}
         ${g.link ? `<a href="${g.link[0]}">${esc(g.link[1])}</a>` : ''}</section>`).join('');
+    main.querySelector('.eq-jump').addEventListener('click', () => main.querySelector('#eq_task').scrollIntoView({ behavior: 'smooth', block: 'start' }));
     Tasks(main.querySelector('#eq_task'), e, st, next);
 }
 
