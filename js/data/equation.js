@@ -227,15 +227,6 @@ export const EXCEPTIONS = [
     { h: 'Ha megmondod, mikor történt', p: 'A yesterday, a last week és az in 2020 lezárt múlt. Ilyenkor sima múlt kell, nem have.', rows: [['I have seen him yesterday.', 'I saw him yesterday.', 'Tegnap láttam őt.'], ['I have moved here in 2020.', 'I moved here in 2020.', '2020-ban költöztem ide.']] },
 ];
 
-// ---------- osszegzo a nyelvtan elejen: negy sor, mind a tizenket igeido, mindegyik egyszer ----------
-export const SUMMARY = [
-    { a: 'cont', hu: 'éppen zajlik' }, { a: 'perf', hu: 'már megvan' }, { a: 'pc', hu: 'egy ideje tart' }, { a: 'simple', hu: 'szokás, tény' },
-].map(r => ({ ...r, verb: r.a === 'simple' ? '' : r.a === 'perf' ? 'cooked' : 'cooking', cells: ['past', 'pres', 'will'].map(t => {
-    const s = { voice: 'act', t, a: r.a, w: 0, v: 0, op: 0 };
-    // a cserelodo resz: a segedigek; a sima igenel maga az ige is
-    return { s, x: tokens(s).filter(k => ['F', 'H', 'B', ...(r.a === 'simple' ? ['V'] : [])].includes(k.col)).map(k => k.x).join(' ') };
-}) }));
-
 // ---------- feladatok ----------
 const Rnd = (a) => a[Math.floor(Math.random() * a.length)];
 const Mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
