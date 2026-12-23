@@ -1,4 +1,4 @@
-// Rajzolt tanarno tablaval (SVG, ingyenes, a bongeszoben fut): besetal, beszed kozben mozog a szaja,
+// Rajzolt tanar tablaval (SVG, ingyenes, a bongeszoben fut): besetal, beszed kozben mozog a szaja,
 // odamegy a tablahoz, kezirassal felirja a lenyeget, bogret rajzol, ramutat egy sorra. Ha a hang megall, o is megall.
 import { Shape } from './avatar.js';
 
@@ -25,9 +25,9 @@ function Tspans(text) {
         ? `<tspan fill="#d62f3a">${esc(p.slice(1, -1))}</tspan>` : esc(p)).join('');
 }
 
-// Lapos, rajzfilmes tanarno: kulon reszekbol all (fej, arc, szaj, karok, kezek, labak), igy minden resze kulon mozog.
-const SKIN = '#f3c6a2', SKIN2 = '#e3a983', HAIR = '#7f3b22', HAIR2 = '#622b18', HAIR3 = '#a3593a';
-const JK = '#2a9d8f', JK2 = '#228579', JK3 = '#1a6b61', TOP = '#fff7ea', PANTS = '#2f3754', PANTS2 = '#262c45', SHOE = '#8e3a2c';
+// Lapos, rajzfilmes tanar: kulon reszekbol all (fej, arc, szaj, karok, kezek, labak), igy minden resze kulon mozog.
+const SKIN = '#f3c6a2', SKIN2 = '#e3a983', HAIR = '#4a3426', HAIR2 = '#35241a', HAIR3 = '#6e4f3a';
+const JK = '#3f6f9f', JK2 = '#355f89', JK3 = '#284a6d', TOP = '#f3f6fa', PANTS = '#3b3f4a', PANTS2 = '#30343e', SHOE = '#5a3a28', TIE = '#c0503f';
 
 // kez formak: a csuklo a 0 0 pont, az ujjak +y fele mutatnak
 const HANDS = `
@@ -58,7 +58,7 @@ function Eye(id, cx) {
       <ellipse cx="${cx}" cy="94" rx="3.5" ry="4" fill="#fff"/>
       <g clip-path="url(#${id}e${s})"><g class="ir"><circle cx="${cx}" cy="94.4" r="2.7" fill="#6a3f24"/><circle cx="${cx}" cy="94.4" r="1.35" fill="#1d1410"/><circle cx="${cx + 0.9}" cy="93.2" r=".85" fill="#fff"/></g>
       <rect class="lp-tch-lid" x="${cx - 4}" y="89.6" width="8" height="0" fill="${SKIN}"/></g>
-      <path class="lash" d="M${cx + 3.8 * s} 93 Q${cx} 88.9 ${cx - 3.8 * s} 91.6 M${cx + 3.8 * s} 93 L${cx + 5.2 * s} 91.6" stroke="#2a1a12" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>`;
+      <path class="lash" d="M${cx + 3.8 * s} 93 Q${cx} 88.9 ${cx - 3.8 * s} 91.6 " stroke="#2a1a12" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>`;
 }
 
 function Scene(id) {
@@ -80,8 +80,9 @@ function Scene(id) {
         ${Leg('lp-tch-leg1', -8, PANTS, PANTS)}
         <g class="lp-tch-upper">
           <path d="M-10 123 L10 123 L8.5 192 L-8.5 192 Z" fill="${TOP}"/>
-          <path d="M-6.5 123 L0 135 L6.5 123 Z" fill="${SKIN}"/>
-          <circle cx="0" cy="137.5" r="1.4" fill="#e8b64c"/><path d="M-6.4 124 Q0 140 6.4 124" stroke="#e8b64c" stroke-width=".6" fill="none"/>
+          <path d="M-5.5 122 L0 126.5 L5.5 122 Z" fill="${SKIN}"/>
+          <path d="M-2 128.5 L2 128.5 L3.4 158 L0 162 L-3.4 158 Z" fill="${TIE}"/><path d="M-2.8 124.5 L2.8 124.5 L2 129 L-2 129 Z" fill="#a8402f"/>
+          <path d="M-7 122 L-0.5 126 L-4 131 L-9.5 125 Z" fill="#fff"/><path d="M7 122 L0.5 126 L4 131 L9.5 125 Z" fill="#fff"/>
           <path d="M-8 122 C-15 123 -21 125 -23.5 132 C-25.5 150 -24 178 -21 200 C-14 203 -6 203 0 202 L0 166 L-2.5 150 Z" fill="${JK}"/>
           <path d="M8 122 C15 123 21 125 23.5 132 C25.5 150 24 178 21 200 C14 203 6 203 0 202 L0 166 L2.5 150 Z" fill="${JK2}"/>
           <path d="M-23.5 132 C-25.5 150 -24 178 -21 200 L-17.5 200 C-20 178 -21.5 152 -20 135 Z" fill="${JK2}"/>
@@ -89,25 +90,26 @@ function Scene(id) {
           <circle cx="0" cy="172" r="1.5" fill="${JK3}"/><circle cx="0" cy="184" r="1.5" fill="${JK3}"/>
           <path d="M-18 181 L-9 181 M9 181 L18 181" stroke="${JK3}" stroke-width="1.2" stroke-linecap="round"/>
           <g class="lp-tch-head">
-            <path d="M-22 84 C-25 64 -12 56 0 56 C13 56 25 64 22 86 C24 100 27 112 26 122 C25 128 20 130 17 126 C14 130 8 129 7 124 L-7 124 C-8 129 -14 130 -17 126 C-21 130 -27 127 -26 120 C-27 108 -24 96 -22 84 Z" fill="${HAIR2}"/>
-            <path d="M-5 104 L5 104 L5.5 126 L-5.5 126 Z" fill="${SKIN}"/><path d="M-5 114 Q0 120 5 114 L5 117.5 Q0 122.5 -5 117.5 Z" fill="${SKIN2}"/>
-            <path d="M-17 92 C-17 75 -10 68 0 68 C10 68 17 75 17 92 C17 105 10 115 0 116 C-10 115 -17 105 -17 92 Z" fill="${SKIN}"/>
-            <circle cx="-17" cy="104" r="1.6" fill="#e8b64c"/><circle cx="17" cy="104" r="1.6" fill="#e8b64c"/>
+            <path d="M-18.5 90 C-20.5 66 -10 58 0 58 C11 58 20.5 66 18.5 90 Z" fill="${HAIR2}"/>
+            <path d="M-6.2 104 L6.2 104 L6.8 125 L-6.8 125 Z" fill="${SKIN}"/><path d="M-6.2 114 Q0 120 6.2 114 L6.4 118 Q0 123 -6.4 118 Z" fill="${SKIN2}"/>
+            <ellipse cx="-17.3" cy="95" rx="3" ry="4.6" fill="${SKIN2}"/><ellipse cx="17.3" cy="95" rx="3" ry="4.6" fill="${SKIN2}"/>
+            <path d="M-17 90 C-17 75 -10 68 0 68 C10 68 17 75 17 90 C17 103 13.5 111.5 6.5 115 C3 116.6 -3 116.6 -6.5 115 C-13.5 111.5 -17 103 -17 90 Z" fill="${SKIN}"/>
+            <path d="M-15 102 C-13 111 -6 115.6 0 116 C6 115.6 13 111 15 102 C11 108.5 5.5 111 0 111 C-5.5 111 -11 108.5 -15 102 Z" fill="#7a6458" opacity=".13"/>
             <g class="lp-tch-face">
-              <ellipse cx="-10.5" cy="103.5" rx="3" ry="1.7" fill="#ef8f80" opacity=".35"/><ellipse cx="10.5" cy="103.5" rx="3" ry="1.7" fill="#ef8f80" opacity=".35"/>
+              <ellipse cx="-10.5" cy="103.5" rx="3" ry="1.7" fill="#ef8f80" opacity=".12"/><ellipse cx="10.5" cy="103.5" rx="3" ry="1.7" fill="#ef8f80" opacity=".12"/>
               ${Eye(id, -7)}${Eye(id, 7)}
-              <path class="lp-tch-brow" d="M-11 86.6 Q-7 84 -3 85.6" stroke="${HAIR2}" stroke-width="1.9" fill="none" stroke-linecap="round"/>
-              <path class="lp-tch-brow" d="M3 85.6 Q7 84 11 86.6" stroke="${HAIR2}" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+              <path class="lp-tch-brow" d="M-11 86.6 Q-7 84 -3 85.6" stroke="${HAIR2}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <path class="lp-tch-brow" d="M3 85.6 Q7 84 11 86.6" stroke="${HAIR2}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
               <path d="M0.4 96.5 Q1.8 101.4 -0.4 102.6" stroke="#d9997a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
               <g class="lp-tch-mouth">
                 <path class="cav" d="" fill="#7a2730"/>
                 <g clip-path="url(#${id}mc)"><rect class="teeth" x="-8" y="0" width="16" height="2.4" fill="#fff"/><ellipse class="tongue" cx="0" cy="0" rx="3" ry="2.2" fill="#e07a7a"/></g>
-                <path class="lip" d="" stroke="#c65b5b" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+                <path class="lip" d="" stroke="#b66a60" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
               </g>
             </g>
-            <path class="lp-tch-fringe" d="M-18.5 96 C-21 72 -9 61 2 61 C14 61 20 71 18.5 93 C17.5 85 15 80 11 77 C4 79 -4 77 -9 73 C-12 79 -15 86 -18.5 96 Z" fill="${HAIR}"/>
-            <path d="M-18.5 90 C-19.8 100 -18.3 110 -15 117 C-17.5 108 -17.6 99 -16.3 92 Z" fill="${HAIR}"/>
-            <path d="M-6 65.5 C2 62.5 10 64.5 14.5 70" stroke="${HAIR3}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+            <path class="lp-tch-fringe" d="M-18 92 C-20.5 69 -9 59 2 59.5 C14 60 20.5 69 18 90 C17 82.5 15 78.5 12 76.5 C5 79 -4 78 -11 73.5 C-14 78 -16.5 84 -18 92 Z" fill="${HAIR}"/>
+            <path d="M-17.6 86 L-15.6 86 L-15.4 97 L-17.2 96 Z M17.6 86 L15.6 86 L15.4 97 L17.2 96 Z" fill="${HAIR}"/>
+            <path d="M-4 64 C3 61.5 10 63.5 14 68.5" stroke="${HAIR3}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
             <g class="lp-tch-bubble" opacity="0"><circle cx="30" cy="54" r="11" fill="#fff" stroke="#ccc"/><circle cx="21" cy="66" r="2.6" fill="#fff" stroke="#ccc"/><text x="30" y="59.5" text-anchor="middle" font-size="15" font-weight="700" fill="#d62f3a">?</text></g>
           </g>
           <g class="lp-tch-book"><g transform="rotate(-6)"><rect x="-3" y="-19" width="18" height="25" rx="1.5" fill="#e9a23b"/><rect x="13" y="-18" width="2.6" height="23" fill="#fbf3df"/><rect x="0" y="-14" width="10" height="2" rx="1" fill="#fff3d6" opacity=".8"/></g></g>
