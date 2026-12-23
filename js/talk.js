@@ -293,14 +293,14 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
 // felvevo: mondatonkent, Szokoz = inditas / kesz. panel: ide rajzol; segs: a mondatok; recs(): a meglevo felvetelek;
 // reload(): ujratolti oket; changed(): valtozott a lista; pause(): hallgasson el a lejatszo; next: { label, go } a kovetkezo tema, ha minden mondat kesz; all: az egesz lista mondatai, az osszesitett szamhoz
 let mic = null; // a mikrofon nyitva marad, amig a felvevo nyitva van
-function createRecorder(panel, segs, { stepId, recs, reload, changed, pause, audio, next = null, all = null }) {
+export function createRecorder(panel, segs, { stepId, recs, reload, changed, pause, audio, next = null, all = null }) {
     let on = false, dead = false;
     let mr = null, chunks = [], recIdx = -1, cursor = 0, busy = false;
     const recRow = (sg, k) => {
         const has = recs().has(segKey(sg));
         return `<div class="lp-rec-row d-flex align-items-start gap-2 py-1 ${k === cursor ? 'cur' : ''}" data-k="${k}">
             <span class="lp-rec-dot ${has ? 'ok' : ''}" title="${has ? 'felvéve' : 'még nincs felvéve'}"></span>
-            <span class="flex-grow-1 small">${Html(sg.text)}</span>
+            <span class="flex-grow-1 small">${sg.who ? `<b>${esc(sg.who)}:</b> ` : ''}${Html(sg.text)}</span>
             <span class="btn-group btn-group-sm flex-shrink-0">
               <button class="btn btn-outline-danger" data-a="rec" title="Felvétel (Szóköz)"><i class="fa-solid fa-${recIdx === k ? 'stop' : 'microphone'}"></i></button>
               ${has ? '<button class="btn btn-outline-secondary" data-a="play" title="Meghallgatom"><i class="fa-solid fa-play"></i></button><button class="btn btn-outline-secondary" data-a="del" title="Törlés"><i class="fa-solid fa-trash"></i></button>' : ''}

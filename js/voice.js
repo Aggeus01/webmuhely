@@ -8,8 +8,11 @@ export const ACCENTS = { GB: 'Brit', US: 'Amerikai' };
 export function voicesFor(accent) {
     if (!('speechSynthesis' in window)) return [];
     const re = accent === 'US' ? /en[-_]US/i : /en[-_]GB/i;
-    const vs = speechSynthesis.getVoices().filter(v => re.test(v.lang));
-    return vs.length ? vs : speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+    // a termeszetesebb hangok elore (Edge „Natural”, Android/Chrome Google)
+    const nice = v => (/natural|neural|premium|enhanced/i.test(v.name) ? 0 : /google/i.test(v.name) ? 1 : 2);
+    const all = [...speechSynthesis.getVoices()].sort((a, b) => nice(a) - nice(b));
+    const vs = all.filter(v => re.test(v.lang));
+    return vs.length ? vs : all.filter(v => /^en/i.test(v.lang));
 }
 
 function GenderOf(v) {

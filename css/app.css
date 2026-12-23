@@ -183,6 +183,7 @@ table.lp-table th { background: var(--ink-2); color: #fff; font-weight: 600; }
 .lp-gapmark { border-bottom: 2px solid var(--red); color: transparent; }
 .lp-bank { display: grid; gap: 6px; background: #fff8e1; border: 1px solid #f1e3a6; border-radius: 4px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
 .lp-bank b { color: var(--red); margin-right: 6px; }
+.lp-ex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 7px 0; border-top: 1px solid var(--line); }
 .lp-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 14px; }
 .lp-opt { display: block; padding: 5px 8px; border-radius: 4px; cursor: pointer; }
 .lp-opt:hover { background: #f1f3f5; }

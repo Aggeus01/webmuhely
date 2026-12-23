@@ -4,8 +4,9 @@
 import * as store from '../store.js';
 import { esc, toast, levelBadge, wordCount } from '../ui.js';
 import { setAiContext } from '../ai.js';
-import { EXAMS, SKILL_HU } from '../data/exams.js';
-import { PartHtml, PlayScript, WcHtml, HuWords, MAX_PLAYS, Score, PASS, SKILL_MIN, RecordMistakes, EvalHtml, GradeOnServer } from './exam.js';
+import { EXAMS, SKILL_HU, examsOf, loadExam, passRule } from '../data/exams.js';
+import { playScript, stopScript } from '../examvoice.js';
+import { PartHtml, WcHtml, HuWords, MAX_PLAYS, Score, isPass, RecordMistakes, EvalHtml, GradeOnServer } from './exam.js';
 import { runOral, CriteriaHtml } from './oral.js';
 import { ORAL_FORMATS } from '../data/oral.js';
 
@@ -52,8 +53,11 @@ export async function viewSim(main) {
     const user = store.currentUser();
     let fam = localStorage.getItem('lp_sim_fam') || 'ECL';
     let lv = localStorage.getItem('lp_sim_lv') || (LEVELS.includes(user.level) ? user.level : 'B1');
+    let pick = '';
     const Draw = () => {
-        const exam = EXAMS.find(e => e.exam === fam && e.level === lv);
+        const list = examsOf(fam, lv);
+        // alapbol az elso, amit meg nem csinalt vegig
+        const exam = list.find(e => e.id === pick) || list.find(e => !localStorage.getItem('lp_sim_' + e.id)) || list[0];
         const ph = exam ? Phases(exam) : [];
         let t = 0;
         const sched = ph.filter(p => ['block', 'break', 'oral'].includes(p.type)).map(p => {
@@ -67,6 +71,7 @@ export async function viewSim(main) {
             <p class="text-muted">A teljes vizsganap, ahogy élesben lesz: blokkonként szigorú idő, szünetek, visszalépés nincs. Ha lejár az idő, a blokk magától beadódik. Az írásbelidet gépen írod, és az AI a vizsga hivatalos szempontjai szerint javítja, a szóbelit az AI vizsgáztató veszi fel. A végén eredménylapot kapsz.</p>
             <div class="d-flex flex-wrap gap-1 mb-2">${FAMILIES.map(x => `<button class="btn btn-sm ${x === fam ? 'btn-lp' : 'btn-outline-secondary'}" data-fam="${esc(x)}">${esc(x)}</button>`).join('')}</div>
             <div class="d-flex flex-wrap gap-1 mb-3">${LEVELS.map(x => `<button class="btn btn-sm ${x === lv ? 'btn-ink' : 'btn-outline-secondary'}" data-lv="${x}" ${EXAMS.some(e => e.exam === fam && e.level === x) ? '' : 'disabled'}>${x}</button>`).join('')}</div>
+            ${list.length > 1 ? `<div class="d-flex flex-wrap gap-1 mb-3">${list.map(x => `<button class="btn btn-sm ${x === exam ? 'btn-ink' : 'btn-outline-secondary'}" data-set="${x.id}">${x.full ? `${x.set}. próbavizsga` : 'Rövid próba'}${localStorage.getItem('lp_sim_' + x.id) ? ' ✓' : ''}</button>`).join('')}</div>` : ''}
             ${exam ? `<h3 class="h6">A nap menetrendje (ha 9:00-kor kezdesz)</h3>
             <table class="table table-sm"><tbody>${sched.map(r => `<tr class="${r.brk ? 'text-muted' : ''}"><td style="width:120px">${hhmm(r.from)}–${hhmm(r.from + r.m)}</td><td>${r.brk ? '<i class="fa-solid fa-mug-hot me-1"></i>' : ''}${esc(r.name)}</td><td class="text-end">${r.m} perc</td></tr>`).join('')}</tbody>
             <tfoot><tr><th colspan="2">Összesen</th><th class="text-end">kb. ${Math.round(t / 6) / 10} óra</th></tr></tfoot></table>
@@ -75,6 +80,7 @@ export async function viewSim(main) {
         </div></div>`;
         main.querySelectorAll('[data-fam]').forEach(b => b.addEventListener('click', () => { fam = b.dataset.fam; localStorage.setItem('lp_sim_fam', fam); if (!EXAMS.some(e => e.exam === fam && e.level === lv)) lv = 'B1'; Draw(); }));
         main.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { lv = b.dataset.lv; localStorage.setItem('lp_sim_lv', lv); Draw(); }));
+        main.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => { pick = b.dataset.set; Draw(); }));
         const go = document.getElementById('lp_sim_go');
         if (go) go.addEventListener('click', () => {
             const r = { examId: exam.id, phase: 0, phaseStart: Date.now(), st: { started: Date.now(), answers: {}, plays: {}, submitted: false, ai: {} }, blocks: {} };
@@ -84,8 +90,9 @@ export async function viewSim(main) {
     Draw();
 }
 
-function Resume(main, run) {
-    const exam = EXAMS.find(e => e.id === run.examId);
+async function Resume(main, run) {
+    let exam;
+    try { exam = await loadExam(run.examId); } catch (e) { main.innerHTML = '<div class="lp-page"><div class="lp-box">A feladatsor most nem töltődött be. Frissítsd az oldalt, a válaszaid megmaradtak.</div></div>'; return; }
     if (!exam) { localStorage.removeItem(RUN_KEY); return viewSim(main); }
     const ph = Phases(exam);
     const cur = ph[run.phase];
@@ -167,9 +174,9 @@ function Block(main, exam, run, cur, Bar, Next, WireQuit) {
         if (n >= MAX_PLAYS) { toast('Élesben is csak kétszer hallod.'); return; }
         st.plays[p.id] = n + 1; Save();
         b.disabled = true; b.innerHTML = '<i class="fa-solid fa-volume-high fa-beat me-1"></i>Szól…';
-        PlayScript(p.script, () => { const left = MAX_PLAYS - (st.plays[p.id] || 0); b.disabled = left <= 0; b.innerHTML = `<i class="fa-solid fa-play me-1"></i>${left > 0 ? `Meghallgatom (még ${left}×)` : 'Elfogyott'}`; });
+        playScript(p.script, () => { const left = MAX_PLAYS - (st.plays[p.id] || 0); b.disabled = left <= 0; b.innerHTML = `<i class="fa-solid fa-play me-1"></i>${left > 0 ? `Meghallgatom (még ${left}×)` : 'Elfogyott'}`; }, exam.id);
     }));
-    main.querySelectorAll('[data-stop]').forEach(b => b.addEventListener('click', () => speechSynthesis.cancel()));
+    main.querySelectorAll('[data-stop]').forEach(b => b.addEventListener('click', () => stopScript()));
     const clock = document.getElementById('lp_sim_clock');
     let armed = 0;
     const Submit = (forced) => {
@@ -178,7 +185,7 @@ function Block(main, exam, run, cur, Bar, Next, WireQuit) {
                 + cur.parts.filter(i => exam.parts[i].kind === 'text' && !(st.answers[`${exam.parts[i].id}.text`] || '').trim()).length;
             if (empty && Date.now() - armed > 8000) { armed = Date.now(); toast(`${empty} kérdés üres. Beadás után nem mehetsz vissza! Ha így is beadod, kattints újra.`, 5000); return; }
         }
-        clearInterval(t); speechSynthesis.cancel();
+        clearInterval(t); stopScript();
         run.blocks[run.phase] = { secs: Math.round((Date.now() - run.phaseStart) / 1000), forced: !!forced };
         if (forced) toast('Lejárt az idő: a blokkot beadtam.', 4000);
         Next();
@@ -245,7 +252,8 @@ function Result(main, exam, run) {
     run.over = true; SaveRun(run);
     const sc = Score(exam, st);
     sc.pending = [...sc.pending, ...sc.missing];
-    const pass = sc.overall >= PASS && sc.skills.every(([, v]) => v >= SKILL_MIN) && !sc.pending.length;
+    const { total: PASS, min: SKILL_MIN } = passRule(exam);
+    const pass = isPass(exam, sc) && !sc.pending.length;
     try { store.progressSet(exam.id, sc.overall); } catch (e) { /* */ }
     const mins = Math.round((Date.now() - st.started) / 60000);
     const forced = Object.values(run.blocks || {}).filter(b => b.forced).length;
@@ -256,7 +264,7 @@ function Result(main, exam, run) {
             <div class="lp-result-big my-3">${sc.overall}%</div>
             <div class="fs-5 fw-bold ${pass ? 'text-success' : 'text-danger'}">${sc.pending.length ? 'Részeredmény (egy rész nincs értékelve)' : pass ? 'SIKERES – ez átmenne! 🎉' : 'Most még nem lenne meg'}</div></div>
         <table class="table table-sm mt-3"><thead><tr><th>Készség</th><th class="text-end">Eredmény</th><th class="text-end">Minimum</th></tr></thead><tbody>
-            ${sc.skills.map(([k, v]) => `<tr><td>${SKILL_HU[k] || k}</td><td class="text-end fw-bold ${v >= SKILL_MIN ? 'text-success' : 'text-danger'}">${v}%</td><td class="text-end text-muted">${SKILL_MIN}%</td></tr>`).join('')}
+            ${sc.skills.map(([k, v]) => `<tr><td>${SKILL_HU[k] || k}</td><td class="text-end fw-bold ${v >= SKILL_MIN ? 'text-success' : 'text-danger'}">${v}%</td><td class="text-end text-muted">${SKILL_MIN ? SKILL_MIN + '%' : '–'}</td></tr>`).join('')}
             ${sc.pending.map(p => `<tr><td>${esc(p.title)}</td><td class="text-end text-muted" colspan="2">nincs értékelve</td></tr>`).join('')}</tbody>
             <tfoot><tr><th>Összesen</th><th class="text-end">${sc.overall}%</th><th class="text-end text-muted">${PASS}%</th></tr></tfoot></table>
         ${run.oral && run.oral.criteria ? `<h3 class="h6">Szóbeli, szempontonként</h3>${CriteriaHtml(run.oral.criteria)}` : ''}

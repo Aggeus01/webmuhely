@@ -76,7 +76,7 @@ export function examPlanItem(goal, user, progress, kinds) {
     const fits = PRACTICE.filter(x => x.level === lv && ['reading', 'use', 'listening'].includes(x.skill) && !done.has(x.id));
     const own = fits.filter(x => x.exam === goal.family);
     const list = own.length ? own : fits;
-    const x = list[DayNumber() % Math.max(1, list.length)] || EXAMS.find(e => e.level === lv && (!goal.family || e.exam === goal.family));
+    const x = list[DayNumber() % Math.max(1, list.length)] || EXAMS.find(e => e.level === lv && !done.has(e.id) && (!goal.family || e.exam === goal.family));
     if (!x) return null;
     return { id: 'exam', icon: 'fa-award', title: 'Vizsgafeladat', sub: isDone ? 'A mai vizsgafeladat kész' : x.title, href: `#/exam/${x.id}`, min: x.minutes || 15, done: isDone };
 }

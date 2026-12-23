@@ -3,8 +3,8 @@
 import * as store from '../store.js';
 import { esc, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
-import { EXAMS, SKILL_HU, PRACTICE } from '../data/exams.js';
-import { Score, PASS, SKILL_MIN } from './exam.js';
+import { SKILL_HU, PRACTICE, examsOf, passRule, passText } from '../data/exams.js';
+import { Score } from './exam.js';
 import { oralResults } from './oral.js';
 import { MODULES } from '../modules.js';
 
@@ -17,7 +17,7 @@ function Load(key) { try { return JSON.parse(localStorage.getItem(key)); } catch
 // az osszes beadott teljes vizsga ebbol a csaladbol es szintrol (gyakorlo modban es szimulatorban)
 export function mockRuns(family, level) {
     const runs = [];
-    for (const e of EXAMS.filter(x => x.exam === family && x.level === level)) {
+    for (const e of examsOf(family, level)) {
         for (const [key, src] of [['lp_exam_' + e.id, 'Próbavizsga'], ['lp_sim_' + e.id, 'Vizsganap-szimulátor']]) {
             const st = Load(key);
             if (!st || !st.submitted) continue;
@@ -40,6 +40,7 @@ export function predict(family, level, ctx = {}) {
     const oral = oralResults()[family + '|' + level];
     if (oral) { const k = skill.speaking || (skill.speaking = { s: 0, w: 0, n: 0 }); k.s += oral.pct * 0.5; k.w += 0.5; k.n++; }
     // a vizsgaresz, ami meg nincs ertekelve (pl. iras AI nelkul): a teljes vizsga feladatai alapjan "hianyzik"
+    const { total: PASS, min: SKILL_MIN } = passRule({ exam: family, level });
     const all = [...new Set(runs[0].exam.parts.map(p => p.skill))];
     const missing = all.filter(k => !skill[k]);
     const rows = Object.entries(skill).map(([k, v]) => {
@@ -52,7 +53,7 @@ export function predict(family, level, ctx = {}) {
     const sigma = 11 - Math.min(5, runs.length * 1.5) + missing.length * 3;
     const chanceOne = (x, lim) => 1 / (1 + Math.exp(-(x - lim) / (sigma / 1.7)));
     let chance = chanceOne(overall, PASS);
-    for (const r of rows) chance *= chanceOne(r.pred, SKILL_MIN);
+    if (SKILL_MIN) for (const r of rows) chance *= chanceOne(r.pred, SKILL_MIN);
     if (missing.length) chance *= 0.7;
     const gaps = rows.filter(r => r.pred < PASS).sort((a, b) => a.pred - b.pred).map(r => ({ ...r, need: Math.max(0, PASS - r.pred) }));
     return { family, level, runs, rows, missing, overall, low: Math.max(0, overall - Math.round(sigma)), high: Math.min(100, overall + Math.round(sigma)), chance: Math.round(chance * 100), trend, gaps };
@@ -72,7 +73,7 @@ export async function viewPredict(main) {
     const done = new Set(progress.map(p => p.module_id));
     const Draw = () => {
         const p = predict(fam, lv);
-        const exams = EXAMS.filter(e => e.exam === fam && e.level === lv);
+        const exams = examsOf(fam, lv);
         main.innerHTML = `<div class="lp-page"><div style="max-width:900px;margin:0 auto">
             <a href="#/plus" class="small"><i class="fa-solid fa-arrow-left me-1"></i>Csak nálunk</a>
             <div class="lp-section-title mt-2"><i class="fa-solid fa-chart-simple"></i>Mi lesz a jegyem?</div>
@@ -81,7 +82,7 @@ export async function viewPredict(main) {
                 <div class="d-flex flex-wrap gap-1">${LEVELS.map(x => `<button class="btn btn-sm ${x === lv ? 'btn-ink' : 'btn-outline-secondary'}" data-lv="${x}">${x}${mockRuns(fam, x).length ? ' ✓' : ''}</button>`).join('')}</div></div>
             ${p ? Result(p, done, mistakes) : `<div class="lp-box text-center py-4"><div style="font-size:42px">🔮</div><h3>Ehhez még kell egy teljes próbavizsga</h3>
                 <p class="text-muted">A ${esc(fam)} ${lv} becsléshez írj meg egy teljes próbavizsgát (minden résszel), vagy menj végig a vizsganap-szimulátoron.</p>
-                <div class="d-flex flex-wrap gap-2 justify-content-center">${exams.map(e => `<a class="btn btn-lp" href="#/exam/${e.id}"><i class="fa-solid fa-file-pen me-1"></i>${esc(e.title)}</a>`).join('')}
+                <div class="d-flex flex-wrap gap-2 justify-content-center">${exams.map(e => `<a class="btn btn-lp" href="#/exam/${e.id}"><i class="fa-solid fa-file-pen me-1"></i>${esc(e.full ? `${e.set}. próbavizsga` : 'Rövid próba')}</a>`).join('')}
                 <a class="btn btn-ink" href="#/sim"><i class="fa-solid fa-stopwatch me-1"></i>Vizsganap-szimulátor</a></div></div>`}
         </div></div>`;
         main.querySelectorAll('[data-fam]').forEach(b => b.addEventListener('click', () => { fam = b.dataset.fam; localStorage.setItem('lp_pred_fam', fam); localStorage.setItem('lp_pred_lv', lv); Draw(); }));
@@ -91,6 +92,9 @@ export async function viewPredict(main) {
 }
 
 function Result(p, done, mistakes) {
+    const rule = { exam: p.family, level: p.level };
+    const { total: PASS, min } = passRule(rule);
+    const SKILL_MIN = min || PASS * 0.67;     // ha nincs keszsegenkenti minimum, csak a csik szinehez kell
     const verdict = p.chance >= 75 ? ['Nagy eséllyel átmennél! 🎉', 'pass'] : p.chance >= 45 ? ['Fej-fej mellett: még egy kis gyakorlás, és meglesz.', 'mid'] : ['Most még kockázatos lenne jelentkezni.', 'fail'];
     const last = p.runs[0];
     const topCats = Object.entries(mistakes.reduce((a, m) => { a[m.category] = (a[m.category] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 4);
@@ -108,7 +112,7 @@ function Result(p, done, mistakes) {
             <div class="progress lp-pred-bar" style="height:10px"><div class="progress-bar ${r.pred >= PASS ? 'bg-success' : r.pred >= SKILL_MIN ? 'bg-warning' : 'bg-danger'}" style="width:${r.pred}%"></div><i style="left:${PASS}%"></i></div>
             <div class="small text-muted">próbavizsgán: ${r.raw}%</div></div>`).join('')}</div>
         ${p.missing.length ? `<div class="lp-tip mt-3"><i class="fa-solid fa-circle-exclamation me-1"></i>Ezekből még nincs értékelt eredményed: <b>${p.missing.map(k => SKILL_HU[k] || k).join(', ')}</b>. ${p.missing.includes('speaking') ? 'A szóbelit az <a href="#/oral">AI szóbeli vizsgáztatóval</a> mérheted. ' : ''}${p.missing.some(k => k !== 'speaking') ? 'Az írást a próbavizsga végén az „Értékelés AI-val” gomb pontozza. ' : ''}Amíg ezek hiányoznak, a becslés bizonytalanabb.</div>` : ''}
-        <div class="small text-muted mt-2">Számítás: a legutóbbi 3 teljes vizsga súlyozott átlaga (a legfrissebb számít legtöbbet), mínusz ${STRESS} pont vizsgadrukk. Sikerhatár: összesen ${PASS}%, és minden készségből legalább ${SKILL_MIN}% (tájékoztató, a pontos szabályt a vizsgaközpont adja).</div>
+        <div class="small text-muted mt-2">Számítás: a legutóbbi 3 teljes vizsga súlyozott átlaga (a legfrissebb számít legtöbbet), mínusz ${STRESS} pont vizsgadrukk. Sikerhatár: ${passText(rule)} (tájékoztató, a pontos szabályt a vizsgaközpont adja).</div>
     </div>
     <div class="lp-box"><h3><i class="fa-solid fa-list-check text-danger me-2"></i>Ezt gyakorold, hogy átmenj</h3>
         ${!p.gaps.length && !p.missing.length ? '<div class="text-success fw-bold mb-2"><i class="fa-solid fa-check me-1"></i>Minden készséged a sikerhatár fölött van. Tartsd szinten: hetente egy próbavizsga és napi szóismétlés.</div>' : ''}

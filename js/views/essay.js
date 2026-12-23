@@ -7,7 +7,7 @@ import * as store from '../store.js';
 import { esc, speak, wordCount, levelBadge } from '../ui.js';
 import { setAiContext, openAi } from '../ai.js';
 import { logActivity } from '../activity.js';
-import { EXAMS, PRACTICE } from '../data/exams.js';
+import { PRACTICE } from '../data/exams.js';
 import { LETTER_TASKS } from '../data/library/letters.js';
 import { WRUBRIC, WRITING_EXAMS, WRITING_LEVELS, TEXT_TYPES, EXAM_TYPES, WORD_RANGE, rubricOf, rubricMax } from '../data/rubrics.js';
 
@@ -42,12 +42,14 @@ function GuessType(task, title = '') {
 }
 
 // a választható kész feladatok: a vizsga saját feladatai (próbavizsgák + vizsgagyakorló), majd a levelíró műhely
+let examTasks = []; // a probavizsgak irasfeladatai, a lap megnyitasakor toltodnek be
 function TasksFor(exam, level) {
     const out = [];
-    for (const e of [...EXAMS, ...PRACTICE]) {
+    for (const w of examTasks) if (w.exam === exam && w.level === level) out.push({ id: w.id, group: 'Próbavizsga', title: w.title, task: w.task, min: w.min, max: w.max });
+    for (const e of PRACTICE) {
         if (e.exam !== exam || e.level !== level) continue;
         for (const p of e.parts || []) if (p.skill === 'writing' && p.kind === 'text')
-            out.push({ id: `${e.id}/${p.id}`, group: e.practice ? 'Vizsgagyakorló' : 'Próbavizsga', title: e.practice ? p.title : `${e.title} – ${p.title}`, task: p.task, min: p.min, max: p.max });
+            out.push({ id: `${e.id}/${p.id}`, group: 'Vizsgagyakorló', title: p.title, task: p.task, min: p.min, max: p.max });
     }
     for (const m of LETTER_TASKS) if (m.level === level)
         out.push({ id: m.id, group: 'Levélíró műhely', title: m.title, task: (m.taskEn || m.task) + (m.input ? `\n\n${m.input.kind || 'Input'}:\n${m.input.text}` : ''), min: m.min, max: m.max, type: m.type });
@@ -57,6 +59,7 @@ function TasksFor(exam, level) {
 export async function viewEssay(main, tab) {
     setAiContext('Levél- és esszéjavítás pontszámmal');
     if (tab === 'history') return History(main);
+    if (!examTasks.length) try { examTasks = (await import('../data/exams/writing.js')).WRITING; } catch (e) { /* a tobbi feladat igy is valaszthato */ }
     const user = store.currentUser() || {};
     const st = Load();
     const pre = (() => { try { return JSON.parse(sessionStorage.getItem(PREFILL_KEY) || 'null'); } catch { return null; } })();

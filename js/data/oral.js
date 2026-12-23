@@ -1,7 +1,7 @@
 // AI szobeli vizsgaztato: a vizsgak szobeli reszeinek menete (tajekoztato, a vizsgakozpontok nyilvanos leirasai alapjan).
-// A tartalom (temak, kepek, szerepjatekok) a beszedgyakorlo sajat anyagabol jon (speaking.js), a kozvetites szovegei sajatok.
+// A tartalom (temak, kepek, szerepjatekok) a beszedgyakorlo sajat anyagabol jon (speaking.js).
 // stage.kind: interview (kerdesek rolad) | topic (temas beszelgetes) | long (kepleiras, onallo temakifejtes)
-//             compare (ket kep osszehasonlitasa) | role (szerepjatek a vizsgaztatoval) | discuss (vita, velemeny) | mediate (magyar szovegbol angolul)
+//             compare (ket kep osszehasonlitasa) | role (szerepjatek a vizsgaztatoval) | discuss (vita, velemeny)
 // turns: ennyi kerdes / fordulo fer bele; scored: false = bemelegites, nem pontozzak
 
 export const ORAL_FORMATS = {
@@ -24,12 +24,11 @@ export const ORAL_FORMATS = {
         ],
     },
     'Origó': {
-        note: 'Origó szóbeli: beszélgetés, szerepjáték, önálló témakifejtés kép alapján, és a kétnyelvű vizsgán közvetítés magyar szövegből angolra.',
+        note: 'Origó szóbeli: irányított beszélgetés, önálló témakifejtés kép alapján és szituációs párbeszéd. (A közvetítés a kétnyelvű vizsgán az írásbeli része.)',
         stages: [
             { id: 'b', name: 'Beszélgetés', kind: 'interview', turns: 4, min: 3, intro: "Good afternoon. I'm {E}, your examiner. First, I'd like to ask you some questions about your life." },
-            { id: 'r', name: 'Szerepjáték', kind: 'role', turns: 5, min: 4, intro: "Now let's do a role-play. Please read the situation card. I'll begin." },
             { id: 'k', name: 'Önálló témakifejtés kép alapján', kind: 'long', turns: 2, min: 3, intro: "Next, look at the picture. Please describe it and talk about the topic for a minute or two." },
-            { id: 'm', name: 'Közvetítés (magyarból angolra)', kind: 'mediate', turns: 2, min: 3, intro: "In the last part, read the Hungarian text and tell me in English what it is about. Imagine I don't speak Hungarian." },
+            { id: 'r', name: 'Szerepjáték', kind: 'role', turns: 5, min: 4, intro: "Finally, let's do a role-play. Please read the situation card. I'll begin." },
         ],
     },
     BME: {
@@ -52,20 +51,6 @@ export const ORAL_FORMATS = {
 };
 
 export const EXAMINER_NAMES = ['Helen Carter', 'David Moore', 'Sarah Bennett', 'James Walsh', 'Emma Clarke', 'Peter Hughes'];
-
-// kozvetites: rovid magyar szovegek szintenkent (sajat)
-export const MEDIATION = {
-    A1: ['Kedves Vendégeink! Az uszoda hétfőn zárva van. Kedden reggel 7 órától nyitunk. A belépő ára 2000 forint, diákoknak 1200 forint.',
-         'Elveszett egy fekete kutya a parkban. A neve Bodri, kicsi és barátságos. Ha látod, hívd ezt a számot: 06 30 123 4567.'],
-    A2: ['A könyvtár nyári nyitvatartása: hétköznap 10 és 18 óra között, szombaton 9-től 13 óráig. Vasárnap zárva. Augusztusban új olvasóterem nyílik az első emeleten.',
-         'Szombaton főzőverseny lesz a falu főterén. Bárki jelentkezhet, aki szeret főzni. A győztes egy hétvégét nyer a Balatonnál. Jelentkezni péntekig lehet a polgármesteri hivatalban.'],
-    B1: ['Egyre több magyar fiatal választja a vonatot repülő helyett, ha Európában utazik. A vonatjegy ugyan sokszor drágább, de a fiatalok szerint az utazás élménye és a kisebb környezeti terhelés megéri. Az éjszakai járatok különösen népszerűek.',
-         'Egy budapesti iskolában kísérletképpen eltörölték a házi feladatot az alsó tagozaton. A tanárok szerint a gyerekek kipihentebbek és motiváltabbak lettek, a szülők egy része viszont attól tart, hogy a gyerekek lemaradnak.'],
-    B2: ['Egy friss felmérés szerint a magyar munkavállalók több mint fele rugalmas munkaidőt választana magasabb fizetés helyett. A cégek egy része már négynapos munkahetet is kipróbál, és a tapasztalatok szerint a termelékenység nem csökkent, a betegszabadságok száma viszont igen.',
-         'A városi kerékpáros közlekedés az elmúlt tíz évben megduplázódott. A szakértők szerint ehhez a közösségi bringarendszer és az új kerékpárutak járultak hozzá, ugyanakkor sokan panaszkodnak, hogy a kerékpárosok és a gyalogosok között egyre gyakoribbak a konfliktusok.'],
-    C1: ['A mesterséges intelligencia oktatási felhasználása megosztja a pedagógusokat. Egyesek szerint személyre szabott tanulást tesz lehetővé, és felszabadítja a tanárok idejét, mások viszont attól tartanak, hogy a diákok elveszítik az önálló gondolkodás képességét, és a házi feladatok értelmüket vesztik.',
-         'Bár a magyar vidéki települések népessége évtizedek óta csökken, a világjárvány után megfordult a trend: sok városi család költözött falura. A szociológusok szerint azonban a tartós változáshoz jobb internetre, iskolákra és egészségügyi ellátásra lenne szükség.'],
-};
 
 // Cambridge Part 3 jellegu kozos feladatok (sajat)
 export const COLLAB = {

@@ -144,7 +144,7 @@ Egyszeri beállítás:
 1. SQL Editor: futtasd le a `supabase/valaszkulcs.sql` fájlt.
 2. SQL Editor: futtasd le a válaszkulcsokat feltöltő **titkos** SQL-t (nincs a repóban, a projekt privát mappájában van).
 
-A próbavizsgák teljes forrása (válaszokkal) a privát mappában van. Módosítás után: `node tools/vizsgakulcs.mjs <forrás-mappa> <kulcsok.sql>` – ez újragenerálja a `js/data/exams_list.js`-t (válaszok nélkül) és a kulcsok SQL-jét, amit újra le kell futtatni.
+A próbavizsgák teljes forrása (válaszokkal) a privát mappában van. A teljes hosszúságúak a `teli/*.txt` fájlokban: a formátum a `tools/vizsga-szoveg.mjs` elején, a vizsgák szerkezete a `tools/vizsga-sablonok.mjs`-ben. Módosítás után: `node tools/vizsgakulcs.mjs <forrás-mappa> <kulcsok.sql>` – ez újragenerálja a `js/data/exams_list.js`-t és a `js/data/exams/` mappát (válaszok nélkül) és a kulcsok SQL-jét, amit újra le kell futtatni.
 
 A vizsgagyakorló rövid feladatai, a nyelvtani és szókincs gyakorlók és az AI által készített feladatok megoldása továbbra is a böngészőben van: ezek gyakorlásra valók, és azonnal visszajeleznek.
 
