@@ -15,7 +15,8 @@ export const FEATURES = [
     { id: 'letters', label: 'Szókirakó', icon: 'fa-puzzle-piece', href: '#/letters', paths: ['/letters'], desc: 'összekevert betűkből rakd ki az angol szót, A1–C1' },
     { id: 'glossary', label: 'Szószedet', icon: 'fa-book', href: '#/glossary', paths: ['/glossary'], desc: 'a saját szavaid, magyaros kiejtéssel' },
     { id: 'review', label: 'Ismétlés', icon: 'fa-repeat', href: '#/review', paths: ['/review'], badge: 'due', desc: 'ami ma esedékes, hogy ne felejtsd el' },
-    { id: 'course', label: 'Nyelvtan tanfolyam', icon: 'fa-spell-check', href: '#/course', paths: ['/course'], desc: 'az angol mondat mint egyenlet, aztán leckék szintenként' },
+    { id: 'gramsum', label: 'Nyelvtan röviden', icon: 'fa-table-cells', href: '#/summary', paths: ['/summary'], desc: 'minden igeidő egy lapon: mikor kell, mire jó, példával' },
+    { id: 'course', label: 'Nyelvtani leckék', icon: 'fa-spell-check', href: '#/course', paths: ['/course'], desc: 'lépésről lépésre, gyakorlással, A1-től C1-ig' },
     { id: 'gram', label: 'Nyelvtan: szabad gyakorlás', short: 'Szabad gyakorlás témánként', icon: 'fa-dumbbell', href: '#/gram', paths: ['/gram'], desc: 'bármelyik igeidő, feltételes, műveltetés: mindig új feladat' },
     { id: 'drill', label: 'Mondatgyakorló', icon: 'fa-infinity', href: '#/drill', paths: ['/drill'], desc: 'végtelen mondatgyakorló: szórend, kérdés, összetett mondat' },
     { id: 'listening', label: 'Hallás', icon: 'fa-headphones', href: '#/listening', paths: ['/listening', '/m/l-'], desc: 'párbeszédek brit és amerikai hangon, kérdésekkel' },
@@ -56,7 +57,8 @@ export const FEATURES = [
 //   foot      -> osszefoglalo oldal linkje a lista aljan
 export const MENU_GROUPS = [
     { id: 'grammar', label: 'Nyelvtan', icon: 'fa-spell-check', hub: true, sections: [
-        { items: ['course', 'gram', 'drill', 'verbs'] },
+        { items: ['gramsum'] },
+        { name: 'Leckék és gyakorlás', items: ['course', 'gram', 'drill', 'verbs'] },
         { name: 'Hibák javítása', items: ['hm', 'mistakes', 'errors', 'mirror'] },
     ] },
     { id: 'words', label: 'Szavak', icon: 'fa-shapes', hub: true, sections: [

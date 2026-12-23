@@ -1,4 +1,4 @@
-// Az angol mondat mint egyenlet: attekintes a nyelvtan oldal elejen, es a lepesek (#/course/eq1...). Tartalom: data/equation.js
+// Az angol mondat mint egyenlet: a lepesek listaja a nyelvtan oldalon, es maguk a lepesek (#/course/eq1...). Tartalom: data/equation.js
 import { esc } from '../ui.js';
 import * as store from '../store.js';
 import { say } from '../voice.js';
@@ -24,7 +24,7 @@ const Done = (st, e) => (st[e.id] || 0) >= e.goal;
 
 // ---------- idovonal: hol van a cselekves hozzam kepest ----------
 const X = { past: 120, pres: 300, will: 480 };
-function timeline(s) {
+export function timeline(s) {
     const R = '#c4262c', x = X[s.t], real = x != null;
     let m = '';
     const flag = real && s.t !== 'pres' && s.a !== 'simple' ? `<path d="M${x} 40V88" stroke="#343a40" stroke-width="3" stroke-dasharray="5 5"/><text x="${x}" y="30">akkor</text>` : '';
@@ -42,10 +42,11 @@ function timeline(s) {
 }
 
 // ---------- az egyenlet: dobozok + jelekkel ----------
-const Eq = (s, prev) => tokens(s).map(t => {
+export const partsHtml = (parts, prev, q = false) => parts.map(t => {
     const old = prev && prev.find(p => p.col === t.col);
     return `<span class="eq-b${prev && (!old || old.x.toLowerCase() !== t.x.toLowerCase()) ? ' new' : ''}" data-col="${t.col}"><b>${esc(t.x)}</b><small>${esc(t.cap)}</small></span>`;
-}).join('<i aria-hidden="true">+</i>') + (s.op === 2 ? '<i class="q">?</i>' : '');
+}).join('<i aria-hidden="true">+</i>') + (q ? '<i class="q">?</i>' : '');
+const Eq = (s, prev) => partsHtml(tokens(s), prev, s.op === 2);
 
 function nowHtml(s, prev) {
     const n = tenseName(s), sh = shortForm(s);
@@ -100,23 +101,16 @@ function mountBoard(el, board, { table = false, lines = true } = {}) {
     Draw();
 }
 
-// ---------- attekintes a nyelvtan oldal elejen ----------
+// ---------- a lepesek a nyelvtan oldal elejen ----------
 export function eqLanding(el, st) {
     const next = EQ.find(e => !Done(st, e)) || EXTRA.find(e => !Done(st, e)), begun = [...EQ, ...EXTRA].some(e => st[e.id]);
     const Row = (e, n) => `<li class="${Done(st, e) ? 'done' : e === next ? 'now' : ''}"><a href="#/course/${e.id}"><span class="n">${Done(st, e) ? '<i class="fa-solid fa-check" aria-label="Kész"></i>' : n}</span><span class="x"><b>${esc(e.ex)}</b>${esc(e.title)}</span><span class="s">${Done(st, e) ? 'Kész' : st[e.id] ? `${st[e.id]} / ${e.goal}` : ''}</span></a></li>`;
-    el.innerHTML = `<div id="eq_sum"></div>
-        <section class="eq-why"><h2>Nem tizenkét igeidőt tanulsz, csak két szót: be és have</h2>
-            <p><b>A be azt mondja: benne vagyok.</b> Utána az ige -ing-et kap: I <em>am</em> cooking.</p>
-            <p><b>A have azt mondja: megvan.</b> Utána a 3. alak jön: I <em>have</em> cooked.</p>
-            <p><b>A kettő együtt: elkezdtem, és még tart.</b> I <em>have been</em> cooking.</p>
-            <p><b>Az időt mindig az I utáni szó mutatja.</b> Csak ezt cseréled: <em>was</em>, <em>am</em>, <em>will be</em>. Ha nincs se be, se have, akkor magát az igét: <em>cooked</em>, <em>cook</em>, <em>will cook</em>.</p></section>
-        ${next ? `<a class="btn btn-lp btn-lg mt-3" href="#/course/${next.id}">${begun ? 'Folytatom' : 'Kezdjük az elején'}: ${esc(next.ex)}</a>` : ''}
+    el.innerHTML = `<p class="lp-gr-p">Az angol mondat egy egyenlet: egy részét kicseréled, és máris másik igeidőben vagy. Az egészet egy lapon a <a href="#/summary">Nyelvtan röviden</a> mutatja, itt pedig be is gyakorolod.</p>
+        ${next ? `<a class="btn btn-lp btn-lg mt-1" href="#/course/${next.id}">${begun ? 'Folytatom' : 'Kezdjük az elején'}: ${esc(next.ex)}</a>` : ''}
         <h2>Lépésről lépésre</h2>
         <ol class="eq-steps">${EQ.map((e, i) => Row(e, i + 1)).join('')}</ol>
         <h2>Amit külön nézünk meg</h2>
         <ol class="eq-steps">${EXTRA.map(e => Row(e, '')).join('')}</ol>`;
-    // az elejen csak az egyenlet, az idovonal es az egyszeregy latszik
-    mountBoard(el.querySelector('#eq_sum'), { start: { voice: 'act', t: 'pres', a: 'cont', w: 0, v: 0, op: 0 }, opts: {}, axis: '' }, { table: true, lines: false });
 }
 
 // ---------- egy lepes ----------
