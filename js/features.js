@@ -13,7 +13,7 @@ export const FEATURES = [
     { id: 'books', label: 'Könyvtár', icon: 'fa-book-open-reader', href: '#/books', paths: ['/books', '/book/'], desc: 'hosszú könyvek lapozós olvasóval, oldalankénti kérdéssel' },
     { id: 'vocab', label: 'Szavak témánként', icon: 'fa-shapes', href: '#/vocab', paths: ['/vocab'], desc: '209 téma kiejtéssel, játékos gyakorlóval' },
     { id: 'phrases', label: 'Kifejezések gyűjteménye', icon: 'fa-quote-left', href: '#/phrases', paths: ['/phrases'], desc: 'gyakoriság szerint: mit jelent és mikor mondjuk' },
-    { id: 'phrasal', label: 'Phrasal verbs', icon: 'fa-shuffle', href: '#/phrasal', paths: ['/phrasal'], desc: 'get up, get off, get over: igénként, középfokig' },
+    { id: 'phrasal', label: 'Phrasal verbs', icon: 'fa-shuffle', href: '#/phrasal', paths: ['/phrasal'], desc: 'get up, get off, get over: igénként, életszerű mondattal' },
     { id: 'base', label: 'Sokjelentésű igék', icon: 'fa-sitemap', href: '#/base', paths: ['/base'], desc: 'get, take, make, put, go… minden jelentése' },
     { id: 'letters', label: 'Szókirakó', icon: 'fa-puzzle-piece', href: '#/letters', paths: ['/letters'], desc: 'összekevert betűkből rakd ki az angol szót, A1–C1' },
     { id: 'glossary', label: 'Szószedet', icon: 'fa-book', href: '#/glossary', paths: ['/glossary'], desc: 'a saját szavaid, magyaros kiejtéssel' },

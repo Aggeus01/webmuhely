@@ -1,6 +1,7 @@
 // Kifejezesek gyujtemenye. A jelentes, a kiejtes, a szint es az angol pelda a tematikus szokincsbol jon
 // (js/data/vocab), igy semmi sincs ketszer felveve; itt a magyarazat van hozza. Uj kifejezes: eloszor a temafajlba
 // kell egy sor, aztan ide a magyarazata a megfelelo csoport fajljaba (formatum: talk.js), es a helye a freq.js-be.
+// Phrasal verbhoz eletszeru helyzet is kell a use.js-be, uj igehez alapjelentes a gloss.js-be.
 import { loadTopic } from '../vocab/index.js';
 import { freqOf } from './freq.js';
 
