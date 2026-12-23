@@ -223,7 +223,7 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
     </div>`;
     const $ = s => box.querySelector(s);
     const tch = stage ? createTeacher(stage, { title: board }) : null;
-    let recs = new Map();
+    let recs = new Map(), rec = null;
     const eng = Engine({ tch, rate: () => rate, token: () => token, note: $('.lp-talk-note'), warn: () => { $('.lp-talk-warn').textContent = 'A készülékeden nincs magyar felolvasó hang, ezért furcsán szólhat. Edge böngészőben vagy Androidon a legszebb.'; } });
     const audio = eng.audio;
     const LoadRecs = () => stepId ? store.voiceList(stepId).then(m => { recs = m; RecInfo(); }).catch(() => {}) : Promise.resolve();
@@ -275,16 +275,29 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
     function RecInfo() {
         const n = segs.filter(sg => recs.has(segKey(sg))).length;
         $('.lp-talk-recinfo').innerHTML = n ? `<i class="fa-solid fa-user me-1"></i>Emberi hang: ${n}/${segs.length} mondat felvéve${n < segs.length ? ', a többit a gép olvassa' : ''}.` : '';
-        if (isAdmin) RecList();
+        rec?.draw();
     }
     LoadRecs();
     if (!isAdmin) return;
 
-    // ---------- felvevo (csak admin): mondatonkent, Szokoz = inditas / kesz ----------
+    // ---------- felvevo (csak admin) ----------
     const panel = $('.lp-talk-rec');
-    let stream = null, mr = null, chunks = [], recIdx = -1, cursor = 0, busy = false;
+    rec = createRecorder(panel, segs, { stepId, recs: () => recs, reload: LoadRecs, changed: RecInfo, pause: Pause, audio });
+    $('.lp-talk-recbtn').addEventListener('click', () => {
+        const open = panel.style.display === 'none';
+        panel.style.display = open ? '' : 'none';
+        if (open) rec.open(); else rec.close();
+    });
+}
+
+// felvevo: mondatonkent, Szokoz = inditas / kesz. panel: ide rajzol; segs: a mondatok; recs(): a meglevo felvetelek;
+// reload(): ujratolti oket; changed(): valtozott a lista; pause(): hallgasson el a lejatszo; next: { label, go } a kovetkezo tema, ha minden mondat kesz; all: az egesz lista mondatai, az osszesitett szamhoz
+let mic = null; // a mikrofon nyitva marad, amig a felvevo nyitva van
+function createRecorder(panel, segs, { stepId, recs, reload, changed, pause, audio, next = null, all = null }) {
+    let on = false, dead = false;
+    let mr = null, chunks = [], recIdx = -1, cursor = 0, busy = false;
     const recRow = (sg, k) => {
-        const has = recs.has(segKey(sg));
+        const has = recs().has(segKey(sg));
         return `<div class="lp-rec-row d-flex align-items-start gap-2 py-1 ${k === cursor ? 'cur' : ''}" data-k="${k}">
             <span class="lp-rec-dot ${has ? 'ok' : ''}" title="${has ? 'felvéve' : 'még nincs felvéve'}"></span>
             <span class="flex-grow-1 small">${Html(sg.text)}</span>
@@ -294,18 +307,19 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
             </span></div>`;
     };
     function RecList() {
-        if (panel.style.display === 'none') return;
-        const n = segs.filter(sg => recs.has(segKey(sg))).length;
-        panel.innerHTML = `<div class="lp-tip small mb-2"><b>Így megy:</b> nyomd meg a <b>Szóközt</b>, mondd fel a kiemelt mondatot, aztán újra <b>Szóköz</b>: elmenti, és jön a következő. A <span class="lp-talk-en">kék</span> részt angolul mondd. A gondolkodási szünetet nem kell kivárnod, azt a lejátszó magától beteszi. ${n}/${segs.length} kész.</div>
+        if (!on) return;
+        const n = segs.filter(sg => recs().has(segKey(sg))).length;
+        panel.innerHTML = `<div class="lp-tip small mb-2"><b>Így megy:</b> nyomd meg a <b>Szóközt</b>, mondd fel a kiemelt mondatot, aztán újra <b>Szóköz</b>: elmenti, és jön a következő. A <span class="lp-talk-en">kék</span> részt angolul mondd. A gondolkodási szünetet nem kell kivárnod, azt a lejátszó magától beteszi. ${n}/${segs.length} kész${all ? `, ezen a fülön összesen ${all.filter(sg => recs().has(segKey(sg))).length}/${all.length}` : ''}.</div>
             <div class="lp-rec-list">${segs.map(recRow).join('')}</div>
-            <div class="small text-muted mt-2 lp-rec-msg"></div>`;
+            <div class="small text-muted mt-2 lp-rec-msg" aria-live="polite"></div>${next && n === segs.length ? `<button type="button" class="btn btn-sm btn-ink mt-2" data-a="next">${esc(next.label)}<i class="fa-solid fa-arrow-right ms-2"></i></button>` : ''}`;
+        panel.querySelector('[data-a=next]')?.addEventListener('click', () => next.go());
         panel.querySelectorAll('.lp-rec-row').forEach(row => {
             const k = Number(row.dataset.k);
             row.querySelector('[data-a=rec]').addEventListener('click', () => { cursor = k; Toggle(); });
-            row.querySelector('[data-a=play]')?.addEventListener('click', () => { Pause(); const r = recs.get(segKey(segs[k])); if (r) { audio.src = r.url; audio.playbackRate = 1; audio.play(); } });
+            row.querySelector('[data-a=play]')?.addEventListener('click', () => { pause(); const r = recs().get(segKey(segs[k])); if (r) { audio.src = r.url; audio.playbackRate = 1; audio.play(); } });
             row.querySelector('[data-a=del]')?.addEventListener('click', async () => {
-                const r = recs.get(segKey(segs[k])); if (!r) return;
-                try { await store.voiceRemove(r.name); recs.delete(segKey(segs[k])); RecInfo(); } catch (e) { Msg('A törlés nem sikerült: ' + (e.message || e)); }
+                const r = recs().get(segKey(segs[k])); if (!r) return;
+                try { await store.voiceRemove(r.name); recs().delete(segKey(segs[k])); changed(); } catch (e) { Msg('A törlés nem sikerült: ' + (e.message || e)); }
             });
         });
         panel.querySelector('.lp-rec-row.cur')?.scrollIntoView({ block: 'nearest' });
@@ -314,23 +328,25 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
     async function Toggle() {
         if (busy) return;
         if (mr && mr.state === 'recording') { mr.stop(); return; }
-        Pause();
+        pause();
         try {
-            stream = stream || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+            mic = mic || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
         } catch (e) { Msg('Nem kaptam hozzáférést a mikrofonhoz. Engedélyezd a böngészőben, aztán próbáld újra.'); return; }
+        if (!on) return;
         const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
-        mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+        mr = new MediaRecorder(mic, type ? { mimeType: type } : undefined);
         chunks = []; recIdx = cursor;
         mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
         mr.onstop = async () => {
             const k = recIdx; recIdx = -1;
+            if (!on) return; // kozben bezartak vagy tovabbleptek
             const blob = new Blob(chunks, { type: (mr.mimeType || 'audio/webm').split(';')[0] });
             if (blob.size < 2000) { RecList(); Msg('Túl rövid lett, próbáld újra.'); return; }
             busy = true; Msg('Mentés…');
             try {
                 await store.voiceSave(stepId, segKey(segs[k]), blob);
-                await LoadRecs();
-                const nx = segs.findIndex((sg, j) => j > k && !recs.has(segKey(sg)));
+                await reload();
+                const nx = segs.findIndex((sg, j) => j > k && !recs().has(segKey(sg)));
                 cursor = nx >= 0 ? nx : k; RecList(); Msg(nx >= 0 ? 'Elmentve. Jöhet a következő: Szóköz.' : 'Elmentve.');
             } catch (e) { RecList(); Msg('A mentés nem sikerült: ' + (e.message || e)); }
             busy = false;
@@ -338,17 +354,29 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
         mr.start();
         RecList(); Msg('Felvétel… mondd fel a mondatot, aztán Szóköz.');
     }
-    $('.lp-talk-recbtn').addEventListener('click', () => {
-        const open = panel.style.display === 'none';
-        panel.style.display = open ? '' : 'none';
-        if (open) { const nx = segs.findIndex(sg => !recs.has(segKey(sg))); cursor = nx >= 0 ? nx : 0; RecList(); }
-        else if (stream) { if (mr && mr.state === 'recording') mr.stop(); stream.getTracks().forEach(t => t.stop()); stream = null; }
-    });
-    document.addEventListener('keydown', (e) => {
-        if (!document.body.contains(box)) return;
-        if (panel.style.display === 'none' || e.code !== 'Space' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const Keys = (e) => {
+        if (!document.body.contains(panel)) { Close(); return; }
+        if (!on || e.code !== 'Space' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
         e.preventDefault(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); Toggle();
-    });
+    };
+    // keep: csak masik temara lepunk, a mikrofon maradhat
+    const Close = (keep) => {
+        on = false; dead = true;
+        if (mr && mr.state === 'recording') mr.stop();
+        if (mic && keep !== true) { mic.getTracks().forEach(t => t.stop()); mic = null; }
+        if (!audio.paused) audio.pause();
+        document.removeEventListener('keydown', Keys); window.removeEventListener('hashchange', Close);
+    };
+    return {
+        draw: RecList, close: Close, dead: () => dead,
+        open() {
+            if (on) return;
+            on = true;
+            document.addEventListener('keydown', Keys); window.addEventListener('hashchange', Close);
+            const nx = segs.findIndex(sg => !recs().has(segKey(sg)));
+            cursor = nx >= 0 ? nx : 0; RecList();
+        },
+    };
 }
 
 // Kepernyonkenti lecke hangja: a magyarazat from..to sorait mondja el a tanar. Hang nelkul csak felirja a tablara a lenyeget.
@@ -358,11 +386,19 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
     let token = 0, recs = new Map();
     const rate = () => Number(localStorage.getItem('lp_talk_rate')) || 1;
     const eng = Engine({ tch, rate, token: () => token, note: note || document.createElement('span') });
-    const ready = stepId ? store.voiceList(stepId).then(m => { recs = m; }).catch(() => {}) : Promise.resolve();
+    const Load = () => store.voiceList(stepId).then(m => { recs = m; }).catch(() => {});
+    const ready = stepId ? Load() : Promise.resolve();
     const Stop = () => { token++; eng.Halt(); tch.quiet(); tch.think(false); caption(''); };
     const ctl = { stop: Stop };
     return {
         stop: Stop,
+        // felvevo a line. sor mondataihoz (csak admin latja)
+        recorder(panel, line, next) {
+            const own = segs.filter(s => s.line === line);
+            const r = createRecorder(panel, own, { stepId, recs: () => recs, reload: Load, changed: () => r.draw(), pause: Stop, audio: eng.audio, next, all: segs });
+            ready.then(() => { if (!r.dead()) r.open(); });
+            return r;
+        },
         async play(from, to, voice, extra = null) {
             if (active && active !== ctl) active.stop();
             Stop();

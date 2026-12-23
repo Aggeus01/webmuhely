@@ -768,11 +768,12 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .gs-tb .eq-x button { min-height: 54px; }
 .gs-note { margin: 12px 0 0; font-size: 15px; }
 .gs-c .gs-up { display: none; }
+.gs-rec { margin-top: 12px; } .gs-rec > .btn { min-height: 44px; }
 .gs-now .eq-hu { display: flex; align-items: center; justify-content: center; margin-top: 4px; }
 @media (max-width: 899px) {
     .gs-g { display: flex; flex-direction: column; align-items: stretch; margin-top: 10px; }
     .gs-l, .gs-r { display: contents; }
-    .gs-st { order: 1; scroll-margin-top: 66px; } .gs-now { order: 2; margin-top: 10px; border-radius: 10px; padding-top: 12px; } .gs-t { order: 3; } .gs-c { order: 4; }
+    .gs-st { order: 1; scroll-margin-top: 66px; } .gs-now { order: 2; margin-top: 10px; border-radius: 10px; padding-top: 12px; } .gs-t { order: 3; } .gs-c, .gs-rec { order: 4; }
     .gs-tb { order: 5; margin-top: 22px; border-top: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 66px; }
     .gs-now .eq-b b { font-size: 18px; padding: 0 9px; line-height: 38px; } .gs-now .eq-line > i { line-height: 40px; }
     .gs-c .gs-up { display: inline-flex; } .gs-tabs { grid-template-columns: 1fr 1fr; }
