@@ -10,7 +10,7 @@ Mobilbarát angoltanuló oldal A1-től C1-ig, magyar tanulóknak, a nulláról a
 - **Szerepkörök**: admin (felhasználók, szerepek), tanár (diákok, modulok kiosztása, haladás, hibák, írások), diák (a szintjéig mindent lát + a kiosztottakat, vagy csak a kiosztottakat).
 - **Csak nálunk** (#/plus): AI szóbeli vizsgáztató hanggal vizsgánként (kedves/szigorú/siető), vizsganap-szimulátor szigorú idővel és hivatalos szempontú AI-javítással, „Mi lesz a jegyem?” becslés, személyes hibaprofil napi 10 perces gyakorlóval, magyar-angol tükörmondatok és Hunglish-szűrő, kiejtésjavító mikrofonnal, élő párbaj ranglistával (Supabase Realtime, `supabase/parbaj.sql`), szóbeli puska rólad, fordított óra.
 - **AI segítő** minden oldalon (jobb alsó gomb), tudja, mit nézel éppen.
-- Telefonra telepíthető (PWA), napi emlékeztető értesítéssel.
+- Telefonra telepíthető (PWA), napi emlékeztető értesítéssel (saját időpont, bármikor kikapcsolható).
 
 A kinézet a PLM portál stílusát követi (sötét fejléc, piros kiemelés, csempék, lebegő AI gomb).
 
@@ -93,6 +93,16 @@ A Heti jelentés oldal alján megadható e-mail címekre minden héten automatik
 5. **Időzítés:** Integrations > Cron > Create job: heti egyszer (pl. vasárnap 18:00, cron: `0 17 * * 0`, UTC), típus *Supabase Edge Function*, függvény `weekly-report`, metódus POST, fejléc `x-cron-secret: <a CRON_SECRET értéke>`.
 
 A „Küldés most (próba)” gombbal azonnal kipróbálható.
+
+## Napi emlékeztető a telefonra
+
+A tanuló a kezdőlapon vagy a Beállításokban kapcsolja be, és ő választ időpontot. Minden nap egy rövid, személyes értesítést kap (hány szó esedékes, hány nap van a vizsgáig, hány napos a sorozata), koppintásra pedig a „Ma ezt csináld” feladat nyílik meg. Aki aznap már gyakorolt, annak nem szól.
+
+Egyszeri beállítás (titkot nem kell felvenni):
+1. SQL Editor: futtasd le a `supabase/emlekezteto.sql` fájlt.
+2. Edge Functions → Deploy a new function → Via Editor: a neve legyen `emlekezteto`, a tartalma a `supabase/functions/emlekezteto/index.ts`. A *Verify JWT* kapcsolót kapcsold KI.
+
+Legfeljebb 5 perc múlva magától elindul, és a kezdőlapon megjelenik az ajánlat. A Beállításokban a „Próba most” gomb azonnal küld egy értesítést.
 
 ## AI-kérések állapota, szerveren futó könyvírás
 
