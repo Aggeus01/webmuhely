@@ -1,0 +1,196 @@
+#R A1 LanguageCert | My street
+I live in a small street in Dublin. It is called Apple Street, but there are no apple trees!
+
+Number 1 is a baker's shop. Mr Murphy opens it at six in the morning, and the whole street smells of fresh bread. Number 3 is my house. I live there with my mum, my dad and my little sister Amy. We have a red door.
+
+Number 5 is empty. Nobody lives there now. Amy thinks that there is a ghost in the house, but I only see two cats in the garden.
+
+Mrs Kelly lives at number 7. She is 88, and she is my best friend in the street. I visit her every Thursday after school. She tells me about her life, and I carry her shopping bag. She was a dancer when she was young. She has a photo of herself in a long white dress next to her bed.
+
+At the end of the street there is a small park. It has three trees and one football goal. We play there until it is dark. Then my mum opens the window and shouts, "Dinner is ready!" All the children in the street know her voice.
+? What is at number 1? | a shop | a school | a park # Number 1 is a baker's shop
+? What colour is the writer's door? | red | white | green # We have a red door
+? Who lives at number 5? | nobody | Amy | Mr Murphy # Nobody lives there now
+? When does the writer visit Mrs Kelly? | on Thursday | on Tuesday | every day # I visit her every Thursday after school
+? What was Mrs Kelly's job? | She was a dancer. | She was a baker. | She was a teacher. # She was a dancer when she was young
+T The children play football in the park. # It has three trees and one football goal
+F There are apple trees in the street. # there are no apple trees
+N Mrs Kelly has two children.
+
+#R A1 Cambridge | Notices in the town
+1. CITY LIBRARY
+We are open from Tuesday to Saturday, from 10 to 6. Children can take home five books, and adults can take home ten. There is a story for little children every Saturday at 11.
+
+2. PIZZA ROMA
+We need a waiter! You work on Friday and Saturday evening. You must be 18 or older. You get a free pizza every evening! Talk to Marco.
+
+3. BUS NUMBER 4
+This bus does not go to the hospital today, because the road is closed. Please take bus number 6. It leaves from the station every 20 minutes.
+
+4. FLAT TO RENT
+Two rooms, a kitchen and a bathroom on the third floor. There is no lift. It is near the university. 600 pounds a month. No pets, please. Call Mrs Shaw after 5 p.m.
+
+5. SWIMMING LESSONS
+Can your child swim? Our teacher Lena can help! Lessons are on Monday at 4 p.m. for children from 5 to 8. Ten lessons cost 60 pounds. Bring a towel and a swimming cap.
+? When is the library closed? | on Monday | on Tuesday | on Saturday # We are open from Tuesday to Saturday
+? How many books can a child take home? | five | ten | eleven # Children can take home five books
+? What does the waiter get for free? | a pizza | a drink | a T-shirt # You get a free pizza every evening
+? Why is bus number 4 not going to the hospital? | The road is closed. | The driver is ill. | The bus is broken. # because the road is closed
+? Who can live in the flat? | a student without animals | a man with a dog | a woman with two cats # No pets, please
+? How much is one swimming lesson? | 6 pounds | 10 pounds | 60 pounds # Ten lessons cost 60 pounds
+T Bus number 6 goes to the hospital. # Please take bus number 6
+F You can call Mrs Shaw in the morning. # Call Mrs Shaw after 5 p.m.
+
+#R A1 LanguageCert | An e-mail from Canada
+Hi Julia,
+
+How are you? I am fine, but I am very cold! I am in Canada with my aunt and uncle. They live in a wooden house near a big lake. There is a lot of snow, and the lake is ice. We can walk on it!
+
+My uncle Joe has six dogs. They are not pets, they work! They pull a sledge. Yesterday I sat on the sledge for the first time. It was very fast, and I lost my hat. A dog found it and ate it!
+
+My aunt Rose is a nurse. There are not many doctors here, so she visits people in their houses. She goes there in a small plane. I want to fly with her on Friday.
+
+The food is good. In the morning we eat pancakes with syrup from the trees. I eat five every day! In the evening we sit next to the fire, and my uncle plays the guitar.
+
+I am coming home on the second of February. I have a present for you. It is small and brown, and you can eat it!
+
+Love,
+Sophie
+? Where is Sophie? | in Canada | at home | on a ship # I am in Canada with my aunt and uncle
+? What do the dogs do? | They pull a sledge. | They look for people. | They sleep in the house. # They pull a sledge
+? What happened to Sophie's hat? | A dog ate it. | It is in the lake. | She gave it to her uncle. # A dog found it and ate it
+? How does Rose visit people? | by plane | by car | with the dogs # She goes there in a small plane
+? What does Sophie eat for breakfast? | pancakes | eggs | bread # In the morning we eat pancakes
+? What does Joe do in the evening? | He plays an instrument. | He watches television. | He feeds the dogs. # my uncle plays the guitar
+T Sophie's present for Julia is something to eat. # you can eat it
+F It is summer in Canada now. # There is a lot of snow
+N Sophie's parents are in Canada, too.
+
+#R A1 Cambridge | A day at the market
+Every Saturday I work at the market with my father. My name is Omar, and I am sixteen. We sell cheese.
+
+We get up at half past four. It is dark, and I do not want to talk to anybody! My father drives the van, and I sleep a little. At six we put the cheese on the table. We have twenty different kinds. The yellow one from Holland is my favourite.
+
+The first customers are always the cooks from the restaurants. They are fast, and they know what they want. At nine the families come. The children can try a small piece of cheese. Some children say "Mmm!", and some say "Yuck!"
+
+Next to us there is a woman with flowers. Her name is Tina. When it is cold, she gives us hot tea from a big bottle. We give her cheese, and she gives us flowers for my mother.
+
+At two o'clock we are finished. We clean the table and go home. My father gives me thirty pounds. I am saving the money, because I want to buy a computer. But first, I want to sleep!
+? What does Omar's family sell? | cheese | flowers | tea # We sell cheese
+? When do they get up? | at 4.30 | at 5.30 | at 6.00 # We get up at half past four
+? Who comes first? | people who work in restaurants | families | children # always the cooks from the restaurants
+? What does Tina give them when it is cold? | a hot drink | a coat | soup # she gives us hot tea
+? What does Omar want to buy? | a computer | a van | a phone # I want to buy a computer
+T Omar's mother gets flowers. # she gives us flowers for my mother
+F Omar drives the van. # My father drives the van
+F All the children like the cheese. # some say "Yuck!"
+N Omar goes to school with Tina's son.
+
+#L A1 LanguageCert | In a clothes shop
+Woman: Hello. Can I help you?
+Boy: Yes, please. I need a jacket for school.
+Woman: What colour do you want?
+Boy: Blue or green. Not brown, please.
+Woman: Here is a nice green one. It is very warm.
+Boy: Is it size twelve?
+Woman: No, it is size ten. How old are you?
+Boy: I'm eleven, but I'm tall.
+Woman: Then try this blue one. It's size twelve.
+Boy: It's good! How much is it?
+Woman: It's thirty-five pounds.
+Boy: Oh. I only have thirty pounds.
+Woman: Is your mum here?
+Boy: Yes, she's looking at the shoes. Mum! Can I have five pounds, please?
+? What does the boy want to buy? | a jacket | shoes | trousers # I need a jacket for school
+? What colour does he not like? | brown | blue | green # Not brown, please
+? How old is the boy? | eleven | ten | twelve # I'm eleven, but I'm tall
+? What is wrong with the green jacket? | It is too small. | It is too expensive. | It is not warm. # No, it is size ten
+? How much is the blue jacket? | 35 pounds | 30 pounds | 5 pounds # It's thirty-five pounds
+? Where is his mother? | in the shop | at home | at work # she's looking at the shoes
+
+#L A1 Cambridge | A new student
+Teacher: Good morning, everybody. We have a new student today. Please tell us your name.
+Diego: Hello. My name is Diego Ramos.
+Teacher: How do you spell your family name?
+Diego: R, A, M, O, S.
+Teacher: Where are you from, Diego?
+Diego: I'm from Peru. I live in Bristol now, with my father.
+Teacher: And your mother?
+Diego: She's still in Peru with my little brother. They're coming in June.
+Teacher: That's nice. What does your father do?
+Diego: He's an engineer. He builds bridges.
+Teacher: What do you like doing?
+Diego: I like drawing, and I play the drums.
+Teacher: The drums! We have a school band. They play every Wednesday. Do you want to join them?
+Diego: Yes, please!
+Teacher: Good. Talk to Mr Fox. He's in room nine. Now please sit down next to Mia.
+? What is Diego's family name? = Ramos # R, A, M, O, S
+? Which country is he from? = Peru # I'm from Peru
+? Who does he live with? = (with) (his) father / (his) dad # with my father
+? In which month is his mother coming? = (in) June # They're coming in June
+? What does his father build? = bridges # He builds bridges
+? What instrument does Diego play? = (the) drums # I play the drums
+? When does the school band play? = (on) Wednesday / (every) Wednesday / (on) Wednesdays # They play every Wednesday
+? Which room is Mr Fox in? = (room) nine / (room) 9 # He's in room nine
+
+#L A1 LanguageCert | A table for tonight
+Man: Good afternoon, Blue Door Restaurant.
+Woman: Hello. I'd like a table for tonight, please.
+Man: How many people?
+Woman: Four adults and one baby.
+Man: What time would you like to come?
+Woman: At seven o'clock.
+Man: I'm sorry, we're full at seven. Is eight OK?
+Woman: Eight is late for the baby. Do you have a table at six?
+Man: Yes, at six there's a nice table next to the window.
+Woman: Good. It's my father's birthday. Do you have a birthday cake?
+Man: Yes, we have a chocolate cake. It's fifteen pounds.
+Woman: Wonderful! Can you write "Bob" on it?
+Man: Of course. What's your name, please?
+Woman: Mrs Lane. L, A, N, E.
+Man: Thank you, Mrs Lane. See you tonight!
+? When does the woman want to eat? | this evening | tomorrow | on Sunday # I'd like a table for tonight
+? How many people are coming with the baby? | four | five | three # Four adults and one baby
+? What time is the table for? | 6 o'clock | 7 o'clock | 8 o'clock # Yes, at six there's a nice table
+? Where is the table? | next to the window | next to the door | in the garden # a nice table next to the window
+? Whose birthday is it? | her father's | the baby's | her own # It's my father's birthday
+? How much is the cake? | 15 pounds | 50 pounds | 5 pounds # It's fifteen pounds
+
+#L A1 Cambridge | Morning radio
+Speaker: Good morning! It is seven o'clock on Monday, and this is Radio Sun. My name is Lily.
+Speaker: First, the weather. It is cold this morning, only four degrees. It is not raining, but there is a lot of wind. Take a warm hat with you! In the afternoon it is going to be sunny.
+Speaker: Are you going to work by train? The train to Oxford is twenty minutes late today. The buses are OK.
+Speaker: Do you like animals? The zoo has a new baby tiger! He is a boy, and he does not have a name. Call us and tell us your idea. The best name wins two tickets for the zoo.
+Speaker: Tonight at eight there is a concert in the park. It is free. The band is from Scotland. Please bring a blanket, because there are no chairs.
+Speaker: And now here is some music for you. Have a nice day!
+? What day is it? = Monday # It is seven o'clock on Monday
+? How many degrees is it? = four / 4 / (only) four degrees / 4 degrees # only four degrees
+? What should people wear on their heads? = (a) (warm) hat # Take a warm hat with you
+? Which town is the late train going to? = (to) Oxford # The train to Oxford is twenty minutes late
+? What animal does the zoo have? = (a) (baby) tiger # The zoo has a new baby tiger
+? What time is the concert? = (at) eight / (at) 8 / (at) eight o'clock / 8 o'clock / 8 pm # Tonight at eight there is a concert
+? Where is the band from? = (from) Scotland # The band is from Scotland
+? What should people bring to the concert? = (a) blanket # Please bring a blanket
+
+#L A1 LanguageCert | Where is Grandpa?
+Girl: Mum, where is Grandpa? He isn't in his room.
+Mother: Is he in the garden?
+Girl: No, it's raining. And his coat is here.
+Mother: Maybe he's in the kitchen. He likes making tea.
+Girl: No, I was in the kitchen. The dog is there, but Grandpa isn't.
+Mother: What time is it?
+Girl: It's ten past five.
+Mother: Then I know! Go to the garage.
+Girl: The garage? Why?
+Mother: He's making something for your birthday. Oh no! It was a secret!
+Girl: For me? What is it?
+Mother: I can't tell you. But it's made of wood, and it's for your room.
+Girl: Is it a bed?
+Mother: No, it's not a bed. You have a lot of books on the floor, don't you?
+Girl: Oh! I know what it is! Thank you, Grandpa!
+? What is the weather like? | rainy | sunny | snowy # No, it's raining
+? Who is in the kitchen? | the dog | Grandpa | Mum # The dog is there, but Grandpa isn't
+? What time is it? | 5.10 | 5.50 | 10.05 # It's ten past five
+? Where is Grandpa? | in the garage | in the garden | in his room # Go to the garage
+? What is he doing? | He is making a present. | He is making tea. | He is reading. # He's making something for your birthday
+? What is he probably making? | something for books | a bed | a chair # You have a lot of books on the floor

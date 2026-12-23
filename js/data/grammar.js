@@ -546,7 +546,7 @@ export const GRAMMAR_ORDER = [
     'g-present-continuous', 'g-past-simple', 'g-past-continuous', 'g-future', 'g-to-for', 'g-relative', 'g-gerund-infinitive',
     'g-do-make', 'g-used-to', 'g-conditionals', 'g-present-perfect', 'g-past-perfect', 'g-modals-probability', 'g-passive',
     'g-future-more', 'g-wish', 'g-causative',
-    'g-tags', 'g-so-do-i', 'g-reported-speech', 'g-inversion', 'g-letter-mistakes',
+    'g-tags', 'g-so-do-i', 'g-reported-speech', 'g-inversion', 'g-past-modals', 'g-participle', 'g-said-to', 'g-subjunctive', 'g-inverted-if', 'g-contrast', 'g-nominal', 'g-letter-mistakes',
 ];
 
 // reszletes (bovitett) leckek: a js/data/grammar/ mappabol felulirjak a magyarazatot es a feladatokat

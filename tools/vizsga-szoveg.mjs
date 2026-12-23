@@ -4,7 +4,7 @@
 //   @r1 [tipus] [| cim [| utasitas]]     resz a FORMATS szerint (tipus: choice | pick | gap, ha elter az alaptol)
 //   ...szoveg...                         {{kivett resz}} = kerdes: pick: ez a helyes elem; choice: {{jo|rossz|rossz}};
 //                                        gap: {{jo/masik jo}} vagy szokepzesnel {{jo<ALAPSZO}}
-//   @script                              Nev: mondat (soronkent)
+//   @script                              Nev: mondat (soronkent); ha elmarad, az elozo resz felvetele szol ujra
 //   @extra a | b                         felesleges valaszok a pick listahoz
 //   @bank  A | szoveg                    kezzel megadott lista (soronkent)
 //   ? kerdes | jo | rossz | rossz # idezet a szovegbol      (choice; a sorrendet a gep keveri)
@@ -22,14 +22,14 @@ const TITLE = { 'Origó': 'Origó MONO' };
 function seeded(str) { let h = 2166136261; for (const c of str) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return () => { h ^= h << 13; h >>>= 0; h ^= h >>> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; }; }
 function shuffle(list, key) { const r = seeded(key); r(); r(); const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-// "(the) old car" -> "the old car", "old car"
+// "(the) old car" -> "the old car", "old car";   "(at / in) a shop" -> "at a shop", "in a shop", "a shop"
 export function expand(s) {
     const m = /\(([^)]*)\)/.exec(s);
     if (!m) return [s.replace(/\s+/g, ' ').trim()];
     const a = s.slice(0, m.index), b = s.slice(m.index + m[0].length);
-    return [...expand(a + m[1] + b), ...expand(a + b)];
+    return [...m[1].split(' / '), ''].flatMap(x => expand(a + x + b));
 }
-const answers = s => [...new Set(s.split(' / ').flatMap(expand))].filter(Boolean);
+const answers = s => [...new Set(s.split(/ \/ (?![^(]*\))/).flatMap(expand))].filter(Boolean);
 const bare = s => s.toLowerCase().replace(/^(the|a|an) /, '');
 
 export function parseExams(src, file, warn) {
@@ -73,6 +73,9 @@ function build(ex, warn) {
         const fail = m => { throw new Error(`${where}: ${m}`); };
         if (!p) fail('hianyzo resz');
         const f = p.f, key = where;
+        // ket feladat ugyanahhoz a felvetelhez (Cambridge C1 utolso resze): az elozo resz szovege szol ujra
+        const again = f.skill === 'listening' && !p.script.length;
+        if (again) { const i = ex.raw.indexOf(p); p.script = (ex.raw[i - 1] || {}).script || []; }
         let text = p.text.join('\n').trim();
         const inline = /\{\{/.test(text);
         const T = TEXTS[`${f.skill} ${p.kind}${inline ? ' inline' : ''}`] || TEXTS[`${f.skill} ${p.kind}`] || fail(`nincs cim: ${f.skill} ${p.kind}`);
@@ -131,7 +134,7 @@ function build(ex, warn) {
             const o = tf ? ['True', 'False', 'Not given'].filter(x => i.o.some(y => y.toLowerCase() === x.toLowerCase())) : shuffle(i.o, `${key}.${j}.${i.q}`);
             return { q: i.q, o, a: o.findIndex(x => x.toLowerCase() === i.right.toLowerCase()), ...(i.why ? { why: i.why } : {}) };
         });
-        out.words = w;
+        out.words = again ? 0 : w;
         return out;
     });
     const minutes = parts.reduce((s, x) => s + x.minutes, 0);

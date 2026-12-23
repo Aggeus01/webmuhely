@@ -44,7 +44,7 @@ const loaded = new Map();
 export async function loadExam(id) {
     const e = examById(id);
     if (!e || (e.parts || []).every(p => !p.n || p.items)) return e;
-    if (!loaded.has(id)) loaded.set(id, (await import(`./exams/${id}.js`)).default);
+    if (!loaded.has(id)) loaded.set(id, (await import(e.practice ? `./practice/long/${id}.js` : `./exams/${id}.js`)).default);
     return loaded.get(id);
 }
 // egy vizsga adott szintu feladatsorai: elol a teljes hosszusaguak

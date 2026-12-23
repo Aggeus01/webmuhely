@@ -5,7 +5,8 @@
 //   GRAM_TOPICS: a valaszthato temak (csoportokban)
 import { TOPICS2 as T2, TOPICS2_NAME as T2_NAME } from './gramgen2.js';
 import { TOPICS3, TOPICS3_NAME } from './gramgen3.js';
-const TOPICS2 = { ...T2, ...TOPICS3 }, TOPICS2_NAME = { ...T2_NAME, ...TOPICS3_NAME };
+import { TOPICS4, TOPICS4_NAME } from './gramgen4.js';
+const TOPICS2 = { ...T2, ...TOPICS3, ...TOPICS4 }, TOPICS2_NAME = { ...T2_NAME, ...TOPICS3_NAME, ...TOPICS4_NAME };
 
 const R = (a) => a[Math.floor(Math.random() * a.length)];
 const Chance = (p) => Math.random() < p;

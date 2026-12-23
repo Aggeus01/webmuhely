@@ -4,6 +4,7 @@
 // Tabla: [[b:szoveg]] felirja (*szo* = piros), [[p:2]] ramutat a 2. sorra (0 = cim), [[clr]] letorli,
 // [[c:full:I do]] bogret rajzol (full / half / empty) felirattal.
 import { TALKS_B } from './talks_builders.js';
+import { TALKS_C1 } from './talks_c1.js';
 export const TALKS = {
     ps: [
         'Szia! Most nem szabályokat fogsz kapni. Megmutatom, miért van úgy az angolban, ahogy van. Magyarul gondolkodunk, és onnan indulunk.',
@@ -415,4 +416,4 @@ export const TALKS = {
     ]
 };
 
-export function talkOf(id) { return TALKS[id] || TALKS_B[id] || null; }
+export function talkOf(id) { return TALKS[id] || TALKS_B[id] || TALKS_C1[id] || null; }
