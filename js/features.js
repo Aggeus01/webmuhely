@@ -15,6 +15,7 @@ export const FEATURES = [
     { id: 'phrases', label: 'Kifejezések gyűjteménye', icon: 'fa-quote-left', href: '#/phrases', paths: ['/phrases'], desc: 'fordulatok, szólások: mit jelent és mikor mondjuk' },
     { id: 'phrasal', label: 'Phrasal verbs', icon: 'fa-shuffle', href: '#/phrasal', paths: ['/phrasal'], desc: 'get up, get off, get over: igénként, középfokig' },
     { id: 'base', label: 'Sokjelentésű igék', icon: 'fa-sitemap', href: '#/base', paths: ['/base'], desc: 'get, take, make, put, go… minden jelentése' },
+    { id: 'travel', label: 'Utazáshoz', icon: 'fa-suitcase-rolling', href: '#/travel', paths: ['/travel'], desc: 'kész mondatok úton: tanuld meg, vagy keresd ki magyarul' },
     { id: 'letters', label: 'Szókirakó', icon: 'fa-puzzle-piece', href: '#/letters', paths: ['/letters'], desc: 'összekevert betűkből rakd ki az angol szót, A1–C1' },
     { id: 'glossary', label: 'Szószedet', icon: 'fa-book', href: '#/glossary', paths: ['/glossary'], desc: 'a saját szavaid, magyaros kiejtéssel' },
     { id: 'review', label: 'Ismétlés', icon: 'fa-repeat', href: '#/review', paths: ['/review'], badge: 'due', desc: 'ami ma esedékes, hogy ne felejtsd el' },
@@ -72,6 +73,7 @@ export const MENU_GROUPS = [
         { name: 'Saját és gyakorlás', items: [
             { href: '#/phrases/mine', icon: 'fa-bookmark', label: 'Saját gyűjteményem', feat: 'phrases', desc: 'amit elmentettél vagy te vettél fel' },
             { href: '#/phrases/quiz', icon: 'fa-circle-question', label: 'Gyakorlás', feat: 'phrases', desc: 'tíz kérdés, minden válasz után magyarázat' }] },
+        { name: 'Úton', items: ['travel'] },
     ] },
     { id: 'read', label: 'Könyvek', icon: 'fa-book-open-reader', hub: true, sections: [
         { items: [

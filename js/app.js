@@ -52,6 +52,7 @@ import { viewTeach } from './views/teach.js';
 import { viewEscape } from './views/escape.js';
 import { viewVocab } from './views/vocab.js';
 import { viewPhrases, viewPhrasal, viewBase } from './views/phrases.js';
+import { viewTravel } from './views/travel.js';
 import { viewLetters } from './views/letters.js';
 import { viewAiJobs, initJobChip } from './aijobs.js';
 import { viewEssay } from './views/essay.js';
@@ -107,6 +108,7 @@ const ROUTES = [
     { re: /^\/phrases(?:\/(\w+))?$/, view: viewPhrases },
     { re: /^\/phrasal$/, view: viewPhrasal },
     { re: /^\/base(?:\/(\w+))?$/, view: viewBase },
+    { re: /^\/travel(?:\/(\w+))?(?:\/(quiz))?$/, view: viewTravel, open: true },
     { re: /^\/letters$/, view: viewLetters },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
@@ -158,7 +160,7 @@ async function DrawNav() {
               <li><a class="dropdown-item ${hash === '/ai-jobs' ? 'active' : ''}" href="#/ai-jobs"><i class="fa-solid fa-list-check fa-fw me-2"></i>AI-kérések (mindenkié)</a></li>
             </ul></div></li>`;
     } else {
-        html += link('#/exams', 'fa-award', 'Vizsgák');
+        html += link('#/exams', 'fa-award', 'Vizsgák') + link('#/travel', 'fa-suitcase-rolling', 'Utazáshoz');
     }
     document.getElementById('lp_menu_items').innerHTML = html;
     document.getElementById('lp_user_menu').innerHTML = user
@@ -172,7 +174,7 @@ async function DrawNav() {
              </ul></li>`
         : `<li class="nav-item"><a class="nav-link" href="#/contact"><i class="fa-solid fa-envelope me-1"></i>Kapcsolat</a></li><li class="nav-item"><a class="nav-link" href="#/login"><i class="fa-solid fa-right-to-bracket me-1"></i>Belépés</a></li>`;
     const tab = user ? [['#/', 'fa-house', 'Kezdő'], ['#/course', 'fa-spell-check', 'Nyelvtan'], ['#/vocab', 'fa-shapes', 'Szavak'], ['#/review', 'fa-repeat', 'Ismétlés'], ['#/books', 'fa-book-open-reader', 'Könyvek'], ['#/reels', 'fa-clapperboard', 'Reels']]
-                     : [['#/', 'fa-house', 'Kezdő'], ['#/login', 'fa-right-to-bracket', 'Belépés']];
+                     : [['#/', 'fa-house', 'Kezdő'], ['#/travel', 'fa-suitcase-rolling', 'Utazáshoz'], ['#/login', 'fa-right-to-bracket', 'Belépés']];
     const { app: ap, mine: mn } = store.settingsNow();
     document.getElementById('lp_tabbar').innerHTML = tab.filter(([href]) => { const f = user && featureOfPath(href.slice(1)); return !f || featureOn(f.id, user, ap, mn); }).map(([href, icon, label]) =>
         `<a href="${href}" class="${isActive(href) ? 'active' : ''}"><i class="fa-solid ${icon}"></i>${label}${href === '#/review' && due ? ` (${due})` : ''}</a>`).join('');
@@ -195,6 +197,8 @@ export async function Route() {
     setAiContext('Kezdőlap');
     await DrawNav();
     if (!r) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen oldal. <a href="#/">Vissza a kezdőlapra</a></div></div>'; return; }
+    // net nelkul nem lehet belepni, de az utazos mondatok akkor is mukodnek
+    if (!r.open && !user && !navigator.onLine) { location.hash = '#/travel'; return; }
     if (!r.open && !user) { location.hash = '#/login'; return; }
     const feat = user && featureOfPath(path.split('?')[0]);
     if (feat && !featureOn(feat.id, user, app, mine)) { main.innerHTML = `<div class="lp-page"><div class="lp-box">Ez a rész (${esc(feat.label)}) most nincs bekapcsolva neked. <a href="#/">Vissza a kezdőlapra</a></div></div>`; return; }
@@ -236,7 +240,8 @@ async function Start() {
     initActivity();
     initCup();
     initJobChip();
-    try { await store.init(); } catch (e) { toast('Nem sikerült csatlakozni: ' + e.message, 5000); }
+    try { await store.init(); } catch (e) { toast(navigator.onLine ? 'Nem sikerült csatlakozni: ' + e.message : 'Nincs internet. Az utazós mondatok így is működnek.', 5000); }
+    if (!navigator.onLine && !store.currentUser() && /^#?\/?$/.test(location.hash)) location.hash = '#/travel';
     if (!store.isDemo() && store.currentUser()) {
         const n = store.takeAuthNotice();
         if (n === 'confirmed') { toast('Sikeres megerősítés, üdv a LinguaPortban!', 4000); if (location.hash === '#/' || !location.hash) location.hash = '#/start'; }
