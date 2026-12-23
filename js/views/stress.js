@@ -10,6 +10,7 @@ import { GRAMMAR } from '../data/grammar.js';
 import { PLACEMENT_BANK } from '../data/placement.js';
 import { say, stopVoice, voicesReady } from '../voice.js';
 import { logActivity } from '../activity.js';
+import { gameEvent } from '../cup.js';
 import { levelIndex } from '../modules.js';
 
 const NOISES = {
@@ -159,6 +160,7 @@ export async function viewStress(main) {
         const qs = Shuffle(Pool(level)).slice(0, N_Q);
         const sec = PACE[pace].s;
         const res = [];
+        gameEvent('stress', 'start');
         engine = NoiseEngine(noise);
         let i = 0;
         const Next = () => {
@@ -174,7 +176,7 @@ export async function viewStress(main) {
                 <div class="fw-bold lp-en mt-3 mb-2" style="font-size:19px">${esc(q.q)}</div>
                 <div class="d-grid gap-2">${q.o.map((o, j) => `<button class="btn btn-outline-secondary text-start lp-en" data-so="${j}">${esc(o)}</button>`).join('')}</div>
                 <div id="lp_st_fb" class="mt-2 small"></div></div></div>`;
-            document.getElementById('lp_st_quit').addEventListener('click', Setup);
+            document.getElementById('lp_st_quit').addEventListener('click', () => { gameEvent('stress', 'stop'); Setup(); });
             if (q.say) { const S = () => say(q.say, { rate: 0.95 }); S(); document.getElementById('lp_st_say').addEventListener('click', S); }
             const Answer = j => {
                 if (answered) return; answered = true; clearInterval(timer);
@@ -206,6 +208,7 @@ export async function viewStress(main) {
             const prev = best[key];
             if (prev == null || pct > prev) { best[key] = pct; localStorage.setItem(BEST, JSON.stringify(best)); }
             logActivity('drill', Math.max(3, Math.round(ok / 2)));
+            gameEvent('stress', 'end', pct);
             const nextPace = pace === 'calm' ? 'exam' : pace === 'exam' ? 'panic' : null;
             main.innerHTML = `<div class="lp-page" style="max-width:700px"><div class="lp-box lp-result">
                 <h3>${ok}/${res.length} jó · ${pct}% ${prev != null && pct > prev ? '<span class="badge text-bg-success">új rekord!</span>' : ''}</h3>

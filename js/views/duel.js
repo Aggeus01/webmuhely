@@ -9,6 +9,8 @@ import { VERBS } from '../data/verbs.js';
 import { levelIndex } from '../modules.js';
 import { GivenName } from './home.js';
 import { logActivity } from '../activity.js';
+import { gameEvent } from '../cup.js';
+import { fairStart, fairEnd } from '../fairplay.js';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const N_Q = 10, Q_SECONDS = 15;
@@ -52,7 +54,7 @@ export async function viewDuel(main, arg) {
     main.innerHTML = `<div class="lp-page"><div style="max-width:900px;margin:0 auto">
         <a href="#/plus" class="small"><i class="fa-solid fa-arrow-left me-1"></i>Csak nálunk</a>
         <div class="lp-section-title mt-2"><i class="fa-solid fa-bolt"></i>Élő párbaj</div>
-        <p class="text-muted">Két diák élőben, ugyanazon a feladatsoron: ${N_Q} kérdés (tipikus magyar hibák, rendhagyó igék), kérdésenként ${Q_SECONDS} mp. A helyes válasz 100 pont, a gyorsaság +50-ig. Látod, ahogy az ellenfeled válaszol!</p>
+        <p class="text-muted">Két diák élőben, ugyanazon a feladatsoron: ${N_Q} kérdés (tipikus magyar hibák, rendhagyó igék), kérdésenként ${Q_SECONDS} mp. A helyes válasz 100 pont, a gyorsaság +50-ig. Látod, ahogy az ellenfeled válaszol! Meccs közben az AI segítő és a szókártya nem elérhető.</p>
         <div class="row g-3">
             <div class="col-lg-6"><div class="lp-box h-100 mb-0">
                 <div class="mb-2"><label class="form-label small mb-1">Beceneved (ez látszik a ranglistán)</label><input class="form-control" id="lp_du_nick" maxlength="20" value="${esc(nick)}"></div>
@@ -163,6 +165,9 @@ function Play(main, g) {
     const me = { pts: 0, ans: {} }, op = { pts: 0, ans: {} };
     let qi = -1, qStart = 0, tick = null, done = false, oppLeft = false;
     const at = g.at || Date.now() + 2500;
+    // verseny: az AI segito es a szokartya a meccs vegeig pihen, akkor is, ha valaki nincs benne a bajnoksagban
+    fairStart();
+    gameEvent('duel', 'start');
     main.innerHTML = `<div class="lp-page"><div style="max-width:760px;margin:0 auto">
         <div class="lp-du-score"><div class="me"><small>${esc(g.me)}</small><b id="lp_du_mp">0</b></div><div class="vs">VS</div><div class="op"><small>${esc(g.opp)}</small><b id="lp_du_op">0</b></div></div>
         <div class="lp-du-track" id="lp_du_track"></div>
@@ -219,6 +224,8 @@ function Play(main, g) {
             <div class="mb-2"><b>${me.pts}</b> : <b>${op.pts}</b> · ${right}/${set.length} helyes${oppLeft ? ' · az ellenfél kilépett' : ''}</div>
             <div class="d-flex flex-wrap gap-2 justify-content-center"><a class="btn btn-lp" href="#/duel">Új párbaj</a><a class="btn btn-light" href="#/errors">A hibáim</a></div>`;
         logActivity('duel', 5 + right);
+        gameEvent('duel', 'end', right / set.length * 100);
+        fairEnd();
         if (g.ch && g.leave) setTimeout(g.leave, 1500);
         if (!g.bot && !store.isDemo()) { try { await store.duelSave({ name: g.me, opponent: String(g.opp).slice(0, 40), level: g.level, score: me.pts, opp_score: op.pts, result: oppLeft && res !== 'win' ? 'draw' : res }); } catch (e) { toast('A ranglistára most nem sikerült menteni' + (/duel_results|relation/i.test(e.message) ? ' (a parbaj.sql még nincs lefuttatva).' : '.'), 4500); } }
     }

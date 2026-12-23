@@ -1,4 +1,5 @@
 // Felugro szokartya: kijelolt / megerintett szo jelentese, magyaros kiejtese, felolvasas, szoszedetbe teves.
+import { wordsLocked } from './fairplay.js';
 import * as store from './store.js';
 import { lookupWord } from './data/words.js';
 import { phoneticHu } from './phonetic.js';
@@ -16,7 +17,7 @@ export function hideWordPop() { pop().classList.remove('on'); current = null; }
 // word: a szo vagy kifejezes, context: a mondat amibol jott, rect: hova tegyuk
 export async function showWordPop(word, context = '', rect = null, source = '') {
     word = String(word).trim().replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, '');
-    if (!word) return;
+    if (!word || wordsLocked()) return;
     const hit = lookupWord(word);
     const ph = phoneticHu(word);
     current = {

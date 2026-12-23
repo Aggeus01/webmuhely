@@ -40,6 +40,7 @@ export const FEATURES = [
     { id: 'errors', label: 'Személyes hibaprofil, napi 10 perc', short: 'Személyes hibaprofil', icon: 'fa-fingerprint', href: '#/errors', paths: ['/errors'], menu: false, desc: 'napi 10 perc, csak a te hibáidból' },
     { id: 'mirror', label: 'Tükörmondatok, Hunglish-szűrő', icon: 'fa-arrows-left-right', href: '#/mirror', paths: ['/mirror'], menu: false, desc: 'hogyan mondaná egy angol, amit magyarul gondolsz' },
     { id: 'pron', label: 'Kiejtésjavító', icon: 'fa-microphone-lines', href: '#/pron', paths: ['/pron'], menu: false, desc: 'kimondod, és megmutatja, mit ejtettél magyarosan' },
+    { id: 'cup', label: 'Heti bajnokság', icon: 'fa-trophy', href: '#/cup', paths: ['/cup'], menu: false, desc: 'napi 10 kérdés és játékok pontért, ranglistával' },
     { id: 'duel', label: 'Élő párbaj', icon: 'fa-bolt', href: '#/duel', paths: ['/duel'], menu: false, desc: 'verseny egy másik diákkal, élőben' },
     { id: 'selfpack', label: 'Szóbeli puska rólad', icon: 'fa-id-card', href: '#/selfpack', paths: ['/selfpack'], menu: false, desc: 'a saját szóbeli válaszaid angolul' },
     { id: 'teach', label: 'Fordított óra', icon: 'fa-person-chalkboard', href: '#/teach', paths: ['/teach'], menu: false, desc: 'te tanítod a nyelvtant az AI-diáknak' },
@@ -73,7 +74,7 @@ export const MENU_GROUPS = [
             'journal'] },
     ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden lecke egy oldalon', feat: 'learn' } },
     { id: 'fun', label: 'Szórakozás', icon: 'fa-gamepad', hub: true, sections: [
-        { items: ['escape', 'letters', 'reels', 'duel', 'teach'] },
+        { items: ['cup', 'escape', 'letters', 'reels', 'duel', 'teach'] },
     ] },
     { id: 'exam', label: 'Vizsga', icon: 'fa-award', sections: [
         { items: ['exams', 'sim', 'oral', 'selfpack', 'essay', 'predict', 'stress', 'placement'] },

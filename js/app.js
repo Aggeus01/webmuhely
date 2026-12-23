@@ -52,6 +52,8 @@ import { viewVocab } from './views/vocab.js';
 import { viewLetters } from './views/letters.js';
 import { viewAiJobs, initJobChip } from './aijobs.js';
 import { viewEssay } from './views/essay.js';
+import { viewCup } from './views/cup.js';
+import { initCup } from './cup.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -93,6 +95,7 @@ const ROUTES = [
     { re: /^\/sim$/, view: viewSim },
     { re: /^\/essay(?:\/(history))?$/, view: viewEssay },
     { re: /^\/duel(?:\/([\w-]+))?$/, view: viewDuel },
+    { re: /^\/cup(?:\/(play))?$/, view: viewCup },
     { re: /^\/selfpack$/, view: viewSelfpack },
     { re: /^\/teach(?:\/([\w-]+))?$/, view: viewTeach },
     { re: /^\/escape(?:\/([\w-]+))?$/, view: viewEscape },
@@ -204,6 +207,7 @@ async function Start() {
     initWordPop();
     initAi();
     initActivity();
+    initCup();
     initJobChip();
     try { await store.init(); } catch (e) { toast('Nem sikerült csatlakozni: ' + e.message, 5000); }
     if (!store.isDemo() && store.currentUser()) {

@@ -6,6 +6,7 @@ import * as store from '../store.js';
 import { esc, toast, norm, speak, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { logActivity } from '../activity.js';
+import { gameEvent } from '../cup.js';
 import { nextReview } from '../srs.js';
 import { VOCAB_GROUPS, VOCAB_TOPICS, VOCAB_LEVELS, topicById, topicTotal, vocabTotal, loadTopic, loadAll } from '../data/vocab/index.js';
 
@@ -177,6 +178,7 @@ function TopicPage(main, t, words, opt) {
         lv = b.dataset.l;
         main.querySelectorAll('#lp_vtlv [data-l]').forEach(x => x.classList.toggle('active', x === b));
         DrawModes(); DrawList();
+        gameEvent('vocab', 'stop');
         document.getElementById('lp_vplay').innerHTML = '';
     }));
     document.getElementById('lp_vmodes').addEventListener('click', (e) => {
@@ -252,9 +254,13 @@ function Play(box, mode, pool, all, onChange) {
     const info = MODES.find(m => m.id === mode);
     let qs = Questions(mode, pool, all);
     let i = 0, ok = 0; const wrong = [];
+    // a teljes, 15 kerdeses temakviz bajnoki pontot is er
+    const cup = mode === 'quiz' && qs.length === 15;
+    gameEvent('vocab', cup ? 'start' : 'stop');
     const Finish = () => {
         const pct = Math.round(ok / qs.length * 100);
         logActivity('vocab', Math.max(3, ok));
+        if (cup) gameEvent('vocab', 'end', pct);
         box.innerHTML = `<div class="lp-tip"><div style="font-size:20px"><b>${ok} / ${qs.length}</b> ${pct === 100 ? '🎉 Hibátlan!' : pct >= 70 ? '👏 Szép!' : '💪 Gyakoroljuk még!'}</div>
             ${wrong.length ? `<div class="small mt-2">Ezeket érdemes még ismételni: ${wrong.map(w => `<b class="lp-en">${esc(w.en)}</b> = ${esc(w.hu)}`).join(', ')}</div>` : ''}
             <div class="d-flex flex-wrap gap-2 mt-3"><button class="btn btn-lp" data-again="all">Újabb kör</button>

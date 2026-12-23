@@ -135,7 +135,7 @@ function Game(main, words, opt) {
         <div class="lp-box" id="lp_lt_box"></div></div>`;
     const page = main.firstElementChild;
     const box = page.querySelector('#lp_lt_box');
-    page.querySelector('#lp_lt_quit').addEventListener('click', onMenu);
+    page.querySelector('#lp_lt_quit').addEventListener('click', () => { Emit({ phase: 'stop' }); onMenu(); });
 
     // az aktualis szo allapota
     let w, tiles, slots, locked, hints, heard, done;

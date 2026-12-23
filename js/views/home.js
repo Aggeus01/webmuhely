@@ -7,6 +7,8 @@ import { LEVEL_NAMES } from '../data/content.js';
 import { renderToday, loadPlanCtx, nowCardHtml } from './today.js';
 import { renderReminderOffer } from '../reminder.js';
 import { needsStart, activeGoal } from '../goal.js';
+import { featureOn } from '../features.js';
+import { cupHome } from '../cup.js';
 
 function Hero(user) {
     return `<section class="lp-hero">${heroTraces()}<div class="lp-hero-inner">
@@ -55,6 +57,7 @@ export async function viewHome(main) {
     main.innerHTML = Hero(user) + `<div class="lp-page">
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs. A valódi belépéshez a README-ben leírt Supabase beállítás kell.</div></div>` : ''}
         ${nowCardHtml(ctx)}
+        <div id="lp_cup_home"></div>
         <div id="lp_remind"></div>
         ${fresh ? '<details class="lp-more"><summary>Mutass mindent</summary>' : ''}
         ${due ? `<div class="lp-banner"><i class="fa-solid fa-bell"></i><div class="flex-grow-1"><b>${due} szó</b> vár ismétlésre.</div><a href="#/review" class="btn btn-sm btn-lp">Ismétlés most</a></div>` : ''}
@@ -79,6 +82,8 @@ export async function viewHome(main) {
         </div>
         ${fresh ? '</details>' : ''}
     </div>`;
+    const { app, mine } = store.settingsNow();
+    if (featureOn('cup', user, app, mine)) cupHome(document.getElementById('lp_cup_home'), !fresh);
     renderToday(document.getElementById('lp_today'), ctx).catch(e => console.error(e));
     renderReminderOffer(document.getElementById('lp_remind')).catch(e => console.error(e));
 }
