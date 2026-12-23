@@ -146,3 +146,35 @@ body.lp-fair #ai_btn, body.lp-fair #ai_panel, body.lp-fair #lp_word_pop { displa
 @media (min-width: 576px) { .lp-cup-opts { grid-template-columns: 1fr 1fr; } }
 .lp-cup-opts .btn-success:disabled, .lp-cup-opts .btn-danger:disabled { opacity: 1; }
 .lp-cup-home .ico { font-size: 20px; }
+
+/* Szokirako (#/letters) */
+.lp-lt { max-width: 560px; }
+.lp-lt-levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.lp-lt-level { border: 2px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 2px; color: var(--ink); line-height: 1.3; }
+.lp-lt-level b { display: block; font-size: 19px; }
+.lp-lt-level small { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.lp-lt-level small i, .lp-lt-total i, .lp-lt-stars { color: #f0a202; }
+.lp-lt-level.on { border-color: var(--red); background: #fdeeee; }
+.lp-lt-q { text-align: center; user-select: none; -webkit-user-select: none; }
+.lp-lt-emoji { font-size: 48px; line-height: 1.2; }
+.lp-lt-hu { font-size: 23px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.lp-lt-stars { white-space: nowrap; letter-spacing: 2px; }
+.lp-lt-slots { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 46px)); justify-content: center; gap: 5px; margin-top: 16px; }
+.lp-lt-slot { height: 52px; padding: 0; border: 0; border-bottom: 3px solid #adb5bd; background: var(--bg); border-radius: 6px 6px 0 0; font-size: 22px; font-weight: 700; color: var(--ink); text-transform: uppercase; }
+.lp-lt-slot.full { background: #fff; border: 2px solid var(--ink); border-radius: 8px; }
+.lp-lt-slot.lock { background: var(--yellow); }
+.lp-lt-slots.good .lp-lt-slot { background: #e6f6ea; border-color: var(--green); color: #1e6b2f; }
+.lp-lt-slots.shown .lp-lt-slot { background: var(--yellow); }
+.lp-lt-slots.shake { animation: lpLtShake .35s; }
+@keyframes lpLtShake { 25% { transform: translateX(-7px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+.lp-lt-msg { min-height: 24px; margin: 8px 0; text-align: center; font-size: 14px; color: #b02a30; }
+.lp-lt-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.lp-lt-tile { width: 50px; height: 50px; padding: 0; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-size: 23px; font-weight: 700; text-transform: uppercase; box-shadow: 0 3px 0 #000; touch-action: manipulation; }
+.lp-lt-tile:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+.lp-lt-tile:disabled { opacity: .15; box-shadow: none; }
+.lp-lt-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 20px; }
+.lp-lt-tools .btn { padding: 8px 2px; font-size: 13px; }
+.lp-lt-tools .btn span { display: block; white-space: nowrap; }
+.lp-lt-list > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 420px) { .lp-lt-slots { gap: 3px; } .lp-lt-slot { font-size: 19px; height: 46px; } .lp-lt-tools .btn { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .lp-lt-slots.shake { animation: none; } }

@@ -16,7 +16,7 @@ const LV_KEY = 'lp_vocab_lv';
 function SrsAll() { try { return JSON.parse(localStorage.getItem(SRS_KEY)) || {}; } catch (e) { return {}; } }
 function SrsSave(all) { try { localStorage.setItem(SRS_KEY, JSON.stringify(all)); } catch (e) { /* tele */ } }
 const Key = (w) => w.topic + ':' + w.en.toLowerCase();
-function SrsMark(w, ok) {
+export function SrsMark(w, ok) {
     const all = SrsAll();
     const old = all[Key(w)] || { b: 0 };
     const nx = nextReview(old.b || 0, ok);
