@@ -542,11 +542,11 @@ Tagadás/kérdés: <span class="lp-en">I didn't use to… / Did you use to…?</
 // A tanulasi utvonal sorrendje (a Londinium fuzet temasorrendjet koveti)
 export const GRAMMAR_ORDER = [
     'g-word-order', 'g-to-be', 'g-this-possessive', 'g-have-got', 'g-prepositions-time-place', 'g-articles',
-    'g-present-simple', 'g-some-any', 'g-can-imperative', 'g-linking', 'g-must-have-to', 'g-comparison',
+    'g-plural', 'g-there-is', 'g-present-simple', 'g-some-any', 'g-can-imperative', 'g-linking', 'g-must-have-to', 'g-comparison', 'g-adverb',
     'g-present-continuous', 'g-past-simple', 'g-past-continuous', 'g-future', 'g-to-for', 'g-relative', 'g-gerund-infinitive',
     'g-do-make', 'g-used-to', 'g-conditionals', 'g-present-perfect', 'g-past-perfect', 'g-modals-probability', 'g-passive',
     'g-future-more', 'g-wish', 'g-causative',
-    'g-reported-speech', 'g-inversion', 'g-letter-mistakes',
+    'g-tags', 'g-so-do-i', 'g-reported-speech', 'g-inversion', 'g-letter-mistakes',
 ];
 
 // reszletes (bovitett) leckek: a js/data/grammar/ mappabol felulirjak a magyarazatot es a feladatokat
