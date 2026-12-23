@@ -1,11 +1,11 @@
 // Nyelvtan tanfolyam: szintenkent (A1-C1) sorba rendezett lepesek. Minden lepes: magyarazat, aztan szakaszos,
 // egyesevel jovo feladatok (felismeres -> kitoltes -> atalakitas -> szorend -> vegyes ismetles), amig tenyleg megy.
-// A magyarazat kepernyonkent halad (lessonplay.js), a lepesek egy terkepen vannak (coursemap.js).
+// A magyarazat kepernyonkent halad (lessonplay.js), az elejen az angol mondat egyenlete all (equation.js).
 // Kesz lepeseknel idonkent ismetlo kor jon; ha az nem sikerul, a lepes visszaesik.
 import { BankTiles } from './learn.js';
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
-import { drawCourseMap } from './coursemap.js';
+import { eqLanding, viewEq, eqState } from './equation.js';
 import { playLesson, cribHtml } from './lessonplay.js';
 import { setAiContext, openAi } from '../ai.js';
 import { logActivity } from '../activity.js';
@@ -58,6 +58,8 @@ export function pctOf(st, step) {
 function Open(st, step, user) {
     if (!user || user.role !== 'student') return true;
     if (LV(step.level) < LV(user.level)) return true;
+    const own = st.steps[step.id]; // amit mar elkezdett, az nyitva marad
+    if (own && (own.done || own.test || own.ls || own.g || Object.keys(own.st || {}).length)) return true;
     const i = STEPS.indexOf(step);
     if (i === 0) return true;
     const prev = STEPS[i - 1], p = st.steps[prev.id];
@@ -75,6 +77,7 @@ async function Merge(st) {
     try {
         const srv = await store.courseList();
         for (const [id, p] of Object.entries(srv)) {
+            if (!stepById(id)) continue; // az egyenlet lepeseit az equation.js kezeli
             sent[id] = p;
             const s = S(st, id);
             if (p >= 100 && !s.done && !s.test) { s.test = true; s.done = s.done || Today(); s.rv = s.rv || { i: 0, next: AddDays(Today(), REVIEW_DAYS[0]) }; }
@@ -86,13 +89,15 @@ async function Merge(st) {
 let pend = 0;
 function Point() { if (++pend >= 10) { pend = 0; logActivity('grammar', 5); } }
 
-// ---------- a tanfolyam terkepe ----------
+// ---------- a nyelvtan oldala: egyenlet, aztan a reszletes leckek ----------
 export async function viewCourse(main, stepId) {
+    if (/^eq/.test(stepId || '')) return viewEq(main, stepId);
     if (stepId) return viewStep(main, stepId);
     setAiContext('Nyelvtan tanfolyam: szintenként sorba rendezett nyelvtani lépések, végtelen gyakorlással');
     const user = store.currentUser();
     const st = Load();
     await Merge(st);
+    const eq = await eqState();
     const target = st.target || (COURSE_LEVELS.includes(user?.level) ? user.level : 'B1');
     const Draw = () => {
         const need = STEPS.filter(s => LV(s.level) <= LV(target));
@@ -104,37 +109,24 @@ export async function viewCourse(main, stepId) {
             const state = reviewDue(st.steps[s.id]) ? 'due' : pct >= 100 ? 'done' : s === next ? 'now' : !open ? 'lock' : pct > 0 ? 'part' : 'open';
             return { id: s.id, title: s.title, level: s.level, pct, state };
         });
-        main.innerHTML = `<div class="lp-sea">
-            <div class="lp-sea-top"><div>
-                    <h1>Nyelvtan</h1>
-                    <p><b>${needPct}%</b> megvan abból, ami ${target[0] === 'A' ? 'az' : 'a'} ${target} szinthez kell.</p>
-                    <div class="lp-sea-bar"><i style="width:${needPct}%"></i></div>
-                    <div class="lp-sea-lv"><span>Célom:</span>${COURSE_LEVELS.map(l => `<button type="button" data-target="${l}" aria-pressed="${l === target}">${l}</button>`).join('')}</div></div>
-                ${next ? `<a class="btn btn-lp btn-lg" href="#/course/${next.id}"><i class="fa-solid fa-play me-2"></i>${pctOf(st, next) || st.steps[next.id]?.ls ? 'Folytatom' : 'Kezdjük'}: ${esc(next.title)}</a>` : ''}
-                ${due.length ? `<div class="lp-sea-due"><i class="fa-solid fa-rotate me-2"></i><b>Ismétlés esedékes:</b> ${due.map(s => `<a href="#/course/${s.id}">${esc(s.title)}</a>`).join(', ')}</div>` : ''}
-            </div>
-            <div class="lp-map" id="lp_map"></div>
-            <div class="lp-stn-card" id="lp_stn_card" hidden></div>
-        </div>
-        <div class="lp-page" style="max-width:1000px">
-            <div class="lp-box small"><i class="fa-solid fa-dumbbell me-1 text-danger"></i>Csak gyakorolnál valamit, sorrend nélkül? <a href="#/gram">Szabad gyakorlás: bármelyik igeidő, feltételes mód, műveltetés, szenvedő</a>.</div>
+        const go = pctOf(st, next || STEPS[0]) || st.steps[next?.id]?.ls ? 'Folytatom' : 'Kezdjük';
+        const ICON = { done: 'fa-check', due: 'fa-rotate', lock: 'fa-lock', now: 'fa-play' };
+        const WORD = { done: 'Kész', due: 'Ismétlés', lock: 'Zárva', now: 'Itt tartasz', open: '', part: '' };
+        main.innerHTML = `<div class="lp-page lp-gr">
+            <h1>Nyelvtan</h1>
+            ${due.length ? `<div class="lp-gr-due"><i class="fa-solid fa-rotate me-2"></i><b>Ismétlés esedékes:</b> ${due.map(s => `<a href="#/course/${s.id}">${esc(s.title)}</a>`).join(', ')}</div>` : ''}
+            <div id="lp_eq"></div>
+            <h2>Részletes leckék szintenként</h2>
+            <p class="lp-gr-p">Itt gyakorolhatod be alaposan, amit az egyenletben láttál. <b>${needPct}%</b> megvan abból, ami ${target[0] === 'A' ? 'az' : 'a'} ${target} szinthez kell.</p>
+            <div class="lp-gr-goal"><span>Célom:</span>${COURSE_LEVELS.map(l => `<button type="button" data-target="${l}" aria-pressed="${l === target}">${l}</button>`).join('')}
+                ${next ? `<a class="btn btn-ink" href="#/course/${next.id}">${go}: ${esc(next.title)}</a>` : ''}</div>
+            ${COURSE_LEVELS.map(l => { const ls = steps.filter(s => s.level === l); return `<details class="lp-gr-lv" ${l === (next?.level || target) ? 'open' : ''}><summary><b>${l}</b><span>${ls.filter(s => s.pct >= 100 || s.state === 'due').length} / ${ls.length} kész</span></summary>
+                <ul>${ls.map(s => `<li class="${s.state}">${s.state === 'lock' ? `<button type="button" data-lock="1">` : `<a href="#/course/${s.id}">`}<span class="t">${esc(s.title)}</span><span class="s">${ICON[s.state] ? `<i class="fa-solid ${ICON[s.state]}" aria-hidden="true"></i>` : ''} ${WORD[s.state]}${s.pct && s.pct < 90 ? ` ${s.pct}%` : ''}</span>${s.state === 'lock' ? '</button>' : '</a>'}</li>`).join('')}</ul></details>`; }).join('')}
+            <p class="lp-gr-p mt-4">Csak gyakorolnál valamit, sorrend nélkül? <a href="#/gram">Szabad gyakorlás bármelyik igeidőből</a>.</p>
             <div id="lp_learn_bank"></div>
         </div>`;
-        const map = main.querySelector('#lp_map'), card = main.querySelector('#lp_stn_card');
-        let lastW = 0;
-        new ResizeObserver(() => { const w = map.clientWidth; if (w && w !== lastW) { lastW = w; drawCourseMap(map, COURSE_LEVELS, steps); } }).observe(map);
-        map.addEventListener('click', (e) => {
-            const b = e.target.closest('.lp-stn');
-            if (!b) return;
-            const s = steps.find(x => x.id === b.dataset.step), step = stepById(s.id);
-            const txt = { done: 'Kész. Bármikor újranézheted vagy gyakorolhatod.', due: 'Ideje átismételni: egy rövid kör, és megmarad.', now: s.pct ? `Itt tartasz: ${s.pct}%.` : 'Ez a következő állomásod.', part: `Elkezdted: ${s.pct}%.`, open: 'Nyitva van, bármikor belevághatsz.', lock: 'Még zárva. Előbb az előző állomást fejezd be, vagy írd meg ott a „Már tudom” tesztet.' }[s.state];
-            card.innerHTML = `<button type="button" class="lp-ls-x" aria-label="Bezárás"><i class="fa-solid fa-xmark"></i></button>
-                <h3>${esc(step.title)}</h3><div class="text-muted small mb-2">${esc(step.en)} · ${levelBadge(step.level)}</div><p>${txt}</p>
-                ${s.state === 'lock' ? '' : `<a class="btn btn-lp" href="#/course/${s.id}">${s.state === 'due' ? 'Ismételjünk' : s.state === 'done' ? 'Megnyitom' : s.pct ? 'Folytatom' : 'Kezdjük'}</a>`}`;
-            card.hidden = false;
-            card.querySelector('.lp-ls-x').addEventListener('click', () => { card.hidden = true; b.focus(); });
-            (card.querySelector('a.btn') || card.querySelector('.lp-ls-x')).focus();
-        });
+        eqLanding(main.querySelector('#lp_eq'), eq);
+        main.querySelectorAll('[data-lock]').forEach(b => b.addEventListener('click', () => toast('Ez még zárva van. Előbb fejezd be az előző leckét, vagy írd meg ott a „Már tudom” tesztet.', 4000)));
         main.querySelectorAll('[data-target]').forEach(b => b.addEventListener('click', () => { st.target = b.dataset.target; Save(st); Draw(); Bank(); }));
     };
     // a tanarok altal irt nyelvtani feladatsorok (kozos bank)
@@ -181,7 +173,7 @@ async function viewStep(main, id) {
     };
 
     main.innerHTML = `<div class="lp-page" style="max-width:760px">
-        <a href="#/course" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Vissza a térképre</a>
+        <a href="#/course" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Vissza a nyelvtanhoz</a>
         <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mb-2"><span class="lp-course-num">${idx + 1}</span>
             <h2 class="mb-0" style="font-weight:700;font-size:1.4rem">${esc(step.title)}</h2> <span class="text-muted">${esc(step.en)}</span> ${levelBadge(step.level)}</div>
         <div id="lp_cs_head"></div>

@@ -6,8 +6,8 @@
 // topics: a gramgen.js temai (vegtelen, szakaszos gyakorlas); topics nelkul a lecke sajat feladatai + AI-feladatok.
 export const STEPS = [
     // A1
-    { id: 'ps', title: 'Egyszerű jelen', en: 'Present Simple', lesson: 'g-present-simple', topics: ['ps'], level: 'A1' },
     { id: 'be', title: 'A „to be” ige: am, is, are', en: 'to be', lesson: 'g-to-be', topics: ['be'], level: 'A1' },
+    { id: 'ps', title: 'Egyszerű jelen', en: 'Present Simple', lesson: 'g-present-simple', topics: ['ps'], level: 'A1' },
     { id: 'this', title: 'this/that, birtokos szavak', en: 'this, my, your', lesson: 'g-this-possessive', topics: ['this'], level: 'A1' },
     { id: 'havegot', title: 'have got', en: 'have got', lesson: 'g-have-got', topics: ['havegot'], level: 'A1' },
     { id: 'articles', title: 'Névelők: a, an, the', en: 'Articles', lesson: 'g-articles', topics: ['articles'], level: 'A1' },
