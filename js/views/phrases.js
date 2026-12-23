@@ -7,6 +7,7 @@ import { logActivity } from '../activity.js';
 import { phoneticHu } from '../phonetic.js';
 import { SrsMark } from './vocab.js';
 import { PHRASE_KINDS, phraseKey, loadPhrases, loadAllPhrases } from '../data/phrases/index.js';
+import { FREQ_NAMES } from '../data/phrases/freq.js';
 import { BASE_VERBS, PARTICLES, baseVerb } from '../data/phrases/base.js';
 
 const PAGE = 30;
@@ -20,6 +21,7 @@ const LEVELS = [
     { id: 'all', name: 'Mind', on: () => true },
 ];
 let level = 'b2';
+let freq = 0;       // 0 = minden gyakorisag
 let wanted = '';    // a keresobol a sajat gyujtemenybe atvitt kifejezes
 
 const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -28,6 +30,16 @@ const Plain = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\
 const Rich = (t) => esc(t).replace(/\*([^*]+)\*/g, '<b class="lp-en" lang="en">$1</b>');
 const SayBtn = (t) => `<button class="ph-say" data-say="${esc(t)}" aria-label="Meghallgatom: ${esc(t)}"><i class="fa-solid fa-volume-high"></i></button>`;
 const LevelBtns = () => `<div class="ph-seg" role="group" aria-label="Szint">${LEVELS.map(l => `<button data-lv="${l.id}" aria-pressed="${l.id === level}">${l.name}</button>`).join('')}</div>`;
+const FreqBtns = () => `<div class="ph-seg" role="group" aria-label="Gyakoriság">${[[0, 'Mind'], ...Object.entries(FREQ_NAMES)].map(([b, n]) => `<button data-fr="${b}" aria-pressed="${+b === freq}">${n}</button>`).join('')}</div>`;
+const Filters = () => `<div class="ph-filters"><div><span>Milyen gyakori?</span>${FreqBtns()}</div><div><span>Szint</span>${LevelBtns()}</div></div>`;
+const Chosen = (p) => LevelOn()(p.level) && (!freq || p.freq === freq);
+function WireFilters(root, onChange) {
+    root.querySelectorAll('[data-lv], [data-fr]').forEach(b => b.addEventListener('click', () => {
+        if (b.dataset.lv) level = b.dataset.lv; else freq = +b.dataset.fr;
+        [...b.parentElement.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+        onChange();
+    }));
+}
 const LevelOn = () => LEVELS.find(l => l.id === level).on;
 
 function Notes() { try { return JSON.parse(localStorage.getItem(NOTE_KEY)) || {}; } catch (e) { return {}; } }
@@ -48,7 +60,7 @@ function Title(p) {
 
 function Row(p, saved) {
     return `<li class="ph-row"><div class="ph-a"><h3 class="lp-en" lang="en">${Title(p)}${SayBtn(p.en)}</h3>
-            <div class="lp-phon">${esc(p.ph)}</div><div class="ph-hu">${esc(p.hu)}</div>${levelBadge(p.level)}</div>
+            <div class="lp-phon">${esc(p.ph)}</div><div class="ph-hu">${esc(p.hu)}</div>${levelBadge(p.level)} <span class="ph-fr">${FREQ_NAMES[p.freq].toLowerCase()}</span></div>
         <div class="ph-b"><p>${Rich(p.why)}</p>${p.lit ? `<p class="ph-lit">Szó szerint: ${esc(p.lit)}</p>` : ''}
             <p class="ph-ex"><span class="lp-en" lang="en">${esc(p.ex)}</span>${SayBtn(p.ex)}<br><span>${esc(p.exHu)}</span></p>
             ${SaveBtn(p, saved)}</div></li>`;
@@ -84,28 +96,29 @@ function ShowTab(main) { const n = main.querySelector('.ph-tabs'), a = n.querySe
 // ---------- lista keresovel ----------
 function List(box, items, saved, group) {
     let q = '', max = PAGE;
-    box.innerHTML = `<div class="ph-tools"><input class="form-control" id="ph_q" type="search" placeholder="Keresés angolul vagy magyarul" aria-label="Keresés" autocapitalize="off">${LevelBtns()}</div>
+    box.innerHTML = `<div class="ph-tools"><input class="form-control" id="ph_q" type="search" placeholder="Keresés angolul vagy magyarul" aria-label="Keresés" autocapitalize="off"></div>${Filters()}
         <p class="ph-n" id="ph_n" aria-live="polite"></p><div id="ph_list"></div>`;
     const Draw = () => {
-        const on = LevelOn(), p = Plain(q.trim());
+        const p = Plain(q.trim());
         // keresesnel minden szintet nezunk, kulonben egy C1-es szolas "nincs talalat" lenne
-        const rows = items.filter(x => (p ? Plain(`${x.en} ${x.hu}`).includes(p) : on(x.level)));
+        const rows = items.filter(x => (p ? Plain(`${x.en} ${x.hu}`).includes(p) : Chosen(x)));
         const shown = rows.slice(0, max);
         document.getElementById('ph_n').textContent = `${rows.length} kifejezés${p ? ' minden szintről' : ''}`;
         let html = '';
-        if (group && !p) {
+        if (group && !p && !freq) {
             const by = new Map();
             for (const x of rows) { const v = x.en.split(' ')[0]; if (!by.has(v)) by.set(v, []); by.get(v).push(x); }
-            const order = [...BASE_VERBS.map(b => b.v1).filter(v => by.has(v)), ...[...by.keys()].filter(v => !baseVerb(v))];
-            for (const l of by.values()) l.sort((a, b) => a.level.localeCompare(b.level));
+            const order = [...by.keys()].sort((a, b) => by.get(b).length - by.get(a).length);
             html = order.filter(v => baseVerb(v)).map(v => Group(v, by.get(v))).join('');
             const rest = order.filter(v => !baseVerb(v)).flatMap(v => by.get(v));
             if (rest.length) html += Group('', rest);
-        } else html = `<ul class="ph-list">${shown.map(x => Row(x, saved)).join('')}</ul>`
+        } else html = (p || freq ? `<ul class="ph-list">${shown.map(x => Row(x, saved)).join('')}</ul>`
+            : Object.keys(FREQ_NAMES).map(b => [b, shown.filter(x => x.freq === +b)]).filter(([, l]) => l.length)
+                .map(([b, l]) => `<h2>${FREQ_NAMES[b]}<small>${rows.filter(x => x.freq === +b).length}</small></h2><ul class="ph-list">${l.map(x => Row(x, saved)).join('')}</ul>`).join(''))
             + (rows.length > max ? `<button class="btn btn-outline-secondary ph-more" id="ph_more">Még ${Math.min(PAGE, rows.length - max)} kifejezés</button>` : '');
         if (!rows.length) html = p
             ? `<div class="lp-box">Ez nincs a gyűjteményben. <button class="btn btn-lp mt-2 d-block" id="ph_add">Felveszem a sajátjaim közé</button></div>`
-            : '<div class="lp-box">Ezen a szinten itt nincs kifejezés. Válassz másik szintet!</div>';
+            : '<div class="lp-box">Ilyen kifejezés itt nincs. Válassz másik gyakoriságot vagy szintet!</div>';
         document.getElementById('ph_list').innerHTML = html;
         document.getElementById('ph_more')?.addEventListener('click', () => { max += PAGE; Draw(); });
         document.getElementById('ph_add')?.addEventListener('click', () => { wanted = q.trim(); location.hash = '#/phrases/mine'; });
@@ -115,11 +128,7 @@ function List(box, items, saved, group) {
         <ul class="ph-list">${list.map(x => Row(x, saved)).join('')}</ul>${v ? `<a class="ph-link" href="#/base/${v}">A <b class="lp-en" lang="en">${esc(v)}</b> önálló jelentései</a>` : ''}</details>`;
     Draw();
     document.getElementById('ph_q').addEventListener('input', (e) => { q = e.target.value; max = PAGE; Draw(); });
-    box.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => {
-        level = b.dataset.lv; max = PAGE;
-        box.querySelectorAll('[data-lv]').forEach(x => x.setAttribute('aria-pressed', x === b));
-        Draw();
-    }));
+    WireFilters(box, () => { max = PAGE; Draw(); });
 }
 
 export async function viewPhrases(main, arg) {
@@ -158,7 +167,7 @@ export async function viewBase(main, arg) {
     if (!v) {
         setAiContext('Sokjelentésű igék');
         main.innerHTML = `<div class="lp-page ph"><h1>Sokjelentésű igék</h1>
-            <p class="ph-lead">Húsz rövid ige, amely nélkül nincs középfok. Mindegyiknél az önálló jelentései, aztán a kis szavas változatai.</p>
+            <p class="ph-lead">Húsz rövid ige, amely nélkül nincs középfok. Elöl a leggyakoribbak. Mindegyiknél az önálló jelentései, aztán a kis szavas változatai.</p>
             <ul class="ph-verbs">${BASE_VERBS.map(b => `<li><a href="#/base/${b.v1}"><b class="lp-en" lang="en">${b.v1}</b><span>${esc(b.senses.slice(0, 3).map(s => s.hu).join(', '))}</span></a></li>`).join('')}</ul></div>`;
         return;
     }
@@ -267,15 +276,14 @@ async function QuizPage(main) {
     const [all, saved] = await Promise.all([loadAllPhrases(), SavedKeys()]);
     let kind = '';
     main.innerHTML = `<div class="lp-page ph"><h1>Kifejezések</h1>${Tabs('quiz')}
-        <div class="ph-tools"><select class="form-select" id="ph_kind" aria-label="Miből kérdezzek?"><option value="">Minden kifejezésből</option>${PHRASE_KINDS.map(k => `<option value="${k.id}">${k.name}</option>`).join('')}</select>${LevelBtns()}</div>
+        <div class="ph-tools"><select class="form-select" id="ph_kind" aria-label="Miből kérdezzek?"><option value="">Minden kifejezésből</option>${PHRASE_KINDS.map(k => `<option value="${k.id}">${k.name}</option>`).join('')}</select></div>${Filters()}
         <div id="ph_quiz" data-noai></div></div>`;
     Wire(main.querySelector('.ph'), (en) => all.find(p => p.en === en), saved);
     ShowTab(main);
     const box = document.getElementById('ph_quiz');
     const Start = () => {
-        const on = LevelOn();
-        const pool = all.filter(p => (!kind || p.kind === kind) && on(p.level));
-        if (pool.length < 4) { box.innerHTML = '<div class="lp-box">Ezen a szinten itt túl kevés kifejezés van. Válassz másikat!</div>'; return; }
+        const pool = all.filter(p => (!kind || p.kind === kind) && Chosen(p));
+        if (pool.length < 4) { box.innerHTML = '<div class="lp-box">Ebből a válogatásból nem jön ki egy kör. Válassz másik gyakoriságot vagy szintet!</div>'; return; }
         const qs = Shuffle(pool).slice(0, 10);
         let i = 0, ok = 0;
         const wrong = [];
@@ -310,10 +318,6 @@ async function QuizPage(main) {
         Show();
     };
     document.getElementById('ph_kind').addEventListener('change', (e) => { kind = e.target.value; Start(); });
-    main.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => {
-        level = b.dataset.lv;
-        main.querySelectorAll('[data-lv]').forEach(x => x.setAttribute('aria-pressed', x === b));
-        Start();
-    }));
+    WireFilters(main, Start);
     Start();
 }
