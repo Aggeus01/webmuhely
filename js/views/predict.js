@@ -81,7 +81,7 @@ export async function viewPredict(main) {
             <div class="lp-box"><div class="d-flex flex-wrap gap-1 mb-2">${FAMILIES.map(x => `<button class="btn btn-sm ${x === fam ? 'btn-lp' : 'btn-outline-secondary'}" data-fam="${esc(x)}">${esc(x)}</button>`).join('')}</div>
                 <div class="d-flex flex-wrap gap-1">${LEVELS.map(x => `<button class="btn btn-sm ${x === lv ? 'btn-ink' : 'btn-outline-secondary'}" data-lv="${x}">${x}${mockRuns(fam, x).length ? ' ✓' : ''}</button>`).join('')}</div></div>
             ${p ? Result(p, done, mistakes) : `<div class="lp-box text-center py-4"><div style="font-size:42px">🔮</div><h3>Ehhez még kell egy teljes próbavizsga</h3>
-                <p class="text-muted">A ${esc(fam)} ${lv} becsléshez írj meg egy teljes próbavizsgát (minden résszel), vagy menj végig a vizsganap-szimulátoron.</p>
+                <p class="text-muted">${/^[EO]/.test(fam) ? 'Az' : 'A'} ${esc(fam)} ${lv} becsléshez írj meg egy teljes próbavizsgát (minden résszel), vagy menj végig a vizsganap-szimulátoron.</p>
                 <div class="d-flex flex-wrap gap-2 justify-content-center">${exams.map(e => `<a class="btn btn-lp" href="#/exam/${e.id}"><i class="fa-solid fa-file-pen me-1"></i>${esc(e.full ? `${e.set}. próbavizsga` : 'Rövid próba')}</a>`).join('')}
                 <a class="btn btn-ink" href="#/sim"><i class="fa-solid fa-stopwatch me-1"></i>Vizsganap-szimulátor</a></div></div>`}
         </div></div>`;
