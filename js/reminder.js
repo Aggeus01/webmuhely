@@ -1,4 +1,5 @@
-// Napi emlekezteto ezen a keszuleken (web push). A tanulo kapcsolja be, o valaszt idopontot, barmikor kikapcsolhatja.
+// Napi emlekezteto ezen a keszuleken (web push). Ugy mukodik, mint a tobbi appban: a telefonos app egyszer megkerdezi
+// az engedelyt, es ha megkapta, az emlekezteto magatol bekapcsol (18:00). Az idopont atallithato, barmikor kikapcsolhato.
 // A kuldest a szerver vegzi (supabase/emlekezteto.sql + supabase/functions/emlekezteto), ezert zart oldalnal is megjon.
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
@@ -6,7 +7,11 @@ import { GivenName } from './views/home.js';
 
 const KEY = 'lp_reminder';          // { uid, at, day } ezen a keszuleken; day: mikor egyeztettunk utoljara a szerverrel
 const LATER = 'lp_reminder_later';  // a kezdolapi ajanlat eddig ne jojjon elo
+const ASKED = 'lp_reminder_asked';  // mikor kerdezte meg az app magatol az engedelyt
 const DEFAULT_AT = '18:00';
+// amit a tanulo valasztott: 'off' vagy az idopont (kilepes utan is megmarad)
+const PrefKey = () => 'lp_reminder_pref_' + store.currentUser().id;
+const Pref = () => localStorage.getItem(PrefKey());
 
 function Local() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
 function SaveLocal(at) { localStorage.setItem(KEY, JSON.stringify({ uid: store.currentUser().id, at, day: store.localDay() })); }
@@ -28,12 +33,13 @@ const Within = (promise, sec, msg) => {
     return Promise.race([promise, new Promise((ok, no) => { t = setTimeout(() => no(new Error(msg)), sec * 1000); })]).finally(() => clearTimeout(t));
 };
 const inApp = () => matchMedia('(display-mode: standalone)').matches;
-// Az 1.1.0 elotti Android app nem tud ertesitest kuldeni: ott a Chrome kerdes nelkul elutasitja az engedelyt.
-// Magaban a Chrome-ban ilyenkor is mukodik.
-const APP_HELP = 'Az app régebbi változata még nem tud értesítést küldeni. Frissítsd a LinguaPortot a Play Áruházban. Ha nincs frissítés, nyisd meg ezt az oldalt a Chrome-ban, és ott kapcsold be. Ha már a legújabb app van fent, a telefon beállításaiban engedélyezd a LinguaPort értesítéseit.';
-const oldAppMaybe = () => inApp() && /Android/.test(navigator.userAgent);
+// Az 1.1.1 elotti Android app nem tud ertesitest kuldeni: ott a Chrome kerdes nelkul elutasitja az engedelyt.
+// Ha az app fent van a telefonon, a Chrome-ban megnyitott oldal engedelye is az appon mulik.
+const APP_HELP = 'A LinguaPort app most nem küldhet értesítést. 1. Frissítsd a Play Áruházban, aztán zárd be teljesen, és nyisd meg újra. 2. Ha már a legújabb: tartsd nyomva a LinguaPort ikonját, majd Alkalmazásinfó → Értesítések → engedélyezd.';
+const isAndroid = () => /Android/.test(navigator.userAgent);
+const androidApp = () => inApp() && isAndroid();
 // a bongeszo neha csendben osszecsukja a kerdest
-const noAnswer = () => oldAppMaybe() ? APP_HELP
+const noAnswer = () => androidApp() ? APP_HELP
     : 'Még nem engedélyezted az értesítést. Ha nem látod a kérdést, koppints a címsor bal szélén lévő ikonra, engedélyezd az értesítéseket, aztán nyomd meg újra a gombot.';
 
 async function Subscribe(key) {
@@ -55,8 +61,8 @@ async function TurnOn(at, status = () => {}) {
         p = await Within(Notification.requestPermission(), 20, noAnswer());
         if (p === 'default') throw new Error(noAnswer());
     }
-    if (p !== 'granted') throw new Error(oldAppMaybe() ? APP_HELP
-        : 'Az értesítés le van tiltva. Engedélyezd a LinguaPort értesítéseit a beállításokban, aztán próbáld újra.');
+    if (p !== 'granted') throw new Error(androidApp() ? APP_HELP
+        : 'Az értesítés le van tiltva. Engedélyezd a LinguaPort értesítéseit a beállításokban, aztán próbáld újra.' + (isAndroid() ? ' Ha a LinguaPort app is fent van a telefonodon, frissítsd a Play Áruházban.' : ''));
     status('Bekapcsolás…');
     await Within(Register(at), 30, 'Nem jött válasz. Nézd meg, van-e internet, és próbáld újra.');
 }
@@ -67,6 +73,7 @@ async function Register(at) {
     const sub = await Subscribe(key);
     await store.reminderSave(sub.toJSON(), at, GivenName(store.currentUser()));
     SaveLocal(at);
+    localStorage.setItem(PrefKey(), at);
 }
 
 async function TurnOff() {
@@ -86,14 +93,35 @@ export async function reminderSync() {
     try { await TurnOn(at); } catch (e) { /* majd holnap */ }
 }
 
+// az app elso megnyitasakor magatol bekapcsol; true, ha be van kapcsolva
+async function AutoOn() {
+    const pref = Pref();
+    if (pref === 'off' || !supported()) return false;
+    if (Notification.permission === 'default') {
+        // magatol csak az app kerdez (bongeszoben zavaro lenne), es elutasitas utan leghamarabb 2 het mulva ujra
+        const d = new Date(); d.setDate(d.getDate() - 14);
+        if (!androidApp() || (localStorage.getItem(ASKED) || '') > store.localDay(d)) return false;
+        const t0 = Date.now();
+        const p = await Notification.requestPermission();
+        // a regi app azonnal, kerdes nelkul utasit el: az nem szamit megkerdezesnek
+        if (p !== 'granted') { if (Date.now() - t0 > 700) localStorage.setItem(ASKED, store.localDay()); return false; }
+    }
+    if (Notification.permission !== 'granted') return false;
+    const at = pref || DEFAULT_AT;
+    try { await Within(Register(at), 30, ''); } catch (e) { return false; }
+    toast(`Minden nap ${at} körül emlékeztetlek a tanulásra. A Beállításokban átállíthatod vagy kikapcsolhatod.`, 6000);
+    return true;
+}
+
 const OnText = (at) => `Rendben, minden nap ${at} körül szólok.`;
 
 // ---------- kezdolapi ajanlat ----------
 export async function renderReminderOffer(el) {
     if (!el || store.isDemo() || !supported() || reminderAt() || Notification.permission === 'denied') return;
-    if ((localStorage.getItem(LATER) || '') > store.localDay()) return;
     // amig a szerveren nincs beallitva, nem ajanljuk fel
     try { if (!await store.reminderKey()) return; } catch (e) { return; }
+    if (await AutoOn()) return;
+    if (Pref() === 'off' || (localStorage.getItem(LATER) || '') > store.localDay()) return;
     if (!el.isConnected) return;
     el.innerHTML = `<form class="lp-banner"><i class="fa-regular fa-bell"></i>
         <div class="flex-grow-1"><b>Szóljak minden nap, hogy gyakorolj?</b><br><small>Egy rövid értesítés a telefonodra, amikor neked jó. Bármikor kikapcsolhatod.</small></div>
@@ -132,7 +160,7 @@ export function renderReminderSettings(el, err = '', tried = '') {
     el.innerHTML = `<p class="small text-muted mb-2">Minden nap szólok ezen a készüléken, hogy gyakorolj egy kicsit. Ha aznap már tanultál, nem zavarlak.</p>
         <form class="d-flex flex-wrap align-items-center gap-2">
             <label class="small" for="lp_rem_at">Mikor?</label>
-            <input class="form-control form-control-sm w-auto" type="time" id="lp_rem_at" name="at" value="${esc(tried || at || DEFAULT_AT)}" required>
+            <input class="form-control form-control-sm w-auto" type="time" id="lp_rem_at" name="at" value="${esc(tried || at || (Pref() !== 'off' && Pref()) || DEFAULT_AT)}" required>
             <button class="btn btn-ink btn-sm">${at ? 'Időpont mentése' : 'Bekapcsolom'}</button>
             ${at ? `<button type="button" class="btn btn-outline-secondary btn-sm" data-a="test">Próba most</button>
             <button type="button" class="btn btn-outline-danger btn-sm" data-a="off">Kikapcsolom</button>` : ''}
@@ -149,7 +177,7 @@ export function renderReminderSettings(el, err = '', tried = '') {
         catch (ex) { renderReminderSettings(el, ex.message, t); }
     };
     f.addEventListener('submit', (e) => { e.preventDefault(); const t = f.at.value; Run((say) => TurnOn(t, say), OnText(t)); });
-    f.querySelector('[data-a="off"]')?.addEventListener('click', () => Run(TurnOff, 'Kikapcsolva, nem szólok többet.'));
+    f.querySelector('[data-a="off"]')?.addEventListener('click', () => Run(async () => { await TurnOff(); localStorage.setItem(PrefKey(), 'off'); }, 'Kikapcsolva, nem szólok többet.'));
     f.querySelector('[data-a="test"]')?.addEventListener('click', () => Run(async () => {
         const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
         if (!sub) throw new Error('Ez a feliratkozás lejárt. Kapcsold ki, majd be az emlékeztetőt.');

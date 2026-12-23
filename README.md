@@ -96,7 +96,7 @@ A „Küldés most (próba)” gombbal azonnal kipróbálható.
 
 ## Napi emlékeztető a telefonra
 
-A tanuló a kezdőlapon vagy a Beállításokban kapcsolja be, és ő választ időpontot. Minden nap egy rövid, személyes értesítést kap (hány szó esedékes, hány nap van a vizsgáig, hány napos a sorozata), koppintásra pedig a „Ma ezt csináld” feladat nyílik meg. Aki aznap már gyakorolt, annak nem szól.
+Az Android app az első megnyitáskor egyszer megkérdezi az engedélyt, és elfogadás után az emlékeztető magától bekapcsol (18:00). Böngészőben a tanuló a kezdőlapon vagy a Beállításokban kapcsolja be. Az időpont átállítható, és bármikor kikapcsolható. Minden nap egy rövid, személyes értesítést kap (hány szó esedékes, hány nap van a vizsgáig, hány napos a sorozata), koppintásra pedig a „Ma ezt csináld” feladat nyílik meg. Aki aznap már gyakorolt, annak nem szól.
 
 Egyszeri beállítás (titkot nem kell felvenni):
 1. SQL Editor: futtasd le a `supabase/emlekezteto.sql` fájlt.
