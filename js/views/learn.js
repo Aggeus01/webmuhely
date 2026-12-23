@@ -45,13 +45,13 @@ export async function viewLearn(main, type) {
     if (['reading', 'writing', 'grammar'].includes(type)) BankTiles(document.getElementById('lp_learn_bank'), type, done, user);
 }
 
-// A Tananyag attekintoje: ugyanazok a csoportok, mint a felso menu "Tananyag" almenujeben, leirassal
+// A Tananyag attekintoje: ugyanazok a temak, mint a felso menuben (hub: true), leirassal
 function Hub(user) {
     const { app, mine } = store.settingsNow();
-    const g = menuModel(user, app, mine).groups.find(x => x.id === 'learn');
-    if (!g) return '';
-    return `<div class="mb-2">${g.sections.map(s => `<div class="lp-hub-sec"><h3><i class="fa-solid ${s.icon} me-1 text-danger"></i>${s.name}</h3>
-        <div class="lp-tiles">${s.items.map(it => `<a class="lp-tile" href="${it.href}"><i class="fa-solid ${it.icon} fa-lg mb-2 d-block"></i><b>${esc(it.label)}</b>${it.desc ? `<div class="small text-muted">${esc(it.desc)}</div>` : ''}</a>`).join('')}</div></div>`).join('')}</div>`;
+    const groups = menuModel(user, app, mine).groups.filter(g => g.hub);
+    if (!groups.length) return '';
+    return `<div class="mb-2">${groups.map(g => `<div class="lp-hub-sec"><h3><i class="fa-solid ${g.icon} me-1 text-danger"></i>${g.label}</h3>
+        <div class="lp-tiles">${g.sections.flatMap(s => s.items).map(it => `<a class="lp-tile" href="${it.href}"><i class="fa-solid ${it.icon} fa-lg mb-2 d-block"></i><b>${esc(it.label)}</b>${it.desc ? `<div class="small text-muted">${esc(it.desc)}</div>` : ''}</a>`).join('')}</div></div>`).join('')}</div>`;
 }
 
 // a tanarok (es az AI) altal a kozos bankba irt anyagok a sajat tipusuk alatt
