@@ -92,16 +92,20 @@ const OrderWords = (ex) => {
     for (let i = w.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [w[i], w[j]] = [w[j], w[i]]; }
     return w;
 };
+// a kirakott mondat vegi irasjel: kerdesnel latszodjon, hogy kerdest kell kirakni
+const EndMark = (ex) => ex.end || (String(Array.isArray(ex.a) ? ex.a[0] : ex.a).match(/[.?!](?=$)/) || [/\?$/.test(ex.q) ? '?' : '.'])[0];
+// a feladat szovegeben kiemelt mondatfajta
+const MarkForm = (q) => esc(q).replace(/(^|[\s,(])(kérdő|tagadó|kijelentő)(?=$|[\s,.:)])/i, '$1<b class="lp-form">$2</b>');
 export function ExerciseHtml(ex, i, num) {
     const n = typeof num === 'number' ? num : i + 1;
     const input = ex.type === 'choice'
         ? ex.options.map(o => `<label class="d-block"><input type="radio" class="form-check-input me-2" name="ex${i}" value="${esc(o)}">${esc(o)}</label>`).join('')
         : ex.type === 'order'
-            ? `<div class="lp-order" data-order="${i}"><div class="lp-order-out" title="Kattints egy szóra, hogy visszategyed"></div>
+            ? `<div class="lp-order" data-order="${i}"><div class="lp-order-out" title="Kattints egy szóra, hogy visszategyed"></div><b class="lp-order-end" aria-label="${EndMark(ex) === '?' ? 'kérdés' : 'mondat vége'}">${EndMark(ex)}</b>
                 <div class="lp-order-in">${OrderWords(ex).map(w => `<button type="button" class="btn btn-sm btn-light border lp-wchip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
                 <input type="hidden" name="ex${i}" value=""></div>`
             : `<input class="form-control form-control-sm mt-1" name="ex${i}" autocomplete="off" autocapitalize="off" spellcheck="false" ${ex.type === 'combine' ? 'placeholder="Írd ide az összefűzött mondatot"' : ''}>`;
-    return `<div class="lp-ex" data-i="${i}"><div><b>${n}.</b> ${esc(ex.q)}</div>${input}
+    return `<div class="lp-ex" data-i="${i}"><div><b>${n}.</b> ${MarkForm(ex.q)}</div>${input}
         ${ex.hint ? `<div class="hint">Tipp: ${esc(ex.hint)}</div>` : ''}<div class="fb small mt-1"></div></div>`;
 }
 // feladatlista, szakaszcimekkel (ex.sec), ha vannak
@@ -238,7 +242,7 @@ function More(m) {
     const lv = { A1: 2, A2: 3, B1: 4, B2: 5, C1: 5 }[m.level] || 3;
     const exs = Array.from({ length: 10 }, () => {
         const s = makeSentence({ level: lv, topic: DRILL_OF[m.id] });
-        return { type: 'order', q: `${s.form ? s.form[0].toUpperCase() + s.form.slice(1) : 'Mondat'} · ${s.label}: ${s.hu.map(h => h[1]).join(' · ')}`, a: s.alts.map(t => t.join(' ')), hint: s.tip, keep: [s.tiles[0]].filter(w => /^[A-Z]/.test(w) && w !== s.tiles[0].toUpperCase() && !/^(The|A|An|My|Your|His|Her|Our|Their|We|You|He|She|It|They|Do|Does|Did|Is|Are|Am|Was|Were|Have|Has|Will|Can|What|Where|When|Why|How|Who|Which|Every|Last|Next|Yesterday|Tomorrow|Today|Always|Often|Usually|Sometimes|Never|In|On|At)$/.test(w)) };
+        return { type: 'order', end: s.end ?? s.text.slice(-1), q: `${s.form ? s.form[0].toUpperCase() + s.form.slice(1) : 'Mondat'} · ${s.label}: ${s.hu.map(h => h[1]).join(' · ')}`, a: s.alts.map(t => t.join(' ')), hint: s.tip, keep: [s.tiles[0]].filter(w => /^[A-Z]/.test(w) && w !== s.tiles[0].toUpperCase() && !/^(The|A|An|My|Your|His|Her|Our|Their|We|You|He|She|It|They|Do|Does|Did|Is|Are|Am|Was|Were|Have|Has|Will|Can|What|Where|When|Why|How|Who|Which|Every|Last|Next|Yesterday|Tomorrow|Today|Always|Often|Usually|Sometimes|Never|In|On|At)$/.test(w)) };
     });
     box.innerHTML = `<div id="lp_more_ex">${exs.map(ExerciseHtml).join('')}</div><button class="btn btn-sm btn-lp" id="lp_more_check">Ellenőrzés</button> <button class="btn btn-sm btn-outline-secondary" id="lp_more_new">Újabb 10</button><div id="lp_more_res" class="mt-2"></div>`;
     document.getElementById('lp_more_check').addEventListener('click', async () => {

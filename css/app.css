@@ -422,6 +422,8 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 /* nyelvtani feladatok: szakaszcim es szavak sorba rakasa */
 .lp-ex-sec { font-weight: 700; font-size: 14px; margin: 18px 0 4px; padding-bottom: 3px; border-bottom: 1px solid var(--line); color: var(--ink, #343a40); }
 .lp-order-out { min-height: 38px; border: 1px dashed var(--line); border-radius: 6px; padding: 4px; margin: 6px 0; background: #fff; display: flex; flex-wrap: wrap; gap: 4px; }
+.lp-order { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; align-items: center; } .lp-order-in { grid-column: 1 / -1; }
+.lp-order-end { font-size: 22px; line-height: 1; min-width: 14px; } .lp-form { color: var(--red-dark); }
 .lp-order-in { display: flex; flex-wrap: wrap; gap: 4px; }
 .lp-order-out:empty::before { content: 'Kattints a szavakra a helyes sorrendben…'; color: var(--muted); font-size: 13px; padding: 4px; }
 .lp-wchip { font-size: 14px; }
@@ -742,7 +744,7 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .gs-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 28px; align-items: start; margin-top: 16px; }
 .gs-l, .gs-r { min-width: 0; }
 .gs-t { padding-top: 16px; font-size: 17px; }
-.gs-t h2 { font-size: 24px; margin: 0; line-height: 1.2; } .gs-t .en { color: #59626a; margin: 0 0 10px; font-size: 16px; }
+.gs-t h3 { font-size: 24px; margin: 0; line-height: 1.2; font-weight: 700; } .gs-t .en { color: #59626a; margin: 0 0 10px; font-size: 16px; }
 .gs-t p { margin: 0 0 8px; text-wrap: pretty; } .gs-t em { font-style: normal; font-weight: 700; color: var(--red-dark); }
 .gs-t .use { font-weight: 700; }
 .gs-ex { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
@@ -752,9 +754,10 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .gs-c .btn-lp { flex: 1 0 100%; } .gs-c .st { flex: 1; } .gs-c .vo { min-width: 116px; }
 .gs-now { background: #fff; border: 1px solid var(--line); border-radius: 10px 10px 0 0; padding: 18px 12px 10px; text-align: center; }
 .gs-tb { background: #fafbfc; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; padding: 12px; }
-.gs-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
-.gs-tabs button { min-height: 46px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); font-size: 17px; font-weight: 700; }
+.gs-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+.gs-tabs button { min-height: 46px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 700; padding: 4px; }
 .gs-tabs button[aria-selected=true] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }
+.eq-x.gs-if { grid-template-columns: auto 1fr; } .gs-if .r small { display: block; font-size: 14px; font-weight: 400; color: #59626a; } .gs-if button { font-size: 18px; padding: 8px; }
 .gs-tb .eq-x button { min-height: 54px; }
 .gs-note { margin: 12px 0 0; font-size: 15px; }
 .gs-c .gs-up { display: none; }

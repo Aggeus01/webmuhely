@@ -1,6 +1,7 @@
 // Az angol mondat mint egyenlet: a lepesek listaja a nyelvtan oldalon, es maguk a lepesek (#/course/eq1...). Tartalom: data/equation.js
 import { esc } from '../ui.js';
 import * as store from '../store.js';
+import { backLink } from '../back.js';
 import { say } from '../voice.js';
 import { logActivity } from '../activity.js';
 import { setAiContext } from '../ai.js';
@@ -121,7 +122,7 @@ export async function viewEq(main, id) {
     const next = i >= 0 ? EQ[i + 1] || EXTRA[0] : EXTRA[EXTRA.indexOf(e) + 1];
     setAiContext(`Nyelvtan egyenletként: ${e.title} (${e.ex})`, [...e.text, ...(e.rule || [])].join(' '));
     main.innerHTML = `<div class="lp-page lp-gr eq-page">
-        <a href="#/course" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Vissza a nyelvtanhoz</a>
+        ${backLink(/^\/course\/./, '#/course', 'Vissza a nyelvtanhoz')}
         <h1>${esc(e.title)}</h1>
         <p class="eq-at">${i >= 0 ? `${i + 1}. lépés a ${EQ.length}-ből` : 'Külön téma'}</p>
         ${e.text.map(t => `<p class="lp-gr-p">${esc(t)}</p>`).join('')}
