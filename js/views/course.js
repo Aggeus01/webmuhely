@@ -102,12 +102,13 @@ export async function viewCourse(main, stepId) {
     const st = Load();
     await Merge(st);
     const eq = await eqState();
-    const target = st.target || (COURSE_LEVELS.includes(user?.level) ? user.level : 'B1');
+    let level = ''; // a megnyitott szint fule
     const Draw = () => {
-        const need = STEPS.filter(s => LV(s.level) <= LV(target));
-        const needPct = Math.round(need.reduce((a, s) => a + pctOf(st, s), 0) / need.length);
         const due = STEPS.filter(s => reviewDue(st.steps[s.id]));
         const next = STEPS.find(s => pctOf(st, s) < 100 && !reviewDue(st.steps[s.id]) && Open(st, s, user));
+        level = level || next?.level || (COURSE_LEVELS.includes(user?.level) ? user.level : 'A1');
+        const need = STEPS.filter(s => LV(s.level) <= LV(level));
+        const needPct = Math.round(need.reduce((a, s) => a + pctOf(st, s), 0) / need.length);
         const steps = STEPS.map(s => {
             const pct = pctOf(st, s), open = Open(st, s, user);
             const state = reviewDue(st.steps[s.id]) ? 'due' : pct >= 100 ? 'done' : s === next ? 'now' : !open ? 'lock' : pct > 0 ? 'part' : 'open';
@@ -116,22 +117,20 @@ export async function viewCourse(main, stepId) {
         const go = pctOf(st, next || STEPS[0]) || st.steps[next?.id]?.ls ? 'Folytatom' : 'Kezdjük';
         const ICON = { done: 'fa-check', due: 'fa-rotate', lock: 'fa-lock', now: 'fa-play' };
         const WORD = { done: 'Kész', due: 'Ismétlés', lock: 'Zárva', now: 'Itt tartasz', open: '', part: '' };
-        main.innerHTML = `<div class="lp-page lp-gr">
+        main.innerHTML = `<div class="lp-page lp-gr co">
             <h1>Nyelvtani leckék</h1>
             ${due.length ? `<div class="lp-gr-due"><i class="fa-solid fa-rotate me-2"></i><b>Ismétlés esedékes:</b> ${due.map(s => `<a href="#/course/${s.id}">${esc(s.title)}</a>`).join(', ')}</div>` : ''}
             <div id="lp_eq"></div>
-            <h2>Részletes leckék szintenként</h2>
-            <p class="lp-gr-p">Itt gyakorolhatod be alaposan, amit az egyenletben láttál. <b>${needPct}%</b> megvan abból, ami ${target[0] === 'A' ? 'az' : 'a'} ${target} szinthez kell.</p>
-            <div class="lp-gr-goal"><span>Célom:</span>${COURSE_LEVELS.map(l => `<button type="button" data-target="${l}" aria-pressed="${l === target}">${l}</button>`).join('')}
-                ${next ? `<a class="btn btn-ink" href="#/course/${next.id}">${go}: ${esc(next.title)}</a>` : ''}</div>
-            ${COURSE_LEVELS.map(l => { const ls = steps.filter(s => s.level === l); return `<details class="lp-gr-lv" ${l === (next?.level || target) ? 'open' : ''}><summary><b>${l}</b><span>${ls.filter(s => s.pct >= 100 || s.state === 'due').length} / ${ls.length} kész</span></summary>
-                <ul>${ls.map(s => `<li class="${s.state}">${s.state === 'lock' ? `<button type="button" data-lock="1">` : `<a href="#/course/${s.id}">`}<span class="t">${esc(s.title)}</span><span class="s">${ICON[s.state] ? `<i class="fa-solid ${ICON[s.state]}" aria-hidden="true"></i>` : ''} ${WORD[s.state]}${s.pct && s.pct < 90 ? ` ${s.pct}%` : ''}</span>${s.state === 'lock' ? '</button>' : '</a>'}</li>`).join('')}</ul></details>`; }).join('')}
-            <p class="lp-gr-p mt-4">Csak gyakorolnál valamit, sorrend nélkül? <a href="#/gram">Szabad gyakorlás bármelyik igeidőből</a>.</p>
+            <div class="co-top"><h2>Részletes leckék</h2>${next ? `<a class="btn btn-ink" href="#/course/${next.id}">${go}: ${esc(next.title)}</a>` : ''}</div>
+            <div class="gs-tabs co-tabs" role="tablist" aria-label="Szintek">${COURSE_LEVELS.map(l => { const ls = steps.filter(s => s.level === l); return `<button type="button" role="tab" data-level="${l}" aria-selected="${l === level}">${l}<small>${ls.filter(s => s.pct >= 100 || s.state === 'due').length} / ${ls.length} kész</small></button>`; }).join('')}</div>
+            <ul class="co-list">${steps.filter(s => s.level === level).map(s => `<li class="${s.state}">${s.state === 'lock' ? '<button type="button" data-lock="1">' : `<a href="#/course/${s.id}">`}<span class="t">${esc(s.title)}</span><span class="s">${ICON[s.state] ? `<i class="fa-solid ${ICON[s.state]}" aria-hidden="true"></i>` : ''} ${WORD[s.state]}${s.pct && s.pct < 90 ? ` ${s.pct}%` : ''}</span>${s.state === 'lock' ? '</button>' : '</a>'}</li>`).join('')}</ul>
+            <p class="co-pct"><b>${needPct}%</b> megvan abból, ami ${level[0] === 'A' ? 'az' : 'a'} ${level} szinthez kell.</p>
+            <p class="lp-gr-p">Csak gyakorolnál valamit, sorrend nélkül? <a href="#/gram">Szabad gyakorlás bármelyik igeidőből</a>.</p>
             <div id="lp_learn_bank"></div>
         </div>`;
         eqLanding(main.querySelector('#lp_eq'), eq);
         main.querySelectorAll('[data-lock]').forEach(b => b.addEventListener('click', () => toast('Ez még zárva van. Előbb fejezd be az előző leckét, vagy írd meg ott a „Már tudom” tesztet.', 4000)));
-        main.querySelectorAll('[data-target]').forEach(b => b.addEventListener('click', () => { st.target = b.dataset.target; Save(st); Draw(); Bank(); }));
+        main.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => { level = b.dataset.level; Draw(); Bank(); main.querySelector(`[data-level="${level}"]`).focus({ preventScroll: true }); }));
     };
     // a tanarok altal irt nyelvtani feladatsorok (kozos bank)
     const Bank = () => store.progressList().then(pr => BankTiles(document.getElementById('lp_learn_bank'), 'grammar', new Map(pr.map(p => [p.module_id, p.score])), user)).catch(() => {});

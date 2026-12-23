@@ -105,13 +105,14 @@ function mountBoard(el, board, { table = false, lines = true } = {}) {
 // ---------- a lepesek a nyelvtan oldal elejen ----------
 export function eqLanding(el, st) {
     const next = EQ.find(e => !Done(st, e)) || EXTRA.find(e => !Done(st, e)), begun = [...EQ, ...EXTRA].some(e => st[e.id]);
-    const Row = (e, n) => `<li class="${Done(st, e) ? 'done' : e === next ? 'now' : ''}"><a href="#/course/${e.id}"><span class="n">${Done(st, e) ? '<i class="fa-solid fa-check" aria-label="Kész"></i>' : n}</span><span class="x"><b>${esc(e.ex)}</b>${esc(e.title)}</span><span class="s">${Done(st, e) ? 'Kész' : st[e.id] ? `${st[e.id]} / ${e.goal}` : ''}</span></a></li>`;
-    el.innerHTML = `<p class="lp-gr-p">Az angol mondat egy egyenlet: egy részét kicseréled, és máris másik igeidőben vagy. Az egészet egy lapon a <a href="#/summary">Nyelvtan röviden</a> mutatja, itt pedig be is gyakorolod.</p>
-        ${next ? `<a class="btn btn-lp btn-lg mt-1" href="#/course/${next.id}">${begun ? 'Folytatom' : 'Kezdjük az elején'}: ${esc(next.ex)}</a>` : ''}
+    const Card = (e, n) => {
+        const done = Done(st, e), got = st[e.id] || 0;
+        return `<li class="${done ? 'done' : e === next ? 'now' : ''}"><a href="#/course/${e.id}"><span class="n">${n}<span>${done ? '<i class="fa-solid fa-check me-1" aria-hidden="true"></i>Kész' : e === next ? 'Itt tartasz' : got ? `${got} / ${e.goal}` : ''}</span></span><b lang="en">${esc(e.ex)}</b><span class="x">${esc(e.title)}</span>${!done && got ? `<i class="bar" style="width:${100 * got / e.goal}%"></i>` : ''}</a></li>`;
+    };
+    el.innerHTML = `<div class="co-top"><p class="lp-gr-p">Az angol mondat egy egyenlet: egy részét kicseréled, és máris másik igeidőben vagy. Áttekintés egy lapon: <a href="#/summary">Nyelvtan röviden</a>.</p>
+        ${next ? `<a class="btn btn-lp" href="#/course/${next.id}">${begun ? 'Folytatom' : 'Kezdjük az elején'}: ${esc(next.ex)}</a>` : ''}</div>
         <h2>Lépésről lépésre</h2>
-        <ol class="eq-steps">${EQ.map((e, i) => Row(e, i + 1)).join('')}</ol>
-        <h2>Amit külön nézünk meg</h2>
-        <ol class="eq-steps">${EXTRA.map(e => Row(e, '')).join('')}</ol>`;
+        <ol class="co-steps">${EQ.map((e, i) => Card(e, `${i + 1}.`)).join('')}${EXTRA.map(e => Card(e, 'Külön téma')).join('')}</ol>`;
 }
 
 // ---------- egy lepes ----------
