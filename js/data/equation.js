@@ -55,7 +55,7 @@ export function tokens(s) {
     if (s.a === 'perf' || s.a === 'pc') chain.push({ col: 'H', lex: HAVE, next: 'pp', cap: 'megvan' });
     if (s.a === 'cont' || s.a === 'pc') chain.push({ col: 'B', lex: BE, next: 'ing', cap: 'zajlik' });
     if (pass) chain.push({ col: 'P', lex: BE, next: 'pp', cap: 'vele történik' });
-    chain.push({ col: 'V', lex: main, main: true, cap: s.voice === 'be' ? 'egyenlő' : '' });
+    chain.push({ col: 'V', lex: main, main: true, cap: s.voice === 'be' ? { pres: 'van', past: 'volt' }[s.t] || 'lenni' : '' });
     if (chain[0].main && main !== BE && s.op) chain.unshift({ col: 'F', word: s.t === 'past' ? 'did' : s3 ? 'does' : 'do', next: 'base', cap: 'segítő' });
     const list = chain.map((c, i) => {
         const form = i ? chain[i - 1].next : null;

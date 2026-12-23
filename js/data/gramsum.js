@@ -1,9 +1,12 @@
-// Nyelvtan roviden (#/summary): negy ful, mindegyik sajat tablaval: a 12 igeido, a kulon esetek (going to, kivetelek, szenvedo, muveltetes, tudok, kell) a feltetelesek (if) es a mondatepitok (gramsum_build.js).
+// Nyelvtan roviden (#/summary): hat ful, mindegyik sajat tablaval: a 12 igeido, a kulon esetek (going to, kivetelek, szenvedo, muveltetes, tudok, kell) a feltetelesek (if) es a mondatepitok (gramsum_build.js), vegul a B2 es a C1 szint (gramsum_c1.js).
 // Egy cella: swap = mit cserelek, when = hova tesszuk az idoben, use = mire jo; ezt olvassa el es mondja el a tanar is.
 // A szovegben a {…} resz angol (angol hang mondja, ezert magyar toldalek ne tapadjon hozza). ex: elethu pelda [angol, magyar].
 // lesson: a reszletes lecke lepese (data/course.js), gram: a szabad gyakorlas temaja (data/gramgen.js), to: mas gyakorlo oldal [cim, felirat, funkcio]
 import { tokens, hungarian, tenseName } from './equation.js';
 import { BUILD_GROUPS } from './gramsum_build.js';
+import { B2_GROUPS, C1_GROUPS } from './gramsum_c1.js';
+
+const Groups = (id, label, groups) => ({ id, label, board: label, list: groups.flatMap(g => g.rows), groups });
 
 const Act = (a, t) => ({ voice: 'act', t, a, w: 0, v: 0, op: 0 });
 const RED = ['F', 'H', 'B', 'P'];
@@ -173,7 +176,9 @@ export const TABLES = [
     { id: 'kulon', label: 'Külön esetek', board: 'Ezekre figyelek', walk: ['going', 'irr', 'state', 'pass', 'caus', 'can', 'must'],
         rows: [['going', 'going to'], ['irr', 'rendhagyó ige'], ['state', 'nincs -ing'], ['pass', 'szenvedő'], ['caus', 'műveltetés'], ['can', 'tudok'], ['must', 'kell']].map(([id, label]) => Row(id, label, OTHER[id], c => c)) },
     { id: 'ha', label: 'Ha… (if)', board: 'Ha…', list: COND },
-    { id: 'mondat', label: 'Mondatépítők', board: 'Mondatépítők', list: BUILD_GROUPS.flatMap(g => g.rows), groups: BUILD_GROUPS },
+    Groups('mondat', 'Mondatépítők', BUILD_GROUPS),
+    Groups('b2', 'B2 szint', B2_GROUPS),
+    Groups('c1', 'C1 szint', C1_GROUPS),
 ];
 // a tanar utja egy tablan: { key, t, first, cell }
 export const walkOf = (tb) => (tb.list ? tb.list.map((r, i) => ({ key: r.id, first: !i || !!tb.groups, cell: r.cell })) : tb.walk.flatMap(r => ['pres', 'past', 'will'].map((t, i) => ({ key: `${r}-${t}`, t, first: i === 0, cell: tb.rows.find(x => x.id === r).cells[t] }))));
@@ -181,6 +186,6 @@ export const walkOf = (tb) => (tb.list ? tb.list.map((r, i) => ({ key: r.id, fir
 // a tanar sora: a tablara irt mondat, aztan pontosan az a szoveg, ami a lapon is olvashato
 export function talkLine({ cell: c, first }) {
     const board = c.board || c.parts.filter(p => p.col !== 'R' || c.tl?.voice === 'caus' || c.to) // a targy csak ott kell, ahol az ige ele kerul
-        .map(p => (p.on ? `*${p.x}*` : p.x)).join(' ').replace(/\* \*/g, ' ');
-    return `${first ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${board}]]${c.swap} ${c.when} ${c.use} {${c.ex[0]}} ${c.ex[1]}`;
+        .map(p => (p.on ? `*${p.x}*` : p.x)).join(' ').replace(/\* \*/g, ' ').replace(/ \*’/g, '*’');
+    return `${first ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${board}]]${c.swap} ${c.when} ${c.use} {${c.ex[0]}} ${c.ex[1]}${c.ex2 ? ` {${c.ex2[0]}} ${c.ex2[1]}` : ''}`;
 }
