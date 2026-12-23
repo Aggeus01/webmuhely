@@ -12,6 +12,7 @@ export const FEATURES = [
     { id: 'reels', label: 'Reels', icon: 'fa-clapperboard', href: '#/reels', paths: ['/reels'], desc: 'rövid tanító videók: drámák, magyar hibák, a nap szava' },
     { id: 'books', label: 'Könyvtár', icon: 'fa-book-open-reader', href: '#/books', paths: ['/books', '/book/'], desc: 'hosszú könyvek lapozós olvasóval, oldalankénti kérdéssel' },
     { id: 'vocab', label: 'Szavak témánként', icon: 'fa-shapes', href: '#/vocab', paths: ['/vocab'], desc: '209 téma kiejtéssel, játékos gyakorlóval' },
+    { id: 'letters', label: 'Szókirakó', icon: 'fa-puzzle-piece', href: '#/letters', paths: ['/letters'], desc: 'összekevert betűkből rakd ki az angol szót, A1–C1' },
     { id: 'glossary', label: 'Szószedet', icon: 'fa-book', href: '#/glossary', paths: ['/glossary'], desc: 'a saját szavaid, magyaros kiejtéssel' },
     { id: 'review', label: 'Ismétlés', icon: 'fa-repeat', href: '#/review', paths: ['/review'], badge: 'due', desc: 'ami ma esedékes, hogy ne felejtsd el' },
     { id: 'course', label: 'Nyelvtan tanfolyam', icon: 'fa-spell-check', href: '#/course', paths: ['/course'], desc: 'lépésről lépésre, szintenként, rengeteg gyakorlással' },
@@ -71,7 +72,7 @@ export const MENU_GROUPS = [
             'journal'] },
     ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden lecke egy oldalon', feat: 'learn' } },
     { id: 'fun', label: 'Szórakozás', icon: 'fa-gamepad', hub: true, sections: [
-        { items: ['reels', 'duel', 'teach'] },
+        { items: ['reels', 'letters', 'duel', 'teach'] },
     ] },
     { id: 'exam', label: 'Vizsga', icon: 'fa-award', sections: [
         { items: ['exams', 'sim', 'oral', 'selfpack', 'essay', 'predict', 'stress', 'placement'] },
