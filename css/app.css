@@ -802,7 +802,7 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .eq-row:hover { border-color: #aeb5bc; }
 .eq-row[aria-pressed=true] { border-color: var(--red-dark); }
 .eq-row .l { font-size: 14px; color: #59626a; padding-right: 18px; }
-.eq-row .w { font-size: 18px; font-weight: 600; padding-right: 9px; white-space: nowrap; }
+.eq-row .w { font-size: 18px; font-weight: 600; padding-right: 9px; }
 .eq-row .w:empty { padding: 0; }
 .eq-row .v { color: var(--red-dark); font-weight: 700; }
 .eq-row .m { font-size: 15px; color: #4d5359; text-align: right; padding-left: 10px; }
@@ -815,8 +815,8 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .eq-x button:hover { border-color: var(--ink-2); }
 .eq-x button[aria-pressed=true] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }
 .eq-x + .eq-tabs { margin-top: 18px; }
-.eq-page h1 { margin-top: 10px; }
-.eq-at { color: #59626a; margin: 0 0 14px; }
+.eq-page h1 { margin: 4px 0 2px; font-size: clamp(25px, 4vw, 31px); }
+.eq-at { color: #59626a; margin: 0 0 8px; font-size: 15px; }
 .eq-rule { margin-top: 24px; } .eq-rule h2 { margin-top: 0; } .eq-rule p { margin: 0; padding: 7px 0; font-size: 17px; font-weight: 600; border-bottom: 1px solid #d9dde1; }
 .eq-exc h2 { margin-top: 30px; } .eq-exc p { margin: 0 0 8px; max-width: 66ch; }
 .eq-exc table { width: 100%; background: #fff; border: 1px solid var(--line); margin-bottom: 8px; }
@@ -846,8 +846,26 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
     .eq-now { padding: 14px 8px 10px; } .eq-ctl { padding: 10px 8px; }
     .eq-b b { font-size: 18px; padding: 0 8px; line-height: 38px; } .eq-line { gap: 8px 4px; } .eq-line > i { line-height: 42px; font-size: 17px; }
     .eq-lines { grid-template-columns: repeat(var(--n), auto) 1fr; }
-    .eq-row { padding: 8px 10px; row-gap: 2px; } .eq-row .l, .eq-row .m { grid-column: 1 / -1; padding: 0; text-align: left; } .eq-row .w { font-size: 17px; padding-right: 6px; }
+    .eq-row { padding: 7px 7px; row-gap: 2px; } .eq-row .l, .eq-row .m { grid-column: 1 / -1; grid-row: 2; padding: 0; text-align: left; } .eq-row .l { justify-self: end; } .eq-row .m { padding-right: 116px; } .eq-row .w { font-size: clamp(14px, 3.95vw, 17px); padding-right: 4px; } .eq-lines { gap: 5px 0; }
     .eq-x { grid-template-columns: 1fr 1fr 1fr; } .eq-x .c { display: none; } .eq-x .r { grid-column: 1 / -1; padding-top: 4px; } .eq-x button { font-size: 15px; min-height: 46px; line-height: 1.15; }
+}
+/* a lepesek oldala tomoren: gepen balra a szoveg, a keplet es a gyakorlas, jobbra a cserelgetheto tabla */
+.eq-page .lp-gr-p { font-size: 16px; margin-bottom: 8px; line-height: 1.45; }
+.eq-page .eq-board { margin-top: 8px; } .eq-page .eq-now { padding-top: 12px; padding-bottom: 8px; } .eq-page .eq-tl { max-width: 430px; margin-top: 6px; } .eq-page .eq-hu { margin-top: 2px; } .eq-page .eq-hu span { margin-top: -6px; }
+.eq-jump { min-height: 44px; display: inline-flex; align-items: center; } @media (min-width: 900px) { .eq-jump { display: none; } } .eq-page .eq-at { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.eq-page .eq-mean { font-size: 15px; margin-top: 0; }
+.eq-page .eq-rule { margin-top: 14px; } .eq-page .eq-rule h2, .eq-page .eq-task h2 { font-size: 18px; margin: 0 0 4px; } .eq-page .eq-rule p { padding: 4px 0; font-size: 16px; }
+.eq-page .eq-task { margin-top: 16px; padding: 14px; } .eq-page .eq-cnt { margin-bottom: 8px; } .eq-page .eq-ask { margin-bottom: 10px; } .eq-page .eq-ask b { font-size: 19px; }
+.eq-page .eq-exc:first-child h2 { margin-top: 0; } .eq-page .eq-exc h2 { font-size: 19px; margin-top: 20px; }
+@media (min-width: 900px) {
+    .eq-page { max-width: 1140px; }
+    .eq-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; gap: 0 28px; align-items: start; }
+    .eq-g > * { grid-column: 1; } .eq-g > #eq_board { grid-column: 2; grid-row: 1 / span 3; margin-top: 2px; }
+    .eq-page .eq-b b { font-size: 19px; line-height: 36px; } .eq-page .eq-line > i { line-height: 40px; } .eq-page .eq-say { height: 40px; }
+    .eq-page .eq-tabs button { min-height: 36px; padding: 2px 12px; } .eq-page .eq-lines { row-gap: 4px; }
+    .eq-page .eq-row { padding: 5px 12px; } .eq-page .eq-row .w { font-size: 17px; } .eq-page .eq-x { gap: 4px; } .eq-page .eq-x button { min-height: 46px; font-size: 15px; } .eq-page .eq-x + .eq-tabs { margin-top: 12px; }
+    .eq-page .eq-exc .p { grid-template-columns: 1fr 1fr; gap: 0 12px; padding: 6px 12px; align-items: baseline; } .eq-page .eq-exc .p b { font-size: 17px; } .eq-page .eq-exc .p span { grid-column: 2; } .eq-page .eq-exc td { padding: 4px 12px; }
+    .eq-page .eq-opts { gap: 6px; } .eq-page :is(.eq-opts, .eq-tiles, .eq-slot, .eq-swap) button { min-height: 40px; font-size: 17px; padding: 4px 12px; } .eq-page .eq-swap span { line-height: 40px; }
 }
 @media (prefers-reduced-motion: no-preference) { .eq-b.new b { animation: eqNew .3s ease-out; } @keyframes eqNew { from { transform: translateY(-14px); opacity: .2; } } }
 
