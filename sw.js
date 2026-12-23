@@ -1,5 +1,5 @@
-// Service worker: offline is megnyilik (a sajat fajlokat elmenti), es ertesitesre kattintva megnyitja az ismetlest.
-const CACHE = 'lp-v65';
+// Service worker: offline is megnyilik (a sajat fajlokat elmenti), es fogadja a napi emlekeztetot.
+const CACHE = 'lp-v66';
 const OWN = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(OWN)).then(() => self.skipWaiting())); });
@@ -37,10 +37,23 @@ self.addEventListener('fetch', (e) => {
     }).catch(async () => (await caches.match(e.request)) || Response.error()));
 });
 
+// napi emlekezteto: a szerver kuldi (supabase/functions/emlekezteto), zart oldalnal is megjon
+self.addEventListener('push', (e) => {
+    let m = {};
+    try { m = e.data.json(); } catch (err) { /* ures uzenet */ }
+    e.waitUntil(self.registration.showNotification(m.title || 'Jöhet a mai angol?', {
+        body: m.body || 'Koppints a mai feladatodért.', icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', tag: 'lp-napi', lang: 'hu',
+    }));
+});
+
+// koppintasra a mai feladat nyilik meg (#/ma), a mar nyitott ablakban, ha van
 self.addEventListener('notificationclick', (e) => {
     e.notification.close();
-    e.waitUntil(self.clients.matchAll({ type: 'window' }).then(list => {
-        for (const c of list) { c.navigate('./#/review'); return c.focus(); }
-        return self.clients.openWindow('./#/review');
-    }));
+    const url = new URL('./#/ma', self.registration.scope).href;
+    e.waitUntil((async () => {
+        const open = (await self.clients.matchAll({ type: 'window' }))[0];
+        if (!open) return self.clients.openWindow(url);
+        await open.focus().catch(() => {});
+        return open.navigate(url).catch(() => self.clients.openWindow(url));
+    })());
 });

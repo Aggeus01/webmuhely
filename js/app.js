@@ -14,6 +14,8 @@ import { viewGlossary, viewReview } from './views/glossary.js';
 import { viewMistakes, viewProfile } from './views/misc.js';
 import { viewPlacement } from './views/placement.js';
 import { viewStart } from './views/start.js';
+import { viewNow } from './views/today.js';
+import { reminderSync, reminderSignOut } from './reminder.js';
 import { viewExams, viewExam, hydrateExamKeys } from './views/exam.js';
 import { viewTeacher, viewStudent } from './views/teacher.js';
 import { viewAdmin } from './views/admin.js';
@@ -101,6 +103,7 @@ const ROUTES = [
     { re: /^\/mistakes$/, view: viewMistakes },
     { re: /^\/placement$/, view: viewPlacement },
     { re: /^\/start$/, view: viewStart },
+    { re: /^\/ma$/, view: viewNow },
     { re: /^\/profile$/, view: viewProfile },
     { re: /^\/ai-jobs$/, view: viewAiJobs },
     { re: /^\/teacher$/, view: viewTeacher, roles: ['teacher', 'admin'] },
@@ -164,7 +167,7 @@ async function DrawNav() {
     document.getElementById('lp_tabbar').innerHTML = tab.filter(([href]) => { const f = user && featureOfPath(href.slice(1)); return !f || featureOn(f.id, user, ap, mn); }).map(([href, icon, label]) =>
         `<a href="${href}" class="${isActive(href) ? 'active' : ''}"><i class="fa-solid ${icon}"></i>${label}${href === '#/review' && due ? ` (${due})` : ''}</a>`).join('');
     const lo = document.getElementById('lp_logout');
-    if (lo) lo.addEventListener('click', async (e) => { e.preventDefault(); await store.signOut(); location.hash = '#/'; Route(); });
+    if (lo) lo.addEventListener('click', async (e) => { e.preventDefault(); await reminderSignOut(); await store.signOut(); location.hash = '#/'; Route(); });
 }
 
 export async function Route() {
@@ -196,20 +199,6 @@ export async function Route() {
     window.scrollTo(0, 0);
 }
 
-// emlekezteto: ha van esedekes szo es engedelyezett az ertesites, egyszer naponta szol
-async function Remind() {
-    const user = store.currentUser();
-    if (!user || !('Notification' in window) || Notification.permission !== 'granted') return;
-    const today = new Date().toDateString();
-    if (localStorage.getItem('lp_last_remind') === today) return;
-    const n = dueCount(await store.glossaryList());
-    if (!n) return;
-    localStorage.setItem('lp_last_remind', today);
-    const reg = await navigator.serviceWorker?.getRegistration();
-    const opts = { body: `${n} szó vár ismétlésre. Pár perc az egész!`, icon: 'icons/icon-192.png', tag: 'lp-review' };
-    if (reg) reg.showNotification('LinguaPort – ismétlés', opts); else new Notification('LinguaPort – ismétlés', opts);
-}
-
 async function Start() {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     initWordPop();
@@ -226,8 +215,7 @@ async function Start() {
     document.addEventListener('lp:auth-changed', Route);
     await Route();
     if (!store.isDemo()) hydrateExamKeys().catch(() => {});
-    Remind();
-    setInterval(Remind, 30 * 60 * 1000);
+    reminderSync();
 }
 
 Start();

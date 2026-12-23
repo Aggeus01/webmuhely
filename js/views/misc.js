@@ -4,6 +4,7 @@ import { esc, toast, levelBadge } from '../ui.js';
 import { MODULES } from '../modules.js';
 import { activeGoal, goalText, leftText } from '../goal.js';
 import { LEVELS, LEVEL_NAMES } from '../data/content.js';
+import { renderReminderSettings } from '../reminder.js';
 import { openAi, setAiContext } from '../ai.js';
 
 export async function viewMistakes(main, userId) {
@@ -46,9 +47,8 @@ export function viewProfile(main) {
         <hr><h3 class="mt-3" style="font-size:16px">Célom</h3>
         <p class="small text-muted mb-2">${goal ? `${esc(goalText(goal))}${leftText(goal) ? ` · ${leftText(goal)}` : ''}` : 'Még nem adtad meg, melyik vizsgára készülsz és mikor.'}</p>
         <a class="btn btn-ink btn-sm" href="#/start">${goal ? 'Cél módosítása' : 'Cél megadása'}</a>
-        <hr><h3 class="mt-3" style="font-size:16px">Emlékeztető</h3>
-        <p class="small text-muted">Ha engedélyezed, naponta egyszer szól a böngésző vagy a telefon, amikor szavak várnak ismétlésre (amikor megnyitod az oldalt, vagy telepített appként a háttérben is, ha a telefon engedi).</p>
-        <button class="btn btn-ink btn-sm" id="lp_notif">${'Notification' in window && Notification.permission === 'granted' ? 'Engedélyezve ✓' : 'Értesítések engedélyezése'}</button>
+        <hr><h3 class="mt-3" id="emlekezteto" style="font-size:16px"><i class="fa-regular fa-bell me-1"></i>Napi emlékeztető</h3>
+        <div id="lp_remind"></div>
         <p class="small text-muted mt-3 mb-0"><i class="fa-solid fa-mobile-screen me-1"></i>Telefonon a böngésző menüjében a „Hozzáadás a kezdőképernyőhöz” paranccsal appként is telepítheted.</p>
         <hr><h3 class="mt-3" style="font-size:16px">Fiókom törlése</h3>
         <p class="small text-muted">A fiókod és minden adatod (szószedet, hibák, haladás, írások) véglegesen törlődik, és nem állítható vissza. Részletek: <a href="adatvedelem.html" target="_blank" rel="noopener">Adatvédelmi tájékoztató</a>.</p>
@@ -70,10 +70,5 @@ export function viewProfile(main) {
         try { await store.deleteMyAccount(); toast('A fiókodat és az adataidat töröltük.', 4000); location.hash = '#/'; }
         catch (ex) { toast('Nem sikerült törölni: ' + ex.message, 5000); }
     });
-    document.getElementById('lp_notif').addEventListener('click', async () => {
-        if (!('Notification' in window)) { toast('Ez a böngésző nem tud értesíteni.'); return; }
-        const p = await Notification.requestPermission();
-        toast(p === 'granted' ? 'Rendben!' : 'Nincs engedélyezve.');
-        viewProfile(main);
-    });
+    renderReminderSettings(document.getElementById('lp_remind'));
 }
