@@ -28,7 +28,7 @@ export function playLesson(host, step, { start = 0, onStep, onDone, onExit, onTe
     const el = document.createElement('section');
     el.className = 'lp-ls';
     el.setAttribute('aria-label', 'Lecke: ' + step.title);
-    el.innerHTML = `<div class="lp-ls-top"><button type="button" class="lp-ls-x" aria-label="Vissza a térképre"><i class="fa-solid fa-xmark"></i></button><div class="lp-ls-seg" role="progressbar" aria-valuemin="1" aria-valuemax="${list.length}"></div>
+    el.innerHTML = `<div class="lp-ls-top"><button type="button" class="lp-ls-x" aria-label="Kilépés a leckéből"><i class="fa-solid fa-xmark"></i></button><div class="lp-ls-seg" role="progressbar" aria-valuemin="1" aria-valuemax="${list.length}"></div>
             <button type="button" class="lp-ls-voice"></button></div>
         <div class="lp-ls-stage"></div>
         <div class="lp-ls-body" aria-live="polite"></div>
