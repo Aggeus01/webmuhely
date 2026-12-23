@@ -117,4 +117,48 @@ by|által, mellett; by mistake: véletlenül|BÁJ
 number|szám|NAMBER
 mr|úr (megszólítás)|MISZTER
 hid|elrejtett (hide)|HID
+eye|szem|ÁJ
+click|kattanás|KLIK
+nice|kedves, szép|NÁJSZ
+grandpa's|nagypapa ...-ja|GRENPÁZ
+message|üzenet|MESZIDZS
+wall|fal|VÓL
+notebook|jegyzetfüzet|NÓUTBUK
+somebody|valaki|SZAMBADI
+someone|valaki|SZAMVAN
+someone's|valaki ...-ja|SZAMVANZ
+slept|aludt (sleep)|SZLEPT
+fallen|fallen asleep: elaludt|FÓLN
+asleep|alszik, alva|ÖSZLÍP
+wake|felébred|VÉJK
+lower|alsó|LÓUER
+upper|felső|APER
+cup|csésze|KAP
+tea|tea|TÍ
+over|vége; fölött|ÓUVER
+meet|találkozik|MÍT
+seem|tűnik, látszik|SZÍM
+just|csak, éppen|DZSASZT
+way|út, mód|VÉJ
+photo|fénykép|FÓUTÓU
+bottle|üveg, palack|BOTL
+better|jobb|BETER
+given|adott (give)|GIVN
+little|kicsi|LITL
+robot|robot|RÓUBOT
+made|készített (make)|MÉJD
+part|rész|PÁRT
+rain|eső|RÉJN
+value|felértékel; érték|VELJÚ
+library|könyvtár|LÁJBRERI
+game|játék|GÉJM
+solicitor's|az ügyvéd ...-ja|SZÖLISZITERZ
+ashcombe's|Ashcombe ...-ja|ESKÖMZ
+nearly|majdnem|NÍRLI
+kept|tartott, őrzött (keep)|KEPT
+date|dátum|DÉJT
+pouring|szakad (eső); tölt|PÓRING
+drop|csepp; leejt|DROP
+pleasantly|kellemesen|PLEZÖNTLI
+belong|tartozik valakihez|BILONG
 `;
