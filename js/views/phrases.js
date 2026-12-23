@@ -7,9 +7,11 @@ import { logActivity } from '../activity.js';
 import { phoneticHu } from '../phonetic.js';
 import { SrsMark } from './vocab.js';
 import { PHRASE_KINDS, phraseKey, loadPhrases, loadAllPhrases } from '../data/phrases/index.js';
-import { BASE_VERBS, PARTICLES, baseVerb } from '../data/phrases/base.js';
+import { FREQ_NAMES } from '../data/phrases/freq.js';
+import { BASE_VERBS, PARTICLES } from '../data/phrases/base.js';
+import { Rich, SayBtn, SaveBtn, SavedKeys, Wire } from './phrasekit.js';
+import { Board, Item, Sense, byFreq } from './phraseboard.js';
 
-const PAGE = 30;
 const NOTE_KEY = 'lp_phrase_notes';
 const LEVELS = [
     { id: 'b2', name: 'Középfokig', on: (l) => l !== 'C1' },
@@ -20,24 +22,25 @@ const LEVELS = [
     { id: 'all', name: 'Mind', on: () => true },
 ];
 let level = 'b2';
+let freq = 0;       // 0 = minden gyakorisag
 let wanted = '';    // a keresobol a sajat gyujtemenybe atvitt kifejezes
 
 const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const Plain = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'");
-// a magyarazatban a *csillagok* kozti resz angol
-const Rich = (t) => esc(t).replace(/\*([^*]+)\*/g, '<b class="lp-en" lang="en">$1</b>');
-const SayBtn = (t) => `<button class="ph-say" data-say="${esc(t)}" aria-label="Meghallgatom: ${esc(t)}"><i class="fa-solid fa-volume-high"></i></button>`;
 const LevelBtns = () => `<div class="ph-seg" role="group" aria-label="Szint">${LEVELS.map(l => `<button data-lv="${l.id}" aria-pressed="${l.id === level}">${l.name}</button>`).join('')}</div>`;
+const FreqBtns = () => `<div class="ph-seg" role="group" aria-label="Gyakoriság">${[[0, 'Mind'], ...Object.entries(FREQ_NAMES)].map(([b, n]) => `<button data-fr="${b}" aria-pressed="${+b === freq}">${n}</button>`).join('')}</div>`;
+const Filters = () => `<div class="ph-filters"><div><span>Milyen gyakori?</span>${FreqBtns()}</div><div><span>Szint</span>${LevelBtns()}</div></div>`;
+const Chosen = (p) => LevelOn()(p.level) && (!freq || p.freq === freq);
+function WireFilters(root, onChange) {
+    root.querySelectorAll('[data-lv], [data-fr]').forEach(b => b.addEventListener('click', () => {
+        if (b.dataset.lv) level = b.dataset.lv; else freq = +b.dataset.fr;
+        [...b.parentElement.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+        onChange();
+    }));
+}
 const LevelOn = () => LEVELS.find(l => l.id === level).on;
 
 function Notes() { try { return JSON.parse(localStorage.getItem(NOTE_KEY)) || {}; } catch (e) { return {}; } }
 function NoteSave(k, note) { const all = Notes(); all[k] = note; try { localStorage.setItem(NOTE_KEY, JSON.stringify(all)); } catch (e) { /* tele a tarhely */ } }
-
-async function SavedKeys() { return new Set((await store.glossaryList()).map(g => phraseKey(g.word))); }
-
-const SaveBtn = (p, saved) => saved.has(phraseKey(p.en))
-    ? '<button class="ph-save on" disabled><i class="fa-solid fa-check me-1"></i>A gyűjteményedben</button>'
-    : `<button class="ph-save" data-save="${esc(p.en)}"><i class="fa-solid fa-plus me-1"></i>Gyűjteménybe</button>`;
 
 // phrasal verb: az ige marad, a kis szo piros (az cserelodik)
 function Title(p) {
@@ -48,137 +51,61 @@ function Title(p) {
 
 function Row(p, saved) {
     return `<li class="ph-row"><div class="ph-a"><h3 class="lp-en" lang="en">${Title(p)}${SayBtn(p.en)}</h3>
-            <div class="lp-phon">${esc(p.ph)}</div><div class="ph-hu">${esc(p.hu)}</div>${levelBadge(p.level)}</div>
+            <div class="lp-phon">${esc(p.ph)}</div><div class="ph-hu">${esc(p.hu)}</div>${levelBadge(p.level)} <span class="ph-fr">${FREQ_NAMES[p.freq].toLowerCase()}</span></div>
         <div class="ph-b"><p>${Rich(p.why)}</p>${p.lit ? `<p class="ph-lit">Szó szerint: ${esc(p.lit)}</p>` : ''}
             <p class="ph-ex"><span class="lp-en" lang="en">${esc(p.ex)}</span>${SayBtn(p.ex)}<br><span>${esc(p.exHu)}</span></p>
             ${SaveBtn(p, saved)}</div></li>`;
 }
 
-// felolvasas es mentes egy helyen, minden listahoz
-function Wire(root, find, saved) {
-    root.addEventListener('click', async (e) => {
-        const say = e.target.closest('[data-say]');
-        if (say) { speak(say.dataset.say); return; }
-        const b = e.target.closest('[data-save]');
-        if (!b) return;
-        const p = find(b.dataset.save);
-        if (!p) return;
-        b.disabled = true;
-        try {
-            await store.glossaryAdd({ word: p.en, meaning: p.hu, phonetic: p.ph, example: p.ex, source: 'kifejezések' });
-            saved.add(phraseKey(p.en));
-            b.outerHTML = SaveBtn(p, saved);
-            toast('Bekerült a gyűjteményedbe, az ismétlésben is elő fog jönni.');
-            document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
-        } catch (ex) { b.disabled = false; toast(ex.message); }
-    });
-}
-
 const Loading = (main) => { main.innerHTML = '<div class="lp-page"><div class="text-muted p-4">Betöltés…</div></div>'; };
-const Tabs = (now) => `<nav class="ph-tabs" aria-label="Kifejezések">${[['', 'Mind'], ...PHRASE_KINDS.filter(k => k.id !== 'verbs').map(k => [k.id, k.name]), ['mine', 'Saját gyűjteményem'], ['quiz', 'Gyakorlás']]
+const Tabs = (now) => `<nav class="ph-tabs" aria-label="Kifejezések">${[...PHRASE_KINDS.filter(k => k.id !== 'verbs').map(k => [k.id, k.name]), ['mine', 'Saját gyűjteményem'], ['quiz', 'Gyakorlás']]
     .map(([id, name]) => `<a href="#/phrases${id ? '/' + id : ''}" ${id === now ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav>`;
 
 // telefonon a fulsor oldalra gorgetheto: az aktiv ful latszodjon
 function ShowTab(main) { const n = main.querySelector('.ph-tabs'), a = n.querySelector('[aria-current]'); n.scrollLeft = a.offsetLeft - n.offsetLeft - 40; }
 
-// ---------- lista keresovel ----------
-function List(box, items, saved, group) {
-    let q = '', max = PAGE;
-    box.innerHTML = `<div class="ph-tools"><input class="form-control" id="ph_q" type="search" placeholder="Keresés angolul vagy magyarul" aria-label="Keresés" autocapitalize="off">${LevelBtns()}</div>
-        <p class="ph-n" id="ph_n" aria-live="polite"></p><div id="ph_list"></div>`;
-    const Draw = () => {
-        const on = LevelOn(), p = Plain(q.trim());
-        // keresesnel minden szintet nezunk, kulonben egy C1-es szolas "nincs talalat" lenne
-        const rows = items.filter(x => (p ? Plain(`${x.en} ${x.hu}`).includes(p) : on(x.level)));
-        const shown = rows.slice(0, max);
-        document.getElementById('ph_n').textContent = `${rows.length} kifejezés${p ? ' minden szintről' : ''}`;
-        let html = '';
-        if (group && !p) {
-            const by = new Map();
-            for (const x of rows) { const v = x.en.split(' ')[0]; if (!by.has(v)) by.set(v, []); by.get(v).push(x); }
-            const order = [...BASE_VERBS.map(b => b.v1).filter(v => by.has(v)), ...[...by.keys()].filter(v => !baseVerb(v))];
-            for (const l of by.values()) l.sort((a, b) => a.level.localeCompare(b.level));
-            html = order.filter(v => baseVerb(v)).map(v => Group(v, by.get(v))).join('');
-            const rest = order.filter(v => !baseVerb(v)).flatMap(v => by.get(v));
-            if (rest.length) html += Group('', rest);
-        } else html = `<ul class="ph-list">${shown.map(x => Row(x, saved)).join('')}</ul>`
-            + (rows.length > max ? `<button class="btn btn-outline-secondary ph-more" id="ph_more">Még ${Math.min(PAGE, rows.length - max)} kifejezés</button>` : '');
-        if (!rows.length) html = p
-            ? `<div class="lp-box">Ez nincs a gyűjteményben. <button class="btn btn-lp mt-2 d-block" id="ph_add">Felveszem a sajátjaim közé</button></div>`
-            : '<div class="lp-box">Ezen a szinten itt nincs kifejezés. Válassz másik szintet!</div>';
-        document.getElementById('ph_list').innerHTML = html;
-        document.getElementById('ph_more')?.addEventListener('click', () => { max += PAGE; Draw(); });
-        document.getElementById('ph_add')?.addEventListener('click', () => { wanted = q.trim(); location.hash = '#/phrases/mine'; });
-    };
-    const Group = (v, list) => `<details class="ph-group"><summary><span class="t">${v ? `<b class="lp-en" lang="en">${esc(v)}</b>` : '<b>További igék</b>'}
-            <small class="lp-en" lang="en">${esc(list.slice(0, 5).map(x => (v ? x.en.slice(v.length + 1) : x.en)).join(', '))}${list.length > 5 ? '…' : ''}</small></span><span class="n">${list.length}</span></summary>
-        <ul class="ph-list">${list.map(x => Row(x, saved)).join('')}</ul>${v ? `<a class="ph-link" href="#/base/${v}">A <b class="lp-en" lang="en">${esc(v)}</b> önálló jelentései</a>` : ''}</details>`;
-    Draw();
-    document.getElementById('ph_q').addEventListener('input', (e) => { q = e.target.value; max = PAGE; Draw(); });
-    box.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => {
-        level = b.dataset.lv; max = PAGE;
-        box.querySelectorAll('[data-lv]').forEach(x => x.setAttribute('aria-pressed', x === b));
-        Draw();
-    }));
-}
+const AddOwn = (q) => { wanted = q; location.hash = '#/phrases/mine'; };
 
-export async function viewPhrases(main, arg) {
+// ---------- fordulatok, szolasok, szokapcsolatok: egy ful egy gyakorisag ----------
+export async function viewPhrases(main, arg, tab, key) {
     if (arg === 'mine') return Mine(main);
-    if (arg === 'quiz') return QuizPage(main);
-    const kind = PHRASE_KINDS.find(k => k.id === arg && k.id !== 'verbs');
-    setAiContext(`Kifejezések gyűjteménye${kind ? ': ' + kind.name : ''}`);
+    if (arg === 'quiz') return QuizPage(main, tab);
+    const kind = PHRASE_KINDS.find(k => k.id === arg && k.id !== 'verbs') || PHRASE_KINDS[0];
     Loading(main);
-    const [items, saved] = await Promise.all([kind ? loadPhrases(kind.id) : loadAllPhrases(['talk', 'idioms', 'combos']), SavedKeys()]);
-    main.innerHTML = `<div class="lp-page ph"><h1>Kifejezések</h1><p class="ph-lead">Mit jelent, mikor mondjuk, és hogyan hangzik egy mondatban.</p>${Tabs(kind ? kind.id : '')}<div id="ph_box"></div></div>`;
-    Wire(main.querySelector('.ph'), (en) => items.find(p => p.en === en), saved);
+    const [all, saved] = await Promise.all([loadAllPhrases(['talk', 'idioms', 'combos']), SavedKeys()]);
+    const items = all.map(p => Item(p));
+    const tabs = Object.entries(FREQ_NAMES).map(([b, label]) => ({ id: b, label, quiz: kind.id, groups: [{ name: `${label}: ${kind.name.toLowerCase()}`, items: items.filter(x => x.p.kind === kind.id && x.freq === +b) }] }))
+        .filter(t => t.groups[0].items.length);
+    Board(main, { title: 'Kifejezések', lead: 'Koppints egyre, és látod, mikor mondjuk. Elöl a leggyakoribbak.', nav: Tabs(kind.id),
+        rows: [{ name: 'Milyen gyakori?', show: true, tabs }], base: `#/phrases/${kind.id}`, tab, key, saved, search: items, onMissing: AddOwn });
     ShowTab(main);
-    List(document.getElementById('ph_box'), items, saved);
 }
 
-// ---------- phrasal verbs, alapige szerint ----------
-export async function viewPhrasal(main) {
-    setAiContext('Phrasal verbs');
+// ---------- phrasal verbs es sokjelentesu igek: egy ful egy ige, minden, amit lehet vele ----------
+async function VerbBoard(main, own, tab, key) {
     Loading(main);
-    const [items, saved] = await Promise.all([loadPhrases('verbs'), SavedKeys()]);
-    main.innerHTML = `<div class="lp-page ph"><h1>Phrasal verbs</h1>
-        <p class="ph-lead">Az ige marad, csak a kis szó cserélődik, és vele a jelentés. Koppints egy igére!</p>
-        <div class="ph-eq lp-en" lang="en" aria-hidden="true">${[['up', 'felkel'], ['off', 'leszáll'], ['over', 'kihever']].map(([w, hu]) => `<div><span>get</span><i>+</i><b>${w}</b><i>=</i><span class="hu" lang="hu">${hu}</span></div>`).join('')}</div>
-        <details class="ph-group"><summary><span class="t"><b>Mit jelentenek a kis szavak?</b><small>up, down, on, off, out…</small></span></summary>
-            <p class="ph-pn">Nem mindig, de sokszor segítenek kitalálni a jelentést.</p>
-            <dl class="ph-parts">${PARTICLES.map(([w, hu, ex]) => `<div><dt class="lp-en" lang="en">${w}</dt><dd>${hu}<small class="lp-en" lang="en">${ex}</small></dd></div>`).join('')}</dl></details>
-        <div id="ph_box" class="mt-3"></div>
-        <a class="btn btn-lp mt-3" href="#/phrases/quiz">Gyakorlás</a></div>`;
-    Wire(main.querySelector('.ph'), (en) => items.find(p => p.en === en), saved);
-    List(document.getElementById('ph_box'), items, saved, true);
+    const [verbs, combos, saved] = await Promise.all([loadPhrases('verbs'), loadPhrases('combos'), SavedKeys()]);
+    const First = (p) => p.en.split(' ')[0], En = (t) => `<span lang="en">${esc(t)}</span>`;
+    const VerbTab = (v) => {
+        const small = byFreq(verbs.filter(p => First(p) === v.v1).map(p => Item(p))).map(g => ({ ...g, html: `${En(v.v1)} + kis szó <small>${g.name.toLowerCase()}</small>` }));
+        const alone = { html: `${En(v.v1)} önállóan`, items: v.senses.map((s, i) => Sense(v.v1, s, i)) };
+        const set = { html: 'Állandó kapcsolatai', items: combos.filter(p => First(p) === v.v1).map(p => Item(p)) };
+        return { id: v.v1, label: v.v1, lang: 'en', quiz: v.v1, lead: `*${v.v1} – ${v.v2} – ${v.v3}* ${v.core}`, groups: (own ? [alone, ...small, set] : [...small, alone, set]).filter(g => g.items.length) };
+    };
+    const count = (v) => verbs.filter(p => First(p) === v.v1).length;
+    const search = [...verbs, ...combos.filter(p => BASE_VERBS.some(v => v.v1 === First(p)))].map(p => Item(p));
+    if (own) return Board(main, { title: 'Sokjelentésű igék', lead: 'Húsz rövid ige, amely nélkül nincs középfok. Válassz egyet, és egyszerre látod, mi mindent jelent.',
+        rows: [{ name: 'Ige', tabs: BASE_VERBS.map(VerbTab) }], base: '#/base', tab, key, saved, search, onMissing: AddOwn });
+    const main20 = BASE_VERBS.filter(count).sort((a, b) => count(b) - count(a));
+    const rest = verbs.filter(p => !BASE_VERBS.some(v => v.v1 === First(p)));
+    const More = (id, label, list) => ({ id, label, quiz: 'verbs', groups: byFreq(list.map(p => Item(p))) });
+    const Small = ([w, hu]) => ({ id: w, label: w, lang: 'en', quiz: w, lead: `*${w}*: ${hu}. Nem mindig, de sokszor segít kitalálni a jelentést.`, groups: byFreq(verbs.filter(p => p.en.split(' ')[1] === w).map(p => Item(p, 'verb'))) });
+    Board(main, { title: 'Phrasal verbs', lead: 'Az ige marad, csak a kis szó cserélődik, és vele a jelentés.',
+        rows: [{ name: 'Ige', show: true, tabs: [...main20.map(VerbTab), More('more', 'többi, gyakori', rest.filter(p => p.freq < 3)), More('rare', 'többi, ritkább', rest.filter(p => p.freq > 2))] },
+            { name: 'Kis szó', show: true, tabs: PARTICLES.map(Small) }], base: '#/phrasal', tab, key, saved, search, onMissing: AddOwn });
 }
-
-// ---------- sokjelentesu alapigek ----------
-export async function viewBase(main, arg) {
-    const v = baseVerb(arg);
-    if (!v) {
-        setAiContext('Sokjelentésű igék');
-        main.innerHTML = `<div class="lp-page ph"><h1>Sokjelentésű igék</h1>
-            <p class="ph-lead">Húsz rövid ige, amely nélkül nincs középfok. Mindegyiknél az önálló jelentései, aztán a kis szavas változatai.</p>
-            <ul class="ph-verbs">${BASE_VERBS.map(b => `<li><a href="#/base/${b.v1}"><b class="lp-en" lang="en">${b.v1}</b><span>${esc(b.senses.slice(0, 3).map(s => s.hu).join(', '))}</span></a></li>`).join('')}</ul></div>`;
-        return;
-    }
-    setAiContext(`Sokjelentésű igék: ${v.v1}`);
-    Loading(main);
-    const Mine = (list) => list.filter(p => p.en.split(' ')[0] === v.v1);
-    const [verbs, combos, saved] = await Promise.all([loadPhrases('verbs').then(Mine), loadPhrases('combos').then(Mine), SavedKeys()]);
-    const i = BASE_VERBS.indexOf(v), next = BASE_VERBS[(i + 1) % BASE_VERBS.length];
-    const forms = `${v.v1}, ${v.v2}, ${v.v3}`;
-    main.innerHTML = `<div class="lp-page ph"><a class="ph-link" href="#/base"><i class="fa-solid fa-arrow-left me-1"></i>Minden ige</a>
-        <h1 class="lp-en" lang="en">${v.v1}${SayBtn(forms)}</h1><p class="ph-forms lp-en" lang="en">${v.v1} – ${v.v2} – ${v.v3}</p>
-        <p class="ph-lead">${Rich(v.core)}</p>
-        <h2>Önálló jelentései</h2>
-        <ol class="ph-senses">${v.senses.map(s => `<li><div><b>${esc(s.hu)}</b> ${levelBadge(s.level)}<p>${Rich(s.why)}</p></div>
-            <p class="ph-ex"><span class="lp-en" lang="en">${esc(s.ex)}</span>${SayBtn(s.ex)}<br><span>${esc(s.exHu)}</span></p></li>`).join('')}</ol>
-        ${verbs.length ? `<h2>Kis szavakkal: <span class="lp-en" lang="en">${v.v1} <em>…</em></span></h2><ul class="ph-list">${verbs.map(p => Row(p, saved)).join('')}</ul>` : ''}
-        ${combos.length ? `<h2>Állandó kapcsolatai</h2><ul class="ph-list">${combos.map(p => Row(p, saved)).join('')}</ul>` : ''}
-        <a class="btn btn-lp mt-3" href="#/base/${next.v1}">Következő: <span class="lp-en" lang="en">${next.v1}</span></a></div>`;
-    Wire(main.querySelector('.ph'), (en) => [...verbs, ...combos].find(p => p.en === en), saved);
-}
+export const viewPhrasal = (main, tab, key) => VerbBoard(main, false, tab, key);
+export const viewBase = (main, tab, key) => VerbBoard(main, true, tab, key);
 
 // ---------- sajat gyujtemeny ----------
 async function Mine(main) {
@@ -261,21 +188,26 @@ async function Mine(main) {
 }
 
 // ---------- gyakorlas: 10 kerdes, valasz utan magyarazattal ----------
-async function QuizPage(main) {
+// word: egy ige vagy kis szo (get, up), vagy egy csoport neve; ures = minden
+async function QuizPage(main, word = '') {
     setAiContext('Kifejezések gyakorlása');
     Loading(main);
     const [all, saved] = await Promise.all([loadAllPhrases(), SavedKeys()]);
-    let kind = '';
+    let kind = PHRASE_KINDS.some(k => k.id === word) ? word : '';
+    if (kind) word = '';
+    const About = (p) => p.en.split(' ')[0] === word || (p.kind === 'verbs' && p.en.split(' ').includes(word));
+    if (!all.some(About)) word = '';
+    const own = word;
     main.innerHTML = `<div class="lp-page ph"><h1>Kifejezések</h1>${Tabs('quiz')}
-        <div class="ph-tools"><select class="form-select" id="ph_kind" aria-label="Miből kérdezzek?"><option value="">Minden kifejezésből</option>${PHRASE_KINDS.map(k => `<option value="${k.id}">${k.name}</option>`).join('')}</select>${LevelBtns()}</div>
+        <div class="ph-tools"><select class="form-select" id="ph_kind" aria-label="Miből kérdezzek?">${word ? `<option value="word">Csak ebből: ${esc(word)}</option>` : ''}<option value="" ${word ? '' : 'selected'}>Minden kifejezésből</option>${PHRASE_KINDS.map(k => `<option value="${k.id}" ${k.id === kind ? 'selected' : ''}>${k.name}</option>`).join('')}</select></div><div id="ph_filt">${Filters()}</div>
         <div id="ph_quiz" data-noai></div></div>`;
     Wire(main.querySelector('.ph'), (en) => all.find(p => p.en === en), saved);
     ShowTab(main);
     const box = document.getElementById('ph_quiz');
     const Start = () => {
-        const on = LevelOn();
-        const pool = all.filter(p => (!kind || p.kind === kind) && on(p.level));
-        if (pool.length < 4) { box.innerHTML = '<div class="lp-box">Ezen a szinten itt túl kevés kifejezés van. Válassz másikat!</div>'; return; }
+        const pool = all.filter(p => (word ? About(p) : (!kind || p.kind === kind) && Chosen(p)));
+        document.getElementById('ph_filt').hidden = !!word;
+        if (!word && pool.length < 4) { box.innerHTML = '<div class="lp-box">Ebből a válogatásból nem jön ki egy kör. Válassz másik gyakoriságot vagy szintet!</div>'; return; }
         const qs = Shuffle(pool).slice(0, 10);
         let i = 0, ok = 0;
         const wrong = [];
@@ -283,7 +215,7 @@ async function QuizPage(main) {
             const p = qs[i], toEn = i % 2 === 1;    // felvaltva: angolbol a jelentes, magyar mondatbol az angol
             const F = (x) => (toEn ? x.en : x.hu);
             const same = pool.filter(x => x.kind === p.kind);
-            const src = same.length >= 4 ? same : pool;
+            const src = same.length >= 4 ? same : word ? all.filter(x => x.kind === p.kind) : pool;
             const opts = Shuffle([F(p), ...[...new Set(Shuffle(src).filter(x => x.hu !== p.hu && phraseKey(x.en) !== phraseKey(p.en)).map(F))].filter(t => t !== F(p)).slice(0, 3)]);
             box.innerHTML = `<div class="lp-box ph-q" data-noword><p class="ph-n">${i + 1}. kérdés a ${qs.length}-ből</p>
                 ${toEn ? `<p>Melyik illik ehhez a mondathoz?</p><h2>${esc(p.exHu)}</h2><p class="ph-lit">(${esc(p.hu)})</p>`
@@ -309,11 +241,7 @@ async function QuizPage(main) {
         };
         Show();
     };
-    document.getElementById('ph_kind').addEventListener('change', (e) => { kind = e.target.value; Start(); });
-    main.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => {
-        level = b.dataset.lv;
-        main.querySelectorAll('[data-lv]').forEach(x => x.setAttribute('aria-pressed', x === b));
-        Start();
-    }));
+    document.getElementById('ph_kind').addEventListener('change', (e) => { word = e.target.value === 'word' ? own : ''; kind = word ? '' : e.target.value; Start(); });
+    WireFilters(main, Start);
     Start();
 }
