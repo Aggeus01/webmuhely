@@ -6,6 +6,11 @@ import { phoneticHu } from '../phonetic.js';
 import { setAiContext } from '../ai.js';
 import { verbOf, FormOk } from './verbs.js';
 
+// a szoszedet kisbetuvel menti a szavakat; ha a pelda maga a mondat, azt mutatjuk (nagybetu, irasjel)
+const Shown = (g) => ((g.example || '').toLowerCase() === g.word ? g.example : g.word);
+// egesz mondatnal a vesszo nem szamit hibanak
+const Same = (a, b) => norm(a.replace(/,/g, ' ')) === norm(b.replace(/,/g, ' '));
+
 export async function viewGlossary(main) {
     setAiContext('Saját szószedet');
     let list = await store.glossaryList();
@@ -40,7 +45,7 @@ export async function viewGlossary(main) {
         if (filter === 'hard') rows = rows.filter(g => (g.wrong || 0) > (g.correct || 0));
         if (q) rows = rows.filter(g => g.word.includes(q) || (g.meaning || '').toLowerCase().includes(q));
         document.getElementById('lp_gl').innerHTML = rows.map(g => `<tr data-id="${esc(g.id)}">
-            <td><b class="lp-en">${esc(g.word)}</b>${verbOf(g.word) ? `<div class="small lp-en text-muted">${esc((v => `${v.v1} – ${v.v2} – ${v.v3}`)(verbOf(g.word)))}</div>` : ''} <button class="btn btn-sm btn-link p-0" data-a="say"><i class="fa-solid fa-volume-high"></i></button></td>
+            <td><b class="lp-en">${esc(Shown(g))}</b>${verbOf(g.word) ? `<div class="small lp-en text-muted">${esc((v => `${v.v1} – ${v.v2} – ${v.v3}`)(verbOf(g.word)))}</div>` : ''} <button class="btn btn-sm btn-link p-0" data-a="say"><i class="fa-solid fa-volume-high"></i></button></td>
             <td class="lp-phon" contenteditable="true" data-f="phonetic">${esc(g.phonetic)}</td>
             <td contenteditable="true" data-f="meaning">${esc(g.meaning)}</td>
             <td class="d-none d-md-table-cell small text-muted">${esc(g.example)}</td>
@@ -149,7 +154,7 @@ export async function viewReview(main) {
 
     function Result(ok, g, extra = '') {
         const v = verbOf(g.word);
-        const right = v ? `${v.v1} – ${v.v2} – ${v.v3}` : g.word;
+        const right = v ? `${v.v1} – ${v.v2} – ${v.v3}` : Shown(g);
         return `<div class="mt-3 ${ok ? 'text-success' : 'text-danger'} fw-bold">${ok ? '<i class="fa-solid fa-check"></i> Helyes!' : `<i class="fa-solid fa-xmark"></i> Helyesen: ${esc(right)}`}</div>
             <div class="lp-phon">${esc(v ? `${v.p1} – ${v.p2} – ${v.p3}` : g.phonetic)}</div>${extra}
             <button class="btn btn-ink mt-3" id="lp_next">Következő <i class="fa-solid fa-arrow-right"></i></button>`;
@@ -199,7 +204,7 @@ export async function viewReview(main) {
             inp.focus();
             document.getElementById('lp_hint').addEventListener('click', () => { speak(g.word); document.getElementById('lp_hint').textContent = g.phonetic; });
             const check = async () => {
-                const ok = norm(inp.value) === norm(g.word);
+                const ok = Same(inp.value, g.word);
                 inp.disabled = true;
                 document.getElementById('lp_ok').disabled = true;
                 speak(g.word);
@@ -212,7 +217,7 @@ export async function viewReview(main) {
             inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
         } else if (mode === 'speak') {
             const say = verb ? VerbSay(verb) : g.word;
-            box.innerHTML = `<div class="lp-card">${head}${verb ? VerbForms(verb) : `<div class="big lp-en">${esc(g.word)}</div><div class="lp-phon fs-5">${esc(g.phonetic)}</div>`}
+            box.innerHTML = `<div class="lp-card">${head}${verb ? VerbForms(verb) : `<div class="big lp-en">${esc(Shown(g))}</div><div class="lp-phon fs-5">${esc(g.phonetic)}</div>`}
                 <div class="text-muted mb-3">${esc(g.meaning)}</div>
                 <button class="btn btn-light mb-3" id="lp_say"><i class="fa-solid fa-volume-high"></i> Meghallgatom</button><br>
                 <button class="btn btn-lp btn-lg rounded-circle" id="lp_mic" style="width:72px;height:72px" ${canListen() ? '' : 'disabled'}><i class="fa-solid fa-microphone"></i></button>
@@ -231,14 +236,14 @@ export async function viewReview(main) {
                     if (!alts.length) { toast('Nem hallottam semmit, próbáld újra.'); return; }
                     const Heard = (a, f) => f.split('/').some(x => { const t = norm(x.replace(/[()]/g, '')); return norm(a).split(' ').includes(t) || norm(a) === t; });
                     const ok = verb ? alts.some(a => [verb.v1, verb.v2, verb.v3].every(f => Heard(a, f)))
-                        : alts.some(a => norm(a).split(' ').includes(norm(g.word)) || norm(a) === norm(g.word));
+                        : alts.some(a => norm(a).split(' ').includes(norm(g.word)) || Same(a, g.word));
                     await Answer(g, ok, null);
                     document.getElementById('lp_res').innerHTML = `<div class="small mt-2">Ezt hallottam: „${esc(alts[0])}”</div>` + Result(ok, g, ok ? '' : '<div class="small">Hallgasd meg még egyszer, és figyelj a kiejtésre.</div>');
                     document.getElementById('lp_next').addEventListener('click', next);
                 } catch (ex) { btn.classList.remove('mic-on'); toast(ex.message, 4000); }
             });
         } else {
-            box.innerHTML = `<div class="lp-card">${head}${verb ? VerbForms(verb) : `<div class="big lp-en">${esc(g.word)}</div>`}<div class="text-muted mb-3">${esc(g.meaning || (verb ? verb.hu : ''))}</div>
+            box.innerHTML = `<div class="lp-card">${head}${verb ? VerbForms(verb) : `<div class="big lp-en">${esc(Shown(g))}</div>`}<div class="text-muted mb-3">${esc(g.meaning || (verb ? verb.hu : ''))}</div>
                 <div class="small mb-2">${verb ? 'Írj egy mondatot a <b>múlt idejű</b> (2.) VAGY a <b>3. alakkal</b> (pl. <i>I have …</i>, <i>It was …</i>)!' : 'Írj vele egy saját angol mondatot! (Haladóbbaknak: fűzz össze kettőt egy kötőszóval.)'}</div>
                 <textarea class="form-control" id="lp_ans" rows="2" spellcheck="false"></textarea>
                 <button class="btn btn-lp mt-2" id="lp_ok">Ellenőrzés</button><div id="lp_res"></div></div>`;

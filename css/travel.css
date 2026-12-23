@@ -1,0 +1,55 @@
+/* Utazos mondatok (#/travel) */
+.tv h1 { font-size: 28px; font-weight: 700; margin: 0 0 12px; }
+.tv p { margin: 0; }
+.tv em { font-style: normal; color: var(--red-dark); }
+.tv-q { display: block; position: relative; margin-bottom: 14px; }
+.tv-q i { position: absolute; left: 16px; top: 18px; font-size: 18px; color: #59626a; }
+.tv-q input { width: 100%; height: 54px; border: 2px solid var(--ink-2); border-radius: 10px; background: #fff; color: var(--ink); font-size: 18px; padding: 0 12px 0 46px; }
+.tv-q input::placeholder { color: #59626a; opacity: 1; }
+.tv-q input:focus-visible { outline: 3px solid #1a73e8; outline-offset: 1px; }
+.tv-tabs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 14px; }
+.tv-tabs button { min-height: 58px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.15; padding: 6px 4px; }
+.tv-tabs i { display: block; font-size: 17px; margin-bottom: 4px; color: #59626a; }
+.tv-tabs [aria-selected=true] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; } .tv-tabs [aria-selected=true] i { color: #fff; }
+.tv-g { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; align-items: start; }
+.tv-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; scroll-margin-top: 66px; }
+.tv-en { font-size: 22px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; } .tv-card > .tv-en { font-size: 30px; line-height: 1.2; }
+.tv-hu { font-size: 17px; } .tv-ex { font-size: 15px; color: #59626a; }
+.tv-h { font-size: 15px; color: #59626a; } .tv-card .tv-h { margin: 14px 0 6px; }
+.tv-sw, .tv-acts, .tv-tiles, .tv-line { display: flex; flex-wrap: wrap; gap: 8px; }
+.tv-sw button { min-height: 44px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 600; padding: 4px 12px; }
+.tv-sw [aria-pressed=true] { border-color: var(--red-dark); color: var(--red-dark); box-shadow: inset 0 0 0 1px var(--red-dark); }
+.tv-acts { margin-top: 14px; }
+.tv-b { min-height: 44px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; padding: 4px 12px; }
+.tv-b:hover:not(:disabled), .tv-sw button:hover, .tv-tabs button:hover { border-color: var(--ink); } .tv-b.on { border-color: transparent; color: #237a35; }
+.tv .tv-why { margin-top: 14px; text-wrap: pretty; }
+.tv-re { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 44px; align-items: center; }
+.tv-re span { grid-column: 1; color: #59626a; font-size: 15px; } .tv-re b { grid-column: 1; font-size: 18px; } .tv-re small { grid-column: 1; font-size: 15px; }
+.tv-re button { grid-column: 2; grid-row: 1 / span 3; width: 44px; height: 44px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); }
+.tv-pats h2 { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+.tv-pats > button { display: block; width: 100%; min-height: 56px; text-align: left; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); padding: 8px 14px; margin-bottom: 6px; }
+.tv-pats b { display: block; font-size: 17px; line-height: 1.3; } .tv-pats small { font-size: 14px; color: #59626a; }
+.tv-pats > button:hover { border-color: var(--ink); } .tv-pats [aria-pressed=true] { border-color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--ink-2); }
+.tv-pats .btn { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; margin-top: 10px; }
+.tv-list { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.tv-list li { padding: 16px 20px; } .tv-list li + li { border-top: 1px solid var(--line); } .tv-list .tv-acts { margin-top: 10px; }
+.tv .tv-none { margin-bottom: 12px; }
+.tv-gap { display: inline-block; width: 90px; border-bottom: 3px solid var(--red-dark); }
+.tv .ph-q { margin-top: 0; } .tv #tv_fb .btn { margin-top: 14px; min-height: 46px; } .tv #tv_fb .ph-res { margin: 14px 0 4px; } .tv #tv_text { margin-top: 12px; }
+.tv-line { min-height: 62px; padding: 8px 0; margin: 8px 0 14px; border-bottom: 2px solid #aeb5bc; }
+.tv-line button, .tv-tiles button { min-height: 46px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 600; padding: 4px 14px; }
+.tv-big { width: min(94vw, 760px); max-width: none; border: 0; border-radius: 14px; padding: 28px; text-align: center; color: var(--ink); }
+.tv-big::backdrop { background: rgba(20, 23, 26, .8); }
+.tv-big p { font-size: clamp(36px, 10vw, 68px); font-weight: 700; line-height: 1.15; margin: 0 0 14px; overflow-wrap: break-word; } .tv-big small { font-size: 17px; color: #59626a; }
+.tv-big div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 24px; }
+@media (max-width: 899px) {
+    .tv-g { grid-template-columns: minmax(0, 1fr); }
+    .tv-tabs { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 575px) {
+    .tv h1 { font-size: 24px; margin-bottom: 8px; }
+    .tv-tabs button { min-height: 52px; font-size: 13px; }
+    .tv-card { padding: 14px; } .tv-card > .tv-en { font-size: 25px; }
+    .tv-acts .tv-b { flex: 1 1 auto; padding: 4px 8px; }
+    .tv-list li { padding: 14px; }
+}
