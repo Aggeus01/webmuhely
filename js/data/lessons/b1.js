@@ -1,0 +1,111 @@
+// B1 leckek kepernyoi (a jelolesek magyarazata: index.js)
+import { S, Q, O, M } from './kit.js';
+
+export const B1 = {
+    pp: {
+        screens: [
+            S(1, 3, 'Elvesztettem a kulcsom, és most nincs meg', 'Nem az érdekes, mikor. Az érdekes, hogy most nem tudsz bemenni. Ezért: have + 3. alak.'),
+            S(4, 4, 'Az üres bögre', 'Megittad a teát, és most itt az üres bögre: I have drunk it.'),
+            Q('Elvesztettem a táskám, most nincs meg.', 'I ___ my bag.', ['have lost', 'have lose', 'am lost'], 'Igen: have + 3. alak.', 'A have után a harmadik alak jön: have lost.'),
+            S(5, 5, 'Benne van az életed zsákjában?', 'Voltál már Londonban? Nem az számít, mikor, hanem hogy megvan-e az élmény.'),
+            S(6, 7, 'Tíz éve itt lakom', 'A múltból indul, és máig tart, mint egy szalag. Magyarul jelen, angolul befejezett jelen.'),
+            Q('Tíz éve itt lakom.', 'I ___ here for ten years.', ['’ve lived', 'live', 'lived'], 'Pontosan: a szalag máig ér.', 'Múltból máig tart: I’ve lived here for ten years.'),
+            S(8, 9, 'A tegnap egy lezárt doboz', 'Ha kimondod a pontos múltbeli időt, egyszerű múlt kell.'),
+            Q('Tegnap láttam őt.', 'I ___ him yesterday.', ['saw', 'have seen'], 'Így van: yesterday, tehát egyszerű múlt.', 'A yesterday lezárt doboz: I saw him yesterday.'),
+            M('pp', 'Mondatgép: lezárt doboz vagy üres bögre?'),
+            O('Rakd össze: Voltál már Londonban?', 'Have you ever been to London?', ['were'], 'Szuper! Élmény a zsákban: have been.', 'Have you ever been to London?'),
+        ],
+        crib: [['Eredmény most', 'I*’ve lost* my keys.'], ['Élmény', 'Have you ever *been* to London?'], ['Múlttól máig', 'I*’ve lived* here *for* ten years / *since* 2015.'], ['Jelzőszavak', 'already, yet, just, ever, never, for, since'], ['Vigyázz', '~I have seen him yesterday.~ → I saw him yesterday.|~I live here for ten years.~ → I’ve lived here for ten years.']],
+    },
+    ppc: {
+        screens: [
+            S(1, 2, 'Egy órája várok, és még mindig', 'Két dolog egyszerre: a múltban kezdődött, és folyamatosan csinálod.', ['egy órája várok', '*kezdet* ———→ *most*']),
+            S(3, 3, 'have been + -ing', 'A have been a máig tartó szalag, az -ing a folyamat.'),
+            Q('Két éve tanulok angolul.', 'I ___ English for two years.', ['’ve been learning', '’m learning', 'learn'], 'Igen: két éve, és most is.', 'Múltban kezdődött és még tart: I’ve been learning.'),
+            M('ppc', 'Mondatgép: ki mióta csinálja?'),
+            S(5, 5, 'Látod a nyomát', 'Liheg, piros az arca: Have you been running?'),
+            S(6, 7, 'Az eredmény vagy a munka?', 'I’ve written three emails: ennyi lett kész. I’ve been writing all morning: ennyit dolgoztam.'),
+            Q('Három levelet írtam meg (eddig).', 'I ___ three emails.', ['’ve written', '’ve been writing'], 'Pontosan: az eredményt számolod.', 'Darabszám = eredmény: I’ve written three emails.'),
+            O('Rakd össze: Mióta vársz?', 'How long have you been waiting?', ['are'], 'Szuper! How long: máig tartó szalag.', 'How long have you been waiting?'),
+        ],
+        crib: [['Állítás', 'I *have been* wait*ing*.|She *has been* wait*ing*.'], ['Kérdés', 'How long *have* you *been* waiting?'], ['Folyamat', 'I’ve *been writing* all morning.'], ['Eredmény', 'I’ve *written* three emails.'], ['Vigyázz', '~I’m waiting for an hour.~ → I’ve been waiting for an hour.']],
+    },
+    pastp: {
+        screens: [
+            S(1, 2, 'A vonat már elment. Mi volt előbb?', 'Két múltbeli esemény. A magyar a „mire” és a „már” szóval mutatja a sorrendet.', ['1. a vonat elment', '2. odaértem']),
+            S(3, 4, 'Egy lépéssel hátrébb: had + 3. alak', 'Ami előbb volt: had left. Ami később: arrived.'),
+            Q('Mi történt előbb?', 'When I arrived, the film had started.', ['elkezdődött a film', 'megérkeztem'], 'Igen: a had mutatja, mi volt korábban.', 'A had started a korábbi: a film már ment, mire odaértél.'),
+            S(5, 7, 'Egy szó, egészen más történet', 'The train left: az orrod előtt ment el. The train had left: már rég nem volt ott.'),
+            M('pastp', 'Mondatgép: elérted a vonatot?'),
+            Q('Mire hazaértem, már elaludt.', 'When I got home, she ___ asleep.', ['had fallen', 'has fallen', 'fall'], 'Pontosan: előbb elaludt, aztán értél haza.', 'A korábbi esemény had + 3. alak: had fallen.'),
+            O('Rakd össze: Nem ettem, ezért éhes voltam.', 'I hadn’t eaten, so I was hungry.', ['haven’t'], 'Szuper! A nem evés volt előbb.', 'I hadn’t eaten, so I was hungry.'),
+        ],
+        crib: [['Állítás', 'The train *had left*.'], ['Tagadás', 'I *hadn’t eaten*.'], ['Kérdés', '*Had* you *seen* it before?'], ['Két múlt', 'When I *arrived*, the train *had left*.'], ['Vigyázz', '~had went~ → had gone']],
+    },
+    usedto: {
+        screens: [
+            S(1, 3, 'Régen szoktam, ma már nem', 'Régen fociztam: I used to play football.'),
+            S(4, 4, 'Mindenkinél ugyanaz', 'Used to + ige alapalakban. She used to live in Budapest.'),
+            Q('Régen Budapesten lakott.', 'She ___ in Budapest.', ['used to live', 'used to living', 'uses to live'], 'Igen: used to + alapalak.', 'Mindig used to + alapalak: used to live.'),
+            S(5, 5, 'A did mellett lekopik a -d', 'I didn’t use to, Did you use to…? A múltat a did viszi.'),
+            M('usedto', 'Mondatgép: régen és ma'),
+            O('Rakd össze: Régen dohányoztál?', 'Did you use to smoke?', ['used'], 'Szuper! A did után use to.', 'Did you use to smoke? A -d a did-be költözött.'),
+            S(6, 6, 'A hasonmás: hozzá vagyok szokva', 'I’m used to getting up early. Itt lenni ige van előtte, utána -ing.'),
+            Q('Hozzá vagyok szokva a zajhoz.', 'I ___ the noise.', ['’m used to', 'used to'], 'Pontosan: lenni ige + used to = megszoktam.', 'A megszokáshoz kell a lenni ige: I’m used to the noise.'),
+        ],
+        crib: [['Régen igen', 'I *used to* play football.'], ['Régen nem', 'I *didn’t use to* like it.'], ['Kérdés', '*Did* you *use to* smoke?'], ['Hozzászoktam', 'I’*m used to* getting up early.'], ['Vigyázz', '~I use to play every day.~ → I usually play every day.']],
+    },
+    cond1: {
+        screens: [
+            S(1, 2, 'Mennyire valódi a dolog?', 'Ha mindig igaz: mindkét oldalon jelen idő.'),
+            S(3, 4, 'Lehet, hogy lesz: ha esik, otthon maradok', 'A ha után jelen idő, ahogy a magyarban. A másik oldalon will.'),
+            Q('Ha esik, otthon maradok.', 'If it ___, I’ll stay at home.', ['rains', 'will rain', 'rained'], 'Igen: if után jelen idő.', 'Hallgass a magyar füledre: ha esik! If it rains.'),
+            S(5, 7, 'Csak álom: a távolító szemüveg', 'Ha lenne pénzem, utaznék. Az angol a ha után múltat mond, a másik oldalon would áll.'),
+            Q('Ha lenne pénzem, utaznék.', 'If I ___ money, I would travel.', ['had', 'have', 'would have'], 'Pontosan: a múlt idő itt távolságot jelent.', 'Az álomnál if után múlt idő: If I had money.'),
+            M('cond1', 'Mondatgép: biztos, lehet, vagy csak álom?'),
+            S(9, 9, 'A tanácsadás varázsmondata', 'If I were you, I would go: a helyedben elmennék.'),
+            Q('A helyedben elmennék.', 'If I were you, I ___ go.', ['would', 'will', 'do'], 'Így van: would.', 'Ez képzelet, ezért would: I would go.'),
+            O('Rakd össze: Ha sietsz, eléred a buszt.', 'If you hurry, you’ll catch the bus.', ['will'], 'Szuper! A ha oldalon nincs will.', 'If you hurry, you’ll catch the bus.'),
+        ],
+        crib: [['0: mindig igaz', 'If you heat water, it *boils*.'], ['1: lehet', 'If it *rains*, I’*ll* stay home.'], ['2: álom', 'If I *had* money, I *would* travel.'], ['Tanács', 'If I *were* you, I *would* go.'], ['Vigyázz', '~If it will rain~ → If it rains|~If I would have~ → If I had']],
+    },
+    relative: {
+        screens: [
+            S(1, 3, 'Az „aki” egy kapocs', 'Ember: who. Dolog: which. Mindkettőre jó: that.'),
+            Q('A férfi, aki a szomszédban lakik', 'The man ___ lives next door', ['who', 'which', 'what'], 'Igen: ember, who.', 'Emberről beszélsz: who (vagy that).'),
+            S(4, 4, 'Vigyázz: soha ne what!', 'A könyv, amit olvastam: the book which I read. A what csak kérdez.'),
+            Q('A könyv, amit olvastam', 'the book ___ I read', ['that', 'what', 'who'], 'Pontosan: that vagy which.', 'A what kérdőszó. Dologhoz which vagy that jár.'),
+            S(5, 6, 'Ahol: where. Akinek a: whose.', 'The house where I was born. The girl whose father is a pilot.'),
+            M('relative', 'Mondatgép: melyik kapocs kell?'),
+            Q('a lány, akinek az apja pilóta', 'the girl ___ father is a pilot', ['whose', 'who', 'who’s'], 'Így van: akinek a, whose.', 'Birtoklás: whose. A who’s annyi, mint who is.'),
+            O('Rakd össze: Ez a ház, ahol születtem.', 'This is the house where I was born.', ['which'], 'Szuper! Hely: where.', 'This is the house where I was born.'),
+        ],
+        crib: [['Ember', 'the man *who* lives here'], ['Dolog', 'the book *which* is on the table'], ['Mindkettő', '*that*'], ['Hely', 'the house *where* I was born'], ['Akinek a', 'the girl *whose* father is a pilot'], ['Vigyázz', '~the book what I read~ → the book that I read']],
+    },
+    passive: {
+        screens: [
+            S(1, 2, 'A Lánchidat építették. Kik?', 'Nem tudod, és nem is érdekes. A híd a főszereplő.', ['1849-ben épít*ették*', 'Kik? Mindegy!']),
+            S(3, 4, 'Az angol a hidat teszi előre', 'The bridge was built. Lenni ige + 3. alak.'),
+            Q('A híd 1849-ben épült.', 'The bridge ___ in 1849.', ['was built', 'built', 'is build'], 'Igen: was + 3. alak.', 'A híd nem épített, hanem építették: was built.'),
+            S(5, 5, 'Itt angolul beszélnek', 'English is spoken here. A magyar „beszélnek” is elhallgatja, kik.'),
+            S(6, 7, 'Ki csinálta? By. Mikor? A lenni ige mondja.', 'Is built, was built, has been built: csak a be változik.'),
+            M('passive', 'Mondatgép: told el az időt'),
+            Q('A levelet tegnap küldték el.', 'The letter ___ yesterday.', ['was sent', 'sent', 'is sent'], 'Pontosan: tegnap, tehát was.', 'Yesterday, ezért was + sent.'),
+            O('Rakd össze: Egy híres író írta.', 'It was written by a famous author.', ['from'], 'Szuper! Aki csinálta: by.', 'It was written by a famous author.'),
+        ],
+        crib: [['Jelen', 'English *is spoken* here.'], ['Múlt', 'The bridge *was built* in 1849.'], ['Befejezett jelen', 'It *has been built*.'], ['Jövő', 'It *will be built*.'], ['Ki által', 'written *by* a famous author'], ['Vigyázz', '~The house built in 1900.~ → The house was built in 1900.']],
+    },
+    reported: {
+        screens: [
+            S(1, 3, 'A továbbadott mondat megöregszik', '„I am tired.” Mire elmeséled: Anna said she was tired.'),
+            Q('Anna: „I am tired.” Hogy adod tovább?', 'Anna said she ___ tired.', ['was', 'is', 'been'], 'Igen: am-ból was lett.', 'Egy lépés hátra: Anna said she was tired.'),
+            S(4, 4, 'Minden egy lépést hátrál', 'Jelenből múlt, múltból had + 3. alak, will-ből would.'),
+            Q('Péter: „I will come.”', 'Peter said he ___ come.', ['would', 'will', 'was'], 'Pontosan: will, would.', 'A will is megöregszik: would.'),
+            M('reported', 'Mondatgép: add tovább!'),
+            S(6, 7, 'A továbbadott kérdés már nem kérdés', 'Nincs do, nincs fordított sorrend: He asked where I lived.'),
+            Q('Megkérdezte, hol lakom.', 'He asked me where ___.', ['I lived', 'did I live', 'do I live'], 'Így van: normál sorrend.', 'Már nem kérdezel, csak meséled: where I lived.'),
+            O('Rakd össze: Azt mondta, éhes.', 'She said she was hungry.', ['is'], 'Szuper!', 'She said she was hungry.'),
+        ],
+        crib: [['am / is', '→ *was*'], ['jelen', 'live → *lived*'], ['múlt', 'saw → *had seen*'], ['will / can', '→ *would* / *could*'], ['Kérdés', 'He asked where *I lived*.'], ['Vigyázz', '~He asked where did I live.~ → He asked where I lived.|~She said me~ → She told me']],
+    },
+};

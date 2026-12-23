@@ -1,9 +1,12 @@
 // Nyelvtan tanfolyam: szintenkent (A1-C1) sorba rendezett lepesek. Minden lepes: magyarazat, aztan szakaszos,
 // egyesevel jovo feladatok (felismeres -> kitoltes -> atalakitas -> szorend -> vegyes ismetles), amig tenyleg megy.
+// A magyarazat kepernyonkent halad (lessonplay.js), a lepesek egy terkepen vannak (coursemap.js).
 // Kesz lepeseknel idonkent ismetlo kor jon; ha az nem sikerul, a lepes visszaesik.
 import { BankTiles } from './learn.js';
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
+import { drawCourseMap } from './coursemap.js';
+import { playLesson, cribHtml } from './lessonplay.js';
 import { setAiContext, openAi } from '../ai.js';
 import { logActivity } from '../activity.js';
 import { moduleById } from '../modules.js';
@@ -18,13 +21,12 @@ const Shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--
 
 // ---------- allapot (keszuleken reszletesen, a szerveren lepesenkent szazalekban) ----------
 const Key = () => 'lp_course_v1_' + (store.currentUser()?.id || 'anon');
-// a lecke magyarazata apro reszekre bontva (a <h4> cimek menten), a vezetett tanulashoz
+// a reszletes szabaly reszei (a <h4> cimek menten): a mentett haladas (s.g) ezekben szamol
 export function Chunks(html) {
     const parts = String(html || '').split(/(?=<h4[ >])/).map(x => x.trim()).filter(Boolean);
     if (parts.length > 1 && !/^<h4/.test(parts[0])) parts.splice(0, 2, parts[0] + '\n' + parts[1]);
     return parts.length ? parts : [''];
 }
-const GUIDE_N = 3; // ennyi probafeladat minden resz utan
 function Load() { try { return JSON.parse(localStorage.getItem(Key())) || { steps: {} }; } catch (e) { return { steps: {} }; } }
 function Save(st) { localStorage.setItem(Key(), JSON.stringify(st)); }
 const S = (st, id) => (st.steps[id] = st.steps[id] || { st: {}, done: null, test: false, rv: null });
@@ -92,53 +94,53 @@ export async function viewCourse(main, stepId) {
     const st = Load();
     await Merge(st);
     const target = st.target || (COURSE_LEVELS.includes(user?.level) ? user.level : 'B1');
-    let tab = sessionStorage.getItem('lp_course_tab') || (COURSE_LEVELS.includes(user?.level) ? user.level : 'A1');
     const Draw = () => {
-        const lvPct = (l) => { const ss = STEPS.filter(s => s.level === l); return Math.round(ss.reduce((a, s) => a + pctOf(st, s), 0) / ss.length); };
         const need = STEPS.filter(s => LV(s.level) <= LV(target));
         const needPct = Math.round(need.reduce((a, s) => a + pctOf(st, s), 0) / need.length);
         const due = STEPS.filter(s => reviewDue(st.steps[s.id]));
-        const next = STEPS.find(s => pctOf(st, s) < 100 && Open(st, s, user));
-        main.innerHTML = `<div class="lp-page" style="max-width:1000px">
-            <div class="lp-section-title"><i class="fa-solid fa-spell-check"></i>Nyelvtan</div>
-            <div class="lp-box">
-                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                    <b>A célszintem:</b> ${COURSE_LEVELS.map(l => `<button class="btn btn-sm ${l === target ? 'btn-ink' : 'btn-outline-secondary'}" data-target="${l}">${l}</button>`).join('')}
-                </div>
-                <div class="small text-muted mb-2">${target} szinthez (és ezen a szinten a nyelvvizsgához) ${need.length} nyelvtani lépés kell. Ebből ennyi megy már:</div>
-                <div class="progress mb-1" style="height:12px"><div class="progress-bar bg-success" style="width:${needPct}%"></div></div>
-                <div class="small"><b>${needPct}%</b> · minden lépés: magyarázat, aztán feladatok egyesével, amíg tényleg megy (a százalék csak sok helyes válasz után lesz 100).</div>
-                <div class="lp-tip mt-2 mb-0 small"><i class="fa-solid fa-route me-1"></i><b>Így haladunk:</b> sorban, lépésenként. Minden lépés elején a szabályt apró részekben magyarázzuk el, mindegyik rész után ${GUIDE_N} könnyű próbafeladattal. Utána jön a sok gyakorlás, könnyűtől a nehézig, amíg tényleg megy. Egyszerre elég egy lépés.</div>
-                ${next ? (() => { const sn = st.steps[next.id], ch = Chunks(moduleById(next.lesson)?.html).length, gi = sn?.g || 0;
-                    const where = !sn || (!sn.gskip && gi < ch && !Object.keys(sn.st || {}).length) ? (gi ? ` · ${gi + 1}/${ch}. rész` : ' · kezdjük az elején') : ' · gyakorlás';
-                    return `<a class="btn btn-lp mt-3" href="#/course/${next.id}"><i class="fa-solid fa-play me-1"></i>Folytatom: ${esc(next.title)}<span class="opacity-75">${where}</span></a>`; })() : ''}
-                ${due.length ? `<div class="lp-tip mt-3"><i class="fa-solid fa-rotate me-1"></i><b>Ismétlés esedékes:</b> ${due.map(s => `<a href="#/course/${s.id}">${esc(s.title)}</a>`).join(', ')}. Egy rövid kör, és megmarad.</div>` : ''}
+        const next = STEPS.find(s => pctOf(st, s) < 100 && !reviewDue(st.steps[s.id]) && Open(st, s, user));
+        const steps = STEPS.map(s => {
+            const pct = pctOf(st, s), open = Open(st, s, user);
+            const state = reviewDue(st.steps[s.id]) ? 'due' : pct >= 100 ? 'done' : s === next ? 'now' : !open ? 'lock' : pct > 0 ? 'part' : 'open';
+            return { id: s.id, title: s.title, level: s.level, pct, state };
+        });
+        main.innerHTML = `<div class="lp-sea">
+            <div class="lp-sea-top"><div>
+                    <h1>Nyelvtan</h1>
+                    <p><b>${needPct}%</b> megvan abból, ami ${target[0] === 'A' ? 'az' : 'a'} ${target} szinthez kell.</p>
+                    <div class="lp-sea-bar"><i style="width:${needPct}%"></i></div>
+                    <div class="lp-sea-lv"><span>Célom:</span>${COURSE_LEVELS.map(l => `<button type="button" data-target="${l}" aria-pressed="${l === target}">${l}</button>`).join('')}</div></div>
+                ${next ? `<a class="btn btn-lp btn-lg" href="#/course/${next.id}"><i class="fa-solid fa-play me-2"></i>${pctOf(st, next) || st.steps[next.id]?.ls ? 'Folytatom' : 'Kezdjük'}: ${esc(next.title)}</a>` : ''}
+                ${due.length ? `<div class="lp-sea-due"><i class="fa-solid fa-rotate me-2"></i><b>Ismétlés esedékes:</b> ${due.map(s => `<a href="#/course/${s.id}">${esc(s.title)}</a>`).join(', ')}</div>` : ''}
             </div>
-            <div class="d-flex flex-wrap gap-2 mb-2">${COURSE_LEVELS.map(l => `<button class="btn btn-sm ${l === tab ? 'btn-ink' : 'btn-outline-secondary'}" data-tab="${l}">${l} · ${lvPct(l)}%</button>`).join('')}</div>
-            <div class="lp-box">
-                <div class="d-flex align-items-center gap-2 mb-2">${levelBadge(tab)} <b>${STEPS.filter(s => s.level === tab).length} lépés</b>
-                    <span class="small ${LV(tab) <= LV(target) ? 'text-success' : 'text-muted'}">${LV(tab) <= LV(target) ? '· kell a célszintedhez' : '· csak magasabb célszinthez kell'}</span></div>
-                <div class="lp-course-list">${STEPS.filter(s => s.level === tab).map(s => {
-                    const p = pctOf(st, s), open = Open(st, s, user), rd = reviewDue(st.steps[s.id]);
-                    const icon = p >= 100 ? 'fa-circle-check text-success' : rd ? 'fa-rotate text-warning' : !open ? 'fa-lock text-muted' : p > 0 ? 'fa-circle-half-stroke text-danger' : 'fa-circle text-muted';
-                    return `<a class="lp-course-step ${open ? '' : 'locked'}" href="${open ? '#/course/' + s.id : '#'}" data-locked="${open ? '' : '1'}">
-                        <span class="n">${STEPS.indexOf(s) + 1}</span>
-                        <span class="flex-grow-1"><b>${esc(s.title)}</b> <span class="small text-muted">${esc(s.en)}</span>
-                            <span class="progress d-block mt-1" style="height:6px"><span class="progress-bar ${p >= 100 ? 'bg-success' : 'bg-danger'}" style="width:${p}%"></span></span></span>
-                        <span class="small text-muted ms-2" style="width:44px;text-align:right">${p}%</span>
-                        <i class="fa-solid ${icon} ms-2"></i></a>`;
-                }).join('')}</div>
-            </div>
+            <div class="lp-map" id="lp_map"></div>
+            <div class="lp-stn-card" id="lp_stn_card" hidden></div>
+        </div>
+        <div class="lp-page" style="max-width:1000px">
             <div class="lp-box small"><i class="fa-solid fa-dumbbell me-1 text-danger"></i>Csak gyakorolnál valamit, sorrend nélkül? <a href="#/gram">Szabad gyakorlás: bármelyik igeidő, feltételes mód, műveltetés, szenvedő</a>.</div>
             <div id="lp_learn_bank"></div>
         </div>`;
-        main.querySelectorAll('[data-target]').forEach(b => b.addEventListener('click', () => { st.target = b.dataset.target; Save(st); tab = st.target; sessionStorage.setItem('lp_course_tab', tab); Draw(); }));
-        main.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; sessionStorage.setItem('lp_course_tab', tab); Draw(); }));
-        main.querySelectorAll('[data-locked="1"]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); toast('Előbb az előző lépést fejezd be, vagy írd meg ott a „Már tudom” tesztet.', 3500); }));
+        const map = main.querySelector('#lp_map'), card = main.querySelector('#lp_stn_card');
+        let lastW = 0;
+        new ResizeObserver(() => { const w = map.clientWidth; if (w && w !== lastW) { lastW = w; drawCourseMap(map, COURSE_LEVELS, steps); } }).observe(map);
+        map.addEventListener('click', (e) => {
+            const b = e.target.closest('.lp-stn');
+            if (!b) return;
+            const s = steps.find(x => x.id === b.dataset.step), step = stepById(s.id);
+            const txt = { done: 'Kész. Bármikor újranézheted vagy gyakorolhatod.', due: 'Ideje átismételni: egy rövid kör, és megmarad.', now: s.pct ? `Itt tartasz: ${s.pct}%.` : 'Ez a következő állomásod.', part: `Elkezdted: ${s.pct}%.`, open: 'Nyitva van, bármikor belevághatsz.', lock: 'Még zárva. Előbb az előző állomást fejezd be, vagy írd meg ott a „Már tudom” tesztet.' }[s.state];
+            card.innerHTML = `<button type="button" class="lp-ls-x" aria-label="Bezárás"><i class="fa-solid fa-xmark"></i></button>
+                <h3>${esc(step.title)}</h3><div class="text-muted small mb-2">${esc(step.en)} · ${levelBadge(step.level)}</div><p>${txt}</p>
+                ${s.state === 'lock' ? '' : `<a class="btn btn-lp" href="#/course/${s.id}">${s.state === 'due' ? 'Ismételjünk' : s.state === 'done' ? 'Megnyitom' : s.pct ? 'Folytatom' : 'Kezdjük'}</a>`}`;
+            card.hidden = false;
+            card.querySelector('.lp-ls-x').addEventListener('click', () => { card.hidden = true; b.focus(); });
+            (card.querySelector('a.btn') || card.querySelector('.lp-ls-x')).focus();
+        });
+        main.querySelectorAll('[data-target]').forEach(b => b.addEventListener('click', () => { st.target = b.dataset.target; Save(st); Draw(); Bank(); }));
     };
-    Draw();
     // a tanarok altal irt nyelvtani feladatsorok (kozos bank)
-    store.progressList().then(pr => BankTiles(document.getElementById('lp_learn_bank'), 'grammar', new Map(pr.map(p => [p.module_id, p.score])), user)).catch(() => {});
+    const Bank = () => store.progressList().then(pr => BankTiles(document.getElementById('lp_learn_bank'), 'grammar', new Map(pr.map(p => [p.module_id, p.score])), user)).catch(() => {});
+    Draw();
+    Bank();
 }
 
 // ---------- egy lepes ----------
@@ -158,7 +160,6 @@ async function viewStep(main, id) {
     setAiContext(`Nyelvtan tanfolyam: ${step.title} (${step.en}, ${step.level})`, (m?.html || '').replace(/<[^>]+>/g, ' ').slice(0, 4000));
 
     const chunks = Chunks(m?.html);
-    let gi = Math.min(s.g || 0, chunks.length - 1);
     const guideOn = !s.done && !s.test && !s.gskip && (s.g || 0) < chunks.length && !Object.keys(s.st).length;
     let mode = reviewDue(s) ? 'review' : guideOn ? 'guide' : 'stage';
     let cur = stages.find(g => !StageDone(s.st[g.k], g))?.k || stages[stages.length - 1].k;
@@ -170,10 +171,6 @@ async function viewStep(main, id) {
         return pool.pop();
     };
     const NewEx = () => {
-        if (mode === 'guide') {
-            if (!step.topics) return Pool();
-            return makeOne(step.topics, run && run.total === 0 ? 'choice' : (Math.random() < 0.5 ? 'choice' : 'fill'));
-        }
         if (mode !== 'stage' || cur === 'mixed') {
             if (!step.topics) return Pool();
             const useEarlier = earlier.length && Math.random() < (mode === 'stage' ? 0.3 : 0.15);
@@ -183,66 +180,40 @@ async function viewStep(main, id) {
         return makeOne(step.topics, cur);
     };
 
-    main.innerHTML = `<div class="lp-page" style="max-width:1000px">
-        <a href="#/course" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Nyelvtan</a>
+    main.innerHTML = `<div class="lp-page" style="max-width:760px">
+        <a href="#/course" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Vissza a térképre</a>
         <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mb-2"><span class="lp-course-num">${idx + 1}</span>
             <h2 class="mb-0" style="font-weight:700;font-size:1.4rem">${esc(step.title)}</h2> <span class="text-muted">${esc(step.en)}</span> ${levelBadge(step.level)}</div>
         <div id="lp_cs_head"></div>
-        <div class="row g-3">
-            <div class="col-lg-6"><div class="lp-tch-stage" id="lp_cs_stage" style="display:none"></div><div class="lp-box mb-3" id="lp_cs_talk" style="display:none"></div><div class="lp-box lp-lesson lp-selectable" id="lp_cs_guide" style="display:none"></div><div class="lp-box lp-lesson lp-selectable" id="lp_cs_full">
-                <details ${s.st && Object.keys(s.st).length ? '' : 'open'} id="lp_cs_expl"><summary class="fw-bold mb-2"><i class="fa-solid fa-book-open me-1 text-danger"></i>Magyarázat: hogyan néz ki, mikor használjuk</summary>
-                ${m?.html || ''}
-                <button class="btn btn-sm btn-outline-secondary mt-2" id="lp_cs_ai"><i class="fa-solid fa-robot me-1"></i>Magyarázd el másképp</button></details>
-            </div></div>
-            <div class="col-lg-6"><div class="lp-box" id="lp_cs_box"></div></div>
-        </div></div>`;
+        <div class="lp-box" id="lp_cs_box"></div>
+        <details class="lp-box" id="lp_cs_crib"><summary class="fw-bold"><i class="fa-solid fa-note-sticky me-1 text-danger"></i>Puska</summary>${cribHtml(step.id)}</details>
+        <details class="lp-box lp-lesson lp-selectable" id="lp_cs_expl"><summary class="fw-bold"><i class="fa-solid fa-book-open me-1 text-danger"></i>Részletes szabály és hangos magyarázat</summary>
+            <div class="my-3" id="lp_cs_talk"></div>${m?.html || ''}
+            <button class="btn btn-sm btn-outline-secondary mt-2" id="lp_cs_ai"><i class="fa-solid fa-robot me-1"></i>Magyarázd el másképp</button></details>
+        </div>`;
     const head = main.querySelector('#lp_cs_head'), box = main.querySelector('#lp_cs_box');
-    const gbox = main.querySelector('#lp_cs_guide'), full = main.querySelector('#lp_cs_full');
-    // hangos magyarazat: kulon toltjuk be, hogy egy hiba itt ne akassza meg a leckét
-    Promise.all([import('../data/talks.js'), import('../talk.js')]).then(([t, p]) => {
-        const lines = t.talkOf(step.id), el = main.querySelector('#lp_cs_talk');
-        if (!lines || !el) return;
-        el.style.display = '';
-        const stage = main.querySelector('#lp_cs_stage');
-        stage.style.display = '';
-        p.mountTalk(el, lines, { stage, board: step.en, stepId: step.id });
-    }).catch(() => {});
-    // vezetett tanulas: egy resz magyarazat balra, mellette (telefonon alatta) par konnyu probafeladat
+    // hangos magyarazat (es az admin felvevoje): csak kinyitaskor toltjuk be, hogy egy hiba itt ne akassza meg a leckét
+    main.querySelector('#lp_cs_expl').addEventListener('toggle', () => {
+        const el = main.querySelector('#lp_cs_talk');
+        if (el.dataset.on) return;
+        el.dataset.on = 1;
+        Promise.all([import('../data/talks.js'), import('../talk.js')]).then(([t, p]) => p.mountTalk(el, t.talkOf(step.id), { board: step.en, stepId: step.id })).catch(() => {});
+    });
+    // a lecke kepernyonkent; s.ls = hol tart benne, s.g = a regi szamlalo (a mentett haladas miatt marad)
     const Guide = () => {
-        mode = 'guide';
-        full.style.display = 'none'; gbox.style.display = '';
-        gbox.innerHTML = `<div class="d-flex align-items-center gap-2 mb-2"><span class="badge text-bg-danger">Lépésről lépésre</span><b>${gi + 1}. rész / ${chunks.length}</b>
-                <span class="ms-auto d-flex gap-1">${chunks.map((c, k) => `<span class="lp-gdot ${k < gi ? 'done' : k === gi ? 'cur' : ''}"></span>`).join('')}</span></div>
-            <div class="lp-guide-chunk">${chunks[gi]}</div>
-            <div class="d-flex flex-wrap gap-2 mt-3">${gi > 0 ? '<button class="btn btn-sm btn-outline-secondary" id="lp_g_prev"><i class="fa-solid fa-arrow-left me-1"></i>Előző rész</button>' : ''}
-                <button class="btn btn-sm btn-link ms-auto" id="lp_g_skip">Ezt már tudom, ugrás a gyakorlásra</button></div>`;
-        gbox.querySelector('#lp_g_prev')?.addEventListener('click', () => { gi--; Guide(); });
-        gbox.querySelector('#lp_g_skip').addEventListener('click', () => { s.gskip = true; Save(st); EndGuide(); });
-        run = { n: GUIDE_N, ok: 0, total: 0 };
-        box.innerHTML = `<div class="lp-tip"><i class="fa-solid fa-book-open-reader me-1"></i>Olvasd el nyugodtan a bal oldali részt${window.innerWidth < 992 ? ' (fent)' : ''}. Ha megvan, jön ${GUIDE_N} könnyű próbafeladat a témából.</div>
-            <button class="btn btn-lp mt-2" id="lp_g_go"><i class="fa-solid fa-check me-1"></i>Értem, kipróbálom</button>`;
-        box.querySelector('#lp_g_go').addEventListener('click', () => { Next(); if (window.innerWidth < 992) box.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        mode = 'guide'; run = null;
         Head();
-        if (gi > 0) main.querySelector('#lp_cs_head').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        box.innerHTML = '<div class="text-muted">Előbb nézzük át a leckét.</div>';
+        const seen = (s.g || 0) >= chunks.length;
+        playLesson(main, step, {
+            start: seen ? 0 : s.ls || 0,
+            onStep: (k) => { if (!seen) { s.ls = k; Save(st); } },
+            onExit: () => { location.hash = '#/course'; },
+            onTest: s.done || s.test ? null : () => Test(),
+            onDone: () => { s.g = chunks.length; s.ls = 0; Save(st); mode = 'stage'; run = null; Next(); window.scrollTo(0, 0); },
+        });
     };
-    const GuideDone = () => {
-        const good = run.ok;
-        s.g = Math.max(s.g || 0, gi + 1); Save(st);
-        const last = gi >= chunks.length - 1;
-        box.innerHTML = `<div class="lp-tip">${good === run.n ? '<b>Hibátlan!</b>' : `<b>${good}/${run.n}</b> jó.`} ${good < run.n ? 'Nézd át még egyszer a részt, aztán mehetünk tovább.' : ''}</div>
-            ${last ? `<p class="small mb-2">Ez volt az utolsó rész: most már ismered a szabályt. Jön a gyakorlás, apránként egyre nehezebben.</p><button class="btn btn-lp" id="lp_g_next"><i class="fa-solid fa-dumbbell me-1"></i>Jöhet a gyakorlás</button>`
-                   : `<button class="btn btn-lp" id="lp_g_next">Következő rész <i class="fa-solid fa-arrow-right ms-1"></i></button>`}
-            ${good < run.n ? '<button class="btn btn-outline-secondary ms-2" id="lp_g_again">Még 3 feladat ebből</button>' : ''}`;
-        box.querySelector('#lp_g_next').addEventListener('click', () => { if (last) EndGuide(); else { gi++; Guide(); } });
-        box.querySelector('#lp_g_again')?.addEventListener('click', () => { run = { n: GUIDE_N, ok: 0, total: 0 }; Next(); });
-        Head();
-    };
-    const EndGuide = () => {
-        mode = 'stage'; run = null;
-        gbox.style.display = 'none'; full.style.display = '';
-        full.querySelector('details').open = false;
-        Next();
-    };
+    const Test = () => { mode = 'test'; run = { n: TEST_N, ok: 0, total: 0 }; Next(); };
     main.querySelector('#lp_cs_ai').addEventListener('click', () => openAi(`Magyarázd el nagyon egyszerűen, magyarul: ${step.title} (${step.en}). Hogyan képezzük (állító, tagadó, kérdő), mikor használjuk, és adj 5 hétköznapi példát fordítással.`));
     OrderClicks(box);
 
@@ -252,27 +223,25 @@ async function viewStep(main, id) {
                 ${reviewDue(s) ? '<span class="badge text-bg-warning">ismétlés esedékes</span>' : s.done || s.test ? '<span class="badge text-bg-success">kész</span>' : ''}
                 ${s.done && s.rv?.next && !reviewDue(s) ? `<span class="small text-muted">következő ismétlés: ${esc(s.rv.next)}</span>` : ''}</div>
             <div class="progress mb-2" style="height:10px"><div class="progress-bar ${p >= 100 ? 'bg-success' : 'bg-danger'}" style="width:${p}%"></div></div>
-            <div class="d-flex flex-wrap gap-2"><button class="btn btn-sm ${mode === 'guide' ? 'btn-ink' : (s.g || 0) >= chunks.length ? 'btn-outline-success' : 'btn-outline-secondary'}" data-guide="1">${(s.g || 0) >= chunks.length ? '<i class="fa-solid fa-check me-1"></i>' : ''}Lépésről lépésre <span class="opacity-75">${Math.min(s.g || 0, chunks.length)}/${chunks.length}</span></button>${stages.map((g, k) => {
+            <div class="d-flex flex-wrap gap-2"><button class="btn btn-sm btn-ink" data-guide="1"><i class="fa-solid fa-chalkboard-user me-1"></i>Lecke${(s.g || 0) >= chunks.length || s.gskip ? ' újra' : ''}</button>${stages.map((g, k) => {
                 const r = s.st[g.k], dn = StageDone(r, g) || s.test;
                 return `<button class="btn btn-sm ${mode === 'stage' && g.k === cur ? 'btn-ink' : dn ? 'btn-outline-success' : 'btn-outline-secondary'}" data-stage="${g.k}">${dn ? '<i class="fa-solid fa-check me-1"></i>' : ''}${k + 1}. ${esc(g.name)} <span class="opacity-75">${Math.min(r?.ok || 0, g.goal)}/${g.goal}</span></button>`;
             }).join('')}
             ${!(s.done || s.test) ? `<button class="btn btn-sm btn-outline-secondary ms-auto" id="lp_cs_test" title="${TEST_N} vegyes feladat; ${Math.round(TEST_PASS * 100)}%-tól késznek számít"><i class="fa-solid fa-forward me-1"></i>Már tudom: teszt</button>` : ''}</div></div>`;
-        head.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => { if (mode === 'guide') { gbox.style.display = 'none'; full.style.display = ''; } if (mode !== 'stage') { mode = 'stage'; run = null; } cur = b.dataset.stage; Next(); }));
-        head.querySelector('[data-guide]').addEventListener('click', () => { gi = Math.min(s.g || 0, chunks.length - 1); if ((s.g || 0) >= chunks.length) gi = 0; Guide(); });
-        head.querySelector('#lp_cs_test')?.addEventListener('click', () => { if (mode === 'guide') { gbox.style.display = 'none'; full.style.display = ''; } mode = 'test'; run = { n: TEST_N, ok: 0, total: 0 }; Next(); });
+        head.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => { if (mode !== 'stage') { mode = 'stage'; run = null; } cur = b.dataset.stage; Next(); }));
+        head.querySelector('[data-guide]').addEventListener('click', () => Guide());
+        head.querySelector('#lp_cs_test')?.addEventListener('click', () => Test());
     };
 
     const Next = () => {
         Head();
-        if (mode === 'guide' && run && run.total >= run.n) return GuideDone();
         if (run && run.total >= run.n) return Finish();
         if (mode === 'review' && !run) run = { n: REVIEW_N, ok: 0, total: 0 };
         ex = NewEx();
         answered = false;
         if (!ex) { box.innerHTML = '<div class="text-muted">Ehhez a lépéshez még nincs feladat.</div>'; return; }
         const g = stages.find(x => x.k === cur), r = s.st[cur] || { ok: 0, last: [] };
-        const top = mode === 'guide' ? `<b><i class="fa-solid fa-seedling me-1 text-success"></i>Próba: ${gi + 1}. rész</b> <span class="small text-muted">${run.total + 1}/${run.n} · nem számít bele semmibe, csak gyakorlás</span>`
-            : mode === 'test' ? `<b><i class="fa-solid fa-forward me-1 text-danger"></i>Már tudom teszt</b> <span class="small text-muted">${run.total + 1}/${run.n} · ${Math.round(TEST_PASS * 100)}% kell</span>`
+        const top = mode === 'test' ? `<b><i class="fa-solid fa-forward me-1 text-danger"></i>Már tudom teszt</b> <span class="small text-muted">${run.total + 1}/${run.n} · ${Math.round(TEST_PASS * 100)}% kell</span>`
             : mode === 'review' ? `<b><i class="fa-solid fa-rotate me-1 text-warning"></i>Ismétlő kör</b> <span class="small text-muted">${run.total + 1}/${run.n} · 80% kell, hogy megmaradjon</span>`
             : `<b>${stages.indexOf(g) + 1}. ${esc(g.name)}</b> <span class="small text-muted">${esc(g.hu)}</span>
                <div class="small mt-1">Helyes: <b>${Math.min(r.ok, g.goal)}/${g.goal}</b> · utolsó 10: <b>${(r.last || []).length ? Math.round(Acc(r.last) * 100) + '%' : '–'}</b> (legalább ${Math.round(MIN_ACC * 100)}% kell)</div>`;

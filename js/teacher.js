@@ -22,7 +22,7 @@ function LoadFont() {
 function Tspans(text) {
     const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     return text.split(/(\*[^*]+\*)/).map(p => p.startsWith('*') && p.endsWith('*') && p.length > 2
-        ? `<tspan fill="#d62f3a">${esc(p.slice(1, -1))}</tspan>` : esc(p)).join('');
+        ? `<tspan fill="#ffb0a3">${esc(p.slice(1, -1))}</tspan>` : esc(p)).join('');
 }
 
 // Lapos, rajzfilmes tanar: kulon reszekbol all (fej, arc, szaj, karok, kezek, labak), igy minden resze kulon mozog.
@@ -170,7 +170,7 @@ export function createTeacher(el, { title = '' } = {}) {
         const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         const cid = `${id}c${i}_${gen}`;
         g.innerHTML = `<clipPath id="${cid}"><rect x="0" y="${LINE_Y[i] - 34}" width="0" height="46"/></clipPath>
-            <text x="${BOARD.x + 22}" y="${LINE_Y[i]}" font-size="${i === 0 && cls === 'title' ? 30 : 27}" clip-path="url(#${cid})" ${cls === 'title' ? 'fill="#ffe08a"' : ''}>${Tspans(text)}</text>`;
+            <text x="${BOARD.x + 22}" y="${LINE_Y[i]}" font-size="${i === 0 && cls === 'title' ? 34 : 32}" clip-path="url(#${cid})" ${cls === 'title' ? 'fill="#ffe08a"' : ''}>${Tspans(text)}</text>`;
         board.appendChild(g);
         const rect = g.querySelector('rect'), t = g.querySelector('text');
         // ha nem fer ki a tablara, kisebb betuvel irja
