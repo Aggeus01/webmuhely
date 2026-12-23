@@ -8,8 +8,9 @@ import { LEVELS, LEVEL_NAMES } from '../data/content.js';
 import { PLACEMENT_BANK, SKILL_NAMES } from '../data/placement.js';
 
 const PASS = 3;
-const START = [['A1', 'Teljesen kezdő vagyok', 'Most kezdem, vagy csak pár szót tudok.'], ['A2', 'Tanultam egy kicsit', 'Bemutatkozni, vásárolni már tudok.'],
-    ['B1', 'Elboldogulok', 'Egyszerű beszélgetés, levél, utazás megy.'], ['B2', 'Elég jól tudok', 'Filmet, cikket nagyjából értek, folyékonyan beszélek.']];
+export const START_LEVELS = [['A1', 'Teljesen kezdő vagyok', 'Most kezdem, vagy csak pár szót tudok.'], ['A2', 'Tanultam egy kicsit', 'Bemutatkozni, vásárolni már tudok.'],
+    ['B1', 'Elboldogulok', 'Egyszerű beszélgetés, levél, utazás megy.'], ['B2', 'Elég jól tudok', 'Filmet, cikket nagyjából értek, folyékonyan beszélek.'],
+    ['C1', 'Nagyon jól tudok', 'Nehéz szövegeket is értek, árnyaltan fogalmazok.']];
 const LEVEL_CAN = {
     A1: 'Egyszerű mondatokkal bemutatkozol, számokat, időpontokat értesz. Kezdjük az alapokkal: to be, jelen idő, szórend.',
     A2: 'Hétköznapi helyzetekben (vásárlás, utazás, munka) elboldogulsz, rövid szövegeket értesz. Jön a múlt idő, a jövő, a fokozás.',
@@ -43,7 +44,7 @@ export async function viewPlacement(main) {
             <div class="lp-tip mb-3"><i class="fa-solid fa-lightbulb me-1"></i>Ha nem tudod a választ, nyomd meg a <b>Nem tudom</b> gombot, ne tippelj: így pontosabb lesz az eredmény. A hallás feladatnál kapcsold be a hangot.</div>
             ${last ? `<p class="small text-muted">Legutóbbi eredményed: ${levelBadge(last.level)} (${new Date(last.date).toLocaleDateString('hu-HU')})</p>` : ''}
             <div class="fw-bold mb-2">Honnan induljunk? Mit gondolsz magadról?</div>
-            <div class="lp-pl-start">${START.map(([lv, t, d]) => `<button class="lp-pl-opt" data-start="${lv}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+            <div class="lp-pl-start">${START_LEVELS.map(([lv, t, d]) => `<button class="lp-pl-opt" data-start="${lv}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>
             ${user.role === 'student' && user.only_assigned ? '<p class="small text-muted mt-3 mb-0">A szintedet a tanárod állítja be, de a teszt eredményét ő is látja.</p>' : ''}
         </div></div>`;
     main.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => Run(main, b.dataset.start)));
@@ -125,7 +126,7 @@ function Run(main, startLv) {
                     <div class="progress" style="height:8px"><div class="progress-bar ${p >= 60 ? 'bg-success' : 'bg-danger'}" style="width:${p}%"></div></div></div>`; }).join('')}</div>
                 ${weak.length ? `<p class="small mt-3 mb-1">Ezt érdemes gyakorolnod: ${weak.map(k => `<a class="btn btn-sm btn-outline-secondary ms-1" href="${tips[k][0]}">${tips[k][1]}</a>`).join('')}</p>` : ''}
                 <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
-                    <a class="btn btn-lp" href="#/"><i class="fa-solid fa-calendar-check me-1"></i>Mai tervem</a>
+                    <a class="btn btn-lp" href="#/"><i class="fa-solid fa-play me-1"></i>Ma ezt csináld</a>
                     <a class="btn btn-ink" href="#/learn"><i class="fa-solid fa-graduation-cap me-1"></i>Tananyag</a>
                     <button class="btn btn-outline-secondary" id="lp_pl_again"><i class="fa-solid fa-rotate me-1"></i>Újra</button>
                 </div>

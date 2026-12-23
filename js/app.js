@@ -13,6 +13,7 @@ import { viewLearn, viewModule } from './views/learn.js';
 import { viewGlossary, viewReview } from './views/glossary.js';
 import { viewMistakes, viewProfile } from './views/misc.js';
 import { viewPlacement } from './views/placement.js';
+import { viewStart } from './views/start.js';
 import { viewExams, viewExam, hydrateExamKeys } from './views/exam.js';
 import { viewTeacher, viewStudent } from './views/teacher.js';
 import { viewAdmin } from './views/admin.js';
@@ -95,6 +96,7 @@ const ROUTES = [
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },
     { re: /^\/placement$/, view: viewPlacement },
+    { re: /^\/start$/, view: viewStart },
     { re: /^\/profile$/, view: viewProfile },
     { re: /^\/ai-jobs$/, view: viewAiJobs },
     { re: /^\/teacher$/, view: viewTeacher, roles: ['teacher', 'admin'] },
@@ -217,7 +219,7 @@ async function Start() {
     try { await store.init(); } catch (e) { toast('Nem sikerült csatlakozni: ' + e.message, 5000); }
     if (!store.isDemo() && store.currentUser()) {
         const n = store.takeAuthNotice();
-        if (n === 'confirmed') { toast('Sikeres megerősítés, üdv a LinguaPortban!', 4000); if (location.hash === '#/' || !location.hash) location.hash = '#/placement'; }
+        if (n === 'confirmed') { toast('Sikeres megerősítés, üdv a LinguaPortban!', 4000); if (location.hash === '#/' || !location.hash) location.hash = '#/start'; }
     }
     window.addEventListener('hashchange', Route);
     document.addEventListener('lp:glossary-changed', DrawNav);

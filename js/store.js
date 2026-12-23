@@ -86,6 +86,20 @@ async function LoadProfile() {
     const { data, error } = await sb.from('profiles').select('*').eq('id', u.user.id).single();
     if (error) throw error;
     me = data;
+    // a fiokban es a keszuleken levo cel kozul az ujabb ervenyes (offline mentes utan a helyi lehet frissebb)
+    const g1 = u.user.user_metadata?.lp_goal, g2 = GoalLocal(me.id);
+    me.goal = g1 && g2 ? (g2.set_at > g1.set_at ? g2 : g1) : g1 || g2 || null;
+}
+
+// a diak celja (melyik vizsga, milyen szint, mikor; js/goal.js). A belepesi fiok sajat adatai koze mentjuk,
+// igy minden eszkozon megvan, es nem kell hozza uj tabla. Ha nincs net, legalabb ezen a keszuleken megmarad.
+const GoalKey = (id) => 'lp_goal_' + id;
+function GoalLocal(id) { try { return JSON.parse(localStorage.getItem(GoalKey(id))); } catch (e) { return null; } }
+export async function goalSave(goal) {
+    if (DEMO_MODE) { await Update('users', me.id, { goal }); return; }
+    me.goal = goal;
+    try { localStorage.setItem(GoalKey(me.id), JSON.stringify(goal)); } catch (e) { /* tele a tarhely */ }
+    try { await sb.auth.updateUser({ data: { lp_goal: goal } }); } catch (e) { /* offline: a helyi peldany megvan */ }
 }
 
 export function currentUser() { return me; }

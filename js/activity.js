@@ -5,6 +5,7 @@ import { moduleById, visibleModules, levelIndex } from './modules.js';
 import { EXAMS } from './data/exams.js';
 import { LEVELS } from './data/content.js';
 import { isDue } from './srs.js';
+import { activeGoal, nextCourseStep, examPlanItem } from './goal.js';
 
 export const DAILY_GOAL = 30;      // ennyi pont a napi cel
 export const STREAK_MIN = 10;      // ennyi pont kell, hogy a nap beszamitson a sorozatba
@@ -85,6 +86,7 @@ export function buildPlan(ctx) {
     const kinds = todayKinds();
     const done = new Map(progress.map(p => [p.module_id, p.score]));
     const visible = visibleModules(user, assignments);
+    const goal = activeGoal(user);
     const items = [];
     // 1. tanar altal kiosztott, meg kesz nincs
     const hwOpen = assignments.map(a => ({ a, m: moduleById(a.module_id), p: progress.find(p => p.module_id === a.module_id) }))
@@ -97,8 +99,14 @@ export function buildPlan(ctx) {
     if (due || kinds.review) items.push({ id: 'review', icon: 'fa-repeat', title: 'Szóismétlés', sub: due ? `${due} szó vár rád` : 'Minden esedékes szó kész', href: '#/review', min: Math.min(15, Math.max(3, Math.ceil(due / 3))), done: !due || (kinds.review || 0) >= Math.min(due + (kinds.review || 0), 10) });
     // 3. uj nyelvtani lecke (vagy a mai, ha mar kesz)
     const gToday = progress.find(p => store.localDay(new Date(p.completed_at)) === store.localDay() && kindOf(p.module_id) === 'grammar');
+    // akinek van celja, annak a nyelvtan tanfolyam kovetkezo lepese jon, a sajat szintjetol indulva
+    const step = goal && !user.only_assigned && ctx.course ? nextCourseStep(user.level, ctx.course) : null;
     const next = gToday ? moduleById(gToday.module_id) : visible.find(m => m.type === 'grammar' && !done.has(m.id));
-    if (next) items.push({ id: 'lesson', icon: 'fa-spell-check', title: 'Nyelvtani lecke', sub: next.title, href: `#/m/${next.id}`, min: 15, done: !!gToday });
+    if (step) items.push({ id: 'lesson', icon: 'fa-spell-check', title: 'Nyelvtan', sub: step.title, href: `#/course/${step.id}`, min: 15, done: !!gToday || (kinds.grammar || 0) > 0 });
+    else if (next) items.push({ id: 'lesson', icon: 'fa-spell-check', title: 'Nyelvtani lecke', sub: next.title, href: `#/m/${next.id}`, min: 15, done: !!gToday });
+    // vizsgafeladat a celvizsgahoz
+    const ex = examPlanItem(goal, user, progress, kinds);
+    if (ex) items.push(ex);
     // 4. tobbi forras (hallas, magyar hibak...)
     for (const fn of SOURCES) { try { const it = fn(ctx, kinds); if (it) items.push(it); } catch (e) { /* */ } }
     // 5. olvasas a sajat szinten, naponta mas
@@ -150,6 +158,8 @@ export function readiness(family, level, ctx) {
 export function targetLevel(user) {
     const saved = localStorage.getItem('lp_target_level');
     if (saved && LEVELS.includes(saved)) return saved;
+    const g = activeGoal(user);
+    if (g && g.plans && LEVELS.includes(g.level)) return g.level;
     const i = levelIndex(user.level);
     return LEVELS[Math.max(2, Math.min(4, i + 1))]; // alapbol a kovetkezo szint, legalabb B1
 }
