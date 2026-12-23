@@ -4,6 +4,7 @@
 // A felulet csak ezt a modult hivja, igy nem kell tudnia, melyik mod fut.
 
 import { CONFIG, DEMO_MODE } from './config.js';
+import { fairOn, FAIR_MSG } from './fairplay.js';
 
 let sb = null;          // supabase kliens
 let me = null;          // a belepett felhasznalo profilja
@@ -356,7 +357,10 @@ function WordCache() { try { return JSON.parse(localStorage.getItem(WORD_CACHE))
 // latja, mi fut, mi keszult el, es ha valami elakadt, miert (js/aijobs.js, #/ai-jobs oldal).
 // A sort a bongeszo nyitja meg, es a szerver (hyper-processor) is lezarja, ha a bongeszo kozben eltunne.
 const NO_LOG = new Set(['word', 'book_start', 'job_kick']);
+// verseny kozben a tanulast segito AI-keresek nem mennek (a hatterben keszulo konyv igen)
+const FAIR_OK = /^(gen_|book_|job_)/;
 export async function aiCall(mode, payload, opts = {}) {
+    if (fairOn() && !FAIR_OK.test(mode)) { const err = new Error(FAIR_MSG); err.code = 'limit'; throw err; }
     const wkey = mode === 'word' ? String(payload?.word || '').trim().toLowerCase() : '';
     if (wkey) { const c = WordCache()[wkey]; if (c) return c; }
     const job = !NO_LOG.has(mode) && opts.log !== false ? await jobOpen(mode, opts.title) : null;
@@ -648,6 +652,13 @@ export function realtimeChannel(name, opts = {}) {
     return sb.channel(name, { config: { broadcast: { self: false, ack: false }, presence: { key: me ? me.id : '' }, ...opts } });
 }
 export function realtimeRemove(ch) { if (sb && ch) { try { sb.removeChannel(ch); } catch (e) { /* */ } } }
+// ---------- heti bajnoksag (supabase/bajnoksag.sql): minden a szerver fuggvenyein at megy ----------
+export async function cupCall(fn, args = {}) {
+    if (DEMO_MODE || !sb) throw new Error('Bemutató módban nincs bajnokság.');
+    const { data, error } = await sb.rpc(fn, args);
+    if (error) throw new Error(error.message);
+    return data;
+}
 export async function duelSave(row) {
     if (DEMO_MODE) { const db = DemoDb(); (db.duels = db.duels || []).push({ id: Uid(), user_id: me.id, created_at: Now(), ...row }); DemoSave(db); return; }
     const { error } = await sb.from('duel_results').insert({ user_id: me.id, ...row });

@@ -115,6 +115,16 @@ Amíg az 1–2. lépés nincs kész, az oldal a régi módon működik: a könyv
 
 Egyszeri beállítás: SQL Editor → futtasd le a `supabase/naplo.sql` fájlt. Enélkül az oldal zár és napló nélkül működik tovább (a Módosítás gomb ilyenkor is megvan).
 
+## Heti bajnokság
+
+`#/cup`: naponta 10 kérdés a tanuló saját szintjén, ranglista becenévvel, hétfőnként új hét. A napi kihívás kérdéseit, idejét és pontját a szerver kezeli; a játékok (párbaj, témakvíz, stressztréner stb.) naponta legfeljebb 60 pontot adnak. Verseny közben az AI segítő és a szókártya nem használható (`js/fairplay.js`).
+
+Egyszeri beállítás, SQL Editor:
+1. `supabase/bajnoksag.sql` (táblák és függvények).
+2. A kérdésbank SQL-je. Ez a helyes válaszokat is tartalmazza, ezért nincs a repóban; előállítása: `node tools/bajnoksag-bank.mjs <kimenet.sql>`.
+
+Új játék bekötése: két `lp:game` esemény (leírás: `js/cup.js`) és egy sor a `cup_game_rule` függvényben.
+
 ## Próbavizsgák: a helyes válaszok a szerveren
 
 A próbavizsgák (#/exam/…, vizsganap-szimulátor) helyes válaszai **nincsenek** a weboldal kódjában, így a böngésző fejlesztői eszközével (Inspector) sem lehet megnézni őket. Beadáskor a Supabase `grade_exam` függvénye pontoz, rögzíti az eredményt (`exam_results`), és csak ekkor küldi vissza a megoldást. A tanár a házi feladatoknál ezt a szerveren rögzített pontszámot is látja (első beadás, beadások száma).
