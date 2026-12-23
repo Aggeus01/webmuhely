@@ -227,35 +227,14 @@ export const EXCEPTIONS = [
     { h: 'Ha megmondod, mikor történt', p: 'A yesterday, a last week és az in 2020 lezárt múlt. Ilyenkor sima múlt kell, nem have.', rows: [['I have seen him yesterday.', 'I saw him yesterday.', 'Tegnap láttam őt.'], ['I have moved here in 2020.', 'I moved here in 2020.', '2020-ban költöztem ide.']] },
 ];
 
-// ---------- attekinto kep: tizenket mondat egymas alatt, csak ket hely cserelodik ----------
-// a sorrend a tanitas menete: elobb a be + -ing, aztan a have, vegul a sima ige. text: ezt mondjuk hozza ({...} = angol)
-export const PICTURE = [
-    { h: 'be + ige + -ing: éppen zajlik', a: 'cont', rows: [
-        ['pres', 'Ebből a mondatból indulunk: {I am cooking dinner.} Éppen főzöm a vacsorát. Figyeld a két dobozt. Végig csak ezekben fogunk cserélni, az eleje és a vége marad.'],
-        ['past', 'Egy csere: {am} helyett {was}. Más nem változott, és már múltban vagyunk. Éppen főztem a vacsorát.'],
-        ['will', 'Megint egy csere: {am} helyett {will be}. Ez a jövő. Akkor éppen főzni fogom a vacsorát.']] },
-    { h: 'have + 3. alak: már megvan', a: 'perf', rows: [
-        ['pres', 'Most két dolgot cserélünk. {am} helyett {have}, {cooking} helyett {cooked}. Kész a befejezett jelen: már megfőztem a vacsorát.'],
-        ['past', 'Innen megint egy csere: {have} helyett {had}. Addigra már megfőztem a vacsorát.'],
-        ['will', 'Egy csere: {will have}. Addigra megfőzöm a vacsorát. Látod, ugyanaz a három lépés, mint az előbb.']] },
-    { h: 'have been + -ing: egy ideje tart', a: 'pc', rows: [
-        ['pres', 'Itt a kettőt összeadjuk: {have} és {been}, utána pedig visszajön a {cooking}. Egy ideje főzöm a vacsorát.'],
-        ['past', 'Egy csere: {had been}. Akkor már egy ideje főztem a vacsorát.'],
-        ['will', 'Egy csere: {will have been}. Akkor már egy ideje főzni fogom a vacsorát.']] },
-    { h: 'sima ige: az első doboz üres', a: 'simple', rows: [
-        ['pres', 'Most kivesszük a segítőt, és marad a puszta ige: {I cook dinner.} Ez a szokás: én szoktam főzni.'],
-        ['past', 'Itt magát az igét cseréljük: {cook} helyett {cooked}. Lezárt múlt: megfőztem a vacsorát.'],
-        ['will', 'Az üres dobozba bekerül a {will}. Meg fogom főzni a vacsorát. Kész, ez mind a tizenkét igeidő, és mindig csak egy vagy két dolgot cseréltünk.']] },
-];
-export function pictureRows() {
-    const Row = (a, t, text) => {
-        const s = { voice: 'act', t, a, w: 0, v: 0, op: 0 }, ts = tokens(s);
-        return { s, text, aux: ts.filter(x => ['F', 'H', 'B'].includes(x.col)).map(x => x.x).join(' '), verb: ts.find(x => x.col === 'V').x };
-    };
-    const first = Row('cont', 'pres');
-    // mihez kepest csere: a csoport elso sora az indulo mondathoz, a tobbi a csoport elso sorahoz
-    return PICTURE.map(g => { const rs = g.rows.map(([t, text]) => Row(g.a, t, text)); return { h: g.h, rows: rs.map((r, i) => { const ref = i ? rs[0] : first; return { ...r, cAux: r.aux !== ref.aux, cVerb: r.verb !== ref.verb }; }) }; });
-}
+// ---------- osszegzo a nyelvtan elejen: negy sor, mind a tizenket igeido, mindegyik egyszer ----------
+export const SUMMARY = [
+    { a: 'cont', hu: 'éppen zajlik' }, { a: 'perf', hu: 'már megvan' }, { a: 'pc', hu: 'egy ideje tart' }, { a: 'simple', hu: 'szokás, tény' },
+].map(r => ({ ...r, verb: r.a === 'simple' ? '' : r.a === 'perf' ? 'cooked' : 'cooking', cells: ['past', 'pres', 'will'].map(t => {
+    const s = { voice: 'act', t, a: r.a, w: 0, v: 0, op: 0 };
+    // a cserelodo resz: a segedigek; a sima igenel maga az ige is
+    return { s, x: tokens(s).filter(k => ['F', 'H', 'B', ...(r.a === 'simple' ? ['V'] : [])].includes(k.col)).map(k => k.x).join(' ') };
+}) }));
 
 // ---------- feladatok ----------
 const Rnd = (a) => a[Math.floor(Math.random() * a.length)];
