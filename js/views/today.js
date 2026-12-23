@@ -3,7 +3,7 @@ import * as store from '../store.js';
 import { esc, levelBadge } from '../ui.js';
 import { MODULES } from '../modules.js';
 import { featureOn, featureOfPath } from '../features.js';
-import { activeGoal, goalText, leftText, daysLeft, testPending } from '../goal.js';
+import { activeGoal, goalText, leftText, daysLeft, testPending, needsStart } from '../goal.js';
 import { LEVELS } from '../data/content.js';
 import { DAILY_GOAL, STREAK_MIN, streakInfo, buildPlan, readiness, EXAM_FAMILIES, targetLevel } from '../activity.js';
 
@@ -17,17 +17,30 @@ export async function loadPlanCtx() {
     return { gloss, assignments, progress, mistakes, course };
 }
 
-// "Ma ezt csináld": egyetlen nagy gomb, mindig a mai terv kovetkezo feladatara visz
-export function nowCardHtml(ctx, { goalLine = true } = {}) {
+// a mai terv es benne a kovetkezo feladat (next: ures, ha mara minden kesz)
+function NowTask(ctx) {
     const user = store.currentUser();
     const { app, mine } = store.settingsNow();
     const on = (href) => { const f = featureOfPath(href.slice(1)); return !f || featureOn(f.id, user, app, mine); };
-    const goal = activeGoal(user);
     const plan = buildPlan({ ...ctx, user }).filter(p => on(p.href));
     const doneN = plan.filter(p => p.done).length;
-    const next = testPending(goal, ctx.progress) && on('#/placement')
+    const next = testPending(activeGoal(user), ctx.progress) && on('#/placement')
         ? { icon: 'fa-ruler', title: 'Szintfelmérő', sub: 'Megnézzük, honnan érdemes indulnod', href: '#/placement', min: 10 }
         : plan.find(p => !p.done);
+    return { plan, doneN, next };
+}
+
+// #/ma: a napi emlekezteto ertesites ide visz, es rogton a kovetkezo mai feladat nyilik meg
+export async function viewNow() {
+    const ctx = await loadPlanCtx();
+    const { next } = needsStart(store.currentUser(), ctx.progress) ? {} : NowTask(ctx);
+    location.replace(next ? next.href : '#/');
+}
+
+// "Ma ezt csináld": egyetlen nagy gomb, mindig a mai terv kovetkezo feladatara visz
+export function nowCardHtml(ctx, { goalLine = true } = {}) {
+    const goal = activeGoal(store.currentUser());
+    const { plan, doneN, next } = NowTask(ctx);
     const over = goal && goal.plans && daysLeft(goal) != null && daysLeft(goal) < 0;
     const line = !goalLine ? '' : `<div class="lp-now-goal">${goal
         ? `<i class="fa-solid fa-bullseye me-1"></i>${esc(goalText(goal))}${leftText(goal) ? ` · ${leftText(goal)}` : ''} · <a href="#/start">${over ? 'Új cél megadása' : 'Módosítás'}</a>`
