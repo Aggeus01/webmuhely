@@ -1,7 +1,7 @@
-// Nyelvtan roviden (#/summary): ket tabla. Az elso a 12 igeido, a masodik a kulon esetek (szenvedo, muveltetes, tudok, kell, ha).
+// Nyelvtan roviden (#/summary): harom ful, mindegyik sajat tablaval: a 12 igeido, a kulon esetek (going to, kivetelek, szenvedo, muveltetes, tudok, kell) es a feltetelesek (if).
 // Egy cella: swap = mit cserelek, when = hova tesszuk az idoben, use = mire jo; ezt olvassa el es mondja el a tanar is.
 // A szovegben a {…} resz angol (angol hang mondja, ezert magyar toldalek ne tapadjon hozza). ex: elethu pelda [angol, magyar].
-// lesson: a reszletes lecke lepese (data/course.js), gram: a szabad gyakorlas temaja (data/gramgen.js)
+// lesson: a reszletes lecke lepese (data/course.js), gram: a szabad gyakorlas temaja (data/gramgen.js), to: mas gyakorlo oldal [cim, felirat, funkcio]
 import { tokens, hungarian, tenseName } from './equation.js';
 
 const Act = (a, t) => ({ voice: 'act', t, a, w: 0, v: 0, op: 0 });
@@ -65,7 +65,42 @@ const TITLE = { cont: 'be + -ing', perf: 'have + 3. alak', pc: 'have been + -ing
 
 const Pass = (t) => FromEq({ ...Act('simple', t), voice: 'pass' }), Caus = (t) => FromEq({ ...Act('simple', t), voice: 'caus' });
 const W = ['W', 'I', 'ki'], V = ['V', 'cook', 'alapalak'], R = ['R', 'dinner', 'mit'];
+const GO = (x, cap) => ['V', x, cap, 1], HOME = ['R', 'home', 'hova'], KNOW = (x, cap) => ['V', x, cap, 1], ANS = ['R', 'the answer', 'mit'];
+const VERBS_PAGE = ['#/verbs', 'Rendhagyó igék', 'verbs'];
 const OTHER = {
+    going: {
+        pres: { ...Own([W, ['F', 'am', 'most', 1], ['B', 'going to', 'készülök'], V, R], 'Vacsorát fogok főzni, már eldöntöttem.', Act('simple', 'will')), name: ['going to, terv', 'be going to'], lesson: 'future', gram: 'going', swap: 'Az ige elé odateszem: {am going to}. Utána az ige alapalakja jön.',
+            when: 'Előttem van, de már most, nálam eldőlt.', use: 'Ezzel mondom el, mit tervezek, vagy ha már látszik, hogy valami meg fog történni.',
+            ex: ['I’m going to cook tonight, I’ve bought everything.', 'Ma este főzni fogok, már mindent megvettem.'] },
+        past: { ...Own([W, ['F', 'was', 'akkor', 1], ['B', 'going to', 'készültem'], V, R], 'Vacsorát készültem főzni.', Act('perf', 'would')), name: ['going to, múlt', 'was going to'], lesson: 'future', gram: 'going', swap: 'Csak a be cserélődik: {am} helyett {was}.',
+            when: 'Mögöttem van a terv, de többnyire nem lett belőle semmi.', use: 'Ezzel mondom el, mit akartam csinálni, és miért maradt el.',
+            ex: ['I was going to cook, but I fell asleep.', 'Főzni készültem, de elaludtam.'] },
+        will: { ...Own([W, ['F', 'will', 'jövő', 1], V, R], 'Meg fogom főzni a vacsorát.', Act('simple', 'will')), name: ['will vagy going to?', 'will or going to'], lesson: 'future', gram: 'will', swap: 'Itt az egész helyett csak egy szó áll: {will}.',
+            when: 'Ez is előttem van, de csak most, beszéd közben döntöm el.', use: 'Ha már terveztem: {going to}. Ha most jut eszembe, felajánlom vagy ígérem: {will}.',
+            ex: ['Someone’s at the door. I’ll get it.', 'Csengettek. Majd én kinyitom.'] },
+    },
+    irr: {
+        pres: { ...Own([W, GO('go', 'alapalak'), HOME], 'Hazamegyek.', Act('simple', 'pres')), name: ['rendhagyó ige, jelen', 'Irregular verb: go'], lesson: 'eqk', to: VERBS_PAGE, swap: 'Jelenben még semmi különös, csak az ige: {I go home.}',
+            when: 'Szokás, mint bármelyik igénél.', use: 'A leggyakoribb igék ilyenek: jelenben szabályosak, a múltjukat viszont külön meg kell tanulni.',
+            ex: ['I go home at five.', 'Ötkor megyek haza.'] },
+        past: { ...Own([W, GO('went', 'múlt idejű alak'), HOME], 'Hazamentem.', Act('simple', 'past')), name: ['rendhagyó ige, múlt', 'go, went, gone'], lesson: 'eqk', to: VERBS_PAGE, swap: 'Itt nem a végére teszek valamit, hanem az egész szót cserélem: {go} helyett {went}.',
+            when: 'Mögöttem van, lezárult.', use: 'A have után pedig a harmadik alak jön, ez is más: {gone}. Ezért tanuljuk hármasban: {go, went, gone.}',
+            ex: ['I went home at five.', 'Ötkor hazamentem.'] },
+        will: { ...Own([W, ['F', 'will', 'jövő', 1], ['V', 'go', 'alapalak'], HOME], 'Haza fogok menni.', Act('simple', 'will')), name: ['rendhagyó ige, jövő', 'will + go'], lesson: 'eqk', to: VERBS_PAGE, swap: 'Elé kerül: {will}, és visszajön az alapalak: {go}.',
+            when: 'Még előttem van.', use: 'Jövőben nincs kivétel, itt minden ige egyformán viselkedik.',
+            ex: ['I’ll go home soon.', 'Nemsokára hazamegyek.'] },
+    },
+    state: {
+        pres: { ...Own([W, KNOW('know', 'nincs -ing'), ANS], 'Tudom a választ.', Be('pres')), name: ['állapot, jelen', 'know, like, want, need'], lesson: 'eqk', swap: 'Itt nem cserélek: hiába van most, sima ige marad.',
+            when: 'Nálam van, most is igaz.', use: 'Amit tudok, szeretek vagy akarok, azt nem csinálom éppen, ezért nem kap se {be} szót, se {-ing} végződést.',
+            ex: ['I want a coffee.', 'Kérek egy kávét.'] },
+        past: { ...Own([W, KNOW('knew', 'nincs -ing'), ANS], 'Tudtam a választ.', Be('past')), name: ['állapot, múlt', 'knew, liked, wanted'], lesson: 'eqk', swap: 'Csak az igét cserélem: {know} helyett {knew}.',
+            when: 'Mögöttem van, akkor így volt.', use: 'Ezzel mondom el, mit tudtam, szerettem vagy akartam régen.',
+            ex: ['I knew the answer yesterday.', 'Tegnap még tudtam a választ.'] },
+        will: { ...Own([W, ['F', 'will', 'jövő', 1], ['V', 'know', 'nincs -ing'], ANS], 'Tudni fogom a választ.', Be('will')), name: ['állapot, jövő', 'will know'], lesson: 'eqk', swap: 'Elé kerül: {will}, az ige marad sima.',
+            when: 'Még előttem van.', use: 'Ezzel mondom el, mit fogok tudni vagy szeretni később.',
+            ex: ['You’ll like this film.', 'Tetszeni fog neked ez a film.'] },
+    },
     pass: {
         pres: { ...Pass('pres'), name: ['szenvedő, jelen', 'Passive, present'], lesson: 'passive', gram: 'passive', swap: 'A vacsora kerül az elejére, utána {is} és a harmadik alak: {cooked}.',
             when: 'Általában így szokott lenni.', use: 'Akkor kell, ha nem az a fontos, ki csinálja, hanem az, hogy mi történik a dologgal.',
@@ -110,33 +145,40 @@ const OTHER = {
             when: 'Még előttem van.', use: 'Ezzel mondom el előre, mit kell majd megtenni.',
             ex: ['You’ll have to pay a deposit.', 'Foglalót kell majd fizetned.'] },
     },
-    cond: {
-        pres: { ...Own([['Q', 'If I had time,', 'ha…'], W, ['F', 'would', '-na, -ne', 1], V], 'Ha lenne időm, főznék.', Act('simple', 'would')), cell: ['would', 'cook'], name: ['ha lenne, most', 'Second Conditional'], lesson: 'cond1', gram: 'c2', swap: 'A {will} helyére {would} kerül, a {have} helyére pedig {had}.',
-            when: 'Nem valóság, csak elképzelem, hogy most másképp van.', use: 'Ezzel álmodozom, tanácsot adok, vagy udvariasan mondok nemet.',
-            ex: ['If I had time, I would cook.', 'Ha lenne időm, főznék.'] },
-        past: { ...Own([['Q', 'If I had known,', 'ha…'], W, ['F', 'would', 'volna', 1], ['H', 'have', 'megvan', 1], ['V', 'cooked', '3. alak']], 'Ha tudtam volna, főztem volna.', Act('perf', 'would')), cell: ['would have', 'cooked'], name: ['ha lett volna, régen', 'Third Conditional'], lesson: 'cond2', gram: 'c3', swap: 'Ismerős csere: {would have}, és utána a harmadik alak.',
-            when: 'Mögöttem van, és már nem lehet rajta változtatni.', use: 'Ezzel mondom el, mit tettem volna másképp.',
-            ex: ['If I had known, I would have cooked.', 'Ha tudtam volna, főztem volna.'] },
-        will: { ...Own([['Q', 'If I have time,', 'ha…'], W, ['F', 'will', 'jövő', 1], V], 'Ha lesz időm, főzök.', Act('simple', 'will')), cell: ['if…, will', 'cook'], name: ['ha lesz, valós jövő', 'First Conditional'], lesson: 'cond1', gram: 'c1', swap: 'A ha után sima jelen idő áll. A {will} csak a mondat másik felébe kerül.',
-            when: 'Előttem van, és tényleg megtörténhet.', use: 'Ezzel tervezek és ígérek: ha ez meglesz, akkor az jön.',
-            ex: ['If I have time, I’ll cook.', 'Ha lesz időm, főzök.'] },
-    },
 };
+
+// feltetelesek: ugyanaz a mondat haromszor, soronkent egy tipus
+const If = (verb, cap, end, hu, tl) => Own([['Q', 'If I', 'ha én'], ['A', verb, cap, 1], ['D', 'early,', 'korán'], ['W', 'I', 'ki'], ...end], hu, tl);
+const COND = [
+    { id: 'if1', label: '1-es típus', sub: 'előttem', cell: { ...If('finish', 'sima jelen', [['F', 'will', 'jövő', 1], ['V', 'cook', 'alapalak']], 'Ha korán végzek, főzök.', Act('simple', 'will')),
+        board: 'If I *finish*, I *will* cook', name: ['1-es típus: tényleg megtörténhet', 'First Conditional'], lesson: 'cond1', gram: 'c1', swap: 'Az {if} után sima jelen idő áll: {finish}. A {will} csak a mondat másik felébe kerül.',
+        when: 'Előttem van, és tényleg megtörténhet.', use: 'Ezzel tervezek, ígérek vagy figyelmeztetek: ha ez meglesz, akkor az jön.',
+        ex: ['If it rains, I’ll stay at home.', 'Ha esik, otthon maradok.'] } },
+    { id: 'if2', label: '2-es típus', sub: 'nálam', cell: { ...If('finished', 'múlt idejű alak', [['F', 'would', '-na, -ne', 1], ['V', 'cook', 'alapalak']], 'Ha korán végeznék, főznék.', Act('simple', 'would')),
+        board: 'If I *finished*, I *would* cook', name: ['2-es típus: csak elképzelem', 'Second Conditional'], lesson: 'cond1', gram: 'c2', swap: 'Két dolgot cserélek: {finish} helyett {finished}, és {will} helyett {would}.',
+        when: 'Nálam van, de csak a fejemben. Az alak múlt idejű, mégis a mostani helyzetről beszélek.', use: 'Ezzel mondom el, mit tennék, ha most másképp lenne. Álmodozáshoz és tanácshoz is ez kell.',
+        ex: ['If I had more money, I would travel.', 'Ha több pénzem lenne, utaznék.'] } },
+    { id: 'if3', label: '3-as típus', sub: 'mögöttem', cell: { ...If('had finished', 'had + 3. alak', [['F', 'would', 'volna', 1], ['H', 'have', 'megvan', 1], ['V', 'cooked', '3. alak', 1]], 'Ha korán végeztem volna, főztem volna.', Act('perf', 'would')),
+        board: 'If I *had finished*, I *would have cooked*', name: ['3-as típus: ezen már nem változtatok', 'Third Conditional'], lesson: 'cond2', gram: 'c3', swap: 'Mindkét fél egy lépéssel hátrébb kerül: {had finished}, és {would have cooked}.',
+        when: 'Mögöttem van, és már nem lehet rajta változtatni.', use: 'Ezzel mondom el, mit tettem volna másképp, vagy mit bánok.',
+        ex: ['If I had left earlier, I would have caught the train.', 'Ha korábban indultam volna, elértem volna a vonatot.'] } },
+];
 
 const Row = (id, label, src, make) => ({ id, label, cells: Object.fromEntries(['past', 'pres', 'will'].map(t => [t, make(src[t], t)])) });
 // a tablaban a sorok sorrendje rogzitett; a tanar a be + -ing sorral kezd (walk), onnan egy-egy cserevel jut tovabb
 export const TABLES = [
-    { id: 'ido', label: '12 igeidő', walk: ['cont', 'perf', 'pc', 'simple'],
+    { id: 'ido', label: '12 igeidő', board: 'Csak kicserélek', walk: ['cont', 'perf', 'pc', 'simple'],
         rows: ['simple', 'cont', 'perf', 'pc'].map(a => Row(a, TITLE[a], TENSE[a], (c, t) => { const s = Act(a, t); return { ...FromEq(s), name: tenseName(s), ...c }; })) },
-    { id: 'kulon', label: 'Külön esetek', walk: ['pass', 'caus', 'can', 'must', 'cond'],
-        rows: [['pass', 'szenvedő'], ['caus', 'műveltetés'], ['can', 'tudok'], ['must', 'kell'], ['cond', 'ha…']].map(([id, label]) => Row(id, label, OTHER[id], c => c)) },
+    { id: 'kulon', label: 'Külön esetek', board: 'Ezekre figyelek', walk: ['going', 'irr', 'state', 'pass', 'caus', 'can', 'must'],
+        rows: [['going', 'going to'], ['irr', 'rendhagyó ige'], ['state', 'nincs -ing'], ['pass', 'szenvedő'], ['caus', 'műveltetés'], ['can', 'tudok'], ['must', 'kell']].map(([id, label]) => Row(id, label, OTHER[id], c => c)) },
+    { id: 'ha', label: 'Ha… (if)', board: 'Ha…', list: COND },
 ];
-// az egesz ut egy listaban: { key, table, row, t, cell }
-export const WALK = TABLES.flatMap(tb => tb.walk.flatMap(r => (r === 'cond' ? ['will', 'pres', 'past'] : ['pres', 'past', 'will']).map((t, i) => ({ key: `${r}-${t}`, table: tb.id, row: r, t, first: i === 0, cell: tb.rows.find(x => x.id === r).cells[t] }))));
+// a tanar utja egy tablan: { key, t, first, cell }
+export const walkOf = (tb) => (tb.list ? tb.list.map((r, i) => ({ key: r.id, first: !i, cell: r.cell })) : tb.walk.flatMap(r => ['pres', 'past', 'will'].map((t, i) => ({ key: `${r}-${t}`, t, first: i === 0, cell: tb.rows.find(x => x.id === r).cells[t] }))));
 
 // a tanar sora: a tablara irt mondat, aztan pontosan az a szoveg, ami a lapon is olvashato
 export function talkLine({ cell: c, first }) {
-    const board = c.parts.filter(p => p.col !== 'R' || c.tl.voice === 'caus') // a targy csak ott kell, ahol az ige ele kerul
+    const board = c.board || c.parts.filter(p => p.col !== 'R' || c.tl.voice === 'caus' || c.to) // a targy csak ott kell, ahol az ige ele kerul
         .map(p => (p.on ? `*${p.x}*` : p.x)).join(' ').replace(/\* \*/g, ' ');
     return `${first ? '[[clr]]' : ''}[[b:${board}]]${c.swap} ${c.when} ${c.use} {${c.ex[0]}} ${c.ex[1]}`;
 }

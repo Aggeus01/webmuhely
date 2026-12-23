@@ -5,6 +5,7 @@
 import { BankTiles } from './learn.js';
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
+import { backLink, goBack } from '../back.js';
 import { eqLanding, viewEq, eqState } from './equation.js';
 import { playLesson, cribHtml } from './lessonplay.js';
 import { setAiContext, openAi } from '../ai.js';
@@ -176,7 +177,7 @@ async function viewStep(main, id) {
     };
 
     main.innerHTML = `<div class="lp-page" style="max-width:760px">
-        <a href="#/course" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Vissza a nyelvtanhoz</a>
+        ${backLink(/^\/course\/./, '#/course', 'Vissza a nyelvtanhoz')}
         <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mb-2"><span class="lp-course-num">${idx + 1}</span>
             <h2 class="mb-0" style="font-weight:700;font-size:1.4rem">${esc(step.title)}</h2> <span class="text-muted">${esc(step.en)}</span> ${levelBadge(step.level)}</div>
         <div id="lp_cs_head"></div>
@@ -203,7 +204,7 @@ async function viewStep(main, id) {
         playLesson(main, step, {
             start: seen ? 0 : s.ls || 0,
             onStep: (k) => { if (!seen) { s.ls = k; Save(st); } },
-            onExit: () => { location.hash = '#/course'; },
+            onExit: () => goBack(/^\/course\/./, '#/course'),
             onTest: s.done || s.test ? null : () => Test(),
             onDone: () => { s.g = chunks.length; s.ls = 0; Save(st); mode = 'stage'; run = null; Next(); window.scrollTo(0, 0); },
         });

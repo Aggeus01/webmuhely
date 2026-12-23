@@ -24,6 +24,7 @@ import { viewBooking } from './views/booking.js';
 import { viewContact } from './views/contact.js';
 import { viewDrill } from './views/drill.js';
 import { viewGram } from './views/gram.js';
+import { initBack } from './back.js';
 import { viewGramsum } from './views/gramsum.js';
 import { viewCourse } from './views/course.js';
 import { viewListeningList, viewListening } from './views/listening.js';
@@ -204,8 +205,28 @@ export async function Route() {
     window.scrollTo(0, 0);
 }
 
+// Nyitva hagyott lapon is legyen friss az oldal: idonkent megnezzuk, van-e uj valtozat, es ha van,
+// a kovetkezo menupontra koppintaskor ujratoltunk (feladat kozben soha).
+function WatchUpdate() {
+    if (!('serviceWorker' in navigator)) return;
+    const had = !!navigator.serviceWorker.controller;
+    let fresh = false, reg = null, last = Date.now();
+    navigator.serviceWorker.register('sw.js').then(r => { reg = r; }).catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => { fresh = had; });
+    const Check = () => { if (!reg || document.hidden || Date.now() - last < 5 * 60000) return; last = Date.now(); reg.update().catch(() => {}); };
+    window.addEventListener('hashchange', Check);
+    document.addEventListener('visibilitychange', Check);
+    document.addEventListener('click', (e) => {
+        const a = fresh && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest('.lp-nav a[href^="#/"], .lp-tabbar a[href^="#/"]');
+        if (!a) return;
+        e.preventDefault(); e.stopPropagation();
+        history.pushState(null, '', a.getAttribute('href'));
+        location.reload();
+    }, true);
+}
+
 async function Start() {
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    WatchUpdate();
     initWordPop();
     initAi();
     initActivity();
@@ -216,6 +237,7 @@ async function Start() {
         const n = store.takeAuthNotice();
         if (n === 'confirmed') { toast('Sikeres megerősítés, üdv a LinguaPortban!', 4000); if (location.hash === '#/' || !location.hash) location.hash = '#/start'; }
     }
+    initBack();
     window.addEventListener('hashchange', Route);
     document.addEventListener('lp:glossary-changed', DrawNav);
     document.addEventListener('lp:auth-changed', Route);

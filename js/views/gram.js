@@ -1,6 +1,7 @@
 // Nyelvtan gyakorlo: egy tema kulon (pl. csak Present Perfect, csak 2. tipusu feltetel, csak muveltetes) vagy vegyesen.
 // A feladatokat a js/data/gramgen.js allitja elo szabalyokbol, AI nelkul: mindig ujak, ingyen, vegtelenul.
 import { esc } from '../ui.js';
+import { backLink } from '../back.js';
 import { setAiContext } from '../ai.js';
 import { logActivity } from '../activity.js';
 import { GRAM_TOPICS, TOPIC_NAME, makeExercises } from '../data/gramgen.js';
@@ -17,7 +18,7 @@ export function viewGram(main, topicArg) {
     const group = GRAM_TOPICS.find(g => g.items.some(i => i.id === topic));
     const item = group.items.find(i => i.id === topic);
     main.innerHTML = `<div class="lp-page" style="max-width:900px">
-        <a href="#/gram" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Minden téma</a>
+        ${backLink(/^\/gram\/./, '#/gram', 'Minden téma')}
         <div class="lp-section-title mt-2"><i class="fa-solid fa-spell-check"></i>${esc(TOPIC_NAME[topic])}</div>
         <div class="lp-box">
             <div class="d-flex flex-wrap gap-2 mb-2">${group.items.map(i => `<a class="btn btn-sm ${i.id === topic ? 'btn-ink' : 'btn-outline-secondary'}" href="#/gram/${i.id}">${esc(i.name)}</a>`).join('')}</div>
