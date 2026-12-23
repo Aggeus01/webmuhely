@@ -5,7 +5,7 @@ import { say } from '../voice.js';
 import { logActivity } from '../activity.js';
 import { setAiContext } from '../ai.js';
 import { stepById } from '../data/course.js';
-import { EQ, EXTRA, EXCEPTIONS, AXES, COLS, eqById, tokens, english, hungarian, shortForm, meaning, tenseName, rowsOf, valid, makeTask, recognize, SUMMARY } from '../data/equation.js';
+import { EQ, EXTRA, EXCEPTIONS, AXES, COLS, eqById, tokens, english, hungarian, shortForm, meaning, tenseName, rowsOf, valid, makeTask, recognize } from '../data/equation.js';
 
 // ---------- haladas: hany jo valasz van egy lepesben ----------
 const Key = () => 'lp_eq_v1_' + (store.currentUser()?.id || 'anon');
@@ -58,11 +58,11 @@ function nowHtml(s, prev) {
 const ROWS = ['simple', 'cont', 'perf', 'pc'], TIMES = ['past', 'pres', 'will'], TN = { past: 'múlt', pres: 'jelen', will: 'jövő' };
 function tableHtml(s) {
     return `<div class="eq-x" role="group" aria-label="Igeidők egyszeregye"><span class="h c"></span>${TIMES.map(t => `<span class="h"><b>${AXES.t.label(t)}</b>${TN[t]}</span>`).join('')}
-        ${ROWS.map(a => `<span class="r">${AXES.a.label(a)}</span>${TIMES.map(t => { const c = { ...s, t, a }; return `<button type="button" data-t="${t}" data-a="${a}" aria-pressed="${s.t === t && s.a === a}">${tokens(c).filter(k => k.col !== 'R').map(k => (k.col === 'W' ? esc(k.x) : `<em>${esc(k.x)}</em>`)).join(' ')}${c.op === 2 ? '?' : ''}</button>`; }).join('')}`).join('')}</div>`;
+        ${ROWS.map(a => `<span class="r">${AXES.a.label(a)}</span>${TIMES.map(t => { const c = { ...s, t, a }; return `<button type="button" data-t="${t}" data-a="${a}" aria-pressed="${s.t === t && s.a === a}">${tokens(c).filter(k => k.col !== 'R').map(k => (k.col === 'W' ? esc(k.x) : `<em${['Q', 'F', 'H', 'B'].includes(k.col) || (a === 'simple' && k.col === 'V') ? ' class="on"' : ''}>${esc(k.x)}</em>`)).join(' ')}${c.op === 2 ? '?' : ''}</button>`; }).join('')}`).join('')}</div>`;
 }
 
 // cserelgetheto tabla. board: { start, opts, axis }; table: az egyszeregy is latszik
-function mountBoard(el, board, { table = false } = {}) {
+function mountBoard(el, board, { table = false, lines = true } = {}) {
     let s = { ...board.start }, axis = board.axis;
     const keys = Object.keys(board.opts);
     el.classList.add('eq-board');
@@ -79,7 +79,7 @@ function mountBoard(el, board, { table = false } = {}) {
     };
     const Draw = (prev) => {
         now.innerHTML = nowHtml(s, prev);
-        ctl.innerHTML = (table ? tableHtml(s) : '') + Lines();
+        ctl.innerHTML = (table ? tableHtml(s) : '') + (lines ? Lines() : '');
     };
     const Set_ = (n) => { if (!valid(n)) return; const prev = tokens(s); s = n; Draw(prev); };
     el.addEventListener('click', (e) => {
@@ -90,7 +90,7 @@ function mountBoard(el, board, { table = false } = {}) {
         if (b.dataset.t) Set_({ ...s, t: b.dataset.t, a: b.dataset.a });
         else if (b.dataset.axis) { axis = b.dataset.axis; Draw(); }
         else if (b.dataset.i) Set_(rowsOf(axis, board.opts, s)[b.dataset.i].s);
-        else if (b.dataset.col) {
+        else if (b.dataset.col && lines) {
             // a dobozra koppintva az a hely lesz a cserelheto
             const k = { W: 'w', F: 't', Q: 't', H: 'a', B: 'a', V: 't', N: 'op', R: 'v', X: 'v' }[b.dataset.col];
             if (keys.includes(k)) { axis = k; Draw(); }
@@ -100,39 +100,23 @@ function mountBoard(el, board, { table = false } = {}) {
     Draw();
 }
 
-// ---------- osszegzo: egy pillantas, koppintasra a teljes mondat ----------
-function mountSummary(el) {
-    let cur = SUMMARY[0].cells[1].s;
-    el.className = 'eq-sum';
-    const Draw = () => {
-        const n = tenseName(cur);
-        el.innerHTML = `<div class="g"><span class="h i"></span>${TIMES.map(t => `<span class="h">${TN[t]}</span>`).join('')}<span class="h v"></span><span class="h m"></span>
-            ${SUMMARY.map((r, i) => `<span class="i">I</span>${r.cells.map((c, j) => `<button type="button" data-c="${i}${j}" aria-pressed="${c.s === cur}">${esc(c.x)}</button>`).join('')}<span class="v">${r.verb}</span><span class="m">${r.hu}</span>`).join('')}</div>
-            <p class="out" aria-live="polite"><button type="button" class="eq-say" aria-label="Meghallgatom"><i class="fa-solid fa-volume-high"></i></button><span><b>${esc(english(cur))}</b> ${esc(hungarian(cur))} <small>${n[0]}</small></span></p>`;
-    };
-    el.addEventListener('click', (e) => {
-        const b = e.target.closest('button');
-        if (!b) return;
-        if (!b.dataset.c) { say(english(cur)); return; }
-        cur = SUMMARY[b.dataset.c[0]].cells[b.dataset.c[1]].s;
-        Draw();
-        el.querySelector(`[data-c="${b.dataset.c}"]`).focus({ preventScroll: true });
-    });
-    Draw();
-}
-
 // ---------- attekintes a nyelvtan oldal elejen ----------
 export function eqLanding(el, st) {
     const next = EQ.find(e => !Done(st, e)) || EXTRA.find(e => !Done(st, e)), begun = [...EQ, ...EXTRA].some(e => st[e.id]);
     const Row = (e, n) => `<li class="${Done(st, e) ? 'done' : e === next ? 'now' : ''}"><a href="#/course/${e.id}"><span class="n">${Done(st, e) ? '<i class="fa-solid fa-check" aria-label="Kész"></i>' : n}</span><span class="x"><b>${esc(e.ex)}</b>${esc(e.title)}</span><span class="s">${Done(st, e) ? 'Kész' : st[e.id] ? `${st[e.id]} / ${e.goal}` : ''}</span></a></li>`;
-    el.innerHTML = `<p class="lp-gr-lead">Az angol mondat olyan, mint egy egyenlet: csak a piros részt cseréled, és máris másik igeidőben vagy.</p>
-        <div id="eq_sum"></div>
+    el.innerHTML = `<div id="eq_sum"></div>
+        <section class="eq-why"><h2>Nem tizenkét igeidőt tanulsz, csak két szót: be és have</h2>
+            <p><b>A be azt mondja: benne vagyok.</b> Utána az ige -ing-et kap: I <em>am</em> cooking.</p>
+            <p><b>A have azt mondja: megvan.</b> Utána a 3. alak jön: I <em>have</em> cooked.</p>
+            <p><b>A kettő együtt: elkezdtem, és még tart.</b> I <em>have been</em> cooking.</p>
+            <p><b>Az időt mindig az I utáni szó mutatja.</b> Csak ezt cseréled: <em>was</em>, <em>am</em>, <em>will be</em>. Ha nincs se be, se have, akkor magát az igét: <em>cooked</em>, <em>cook</em>, <em>will cook</em>.</p></section>
         ${next ? `<a class="btn btn-lp btn-lg mt-3" href="#/course/${next.id}">${begun ? 'Folytatom' : 'Kezdjük az elején'}: ${esc(next.ex)}</a>` : ''}
         <h2>Lépésről lépésre</h2>
         <ol class="eq-steps">${EQ.map((e, i) => Row(e, i + 1)).join('')}</ol>
         <h2>Amit külön nézünk meg</h2>
         <ol class="eq-steps">${EXTRA.map(e => Row(e, '')).join('')}</ol>`;
-    mountSummary(el.querySelector('#eq_sum'));
+    // az elejen csak az egyenlet, az idovonal es az egyszeregy latszik
+    mountBoard(el.querySelector('#eq_sum'), { start: { voice: 'act', t: 'pres', a: 'cont', w: 0, v: 0, op: 0 }, opts: {}, axis: '' }, { table: true, lines: false });
 }
 
 // ---------- egy lepes ----------
