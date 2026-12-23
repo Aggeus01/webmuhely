@@ -4,6 +4,7 @@
 // A sajat szintednel alacsonyabb szintek lepesei mind nyitva vannak (de a teszttel itt is kipipalhatod oket).
 // level: a KER (CEFR) szint, amelyikhez az adott nyelvtan kell (az English Profile szokasos besorolasa szerint, kerekitve).
 // topics: a gramgen.js temai (vegtelen, szakaszos gyakorlas); topics nelkul a lecke sajat feladatai + AI-feladatok.
+// late: utolag felvett lepes; nem zarja el az utana kovetkezot attol, aki mar tul volt rajta
 export const STEPS = [
     // A1
     { id: 'be', title: 'A „to be” ige: am, is, are', en: 'to be', lesson: 'g-to-be', topics: ['be'], level: 'A1' },
@@ -15,6 +16,8 @@ export const STEPS = [
     { id: 'someany', title: 'some, any, much, many', en: 'Quantifiers', lesson: 'g-some-any', topics: ['someany'], level: 'A1' },
     { id: 'can', title: 'can, felszólítás', en: 'can, imperative', lesson: 'g-can-imperative', topics: ['can'], level: 'A1' },
     { id: 'prep', title: 'in, on, at', en: 'Prepositions', lesson: 'g-prepositions-time-place', topics: ['prep'], level: 'A1' },
+    { id: 'plural', title: 'Többes szám: child, children', en: 'Plurals', lesson: 'g-plural', topics: ['plural'], level: 'A1', late: true },
+    { id: 'thereis', title: 'there is / there are', en: 'There is / there are', lesson: 'g-there-is', topics: ['thereis'], level: 'A1', late: true },
     // A2
     { id: 'past', title: 'Egyszerű múlt', en: 'Past Simple', lesson: 'g-past-simple', topics: ['past'], level: 'A2' },
     { id: 'pastc', title: 'Folyamatos múlt', en: 'Past Continuous', lesson: 'g-past-continuous', topics: ['pastc'], level: 'A2' },
@@ -25,6 +28,7 @@ export const STEPS = [
     { id: 'tofor', title: 'to vagy for?', en: 'to / for', lesson: 'g-to-for', topics: ['tofor'], level: 'A2' },
     { id: 'domake', title: 'do vagy make?', en: 'do / make', lesson: 'g-do-make', topics: ['domake'], level: 'A2' },
     { id: 'gerund', title: '-ing vagy to + ige?', en: 'Gerund & infinitive', lesson: 'g-gerund-infinitive', topics: ['gerund'], level: 'A2' },
+    { id: 'adverb', title: 'Melléknév vagy határozó: good, well', en: 'Adjective or adverb', lesson: 'g-adverb', topics: ['adverb'], level: 'A2', late: true },
     // B1
     { id: 'pp', title: 'Befejezett jelen', en: 'Present Perfect', lesson: 'g-present-perfect', topics: ['pp'], level: 'B1' },
     { id: 'ppc', title: 'Befejezett folyamatos jelen', en: 'Present Perfect Continuous', lesson: 'g-present-perfect', topics: ['ppc'], level: 'B1' },
@@ -34,6 +38,8 @@ export const STEPS = [
     { id: 'relative', title: 'Vonatkozó mondatok', en: 'Relative clauses', lesson: 'g-relative', topics: ['relative'], level: 'B1' },
     { id: 'passive', title: 'Szenvedő szerkezet', en: 'Passive Voice', lesson: 'g-passive', topics: ['passive'], level: 'B1' },
     { id: 'reported', title: 'Függő beszéd', en: 'Reported speech', lesson: 'g-reported-speech', topics: ['reported'], level: 'B1' },
+    { id: 'tags', title: 'Utókérdés: …, don’t you?', en: 'Question tags', lesson: 'g-tags', topics: ['tags'], level: 'B1', late: true },
+    { id: 'sodoi', title: 'Én is, én sem: So do I', en: 'So do I / Neither do I', lesson: 'g-so-do-i', topics: ['sodoi'], level: 'B1', late: true },
     // B2
     { id: 'cond2', title: 'Feltételes mondatok: 3. és vegyes típus', en: 'Third & Mixed Conditionals', lesson: 'g-conditionals', topics: ['c3', 'cmix'], level: 'B2' },
     { id: 'wish', title: 'Bárcsak: I wish', en: 'Wishes', lesson: 'g-wish', topics: ['wish'], level: 'B2' },

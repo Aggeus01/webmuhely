@@ -3,6 +3,7 @@ import { A1 } from './a1.js';
 import { A2 } from './a2.js';
 import { B1 } from './b1.js';
 import { B2 } from './b2.js';
+import { BUILD } from './builders.js';
 
-export const LESSONS = { ...A1, ...A2, ...B1, ...B2 };
+export const LESSONS = { ...A1, ...A2, ...B1, ...B2, ...BUILD };
 export const lessonOf = (id) => LESSONS[id] || null;

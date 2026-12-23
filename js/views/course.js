@@ -64,7 +64,7 @@ function Open(st, step, user) {
     if (own && (own.done || own.test || own.ls || own.g || Object.keys(own.st || {}).length)) return true;
     const i = STEPS.indexOf(step);
     if (i === 0) return true;
-    const prev = STEPS[i - 1], p = st.steps[prev.id];
+    const prev = STEPS.slice(0, i).reverse().find(x => !x.late), p = st.steps[prev.id];
     return !!(p && (p.done || p.test)) || LV(prev.level) < LV(user.level);
 }
 // a rovid attekintesbol (#/summary) barmelyik lecke megnyithato, es utana nyitva is marad

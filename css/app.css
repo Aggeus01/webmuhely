@@ -754,9 +754,14 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .gs-c .btn-lp { flex: 1 0 100%; } .gs-c .st { flex: 1; } .gs-c .vo { min-width: 116px; }
 .gs-now { background: #fff; border: 1px solid var(--line); border-radius: 10px 10px 0 0; padding: 18px 12px 10px; text-align: center; }
 .gs-tb { background: #fafbfc; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; padding: 12px; }
-.gs-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+.gs-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
 .gs-tabs button { min-height: 46px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 700; padding: 4px; }
 .gs-tabs button[aria-selected=true] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }
+.gs-from { margin: 0 0 10px; font-size: 16px; color: #59626a; } .gs-from b { color: var(--ink); }
+.lp-gr .gs-gh { font-size: 16px; font-weight: 700; margin: 16px 0 6px; } .gs-gr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.gs-gr button { min-height: 58px; border: 1px solid #c9ced4; border-radius: 8px; background: #fff; color: var(--ink); font-size: 16px; line-height: 1.25; padding: 7px 10px; text-align: left; }
+.gs-gr small { display: block; font-size: 14px; color: #59626a; } .gs-gr em { font-style: normal; font-weight: 700; color: var(--red-dark); }
+.gs-gr button:hover { border-color: var(--ink-2); } .gs-gr button[aria-pressed=true] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; } .gs-gr [aria-pressed=true] small { color: #d5d9dd; } .gs-gr [aria-pressed=true] em { color: #ffb3b5; }
 .eq-x.gs-if { grid-template-columns: auto 1fr; } .gs-if .r small { display: block; font-size: 14px; font-weight: 400; color: #59626a; } .gs-if button { font-size: 18px; padding: 8px; }
 .gs-tb .eq-x button { min-height: 54px; }
 .gs-note { margin: 12px 0 0; font-size: 15px; }
@@ -768,7 +773,7 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
     .gs-st { order: 1; scroll-margin-top: 66px; } .gs-now { order: 2; margin-top: 10px; border-radius: 10px; padding-top: 12px; } .gs-t { order: 3; } .gs-c { order: 4; }
     .gs-tb { order: 5; margin-top: 22px; border-top: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 66px; }
     .gs-now .eq-b b { font-size: 18px; padding: 0 9px; line-height: 38px; } .gs-now .eq-line > i { line-height: 40px; }
-    .gs-c .gs-up { display: inline-flex; }
+    .gs-c .gs-up { display: inline-flex; } .gs-tabs { grid-template-columns: 1fr 1fr; }
 }
 
 /* cserelheto egyenlet */

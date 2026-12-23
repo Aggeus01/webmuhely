@@ -1,5 +1,5 @@
-// Nyelvtan roviden (#/summary/<sor>-<ido> vagy #/summary/if1): egyenlet, idovonal es harom ful
-// (12 igeido, kulon esetek, feltetelesek). A rajzolt tanar vegigvezet rajta,
+// Nyelvtan roviden (#/summary/<sor>-<ido> vagy #/summary/if1): egyenlet, idovonal es negy ful
+// (12 igeido, kulon esetek, feltetelesek, mondatepitok). A rajzolt tanar vegigvezet rajta,
 // es ugyanazt mondja, ami a lapon olvashato. Minden cellatol gomb visz a reszletes leckehez es a gyakorlashoz.
 import { esc } from '../ui.js';
 import * as store from '../store.js';
@@ -17,7 +17,7 @@ import { unlockStep } from './course.js';
 
 const TN = { past: 'múlt', pres: 'jelen', will: 'jövő' };
 const Rich = (s) => esc(s).replace(/\{([^}]*)\}/g, '<em lang="en">$1</em>');
-const Sentence = (c) => c.parts.map(p => p.x).join(' ') + '.';
+const Sentence = (c) => c.parts.map(p => p.x).join(' ').replace(/([^.?!])$/, '$1.');
 
 export function viewGramsum(main, key) {
     const { app, mine } = store.settingsNow(), user = store.currentUser();
@@ -46,10 +46,12 @@ export function viewGramsum(main, key) {
         if (c.to && on(c.to[2])) out.push(`<a class="btn btn-outline-secondary" href="${c.to[0]}"><i class="fa-solid fa-dumbbell me-2"></i>${esc(c.to[1])}</a>`);
         return out.length ? `<div class="gs-go">${out.join('')}</div>` : '';
     };
-    const Cell = (c, all) => c.parts.filter(p => all || p.col !== 'R' || c.tl.voice === 'caus' || c.to).map(p => (['W', 'R', 'Q', 'D'].includes(p.col) ? esc(p.x) : `<em${p.on ? ' class="on"' : ''}>${esc(p.x)}</em>`)).join(' ');
+    const Cell = (c, all) => c.parts.filter(p => all || p.col !== 'R' || c.tl?.voice === 'caus' || c.to).map(p => (['W', 'R', 'Q', 'D'].includes(p.col) || (tb.groups && !p.on) ? esc(p.x) : `<em${p.on ? ' class="on"' : ''}>${esc(p.x)}</em>`)).join(' ');
     const Table = () => {
         const Btn = (k, html) => `<button type="button" data-key="${k}" aria-pressed="${k === walk[i].key}">${html}</button>`;
-        const grid = tb.list
+        const grid = tb.groups
+            ? tb.groups.map(g => `<h3 class="gs-gh">${esc(g.name)}</h3><div class="gs-gr">${g.rows.map(r => Btn(r.id, `<small>${esc(r.label)}</small>${Cell(r.cell, true)}`)).join('')}</div>`).join('')
+            : tb.list
             ? `<div class="eq-x gs-if" role="group" aria-label="Feltételes mondatok">${tb.list.map(r => `<span class="r">${esc(r.label)}<small>${esc(r.sub)}</small></span>${Btn(r.id, Cell(r.cell, true))}`).join('')}</div>`
             : `<div class="eq-x" role="group" aria-label="${esc(tb.label)}"><span class="h c"></span>${['past', 'pres', 'will'].map(t => `<span class="h"><b>${AXES.t.label(t)}</b>${TN[t]}</span>`).join('')}
             ${tb.rows.map(r => `<span class="r">${esc(r.label)}</span>${Object.entries(r.cells).map(([t, c]) => Btn(`${r.id}-${t}`, Cell(c))).join('')}`).join('')}</div>`;
@@ -67,8 +69,8 @@ export function viewGramsum(main, key) {
     };
     const Draw = () => {
         const c = walk[i].cell;
-        $('.gs-now').innerHTML = `<div class="eq-line">${partsHtml(c.parts, prev)}</div>
-            <p class="eq-hu"><b>${esc(c.hu)}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button></p>${timeline(c.tl)}`;
+        $('.gs-now').innerHTML = `${c.from ? `<p class="gs-from">Ebből: <b lang="en">${esc(c.from)}</b></p>` : ''}<div class="eq-line">${partsHtml(c.parts, tb.groups ? c.parts.map(p => (p.on ? { ...p, x: '' } : p)) : prev)}</div>
+            <p class="eq-hu"><b>${esc(c.hu)}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button></p>${c.tl ? timeline(c.tl) : ''}`;
         $('.gs-t').innerHTML = `<h3>${esc(c.name[0][0].toUpperCase() + c.name[0].slice(1))}</h3><p class="en" lang="en">${esc(c.name[1])}</p>
             <p>${Rich(c.swap)}</p><p>${Rich(c.when)}</p><p class="use">${Rich(c.use)}</p>
             <div class="gs-ex"><b lang="en">${esc(c.ex[0])}</b><span>${esc(c.ex[1])}</span></div>${Links(c)}`;
