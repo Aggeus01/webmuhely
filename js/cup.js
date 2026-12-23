@@ -18,7 +18,7 @@ export function initCup() {
         if (phase === 'start') {
             const r = round = { game, id: store.cupCall('cup_round_start', { p_game: game }).catch(() => null) };
             // csak annak zarjuk le a segitoket, aki tenyleg bajnoki pontert jatszik
-            if (await r.id && round === r) fairStart(15 * 60000);
+            if (await r.id && round === r) fairStart(game === 'escape' ? 60 * 60000 : 15 * 60000, { dictionary: game === 'escape' });
         } else if (phase === 'stop') { // a jatekos ugyanazon az oldalon maradva abbahagyta
             round = null; fairEnd();
         } else if (phase === 'end' && round && round.game === game) {

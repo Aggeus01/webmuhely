@@ -6,7 +6,7 @@ import { moduleById, TYPES } from '../modules.js';
 import { DAILY_GOAL, STREAK_MIN, streakInfo, kindOf } from '../activity.js';
 import { hwStatus } from './homework.js';
 
-const KIND_HU = { grammar: 'Nyelvtan', reading: 'Olvasás', writing: 'Írás', speaking: 'Beszéd', listening: 'Hallás', exam: 'Próbavizsga', drill: 'Mondatgyakorló', verbs: 'Rendhagyó igék', hunmistakes: 'Magyar hibák', placement: 'Szintfelmérő', other: 'Egyéb' };
+const KIND_HU = { grammar: 'Nyelvtan', reading: 'Olvasás', writing: 'Írás', speaking: 'Beszéd', listening: 'Hallás', exam: 'Próbavizsga', drill: 'Mondatgyakorló', verbs: 'Rendhagyó igék', hunmistakes: 'Magyar hibák', placement: 'Szintfelmérő', escape: 'Szabadulószoba', other: 'Egyéb' };
 const DOW = ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'];
 
 function WeekStart(offset = 0) {

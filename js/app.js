@@ -47,6 +47,7 @@ import { viewSim } from './views/sim.js';
 import { viewDuel } from './views/duel.js';
 import { viewSelfpack } from './views/selfpack.js';
 import { viewTeach } from './views/teach.js';
+import { viewEscape } from './views/escape.js';
 import { viewVocab } from './views/vocab.js';
 import { viewLetters } from './views/letters.js';
 import { viewAiJobs, initJobChip } from './aijobs.js';
@@ -97,6 +98,7 @@ const ROUTES = [
     { re: /^\/cup(?:\/(play))?$/, view: viewCup },
     { re: /^\/selfpack$/, view: viewSelfpack },
     { re: /^\/teach(?:\/([\w-]+))?$/, view: viewTeach },
+    { re: /^\/escape(?:\/([\w-]+))?$/, view: viewEscape },
     { re: /^\/vocab(?:\/([\w-]+))?$/, view: viewVocab },
     { re: /^\/letters$/, view: viewLetters },
     { re: /^\/glossary$/, view: viewGlossary },

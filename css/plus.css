@@ -112,7 +112,7 @@ mark.lp-hg-mark { background: #ffe3e3; color: #c92a2a; padding: 0 2px; border-ra
 @media (prefers-reduced-motion: reduce) { .lp-av-dot { animation: none !important; } }
 
 /* tiszta jatek: verseny kozben nincs segito (js/fairplay.js) */
-body.lp-fair #ai_btn, body.lp-fair #ai_panel, body.lp-fair #lp_word_pop { display: none !important; }
+body.lp-fair #ai_btn, body.lp-fair #ai_panel, body.lp-fair-nowords #lp_word_pop { display: none !important; }
 
 /* heti bajnoksag */
 .lp-cup { max-width: 1050px; }
