@@ -59,6 +59,9 @@ a { color: #1a73e8; }
 .btn-lp:hover, .btn-lp:focus { background: var(--red-dark); border-color: var(--red-dark); }
 .btn-ink { background: var(--ink-2); border-color: var(--ink-2); color: #fff !important; }
 .btn-ink:hover { background: var(--ink); }
+/* letiltva is latsszon: a Bootstrap elvenne a hatteret, es a feher felirat eltunne */
+.btn-lp:disabled { background: var(--red); border-color: var(--red); }
+.btn-ink:disabled { background: var(--ink-2); border-color: var(--ink-2); }
 
 /* tartalom */
 .lp-page { max-width: 1300px; margin: 0 auto; padding: 24px 20px; }
