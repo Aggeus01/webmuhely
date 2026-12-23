@@ -28,10 +28,10 @@ import('../data/vocab/index.js').then(m => {
 // tipusok: kind = a bank tipusa; sub = alfajta (hallas / vizsgafeladat a bankban exam_part)
 export const EDIT_KINDS = {
     words: { name: 'Szólista', icon: 'fa-spell-check', where: 'Szószedet és Közös bank › Szólisták' },
-    grammar: { name: 'Nyelvtani feladatsor', icon: 'fa-pen', where: 'Tananyag › Nyelvtan' },
-    reading: { name: 'Olvasmány', icon: 'fa-book-open', where: 'Tananyag › Olvasás' },
+    grammar: { name: 'Nyelvtani feladatsor', icon: 'fa-pen', where: 'Nyelvtan' },
+    reading: { name: 'Olvasmány', icon: 'fa-book-open', where: 'Könyvek › Rövid olvasmányok' },
     listening: { name: 'Hallásfeladat', icon: 'fa-headphones', where: 'Hallás' },
-    letter: { name: 'Levélfeladat', icon: 'fa-envelope', where: 'Tananyag › Írás' },
+    letter: { name: 'Levélfeladat', icon: 'fa-envelope', where: 'Beszéd, írás › Levélírás' },
     exam: { name: 'Vizsgafeladat', icon: 'fa-award', where: 'Közös bank › Vizsgafeladatok' },
     reel: { name: 'Reel', icon: 'fa-clapperboard', where: 'Reels' },
     book: { name: 'Könyv', icon: 'fa-book-open-reader', where: 'Könyvtár' },
@@ -60,7 +60,7 @@ export async function viewEditor(main, kindArg, editId) {
 
     main.innerHTML = `<div class="lp-page" style="max-width:1000px">
         <div class="lp-section-title"><i class="fa-solid fa-chalkboard-user"></i>Tanári tartalomszerkesztő</div>
-        <p class="text-muted mb-2">Bármikor felvehetsz új anyagot bármelyik részhez. Ami ide kerül, a diákok a saját helyén látják (pl. az olvasmány a Tananyag › Olvasás alatt, a hallásfeladat a Hallás oldalon). ${auto ? '<b>Amit mentesz, rögtön mindenkinek megjelenik.</b>' : 'Amit mentesz, te rögtön látod, a diákok az admin jóváhagyása után.'}</p>
+        <p class="text-muted mb-2">Bármikor felvehetsz új anyagot bármelyik részhez. Ami ide kerül, a diákok a saját helyén látják (pl. az olvasmány a Könyvek › Rövid olvasmányok alatt, a hallásfeladat a Hallás oldalon). ${auto ? '<b>Amit mentesz, rögtön mindenkinek megjelenik.</b>' : 'Amit mentesz, te rögtön látod, a diákok az admin jóváhagyása után.'}</p>
         ${missing ? '<div class="lp-box small text-danger">A közös bank még nincs bekapcsolva: az adminnak le kell futtatnia a supabase/bank.sql és a supabase/tanari-tartalom.sql fájlt.</div>' : ''}
         <div class="lp-ed-kinds mb-3">${Object.entries(EDIT_KINDS).map(([k, t]) => `<a class="lp-ed-kind ${k === kind ? 'on' : ''}" href="#/editor/${k}"><i class="fa-solid ${t.icon}"></i><span>${t.name}</span></a>`).join('')}</div>
         <div id="lp_ed_form"></div>

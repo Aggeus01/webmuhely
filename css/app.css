@@ -585,31 +585,38 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .lp-ed-help { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
 .lp-ed-help code { font-size: 11px; background: #f1f3f5; padding: 1px 4px; border-radius: 3px; }
 
-/* felso menu: legordulo almenuk (Tananyag = szeles, oszlopos) */
+/* felso menu: temankent egy legordulo almenu, rovid leirassal */
 .lp-nav .dropdown-menu { padding: 8px; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
 .lp-nav .dropdown-item { border-radius: 6px; padding: 6px 10px; font-size: 14px; white-space: nowrap; }
 .lp-nav .dropdown-item.active, .lp-nav .dropdown-item:active { background: var(--red); color: #fff; }
 .lp-nav .dropdown-item .lp-badge-due { margin-left: 6px; }
-.lp-mega-chev { display: none; }
-button.lp-mega-head { background: none; border: 0; width: 100%; text-align: left; cursor: default; }
-.lp-mega-head { color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .65; padding: 6px 10px 4px; }
-.lp-mega-foot { border-top: 1px solid #3d4349; margin-top: 6px; padding-top: 6px; }
-@media (min-width: 768px) {
-    .lp-mega-menu { min-width: 760px; }
-    .lp-mega { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 8px; }
-    .lp-mega-col .dropdown-item { white-space: normal; }
+.lp-topic-menu .dropdown-item { display: flex; gap: 10px; align-items: baseline; color: #e4e6e8; }
+.lp-topic-menu .dropdown-item small { display: block; font-size: 12px; color: #a4abb1; }
+.lp-topic-menu .dropdown-item.active small, .lp-topic-menu .dropdown-item:active small { color: #fff; }
+.lp-menu-head { color: #a4abb1; font-size: 12px; font-weight: 700; padding: 6px 10px 4px; border-top: 1px solid #4a5158; margin-top: 6px; }
+.lp-menu-foot { border-top: 1px solid #4a5158; margin-top: 6px; padding-top: 6px; }
+@media (min-width: 992px) {
+    .lp-topic-menu { max-height: calc(100vh - 70px); overflow-y: auto; }
+    .lp-nav .nav-link { white-space: nowrap; }
 }
-@media (max-width: 767.98px) {
+/* kisebb gepen a felso sor ikonok nelkul fer ki egy sorba */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+    #lp_menu_items > .nav-item > .nav-link > i { display: none; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .lp-nav .nav-link { font-size: 13px; }
+    .lp-nav .navbar-nav .nav-link { padding-left: 5px; padding-right: 5px; }
+    .lp-uname { display: inline-block; max-width: 80px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+}
+@media (max-width: 991.98px) {
     /* a lenyitott menu gorgetheto, az also gyorssav folott (kulonben a lista alja elerhetetlen) */
     .lp-nav .navbar-collapse { max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
     .lp-nav .dropdown-menu { box-shadow: none; background: #23272b; }
-    button.lp-mega-head { cursor: pointer; display: flex; align-items: center; font-size: 13px; padding: 10px; opacity: .9; }
-    .lp-mega-chev { display: inline-block; margin-left: auto; transition: transform .2s; }
-    .lp-mega-col.open .lp-mega-chev { transform: rotate(180deg); }
-    .lp-mega-col:not(.open) > ul { display: none; }
-    .lp-mega-col + .lp-mega-col { margin-top: 4px; }
+    .lp-nav .nav-link { padding: 11px 4px; font-size: 15px; }
+    .lp-nav .dropdown-item { padding: 9px 10px; }
+    .lp-topic-menu .dropdown-item { white-space: normal; }
 }
-/* Tananyag oldal: csoportos attekinto */
+/* Minden lecke egy oldalon: temankenti attekinto */
 .lp-hub-sec { margin-bottom: 14px; }
 .lp-hub-sec h3 { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
 
