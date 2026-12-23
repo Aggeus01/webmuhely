@@ -2,7 +2,7 @@
 // A pontokat a store esemenyeibol szamoljuk (lecke kesz, szoismetles, gyakorlo), igy a tobbi oldalt nem kell modositani.
 import * as store from './store.js';
 import { moduleById, visibleModules, levelIndex } from './modules.js';
-import { EXAMS } from './data/exams.js';
+import { examsOf } from './data/exams.js';
 import { LEVELS } from './data/content.js';
 import { isDue } from './srs.js';
 import { activeGoal, nextCourseStep, examPlanItem } from './goal.js';
@@ -124,7 +124,7 @@ export function buildPlan(ctx) {
 export const EXAM_FAMILIES = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
 const VOCAB_TARGET = { A1: 150, A2: 400, B1: 800, B2: 1500, C1: 2500 };
 
-export function examsFor(family, level) { return EXAMS.filter(e => e.exam === family && e.level === level); }
+export function examsFor(family, level) { return examsOf(family, level); }
 
 // 50% probavizsga, 25% nyelvtan, 15% szokincs, 10% olvasas/iras gyakorlat a szinten
 export function readiness(family, level, ctx) {
@@ -143,7 +143,7 @@ export function readiness(family, level, ctx) {
     const parts = [
         mock == null
             ? { k: 'Próbavizsga', pct: null, w: 0, tip: '', href: '#/exams', missing: true }
-            : { k: 'Próbavizsga', pct: Math.round(mock), w: 50, tip: mock ? (mock < 60 ? 'Írd meg újra a próbavizsgát, és nézd át a hibáidat.' : '') : 'Írj egy próbavizsgát: ez mutatja meg legjobban, hol tartasz.', href: `#/exam/${exams[0].id}` },
+            : { k: 'Próbavizsga', pct: Math.round(mock), w: 50, tip: mock ? (mock < 60 ? 'Írd meg újra a próbavizsgát, és nézd át a hibáidat.' : '') : 'Írj egy próbavizsgát: ez mutatja meg legjobban, hol tartasz.', href: `#/exam/${(exams.find(e => !score.has(e.id)) || exams[0]).id}` },
         { k: 'Nyelvtan', pct: Math.round(gramPct), w: 25, tip: 'Végezd el a szintedig tartó nyelvtani leckéket.', href: '#/learn/grammar' },
         { k: 'Szókincs', pct: Math.round(vocabPct), w: 15, tip: `Gyűjts és ismételj szavakat (cél: ${VOCAB_TARGET[level]} megtanult szó).`, href: '#/review' },
         { k: 'Olvasás, írás, hallás', pct: Math.round(practicePct), w: 10, tip: `Olvass, hallgass és írj ${level} szintű feladatokat.`, href: '#/learn/reading' },

@@ -8,7 +8,7 @@ import { say, stopVoice, voicesReady, castVoices } from '../voice.js';
 import { createAvatar, looksGender } from '../avatar.js';
 import { canDictate, startDictation } from '../mic.js';
 import { levelIndex } from '../modules.js';
-import { ORAL_FORMATS, EXAMINER_NAMES, MEDIATION, COLLAB, COMPARE } from '../data/oral.js';
+import { ORAL_FORMATS, EXAMINER_NAMES, COLLAB, COMPARE } from '../data/oral.js';
 import { TALK_TOPICS, SCENES, ROLEPLAYS, QUICK_QUESTIONS } from '../data/speaking.js';
 
 const FAMILIES = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
@@ -65,11 +65,6 @@ function BuildStage(st, lv, used) {
         s.role = 'the candidate\'s exam partner (another student, friendly, gives own opinions, sometimes disagrees, asks the candidate questions, and helps reach a decision)';
         s.task = `Collaborative task: ${task}`;
         s.material = `<div class="lp-oral-card"><b>Közös feladat:</b> ${esc(task)}<div class="small text-muted mt-1">A társad az AI. Beszéljétek meg, érveljetek, kérdezz tőle is, és jussatok döntésre.</div></div>`;
-    } else if (st.kind === 'mediate') {
-        const text = R(MEDIATION[lv] || MEDIATION.B1);
-        s.questions = ['Please read the Hungarian text. Now tell me in English what it says. Imagine I don\'t speak Hungarian.', 'Is there anything else important in the text?'];
-        s.task = `Mediation: the candidate explains this Hungarian text in English: ${text}`;
-        s.material = `<div class="lp-oral-card"><b>Magyar szöveg:</b><div class="mt-1" lang="hu">${esc(text)}</div></div>`;
     }
     s.turns = Math.max(1, st.turns);
     return s;

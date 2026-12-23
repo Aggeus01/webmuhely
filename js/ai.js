@@ -51,7 +51,7 @@ function SiteMap() {
     const order = ['grammar', 'writing', 'speaking', 'reading'];
     const mods = [...MODULES].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
     return 'Oldalak:\n' + pages.map(p => `${p[0]} = ${p[1]}`).join('\n') +
-        '\nPróbavizsgák (#/exam/ID):\n' + EXAMS.map(e => `${e.id} ${e.level} ${e.exam || ''}`).join('; ') +
+        '\nPróbavizsgák (#/exam/ID):\n' + EXAMS.filter(e => !e.full || e.set === 1).map(e => `${e.id} ${e.level} ${e.exam || ''}${e.full ? ` (1. teljes; a továbbiak -t2, -t3… végűek)` : ' (rövid)'}`).join('; ') +
         '\nLeckék (#/m/ID), típus és szint szerint:\n' + mods.map(m => `${m.id} | ${(TYPES[m.type] || {}).name || m.type} ${m.level} | ${m.title}`).join('\n');
 }
 
