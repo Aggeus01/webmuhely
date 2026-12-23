@@ -1,0 +1,110 @@
+// B2 es C1 leckek kepernyoi (a jelolesek magyarazata: index.js)
+import { S, Q, O, M } from './kit.js';
+
+export const B2 = {
+    cond2: {
+        screens: [
+            S(1, 2, 'Mi lett volna, ha?', 'Lezárt múlt, már csak képzeletben játszod újra. Ezért még egy lépést hátrálunk.', ['Ha tanultam *volna*,', 'átmentem *volna*.']),
+            S(3, 4, 'Ha tanultam volna, átmentem volna', 'If I had studied, I would have passed. A magyar „volna” az angol have.'),
+            S(5, 5, 'Had után mindig 3. alak', 'If I had known, és soha nem had know.'),
+            Q('Ha tudtam volna…', 'If I had ___…', ['known', 'know', 'knew'], 'Igen: know, knew, known.', 'A had után harmadik alak: known.'),
+            S(6, 9, 'Vegyes: régi döntés, mai hatás', 'If I had taken that job (múlt), I would be rich now (most).'),
+            Q('Ha elfogadtam volna, most gazdag lennék.', 'If I had taken it, I ___ rich now.', ['would be', 'would have been', 'will be'], 'Pontosan: a második fele a mostról szól.', 'Most lennék: would be. A would have been a múlt volna.'),
+            M('cond2', 'Mondatgép: a következmény régen volt, vagy most van?'),
+            O('Rakd össze: Ha láttalak volna, köszöntem volna.', 'If I had seen you, I would have said hello.', ['has'], 'Szuper! Mindkét oldal a múltról szól.', 'If I had seen you, I would have said hello.'),
+        ],
+        crib: [['3. típus', 'If I *had studied*, I *would have passed*.'], ['Vegyes', 'If I *had taken* it, I *would be* rich now.'], ['Kulcs', 'múlt: had + 3. alak, would have + 3. alak|most: would + alapalak'], ['Vigyázz', '~If I would have known~ → If I had known|~If I had know~ → If I had known']],
+    },
+    wish: {
+        screens: [
+            S(1, 3, 'Bárcsak több időm lenne', 'Ami most nem igaz, azt az angol egy lépéssel hátrébb teszi: I wish I had.'),
+            Q('Bárcsak tudnám a választ!', 'I wish I ___ the answer.', ['knew', 'know', 'had known'], 'Igen: most nem tudom, egy lépés hátra.', 'A mostról szól, egy lépés hátra: I wish I knew.'),
+            S(4, 4, 'Bárcsak ne mondtam volna', 'Múltbeli megbánás: még egy lépés hátra, had + 3. alak.'),
+            Q('Bárcsak ne vettem volna meg!', 'I wish I ___ it.', ['hadn’t bought', 'didn’t buy', 'haven’t bought'], 'Pontosan: már megtörtént.', 'Múltat bánsz: hadn’t bought.'),
+            S(6, 6, 'Ha valaki idegesít: would', 'I wish you would stop: bárcsak abbahagynád.'),
+            M('wish', 'Mondatgép: mit bánsz, mire vágysz?'),
+            S(7, 7, 'Még drámaibban: If only', 'If only I knew! Ugyanúgy működik, csak erősebb.'),
+            O('Rakd össze: Bárcsak itt lennél.', 'I wish you were here.', ['are'], 'Szuper! Ezt szokták képeslapra is írni.', 'I wish you were here.'),
+        ],
+        crib: [['Most nincs', 'I wish I *had* more time.'], ['Megbántam', 'I wish I *hadn’t said* that.'], ['Idegesít', 'I wish you *would* stop.'], ['Erősebb', '*If only* I knew!'], ['Vigyázz', '~I wish I have~ → I wish I had']],
+    },
+    modals: {
+        screens: [
+            S(1, 1, 'Ég a villany: biztosan otthon van', 'Nem láttad, de a nyomok alapján szinte biztos: must.'),
+            S(2, 3, 'Az nem lehet: can’t', 'A „biztosan nem” nem mustn’t, hanem can’t. A mustn’t tiltás.'),
+            Q('Az nem lehet igaz!', 'That ___ be true!', ['can’t', 'mustn’t', 'might not to'], 'Igen: lehetetlen, can’t.', 'A mustn’t tiltás. A lehetetlen: can’t.'),
+            S(4, 4, 'Talán: might, may, could', 'She might be late: lehet, hogy késik.'),
+            Q('Lehet, hogy esni fog.', 'It ___ rain.', ['might', 'must', 'can’t'], 'Pontosan: talán, might.', 'Nem vagy biztos benne: might.'),
+            S(5, 6, 'Nyomozás a múltban: + have + 3. alak', 'He must have forgotten: biztosan elfelejtette.'),
+            M('modals', 'Mondatgép: a detektív hőmérője'),
+            Q('Biztosan elfelejtette.', 'He must ___.', ['have forgotten', 'forgot', 'had forgotten'], 'Így van: must have + 3. alak.', 'Múltról nyomozol: must have forgotten.'),
+        ],
+        crib: [['Biztosan igen', 'He *must* be at home.'], ['Talán', 'She *might* be late.'], ['Biztosan nem', 'It *can’t* be true.'], ['Múltról', 'He *must have forgotten*.|She *can’t have seen* us.'], ['Vigyázz', '~It mustn’t be true.~ → It can’t be true.']],
+    },
+    future2: {
+        screens: [
+            S(1, 3, 'Holnap ilyenkor a parton fekszem', 'A jövőben állítod meg a filmet, és éppen fekszel: will be + -ing.'),
+            Q('Holnap ilyenkor repülni fogok.', 'This time tomorrow I’ll ___.', ['be flying', 'fly', 'have flown'], 'Igen: éppen zajlik majd.', 'Éppen benne leszel: I’ll be flying.'),
+            S(4, 6, 'Péntekre kész lesz', 'A jövőben állsz, és visszanézel az üres bögrére: will have + 3. alak. Kedvenc szava a by.'),
+            Q('Péntekre befejezem.', 'I ___ it by Friday.', ['will have finished', 'will be finishing'], 'Pontosan: addigra kész.', 'Határidőre kész lesz: will have finished.'),
+            M('future2', 'Mondatgép: éppen zajlik vagy addigra kész?'),
+            S(7, 7, 'Mire hazaérsz: jelen idő', 'By the time you get home: a „mire” után jelen, pont mint magyarul.'),
+            Q('Mire hazaérsz…', 'By the time you ___ home…', ['get', 'will get'], 'Így van: jelen idő.', 'A magyar is jelent mond: mire hazaérsz, get.'),
+            O('Rakd össze: Nyolckor vacsorázni fogunk.', 'At eight we’ll be having dinner.', ['have'], 'Szuper! Éppen zajlik majd.', 'At eight we’ll be having dinner.'),
+        ],
+        crib: [['Éppen zajlik majd', 'I’*ll be lying* on the beach.'], ['Addigra kész', 'I *will have finished* by Friday.'], ['Jelzőszavak', 'this time tomorrow, at 8|by Friday, by the time'], ['Vigyázz', '~by the time you will arrive~ → by the time you arrive']],
+    },
+    caus: {
+        screens: [
+            S(1, 3, 'Levágattam a hajam. Ki vágta?', 'A magyar a -tat szócskával mondja, hogy nem te. Az angol: have + dolog + 3. alak.'),
+            S(4, 4, 'Vigyázz, mert a fodrász kimarad!', 'I cut my hair: te magad, ollóval, a fürdőben.'),
+            Q('Levágattam a hajam (fodrásznál).', 'I ___.', ['had my hair cut', 'cut my hair', 'had cut my hair'], 'Igen: have + dolog + 3. alak.', 'A dolog középen áll: I had my hair cut.'),
+            S(5, 5, 'Beszédben gyakran get', 'I need to get my car repaired: meg kell javíttatnom.'),
+            M('caus', 'Mondatgép: te csinálod, vagy mással csináltatod?'),
+            S(6, 6, 'Rávenni: make. Engedni: let.', 'Utánuk csupasz ige jön, to nélkül: She made me wait. They let me go.'),
+            Q('Hagytak elmenni.', 'They let me ___.', ['go', 'to go', 'going'], 'Pontosan: let után csupasz ige.', 'A let után nincs to: They let me go.'),
+            O('Rakd össze: Megjavíttattam az autót.', 'I had the car repaired.', ['repair'], 'Szuper! Dolog középen, 3. alak a végén.', 'I had the car repaired.'),
+        ],
+        crib: [['Mással csináltatom', 'I *had* my hair *cut*.|I *got* my car *repaired*.'], ['Én magam', 'I cut my hair.'], ['Rávesz', 'She *made* me wait.'], ['Enged', 'They *let* me go.'], ['Vigyázz', '~She made me to wait.~ → She made me wait.']],
+    },
+    order: {
+        screens: [
+            S(1, 3, 'A magyar szavakon címke van', 'Az autó-t: a -t elárulja, hogy tárgy, bárhova teszed. Az angol szavakon nincs címke.', ['autó*t* vettem  =  vettem autó*t*', 'car  =  car  =  car']),
+            S(4, 4, 'A sorrend dönti el, ki harap', 'The dog bit the man. The man bit the dog. Ugyanazok a szavak, más történet.'),
+            S(5, 5, 'A mondat egy vonat', 'Ki, mit csinál, mit, hol, mikor. A kocsik mindig ebben a sorrendben jönnek.'),
+            O('Rakd össze: Tavaly vettem egy autót Budapesten.', 'I bought a car|in Budapest|last year.', [], 'Szuper! Ki, mit csinál, mit, hol, mikor.', 'I bought a car in Budapest last year.'),
+            S(6, 6, 'Kérdésnél a mozdony előreugrik', 'Have you seen it? Did she call? A segítő ige az alany elé kerül.'),
+            M('order', 'Mondatgép: válts igeidőt, és figyeld a segítőt'),
+            S(7, 7, 'Always és never helye', 'A főige előtt: I always eat. De a lenni ige után: She is always late.'),
+            Q('Mindig késik.', 'She ___ late.', ['is always', 'always is'], 'Igen: a lenni ige után.', 'A be ige után áll: She is always late.'),
+            Q('Nagyon szeretem a pizzát.', 'I like…', ['I like pizza very much.', 'I like very much pizza.'], 'Pontosan: az ige és a tárgy között nincs semmi.', 'Az igét és a tárgyat nem választjuk szét: I like pizza very much.'),
+        ],
+        crib: [['A vonat', 'ki? → mit csinál? → mit? → hol? → mikor?|I bought a car in Budapest last year.'], ['Kérdés', '*Have* you seen it?|*Did* she call?'], ['Gyakoriság', 'I *always* eat breakfast.|She is *always* late.'], ['Vigyázz', '~I like very much pizza.~ → I like pizza very much.']],
+    },
+    inversion: {
+        screens: [
+            S(1, 3, 'Soha nem láttam még ilyet', 'Ha a never előreugrik, kérdő sorrend jön: Never have I seen… Olyan, mint egy reflektor.'),
+            Q('Melyik a helyes?', 'Never ___ such a place.', ['have I seen', 'I have seen'], 'Igen: kérdő sorrend, pedig nem kérdezel.', 'A never elöl áll, ezért: Never have I seen.'),
+            S(4, 4, 'Rarely, Not only, Hardly, No sooner', 'Mind ugyanígy: Not only did he lie, but he also stole.'),
+            M('inversion', 'Mondatgép: kapcsold fel a reflektort'),
+            Q('Nemcsak hazudott…', 'Not only ___, but he also stole.', ['did he lie', 'he lied', 'he did lie'], 'Pontosan: did he lie.', 'Kérdő sorrend kell: Not only did he lie.'),
+            S(5, 6, 'Kiemelés: It was John who…', 'János törte be! It was John who broke it. Vagy: What I need is a holiday.'),
+            O('Rakd össze: Amire szükségem van, az egy szabadság.', 'What I need is a holiday.', ['do'], 'Szuper! Ez a másik reflektor.', 'What I need is a holiday.'),
+            S(7, 7, 'Csak módjával!', 'Egy-két jól elhelyezett reflektor szép. Ha minden mondatban ott van, mesterkélt.'),
+        ],
+        crib: [['Tagadó szó elöl', '*Never have I seen* such a place.|*Rarely do we see* this.|*Not only did he lie*, but he also stole.'], ['It was … who', '*It was* John *who* broke the window.'], ['What …', '*What I need is* a holiday.'], ['Vigyázz', '~Never I have seen~ → Never have I seen']],
+    },
+    all: {
+        screens: [
+            S(1, 2, 'Kérdezd meg: mikor? Kész, vagy még tart?', 'Tele bögre, félig teli bögre, üres bögre. Ez a négyből az első két kérdés.'),
+            Q('Most éppen esik.', 'It ___ now.', ['’s raining', 'rains', 'has rained'], 'Igen: most, és még tart.', 'Most van és tart: It’s raining.'),
+            Q('Már megebédeltem (és nem vagyok éhes).', 'I ___ lunch.', ['’ve already had', 'had already', 'am having'], 'Pontosan: üres bögre.', 'Az eredmény most számít: I’ve already had lunch.'),
+            S(3, 4, 'Igaz, vagy csak képzelem? Ki a fontos?', 'Képzelet: egy lépés hátra. A dolog a fontos: szenvedő szerkezet.'),
+            Q('Ha több időm lenne, olvasnék.', 'If I ___ more time, I’d read.', ['had', 'have', 'would have'], 'Így van: képzelet, egy lépés hátra.', 'Csak képzeled: If I had more time.'),
+            Q('Ezt a házat 1900-ban építették.', 'This house ___ in 1900.', ['was built', 'built', 'has built'], 'Igen: a ház a főszereplő.', 'A dolog a fontos: was built.'),
+            M('all', 'Mondatgép: egy mondat, nyolc igeidő'),
+            S(5, 5, 'A kulcs az egész nyelvtanhoz', 'A magyar a szó végével mond el mindent. Az angol a kis segítőkkel és a sorrenddel.'),
+        ],
+        crib: [['1. Mikor?', 'múlt, most, jövő'], ['2. Kész, vagy tart?', 'I *do* (szokás)|I *am doing* (tart)|I *have done* (kész)'], ['3. Igaz vagy képzelet?', 'If I *had* time, I *would* read.'], ['4. Ki a fontos?', 'It *was built* in 1900.']],
+    },
+};
