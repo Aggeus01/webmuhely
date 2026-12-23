@@ -1,0 +1,328 @@
+#R B1 ECL | The island that votes on cars
+Every four years, the 340 people who live on the island of Sarn vote on the same question: should cars be allowed? And every four years, since 1978, the answer has been no. This spring, for the first time, the result was close. 128 people voted against cars, and 119 voted for them.
+
+Sarn is only five kilometres long and two kilometres wide. People get around on foot, by bike or on one of the eleven tractors, which are used for work. Rubbish is collected by a horse called Admiral. When somebody is ill, a small electric ambulance takes them to the harbour. It is the only vehicle of its kind on the island, and it is not allowed to go faster than fifteen kilometres an hour.
+
+"Tourists love it," says Nina Falk, who runs the largest of the three hotels. "They tell me that they hear their own footsteps here for the first time in years." She voted against cars, of course. But she understands the other side. Her own father, who is 84, lives at the far end of the island. In winter, when the paths are icy, he sometimes does not see anybody for a week.
+
+It is mainly older people who would like a change, and that surprised many visitors. "Everybody thinks that the young ones want to drive," laughs Peder Holm, 71, who organised the campaign for cars. "But my grandson says that he can't imagine Sarn with traffic lights. He's seventeen, and his knees are fine. Mine aren't." Peder does not want tourists to bring their cars. His suggestion was that each family should be allowed to have one small electric car. His opponents answered that this would mean more than a hundred cars on an island with only one real road.
+
+The evening before the vote, both groups met in the school. According to people who were there, it became quite loud. Somebody said that the hotel owners were only thinking about their money. Somebody else shouted that Peder could move to the mainland if he did not like it. Then Nina's father stood up, which took him some time. "I have voted against cars eleven times," he said, "and I'm going to do it again tomorrow. But I would like somebody to visit me in January." After that, the room was silent.
+
+A week after the vote, Nina and Peder were seen together in the harbour café. They had drawn a plan on a paper napkin. Since October, a second electric vehicle has been driving around the island. It looks like a golf cart with a roof, it has six seats, and anybody over 65 can call it for free. It is paid for by the hotels. Peder is one of the four volunteers who drive it.
+
+Is he satisfied? "It's not what I wanted," he says, stopping to let a goose cross the road. "But yesterday I took four people to play cards with Nina's father, and he won all my money. I suppose that's a kind of answer." The next vote will be in three and a half years. Peder has not decided yet what he is going to do.
+? What was different about this year's vote? | The two groups were almost the same size. | More people wanted cars than not. | It was the first vote about cars. # for the first time, the result was close
+? What is true about the ambulance? | It has to drive slowly. | It is pulled by a horse. | It can take people to the mainland. # it is not allowed to go faster than fifteen kilometres an hour
+? Why does Nina understand people who want cars? | Because of the situation of her father. | Because her guests ask for them. | Because she lives far from the harbour. # he sometimes does not see anybody for a week
+? What surprises visitors? | that the older people want cars | that the young people want to leave | that there is no traffic light # It is mainly older people who would like a change
+? What did Peder suggest? | one small electric car for each family | cars for old people only | more roads # each family should be allowed to have one small electric car
+? What did Nina's father want to say? | He is against cars, but he is lonely. | He has changed his mind about cars. | He wants to move to the mainland. # But I would like somebody to visit me in January
+? Who pays for the new vehicle? | the hotels | the passengers | the volunteers # It is paid for by the hotels
+? How does Peder feel now? | He sees something good in the solution. | He is angry about the result. | He is sure that he will win next time. # I suppose that's a kind of answer
+T People on Sarn have voted on cars many times. # since 1978, the answer has been no
+F Peder wanted tourists to be able to bring their cars. # Peder does not want tourists to bring their cars
+N The number of tourists has gone up in the last few years.
+F Peder already knows how he will vote next time. # Peder has not decided yet what he is going to do
+
+#R B1 Cambridge | My year without buying anything new
+It began with a broken zip. I was standing in my bedroom, trying to close a wardrobe that would not close because there was too much in it. I pulled, the zip of a coat got caught in the door, and the whole thing fell on me. While I was lying under eleven jackets, I made a decision: for one year I would not buy any new things, except for food, medicine and soap.
+
+The first month was easy, because I felt like a hero. I told everybody about it, probably too often. In the second month my hairdryer died. I live in a cold flat, and I have long hair. In the past I would have ordered a new one before my hair was dry. Now I asked my neighbours. The man on the fourth floor, whom I had never spoken to in six years, had three. He gave me one and asked if I could help him with a letter to the tax office. That is how I got to know Mr Adeyemi, who has since become a good friend.
+
+It went on like this. When my kettle stopped working, I took it to a repair café, where people sit in a church hall on Saturdays and fix things for each other. A girl of about fourteen found the problem in two minutes. She made me do the repair myself, though. "Otherwise you'll be back next month," she said.
+
+Presents were the hardest part. My sister was not happy when I gave her a used book for her thirtieth birthday. I had written a comment on almost every page, about things that we had done together, but she only noticed that afterwards. She called me at midnight, crying and laughing at the same time. She still says that it is the best present that she has ever had, but I will never forget her face when she opened it.
+
+There were things that did not work. I tried to make my own shoes, and I would rather not talk about that. I also cheated once: in August I bought a new swimsuit. You can find second-hand ones, but there are limits.
+
+People often ask me how much I saved. It was about 2,300 pounds, and I am still surprised at the number, because I had never thought of myself as somebody who shops a lot. But the money is not what I remember. I remember that I had more time. I used to spend my lunch breaks looking at things on my phone that I did not need, comparing prices and reading what strangers thought about them. When I stopped, I had nearly an hour a day, and I did not know what to do with it at first.
+
+The year ended in March. I thought that I would run to the shops, and I did go, on the very first day. I walked around for two hours. Then I went home with a new toothbrush and a strange feeling, like somebody who has come back to a city after a long time and cannot remember why she used to live there.
+? Why did the writer start the experiment? | She had too many clothes. | She had no money. | She had read about it. # because there was too much in it
+? What does she say about the first month? | She talked about her plan too much. | She nearly gave up. | She had to buy medicine. # I told everybody about it, probably too often
+? How did she meet Mr Adeyemi? | She needed something. | He needed a hairdryer. | He repaired her kettle. # Now I asked my neighbours
+? What did the girl at the repair café want? | that the writer should learn to do it | that the writer should pay | that the writer should come back # Otherwise you'll be back next month
+? What was special about the present for her sister? | There were personal notes in it. | It was very old. | It was expensive. # I had written a comment on almost every page
+? What was her sister's first reaction? | She was disappointed. | She laughed. | She cried with happiness. # My sister was not happy when I gave her a used book
+? What does the writer say about the money? | It was more than she had expected. | It was the best thing about the year. | She has already spent it. # I am still surprised at the number
+? What did she have more of during the year? | free time | friends at work | space in her flat # I had nearly an hour a day
+? How did she feel in the shops after the year? | They did not mean much to her any more. | She was happy to be back. | She wanted to buy everything. # cannot remember why she used to live there
+T The writer broke her own rule once. # I also cheated once
+F She made herself a pair of shoes that she still wears. # There were things that did not work
+N Mr Adeyemi works for the tax office.
+
+#R B1 Origó | The night school of Mr Tang
+At nine o'clock in the evening, when most restaurants in the harbour district are at their busiest, the Golden Carp turns its customers away. The sign on the door says "Closed", but the lights stay on. Inside, the tables are pushed together, and about twenty people sit down with notebooks. Some of them are still wearing the clothes that they work in. For the next two hours, the Golden Carp is a school.
+
+Its owner, Wei Tang, came to the city 35 years ago with one suitcase and eleven words of English. He washed dishes for four years in a kitchen without windows. "I could have learned the language in a week if somebody had talked to me," he says. "But a dishwasher doesn't meet anybody. The plates come in dirty, and they go out clean. Nobody says anything to you, and you say nothing to the plates."
+
+An old lady who lived above the restaurant changed that. She used to take her rubbish down at eleven, just when he had his break. She noticed that he was trying to read a newspaper that somebody had thrown away. From then on, she came down ten minutes earlier every night. She taught him a sentence a day, and she never let him go before he could say it perfectly. "She was very strict," Tang remembers. "My first sentence was: I would like to speak to the manager. She said that it was the most useful sentence in the language."
+
+She died before he opened his own restaurant, so she never saw it. But a photo of her hangs next to the till, and many guests believe that she is his grandmother. When people ask, he does not correct them.
+
+The lessons began by chance. One night, about twelve years ago, Tang found one of his own dishwashers in the yard with a dictionary. The next evening he closed an hour earlier than usual. At first there were three pupils, all of them from his kitchen. Today they come from the whole district: cleaners, taxi drivers, a nurse from Eritrea, two brothers who sell flowers. They do not pay anything, but there is one rule. Everybody who finishes the course has to teach somebody else for ten minutes a day, for at least a year.
+
+Tang does not use a book. "Books are for people who sleep enough," he says. Instead, his pupils act out situations: a visit to the doctor's, a call to the electricity company, an argument with a landlord. The landlord is always played by Tang himself, and he is said to be very good at it. Last winter one of the taxi drivers won his argument so clearly that the class stood up and clapped. A week later he used the same words to his real landlord, and his heating was repaired the next day.
+
+Closing early costs the restaurant a lot of money. Tang has worked it out, but he will not tell anybody the number, not even his wife. "She knows it anyway," he says. "She does the accounts." And what does she think about it? He looks over to the kitchen door, where a small woman is carrying a big pot of soup to the pupils. "She teaches the Thursday class," he says.
+? What happens at the Golden Carp after nine? | People learn a language there. | Guests get cheaper food. | The kitchen is cleaned. # the Golden Carp is a school
+? Why did Tang not learn English in his first years? | He had nobody to speak to. | He did not have a book. | He was too tired. # a dishwasher doesn't meet anybody
+? How did the old lady help him? | She taught him one sentence every day. | She gave him her newspapers. | She found him a better job. # She taught him a sentence a day
+? What do many guests think about the photo? | that it shows a relative of Tang's | that it shows a famous person | that it is very old # many guests believe that she is his grandmother
+? Who were the first pupils? | people who worked for Tang | people from the flower shop | taxi drivers # all of them from his kitchen
+? What must people do after the course? | teach another person | work in the restaurant | pay some money # has to teach somebody else for ten minutes a day
+? What does Tang mean by his sentence about books? | His pupils are too tired for books. | Books are too expensive. | He does not like reading. # Books are for people who sleep enough
+? What happened to the taxi driver? | What he had practised helped him in real life. | He lost his flat. | He became a teacher. # A week later he used the same words to his real landlord
+? What do we learn about Tang's wife at the end? | She supports the school herself. | She is against the school. | She does not know about the costs. # She teaches the Thursday class
+T Tang could hardly speak any English when he arrived. # eleven words of English
+F The old lady often ate at Tang's restaurant. # she never saw it
+N Tang's children work in the restaurant.
+
+#R B1 LanguageCert | Why the owl came to school
+When the pupils of Hartwell Primary School came back after the Easter holidays, there was a strange smell in the hall. The headteacher, Mrs Bird, thought at first that somebody had left a sandwich in a locker. She opened all of them, found four old sandwiches and a missing recorder, but the smell stayed. Then a boy from class five looked up and said, "Miss, somebody's watching us."
+
+On a wooden beam under the roof sat a barn owl. She had come in through a broken window, and she had obviously decided to stay. Under the beam there was a small pile of bones and fur, which explained the smell. Mrs Bird called an animal rescue centre. The woman on the phone asked her to look through some binoculars and count. There was not one owl up there. There were six: the mother and five eggs.
+
+"I'm afraid that you've got a problem," said the woman. Barn owls are protected by law. As long as there were eggs or young birds in the nest, nobody was allowed to move them, close the window or make loud noises in the hall. It would take about three months.
+
+Three months without a hall! No sports lessons, no school lunch at the long tables, no summer play. Some parents were angry, and one of them asked why a bird should be more important than 180 children. Mrs Bird did not answer. Instead, she invited all the parents to come to the school one evening, after dark. They stood in the doorway in their socks. At a quarter past nine, a white shape flew over their heads without making any sound at all, and went out through the window. After that evening nobody complained.
+
+The school had to be creative. Lunch was eaten in the classrooms, and sport took place outside, even in the rain. The summer play was changed from "The Pirate King", which has a lot of shooting in it, to a silent play. The children had to learn to tell a whole story without words, and many people still say that it was the best one that the school has ever done.
+
+But what changed most was the noise. The children had made signs for the corridors: "Quiet, please, baby sleeping." After a few weeks, they were also quieter in places where it was not necessary. Teachers who had shouted for twenty years found that they no longer had to. "I got my voice back," says Mr Lowe, who teaches music. "I had forgotten what it sounded like."
+
+Four of the five eggs hatched. The children followed the young owls with a small camera and wrote down everything that they saw: when they were fed, how much they had grown, and the day when the smallest one fell off the beam and landed in the basketball net. In July the family left, one after another. On the last day of school, the hall was empty.
+
+The window was repaired in August. Mrs Bird paid for it herself, because she had asked for something unusual. In the top corner of the new window there is a round hole, just big enough for an owl. So far, nobody has used it. But at quarter past nine on spring evenings, there is often a light in the headteacher's office.
+? What did Mrs Bird first think about the smell? | that it came from old food | that a window was broken | that an animal had died # somebody had left a sandwich in a locker
+? Why could the owls not be moved? | It was against the law. | It was too dangerous. | The rescue centre was too busy. # Barn owls are protected by law
+? How did Mrs Bird make the parents understand? | She showed them the owl. | She explained the law to them. | She wrote them a letter. # she invited all the parents to come to the school one evening
+? Why was the summer play changed? | The first one was too loud. | The children did not like it. | There was no time to practise. # which has a lot of shooting in it
+? What does Mr Lowe say? | He does not have to shout any more. | He was ill for a long time. | He does not like loud music. # I got my voice back
+? How did the children learn about the owls? | They watched them with a camera. | They fed them. | They read books. # The children followed the young owls with a small camera
+? What happened to the smallest owl? | It had a fall. | It died. | It stayed at the school. # fell off the beam and landed in the basketball net
+? What is special about the new window? | An owl could come in through it. | It cannot be opened. | It was a present from the parents. # a round hole, just big enough for an owl
+? What does the last sentence tell us? | Mrs Bird is hoping that an owl will come. | Mrs Bird has too much work. | An owl lives in the office. # there is often a light in the headteacher's office
+T Not all the eggs hatched. # Four of the five eggs hatched
+F The children had no sports lessons for three months. # sport took place outside, even in the rain
+N The owls came back to the area the next year.
+
+#R B1 BME | The man who answers wrong numbers
+If you want to phone the railway information in the town of Kelso and you mix up two numbers, the phone rings in the kitchen of Bernard Pike. He is a retired sailor, he is 77, and he has never worked for the railway. But over the last nineteen years, he has told thousands of people when their train leaves.
+
+"In the beginning I just said that it was the wrong number," he explains. "They said sorry and put the phone down, and I went back to my tea. But it happened six or seven times a day, and some of them called again a minute later, because they had made the same mistake twice. It was silly. So one day I went to the station and got a timetable." He put it next to the phone. When the next person called and asked about the 10.40 to Edinburgh, Bernard looked it up. "They thanked me and hung up. They never knew."
+
+It took him about three months to learn the whole timetable by heart. He also began to notice that many callers did not only want information. An elderly woman asked whether it was cold on platform two. A student wanted to know if he would still be in time for his exam. A man asked for the last train back, and then for the last train back on the following day, and then he was silent for a while. "I asked him where he was going," says Bernard. "He said that he was going to see his brother, and that they hadn't spoken for ten years. He was afraid. We talked for three quarters of an hour. The poor man thought that this was a normal service of the railway."
+
+The railway company heard about Bernard only four years ago, when a passenger wrote to say thank you for the friendly gentleman on the phone. There was nobody at the information desk who fitted the description. It took them a while to find out what was going on. The manager visited Bernard, and he was a little nervous when he saw the uniform. But she had only come to bring him the new timetable. She also asked him if he would like to have his phone number changed, at the company's expense. He refused.
+
+Today most people look up their trains on the internet, and the phone does not ring as often as it used to. Some days there are no calls at all. Bernard's daughter would like him to move in with her family in Glasgow, where she has a spare room. He has thought about it, he says, and it is a lovely room. But a new number would come with it.
+
+While we are talking, the phone rings. Bernard picks it up at once. "Yes," he says, "from platform one. No, you don't have to change. Take a jacket, it's windy up there." Then he listens for a long time, and he moves his chair a little closer to the table.
+? Why do people call Bernard? | They make a mistake with the number. | He works for the railway. | They have read about him. # you mix up two numbers
+? Why did he get a timetable? | He was getting the same calls again and again. | He wanted to travel. | The company sent him one. # it happened six or seven times a day
+? What did the first caller with the timetable think? | that he or she had called the railway | that Bernard was very kind | that the train was late # They never knew
+? What did Bernard notice about many callers? | They wanted to talk to somebody. | They could not hear well. | They were angry. # many callers did not only want information
+? What was the problem of the man who went to see his brother? | He was nervous about it. | He had missed the last train. | He did not have a ticket. # He was afraid
+? How did the railway find out about Bernard? | from a thank-you letter | from his daughter | from the newspaper # a passenger wrote to say thank you
+? What did the manager offer him? | a different phone number | a job | free tickets # if he would like to have his phone number changed
+? Why does Bernard not move to Glasgow? | He would lose his callers. | The room is too small. | He does not like the city. # But a new number would come with it
+? What does the last paragraph show? | Bernard has time for the caller. | Bernard is tired of the calls. | The caller is Bernard's daughter. # he moves his chair a little closer to the table
+T Bernard does not need to look at the timetable any more. # learn the whole timetable by heart
+F Bernard gets more calls than in the past. # the phone does not ring as often as it used to
+N The two brothers became friends again.
+
+#R B1 ECL | A museum of things that failed
+In a former shoe factory in the harbour of Brandvik, visitors can see a bicycle made of plastic, a perfume that smells of motorcycles and a pen that was designed only for women. None of these things was a success, and that is exactly why they are here. The Museum of Failure, as its sixty-year-old founder Ingrid Sand calls it, collects products that nobody wanted.
+
+Sand worked for a large company that made kitchen machines. For six years her team developed a device that could peel boiled eggs. It was a wonderful machine, she says, and it only had two problems: it was as big as a microwave, and it needed longer than a person. The company sold 214 of them. When the project was stopped, the team was told not to talk about it. "Everybody was ashamed," says Sand. "People changed offices so that they would not have to meet each other. And two years later, another department began to work on a machine that could peel oranges. Nobody had told them anything."
+
+That was the moment when she had the idea for the museum. She wrote to companies all over the world and asked for their biggest mistakes. She received 300 polite letters that said no. Only a small firm in Finland sent her a pair of heated gloves, which had been too heavy to lift. After a newspaper had written about the gloves, more things arrived. Today there are over four hundred of them, and the companies that used to be afraid of the museum now call Sand themselves.
+
+The egg machine stands at the entrance, and visitors may try it. There is usually a queue. Next to every object there is a short text that explains what went wrong. Sometimes the product came too early, sometimes it was too expensive, and sometimes, says Sand, nobody had asked the simplest question of all: does anybody need this?
+
+School classes are her favourite guests. At the end of the tour, she gives each child a card and asks them to write down something that they have done wrong and what they have learned from it. The cards are hung up on a long wall. "I cut my own hair before the class photo," says one of them. "I learned that hair grows again, but photos don't." Another one says: "I told my friend's secret. I learned what my friend was worth." Teachers often have more trouble with the task than the children. One of them held his empty card for a quarter of an hour. Then he wrote: "I have told my pupils for thirty years that they mustn't make mistakes."
+
+Last year the museum almost became one of its own exhibits. The roof was leaking, there was no money for the repairs, and Sand had already written the text for the sign: "Too few visitors, bad location, stubborn founder." She hung it at the entrance as a joke. Somebody took a photo, it was shared thousands of times on the internet, and within three weeks the roof was paid for. The sign is still hanging there. Sand has only added one line, in small letters: "Not yet."
+? What can you see in the museum? | products that did not sell well | old machines from factories | things that visitors have lost # collects products that nobody wanted
+? What was wrong with the egg machine? | It was slower than doing it by hand. | It was too expensive. | It broke the eggs. # it needed longer than a person
+? Why does Sand mention the orange machine? | to show that people had not learned from the first mistake | to show that it was a better idea | to show how successful the company was # Nobody had told them anything
+? What was the first answer of most companies? | They refused to help. | They sent her their products. | They did not reply. # She received 300 polite letters that said no
+? What was the problem with the gloves? | their weight | their price | their colour # which had been too heavy to lift
+? What do children have to write on the card? | a mistake and what it taught them | what they liked in the museum | an idea for a new product # something that they have done wrong and what they have learned from it
+? What did the teacher realise? | He had taught his pupils something wrong. | His pupils were better than him. | He had never made a mistake. # they mustn't make mistakes
+? How was the roof paid for? | A photo on the internet brought help. | The town gave the money. | Sand sold some objects. # it was shared thousands of times on the internet
+? What do the words "Not yet" mean? | The museum has not failed so far. | The roof is not ready. | The museum is not open. # Too few visitors, bad location, stubborn founder
+T Visitors are allowed to use the egg machine. # visitors may try it
+F Companies are still afraid of the museum. # now call Sand themselves
+N Children do not have to pay for the tour.
+
+#L B1 ECL | The woman who swims with a letter
+Presenter: Today I'm talking to Joan Whitlock. Joan, you're a postwoman, but you don't use a bike or a van. How do you deliver the letters?
+Joan: In summer I swim! I work on the Holm Lakes. There are fourteen small islands, and only some of them have a bridge.
+Presenter: You swim with the letters? Don't they get wet?
+Joan: I've got a waterproof bag. It's orange, and I pull it behind me on a rope. In eleven years, I've lost only one postcard, and it said "Wish you were here"!
+Presenter: Isn't there a boat?
+Joan: Of course there is. I use it from October to May, and when there are heavy parcels. But the engine's loud, and it frightens the birds. One day it was broken, and I had a letter from a hospital for old Mr Finch. I knew that he was waiting for it. So I took off my shoes and swam. It was only 300 metres.
+Presenter: And was it good news?
+Joan: Yes! He gave me a towel and a glass of whisky, at ten in the morning. After that, I did it more often.
+Presenter: What did your boss say?
+Joan: At first she said that it was against the rules. She looked for the rule for a week, but she couldn't find it. There's one about dogs and one about ladders, but nothing about swimming. Now I just have to wear a bright cap, so that the boats can see me.
+Presenter: How far do you swim every day?
+Joan: About two and a half kilometres, but not all at once. I walk across each island, talk to the people and go back into the water on the other side. The whole tour takes me four hours.
+Presenter: You must be very fit.
+Joan: I eat a lot! Nearly every house gives me cake. I've put on five kilos since I started swimming.
+Presenter: And what do the people on the islands think about it?
+Joan: They like it, I think. When I came by boat, I put the letters into the box and left. Now I arrive wet and cold, so they have to let me in. I know everything about them. I know who's ill and who isn't talking to whom.
+Presenter: Have you ever been in danger?
+Joan: Once, in a storm. I shouldn't have gone, and it was my own fault. I had to stay on the smallest island for a night, in a hut with three sheep. They were very warm, actually.
+Presenter: You're going to retire in two years. Who'll do the job then?
+Joan: They're looking for somebody, but there have been only two applications. One of them couldn't swim. The other one's my daughter, and she wants to do it with a paddle board!
+? Why does Joan not always use the boat? | It disturbs the animals. | It is too expensive. | She does not have a licence. # it frightens the birds
+? Why did she swim for the first time? | She wanted to bring somebody an important letter. | She had lost her bag. | It was a very hot day. # I knew that he was waiting for it
+? What does Joan say about the rules? | There was no rule about swimming. | She has to follow a rule about dogs. | Her boss changed them. # nothing about swimming
+? What does she have to do for her safety? | wear something that can be seen | swim with a colleague | stay near the boat # I just have to wear a bright cap
+? Why has she put on weight? | People give her cake. | She does less sport. | She drinks whisky. # Nearly every house gives me cake
+? What has changed since she started swimming? | She knows the people better. | People get their letters earlier. | People write more letters. # Now I arrive wet and cold, so they have to let me in
+? What does she say about the storm? | She made a mistake. | She was very cold. | Somebody saved her. # it was my own fault
+? What do we learn about her daughter? | She would like to have the job. | She cannot swim. | She lives on an island. # The other one's my daughter
+
+#L B1 Cambridge | Volunteers for the festival
+Organiser: Good evening, and thank you for coming. I'm Megan Doyle, and I'm responsible for the volunteers at the River Festival. I'll give you the most important information, and then you can ask questions.
+Organiser: The festival's on the last weekend in June, from Friday to Sunday. We're expecting nine thousand visitors a day, so we need about 250 helpers. Each of you will work for two days and have one day free. A shift's six hours long, with a break of half an hour.
+Organiser: There are three kinds of jobs. The first group works at the entrance and checks the tickets. The second group works at the information tent. For that, you should speak at least one foreign language. The third group is what we call the green team. They collect the cups and keep the place clean. It's hard work, but the green team always has the best party on Sunday night.
+Organiser: You'll get a T-shirt from us. It's purple this year, so nobody can say that they didn't see you. Please wear strong shoes, and bring something against the sun. Last year eleven people had to see the doctor because of the heat.
+Organiser: You can camp for free in the field behind the school. There are showers, but the water's cold. Meals are free, too. If you're a vegetarian, please tick the box on the form. Last time forty people forgot to do that, and then we had a lot of sausages and no more pasta.
+Organiser: Now the money. I'm sorry, but we can't pay you. But we'll give you back the cost of your bus or train ticket, up to twenty-five pounds. So please keep your tickets!
+Organiser: There's a training evening on the twelfth of June in the town library. It takes two hours, and you'll learn what to do in an emergency. If you can't come, you can't work at the festival. I'm afraid there are no exceptions.
+Organiser: One more thing. You mustn't sell your free ticket for the third day. Two people tried it last year, and we found out within an hour. You can give it to a friend, but you have to tell us the name.
+Organiser: The form's on our website. The password for the volunteers' page is "riverbank", all in small letters. Please fill it in by the fifteenth of May. If you have a problem, write to me, but don't call me, because my phone hasn't stopped ringing since January!
+? In which month is the festival? = (in) June # on the last weekend in June
+? How long is a shift? (hours) = six / 6 / six hours / 6 hours # A shift's six hours long
+? What must people at the information tent be able to speak? = (a) foreign language / (at least) one foreign language / foreign languages # at least one foreign language
+? What does the green team collect? = (the) cups # They collect the cups
+? What colour is the T-shirt this year? = purple # It's purple this year
+? Behind which building can the volunteers camp? = (the) school # in the field behind the school
+? What is the problem with the showers? The water is ___. = cold # the water's cold
+? Up to how many pounds will they pay for your journey? = 25 / twenty-five / twenty five / £25 / 25 pounds # up to twenty-five pounds
+? Where is the training evening? = (in) (the) (town) library / at the library / at the town library # in the town library
+? What is the password? = riverbank # The password for the volunteers' page is "riverbank"
+
+#L B1 LanguageCert | A flat with a history
+Woman: Come in, come in. Mind your head, the door's a bit low.
+Man: Thank you. Oh, what a view! You can see the whole harbour.
+Woman: That's why I bought it. I was thirty then, and I had no idea how much work it would be. The building's from 1790. It used to be a place where sails were made. This was one single room, forty metres long.
+Man: And who put up the walls?
+Woman: Me and my brother. He's a carpenter, luckily. We needed three years. For the first winter, I only had one warm room, and I slept in it with my boots on.
+Man: And now you'd like to rent it out. Can I ask why?
+Woman: I'm going to work in Oslo for two years. I don't want to sell it, I couldn't do that. I'm looking for somebody who understands old houses.
+Man: What do you mean by that?
+Woman: Well, it makes noises. When the wind comes from the east, the whole roof sings. The last person who looked at it ran away when he heard it. And you mustn't put anything heavy in the middle of the living room, because the floor's not strong there.
+Man: I've only got books and a piano.
+Woman: A piano! Then it'll have to stand against the wall, over there. How would you get it up here? The stairs are very narrow.
+Man: It's an electric one. I can carry it under my arm.
+Woman: Good! Do you play in the evenings? There's an old captain downstairs. He goes to bed at eight.
+Man: I play with headphones. Nobody hears anything. It's my neighbours who usually disturb me!
+Woman: The captain's very quiet. But he likes to have company. I have breakfast with him on Sundays. I haven't put that in the advertisement, but to be honest, I'd be happy if you could go on with it.
+Man: What does he eat?
+Woman: Fried herring. You'll get used to it.
+Man: I grew up on the coast. My grandfather was a fisherman. How much is the rent?
+Woman: Seven hundred and fifty, with heating. If you do the small repairs yourself, we can make it seven hundred.
+Man: I can hold a hammer, but I'm not your brother.
+Woman: That's all right. He's coming in spring anyway, to look at the roof. So what do you think?
+Man: Can I hear the roof before I decide?
+Woman: You're lucky. The wind's just changing.
+? What was the building used for in the past? | making things for ships | storing fish | teaching sailors # a place where sails were made
+? Who helped the woman with the walls? | a member of her family | the captain | a building company # Me and my brother
+? Why does she want to rent out the flat? | She is going to work abroad. | She needs money for the roof. | It has become too big for her. # I'm going to work in Oslo for two years
+? Why did the last person leave? | He was afraid of the noise. | The rent was too high. | He did not like the captain. # The last person who looked at it ran away when he heard it
+? Why is the man's piano not a problem? | It is light and quiet. | He is going to sell it. | He plays it only in the morning. # I can carry it under my arm
+? What would the woman like the new person to do? | spend time with the captain | cook for the captain every day | talk to the captain about ships # I'd be happy if you could go on with it
+? How can the man pay less? | by doing small repairs | by paying for the heating himself | by staying for two years # If you do the small repairs yourself, we can make it seven hundred
+? What does the man want to do at the end? | listen to the roof | meet the captain | talk to the brother # Can I hear the roof before I decide?
+
+#L B1 Origó | The bread that travels
+Presenter: In our series about unusual objects, we've got a guest today who has brought a jar with him. Erik Lund, what's in it?
+Erik: It's alive, so please don't shake it! It's sourdough. You use it to make bread. This one's 131 years old.
+Presenter: How can it be so old?
+Erik: You take some of it out and bake with it, and you feed the rest with flour and water. If you do that every week, it lives for ever. My great-grandmother started it in 1894, on a farm in the north of Norway.
+Presenter: And your family has fed it ever since?
+Erik: Yes. When my grandparents went to America, they took it with them. They dried it on a piece of cloth, and my grandmother wore the cloth around her neck on the ship. She thought that somebody might steal it. In Chicago they put it into water, and after three days it was awake again.
+Presenter: What a story! Were there times when it almost died?
+Erik: Several. The worst was in 1987. My mother was in hospital, and my father threw it away. He thought that it was old yoghurt.
+Presenter: Oh no! What happened then?
+Erik: My mother's a clever woman. She'd given some of it to a neighbour the year before. So we got it back. Since then, there's a rule in our family: at least five people in different towns must have a jar.
+Presenter: So how many jars are there now?
+Erik: That's difficult to say. I send a little bit to everybody who writes to me. I put it into an envelope with instructions. I stopped counting at two thousand. There's one at a research station in Antarctica, and a school in Kenya sent me photos of their first loaf.
+Presenter: Do you ask for money?
+Erik: No, only for a photo and a stamp. My wife says that I'm the worst businessman in the world.
+Presenter: Does the bread taste the same everywhere?
+Erik: No, and that's the interesting thing. The dough changes with the air and the flour. The bread from Kenya tastes a little sweeter, they told me. A scientist from Bergen has compared forty of them. After about a month in a new place, every dough's different.
+Presenter: So it's not really your great-grandmother's dough any more?
+Erik: My daughter asked me the same thing. I said, well, you've got her nose, and you've never been to a farm in your life. But it's still her nose.
+Presenter: May I smell it?
+Erik: Of course. It smells better than it looks.
+? What did Erik bring? | something for making bread | very old yoghurt | flour from Norway # You use it to make bread
+? What does the dough need? | regular food | a warm oven | a lot of salt # you feed the rest with flour and water
+? How did the dough get to America? | dry, on a piece of cloth | in a jar with water | in a letter # They dried it on a piece of cloth
+? What happened in 1987? | Erik's father made a mistake. | Erik's mother forgot to feed it. | A neighbour stole it. # He thought that it was old yoghurt
+? What is the family's rule? | Several people must have some of it. | Nobody may give it away. | Only women may look after it. # at least five people in different towns must have a jar
+? What does Erik want from people who write to him? | a picture and a stamp | money | their own recipe # only for a photo and a stamp
+? What did the scientist find out? | The dough becomes different in a new place. | All forty doughs were the same. | The dough from Kenya was the oldest. # After about a month in a new place, every dough's different
+? What does Erik want to say with the example of his daughter? | Something can change and still belong to the family. | His daughter looks like her mother. | His daughter should visit the farm. # But it's still her nose
+
+#L B1 BME | Night bus number nine
+Presenter: It's half past two in the morning, and I'm sitting on night bus number nine. The driver's name is Gloria Mensah. Gloria, how long have you been driving at night?
+Gloria: For sixteen years. Before that, I drove in the daytime for a year, but I didn't like it. Too much traffic, and nobody says hello.
+Presenter: And at night they do?
+Gloria: Oh yes. At night, everybody wants to talk. First there are the young people who come from the clubs. They sing, and sometimes one of them's ill. I've got a bucket under my seat. Around three, the nurses get on. They don't say much. And at half past four the bakers and the cleaners come. So I see the end of one day and the beginning of the next one in the same bus.
+Presenter: Aren't you afraid sometimes?
+Gloria: My husband's more afraid than I am. There was only one bad night, about nine years ago. A man was shouting at a girl, and he wouldn't stop. So I stopped the bus, turned off the engine and said, "We're not moving until this gentleman gets off." There were fifteen people on the bus. They all stood up, one after another. He got off very quickly.
+Presenter: You're famous for your blankets. Tell us about them.
+Gloria: That started in the cold winter, seven years ago. There was a man who took my bus every night, from the first stop to the last and back again. He had no home, and the bus was warm. I'm supposed to throw people out at the last stop. But it was minus twelve! So I brought him a blanket from home. After that, passengers began to bring more. I've got a whole box full now.
+Presenter: Did you get into trouble?
+Gloria: I got a letter from the company. And then I got a second letter that said that I should forget the first one. I think that somebody's daughter was a passenger of mine.
+Presenter: And what happened to the man?
+Gloria: He drives the number four! He told me that he used to drive a lorry, so I helped him with the application. He's a better driver than me, but don't tell him.
+Presenter: What do you do when your shift's over?
+Gloria: I go home, make breakfast for my grandchildren and take them to school. Then I sleep. They think that everybody's grandmother goes to bed at nine in the morning.
+Presenter: Will you go on with this job?
+Gloria: Next year they want to have buses without drivers. They showed us one. It's very nice, and it never makes a mistake. I asked the engineer, "And where's the bucket?"
+? How long has Gloria been driving at night? = (for) 16 years / (for) sixteen years / 16 / sixteen # For sixteen years
+? What does Gloria have under her seat? = (a) bucket # I've got a bucket under my seat
+? Which passengers get on at about three o'clock? = (the) nurses # Around three, the nurses get on
+? How many passengers were there on the bad night? = 15 / fifteen # There were fifteen people on the bus
+? What did passengers begin to bring? = (more) blankets # passengers began to bring more
+? How cold was it when she met the man without a home? (degrees) = minus twelve / minus 12 / -12 / minus twelve degrees / minus 12 degrees # But it was minus twelve
+? How many letters did she get from the company? = two / 2 # I got a second letter
+? What number is the bus that the man drives now? = (the) (number) four / (the) (number) 4 # He drives the number four
+? What did the man use to drive? = (a) lorry # he used to drive a lorry
+? Who does she make breakfast for? = (her) grandchildren # make breakfast for my grandchildren
+
+#L B1 ECL | Learning to fall
+Presenter: Most sports teachers show you how to stay on your feet. Karel Novotny does the opposite. He teaches people to fall. Karel, who comes to your courses?
+Karel: At the moment, my oldest pupil's 91. Most of them are over seventy. A fall can be very dangerous at that age, and many old people are so afraid of it that they don't go out any more. And if you don't go out, your legs get weaker, and then you really fall.
+Presenter: So what do you teach them?
+Karel: The first thing is not to be stiff. When we fall, we want to stop it with our hands, and then the arm breaks. I teach people to become soft and to roll, like a cat or a small child.
+Presenter: Where did you learn that yourself?
+Karel: I was a stuntman for twenty-two years. In films I fell off horses, roofs and trains, usually in a policeman's uniform. I've broken nine bones, but never one because of a simple fall in the street.
+Presenter: And how did you become a teacher?
+Karel: Because of my mother. She slipped in her kitchen when she was 78. She wasn't hurt badly, but afterwards she sat in her armchair for half a year. I put some mattresses in her living room, and we practised. She called me crazy. After a month, she fell down on purpose when the neighbours came, just to see their faces!
+Presenter: What happens in the first lesson?
+Karel: We don't fall at all. We sit on the floor and get up again. You'd be surprised how many people haven't done that for twenty years. Some of them laugh, and some of them cry. Falling only comes in the third week, and we do it on very thick mats.
+Presenter: Has anybody ever been hurt?
+Karel: One man, in six years. He was so happy after the lesson that he ran down the stairs. He forgot that there was one more step.
+Presenter: How do you know that it works?
+Karel: The university followed two hundred of my pupils for a year. They fell just as often as other people of their age. But they had only half as many injuries. And there was another result that nobody had expected: they went out more. They visited friends, they went dancing.
+Presenter: So the fear's more dangerous than the fall?
+Karel: Exactly. My mother's 89 now. She fell in the supermarket last month. She rolled over, got up and said to the people around her, "Three times a week, at the sports hall, and the first lesson's free."
+? What problem do many old people have? | They stay at home because they are afraid. | They do too much sport. | They do not like courses. # they don't go out any more
+? What do people usually do wrong when they fall? | They use their hands. | They roll. | They shout. # we want to stop it with our hands
+? What was Karel's job in the past? | He did dangerous things in films. | He was a policeman. | He was a doctor. # I was a stuntman for twenty-two years
+? Who was his first pupil? | his mother | a neighbour | another stuntman # Because of my mother
+? What do people do in the first lesson? | They get up from the floor. | They fall on mats. | They run down the stairs. # We sit on the floor and get up again
+? How was the man hurt? | in an accident after the lesson | when he was practising | because the mat was too thin # he ran down the stairs
+? What did the university find out? | Pupils were hurt less often. | Pupils fell less often. | Pupils were ill less often. # they had only half as many injuries
+? What was the surprising result? | The people became more active. | The people became friends. | The people slept better. # they went out more
+? What did Karel's mother do in the supermarket? | She advertised the course. | She asked for help. | She complained about the floor. # the first lesson's free

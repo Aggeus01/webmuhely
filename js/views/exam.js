@@ -106,7 +106,7 @@ function PracticeBox(box, best, user) {
                 return `<a class="lp-tile ${sc != null ? 'done' : ''}" href="#/exam/${x.id}">
                     <div class="d-flex justify-content-between align-items-start"><div class="lp-tile-icon"><i class="fa-solid ${XP_ICON[x.skill]}"></i></div>${levelBadge(x.level)}</div>
                     <div class="lp-tile-title">${esc(x.title)}</div>
-                    <p class="lp-tile-text">${esc(x.exam)} típus · ${x.parts[0].minutes} perc</p>
+                    <p class="lp-tile-text">${esc(x.exam)} típus · ${x.parts[0].minutes} perc${x.words ? ` · ${x.words} szó` : ''}</p>
                     ${sc != null ? `<div class="small text-success fw-bold"><i class="fa-solid fa-check me-1"></i>Legutóbb: ${sc}%</div>` : ''}</a>`;
             }).join('')}</div>` : '<div class="small text-muted">Ehhez a szinthez ebből még nincs feladat, hamarosan jön.</div>'}`;
         box.querySelectorAll('[data-xl]').forEach(b => b.addEventListener('click', () => { lv = b.dataset.xl; localStorage.setItem('lp_xp_level', lv); Draw(); }));
@@ -313,7 +313,7 @@ export function PartHtml(exam, p, i, st) {
             const K = done ? Key(st, p, j, it) : null;
             const ok = K ? v === K.a : null;
             return `<div class="lp-ex ${K ? (ok ? 'ok' : 'bad') : ''}"><div class="mb-1">${/^\[\d+\]$/.test(it.q) ? `<b>${esc(it.q)}</b> hely` : `<b>${j + 1}.</b> ${esc(it.q)}`}</div>
-                ${it.o.map((o, n) => `<label class="lp-opt ${K && n === K.a ? 'right' : ''}"><input type="radio" name="${esc(k)}" value="${n}" data-ans="${esc(k)}" ${v === n ? 'checked' : ''} ${done ? 'disabled' : ''}> ${it.o.length > 2 ? String.fromCharCode(65 + n) + ') ' : ''}${esc(o)}</label>`).join('')}
+                <div class="${it.o.every(o => o.length <= 24) ? 'lp-opts-row' : ''}">${it.o.map((o, n) => `<label class="lp-opt ${K && n === K.a ? 'right' : ''}"><input type="radio" name="${esc(k)}" value="${n}" data-ans="${esc(k)}" ${v === n ? 'checked' : ''} ${done ? 'disabled' : ''}> ${it.o.length > 2 ? String.fromCharCode(65 + n) + ') ' : ''}${esc(o)}</label>`).join('')}</div>
                 ${K && K.why ? `<div class="hint">${esc(K.why)}</div>` : ''}</div>`;
         }).join('');
     } else if (p.kind === 'pick') {

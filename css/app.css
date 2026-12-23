@@ -189,6 +189,8 @@ table.lp-table th { background: var(--ink-2); color: #fff; font-weight: 600; }
 .lp-opt:hover { background: #f1f3f5; }
 .lp-opt.right { background: #e6f6e9; font-weight: 600; }
 .lp-opt input { margin-right: 6px; }
+/* rovid valaszok egymas mellett: kevesebb gorgetes */
+.lp-opts-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); max-width: 900px; }
 .lp-result { border-top: 4px solid var(--ink-2); }
 .lp-result.pass { border-top-color: var(--green); }
 .lp-result.fail { border-top-color: var(--red); }

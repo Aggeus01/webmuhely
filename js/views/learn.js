@@ -174,7 +174,8 @@ const DRILL_OF = { 'g-word-order': 'mixed', 'g-to-be': 'to-be', 'g-present-simpl
 const GEN_OF = { 'g-word-order': 'mix-tenses', 'g-present-simple': 'ps', 'g-present-continuous': ['ps', 'pc'], 'g-past-simple': 'past',
     'g-present-perfect': ['pp', 'ppc', 'past'], 'g-future': ['will', 'going', 'futc', 'futp'], 'g-conditionals': 'mix-cond', 'g-passive': 'passive',
     'g-past-continuous': ['pastc', 'past'], 'g-past-perfect': ['pastp', 'past'], 'g-causative': ['caus', 'make'], 'g-wish': 'wish', 'g-future-more': ['futc', 'futp'],
-    'g-there-is': 'thereis', 'g-plural': 'plural', 'g-adverb': 'adverb', 'g-tags': 'tags', 'g-so-do-i': 'sodoi' };
+    'g-there-is': 'thereis', 'g-plural': 'plural', 'g-adverb': 'adverb', 'g-tags': 'tags', 'g-so-do-i': 'sodoi',
+    'g-past-modals': 'pastmod', 'g-participle': 'participle', 'g-said-to': 'saidto', 'g-subjunctive': 'subj', 'g-inverted-if': 'invif', 'g-contrast': 'contrast', 'g-nominal': 'nominal' };
 const GramLink = (t) => Array.isArray(t) ? t[0] : t;
 
 function Grammar(main, m, head) {

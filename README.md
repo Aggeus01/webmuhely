@@ -146,6 +146,8 @@ Egyszeri beállítás:
 
 A próbavizsgák teljes forrása (válaszokkal) a privát mappában van. A teljes hosszúságúak a `teli/*.txt` fájlokban: a formátum a `tools/vizsga-szoveg.mjs` elején, a vizsgák szerkezete a `tools/vizsga-sablonok.mjs`-ben. Módosítás után: `node tools/vizsgakulcs.mjs <forrás-mappa> <kulcsok.sql>` – ez újragenerálja a `js/data/exams_list.js`-t és a `js/data/exams/` mappát (válaszok nélkül) és a kulcsok SQL-jét, amit újra le kell futtatni.
 
+A vizsgahosszú gyakorló feladatok (külön olvasás és hallás) forrása a `tools/gyakorlo/*.txt`; módosítás után: `node tools/gyakorlo.mjs` – ez újragenerálja a `js/data/practice/long/` mappát és a listáját.
+
 A vizsgagyakorló rövid feladatai, a nyelvtani és szókincs gyakorlók és az AI által készített feladatok megoldása továbbra is a böngészőben van: ezek gyakorlásra valók, és azonnal visszajeleznek.
 
 ## Automatikus éjszakai tartalomgyártás

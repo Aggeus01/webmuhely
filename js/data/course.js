@@ -49,6 +49,13 @@ export const STEPS = [
     { id: 'order', title: 'Szórend minden igeidőben (összefoglaló)', en: 'Word Order Review', lesson: 'g-word-order', topics: ['mix-tenses'], level: 'B2' },
     // C1
     { id: 'inversion', title: 'Inverzió és kiemelés', en: 'Inversion', lesson: 'g-inversion', topics: ['inversion'], level: 'C1' },
+    { id: 'pastmod', title: 'Kellett volna, nyerhettünk volna', en: 'Past Modals', lesson: 'g-past-modals', topics: ['pastmod'], level: 'C1', late: true },
+    { id: 'participle', title: 'Rövidítés igenévvel: Having finished…', en: 'Participle Clauses', lesson: 'g-participle', topics: ['participle'], level: 'C1', late: true },
+    { id: 'saidto', title: 'Azt mondják róla: He is said to…', en: 'Reporting Passive', lesson: 'g-said-to', topics: ['saidto'], level: 'C1', late: true },
+    { id: 'subj', title: 'Kötőmód: I suggest that he go', en: 'Subjunctive', lesson: 'g-subjunctive', topics: ['subj'], level: 'C1', late: true },
+    { id: 'invif', title: 'Ha, de if nélkül: Had I known', en: 'Inverted Conditionals', lesson: 'g-inverted-if', topics: ['invif'], level: 'C1', late: true },
+    { id: 'contrast', title: 'Ellentét: despite, whereas, unless', en: 'Contrast and Condition', lesson: 'g-contrast', topics: ['contrast'], level: 'C1', late: true },
+    { id: 'nominal', title: 'Hivatalos stílus: igéből főnév', en: 'Nominalisation', lesson: 'g-nominal', topics: ['nominal'], level: 'C1', late: true },
     { id: 'all', title: 'Nagy összefoglaló: minden szerkezet vegyesen', en: 'Grand Review', lesson: 'g-word-order', topics: ['mix-all'], level: 'C1' },
 ];
 export const COURSE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];

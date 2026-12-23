@@ -38,7 +38,7 @@ export const FORMATS = {
 
 // ahol a leiras a keszseg osszes szovegere ad hosszt (ECL): [olvasas tol, ig, hallas tol, ig]
 export const TOTALS = { 'ECL A2': [400, 600, 400, 600], 'ECL B1': [500, 700, 500, 700], 'ECL B2': [800, 1000, 800, 1000], 'ECL C1': [1200, 1300, 1200, 1500],
-    'Cambridge B2': [1700, 2000, 1000, 2200], 'Cambridge C1': [2550, 3000, 1200, 2600] };
+    'Cambridge B2': [1550, 1850, 1000, 2200], 'Cambridge C1': [2350, 2900, 1200, 2600] };
 
 const MAX3 = ' Röviden válaszolj, angolul, legfeljebb 5 szóval, a szövegben szereplő szavakkal.';
 export const TEXTS = {

@@ -1,0 +1,222 @@
+#R A2 ECL | The clock that was always wrong
+In the middle of our village there is a church with a big clock. For as long as I can remember, this clock was seven minutes fast. Everybody in the village knew it. If the clock showed ten o'clock, it was really seven minutes to ten. Nobody ever missed the bus, because we all had seven more minutes than we thought.
+
+Last spring a new teacher, Mr Dunn, came to the village. He was very surprised. "Why does nobody repair it?" he asked. He collected money from the people, and he called an expert from the city. The man worked for two days. When he left, the clock showed exactly the right time.
+
+The next morning was terrible. My father missed his train. The children were late for school, and the baker burnt forty loaves of bread. Old Mrs Pratt arrived at the doctor's when he was already having lunch. Everybody was angry with Mr Dunn, and he could not understand it. "But now it is right!" he said.
+
+A week later, there was a meeting in the pub. People talked for three hours. Some of them wanted to change their lives and get up earlier. But most people liked their old clock better. In the end Mr Dunn stood up. "I have learned something," he said. "A clock is good if it helps people."
+
+The next night somebody climbed up to the clock with a lamp. Nobody knows who it was. But in the morning the clock was seven minutes fast again, and my father caught his train. Mr Dunn came to school with dirty hands, and he smiled all day.
+
+If you ever visit our village, you will see a small sign at the bus stop. "Dear visitors," it says, "please do not believe our clock. We do."
+? What was special about the clock? | It did not show the right time. | It was very old. | It had no numbers. # this clock was seven minutes fast
+? Why did nobody miss the bus? | They had more time than the clock showed. | The bus was always late. | They lived near the bus stop. # we all had seven more minutes than we thought
+? What did Mr Dunn do? | He found somebody to repair the clock. | He repaired the clock himself. | He bought a new clock. # he called an expert from the city
+? How long did the expert work? | two days | three hours | a week # The man worked for two days
+? What happened to the baker? | He burnt his bread. | He missed his train. | He sold too much bread. # the baker burnt forty loaves of bread
+? What did most people want at the meeting? | the old time | a new teacher | a new clock # most people liked their old clock better
+? Who probably changed the clock again? | Mr Dunn | the writer's father | the expert # Mr Dunn came to school with dirty hands
+T Mrs Pratt was late for the doctor. # when he was already having lunch
+F The meeting was in the church. # there was a meeting in the pub
+N The expert's work was very expensive.
+
+#R A2 Cambridge | Three thousand kilometres on a horse
+Lucia Romero is a vet from Argentina. When she was 27, she wanted to visit her brother in the north of the country. Most people take a plane, and the flight takes four hours. Lucia took her horse, and it took her seven months.
+
+"I was working too much," she says. "I saw animals all day, but I never had time for my own horse, Canela. So I left my job, sold my car and bought a tent."
+
+In the first weeks everything hurt. Lucia rode about twenty kilometres a day, and she often walked next to Canela, because she did not want to make her tired. At night she slept in her tent or on farms. She never paid with money. She looked at the farmers' cows and sheep, and they gave her food and a bed. "In one village I worked for three days," she laughs. "Everybody brought me an animal. A little girl brought me her toy rabbit. He had a broken ear."
+
+The most dangerous part was a big river. There was no bridge, and the water was high after the rain. Lucia waited for nine days. Then an old man showed her a place where they could cross. He did not want anything for his help. He only asked her to write to him when she arrived, and she did.
+
+In December she finally saw her brother's house. He was standing at the gate with his three children. The youngest one had never met her aunt before. She looked at Lucia, and then she looked at Canela. "Can the horse stay?" she asked.
+
+Both of them stayed. Lucia works as a vet there now, but only four days a week. On the other days, she and Canela go out together. "We don't go far," she says. "We are not in a hurry any more."
+? How did Lucia travel? | on a horse | by plane | by car # Lucia took her horse
+? Why did she leave her job? | She had no time for her horse. | She did not like animals any more. | She did not earn enough. # I never had time for my own horse
+? How did she pay for her food? | with her work | with the money for her car | She did not have to do anything. # She looked at the farmers' cows and sheep
+? What did the little girl bring? | a toy | a rabbit that was ill | some food # A little girl brought me her toy rabbit
+? What did Lucia do at the river? | She waited for nine days. | She built a bridge. | She went back. # Lucia waited for nine days
+? What did the old man want from Lucia? | a letter | money | a photo # He only asked her to write to him when she arrived
+? What does Lucia do now? | She works, but not every day. | She travels all the time. | She looks after her brother's children. # only four days a week
+T Lucia arrived in December. # In December she finally saw her brother's house
+F She rode all day and never walked. # she often walked next to Canela
+N Lucia's brother is a farmer.
+
+#R A2 ECL | How to live with four grandparents
+My name is Finn, and I am fifteen. In our house there are eight people: my parents, my sister, me and all my four grandparents. My friends think that this is crazy. Sometimes I think so, too.
+
+It started three years ago. Grandma Betty fell down the stairs and broke her leg. She and Grandpa Jim came to us for a month. Then my other grandparents, who live in Spain, said, "That's not fair! We want to see the children, too!" So they came as well. Nobody ever went home.
+
+There are good and bad things about it. We have two bathrooms, and in the morning there is always somebody in them. My Spanish grandmother, Abuela Carmen, gets up at five and sings. Grandpa Jim cannot hear well, so the television is very loud. And everybody asks me about my homework. When I get a bad mark, I have to explain it six times!
+
+But the food is wonderful. Grandma Betty makes the best apple pie, and Abuela Carmen cooks rice with fish. They never cook on the same day, because they do not agree about garlic. Grandpa Jim taught me to repair bikes, and Abuelo Luis teaches me chess. He does not speak much English, and Grandpa Jim does not speak Spanish, but they play cards together every evening. They shout a lot, and each of them thinks that the other one is cheating.
+
+Last month I had a problem at school. I did not want to talk about it. I sat in the garden, and one after another they came out. Nobody asked me anything. Betty brought me pie, Carmen brought me rice, and the two grandfathers sat down next to me with their cards. "We need a third man," said Grandpa Jim. After an hour I felt much better.
+
+I will probably never have a quiet house. But I will never have an empty one, either.
+? How many people live in Finn's house? | eight | six | four # In our house there are eight people
+? Why did Betty and Jim come at first? | Betty was hurt. | Their house was too small. | They wanted to see the children. # broke her leg
+? What is the problem in the morning? | The bathrooms are busy. | There is no breakfast. | Finn gets up late. # there is always somebody in them
+? Why is the television loud? | Jim does not hear well. | Carmen is singing. | The house is very big. # Grandpa Jim cannot hear well
+? What do the grandmothers have different opinions about? | cooking | Finn's homework | music # they do not agree about garlic
+? What does Finn learn from Luis? | a game | Spanish cooking | repairing bikes # Abuelo Luis teaches me chess
+? What did the grandparents do when Finn had a problem? | They kept him company. | They asked him a lot of questions. | They went to his school. # the two grandfathers sat down next to me
+T Jim and Luis play cards every day. # they play cards together every evening
+F Luis speaks English very well. # He does not speak much English
+N Finn's sister is older than him.
+
+#R A2 Cambridge | The bakery with one kind of bread
+There is a bakery in Lyon that sells only one kind of bread. There are no cakes, no rolls and no coffee. There is just one big, round, brown loaf. It costs six euros, and every morning a hundred people wait for it in the street.
+
+The baker's name is Hélène Roux. She is 51, and she worked in a bank for twenty years. She was good at her job, but she did not sleep well. One night she got up at two o'clock and baked a loaf of bread, because she had nothing better to do. She slept wonderfully after that. So she did it again the next night, and the night after that. Soon she had so much bread that she gave it to all her neighbours.
+
+"One day a neighbour put some money in my letter box," says Hélène. "I gave it back to him. The next day it was there again, with a note: Please bake for me." Three months later, she left the bank and rented a small shop. It is so small that only two customers can stand in it.
+
+Many people have asked her why she does not make other things. "I am still learning to make this one," she always answers. She bakes 150 loaves a day, and not more. When they are sold, usually at about ten o'clock, she closes the shop and goes home.
+
+There is one rule: each person can buy only one loaf. Last year the mayor wanted five for a dinner. Hélène said no. The mayor was a little angry, but he came back the next day with his wife and his three children, and each of them bought one.
+
+And there is always one loaf that is not for sale. It lies on a chair next to the door. If somebody has no money, he or she can just take it. "It has never been there in the evening," says Hélène, "and nobody has ever taken it twice in one week."
+? What can you buy in the bakery? | only one kind of bread | bread and cakes | rolls and coffee # sells only one kind of bread
+? Why did Hélène start baking at night? | She could not sleep. | She was hungry. | She needed money. # she did not sleep well
+? What did the neighbour want? | bread | a job | his money back # Please bake for me
+? Why does she not make other kinds of bread? | She wants to make this one better. | Her shop is too small. | People do not ask for them. # I am still learning to make this one
+? When does she usually close the shop? | in the morning | at lunchtime | in the evening # usually at about ten o'clock
+? How did the mayor get his five loaves? | He brought his family. | He paid more. | He asked Hélène's neighbours. # with his wife and his three children
+? Who is the bread on the chair for? | people without money | the mayor | Hélène's family # If somebody has no money
+T Two customers can be in the shop at the same time. # only two customers can stand in it
+F Hélène did not do her work at the bank well. # She was good at her job
+N Hélène wants to open a second shop.
+
+#L A2 ECL | Looking after a house
+Woman: Hi, Kevin. Thank you for looking after our house next week!
+Kevin: No problem, Mrs Reed. When are you leaving?
+Woman: On Saturday morning, very early. We're coming back on the Sunday after that, so it's eight days.
+Kevin: And where are you going?
+Woman: To Portugal. My sister's getting married there. Now, here are the keys. The big one's for the front door, and the small one's for the letter box.
+Kevin: OK. And what do I have to do?
+Woman: First, the fish. Give them a little food every day, but not too much. The last person gave them the whole box in one day!
+Kevin: Oh dear!
+Woman: The plants in the kitchen need water on Monday and Thursday. You don't have to do anything in the garden. It's going to rain.
+Kevin: Can I use the swimming pool?
+Woman: Of course, but please don't bring all your friends. One or two are fine.
+Kevin: Great. What about the letters?
+Woman: Just put them on the table in the hall. If there's a parcel, please open it. It's medicine for the cat, and it has to go into the fridge.
+Kevin: The cat? You didn't tell me about a cat!
+Woman: Didn't I? He's coming with us, don't worry. He hates it, but he can't stay alone.
+Kevin: And if I have a problem?
+Woman: You can call me at any time. My number's on the fridge. Oh, and there's a pizza in the freezer for you!
+? Why is the family going to Portugal? | for a wedding | for a birthday | for work # My sister's getting married there
+? How long will they be away? | eight days | a weekend | two weeks # so it's eight days
+? What is the small key for? | the letter box | the front door | the garage # the small one's for the letter box
+? What did the last person do wrong? | He gave the fish too much food. | He forgot the fish. | He lost the key. # The last person gave them the whole box in one day
+? When do the plants need water? | on Monday and Thursday | every day | on Saturday and Sunday # need water on Monday and Thursday
+? What does Mrs Reed say about the pool? | Kevin can bring one or two friends. | Kevin must clean it. | Nobody may use it. # One or two are fine
+? What is in the parcel? | something for the cat | food for the fish | a present # It's medicine for the cat
+? Where will the cat be? | with the family | with Kevin | alone in the house # He's coming with us
+
+#L A2 Cambridge | The walking tour
+Guide: Good morning, everybody, and welcome to our walking tour. My name's Rosa. The tour takes two and a half hours, and we'll have a short break in the middle.
+Guide: We're standing in front of the old town hall. It was built in 1720. If you look up, you can see a small door next to the clock. Every day at twelve, a wooden bear comes out of this door and rings the bell. We'll come back here at the end, so you'll see it.
+Guide: From here we'll walk to the river. There's a famous bridge with forty statues on it. Please touch the foot of the lion! People say that it brings luck.
+Guide: After that, we'll visit the glass market. You can buy small presents there, but please don't buy anything at the first shop. It's twice as expensive as the others!
+Guide: At eleven we'll have our break at Café Mozart. A coffee and a piece of cake are included in your ticket. The nut cake is my favourite.
+Guide: Then we'll go up to the castle. There are 200 steps. If you can't walk up, there's a small bus, and it costs two euros. From the castle, you can see the whole city, and on a clear day even the mountains.
+Guide: It's going to be hot today, so please drink enough water. And stay together, please. Look for my yellow umbrella if you get lost. Are you ready? Then let's go!
+? How long is the tour? (hours) = 2.5 / two and a half / 2 and a half / 2,5 / two and a half hours / 2.5 hours # two and a half hours
+? What animal comes out of the door at twelve? = (a) (wooden) bear # a wooden bear comes out of this door
+? How many statues are there on the bridge? = 40 / forty # a famous bridge with forty statues
+? Which part of the lion should you touch? = (the / its) foot # Please touch the foot of the lion
+? Which shop at the glass market is expensive? = (the) first (shop) / (the) first (one) # please don't buy anything at the first shop
+? What kind of cake does Rosa like best? = nut / nut cake / (the) nut cake # The nut cake is my favourite
+? How many steps are there to the castle? = 200 / two hundred # There are 200 steps
+? How much is the bus? = 2 euros / two euros / 2 / €2 # it costs two euros
+? What colour is Rosa's umbrella? = yellow # Look for my yellow umbrella
+
+#L A2 ECL | A job interview
+Mr Stone: Good afternoon. Please sit down. You're Ella Marsh, aren't you?
+Ella: Yes, that's right.
+Mr Stone: You'd like to work in our garden centre. Why?
+Ella: I love plants. I've got more than fifty in my room! And I'd like to be outside. I've worked in an office for two years, and I never see the sun.
+Mr Stone: Have you ever worked with customers?
+Ella: Yes, I sold ice cream in the summer when I was a student. I liked it, but some people couldn't decide for ten minutes.
+Mr Stone: That happens here, too! Can you drive a van? We sometimes take trees to people's houses.
+Ella: I can drive a car, but I've never driven a van. I'd like to learn it.
+Mr Stone: That's fine. Can you work on Saturdays?
+Ella: Yes, but not on Sundays. I play in a basketball team, and we have our matches then.
+Mr Stone: We're closed on Sundays. Now, I've got a little test for you. What's wrong with this plant?
+Ella: Let me see. The leaves are yellow, and it's very wet. I think that it's had too much water. And it needs a bigger pot.
+Mr Stone: Very good! The last person wanted to give it more water. Do you have any questions?
+Ella: Yes. How much holiday do I get?
+Mr Stone: Twenty-five days a year. But not in April and May, because we're very busy then.
+Ella: That's all right.
+Mr Stone: When can you start?
+Ella: On the first of March.
+Mr Stone: Wonderful! Then I'll see you in March. Please bring some old boots!
+? Why does Ella want to change her job? | She wants to work outside. | She wants more money. | She does not like her boss. # I'd like to be outside
+? What did Ella do when she was a student? | She sold ice cream. | She worked in an office. | She drove a van. # I sold ice cream in the summer
+? What can Ella not do yet? | drive a van | drive a car | talk to customers # I've never driven a van
+? What does Ella do on Sundays? | She does sport. | She works. | She buys plants. # I play in a basketball team
+? What is the plant's problem? | It has had too much water. | It needs more water. | The pot is too big. # it's had too much water
+? When can the workers not go on holiday? | in spring | in summer | in winter # But not in April and May
+? When is Ella going to start? | on 1 March | on 1 May | next week # On the first of March
+? What should she bring? | boots | a plant | her papers # Please bring some old boots
+
+#L A2 Cambridge | A phone call from the ship
+Lucas: Hello, Mum! Can you hear me?
+Mother: Lucas! Yes, but it's very noisy. Where are you?
+Lucas: I'm on the ship, on deck. The wind's strong today. We left Hamburg four days ago.
+Mother: And how's your new job?
+Lucas: It's hard! I get up at five, and I help the cook. There are twenty-two people on the ship, and they're always hungry. Yesterday I peeled ninety potatoes!
+Mother: You never peeled one potato at home! Are you ill? Is the ship moving a lot?
+Lucas: On the first two days I couldn't eat anything. But I'm fine now. The captain gave me some ginger, and it helped.
+Mother: That's kind of him.
+Lucas: It's a woman, Mum! Captain Berg. She's been at sea for thirty years.
+Mother: Really? And do you have a nice room?
+Lucas: It's tiny. I share it with a man from the Philippines. His name's Paolo, and he's teaching me to play the guitar. We've got only one window, and it's round.
+Mother: Have you seen any whales?
+Lucas: Not yet, but I saw some dolphins this morning. They swam next to us for half an hour.
+Mother: How lovely! When will you be in New York?
+Lucas: Next Tuesday, if the weather's good. We'll have two days there. I want to buy a present for Emma.
+Mother: And when will you be home?
+Lucas: At the end of November. So I'll be there for Grandpa's birthday.
+Mother: He'll be so happy. Lucas? Lucas, can you still hear me?
+? How long has Lucas been on the ship? | four days | two days | a week # We left Hamburg four days ago
+? What is his job? | He works in the kitchen. | He cleans the rooms. | He plays music. # I help the cook
+? What was the problem at the beginning? | He was ill. | He was afraid of the captain. | He got up late. # I couldn't eat anything
+? What do we learn about the captain? | She is a woman. | She is thirty years old. | She comes from the Philippines. # It's a woman, Mum
+? What is Paolo teaching Lucas? | the guitar | a language | cooking # he's teaching me to play the guitar
+? What has Lucas seen? | dolphins | whales | other ships # I saw some dolphins this morning
+? How long will they stay in New York? | two days | a week | one day # We'll have two days there
+? When is Lucas coming home? | in November | in December | next Tuesday # At the end of November
+
+#L A2 ECL | Lost at the airport
+Officer: Good evening. How can I help you?
+Woman: I can't find my son! He's six. We were buying a sandwich, and suddenly he wasn't there.
+Officer: Please stay calm. We'll find him. What's his name?
+Woman: Toby. Toby Mills.
+Officer: What does he look like?
+Woman: He's got short red hair, and he's quite small. He's wearing a yellow jacket and blue trousers. And he's carrying a toy elephant.
+Officer: Where did you see him last?
+Woman: At the café near gate 20. That was ten minutes ago.
+Officer: Does he know his phone number?
+Woman: He knows our address, but not the number.
+Officer: What does he like? Children often go to things that they find interesting.
+Woman: He loves planes. And dogs.
+Officer: Dogs! We've got two police dogs at gate 26. Wait, I'll call my colleague. Hello, Sam? Have you seen a little boy with red hair? You have? And what's he doing? I see. Thank you!
+Woman: Is he there?
+Officer: Yes, he's sitting on the floor with our dog Rocky. He's given him his mother's sandwich.
+Woman: Oh, thank goodness! But our plane leaves in fifteen minutes!
+Officer: Don't worry. Your gate is next to theirs. Come with me, we'll take the little electric car.
+Woman: Toby will be angry that he missed the car.
+Officer: Then he can sit in the front when we bring you to the plane!
+? How old is Toby? = six / 6 # He's six
+? What colour is his hair? = red # He's got short red hair
+? What colour is his jacket? = yellow # He's wearing a yellow jacket
+? What toy does he have? = (a / an) (toy) elephant # he's carrying a toy elephant
+? Which gate was the café near? = (gate) 20 / (gate) twenty # At the café near gate 20
+? What does Toby love besides planes? = dogs # He loves planes. And dogs
+? What did he give the dog? = (his mother's) sandwich / (a / the) sandwich # He's given him his mother's sandwich
+? How many minutes do they have before the plane leaves? = 15 / fifteen / 15 minutes / fifteen minutes # our plane leaves in fifteen minutes
