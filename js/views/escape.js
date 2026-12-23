@@ -13,6 +13,7 @@ export const ROOMS = [
     { id: 'study', level: 'A1', title: "Grandpa's Study", hu: 'Nagypapa dolgozószobája', minutes: '10–15', text: 'Az ajtó zárva, a kulcs valahol a szobában van. Nagypapa angol üzeneteket hagyott neked. Olvasd el őket, keress, és juss ki!', load: () => import('../escape/study.js') },
     { id: 'cafe', level: 'A2', title: "Rosa's Kitchen", hu: 'Bezárva a kávézó konyhájában', minutes: '12–18', text: 'Elaludtál a konyhában, és Rosa rád zárta a kávézót. A kódot csak a papagája tudja, ő viszont sütiért beszél.', load: () => import('../escape/cafe.js') },
     { id: 'train', level: 'B1', title: 'The Night Train', hu: 'Bezárva egy hálókocsiban', minutes: '15–20', text: 'Rossz fülkében ébredsz, és kívülről rád zárták az ajtót. Egy nyomozónő hagyott neked segítséget, de nem könnyítette meg a dolgod.', load: () => import('../escape/train.js') },
+    { id: 'lab', level: 'B2', title: "The Inventor's Lab", hu: 'Egy eltűnt feltaláló laborja', minutes: '15–25', text: 'A vihar elvitte az áramot, és a vasajtó rád zárult. Indítsd újra a gépet, de előbb derítsd ki, ki lopta el a mikroszkóp lencséjét.', load: () => import('../escape/lab.js') },
 ];
 
 const Load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };

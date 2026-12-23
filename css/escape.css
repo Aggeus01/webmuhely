@@ -146,3 +146,18 @@
 .moving { animation: escRide 5s linear infinite; }
 @keyframes escRide { from { transform: translateX(0); } to { transform: translateX(-400px); } }
 @media (prefers-reduced-motion: reduce) { .moving, .blink { animation: none; } }
+/* B2: labor */
+.esc-svg :is(.sw-up, .lk-open, .has-lens, .cb-open, .gr-new, .voice, .lb-glow) { display: none; }
+.is-power :is(.sw-up, .lb-glow), .is-lock .lk-open, .is-lens .has-lens, .is-cab .cb-open, .is-run :is(.gr-new, .voice) { display: inline; }
+.is-power :is(.sw-dn, .lb-dark), .is-lens .no-lens, .is-cab .cb-shut, .is-got .gr-under, .is-run .gr-gap { display: none; }
+.rb-eyes { fill: #55666f; } .is-power .rb-eyes { fill: #2fb7d6; }
+.lb-lamp { fill: #7d8894; } .is-power .lb-lamp { fill: #fff3c9; }
+.is-run .gr-a { animation: escSpin 6s linear infinite; } .is-run .gr-b { animation: escSpin 4s linear infinite reverse; }
+@keyframes escSpin { to { transform: rotate(360deg); } }
+.is-run .lever { transform: translateY(26px); }
+.esc-sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; background: #55666f; border-radius: 10px; padding: 14px 10px; margin-bottom: 14px; }
+.esc-sw button { border: 0; background: none; color: #fff; font-weight: 600; font-size: 16px; padding: 0; }
+.esc-sw i { display: block; width: 44px; height: 92px; margin: 0 auto 6px; border-radius: 10px; background: #26313a; position: relative; }
+.esc-sw i::after { content: ''; position: absolute; left: 6px; right: 6px; height: 38px; top: 48px; border-radius: 7px; background: var(--c); transition: top .15s; }
+.esc-sw [aria-pressed="true"] i::after { top: 6px; box-shadow: 0 0 14px var(--c); }
+@media (prefers-reduced-motion: reduce) { .is-run :is(.gr-a, .gr-b) { animation: none; } }
