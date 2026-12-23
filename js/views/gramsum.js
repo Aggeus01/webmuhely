@@ -1,5 +1,5 @@
-// Nyelvtan roviden (#/summary/<sor>-<ido> vagy #/summary/if1): egyenlet, idovonal es negy ful
-// (12 igeido, kulon esetek, feltetelesek, mondatepitok). A rajzolt tanar vegigvezet rajta,
+// Nyelvtan roviden (#/summary/<sor>-<ido> vagy #/summary/if1): egyenlet, idovonal es hat ful
+// (12 igeido, kulon esetek, feltetelesek, mondatepitok, B2, C1). A rajzolt tanar vegigvezet rajta,
 // es ugyanazt mondja, ami a lapon olvashato. Minden cellatol gomb visz a reszletes leckehez es a gyakorlashoz.
 import { esc } from '../ui.js';
 import * as store from '../store.js';
@@ -17,7 +17,7 @@ import { unlockStep } from './course.js';
 
 const TN = { past: 'múlt', pres: 'jelen', will: 'jövő' };
 const Rich = (s) => esc(s).replace(/\{([^}]*)\}/g, '<em lang="en">$1</em>');
-const Sentence = (c) => c.parts.map(p => p.x).join(' ').replace(/([^.?!])$/, '$1.');
+const Sentence = (c) => c.parts.map(p => p.x).join(' ').replace(/ ’/g, '’').replace(/([^.?!])$/, '$1.');
 
 export function viewGramsum(main, key) {
     const { app, mine } = store.settingsNow(), user = store.currentUser();
@@ -46,7 +46,7 @@ export function viewGramsum(main, key) {
         if (c.to && on(c.to[2])) out.push(`<a class="btn btn-outline-secondary" href="${c.to[0]}"><i class="fa-solid fa-dumbbell me-2"></i>${esc(c.to[1])}</a>`);
         return out.length ? `<div class="gs-go">${out.join('')}</div>` : '';
     };
-    const Cell = (c, all) => c.parts.filter(p => all || p.col !== 'R' || c.tl?.voice === 'caus' || c.to).map(p => (['W', 'R', 'Q', 'D'].includes(p.col) || (tb.groups && !p.on) ? esc(p.x) : `<em${p.on ? ' class="on"' : ''}>${esc(p.x)}</em>`)).join(' ');
+    const Cell = (c, all) => c.parts.filter(p => all || p.col !== 'R' || c.tl?.voice === 'caus' || c.to).map(p => (['W', 'R', 'Q', 'D'].includes(p.col) || (tb.groups && !p.on) ? esc(p.x) : `<em${p.on ? ' class="on"' : ''}>${esc(p.x)}</em>`)).join(' ').replace(/ (<em[^>]*>)’/g, '$1’');
     const Table = () => {
         const Btn = (k, html) => `<button type="button" data-key="${k}" aria-pressed="${k === walk[i].key}">${html}</button>`;
         const grid = tb.groups
@@ -73,9 +73,9 @@ export function viewGramsum(main, key) {
             <p class="eq-hu"><b>${esc(c.hu)}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button></p>${c.tl ? timeline(c.tl) : ''}`;
         $('.gs-t').innerHTML = `<h3>${esc(c.name[0][0].toUpperCase() + c.name[0].slice(1))}</h3><p class="en" lang="en">${esc(c.name[1])}</p>
             <p>${Rich(c.swap)}</p><p>${Rich(c.when)}</p><p class="use">${Rich(c.use)}</p>
-            <div class="gs-ex"><b lang="en">${esc(c.ex[0])}</b><span>${esc(c.ex[1])}</span></div>${Links(c)}`;
+            <div class="gs-ex"><b lang="en">${esc(c.ex[0])}</b><span>${esc(c.ex[1])}</span>${c.ex2 ? `<b lang="en">${esc(c.ex2[0])}</b><span>${esc(c.ex2[1])}</span>` : ''}</div>${Links(c)}`;
         Table(); Controls();
-        setAiContext(`Nyelvtan röviden: ${c.name.join(', ')}`, `${Sentence(c)} ${c.swap} ${c.when} ${c.use} ${c.ex.join(' ')}`.replace(/[{}]/g, ''));
+        setAiContext(`Nyelvtan röviden: ${c.name.join(', ')}`, `${Sentence(c)} ${c.swap} ${c.when} ${c.use} ${[...c.ex, ...(c.ex2 || [])].join(' ')}`.replace(/[{}]/g, ''));
     };
     // a k. cella megmutatasa; mode: megszolal-e a tanar (kulonben csak felirja a tablara)
     const Go = async (k, mode = '') => {
