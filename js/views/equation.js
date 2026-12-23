@@ -2,10 +2,11 @@
 import { esc } from '../ui.js';
 import * as store from '../store.js';
 import { say } from '../voice.js';
+import { createSpeaker } from '../talk.js';
 import { logActivity } from '../activity.js';
 import { setAiContext } from '../ai.js';
 import { stepById } from '../data/course.js';
-import { EQ, EXTRA, EXCEPTIONS, AXES, COLS, eqById, tokens, english, hungarian, shortForm, meaning, tenseName, rowsOf, valid, makeTask, recognize } from '../data/equation.js';
+import { EQ, EXTRA, EXCEPTIONS, AXES, COLS, eqById, tokens, english, hungarian, shortForm, meaning, tenseName, rowsOf, valid, makeTask, recognize, pictureRows } from '../data/equation.js';
 
 // ---------- haladas: hany jo valasz van egy lepesben ----------
 const Key = () => 'lp_eq_v1_' + (store.currentUser()?.id || 'anon');
@@ -20,6 +21,7 @@ export async function eqState() {
     } catch (e) { /* halozat nelkul a helyi allapot marad */ }
     return st;
 }
+const Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const Done = (st, e) => (st[e.id] || 0) >= e.goal;
 
 // ---------- idovonal: hol van a cselekves hozzam kepest ----------
@@ -100,19 +102,73 @@ function mountBoard(el, board, { table = false, lines = true } = {}) {
     Draw();
 }
 
+// ---------- attekinto kep, soronkent vegigvezetve ----------
+const VOICE = 'lp_lesson_voice'; // ugyanaz a kapcsolo, mint a leckekben
+const NoTeacher = new Proxy({}, { get: () => () => {} }); // itt nincs rajzolt tanar, csak hang
+function mountPicture(el) {
+    const groups = pictureRows(), rows = groups.flatMap(g => g.rows);
+    const speaker = createSpeaker(NoTeacher, rows.map(r => r.text), { stepId: 'eqkep' });
+    let k = -1, voice = false, run = 0;
+    try { voice = localStorage.getItem(VOICE) === '1'; } catch (e) { /* */ }
+    const Box = (x, on) => `<span class="x${on ? ' on' : ''}${x ? '' : ' nil'}">${esc(x)}</span>`;
+    let n = 0;
+    el.className = 'eq-pic';
+    el.innerHTML = `<div class="g">${groups.map(g => `<h3>${esc(g.h)}</h3>${g.rows.map(r => `<button type="button" class="r" data-k="${n++}"><span>I</span>${Box(r.aux, r.cAux)}${Box(r.verb, r.cVerb)}<span>dinner</span><span class="m">${esc(hungarian(r.s))}</span></button>`).join('')}`).join('')}</div>
+        <div class="say"><div class="t" aria-live="polite"></div><div class="b"></div></div>`;
+    const t = el.querySelector('.t'), b = el.querySelector('.b');
+    const Rich = (x) => esc(x).replace(/\{([^}]*)\}/g, '<b>$1</b>');
+    const Draw = () => {
+        el.classList.toggle('walk', k >= 0);
+        el.querySelectorAll('.r').forEach((r, i) => { r.classList.toggle('cur', i === k); if (i === k) r.setAttribute('aria-current', 'step'); else r.removeAttribute('aria-current'); });
+        const r = rows[k], nm = r && tenseName(r.s), c = r ? r.cAux + r.cVerb : 0;
+        t.innerHTML = r ? `<p class="n"><b>${Cap(nm[0])}</b> ${nm[1]}${c ? `, ${c} csere` : ', innen indulunk'}</p><p>${Rich(r.text)}</p>` : '<p>Piros, amit kicseréltünk. Soronként egy vagy két dolog, a többi marad.</p>';
+        b.innerHTML = r ? `<button type="button" class="btn btn-outline-secondary" data-go="-1" ${k ? '' : 'disabled'}>Előző</button><button type="button" class="btn btn-lp" data-go="1">${k < rows.length - 1 ? 'Tovább' : 'Kész'}</button><button type="button" class="btn btn-outline-secondary v" data-voice="1" aria-pressed="${voice}"><i class="fa-solid fa-volume-${voice ? 'high' : 'xmark'} me-1"></i>Hang</button>`
+            : '<button type="button" class="btn btn-lp" data-go="1">Nézzük végig együtt</button>';
+    };
+    // kis kepernyon a magyarazat ala csuszo sort feljebb gorgetjuk
+    const Show = () => {
+        const cur = el.querySelector('.cur');
+        if (!cur) return;
+        const r = cur.getBoundingClientRect(), over = r.bottom + 8 - el.querySelector('.say').getBoundingClientRect().top, under = r.top - 74; // 74: a felso menu alatt
+        if (over > 0 || under < 0) window.scrollBy({ top: over > 0 ? over : under, behavior: 'instant' });
+    };
+    const Talk = async () => {
+        const my = ++run;
+        speaker.stop();
+        if (!voice || k < 0 || !('speechSynthesis' in window)) return;
+        const at = Date.now();
+        await speaker.play(k, k, true);
+        // hanggal magatol lep tovabb; ha a bongeszo nem szolalt meg, a tanulo lepteti
+        if (my === run && el.isConnected && k < rows.length - 1 && Date.now() - at > 1500) { k++; Draw(); Show(); Talk(); }
+    };
+    el.addEventListener('click', (e) => {
+        const x = e.target.closest('button');
+        if (!x) return;
+        if (x.dataset.voice) { voice = !voice; try { localStorage.setItem(VOICE, voice ? '1' : '0'); } catch (er) { /* */ } }
+        else if (x.dataset.k) k = Number(x.dataset.k);
+        else { const start = k < 0; k += Number(x.dataset.go); if (k >= rows.length) k = -1; if (start) el.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+        Draw(); Show(); Talk();
+        (x.dataset.voice ? b.querySelector('[data-voice]') : x.dataset.go ? b.querySelector(`[data-go="${x.dataset.go}"]:not(:disabled)`) || b.querySelector('.btn-lp') : x).focus({ preventScroll: true });
+    });
+    Draw();
+}
+
 // ---------- attekintes a nyelvtan oldal elejen ----------
 export function eqLanding(el, st) {
     const next = EQ.find(e => !Done(st, e)) || EXTRA.find(e => !Done(st, e)), begun = [...EQ, ...EXTRA].some(e => st[e.id]);
     const Row = (e, n) => `<li class="${Done(st, e) ? 'done' : e === next ? 'now' : ''}"><a href="#/course/${e.id}"><span class="n">${Done(st, e) ? '<i class="fa-solid fa-check" aria-label="Kész"></i>' : n}</span><span class="x"><b>${esc(e.ex)}</b>${esc(e.title)}</span><span class="s">${Done(st, e) ? 'Kész' : st[e.id] ? `${st[e.id]} / ${e.goal}` : ''}</span></a></li>`;
     el.innerHTML = `<p class="lp-gr-lead">Az angol mondat olyan, mint egy egyenlet. Egy helyen kicserélsz valamit, a többi marad, és máris egy másik igeidőben vagy.</p>
         ${next ? `<a class="btn btn-lp btn-lg" href="#/course/${next.id}">${begun ? 'Folytatom' : 'Kezdjük az elején'}: ${esc(next.ex)}</a>` : ''}
-        <h2>A végcél: az igeidők egyszeregye</h2>
+        <h2>Egy mondat, két doboz, tizenkét igeidő</h2>
+        <div id="eq_pic"></div>
+        <h2>Ugyanez táblában: az igeidők egyszeregye</h2>
         <p class="lp-gr-p">Három idő szorozva négy összerakással: ennyi az egész. Koppints egy mezőre, és nézd meg, mi cserélődik.</p>
         <div id="eq_top"></div>
         <h2>Így jutunk el odáig</h2>
         <ol class="eq-steps">${EQ.map((e, i) => Row(e, i + 1)).join('')}</ol>
         <h2>Amit külön nézünk meg</h2>
         <ol class="eq-steps">${EXTRA.map(e => Row(e, '')).join('')}</ol>`;
+    mountPicture(el.querySelector('#eq_pic'));
     mountBoard(el.querySelector('#eq_top'), { start: { voice: 'act', t: 'pres', a: 'cont', w: 0, v: 0, op: 0 }, opts: {}, axis: '' }, { table: true, lines: false });
 }
 
