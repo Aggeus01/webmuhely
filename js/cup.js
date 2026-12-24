@@ -8,6 +8,10 @@ import * as store from './store.js';
 import { esc, toast } from './ui.js';
 import { fairStart, fairEnd } from './fairplay.js';
 
+// a Haztomb a Szokirako szabalyaval pontozodik (max. 15 pont, legalabb 20 mp), igy a szerveren nem kell uj sor
+const RULE_OF = { blocks: 'wordbuild' };
+const LOCK_MIN = { escape: 60, blocks: 45 };    // ennyi perc mulva magatol lejar a segitok zarja
+
 export const gameEvent = (game, phase, pct) => document.dispatchEvent(new CustomEvent('lp:game', { detail: { game, phase, pct } }));
 
 export function initCup() {
@@ -16,9 +20,9 @@ export function initCup() {
         const { game, phase, pct } = e.detail || {};
         if (store.isDemo() || !store.currentUser()) return;
         if (phase === 'start') {
-            const r = round = { game, id: store.cupCall('cup_round_start', { p_game: game }).catch(() => null) };
+            const r = round = { game, id: store.cupCall('cup_round_start', { p_game: RULE_OF[game] || game }).catch(() => null) };
             // csak annak zarjuk le a segitoket, aki tenyleg bajnoki pontert jatszik
-            if (await r.id && round === r) fairStart(game === 'escape' ? 60 * 60000 : 15 * 60000, { dictionary: game === 'escape' });
+            if (await r.id && round === r) fairStart((LOCK_MIN[game] || 15) * 60000, { dictionary: game === 'escape' });
         } else if (phase === 'stop') { // a jatekos ugyanazon az oldalon maradva abbahagyta
             round = null; fairEnd();
         } else if (phase === 'end' && round && round.game === game) {

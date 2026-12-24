@@ -17,6 +17,7 @@ export const FEATURES = [
     { id: 'base', label: 'Sokjelentésű igék', icon: 'fa-sitemap', href: '#/base', paths: ['/base'], desc: 'get, take, make, put, go… minden jelentése' },
     { id: 'travel', label: 'Utazáshoz', icon: 'fa-suitcase-rolling', href: '#/travel', paths: ['/travel'], desc: 'kész mondatok úton: tanuld meg, vagy keresd ki magyarul' },
     { id: 'letters', label: 'Szókirakó', icon: 'fa-puzzle-piece', href: '#/letters', paths: ['/letters'], desc: 'összekevert betűkből rakd ki az angol szót, A1–C1' },
+    { id: 'blocks', label: 'Háztömb', icon: 'fa-city', href: '#/blocks', paths: ['/blocks'], desc: 'kockarakós szójáték: tölts ki sorokat, és tanulj szavakat' },
     { id: 'glossary', label: 'Szószedet', icon: 'fa-book', href: '#/glossary', paths: ['/glossary'], desc: 'a saját szavaid, magyaros kiejtéssel' },
     { id: 'review', label: 'Ismétlés', icon: 'fa-repeat', href: '#/review', paths: ['/review'], badge: 'due', desc: 'ami ma esedékes, hogy ne felejtsd el' },
     { id: 'gramsum', label: 'Nyelvtan röviden', icon: 'fa-table-cells', href: '#/summary', paths: ['/summary'], desc: 'minden igeidő egy lapon: mikor kell, mire jó, példával' },
@@ -87,7 +88,7 @@ export const MENU_GROUPS = [
             'journal'] },
     ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden lecke egy oldalon', feat: 'learn' } },
     { id: 'fun', label: 'Szórakozás', icon: 'fa-gamepad', hub: true, sections: [
-        { items: ['cup', 'escape', 'letters', 'reels', 'duel', 'teach'] },
+        { items: ['cup', 'blocks', 'escape', 'letters', 'reels', 'duel', 'teach'] },
     ] },
     { id: 'exam', label: 'Vizsga', icon: 'fa-award', sections: [
         { items: ['exams', 'sim', 'oral', 'selfpack', 'essay', 'predict', 'stress', 'placement'] },
