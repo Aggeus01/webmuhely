@@ -40,7 +40,7 @@ Priya wiped her face with the back of her hand.
 
 "*You do?*"
 
-"In ten years," said Priya slowly, "you're going to build this machine. Or I am. Or — we are. With Thatha's circuit. The one he made in Chennai in 1985. And you're going to use it. Not to call me now. To call me *before*. To call me on the fourteenth of September. And Thatha in 2036. By accident. Because the machine isn't very accurate at first." She swallowed. "Because if you don't — if nobody calls — then none of this happens. Thatha never writes the notebook. I never hear the voice. And the dam —"
+"In ten years," said Priya slowly, "you're going to build this machine. Or I am. Or — we are. With Thatha's circuit. The one he made in Chennai in 1985. And you're going to use it. Not to call me now. To call me *before*. To call me on the fourth of September. And Thatha in 2036. By accident. Because the machine isn't very accurate at first." She swallowed. "Because if you don't — if nobody calls — then none of this happens. Thatha never writes the notebook. I never hear the voice. And the dam —"
 
 The voice was very quiet for a long time.
 
