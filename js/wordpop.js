@@ -8,7 +8,7 @@ import { remindTomorrow } from './srs.js';
 import { verbOf } from './views/verbs.js';
 
 const pop = () => document.getElementById('lp_word_pop');
-let current = null;
+let current = null, told = 0;
 // jatek kozben (data-noai) a szokartya csak a szotarbol dolgozik, AI nelkul
 const AiOk = () => !store.isDemo() && !document.querySelector('[data-noai]');
 
@@ -17,7 +17,11 @@ export function hideWordPop() { pop().classList.remove('on'); current = null; }
 // word: a szo vagy kifejezes, context: a mondat amibol jott, rect: hova tegyuk
 export async function showWordPop(word, context = '', rect = null, source = '') {
     word = String(word).trim().replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, '');
-    if (!word || wordsLocked()) return;
+    if (!word) return;
+    if (wordsLocked()) {
+        if (Date.now() - told > 60000) { told = Date.now(); toast('Vizsga és verseny közben a szófordító pihen. Utána újra működik.', 4000); }
+        return;
+    }
     const hit = lookupWord(word);
     const ph = phoneticHu(word);
     current = {

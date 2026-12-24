@@ -4,6 +4,7 @@
 import * as store from '../store.js';
 import { esc, toast, levelBadge, wordCount } from '../ui.js';
 import { setAiContext } from '../ai.js';
+import { examLock, examUnlock } from '../fairplay.js';
 import { EXAMS, SKILL_HU, examsOf, loadExam, passRule } from '../data/exams.js';
 import { playScript, stopScript } from '../examvoice.js';
 import { PartHtml, WcHtml, HuWords, MAX_PLAYS, Score, isPass, RecordMistakes, EvalHtml, GradeOnServer } from './exam.js';
@@ -97,6 +98,8 @@ async function Resume(main, run) {
     const ph = Phases(exam);
     const cur = ph[run.phase];
     const Next = () => { run.phase++; run.phaseStart = Date.now(); SaveRun(run); Resume(main, run); };
+    if (cur.type === 'result') examUnlock();
+    else examLock(() => location.hash.startsWith('#/sim') && !!Load() && !Load().over);
     const aiBtn = document.getElementById('ai_btn');
     if (aiBtn) aiBtn.style.display = cur.type === 'result' ? '' : 'none';
     const Bar = (title, extra = '') => `<div class="lp-exam-bar"><div class="me-auto"><b>${esc(exam.title)}</b> ${levelBadge(exam.level)} <span class="small ms-2">${esc(title)}</span></div>${extra}
