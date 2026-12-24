@@ -155,7 +155,7 @@ function Intro(main, exam, st, Save) {
         <table class="table table-sm"><thead><tr><th>Rész</th><th>Készség</th><th class="text-end">Javasolt idő</th></tr></thead><tbody>
         ${exam.parts.map(p => `<tr><td>${esc(p.title)}</td><td>${SKILL_HU[p.skill]}</td><td class="text-end">${p.minutes} perc</td></tr>`).join('')}
         </tbody><tfoot><tr><th colspan="2">Összesen</th><th class="text-end">${exam.parts.reduce((s, p) => s + p.minutes, 0)} perc</th></tr></tfoot></table>
-        <div class="lp-tip"><b>Így működik:</b> az óra az indításkor elindul. A hallott szöveget legfeljebb ${MAX_PLAYS}-szer hallgathatod meg (kapcsold be a hangot). Ahol még nincs emberi felvétel, ott gépi hang szól. ${needsServer(exam) ? 'Vizsga közben nincs szófordítás és AI segítő, mint az igazin; a beadás után újra működnek. ' : ''}A válaszaid ebben a böngészőben mentődnek, így félbe is hagyhatod. A végén a <b>Beadás</b> gomb pontoz. Az írást és a szóbelit az AI értékeli. Tájékoztató sikerhatár: ${passText(exam)}.</div>
+        <div class="lp-tip"><b>Így működik:</b> az óra az indításkor elindul. A hallott szöveget legfeljebb ${MAX_PLAYS}-szer hallgathatod meg (kapcsold be a hangot). Ahol még nincs emberi felvétel, ott gépi hang szól. ${needsServer(exam) ? 'Vizsga közben nincs szófordítás és AI segítő, mint az igazin; a beadás után újra működnek. Ha kilépsz az ablakból, figyelmeztetést kapsz. ' : ''}A válaszaid ebben a böngészőben mentődnek, így félbe is hagyhatod. A végén a <b>Beadás</b> gomb pontoz. Az írást és a szóbelit az AI értékeli. Tájékoztató sikerhatár: ${passText(exam)}.</div>
         <button class="btn btn-lp btn-lg" id="lp_exam_start"><i class="fa-solid fa-play me-2"></i>Indítás</button>
         ${store.currentUser()?.role === 'admin' && exam.id !== 'x-ai' && exam.parts.some(p => p.script) ? '<button class="btn btn-outline-danger btn-lg ms-2" id="lp_exam_rec"><i class="fa-solid fa-microphone me-2"></i>Hallás felvétele emberi hanggal</button><div id="lp_exam_recbox" class="mt-3"></div>' : ''}
     </div></div>`;
@@ -182,7 +182,7 @@ function Run(main, exam, st, Save) {
     const clock = document.getElementById('lp_clock');
     // vizsga kozben nincs segitseg; a gyakorlo feladatoknal es beadas utan van
     if (st.submitted || !needsServer(exam)) examUnlock();
-    else examLock(() => !st.submitted && document.body.contains(clock));
+    else examLock(() => !st.submitted && document.body.contains(clock), secs => { AddAway(st, secs); Save(); });
     const Tick = () => {
         if (!document.body.contains(clock)) { clearInterval(timer); return; }
         if (st.submitted) { clock.textContent = 'Beadva'; return; }
@@ -439,6 +439,14 @@ export function Score(exam, st) {
     return { parts, skills, overall, pending, missing };
 }
 
+// hanyszor es mennyi idore hagyta el a vizsga ablakat
+export function AddAway(st, secs) { st.away = { n: (st.away?.n || 0) + 1, secs: (st.away?.secs || 0) + secs }; }
+export function AwayHtml(st) {
+    if (!st.away) return '';
+    const s = st.away.secs;
+    return `<div class="small text-muted mt-2"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i>Vizsga közben ${st.away.n} alkalommal léptél ki az ablakból, összesen ${s < 60 ? `${s} másodpercre` : `${Math.round(s / 60)} percre`}. Az eredmény akkor mutatja a valódi tudásodat, ha közben nem használtál segítséget.</div>`;
+}
+
 function DrawResult(exam, st) {
     const r = Score(exam, st);
     const { total: PASS, min } = passRule(exam);
@@ -454,7 +462,7 @@ function DrawResult(exam, st) {
         ${r.pending.length ? `<div class="lp-tip mt-3"><i class="fa-solid fa-robot me-1"></i>Még nincs értékelve: ${r.pending.map(p => esc(p.title)).join(', ')}. Görgess le, és nyomd meg az <b>Értékelés AI-val</b> gombot${store.isDemo() || !store.currentUser() ? ' (ehhez belépés és beállított AI kell)' : ''}.</div>` : ''}
         ${r.missing.length ? `<div class="lp-tip mt-3"><i class="fa-solid fa-triangle-exclamation me-1"></i>A megoldást most nem sikerült letölteni a szerverről, ezért ezek a részek még nincsenek pontozva: ${r.missing.map(p => esc(p.title)).join(', ')}. Frissítsd az oldalt később.</div>` : ''}
         ${st.server && st.server.recorded ? `<div class="small mt-2"><i class="fa-solid fa-shield-halved text-success me-1"></i>A feleletválasztós és beírós részeket a szerver pontozta és rögzítette (${st.server.score}%${st.server.attempts > 1 ? `, ${st.server.attempts}. beadásod ennél a vizsgánál` : ''}). A tanárod ezt az eredményt látja.</div>` : ''}
-        <div class="small text-muted mt-2">A rossz válaszokat pirossal jelöltem, mellettük a helyes megoldás. A nyelvhelyességi hibák a <a href="#/mistakes">Hibáim</a> oldalra is bekerültek.</div>
+        <div class="small text-muted mt-2">A rossz válaszokat pirossal jelöltem, mellettük a helyes megoldás. A nyelvhelyességi hibák a <a href="#/mistakes">Hibáim</a> oldalra is bekerültek.</div>${AwayHtml(st)}
     </div>`;
 }
 

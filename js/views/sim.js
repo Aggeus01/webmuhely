@@ -7,7 +7,7 @@ import { setAiContext } from '../ai.js';
 import { examLock, examUnlock } from '../fairplay.js';
 import { EXAMS, SKILL_HU, examsOf, loadExam, passRule } from '../data/exams.js';
 import { playScript, stopScript } from '../examvoice.js';
-import { PartHtml, WcHtml, HuWords, MAX_PLAYS, Score, isPass, RecordMistakes, EvalHtml, GradeOnServer } from './exam.js';
+import { PartHtml, WcHtml, HuWords, MAX_PLAYS, Score, isPass, RecordMistakes, EvalHtml, GradeOnServer, AddAway, AwayHtml } from './exam.js';
 import { runOral, CriteriaHtml } from './oral.js';
 import { ORAL_FORMATS } from '../data/oral.js';
 
@@ -99,7 +99,8 @@ async function Resume(main, run) {
     const cur = ph[run.phase];
     const Next = () => { run.phase++; run.phaseStart = Date.now(); SaveRun(run); Resume(main, run); };
     if (cur.type === 'result') examUnlock();
-    else examLock(() => location.hash.startsWith('#/sim') && !!Load() && !Load().over);
+    else examLock(() => location.hash.startsWith('#/sim') && !!Load() && !Load().over,
+        cur.type === 'block' && (secs => { AddAway(run.st, secs); SaveRun(run); }));
     const aiBtn = document.getElementById('ai_btn');
     if (aiBtn) aiBtn.style.display = cur.type === 'result' ? '' : 'none';
     const Bar = (title, extra = '') => `<div class="lp-exam-bar"><div class="me-auto"><b>${esc(exam.title)}</b> ${levelBadge(exam.level)} <span class="small ms-2">${esc(title)}</span></div>${extra}
@@ -271,7 +272,7 @@ function Result(main, exam, run) {
             ${sc.pending.map(p => `<tr><td>${esc(p.title)}</td><td class="text-end text-muted" colspan="2">nincs értékelve</td></tr>`).join('')}</tbody>
             <tfoot><tr><th>Összesen</th><th class="text-end">${sc.overall}%</th><th class="text-end text-muted">${PASS}%</th></tr></tfoot></table>
         ${run.oral && run.oral.criteria ? `<h3 class="h6">Szóbeli, szempontonként</h3>${CriteriaHtml(run.oral.criteria)}` : ''}
-        <div class="small text-muted mt-3">Tájékoztató szimuláció, a hivatalos eredményt csak a vizsgaközpont adja. A rossz válaszok és a javított hibák a hibaprofilodba kerültek.</div>
+        <div class="small text-muted mt-3">Tájékoztató szimuláció, a hivatalos eredményt csak a vizsgaközpont adja. A rossz válaszok és a javított hibák a hibaprofilodba kerültek.</div>${AwayHtml(st)}
         <div class="d-flex flex-wrap gap-2 mt-3"><a class="btn btn-lp" href="#/predict"><i class="fa-solid fa-chart-simple me-1"></i>Mi lesz a jegyem?</a><a class="btn btn-ink" href="#/errors/drill">Gyakorlás a hibáimból</a><button class="btn btn-light" id="lp_sim_new">Új vizsganap</button><button class="btn btn-light" onclick="window.print()"><i class="fa-solid fa-print me-1"></i>Nyomtatás</button></div>
     </div></div></div>`;
     document.getElementById('lp_sim_new').addEventListener('click', () => { localStorage.removeItem(RUN_KEY); viewSim(main); });
