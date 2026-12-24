@@ -1,6 +1,6 @@
 // Haztomb (#/blocks): 8x8-as tablara hazakat (formakat) huzunk, a teli sor vagy oszlop kivilagosodik es eltunik.
 // Minden harom uj forma elott egy szot kell eltalalni a tematikus szotarbol (js/data/vocab). Harom jo valasz egy bomba,
-// rossz valasz pontlevonas, es nehezebb forma jon. Ha egyik forma sem fer el es bomba sincs, vege a jateknak.
+// rossz valasz pontlevonas, romos haz esik a tablara, es nehezebb forma jon. Ha egyik forma sem fer el es bomba sincs, vege a jateknak.
 // Mindig uj szo jon, az uj jatek is a meg nem latottakkal kezd. Csak az elrontott szo ter vissza, ritkan, amig ketszer el nem talalta.
 // Ranglista: supabase/haztomb.sql (szintenkent a legjobb pont, csak vegyes szavakkal). A valasz a szotar ismetlesebe is beszamit.
 import * as store from '../store.js';
@@ -35,7 +35,7 @@ const BestKey = () => `lp_blocks_best_${Uid()}`;    // { szint: legtobb pont }
 
 const SeenKey = () => `lp_blocks_seen_${Uid()}`;    // { szint: [mar kerdezett szavak] }
 
-// ---------- a tabla szabalyai (b: 64 mezo, 0 = ures, 1-6 = szin) ----------
+// ---------- a tabla szabalyai (b: 64 mezo, 0 = ures, 1-6 = szin, 7 = romos haz) ----------
 const Cells = (s) => s.split('/').flatMap((r, y) => [...r].flatMap((c, x) => (c === 'X' ? [[y, x]] : [])));
 const Size = (s) => [s.split('/').length, s.split('/')[0].length];
 const Fits = (b, s, y, x) => Cells(s).every(([r, c]) => y + r >= 0 && y + r < 8 && x + c >= 0 && x + c < 8 && !b[(y + r) * 8 + x + c]);
@@ -52,6 +52,9 @@ function FullLines(b) {
 }
 const Wipe = (b) => { const l = FullLines(b); b = [...b]; l.flat().forEach(k => { b[k] = 0; }); return b; };
 const Zone = (y, x) => { const o = []; for (let r = y - 1; r < y + 2; r++) for (let c = x - 1; c < x + 2; c++) if (r >= 0 && r < 8 && c >= 0 && c < 8) o.push(r * 8 + c); return o; };
+// romos haz helye: veletlen ures mezo, ami nem tolt ki sort (-1, ha nincs ilyen)
+const RUIN = 7;
+const RuinSpot = (b) => { const free = b.map((v, k) => (v ? -1 : k)).filter(k => k >= 0 && !FullLines(b.map((v, j) => (j === k ? RUIN : v))).length); return free.length ? One(free) : -1; };
 // lerakhato-e mind a harom valamilyen sorrendben (nehany veletlen probaval)
 function CanPlaceAll(b, shapes) {
     for (let t = 0; t < 12; t++) {
@@ -212,6 +215,7 @@ export async function viewBlocks(main) {
                     <li>${Shape({ s: 'X./XX', k: 1 }, '21px')}<span>Húzd a házakat a táblára, ahová beférnek.</span></li>
                     <li class="lit">${Shape({ s: 'XX', k: 3 }, '21px')}<span>A teli sor vagy oszlop kivilágosodik, és eltűnik.</span></li>
                     <li>${BOMB}<span>Új házakért válaszolj egy szóra. ${NEED} jó válasz egy bomba.</span></li>
+                    <li>${Shape({ s: 'X', k: RUIN }, '34px')}<span>Rossz válasz: −${BAD_PTS} pont, és egy romos ház esik a táblára. Teli sorral vagy bombával tünteted el.</span></li>
                 </ul>
                 <div class="fw-bold mb-2">Melyik szinten játszol?</div>
                 <div class="lp-lt-levels">${VOCAB_LEVELS.map(l => `<button type="button" class="lp-lt-level ${l === level ? 'on' : ''}" data-l="${l}" aria-pressed="${l === level}"><b>${l}</b><small>${best[l] ? `${best[l]} pont` : 'új'}</small></button>`).join('')}</div>
@@ -222,7 +226,7 @@ export async function viewBlocks(main) {
                         return items.length ? `<optgroup label="${esc(g.group)}">${items.map(i => `<option value="${i.id}" ${i.id === topic ? 'selected' : ''}>${i.emoji} ${esc(i.name)}</option>`).join('')}</optgroup>` : '';
                     }).join('')}</select>
                 <button type="button" class="btn btn-lp btn-lg w-100 mt-3" id="lp_ht_go"><i class="fa-solid fa-play me-1"></i>${old ? 'Új játék' : 'Kezdjük!'}</button>
-                <div class="small text-muted mt-3">Jó válasz +${GOOD_PTS}, rossz válasz −${BAD_PTS} pont. Amit elrontasz, később visszajön, hogy megtanuld. Ha már egyik forma sem fér el, és bombád sincs, vége a játéknak. Nincs idő, gondolkodhatsz nyugodtan. Ha kilépsz, később folytathatod, de bajnoki pontot csak az egyben végigjátszott játék ér. Játék közben az AI segítő nem elérhető.</div>
+                <div class="small text-muted mt-3">Jó válasz +${GOOD_PTS} pont. Amit elrontasz, később visszajön, hogy megtanuld. Ha már egyik forma sem fér el, és bombád sincs, vége a játéknak. Nincs idő, gondolkodhatsz nyugodtan. Ha kilépsz, később folytathatod, de bajnoki pontot csak az egyben végigjátszott játék ér. Játék közben az AI segítő nem elérhető.</div>
             </div><div id="lp_ht_top"></div></div>`;
         TopList(main.querySelector('#lp_ht_top'), level);
         const $ = (id) => main.querySelector('#' + id);
@@ -281,7 +285,7 @@ function Play(main, S, { fresh, onMenu, onNew }) {
     const Later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(() => { if (root.isConnected) fn(); }, ms); };
     const Sound = () => { const on = Read(SOUND_KEY, true), b = root.querySelector('[data-a="sound"]'); b.innerHTML = `<i class="fa-solid ${on ? 'fa-volume-high' : 'fa-volume-xmark'}"></i>`; b.setAttribute('aria-pressed', on); };
     const Save = () => { if (S.over) localStorage.removeItem(GameKey()); else Write(GameKey(), S); };
-    const Say = (t) => { const e = $('say'); e.textContent = t; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); };
+    const Say = (t, bad = false) => { const e = $('say'); e.textContent = t; e.classList.toggle('bad', bad); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); };
     // a jo valaszok a napi pontokba is beszamitanak, kilepeskor is
     const Log = () => { const n = S.ok - S.logged; if (n >= 3) { S.logged = S.ok; logActivity('vocab', Math.min(10, n)); } };
 
@@ -332,6 +336,7 @@ function Play(main, S, { fresh, onMenu, onNew }) {
         if (!q || q.pick !== null) return;
         q.pick = j;
         const w = S.words[q.i], good = j === q.i;
+        let ruin = -1;
         S.all++;
         if (!q.back || !good) SrsMark(w, good);     // a jatekon beluli gyors ismetles nem lepteti elore a napokra szolo ismetlest
         if (good) {
@@ -342,15 +347,19 @@ function Play(main, S, { fresh, onMenu, onNew }) {
             if (++S.meter >= NEED) { S.meter = 0; S.bombs++; q.won = true; }
             Later(Go, q.won ? 2100 : 1500);
         } else {
-            Beep(190, .25);
+            Beep(190, .25); Beep(110, .4, .18);
             if (!S.missed.includes(q.i)) S.missed.push(q.i);
             S.back.push({ i: q.i, at: S.n + RETURN_AT[0], good: 0 });
             const lost = Math.min(BAD_PTS, S.score);
             S.score -= lost;
-            if (lost) Say(`−${lost} pont`);
+            ruin = RuinSpot(S.b);
+            if (ruin >= 0) S.b = S.b.map((v, k) => (k === ruin ? RUIN : v));
+            Say((lost ? `−${lost} pont` : 'Rossz válasz') + (ruin >= 0 ? '\nRomos ház esett a táblára!' : ''), true);
         }
         if (q.rev && Read(SOUND_KEY, true)) speak(w.en);
         Draw();
+        if (ruin >= 0) cells[ruin].classList.add('drop');
+        if (!good) { board.classList.remove('shake'); void board.offsetWidth; board.classList.add('shake'); }
         ask.querySelector('.next')?.focus({ preventScroll: true });
     };
     const Go = () => {
