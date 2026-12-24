@@ -20,6 +20,9 @@ const ArtOf = b => ART[b.id] || b.art || {};
 const Cover = b => { const a0 = b.art || {}, k = [b.id, b.title, b.genre, a0.cover, a0.colors, a0.imgTitle, a0.img?.length].join('|'); if (!coverCache.has(k)) coverCache.set(k, cover(b, ArtOf(b))); return coverCache.get(k); };
 const ChapterScene = (b, ch) => { const a = ArtOf(b), img = a.chImg?.[ch]; return img ? imageSvg(img, 800, 450, ch) : scene((a.ch || {})[ch] || GENRE_SCENE[b.genre] || 'day hills', { seed: b.id + ch, label: ch }); };
 const Genre = g => GENRES[g]?.[0] || '';
+// folytatasos sorozat: b.series = { name, n } -> kotetszam-jelveny, a sorozat kotetei sorrendben
+const SeriesBadge = b => b.series ? `<span class="badge text-bg-dark"><i class="fa-solid fa-layer-group me-1"></i>${b.series.n}. kötet</span>` : '';
+const SeriesOf = (all, b) => b?.series ? all.filter(x => x.series?.name === b.series.name).sort((x, y) => x.series.n - y.series.n) : [];
 const Pct = (b, st) => b.pages ? Math.round(100 * Math.min(Math.max(st.page, 0), b.pages.length) / b.pages.length) : 0;
 const ReadLabel = st => st.done ? 'Újraolvasom' : st.page > 0 ? 'Folytatom' : 'Olvasom';
 const Words = w => (Math.round((w || 0) / 100) * 100).toLocaleString('hu-HU');
@@ -30,8 +33,8 @@ const Card = (b) => {
     return `<a class="lp-shop-card" href="#/book/${b.id}">
         <div class="lp-cover-sm">${Cover(b)}</div>
         <div class="lp-shop-title">${esc(b.title)}</div>
-        <div class="lp-shop-author">${b.ai ? 'AI-val írt · LinguaPort' : 'LinguaPort Originals'}</div>
-        <div class="d-flex flex-wrap justify-content-center gap-1 mb-1">${levelBadge(b.level)}<span class="badge text-bg-light border">${esc(Genre(b.genre))}</span>${b.unfinished ? '<span class="badge text-bg-warning">félkész</span>' : ''}${b.status === 'pending' ? '<span class="badge text-bg-secondary">jóváhagyásra vár</span>' : ''}</div>
+        <div class="lp-shop-author">${b.series ? `<i class="fa-solid fa-layer-group me-1"></i>${esc(b.series.name)}` : b.ai ? 'AI-val írt · LinguaPort' : 'LinguaPort Originals'}</div>
+        <div class="d-flex flex-wrap justify-content-center gap-1 mb-1">${levelBadge(b.level)}<span class="badge text-bg-light border">${esc(Genre(b.genre))}</span>${SeriesBadge(b)}${b.unfinished ? '<span class="badge text-bg-warning">félkész</span>' : ''}${b.status === 'pending' ? '<span class="badge text-bg-secondary">jóváhagyásra vár</span>' : ''}</div>
         <div class="small text-muted mb-2">kb. ${Words(b.words)} szó${b.pages ? ` · ${b.pages.length} oldal` : ''}</div>
         ${st.page > 0 && b.pages ? `<div class="progress mb-1" style="height:5px"><div class="progress-bar bg-danger" style="width:${pct}%"></div></div>` : ''}
         <span class="btn btn-sm ${st.done ? 'btn-outline-secondary' : 'btn-lp'}">${ReadLabel(st)}${st.page > 0 && !st.done && b.pages ? ` · ${pct}%` : ''}</span></a>`;
@@ -74,6 +77,7 @@ export async function viewBooks(main) {
         const tips = books.filter(b => b !== feat).map((b, i) => [((i + 1) * 7919 + day * 104729) % 1009, b]).sort((x, y) => x[0] - y[0]).map(x => x[1]).slice(0, 4);
         const list = ALL.filter(b => (kd === 'long') === !!b.long && (lv === 'all' || b.level === lv) && (gn === 'all' || b.genre === gn));
         const usedGenres = Object.keys(GENRES).filter(g => ALL.some(b => b.genre === g));
+        const series = [...new Set(books.filter(b => b.series).map(b => b.series.name))].map(nm => SeriesOf(books, books.find(b => b.series?.name === nm)));
         const fst = feat ? Load(feat.id) : null;
         bodyEl.innerHTML = `
             ${feat ? `<div class="lp-shop-hero">
@@ -90,6 +94,8 @@ export async function viewBooks(main) {
                 <button class="btn btn-sm btn-outline-secondary" data-car="-1" aria-label="Előző"><i class="fa-solid fa-chevron-left"></i></button><button class="btn btn-sm btn-outline-secondary" data-car="1" aria-label="Következő"><i class="fa-solid fa-chevron-right"></i></button></div></div>
             <div class="lp-shop-row" id="lp_car">${newest.map(Card).join('')}</div>
             ${tips.length ? `<div class="lp-shop-head"><h3>Mai tippek</h3></div><div class="lp-shop-grid">${tips.map(Card).join('')}</div>` : ''}
+            ${series.length ? `<div class="lp-shop-head"><h3><i class="fa-solid fa-layer-group me-2"></i>Folytatásos sorozatok</h3></div>
+                ${series.map(vs => `<div class="small text-muted mb-1"><b>${esc(vs[0].series.name)}</b> · ${vs[0].level} · ${vs.length} kötet${vs.length < (vs[0].series.of || 0) ? ` (${vs[0].series.of} lesz)` : ''}</div><div class="lp-shop-row mb-3">${vs.map(Card).join('')}</div>`).join('')}` : ''}
             <div class="lp-shop-head" id="lp_full"><h3>Teljes lista</h3></div>
             <div class="d-flex flex-wrap gap-1 mb-2"><button class="btn ${kd === 'book' ? 'btn-ink' : 'btn-outline-secondary'}" data-kd="book"><i class="fa-solid fa-book me-1"></i>Könyvek (10 000+ szó)</button><button class="btn ${kd === 'long' ? 'btn-ink' : 'btn-outline-secondary'}" data-kd="long"><i class="fa-solid fa-file-lines me-1"></i>Hosszú olvasmányok (2000+ szó)</button></div>
             <div class="d-flex flex-wrap gap-1 mb-2"><button class="btn btn-sm ${lv === 'all' ? 'btn-lp' : 'btn-outline-secondary'}" data-lv="all">Minden szint</button>
@@ -124,9 +130,9 @@ export async function viewBooks(main) {
 // oldalak: -2 = elso borito, -1 = cimoldal + tartalomjegyzek, 0..n-1 = szoveg, n = hatso borito (eredmeny)
 let keyHandler = null;
 export async function viewBook(main, id) {
-    let b = null;
+    let b = null, BOOKS = [];
     if (!/^ai-/.test(id)) {
-        const BOOKS = await Books(main);
+        BOOKS = await Books(main);
         if (!BOOKS) return;
         b = BOOKS.find(x => x.id === id);
     }
@@ -139,6 +145,7 @@ export async function viewBook(main, id) {
     if (!b) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen könyv. <a href="#/books">Vissza a könyvtárba</a></div></div>'; return; }
     const st = Load(id);
     const n = b.pages.length;
+    const vols = SeriesOf(BOOKS, b), nextVol = vols.find(x => x.series.n === b.series?.n + 1);
     st.page = Math.max(-2, Math.min(st.page ?? -2, n));
     if (keyHandler) document.removeEventListener('keydown', keyHandler);
     // fejezet -> elso oldal (tartalomjegyzekhez)
@@ -170,6 +177,8 @@ export async function viewBook(main, id) {
     const Front = () => {
         main.innerHTML = Shell(`<div class="lp-book-front">
             <div class="lp-cover-3d lp-cover-big" data-go="-1" role="button" tabindex="0" aria-label="Könyv kinyitása">${Cover(b)}</div>
+            ${b.series ? `<div class="mt-3 mb-0"><span class="badge text-bg-dark fs-6"><i class="fa-solid fa-layer-group me-1"></i>${esc(b.series.name)} · ${b.series.n}. kötet</span></div>
+                ${vols.length > 1 ? `<div class="small mt-2">${vols.map(v => v.id === b.id ? `<b>${v.series.n}. ${esc(v.title)}</b>` : `<a href="#/book/${v.id}">${v.series.n}. ${esc(v.title)}</a>`).join(' · ')}</div>` : ''}` : ''}
             <p class="lead mt-4 mb-3" style="max-width:520px">${esc(b.blurb || '')}</p>
             <button class="btn btn-lp btn-lg" data-go="${st.page > 0 && !st.done ? st.page : -1}"><i class="fa-solid fa-book-open me-2"></i>${st.page > 0 && !st.done ? 'Folytatom' : 'Kinyitom'}</button>
             <div class="small text-muted mt-3">${n} oldal · ${b.chapters.length} fejezet · kb. ${Words(b.words)} szó · ${b.questions} kérdés</div></div>`, 'cover');
@@ -249,7 +258,9 @@ export async function viewBook(main, id) {
             <div class="d-flex flex-wrap justify-content-center gap-2">
                 <button class="btn btn-outline-light" id="lp_bk_again"><i class="fa-solid fa-rotate-left me-1"></i>Újraolvasom</button>
                 <button class="btn btn-outline-light" data-go="-1"><i class="fa-solid fa-list me-1"></i>Tartalom</button>
-                <a class="btn btn-lp" href="#/books"><i class="fa-solid fa-book me-1"></i>Vissza a könyvtárba</a></div>
+                ${nextVol ? `<a class="btn btn-lp" href="#/book/${nextVol.id}"><i class="fa-solid fa-forward me-1"></i>Következő kötet: ${esc(nextVol.title)}</a>` : ''}
+                <a class="btn ${nextVol ? 'btn-outline-light' : 'btn-lp'}" href="#/books"><i class="fa-solid fa-book me-1"></i>Vissza a könyvtárba</a></div>
+            ${b.series && !nextVol ? `<p class="small mt-3" style="opacity:.85"><i class="fa-solid fa-hourglass-half me-1"></i>A(z) ${esc(b.series.name)} következő kötete hamarosan érkezik.</p>` : ''}
             <div class="small mt-4" style="opacity:.6">LinguaPort Originals · ${esc(b.level)} · ${esc(Genre(b.genre))}</div></div>`, 'back');
         Bind();
         main.querySelector('#lp_bk_again').addEventListener('click', () => { st.page = -1; st.ans = {}; st.done = false; Store(id, st); dir = 1; Draw(); });
