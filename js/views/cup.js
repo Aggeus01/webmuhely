@@ -16,7 +16,7 @@ const RandNick = () => `${Rand(NICK_A)} ${Rand(NICK_B)} ${10 + Math.floor(Math.r
 const MEDAL = ['🥇', '🥈', '🥉'];
 const DOW = ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'];
 // a pontot ado jatekok: [funkcio, legtobb pont egy korert]
-const GAMES = [['escape', 40], ['duel', 20], ['letters', 15], ['vocab', 10, 'Témakvíz (Szavak témánként)'], ['stress', 10]];
+const GAMES = [['escape', 40], ['duel', 20], ['blocks', 15], ['letters', 15], ['vocab', 10, 'Témakvíz (Szavak témánként)'], ['stress', 10]];
 
 function Shell(main, html) { main.innerHTML = `<div class="lp-page lp-cup">${html}</div>`; }
 function Failed(main, e) {
