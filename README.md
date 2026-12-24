@@ -134,6 +134,8 @@ Egyszeri beállítás, SQL Editor:
 1. `supabase/bajnoksag.sql` (táblák és függvények).
 2. A kérdésbank SQL-je. Ez a helyes válaszokat is tartalmazza, ezért nincs a repóban; előállítása: `node tools/bajnoksag-bank.mjs <kimenet.sql>`.
 
+A Háztömb ranglistájához ezután a `supabase/haztomb.sql` kell (a becenév a bajnokságból jön). Nélküle a játék működik, csak ranglista nincs.
+
 Új játék bekötése: két `lp:game` esemény (leírás: `js/cup.js`) és egy sor a `cup_game_rule` függvényben.
 
 ## Próbavizsgák: a helyes válaszok a szerveren
