@@ -5,6 +5,7 @@ import { esc, toast, norm, listen, canListen, levelBadge, wordCount } from '../u
 import { EXAMS, EXAM_INFO, EXAM_LINKS, SKILL_HU, examById, examsOf, loadExam, passRule, passText, PRACTICE } from '../data/exams.js';
 import { playScript, stopScript, mountExamRecorder } from '../examvoice.js';
 import { setAiContext } from '../ai.js';
+import { examLock, examUnlock } from '../fairplay.js';
 import { LEVELS } from '../data/content.js';
 
 const EXAM_ORDER = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
@@ -154,7 +155,7 @@ function Intro(main, exam, st, Save) {
         <table class="table table-sm"><thead><tr><th>Rész</th><th>Készség</th><th class="text-end">Javasolt idő</th></tr></thead><tbody>
         ${exam.parts.map(p => `<tr><td>${esc(p.title)}</td><td>${SKILL_HU[p.skill]}</td><td class="text-end">${p.minutes} perc</td></tr>`).join('')}
         </tbody><tfoot><tr><th colspan="2">Összesen</th><th class="text-end">${exam.parts.reduce((s, p) => s + p.minutes, 0)} perc</th></tr></tfoot></table>
-        <div class="lp-tip"><b>Így működik:</b> az óra az indításkor elindul. A hallott szöveget legfeljebb ${MAX_PLAYS}-szer hallgathatod meg (kapcsold be a hangot). Ahol még nincs emberi felvétel, ott gépi hang szól. A válaszaid ebben a böngészőben mentődnek, így félbe is hagyhatod. A végén a <b>Beadás</b> gomb pontoz. Az írást és a szóbelit az AI értékeli. Tájékoztató sikerhatár: ${passText(exam)}.</div>
+        <div class="lp-tip"><b>Így működik:</b> az óra az indításkor elindul. A hallott szöveget legfeljebb ${MAX_PLAYS}-szer hallgathatod meg (kapcsold be a hangot). Ahol még nincs emberi felvétel, ott gépi hang szól. ${needsServer(exam) ? 'Vizsga közben nincs szófordítás és AI segítő, mint az igazin; a beadás után újra működnek. ' : ''}A válaszaid ebben a böngészőben mentődnek, így félbe is hagyhatod. A végén a <b>Beadás</b> gomb pontoz. Az írást és a szóbelit az AI értékeli. Tájékoztató sikerhatár: ${passText(exam)}.</div>
         <button class="btn btn-lp btn-lg" id="lp_exam_start"><i class="fa-solid fa-play me-2"></i>Indítás</button>
         ${store.currentUser()?.role === 'admin' && exam.id !== 'x-ai' && exam.parts.some(p => p.script) ? '<button class="btn btn-outline-danger btn-lg ms-2" id="lp_exam_rec"><i class="fa-solid fa-microphone me-2"></i>Hallás felvétele emberi hanggal</button><div id="lp_exam_recbox" class="mt-3"></div>' : ''}
     </div></div>`;
@@ -179,6 +180,9 @@ function Run(main, exam, st, Save) {
     </div>`;
 
     const clock = document.getElementById('lp_clock');
+    // vizsga kozben nincs segitseg; a gyakorlo feladatoknal es beadas utan van
+    if (st.submitted || !needsServer(exam)) examUnlock();
+    else examLock(() => !st.submitted && document.body.contains(clock));
     const Tick = () => {
         if (!document.body.contains(clock)) { clearInterval(timer); return; }
         if (st.submitted) { clock.textContent = 'Beadva'; return; }

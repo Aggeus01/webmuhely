@@ -4,6 +4,7 @@
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
+import { examLock } from '../fairplay.js';
 import { say, stopVoice, voicesReady, castVoices } from '../voice.js';
 import { createAvatar, looksGender } from '../avatar.js';
 import { canDictate, startDictation } from '../mic.js';
@@ -172,6 +173,7 @@ function Run(main, exam, opts) {
     const $ = id => document.getElementById(id);
     const chat = $('lp_or_chat'), ta = $('lp_or_text'), mic = $('lp_or_mic'), hint = $('lp_or_hint');
     av = createAvatar($('lp_or_av'), persona, exam.examiner);
+    examLock(() => document.body.contains(chat)); // vizsga kozben nincs szofordito es AI segito
     const clock = setInterval(() => {
         if (!document.body.contains(chat)) { clearInterval(clock); alive = false; stopVoice(); if (dict) dict.stop(); return; }
         const a = Math.floor((Date.now() - t0) / 1000), b = Math.floor((Date.now() - stageT0) / 1000);

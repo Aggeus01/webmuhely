@@ -4,7 +4,7 @@
 // A felulet csak ezt a modult hivja, igy nem kell tudnia, melyik mod fut.
 
 import { CONFIG, DEMO_MODE } from './config.js';
-import { fairOn, FAIR_MSG } from './fairplay.js';
+import { aiLocked, FAIR_MSG } from './fairplay.js';
 
 let sb = null;          // supabase kliens
 let me = null;          // a belepett felhasznalo profilja
@@ -383,7 +383,7 @@ const NO_LOG = new Set(['word', 'book_start', 'job_kick']);
 // verseny kozben a tanulast segito AI-keresek nem mennek (a hatterben keszulo konyv igen)
 const FAIR_OK = /^(gen_|book_|job_)/;
 export async function aiCall(mode, payload, opts = {}) {
-    if (fairOn() && !FAIR_OK.test(mode)) { const err = new Error(FAIR_MSG); err.code = 'limit'; throw err; }
+    if (aiLocked() && !FAIR_OK.test(mode)) { const err = new Error(FAIR_MSG); err.code = 'limit'; throw err; }
     const wkey = mode === 'word' ? String(payload?.word || '').trim().toLowerCase() : '';
     if (wkey) { const c = WordCache()[wkey]; if (c) return c; }
     const job = !NO_LOG.has(mode) && opts.log !== false ? await jobOpen(mode, opts.title) : null;
