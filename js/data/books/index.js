@@ -492,6 +492,32 @@ import { MARS1_15 } from './a2_mars1_15.js';
 import { MARS1_16 } from './a2_mars1_16.js';
 import { MARS1_17 } from './a2_mars1_17.js';
 import { MARS1_18 } from './a2_mars1_18.js';
+import { RAVEN1 } from './b1_raven1_1.js';
+import { RAVEN1_2 } from './b1_raven1_2.js';
+import { RAVEN1_3 } from './b1_raven1_3.js';
+import { RAVEN1_4 } from './b1_raven1_4.js';
+import { RAVEN1_5 } from './b1_raven1_5.js';
+import { RAVEN1_6 } from './b1_raven1_6.js';
+import { RAVEN1_7 } from './b1_raven1_7.js';
+import { RAVEN1_8 } from './b1_raven1_8.js';
+import { RAVEN1_9 } from './b1_raven1_9.js';
+import { RAVEN1_10 } from './b1_raven1_10.js';
+import { RAVEN1_11 } from './b1_raven1_11.js';
+import { RAVEN1_12 } from './b1_raven1_12.js';
+import { RAVEN1_13 } from './b1_raven1_13.js';
+import { RAVEN1_14 } from './b1_raven1_14.js';
+import { RAVEN1_15 } from './b1_raven1_15.js';
+import { RAVEN1_16 } from './b1_raven1_16.js';
+import { RAVEN1_17 } from './b1_raven1_17.js';
+import { RAVEN1_18 } from './b1_raven1_18.js';
+import { RAVEN1_19 } from './b1_raven1_19.js';
+import { RAVEN1_20 } from './b1_raven1_20.js';
+import { RAVEN1_21 } from './b1_raven1_21.js';
+import { RAVEN1_22 } from './b1_raven1_22.js';
+import { RAVEN1_23 } from './b1_raven1_23.js';
+import { RAVEN1_24 } from './b1_raven1_24.js';
+import { RAVEN1_25 } from './b1_raven1_25.js';
+import { RAVEN1_26 } from './b1_raven1_26.js';
 import { ISLAND_5 } from './b1_island_5.js';
 import { ISLAND_6 } from './b1_island_6.js';
 import { ISLAND_7 } from './b1_island_7.js';
@@ -514,6 +540,7 @@ export const BOOKS = [{ ...FOG_LANE, src: FOG_LANE.src + FOG_LANE_2 + FOG_LANE_3
   { ...LEFT, src: LEFT.src + LEFT_2 + LEFT_3 + LEFT_4 + LEFT_5 + LEFT_6 + LEFT_7 + LEFT_8 + LEFT_9 + LEFT_10 + LEFT_11 + LEFT_12 + LEFT_13 + LEFT_14 + LEFT_15 + LEFT_16 + LEFT_17 + LEFT_18 + LEFT_19 + LEFT_20 + LEFT_21 + LEFT_22 + LEFT_23 },
   { ...DAISY1, src: DAISY1.src + DAISY1_12 + DAISY1_2 + DAISY1_3 + DAISY1_18 + DAISY1_4 + DAISY1_13 + DAISY1_5 + DAISY1_6 + DAISY1_7 + DAISY1_20 + DAISY1_21 + DAISY1_8 + DAISY1_9 + DAISY1_10 + DAISY1_14 + DAISY1_19 + DAISY1_16 + DAISY1_11 + DAISY1_15 + DAISY1_17 },
   { ...MARS1, src: MARS1.src + MARS1_2 + MARS1_3 + MARS1_4 + MARS1_5 + MARS1_6 + MARS1_7 + MARS1_8 + MARS1_9 + MARS1_10 + MARS1_11 + MARS1_12 + MARS1_13 + MARS1_14 + MARS1_15 + MARS1_18 + MARS1_16 + MARS1_17 },
+  { ...RAVEN1, src: RAVEN1.src + RAVEN1_2 + RAVEN1_3 + RAVEN1_4 + RAVEN1_5 + RAVEN1_6 + RAVEN1_7 + RAVEN1_8 + RAVEN1_9 + RAVEN1_10 + RAVEN1_11 + RAVEN1_12 + RAVEN1_13 + RAVEN1_14 + RAVEN1_15 + RAVEN1_16 + RAVEN1_17 + RAVEN1_18 + RAVEN1_19 + RAVEN1_20 + RAVEN1_25 + RAVEN1_21 + RAVEN1_22 + RAVEN1_23 + RAVEN1_26 + RAVEN1_24 },
     { ...TOWER, src: TOWER.src + TOWER_2 + TOWER_3 + TOWER_4 + TOWER_5 + TOWER_6 }, { ...HOLLOW, src: HOLLOW.src + HOLLOW_2 + HOLLOW_3 + HOLLOW_4 + HOLLOW_5 + HOLLOW_6 + HOLLOW_7 + HOLLOW_8 + HOLLOW_9 + HOLLOW_10 + HOLLOW_11 + HOLLOW_12 + HOLLOW_13 }, { ...LANTERN, src: LANTERN.src + LANTERN_2 + LANTERN_3 + LANTERN_4 + LANTERN_5 + LANTERN_6 + LANTERN_7 + LANTERN_8 + LANTERN_9 + LANTERN_10 + LANTERN_11 + LANTERN_12 + LANTERN_13 }, { ...ATLAS, src: ATLAS.src + ATLAS_2 + ATLAS_3 + ATLAS_4 + ATLAS_5 + ATLAS_6 + ATLAS_7 + ATLAS_8 + ATLAS_9 + ATLAS_10 + ATLAS_11 + ATLAS_12 + ATLAS_13 + ATLAS_14 + ATLAS_15 + ATLAS_16 + ATLAS_17 + ATLAS_18 + ATLAS_19 + ATLAS_20 }, { ...NORTH, src: NORTH.src + NORTH_2 + NORTH_3 + NORTH_4 + NORTH_5 + NORTH_6 + NORTH_7 + NORTH_8 + NORTH_9 + NORTH_10 + NORTH_11 + NORTH_12 + NORTH_13 + NORTH_14 + NORTH_15 + NORTH_16 + NORTH_17 + NORTH_18 + NORTH_19 + NORTH_20 }, { ...JUROR, src: JUROR.src + JUROR_2 + JUROR_3 + JUROR_4 + JUROR_5 + JUROR_6 + JUROR_7 + JUROR_8 + JUROR_9 + JUROR_10 + JUROR_11 + JUROR_12 + JUROR_13 + JUROR_14 + JUROR_15 + JUROR_16 + JUROR_17 + JUROR_18 + JUROR_19 + JUROR_20 + JUROR_21 + JUROR_32 + JUROR_22 + JUROR_33 + JUROR_34 + JUROR_23 + JUROR_24 + JUROR_36 + JUROR_25 + JUROR_26 + JUROR_35 + JUROR_27 + JUROR_28 + JUROR_29 + JUROR_30 + JUROR_31 }, { ...BRIDGE, src: BRIDGE.src + BRIDGE_2 + BRIDGE_3 + BRIDGE_4 + BRIDGE_5 + BRIDGE_6 + BRIDGE_7 + BRIDGE_8 + BRIDGE_9 + BRIDGE_10 + BRIDGE_11 + BRIDGE_40 + BRIDGE_12 + BRIDGE_13 + BRIDGE_14 + BRIDGE_15 + BRIDGE_16 + BRIDGE_17 + BRIDGE_18 + BRIDGE_19 + BRIDGE_41 + BRIDGE_20 + BRIDGE_21 + BRIDGE_22 + BRIDGE_23 + BRIDGE_24 + BRIDGE_25 + BRIDGE_26 + BRIDGE_27 + BRIDGE_28 + BRIDGE_29 + BRIDGE_42 + BRIDGE_43 + BRIDGE_30 + BRIDGE_31 + BRIDGE_32 + BRIDGE_33 + BRIDGE_34 + BRIDGE_35 + BRIDGE_36 + BRIDGE_37 + BRIDGE_44 + BRIDGE_38 + BRIDGE_39 }, { ...MAP, src: MAP.src + MAP_2 + MAP_3 + MAP_4 + MAP_5 + MAP_6 + MAP_7 + MAP_8 + MAP_9 + MAP_26 + MAP_10 + MAP_11 + MAP_12 + MAP_13 + MAP_24 + MAP_14 + MAP_15 + MAP_16 + MAP_17 + MAP_18 + MAP_19 + MAP_20 + MAP_21 + MAP_22 + MAP_25 + MAP_23 + MAP_27 + MAP_28 + MAP_55 + MAP_29 + MAP_30 + MAP_31 + MAP_32 + MAP_33 + MAP_58 + MAP_34 + MAP_35 + MAP_36 + MAP_59 + MAP_37 + MAP_38 + MAP_39 + MAP_40 + MAP_41 + MAP_42 + MAP_43 + MAP_44 + MAP_56 + MAP_45 + MAP_46 + MAP_47 + MAP_54 + MAP_48 + MAP_49 + MAP_60 + MAP_50 + MAP_51 + MAP_57 + MAP_52 + MAP_53 + MAP_61 + MAP_62 + MAP_63 + MAP_64 + MAP_65 + MAP_66 + MAP_67 + MAP_68 + MAP_69 + MAP_70 + MAP_71 + MAP_72 + MAP_73 + MAP_74 + MAP_75 + MAP_76 + MAP_77 + MAP_78 + MAP_79 + MAP_80 + MAP_81 + MAP_82 + MAP_83 },
     { ...IRIS, src: IRIS.src + IRIS_2 + IRIS_3 + IRIS_4 + IRIS_5 + IRIS_6 + IRIS_7 + IRIS_8 + IRIS_9 + IRIS_10 + IRIS_11 + IRIS_12 + IRIS_13 + IRIS_14 + IRIS_15 + IRIS_16 + IRIS_17 + IRIS_18 + IRIS_19 + IRIS_20 + IRIS_21 + IRIS_22 + IRIS_23 + IRIS_24 + IRIS_25 },
     // hosszu olvasmanyok (long: true): ugyanaz az olvaso, de az Olvasas listaban is megjelennek
