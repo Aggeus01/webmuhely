@@ -386,6 +386,18 @@ export const VOCAB_GROUPS = [
         { id: 'changeverbs', name: 'Változni: shrink, expand…', emoji: '🔄' },
         { id: 'feelverbs', name: 'Érezni: adore, dread…', emoji: '💗' },
     ] },
+    { group: 'Melléknevek jelentéscsoportok szerint', items: [
+        { id: 'bigsmall', name: 'Nagy és kicsi: huge, tiny…', emoji: '🐘' },
+        { id: 'goodbad', name: 'Jó és rossz: superb, awful…', emoji: '👍' },
+        { id: 'smartstupid', name: 'Okos és buta: bright, dim…', emoji: '🧠' },
+        { id: 'fastslow', name: 'Gyors és lassú: swift, sluggish…', emoji: '🐇' },
+        { id: 'textureadj', name: 'Tapintás: smooth, rough…', emoji: '🧶' },
+        { id: 'tasteadj', name: 'Ízek: bitter, savoury…', emoji: '👅' },
+        { id: 'oldnew', name: 'Régi és új: ancient, brand-new…', emoji: '🕰️' },
+        { id: 'cleandirty', name: 'Tiszta és piszkos: spotless, filthy…', emoji: '🧼' },
+        { id: 'strongweak', name: 'Erős és gyenge: sturdy, fragile…', emoji: '💪' },
+        { id: 'easyhard', name: 'Könnyű és nehéz: effortless, tough…', emoji: '🧗' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
