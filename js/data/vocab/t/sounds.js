@@ -28,4 +28,11 @@ quiet|halk, csendes|KVÁJÖT|A2|🤫|Be quiet, the baby is sleeping.
 bark|ugat|BÁRK|A2|🐕|The dog barks at night.
 sing|énekel|SZING|A2|🎤|The birds sing in the morning.
 shout|kiabál|SAUT|A2|📣|Don't shout!
+chime|csilingel|CSÁJM|B2|🔔|The clock chimed midnight.
+clatter|csörömpöl|KLETER|B2|🍽️|Plates clattered in the kitchen.
+screech|csikorog, visít|SZKRÍCS|B2|🚗|The car screeched to a halt.
+gurgle|bugyborékol|GÖRGL|B2|💧|The baby gurgled happily.
+crackle|ropog|KREKL|B2|🔥|The fire crackled.
+thump|puffan|TAMP|B2|👊|I heard a thump upstairs.
+whirr|zúg, búg|VÖR|B2|🌀|The fan whirred quietly.
 `;

@@ -29,4 +29,8 @@ I'm angry.|Dühös vagyok.|ÁJM ENGRI|A2|😠|I'm angry with my brother.
 I'm sad.|Szomorú vagyok.|ÁJM SZED|A2|😢|I'm sad because my friend moved away.
 I'm scared.|Félek.|ÁJM SZKERD|A2|😨|I'm scared of the dark.
 I'm excited!|Izgatott vagyok!|ÁJM IKSZÁJTID|A2|🤩|I'm excited about the trip!
+I'm at my wits' end.|A végemet járom.|ÁJM ET MÁJ VITSZ END|B2|😩|I'm at my wits' end with this computer.
+I'm on edge.|Ideges vagyok, feszült vagyok.|ÁJM ON EDZS|B2|😬|I'm a bit on edge before the interview.
+I'm over it.|Túl vagyok rajta.|ÁJM ÓVER IT|B2|👌|It was hard, but I'm over it now.
+It's a weight off my mind.|Kő esett le a szívemről.|ITSZ Ö VÉJT OF MÁJ MÁJND|B2|😮‍💨|The exam is over. It's a weight off my mind.
 `;

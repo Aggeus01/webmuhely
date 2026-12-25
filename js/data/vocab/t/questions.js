@@ -34,4 +34,14 @@ What made you decide to ...?|Mi vette rá, hogy ...?|VOT MÉJD JU DISZÁJD TU|B1
 Would you rather ... or ...?|Inkább ... vagy ...?|VUD JU RÁDZER ... OR|B1|⚖️|Would you rather live in the city or the country?
 Who is that?|Ki az?|HÚ IZ DZET|A2|👤|Who is that man?
 Where is the toilet?|Hol a mosdó?|VER IZ DZÖ TOJLET|A2|🚻|Excuse me, where is the toilet?
+What are your thoughts on ...?|Mi a véleményed ...ról?|VOT ÁR JOR TÓTSZ ON|B2|💭|What are your thoughts on online learning?
+To what extent do you agree?|Mennyire értesz egyet?|TU VOT IKSZTENT DU JU ÖGRÍ|B2|📏|To what extent do you agree with this statement?
+How come ...?|Hogy lehet, hogy ...?|HAU KAM|B2|🤨|How come you're still here?
+What's the point of ...?|Mi értelme ...?|VOTSZ DZÖ POJNT OV|B2|🤷|What's the point of arguing?
+Would you happen to know ...?|Nem tudja véletlenül ...?|VUD JU HEPÖN TU NÓ|B2|🙏|Would you happen to know where the station is?
+What if ...?|Mi lenne, ha ...?|VOT IF|B2|💡|What if we took the train instead?
+Has it ever occurred to you that ...?|Eszedbe jutott már, hogy ...?|HEZ IT EVER ÖKÖRD TU JU DZET|B2|🤔|Has it ever occurred to you that she might be right?
+Why on earth ...?|Mi a csudáért ...?|VÁJ ON ÖRTH|B2|😲|Why on earth did you do that?
+How would you go about ...?|Hogy fognál hozzá ...hoz?|HAU VUD JU GÓ ÖBAUT|B2|🛠️|How would you go about finding a flat?
+What's it got to do with ...?|Mi köze ehhez ...nak?|VOTSZ IT GOT TU DU VIDZ|B2|❓|What's it got to do with you?
 `;

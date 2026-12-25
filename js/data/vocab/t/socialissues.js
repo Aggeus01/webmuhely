@@ -42,4 +42,6 @@ problem|probléma|PROBLÖM|A2|❗|It's a big problem in our city.
 rich|gazdag|RICS|A2|💰|Rich people pay more tax.
 sad|szomorú|SZED|A2|😢|It's a sad story.
 food|élelmiszer|FÚD|A2|🍞|Some families can't buy food.
+marginalised|marginalizált|MÁRDZSINÖLÁJZD|B2|🧍|Marginalised groups need support.
+deprivation|nélkülözés|DEPRIVÉJSÖN|B2|🏚️|Many children live in deprivation.
 `;

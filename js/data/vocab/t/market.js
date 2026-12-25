@@ -37,4 +37,13 @@ flowers|virágok|FLAUERZ|A2|💐|She sells flowers at the market.
 honey|méz|HANI|A2|🍯|This honey is from a local farm.
 cheese|sajt|CSÍZ|A2|🧀|We bought some cheese.
 eggs|tojások|EGZ|A2|🥚|Six eggs, please.
+wholesale|nagykereskedelmi|HÓLSZÉJL|B2|📦|They buy fruit wholesale.
+artisan|kézműves|ÁRTIZEN|B2|🧀|They sell artisan cheese.
+produce|termény|PRODJÚSZ|B2|🥕|All the produce is local.
+haggling|alkudozás|HEGLING|B2|🗣️|Haggling is normal here.
+bunch|csokor, fürt|BANCS|B2|🍇|A bunch of grapes, please.
+hawker|utcai árus|HÓKER|B2|🛒|Hawkers were selling snacks.
+punnet|kis kosárka (gyümölcsnek)|PANIT|B2|🍓|A punnet of strawberries is two pounds.
+greengrocer|zöldséges|GRÍNGRÓSZER|B2|🥬|The greengrocer has fresh peaches.
+bargaining|alkudozás|BÁRGINING|B2|🤝|Bargaining is part of the fun.
 `;

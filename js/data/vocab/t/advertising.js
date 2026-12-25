@@ -35,4 +35,8 @@ free|ingyenes|FRÍ|A2|🆓|Get a free bag with every order.
 cheap|olcsó|CSÍP|A2|💲|The advert says it's cheap.
 newspaper|újság|NJÚZPÉJPER|A2|📰|There was an advert in the newspaper.
 magazine|magazin|MEGÖZÍN|A2|📖|She reads a fashion magazine.
+jingle|reklámdal|DZSINGL|B2|🎶|I can't get that jingle out of my head.
+endorsement|ajánlás, reklámarc|INDORSZMÖNT|B2|🌟|Celebrity endorsement sells products.
+subliminal|tudatalatti|SZABLIMINÖL|B2|🧠|Some adverts use subliminal messages.
+infomercial|reklámműsor|INFÓMÖRSÖL|B2|📺|I saw an infomercial for a new mop.
 `;

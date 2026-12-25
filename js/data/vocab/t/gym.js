@@ -29,4 +29,13 @@ trainer|edző|TRÉJNER|A2|🧑‍🏫|My trainer is very strict.
 mat|matrac (tornához)|MET|A2|🧘|Bring your yoga mat.
 towel|törölköző|TAUÖL|A2|🧺|Don't forget your towel.
 bike|szobabicikli, bicikli|BÁJK|A2|🚲|I ride the exercise bike for twenty minutes.
+cardio|kardio|KÁRDIÓ|B2|❤️|I do cardio three times a week.
+dumbbell|kézisúlyzó|DAMBEL|B2|🏋️|Grab a pair of dumbbells.
+reps|ismétlések|REPSZ|B2|🔁|Do three sets of ten reps.
+stamina|állóképesség|SZTEMINÖ|B2|🏃|Running builds stamina.
+flexibility|hajlékonyság|FLEKSZIBILITI|B2|🧘|Yoga improves flexibility.
+spin|spinning|SZPIN|B2|🚴|I go to a spin class on Mondays.
+protein|fehérje|PRÓTÍN|B2|🥩|He drinks a protein shake after training.
+abs|hasizom|EBZ|B2|💪|These exercises are great for your abs.
+calorie|kalória|KELÖRI|B2|🔥|This workout burns 500 calories.
 `;

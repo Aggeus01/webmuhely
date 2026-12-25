@@ -32,4 +32,11 @@ turn down|elutasít|TÖRN DAUN|B1|🙅|He turned down the job offer.
 work out|kiszámol, edz|VÖRK AUT|B1|💪|I can't work out the answer.
 come up with|kitalál, előáll vele|KAM AP VIDZ|B1|💡|She came up with a great idea.
 run out of|kifogy belőle|RAN AUT OV|B1|⛽|We've run out of milk.
+iron out|elsimít|ÁJERN AUT|B2|🧺|We need to iron out a few problems.
+come across|rábukkan|KAM ÖKROSZ|B2|🔎|I came across an old photo.
+bring about|előidéz|BRING ÖBAUT|B2|⚙️|The new law brought about big changes.
+rule out|kizár|RÚL AUT|B2|🚫|We can't rule out a strike.
+fall through|meghiúsul|FÓL TRÚ|B2|💥|Our holiday plans fell through.
+look up to|felnéz valakire|LUK AP TU|B2|🙌|I always looked up to my brother.
+get across|megértet|GET ÖKROSZ|B2|🗣️|He couldn't get his message across.
 `;

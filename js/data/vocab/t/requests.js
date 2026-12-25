@@ -28,4 +28,11 @@ Can you help me?|Tudsz segíteni?|KEN JU HELP MÍ|A2|🙋|Can you help me, pleas
 Can I have ...?|Kérhetek ...?|KEN ÁJ HEV|A2|☕|Can I have a coffee, please?
 Please wait.|Kérlek, várj.|PLÍZ VÉJT|A2|✋|Please wait here.
 Can you open the door?|Kinyitnád az ajtót?|KEN JU ÓPEN DZÖ DÓR|A2|🚪|Can you open the door, please?
+I'd appreciate it if you could ...|Hálás lennék, ha ...|ÁJD ÖPRÍSIÉJT IT IF JU KUD|B2|🙏|I'd appreciate it if you could reply soon.
+Would you be able to ...?|Tudnál esetleg ...?|VUD JU BÍ ÉJBL TU|B2|🙋|Would you be able to help me move on Saturday?
+Is there any chance you could ...?|Van rá esély, hogy ...?|IZ DZER ENI CSÁNSZ JU KUD|B2|🤞|Is there any chance you could lend me your car?
+I hate to ask, but ...|Nem szívesen kérem, de ...|ÁJ HÉJT TU ÁSZK BAT|B2|😬|I hate to ask, but could you pick me up?
+Could you do me a big favour?|Megtennél nekem egy nagy szívességet?|KUD JU DU MÍ Ö BIG FÉJVER|B2|🎁|Could you do me a big favour and feed my cat?
+If it's not too much trouble, ...|Ha nem nagy fáradság ...|IF ITSZ NOT TÚ MACS TRABL|B2|🙂|If it's not too much trouble, could you call me back?
+Do you think you could ...?|Gondolod, hogy tudnál ...?|DU JU TINK JU KUD|B2|💭|Do you think you could turn the music down?
 `;

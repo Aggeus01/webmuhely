@@ -25,4 +25,12 @@ front-row seats|első sori helyek|FRANT RÓ SZÍTSZ|B1|💺|We got front-row sea
 sold out show|teltházas előadás|SZÓLD AUT SÓ|B1|🎭|It was a sold out show, every seat was taken.
 booking fee|foglalási díj|BUKING FÍ|B1|💷|There's a small booking fee if you pay online.
 standing ticket|állójegy|SZTENDING TIKIT|B1|🧍|Standing tickets are cheaper than seats.
+reservation|foglalás|REZERVÉJSÖN|B2|📅|I have a reservation under Kovács.
+non-refundable|vissza nem térítendő|NON RIFANDÖBL|B2|🚫|The ticket is non-refundable.
+upgrade|magasabb osztályra vált|APGRÉJD|B2|⬆️|Can I upgrade to first class?
+turnstile|forgókereszt|TÖRNSZTÁJL|B2|🚇|Scan your ticket at the turnstile.
+voucher|utalvány|VAUCSER|B2|🎟️|I paid with a gift voucher.
+scalper|jegyüzér|SZKELPER|B2|💸|We bought tickets from a scalper.
+stub|jegycsonk|SZTAB|B2|🎫|Keep your ticket stub.
+admission|belépés|ÖDMISÖN|B2|🚪|Admission is free for children.
 `;

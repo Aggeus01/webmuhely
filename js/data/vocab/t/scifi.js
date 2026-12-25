@@ -35,4 +35,6 @@ star|csillag|SZTÁR|A2|⭐|The ship flew to a far star.
 moon|hold|MÚN|A2|🌙|They built a city on the moon.
 rocket|rakéta|ROKIT|A2|🚀|The rocket flew to Mars.
 computer|számítógép|KOMPJÚTER|A2|💻|The computer could talk.
+extraterrestrial|földönkívüli|EKSZTRÖTERESZTRIÖL|B2|👽|Are there extraterrestrial beings?
+terraform|bolygót lakhatóvá tesz|TERÖFORM|B2|🪐|They plan to terraform Mars.
 `;

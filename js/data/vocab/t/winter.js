@@ -34,4 +34,12 @@ coat|kabát|KÓT|A2|🧥|Put on your coat.
 hat|sapka|HET|A2|🧢|Wear a hat, it's cold.
 boots|csizma|BÚTSZ|A2|🥾|My boots are wet.
 Christmas|karácsony|KRISZMÖSZ|A2|🎄|We have snow at Christmas.
+sleet|havas eső|SZLÍT|B2|🌨️|The snow turned to sleet.
+thaw|olvad, olvadás|TÓ|B2|💧|The ice began to thaw.
+snowdrift|hótorlasz|SZNÓDRIFT|B2|❄️|The car got stuck in a snowdrift.
+hibernate|téli álmot alszik|HÁJBERNÉJT|B2|🐻|Bears hibernate in winter.
+toboggan|szánkó|TÖBOGÖN|B2|🛷|We raced down the hill on a toboggan.
+chilblains|fagydaganat|CSILBLÉJNZ|B2|🦶|I get chilblains every winter.
+wintry|téli, zord|VINTRI|B2|🌨️|The weather turned wintry.
+blustery|viharos, szeles|BLASZTERI|B2|🌬️|It was a blustery day.
 `;

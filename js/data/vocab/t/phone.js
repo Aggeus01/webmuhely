@@ -41,4 +41,13 @@ put on speakerphone|kihangosít|PUT ON SZPÍKÖFÓN|B1|🔊|Put me on speakerpho
 call back|visszahív|KÓL BEK|A2|↩️|I'll call back in ten minutes.
 area code|körzetszám|ERIÖ KÓD|B1|☎️|What's the area code for Budapest?
 I'll send you a message.|Küldök neked üzenetet.|ÁJL SZEND JÚ E MESZIDZS|A2|💬|I'll send you a message with the address.
+Can I put you on hold?|Tarthatom?|KEN ÁJ PUT JU ON HÓLD|B2|⏸️|Can I put you on hold for a moment?
+Who's calling, please?|Ki keresi?|HÚZ KÓLING PLÍZ|B2|❓|Who's calling, please?
+I think you've got the wrong number.|Szerintem rossz számot hívott.|ÁJ TINK JUV GOT DZÖ RONG NAMBER|B2|🔢|I think you've got the wrong number.
+I'm afraid he's not available.|Sajnos nem elérhető.|ÁJM ÖFRÉJD HÍZ NOT ÖVÉJLÖBL|B2|🙅|I'm afraid he's not available. Can I take a message?
+Can I leave a message?|Hagyhatok üzenetet?|KEN ÁJ LÍV Ö MESZIDZS|B2|📝|He's out? Can I leave a message?
+The line is engaged.|Foglalt a vonal.|DZÖ LÁJN IZ INGÉJDZSD|B2|📵|I tried to call, but the line is engaged.
+My battery is about to die.|Mindjárt lemerül a telefonom.|MÁJ BETÖRI IZ ÖBAUT TU DÁJ|B2|🪫|Quick, my battery is about to die!
+I've got no signal here.|Nincs térerőm itt.|ÁJV GOT NÓ SZIGNÖL HÍR|B2|📶|I've got no signal here, I'll call you later.
+Sorry, I must have dialled the wrong number.|Elnézést, rossz számot tárcsáztam.|SZORI ÁJ MASZT HEV DÁJÖLD DZÖ RONG NAMBER|B2|☎️|Sorry, I must have dialled the wrong number.
 `;

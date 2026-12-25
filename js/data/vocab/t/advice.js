@@ -25,4 +25,9 @@ I'll give it a try.|Kipróbálom.|ÁJL GIV IT E TRÁJ|B1|👌|Good idea, I'll gi
 It's best to ...|a legjobb, ha ...|ITSZ BESZT TU|B1|👍|It's best to book your tickets early.
 You must ...|...nod kell|JU MASZT|A2|❗|You must see a doctor.
 Don't worry.|Ne aggódj.|DÓNT VARI|A2|😊|Don't worry, it's easy.
+I'd strongly advise you to ...|Erősen javaslom, hogy ...|ÁJD SZTRONGLI ÖDVÁJZ JU TU|B2|❗|I'd strongly advise you to see a lawyer.
+It wouldn't hurt to ...|Nem ártana ...|IT VUDNT HÖRT TU|B2|🙂|It wouldn't hurt to ask.
+You might want to ...|Talán érdemes lenne ...|JU MÁJT VONT TU|B2|💡|You might want to check the timetable.
+If I were in your shoes, ...|A helyedben ...|IF ÁJ VÖR IN JOR SÚZ|B2|👟|If I were in your shoes, I'd take the job.
+Have you considered ...?|Gondoltál már arra, hogy ...?|HEV JU KÖNSZIDERD|B2|🤔|Have you considered studying abroad?
 `;

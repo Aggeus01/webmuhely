@@ -39,4 +39,7 @@ show|műsor|SÓ|A2|📺|She has her own TV show.
 music|zene|MJÚZIK|A2|🎵|I love his music.
 dancer|táncos|DÁNSZER|A2|💃|She's a famous dancer.
 rockstar|rocksztár|ROKSZTÁR|A2|🎸|He lives like a rockstar.
+tabloid|bulvárlap|TEBLOJD|B2|📰|The tabloids love a scandal.
+publicist|sajtófőnök|PABLISZISZT|B2|📢|Her publicist denied the rumours.
+heartthrob|szívtipró|HÁRTTROB|B2|💘|He was a teen heartthrob in the 90s.
 `;

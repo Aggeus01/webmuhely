@@ -23,4 +23,13 @@ season ticket|bérlet|SZÍZN TIKIT|B1|🎫|I buy a monthly season ticket.
 cancelled|törölve (járat)|KENSZLD|B1|❌|The 10:30 train is cancelled.
 rail replacement bus|vonatpótló busz|RÉJL RIPLÉJSZMENT BASZ|C1|🚌|There's a rail replacement bus this weekend.
 ticket|jegy|TIKIT|A2|🎫|A ticket to Győr, please.
+sleeper|hálókocsi|SZLÍPER|B2|🛏️|We took the sleeper to Vienna.
+conductor|kalauz|KÖNDAKTER|B2|🎫|The conductor checked our tickets.
+buffet|büfékocsi|BUFÉJ|B2|☕|There's a buffet car on this train.
+derailment|kisiklás|DIRÉJLMÖNT|B2|🚂|There was a derailment near Győr.
+commuter|ingázó|KÖMJÚTER|B2|🚆|The train was full of commuters.
+interchange|átszállóhely|INTERCSÉJNDZS|B2|🔀|Change at the interchange.
+railcard|vasúti kedvezménykártya|RÉJLKÁRD|B2|💳|With a railcard you save a third.
+compartment|fülke|KÖMPÁRTMÖNT|B2|🚃|We had the compartment to ourselves.
+footbridge|gyalogos híd|FUTBRIDZS|B2|🌉|Cross the footbridge to platform 3.
 `;

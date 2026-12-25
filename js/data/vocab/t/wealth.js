@@ -32,4 +32,8 @@ gold|arany|GÓLD|A2|🥇|She wears a gold watch.
 palace|palota|PELÖSZ|A2|🏰|The king lives in a palace.
 lucky|szerencsés|LAKI|A2|🍀|You're so lucky!
 lottery|lottó|LOTÖRI|A2|🎰|He won the lottery.
+affluent|jómódú|EFLUÖNT|B2|🏡|They live in an affluent suburb.
+opulent|fényűző|OPJULÖNT|B2|💎|The hotel was opulent.
+destitute|nincstelen|DESZTITJÚT|B2|🪙|The war left many families destitute.
+tycoon|mágnás|TÁJKÚN|B2|🏢|He's a shipping tycoon.
 `;

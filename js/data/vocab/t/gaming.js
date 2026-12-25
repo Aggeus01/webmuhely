@@ -31,4 +31,13 @@ win|nyer|VIN|A2|🏆|I always win this game.
 lose|veszít|LÚZ|A2|😞|We lost the game.
 play|játszik|PLÉJ|A2|🎮|Do you want to play?
 team|csapat|TÍM|A2|👥|We're on the same team.
+respawn|újraéled|RÍSZPÓN|B2|🔄|You respawn at the last checkpoint.
+checkpoint|ellenőrzőpont|CSEKPOJNT|B2|🚩|I saved the game at the checkpoint.
+glitch|hiba|GLICS|B2|👾|There's a glitch in level five.
+leaderboard|ranglista|LÍDERBÓRD|B2|🏆|She's top of the leaderboard.
+esports|e-sport|ÍSZPORTSZ|B2|🎮|Esports tournaments have huge prizes.
+walkthrough|végigjátszás|VÓKTRÚ|B2|📺|I watched a walkthrough on YouTube.
+loot|zsákmány|LÚT|B2|💰|Collect all the loot in the cave.
+stream|közvetít|SZTRÍM|B2|📡|He streams his games every night.
+quest|küldetés|KVESZT|B2|🗺️|Complete the quest to get a new sword.
 `;

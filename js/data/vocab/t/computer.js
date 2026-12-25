@@ -28,4 +28,14 @@ upload|feltölt|APLÓD|B1|⬆️|Upload your photos to the cloud.
 back up|biztonsági mentést készít|BEK AP|B1|💾|Always back up your important files.
 crash|lefagy, összeomlik|KRES|B1|💥|My computer crashed and I lost my work.
 virus|vírus|VÁJRÖSZ|B1|🦠|Don't open that email, it might have a virus.
+spreadsheet|táblázat|SZPREDSÍT|B2|📊|I keep my budget in a spreadsheet.
+bandwidth|sávszélesség|BENDVIDTH|B2|📶|Video calls need a lot of bandwidth.
+malware|kártevő program|MELVER|B2|🦠|The file contained malware.
+firewall|tűzfal|FÁJERVÓL|B2|🧱|The firewall blocked the website.
+server|szerver|SZÖRVER|B2|🖥️|The server is down.
+browser|böngésző|BRAUZER|B2|🌐|Which browser do you use?
+cursor|kurzor|KÖRSZER|B2|🖱️|Move the cursor to the top.
+interface|felület|INTERFÉJSZ|B2|🖥️|The new interface is easy to use.
+hardware|hardver|HÁRDVER|B2|🔩|The hardware is old.
+software|szoftver|SZOFTVER|B2|💾|Install the latest software.
 `;

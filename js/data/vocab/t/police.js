@@ -23,4 +23,13 @@ speeding ticket|gyorshajtási bírság|SZPÍDING TIKIT|B1|🎫|He got a speeding
 Calm down, sir.|Nyugodjon meg, uram.|KÁM DAUN SZÖR|B1|🙏|Calm down, sir, and tell me what happened.
 Have you got any witnesses?|Vannak tanúk?|HEV JÚ GOT ENI VITNESZIZ|B1|👥|Have you got any witnesses?
 Call the police!|Hívd a rendőrséget!|KÓL DZÖ PÖLÍSZ|A2|🚓|Help! Call the police!
+plain-clothes|civil ruhás|PLÉJN KLÓDZ|B2|🕵️|A plain-clothes officer arrested him.
+patrol|járőr|PÖTRÓL|B2|🚓|The police patrol the area at night.
+custody|őrizet|KASZTÖDI|B2|🔒|He was taken into custody.
+warrant|parancs|VORÖNT|B2|📄|They had a search warrant.
+statement|vallomás|SZTÉJTMÖNT|B2|📝|She gave a statement to the police.
+suspect|gyanúsított|SZASZPEKT|B2|👤|The suspect was released.
+I'd like to report a theft.|Lopást szeretnék bejelenteni.|ÁJD LÁJK TU RIPORT Ö TEFT|B2|🦹|Hello, I'd like to report a theft.
+Can you describe the person?|Le tudja írni a személyt?|KEN JU DISZKRÁJB DZÖ PÖRSZÖN|B2|🧑|Can you describe the person who took it?
+You have the right to remain silent.|Joga van hallgatni.|JU HEV DZÖ RÁJT TU RIMÉJN SZÁJLÖNT|B2|🤐|You have the right to remain silent.
 `;

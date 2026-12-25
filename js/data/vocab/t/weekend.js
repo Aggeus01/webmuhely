@@ -30,4 +30,10 @@ spend time with family|a családdal tölti az időt|SZPEND TÁJM VIDZ FEMILI|B1|
 go hiking|túrázni megy|GÓ HÁJKING|B1|🥾|We often go hiking in the hills on Sundays.
 run errands|elintézi a dolgait|RAN ERÖNDZ|B1|🛒|I usually run errands on Saturday morning.
 Saturday|szombat|SZETÖRDÉJ|A2|📅|What are you doing on Saturday?
+staycation|otthoni szabadság|SZTÉJKÉJSÖN|B2|🏡|We had a staycation this year.
+brunch|villásreggeli|BRANCS|B2|🥞|Let's meet for brunch on Sunday.
+getaway|rövid kiruccanás|GETÖVÉJ|B2|🧳|We went on a weekend getaway to Eger.
+lie-in|lustálkodás|LÁJ IN|B2|🛌|I love a Sunday lie-in.
+leisurely|ráérős|LEZSERLI|B2|🚶|We had a leisurely walk by the river.
+outing|kirándulás|AUTING|B2|🚌|We went on a family outing.
 `;

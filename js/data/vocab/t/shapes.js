@@ -24,4 +24,12 @@ size|méret|SZÁJZ|A2|📐|What size are these shoes?
 enormous|óriási|INÓRMÖSZ|B1|🦕|An enormous dinosaur skeleton.
 rectangle|téglalap|REKTENGL|B1|▭|Draw a rectangle on the paper.
 circle|kör|SZÖRKL|A2|⭕|Draw a circle.
+hexagon|hatszög|HEKSZÖGÖN|B2|⬡|A honeycomb is made of hexagons.
+diagonal|átló, átlós|DÁJEGÖNÖL|B2|↘️|Draw a diagonal line.
+spiral|spirál|SZPÁJRÖL|B2|🌀|The staircase is a spiral.
+cylinder|henger|SZILINDER|B2|🥫|A can is a cylinder.
+symmetrical|szimmetrikus|SZIMETRIKL|B2|🦋|The building is perfectly symmetrical.
+triangular|háromszög alakú|TRÁJENGJULER|B2|🔺|a triangular sandwich
+jagged|csipkézett, egyenetlen|DZSEGID|B2|⚡|The rocks were jagged.
+cone|kúp|KÓN|B2|🍦|an ice cream cone
 `;

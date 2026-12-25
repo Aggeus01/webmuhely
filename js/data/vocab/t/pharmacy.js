@@ -32,4 +32,11 @@ medicine|gyógyszer|MEDSZIN|A2|💊|Take this medicine twice a day.
 pills|tabletták|PILZ|A2|💊|I need some pills for my headache.
 headache|fejfájás|HEDÉJK|A2|🤕|I've got a terrible headache.
 cough|köhögés|KOF|A2|😷|Have you got anything for a cough?
+dosage|adagolás|DÓSZIDZS|B2|💊|Don't exceed the recommended dosage.
+side-effect|mellékhatás|SZÁJD IFEKT|B2|⚠️|Drowsiness is a common side-effect.
+antihistamine|antihisztamin|ENTIHISZTÖMÍN|B2|🤧|Take an antihistamine for hay fever.
+inhaler|inhalátor|INHÉJLER|B2|🫁|He always carries his inhaler.
+lozenge|szopogatós tabletta|LOZINDZS|B2|🍬|These lozenges are good for a sore throat.
+over-the-counter|vény nélkül kapható|ÓVER DZÖ KAUNTER|B2|🏪|You can buy it over-the-counter.
+generic|generikus|DZSENERIK|B2|💊|The generic version is cheaper.
 `;

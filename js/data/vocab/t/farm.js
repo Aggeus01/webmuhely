@@ -28,4 +28,9 @@ sheep|juh, bárány|SÍP|A2|🐑|The sheep are in the field.
 horse|ló|HORSZ|A2|🐎|She rides a horse every weekend.
 chicken|csirke, tyúk|CSIKIN|A2|🐔|The chickens lay eggs.
 goat|kecske|GÓT|A2|🐐|The goat ate my hat!
+livestock|haszonállatok|LÁJVSZTOK|B2|🐄|They keep livestock on the farm.
+irrigation|öntözés|IRIGÉJSÖN|B2|💧|Irrigation is essential in dry areas.
+pasture|legelő|PÁSZCSER|B2|🌾|The cows are in the pasture.
+graze|legel|GRÉJZ|B2|🐑|The sheep were grazing on the hill.
+silo|siló|SZÁJLÓ|B2|🏗️|The grain is stored in a silo.
 `;

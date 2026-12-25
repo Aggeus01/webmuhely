@@ -39,4 +39,10 @@ late|késő|LÉJT|A2|⏰|Sorry I'm late.
 wait|vár|VÉJT|A2|⌛|Wait for me!
 diary|határidőnapló|DÁJÖRI|A2|📔|I write everything in my diary.
 minute|perc|MINIT|A2|⏲️|I'll be ready in a minute.
+delegate|átruház, delegál|DELIGÉJT|B2|👥|A good manager knows how to delegate.
+bottleneck|szűk keresztmetszet|BOTLNEK|B2|🍾|The approval process is a bottleneck.
+milestone|mérföldkő|MÁJLSZTÓN|B2|🏁|We've reached an important milestone.
+timeframe|időkeret|TÁJMFRÉJM|B2|📆|What's the timeframe for this project?
+overdue|késedelmes|ÓVERDJÚ|B2|⏰|The report is three days overdue.
+streamline|egyszerűsít|SZTRÍMLÁJN|B2|⚙️|We need to streamline the process.
 `;

@@ -44,4 +44,9 @@ look after a pet|gondoz egy háziállatot|LUK ÁFTÖ E PET|A2|❤️|Can you loo
 pet shop|állatkereskedés|PET SOP|B1|🐾|We bought a cage at the pet shop.
 leash|póráz|LÍS|B1|🦮|Keep your dog on a leash.
 goldfish|aranyhal|GÓLDFIS|B1|🐠|We have a goldfish in a bowl.
+pedigree|törzskönyvezett|PEDIGRÍ|B2|🐕|She has a pedigree poodle.
+stray|kóbor|SZTRÉJ|B2|🐈|We adopted a stray cat.
+shed|vedlik, hullatja a szőrét|SED|B2|🐶|Our dog sheds everywhere.
+muzzle|szájkosár|MAZL|B2|🐕|Big dogs must wear a muzzle on the bus.
+grooming|kutyakozmetika, ápolás|GRÚMING|B2|✂️|Long-haired dogs need regular grooming.
 `;

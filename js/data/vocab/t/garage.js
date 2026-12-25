@@ -37,4 +37,10 @@ fix|megjavít|FIKSZ|A2|🔧|Can you fix my car today?
 broken|elromlott|BRÓKÖN|A2|💔|The light is broken.
 petrol|benzin|PETRÖL|A2|⛽|We need petrol.
 garage|autószerviz, garázs|GERÁZS|A2|🏚️|I took the car to the garage.
+alternator|generátor (autóban)|ÓLTERNÉJTER|B2|⚡|The alternator needs replacing.
+clutch|kuplung|KLACS|B2|🦶|The clutch is slipping.
+suspension|felfüggesztés|SZÖSZPENSÖN|B2|🚗|The suspension is making a noise.
+radiator|hűtő|RÉJDIÉJTER|B2|🌡️|The radiator is leaking.
+gearbox|sebességváltó|GÍRBOKSZ|B2|⚙️|There's a problem with the gearbox.
+spark|szikra|SZPÁRK|B2|✨|The spark plugs need changing.
 `;

@@ -30,4 +30,6 @@ I'm sorry I'm late.|Bocsánat a késésért.|ÁJM SZORI ÁJM LÉJT|A2|⏰|I'm so
 What do you think?|Mit gondolsz?|VOT DU JU TINK|A2|🤔|What do you think, Peter?
 I have an idea.|Van egy ötletem.|ÁJ HEV ÖN ÁJDÍÖ|A2|💡|I have an idea. Let's do it online.
 meeting room|tárgyaló|MÍTING RÚM|A2|🚪|The meeting is in the meeting room.
+Let's table this for now.|Ezt most tegyük félre.|LETSZ TÉJBL DZISZ FOR NAU|B2|⏸️|We're out of time. Let's table this for now.
+Can we circle back to that?|Visszatérhetünk erre?|KEN VÍ SZÖRKL BEK TU DZET|B2|🔁|Good point. Can we circle back to that later?
 `;

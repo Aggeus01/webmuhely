@@ -23,4 +23,13 @@ half-term holiday|félévi szünet|HÁF TÖRM HOLIDÉJ|B2|📆|We're going away 
 I can't wait!|Alig várom!|ÁJ KÁNT VÉJT|A2|🤩|Two weeks in Greece? I can't wait!
 staycation|otthon töltött szabadság|SZTÉJKÉJSN|C1|🛋️|We're having a staycation this year.
 suitcase|bőrönd|SZÚTKÉJSZ|A2|🧳|I packed my suitcase last night.
+I'm torn between ... and ...|Nem tudok dönteni ... és ... között|ÁJM TORN BITVÍN|B2|⚖️|I'm torn between Greece and Croatia.
+We're thinking of going to ...|Arra gondolunk, hogy ...ba megyünk|VÍR TINKING OV GÓING TU|B2|💭|We're thinking of going to Portugal.
+off the beaten track|eldugott helyen|OF DZÖ BÍTÖN TREK|B2|🧭|We prefer places off the beaten track.
+book in advance|előre foglal|BUK IN ÖDVÁNSZ|B2|📅|It's cheaper to book in advance.
+all-inclusive package|all inclusive csomag|ÓL INKLÚSZIV PEKIDZS|B2|🍹|We booked an all-inclusive package.
+hidden gem|rejtett kincs|HIDÖN DZSEM|B2|💎|This village is a hidden gem.
+travel insurance|utasbiztosítás|TREVL INSÚRÖNSZ|B2|📄|Don't forget travel insurance.
+peak season|főszezon|PÍK SZÍZÖN|B2|📈|Prices are high in peak season.
+shoulder season|előszezon, utószezon|SÓLDER SZÍZÖN|B2|🍂|Travel in shoulder season to avoid crowds.
 `;

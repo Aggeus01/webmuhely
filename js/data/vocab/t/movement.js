@@ -29,4 +29,9 @@ dance|táncol|DÁNSZ|A2|💃|She loves to dance.
 fall|elesik|FÓL|A2|🤕|Be careful, don't fall!
 sit|ül|SZIT|A2|🪑|Please sit down.
 stand|áll|SZTEND|A2|🧍|Stand up, please.
+sprint|sprintel|SZPRINT|B2|🏃|She sprinted to catch the bus.
+stagger|tántorog|SZTEGER|B2|🥴|He staggered out of the pub.
+dash|rohan|DES|B2|💨|I dashed to the shop before it closed.
+crouch|guggol|KRAUCS|B2|🧎|She crouched behind the car.
+limp|sántít|LIMP|B2|🦵|He was limping after the match.
 `;

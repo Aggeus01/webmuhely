@@ -28,4 +28,6 @@ want to do|... akar csinálni|VONT TU DU|B1|🎯|I want to learn to drive.
 like doing|szeret csinálni|LÁJK DÚING|A2|👍|I like swimming.
 love doing|imád csinálni|LAV DÚING|A2|❤️|She loves dancing.
 hate doing|utál csinálni|HÉJT DÚING|A2|👎|I hate getting up early.
+regret doing|bánja, hogy megtette|RIGRET DÚING|B2|😔|I regret saying that.
+be used to doing|hozzászokott|BÍ JÚZD TU DÚING|B2|🔁|I'm used to getting up early.
 `;

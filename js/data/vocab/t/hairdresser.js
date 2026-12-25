@@ -23,4 +23,11 @@ hair gel|hajzselé|HER DZSEL|B1|🧴|He uses too much hair gel.
 It looks great, thank you.|Nagyon jól néz ki, köszönöm.|IT LUKSZ GRÉJT TENK JÚ|A2|😊|Wow, it looks great, thank you.
 barber|férfifodrász, borbély|BÁRBÖ|B1|💈|I go to the barber once a month.
 haircut|hajvágás|HERKAT|A2|💇|I need a haircut.
+bob|bubifrizura|BOB|B2|💇|She had her hair cut into a bob.
+perm|dauer|PÖRM|B2|🌀|My mum had a perm in the 80s.
+dye|hajfesték, fest|DÁJ|B2|🎨|She dyed her hair red.
+dandruff|korpa|DENDRAF|B2|❄️|This shampoo is good for dandruff.
+ponytail|lófarok|PÓNITÉJL|B2|👱‍♀️|She wears her hair in a ponytail.
+bald|kopasz|BÓLD|B2|👨‍🦲|He went bald in his thirties.
+stylist|fodrász, stylist|SZTÁJLISZT|B2|💇|My stylist recommended a shorter cut.
 `;

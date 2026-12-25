@@ -28,4 +28,11 @@ It's snowing.|Esik a hó.|ITSZ SZNÓING|A2|🌨️|Look, it's snowing!
 It's cold today.|Ma hideg van.|ITSZ KÓLD TUDÉJ|A2|🥶|Wear a coat, it's cold today.
 It's hot!|Meleg van!|ITSZ HOT|A2|🥵|It's hot! Let's go swimming.
 It's cloudy.|Felhős az idő.|ITSZ KLAUDI|A2|☁️|It's cloudy but it isn't raining.
+It's a scorcher!|Tűz a nap, kánikula van!|ITSZ Ö SZKORCSER|B2|🥵|It's a scorcher today, 36 degrees!
+It's brightening up.|Kezd kitisztulni.|ITSZ BRÁJTÖNING AP|B2|🌤️|It's brightening up, let's go for a walk.
+It's bitterly cold.|Csípős hideg van.|ITSZ BITERLI KÓLD|B2|🥶|Wrap up, it's bitterly cold.
+There's a nip in the air.|Csíp a levegő.|DZERZ Ö NIP IN DZI ER|B2|🍂|Autumn is coming, there's a nip in the air.
+It's close today.|Fülledt idő van.|ITSZ KLÓSZ TUDÉJ|B2|😓|It's close today, there might be a storm.
+The heavens opened.|Leszakadt az ég.|DZÖ HEVÖNZ ÓPÖND|B2|⛈️|We were halfway home when the heavens opened.
+It's spitting.|Szemerkél.|ITSZ SZPITING|B2|🌦️|It's only spitting, we don't need an umbrella.
 `;

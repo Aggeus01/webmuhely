@@ -35,4 +35,9 @@ together|együtt|TÖGEDZER|A2|👫|They've been together for five years.
 wife|feleség|VÁJF|A2|👰|This is my wife, Anna.
 husband|férj|HAZBÖND|A2|🤵|Her husband is very romantic.
 darling|drágám|DÁRLING|A2|💕|Good night, darling.
+infatuated|bolondul szerelmes|INFECSUÉJTID|B2|😍|He was infatuated with her.
+courtship|udvarlás|KORTSIP|B2|💐|Their courtship lasted two years.
+smitten|belehabarodott|SZMITÖN|B2|💘|She's completely smitten with him.
+elope|megszökik (házasodni)|ILÓP|B2|💒|They eloped to Las Vegas.
+fling|futó kaland|FLING|B2|🏖️|It was just a summer fling.
 `;

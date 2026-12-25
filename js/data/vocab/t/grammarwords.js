@@ -76,4 +76,13 @@ adjective|melléknév|EDZSIKTIV|B1|🔤|"Beautiful" is an adjective.
 noun|főnév|NAUN|B1|🏷️|"Table" is a noun.
 verb|ige|VÖRB|B1|🏃|"Run" is a verb.
 adverb|határozószó|EDVÖRB|B1|⚡|"Quickly" is an adverb.
+clause|tagmondat|KLÓZ|B2|🔗|A relative clause starts with "who" or "which".
+tense|igeidő|TENSZ|B2|⏰|The past perfect is a difficult tense.
+participle|melléknévi igenév|PÁRTISZIPL|B2|📝|"Broken" is a past participle.
+infinitive|főnévi igenév|INFINITIV|B2|➡️|"To go" is an infinitive.
+gerund|-ing alakú főnév|DZSERÖND|B2|🏃|"Swimming" here is a gerund.
+pronoun|névmás|PRÓNAUN|B2|👤|"She" is a pronoun.
+preposition|elöljárószó|PREPÖZISÖN|B2|📍|"In", "on" and "at" are prepositions.
+conjunction|kötőszó|KÖNDZSANKSÖN|B2|🔗|"But" is a conjunction.
+passive|szenvedő szerkezet|PESZIV|B2|🔄|Put the sentence into the passive.
 `;

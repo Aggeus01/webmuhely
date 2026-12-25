@@ -32,4 +32,10 @@ page|oldal|PÉJDZS|A2|📄|Open your book at page 12.
 writer|író|RÁJTER|A2|✍️|She's my favourite writer.
 title|cím|TÁJTL|A2|🏷️|What's the title of the book?
 cover|borító|KAVER|A2|📕|I love the cover of this book.
+anthology|antológia|ENTOLÖDZSI|B2|📚|It's an anthology of short stories.
+protagonist|főszereplő|PRÓTEGÖNISZT|B2|🦸|The protagonist is a young doctor.
+memoir|memoár|MEMVÁR|B2|📖|She wrote a memoir about her childhood.
+genre|műfaj|ZSONRÖ|B2|🏷️|What's your favourite genre?
+manuscript|kézirat|MENJUSZKRIPT|B2|📜|The manuscript was lost for years.
+footnote|lábjegyzet|FUTNÓT|B2|📝|The source is in the footnote.
 `;

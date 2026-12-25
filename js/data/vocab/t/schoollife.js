@@ -38,4 +38,13 @@ lesson|tanóra|LESZÖN|A2|📚|The English lesson starts at eight.
 teacher|tanár|TÍCSER|A2|👩‍🏫|Our teacher is very nice.
 holidays|szünet, vakáció|HOLIDÉJZ|A2|🏖️|The summer holidays start in June.
 test|dolgozat|TESZT|A2|📝|We have a maths test tomorrow.
+truant|iskolakerülő|TRÚÖNT|B2|🏃|He played truant and went fishing.
+curriculum|tanterv|KÖRIKJULÖM|B2|📚|Coding is now on the curriculum.
+expel|kicsap|IKSZPEL|B2|🚪|He was expelled from school.
+coursework|évközi munka|KORSZVÖRK|B2|📝|Coursework counts for 40% of the grade.
+prefect|felügyelő diák|PRÍFEKT|B2|🎖️|She was made a prefect.
+semester|félév|SZIMESZTER|B2|📅|The second semester starts in February.
+invigilator|vizsgafelügyelő|INVIDZSILÉJTER|B2|👀|The invigilator collected the papers.
+extracurricular|tanórán kívüli|EKSZTRÖKÖRIKJULER|B2|🎭|She does many extracurricular activities.
+bully|zaklató|BULI|B2|😠|The bully was suspended.
 `;

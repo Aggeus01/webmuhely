@@ -57,4 +57,7 @@ reel|rövid videó (reel)|RÍL|B1|🎞️|She posted a reel.
 reply|válaszol|RIPLÁJ|A2|↩️|Reply to the comment.
 fake news|álhír|FÉJK NJÚZ|B1|📰|Don't share fake news.
 privacy|magánszféra|PRÁJVESZI|B2|🔒|Protect your privacy online.
+influencer|influenszer|INFLUÖNSZER|B2|🤳|She's a fitness influencer.
+viral|virális|VÁJRÖL|B2|📈|The video went viral.
+livestream|élő közvetítés|LÁJVSZTRÍM|B2|📡|She did a livestream from the concert.
 `;

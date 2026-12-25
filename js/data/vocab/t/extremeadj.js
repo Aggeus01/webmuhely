@@ -28,4 +28,7 @@ terrible|szörnyű|TERIBL|A2|😖|The weather was terrible.
 wonderful|csodás|VANDERFUL|A2|🌈|We had a wonderful time.
 excellent|kiváló|EKSZÖLÖNT|A2|🏅|Your English is excellent.
 fantastic|fantasztikus|FENTESZTIK|A2|🎉|The party was fantastic.
+drenched|bőrig ázott|DRENCST|B2|🌧️|We got drenched in the rain.
+petrified|halálra rémült|PETRIFÁJD|B2|😱|I'm petrified of snakes.
+ravenous|farkaséhes|REVÖNÖSZ|B2|🍽️|After the hike I was ravenous.
 `;

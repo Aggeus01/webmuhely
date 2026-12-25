@@ -36,4 +36,12 @@ Can you call a taxi for me?|Hívna nekem egy taxit?|KEN JÚ KÓL E TEKSZI FÓR M
 I need a translator.|Tolmácsra van szükségem.|ÁJ NÍD E TRENSZLÉJTÖ|B1|🗣️|I need a translator at the police station.
 Our booking was cancelled.|Törölték a foglalásunkat.|AUÖ BUKING VOZ KENSZLD|B1|📅|Our booking was cancelled without warning.
 I've left my bag on the train.|A vonaton hagytam a táskámat.|ÁJV LEFT MÁJ BEG ON DZSE TRÉJN|A2|👜|I've left my bag on the train to Oxford.
+My flight has been cancelled.|Törölték a járatomat.|MÁJ FLÁJT HEZ BÍN KENSZÖLD|B2|❌|My flight has been cancelled. What are my options?
+I've been overbooked.|Túlfoglalták a járatot.|ÁJV BÍN ÓVERBUKT|B2|🛫|I've been overbooked. Can you help me?
+Am I entitled to compensation?|Jár nekem kártérítés?|EM ÁJ INTÁJTLD TU KOMPÖNSZÉJSÖN|B2|💶|The delay was five hours. Am I entitled to compensation?
+The room isn't as advertised.|A szoba nem olyan, mint amit hirdettek.|DZÖ RÚM IZNT EZ EDVÖRTÁJZD|B2|🏨|The room isn't as advertised. There's no sea view.
+We're stranded.|Itt ragadtunk.|VÍR SZTRENDID|B2|🧍|The roads are closed. We're stranded.
+Our hotel has no record of our booking.|A szálloda nem találja a foglalásunkat.|ÁVER HÓTEL HEZ NÓ REKORD OV ÁVER BUKING|B2|🏨|Our hotel has no record of our booking!
+The car broke down on the motorway.|Lerobbant az autó az autópályán.|DZÖ KÁR BRÓK DAUN ON DZÖ MÓTÖRVÉJ|B2|🚗|The car broke down on the motorway.
+Someone has stolen my wallet.|Valaki ellopta a pénztárcámat.|SZAMVAN HEZ SZTÓLÖN MÁJ VOLIT|B2|👛|Help, someone has stolen my wallet!
 `;

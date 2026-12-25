@@ -31,4 +31,12 @@ ride|kerékpározik, lovagol|RÁJD|A2|🚴|I ride my bike to school.
 wheel|kerék|VÍL|A2|☸️|The front wheel is broken.
 lights|lámpák|LÁJTSZ|A2|💡|Turn on your bike lights at night.
 basket|kosár|BÁSZKIT|A2|🧺|My bike has a basket.
+derailleur|váltó (kerékpáron)|DIRÉJLER|B2|⚙️|The derailleur needs adjusting.
+freewheel|szabadonfutó|FRÍVÍL|B2|🚲|He freewheeled down the hill.
+pannier|csomagtartó táska|PENIER|B2|🎒|I carry my laptop in a pannier.
+peloton|főmezőny|PELÖTON|B2|🚴|The peloton passed through the village.
+tandem|tandem kerékpár|TENDÖM|B2|🚲|They rode a tandem across Europe.
+saddlebag|nyeregtáska|SZEDLBEG|B2|👜|The pump is in the saddlebag.
+crossbar|váz felső csöve|KROSZBÁR|B2|🚲|She sat on the crossbar.
+sprocket|lánckerék|SZPROKIT|B2|⚙️|The sprocket is worn out.
 `;

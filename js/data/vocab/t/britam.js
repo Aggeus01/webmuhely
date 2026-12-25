@@ -46,4 +46,13 @@ single ticket / one-way ticket|egyirányú jegy|SZINGL TIKIT / VAN VÉJ TIKIT|A2
 pram / stroller|babakocsi|PREM / SZTRÓLÖ|B1|👶|She pushed the pram to the park. (US: stroller)
 tin / can|konzerv(doboz)|TIN / KEN|A2|🥫|A tin of beans. (US: a can of beans)
 fortnight / two weeks|két hét|FÓRTNÁJT / TÚ VÍKSZ|B1|📅|We're going away for a fortnight. (US: two weeks)
+pavement → sidewalk|járda|PÉJVMÖNT → SZÁJDVÓK|B2|🚶|Walk on the pavement (UK) / sidewalk (US).
+rubbish → garbage|szemét|RABIS → GÁRBIDZS|B2|🗑️|Take out the rubbish (UK) / garbage (US).
+queue → line|sor|KJÚ → LÁJN|B2|🧍|Join the queue (UK) / line (US).
+petrol → gas|benzin|PETRÖL → GESZ|B2|⛽|Fill up with petrol (UK) / gas (US).
+holiday → vacation|szabadság|HOLIDÉJ → VÉJKÉJSÖN|B2|🏖️|We're on holiday (UK) / vacation (US).
+flat → apartment|lakás|FLET → ÖPÁRTMÖNT|B2|🏢|They rent a flat (UK) / apartment (US).
+torch → flashlight|zseblámpa|TORCS → FLESLÁJT|B2|🔦|Where's the torch (UK) / flashlight (US)?
+mobile → cell phone|mobiltelefon|MÓBÁJL → SZEL FÓN|B2|📱|My mobile (UK) / cell phone (US) is dead.
+autumn → fall|ősz|ÓTÖM → FÓL|B2|🍂|I love autumn (UK) / fall (US).
 `;

@@ -32,4 +32,8 @@ various|különféle|VERIÖSZ|B1|🎨|The shop sells various kinds of tea.
 efficient|hatékony|IFISÖNT|B1|⚙️|This is a more efficient way to work.
 reliable|megbízható|RILÁJÖBL|B1|✅|My old car is very reliable.
 confident|magabiztos|KONFIDÖNT|B1|💪|She's a confident speaker.
+thorough|alapos|TARÖ|B2|🔍|The police did a thorough search.
+rigid|merev|RIDZSID|B2|📏|The rules are too rigid.
+widespread|széles körben elterjedt|VÁJDSZPRED|B2|🌍|There is widespread concern.
+straightforward|egyszerű, egyenes|SZTRÉJTFORVÖRD|B2|➡️|The instructions are straightforward.
 `;

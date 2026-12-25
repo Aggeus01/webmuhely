@@ -27,4 +27,12 @@ pain|fájdalom|PÉJN|A2|😣|I have a pain in my back.
 plaster|ragtapasz|PLÁSZTER|A2|🩹|Put a plaster on it.
 bandage|kötszer, kötés|BENDIDZS|A2|🩹|The nurse put a bandage on my arm.
 ambulance|mentő|EMBJULÖNSZ|A2|🚑|Call an ambulance!
+fracture|törés|FREKCSER|B2|🦴|The X-ray showed a fracture.
+graze|horzsolás|GRÉJZ|B2|🩹|It's just a graze.
+whiplash|ostorcsapás-sérülés|VIPLES|B2|🚗|She got whiplash in the car crash.
+sling|felkötő kendő|SZLING|B2|🩼|His arm was in a sling.
+splinter|szálka|SZPLINTER|B2|🪵|I've got a splinter in my finger.
+laceration|tépett seb|LESZÖRÉJSÖN|B2|🩸|He had a deep laceration on his leg.
+abrasion|horzsolás|ÖBRÉJZSÖN|B2|🩹|The fall left an abrasion on her knee.
+contusion|zúzódás|KÖNTJÚZSÖN|B2|🟣|The doctor said it was only a contusion.
 `;

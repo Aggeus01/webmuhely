@@ -29,4 +29,8 @@ light|világos|LÁJT|A2|☀️|I want a light blue shirt.
 gold|arany színű|GÓLD|A2|🟨|She has a gold watch.
 pattern|minta|PETERN|A2|🔶|I like the pattern on your shirt.
 colour|szín|KALER|A2|🎨|What colour is your car?
+paisley|kasmírminta|PÉJZLI|B2|🌀|He wore a paisley tie.
+houndstooth|tyúklábminta|HAUNDZTÚTH|B2|🧥|a houndstooth jacket
+pinstripe|tűcsíkos|PINSZTRÁJP|B2|👔|a pinstripe suit
+camouflage|terepszínű|KEMÖFLÁZS|B2|🪖|camouflage trousers
 `;

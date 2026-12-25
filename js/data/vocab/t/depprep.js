@@ -27,4 +27,7 @@ congratulate on|gratulál valamihez|KONGRECSULÉJT ON|B2|🎉|I congratulated he
 sorry about|sajnálja|SZORI ÖBAUT|A2|😔|I'm sorry about the noise.
 worried about|aggódik ... miatt|VARID ÖBAUT|A2|😟|She's worried about her exam.
 angry with|haragszik valakire|ENGRI VIDZ|A2|😠|Mum is angry with me.
+dependent on|függ valamitől|DIPENDÖNT ON|B2|🔗|The price is dependent on the season.
+critical of|kritikus valamivel szemben|KRITIKL OV|B2|🗯️|He was critical of the decision.
+indifferent to|közömbös valami iránt|INDIFRÖNT TU|B2|😐|She seemed indifferent to the news.
 `;

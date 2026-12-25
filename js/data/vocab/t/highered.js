@@ -36,4 +36,10 @@ teacher|tanár|TÍCSER|A2|👩‍🏫|Our teacher is from London.
 diploma|oklevél|DIPLÓMÖ|A2|📜|She got her diploma last year.
 dormitory|kollégium|DORMITÖRI|A2|🏠|I live in a student dormitory.
 study|tanul|SZTADI|A2|📖|I study economics.
+postgraduate|posztgraduális|PÓSZTGREDZSUÖT|B2|🎓|She's a postgraduate student.
+thesis|szakdolgozat|TÍSZISZ|B2|📚|He's writing his thesis on climate change.
+faculty|kar|FEKÖLTI|B2|🏛️|She works in the Faculty of Law.
+tutorial|kiscsoportos foglalkozás|TJUTÓRIÖL|B2|👥|We have a tutorial every Thursday.
+plagiarism|plágium|PLÉJDZSÖRIZM|B2|⚠️|Plagiarism is taken very seriously.
+alumni|öregdiákok|ÖLAMNÁJ|B2|🎓|The alumni meet every year.
 `;

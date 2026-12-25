@@ -30,4 +30,10 @@ Here you are.|Tessék.|HÍR JU ÁR|A2|🤲|Here you are, your receipt.
 Can you spell that?|Betűzné?|KEN JU SZPEL DZET|A2|🔤|Can you spell that, please?
 receipt|nyugta|RISZÍT|A2|🧾|Do you have the receipt?
 manager|vezető|MENIDZSER|A2|👔|I'll get the manager.
+I'll make sure it doesn't happen again.|Gondoskodom róla, hogy ne forduljon elő újra.|ÁJL MÉJK SÚR IT DAZNT HEPÖN ÖGEN|B2|✅|I'll make sure it doesn't happen again.
+As a goodwill gesture, ...|Gesztusként ...|EZ Ö GUDVIL DZSESZCSER|B2|🎁|As a goodwill gesture, we'll give you a voucher.
+I'm afraid that's not our policy.|Sajnos ez nem a szabályzatunk.|ÁJM ÖFRÉJD DZETSZ NOT ÁVER POLISZI|B2|📜|I'm afraid that's not our policy.
+Could you bear with me for a moment?|Türelmét kérem egy pillanatra.|KUD JU BER VIDZ MÍ FOR Ö MÓMÖNT|B2|⏳|Could you bear with me for a moment?
+voucher|utalvány|VAUCSER|B2|🎟️|We'll send you a voucher for 20 euros.
+warranty|jótállás|VORÖNTI|B2|📃|The TV is still under warranty.
 `;

@@ -37,4 +37,13 @@ still|még mindig|SZTIL|A2|⏳|She's still at work.
 early|korán|ÖRLI|A2|🌅|I get up early.
 late|későn|LÉJT|A2|🌙|He always comes late.
 yet|még (tagadásban)|JET|A2|⏳|I haven't finished yet.
+henceforth|ezentúl|HENSZFORTH|B2|➡️|Henceforth, all meetings will be online.
+formerly|korábban, egykor|FORMERLI|B2|⏪|The hotel was formerly a castle.
+momentarily|egy pillanat múlva|MÓMÖNTERILI|B2|⏳|The doctor will see you momentarily.
+hitherto|eddig|HIDZERTÚ|B2|📜|a hitherto unknown species
+overnight|egyik napról a másikra, éjszakára|ÓVERNÁJT|B2|🌙|She became famous overnight.
+beforehand|előre, előzőleg|BIFÓRHEND|B2|📅|Let me know beforehand.
+simultaneously|egyidejűleg|SZIMÖLTÉJNIÖSZLI|B2|🔀|Two things happened simultaneously.
+belatedly|megkésve|BILÉJTIDLI|B2|⏰|He belatedly apologised.
+thereafter|azt követően|DZERÁFTER|B2|➡️|He moved to London and thereafter to Paris.
 `;

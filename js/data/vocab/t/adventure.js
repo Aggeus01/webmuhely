@@ -26,4 +26,10 @@ explore|felfedez|IKSZPLÓR|B1|🧭|We explored the old castle.
 get lost|eltéved|GET LOSZT|B1|🗺️|We got lost in the forest.
 map|térkép|MEP|A2|🗺️|We followed the old map.
 island|sziget|ÁJLÖND|A2|🏝️|They found treasure on the island.
+peril|veszedelem|PERIL|B2|⚠️|The crew faced great peril at sea.
+daring|merész|DERING|B2|🦸|It was a daring escape.
+voyage|hajóút|VOJIDZS|B2|⛵|The voyage took three months.
+wilderness|vadon|VILDERNESZ|B2|🌲|They got lost in the wilderness.
+summit|csúcs|SZAMIT|B2|🏔️|They reached the summit at dawn.
+stranded|hajótörött, rekedt|SZTRENDID|B2|🏝️|They were stranded on an island.
 `;

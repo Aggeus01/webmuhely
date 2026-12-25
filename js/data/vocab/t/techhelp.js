@@ -23,4 +23,14 @@ storage is full|megtelt a tárhely|SZTÓRIDZS IZ FUL|B1|📦|I can't take photos
 spam|kéretlen levél|SZPEM|B1|🗑️|Check your spam folder.
 two-factor authentication|kétlépcsős azonosítás|TÚ FEKTÖ ÓSZENTIKÉJSN|C1|🛡️|Turn on two-factor authentication.
 password|jelszó|PÁSZVÖRD|A2|🔑|I forgot my password.
+reboot|újraindít|RÍBÚT|B2|🔄|Try rebooting the router.
+troubleshoot|hibát elhárít|TRABLSÚT|B2|🛠️|Let's troubleshoot the problem.
+firmware|belső vezérlőprogram|FÖRMVER|B2|💾|Update the firmware.
+router|router|RÚTER|B2|📶|Unplug the router and plug it in again.
+driver|illesztőprogram|DRÁJVER|B2|🖨️|Install the printer driver.
+cache|gyorsítótár|KES|B2|🗃️|Clear the cache in your browser.
+frozen|lefagyott|FRÓZÖN|B2|🧊|The screen is frozen.
+settings|beállítások|SZETINGZ|B2|⚙️|Go to settings and turn on Wi-Fi.
+helpdesk|ügyfélszolgálat (informatikai)|HELPDESZK|B2|☎️|Call the helpdesk.
+patch|javítás (szoftver)|PECS|B2|🩹|Install the latest security patch.
 `;

@@ -28,4 +28,11 @@ dark|sötét|DÁRK|A2|🌑|I'm scared of the dark.
 scary|ijesztő|SZKERI|A2|😱|It was a really scary film.
 witch|boszorkány|VICS|A2|🧙|The witch lived in the forest.
 spider|pók|SZPÁJDER|A2|🕷️|There's a big spider in the bath!
+apparition|jelenés|EPÖRISÖN|B2|👻|She saw an apparition in the mirror.
+sinister|baljós|SZINISZTER|B2|😈|There was something sinister about him.
+gruesome|hátborzongató, véres|GRÚSZÖM|B2|🩸|It was a gruesome murder.
+poltergeist|kopogó szellem|POLTERGÁJSZT|B2|🪑|They thought a poltergeist was moving the chairs.
+exorcism|ördögűzés|EKSZORSZIZM|B2|✝️|The priest performed an exorcism.
+macabre|hátborzongató|MÖKÁBR|B2|💀|He has a macabre sense of humour.
+morgue|hullaház|MORG|B2|🧊|The body was taken to the morgue.
 `;

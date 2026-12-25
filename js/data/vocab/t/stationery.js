@@ -33,4 +33,14 @@ paper|papír|PÉJPER|A2|📄|Can I have a piece of paper?
 book|könyv|BUK|A2|📘|Open your book.
 bag|táska|BEG|A2|🎒|My school bag is heavy.
 board|tábla|BÓRD|A2|🧑‍🏫|Look at the board.
+clipboard|írótábla|KLIPBÓRD|B2|📋|She was holding a clipboard.
+binder|iratgyűjtő|BÁJNDER|B2|🗂️|Keep your notes in a binder.
+fountain pen|töltőtoll|FAUNTIN PEN|B2|🖋️|He signed with a fountain-pen.
+correction fluid|hibajavító folyadék|KÖREKSÖN FLÚID|B2|⬜|Use correction-fluid to fix the mistake.
+staples|tűzőkapcsok|SZTÉJPLZ|B2|📎|The stapler has run out of staples.
+letterhead|fejléces papír|LETERHED|B2|📄|Print the letter on letterhead.
+ink|tinta|INK|B2|🖋️|The printer is out of ink.
+marker|filctoll|MÁRKER|B2|🖍️|Write it with a marker.
+protractor|szögmérő|PRÖTREKTER|B2|📐|Measure the angle with a protractor.
+eraser|radír|IRÉJZER|B2|🧽|Use an eraser to fix it.
 `;

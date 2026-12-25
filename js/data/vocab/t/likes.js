@@ -30,4 +30,12 @@ It's boring.|Unalmas.|ITSZ BÓRING|A2|🥱|This game is boring.
 My favourite is ...|A kedvencem a ...|MÁJ FÉJVÖRIT IZ|A2|⭐|My favourite colour is blue.
 I like it a lot.|Nagyon tetszik.|ÁJ LÁJK IT Ö LOT|A2|💯|Your new bag? I like it a lot.
 I don't mind.|Nekem mindegy.|ÁJ DÓNT MÁJND|A2|🤷|Tea or coffee? I don't mind.
+I'm not overly keen on ...|Nem rajongok túlzottan ...ért|ÁJM NOT ÓVERLI KÍN ON|B2|😐|I'm not overly keen on jazz.
+It's not really my cup of tea.|Nem igazán az én világom.|ITSZ NOT RÍLI MÁJ KAP OV TÍ|B2|🍵|Opera is not really my cup of tea.
+I've grown to like ...|Megszerettem ...|ÁJV GRÓN TU LÁJK|B2|🌱|I've grown to like spicy food.
+I've gone off ...|Már nem szeretem ...|ÁJV GON OF|B2|👎|I've gone off coffee lately.
+I've got a soft spot for ...|Gyengém ...|ÁJV GOT Ö SZOFT SZPOT FOR|B2|💗|I've got a soft spot for old films.
+... is not to my taste.|... nem az én ízlésem.|IZ NOT TU MÁJ TÉJSZT|B2|🙅|Modern art is not to my taste.
+I'm partial to ...|Kedvelem ...|ÁJM PÁRSÖL TU|B2|🍰|I'm partial to a piece of cake.
+I'm a sucker for ...|Odavagyok ...ért|ÁJM Ö SZAKER FOR|B2|😍|I'm a sucker for romantic comedies.
 `;

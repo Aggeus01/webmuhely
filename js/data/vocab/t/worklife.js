@@ -40,4 +40,11 @@ lunch|ebéd|LANCS|A2|🥪|I have lunch at one.
 job|munka, állás|DZSOB|A2|💼|I love my job.
 weekend|hétvége|VÍKEND|A2|🏖️|I don't work at the weekend.
 team|csapat|TÍM|A2|👥|I work in a small team.
+sabbatical|alkotói szabadság|SZÖBETIKL|B2|🌍|She took a sabbatical to travel.
+redundancy|leépítés|RIDANDÖNSZI|B2|📉|He lost his job through redundancy.
+appraisal|teljesítményértékelés|ÖPRÉJZÖL|B2|📋|I have my annual appraisal next week.
+headhunt|elcsábít (munkaerőt)|HEDHANT|B2|🎯|She was headhunted by a rival company.
+freelance|szabadúszó|FRÍLÁNSZ|B2|💻|He works freelance as a designer.
+perks|juttatások|PÖRKSZ|B2|🎁|The job has great perks.
+unemployment|munkanélküliség|ANIMPLOJMÖNT|B2|📉|Unemployment is high in the region.
 `;

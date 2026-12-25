@@ -24,4 +24,13 @@ stone|kő|SZTÓN|A2|🪨|An old stone wall.
 copper|réz|KOPÖ|B2|🟠|Copper wires carry electricity.
 made of|...ból készült|MÉJD OV|B1|🧵|This table is made of oak.
 plastic bottle|műanyag palack|PLESZTIK BOTL|B1|🍼|Recycle your plastic bottles.
+synthetic|műanyag, szintetikus|SZINTETIK|B2|🧪|This jacket is made of synthetic fibres.
+porcelain|porcelán|PORSZÖLIN|B2|🍵|She collects porcelain cups.
+marble|márvány|MÁRBL|B2|🏛️|The floor is made of marble.
+aluminium|alumínium|ELJUMINIÖM|B2|🥫|Aluminium cans can be recycled.
+denim|farmeranyag|DENIM|B2|👖|I love my denim jacket.
+linen|lenvászon|LININ|B2|👔|Linen is cool in summer.
+velvet|bársony|VELVIT|B2|🛋️|She bought a velvet sofa.
+fibre|rost, szál|FÁJBER|B2|🧵|Cotton is a natural fibre.
+timber|faanyag|TIMBER|B2|🪵|The house is built from timber.
 `;

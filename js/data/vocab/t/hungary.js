@@ -26,4 +26,11 @@ goulash|gulyás|GÚLES|A2|🍲|Goulash is a famous Hungarian dish.
 paprika|pirospaprika|PEPRIKÖ|A2|🌶️|We put paprika in almost everything.
 Budapest|Budapest|BÚDÖPEST|A2|🏙️|Budapest is the capital of Hungary.
 forint|forint|FORINT|A2|💵|The Hungarian money is the forint.
+puszta|puszta|PUSZTÖ|B2|🌾|We rode horses on the puszta.
+spa|gyógyfürdő|SZPÁ|B2|♨️|Hungary has many spa towns.
+Tokaji|tokaji bor|TOKÁJI|B2|🍷|Tokaji is a famous sweet wine.
+Hungarian|magyar|HANGERIÖN|B2|🇭🇺|Hungarian is a Finno-Ugric language.
+csárdás|csárdás|CSÁRDÁS|B2|💃|They danced the csárdás at the wedding.
+Lángos|lángos|LÁNGOS|B2|🫓|Lángos with sour cream is my favourite.
+paprikás|paprikás|PEPRIKÁS|B2|🍗|Chicken paprikás is served with dumplings.
 `;

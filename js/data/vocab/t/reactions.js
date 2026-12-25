@@ -28,4 +28,11 @@ What a coincidence!|Micsoda véletlen!|VOT Ö KÓINSZIDENSZ|B1|🔀|You're from 
 I'm speechless.|Nincsenek szavaim.|ÁJM SZPÍCSLESZ|B1|😶|I'm speechless. It's beautiful!
 Great!|Szuper!|GRÉJT|A2|🎉|You passed? Great!
 Cool!|Menő!|KÚL|A2|😎|You've got a new bike? Cool!
+You're kidding!|Viccelsz!|JUR KIDING|B2|😆|You got the job? You're kidding!
+That's outrageous!|Felháborító!|DZETSZ AUTRÉJDZSÖSZ|B2|😡|They charged you 100 euros? That's outrageous!
+I'm lost for words.|Szóhoz sem jutok.|ÁJM LOSZT FOR VÖRDZ|B2|😶|I'm lost for words. Thank you!
+Well I never!|Ki hitte volna!|VEL ÁJ NEVER|B2|😮|Well I never! She's getting married?
+Serves him right!|Megérdemli!|SZÖRVZ HIM RÁJT|B2|😏|He got a fine? Serves him right!
+That's a shame.|Kár.|DZETSZ Ö SÉJM|B2|😕|You can't come? That's a shame.
+Good riddance!|Jó, hogy megszabadultunk tőle!|GUD RIDÖNSZ|B2|👋|He's left? Good riddance!
 `;
