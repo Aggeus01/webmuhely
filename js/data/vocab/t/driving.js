@@ -68,4 +68,50 @@ go|megy|GÓ|A1|🟢|Green means go.
 car park|parkoló|KÁR PÁRK|A1|🅿️|The car park is full.
 slow|lassú|SZLÓ|A1|🐢|Slow down!
 red|piros|RED|A1|🔴|Stop at red.
+driving lesson|vezetési óra|DRÁJVING LESZN|A2|🚗|my first driving lesson
+driving instructor|oktató (autós)|DRÁJVING INSZTRAKTER|B1|🧑‍🏫|a patient driving instructor
+L-plates|tanulóvezető tábla|EL PLÉJTSZ|B2|🔤|a car with L-plates
+gear stick|sebességváltó kar|GÍR SZTIK|B1|🕹️|Put your hand on the gear stick.
+handbrake|kézifék|HENDBRÉJK|B1|🅿️|Pull up the handbrake.
+dipped headlights|tompított fényszóró|DIPT HEDLÁJTSZ|C1|💡|Use dipped headlights.
+full beam|reflektor (távolsági)|FUL BÍM|C1|🔦|Don't drive on full beam.
+fog lights|ködlámpa|FOG LÁJTSZ|B1|🌫️|Turn on the fog lights.
+hazard lights|vészvillogó|HEZERD LÁJTSZ|B1|⚠️|Put your hazard lights on.
+windscreen|szélvédő|VINDSZKRÍN|B1|🪟|a cracked windscreen
+windscreen wipers|ablaktörlő|VINDSZKRÍN VÁJPERZ|B1|🌧️|Turn on the windscreen wipers.
+wing mirror|oldalsó visszapillantó|VING MIRER|B2|🪞|Check your wing mirror.
+bumper|lökhárító|BAMPER|B1|🚗|a dent in the bumper
+number plate|rendszámtábla|NAMBER PLÉJT|A2|🔢|a Hungarian number plate
+tyre|gumiabroncs|TÁJER|A2|🛞|winter tyres
+spare tyre|pótkerék|SZPER TÁJER|B1|🛞|Is there a spare tyre?
+jack|emelő (autó)|DZSEK|B2|🔧|Lift the car with a jack.
+petrol tank|benzintank|PETRÖL TENK|B1|⛽|The petrol tank is empty.
+speedometer|sebességmérő|SZPÍDOMITER|B2|⏲️|Look at the speedometer.
+fuel gauge|üzemanyagszint-jelző|FJÚÖL GÉJDZS|B2|⛽|The fuel gauge is on red.
+satnav|navigáció (GPS)|SZETNEV|B1|🗺️|Follow the satnav.
+cruise control|tempomat|KRÚZ KÖNTRÓL|B2|🚘|Use cruise control on the motorway.
+airbag|légzsák|ERBEG|B1|🎈|The airbag saved his life.
+child seat|gyerekülés|CSÁJLD SZÍT|A2|👶|a child seat in the back
+sunroof|napfénytető|SZANRÚF|B2|☀️|Open the sunroof.
+parallel parking|párhuzamos parkolás|PERÖLEL PÁRKING|B2|🅿️|I hate parallel parking.
+three-point turn|megfordulás háromszögben|THRÍ POJNT TÖRN|C1|🔄|Do a three-point turn.
+U-turn|U-fordulás|JÚ TÖRN|B1|↩️|No U-turns!
+speeding ticket|gyorshajtási bírság|SZPÍDING TIKIT|B1|📸|I got a speeding ticket.
+penalty points|büntetőpont|PENÖLTI POJNTSZ|B2|❗|three penalty points
+breathalyser|szonda (alkohol)|BRETHÖLÁJZER|C1|🍺|The police used a breathalyser.
+breakdown|lerobbanás|BRÉJKDAUN|B1|🚨|We had a breakdown on the motorway.
+tow truck|autómentő|TÓ TRAK|B1|🚚|Call a tow truck.
+flat battery|lemerült akku|FLET BETÖRI|B1|🔋|The car won't start: flat battery.
+jump leads|bikakábel|DZSAMP LÍDZ|C1|🔌|Have you got jump leads?
+MOT|műszaki vizsga|EM Ó TÍ|B2|🔧|The car failed its MOT.
+petrol|benzin|PETRÖL|A2|⛽|The price of petrol is rising.
+unleaded|ólommentes|ANLEDID|B2|⛽|unleaded petrol
+motorway services|autópálya-pihenő|MÓTERVÉJ SZÖRVISZIZ|B1|☕|Let's stop at the motorway services.
+traffic warden|parkolóőr|TREFIK VORDN|B2|👮|The traffic warden gave me a ticket.
+dead end|zsákutca|DED END|A2|🚫|This road is a dead end.
+no entry|behajtani tilos|NÓ ENTRI|A2|⛔|You can't go there, it's no entry.
+lane|sáv|LÉJN|A2|🛣️|Change lanes carefully.
+fast lane|belső (gyors) sáv|FÁSZT LÉJN|B1|🏎️|Don't stay in the fast lane.
+junction|kereszteződés|DZSANKSÖN|B1|✖️|Turn left at the next junction.
+hairpin bend|hajtűkanyar|HERPIN BEND|C1|〽️|a mountain road with hairpin bends
 `;

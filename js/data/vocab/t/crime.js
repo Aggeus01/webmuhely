@@ -87,4 +87,53 @@ key|kulcs|KÍ|A1|🔑|I lost my key.
 man|férfi|MEN|A1|👨|a tall man
 night|éjszaka|NÁJT|A1|🌙|at night
 smuggler|csempész|SZMAGLER|B2|📦|drug smugglers
+assault|testi sértés|ÖSZÓLT|B2|👊|He was charged with assault.
+bribery|vesztegetés|BRÁJBÖRI|B2|💵|accused of bribery
+drug dealing|drogkereskedelem|DRAG DÍLING|B2|💊|arrested for drug dealing
+embezzlement|sikkasztás|IMBEZLMÖNT|C1|💼|embezzlement of company funds
+espionage|kémkedés|ESZPIÖNÁZS|C1|🕵️|industrial espionage
+extortion|zsarolás (pénzért)|IKSZTORSÖN|C1|💰|extortion and blackmail
+forgery|hamisítás|FORDZSÖRI|B2|🖋️|a forgery of a famous painting
+hijacking|gépeltérítés|HÁJDZSEKING|B2|✈️|a plane hijacking
+hit-and-run|cserbenhagyás|HIT END RAN|B2|🚗|a hit-and-run accident
+homicide|emberölés|HOMISZÁJD|C1|🔪|a homicide investigation
+identity theft|személyazonosság-lopás|ÁJDENTITI THEFT|B2|🪪|a victim of identity theft
+joyriding|lopott autóval száguldozás|DZSOJRÁJDING|C1|🚘|teenagers caught joyriding
+kidnapping|emberrablás|KIDNEPING|B2|🚐|a kidnapping case
+looting|fosztogatás|LÚTING|C1|🛍️|looting after the riots
+money laundering|pénzmosás|MANI LÓNDÖRING|C1|💸|money laundering charges
+mugging|utcai rablás|MAGING|B2|👜|a mugging in the park
+perjury|hamis tanúzás|PÖRDZSÖRI|C1|⚖️|He was jailed for perjury.
+piracy|kalózkodás|PÁJRÖSZI|B2|🏴‍☠️|software piracy
+smuggling|csempészet|SZMAGLING|B2|📦|cigarette smuggling
+stalking|zaklatás (követés)|SZTÓKING|B2|👀|She reported him for stalking.
+terrorism|terrorizmus|TERÖRIZM|B2|💣|the fight against terrorism
+theft|lopás|THEFT|B1|🦹|car theft
+trespassing|birtokháborítás|TRESZPÁSZING|C1|🚷|No trespassing!
+arsonist|gyújtogató|ÁRSZÖNISZT|C1|🔥|The arsonist was caught.
+con artist|szélhámos|KON ÁRTISZT|B2|🎩|a clever con artist
+counterfeiter|pénzhamisító|KAUNTERFITER|C1|💵|counterfeiters printed fake money
+drug dealer|drogdíler|DRAG DÍLER|B2|💊|a drug dealer
+fraudster|csaló|FRÓDSZTER|C1|🦊|a fraudster stole her savings
+hacker|hekker|HEKER|B1|💻|a teenage hacker
+kidnapper|emberrabló|KIDNEPER|B2|🚐|The kidnappers asked for money.
+mugger|utcai rabló|MAGER|B2|👊|The mugger took her bag.
+murderer|gyilkos|MÖRDERER|B1|🔪|The murderer was caught.
+shoplifter|bolti tolvaj|SOPLIFTER|B1|🛒|The shoplifter was arrested.
+stalker|zaklató (követő)|SZTÓKER|B2|👀|She has a stalker.
+vandal|vandál|VENDL|B2|🖌️|Vandals broke the windows.
+accomplice|bűntárs|ÖKOMPLISZ|C1|🤝|He had an accomplice.
+culprit|tettes|KALPRIT|B2|🫵|They found the culprit.
+eyewitness|szemtanú|ÁJVITNESZ|B2|👁️|an eyewitness to the crime
+fingerprints|ujjlenyomatok|FINGERPRINTSZ|B1|🖐️|fingerprints on the glass
+CCTV footage|térfigyelő-kamera felvétele|SZÍ SZÍ TÍ VÍ FUTIDZS|B2|📹|The CCTV footage showed the thief.
+motive|indíték|MÓTIV|B2|❓|What was the motive?
+interrogation|kihallgatás|INTEROGÉJSÖN|C1|💡|a long interrogation
+confession|beismerő vallomás|KÖNFESÖN|B2|🙊|He made a confession.
+plead guilty|bűnösnek vallja magát|PLÍD GILTI|C1|⚖️|He pleaded guilty.
+custody|őrizet|KASZTÖDI|C1|🔒|He's in police custody.
+probation|próbaidő (bírói)|PRÖBÉJSÖN|C1|📋|two years' probation
+prosecutor|ügyész|PROSZIKJÚTER|C1|⚖️|the public prosecutor
+defence lawyer|védőügyvéd|DIFENSZ LÓJER|B2|💼|a famous defence lawyer
+courtroom|tárgyalóterem|KORTRÚM|B2|🏛️|silence in the courtroom
 `;
