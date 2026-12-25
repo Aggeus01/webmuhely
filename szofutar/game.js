@@ -340,6 +340,7 @@ $('card').addEventListener('click', e => {
 });
 $('pause').addEventListener('click', pause);
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+if (HOST) HOST.pause = pause; // automatikus kiléptetéskor megáll a futás
 
 /* ---- indulás ---- */
 const boot = async () => {

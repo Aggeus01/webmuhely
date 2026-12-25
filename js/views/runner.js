@@ -63,6 +63,14 @@ export function viewRunner(main) {
     };
     main.innerHTML = '<div class="lp-run" data-noai data-noword><iframe src="szofutar/index.html" title="Szófutár játék" allow="autoplay; fullscreen"></iframe></div>';
     const frame = main.querySelector('iframe');
-    frame.addEventListener('load', () => frame.contentWindow?.focus());
-    window.addEventListener('hashchange', () => { if (window.lpRunner === host) delete window.lpRunner; AiHelp(true); }, { once: true });
+    frame.addEventListener('load', () => {
+        const w = frame.contentWindow;
+        if (!w) return;
+        w.focus();
+        // a keretben tortent erintes es gepeles is hasznalat, kulonben jatek kozben kileptetne (js/idle.js)
+        for (const t of ['pointerdown', 'keydown']) w.addEventListener(t, () => window.dispatchEvent(new CustomEvent('lp:touch')), { passive: true });
+    });
+    const Locked = () => host.pause?.();
+    document.addEventListener('lp:locked', Locked);
+    window.addEventListener('hashchange', () => { document.removeEventListener('lp:locked', Locked); if (window.lpRunner === host) delete window.lpRunner; AiHelp(true); }, { once: true });
 }
