@@ -518,6 +518,18 @@ export const VOCAB_GROUPS = [
         { id: 'boredom', name: 'Unalom, motiváció', emoji: '🥱' },
         { id: 'gratitude', name: 'Hála, megbecsülés', emoji: '🙏' },
     ] },
+    { group: 'Test és egészség részletesen', items: [
+        { id: 'organs', name: 'Belső szervek', emoji: '🫀' },
+        { id: 'bonesmuscles', name: 'Csontok, izmok', emoji: '🦴' },
+        { id: 'sleep', name: 'Alvás', emoji: '😴' },
+        { id: 'fitness', name: 'Edzés, fitnesz', emoji: '🏋️' },
+        { id: 'diets', name: 'Diéta, fogyás', emoji: '🥗' },
+        { id: 'illnesses', name: 'Gyakori betegségek', emoji: '🤧' },
+        { id: 'medicines', name: 'Gyógyszerek', emoji: '💊' },
+        { id: 'chronic', name: 'Krónikus betegségek', emoji: '🩺' },
+        { id: 'hygiene', name: 'Higiénia, tisztálkodás', emoji: '🧼' },
+        { id: 'bodyfunctions', name: 'Testi működések', emoji: '🤧' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
