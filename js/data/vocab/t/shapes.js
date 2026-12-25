@@ -22,4 +22,6 @@ sphere|gömb|SZFÍR|B2|🌐|The Earth is almost a sphere.
 pyramid|gúla, piramis|PIRÖMID|B1|🔺|The pyramids of Egypt.
 size|méret|SZÁJZ|A2|📐|What size are these shoes?
 enormous|óriási|INÓRMÖSZ|B1|🦕|An enormous dinosaur skeleton.
+rectangle|téglalap|REKTENGL|B1|▭|Draw a rectangle on the paper.
+circle|kör|SZÖRKL|A2|⭕|Draw a circle.
 `;

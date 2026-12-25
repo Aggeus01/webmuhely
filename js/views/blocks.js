@@ -13,6 +13,7 @@ import { gameEvent } from '../cup.js';
 import { VOCAB_GROUPS, VOCAB_TOPICS, VOCAB_LEVELS, topicById, loadTopic } from '../data/vocab/index.js';
 import { loadSentences } from '../data/sentences.js';
 import { SrsMark } from './vocab.js';
+import { ShortHu, Playable } from '../data/vocab/playable.js';
 
 const NEED = 3;             // ennyi jo valasz egy bomba
 const KINDS = {              // pts: a jo valasz pontja
@@ -90,9 +91,6 @@ function Deal(b, good) {
 
 // ---------- szavak ----------
 // a gombokon a rovid jelentes all: zarojel es a pontosvesszo utani resz nelkul
-const ShortHu = (hu) => hu.replace(/\([^)]*\)/g, '').split(/[;/]/)[0].replace(/\s+/g, ' ').replace(/ ,/g, ',').trim();
-const Playable = (w, kind) => (kind === 'phrases' ? /^[A-Za-z][A-Za-z' -]{3,27}$/.test(w.en) && w.en.includes(' ') : /^[A-Za-z][A-Za-z'-]{1,17}$/.test(w.en)) && w.hu2.length > 1 && w.hu2.length <= (kind === 'phrases' ? 34 : 22) && !/[…?!]|\.\./.test(w.hu2) && !/ vs /.test(w.en)
-    && !w.hu2.toLowerCase().split(/[ ,]+/).includes(w.en.toLowerCase());
 // rokon ertelmu magyar szavak: ha ketto egy kerdesbe kerulne, mindketto jo valasz lenne
 const ALIKE = ['bicikli kerékpár', 'autó kocsi gépkocsi', 'lakás ház otthon lakóhely lakhely rezidencia', 'ruha öltözet viselet öltözék ruházat', 'kedves barátságos szívélyes', 'okos intelligens értelmes eszes',
     'gyors sebes fürge', 'szép gyönyörű csinos csodaszép', 'orvos doktor', 'üzlet bolt áruház', 'munka állás foglalkozás hivatás', 'pici kicsi apró', 'nagy hatalmas óriási', 'boldog vidám derűs', 'szomorú bánatos', 'mérges dühös',
@@ -236,7 +234,7 @@ export async function viewBlocks(main) {
     const own = (store.currentUser() || {}).level;
     let level = [saved.level, own].find(l => VOCAB_LEVELS.includes(l)) || 'A1';
     let kind = KINDS[saved.kind] ? saved.kind : 'words';
-    let topic = topicById(saved.topic)?.counts[level] ? saved.topic : '';
+    let topic = topicById(saved.topic)?.play[level] >= 8 ? saved.topic : '';
 
     const Menu = () => {
         AiHelp(true);
@@ -261,7 +259,7 @@ export async function viewBlocks(main) {
                 ${kind !== 'words' ? '' : `<label class="fw-bold mt-3 mb-2 d-block" for="lp_ht_topic">Miről legyenek a szavak?</label>
                 <select class="form-select" id="lp_ht_topic"><option value="">🌈 Vegyesen, minden témából</option>
                     ${VOCAB_GROUPS.map(g => {
-                        const items = g.items.filter(i => topicById(i.id).counts[level] >= 8);
+                        const items = g.items.filter(i => topicById(i.id).play[level] >= 8);
                         return items.length ? `<optgroup label="${esc(g.group)}">${items.map(i => `<option value="${i.id}" ${i.id === topic ? 'selected' : ''}>${i.emoji} ${esc(i.name)}</option>`).join('')}</optgroup>` : '';
                     }).join('')}</select>`}
                 <button type="button" class="btn btn-lp btn-lg w-100 mt-3" id="lp_ht_go"><i class="fa-solid fa-play me-1"></i>${old ? 'Új játék' : 'Kezdjük!'}</button>
@@ -272,7 +270,7 @@ export async function viewBlocks(main) {
         const $ = (id) => main.querySelector('#' + id);
         main.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => {
             level = b.dataset.l;
-            if (topic && !(topicById(topic).counts[level] >= 8)) topic = '';
+            if (topic && !(topicById(topic).play[level] >= 8)) topic = '';
             Menu();
             main.querySelector(`[data-l="${level}"]`).focus();
         }));
@@ -283,7 +281,7 @@ export async function viewBlocks(main) {
     };
 
     const NewGame = async (lv) => {
-        if (VOCAB_LEVELS.includes(lv)) { level = lv; if (topic && !(topicById(topic).counts[level] >= 8)) topic = ''; }
+        if (VOCAB_LEVELS.includes(lv)) { level = lv; if (topic && !(topicById(topic).play[level] >= 8)) topic = ''; }
         Write(SET_KEY, { level, topic, kind });
         main.innerHTML = '<div class="lp-page lp-lt"><div class="text-muted p-4">Épül a város…</div></div>';
         const page = main.firstElementChild;

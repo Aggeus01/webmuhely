@@ -22,4 +22,17 @@ mutant|mutáns|MJÚTÖNT|B2|🧬|The mutant had six arms.
 colony|kolónia|KOLÖNI|B2|🏘️|A human colony on the moon.
 spacesuit|űrruha|SZPÉJSZSZÚT|B1|🧑‍🚀|Put on your spacesuit.
 light year|fényév|LÁJT JÍR|B1|💫|The star is ten light years away.
+outer space|világűr|AUTER SZPÉJSZ|B1|🌌|The film is set in outer space.
+spaceship crew|űrhajó legénysége|SZPÉJSZSIP KRÚ|B1|👩‍🚀|The spaceship crew woke up after 100 years.
+land on a planet|leszáll egy bolygón|LEND ON Ö PLENIT|B1|🪐|They landed on an unknown planet.
+cyborg|kiborg|SZÁJBORG|B1|🦾|The hero was half man, half cyborg.
+starship|csillaghajó|SZTÁRSIP|B1|🚀|The starship left the galaxy.
+spacecraft|űrjármű|SZPÉJSZKRÁFT|B1|🛸|The spacecraft landed on Mars.
+wormhole|féregjárat|VÖRMHÓL|B1|🌀|They travelled through a wormhole.
+future|jövő|FJÚCSER|A2|🔮|The film is about the future.
+space|világűr|SZPÉJSZ|A2|🌌|They travelled into space.
+star|csillag|SZTÁR|A2|⭐|The ship flew to a far star.
+moon|hold|MÚN|A2|🌙|They built a city on the moon.
+rocket|rakéta|ROKIT|A2|🚀|The rocket flew to Mars.
+computer|számítógép|KOMPJÚTER|A2|💻|The computer could talk.
 `;

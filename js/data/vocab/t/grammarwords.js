@@ -72,4 +72,8 @@ by|által; mellett; -ig|BÁJ|A2|🚌|By bus. By Monday.
 about|-ról, -ről; körülbelül|EBAUT|A1|💬|A book about dogs.
 despite|ellenére|DISZPÁJT|B2|💪|Despite the rain, we went out.
 beyond|túl|BIJOND|C1|🌄|Beyond the mountains.
+adjective|melléknév|EDZSIKTIV|B1|🔤|"Beautiful" is an adjective.
+noun|főnév|NAUN|B1|🏷️|"Table" is a noun.
+verb|ige|VÖRB|B1|🏃|"Run" is a verb.
+adverb|határozószó|EDVÖRB|B1|⚡|"Quickly" is an adverb.
 `;

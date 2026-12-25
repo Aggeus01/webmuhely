@@ -22,4 +22,10 @@ No kidding!|Komolyan?!|NÓ KIDING|B2|😯|"He's 100 years old." "No kidding!"
 Congratulations!|Gratulálok!|KONGRECSULÉJSNZ|A2|🎉|You got the job? Congratulations!
 Well done!|Szép munka!|VEL DAN|A2|🏅|Well done! You finished first.
 How annoying!|Milyen bosszantó!|HAU ENOJING|B1|😤|The train is late again? How annoying!
+You must be joking!|Ezt nem mondod komolyan!|JU MASZT BÍ DZSÓKING|B1|😲|You must be joking! That's impossible.
+That's a relief!|Micsoda megkönnyebbülés!|DZETSZ Ö RILÍF|B1|😮‍💨|You found your keys? That's a relief!
+What a coincidence!|Micsoda véletlen!|VOT Ö KÓINSZIDENSZ|B1|🔀|You're from Pécs too? What a coincidence!
+I'm speechless.|Nincsenek szavaim.|ÁJM SZPÍCSLESZ|B1|😶|I'm speechless. It's beautiful!
+Great!|Szuper!|GRÉJT|A2|🎉|You passed? Great!
+Cool!|Menő!|KÚL|A2|😎|You've got a new bike? Cool!
 `;

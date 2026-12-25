@@ -22,4 +22,24 @@ it never rains but it pours|a baj nem jár egyedül|IT NEVÖ RÉJNZ BAT IT PÓRZ
 steal someone's thunder|ellopja valaki dicsőségét|SZTÍL SZAMVANZ SZANDÖ|C1|⚡|She stole my thunder by announcing it first.
 a ray of sunshine|napsugár (vidám ember)|E RÉJ OV SZANSÁJN|B2|☀️|Our new colleague is a ray of sunshine.
 take a rain check|máskorra halaszt|TÉJK E RÉJN CSEK|C1|☔|Can I take a rain check on dinner?
+tickled pink|nagyon boldog|TIKLD PINK|B1|🩷|She was tickled pink with her present.
+yellow-bellied|gyáva|JELÓ BELID|B1|💛|Don't be so yellow-bellied!
+white lie|kegyes hazugság|VÁJT LÁJ|B1|🤍|I told a white lie to make her feel better.
+black and blue|kék-zöld (a verésből)|BLEK END BLÚ|B1|🖤|After the football match his legs were black and blue.
+the green light|zöld utat ad|DZÖ GRÍN LÁJT|B1|🟢|The boss gave us the green light for the project.
+golden opportunity|kiváló lehetőség|GÓLDÖN OPORTJÚNITI|B1|🌟|This trip is a golden opportunity to practise English.
+paint the town red|kirúg a hámból|PÉJNT DZÖ TAUN RED|B1|🎨|Let's paint the town red after the exams!
+red-letter day|piros betűs nap|RED LETER DÉJ|B1|📅|The day I passed my driving test was a red-letter day.
+browned off|unott, elege van|BRAUND OF|B1|🤎|I'm browned off with this rainy weather.
+go green|környezettudatos lesz|GÓ GRÍN|B1|♻️|Our school is trying to go green.
+in black and white|feketén-fehéren|IN BLEK END VÁJT|A2|📄|It's here in black and white.
+red in the face|elvörösödött arcú|RED IN DZÖ FÉJSZ|A2|😳|He was red in the face with anger.
+look blue|szomorúnak tűnik|LUK BLÚ|A2|💙|You look blue today. What's wrong?
+green fingers|jó kertész|GRÍN FINGERZ|A2|🌱|My mum has green fingers.
+a red card|piros lap|Ö RED KÁRD|A2|🟥|The player got a red card.
+white as a sheet|falfehér|VÁJT EZ Ö SÍT|A2|🤍|She went white as a sheet.
+golden rule|aranyszabály|GÓLDÖN RÚL|A2|🥇|The golden rule is: never give up.
+black coffee|feketekávé|BLEK KOFI|A2|☕|I'd like a black coffee, please.
+the silver screen|a mozivászon|DZÖ SZILVER SZKRÍN|A2|🎞️|She was a star of the silver screen.
+pink with joy|rózsaszín az örömtől|PINK VIDZ DZSOJ|A2|🩷|She went pink with joy.
 `;

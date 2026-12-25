@@ -22,4 +22,15 @@ hand cream|kézkrém|HEND KRÍM|A2|🧴|My hands are dry, I need hand cream.
 sponge|szivacs|SZPANDZS|A2|🧽|A bath sponge.
 wash bag|neszeszer|VOS BEG|B1|👝|I packed my wash bag.
 brush your teeth|fogat mos|BRAS JÓR TÍSZ|A1|🪥|Brush your teeth twice a day.
+lip balm|ajakbalzsam|LIP BÁM|B1|💄|My lips are dry, have you got any lip balm?
+sun cream|naptej|SZAN KRÍM|B1|🧴|Don't forget to put on sun cream.
+shaving foam|borotvahab|SÉJVING FÓM|B1|🪒|I've run out of shaving foam.
+lipstick|rúzs|LIPSZTIK|B1|💄|She put on some lipstick.
+perfume|parfüm|PÖRFJÚM|B1|🌸|What perfume are you wearing?
+plasters|sebtapaszok|PLÁSZTERZ|B1|🩹|Keep some plasters in your bag.
+floss|fogselyem|FLOSZ|B1|🦷|Floss your teeth every day.
+moisturiser|hidratáló krém|MOJSZCSÖRÁJZER|B1|🧴|Use a moisturiser after washing.
+mirror|tükör|MIRER|A2|🪞|Look in the mirror.
+cream|krém|KRÍM|A2|🧴|Put some cream on your hands.
+brush|kefe|BRAS|A2|🪥|Where's my brush?
 `;

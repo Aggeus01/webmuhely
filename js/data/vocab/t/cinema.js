@@ -55,4 +55,7 @@ leading role|főszerep|LÍDING RÓL|B2|🎭|She played the leading role.
 supporting actor|mellékszereplő|SZÖPORTING EKTER|C1|🎭|Best supporting actor.
 film festival|filmfesztivál|FILM FESZTIVL|B1|🎪|The Cannes film festival.
 shoot a film|filmet forgat|SÚT E FILM|B2|🎥|They shot the film in Budapest.
+seat|ülés, hely|SZÍT|A2|💺|Our seats are in row F.
+screen|vászon|SZKRÍN|A2|🎬|The screen was huge.
+funny|vicces|FANI|A2|😂|It was a really funny film.
 `;

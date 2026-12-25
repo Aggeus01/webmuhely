@@ -54,4 +54,5 @@ anymore|már nem|ENIMÓR|B1|🛑|I don't live there anymore.
 instead|helyette|INSZTED|B1|🔁|Let's walk instead.
 otherwise|különben|ADZERVÁJZ|B2|⚠️|Hurry, otherwise we'll be late.
 likewise|hasonlóképpen|LÁJKVÁJZ|C1|🔁|Nice to meet you. — Likewise.
+probably|valószínűleg|PROBÖBLI|B1|🤷|It will probably rain tomorrow.
 `;

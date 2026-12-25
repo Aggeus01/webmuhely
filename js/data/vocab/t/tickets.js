@@ -22,4 +22,7 @@ e-ticket|e-jegy|Í TIKIT|A2|📱|You can show the e-ticket on your phone.
 full price|teljes ár|FUL PRÁJSZ|A2|💷|A full price ticket is £15.
 refund my ticket|visszaváltja a jegyét|RÍFAND MÁJ TIKIT|B1|💸|Can I refund my ticket if I can't come?
 front-row seats|első sori helyek|FRANT RÓ SZÍTSZ|B1|💺|We got front-row seats for the concert.
+sold out show|teltházas előadás|SZÓLD AUT SÓ|B1|🎭|It was a sold out show, every seat was taken.
+booking fee|foglalási díj|BUKING FÍ|B1|💷|There's a small booking fee if you pay online.
+standing ticket|állójegy|SZTENDING TIKIT|B1|🧍|Standing tickets are cheaper than seats.
 `;

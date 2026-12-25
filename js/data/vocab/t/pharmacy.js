@@ -22,4 +22,14 @@ How many times a day?|Naponta hányszor?|HAU MENI TÁJMZ E DÉJ|A2|🔢|How many
 Is it suitable for children?|Gyereknek is adható?|IZ IT SZÚTÖBL FÓR CSILDRÖN|B1|🧒|Is this medicine suitable for children?
 pharmacist|gyógyszerész|FÁRMÖSZISZT|B1|👩‍⚕️|Ask the pharmacist for advice.
 allergy tablets|allergiagyógyszer|ELÖDZSI TEBLITSZ|B1|🤧|I need some allergy tablets.
+prescription|recept|PRISZKRIPSÖN|B1|📝|You need a prescription for this.
+painkiller|fájdalomcsillapító|PÉJNKILER|B1|🤕|Have you got a painkiller?
+syrup|szirup|SZIRÖP|B1|🍯|Take this cough syrup.
+ointment|kenőcs|OJNTMÖNT|B1|🧴|Put the ointment on twice a day.
+drops|cseppek|DROPSZ|B1|💧|I need eye drops.
+thermometer|lázmérő|TERMOMITER|B1|🌡️|Have you got a thermometer?
+medicine|gyógyszer|MEDSZIN|A2|💊|Take this medicine twice a day.
+pills|tabletták|PILZ|A2|💊|I need some pills for my headache.
+headache|fejfájás|HEDÉJK|A2|🤕|I've got a terrible headache.
+cough|köhögés|KOF|A2|😷|Have you got anything for a cough?
 `;

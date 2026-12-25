@@ -53,4 +53,8 @@ colleague|kolléga|KOLÍG|A2|👔|I had lunch with a colleague.
 mutual friend|közös barát|MJÚCSUEL FREND|B2|👥|We met through a mutual friend.
 on the rocks|válságban (kapcsolat)|ON DZE ROKSZ|C1|🪨|Their marriage is on the rocks.
 tie the knot|összeházasodik|TÁJ DZE NOT|C1|🪢|They tied the knot last summer.
+mother|anya|MADZER|A2|👩|My mother is kind.
+father|apa|FÁDZER|A2|👨|My father works a lot.
+brother|fiútestvér|BRADZER|A2|👦|I have one brother.
+cousin|unokatestvér|KAZÖN|A2|🧑|My cousin lives in Debrecen.
 `;

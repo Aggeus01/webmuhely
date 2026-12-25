@@ -22,4 +22,20 @@ school leaving exam|érettségi|SZKÚL LÍVING IGZEM|B1|🎓|I'm taking my schoo
 hand in homework|beadja a házit|HEND IN HÓMVÖRK|A2|📚|Hand in your homework on Friday.
 get good marks|jó jegyeket kap|GET GUD MÁRKSZ|A2|💯|She always gets good marks.
 teacher's pet|a tanár kedvence|TÍCSÖZ PET|C1|🍎|Everyone says she's the teacher's pet.
+school subject|tantárgy|SZKÚL SZABDZSEKT|B1|📚|My favourite school subject is biology.
+exam results|vizsgaeredmények|IGZEM RIZALTSZ|B1|📊|We get our exam results in July.
+after-school club|délutáni szakkör|ÁFTER SZKÚL KLAB|B1|⚽|She goes to an after-school drama club.
+fail an exam|megbukik egy vizsgán|FÉJL ÖN IGZEM|B1|❌|He failed his maths exam and had to retake it.
+uniform|egyenruha|JÚNIFORM|B1|👔|We have to wear a uniform.
+headteacher|igazgató|HEDTÍCSER|B1|👩‍🏫|The headteacher wants to see you.
+homework|házi feladat|HÓMVÖRK|B1|📝|We have a lot of homework today.
+exam|vizsga|IGZEM|B1|📄|The exam is next Monday.
+locker|szekrény (iskolai)|LOKER|B1|🔐|I left my books in my locker.
+grade|jegy, osztály|GRÉJD|B1|🅰️|She got a good grade in English.
+playground|iskolaudvar, játszótér|PLÉJGRAUND|B1|🛝|The kids played in the playground.
+pupil|tanuló|PJÚPL|A2|🧒|There are 25 pupils in my class.
+lesson|tanóra|LESZÖN|A2|📚|The English lesson starts at eight.
+teacher|tanár|TÍCSER|A2|👩‍🏫|Our teacher is very nice.
+holidays|szünet, vakáció|HOLIDÉJZ|A2|🏖️|The summer holidays start in June.
+test|dolgozat|TESZT|A2|📝|We have a maths test tomorrow.
 `;

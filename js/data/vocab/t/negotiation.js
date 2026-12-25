@@ -22,4 +22,17 @@ I'll have to check with my boss.|Meg kell kérdeznem a főnökömet.|ÁJL HEV TU
 Let's put it in writing.|Írjuk le.|LETSZ PUT IT IN RÁJTING|B2|✍️|Good. Let's put it in writing.
 sign a contract|szerződést aláír|SZÁJN E KONTREKT|B1|🖋️|We signed the contract today.
 Shall we shake on it?|Kezet rázunk rá?|SEL VÍ SÉJK ON IT|B2|🤝|We agree? Shall we shake on it?
+special price|különleges ár|SZPESÖL PRÁJSZ|B1|🏷️|Can you give me a special price?
+Is that your best price?|Ez a legjobb ára?|IZ DZET JOR BESZT PRÁJSZ|B1|🏷️|Hmm, is that your best price?
+It's a deal!|Áll az alku!|ITSZ Ö DÍL|B1|🤝|Fifty euros? It's a deal!
+fair price|tisztességes ár|FER PRÁJSZ|B1|⚖️|I think that's a fair price for a used bike.
+price|ár|PRÁJSZ|A2|🏷️|Can we talk about the price?
+cheaper|olcsóbb|CSÍPER|A2|💲|Can you make it cheaper?
+pay|fizet|PÉJ|A2|💳|I can pay 50 euros.
+offer|ajánlat|OFER|A2|📨|That's a good offer.
+agree|megegyezik|ÖGRÍ|A2|🤝|OK, I agree.
+less|kevesebb|LESZ|A2|➖|Can you take less?
+more|több|MÓR|A2|➕|I can't pay more.
+sell|elad|SZEL|A2|🛒|I want to sell my car.
+buyer|vevő|BÁJER|A2|🧑|The buyer wanted a lower price.
 `;

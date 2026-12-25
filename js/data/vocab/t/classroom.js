@@ -22,4 +22,13 @@ Match the words.|Párosítsd a szavakat.|MECS DZSE VÖRDZ|A2|🔗|Match the word
 Underline the verbs.|Húzd alá az igéket.|ANDÖLÁJN DZSE VÖRBZ|A2|📏|Underline the verbs in the text.
 Is it formal or informal?|Ez hivatalos vagy közvetlen?|IZ IT FÓRMÖL ÓR INFÓRMÖL|B1|🎩|Is this phrase formal or informal?
 Can I ask a question?|Kérdezhetek valamit?|KEN ÁJ ÁSZK E KVESCSÖN|A1|🙋|Excuse me, can I ask a question?
+I didn't catch that.|Ezt nem értettem.|ÁJ DIDNT KECS DZET|B1|👂|Sorry, I didn't catch that. Could you repeat it?
+What's the answer to number three?|Mi a hármas válasza?|VOTSZ DZI ÁNSZER TU NAMBER TRÍ|B1|❓|What's the answer to number three?
+Can we work in groups?|Dolgozhatunk csoportban?|KEN VÍ VÖRK IN GRÚPSZ|B1|👥|Can we work in groups for this task?
+Could you explain it again?|El tudnád magyarázni újra?|KUD JU IKSZPLÉJN IT ÖGEN|B1|🗨️|I'm lost. Could you explain it again?
+Is there a word for ...?|Van szó arra, hogy ...?|IZ DZER Ö VÖRD FOR|B1|🔤|Is there a word for "pálinka" in English?
+How do you pronounce this?|Hogy kell ezt kiejteni?|HAU DU JU PRONAUNSZ DZISZ|B1|🗣️|How do you pronounce this word?
+Can I use a dictionary?|Használhatok szótárt?|KEN ÁJ JÚZ Ö DIKSÖNÖRI|B1|📖|Can I use a dictionary in the test?
+When is the deadline?|Mikor a határidő?|VEN IZ DZÖ DEDLÁJN|B1|📅|When is the deadline for the essay?
+Can I borrow a pen?|Kölcsönkérhetek egy tollat?|KEN ÁJ BORÓ Ö PEN|A2|🖊️|Sorry, can I borrow a pen?
 `;

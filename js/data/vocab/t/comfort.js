@@ -22,4 +22,8 @@ Everything happens for a reason.|Mindennek oka van.|EVRISZING HEPNZ FÓR E RÍZN
 Give it time.|Adj neki időt.|GIV IT TÁJM|B1|⌛|You'll feel better. Give it time.
 I've got your back.|Számíthatsz rám.|ÁJV GOT JÓR BEK|C1|🛡️|Don't worry, I've got your back.
 Chin up!|Fel a fejjel!|CSIN AP|B2|🙂|Chin up! You'll pass next time.
+It'll all work out.|Minden rendbe jön.|ITL ÓL VÖRK AUT|B1|🌈|Don't worry, it'll all work out.
+I'm sure you'll be fine.|Biztos vagyok benne, hogy rendben leszel.|ÁJM SÚR JUL BÍ FÁJN|B1|🤗|It's only an exam. I'm sure you'll be fine.
+Try not to worry too much.|Próbálj nem túl sokat aggódni.|TRÁJ NOT TU VARI TÚ MACS|B1|🫂|Try not to worry too much about it.
+Don't cry.|Ne sírj.|DÓNT KRÁJ|A2|🫂|Don't cry, it's OK.
 `;

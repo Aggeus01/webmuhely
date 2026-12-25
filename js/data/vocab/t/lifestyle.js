@@ -22,4 +22,23 @@ bad habit|rossz szokás|BED HEBIT|A2|🙈|Biting your nails is a bad habit.
 break a habit|leszokik egy szokásról|BRÉJK E HEBIT|B2|⛓️|It's hard to break a habit.
 wellbeing|jóllét|VELBÍING|C1|🌻|Employers care about staff wellbeing.
 check-up|kivizsgálás|CSEK AP|B1|🩺|Go for a check-up once a year.
+early riser|korán kelő|ÖRLI RÁJZER|B1|🌅|My dad is an early riser, he's up at five.
+cut back on|visszafog, kevesebbet fogyaszt|KAT BEK ON|B1|✂️|I'm trying to cut back on coffee.
+daily routine|napi rutin|DÉJLI RUTÍN|B1|📅|Exercise is part of my daily routine.
+healthy|egészséges|HELTI|B1|🥗|She has a very healthy diet.
+habit|szokás|HEBIT|B1|🔁|Smoking is a bad habit.
+exercise|testmozgás, edz|EKSZÖSZÁJZ|B1|🏃|I exercise three times a week.
+stress|stressz|SZTRESZ|B1|😫|Exercise helps with stress.
+sleep|alvás, alszik|SZLÍP|B1|😴|Sleep is very important for your health.
+diet|étrend, diéta|DÁJÖT|B1|🥦|I'm on a diet.
+vegetarian|vegetáriánus|VEDZSITERIÖN|B1|🥕|She has been vegetarian for years.
+fruit|gyümölcs|FRÚT|A2|🍎|Eat more fruit.
+water|víz|VÓTER|A2|💧|Drink a lot of water.
+sport|sport|SZPORT|A2|⚽|I do sport twice a week.
+walk|sétál|VÓK|A2|🚶|I walk to work every day.
+tired|fáradt|TÁJERD|A2|😴|I'm always tired.
+vegetables|zöldségek|VEDZSTÖBLZ|A2|🥕|Vegetables are good for you.
+smoke|dohányzik|SZMÓK|A2|🚬|My dad doesn't smoke now.
+relax|pihen, lazít|RILEKSZ|A2|🛋️|I relax in the evenings.
+sweets|édesség|SZVÍTSZ|A2|🍬|I don't eat many sweets.
 `;

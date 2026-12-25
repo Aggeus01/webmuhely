@@ -42,4 +42,17 @@ semi-|fél- (pl. semi-final)|SZEMI|B2|½|Semi-final, semi-detached.
 mid- (midnight)|közép-|MID|B1|🧬|Midnight, midday, midweek.
 inter- (international)|nemzetközi, köz-|INTÖ|B2|🧬|International, interact, internet.
 sub- (subway)|al-, alatti|SZAB|B2|🧬|Subway, submarine, subtitle.
+unhappy|boldogtalan|ANHEPI|B1|😞|She looked unhappy.
+impossible|lehetetlen|IMPOSZIBL|B1|🚫|It's impossible to finish today.
+dislike|nem kedvel|DISZLÁJK|B1|👎|I dislike cold weather.
+rewrite|újraír|RÍRÁJT|B1|✏️|Please rewrite this paragraph.
+incorrect|helytelen|INKÖREKT|B1|❌|Your answer is incorrect.
+misunderstand|félreért|MISZANDERSZTEND|B1|🤔|Sorry, I misunderstood you.
+untidy|rendetlen|ANTÁJDI|A2|🧦|My brother's room is very untidy.
+unfriendly|barátságtalan|ANFRENDLI|A2|😒|The waiter was unfriendly.
+redo|újracsinál|RÍDÚ|A2|🔄|Please redo this exercise.
+unlock|kinyit (zárat)|ANLOK|A2|🔓|Unlock the door, please.
+unkind|nem kedves|ANKÁJND|A2|😠|Don't be unkind to your sister.
+impolite|udvariatlan|IMPÖLÁJT|A2|🙅|It's impolite to talk with your mouth full.
+dishonest|becstelen|DISZONISZT|A2|🤥|He was dishonest with me.
 `;

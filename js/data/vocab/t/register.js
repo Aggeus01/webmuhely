@@ -22,4 +22,21 @@ go up → increase|felmegy → növekszik|GÓ AP / INKRÍSZ|B2|📈|Prices have 
 put off → postpone|elhalaszt (közvetlen) → elhalaszt (hivatalos)|PUT OF / PÓSZTPÓN|B2|📅|The meeting has been postponed.
 find out → discover|kideríti → felfedez, megállapít|FÁJND AUT / DISZKAVÖ|B2|🔍|We discovered the cause of the problem.
 Hi → Dear Sir or Madam|Szia → Tisztelt Hölgyem/Uram|HÁJ / DÍR SZÖR ÓR MEDÖM|B1|✉️|Dear Sir or Madam, I am writing to...
+get in touch → contact|felveszi a kapcsolatot|GET IN TACS → KONTEKT|B1|📞|Please contact us if you have any questions.
+want → wish|szeretne|VONT → VIS|B1|🙏|I wish to make a complaint.
+say sorry → apologise|bocsánatot kér|SZÉJ SZORI → ÖPOLÖDZSÁJZ|B1|😔|We apologise for the delay.
+look into → investigate|kivizsgál|LUK INTU → INVESZTIGÉJT|B1|🔍|We will investigate the problem.
+more → additional|további|MÓR → ÖDISÖNL|B1|➕|Additional information is available online.
+let → allow|enged, megenged|LET → ÖLAU|B1|✅|Smoking is not allowed in the building.
+because of → due to|... miatt|BIKOZ OV → DJÚ TU|B1|🔗|The train was late due to bad weather.
+hi → hello|szia → jó napot|HÁJ → HELÓ|A2|👋|Hello, Mrs Smith. (not "Hi")
+yeah → yes|aha → igen|JEÖ → JESZ|A2|✅|Yes, I understand. (not "Yeah")
+thanks → thank you|kösz → köszönöm|TENKSZ → TENK JU|A2|🙏|Thank you very much.
+bye → goodbye|szia → viszontlátásra|BÁJ → GUDBÁJ|A2|👋|Goodbye, and thank you.
+kid → child|kölyök → gyerek|KID → CSÁJLD|A2|🧒|Each child gets a book.
+mum → mother|anyu → anya|MAM → MADZER|A2|👩|My mother is a doctor.
+gonna → going to|fogok (beszélt) → fogok|GONÖ → GÓING TU|A2|➡️|I'm going to call you tomorrow.
+wanna → want to|akarok (beszélt) → akarok|VONÖ → VONT TU|A2|🙋|I want to ask a question.
+OK → all right|oké → rendben|ÓKÉJ → ÓL RÁJT|A2|👌|All right, I'll do it.
+loads of → a lot of|rengeteg → sok|LÓDZ OV → Ö LOT OV|A2|📦|We have a lot of work.
 `;

@@ -22,4 +22,12 @@ a long weekend|hosszú hétvége|E LONG VÍKEND|A2|📅|Monday is a holiday, so 
 go clubbing|bulizni megy|GÓ KLABING|B1|🪩|We went clubbing on Friday.
 sleep in|sokáig alszik|SZLÍP IN|B1|🛏️|I slept in until eleven.
 recharge|feltöltődik|RÍCSÁRDZS|B2|🔋|I need the weekend to recharge.
+lie in bed|ágyban lustálkodik|LÁJ IN BED|B1|🛌|On Sundays I lie in bed until ten.
+do some gardening|kertészkedik egy kicsit|DU SZAM GÁRDNING|B1|🌱|We did some gardening on Saturday morning.
+go to a car boot sale|bolhapiacra megy|GÓ TU Ö KÁR BÚT SZÉJL|B1|🚗|We found an old lamp at a car boot sale.
+have friends over|vendégül látja a barátait|HEV FRENDZ ÓVER|B1|🏠|We're having some friends over on Saturday.
+spend time with family|a családdal tölti az időt|SZPEND TÁJM VIDZ FEMILI|B1|👨‍👩‍👧|I like to spend time with my family at weekends.
+go hiking|túrázni megy|GÓ HÁJKING|B1|🥾|We often go hiking in the hills on Sundays.
+run errands|elintézi a dolgait|RAN ERÖNDZ|B1|🛒|I usually run errands on Saturday morning.
+Saturday|szombat|SZETÖRDÉJ|A2|📅|What are you doing on Saturday?
 `;

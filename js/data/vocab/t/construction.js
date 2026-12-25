@@ -22,4 +22,11 @@ demolish|lebont|DIMOLIS|B2|💥|They demolished the old factory.
 planning permission|építési engedély|PLENING PÖRMISN|C1|📄|We need planning permission.
 drill|fúró; fúr|DRIL|A2|🔩|The noise of the drill is terrible.
 ladder|létra|LEDÖ|A2|🪜|Hold the ladder for me.
+house|ház|HAUSZ|A2|🏠|They are building a new house.
+wall|fal|VÓL|A2|🧱|The workers built a wall.
+build|épít|BILD|A2|🔨|They built a new school here.
+hammer|kalapács|HEMER|A2|🔨|Pass me the hammer.
+worker|munkás|VÖRKER|A2|👷|The workers start at seven.
+floor|emelet, padló|FLÓR|A2|🏢|The building has ten floors.
+paint|festék, fest|PÉJNT|A2|🎨|We need white paint for the walls.
 `;

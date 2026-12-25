@@ -22,4 +22,5 @@ railway station|vasútállomás|RÉJLVÉJ SZTÉJSN|A2|🚉|The railway station i
 season ticket|bérlet|SZÍZN TIKIT|B1|🎫|I buy a monthly season ticket.
 cancelled|törölve (járat)|KENSZLD|B1|❌|The 10:30 train is cancelled.
 rail replacement bus|vonatpótló busz|RÉJL RIPLÉJSZMENT BASZ|C1|🚌|There's a rail replacement bus this weekend.
+ticket|jegy|TIKIT|A2|🎫|A ticket to Győr, please.
 `;

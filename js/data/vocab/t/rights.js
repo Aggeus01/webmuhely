@@ -22,4 +22,23 @@ violate|megsért (jogot)|VÁJÖLÉJT|C1|🚨|They violated human rights.
 stand up for|kiáll valamiért|SZTEND AP FÓR|B2|🙋|Stand up for what you believe in.
 fair|igazságos|FER|B1|👍|It's not fair!|unfair
 speak out against|felszólal valami ellen|SZPÍK AUT EGENSZT|C1|📢|She spoke out against racism.
+vote|szavaz|VÓT|B1|🗳️|You can vote when you are eighteen.
+right to education|az oktatáshoz való jog|RÁJT TU EDZSUKÉJSÖN|B1|🎓|Every child has the right to education.
+treat people equally|egyenlően bánik az emberekkel|TRÍT PÍPL ÍKVÖLI|B1|⚖️|A good boss treats people equally.
+freedom|szabadság|FRÍDÖM|B1|🕊️|People fought for freedom.
+unfair|igazságtalan|ANFER|B1|😠|It's unfair that women earn less.
+sign a petition|aláír egy petíciót|SZÁJN Ö PETISÖN|B1|✍️|Over a thousand people signed the petition.
+go on strike|sztrájkba lép|GÓ ON SZTRÁJK|B1|🪧|The teachers went on strike for better pay.
+racism|rasszizmus|RÉJSZIZM|B1|🚫|We must fight racism.
+citizen|állampolgár|SZITIZÖN|B1|🧑|Every citizen has the right to vote.
+democracy|demokrácia|DIMOKRÖSZI|B1|🗳️|Free elections are part of democracy.
+right|jog|RÁJT|A2|⚖️|Children have the right to play.
+free|szabad|FRÍ|A2|🕊️|We are free to choose.
+rule|szabály|RÚL|A2|📏|Everyone must follow the rules.
+women|nők|VIMIN|A2|👩|Women can vote.
+men|férfiak|MEN|A2|👨|Men and women are equal.
+school|iskola|SZKÚL|A2|🏫|Every child can go to school.
+work|dolgozik|VÖRK|A2|💼|Everyone has the right to work.
+safe|biztonságos|SZÉJF|A2|🛡️|Everyone should feel safe.
+equal|egyenlő|ÍKVÖL|A2|🟰|All people are equal.
 `;

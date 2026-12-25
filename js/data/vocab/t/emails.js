@@ -38,4 +38,10 @@ Yours sincerely,|Tisztelettel (név ismeretében),|JÓRZ SZINSZÍRLI|B1|🖋️|
 Yours faithfully,|Tisztelettel (név nélkül),|JÓRZ FÉJTFULI|B1|🖋️|Dear Sir or Madam, ... Yours faithfully
 I'm sorry for any inconvenience.|Elnézést a kellemetlenségért.|ÁJM SZORI FÓR ENI INKONVÍNIENSZ|B2|😔|I'm sorry for any inconvenience this may cause.
 To whom it may concern,|Az illetékesnek,|TU HÚM IT MÉJ KONSZÖRN|B2|📄|To whom it may concern, I am writing to recommend ...
+Hi!|Szia!|HÁJ|A2|👋|Hi! How are you?
+Thanks!|Köszi!|TENKSZ|A2|🙏|Thanks for your email!
+See you soon!|Hamarosan találkozunk!|SZÍ JU SZÚN|A2|👋|See you soon! Love, Kate
+Write back soon.|Írj hamar.|RÁJT BEK SZÚN|A2|✍️|Write back soon and tell me your news.
+Love,|Szeretettel,|LAV|A2|❤️|Love, Grandma
+Dear Tom,|Kedves Tom!|DÍR TOM|A2|✉️|Dear Tom, thank you for your letter.
 `;

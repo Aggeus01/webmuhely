@@ -22,4 +22,14 @@ vulnerable|sebezhető|VALNÖRÖBL|C1|🥺|Elderly people are vulnerable.
 tedious|unalmas, fárasztó|TÍDIÖSZ|C1|😩|A tedious job.
 meticulous|aprólékos|MÖTIKJULÖSZ|C1|🔬|She's meticulous about details.
 unprecedented|példátlan|ANPRESZIDENTID|C1|🆕|An unprecedented crisis.
+essential|elengedhetetlen|ISZENSÖL|B1|❗|Water is essential for life.
+obvious|nyilvánvaló|OBVIÖSZ|B1|👁️|The answer is obvious.
+huge|hatalmas|HJÚDZS|B1|🐘|They live in a huge house.
+serious|komoly|SZÍRIÖSZ|B1|😐|This is a serious problem.
+common|gyakori, közös|KOMÖN|B1|🔁|It's a common mistake.
+similar|hasonló|SZIMILER|B1|👯|Our jobs are quite similar.
+various|különféle|VERIÖSZ|B1|🎨|The shop sells various kinds of tea.
+efficient|hatékony|IFISÖNT|B1|⚙️|This is a more efficient way to work.
+reliable|megbízható|RILÁJÖBL|B1|✅|My old car is very reliable.
+confident|magabiztos|KONFIDÖNT|B1|💪|She's a confident speaker.
 `;

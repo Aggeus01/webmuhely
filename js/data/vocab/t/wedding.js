@@ -22,4 +22,11 @@ birthday party|születésnapi buli|BÖRSZDÉJ PÁRTI|A1|🎂|I'm having a birthd
 retirement party|nyugdíjas búcsúztató|RITÁJÖMENT PÁRTI|B2|🎊|We had a retirement party for our boss.
 congratulations|gratulálok|KONGRECSULÉJSNZ|A2|🎉|Congratulations on your wedding!
 wedding guest|esküvői vendég|VEDING GESZT|A2|🎟️|There were 150 wedding guests.
+veil|fátyol|VÉJL|B1|👰|The bride wore a long veil.
+ring|gyűrű|RING|A2|💍|He gave her a beautiful ring.
+cake|torta|KÉJK|A2|🎂|The wedding cake was huge.
+dress|ruha|DRESZ|A2|👗|She wore a white dress.
+party|buli|PÁRTI|A2|🎉|The wedding party lasted all night.
+married|házas|MERID|A2|💑|They got married in June.
+guests|vendégek|GESZTSZ|A2|👥|There were 100 guests.
 `;

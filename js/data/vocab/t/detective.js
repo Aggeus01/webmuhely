@@ -22,4 +22,12 @@ disguise|álruha; álcáz|DISZGÁJZ|B2|🥸|He wore a clever disguise.
 track down|felkutat|TREK DAUN|B2|🧭|The police tracked down the thief.
 catch red-handed|tetten ér|KECS RED HENDID|C1|🖐️|She was caught red-handed.
 whodunnit|krimi (ki a tettes?)|HÚDANIT|C1|📕|I love a good whodunnit.
+police officer|rendőr|PÖLÍSZ OFISZER|A2|👮|The police officer asked questions.
+thief|tolvaj|TÍF|A2|🦹|The thief ran away.
+steal|lop|SZTÍL|A2|💰|Someone stole her necklace.
+clues|nyomok|KLÚZ|A2|🔍|The detective looked for clues.
+answer|megoldás|ÁNSZER|A2|💡|She knew the answer.
+question|kikérdez|KVESCSÖN|A2|❓|The police questioned the man.
+missing|eltűnt|MISZING|A2|❓|A girl is missing.
+torch|zseblámpa|TORCS|A2|🔦|The detective took out his torch.
 `;

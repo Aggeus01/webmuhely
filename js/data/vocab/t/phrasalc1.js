@@ -22,4 +22,14 @@ weed out|kiszűr, kigyomlál|VÍD AUT|C1|🌿|We need to weed out the weak candi
 wind down|lazít; leépít|VÁJND DAUN|C1|🌙|I read to wind down at night.
 zero in on|rá összpontosít|ZÍRÓ IN ON|C1|🎯|The police zeroed in on the suspect.
 bounce back|talpra áll|BAUNSZ BEK|B2|🏀|She bounced back after the injury.
+carry on|folytat|KERI ON|B1|▶️|Carry on, I'm listening.
+find out|kiderít, megtud|FÁJND AUT|B1|🔎|I found out the truth yesterday.
+give up|felad, abbahagy|GIV AP|B1|🏳️|Don't give up, you can do it!
+look forward to|alig várja|LUK FORVÖRD TU|B1|😃|I'm looking forward to the holidays.
+put off|elhalaszt|PUT OF|B1|⏳|Don't put off your homework until tomorrow.
+set up|létrehoz, beállít|SZET AP|B1|🛠️|She set up her own company.
+turn down|elutasít|TÖRN DAUN|B1|🙅|He turned down the job offer.
+work out|kiszámol, edz|VÖRK AUT|B1|💪|I can't work out the answer.
+come up with|kitalál, előáll vele|KAM AP VIDZ|B1|💡|She came up with a great idea.
+run out of|kifogy belőle|RAN AUT OV|B1|⛽|We've run out of milk.
 `;

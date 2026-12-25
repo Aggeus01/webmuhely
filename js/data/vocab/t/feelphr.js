@@ -22,4 +22,11 @@ I feel like crying.|Sírni tudnék.|ÁJ FÍL LÁJK KRÁJING|B1|😢|I'm so tired
 I'm sick of it.|Elegem van belőle.|ÁJM SZIK OV IT|B1|🤢|I'm sick of eating pasta.
 It made my day.|Feldobta a napomat.|IT MÉJD MÁJ DÉJ|B2|🌈|Your message made my day.
 I'm speechless.|Szóhoz sem jutok.|ÁJM SZPÍCSLESZ|B2|😶|Wow, I'm speechless!
+I'm happy.|Boldog vagyok.|ÁJM HEPI|A2|😊|I'm happy to see you.
+I'm tired.|Fáradt vagyok.|ÁJM TÁJERD|A2|😴|I'm tired, I want to sleep.
+I'm bored.|Unatkozom.|ÁJM BÓRD|A2|🥱|I'm bored. Let's go out.
+I'm angry.|Dühös vagyok.|ÁJM ENGRI|A2|😠|I'm angry with my brother.
+I'm sad.|Szomorú vagyok.|ÁJM SZED|A2|😢|I'm sad because my friend moved away.
+I'm scared.|Félek.|ÁJM SZKERD|A2|😨|I'm scared of the dark.
+I'm excited!|Izgatott vagyok!|ÁJM IKSZÁJTID|A2|🤩|I'm excited about the trip!
 `;

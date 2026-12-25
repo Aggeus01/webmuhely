@@ -69,4 +69,11 @@ manslaughter|emberölés (nem szándékos)|MENSZLÓTER|C1|⚖️|He was found gu
 community service|közmunka|KÖMJÚNITI SZÖRVISZ|C1|🧹|He got 100 hours of community service.
 life sentence|életfogytiglan|LÁJF SZENTENSZ|B2|🔒|He is serving a life sentence.
 release|szabadon enged|RILÍSZ|B2|🕊️|She was released from prison.
+stolen|ellopott|SZTÓLÖN|A2|👛|My bike was stolen.
+bad|rossz|BED|A2|👎|He's not a bad man.
+dangerous|veszélyes|DÉJNDZSERÖSZ|A2|⚠️|This street is dangerous at night.
+help|segítség|HELP|A2|🆘|Help! Thief!
+wallet|pénztárca|VOLIT|A2|👛|Someone took my wallet.
+lock|zár, bezár|LOK|A2|🔒|Always lock your door.
+robber|rabló|ROBER|A2|🦹|The robber took all the money.
 `;

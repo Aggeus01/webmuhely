@@ -22,4 +22,22 @@ according to the chart|a diagram szerint|EKÓRDING TU DZSE CSÁRT|B2|📊|Accord
 compared to|...-hoz képest|KOMPERD TU|B1|⚖️|Prices are high compared to last year.
 by contrast|ezzel szemben|BÁJ KONTRÁSZT|B2|↔️|By contrast, exports fell.
 on average|átlagosan|ON EVRIDZS|B1|📐|On average, people sleep seven hours.
+go up|emelkedik|GÓ AP|B1|📈|Prices went up last year.
+go down|csökken|GÓ DAUN|B1|📉|The number of visitors went down in winter.
+stay the same|ugyanannyi marad|SZTÉJ DZÖ SZÉJM|B1|➖|The price stayed the same.
+percentage|százalék|PÖRSZENTIDZS|B1|💯|A large percentage of students use phones in class.
+rise|emelkedés, emelkedik|RÁJZ|B1|📈|There was a rise in prices.
+fall|esés, csökken|FÓL|B1|📉|Sales fell in winter.
+average|átlag|EVÖRIDZS|B1|📊|The average age is 35.
+majority|többség|MÖDZSORITI|B1|👥|The majority of people agreed.
+more|több|MÓR|A2|📈|More people use bikes now.
+less|kevesebb|LESZ|A2|📉|People eat less meat.
+fewer|kevesebb (megszámlálható)|FJÚER|A2|➖|Fewer people smoke today.
+number|szám|NAMBER|A2|🔢|The number of tourists went up.
+popular|népszerű|POPJULER|A2|👍|Cycling is more popular now.
+grow|nő, növekszik|GRÓ|A2|🌱|The city is growing fast.
+top|csúcs, legfelső|TOP|A2|🔝|Pizza is at the top of the list.
+half|fele|HÁF|A2|🌓|Half of the students walk to school.
+most|legtöbb|MÓSZT|A2|💯|Most people have a phone.
+change|változás, változik|CSÉJNDZS|A2|🔄|There was a big change.
 `;

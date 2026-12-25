@@ -22,4 +22,17 @@ consumption|fogyasztás|KÖNSZAMPSN|C1|📊|Energy consumption is rising.
 heat pump|hőszivattyú|HÍT PAMP|C1|🌡️|We installed a heat pump.
 electric car|elektromos autó|ILEKTRIK KÁR|A2|🚗|An electric car is cheaper to run.
 carbon emissions|szén-dioxid-kibocsátás|KÁRBÖN IMISNZ|C1|🏭|Cut carbon emissions by 50%.
+turn off the lights|lekapcsolja a villanyt|TÖRN OF DZÖ LÁJTSZ|B1|💡|Turn off the lights when you leave the room.
+waste energy|pazarolja az energiát|VÉJSZT ENERDZSI|B1|🔌|Leaving the TV on standby wastes energy.
+power|áram, energia|PAUER|B1|⚡|The storm cut off the power.
+fuel|üzemanyag|FJÚÖL|B1|⛽|Fuel prices are going up.
+solar|napenergiás|SZÓLER|B1|☀️|We have solar panels on the roof.
+renewable|megújuló|RINJÚÖBL|B1|♻️|Wind is a renewable source of energy.
+heating|fűtés|HÍTING|B1|🔥|Turn the heating on, it's cold.
+wind|szél (energia)|VIND|B1|🌬️|Wind and sun give us clean energy.
+plug|dugó, konnektor|PLAG|B1|🔌|Pull out the plug when you finish.
+light|fény, lámpa|LÁJT|A2|💡|Turn off the light, please.
+lamp|lámpa|LEMP|A2|🛋️|There's a lamp next to the bed.
+sun|nap|SZAN|A2|☀️|We can get energy from the sun.
+hot|meleg, forró|HOT|A2|🔥|The water is hot.
 `;

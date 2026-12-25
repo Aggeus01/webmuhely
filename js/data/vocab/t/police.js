@@ -22,4 +22,5 @@ Stop! Thief!|Állj! Tolvaj!|SZTOP TÍF|A2|🏃|Stop! Thief! He took my phone!
 speeding ticket|gyorshajtási bírság|SZPÍDING TIKIT|B1|🎫|He got a speeding ticket on the motorway.
 Calm down, sir.|Nyugodjon meg, uram.|KÁM DAUN SZÖR|B1|🙏|Calm down, sir, and tell me what happened.
 Have you got any witnesses?|Vannak tanúk?|HEV JÚ GOT ENI VITNESZIZ|B1|👥|Have you got any witnesses?
+Call the police!|Hívd a rendőrséget!|KÓL DZÖ PÖLÍSZ|A2|🚓|Help! Call the police!
 `;

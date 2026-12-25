@@ -22,4 +22,19 @@ fast asleep|mélyen alszik|FÁSZT ESZLÍP|B2|😴|The baby is fast asleep.
 wide awake|teljesen éber|VÁJD EVÉJK|B2|👀|At 3 am I was wide awake.
 stark contrast|éles ellentét|SZTÁRK KONTRÁSZT|C1|⚫|In stark contrast to last year.
 blissfully unaware|boldog tudatlanságban|BLISZFULI ANEVER|C1|😇|He was blissfully unaware of the danger.
+really tired|nagyon fáradt|RÍLI TÁJERD|B1|😴|I'm really tired after work.
+so happy|olyan boldog|SZÓ HEPI|B1|😊|I'm so happy for you!
+extremely cold|rendkívül hideg|IKSZTRÍMLI KÓLD|B1|🥶|It was extremely cold last night.
+absolutely amazing|egyszerűen fantasztikus|EBSZÖLÚTLI ÖMÉJZING|B1|🤩|The concert was absolutely amazing.
+pretty good|elég jó|PRITI GUD|B1|👌|The food was pretty good.
+very good|nagyon jó|VERI GUD|A2|👍|Your English is very good.
+really nice|igazán kedves|RÍLI NÁJSZ|A2|😊|She's really nice.
+quite big|elég nagy|KVÁJT BIG|A2|📏|The flat is quite big.
+too hot|túl meleg|TÚ HOT|A2|🥵|It's too hot today.
+so tired|olyan fáradt|SZÓ TÁJERD|A2|😴|I'm so tired.
+very well|nagyon jól|VERI VEL|A2|👌|She speaks English very well.
+a bit cold|kicsit hideg|Ö BIT KÓLD|A2|🥶|It's a bit cold in here.
+a lot|nagyon, sokat|Ö LOT|A2|💯|Thanks a lot!
+so much|annyira, nagyon|SZÓ MACS|A2|❤️|I love you so much.
+really bad|nagyon rossz|RÍLI BED|A2|👎|The film was really bad.
 `;

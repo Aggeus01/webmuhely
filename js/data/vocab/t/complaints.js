@@ -36,4 +36,5 @@ I'd like to speak to someone in charge.|Egy felelős személlyel szeretnék besz
 I'm writing to complain about ...|Azért írok, hogy panaszt tegyek ... miatt.|ÁJM RÁJTING TU KOMPLÉJN EBAUT|B1|✍️|I'm writing to complain about the noise.
 I look forward to hearing from you.|Várom válaszát.|ÁJ LUK FÓRVÖD TU HÍRING FROM JÚ|B1|📬|I look forward to hearing from you soon.
 compensation|kártérítés|KOMPENSZÉJSN|B2|💶|We asked for compensation for the delay.
+It's too expensive.|Túl drága.|ITSZ TÚ IKSZPENSZIV|A2|💸|It's too expensive for me.
 `;

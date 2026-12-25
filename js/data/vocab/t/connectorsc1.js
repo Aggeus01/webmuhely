@@ -22,4 +22,16 @@ by the same token|ugyanígy|BÁJ DZSE SZÉJM TÓKN|C1|🪙|By the same token, we
 with regard to|...-t illetően|VIDZS RIGÁRD TU|C1|📌|With regard to your request, ...
 in light of|...-ra tekintettel|IN LÁJT OV|C1|💡|In light of recent events, we cancelled.
 all things considered|mindent egybevetve|ÓL SZINGZ KÖNSZIDÖD|C1|⚖️|All things considered, it was a success.
+however|azonban|HAUEVER|B1|↔️|It was raining. However, we went out.
+although|bár, habár|ÓLDZÓ|B1|🌦️|Although it was cold, we swam in the lake.
+therefore|ezért|DZERFOR|B1|➡️|He was ill and therefore stayed at home.
+instead|ehelyett|INSZTED|B1|🔄|We didn't go out. Instead, we watched a film.
+on the other hand|másrészt|ON DZI ADZER HEND|B1|✋|The city is exciting. On the other hand, it's expensive.
+for example|például|FOR IGZÁMPL|B1|💡|Some sports, for example tennis, are quite expensive.
+in conclusion|összegzésül|IN KONKLÚZSÖN|B1|🏁|In conclusion, I think city life is better.
+unless|hacsak nem|ANLESZ|B1|🚫|We'll go to the beach unless it rains.
+besides|ráadásul, emellett|BISZÁJDZ|B1|➕|It's too expensive. Besides, I don't need it.
+meanwhile|eközben|MÍNVÁJL|B1|⏱️|Meanwhile, the others were waiting outside.
+otherwise|különben|ADZERVÁJZ|B1|⚠️|Hurry up, otherwise we'll miss the bus.
+finally|végül|FÁJNÖLI|B1|🏁|Finally, we arrived at the hotel.
 `;

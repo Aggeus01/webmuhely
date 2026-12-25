@@ -22,4 +22,14 @@ My watch is fast.|Siet az órám.|MÁJ VOCS IZ FÁSZT|B1|⌚|My watch is five mi
 What time do you get up?|Mikor kelsz?|VOT TÁJM DU JÚ GET AP|A1|⏰|What time do you get up?
 an hour and a half|másfél óra|EN AUÖR END E HÁF|A2|⏳|The film is an hour and a half long.
 in five minutes|öt perc múlva|IN FÁJV MINITSZ|A1|⏱️|I'll be ready in five minutes.
+at a quarter to ...|háromnegyed ...kor|ET Ö KVÓRTER TU|B1|🕗|The meeting starts at a quarter to eight.
+twenty-four-hour clock|24 órás időformátum|TVENTI FOR AUER KLOK|B1|🕛|Train times use the twenty-four-hour clock.
+alarm clock|ébresztőóra|ÖLÁRM KLOK|B1|⏰|My alarm clock didn't go off this morning.
+set the alarm|beállítja az ébresztőt|SZET DZI ÖLÁRM|B1|🔔|I set the alarm for six o'clock.
+digital clock|digitális óra|DIDZSITL KLOK|B1|📟|There's a digital clock on the oven.
+put the clocks forward|előreállítja az órát|PUT DZÖ KLOKSZ FORVÖRD|B1|⏩|We put the clocks forward in March.
+It's almost midnight.|Mindjárt éjfél.|ITSZ ÓLMÓSZT MIDNÁJT|B1|🌙|It's almost midnight, let's go to bed.
+It's late.|Késő van.|ITSZ LÉJT|A2|🌙|It's late, I have to go home.
+It's early.|Korán van.|ITSZ ÖRLI|A2|🌅|It's early, let's have breakfast.
+What time is it?|Hány óra van?|VOT TÁJM IZ IT|A2|🕐|Excuse me, what time is it?
 `;

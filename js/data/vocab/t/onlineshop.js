@@ -22,4 +22,20 @@ wrong item|rossz termék|RONG ÁJTEM|A2|❌|They sent me the wrong item.
 cash on delivery|utánvét|KES ON DILIVÖRI|B1|💵|Can I pay cash on delivery?
 pick-up point|átvételi pont|PIK AP POJNT|B1|📮|Collect your parcel at a pick-up point.
 best seller|sikertermék|BESZT SZELÖ|B1|🏆|This lamp is our best seller.
+basket|kosár|BÁSZKIT|B1|🧺|Add the item to your basket.
+delivery|kiszállítás|DILIVÖRI|B1|🚚|Delivery is free over 50 euros.
+tracking|nyomon követés|TREKING|B1|📍|You'll get a tracking number.
+review|értékelés|RIVJÚ|B1|⭐|Read the reviews before you buy.
+discount|kedvezmény|DISZKAUNT|B1|🏷️|There's a 20% discount today.
+website|weboldal|VEBSZÁJT|B1|🌐|I ordered it on their website.
+order|rendelés, rendel|ORDER|B1|📝|My order hasn't arrived yet.
+courier|futár|KURIER|B1|🚚|The courier left it at the door.
+buy|vesz|BÁJ|A2|🛒|I buy most things online.
+price|ár|PRÁJSZ|A2|🏷️|Compare the prices first.
+size|méret|SZÁJZ|A2|📏|What size do you need?
+send|küld|SZEND|A2|📦|They will send it tomorrow.
+return|visszaküld|RITÖRN|A2|↩️|I returned the shoes because they were too small.
+pay|fizet|PÉJ|A2|💳|You can pay by card.
+online|online, az interneten|ONLÁJN|A2|🌐|I ordered it online.
+cart|kosár (webshop)|KÁRT|A2|🛒|Your cart is empty.
 `;

@@ -22,4 +22,12 @@ pier|móló|PÍR|B2|🌉|We walked along the pier.
 seaside resort|tengerparti üdülőhely|SZÍSZÁJD RIZÓRT|B1|🏨|Brighton is a seaside resort.
 inflatable|felfújható|INFLÉJTÖBL|B2|🎈|An inflatable crocodile.
 soak up the sun|issza a napfényt|SZÓK AP DZSE SZAN|B2|☀️|We just want to soak up the sun.
+sand dunes|homokdűnék|SZEND DJÚNZ|B1|🏜️|We walked across the sand dunes to the sea.
+rough sea|háborgó tenger|RAF SZÍ|B1|🌊|Swimming is dangerous when the sea is rough.
+crowded beach|zsúfolt strand|KRAUDID BÍCS|B1|👥|The beach was too crowded in August.
+seafront|tengerpart, part menti sétány|SZÍFRANT|B1|🏖️|Our hotel is right on the seafront.
+promenade|sétány|PROMÖNÁD|B1|🚶|We walked along the promenade at sunset.
+shell|kagyló|SEL|B1|🐚|The children collected shells.
+seaweed|hínár|SZÍVÍD|B1|🌿|There was a lot of seaweed on the sand.
+coastline|partvonal|KÓSZTLÁJN|B1|🏝️|The coastline here is beautiful.
 `;

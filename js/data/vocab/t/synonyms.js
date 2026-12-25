@@ -22,4 +22,11 @@ rich – wealthy – loaded|gazdag – tehetős – pénzes (szleng)|RICS / VELS
 important – essential – crucial|fontos – nélkülözhetetlen – döntő|IMPÓRTÖNT / ISZENSL / KRÚSL|B2|🔑|Water is essential.
 strange – odd – weird|furcsa – különös – fura|SZTRÉJNDZS / OD / VÍRD|B1|🤨|That's weird!
 quick – fast – rapid|gyors – gyors – sebes|KVIK / FÁSZT / REPID|B2|⚡|Rapid growth.
+big = large|nagy|BIG = LÁRDZS|A2|🐘|a big house = a large house
+small = little|kicsi|SZMÓL = LITL|A2|🐭|a small dog = a little dog
+happy = glad|boldog, örül|HEPI = GLED|A2|😊|I'm happy to help = I'm glad to help
+start = begin|kezd|SZTÁRT = BIGIN|A2|▶️|The film starts at eight = begins at eight
+end = finish|befejez|END = FINIS|A2|🏁|When does the lesson end? = finish?
+quick = fast|gyors|KVIK = FÁSZT|A2|⚡|a quick car = a fast car
+nice = pleasant|kellemes|NÁJSZ = PLEZÖNT|A2|🙂|a nice day = a pleasant day
 `;

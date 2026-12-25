@@ -22,4 +22,18 @@ registered letter|ajánlott levél|REDZSISZTÖD LETÖ|B2|📨|I sent the documen
 tracking number|nyomkövetési szám|TREKING NAMBÖ|B1|🔎|Here's your tracking number.
 sign for a parcel|aláír egy csomag átvételéért|SZÁJN FÓR E PÁRSZL|B1|✍️|Can you sign for this parcel?
 cash machine|bankautomata|KES MÖSÍN|A2|🏧|Is there a cash machine near here?
+withdraw|pénzt felvesz|VIDZDRÓ|B1|🏧|I need to withdraw some cash.
+deposit|befizet|DIPOZIT|B1|💰|I deposited the money in my account.
+transfer|átutal|TRENSZFÖR|B1|💸|Can you transfer the money today?
+parcel|csomag|PÁRSZL|B1|📦|I'm sending a parcel to my sister.
+postcode|irányítószám|PÓSZTKÓD|B1|📮|Write the postcode on the envelope.
+balance|egyenleg|BELÖNSZ|B1|📊|Check your balance before you pay.
+overdraft|folyószámlahitel|ÓVERDRÁFT|B1|📉|I have a small overdraft this month.
+bank|bank|BENK|A2|🏦|The bank opens at nine.
+letter|levél|LETER|A2|✉️|I posted a letter to my friend.
+coin|érme|KOJN|A2|🪙|I need coins for the machine.
+note|bankjegy|NÓT|A2|💵|Have you got a ten-pound note?
+postman|postás|PÓSZTMEN|A2|📬|The postman comes at ten.
+cashpoint|bankautomata|KESPOJNT|A2|🏧|Is there a cashpoint near here?
+cheque|csekk|CSEK|A2|🧾|Can I pay by cheque?
 `;

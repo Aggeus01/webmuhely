@@ -22,4 +22,17 @@ refund|visszatérítés|RÍFAND|B1|💸|I'd like a refund.
 cash machine fee|ATM-díj|KES MÖSÍN FÍ|B1|🏧|There's a cash machine fee.
 currency|pénznem|KARÖNSZI|B1|💱|What currency do they use in Croatia?
 tap your card|odaérinti a kártyát|TEP JÓR KÁRD|B1|👆|Just tap your card here.
+instalment|részlet|INSZTÓLMÖNT|B1|📆|I'm paying for the TV in instalments.
+cash|készpénz|KES|B1|💵|Do you take cash?
+card|kártya|KÁRD|B1|💳|Can I pay by card?
+PIN|PIN-kód|PIN|B1|🔢|Enter your PIN.
+tip|borravaló|TIP|B1|💰|We left a tip for the waiter.
+transaction|tranzakció|TRENZEKSÖN|B1|🔁|The transaction was declined.
+pay|fizet|PÉJ|A2|💳|How would you like to pay?
+price|ár|PRÁJSZ|A2|🏷️|What's the price?
+coins|érmék|KOJNZ|A2|🪙|I only have coins.
+bill|számla|BIL|A2|🧾|Can we have the bill, please?
+expensive|drága|IKSZPENSZIV|A2|💸|This restaurant is expensive.
+cost|kerül valamibe|KOSZT|A2|💰|How much does it cost?
+wallet|pénztárca|VOLIT|A2|👛|I left my wallet at home.
 `;

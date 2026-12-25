@@ -22,4 +22,14 @@ host country|rendező ország|HÓSZT KANTRI|B2|🏟️|France was the host count
 national anthem|himnusz|NESÖNÖL ENSZÖM|B2|🎶|They played the national anthem.
 qualify|kvalifikálja magát|KVOLIFÁJ|B2|✅|Our team qualified for the Olympics.
 cheer on|szurkol, buzdít|CSÍR ON|B1|📣|We cheered on our team.
+medal|érem|MEDL|B1|🥇|She won a gold medal.
+stadium|stadion|SZTÉJDIÖM|B1|🏟️|The stadium was full.
+race|verseny, futam|RÉJSZ|A2|🏁|She won the race.
+winner|győztes|VINER|A2|🏆|The winner got a gold medal.
+sport|sport|SZPORT|A2|⚽|What's your favourite sport?
+swimmer|úszó|SZVIMER|A2|🏊|He's a great swimmer.
+runner|futó|RANER|A2|🏃|The runners started the race.
+champion|bajnok|CSEMPIÖN|A2|🥇|She's the world champion.
+gold|arany|GÓLD|A2|🥇|Hungary won three gold medals.
+team|csapat|TÍM|A2|👥|Our team won!
 `;

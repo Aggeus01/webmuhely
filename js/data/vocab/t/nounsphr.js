@@ -22,4 +22,19 @@ break-in|betörés|BRÉJK IN|B2|🚪|There was a break-in next door.
 cutback|leépítés, megszorítás|KATBEK|C1|✂️|Cutbacks in the health service.
 getaway|kiruccanás; menekülés|GETEVÉJ|B2|🏝️|A weekend getaway to Vienna.
 overview|áttekintés|ÓVÖVJÚ|B2|🗺️|Here's a quick overview of the plan.
+breakup|szakítás|BRÉJKAP|B1|💔|She was sad after the breakup.
+check-in|bejelentkezés|CSEK IN|B1|🛫|Check-in opens two hours before the flight.
+lookalike|hasonmás|LUKÖLÁJK|B1|👯|He's a Brad Pitt lookalike.
+pick-up|felvétel, elvitel|PIK AP|B1|🚗|What time is the pick-up from the airport?
+set-up|elrendezés, felállás|SZET AP|B1|🛠️|I like the set-up of your new office.
+warm-up|bemelegítés|VÓRM AP|B1|🤸|Always do a warm-up before you run.
+breakfast|reggeli|BREKFESZT|A2|🍳|What did you have for breakfast?
+weekend|hétvége|VÍKEND|A2|📅|Have a nice weekend!
+football|foci|FUTBÓL|A2|⚽|We play football on Sundays.
+classroom|osztályterem|KLÁSZRÚM|A2|🏫|Our classroom is on the first floor.
+sunglasses|napszemüveg|SZANGLÁSZIZ|A2|🕶️|Don't forget your sunglasses.
+bedroom|hálószoba|BEDRÚM|A2|🛏️|My bedroom is small.
+toothbrush|fogkefe|TÚTHBRAS|A2|🪥|I need a new toothbrush.
+birthday|születésnap|BÖRTDÉJ|A2|🎂|When is your birthday?
+homework|házi feladat|HÓMVÖRK|A2|📝|Did you do your homework?
 `;

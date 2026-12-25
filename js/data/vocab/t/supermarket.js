@@ -22,4 +22,15 @@ checkout assistant|pénztáros|CSEKAUT ESZISZTÖNT|B1|👩‍💼|The checkout a
 receipt|blokk, nyugta|RISZÍT|A2|🧾|Keep the receipt.
 It's out of stock.|Elfogyott.|ITSZ AUT OV SZTOK|B1|🚫|Sorry, it's out of stock.
 deli counter|csemegepult|DELI KAUNTÖ|B2|🧀|Ask for sliced ham at the deli counter.
+cashier|pénztáros|KESÍR|B1|💁|The cashier was very friendly.
+queue|sor, sorban áll|KJÚ|B1|🧍|The queue was very long.
+frozen|fagyasztott|FRÓZÖN|B1|🧊|Frozen food is at the back.
+shelf|polc|SELF|B1|🗄️|The bread is on the top shelf.
+bakery|pékáru részleg|BÉJKÖRI|B1|🥖|The bakery is next to the entrance.
+dairy|tejtermék|DERI|B1|🥛|Milk and cheese are in the dairy aisle.
+bread|kenyér|BRED|A2|🍞|Can you get some bread?
+milk|tej|MILK|A2|🥛|We need milk.
+bag|szatyor|BEG|A2|🛍️|Do you need a bag?
+till|kassza|TIL|A2|🧾|Pay at the till.
+cheap|olcsó|CSÍP|A2|💲|This shop is cheap.
 `;

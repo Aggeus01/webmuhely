@@ -22,4 +22,19 @@ itinerary|útiterv|ÁJTINERÖRI|C1|🗓️|Here's our itinerary for the week.
 breathtaking view|lélegzetelállító kilátás|BRESZTÉJKING VJÚ|B2|🏔️|There's a breathtaking view from the top.
 must-see|kihagyhatatlan|MASZT SZÍ|B2|⭐|The Parliament is a must-see.
 spoil the environment|tönkreteszi a környezetet|SZPOJL DZSI INVÁJRÖNMENT|B2|🌍|Too many tourists spoil the environment.
+local customs|helyi szokások|LÓKL KASZTÖMZ|B1|🎎|It's polite to learn about local customs.
+travel agent|utazási ügynök|TREVL ÉJDZSÖNT|B1|🧳|The travel agent found us a cheap hotel.
+holiday destination|üdülőhely, úti cél|HOLIDÉJ DESZTINÉJSÖN|B1|🗺️|Croatia is a popular holiday destination.
+guidebook|útikönyv|GÁJDBUK|B1|📘|The guidebook recommended this restaurant.
+tourist|turista|TURISZT|B1|📷|The city is full of tourists.
+landmark|nevezetesség|LENDMÁRK|B1|🗽|The Eiffel Tower is a famous landmark.
+excursion|kirándulás|IKSZKÖRZSÖN|B1|🚌|We went on an excursion to the lake.
+resort|üdülőhely|RIZORT|B1|🏖️|We stayed at a beach resort.
+brochure|prospektus|BRÓSER|B1|📄|Take a brochure from the desk.
+holiday|szabadság, nyaralás|HOLIDÉJ|A2|🏖️|We're going on holiday to Greece.
+visit|meglátogat|VIZIT|A2|🏛️|We visited the castle.
+trip|utazás|TRIP|A2|🧳|We had a great trip.
+guide|idegenvezető|GÁJD|A2|🧑‍🏫|Our guide spoke good English.
+photo|fénykép|FÓTÓ|A2|📸|We took lots of photos.
+hotel|szálloda|HÓTEL|A2|🏨|Our hotel was near the beach.
 `;

@@ -42,4 +42,9 @@ job interview|állásinterjú|DZSOB INTÖRVJÚ|A2|🎤|I've got a job interview 
 apply for a job|jelentkezik egy állásra|EPLÁJ FÓR E DZSOB|B1|📨|She applied for a job at the bank.
 I'm a good communicator.|Jól kommunikálok.|ÁJM E GUD KOMJÚNIKÉJTÖ|B2|🗣️|I'm a good communicator and a team player.
 When will I hear from you?|Mikor kapok választ?|VEN VIL ÁJ HÍR FROM JÚ|B1|📬|Thank you. When will I hear from you?
+job|állás|DZSOB|A2|💼|I'm looking for a job.
+experience|tapasztalat|IKSZPÍRIÖNSZ|A2|🌟|Do you have any experience?
+hours|munkaidő, órák|AUERZ|A2|⏰|What are the hours?
+boss|főnök|BOSZ|A2|👔|You'll meet the boss tomorrow.
+apply|jelentkezik|ÖPLÁJ|A2|📝|I want to apply for this job.
 `;

@@ -22,4 +22,16 @@ What is she like?|Milyen ember?|VOT IZ SÍ LÁJK|A2|💬|What is your boss like?
 Do you speak English?|Beszélsz angolul?|DU JÚ SZPÍK INGLIS|A1|🗣️|Excuse me, do you speak English?
 Can you help me?|Tudsz segíteni?|KEN JÚ HELP MÍ|A1|🆘|Excuse me, can you help me?
 What do you mean?|Hogy érted?|VOT DU JÚ MÍN|A2|❓|What do you mean? I don't understand.
+What do you do for a living?|Mivel foglalkozol?|VOT DU JU DU FOR Ö LIVING|B1|💼|What do you do for a living? – I'm a teacher.
+How long have you been ...?|Mióta ...?|HAU LONG HEV JU BÍN|B1|⏱️|How long have you been learning English?
+Have you ever been to ...?|Voltál már ...?|HEV JU EVER BÍN TU|B1|✈️|Have you ever been to London?
+What would you do if ...?|Mit tennél, ha ...?|VOT VUD JU DU IF|B1|🤔|What would you do if you won the lottery?
+What are you looking forward to?|Minek örülsz előre?|VOT ÁR JU LUKING FORVÖRD TU|B1|🎉|What are you looking forward to this year?
+Do you mind if I ...?|Nem bánod, ha ...?|DU JU MÁJND IF ÁJ|B1|🙏|Do you mind if I open the window?
+What's it like living in ...?|Milyen ...ban élni?|VOTSZ IT LÁJK LIVING IN|B1|🏙️|What's it like living in Budapest?
+How did it go?|Hogy ment?|HAU DID IT GÓ|B1|📝|You had an exam today. How did it go?
+What made you decide to ...?|Mi vette rá, hogy ...?|VOT MÉJD JU DISZÁJD TU|B1|💡|What made you decide to learn English?
+Would you rather ... or ...?|Inkább ... vagy ...?|VUD JU RÁDZER ... OR|B1|⚖️|Would you rather live in the city or the country?
+Who is that?|Ki az?|HÚ IZ DZET|A2|👤|Who is that man?
+Where is the toilet?|Hol a mosdó?|VER IZ DZÖ TOJLET|A2|🚻|Excuse me, where is the toilet?
 `;

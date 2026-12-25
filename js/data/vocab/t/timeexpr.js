@@ -22,4 +22,19 @@ in time|időben (még nem késve)|IN TÁJM|B1|🏁|We got there just in time.|to
 at the latest|legkésőbb|ET DZSE LÉJTISZT|B2|🔚|Send it by Friday at the latest.
 sooner or later|előbb-utóbb|SZÚNÖ ÓR LÉJTÖ|B1|🔜|Sooner or later he'll find out.
 all day long|egész nap|ÓL DÉJ LONG|A2|☀️|It rained all day long.
+fortnight|két hét|FORTNÁJT|B1|📅|I'll be away for a fortnight.
+meanwhile|közben|MÍNVÁJL|B1|⏳|Meanwhile, I made some tea.
+eventually|végül|IVENCSÖLI|B1|🏁|We eventually found the hotel.
+yesterday|tegnap|JESZTERDÉJ|B1|📆|I saw him yesterday.
+soon|hamarosan|SZÚN|B1|⏳|See you soon!
+afterwards|utána|ÁFTERVÖRDZ|B1|➡️|We had dinner and went for a walk afterwards.
+today|ma|TUDÉJ|A2|📅|What are you doing today?
+tomorrow|holnap|TUMORÓ|A2|➡️|See you tomorrow.
+tonight|ma este|TUNÁJT|A2|🌙|Are you free tonight?
+ago|...val ezelőtt|ÖGÓ|A2|⏪|I met him two years ago.
+already|már|ÓLREDI|A2|✔️|I've already eaten.
+still|még mindig|SZTIL|A2|⏳|She's still at work.
+early|korán|ÖRLI|A2|🌅|I get up early.
+late|későn|LÉJT|A2|🌙|He always comes late.
+yet|még (tagadásban)|JET|A2|⏳|I haven't finished yet.
 `;

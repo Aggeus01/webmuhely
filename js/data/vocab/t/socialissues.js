@@ -22,4 +22,24 @@ obesity|elhízás|ÓBÍSZITI|C1|🍔|Childhood obesity is rising.
 social exclusion|társadalmi kirekesztés|SZÓSL IKSZKLÚZSN|C1|🚪|Poverty can lead to social exclusion.
 tackle a problem|kezel, megold egy problémát|TEKL E PROBLÖM|C1|🛠️|The government must tackle the problem.
 raise awareness|felhívja a figyelmet|RÉJZ EVERNESZ|B2|📣|The campaign raises awareness of mental health.
+homeless|hajléktalan|HÓMLESZ|B1|🏚️|There are many homeless people in big cities.
+poor|szegény|PÓR|B1|🪙|Many families are too poor to buy books.
+unemployed|munkanélküli|ANIMPLOJD|B1|📉|He has been unemployed for six months.
+drug addict|drogfüggő|DRAG EDIKT|B1|💊|The charity helps drug addicts.
+bully|zaklat, kötekedő|BULI|B1|😡|Some children bully others at school.
+crime|bűnözés|KRÁJM|B1|🚔|Crime is a big problem in some areas.
+charity|jótékonysági szervezet|CSERITI|B1|🤲|She works for a charity that helps the poor.
+help people in need|segít a rászorulóknak|HELP PÍPL IN NÍD|B1|🫶|We collect clothes to help people in need.
+lonely|magányos|LÓNLI|B1|😔|Many old people feel lonely.
+racist|rasszista|RÉJSZISZT|B1|🚫|That comment was racist.
+money|pénz|MANI|A2|💰|They don't have enough money.
+job|munka|DZSOB|A2|💼|He can't find a job.
+help|segítség|HELP|A2|🤝|They need help.
+street|utca|SZTRÍT|A2|🛣️|He lives on the street.
+hungry|éhes|HANGRI|A2|🍽️|Many children go to school hungry.
+alone|egyedül|ÖLÓN|A2|🧍|Many old people live alone.
+problem|probléma|PROBLÖM|A2|❗|It's a big problem in our city.
+rich|gazdag|RICS|A2|💰|Rich people pay more tax.
+sad|szomorú|SZED|A2|😢|It's a sad story.
+food|élelmiszer|FÚD|A2|🍞|Some families can't buy food.
 `;

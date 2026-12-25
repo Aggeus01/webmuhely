@@ -22,4 +22,19 @@ tow truck|autómentő|TÓ TRAK|B1|🚛|We had to call a tow truck.
 car wash|autómosó|KÁR VOS|A2|🧽|There's a car wash next to the petrol station.
 tyre pressure|guminyomás|TÁJÖ PRESÖ|B1|🛞|Check the tyre pressure once a month.
 wheel alignment|futóműbeállítás|VÍL ELÁJNMENT|C1|🔧|The car pulls left; it needs a wheel alignment.
+MOT test|műszaki vizsga|EM Ó TÍ TESZT|B1|🔧|My car needs its MOT test next month.
+tyre|gumiabroncs|TÁJER|B1|🛞|One of the tyres is flat.
+engine|motor|ENDZSIN|B1|⚙️|The engine makes a strange noise.
+battery|akkumulátor|BETÖRI|B1|🔋|The car battery is dead.
+repair|javítás, megjavít|RIPER|B1|🛠️|How much will the repair cost?
+windscreen|szélvédő|VINDSZKRÍN|B1|🚘|There's a crack in the windscreen.
+bonnet|motorháztető|BONIT|B1|🚗|Open the bonnet, please.
+wipers|ablaktörlő|VÁJPERZ|B1|🌧️|The wipers aren't working.
+oil|olaj|OJL|B1|🛢️|Check the oil before a long trip.
+car|autó|KÁR|A2|🚗|My car is at the garage.
+wheel|kerék|VÍL|A2|☸️|Change the wheel, please.
+fix|megjavít|FIKSZ|A2|🔧|Can you fix my car today?
+broken|elromlott|BRÓKÖN|A2|💔|The light is broken.
+petrol|benzin|PETRÖL|A2|⛽|We need petrol.
+garage|autószerviz, garázs|GERÁZS|A2|🏚️|I took the car to the garage.
 `;

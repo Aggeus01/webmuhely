@@ -24,4 +24,8 @@ stop to do|megáll, hogy csináljon valamit|SZTOP TU DU|B2|🚏|We stopped to bu
 try doing|kipróbál (hátha segít)|TRÁJ DÚING|B2|🧪|Try drinking warm milk.
 try to do|megpróbál (erőfeszítés)|TRÁJ TU DU|B1|💪|I tried to open the jar.
 let someone do|hagyja, hogy valaki csináljon|LET SZAMVAN DU|A2|🙆|Let me help you.
+want to do|... akar csinálni|VONT TU DU|B1|🎯|I want to learn to drive.
+like doing|szeret csinálni|LÁJK DÚING|A2|👍|I like swimming.
+love doing|imád csinálni|LAV DÚING|A2|❤️|She loves dancing.
+hate doing|utál csinálni|HÉJT DÚING|A2|👎|I hate getting up early.
 `;

@@ -22,4 +22,9 @@ dislocate|kificamít (ízületet)|DISZLÖKÉJT|C1|🦴|He dislocated his shoulde
 fall off|leesik valamiről|FÓL OF|A2|🚲|She fell off her bike.
 hurt yourself|megüti magát|HÖRT JÓRSZELF|A2|😣|Be careful, don't hurt yourself.
 first aid|elsősegély|FÖRSZT ÉJD|B1|⛑️|Do you know first aid?
+hurt|fáj, megsérül|HÖRT|A2|🤕|My leg hurts.
+pain|fájdalom|PÉJN|A2|😣|I have a pain in my back.
+plaster|ragtapasz|PLÁSZTER|A2|🩹|Put a plaster on it.
+bandage|kötszer, kötés|BENDIDZS|A2|🩹|The nurse put a bandage on my arm.
+ambulance|mentő|EMBJULÖNSZ|A2|🚑|Call an ambulance!
 `;

@@ -22,4 +22,10 @@ pitch-dark|vaksötét|PICS DÁRK|B2|⬛|The forest was pitch-dark.
 footsteps|léptek|FUTSZTEPSZ|B1|👣|I heard footsteps behind me.
 my blood ran cold|megfagyott ereimben a vér|MÁJ BLAD REN KÓLD|C1|🥶|When the light went out, my blood ran cold.
 goosebumps|libabőr|GÚSZBAMPSZ|B1|😬|This story gives me goosebumps.
+ghost|szellem|GÓSZT|A2|👻|They say there's a ghost in the house.
+monster|szörny|MONSZTER|A2|👹|The monster lived under the bed.
+dark|sötét|DÁRK|A2|🌑|I'm scared of the dark.
+scary|ijesztő|SZKERI|A2|😱|It was a really scary film.
+witch|boszorkány|VICS|A2|🧙|The witch lived in the forest.
+spider|pók|SZPÁJDER|A2|🕷️|There's a big spider in the bath!
 `;

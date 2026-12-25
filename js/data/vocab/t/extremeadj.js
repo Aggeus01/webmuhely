@@ -22,4 +22,10 @@ awful|szörnyű|ÓFUL|A2|🤢|The food was awful.
 priceless|felbecsülhetetlen|PRÁJSZLESZ|C1|💎|A priceless painting.
 packed|zsúfolt|PEKT|B1|🧑‍🤝‍🧑|The train was packed.
 thrilled|el van ragadtatva|TRILD|B2|🥳|I'm thrilled to be here.
+huge|hatalmas|HJÚDZS|A2|🐘|They live in a huge house.
+amazing|csodálatos|ÖMÉJZING|A2|🤩|The view was amazing.
+terrible|szörnyű|TERIBL|A2|😖|The weather was terrible.
+wonderful|csodás|VANDERFUL|A2|🌈|We had a wonderful time.
+excellent|kiváló|EKSZÖLÖNT|A2|🏅|Your English is excellent.
+fantastic|fantasztikus|FENTESZTIK|A2|🎉|The party was fantastic.
 `;
