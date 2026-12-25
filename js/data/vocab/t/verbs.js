@@ -455,4 +455,77 @@ verify|igazol, ellenőriz|VERIFÁJ|C1|✅|Verify your email address.
 violate|megsért (szabályt)|VÁJÖLÉJT|C1|🚫|to violate the law
 withdraw|kivesz (pénzt); visszavon|VIDZDRÓ|B2|🏧|to withdraw money
 withstand|ellenáll|VIDZSZTEND|C1|🛡️|to withstand high temperatures
+abdicate|lemond (trónról)|EBDIKÉJT|C2|👑|The king abdicated.
+abhor|irtózik|ÖBHOR|C2|🤢|I abhor violence.
+admonish|megfedd|ÖDMONIS|C2|☝️|She admonished the children.
+alleviate|enyhít|ÖLÍVIÉJT|C2|💊|to alleviate pain
+ameliorate|javít|ÖMÍLIÖRÉJT|C2|📈|to ameliorate conditions
+annihilate|megsemmisít|ÖNÁJÖLÉJT|C2|💥|to annihilate the enemy
+appease|kiengesztel, lecsillapít|ÖPÍZ|C2|🕊️|to appease the critics
+ascribe|tulajdonít|ÖSZKRÁJB|C2|✍️|ascribe it to luck
+assuage|csillapít|ÖSZVÉJDZS|C2|🫗|to assuage guilt
+beguile|elbűvöl, rászed|BIGÁJL|C2|🎭|She was beguiled by his charm.
+belittle|lekicsinyel|BILITL|C2|🤏|Don't belittle her work.
+bemoan|siránkozik|BIMÓN|C2|😩|to bemoan the lack of money
+berate|leteremt|BIRÉJT|C2|😠|He berated his staff.
+bolster|megerősít|BÓLSZTER|C2|🧱|to bolster confidence
+cajole|rábeszél (hízelgéssel)|KÖDZSÓL|C2|🍬|She cajoled him into going.
+capitulate|megadja magát|KÖPICSULÉJT|C2|🏳️|They finally capitulated.
+castigate|ostoroz (bírál)|KESZTIGÉJT|C2|🗯️|The report castigated the police.
+circumvent|megkerül (szabályt)|SZÖRKÖMVENT|C2|↪️|to circumvent the law
+coalesce|egyesül|KÓÖLESZ|C2|🫧|Ideas coalesced into a plan.
+commiserate|együttérzését fejezi ki|KÖMIZÖRÉJT|C2|🫂|I commiserated with her.
+condone|elnéz, szemet huny|KÖNDÓN|C2|🙈|We cannot condone violence.
+corroborate|alátámaszt|KÖROBÖRÉJT|C2|✅|to corroborate a story
+debilitate|legyengít|DIBILITÉJT|C2|🤒|a debilitating illness
+decry|elítél (nyilvánosan)|DIKRÁJ|C2|📢|to decry injustice
+deride|kigúnyol|DIRÁJD|C2|😏|They derided his idea.
+disparage|becsmérel|DISZPERIDZS|C2|👎|to disparage rivals
+dissipate|szétoszlik|DISZIPÉJT|C2|🌫️|The fog dissipated.
+dwindle|fogy, csökken|DVINDL|C2|📉|Numbers are dwindling.
+elucidate|megvilágít (magyaráz)|ILÚSZIDÉJT|C2|💡|Please elucidate.
+emulate|utánoz, követ|EMJULÉJT|C2|🪞|to emulate your heroes
+encroach|behatol, sért|INKRÓCS|C2|🚧|to encroach on privacy
+engender|előidéz|INDZSENDER|C2|🌱|to engender trust
+enthral|elbűvöl|INTHRÓL|C2|🤩|The story enthralled us.
+eradicate|felszámol|IREDIKÉJT|C2|🧹|to eradicate poverty
+exacerbate|súlyosbít|IGZESZÖRBÉJT|C2|🔥|to exacerbate the problem
+exonerate|felment (vád alól)|IGZONÖRÉJT|C2|⚖️|He was exonerated.
+extol|magasztal|IKSZTÓL|C2|🙌|to extol the virtues of sport
+falter|megtorpan|FÓLTER|C2|🫨|His voice faltered.
+flout|semmibe vesz (szabályt)|FLAUT|C2|🚫|to flout the rules
+forestall|megelőz (elhárít)|FORSZTÓL|C2|🛡️|to forestall criticism
+galvanise|felráz, mozgósít|GELVÖNÁJZ|C2|⚡|to galvanise supporters
+hamper|akadályoz|HEMPER|C2|🧱|Snow hampered the rescue.
+impede|gátol|IMPÍD|C2|🚧|to impede progress
+implore|könyörög|IMPLOR|C2|🙏|I implore you!
+incite|felbujt|INSZÁJT|C2|🔥|to incite violence
+ingratiate|behízelgi magát|INGRÉJSIÉJT|C2|🍯|He ingratiated himself with the boss.
+instigate|kezdeményez, szít|INSZTIGÉJT|C2|🧨|to instigate a riot
+lament|kesereg|LÖMENT|C2|😢|to lament the past
+languish|sínylődik|LENGVIS|C2|⛓️|to languish in prison
+mitigate|mérsékel|MITIGÉJT|C2|🛡️|to mitigate the risk
+mollify|lecsillapít|MOLIFÁJ|C2|😌|to mollify an angry customer
+obfuscate|elhomályosít|OBFÖSZKÉJT|C2|🌫️|to obfuscate the truth
+ostracise|kiközösít|OSZTRÖSZÁJZ|C2|🚷|He was ostracised by his peers.
+placate|kiengesztel|PLÖKÉJT|C2|🕊️|to placate the protesters
+plummet|zuhan|PLAMIT|C2|📉|Prices plummeted.
+precipitate|kirobbant, siettet|PRISZIPITÉJT|C2|⏩|to precipitate a crisis
+proliferate|elszaporodik|PRÖLIFÖRÉJT|C2|📈|Apps have proliferated.
+rebuke|megró|RIBJÚK|C2|☝️|She rebuked him.
+recant|visszavon (állítást)|RIKENT|C2|↩️|He recanted his statement.
+relish|élvez|RELIS|C2|😋|I relish the challenge.
+reprimand|megfedd|REPRIMÁND|C2|📝|He was reprimanded.
+repudiate|elutasít, megtagad|RIPJÚDIÉJT|C2|🙅|to repudiate the claims
+rescind|visszavon (döntést)|RISZIND|C2|❌|to rescind an order
+reverberate|visszhangzik|RIVÖRBÖRÉJT|C2|🔊|The sound reverberated.
+scrutinise|alaposan megvizsgál|SZKRÚTINÁJZ|C2|🔍|to scrutinise the data
+squander|elherdál|SZKVONDER|C2|💸|to squander money
+stifle|elfojt|SZTÁJFL|C2|🤐|to stifle a yawn
+substantiate|alátámaszt|SZÖBSZTENSIÉJT|C2|📑|to substantiate a claim
+supersede|felvált|SZÚPERSZÍD|C2|🔄|The new law supersedes the old one.
+thwart|meghiúsít|THVORT|C2|🛑|to thwart a plan
+vilify|gyaláz|VILIFÁJ|C2|🗯️|He was vilified by the press.
+vindicate|igazol|VINDIKÉJT|C2|✅|I was vindicated.
+waver|ingadozik|VÉJVER|C2|〰️|She never wavered.
 `;

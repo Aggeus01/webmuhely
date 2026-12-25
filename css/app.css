@@ -84,7 +84,7 @@ a { color: #1a73e8; }
 .lp-tile-flag.done { background: #ebfbee; color: var(--green); }
 .lp-level { display: inline-block; min-width: 30px; text-align: center; font-weight: 700; font-size: 12px; border-radius: 3px; padding: 2px 6px; color: #fff; background: var(--ink-2); }
 .lp-level.A1 { background: #2f9e44; } .lp-level.A2 { background: #1c7ed6; } .lp-level.B1 { background: #f08c00; }
-.lp-level.B2 { background: #e2343a; } .lp-level.C1 { background: #6f42c1; }
+.lp-level.B2 { background: #e2343a; } .lp-level.C1 { background: #6f42c1; } .lp-level.C2 { background: #212529; }
 
 .lp-box { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 20px; margin-bottom: 18px; }
 .lp-box h3 { font-size: 18px; font-weight: 700; }

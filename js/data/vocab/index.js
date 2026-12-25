@@ -1,10 +1,12 @@
-// Tematikus szokincs A1-C1. A temak listaja itt van, a szavak temankent kulon fajlban (js/data/vocab/t/<id>.js),
+// Tematikus szokincs A1-C2. A temak listaja itt van, a szavak temankent kulon fajlban (js/data/vocab/t/<id>.js),
 // es csak akkor toltodnek be, amikor valaki megnyitja a temat (igy az oldal gyors marad).
 // Sor formatum a temafajlokban:  angol | magyar | magyaros kiejtes | szint | emoji | peldamondat | ellentet
 // (az utolso harom elhagyhato). Uj tema: ide egy sor + egy fajl a t/ mappaba, majd `node js/data/vocab/count.mjs`.
 import { COUNTS, PLAY } from './counts.js';
 
-export const VOCAB_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+// C2: ritka, anyanyelvi es szakmai szavak. Csak akkor jelenik meg, ha mar van hozza szo.
+const ALL_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+export const VOCAB_LEVELS = ALL_LEVELS.filter(l => Object.values(COUNTS).some(c => c[l]));
 
 export const VOCAB_GROUPS = [
     { group: 'Emberek és mindennapok', items: [

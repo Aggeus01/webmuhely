@@ -14,7 +14,7 @@ const ROUND = 10;
 const STARS = 3;
 const BEST_KEY = 'lp_letters_best';     // { szint: legtobb csillag egy teljes korben }
 const SET_KEY = 'lp_letters_set';       // utoljara valasztott { level, topic }
-const LEN = { A1: [3, 7], A2: [3, 8], B1: [4, 10], B2: [5, 11], C1: [5, 12] };
+const LEN = { A1: [3, 7], A2: [3, 8], B1: [4, 10], B2: [5, 11], C1: [5, 12], C2: [5, 13] };
 
 const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const Read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };

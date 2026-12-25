@@ -330,4 +330,64 @@ vivid|élénk|VIVID|B2|🌈|a vivid dream
 weird|furcsa|VÍRD|B1|👽|a weird noise
 wobbly|billegő|VOBLI|B2|🪑|a wobbly table
 worn-out|elnyűtt|VORN AUT|B2|👟|worn-out shoes
+ephemeral|múlékony|IFEMÖRÖL|C2|🫧|ephemeral fame
+ineffable|kimondhatatlan|INEFÖBL|C2|✨|an ineffable joy
+labyrinthine|labirintusszerű|LEBÖRINTHÁJN|C2|🌀|labyrinthine streets
+resplendent|ragyogó, pompázó|RISZPLENDÖNT|C2|🌟|resplendent in gold
+sumptuous|fényűző, dús|SZAMPCSUÖSZ|C2|🍽️|a sumptuous feast
+dilapidated|lepusztult|DILEPIDÉJTID|C2|🏚️|a dilapidated house
+ramshackle|rozzant|REMSEKL|C2|🛖|a ramshackle hut
+decrepit|roskatag|DIKREPIT|C2|🏚️|a decrepit old building
+gaudy|rikító|GÓDI|C2|🎪|gaudy colours
+garish|harsány, rikító|GERIS|C2|🌈|a garish shirt
+ostentatious|hivalkodó|OSZTÖNTÉJSÖSZ|C2|💍|an ostentatious display of wealth
+austere|puritán, szigorú|OSZTÍR|C2|⬜|an austere room
+spartan|spártai|SZPÁRTN|C2|🛏️|spartan conditions
+opulent|dúsgazdag, pazar|OPJULÖNT|C2|💎|an opulent palace
+palatial|palotaszerű|PÖLÉJSÖL|C2|🏰|a palatial home
+cavernous|barlangszerű, hatalmas|KEVERNÖSZ|C2|🕳️|a cavernous hall
+claustrophobic|klausztrofób, szűk|KLOSZTRÖFÓBIK|C1|📦|a claustrophobic room
+nondescript|jellegtelen|NONDISZKRIPT|C2|🩶|a nondescript building
+iridescent|szivárványosan csillogó|IRIDESZÖNT|C2|🫧|iridescent feathers
+translucent|áttetsző|TRENZLÚSZÖNT|C2|🪟|translucent skin
+luminous|világító, ragyogó|LÚMINÖSZ|C2|💡|luminous paint
+incandescent|izzó|INKENDESZÖNT|C2|🔥|incandescent with rage
+sombre|komor|SZOMBER|C2|🖤|a sombre mood
+sultry|fülledt; érzéki|SZALTRI|C2|🌡️|a sultry evening
+balmy|enyhe, langyos|BÁMI|C2|🌴|a balmy night
+torrid|perzselő|TORID|C2|🔥|a torrid summer
+frigid|fagyos|FRIDZSID|C2|🧊|frigid air
+arid|száraz, kopár|ERID|C2|🏜️|an arid region
+verdant|zöldellő|VÖRDÖNT|C2|🌿|verdant hills
+bucolic|idilli (vidéki)|BJÚKOLIK|C2|🐄|a bucolic scene
+pastoral|pásztori, vidéki|PÁSZTÖRÖL|C2|🐑|a pastoral landscape
+urbane|kifinomult, udvarias|ÖRBÉJN|C2|🎩|an urbane gentleman
+cosmopolitan|kozmopolita|KOZMÖPOLITN|C1|🌍|a cosmopolitan city
+parochial|szűklátókörű|PÖRÓKIÖL|C2|🏘️|parochial attitudes
+provincial|vidéki, kisstílű|PRÖVINSÖL|C2|🏡|a provincial town
+kitsch|giccs|KICS|C2|🦩|1970s kitsch
+avant-garde|avantgárd|EVON GÁRD|C2|🎨|avant-garde art
+bespoke|mértékre készült|BISZPÓK|C2|🧵|a bespoke suit
+artisanal|kézműves|ÁRTIZENL|C2|🧀|artisanal cheese
+rudimentary|kezdetleges|RÚDIMENTRI|C2|🪨|a rudimentary knowledge
+makeshift|rögtönzött|MÉJKSIFT|C2|⛺|a makeshift shelter
+gargantuan|gigászi|GÁRGENCSUÖN|C2|🦖|a gargantuan meal
+colossal|kolosszális|KÖLOSZL|C1|🗿|a colossal statue
+minuscule|parányi|MINISZKJÚL|C2|🔬|a minuscule amount
+infinitesimal|elenyészően kicsi|INFINITESZIMÖL|C2|🔬|an infinitesimal chance
+diminutive|apró termetű|DIMINJUTIV|C2|🧚|a diminutive woman
+svelte|karcsú, elegáns|SZVELT|C2|💃|a svelte figure
+gangly|nyakigláb|GENGLI|C2|🦒|a gangly teenager
+portly|pocakos, testes|PORTLI|C2|🧔|a portly gentleman
+corpulent|elhízott|KORPJULÖNT|C2|🫃|a corpulent man
+emaciated|lesoványodott|IMÉJSIÉJTID|C2|🦴|an emaciated dog
+wizened|aszott, ráncos|VIZND|C2|👵|a wizened old woman
+grizzled|őszülő|GRIZLD|C2|🧓|a grizzled beard
+hirsute|szőrös|HÖRSZJÚT|C2|🐻|a hirsute chest
+swarthy|sötét bőrű|SZVORDZI|C2|🧑|a swarthy face
+sallow|fakó, sárgás|SZELÓ|C2|😷|sallow skin
+ruddy|piros arcú|RADI|C2|🍎|ruddy cheeks
+pallid|sápadt|PELID|C2|😶|a pallid face
+wan|halovány|VON|C2|😔|a wan smile
+haggard|elgyötört|HEGERD|C2|😩|He looked haggard.
 `;
