@@ -842,6 +842,18 @@ export const VOCAB_GROUPS = [
         { id: 'jobcentre', name: 'Munkaügyi központ', emoji: '📋' },
         { id: 'egov', name: 'Online ügyintézés', emoji: '💻' },
     ] },
+    { group: 'Laza, beszélt angol', items: [
+        { id: 'slanguk', name: 'Brit szleng', emoji: '🇬🇧' },
+        { id: 'slangus', name: 'Amerikai szleng', emoji: '🇺🇸' },
+        { id: 'textspeak', name: 'Üzenetrövidítések', emoji: '💬' },
+        { id: 'exclamations', name: 'Felkiáltások', emoji: '😮' },
+        { id: 'showsurprise', name: 'Meglepődés, hitetlenkedés', emoji: '😲' },
+        { id: 'softeners', name: 'Udvarias tompítás', emoji: '🕊️' },
+        { id: 'banter', name: 'Ugratás, poénkodás', emoji: '😜' },
+        { id: 'sympathy', name: 'Együttérzés, vigasztalás', emoji: '🫂' },
+        { id: 'encouraging', name: 'Biztatás, szurkolás', emoji: '📣' },
+        { id: 'youthtalk', name: 'Fiatalos szavak', emoji: '🛹' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
