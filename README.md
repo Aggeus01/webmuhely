@@ -118,6 +118,10 @@ Egyszeri beállítás:
 
 Amíg az 1–2. lépés nincs kész, az oldal a régi módon működik: a könyvet a böngésző írja, és a kérések csak abban a böngészőben látszanak.
 
+## Automatikus kiléptetés
+
+Aki egy ideig nem használja az oldalt, azt az oldal kilépteti (js/idle.js). Alapból az admin és a tanár 30 perc, a diák böngészőben 2 óra, a telefonos appban 7 nap után lép ki; Admin → Beállítások → *Automatikus kiléptetés* alatt állítható, külön SQL nem kell hozzá. Egy perccel előtte figyelmeztetés jön. A kilépéskor nyitva lévő lap a belépő ablak alatt megmarad, így visszalépve minden folytatható. Vizsga, játék, felolvasás és AI-kérés közben nem léptet ki, de érintés nélkül legfeljebb 3 óráig. Csak az adott készülék lép ki, és a napi emlékeztető bekapcsolva marad.
+
 ## Módosítás gomb és tevékenységnapló
 
 **Módosítás gomb zárral** (mint egy céges PLM-ben): az admin és tanári űrlapok (Beállítások részei, Felhasználók, egy diák beállításai és kiosztott moduljai, egy meglévő anyag szerkesztése) alapból csak olvashatók. A **Módosítás** gomb 10 percre lefoglalja az űrlapot (lakat és visszaszámláló látszik), ilyenkor más nem szerkesztheti: aki próbálja, azt látja, ki szerkeszti és meddig. Csak a **Mentés** ment, a **Mégse** eldobja a változást. Amíg dolgozol, a zár magától hosszabbodik; ha lejár, vagy mentés nélkül elnavigálsz, a változás nem mentődik, és ez bekerül a naplóba.

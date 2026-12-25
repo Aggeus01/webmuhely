@@ -82,6 +82,7 @@ function Engine({ tch, rate, token, note, warn }) {
     const audio = new Audio();
     audio.crossOrigin = 'anonymous';
     audio.preload = 'auto';
+    audio.addEventListener('timeupdate', () => document.dispatchEvent(new CustomEvent('lp:alive')));
     let actx = null, analyser = null, ampTimer = 0;
     const AmpStart = () => {
         try {
@@ -187,6 +188,7 @@ function BoardOf(segs, k) {
 let active = null; // egyszerre csak egy lejatszo szol
 export function stopTalk() { if (active) active.stop(); }
 window.addEventListener('hashchange', () => stopTalk());
+document.addEventListener('lp:locked', () => stopTalk());
 
 // box: ide rajzolja a lejatszot; lines: a magyarazat sorai
 // stage: ide kerul a rajzolt tanar a tablaval; board: a tabla cime

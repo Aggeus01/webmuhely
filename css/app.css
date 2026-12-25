@@ -979,3 +979,11 @@ body.lp-ls-open { overflow: hidden; }
     .pb-chips button { flex: none; min-height: 44px; min-width: 44px; padding: 2px 12px; border: 1px solid #aeb5bc; border-radius: 22px; background: #fff; color: var(--red-dark); font-size: 16px; font-weight: 700; } .pb-chips [aria-pressed=true] { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
     .pb-cells { grid-template-columns: 1fr 1fr; }
 }
+
+/* automatikus kileptetes (js/idle.js) */
+.lp-idle { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: transparent; overflow-y: auto; }
+.lp-idle[open] { display: flex; }
+.lp-idle.warn::backdrop { background: rgba(20, 22, 28, .6); }
+.lp-idle.lock, .lp-idle.lock::backdrop { background: #343a40; }
+.lp-idle-box { width: 100%; max-width: 420px; margin: auto; padding: 24px; border-radius: 8px; background: #fff; box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
+.lp-idle-box h3 { font-size: 20px; font-weight: 700; }
