@@ -66,4 +66,7 @@ village life|falusi élet|VILIDZS LÁJF|A2|🏡|I prefer village life.
 wildlife|vadvilág|VÁJLDLÁJF|B1|🦌|There's a lot of wildlife.
 city dweller|városlakó|SZITI DVELER|C1|🏙️|city dwellers
 countryside walk|vidéki séta|KANTRISZÁJD VÓK|A2|🌳|a countryside walk
+I'd rather live in the countryside.|Inkább vidéken élnék.|ÁJD RÁDZSER LIV IN DZSÖ KANTRISZÁJD|B1|🌾|I'd rather live in the countryside.
+There's nothing to do here.|Itt nincs mit csinálni.|DZSERZ NATHING TU DÚ HÍR|A2|🥱|It's so quiet. There's nothing to do here.
+Life is slower in the country.|Vidéken lassabb az élet.|LÁJF IZ SZLÓER IN DZSÖ KANTRI|B1|🐄|Life is slower in the country.
 `;

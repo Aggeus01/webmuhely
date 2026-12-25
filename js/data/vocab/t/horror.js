@@ -69,4 +69,7 @@ scarecrow|madárijesztő|SZKERKRÓ|A2|🎃|a scary scarecrow
 séance|szeánsz|SZÉJÁNSZ|C1|🕯️|They held a séance.
 shriek|sikolt|SRÍK|B2|😱|She shrieked in terror.
 torture|kínzás|TORCSER|B2|⛓️|a torture chamber
+I heard a noise in the attic.|Zajt hallottam a padláson.|ÁJ HÖRD Ö NOJZ IN DZSI ETIK|B1|👂|I heard a noise in the attic.
+It sent shivers down my spine.|Kirázott tőle a hideg.|IT SZENT SIVERZ DAUN MÁJ SZPÁJN|C1|🥶|The story sent shivers down my spine.
+Don't go in there!|Ne menj be oda!|DÓNT GÓ IN DZSER|A2|🚪|Don't go in there!
 `;

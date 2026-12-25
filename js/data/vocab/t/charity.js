@@ -66,4 +66,7 @@ raffle|tombola|REFL|B1|🎟️|a charity raffle
 soup kitchen|népkonyha|SZÚP KICSIN|B2|🍲|He volunteers at a soup kitchen.
 sponsored walk|szponzorált séta|SZPONSZERD VÓK|B1|🚶|a sponsored walk for cancer research
 volunteer work|önkéntes munka|VOLÖNTÍR VÖRK|A2|🤝|I do volunteer work.
+We're raising money for charity.|Jótékony célra gyűjtünk pénzt.|VÍR RÉJZING MANI FOR CSERITI|B1|💰|We're raising money for charity.
+Every little helps.|Minden kis segítség számít.|EVRI LITL HELPSZ|B2|🤲|Can you donate a pound? Every little helps.
+She volunteers at a food bank.|Önkéntes egy élelmiszerbankban.|SÍ VOLÖNTÍRZ ET Ö FÚD BENK|B2|🥫|She volunteers at a food bank.
 `;

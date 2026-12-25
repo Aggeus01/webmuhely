@@ -73,4 +73,7 @@ card|kártya|KÁRD|A1|💳|Pay by card.
 email|e-mail|ÍMÉJL|A1|📧|Check your email.
 phone|telefon|FÓN|A1|📱|I buy on my phone.
 colour|szín|KALÖR|A1|🌈|What colour?
+I'll order it online.|Megrendelem a neten.|ÁJL ORDER IT ONLÁJN|A2|🛒|I'll order it online.
+My parcel hasn't arrived yet.|Még nem jött meg a csomagom.|MÁJ PÁRSZL HEZNT ÖRÁJVD JET|B1|📦|My parcel hasn't arrived yet.
+Free delivery on orders over 50 euros.|50 euró feletti rendelésnél ingyenes a szállítás.|FRÍ DILIVÖRI ON ORDERZ ÓVER FIFTI JÚRÓZ|B1|🚚|Free delivery on orders over 50 euros.
 `;

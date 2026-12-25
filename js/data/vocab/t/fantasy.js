@@ -70,4 +70,7 @@ spellbook|varázskönyv|SZPELBUK|B1|📖|an old spellbook
 throne|trón|THRÓN|B1|👑|the king's throne
 troll|troll|TROL|B1|🧌|a troll under the bridge
 werewolf|vérfarkas|VERVULF|B2|🐺|a werewolf at full moon
+Once upon a time...|Egyszer volt, hol nem volt...|VANSZ ÖPON Ö TÁJM|A2|📖|Once upon a time, there was a king.
+They lived happily ever after.|Boldogan éltek, míg meg nem haltak.|DZSÉJ LIVD HEPILI EVER ÁFTER|B1|👑|And they lived happily ever after.
+The spell was broken.|Megtört a varázslat.|DZSÖ SZPEL VÖZ BRÓKÖN|B1|✨|The spell was broken at midnight.
 `;

@@ -209,4 +209,7 @@ Slovenian|szlovén|SZLÓVÍNIÖN|B1|🇸🇮|a Slovenian lake
 Vietnamese|vietnami|VIETNÖMÍZ|B1|🇻🇳|Vietnamese food
 Thai|thai|TÁJ|A2|🇹🇭|Thai curry
 Argentinian|argentin|ÁRDZSÖNTINIÖN|B1|🇦🇷|Argentinian steak
+Where are you from?|Honnan jöttél?|VER ÁR JÚ FROM|A1|🌍|Where are you from? I'm from Hungary.
+I've never been abroad.|Még sosem voltam külföldön.|ÁJV NEVER BÍN ÖBROD|A2|✈️|I've never been abroad.
+I'd love to visit Japan.|Nagyon szeretnék Japánba menni.|ÁJD LAV TU VIZIT DZSÖPEN|A2|🇯🇵|I'd love to visit Japan.
 `;

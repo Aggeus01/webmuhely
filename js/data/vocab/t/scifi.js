@@ -70,4 +70,7 @@ replicant|replikáns|REPLIKÖNT|C1|🤖|a replicant who wants to live
 nanobot|nanorobot|NENÓBOT|C1|🔬|nanobots in the blood
 mind control|elmekontroll|MÁJND KÖNTRÓL|B2|🧠|alien mind control
 virtual reality|virtuális valóság|VÖRCSUÖL RIELITI|B1|🥽|a world of virtual reality
+In the future, robots will do everything.|A jövőben a robotok mindent megcsinálnak.|IN DZSÖ FJÚCSER RÓBOTSZ VIL DÚ EVRITHING|B1|🤖|In the future, robots will do everything.
+We come in peace.|Békével jöttünk.|VÍ KAM IN PÍSZ|B1|👽|We come in peace.
+Beam me up!|Sugározz fel!|BÍM MÍ AP|C1|🛸|Beam me up, Scotty!
 `;

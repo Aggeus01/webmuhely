@@ -67,4 +67,7 @@ rowing|evezés|RÓING|B1|🚣|Britain is good at rowing.
 sprint|vágta, sprint|SZPRINT|B1|🏃‍♂️|the 100 metres sprint
 weightlifting|súlyemelés|VÉJTLIFTING|B1|🏋️|weightlifting competition
 wrestling|birkózás|RESZLING|B1|🤼|Hungary won gold in wrestling.
+She won a gold medal.|Aranyérmet nyert.|SÍ VAN Ö GÓLD MEDL|A2|🥇|She won a gold medal in swimming.
+He broke the world record.|Megdöntötte a világrekordot.|HÍ BRÓK DZSÖ VÖRLD REKORD|B1|🏅|He broke the world record.
+It's not the winning, it's the taking part.|Nem a győzelem, hanem a részvétel a fontos.|ITSZ NOT DZSÖ VINING ITSZ DZSÖ TÉJKING PÁRT|B2|🤝|Never mind. It's not the winning, it's the taking part.
 `;

@@ -88,4 +88,7 @@ sheepdog|juhászkutya|SÍPDOG|B1|🐕|a clever sheepdog
 scythe|kasza|SZÁJDZ|C1|🌾|cut grass with a scythe
 sickle|sarló|SZIKL|C1|🌙|a sickle
 granary|magtár|GRENÖRI|C1|🏚️|an old granary
+We get up at dawn to milk the cows.|Hajnalban kelünk, hogy megfejjük a teheneket.|VÍ GET AP ET DÓN TU MILK DZSÖ KAUZ|B1|🐄|We get up at dawn to milk the cows.
+The harvest was good this year.|Jó volt idén a termés.|DZSÖ HÁRVISZT VÖZ GUD DZSISZ JÍR|B1|🌾|The harvest was good this year.
+Don't count your chickens before they hatch.|Ne igyál előre a medve bőrére.|DÓNT KAUNT JOR CSIKINZ BIFOR DZSÉJ HECS|C1|🐣|Don't count your chickens before they hatch.
 `;

@@ -69,4 +69,7 @@ drone|drón|DRÓN|B1|🛸|a military drone
 landmine|taposóakna|LENDMÁJN|B2|💥|a landmine in the field
 medal of honour|kitüntetés|MEDL OV ONER|B2|🎖️|He received a medal of honour.
 recruit|újonc|RIKRÚT|B2|🪖|new army recruits
+He's serving in the army.|A hadseregben szolgál.|HÍZ SZÖRVING IN DZSI ÁRMI|B1|🪖|He's serving in the army.
+The troops were withdrawn.|A csapatokat kivonták.|DZSÖ TRÚPSZ VÖR VIDZSDRÓN|C1|🚚|The troops were withdrawn.
+They signed a peace treaty.|Békeszerződést írtak alá.|DZSÉJ SZÁJND Ö PÍSZ TRÍTI|B2|🕊️|They signed a peace treaty.
 `;
