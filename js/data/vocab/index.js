@@ -830,6 +830,18 @@ export const VOCAB_GROUPS = [
         { id: 'weaponsold', name: 'Régi fegyverek', emoji: '🏹' },
         { id: 'legends', name: 'Legendák, jóslatok', emoji: '📜' },
     ] },
+    { group: 'Hivatalos ügyintézés', items: [
+        { id: 'idpapers', name: 'Személyes okmányok', emoji: '🪪' },
+        { id: 'formfilling', name: 'Nyomtatványok kitöltése', emoji: '📝' },
+        { id: 'cityhall', name: 'Önkormányzat, hivatal', emoji: '🏛️' },
+        { id: 'utilities', name: 'Közművek, számlák', emoji: '💡' },
+        { id: 'healthadmin', name: 'Egészségügyi ügyintézés', emoji: '🏥' },
+        { id: 'schooladmin', name: 'Beiratkozás, iskolai ügyek', emoji: '🏫' },
+        { id: 'lawyers', name: 'Ügyvéd, közjegyző', emoji: '👩‍⚖️' },
+        { id: 'tenancy', name: 'Albérlet, bérleti szerződés', emoji: '🔑' },
+        { id: 'jobcentre', name: 'Munkaügyi központ', emoji: '📋' },
+        { id: 'egov', name: 'Online ügyintézés', emoji: '💻' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
