@@ -278,6 +278,18 @@ export const VOCAB_GROUPS = [
         { id: 'boardgamesvideo', name: 'Videójátékok (részletesen)', emoji: '🕹️' },
         { id: 'collecting', name: 'Gyűjtés, régiségek', emoji: '🪙' },
     ] },
+    { group: 'Otthon részletesen', items: [
+        { id: 'bathroom', name: 'Fürdőszoba', emoji: '🛁' },
+        { id: 'bedroom', name: 'Hálószoba, alvás', emoji: '🛏️' },
+        { id: 'livingroom', name: 'Nappali', emoji: '🛋️' },
+        { id: 'laundry', name: 'Mosás, vasalás', emoji: '🧺' },
+        { id: 'bills', name: 'Számlák, rezsi', emoji: '💡' },
+        { id: 'appliances', name: 'Háztartási gépek', emoji: '🔌' },
+        { id: 'furniture', name: 'Bútorok', emoji: '🪑' },
+        { id: 'cleaning', name: 'Takarítószerek, takarítás', emoji: '🧽' },
+        { id: 'decorating', name: 'Lakberendezés, festés', emoji: '🖌️' },
+        { id: 'plumbing', name: 'Víz, villany, javítás', emoji: '🔧' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
