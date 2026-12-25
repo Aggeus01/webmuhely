@@ -770,6 +770,18 @@ export const VOCAB_GROUPS = [
         { id: 'immigration', name: 'Bevándorlás', emoji: '🛂' },
         { id: 'publicdebate', name: 'Közéleti vita', emoji: '🎤' },
     ] },
+    { group: 'Kert és növények', items: [
+        { id: 'gardening', name: 'Kertészkedés', emoji: '🧑‍🌾' },
+        { id: 'gardentools', name: 'Kerti szerszámok', emoji: '🧰' },
+        { id: 'vegetablegarden', name: 'Veteményes', emoji: '🥕' },
+        { id: 'herbs', name: 'Fűszernövények', emoji: '🌿' },
+        { id: 'houseplants', name: 'Szobanövények', emoji: '🪴' },
+        { id: 'mushrooms', name: 'Gombák', emoji: '🍄' },
+        { id: 'fruittrees', name: 'Gyümölcsfák', emoji: '🍎' },
+        { id: 'lawn', name: 'Gyep, pázsit', emoji: '🌱' },
+        { id: 'compost', name: 'Komposzt, talaj', emoji: '🪱' },
+        { id: 'weeds', name: 'Gyomok, kártevők', emoji: '🐛' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
