@@ -446,6 +446,18 @@ export const VOCAB_GROUPS = [
         { id: 'influencers', name: 'Tartalomgyártás, influenszerek', emoji: '🤳' },
         { id: 'onlinelearning', name: 'Online tanulás', emoji: '💻' },
     ] },
+    { group: 'Pénz és vásárlás részletesen', items: [
+        { id: 'budgeting', name: 'Költségvetés, spórolás', emoji: '📒' },
+        { id: 'loans', name: 'Hitel, tartozás', emoji: '💳' },
+        { id: 'mortgage', name: 'Lakáshitel, lakásvásárlás', emoji: '🏡' },
+        { id: 'discounts', name: 'Akciók, leárazás', emoji: '🏷️' },
+        { id: 'returns', name: 'Csere, visszaküldés, garancia', emoji: '↩️' },
+        { id: 'auctions', name: 'Árverés, alkudozás', emoji: '🔨' },
+        { id: 'secondhand', name: 'Használt cikkek, bolhapiac', emoji: '♻️' },
+        { id: 'luxury', name: 'Luxus, márkák', emoji: '💎' },
+        { id: 'tipping', name: 'Borravaló, számla rendezése', emoji: '💵' },
+        { id: 'consumer', name: 'Fogyasztói jogok', emoji: '⚖️' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
