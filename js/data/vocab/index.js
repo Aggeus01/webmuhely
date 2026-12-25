@@ -302,6 +302,18 @@ export const VOCAB_GROUPS = [
         { id: 'symptoms', name: 'Tünetek leírása', emoji: '🤒' },
         { id: 'disability', name: 'Fogyatékosság, akadálymentesség', emoji: '♿' },
     ] },
+    { group: 'Utazás részletesen', items: [
+        { id: 'cruise', name: 'Hajóút, körutazás', emoji: '🛳️' },
+        { id: 'roadtrip', name: 'Autós utazás', emoji: '🛣️' },
+        { id: 'accommodation', name: 'Szállás típusai', emoji: '🏕️' },
+        { id: 'sightseeing', name: 'Városnézés', emoji: '🗺️' },
+        { id: 'luggage', name: 'Csomagolás, poggyász', emoji: '🧳' },
+        { id: 'border', name: 'Határ, útlevél, vízum', emoji: '🛂' },
+        { id: 'publictransport', name: 'Tömegközlekedés részletesen', emoji: '🚇' },
+        { id: 'travelmoney', name: 'Pénz utazáskor', emoji: '💱' },
+        { id: 'travelhealth', name: 'Egészség utazáskor', emoji: '💉' },
+        { id: 'souvenirs', name: 'Ajándék, emlék, vásárlás külföldön', emoji: '🎁' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
