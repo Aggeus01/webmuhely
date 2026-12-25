@@ -22,4 +22,16 @@ deport|kitoloncol|DIPÓRT|C1|🚔|He was deported.
 seek a better life|jobb életet keres|SZÍK E BETÖ LÁJF|C1|🌅|They came to seek a better life.
 language barrier|nyelvi akadály|LENGVIDZS BERIÖ|B2|🗣️|The language barrier was hard at first.
 settle in a new country|letelepszik egy új országban|SZETL IN E NJÚ KANTRI|B2|🏠|It took them years to settle in a new country.
+move to another country|másik országba költözik|MÚV TU ÖNADZER KANTRI|B1|🌍|Many young people move to another country for work.
+find a job abroad|külföldön talál munkát|FÁJND Ö DZSOB ÖBRÓD|B1|💼|He found a job abroad as a cook.
+miss home|hiányzik az otthon|MISZ HÓM|B1|🏠|In the first months I really missed home.
+learn the language|megtanulja a nyelvet|LÖRN DZÖ LENGVIDZS|B1|🗣️|It's important to learn the language of the country.
+work abroad|külföldön dolgozik|VÖRK ÖBRÓD|B1|✈️|My brother works abroad in Germany.
+new life|új élet|NJÚ LÁJF|B1|🌱|They started a new life in Canada.
+emigrant|kivándorló|EMIGRÖNT|B1|✈️|Many emigrants went to America.
+passport|útlevél|PÁSZPORT|B1|🛂|Show your passport at the border.
+abroad|külföldön|ÖBRÓD|B1|🌍|She lives abroad now.
+nationality|állampolgárság|NESÖNELITI|B1|🏳️|What's your nationality?
+newcomer|újonnan érkezett|NJÚKAMER|B1|🧳|The town welcomes newcomers.
+embassy|nagykövetség|EMBÖSZI|B1|🏛️|Go to the embassy for a visa.
 `;

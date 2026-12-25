@@ -22,4 +22,14 @@ obesity|elhízás|ÓBÍSZITI|C1|🍔|Childhood obesity is rising.
 social exclusion|társadalmi kirekesztés|SZÓSL IKSZKLÚZSN|C1|🚪|Poverty can lead to social exclusion.
 tackle a problem|kezel, megold egy problémát|TEKL E PROBLÖM|C1|🛠️|The government must tackle the problem.
 raise awareness|felhívja a figyelmet|RÉJZ EVERNESZ|B2|📣|The campaign raises awareness of mental health.
+homeless|hajléktalan|HÓMLESZ|B1|🏚️|There are many homeless people in big cities.
+poor|szegény|PÓR|B1|🪙|Many families are too poor to buy books.
+unemployed|munkanélküli|ANIMPLOJD|B1|📉|He has been unemployed for six months.
+drug addict|drogfüggő|DRAG EDIKT|B1|💊|The charity helps drug addicts.
+bully|zaklat, kötekedő|BULI|B1|😡|Some children bully others at school.
+crime|bűnözés|KRÁJM|B1|🚔|Crime is a big problem in some areas.
+charity|jótékonysági szervezet|CSERITI|B1|🤲|She works for a charity that helps the poor.
+help people in need|segít a rászorulóknak|HELP PÍPL IN NÍD|B1|🫶|We collect clothes to help people in need.
+lonely|magányos|LÓNLI|B1|😔|Many old people feel lonely.
+racist|rasszista|RÉJSZISZT|B1|🚫|That comment was racist.
 `;

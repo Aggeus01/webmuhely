@@ -22,4 +22,10 @@ long-distance relationship|távkapcsolat|LONG DISZTENSZ RILÉJSNSIP|B2|✈️|Th
 butterflies|izgatottság (pillangók a gyomorban)|BATÖFLÁJZ|B2|🦋|I get butterflies when I see him.
 love letter|szerelmes levél|LAV LETÖ|A2|💌|She kept all his love letters.
 fall head over heels|fülig beleszeret|FÓL HED ÓVÖ HÍLZ|C1|😵‍💫|He fell head over heels for her.
+go out with|jár valakivel|GÓ AUT VIDZ|B1|💑|She's going out with a boy from her class.
+get engaged|eljegyzi egymást|GET INGÉJDZSD|B1|💍|They got engaged last summer.
+date|randevú|DÉJT|B1|💐|They went on a date last Friday.
+boyfriend|barát (fiú)|BOJFREND|B1|👦|Her boyfriend is from Italy.
+girlfriend|barátnő|GÖRLFREND|B1|👧|He's taking his girlfriend to Paris.
+valentine|Valentin-napi üdvözlet|VELÖNTÁJN|B1|💌|I got a valentine from a secret admirer.
 `;

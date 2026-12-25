@@ -22,4 +22,12 @@ according to the chart|a diagram szerint|EKÓRDING TU DZSE CSÁRT|B2|📊|Accord
 compared to|...-hoz képest|KOMPERD TU|B1|⚖️|Prices are high compared to last year.
 by contrast|ezzel szemben|BÁJ KONTRÁSZT|B2|↔️|By contrast, exports fell.
 on average|átlagosan|ON EVRIDZS|B1|📐|On average, people sleep seven hours.
+go up|emelkedik|GÓ AP|B1|📈|Prices went up last year.
+go down|csökken|GÓ DAUN|B1|📉|The number of visitors went down in winter.
+stay the same|ugyanannyi marad|SZTÉJ DZÖ SZÉJM|B1|➖|The price stayed the same.
+percentage|százalék|PÖRSZENTIDZS|B1|💯|A large percentage of students use phones in class.
+rise|emelkedés, emelkedik|RÁJZ|B1|📈|There was a rise in prices.
+fall|esés, csökken|FÓL|B1|📉|Sales fell in winter.
+average|átlag|EVÖRIDZS|B1|📊|The average age is 35.
+majority|többség|MÖDZSORITI|B1|👥|The majority of people agreed.
 `;

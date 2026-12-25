@@ -47,4 +47,6 @@ Uranus|Uránusz|JÚRENÖSZ|A2|🪐|Uranus is blue-green.
 shooting star|hullócsillag|SÚTING SZTÁR|A2|🌠|Make a wish on a shooting star.
 space travel|űrutazás|SZPÉJSZ TREVL|B1|🚀|Space travel is expensive.
 UFO|UFO|JÚ EF Ó|A2|🛸|Did you see a UFO?
+lunar|holdbéli|LÚNER|B1|🌙|They studied lunar rocks.
+eclipse|fogyatkozás|IKLIPSZ|B1|🌑|We watched the solar eclipse.
 `;

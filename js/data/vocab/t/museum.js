@@ -22,4 +22,6 @@ collection|gyűjtemény|KÖLEKSN|B1|📚|The museum has a huge collection.
 on display|kiállítva|ON DISZPLÉJ|B2|👀|The crown is on display.
 guided tour|tárlatvezetés|GÁJDID TÚR|B1|🚩|There's a guided tour at 2 pm.
 cloakroom|ruhatár|KLÓKRÚM|B1|🧥|Leave your coat in the cloakroom.
+gallery|galéria|GELÖRI|B1|🏛️|We visited the National Gallery.
+admission|belépés, belépődíj|ÖDMISÖN|B1|🎟️|Admission is free on Sundays.
 `;

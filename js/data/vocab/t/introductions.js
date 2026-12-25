@@ -22,4 +22,14 @@ My hobby is ...|A hobbim ...|MÁJ HOBI IZ|A1|⚽|My hobby is football.
 I'm interested in ...|... érdekel.|ÁJM INTRESZTID IN|A2|🤔|I'm interested in history.
 What about you?|És te?|VOT EBAUT JÚ|A1|👉|I love pizza. What about you?
 I'm here on holiday.|Nyaralni vagyok itt.|ÁJM HÍR ON HOLIDÉJ|A2|🏖️|I'm here on holiday for a week.
+I'm originally from ...|eredetileg ... vagyok, ...-ból jöttem|ÁJM ÖRIDZSINÖLI FROM|B1|🌍|I'm originally from Hungary, but I live in Vienna.
+I've been living here for ...|... óta élek itt|ÁJV BÍN LIVING HÍR FOR|B1|🏡|I've been living here for three years.
+I'm currently working as ...|jelenleg ...ként dolgozom|ÁJM KARENTLI VÖRKING EZ|B1|💼|I'm currently working as a nurse.
+I'd describe myself as ...|...nak írnám le magam|ÁJD DISZKRÁJB MÁJSZELF EZ|B1|🪞|I'd describe myself as a calm and friendly person.
+I studied ... at university.|...t tanultam az egyetemen.|ÁJ SZTADID ... ET JÚNIVÖRSZITI|B1|🎓|I studied history at university.
+in my spare time|a szabadidőmben|IN MÁJ SZPER TÁJM|B1|⏳|In my spare time I play the guitar.
+I've always wanted to ...|mindig is ...akartam|ÁJV ÓLVÉJZ VONTID TU|B1|✨|I've always wanted to visit Japan.
+I've been learning English for ...|... óta tanulok angolul|ÁJV BÍN LÖRNING INGLIS FOR|B1|📚|I've been learning English for two years.
+People say I'm ...|azt mondják rólam, hogy ...|PÍPL SZÉJ ÁJM|B1|🗣️|People say I'm a good listener.
+That's a bit about me.|Ennyit magamról.|DZETSZ Ö BIT ÖBAUT MÍ|B1|🙂|So, that's a bit about me. What about you?
 `;

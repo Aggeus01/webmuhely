@@ -22,4 +22,5 @@ shelter|menhely|SELTÖ|B1|🐶|We adopted a dog from the shelter.
 selfless|önzetlen|SZELFLESZ|C1|💞|A selfless act.|selfish
 lend a helping hand|segítő kezet nyújt|LEND E HELPING HEND|B2|🤝|Everyone lent a helping hand.
 good cause|nemes cél|GUD KÓZ|B1|🎗️|It's for a good cause.
+generous|nagylelkű|DZSENERÖSZ|B1|💝|Thank you, that's very generous.
 `;

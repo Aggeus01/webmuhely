@@ -22,4 +22,8 @@ gap year|szabadév (érettségi után)|GEP JÍR|B2|🌍|I took a gap year before
 Erasmus exchange|Erasmus-csere|IREZMÖSZ IKSZCSÉJNDZS|B2|✈️|I spent a semester in Spain on an Erasmus exchange.
 semester|félév|SZIMESZTÖ|B1|📅|The second semester starts in February.
 credits|kreditek|KREDITSZ|B2|🔢|You need 180 credits to graduate.
+first-year student|elsőéves hallgató|FÖRSZT JÍR SZTJÚDÖNT|B1|🎒|First-year students live in halls of residence.
+graduation ceremony|diplomaosztó|GREDZSUÉJSÖN SZERIMÖNI|B1|🎓|My parents came to my graduation ceremony.
+tuition|tandíj, oktatás|TJUISÖN|B1|💷|Tuition is free in some countries.
+professor|professzor|PRÖFESZER|B1|👨‍🏫|The professor gave a great lecture.
 `;

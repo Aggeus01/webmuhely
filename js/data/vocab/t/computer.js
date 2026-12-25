@@ -22,4 +22,10 @@ username|felhasználónév|JÚZÖNÉJM|A2|👤|Enter your username.
 shortcut|billentyűparancs; parancsikon|SÓRTKAT|B1|⚡|Ctrl+C is a useful shortcut.
 restart|újraindít|RÍSZTÁRT|B1|🔄|Restart your computer.
 attach a file|fájlt csatol|ETECS E FÁJL|B1|📎|Attach the file to your email.
+update|frissít, frissítés|APDÉJT|B1|🔄|You need to update the software.
+download|letölt|DAUNLÓD|B1|⬇️|Download the app from the website.
+upload|feltölt|APLÓD|B1|⬆️|Upload your photos to the cloud.
+back up|biztonsági mentést készít|BEK AP|B1|💾|Always back up your important files.
+crash|lefagy, összeomlik|KRES|B1|💥|My computer crashed and I lost my work.
+virus|vírus|VÁJRÖSZ|B1|🦠|Don't open that email, it might have a virus.
 `;

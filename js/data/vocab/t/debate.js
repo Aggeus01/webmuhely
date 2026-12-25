@@ -22,4 +22,11 @@ in conclusion|összegzésként|IN KÖNKLÚZSN|B1|🏁|In conclusion, both sides 
 I'd like to challenge that.|Ezt szeretném megkérdőjelezni.|ÁJD LÁJK TU CSELINDZS DZSET|C1|🥊|I'd like to challenge that idea.
 weigh up|mérlegel|VÉJ AP|B2|⚖️|Weigh up the options before you decide.
 make a case for|érvel valami mellett|MÉJK E KÉJSZ FÓR|C1|📢|She made a strong case for change.
+I agree with ...|egyetértek ...val|ÁJ ÖGRÍ VIDZ|B1|👍|I agree with you completely.
+I disagree with ...|nem értek egyet ...val|ÁJ DISZÖGRÍ VIDZ|B1|👎|I disagree with that idea.
+In my opinion, ...|Véleményem szerint ...|IN MÁJ ÖPINJÖN|B1|💭|In my opinion, school uniforms are a good idea.
+That's a good point.|Ez jó érv.|DZETSZ Ö GUD POJNT|B1|☝️|That's a good point, but I still disagree.
+On the one hand, ...|Egyrészt ...|ON DZÖ VAN HEND|B1|🤚|On the one hand, cars are convenient.
+for and against|mellette és ellene|FOR END ÖGENSZT|B1|⚖️|Write an essay for and against school uniforms.
+I see what you mean, but ...|Értem, mire gondolsz, de ...|ÁJ SZÍ VOT JU MÍN BAT|B1|🤔|I see what you mean, but I don't agree.
 `;

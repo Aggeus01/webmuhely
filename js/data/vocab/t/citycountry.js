@@ -22,4 +22,9 @@ green spaces|zöldterületek|GRÍN SZPÉJSZIZ|B2|🌳|Cities need more green spa
 fast pace of life|gyors életritmus|FÁSZT PÉJSZ OV LÁJF|B2|⚡|I don't like the fast pace of life in the city.
 there's nothing to do|nincs mit csinálni|DZSERZ NASZING TU DU|A2|😴|Teenagers say there's nothing to do in the village.
 close to nature|közel a természethez|KLÓSZ TU NÉJCSÖ|B1|🌲|I love being close to nature.
+rural|vidéki|RÚRÖL|B1|🌾|She grew up in a rural area.
+urban|városi|ÖRBÖN|B1|🏙️|Urban areas are often very noisy.
+fresh produce|friss termény|FRES PRODJÚSZ|B1|🥕|In the country you can buy fresh produce from farms.
+skyscraper|felhőkarcoló|SZKÁJSZKRÉJPER|B1|🏙️|New York is full of skyscrapers.
+farmland|termőföld|FÁRMLEND|B1|🌾|The road goes through farmland.
 `;

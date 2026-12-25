@@ -22,4 +22,10 @@ consistent|következetes|KÖNSZISZTÖNT|C1|🔁|The results are consistent with 
 derive|ered, származtat|DIRÁJV|C1|🌱|Many English words derive from Latin.
 empirical|tapasztalati, empirikus|IMPIRIKÖL|C1|🔬|There's no empirical evidence for it.
 framework|keret(rendszer)|FRÉJMVÖRK|C1|🏗️|The study uses a theoretical framework.
+result|eredmény|RIZALT|B1|📈|The results of the study were surprising.
+experiment|kísérlet|IKSZPERIMÖNT|B1|🧪|They did an experiment with mice.
+survey|felmérés|SZÖRVÉJ|B1|📋|We did a survey of 200 students.
+compare|összehasonlít|KOMPER|B1|⚖️|Compare the two results.
+example|példa|IGZÁMPL|B1|💡|Can you give an example?
+conclusion|következtetés|KONKLÚZSÖN|B1|🏁|What is your conclusion?
 `;

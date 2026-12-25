@@ -22,4 +22,9 @@ here and there|itt-ott|HÍR END DZSER|A2|📍|There were people here and there.
 by and large|nagyjából, összességében|BÁJ END LÁRDZS|C1|🌐|By and large, it was a success.
 fish and chips|halas-sült krumpli|FIS END CSIPSZ|A1|🐟|We had fish and chips by the sea.
 tried and tested|bevált|TRÁJD END TESZTID|C1|✅|It's a tried and tested method.
+rich and famous|gazdag és híres|RICS END FÉJMÖSZ|B1|🌟|He dreams of being rich and famous.
+bread and butter|kenyérkereset, alap|BRED END BATER|B1|🍞|Teaching is my bread and butter.
+hide and seek|bújócska|HÁJD END SZÍK|B1|🙈|The kids are playing hide and seek.
+give and take|kölcsönös engedmények|GIV END TÉJK|B1|🤝|A good friendship needs give and take.
+sweet and sour|édes-savanyú|SZVÍT END SZAUER|B1|🥢|I ordered sweet and sour chicken.
 `;

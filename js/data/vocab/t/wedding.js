@@ -22,4 +22,5 @@ birthday party|születésnapi buli|BÖRSZDÉJ PÁRTI|A1|🎂|I'm having a birthd
 retirement party|nyugdíjas búcsúztató|RITÁJÖMENT PÁRTI|B2|🎊|We had a retirement party for our boss.
 congratulations|gratulálok|KONGRECSULÉJSNZ|A2|🎉|Congratulations on your wedding!
 wedding guest|esküvői vendég|VEDING GESZT|A2|🎟️|There were 150 wedding guests.
+veil|fátyol|VÉJL|B1|👰|The bride wore a long veil.
 `;

@@ -22,4 +22,13 @@ spare time|szabadidő|SZPER TÁJM|A2|🎨|What do you do in your spare time?
 make time for|időt szakít valamire|MÉJK TÁJM FÓR|B2|🗓️|Make time for your family.
 last-minute|utolsó pillanatos|LÁSZT MINIT|B1|⚡|A last-minute change.
 set a goal|célt tűz ki|SZET E GÓL|B1|🎯|Set a goal for this week.
+on time|időben, pontosan|ON TÁJM|B1|⏱️|The train arrived on time.
+be in a hurry|siet|BÍ IN Ö HARI|B1|🏃|Sorry, I can't talk, I'm in a hurry.
+take ages|nagyon sokáig tart|TÉJK ÉJDZSIZ|B1|🐢|It took ages to find a parking space.
+schedule|beosztás, menetrend|SEDJÚL|B1|🗓️|I have a busy schedule this week.
+priority|elsőbbség, prioritás|PRÁJORITI|B1|⭐|My family is my priority.
+delay|késés, elhalaszt|DILÉJ|B1|⏳|Sorry for the delay.
+organised|szervezett|ORGÖNÁJZD|B1|🗂️|She's very organised.
+calendar|naptár|KELENDER|B1|📅|I'll put it in my calendar.
+punctual|pontos|PANKCSUÖL|B1|⏰|Please be punctual.
 `;

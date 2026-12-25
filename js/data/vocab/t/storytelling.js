@@ -22,4 +22,6 @@ Long story short, ...|Röviden ...|LONG SZTÓRI SÓRT|B2|✂️|Long story short
 Anyway, ...|Na mindegy, ... / Szóval ...|ENIVÉJ|A2|🔄|Anyway, where was I?
 Believe it or not, ...|Akár hiszed, akár nem ...|BILÍV IT ÓR NOT|B1|😮|Believe it or not, I won!
 And that's how ...|És így ...|END DZSETSZ HAU|B1|🎀|And that's how I met your mother.
+Once upon a time ...|Egyszer volt, hol nem volt ...|VANSZ ÖPON Ö TÁJM|B1|📜|Once upon a time, there was a poor farmer.
+Suddenly, ...|Hirtelen ...|SZADÖNLI|B1|⚡|Suddenly, the lights went out.
 `;

@@ -22,4 +22,8 @@ fuse|biztosíték|FJÚZ|B2|🔌|The fuse has blown.
 boiler|kazán, bojler|BOJLÖ|B1|🔥|The boiler is broken.
 handyman|ezermester|HENDIMEN|B2|🧰|We hired a handyman.
 It needs fixing.|Meg kell javítani.|IT NÍDZ FIKSZING|B1|🔨|The door handle needs fixing.
+leak|szivárgás, szivárog|LÍK|B1|💧|There's a leak under the sink.
+plumber|vízvezeték-szerelő|PLAMER|B1|🔧|We need to call a plumber.
+electrician|villanyszerelő|ILEKTRISÖN|B1|💡|The electrician fixed the lights.
+drill|fúró, fúr|DRIL|B1|🛠️|Can I borrow your drill?
 `;

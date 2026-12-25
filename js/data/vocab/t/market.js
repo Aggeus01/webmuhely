@@ -22,4 +22,11 @@ in season|szezonja van|IN SZÍZN|B1|🍓|Strawberries are in season.
 by the kilo|kilóra|BÁJ DZSE KÍLÓ|B1|⚖️|Potatoes are sold by the kilo.
 a bunch of flowers|egy csokor virág|E BANCS OV FLAUÖZ|A2|💐|I bought a bunch of flowers.
 cash only|csak készpénz|KES ÓNLI|A2|💵|Sorry, cash only.
+organic|bio, organikus|ORGENIK|B1|🌿|Organic vegetables are more expensive.
+free-range eggs|szabad tartású tojás|FRÍ RÉJNDZS EGZ|B1|🥚|I always buy free-range eggs.
+stall|bódé, stand|SZTÓL|B1|🏪|She sells cheese at a market stall.
+seller|eladó|SZELER|B1|🧑‍🌾|The seller gave us a discount.
+vendor|árus|VENDER|B1|🧑‍🌾|The vendor sold us fresh bread.
+customer|vevő|KASZTÖMER|B1|🛍️|The stall had lots of customers.
+cheap|olcsó|CSÍP|B1|💲|Vegetables are cheap at the market.
 `;

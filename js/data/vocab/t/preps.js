@@ -25,4 +25,13 @@ on behalf of|... nevében|ON BIHÁF OV|B2|✍️|I'm writing on behalf of my com
 in favour of|mellett (vki/vmi mellett)|IN FÉJVÖR OV|B2|👍|I'm in favour of the plan.|against
 for sale|eladó|FÓR SZÉJL|A2|🏷️|Is this house for sale?
 on sale|akciós; kapható|ON SZÉJL|B1|🛍️|These shoes are on sale.
+despite|ellenére|DISZPÁJT|B1|🌧️|We went out despite the rain.
+towards|felé|TÖVÓRDZ|B1|➡️|He walked towards the door.
+among|között (több)|ÖMANG|B1|👥|She was among the best students.
+beside|mellett|BISZÁJD|B1|🪑|Come and sit beside me.
+opposite|szemben|OPÖZIT|B1|↔️|The bank is opposite the post office.
+throughout|egész ... alatt|TRÚAUT|B1|📅|It rained throughout the day.
+beyond|túl|BIJOND|B1|🌄|There's a village beyond the hills.
+within|belül|VIDZIN|B1|⏱️|We'll reply within two days.
+underneath|alatta, alá|ANDERNÍTH|B1|⬇️|The cat is underneath the bed.
 `;

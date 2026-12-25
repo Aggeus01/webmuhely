@@ -46,4 +46,6 @@ minutes|jegyzőkönyv (értekezleté)|MINITSZ|B2|📝|Who's taking the minutes?
 take over a company|felvásárol egy céget|TÉJK ÓVÖ E KAMPENI|C1|🏢|A big bank took over the company.
 cash flow|pénzforgalom|KES FLÓ|C1|💵|Small firms often have cash flow problems.
 trade fair|vásár, kiállítás (szakmai)|TRÉJD FER|B2|🎪|We met new clients at the trade fair.
+profit|nyereség|PROFIT|B1|💹|The company made a big profit.
+customer|vásárló, ügyfél|KASZTÖMER|B1|🧑‍💼|The customer is always right.
 `;

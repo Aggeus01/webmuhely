@@ -22,4 +22,11 @@ go up → increase|felmegy → növekszik|GÓ AP / INKRÍSZ|B2|📈|Prices have 
 put off → postpone|elhalaszt (közvetlen) → elhalaszt (hivatalos)|PUT OF / PÓSZTPÓN|B2|📅|The meeting has been postponed.
 find out → discover|kideríti → felfedez, megállapít|FÁJND AUT / DISZKAVÖ|B2|🔍|We discovered the cause of the problem.
 Hi → Dear Sir or Madam|Szia → Tisztelt Hölgyem/Uram|HÁJ / DÍR SZÖR ÓR MEDÖM|B1|✉️|Dear Sir or Madam, I am writing to...
+get in touch → contact|felveszi a kapcsolatot|GET IN TACS → KONTEKT|B1|📞|Please contact us if you have any questions.
+want → wish|szeretne|VONT → VIS|B1|🙏|I wish to make a complaint.
+say sorry → apologise|bocsánatot kér|SZÉJ SZORI → ÖPOLÖDZSÁJZ|B1|😔|We apologise for the delay.
+look into → investigate|kivizsgál|LUK INTU → INVESZTIGÉJT|B1|🔍|We will investigate the problem.
+more → additional|további|MÓR → ÖDISÖNL|B1|➕|Additional information is available online.
+let → allow|enged, megenged|LET → ÖLAU|B1|✅|Smoking is not allowed in the building.
+because of → due to|... miatt|BIKOZ OV → DJÚ TU|B1|🔗|The train was late due to bad weather.
 `;

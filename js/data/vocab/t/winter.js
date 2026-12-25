@@ -22,4 +22,10 @@ fireplace|kandalló|FÁJÖPLÉJSZ|B1|🔥|We sat by the fireplace.
 cosy|meghitt, kényelmes|KÓZI|B1|🛋️|A cosy little cabin.
 ski instructor|síoktató|SZKÍ INSZTRAKTÖ|B1|👨‍🏫|Our ski instructor was very patient.
 après-ski|síelés utáni buli|EPRÉJ SZKÍ|C1|🍻|The après-ski was the best part.
+snowed in|behavazott|SZNÓD IN|B1|❄️|We were snowed in for two days.
+black ice|ónos jég|BLEK ÁJSZ|B1|🧊|Drive carefully, there may be black ice.
+snowstorm|hóvihar|SZNÓSZTORM|B1|🌨️|The snowstorm closed the roads.
+frost|fagy, dér|FROSZT|B1|❄️|There was frost on the car this morning.
+skates|korcsolya|SZKÉJTSZ|B1|⛸️|I got new skates for Christmas.
+freezing|fagyos, dermesztő|FRÍZING|B1|🥶|It's freezing outside!
 `;
