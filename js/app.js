@@ -59,6 +59,7 @@ import { viewAiJobs, initJobChip } from './aijobs.js';
 import { viewEssay } from './views/essay.js';
 import { viewCup } from './views/cup.js';
 import { initCup } from './cup.js';
+import { idleAtStart, initIdle } from './idle.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -242,6 +243,7 @@ async function Start() {
     initActivity();
     initCup();
     initJobChip();
+    idleAtStart();
     try { await store.init(); } catch (e) { toast(navigator.onLine ? 'Nem sikerült csatlakozni: ' + e.message : 'Nincs internet. Az utazós mondatok így is működnek.', 5000); }
     if (!navigator.onLine && !store.currentUser() && /^#?\/?$/.test(location.hash)) location.hash = '#/travel';
     if (!store.isDemo() && store.currentUser()) {
@@ -253,6 +255,7 @@ async function Start() {
     document.addEventListener('lp:glossary-changed', DrawNav);
     document.addEventListener('lp:auth-changed', Route);
     await Route();
+    initIdle();
     if (!store.isDemo()) hydrateExamKeys().catch(() => {});
     reminderSync();
 }

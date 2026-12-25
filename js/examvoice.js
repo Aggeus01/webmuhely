@@ -17,6 +17,8 @@ export function loadRecs(id) {
 
 let token = 0;
 const audio = new Audio();
+audio.addEventListener('timeupdate', () => document.dispatchEvent(new CustomEvent('lp:alive')));
+document.addEventListener('lp:locked', () => stopScript());
 export function stopScript() { token++; stopVoice(); if (!audio.paused) audio.pause(); }
 window.addEventListener('hashchange', stopScript);
 

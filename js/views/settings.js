@@ -4,6 +4,7 @@ import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { FEATURES } from '../features.js';
 import { modifyGate } from '../modify.js';
+import { IDLE_DEFAULTS } from '../idle.js';
 
 // alapertelmezett AI-korlatok (ugyanaz, mint a supabase/ai-koltseg.sql kezdo beallitasa); -1 = korlatlan
 export const AI_DEFAULTS = {
@@ -44,6 +45,10 @@ const AUTO_DEFAULT = { on: false, per_day: { reading: 3, letter: 1, exam_part: 2
 export function prices(d = new Date()) { return d < new Date('2027-01-01') ? [0.75, 3.75] : [1.5, 7.5]; }
 const Usd = (x) => '$' + (x < 0.1 ? x.toFixed(3) : x.toFixed(2));
 const Est = (tok) => { const [pi, po] = prices(); return tok ? (tok[0] * pi + tok[1] * po) / 1e6 : 0; };
+
+// automatikus kileptetes: ki, es hany perc utan (js/idle.js)
+const IDLE_ROWS = [['admin', 'Admin'], ['teacher', 'Tanár'], ['student', 'Diák, böngészőben'], ['app', 'Diák, telefonos appban']];
+const IDLE_TIMES = [[15, '15 perc'], [30, '30 perc'], [60, '1 óra'], [120, '2 óra'], [240, '4 óra'], [480, '8 óra'], [1440, '1 nap'], [10080, '7 nap'], [43200, '30 nap'], [0, 'soha']];
 
 export async function viewSettings(main) {
     setAiContext('Admin beállítások: menüpontok láthatósága, AI-keretek, AI-költség');
@@ -95,6 +100,11 @@ export async function viewSettings(main) {
                     ${top.length ? `<table class="table table-sm small mb-0"><tbody>${top.map(([id, x]) => `<tr><td>${esc(nameOf(id))}</td><td class="text-end">${x.calls} kérés</td><td class="text-end">${Usd(x.cost)}</td></tr>`).join('')}</tbody></table>` : '<div class="small text-muted">Még nincs adat.</div>'}</div>
             </div>
             <div class="small text-muted mt-2">A költség becslés a tokenszámokból (Gemini 3.8 Flash: $${pin} / 1M bemenő, $${pout} / 1M kimenő token). A pontos összeget a Google AI Studio számlázási oldala mutatja.</div>
+        </div>
+
+        <div class="lp-box" id="lp_g_idle"><h3 class="h6 fw-bold"><i class="fa-solid fa-user-lock text-danger me-1"></i>Automatikus kiléptetés</h3>
+            <p class="small text-muted mb-2">Ennyi idő után lép ki az, aki nem használja az oldalt. Előtte egy perccel figyelmeztetjük, és visszalépés után ott folytatja, ahol abbahagyta. Vizsga, hallgatás és játék közben nem léptetünk ki senkit.</p>
+            <div class="row g-2">${IDLE_ROWS.map(([k, n]) => { const v = Number(app.idle?.[k] ?? IDLE_DEFAULTS[k]); return `<div class="col-6 col-md-3"><label class="small fw-bold" for="lp_idle_${k}">${n}</label><select class="form-select form-select-sm" id="lp_idle_${k}" data-idle="${k}">${IDLE_TIMES.map(([m, t]) => `<option value="${m}" ${m === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`; }).join('')}</div>
         </div>
 
         <div class="lp-box" id="lp_g_ai"><h3 class="h6 fw-bold"><i class="fa-solid fa-gauge text-danger me-1"></i>AI-keretek (naponta, fejenként)</h3>
@@ -160,6 +170,12 @@ export async function viewSettings(main) {
         main.querySelectorAll('[data-ai]').forEach(i => { const [r, k] = i.dataset.ai.split('.'); roles[r][k] = Num(i.value); });
         await store.appSettingsPatch({ ai: { budget_usd: Math.max(0, Number(main.querySelector('#lp_budget').value) || 0), roles } });
         Done('AI-keretek elmentve.');
+    } });
+    modifyGate(main.querySelector('#lp_g_idle'), { resource: 'settings.idle', label: 'Beállítások › Automatikus kiléptetés', onCancel: Again, onSave: async () => {
+        const idle = Object.fromEntries([...main.querySelectorAll('[data-idle]')].map(s => [s.dataset.idle, Number(s.value)]));
+        await store.appSettingsPatch({ idle }, { ai: AI_DEFAULTS });
+        await store.loadSettings(true).catch(() => {});
+        Done('Kiléptetési idők elmentve.');
     } });
     modifyGate(main.querySelector('#lp_g_mod'), { resource: 'settings.modules', label: 'Beállítások › Menüpontok láthatósága', onCancel: Again, onSave: async () => {
         const mods = { student: {}, teacher: {} };

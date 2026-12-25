@@ -1,5 +1,6 @@
 // Kezdolap (bejelentkezve: sajat iranyitopult) es belepes.
 import * as store from '../store.js';
+import { idleBack, idleNotice } from '../idle.js';
 import { esc, toast, heroTraces, levelBadge } from '../ui.js';
 import { visibleModules, moduleById, TYPES } from '../modules.js';
 import { dueCount } from '../srs.js';
@@ -112,13 +113,14 @@ export async function viewLogin(main) {
         </div></div>`;
         main.querySelectorAll('[data-uid]').forEach(b => b.addEventListener('click', () => {
             store.demoLogin(b.dataset.uid);
-            location.hash = '#/';
+            location.hash = idleBack();
         }));
         document.getElementById('lp_demo_reset').addEventListener('click', () => { store.demoReset(); toast('Törölve.'); viewLogin(main); });
         return;
     }
     const notice = store.takeAuthNotice();
-    const noticeHtml = notice === 'confirmed-elsewhere' ? '<div class="alert alert-success small">Az e-mail címed megerősítve. Most jelentkezz be.</div>'
+    const noticeHtml = idleNotice() && !notice ? '<div class="alert alert-secondary small">Egy ideje nem használtad az oldalt, ezért a biztonságod miatt kiléptettünk. Lépj be újra a folytatáshoz.</div>'
+        : notice === 'confirmed-elsewhere' ? '<div class="alert alert-success small">Az e-mail címed megerősítve. Most jelentkezz be.</div>'
         : notice.startsWith('error:') ? `<div class="alert alert-danger small">A link nem működött (lehet, hogy lejárt vagy már felhasználták): ${esc(notice.slice(6))}. Kérj újat lent.</div>` : '';
     main.innerHTML = `<div class="lp-page"><div class="lp-login lp-box">
         ${noticeHtml}
@@ -173,7 +175,7 @@ export async function viewLogin(main) {
         try {
             if (mode === 'in') {
                 await store.signIn(email, pw);
-                location.hash = '#/';
+                location.hash = idleBack();
             } else {
                 const name = f.name.value.trim();
                 if (name.length < 3) { Err('Add meg a teljes neved.'); return; }
@@ -197,7 +199,7 @@ export async function viewLogin(main) {
 }
 
 // a Supabase angol hibauzenetei magyarul
-function HuError(m) {
+export function HuError(m) {
     if (/Invalid login/i.test(m)) return 'Hibás e-mail vagy jelszó.';
     if (/already registered|already been registered/i.test(m)) return 'Ezzel az e-mail címmel már regisztráltak. Lépj be, vagy kérj új jelszót.';
     if (/rate limit|too many|seconds/i.test(m)) return 'Túl sok próbálkozás vagy levél rövid idő alatt. Várj pár percet, és próbáld újra.';
