@@ -662,6 +662,18 @@ export const VOCAB_GROUPS = [
         { id: 'reviews', name: 'Kritikák, értékelés', emoji: '⭐' },
         { id: 'concerts', name: 'Koncertek, fesztiválok', emoji: '🎸' },
     ] },
+    { group: 'Bűn és igazság részletesen', items: [
+        { id: 'crimes', name: 'Bűncselekmények', emoji: '🦹' },
+        { id: 'theft', name: 'Lopás, betörés', emoji: '🔓' },
+        { id: 'fraud', name: 'Csalás', emoji: '🎭' },
+        { id: 'cybercrime', name: 'Kiberbűnözés', emoji: '💻' },
+        { id: 'detectives', name: 'Nyomozás', emoji: '🕵️' },
+        { id: 'witnesses', name: 'Tanúk, vallomás', emoji: '👁️' },
+        { id: 'courtroom', name: 'A tárgyalóteremben', emoji: '⚖️' },
+        { id: 'punishment', name: 'Büntetés', emoji: '🔨' },
+        { id: 'prison', name: 'Börtön', emoji: '⛓️' },
+        { id: 'everydaylaw', name: 'Jog a hétköznapokban', emoji: '📜' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
