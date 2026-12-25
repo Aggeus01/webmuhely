@@ -69,4 +69,7 @@ suede|velúr|SZVÉJD|B2|👞|suede shoes
 tin|ón; bádog|TIN|B1|🥫|a tin roof
 wax|viasz|VEKSZ|B1|🕯️|a wax candle
 brass|sárgaréz|BRÁSZ|B2|🎺|a brass door handle
+What's it made of?|Miből készült?|VOTSZ IT MÉJD OV|A2|🧶|What's it made of? Wood.
+It's made of solid oak.|Tömör tölgyfából készült.|ITSZ MÉJD OV SZOLID ÓK|B2|🪵|The table is made of solid oak.
+It's environmentally friendly.|Környezetbarát.|ITSZ INVÁJRÖNMENTÖLI FRENDLI|B1|🌱|The bag is environmentally friendly.
 `;

@@ -65,4 +65,7 @@ visa card|vízum (kártya)|VÍZÖ KÁRD|A1|🛂|I need a visa.
 new home|új otthon|NJÚ HÓM|A1|🏠|my new home
 London flat|londoni lakás|LANDÖN FLET|A1|🏢|a small London flat
 school|iskola|SZKÚL|A1|🏫|a new school
+They emigrated to Canada.|Kivándoroltak Kanadába.|DZSÉJ EMIGRÉJTID TU KENÖDÖ|B1|🇨🇦|They emigrated to Canada.
+She's applying for a work permit.|Munkavállalási engedélyt kér.|SÍZ ÖPLÁJING FOR Ö VÖRK PÖRMIT|B2|📄|She's applying for a work permit.
+I miss my home country.|Hiányzik a hazám.|ÁJ MISZ MÁJ HÓM KANTRI|A2|🏠|I miss my home country.
 `;

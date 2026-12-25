@@ -64,4 +64,6 @@ mince pie|karácsonyi pite|MINSZ PÁJ|B1|🥧|mince pies at Christmas
 the Beatles|a Beatles|DZÖ BÍTLZ|A2|🎸|The Beatles came from Liverpool.
 Big Ben|Big Ben|BIG BEN|A2|🕰️|Big Ben is in London.
 cream tea|tea pogácsával|KRÍM TÍ|B1|🍵|a cream tea in Devon
+Cheers, mate!|Kösz, haver!|CSÍRZ MÉJT|B1|🍺|Cheers, mate!
+Mustn't grumble.|Nem panaszkodhatok.|MASZNT GRAMBL|C1|🙂|How are you? Mustn't grumble.
 `;

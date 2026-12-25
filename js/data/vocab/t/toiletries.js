@@ -66,4 +66,6 @@ nail polish|körömlakk|NÉJL POLIS|A2|💅|red nail polish
 shaving cream|borotvakrém|SÉJVING KRÍM|A2|🪒|shaving cream
 toothpick|fogpiszkáló|TÚTHPIK|A2|🦷|Can I have a toothpick?
 wet wipes|nedves törlőkendő|VET VÁJPSZ|A2|🧻|a pack of wet wipes
+I've run out of toothpaste.|Elfogyott a fogkrémem.|ÁJV RAN AUT OV TÚTHPÉJSZT|A2|🪥|I've run out of toothpaste.
+Don't forget your toothbrush.|Ne felejtsd el a fogkeféd.|DÓNT FÖRGET JOR TÚTHBRAS|A2|🪥|Don't forget your toothbrush.
 `;

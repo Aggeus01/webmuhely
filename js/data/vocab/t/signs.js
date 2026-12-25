@@ -63,4 +63,7 @@ No dogs allowed|Kutyát bevinni tilos|NÓ DOGZ ÖLAUD|A2|🐕|No dogs allowed in
 Self-service|Önkiszolgáló|SZELF SZÖRVISZ|A2|🛒|Self-service checkout
 Pedestrians only|Csak gyalogosoknak|PÖDESZTRIÖNZ ÓNLI|B1|🚶|Pedestrians only beyond this point.
 Now open|Most nyitottunk|NAU ÓPÖN|A2|🎉|New café – now open!
+Keep off the grass.|Fűre lépni tilos.|KÍP OF DZSÖ GRÁSZ|B1|🚫|The sign says: Keep off the grass.
+Mind the gap.|Vigyázat, rés!|MÁJND DZSÖ GEP|B1|⚠️|Mind the gap between the train and the platform.
+Out of order.|Nem működik.|AUT OV ORDER|A2|🚧|The lift is out of order.
 `;

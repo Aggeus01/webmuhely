@@ -66,4 +66,7 @@ pay out|kifizet (biztosító)|PÉJ AUT|B2|💷|The insurer paid out £2,000.
 policyholder|kötvénytulajdonos|POLISZIHÓLDER|C1|📜|The policyholder must sign.
 quote|árajánlat|KVÓT|B1|💬|Get an insurance quote online.
 small print|apró betű|SZMÓL PRINT|B2|🔍|Read the small print.
+Are you insured?|Van biztosításod?|ÁR JÚ INSURD|B1|🛡️|Are you insured?
+I need to make a claim.|Kárigényt kell bejelentenem.|ÁJ NÍD TU MÉJK Ö KLÉJM|B2|📄|My phone was stolen, I need to make a claim.
+It's not covered by the policy.|A biztosítás nem fedezi.|ITSZ NOT KAVERD BÁJ DZSÖ POLISZI|B2|❌|Sorry, it's not covered by the policy.
 `;

@@ -67,4 +67,7 @@ Debrecen|Debrecen|DEBRECEN|A2|🏙️|Debrecen is in the east.
 national dish|nemzeti étel|NESÖNÖL DIS|B1|🍲|Goulash is our national dish.
 fishermen's bastion|Halászbástya|FISERMENZ BESZTIÖN|B1|🏰|the view from the Fishermen's Bastion
 Holy Crown|Szent Korona|HÓLI KRAUN|B2|👑|the Hungarian Holy Crown
+Hungarian is a difficult language.|A magyar nehéz nyelv.|HANGERIÖN IZ Ö DIFIKÖLT LENGVIDZS|A2|🇭🇺|Hungarian is a difficult language.
+Lake Balaton is popular in summer.|A Balaton nyáron népszerű.|LÉJK BELÖTON IZ POPJULER IN SZAMER|A2|🏖️|Lake Balaton is popular in summer.
+You must try lángos!|Meg kell kóstolnod a lángost!|JÚ MASZT TRÁJ LÁNGOS|A2|🫓|You must try lángos at the beach!
 `;

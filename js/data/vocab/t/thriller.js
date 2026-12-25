@@ -69,4 +69,7 @@ target|célpont|TÁRGIT|B1|🎯|He was the next target.
 time bomb|időzített bomba|TÁJM BOM|B1|💣|a ticking time bomb
 witness protection|tanúvédelem|VITNESZ PRÖTEKSÖN|C1|🛡️|She's in witness protection.
 plot|összeesküvés; cselekmény|PLOT|B1|🧩|a plot to kill the president
+Someone is following me.|Valaki követ.|SZAMVAN IZ FOLÓING MÍ|A2|👣|I think someone is following me.
+Trust no one.|Ne bízz senkiben.|TRASZT NÓ VAN|B1|🤫|Trust no one.
+He was framed.|Csőbe húzták.|HÍ VÖZ FRÉJMD|C1|🖼️|He didn't do it, he was framed.
 `;

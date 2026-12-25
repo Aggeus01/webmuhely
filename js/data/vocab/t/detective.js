@@ -66,4 +66,7 @@ private eye|magánnyomozó|PRÁJVIT ÁJ|B2|🕵️|They hired a private eye.
 search warrant|házkutatási parancs|SZÖRCS VORÖNT|B2|📜|The police had a search warrant.
 stake-out|megfigyelés (rejtett)|SZTÉJK AUT|C1|🚗|a stake-out outside his house
 suspicious|gyanús|SZÖSZPISÖSZ|B1|🤨|a suspicious man
+Follow the clues.|Kövesd a nyomokat.|FOLÓ DZSÖ KLÚZ|B1|🔍|Follow the clues to find the killer.
+He has a watertight alibi.|Bombabiztos alibije van.|HÍ HEZ Ö VÓTERTÁJT ELIBÁJ|C1|🛡️|He has a watertight alibi.
+The plot thickens.|Egyre bonyolultabb a helyzet.|DZSÖ PLOT THIKÖNZ|C1|🌀|The butler was in London? The plot thickens.
 `;

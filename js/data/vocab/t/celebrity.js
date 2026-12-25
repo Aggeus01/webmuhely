@@ -66,4 +66,8 @@ red-carpet|vörös szőnyeges|RED KÁRPIT|B2|🌟|a red-carpet event
 royalty|jogdíj; királyi család|ROJÖLTI|C1|👑|He earns royalties from his songs.
 selfie|szelfi|SZELFI|A2|🤳|a selfie with a star
 starstruck|elbűvölt (sztártól)|SZTÁRSZTRAK|C1|🤩|I was completely starstruck.
+She's always in the public eye.|Mindig a nyilvánosság előtt van.|SÍZ ÓLVÉJZ IN DZSÖ PABLIK ÁJ|C1|👁️|As a singer, she's always in the public eye.
+He shot to fame overnight.|Egyik napról a másikra lett híres.|HÍ SOT TU FÉJM ÓVERNÁJT|C1|🌟|He shot to fame overnight.
+The paparazzi follow her everywhere.|A paparazzók mindenhová követik.|DZSÖ PEPÖRECI FOLÓ HER EVRIVER|B2|📸|The paparazzi follow her everywhere.
+Fame went to his head.|Fejébe szállt a dicsőség.|FÉJM VENT TU HIZ HED|C1|👑|Fame went to his head.
 `;

@@ -156,4 +156,9 @@ tautology|tautológia|TÓTOLÖDZSI|C2|🔁|That's a tautology.
 tenet|tétel, alapelv|TENIT|C2|📜|a basic tenet of Buddhism
 tenuous|gyenge, vékony|TENJUÖSZ|C2|🧵|a tenuous link
 unequivocal|egyértelmű|ANIKVIVÖKL|C2|✅|an unequivocal answer
+The findings suggest a strong link.|Az eredmények erős összefüggésre utalnak.|DZSÖ FÁJNDINGZ SZÖDZSESZT Ö SZTRONG LINK|C1|🔗|The findings suggest a strong link between diet and mood.
+Further research is needed.|További kutatásra van szükség.|FÖRDZSER RISZÖRCS IZ NÍDID|B2|🔬|Further research is needed.
+This essay will argue that...|Ez az esszé amellett érvel, hogy...|DZSISZ ESZÉJ VIL ÁRGJÚ DZSET|C1|📝|This essay will argue that school uniforms are useful.
+The results were inconclusive.|Az eredmények nem voltak meggyőzőek.|DZSÖ RIZALTSZ VÖR INKÖNKLÚSZIV|C1|❓|The results were inconclusive.
+It is widely acknowledged that...|Széles körben elismert, hogy...|IT IZ VÁJDLI EKNOLIDZSD DZSET|C1|🌍|It is widely acknowledged that smoking causes cancer.
 `;
