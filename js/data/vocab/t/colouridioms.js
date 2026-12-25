@@ -32,4 +32,14 @@ paint the town red|kirúg a hámból|PÉJNT DZÖ TAUN RED|B1|🎨|Let's paint th
 red-letter day|piros betűs nap|RED LETER DÉJ|B1|📅|The day I passed my driving test was a red-letter day.
 browned off|unott, elege van|BRAUND OF|B1|🤎|I'm browned off with this rainy weather.
 go green|környezettudatos lesz|GÓ GRÍN|B1|♻️|Our school is trying to go green.
+in black and white|feketén-fehéren|IN BLEK END VÁJT|A2|📄|It's here in black and white.
+red in the face|elvörösödött arcú|RED IN DZÖ FÉJSZ|A2|😳|He was red in the face with anger.
+look blue|szomorúnak tűnik|LUK BLÚ|A2|💙|You look blue today. What's wrong?
+green fingers|jó kertész|GRÍN FINGERZ|A2|🌱|My mum has green fingers.
+a red card|piros lap|Ö RED KÁRD|A2|🟥|The player got a red card.
+white as a sheet|falfehér|VÁJT EZ Ö SÍT|A2|🤍|She went white as a sheet.
+golden rule|aranyszabály|GÓLDÖN RÚL|A2|🥇|The golden rule is: never give up.
+black coffee|feketekávé|BLEK KOFI|A2|☕|I'd like a black coffee, please.
+the silver screen|a mozivászon|DZÖ SZILVER SZKRÍN|A2|🎞️|She was a star of the silver screen.
+pink with joy|rózsaszín az örömtől|PINK VIDZ DZSOJ|A2|🩷|She went pink with joy.
 `;

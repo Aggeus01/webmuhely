@@ -83,4 +83,10 @@ slump|visszaesés|SZLAMP|C1|📉|A slump in sales.|boom
 stagnation|stagnálás|SZTEGNÉJSÖN|C1|⏸️|Years of stagnation.
 gross domestic product|bruttó hazai termék (GDP)|GRÓSZ DÖMESZTIK PRODAKT|C1|📊|Gross domestic product grew by 2%.
 privatise|privatizál|PRÁJVETÁJZ|C1|🏢|They privatised the railways.
+rich|gazdag|RICS|A2|💰|It's a rich country.
+job|munka|DZSOB|A2|💼|It's hard to find a job.
+factory|gyár|FEKTÖRI|A2|🏭|My dad works in a factory.
+bank|bank|BENK|A2|🏦|I need to go to the bank.
+buy|vesz, vásárol|BÁJ|A2|🛍️|People buy less in winter.
+worker|munkás|VÖRKER|A2|👷|The factory has 500 workers.
 `;

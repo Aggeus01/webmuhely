@@ -37,4 +37,13 @@ jealousy|féltékenység|DZSELÖSZI|B1|😒|Jealousy destroyed their marriage.
 rival|rivális, vetélytárs|RÁJVL|B1|⚔️|She was his rival at work.
 stepmother|mostoha, mostohaanya|SZTEPMADZER|B1|👩|Her stepmother was cruel to her.
 millionaire|milliomos|MILJÖNER|B1|💰|He pretended he wasn't a millionaire.
+cry|sír|KRÁJ|A2|😢|She cried when he left.
+angry|dühös|ENGRI|A2|😡|Her father was very angry.
+family|család|FEMILI|A2|👨‍👩‍👧|It's a story about a rich family.
+truth|igazság|TRÚTH|A2|✅|Tell me the truth!
+love|szerelem|LAV|A2|❤️|It's a story of love and money.
+leave|elhagy|LÍV|A2|🚪|He left his wife.
+husband|férj|HAZBÖND|A2|🤵|Her husband had a secret.
+wife|feleség|VÁJF|A2|👰|His wife found out.
+sister|lánytestvér|SZISZTER|A2|👭|She hated her sister.
 `;

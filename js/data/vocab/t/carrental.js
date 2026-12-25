@@ -27,4 +27,12 @@ mileage|megtett kilométer|MÁJLIDZS|B1|🛣️|The car has unlimited mileage.
 deposit|kaució|DIPOZIT|B1|💳|You pay a deposit when you pick up the car.
 licence|jogosítvány|LÁJSZÖNSZ|B1|🪪|Can I see your driving licence?
 damage|kár, sérülés|DEMIDZS|B1|💥|Check the car for damage before you leave.
+car|autó|KÁR|A2|🚗|We rented a small car.
+keys|kulcsok|KÍZ|A2|🔑|Here are the keys.
+petrol|benzin|PETRÖL|A2|⛽|Fill the car with petrol before you return it.
+diesel|dízel|DÍZL|A2|⛽|Is it a petrol or a diesel car?
+rent|bérel|RENT|A2|💰|We rented a car for a week.
+price|ár|PRÁJSZ|A2|🏷️|What's the price per day?
+form|űrlap|FORM|A2|📝|Please sign this form.
+seats|ülések|SZÍTSZ|A2|💺|The car has five seats.
 `;

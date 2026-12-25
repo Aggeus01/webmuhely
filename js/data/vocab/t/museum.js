@@ -24,4 +24,11 @@ guided tour|tárlatvezetés|GÁJDID TÚR|B1|🚩|There's a guided tour at 2 pm.
 cloakroom|ruhatár|KLÓKRÚM|B1|🧥|Leave your coat in the cloakroom.
 gallery|galéria|GELÖRI|B1|🏛️|We visited the National Gallery.
 admission|belépés, belépődíj|ÖDMISÖN|B1|🎟️|Admission is free on Sundays.
+ticket|jegy|TIKIT|A2|🎫|How much is a ticket for the museum?
+history|történelem|HISZTÖRI|A2|📜|It's a museum of history.
+picture|kép|PIKCSER|A2|🖼️|Look at this picture.
+artist|művész|ÁRTISZT|A2|🎨|Who is the artist?
+guide|idegenvezető|GÁJD|A2|🧑‍🏫|Our guide was very interesting.
+statue|szobor|SZTECSÚ|A2|🗿|There's a statue of a king.
+dinosaur|dinoszaurusz|DÁJNÖSZÓR|A2|🦖|The kids loved the dinosaur bones.
 `;

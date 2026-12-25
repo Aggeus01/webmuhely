@@ -27,4 +27,12 @@ reward chart|jutalomtábla|RIVÓRD CSÁRT|B1|⭐|We use a reward chart for good 
 childcare|gyermekfelügyelet|CSÁJLDKER|B1|🧸|Childcare is very expensive in big cities.
 toddler|kisgyerek, totyogós|TODLER|B1|🧒|Toddlers need a lot of attention.
 babysitter|bébiszitter|BÉJBISZITER|B1|👩‍🍼|We need a babysitter for Saturday.
+baby|kisbaba|BÉJBI|A2|👶|They have a new baby.
+parents|szülők|PERÖNTSZ|A2|👨‍👩‍👦|My parents are very kind.
+child|gyerek|CSÁJLD|A2|🧒|Every child needs love.
+naughty|rossz, csintalan|NÓTI|A2|😈|Don't be naughty!
+bedtime|lefekvés ideje|BEDTÁJM|A2|🛏️|It's bedtime, kids!
+cuddle|ölelés, megölel|KADL|A2|🤗|Give me a cuddle.
+pram|babakocsi|PREM|A2|👶|She pushed the pram in the park.
+mum|anya|MAM|A2|👩|My mum works in a hospital.
 `;

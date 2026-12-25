@@ -26,4 +26,13 @@ break a leg|kéz- és lábtörést|BRÉJK Ö LEG|B1|🎭|You've got a show tonig
 keep your fingers crossed|szorít, drukkol|KÍP JOR FINGERZ KROSZT|B1|🤞|Keep your fingers crossed for me tomorrow.
 be on your feet all day|egész nap talpon van|BÍ ON JOR FÍT ÓL DÉJ|B1|🦶|Waiters are on their feet all day.
 learn by heart|kívülről megtanul|LÖRN BÁJ HÁRT|B1|❤️|We had to learn the poem by heart.
+give me a hand|segíts egy kicsit|GIV MÍ Ö HEND|A2|🤝|Can you give me a hand with this box?
+all ears|csupa fül|ÓL ÍRZ|A2|👂|Tell me, I'm all ears.
+change your mind|meggondolja magát|CSÉJNDZS JOR MÁJND|A2|🔄|I've changed my mind, I'll have tea.
+on foot|gyalog|ON FUT|A2|🦶|We went to school on foot.
+by hand|kézzel|BÁJ HEND|A2|✋|This bag was made by hand.
+face to face|szemtől szemben|FÉJSZ TU FÉJSZ|A2|👥|Let's talk face to face.
+heart of gold|aranyszív|HÁRT OV GÓLD|A2|💛|My aunt has a heart of gold.
+keep an eye out|figyel, résen van|KÍP ÖN ÁJ AUT|A2|👀|Keep an eye out for a taxi.
+head over heels|fülig szerelmes|HED ÓVER HÍLZ|A2|😍|He's head over heels in love with her.
 `;

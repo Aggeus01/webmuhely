@@ -31,4 +31,14 @@ like two peas in a pod|mint két tojás|LÁJK TÚ PÍZ IN Ö POD|B1|🫛|The twi
 couch potato|kanapén heverésző ember|KAUCS PÖTÉJTÓ|B1|🛋️|Stop being a couch potato and go outside!
 packed like sardines|össze vannak zsúfolva, mint a heringek|PEKT LÁJK SZÁRDÍNZ|B1|🐟|We were packed like sardines on the bus.
 have a sweet tooth|édesszájú|HEV Ö SZVÍT TÚTH|B1|🍬|My dad has a sweet tooth, he loves cakes.
+my cup of tea|az én világom|MÁJ KAP OV TÍ|A2|🍵|Football isn't my cup of tea.
+full of beans|tele energiával|FUL OV BÍNZ|A2|🫘|The kids are full of beans today.
+as cool as a cucumber|hidegvérű|EZ KÚL EZ Ö KJÚKAMBER|A2|🥒|She was as cool as a cucumber in the exam.
+the top banana|a főnök|DZÖ TOP BÖNÁNÖ|A2|🍌|He's the top banana here.
+bread and butter|alap, megélhetés|BRED END BATER|A2|🍞|Cooking is his bread and butter.
+egg on your face|leégés, szégyen|EG ON JOR FÉJSZ|A2|🥚|He was wrong and had egg on his face.
+as sweet as honey|édes, mint a méz|EZ SZVÍT EZ HANI|A2|🍯|Her little girl is as sweet as honey.
+apple of my eye|a szemem fénye|EPL OV MÁJ ÁJ|A2|🍎|My grandson is the apple of my eye.
+as easy as ABC|pofonegyszerű|EZ ÍZI EZ É BÍ SZÍ|A2|🔤|This game is as easy as ABC.
+cheesy smile|erőltetett mosoly|CSÍZI SZMÁJL|A2|😁|Give me a big cheesy smile for the photo!
 `;

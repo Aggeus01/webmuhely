@@ -32,4 +32,13 @@ neighbourhood|környék|NÉJBÖRHUD|B1|🏘️|It's a quiet neighbourhood.
 doorbell|csengő|DORBEL|B1|🔔|Someone rang the doorbell.
 fence|kerítés|FENSZ|B1|🚧|There's a fence between our gardens.
 gossip|pletykál|GOSZIP|B1|🗣️|The neighbours love to gossip.
+neighbour|szomszéd|NÉJBÖR|A2|🏡|Our neighbour is very kind.
+quiet|csendes|KVÁJÖT|A2|🤫|Please be quiet after ten.
+next door|a szomszédban|NEKSZT DÓR|A2|🚪|She lives next door.
+help|segít|HELP|A2|🤝|My neighbour helps me with shopping.
+dog|kutya|DOG|A2|🐕|The neighbour's dog barks all night.
+garden|kert|GÁRDÖN|A2|🌷|Our gardens are next to each other.
+party|buli|PÁRTI|A2|🎉|The neighbours had a party.
+music|zene|MJÚZIK|A2|🎵|Their music is too loud.
+key|kulcs|KÍ|A2|🔑|The neighbour has our spare key.
 `;

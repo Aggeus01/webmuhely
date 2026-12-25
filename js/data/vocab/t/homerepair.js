@@ -26,4 +26,11 @@ leak|szivárgás, szivárog|LÍK|B1|💧|There's a leak under the sink.
 plumber|vízvezeték-szerelő|PLAMER|B1|🔧|We need to call a plumber.
 electrician|villanyszerelő|ILEKTRISÖN|B1|💡|The electrician fixed the lights.
 drill|fúró, fúr|DRIL|B1|🛠️|Can I borrow your drill?
+tap|csap|TEP|A2|🚰|The tap is dripping.
+bulb|izzó|BALB|A2|💡|Can you change the bulb?
+broken|törött, elromlott|BRÓKÖN|A2|💔|The window is broken.
+toolbox|szerszámosláda|TÚLBOKSZ|A2|🧰|The hammer is in the toolbox.
+screwdriver|csavarhúzó|SZKRÚDRÁJVER|A2|🪛|I need a screwdriver.
+ladder|létra|LEDER|A2|🪜|Hold the ladder, please.
+nail|szög|NÉJL|A2|📌|Hit the nail with the hammer.
 `;

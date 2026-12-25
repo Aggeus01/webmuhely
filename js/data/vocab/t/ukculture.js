@@ -22,4 +22,10 @@ Guy Fawkes|Guy Fawkes (összeesküvő)|GÁJ FÓKSZ|B2|🎭|Guy Fawkes tried to b
 pantomime|karácsonyi vígjátékos mesejáték|PENTÖMÁJM|B2|🎭|Kids love the Christmas pantomime.
 the Highlands|a skót felföld|DZSE HÁJLÖNDZ|B1|🏔️|We went hiking in the Highlands.
 a cup of tea solves everything|egy csésze tea mindent megold|E KAP OV TÍ SZOLVZ EVRISZING|B1|🫖|Don't worry, a cup of tea solves everything.
+tea|tea|TÍ|A2|🍵|The British drink a lot of tea.
+pub|kocsma|PAB|A2|🍺|Let's go to the pub.
+queue|sorban állás, sor|KJÚ|A2|🧍|Always wait in the queue!
+football|foci|FUTBÓL|A2|⚽|Football is very popular in England.
+weather|időjárás|VEDZER|A2|🌦️|British people love to talk about the weather.
+bus|busz|BASZ|A2|🚌|London buses are red.
 `;

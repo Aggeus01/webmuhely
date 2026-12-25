@@ -44,4 +44,10 @@ hot – heat – heater|forró – hő – fűtőtest|HOT HÍT HÍTÖ|B1|🔗|Tu
 weigh – weight – weighty|mér (súlyt) – súly – súlyos|VÉJ VÉJT VÉJTI|B2|🔗|How much do you weigh? I've put on weight.
 fly – flight – flyer|repül – repülés/járat – szórólap|FLÁJ FLÁJT FLÁJÖ|B1|🔗|Our flight leaves at six.
 think – thought – thoughtful|gondol – gondolat – figyelmes|TINK TÓT TÓTFUL|B1|🔗|That was a thoughtful present.
+teach – teacher|tanít – tanár|TÍCS – TÍCSER|A2|👩‍🏫|My mother teaches. She's a teacher.
+sing – singer|énekel – énekes|SZING – SZINGER|A2|🎤|He sings well. He's a singer.
+play – player|játszik – játékos|PLÉJ – PLÉJER|A2|⚽|She plays football. She's a player.
+dance – dancer|táncol – táncos|DÁNSZ – DÁNSZER|A2|💃|He dances. He's a dancer.
+drive – driver|vezet – sofőr|DRÁJV – DRÁJVER|A2|🚗|She drives a bus. She's a driver.
+write – writer|ír – író|RÁJT – RÁJTER|A2|✍️|He writes books. He's a writer.
 `;

@@ -30,4 +30,5 @@ Is there a word for ...?|Van szó arra, hogy ...?|IZ DZER Ö VÖRD FOR|B1|🔤|I
 How do you pronounce this?|Hogy kell ezt kiejteni?|HAU DU JU PRONAUNSZ DZISZ|B1|🗣️|How do you pronounce this word?
 Can I use a dictionary?|Használhatok szótárt?|KEN ÁJ JÚZ Ö DIKSÖNÖRI|B1|📖|Can I use a dictionary in the test?
 When is the deadline?|Mikor a határidő?|VEN IZ DZÖ DEDLÁJN|B1|📅|When is the deadline for the essay?
+Can I borrow a pen?|Kölcsönkérhetek egy tollat?|KEN ÁJ BORÓ Ö PEN|A2|🖊️|Sorry, can I borrow a pen?
 `;

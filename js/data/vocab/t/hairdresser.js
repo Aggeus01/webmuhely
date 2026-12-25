@@ -22,4 +22,5 @@ hair dryer|hajszárító|HER DRÁJÖ|A2|💨|Can I borrow your hair dryer?
 hair gel|hajzselé|HER DZSEL|B1|🧴|He uses too much hair gel.
 It looks great, thank you.|Nagyon jól néz ki, köszönöm.|IT LUKSZ GRÉJT TENK JÚ|A2|😊|Wow, it looks great, thank you.
 barber|férfifodrász, borbély|BÁRBÖ|B1|💈|I go to the barber once a month.
+haircut|hajvágás|HERKAT|A2|💇|I need a haircut.
 `;

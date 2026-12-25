@@ -30,4 +30,7 @@ perfume|parfüm|PÖRFJÚM|B1|🌸|What perfume are you wearing?
 plasters|sebtapaszok|PLÁSZTERZ|B1|🩹|Keep some plasters in your bag.
 floss|fogselyem|FLOSZ|B1|🦷|Floss your teeth every day.
 moisturiser|hidratáló krém|MOJSZCSÖRÁJZER|B1|🧴|Use a moisturiser after washing.
+mirror|tükör|MIRER|A2|🪞|Look in the mirror.
+cream|krém|KRÍM|A2|🧴|Put some cream on your hands.
+brush|kefe|BRAS|A2|🪥|Where's my brush?
 `;

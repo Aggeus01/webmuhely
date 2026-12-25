@@ -40,4 +40,9 @@ I'd say that ...|Azt mondanám, hogy ...|ÁJD SZÉJ DZSET|B1|💬|I'd say that t
 The way I see it, ...|Ahogy én látom, ...|DZSE VÉJ ÁJ SZÍ IT|B2|👓|The way I see it, we have no choice.
 I'm in two minds about it.|Nem tudok dönteni.|ÁJM IN TÚ MÁJNDZ EBAUT IT|C1|⚖️|I'm in two minds about accepting the job.
 Personally, I prefer ...|Én személy szerint jobban szeretem ...|PÖRSZNELI ÁJ PRIFÖR|B1|🙋|Personally, I prefer the countryside.
+I think so.|Szerintem igen.|ÁJ TINK SZÓ|A2|👍|Is it a good film? I think so.
+I don't think so.|Szerintem nem.|ÁJ DÓNT TINK SZÓ|A2|👎|Will it rain? I don't think so.
+I'm not sure.|Nem vagyok benne biztos.|ÁJM NOT SÚR|A2|🤷|Is he coming? I'm not sure.
+Me too.|Én is.|MÍ TÚ|A2|🙋|I love chocolate. – Me too!
+Me neither.|Én sem.|MÍ NÁJDZER|A2|🙅|I don't like fish. – Me neither.
 `;

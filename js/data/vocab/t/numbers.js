@@ -139,4 +139,9 @@ prolonged|elhúzódó|PRÖLONGD|C1|⏳|A prolonged period of drought.
 intermittent|szakaszos, időnként jelentkező|INTERMITÖNT|C1|🔁|Intermittent rain.
 simultaneously|egyidejűleg|SZIMÖLTÉJNIÖSZLI|C1|⏯️|They spoke simultaneously.
 henceforth|mostantól fogva|HENSZFÓRSZ|C1|➡️|Henceforth, all meetings will be online.
+plus|meg, plusz|PLASZ|A2|➕|Two plus two is four.
+minus|mínusz|MÁJNÖSZ|A2|➖|Ten minus three is seven.
+zero|nulla|ZÍRÓ|A2|0️⃣|The temperature is zero today.
+fourteen|tizennégy|FORTÍN|A2|🔢|My son is fourteen.
+eighty|nyolcvan|ÉJTI|A2|🔢|My grandma is eighty.
 `;

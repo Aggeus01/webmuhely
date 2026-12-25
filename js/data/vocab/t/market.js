@@ -29,4 +29,12 @@ seller|eladó|SZELER|B1|🧑‍🌾|The seller gave us a discount.
 vendor|árus|VENDER|B1|🧑‍🌾|The vendor sold us fresh bread.
 customer|vevő|KASZTÖMER|B1|🛍️|The stall had lots of customers.
 cheap|olcsó|CSÍP|B1|💲|Vegetables are cheap at the market.
+vegetables|zöldségek|VEDZSTÖBLZ|A2|🥦|The vegetables at the market are fresh.
+fruit|gyümölcs|FRÚT|A2|🍎|I buy fruit at the market.
+kilo|kiló|KÍLÓ|A2|⚖️|A kilo of tomatoes, please.
+price|ár|PRÁJSZ|A2|🏷️|The prices are good here.
+flowers|virágok|FLAUERZ|A2|💐|She sells flowers at the market.
+honey|méz|HANI|A2|🍯|This honey is from a local farm.
+cheese|sajt|CSÍZ|A2|🧀|We bought some cheese.
+eggs|tojások|EGZ|A2|🥚|Six eggs, please.
 `;

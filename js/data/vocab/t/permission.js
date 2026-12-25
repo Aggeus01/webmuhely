@@ -22,4 +22,7 @@ Please don't touch.|Kérjük, ne nyúljon hozzá.|PLÍZ DÓNT TACS|A2|🖐️|Pl
 Would it be possible to ...?|Lehetséges lenne, hogy ...?|VUD IT BÍ POSZIBL TU|B2|🤔|Would it be possible to change rooms?
 Not at all.|Egyáltalán nem (bánom).|NOT ET ÓL|B1|😊|"Do you mind?" "Not at all."
 No way!|Szó sem lehet róla!|NÓ VÉJ|A2|🙅|"Can I borrow your car?" "No way!"
+Can I ...?|...hatok?|KEN ÁJ|A2|🙋|Can I sit here?
+Sorry, you can't.|Sajnálom, nem lehet.|SZORI JU KÁNT|A2|🙅|Sorry, you can't take photos here.
+Is it OK if ...?|Rendben van, ha ...?|IZ IT ÓKÉJ IF|A2|🙋|Is it OK if I open the window?
 `;

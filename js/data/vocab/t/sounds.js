@@ -22,4 +22,10 @@ snore|horkol|SZNÓR|B1|😴|My husband snores.
 pop|pukkanás|POP|B1|🎈|The balloon went pop.
 sizzle|sercegés|SZIZL|C1|🥓|The sizzle of bacon in the pan.
 clap|taps|KLEP|A2|👏|A clap of thunder.
+noise|zaj|NOJZ|A2|🔊|What's that noise?
+loud|hangos|LAUD|A2|📢|The music is too loud.
+quiet|halk, csendes|KVÁJÖT|A2|🤫|Be quiet, the baby is sleeping.
+bark|ugat|BÁRK|A2|🐕|The dog barks at night.
+sing|énekel|SZING|A2|🎤|The birds sing in the morning.
+shout|kiabál|SAUT|A2|📣|Don't shout!
 `;

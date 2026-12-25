@@ -33,4 +33,9 @@ exam|vizsga|IGZEM|B1|📄|The exam is next Monday.
 locker|szekrény (iskolai)|LOKER|B1|🔐|I left my books in my locker.
 grade|jegy, osztály|GRÉJD|B1|🅰️|She got a good grade in English.
 playground|iskolaudvar, játszótér|PLÉJGRAUND|B1|🛝|The kids played in the playground.
+pupil|tanuló|PJÚPL|A2|🧒|There are 25 pupils in my class.
+lesson|tanóra|LESZÖN|A2|📚|The English lesson starts at eight.
+teacher|tanár|TÍCSER|A2|👩‍🏫|Our teacher is very nice.
+holidays|szünet, vakáció|HOLIDÉJZ|A2|🏖️|The summer holidays start in June.
+test|dolgozat|TESZT|A2|📝|We have a maths test tomorrow.
 `;

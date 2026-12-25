@@ -22,4 +22,11 @@ vintage|vintage, régi stílusú|VINTIDZS|B2|📻|A vintage leather jacket.
 fashion victim|divatmajom|FESN VIKTIM|C1|🤡|He's a total fashion victim.
 dress code|öltözködési szabály|DRESZ KÓD|B2|📜|The dress code is smart casual.
 look good on|jól áll valakin|LUK GUD ON|A2|👌|That hat looks good on you.
+dress|ruha|DRESZ|A2|👗|She bought a new dress.
+jeans|farmer|DZSÍNZ|A2|👖|I usually wear jeans.
+style|stílus|SZTÁJL|A2|😎|I like your style.
+modern|modern|MODERN|A2|🆕|She wears modern clothes.
+cool|menő|KÚL|A2|🕶️|Those trainers are really cool.
+shop|bolt|SOP|A2|🏬|Let's go to the clothes shop.
+skirt|szoknya|SZKÖRT|A2|👗|She's wearing a blue skirt.
 `;

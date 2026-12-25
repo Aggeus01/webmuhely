@@ -83,4 +83,9 @@ head of state|államfő|HED OV SZTÉJT|C1|👔|The head of state.
 summit|csúcstalálkozó|SZAMIT|C1|🤝|An EU summit.
 negotiation|tárgyalás|NIGÓSIÉJSÖN|B2|💬|Peace negotiations.
 spokesperson|szóvivő|SZPÓKSZPÖRSZN|C1|🎙️|A government spokesperson.
+queen|királynő|KVÍN|A2|👸|The queen gave a speech.
+news|hírek|NJÚZ|A2|📰|I watch the news every evening.
+city hall|városháza|SZITI HÓL|A2|🏛️|The mayor works in the city hall.
+vote for|szavaz valakire|VÓT FOR|A2|🗳️|Who did you vote for?
+army|hadsereg|ÁRMI|A2|🪖|Her brother is in the army.
 `;

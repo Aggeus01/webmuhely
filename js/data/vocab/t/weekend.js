@@ -29,4 +29,5 @@ have friends over|vendégül látja a barátait|HEV FRENDZ ÓVER|B1|🏠|We're h
 spend time with family|a családdal tölti az időt|SZPEND TÁJM VIDZ FEMILI|B1|👨‍👩‍👧|I like to spend time with my family at weekends.
 go hiking|túrázni megy|GÓ HÁJKING|B1|🥾|We often go hiking in the hills on Sundays.
 run errands|elintézi a dolgait|RAN ERÖNDZ|B1|🛒|I usually run errands on Saturday morning.
+Saturday|szombat|SZETÖRDÉJ|A2|📅|What are you doing on Saturday?
 `;

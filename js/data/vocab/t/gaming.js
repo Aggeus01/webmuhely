@@ -27,4 +27,8 @@ complete a level|teljesít egy pályát|KOMPLÍT Ö LEVL|B1|🏁|I finally compl
 multiplayer|többjátékos|MALTIPLÉJER|B1|👥|We played a multiplayer game online.
 joystick|botkormány|DZSOJSZTIK|B1|🕹️|The joystick doesn't work.
 avatar|avatár, figura|EVÖTÁR|B1|👾|You can choose your avatar.
+win|nyer|VIN|A2|🏆|I always win this game.
+lose|veszít|LÚZ|A2|😞|We lost the game.
+play|játszik|PLÉJ|A2|🎮|Do you want to play?
+team|csapat|TÍM|A2|👥|We're on the same team.
 `;

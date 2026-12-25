@@ -28,4 +28,8 @@ syrup|szirup|SZIRÖP|B1|🍯|Take this cough syrup.
 ointment|kenőcs|OJNTMÖNT|B1|🧴|Put the ointment on twice a day.
 drops|cseppek|DROPSZ|B1|💧|I need eye drops.
 thermometer|lázmérő|TERMOMITER|B1|🌡️|Have you got a thermometer?
+medicine|gyógyszer|MEDSZIN|A2|💊|Take this medicine twice a day.
+pills|tabletták|PILZ|A2|💊|I need some pills for my headache.
+headache|fejfájás|HEDÉJK|A2|🤕|I've got a terrible headache.
+cough|köhögés|KOF|A2|😷|Have you got anything for a cough?
 `;

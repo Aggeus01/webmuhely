@@ -22,4 +22,8 @@ embroidery|hímzés|IMBROJDÖRI|B2|🧵|Kalocsa embroidery has bright flowers.
 wine region|borvidék|VÁJN RÍDZSÖN|B1|🍷|Tokaj is a famous wine region.
 Hungarian is hard to learn.|A magyart nehéz megtanulni.|HANGERIÖN IZ HÁRD TU LÖRN|A2|🗣️|Many foreigners say Hungarian is hard to learn.
 I'm from Hungary.|Magyarországról jöttem.|ÁJM FROM HANGÖRI|A1|👋|Hi, I'm Anna. I'm from Hungary.
+goulash|gulyás|GÚLES|A2|🍲|Goulash is a famous Hungarian dish.
+paprika|pirospaprika|PEPRIKÖ|A2|🌶️|We put paprika in almost everything.
+Budapest|Budapest|BÚDÖPEST|A2|🏙️|Budapest is the capital of Hungary.
+forint|forint|FORINT|A2|💵|The Hungarian money is the forint.
 `;

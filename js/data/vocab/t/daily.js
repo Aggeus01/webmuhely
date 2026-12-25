@@ -136,4 +136,6 @@ do the ironing|vasal|DÚ DZI ÁJENING|B1|🧺|I do the ironing on Sundays.
 stay up late|sokáig fennmarad|SZTÉJ AP LÉJT|B1|🌙|I stayed up late watching films.
 daydream|álmodozik|DÉJDRÍM|B2|💭|Stop daydreaming!
 to-do list|teendőlista|TU DÚ LISZT|B1|📝|I make a to-do list every day.
+breakfast|reggeli|BREKFESZT|A2|🍳|I have breakfast at seven.
+shower|zuhany|SAUER|A2|🚿|I have a shower every morning.
 `;

@@ -22,4 +22,11 @@ changing room|öltöző|CSÉJNDZSING RÚM|A2|🚪|The changing rooms are downsta
 yoga class|jógaóra|JÓGÖ KLÁSZ|A2|🧘|I've joined a yoga class.
 burn calories|kalóriát éget|BÖRN KELÖRIZ|B1|🔥|Swimming burns a lot of calories.
 sore muscles|izomláz|SZÓR MASZLZ|B1|😣|I've got sore muscles from yesterday.
+exercise|gyakorlat, edz|EKSZÖSZÁJZ|A2|🏋️|Do this exercise ten times.
+weights|súlyok|VÉJTSZ|A2|🏋️|He lifts weights every day.
+fitness|erőnlét|FITNISZ|A2|💪|Swimming is good for your fitness.
+trainer|edző|TRÉJNER|A2|🧑‍🏫|My trainer is very strict.
+mat|matrac (tornához)|MET|A2|🧘|Bring your yoga mat.
+towel|törölköző|TAUÖL|A2|🧺|Don't forget your towel.
+bike|szobabicikli, bicikli|BÁJK|A2|🚲|I ride the exercise bike for twenty minutes.
 `;

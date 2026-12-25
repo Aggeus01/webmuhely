@@ -23,4 +23,8 @@ photo album|fényképalbum|FÓTÓ ELBÖM|A2|📔|Grandma showed us her photo alb
 print|kinyomtat; nyomat|PRINT|A2|🖨️|I want to print this photo.
 memory card|memóriakártya|MEMÖRI KÁRD|B1|💾|The memory card is full.
 snapshot|pillanatfelvétel|SZNEPSOT|B1|📸|Here's a snapshot from our holiday.
+picture|kép|PIKCSER|A2|🖼️|Can you take a picture of us?
+smile|mosolyog|SZMÁJL|A2|😁|Smile for the camera!
+phone|telefon|FÓN|A2|📱|I take photos with my phone.
+photo|fotó|FÓTÓ|A2|📸|This is a nice photo of you.
 `;

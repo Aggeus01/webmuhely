@@ -32,4 +32,11 @@ superstar|szupersztár|SZÚPERSZTÁR|B1|🌟|She became a superstar overnight.
 premiere|bemutató, premier|PREMIER|B1|🎬|The stars arrived at the premiere.
 idol|bálvány, példakép|ÁJDL|B1|💖|He was my idol when I was young.
 bodyguard|testőr|BODIGÁRD|B1|🕶️|The singer always has a bodyguard.
+popular|népszerű|POPJULER|A2|👍|She's very popular with teenagers.
+star|sztár|SZTÁR|A2|⭐|He's a big star in India.
+photo|fotó|FÓTÓ|A2|📸|Can I take a photo with you?
+show|műsor|SÓ|A2|📺|She has her own TV show.
+music|zene|MJÚZIK|A2|🎵|I love his music.
+dancer|táncos|DÁNSZER|A2|💃|She's a famous dancer.
+rockstar|rocksztár|ROKSZTÁR|A2|🎸|He lives like a rockstar.
 `;

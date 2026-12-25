@@ -30,4 +30,12 @@ discount|kedvezmény|DISZKAUNT|B1|🏷️|There's a 20% discount today.
 website|weboldal|VEBSZÁJT|B1|🌐|I ordered it on their website.
 order|rendelés, rendel|ORDER|B1|📝|My order hasn't arrived yet.
 courier|futár|KURIER|B1|🚚|The courier left it at the door.
+buy|vesz|BÁJ|A2|🛒|I buy most things online.
+price|ár|PRÁJSZ|A2|🏷️|Compare the prices first.
+size|méret|SZÁJZ|A2|📏|What size do you need?
+send|küld|SZEND|A2|📦|They will send it tomorrow.
+return|visszaküld|RITÖRN|A2|↩️|I returned the shoes because they were too small.
+pay|fizet|PÉJ|A2|💳|You can pay by card.
+online|online, az interneten|ONLÁJN|A2|🌐|I ordered it online.
+cart|kosár (webshop)|KÁRT|A2|🛒|Your cart is empty.
 `;

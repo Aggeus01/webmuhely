@@ -24,4 +24,8 @@ Could you lend me some money?|Kölcsönadnál egy kis pénzt?|KUD JÚ LEND MÍ S
 Don't mention it.|Szóra sem érdemes.|DÓNT MENSN IT|B1|🙂|"Thanks!" "Don't mention it."
 Would it be possible to ...?|Lehetséges lenne ...?|VUD IT BÍ POSZIBL TU|B1|❓|Would it be possible to change my room?
 Could you give me a hand with ...?|Tudnál segíteni ...ban?|KUD JU GIV MÍ Ö HEND VIDZ|B1|🤝|Could you give me a hand with these boxes?
+Can you help me?|Tudsz segíteni?|KEN JU HELP MÍ|A2|🙋|Can you help me, please?
+Can I have ...?|Kérhetek ...?|KEN ÁJ HEV|A2|☕|Can I have a coffee, please?
+Please wait.|Kérlek, várj.|PLÍZ VÉJT|A2|✋|Please wait here.
+Can you open the door?|Kinyitnád az ajtót?|KEN JU ÓPEN DZÖ DÓR|A2|🚪|Can you open the door, please?
 `;

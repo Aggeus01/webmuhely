@@ -56,4 +56,7 @@ remind|emlékeztet|RIMÁJND|B1|⏰|Remind me tomorrow.
 suppose|feltételez, gondol|SZÖPÓZ|B1|🤔|I suppose you're right.
 expect|elvár, számít|IKSZPEKT|B1|⏳|I expect him at five.
 figure out|kitalál, rájön|FIGER AUT|B2|🧩|I can't figure it out.
+dream|álom, álmodik|DRÍM|A2|💭|I had a strange dream.
+clever|okos|KLEVER|A2|🧠|She's very clever.
+brain|agy|BRÉJN|A2|🧠|Use your brain!
 `;

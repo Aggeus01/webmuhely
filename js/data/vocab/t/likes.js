@@ -23,4 +23,11 @@ I loathe ...|Gyűlölöm ...|ÁJ LÓDZS|C1|😤|I loathe ironing.
 It's right up my street.|Pont nekem való.|ITSZ RÁJT AP MÁJ SZTRÍT|C1|🎯|A cooking holiday? It's right up my street!
 Do you like ...?|Szereted ...?|DU JÚ LÁJK|A1|❓|Do you like dancing?
 I'm not a big fan of ...|nem vagyok nagy rajongója ...nak|ÁJM NOT Ö BIG FEN OV|B1|👎|I'm not a big fan of horror films.
+I like ...|Szeretem ...|ÁJ LÁJK|A2|👍|I like pizza.
+I love it!|Imádom!|ÁJ LAV IT|A2|😍|This song? I love it!
+It's great!|Nagyszerű!|ITSZ GRÉJT|A2|🤩|The film? It's great!
+It's boring.|Unalmas.|ITSZ BÓRING|A2|🥱|This game is boring.
+My favourite is ...|A kedvencem a ...|MÁJ FÉJVÖRIT IZ|A2|⭐|My favourite colour is blue.
+I like it a lot.|Nagyon tetszik.|ÁJ LÁJK IT Ö LOT|A2|💯|Your new bag? I like it a lot.
+I don't mind.|Nekem mindegy.|ÁJ DÓNT MÁJND|A2|🤷|Tea or coffee? I don't mind.
 `;

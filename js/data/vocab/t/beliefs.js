@@ -47,4 +47,7 @@ holy|szent|HÓLI|B1|✨|The Holy Bible.
 cross|kereszt|KROSZ|A2|✝️|A wooden cross.
 fasting|böjt|FÁSZTING|B2|🍽️|Fasting during Lent.
 confession|gyónás; vallomás|KONFESÖN|C1|🙏|He made a confession.
+Easter|húsvét|ÍSZTER|A2|🐣|We paint eggs at Easter.
+prayer|ima|PRER|A2|🙏|She says a prayer every night.
+candle|gyertya|KENDL|A2|🕯️|We lit a candle in the church.
 `;

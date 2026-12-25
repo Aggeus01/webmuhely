@@ -28,4 +28,9 @@ frozen|fagyasztott|FRÓZÖN|B1|🧊|Frozen food is at the back.
 shelf|polc|SELF|B1|🗄️|The bread is on the top shelf.
 bakery|pékáru részleg|BÉJKÖRI|B1|🥖|The bakery is next to the entrance.
 dairy|tejtermék|DERI|B1|🥛|Milk and cheese are in the dairy aisle.
+bread|kenyér|BRED|A2|🍞|Can you get some bread?
+milk|tej|MILK|A2|🥛|We need milk.
+bag|szatyor|BEG|A2|🛍️|Do you need a bag?
+till|kassza|TIL|A2|🧾|Pay at the till.
+cheap|olcsó|CSÍP|A2|💲|This shop is cheap.
 `;

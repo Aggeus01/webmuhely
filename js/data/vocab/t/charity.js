@@ -23,4 +23,14 @@ selfless|önzetlen|SZELFLESZ|C1|💞|A selfless act.|selfish
 lend a helping hand|segítő kezet nyújt|LEND E HELPING HEND|B2|🤝|Everyone lent a helping hand.
 good cause|nemes cél|GUD KÓZ|B1|🎗️|It's for a good cause.
 generous|nagylelkű|DZSENERÖSZ|B1|💝|Thank you, that's very generous.
+help|segít, segítség|HELP|A2|🤝|We want to help poor children.
+money|pénz|MANI|A2|💰|They collected money for the hospital.
+give|ad|GIV|A2|🎁|Give your old toys to children in need.
+clothes|ruhák|KLÓDZ|A2|👕|We gave our old clothes to charity.
+food|étel, élelmiszer|FÚD|A2|🍞|They give food to homeless people.
+poor|szegény|PÓR|A2|🪙|The money helps poor families.
+collect|gyűjt|KÖLEKT|A2|🫙|We collected money at school.
+kind|kedves|KÁJND|A2|💗|That's very kind of you.
+toys|játékok|TOJZ|A2|🧸|The children got new toys.
+hospital|kórház|HOSZPITL|A2|🏥|The money will go to the children's hospital.
 `;

@@ -22,4 +22,7 @@ eye contact|szemkontaktus|ÁJ KONTEKT|B1|👀|Make eye contact with the audience
 rehearse|begyakorol|RIHÖRSZ|B2|🔁|Rehearse your presentation several times.
 audience|közönség|ÓDIENSZ|B1|👥|The audience loved it.
 Let me introduce myself.|Hadd mutatkozzam be.|LET MÍ INTRÖDJÚSZ MÁJSZELF|A2|👋|Good morning. Let me introduce myself.
+Good morning, everyone.|Jó reggelt mindenkinek.|GUD MORNING EVRIVAN|A2|👋|Good morning, everyone. My name is Kata.
+Thank you for listening.|Köszönöm a figyelmet.|TENK JU FOR LISZNING|A2|🙏|That's all. Thank you for listening.
+This is my first slide.|Ez az első diám.|DZISZ IZ MÁJ FÖRSZT SZLÁJD|A2|🖥️|OK, this is my first slide.
 `;

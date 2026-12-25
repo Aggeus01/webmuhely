@@ -84,4 +84,7 @@ ecological footprint|ökológiai lábnyom|ÍKOLODZSIKL FUTPRINT|C1|👣|Reduce y
 climate crisis|klímaválság|KLÁJMIT KRÁJSZISZ|B2|🌡️|The climate crisis is urgent.
 extreme weather|szélsőséges időjárás|IKSZTRÍM VEDZER|B2|🌪️|Extreme weather events.
 waste disposal|hulladékkezelés|VÉJSZT DISZPÓZL|C1|🚛|Waste disposal costs money.
+tree|fa|TRÍ|A2|🌳|We planted a tree at school.
+clean|tiszta|KLÍN|A2|🧼|Keep the park clean.
+dirty|piszkos|DÖRTI|A2|💩|The river is very dirty.
 `;

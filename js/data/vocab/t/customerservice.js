@@ -22,4 +22,12 @@ escalate|feljebb visz (ügyet)|ESZKÖLÉJT|C1|⬆️|I'll escalate your complain
 within 24 hours|24 órán belül|VIDZSIN TVENTI FÓR AUÖZ|B1|⏰|We'll reply within 24 hours.
 Have a nice day!|További szép napot!|HEV E NÁJSZ DÉJ|A1|🌞|Thank you for calling. Have a nice day!
 I'll get back to you.|Visszajelzek.|ÁJL GET BEK TU JÚ|B1|🔙|I'll get back to you tomorrow.
+Can I help you?|Segíthetek?|KEN ÁJ HELP JU|A2|🙋|Good morning. Can I help you?
+Just a moment, please.|Egy pillanat.|DZSASZT Ö MÓMÖNT PLÍZ|A2|⏳|Just a moment, please. I'll check.
+What's your name, please?|Mi a neve?|VOTSZ JOR NÉJM PLÍZ|A2|📇|What's your name, please?
+Sorry about that.|Elnézést ezért.|SZORI ÖBAUT DZET|A2|🙏|Sorry about that, I'll change it.
+Here you are.|Tessék.|HÍR JU ÁR|A2|🤲|Here you are, your receipt.
+Can you spell that?|Betűzné?|KEN JU SZPEL DZET|A2|🔤|Can you spell that, please?
+receipt|nyugta|RISZÍT|A2|🧾|Do you have the receipt?
+manager|vezető|MENIDZSER|A2|👔|I'll get the manager.
 `;

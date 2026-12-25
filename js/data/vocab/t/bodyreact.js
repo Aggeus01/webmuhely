@@ -32,4 +32,10 @@ stretch|nyújtózkodik|SZTRECS|B1|🙆|He stretched and got out of bed.
 nod|bólint|NOD|B1|🙂|He nodded and smiled.
 scratch|vakar|SZKRECS|B1|🤚|Stop scratching your arm.
 tremor|remegés|TREMER|B1|🫨|I felt a tremor in my hands.
+cry|sír|KRÁJ|A2|😢|The baby started to cry.
+laugh|nevet|LÁF|A2|😂|We laughed all night.
+smile|mosolyog|SZMÁJL|A2|😊|She smiled at me.
+shout|kiabál|SAUT|A2|📢|Don't shout, I can hear you.
+breathe|lélegzik|BRÍDZ|A2|🌬️|Breathe slowly and relax.
+scream|sikít|SZKRÍM|A2|😱|The children screamed with joy.
 `;

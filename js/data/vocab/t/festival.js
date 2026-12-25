@@ -28,4 +28,9 @@ street party|utcabál|SZTRÍT PÁRTI|B1|🎉|The whole town came to the street p
 festival|fesztivál|FESZTIVL|B1|🎪|The festival lasts three days.
 band|együttes|BEND|B1|🎸|My favourite band is playing tonight.
 concert|koncert|KONSZERT|B1|🎶|The concert was amazing.
+music|zene|MJÚZIK|A2|🎵|The music was so loud.
+ticket|jegy|TIKIT|A2|🎫|Have you got your ticket?
+dance|táncol|DÁNSZ|A2|💃|We danced all night.
+singer|énekes|SZINGER|A2|🎤|The singer was great.
+tent|sátor|TENT|A2|⛺|We slept in a tent at the festival.
 `;
