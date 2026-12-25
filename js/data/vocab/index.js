@@ -374,6 +374,18 @@ export const VOCAB_GROUPS = [
         { id: 'mining', name: 'Bányászat, nyersanyagok', emoji: '⛏️' },
         { id: 'gamedev', name: 'Játékfejlesztés', emoji: '🎮' },
     ] },
+    { group: 'Igék jelentéscsoportok szerint', items: [
+        { id: 'lookverbs', name: 'Nézni: stare, glance…', emoji: '👀' },
+        { id: 'speakverbs', name: 'Mondani: mutter, yell…', emoji: '🗣️' },
+        { id: 'walkverbs', name: 'Menni: stroll, rush…', emoji: '🚶' },
+        { id: 'eatverbs', name: 'Enni, inni: nibble, gulp…', emoji: '🍽️' },
+        { id: 'holdverbs', name: 'Fogni: grab, squeeze…', emoji: '✊' },
+        { id: 'cutverbs', name: 'Vágni, törni: slice, smash…', emoji: '🔪' },
+        { id: 'lightverbs', name: 'Fény: glow, flicker…', emoji: '✨' },
+        { id: 'thinkverbs', name: 'Gondolkodni: ponder, assume…', emoji: '🤔' },
+        { id: 'changeverbs', name: 'Változni: shrink, expand…', emoji: '🔄' },
+        { id: 'feelverbs', name: 'Érezni: adore, dread…', emoji: '💗' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
