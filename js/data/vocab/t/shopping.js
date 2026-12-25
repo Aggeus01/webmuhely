@@ -139,4 +139,16 @@ outlet|outlet|AUTLET|B1|🏬|a designer outlet
 click and collect|online rendelés, bolti átvétel|KLIK END KÖLEKT|B2|📦|I used click and collect.
 wish list|kívánságlista|VIS LISZT|A2|📝|my Christmas wish list
 promo code|kuponkód|PRÓMÓ KÓD|B1|🔤|Enter your promo code.
+How much is this?|Mennyibe kerül ez?|HAU MACS IZ DZSISZ|A1|💰|Excuse me, how much is this?
+I'm just looking, thanks.|Csak nézelődöm, köszönöm.|ÁJM DZSASZT LUKING THENKSZ|A2|👀|I'm just looking, thanks.
+Do you have this in a smaller size?|Van ez kisebb méretben?|DÚ JÚ HEV DZSISZ IN Ö SZMÓLER SZÁJZ|A2|👕|Do you have this in a smaller size?
+Can I try it on?|Felpróbálhatom?|KEN ÁJ TRÁJ IT ON|A2|🪞|Can I try it on?
+Where are the changing rooms?|Hol vannak a próbafülkék?|VER ÁR DZSÖ CSÉJNDZSING RÚMZ|A2|🚪|Where are the changing rooms?
+Can I pay by card?|Fizethetek kártyával?|KEN ÁJ PÉJ BÁJ KÁRD|A1|💳|Can I pay by card?
+I'd like to return this.|Szeretném ezt visszahozni.|ÁJD LÁJK TU RITÖRN DZSISZ|B1|↩️|I'd like to return this, it's too small.
+Do you have the receipt?|Megvan a blokk?|DÚ JÚ HEV DZSÖ RISZÍT|A2|🧾|Do you have the receipt?
+It was a real bargain.|Igazi alku volt.|IT VÖZ Ö RIÖL BÁRGIN|B1|🏷️|Only ten pounds, it was a real bargain.
+That's a rip-off!|Ez lehúzás!|DZSETSZ Ö RIP OF|B2|😠|Fifty euros for this? That's a rip-off!
+It's out of stock at the moment.|Jelenleg nincs raktáron.|ITSZ AUT OV SZTOK ET DZSÖ MÓMÖNT|B1|📦|Sorry, it's out of stock at the moment.
+I'll take it.|Megveszem.|ÁJL TÉJK IT|A1|🛍️|It's perfect. I'll take it.
 `;

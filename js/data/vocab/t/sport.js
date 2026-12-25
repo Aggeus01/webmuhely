@@ -220,4 +220,31 @@ ski jump|síugrás|SZKÍ DZSAMP|B1|🎿|a ski jump
 biathlon|biatlon|BÁJETHLON|B2|🎿|the biathlon at the Winter Olympics
 figure skating|műkorcsolya|FIGER SZKÉJTING|B1|⛸️|figure skating
 bobsleigh|bob|BOBSZLÉJ|B2|🛷|the Jamaican bobsleigh team
+corner|szöglet|KORNER|B1|🚩|a corner kick
+linesman|partjelző|LÁJNZMÖN|B2|🚩|The linesman raised his flag.
+injury time|hosszabbítás (sérülés miatt)|INDZSÖRI TÁJM|B2|⏱️|a goal in injury time
+penalty shootout|tizenegyespárbaj|PENÖLTI SÚTAUT|B2|🥅|They won on a penalty shootout.
+cup|kupa|KAP|A2|🏆|the World Cup
+final|döntő|FÁJNL|A2|🏆|the cup final
+semi-final|elődöntő|SZEMI FÁJNL|B1|🥈|They reached the semi-final.
+quarter-final|negyeddöntő|KVORTER FÁJNL|B1|4️⃣|a quarter-final match
+shuttlecock|tollaslabda (labda)|SATLKOK|B2|🏸|hit the shuttlecock
+track|futópálya|TREK|B1|🏃|a running track
+lane|sáv (pályán)|LÉJN|B1|🏊|lane four
+shot put|súlylökés|SOT PUT|B2|🏋️|the shot put
+triple jump|hármasugrás|TRIPL DZSAMP|B2|🦘|the triple jump
+decathlon|tízpróba|DIKETHLON|C1|🔟|an Olympic decathlon
+heptathlon|hétpróba|HEPTETHLON|C1|7️⃣|the women's heptathlon
+snorkelling|búvárpipázás|SZNORKÖLING|B2|🤿|snorkelling in Egypt
+skating|korcsolyázás|SZKÉJTING|A2|⛸️|ice skating
+luge|szánkó (sport)|LÚZS|C2|🛷|Olympic luge
+polo|lópóló|PÓLÓ|B2|🐎|a game of polo
+cricket|krikett|KRIKIT|B1|🏏|a cricket match
+softball|softball|SZOFTBÓL|B2|🥎|a softball team
+lacrosse|lacrosse|LÖKROSZ|C1|🥍|She plays lacrosse.
+snooker|snooker|SZNÚKER|B2|🎱|a snooker player
+billiards|biliárd|BILJÖRDZ|B1|🎱|a game of billiards
+birdie|birdie (golf)|BÖRDI|C2|⛳|a birdie on the 9th hole
+bogey|bogey (golf)|BÓGI|C2|⛳|a bogey on the last hole
+tee|elütőhely (golf)|TÍ|C1|⛳|on the first tee
 `;

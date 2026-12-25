@@ -139,4 +139,14 @@ streaming platform|streamingplatform|SZTRÍMING PLETFORM|B1|📲|a new streaming
 on demand|lekérhető (bármikor)|ON DIMÁND|B2|▶️|films on demand
 catch-up TV|visszanézhető tévé|KECS AP TÍ VÍ|B2|⏪|Watch it on catch-up TV.
 licence fee|előfizetési díj (tévé)|LÁJSZÖNSZ FÍ|C1|💷|the BBC licence fee
+Did you see the news last night?|Láttad tegnap este a híradót?|DID JÚ SZÍ DZSÖ NJÚZ LÁSZT NÁJT|A2|📺|Did you see the news last night?
+It made the headlines.|Bekerült a címlapokra.|IT MÉJD DZSÖ HEDLÁJNZ|B2|📰|The scandal made the headlines.
+Don't believe everything you read online.|Ne higgy el mindent, amit a neten olvasol.|DÓNT BILÍV EVRITHING JÚ RÍD ONLÁJN|B1|💻|Don't believe everything you read online.
+The story went viral.|A történet futótűzként terjedt.|DZSÖ SZTORI VENT VÁJRÖL|B2|🔥|Her video went viral overnight.
+That's fake news.|Ez álhír.|DZSETSZ FÉJK NJÚZ|B1|🚫|Don't share it, that's fake news.
+The press blew it out of proportion.|A sajtó felfújta az ügyet.|DZSÖ PRESZ BLÚ IT AUT OV PRÖPORSÖN|C1|🎈|The press blew it out of proportion.
+She was interviewed on live TV.|Élő adásban interjút készítettek vele.|SÍ VÖZ INTERVJÚD ON LÁJV TÍ VÍ|B1|🎙️|She was interviewed on live TV.
+The article is behind a paywall.|A cikk fizetős.|DZSI ÁRTIKL IZ BIHÁJND Ö PÉJVÓL|C1|🔒|I can't read it, the article is behind a paywall.
+I get my news from podcasts.|A híreket podcastokból szerzem.|ÁJ GET MÁJ NJÚZ FROM PODKÁSZTSZ|B1|🎧|I get my news from podcasts.
+The newspaper issued an apology.|Az újság bocsánatot kért.|DZSÖ NJÚZPÉJPER ISJÚD ÖN ÖPOLÖDZSI|B2|📰|The newspaper issued an apology.
 `;

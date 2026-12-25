@@ -149,4 +149,17 @@ canal|csatorna|KÖNEL|B1|🛶|Venice canals
 ring road|körgyűrű|RING RÓD|B1|🛣️|the M0 ring road
 bypass|elkerülő út|BÁJPÁSZ|B2|🛣️|a new bypass
 urban sprawl|városi terjeszkedés|ÖRBÖN SZPRÓL|C1|🏙️|the problem of urban sprawl
+Excuse me, how do I get to the station?|Elnézést, hogy jutok el az állomásra?|IKSZKJÚZ MÍ HAU DU ÁJ GET TU DZSÖ SZTÉJSÖN|A1|🚉|Excuse me, how do I get to the station?
+Is it within walking distance?|Gyalog elérhető?|IZ IT VIDZSIN VÓKING DISZTÖNSZ|B1|🚶|Is the museum within walking distance?
+The city centre is very lively at night.|A belváros éjjel nagyon pezsgő.|DZSÖ SZITI SZENTER IZ VERI LÁJVLI ET NÁJT|B1|🌃|The city centre is very lively at night.
+Rush hour traffic is terrible here.|Itt borzasztó a csúcsforgalom.|RAS AUER TREFIK IZ TERÖBL HÍR|B2|🚗|Rush hour traffic is terrible here.
+It's a ten-minute walk from here.|Innen tíz perc séta.|ITSZ Ö TEN MINIT VÓK FROM HÍR|A2|⏱️|The bank? It's a ten-minute walk from here.
+The neighbourhood has changed a lot.|A környék sokat változott.|DZSÖ NÉJBERHUD HEZ CSÉJNDZSD Ö LOT|B1|🏘️|The neighbourhood has changed a lot.
+There's always something going on.|Mindig történik valami.|DZSERZ ÓLVÉJZ SZAMTHING GÓING ON|B1|🎭|I love London, there's always something going on.
+Rents are sky-high in the capital.|A fővárosban egekben vannak a bérleti díjak.|RENTSZ ÁR SZKÁJ HÁJ IN DZSÖ KEPITL|C1|💸|Rents are sky-high in the capital.
+The old town is full of tourists.|Az óváros tele van turistákkal.|DZSI ÓLD TAUN IZ FUL OV TURISZTSZ|A2|📸|In summer the old town is full of tourists.
+I live on the outskirts of the city.|A város szélén lakom.|ÁJ LIV ON DZSI AUTSZKÖRTSZ OV DZSÖ SZITI|B2|🏡|I live on the outskirts of the city.
+Public transport here is very reliable.|A tömegközlekedés itt nagyon megbízható.|PABLIK TRENSZPORT HÍR IZ VERI RILÁJÖBL|B1|🚌|Public transport here is very reliable.
+The area has been regenerated.|A környéket megújították.|DZSI ERIÖ HEZ BÍN RIDZSENÖRÉJTID|C1|🏗️|The old docks area has been regenerated.
+It's a concrete jungle.|Ez egy betondzsungel.|ITSZ Ö KONKRÍT DZSANGL|C1|🏙️|I don't like it, it's a concrete jungle.
 `;

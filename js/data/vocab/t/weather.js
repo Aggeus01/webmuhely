@@ -174,4 +174,21 @@ harsh winter|kemény tél|HÁRS VINTER|B2|❄️|a harsh winter
 weatherman|meteorológus (tévés)|VEDZERMEN|B1|📺|The weatherman said rain.
 rain gauge|csapadékmérő|RÉJN GÉJDZS|C1|🌧️|Check the rain gauge.
 weathervane|szélkakas|VEDZERVÉJN|C1|🐓|a weathervane on the roof
+What's the weather like today?|Milyen idő van ma?|VOTSZ DZSÖ VEDZSER LÁJK TUDÉJ|A1|🌤️|What's the weather like today? It's sunny.
+It's pouring with rain.|Szakad az eső.|ITSZ PORING VIDZS RÉJN|B1|🌧️|Take an umbrella, it's pouring with rain.
+It's freezing outside.|Kint fagyos hideg van.|ITSZ FRÍZING AUTSZÁJD|A2|🥶|Wear a coat, it's freezing outside.
+It looks like rain.|Úgy néz ki, esni fog.|IT LUKSZ LÁJK RÉJN|B1|☁️|It looks like rain, let's go home.
+The sun's coming out.|Kisüt a nap.|DZSÖ SZANZ KAMING AUT|A2|🌤️|Look, the sun's coming out!
+It's supposed to snow tomorrow.|Állítólag holnap havazni fog.|ITSZ SZÖPÓZD TU SZNÓ TÖMORÓ|B1|❄️|It's supposed to snow tomorrow.
+What's the forecast for the weekend?|Mit mond az előrejelzés hétvégére?|VOTSZ DZSÖ FORKÁSZT FOR DZSÖ VÍKEND|B1|📺|What's the forecast for the weekend?
+I got soaked on the way home.|Hazafelé bőrig áztam.|ÁJ GOT SZÓKT ON DZSÖ VÉJ HÓM|B2|💦|I got soaked on the way home.
+It's really muggy today.|Nagyon fülledt az idő ma.|ITSZ RIÖLI MAGI TUDÉJ|B2|🥵|It's really muggy today.
+The temperature dropped below zero.|A hőmérséklet nulla fok alá esett.|DZSÖ TEMPRÖCSER DROPT BILÓ ZÍRÓ|B1|🌡️|Last night the temperature dropped below zero.
+We're in for a heatwave.|Hőhullám vár ránk.|VÍR IN FOR Ö HÍTVÉJV|B2|☀️|According to the forecast, we're in for a heatwave.
+The roads are icy, drive carefully.|Jegesek az utak, vezess óvatosan.|DZSÖ RÓDZ ÁR ÁJSZI DRÁJV KERFULI|B1|🧊|The roads are icy, drive carefully.
+It cleared up in the afternoon.|Délutánra kitisztult.|IT KLÍRD AP IN DZSI ÁFTERNÚN|B2|🌤️|It rained all morning but cleared up in the afternoon.
+There's a storm brewing.|Vihar készülődik.|DZSERZ Ö SZTORM BRÚING|C1|⛈️|Look at those clouds, there's a storm brewing.
+It's been a mild winter.|Enyhe tél volt.|ITSZ BÍN Ö MÁJLD VINTER|B1|🌨️|It's been a mild winter this year.
+The fog has lifted.|Felszállt a köd.|DZSÖ FOG HEZ LIFTID|B2|🌫️|We can go now, the fog has lifted.
+I can't stand this humidity.|Ki nem állhatom ezt a páratartalmat.|ÁJ KÁNT SZTEND DZSISZ HJUMIDITI|B2|💧|I can't stand this humidity.
 `;

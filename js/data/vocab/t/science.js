@@ -160,4 +160,41 @@ genome|genom|DZSÍNÓM|C2|🧬|the human genome
 pathogen|kórokozó|PETHÖDZSÖN|C2|🦠|a dangerous pathogen
 inertia|tehetetlenség|INÖRSÖ|C2|🪨|the law of inertia
 centrifugal|centrifugális|SZENTRIFJÚGL|C2|🌀|centrifugal force
+ion|ion|ÁJÖN|C1|⚛️|a positive ion
+protein|fehérje|PRÓTÍN|B1|🥚|protein in food
+membrane|hártya, membrán|MEMBRÉJN|C1|🧫|a cell membrane
+virus|vírus|VÁJRÖSZ|B1|🦠|a flu virus
+fungus|gomba (élőlény)|FANGÖSZ|B2|🍄|a fungus on the tree
+respiration|légzés|RESZPÖRÉJSÖN|C1|🫁|cell respiration
+natural selection|természetes kiválasztódás|NECSERÖL SZILEKSÖN|C1|🦒|Darwin's natural selection
+habitat|élőhely|HEBITET|B2|🏞️|natural habitat
+biodiversity|biológiai sokféleség|BÁJÓDÁJVÖRSZITI|C1|🌍|loss of biodiversity
+momentum|lendület|MÖMENTÖM|C1|🎢|gain momentum
+velocity|sebesség|VILOSZITI|C1|🚀|the velocity of light
+acceleration|gyorsulás|EKSZELÖRÉJSÖN|B2|🏎️|rapid acceleration
+force|erő|FORSZ|B1|💪|the force of gravity
+mass|tömeg|MESZ|B2|⚖️|mass and weight
+density|sűrűség|DENSZITI|C1|🧱|the density of water
+pressure|nyomás|PRESER|B1|🎈|air pressure
+spectrum|spektrum|SZPEKTRÖM|C1|🌈|the colour spectrum
+current|áram|KARÖNT|B2|⚡|electric current
+resistance|ellenállás|RIZISZTÖNSZ|B2|🔌|electrical resistance
+conductor|vezető (áram)|KÖNDAKTER|C1|🔌|Copper is a good conductor.
+insulator|szigetelő|INSZJULÉJTER|C1|🧤|Rubber is an insulator.
+semiconductor|félvezető|SZEMIKÖNDAKTER|C2|💾|a semiconductor chip
+relativity|relativitáselmélet|RELÖTIVITI|C1|🕰️|Einstein's theory of relativity
+control group|kontrollcsoport|KÖNTRÓL GRÚP|C1|👥|the control group
+centrifuge|centrifuga|SZENTRIFJÚDZS|C2|🌀|a lab centrifuge
+litmus paper|lakmuszpapír|LITMÖSZ PÉJPER|B2|📄|Test it with litmus paper.
+base|bázis, lúg|BÉJSZ|C1|🧪|acids and bases
+solution|oldat|SZÖLÚSÖN|B2|🧪|a salt solution
+solvent|oldószer|SZOLVÖNT|C1|🧴|an organic solvent
+solute|oldott anyag|SZOLJÚT|C2|🧂|solute and solvent
+precipitate|csapadék (vegyi)|PRISZIPITÉJT|C2|🧪|a white precipitate
+oxidation|oxidáció|OKSZIDÉJSÖN|C1|🦀|oxidation of iron
+combustion|égés|KÖMBASZCSÖN|C1|🔥|combustion engine
+fusion|fúzió|FJÚZSÖN|C1|☀️|nuclear fusion
+fission|maghasadás|FISÖN|C2|💥|nuclear fission
+half-life|felezési idő|HÁF LÁJF|C1|⏳|the half-life of uranium
+thermodynamics|termodinamika|THÖRMÓDÁJNEMIKSZ|C2|🔥|the laws of thermodynamics
 `;
