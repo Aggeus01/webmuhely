@@ -30,4 +30,7 @@ documentary|dokumentumfilm|DOKJUMENTÖRI|B1|🎥|a nature documentary
 subtitles|felirat|SZABTÁJTLZ|B1|💬|with English subtitles
 dubbed|szinkronizált|DABD|B2|🎙️|a dubbed film
 close-up|közeli (felvétel)|KLÓSZ AP|B2|🔍|a close-up of her face
+Lights, camera, action!|Felvétel indul!|LÁJTSZ KEMÖRÖ EKSÖN|B1|🎬|Quiet on set! Lights, camera, action!
+That's a wrap!|Kész, végeztünk!|DZSETSZ Ö REP|C1|🎁|Last scene done. That's a wrap!
+Let's go again from the top.|Vegyük újra az elejétől.|LETSZ GÓ ÖGEN FROM DZSÖ TOP|B2|🔁|Let's go again from the top.
 `;

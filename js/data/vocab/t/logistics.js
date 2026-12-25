@@ -30,4 +30,8 @@ backorder|utánrendelés|BEKORDER|C2|⏳|The item is on backorder.
 loading bay|rakodóhely|LÓDING BÉJ|C1|🚚|Park at the loading bay.
 proof of delivery|kézbesítési igazolás|PRÚF OV DILIVÖRI|C1|✍️|Sign for proof of delivery.
 outsourcing|kiszervezés|AUTSZORSZING|C1|🌍|the outsourcing of logistics
+Your order is on its way.|A rendelése úton van.|JOR ORDER IZ ON ITSZ VÉJ|A2|🚚|Good news! Your order is on its way.
+The goods are held up at customs.|Az áru a vámon akadt el.|DZSÖ GUDZ ÁR HELD AP ET KASZTÖMZ|B2|🛃|The goods are held up at customs.
+We're out of stock until Monday.|Hétfőig nincs készleten.|VÍR AUT OV SZTOK ANTIL MANDÉJ|B1|📦|Sorry, we're out of stock until Monday.
+Delivery takes three to five working days.|A szállítás három-öt munkanap.|DILIVÖRI TÉJKSZ THRÍ TU FÁJV VÖRKING DÉJZ|B1|📅|Delivery takes three to five working days.
 `;

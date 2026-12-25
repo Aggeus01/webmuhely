@@ -30,4 +30,6 @@ cross-country skiing|sífutás|KROSZ KANTRI SZKÍING|B2|🎿|cross-country skiin
 snow chains|hólánc|SZNÓ CSÉJNZ|B2|⛓️|put on snow chains
 whiteout|teljes látástalanság (hóban)|VÁJTAUT|C2|🌫️|We were caught in a whiteout.
 chalet|faház (hegyi)|SELÉJ|B2|🏠|a cosy chalet
+Have you ever been skiing?|Voltál már síelni?|HEV JÚ EVER BÍN SZKÍING|A2|⛷️|Have you ever been skiing?
+I spent more time on my bum than on my skis.|Többet ültem a fenekemen, mint álltam a lécen.|ÁJ SZPENT MOR TÁJM ON MÁJ BAM DZSEN ON MÁJ SZKÍZ|C1|😂|My first day skiing? I spent more time on my bum than on my skis.
 `;

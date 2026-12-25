@@ -30,4 +30,6 @@ parasite|élősködő|PERÖSZÁJT|C1|🪱|a parasite in the gut
 symbiosis|szimbiózis|SZIMBÁJÓSZISZ|C2|🤝|symbiosis between species
 embryo|embrió|EMBRIÓ|C1|🥚|a human embryo
 cloning|klónozás|KLÓNING|C1|🐑|the cloning of sheep
+All living things need water.|Minden élőlénynek víz kell.|ÓL LIVING THINGZ NÍD VÓTER|A2|💧|All living things need water.
+Survival of the fittest.|A legrátermettebb marad fenn.|SZÖRVÁJVL OV DZSÖ FITISZT|C1|🦁|Survival of the fittest.
 `;

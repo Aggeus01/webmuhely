@@ -49,4 +49,10 @@ blue-chip|elsőrangú (részvény)|BLÚ CSIP|C2|💎|blue-chip companies
 day trader|napi kereskedő|DÉJ TRÉJDER|C1|📈|He's a day trader.
 short selling|fedezetlen eladás|SORT SZELING|C2|📉|short selling shares
 exchange rate|árfolyam|IKSZCSÉJNDZS RÉJT|B1|💱|the euro exchange rate
+Don't put all your eggs in one basket.|Ne tegyél mindent egy lapra.|DÓNT PUT ÓL JOR EGZ IN VAN BÁSZKIT|C1|🧺|Diversify. Don't put all your eggs in one basket.
+Interest rates have gone up again.|Megint emelkedtek a kamatok.|INTRESZT RÉJTSZ HEV GON AP ÖGEN|B2|📈|Interest rates have gone up again.
+I'm thinking of investing in shares.|Azon gondolkodom, hogy részvényekbe fektetek.|ÁJM THINKING OV INVESZTING IN SERZ|B2|💹|I'm thinking of investing in shares.
+The stock market crashed.|Összeomlott a tőzsde.|DZSÖ SZTOK MÁRKIT KREST|B2|📉|The stock market crashed in 2008.
+We're living beyond our means.|Erőnkön felül élünk.|VÍR LIVING BIJOND ÁUER MÍNZ|C1|💸|We're living beyond our means.
+It's a good long-term investment.|Ez jó hosszú távú befektetés.|ITSZ Ö GUD LONG TÖRM INVESZTMÖNT|B2|🏦|Property is a good long-term investment.
 `;

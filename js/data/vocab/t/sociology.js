@@ -30,4 +30,6 @@ marginalised|kirekesztett|MÁRDZSINÖLÁJZD|C2|🚷|marginalised groups
 cohesion|összetartás|KÓHÍZSÖN|C2|🤝|social cohesion
 identity|identitás|ÁJDENTITI|B2|🪪|national identity
 peer group|kortárscsoport|PÍR GRÚP|C1|👫|teenagers and their peer group
+Times have changed.|Megváltoztak az idők.|TÁJMZ HEV CSÉJNDZSD|B1|🕰️|Times have changed. Women work, men cook.
+It's a man's world.|Ez egy férfiak uralta világ.|ITSZ Ö MENZ VÖRLD|B2|👨|For centuries it was a man's world.
 `;

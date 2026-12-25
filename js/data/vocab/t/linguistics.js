@@ -30,4 +30,8 @@ loanword|jövevényszó|LÓNVÖRD|C2|📦|"Sushi" is a loanword.
 colloquial|köznyelvi|KÖLÓKVIÖL|C1|💬|colloquial English
 formal register|hivatalos nyelvi regiszter|FORMÖL REDZSISZTER|C1|🎩|use a formal register
 lingua franca|közvetítő nyelv|LINGVÖ FRENKÖ|C2|🌍|English is a lingua franca.
+How do you pronounce this word?|Hogy kell kiejteni ezt a szót?|HAU DÚ JÚ PRÖNAUNSZ DZSISZ VÖRD|A2|🗣️|How do you pronounce this word?
+What does this word mean?|Mit jelent ez a szó?|VOT DAZ DZSISZ VÖRD MÍN|A1|❓|What does this word mean?
+How do you spell it?|Hogy kell betűzni?|HAU DÚ JÚ SZPEL IT|A1|🔤|How do you spell your name?
+English has borrowed many words from French.|Az angol sok szót átvett a franciából.|INGLIS HEZ BORÓD MENI VÖRDZ FROM FRENCS|B2|🇫🇷|English has borrowed many words from French.
 `;

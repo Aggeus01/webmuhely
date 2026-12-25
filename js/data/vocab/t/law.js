@@ -50,4 +50,12 @@ due process|tisztességes eljárás|DJÚ PRÓSZESZ|C2|📋|the right to due proc
 miscarriage of justice|justícia-tévedés, téves ítélet|MISZKERIDZS OV DZSASZTISZ|C2|💔|a terrible miscarriage of justice
 statute of limitations|elévülés|SZTECSÚT OV LIMITÉJSÖNZ|C2|⏳|The statute of limitations has expired.
 pro bono|ingyen (ügyvédi munka)|PRÓ BÓNÓ|C2|🤝|She works pro bono.
+I'd like to speak to my lawyer.|Az ügyvédemmel szeretnék beszélni.|ÁJD LÁJK TU SZPÍK TU MÁJ LÓJER|B1|👩‍⚖️|I'm not saying anything. I'd like to speak to my lawyer.
+The case was dismissed.|Az ügyet elutasították.|DZSÖ KÉJSZ VÖZ DISZMISZT|C1|🗂️|There wasn't enough evidence, so the case was dismissed.
+She's suing her employer.|Beperelte a munkáltatóját.|SÍZ SZÚING HER IMPLOJER|B2|⚖️|She's suing her employer for unfair dismissal.
+Read the small print.|Olvasd el az apró betűs részt.|RÍD DZSÖ SZMÓL PRINT|B2|🔍|Before you sign, read the small print.
+They settled out of court.|Peren kívül megegyeztek.|DZSÉJ SZETLD AUT OV KORT|C1|🤝|They settled out of court.
+Ignorance of the law is no excuse.|A törvény nem ismerete nem mentség.|IGNÖRÖNSZ OV DZSÖ LÓ IZ NÓ IKSZKJÚSZ|C1|📕|Ignorance of the law is no excuse.
+He was found not guilty.|Felmentették.|HÍ VÖZ FAUND NOT GILTI|B2|🕊️|After a long trial, he was found not guilty.
+The contract is legally binding.|A szerződés jogilag kötelező.|DZSÖ KONTREKT IZ LÍGÖLI BÁJNDING|C1|📜|Once you sign, the contract is legally binding.
 `;

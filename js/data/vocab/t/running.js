@@ -30,4 +30,7 @@ medal|érem|MEDL|A2|🥇|a finisher's medal
 sweat|izzad, verejték|SZVET|A2|💦|I sweat a lot.
 hydrate|folyadékot pótol|HÁJDRÉJT|C1|💧|Remember to hydrate.
 energy gel|energiazselé|ENÖRDZSI DZSEL|C1|🧃|an energy gel at mile 15
+I'm training for a marathon.|Maratonra edzek.|ÁJM TRÉJNING FOR Ö MERÖTHÖN|B1|🏃|I'm training for a marathon.
+I ran my first 10K.|Lefutottam az első 10 km-emet.|ÁJ REN MÁJ FÖRSZT TEN KÉJ|B1|🏅|I ran my first 10K last weekend.
+Slow and steady wins the race.|Lassan járj, tovább érsz.|SZLÓ END SZTEDI VINZ DZSÖ RÉJSZ|B2|🐢|Don't start too fast. Slow and steady wins the race.
 `;

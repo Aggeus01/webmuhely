@@ -30,4 +30,7 @@ ashore|partra, a parton|ÖSOR|C1|🏖️|go ashore
 aboard|a fedélzeten|ÖBORD|B1|🚢|Welcome aboard!
 voyage|tengeri út|VOJIDZS|B2|🌍|a long voyage
 mutiny|lázadás (hajón)|MJÚTINI|C2|🏴‍☠️|a mutiny on the ship
+All hands on deck!|Mindenki a fedélzetre!|ÓL HENDZ ON DEK|C1|⚓|A storm is coming. All hands on deck!
+Abandon ship!|Hagyják el a hajót!|ÖBENDÖN SIP|B2|🚨|The ship is sinking. Abandon ship!
+We set sail at dawn.|Hajnalban futunk ki.|VÍ SZET SZÉJL ET DÓN|B2|⛵|We set sail at dawn.
 `;

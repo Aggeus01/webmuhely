@@ -54,4 +54,7 @@ numeracy|számolási készség|NJÚMÖRÖSZI|C2|🔢|literacy and numeracy
 Education is the key to success.|Az oktatás a siker kulcsa.|EDZSUKÉJSÖN IZ DZSÖ KÍ TU SZÖKSZESZ|B1|🔑|Education is the key to success.
 She graduated with honours.|Kitüntetéssel diplomázott.|SÍ GREDZSUÉJTID VIDZS ONERZ|B2|🎓|She graduated with honours.
 He dropped out of university.|Otthagyta az egyetemet.|HÍ DROPT AUT OV JÚNIVÖRSZITI|B2|🚪|He dropped out of university in his second year.
+I'm studying to become a teacher.|Tanárnak tanulok.|ÁJM SZTADIING TU BIKAM Ö TÍCSER|B1|🍎|I'm studying to become a teacher.
+Class sizes are too big.|Túl nagyok az osztálylétszámok.|KLÁSZ SZÁJZIZ ÁR TÚ BIG|B2|👥|Class sizes are too big in our school.
+Every child learns differently.|Minden gyerek másképp tanul.|EVRI CSÁJLD LÖRNZ DIFRÖNTLI|B1|🧒|Every child learns differently.
 `;

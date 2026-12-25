@@ -35,4 +35,8 @@ placebo effect|placebohatás|PLÖSZÍBÓ IFEKT|C1|💊|the placebo effect
 peer pressure|kortárs nyomás|PÍR PRESER|B2|👥|teenagers and peer pressure
 attachment|kötődés|ÖTECSMÖNT|C1|🔗|attachment theory
 gaslighting|gaslighting (manipuláció)|GESZLÁJTING|C2|🕯️|He was gaslighting her.
+It's all in your head.|Ez csak a fejedben van.|ITSZ ÓL IN JOR HED|B1|🧠|You're not ill, it's all in your head.
+He's been through a lot.|Sok mindenen ment keresztül.|HÍZ BÍN THRÚ Ö LOT|B2|💔|Be kind to him, he's been through a lot.
+Talking about it really helps.|Sokat segít, ha beszélsz róla.|TÓKING ÖBAUT IT RIÖLI HELPSZ|B1|💬|Talking about it really helps.
+She's in therapy.|Terápiára jár.|SÍZ IN THERÖPI|B2|🛋️|She's in therapy for her anxiety.
 `;

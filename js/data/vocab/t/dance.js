@@ -25,4 +25,7 @@ two left feet|botlábú|TÚ LEFT FÍT|C1|🦶|I can't dance, I've got two left f
 dance off|tánccsata|DÁNSZ OF|C1|⚔️|a dance-off at the party
 move|mozdulat|MÚV|A2|💃|nice moves!
 disco|diszkó|DISZKÓ|A2|🪩|go to a disco
+Shall we dance?|Táncolunk?|SEL VÍ DÁNSZ|A2|💃|Shall we dance?
+I can't dance to save my life.|Az életem múlna rajta, akkor sem tudnék táncolni.|ÁJ KÁNT DÁNSZ TU SZÉJV MÁJ LÁJF|C1|🙈|I can't dance to save my life.
+She danced the night away.|Áttáncolta az éjszakát.|SÍ DÁNSZT DZSÖ NÁJT ÖVÉJ|B2|🌙|At the wedding, she danced the night away.
 `;

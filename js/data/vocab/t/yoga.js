@@ -30,4 +30,6 @@ gratitude|hála|GRETITJÚD|C1|🙏|a moment of gratitude
 spine|gerinc|SZPÁJN|B2|🦴|keep your spine straight
 namaste|namaszte|NÁMÖSZTÉJ|B2|🙏|Namaste, see you next week.
 breathing exercise|légzőgyakorlat|BRÍDZSING EKSZÖRSZÁJZ|B1|🌬️|a simple breathing exercise
+Take a deep breath.|Vegyél egy mély levegőt.|TÉJK Ö DÍP BRETH|A2|🌬️|Take a deep breath and relax.
+Listen to your body.|Figyelj a testedre.|LISZN TU JOR BODI|B1|👂|If it hurts, stop. Listen to your body.
 `;

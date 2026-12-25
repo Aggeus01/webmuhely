@@ -30,4 +30,7 @@ variable|változó (adat)|VERIÖBL|B2|🔤|an independent variable
 bias|torzítás, elfogultság|BÁJÖSZ|C1|⚖️|bias in the data
 visualisation|vizualizáció|VIZSUÖLÁJZÉJSÖN|C1|📊|data visualisation
 statistically significant|statisztikailag szignifikáns|SZTÖTISZTIKLI SZIGNIFIKÖNT|C2|✔️|The result is statistically significant.
+The data speaks for itself.|Az adatok magukért beszélnek.|DZSÖ DÉJTÖ SZPÍKSZ FOR ITSZELF|B2|📊|Look at the chart. The data speaks for itself.
+Correlation doesn't mean causation.|Az együttjárás nem jelent ok-okozatot.|KORÖLÉJSÖN DAZNT MÍN KÓZÉJSÖN|C1|🔗|Remember, correlation doesn't mean causation.
+Garbage in, garbage out.|Ha rossz az adat, rossz az eredmény.|GÁRBIDZS IN GÁRBIDZS AUT|C1|🗑️|Check your data first. Garbage in, garbage out.
 `;

@@ -30,4 +30,7 @@ musical|musical|MJÚZIKL|A2|🎶|a famous musical
 farce|bohózat|FÁRSZ|C1|🤪|a French farce
 tragedy|tragédia|TREDZSÖDI|B1|💀|a Greek tragedy
 ad-lib|rögtönöz|ED LIB|C2|💬|He forgot his lines and ad-libbed.
+The show must go on.|Az előadásnak mennie kell.|DZSÖ SÓ MASZT GÓ ON|B2|🎭|The actor was ill, but the show must go on.
+Please turn off your mobile phones.|Kérjük, kapcsolják ki mobiltelefonjukat.|PLÍZ TÖRN OF JOR MÓBÁJL FÓNZ|A2|📵|The play is about to start. Please turn off your mobile phones.
+The tickets are sold out.|Elkeltek a jegyek.|DZSÖ TIKITSZ ÁR SZÓLD AUT|B1|🎫|Sorry, the tickets are sold out.
 `;

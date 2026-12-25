@@ -30,4 +30,6 @@ lens|lencse|LENZ|B2|🔍|a convex lens
 thermal|hő-, termikus|THÖRMÖL|C1|🌡️|thermal energy
 absolute zero|abszolút nulla fok|EBSZÖLÚT ZÍRÓ|C2|🥶|absolute zero is −273 °C
 black hole|fekete lyuk|BLEK HÓL|B2|🕳️|a black hole in space
+What goes up must come down.|Ami felmegy, az le is jön.|VOT GÓZ AP MASZT KAM DAUN|B2|🍎|What goes up must come down.
+Light travels faster than sound.|A fény gyorsabban halad, mint a hang.|LÁJT TREVLZ FÁSZTER DZSEN SZAUND|B1|⚡|Light travels faster than sound.
 `;

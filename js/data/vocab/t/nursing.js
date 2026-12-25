@@ -30,4 +30,8 @@ midwife|szülésznő|MIDVÁJF|B2|🤱|the midwife helped her
 paramedic|mentőtiszt|PERÖMEDIK|B2|🚑|a paramedic arrived
 on call|ügyeletes|ON KÓL|B2|📟|The doctor is on call.
 sick note|orvosi igazolás|SZIK NÓT|B1|📄|I need a sick note.
+How are you feeling today?|Hogy érzi magát ma?|HAU ÁR JÚ FÍLING TUDÉJ|A1|🙂|Good morning, Mr Smith. How are you feeling today?
+I'm just going to take your temperature.|Most megmérem a lázát.|ÁJM DZSASZT GÓING TU TÉJK JOR TEMPRÖCSER|B1|🌡️|I'm just going to take your temperature.
+Press the button if you need help.|Nyomja meg a gombot, ha segítség kell.|PRESZ DZSÖ BATÖN IF JÚ NÍD HELP|A2|🔴|Press the button if you need help.
+Visiting hours are from two to eight.|A látogatási idő kettőtől nyolcig tart.|VIZITING AUERZ ÁR FROM TÚ TU ÉJT|B1|🕑|Visiting hours are from two to eight.
 `;

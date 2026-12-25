@@ -30,4 +30,7 @@ tasting menu|kóstolómenü|TÉJSZTING MENJÚ|C1|🍽️|a seven-course tasting 
 plating|tálalás|PLÉJTING|C1|🍽️|beautiful plating
 signature dish|jellegzetes fogás|SZIGNÖCSER DIS|C1|⭐|the chef's signature dish
 food safety|élelmiszer-biztonság|FÚD SZÉJFTI|B2|🧤|food safety rules
+Yes, chef!|Igen, séf!|JESZ SEF|A2|👨‍🍳|"Two steaks, medium rare!" "Yes, chef!"
+Too many cooks spoil the broth.|Sok bába közt elvész a gyerek.|TÚ MENI KUKSZ SZPOJL DZSÖ BROTH|C1|🍲|Too many cooks spoil the broth.
+Taste it before you serve it.|Kóstold meg, mielőtt tálalod.|TÉJSZT IT BIFOR JÚ SZÖRV IT|B1|👅|Always taste it before you serve it.
 `;

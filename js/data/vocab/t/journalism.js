@@ -25,4 +25,8 @@ breaking news|friss hír|BRÉJKING NJÚZ|B1|🚨|breaking news tonight
 investigative journalism|oknyomozó újságírás|INVESZTIGÖTIV DZSÖRNÖLIZM|C1|🔍|award-winning investigative journalism
 op-ed|véleménycikk|OP ED|C2|💬|an op-ed in the Times
 press freedom|sajtószabadság|PRESZ FRÍDÖM|B2|🗽|defend press freedom
+Sources close to the minister say...|A miniszterhez közel álló források szerint...|SZORSZIZ KLÓSZ TU DZSÖ MINISZTER SZÉJ|C1|🗣️|Sources close to the minister say he will resign.
+No comment.|Nincs kommentár.|NÓ KOMENT|B1|🤐|"No comment," said the actor.
+The story broke this morning.|A hír ma reggel robbant.|DZSÖ SZTORI BRÓK DZSISZ MORNING|C1|📰|The story broke this morning.
+We're live from the scene.|Élőben jelentkezünk a helyszínről.|VÍR LÁJV FROM DZSÖ SZÍN|B2|🎙️|We're live from the scene of the accident.
 `;

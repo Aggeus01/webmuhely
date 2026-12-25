@@ -30,4 +30,6 @@ hoard|halmoz, gyűjtöget|HORD|C1|📦|He hoards old newspapers.
 bric-a-brac|csecsebecsék|BRIK Ö BREK|C2|🧸|a shop full of bric-a-brac
 curiosity|kuriózum|KJURIOSZITI|C1|🔮|an interesting curiosity
 numismatics|éremtan|NJÚMIZMETIKSZ|C2|🪙|a book on numismatics
+One man's trash is another man's treasure.|Ami az egyiknek szemét, a másiknak kincs.|VAN MENZ TRES IZ ÖNADZSER MENZ TREZSER|C1|💎|One man's trash is another man's treasure.
+It's worth a fortune now.|Ma egy vagyont ér.|ITSZ VÖRTH Ö FORCSÚN NAU|B1|💰|This old coin is worth a fortune now.
 `;

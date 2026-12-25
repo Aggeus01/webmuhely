@@ -30,4 +30,7 @@ hypothetical|feltételezett|HÁJPÖTHETIKL|C1|❓|a hypothetical question
 abstract|elvont|EBSZTREKT|B2|🎨|an abstract idea
 subjective|szubjektív|SZÖBDZSEKTIV|B2|👤|a subjective opinion
 objective|objektív|ÖBDZSEKTIV|B2|🎯|an objective view
+I think, therefore I am.|Gondolkodom, tehát vagyok.|ÁJ THINK DZSERFOR ÁJ EM|B2|🧠|"I think, therefore I am," said Descartes.
+The end justifies the means.|A cél szentesíti az eszközt.|DZSI END DZSASZTIFÁJZ DZSÖ MÍNZ|C1|⚖️|Do you believe the end justifies the means?
+It depends on how you look at it.|Attól függ, hogyan nézed.|IT DIPENDZ ON HAU JÚ LUK ET IT|B1|👀|It depends on how you look at it.
 `;

@@ -30,4 +30,7 @@ subsidy|támogatás (állami)|SZABSZIDI|C1|💶|farm subsidies
 smallholding|kisgazdaság|SZMÓLHÓLDING|C2|🏡|a smallholding in the hills
 free-range|szabadtartású|FRÍ RÉJNDZS|B2|🐓|free-range eggs
 GM crops|génmódosított növények|DZSÍ EM KROPSZ|C1|🧬|the debate over GM crops
+Make hay while the sun shines.|Addig üsd a vasat, amíg meleg.|MÉJK HÉJ VÁJL DZSÖ SZAN SÁJNZ|C1|☀️|Make hay while the sun shines.
+The drought ruined the crops.|A szárazság tönkretette a termést.|DZSÖ DRAUT RÚIND DZSÖ KROPSZ|B2|🌵|The drought ruined the crops.
+We're up at dawn every day.|Minden nap hajnalban kelünk.|VÍR AP ET DÓN EVRI DÉJ|B1|🌅|On a farm, we're up at dawn every day.
 `;

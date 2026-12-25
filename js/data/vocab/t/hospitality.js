@@ -25,4 +25,8 @@ off-season|holtszezon|OF SZÍZN|B1|🍂|cheaper in the off-season
 rack rate|listaár (szobáé)|REK RÉJT|C2|🏷️|the rack rate
 bellboy|londiner|BELBOJ|B2|🧳|The bellboy took our bags.
 hospitality industry|vendéglátóipar|HOSZPITELITI INDÖSZTRI|B2|🏨|work in the hospitality industry
+How can I help you?|Miben segíthetek?|HAU KEN ÁJ HELP JÚ|A1|🛎️|Good morning, how can I help you?
+I'm afraid we're fully booked.|Sajnos teltház van.|ÁJM ÖFRÉJD VÍR FULI BUKT|B1|📕|I'm afraid we're fully booked tonight.
+Enjoy your stay!|Kellemes itt tartózkodást!|INDZSOJ JOR SZTÉJ|A2|😊|Here's your key. Enjoy your stay!
+Let me know if you need anything.|Szóljon, ha bármire szüksége van.|LET MÍ NÓ IF JÚ NÍD ENITHING|A2|🙋|Let me know if you need anything.
 `;

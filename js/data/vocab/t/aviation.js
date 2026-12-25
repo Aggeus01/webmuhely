@@ -25,4 +25,8 @@ in-flight|fedélzeti|IN FLÁJT|B2|🎬|in-flight entertainment
 mayday|segélykérés (rádió)|MÉJDÉJ|C1|🆘|The pilot called mayday.
 air marshal|légi rendész|ER MÁRSL|C2|👮|an armed air marshal
 aviation fuel|repülőgép-üzemanyag|ÉJVIÉJSÖN FJÚÖL|C1|⛽|aviation fuel
+This is your captain speaking.|Itt a kapitány beszél.|DZSISZ IZ JOR KEPTIN SZPÍKING|B1|👨‍✈️|Good afternoon, this is your captain speaking.
+Please return to your seats.|Kérjük, foglalják el helyüket.|PLÍZ RITÖRN TU JOR SZÍTSZ|A2|💺|We're expecting turbulence. Please return to your seats.
+We're beginning our descent.|Megkezdtük a süllyedést.|VÍR BIGINING ÁUER DISZENT|B2|⬇️|We're beginning our descent into Budapest.
+Please switch your phone to flight mode.|Kérjük, kapcsolja telefonját repülő üzemmódba.|PLÍZ SZVICS JOR FÓN TU FLÁJT MÓD|B1|📵|Please switch your phone to flight mode.
 `;

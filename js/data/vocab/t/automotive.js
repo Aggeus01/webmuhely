@@ -30,4 +30,7 @@ write-off|totálkár|RÁJT OF|C1|💥|The car is a write-off.
 bodywork|karosszéria|BODIVÖRK|B2|🚗|damage to the bodywork
 alignment|futómű-beállítás|ÖLÁJNMÖNT|C2|📐|wheel alignment
 tow truck|autómentő|TÓ TRAK|B1|🚛|call a tow truck
+The car won't start.|Nem indul az autó.|DZSÖ KÁR VÓNT SZTÁRT|A2|🚗|The car won't start. Maybe it's the battery.
+It's making a strange noise.|Furcsa hangot ad.|ITSZ MÉJKING Ö SZTRÉJNDZS NOJZ|B1|🔊|My car is making a strange noise.
+It needs new tyres.|Új gumik kellenek rá.|IT NÍDZ NJÚ TÁJERZ|A2|🛞|It needs new tyres before winter.
 `;

@@ -25,4 +25,7 @@ seed|kiemelt (játékos)|SZÍD|C1|🌱|the top seed
 doubles|páros|DABLZ|B1|👥|men's doubles
 singles|egyes|SZINGLZ|B1|👤|women's singles
 ball boy|labdaszedő|BÓL BOJ|B1|🧒|the ball boys at Wimbledon
+Out!|Kint!|AUT|A1|🎾|The ball was out!
+Nice shot!|Szép ütés!|NÁJSZ SOT|A2|👏|Nice shot!
+Do you fancy a game of tennis?|Van kedved teniszezni?|DÚ JÚ FENSZI Ö GÉJM OV TENISZ|B1|🎾|Do you fancy a game of tennis on Sunday?
 `;

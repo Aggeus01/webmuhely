@@ -30,4 +30,8 @@ house prices|lakásárak|HAUSZ PRÁJSZIZ|B1|📈|House prices are rising.
 negative equity|negatív tőke (ingatlan)|NEGÖTIV EKVITI|C2|📉|stuck in negative equity
 renovation|felújítás|RENÖVÉJSÖN|B2|🔨|a full renovation
 fixer-upper|felújítandó ingatlan|FIKSZER APER|C2|🛠️|They bought a fixer-upper.
+We're looking for a two-bedroom flat.|Kétszobás lakást keresünk.|VÍR LUKING FOR Ö TÚ BEDRÚM FLET|A2|🏠|We're looking for a two-bedroom flat near the centre.
+Can we arrange a viewing?|Megbeszélhetünk egy megtekintést?|KEN VÍ ÖRÉJNDZS Ö VJÚING|B1|👀|Can we arrange a viewing for Saturday?
+The price is negotiable.|Az ár alku tárgya.|DZSÖ PRÁJSZ IZ NIGÓSÖBL|B2|🤝|The price is negotiable.
+Location, location, location.|A fekvés a legfontosabb.|LÓKÉJSÖN LÓKÉJSÖN LÓKÉJSÖN|B2|📍|What matters most? Location, location, location.
 `;

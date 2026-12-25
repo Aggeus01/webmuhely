@@ -30,4 +30,7 @@ piping bag|habzsák|PÁJPING BEG|C1|🧁|use a piping bag
 sprinkles|cukorszórás|SZPRINKLZ|B1|🌈|rainbow sprinkles
 bake sale|sütivásár (jótékony)|BÉJK SZÉJL|B2|🧁|a school bake sale
 oven temperature|sütő hőfoka|AVÖN TEMPRÖCSER|B1|🌡️|check the oven temperature
+Something smells good!|Valami jó illatú!|SZAMTHING SZMELZ GUD|A2|👃|Mmm, something smells good! Are you baking?
+The cake didn't rise.|Nem kelt meg a sütemény.|DZSÖ KÉJK DIDNT RÁJZ|B1|🎂|The cake didn't rise. What went wrong?
+Leave it to cool for ten minutes.|Hagyd hűlni tíz percig.|LÍV IT TU KÚL FOR TEN MINITSZ|B1|❄️|Take it out and leave it to cool for ten minutes.
 `;
