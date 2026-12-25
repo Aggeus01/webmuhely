@@ -79,4 +79,49 @@ often|gyakran|OFN|A1|🔂|I often read.
 usually|általában|JÚZSUÖLI|A1|📅|I usually get up at seven.
 midnight|éjfél|MIDNÁJT|A1|🕛|at midnight
 noon|dél|NÚN|A1|🕛|at noon
+at dawn|hajnalban|ET DÓN|B1|🌄|We left at dawn.
+at dusk|alkonyatkor|ET DASZK|B2|🌆|Bats come out at dusk.
+at midnight|éjfélkor|ET MIDNÁJT|A2|🕛|The party ended at midnight.
+at noon|délben|ET NÚN|A2|🕛|Let's meet at noon.
+in the small hours|a hajnali órákban|IN DZÖ SZMÓL AUERZ|C1|🌃|He came home in the small hours.
+first thing in the morning|reggel első dolgom|FÖRSZT THING IN DZÖ MORNING|B1|🌅|I'll call you first thing in the morning.
+last thing at night|lefekvés előtt utoljára|LÁSZT THING ET NÁJT|B2|🌙|I check my phone last thing at night.
+a fortnight|két hét|Ö FORTNÁJT|B1|📅|I'm on holiday for a fortnight.
+fortnightly|kéthetente|FORTNÁJTLI|B2|🗓️|a fortnightly meeting
+every other day|minden másnap|EVRI ADZER DÉJ|B1|🔁|I go running every other day.
+now and again|időnként|NAU END ÖGEN|B2|🔄|I see him now and again.
+every so often|néha-néha|EVRI SZÓ OFN|B2|🔄|Every so often we eat out.
+in the short term|rövid távon|IN DZÖ SORT TÖRM|B2|⏱️|in the short term
+in the long term|hosszú távon|IN DZÖ LONG TÖRM|B2|📆|in the long term
+in no time|pillanatok alatt|IN NÓ TÁJM|B2|⚡|We'll be there in no time.
+in a jiffy|egy szempillantás alatt|IN Ö DZSIFI|C1|⚡|I'll be back in a jiffy.
+in a minute|egy perc múlva|IN Ö MINIT|A2|⏳|I'll be there in a minute.
+at once|azonnal|ET VANSZ|B1|⚡|Come here at once!
+right away|azonnal|RÁJT ÖVÉJ|A2|🏃|I'll do it right away.
+straight away|rögtön|SZTRÉJT ÖVÉJ|B1|🏃|Call me straight away.
+any minute now|bármelyik percben|ENI MINIT NAU|B2|⏳|She'll arrive any minute now.
+up to now|eddig|AP TU NAU|B1|📍|Up to now, everything is fine.
+by now|mostanra|BÁJ NAU|B1|⏰|He should be home by now.
+by then|addigra|BÁJ DZEN|B1|⏰|By then, it was too late.
+from now on|mostantól|FROM NAU ON|B1|➡️|From now on, I'll be on time.
+ever since|azóta (is)|EVER SZINSZ|B2|⏳|We've been friends ever since.
+at the earliest|legkorábban|ET DZI ÖRLIESZT|B2|⏰|on Monday at the earliest
+just in time|épp időben|DZSASZT IN TÁJM|B1|⏱️|We arrived just in time.
+ahead of schedule|a tervezettnél korábban|ÖHED OV SEDJÚL|B2|⏩|The project is ahead of schedule.
+behind schedule|késésben (tervhez képest)|BIHÁJND OV SEDJÚL|B2|🐢|We're behind schedule.
+overdue|késedelmes, lejárt|ÓVERDJÚ|B2|📕|The library book is overdue.
+in those days|akkoriban|IN DZÓZ DÉJZ|B1|📻|In those days, there were no phones.
+back then|akkor (régen)|BEK DZEN|B1|⏪|Back then, I was a student.
+at the turn of the century|a századfordulón|ET DZÖ TÖRN OV DZÖ SZENCSERI|C1|🕰️|at the turn of the century
+decade|évtized|DEKÉJD|B1|🔟|in the last decade
+century|évszázad|SZENCSERI|A2|💯|the 21st century
+millennium|évezred|MILENIÖM|B2|🎆|the new millennium
+leap year|szökőév|LÍP JÍR|B1|📅|2028 is a leap year.
+weekday|hétköznap|VÍKDÉJ|A2|📆|on weekdays
+quarter past|negyed (óra után)|KVORTER PÁSZT|A2|🕒|It's quarter past three.
+half past|fél (óra után)|HÁF PÁSZT|A2|🕧|It's half past six.
+quarter to|háromnegyed|KVORTER TU|A2|🕗|It's quarter to eight.
+daybreak|pirkadat|DÉJBRÉJK|C1|🌅|at daybreak
+nightfall|sötétedés|NÁJTFÓL|C1|🌃|before nightfall
+twilight|szürkület|TVÁJLÁJT|B2|🌆|in the twilight
 `;

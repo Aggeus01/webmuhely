@@ -159,4 +159,47 @@ open source|nyílt forráskódú|ÓPÖN SZORSZ|B2|🔓|open source software
 livestream|élő közvetítés|LÁJVSZTRÍM|B1|📡|a livestream on YouTube
 podcast|podcast|PODKÁSZT|A2|🎙️|I listen to a podcast.
 streaming|streamelés|SZTRÍMING|A2|📺|a streaming service
+machine learning|gépi tanulás|MÖSÍN LÖRNING|B2|🤖|machine learning algorithms
+neural network|neurális háló|NJÚRÖL NETVÖRK|C1|🧠|a neural network
+big data|nagy adathalmazok|BIG DÉJTÖ|B2|📊|big data analysis
+ransomware|zsarolóprogram|RENSZÖMVER|C1|🔒|a ransomware attack
+spyware|kémprogram|SZPÁJVER|B2|🕵️|spyware on your phone
+VPN|VPN|VÍ PÍ EN|B2|🛡️|Use a VPN on public Wi-Fi.
+IP address|IP-cím|ÁJ PÍ ÖDRESZ|B2|🌐|What's your IP address?
+domain name|domainnév|DÓMÉJN NÉJM|B2|🌐|Buy a domain name.
+broadband|szélessávú internet|BRÓDBEND|B1|📶|fast broadband
+fibre optic|optikai szál|FÁJBER OPTIK|C1|💡|fibre optic cables
+cloud computing|felhőalapú számítástechnika|KLAUD KÖMPJÚTING|B2|☁️|cloud computing services
+blockchain|blokklánc|BLOKCSÉJN|C1|⛓️|blockchain technology
+smart home|okosotthon|SZMÁRT HÓM|B1|🏠|a smart home system
+smart speaker|okoshangszóró|SZMÁRT SZPÍKER|B1|🔊|Ask the smart speaker.
+voice assistant|hangasszisztens|VOJSZ ÖSZISZTÖNT|B1|🎙️|a voice assistant like Siri
+facial recognition|arcfelismerés|FÉJSÖL REKÖGNISÖN|B2|🧑|facial recognition cameras
+fingerprint scanner|ujjlenyomat-olvasó|FINGERPRINT SZKENER|B1|👆|Unlock it with the fingerprint scanner.
+contactless payment|érintéses fizetés|KONTEKTLESZ PÉJMÖNT|B1|💳|Contactless payment is easy.
+app developer|alkalmazásfejlesztő|EP DIVELÖPER|B1|👨‍💻|She's an app developer.
+user interface|felhasználói felület|JÚZER INTERFÉJSZ|B2|🖥️|a simple user interface
+bug fix|hibajavítás|BAG FIKSZ|B2|🐞|The update includes bug fixes.
+software update|szoftverfrissítés|SZOFTVER APDÉJT|A2|🔄|Install the software update.
+operating system|operációs rendszer|OPÖRÉJTING SZISZTÖM|B1|💻|a new operating system
+source code|forráskód|SZORSZ KÓD|B2|📜|open the source code
+debug|hibát keres (programban)|DÍBAG|C1|🐞|Debug the program.
+cache|gyorsítótár|KES|C1|🗂️|Clear the cache.
+cookie|süti (internetes)|KUKI|B1|🍪|Accept cookies?
+pop-up|felugró ablak|POP AP|B1|🪟|Close the pop-up.
+ad blocker|reklámblokkoló|ED BLOKER|B1|🚫|Turn off your ad blocker.
+incognito mode|inkognitó mód|INKOGNÍTÓ MÓD|B2|🕶️|Browse in incognito mode.
+browser history|böngészési előzmények|BRAUZER HISZTÖRI|B1|🕘|Delete your browser history.
+bookmark|könyvjelző|BUKMÁRK|A2|🔖|Bookmark this page.
+tab|fül (böngésző)|TEB|A2|🗂️|Open a new tab.
+buffering|pufferelés (akadozás)|BAFÖRING|B2|⏳|The video keeps buffering.
+lag|késés (akadás)|LEG|B2|🐢|There's a lot of lag in the game.
+factory reset|gyári visszaállítás|FEKTÖRI RÍSZET|B2|🔄|Do a factory reset.
+sync|szinkronizál|SZINK|B2|🔄|Sync your phone with your laptop.
+cloud backup|felhőmentés|KLAUD BEKAP|B1|☁️|Turn on cloud backup.
+digital detox|digitális méregtelenítés|DIDZSITL DÍTOKSZ|B2|📵|a weekend digital detox
+content creator|tartalomgyártó|KONTENT KRIÉJTER|B1|🎥|a YouTube content creator
+subscriber|feliratkozó|SZÖBSZKRÁJBER|B1|🔔|a million subscribers
+unsubscribe|leiratkozik|ANSZÖBSZKRÁJB|B1|🔕|Unsubscribe from the newsletter.
+viral video|virális videó|VÁJRÖL VIDIÓ|B1|🔥|a viral video
 `;

@@ -80,4 +80,57 @@ reference|hivatkozás|REFÖRÖNSZ|B1|📚|Add the references at the end.
 sample size|mintanagyság|SZÁMPL SZÁJZ|C1|👥|The sample size was too small.
 summary|összefoglaló|SZAMÖRI|A2|📝|Write a short summary.
 thesis statement|tézismondat|THÍSZISZ SZTÉJTMÖNT|C1|🎯|Your thesis statement is unclear.
+analysis|elemzés|ÖNELÖSZISZ|B2|🔬|a detailed analysis
+assumption|feltételezés|ÖSZAMPSÖN|C1|🤔|a false assumption
+bibliography|irodalomjegyzék|BIBLIOGRÖFI|C1|📚|Add a bibliography.
+citation|idézet, hivatkozás|SZÁJTÉJSÖN|C1|📑|a citation from a journal
+correlation|összefüggés|KORÖLÉJSÖN|C1|📈|a strong correlation
+critique|kritikai elemzés|KRITÍK|C1|📝|a critique of the theory
+data set|adathalmaz|DÉJTÖ SZET|C1|📊|a large data set
+deduction|következtetés|DIDAKSÖN|C1|🕵️|a logical deduction
+dissertation|szakdolgozat|DISZERTÉJSÖN|C1|📘|a 10,000-word dissertation
+generalisation|általánosítás|DZSENRÖLÁJZÉJSÖN|C1|🌐|a sweeping generalisation
+implication|következmény|IMPLIKÉJSÖN|C1|➡️|the implications of the study
+inference|következtetés|INFÖRÖNSZ|C1|💭|draw an inference
+interpretation|értelmezés|INTÖRPRITÉJSÖN|C1|🔍|a different interpretation
+paraphrase|átfogalmaz|PERÖFRÉJZ|C1|🔁|Paraphrase the text.
+peer review|szakmai lektorálás|PÍR RIVJÚ|C1|👥|after peer review
+premise|előfeltevés|PREMISZ|C1|🧱|the basic premise
+primary source|elsődleges forrás|PRÁJMERI SZORSZ|C1|📜|a primary source
+proposition|állítás, javaslat|PROPÖZISÖN|C1|💡|an interesting proposition
+rationale|indoklás|REÖNÁL|C1|📋|the rationale behind it
+reference list|hivatkozási lista|REFRÖNSZ LISZT|C1|📃|Check the reference list.
+reliability|megbízhatóság|RILÁJÖBILITI|C1|✅|the reliability of the data
+research question|kutatási kérdés|RISZÖRCS KVESZCSÖN|C1|❓|What is your research question?
+sample|minta|SZÁMPL|B2|🧪|a sample of 500 people
+secondary source|másodlagos forrás|SZEKÖNDRI SZORSZ|C1|📚|Use secondary sources too.
+significance|jelentőség|SZIGNIFIKÖNSZ|C1|⭐|statistical significance
+synthesis|szintézis|SZINTHÖSZISZ|C1|🧩|a synthesis of ideas
+thesis|tézis, diplomamunka|THÍSZISZ|C1|📘|a PhD thesis
+validity|érvényesség|VÖLIDITI|C1|✔️|the validity of the results
+viewpoint|nézőpont|VJÚPOJNT|B2|👁️|from a different viewpoint
+control group|kontrollcsoport|KÖNTRÓL GRÚP|C1|👥|the control group
+margin of error|hibahatár|MÁRDZSIN OV EROR|C1|📏|a margin of error of 3%
+outlier|kiugró érték|AUTLÁJER|C1|📍|Remove the outliers.
+pie chart|kördiagram|PÁJ CSÁRT|B1|🥧|The pie chart shows...
+bar chart|oszlopdiagram|BÁR CSÁRT|B1|📊|Look at the bar chart.
+line graph|vonaldiagram|LÁJN GRÁF|B1|📈|a line graph of sales
+flow chart|folyamatábra|FLÓ CSÁRT|B2|🔀|Draw a flow chart.
+peer-reviewed|lektorált|PÍR RIVJÚD|C1|✅|a peer-reviewed journal
+journal article|folyóiratcikk|DZSÖRNÖL ÁRTIKL|C1|📰|a journal article
+seminar|szeminárium|SZEMINÁR|B2|🗣️|a history seminar
+tutorial|konzultáció (egyetemi)|TJÚTORIÖL|B2|👥|a weekly tutorial
+postgraduate|posztgraduális|PÓSZTGREDZSUÖT|C1|🎓|a postgraduate course
+undergraduate|egyetemi hallgató (alap)|ANDERGREDZSUÖT|B2|🧑‍🎓|an undergraduate student
+PhD|doktori fokozat|PÍ ÉJCS DÍ|B2|🎓|She has a PhD in physics.
+master's degree|mesterdiploma|MÁSZTERZ DIGRÍ|B2|🎓|a master's degree in law
+bachelor's degree|alapdiploma|BECSÖLERZ DIGRÍ|B2|🎓|a bachelor's degree
+academic year|tanév|EKÖDEMIK JÍR|B1|📅|the academic year starts in September
+semester|félév|SZÖMESZTER|B1|📆|the spring semester
+module|modul, kurzus|MODJÚL|B2|📚|a compulsory module
+word count|szószám|VÖRD KAUNT|B2|🔢|The word count is 2,000.
+proofread|korrektúráz|PRÚFRÍD|C1|🔍|Proofread your essay.
+cite|idéz, hivatkozik|SZÁJT|C1|📑|Cite your sources.
+summarise|összefoglal|SZAMÖRÁJZ|B2|📝|Summarise the article.
+justify|megindokol|DZSASZTIFÁJ|B2|⚖️|Justify your answer.
 `;
