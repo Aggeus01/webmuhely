@@ -269,4 +269,108 @@ kestrel|vércse|KESZTRÖL|C1|🦅|a kestrel hovering
 buzzard|ölyv|BAZERD|C1|🦅|a buzzard on a post
 boar|vaddisznó|BOR|B2|🐗|a wild boar
 mink|nyérc|MINK|C1|🦦|a mink coat
+aphid|levéltetű|ÉJFID|C1|🐛|aphids on the roses
+bumblebee|poszméh|BAMBLBÍ|B1|🐝|a fat bumblebee
+centipede|százlábú|SZENTIPÍD|B2|🐛|a centipede under a stone
+earwig|fülbemászó|ÍRVIG|C1|🐞|an earwig in the flower
+firefly|szentjánosbogár|FÁJERFLÁJ|B1|✨|fireflies at night
+gnat|szúnyog (apró)|NET|C1|🦟|a cloud of gnats
+grasshopper|szöcske|GRÁSZHOPER|A2|🦗|a green grasshopper
+locust|sáska|LÓKÖSZT|B2|🦗|a plague of locusts
+louse|tetű|LAUSZ|B2|🪳|head lice
+maggot|kukac (légylárva)|MEGÖT|B2|🐛|maggots in the meat
+praying mantis|imádkozó sáska|PRÉJING MENTISZ|B2|🦗|a praying mantis
+silkworm|selyemhernyó|SZILKVÖRM|B2|🐛|Silkworms make silk.
+stick insect|botsáska|SZTIK INSZEKT|B2|🌿|a pet stick insect
+tarantula|tarantula|TÖRENCSULÖ|B1|🕷️|a hairy tarantula
+woodlouse|ászka|VUDLAUSZ|C1|🪲|a woodlouse under the log
+anchovy|szardella|ENCSÖVI|B2|🐟|pizza with anchovies
+barracuda|barrakuda|BERÖKÚDÖ|B2|🐟|a barracuda's teeth
+catfish|harcsa|KETFIS|B1|🐟|a big catfish in the Tisza
+clownfish|bohóchal|KLAUNFIS|A2|🐠|a clownfish like Nemo
+cod|tőkehal|KOD|B1|🐟|Atlantic cod
+crayfish|folyami rák|KRÉJFIS|B2|🦞|crayfish in the river
+cuttlefish|tintahal (szépia)|KATLFIS|C1|🦑|a cuttlefish changes colour
+haddock|foltos tőkehal|HEDÖK|C1|🐟|smoked haddock
+hammerhead|pörölycápa|HEMERHED|B2|🦈|a hammerhead shark
+herring|hering|HERING|B1|🐟|pickled herring
+killer whale|kardszárnyú delfin|KILER VÉJL|B1|🐋|a killer whale
+manatee|lamantin|MENÖTÍ|C1|🦭|a gentle manatee
+mackerel|makréla|MEKRÖL|B2|🐟|grilled mackerel
+minnow|fürge cselle|MINÓ|C1|🐟|tiny minnows
+narwhal|narvál|NÁRVÖL|C1|🐋|A narwhal has a long tusk.
+perch|sügér|PÖRCS|B2|🐟|perch from the lake
+pike|csuka|PÁJK|B2|🐟|He caught a pike.
+piranha|piranha|PIRÁNYÖ|B1|🐟|piranhas in the Amazon
+plankton|plankton|PLENKTÖN|B2|🦠|Whales eat plankton.
+pufferfish|gömbhal|PAFERFIS|B2|🐡|a poisonous pufferfish
+sea horse|csikóhal|SZÍ HORSZ|B1|🐠|a tiny sea horse
+sea lion|oroszlánfóka|SZÍ LÁJÖN|B1|🦭|sea lions on the rocks
+sea urchin|tengeri sün|SZÍ ÖRCSIN|B2|🦔|Don't step on a sea urchin.
+sturgeon|tok (hal)|SZTÖRDZSÖN|C1|🐟|caviar from sturgeon
+swordfish|kardhal|SZORDFIS|B2|🐟|a swordfish steak
+carp|ponty|KÁRP|B1|🐟|Christmas carp
+tuna|tonhal|TJÚNÖ|A2|🐟|a tuna sandwich
+whale shark|cetcápa|VÉJL SÁRK|B2|🦈|The whale shark is the biggest fish.
+albatross|albatrosz|ELBÖTROSZ|B2|🕊️|a giant albatross
+blackbird|feketerigó|BLEKBÖRD|B1|🐦‍⬛|a blackbird singing
+blue tit|kék cinege|BLÚ TIT|C1|🐦|a blue tit at the feeder
+canary|kanári|KÖNERI|A2|🐤|a yellow canary
+chaffinch|erdei pinty|CSEFINCS|C1|🐦|a chaffinch in the tree
+cockatoo|kakadu|KOKÖTÚ|B1|🦜|a white cockatoo
+condor|kondor|KONDOR|B2|🦅|the Andean condor
+cuckoo|kakukk|KUKÚ|B1|🐦|a cuckoo clock
+dove|galamb (fehér)|DAV|B1|🕊️|a white dove
+finch|pinty|FINCS|B2|🐦|a small finch
+goldfinch|tengelic|GÓLDFINCS|C1|🐦|a colourful goldfinch
+grouse|nyírfajd|GRAUSZ|C1|🐦|grouse shooting
+gull|sirály|GAL|B2|🐦|gulls at the harbour
+hummingbird|kolibri|HAMINGBÖRD|B1|🐦|a tiny hummingbird
+jay|szajkó|DZSÉJ|C1|🐦|a jay in the oak
+kiwi|kivi (madár)|KÍVÍ|B1|🥝|The kiwi lives in New Zealand.
+lark|pacsirta|LÁRK|B2|🐦|up with the lark
+macaw|ara (papagáj)|MÖKÓ|B2|🦜|a blue macaw
+nightingale|fülemüle|NÁJTINGÉJL|B2|🐦|A nightingale sings at night.
+partridge|fogoly (madár)|PÁRTRIDZS|C1|🐦|a partridge in a pear tree
+pheasant|fácán|FEZÖNT|B2|🐦|a pheasant in the field
+puffin|lunda|PAFIN|B2|🐧|puffins in Iceland
+quail|fürj|KVÉJL|B2|🐦|quail eggs
+rook|vetési varjú|RUK|C1|🐦‍⬛|rooks in the trees
+skylark|mezei pacsirta|SZKÁJLÁRK|C1|🐦|a skylark's song
+swallow|fecske|SZVOLÓ|B1|🐦|Swallows fly south.
+swift|sarlósfecske|SZVIFT|C1|🐦|swifts in summer
+thrush|rigó|THRAS|C1|🐦|a song thrush
+warbler|poszáta|VORBLER|C1|🐦|a reed warbler
+alpaca|alpaka|ELPEKÖ|B1|🦙|an alpaca farm
+anteater|hangyász|ENTÍTER|B2|🐜|a giant anteater
+antelope|antilop|ENTILÓP|B1|🦌|antelopes in Africa
+bulldog|buldog|BULDOG|A2|🐶|an English bulldog
+caribou|karibu|KERIBÚ|B2|🦌|a herd of caribou
+chipmunk|csíkos mókus|CSIPMANK|B2|🐿️|a cute chipmunk
+cougar|puma|KÚGER|B2|🐆|a cougar in the mountains
+dachshund|tacskó|DEKSZND|B1|🐕|a sausage dog is a dachshund
+dormouse|pele|DORMAUSZ|C1|🐭|a sleepy dormouse
+elk|jávorszarvas|ELK|B2|🦌|an elk in the forest
+gerbil|futóegér|DZSÖRBL|B1|🐭|a pet gerbil
+gibbon|gibbon|GIBÖN|B2|🐒|a gibbon swinging
+gnu|gnú|NÚ|C1|🐃|a herd of gnu
+greyhound|agár|GRÉJHAUND|B1|🐕|a fast greyhound
+groundhog|mormota (amerikai)|GRAUNDHOG|B2|🦫|Groundhog Day
+ibex|kőszáli kecske|ÁJBEKSZ|C1|🐐|an ibex on the cliff
+labrador|labrador|LEBRÖDOR|A2|🐕|a black labrador
+lion cub|oroszlánkölyök|LÁJÖN KAB|A2|🦁|a lion cub
+mammoth|mamut|MEMÖTH|B1|🦣|a woolly mammoth
+marmot|mormota|MÁRMÖT|B2|🦫|marmots in the Alps
+opossum|oposszum|ÖPOSZÖM|C1|🐀|an opossum playing dead
+poodle|uszkár|PÚDL|A2|🐩|a white poodle
+red panda|vörös panda|RED PENDÖ|B1|🐼|a red panda
+shrew|cickány|SRÚ|C1|🐭|a tiny shrew
+spaniel|spániel|SZPENJÖL|B1|🐕|a cocker spaniel
+terrier|terrier|TERIER|B1|🐕|a little terrier
+vole|pocok|VÓL|C1|🐭|a field vole
+wallaby|wallaby (kis kenguru)|VOLÖBI|B2|🦘|a wallaby in Australia
+warthog|varacskos disznó|VORTHOG|B2|🐗|Pumbaa is a warthog.
+wildebeest|gnú|VILDÖBÍSZT|C1|🐃|the wildebeest migration
+wolverine|rozsomák|VULVÖRÍN|C1|🦡|a fierce wolverine
+wombat|vombat|VOMBET|B2|🐻|a wombat in Australia
 `;
