@@ -530,6 +530,18 @@ export const VOCAB_GROUPS = [
         { id: 'hygiene', name: 'Higiénia, tisztálkodás', emoji: '🧼' },
         { id: 'bodyfunctions', name: 'Testi működések', emoji: '🤧' },
     ] },
+    { group: 'Foglalkozások részletesen', items: [
+        { id: 'healthjobs', name: 'Egészségügyi szakmák', emoji: '🧑‍⚕️' },
+        { id: 'tradejobs', name: 'Szakmunkák, mesteremberek', emoji: '🧑‍🔧' },
+        { id: 'officejobs', name: 'Irodai munkakörök', emoji: '🧑‍💼' },
+        { id: 'creativejobs', name: 'Kreatív szakmák', emoji: '🎨' },
+        { id: 'servicejobs', name: 'Szolgáltatás, vendéglátás', emoji: '🛎️' },
+        { id: 'outdoorjobs', name: 'Szabadtéri munkák', emoji: '🌾' },
+        { id: 'techjobs', name: 'Informatikai munkakörök', emoji: '👩‍💻' },
+        { id: 'publicjobs', name: 'Közszolgálat, egyenruhás munkák', emoji: '👮' },
+        { id: 'jobverbs', name: 'Munkával kapcsolatos igék', emoji: '🛠️' },
+        { id: 'workplaces', name: 'Munkahelyek', emoji: '🏭' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
