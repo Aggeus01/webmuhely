@@ -179,6 +179,8 @@ export function initIdle() {
     }
     // hanglejatszas, felvetel, AI-keres: magatol halad, de hasznalatnak szamit
     document.addEventListener('lp:alive', () => Seen(false));
+    // a keretben futo jatek erintesei (js/views/runner.js)
+    window.addEventListener('lp:touch', () => Seen(true));
     document.addEventListener('visibilitychange', () => { if (!document.hidden) Tick(); });
     window.addEventListener('focus', Tick);
     window.addEventListener('storage', (e) => { if (e.key === KEY) Tick(); });

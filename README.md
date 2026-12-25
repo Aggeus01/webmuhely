@@ -138,7 +138,9 @@ Egyszeri beállítás, SQL Editor:
 1. `supabase/bajnoksag.sql` (táblák és függvények).
 2. A kérdésbank SQL-je. Ez a helyes válaszokat is tartalmazza, ezért nincs a repóban; előállítása: `node tools/bajnoksag-bank.mjs <kimenet.sql>`.
 
-A Háztömb ranglistájához ezután a `supabase/haztomb.sql` kell (a becenév a bajnokságból jön). Nélküle a játék működik, csak ranglista nincs.
+A Háztömb ranglistájához ezután a `supabase/haztomb.sql` kell (a becenév a bajnokságból jön). Nélküle a játék működik, csak ranglista nincs. A Szófutáréhoz ugyanígy a `supabase/szofutar.sql`.
+
+A Szófutár (`#/runner`) külön lap a `szofutar/` mappában. Szólistája a szótárból készül: `python3 tools/szofutar-szavak.py` (szótárbővítés után újra).
 
 Új játék bekötése: két `lp:game` esemény (leírás: `js/cup.js`) és egy sor a `cup_game_rule` függvényben.
 
