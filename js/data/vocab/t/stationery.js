@@ -66,4 +66,7 @@ mechanical pencil|töltőceruza|MIKENIKÖL PENSZL|B1|✏️|a mechanical pencil
 post-it note|cetli|PÓSZT IT NÓT|A2|🟨|a post-it note on the fridge
 rubber band|befőttes gumi|RABER BEND|A2|🔴|a rubber band
 stamp pad|bélyegzőpárna|SZTEMP PED|B2|🟦|a stamp pad
+Can I borrow a pen?|Kölcsönkérhetek egy tollat?|KEN ÁJ BORÓ Ö PEN|A1|🖊️|Can I borrow a pen?
+I've run out of ink.|Kifogyott a tinta.|ÁJV RAN AUT OV INK|B1|🖋️|I've run out of ink.
+Write it in pencil first.|Először ceruzával írd.|RÁJT IT IN PENSZL FÖRSZT|A2|✏️|Write it in pencil first.
 `;

@@ -73,4 +73,52 @@ twang|pendül|TVENG|C1|🎸|the twang of a guitar
 wail|jajgat|VÉJL|C1|😭|a siren wailed
 whimper|nyöszörög|VIMPER|C1|🐶|The puppy whimpered.
 yelp|vonyít, felsikolt|JELP|C1|🐕|The dog yelped.
+clank|csörömpöl|KLENK|C2|⛓️|The chains clanked.
+hum|zümmög, dúdol|HAM|B2|🎵|She hummed a tune.
+drone|zúg, búg|DRÓN|C1|✈️|the drone of the engines
+fizz|pezseg|FIZ|B2|🥤|The drink fizzed.
+crunch|ropog|KRANCS|B2|🥨|The snow crunched underfoot.
+squeal|visít|SZKVÍL|C1|🐷|The tyres squealed.
+shriek|sikolt|SRÍK|C1|😱|She shrieked with laughter.
+scream|sikít|SZKRÍM|B1|😱|She screamed for help.
+yell|ordít|JEL|B1|📢|Don't yell at me!
+snarl|vicsorog|SZNÁRL|C1|🐺|The dog snarled.
+whine|nyafog, nyüszít|VÁJN|C1|🐕|Stop whining!
+moan|nyög, panaszkodik|MÓN|B2|😩|He's always moaning.
+groan|nyögdécsel|GRÓN|B2|😫|He groaned in pain.
+sigh|sóhajt|SZÁJ|B1|😮‍💨|She sighed with relief.
+gasp|levegő után kapkod|GÁSZP|B2|😮|She gasped in surprise.
+pant|liheg|PENT|C1|🐕|The dog was panting.
+wheeze|zihál|VÍZ|C1|🫁|He wheezed after the stairs.
+sniff|szipog, szimatol|SZNIF|B1|👃|Stop sniffing!
+hiccup|csuklik|HIKAP|B1|😵|I've got hiccups.
+burp|böfög|BÖRP|B1|😮|The baby burped.
+cough|köhög|KOF|A2|😷|He coughed all night.
+sneeze|tüsszent|SZNÍZ|A2|🤧|Bless you! You sneezed.
+giggle|kuncog|GIGL|B1|🤭|The girls giggled.
+chuckle|kuncog (halkan)|CSAKL|B2|😄|He chuckled to himself.
+snigger|vihog (gúnyosan)|SZNIGER|C1|😏|The boys sniggered.
+cackle|vihog (boszorkányosan)|KEKL|C1|🧙|The witch cackled.
+guffaw|harsányan nevet|GÖFÓ|C2|😆|He guffawed at the joke.
+mutter|motyog|MATER|B2|🗣️|He muttered something.
+mumble|motyog, dünnyög|MAMBL|B2|😶|Don't mumble!
+murmur|mormol|MÖRMER|C1|💬|She murmured a reply.
+whisper|suttog|VISZPER|A2|🤫|She whispered in my ear.
+stammer|dadog|SZTEMER|C1|😳|He stammered an apology.
+stutter|dadog|SZTATER|C1|🗣️|He stutters when he's nervous.
+babble|gügyög, hadar|BEBL|C1|👶|The baby babbled happily.
+chatter|fecseg, vacog|CSETER|B2|🥶|My teeth were chattering.
+splutter|prüszköl|SZPLATER|C2|💦|He spluttered with rage.
+tap|kopog|TEP|B1|👆|Tap on the window.
+whoosh|suhog|VÚS|C1|💨|The train whooshed past.
+slurp|szürcsöl|SZLÖRP|C1|🍜|Don't slurp your soup!
+gulp|nyel, hörpint|GALP|B2|🥤|He gulped his drink.
+tweet|csiripel|TVÍT|B1|🐦|Birds tweeted in the trees.
+caw|károg|KÓ|C2|🐦‍⬛|Crows cawed overhead.
+cluck|kotkodácsol|KLAK|C1|🐔|The hens clucked.
+bleat|béget|BLÍT|C1|🐑|The sheep bleated.
+neigh|nyerít|NÉJ|C1|🐴|The horse neighed.
+oink|röfög|OJNK|B1|🐖|The pig went oink.
+honk|dudál|HONK|B2|📯|Don't honk the horn.
+toot|tülköl|TÚT|C1|🚂|The train tooted.
 `;

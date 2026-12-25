@@ -64,4 +64,8 @@ sour|savanyú|SZAUER|A2|🍋|a sour lemon
 spicy|csípős|SZPÁJSZI|A2|🌶️|spicy food
 fluffy|bolyhos|FLAFI|B1|🐑|a fluffy blanket
 bumpy|rücskös|BAMPI|B1|🪨|bumpy skin
+It smells like rain.|Esőszag van.|IT SZMELZ LÁJK RÉJN|B1|👃|It smells like rain.
+This feels really soft.|Ez nagyon puha tapintású.|DZSISZ FÍLZ RIÖLI SZOFT|A2|🤲|This blanket feels really soft.
+I can't hear a thing.|Semmit sem hallok.|ÁJ KÁNT HÍR Ö THING|A2|🙉|It's so loud, I can't hear a thing.
+It tastes a bit bitter.|Kicsit keserű ízű.|IT TÉJSZTSZ Ö BIT BITER|B1|☕|This coffee tastes a bit bitter.
 `;

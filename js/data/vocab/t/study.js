@@ -69,4 +69,8 @@ online course|online tanfolyam|ONLÁJN KORSZ|A2|💻|I'm doing an online course.
 quiz|kvíz|KVIZ|A2|❓|a vocabulary quiz
 tutor|magántanár|TJÚTER|B1|👩‍🏫|I have a maths tutor.
 procrastinate|halogat|PRÓKRESZTINÉJT|C1|⏳|Stop procrastinating and study!
+I learn best by doing.|Csinálva tanulok a legjobban.|ÁJ LÖRN BESZT BÁJ DÚING|B1|🛠️|I learn best by doing.
+I pulled an all-nighter.|Átéjszakáztam (tanulással).|ÁJ PULD ÖN ÓL NÁJTER|C1|🌙|I pulled an all-nighter before the exam.
+Practice makes perfect.|Gyakorlat teszi a mestert.|PREKTISZ MÉJKSZ PÖRFIKT|B1|🎯|Keep going. Practice makes perfect.
+I need to brush up on my English.|Fel kell frissítenem az angolomat.|ÁJ NÍD TU BRAS AP ON MÁJ INGLIS|B2|🇬🇧|I need to brush up on my English.
 `;

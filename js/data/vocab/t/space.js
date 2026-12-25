@@ -89,4 +89,7 @@ space tourism|űrturizmus|SZPÉJSZ TURIZM|B2|🎫|the future of space tourism
 space race|űrverseny|SZPÉJSZ RÉJSZ|B2|🏁|the Cold War space race
 lunar module|holdkomp|LÚNER MODJÚL|C1|🌕|the Apollo lunar module
 Milky Way galaxy|Tejútrendszer|MILKI VÉJ GELÖKSZI|B2|🌌|Our sun is in the Milky Way galaxy.
+Is there life on other planets?|Van élet más bolygókon?|IZ DZSER LÁJF ON ADZSER PLENITSZ|B1|🪐|Is there life on other planets?
+The rocket was launched yesterday.|A rakétát tegnap lőtték fel.|DZSÖ ROKIT VÖZ LÓNCST JESZTERDÉJ|B1|🚀|The rocket was launched yesterday.
+You can see the stars clearly here.|Itt jól látszanak a csillagok.|JÚ KEN SZÍ DZSÖ SZTÁRZ KLÍRLI HÍR|A2|✨|You can see the stars clearly here.
 `;

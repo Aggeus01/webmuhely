@@ -65,4 +65,7 @@ app|alkalmazás|EP|A1|📱|a new app
 two-factor authentication|kétlépcsős azonosítás|TÚ FEKTER OTHENTIKÉJSÖN|B2|🔐|Turn on two-factor authentication.
 password manager|jelszókezelő|PÁSZVÖRD MENIDZSER|B1|🗝️|I use a password manager.
 data protection|adatvédelem|DÉJTÖ PRÖTEKSÖN|B2|🛡️|data protection laws
+Mind your own business!|Törődj a magad dolgával!|MÁJND JOR ÓN BIZNISZ|B1|🙅|Mind your own business!
+I don't share my data online.|Nem osztom meg az adataimat a neten.|ÁJ DÓNT SER MÁJ DÉJTÖ ONLÁJN|B1|🔒|I don't share my data online.
+That's none of your business.|Ehhez semmi közöd.|DZSETSZ NAN OV JOR BIZNISZ|B1|🤐|That's none of your business.
 `;

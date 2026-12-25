@@ -69,4 +69,7 @@ email|e-mail|ÍMÉJL|A1|📧|a lot of emails
 computer|számítógép|KÖMPJÚTER|A1|💻|I work on a computer.
 coffee|kávé|KOFI|A1|☕|a coffee break
 happy|boldog|HEPI|A1|😀|I'm happy at work.
+I'm working overtime this week.|Ezen a héten túlórázom.|ÁJM VÖRKING ÓVERTÁJM DZSISZ VÍK|B1|⏰|I'm working overtime this week.
+I need a day off.|Kell egy szabadnap.|ÁJ NÍD Ö DÉJ OF|A2|🛌|I need a day off.
+I'm burnt out.|Kiégtem.|ÁJM BÖRNT AUT|B2|🔥|After three years without a holiday, I'm burnt out.
 `;

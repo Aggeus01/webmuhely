@@ -64,4 +64,7 @@ film camera|filmes fényképezőgép|FILM KEMÖRÖ|B1|🎞️|an old film camera
 darkroom|sötétkamra|DÁRKRÚM|B2|🔴|He develops photos in a darkroom.
 photo shoot|fotózás|FÓTÓ SÚT|B1|📷|a photo shoot for a magazine
 out of focus|életlen|AUT OV FÓKÖSZ|B1|🌫️|The photo is out of focus.
+Could you take a photo of us?|Lefotózna minket?|KUD JÚ TÉJK Ö FÓTÓ OV ASZ|A2|📷|Excuse me, could you take a photo of us?
+The picture is out of focus.|A kép életlen.|DZSÖ PIKCSER IZ AUT OV FÓKÖSZ|B1|🌫️|The picture is out of focus.
+You're very photogenic.|Nagyon fotogén vagy.|JOR VERI FÓTÖDZSENIK|B2|🤳|You're very photogenic.
 `;

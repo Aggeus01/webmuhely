@@ -66,4 +66,7 @@ just married|friss házasok|DZSASZT MERID|A2|🚗|a car with a "Just Married" si
 tie the knot|összeházasodik|TÁJ DZÖ NOT|B2|🪢|They tied the knot in June.
 walk down the aisle|az oltár elé lép|VÓK DAUN DZI ÁJL|B2|👰|She walked down the aisle with her father.
 wedding anniversary|házassági évforduló|VEDING ENIVÖRSZÖRI|B1|💐|our tenth wedding anniversary
+They're getting married in June.|Júniusban házasodnak.|DZSER GETING MERID IN DZSÚN|A2|💒|They're getting married in June.
+The bride looked stunning.|A menyasszony lenyűgözően nézett ki.|DZSÖ BRÁJD LUKT SZTANING|B2|👰|The bride looked stunning.
+They tied the knot last summer.|Tavaly nyáron kötötték össze az életüket.|DZSÉJ TÁJD DZSÖ NOT LÁSZT SZAMER|C1|🪢|They tied the knot last summer.
 `;

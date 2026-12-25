@@ -390,4 +390,58 @@ ruddy|piros arcú|RADI|C2|🍎|ruddy cheeks
 pallid|sápadt|PELID|C2|😶|a pallid face
 wan|halovány|VON|C2|😔|a wan smile
 haggard|elgyötört|HEGERD|C2|😩|He looked haggard.
+wiry|szívós, inas|VÁJÖRI|C2|💪|a small, wiry man
+brawny|izmos, erős|BRÓNI|C2|🏋️|brawny arms
+scrawny|csontsovány|SZKRÓNI|C1|🦴|a scrawny cat
+rotund|gömbölyded|RÓTAND|C2|⚪|a rotund little man
+lithe|hajlékony, karcsú|LÁJDZS|C2|🤸|a lithe dancer
+willowy|nyúlánk|VILÓI|C2|🌿|a tall, willowy woman
+statuesque|szoborszerű|SZTECSUESZK|C2|🗽|a statuesque blonde
+weather-beaten|viharvert|VEDZSER BÍTN|C1|🌬️|a weather-beaten face
+pockmarked|himlőhelyes|POKMÁRKT|C2|🌑|a pockmarked face
+clean-shaven|simára borotvált|KLÍN SÉJVN|B2|🪒|a clean-shaven man
+balding|kopaszodó|BÓLDING|B2|👨‍🦲|a balding man
+receding|visszahúzódó (hajvonal)|RISZÍDING|C1|🧑‍🦲|a receding hairline
+wispy|vékony, gyér|VISZPI|C2|🌬️|wispy hair
+matted|összecsomósodott|METID|C2|🐕|matted fur
+dapper|elegáns, csinos|DEPER|C2|🎩|a dapper old gentleman
+natty|divatos|NETI|C2|👔|a natty suit
+frumpy|ódivatú, slampos|FRAMPI|C2|👵|a frumpy dress
+dowdy|divatjamúlt|DAUDI|C2|🧥|dowdy clothes
+lurid|rikító, harsány|LJÚRID|C2|🟪|lurid colours
+drab|szürke, egyhangú|DREB|C1|🩶|a drab office
+dingy|koszos, sötét|DINDZSI|C1|🏚️|a dingy little room
+threadbare|kopott, foszló|THREDBER|C2|🧶|a threadbare carpet
+grimy|kormos, mocskos|GRÁJMI|C1|🪟|grimy windows
+grubby|maszatos|GRABI|C1|🤲|grubby hands
+squalid|nyomorúságos|SZKVOLID|C2|🏚️|squalid conditions
+sordid|mocskos, aljas|SZORDID|C2|🕳️|a sordid affair
+derelict|elhagyatott|DERÖLIKT|C1|🏚️|a derelict factory
+supple|hajlékony|SZAPL|C1|🤸|supple leather
+pliable|hajlítható|PLÁJÖBL|C2|🧵|pliable wire
+taut|feszes|TÓT|C2|🎯|a taut rope
+slack|laza|SZLEK|C1|🪢|a slack rope
+limp|ernyedt|LIMP|C1|🥀|a limp handshake
+lumpy|csomós|LAMPI|B2|🛏️|a lumpy mattress
+bumpy|göröngyös, rázós|BAMPI|B1|🛣️|a bumpy road
+jagged|csipkézett, cakkos|DZSEGID|C1|⛰️|jagged rocks
+serrated|fogazott|SZÖRÉJTID|C2|🔪|a serrated knife
+gnarled|bütykös, göcsörtös|NÁRLD|C2|🌳|a gnarled old tree
+knobbly|bütykös|NOBLI|C2|🦵|knobbly knees
+gooey|ragacsos|GÚI|B2|🍫|gooey chocolate cake
+mushy|pépes|MASI|B2|🥣|mushy peas
+crumbly|morzsalékos|KRAMBLI|B2|🍪|crumbly cheese
+crispy|ropogós|KRISZPI|A2|🍟|crispy chips
+chewy|rágós|CSÚI|B2|🍬|chewy sweets
+stringy|rostos, szálas|SZTRINGI|C1|🥩|stringy meat
+velvety|bársonyos|VELVÖTI|C1|🍷|a velvety voice
+prickly|szúrós|PRIKLI|B2|🌵|a prickly bush
+bristly|sörtés|BRISZLI|C2|🐗|a bristly chin
+fuzzy|bolyhos, homályos|FAZI|B2|🧸|a fuzzy photo
+downy|pihés|DAUNI|C2|🐥|downy feathers
+matt|matt|MET|B2|🎨|matt paint
+gleaming|csillogó|GLÍMING|C1|✨|gleaming white teeth
+glittering|csillámló|GLITÖRING|C1|💎|a glittering career
+sparkling|szikrázó, szénsavas|SZPÁRKLING|B1|✨|sparkling water
+misty|ködös|MISZTI|B1|🌫️|a misty morning
 `;
