@@ -602,6 +602,18 @@ export const VOCAB_GROUPS = [
         { id: 'animalbabies', name: 'Állatkölykök', emoji: '🐣' },
         { id: 'petcare', name: 'Állattartás, állatorvos', emoji: '🩺' },
     ] },
+    { group: 'Földrajz részletesen', items: [
+        { id: 'continents', name: 'Kontinensek, óceánok', emoji: '🌍' },
+        { id: 'mountains', name: 'Hegyek, túrázás', emoji: '⛰️' },
+        { id: 'volcanoes', name: 'Vulkánok', emoji: '🌋' },
+        { id: 'earthquakes', name: 'Földrengés, természeti csapás', emoji: '🫨' },
+        { id: 'islands', name: 'Szigetek', emoji: '🏝️' },
+        { id: 'coasts', name: 'Tengerpart', emoji: '🏖️' },
+        { id: 'lakes', name: 'Tavak, Balaton', emoji: '🏞️' },
+        { id: 'caves', name: 'Barlangok', emoji: '🕳️' },
+        { id: 'mapreading', name: 'Térkép, irányok', emoji: '🗺️' },
+        { id: 'nationalities', name: 'Országok, nemzetiségek', emoji: '🏳️' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
