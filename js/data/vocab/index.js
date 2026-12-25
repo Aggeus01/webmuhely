@@ -362,6 +362,18 @@ export const VOCAB_GROUPS = [
         { id: 'firefighting', name: 'Tűzoltóság', emoji: '🚒' },
         { id: 'translation', name: 'Fordítás, tolmácsolás', emoji: '🌐' },
     ] },
+    { group: 'Szakmai szókincs III (B2–C2)', items: [
+        { id: 'tax', name: 'Adózás', emoji: '🧾' },
+        { id: 'stockmarket', name: 'Tőzsde, befektetés', emoji: '📈' },
+        { id: 'crypto', name: 'Kriptopénz, fintech', emoji: '🪙' },
+        { id: 'projectmgmt', name: 'Projektmenedzsment', emoji: '🗂️' },
+        { id: 'eventmgmt', name: 'Rendezvényszervezés', emoji: '🎪' },
+        { id: 'interiordesign', name: 'Belsőépítészet', emoji: '🛋️' },
+        { id: 'meteorology', name: 'Meteorológia', emoji: '🌦️' },
+        { id: 'electrician', name: 'Villanyszerelés', emoji: '💡' },
+        { id: 'mining', name: 'Bányászat, nyersanyagok', emoji: '⛏️' },
+        { id: 'gamedev', name: 'Játékfejlesztés', emoji: '🎮' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
