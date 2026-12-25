@@ -470,6 +470,18 @@ export const VOCAB_GROUPS = [
         { id: 'housing', name: 'Lakhatás', emoji: '🏘️' },
         { id: 'eu', name: 'Európai Unió', emoji: '🇪🇺' },
     ] },
+    { group: 'Közlekedés részletesen', items: [
+        { id: 'carparts', name: 'Az autó részei', emoji: '🚗' },
+        { id: 'parking', name: 'Parkolás', emoji: '🅿️' },
+        { id: 'petrolstation', name: 'Benzinkút', emoji: '⛽' },
+        { id: 'breakdown', name: 'Lerobbanás, szerviz', emoji: '🛠️' },
+        { id: 'traffic', name: 'Forgalom, dugó', emoji: '🚦' },
+        { id: 'motorbike', name: 'Motor, robogó', emoji: '🏍️' },
+        { id: 'electriccars', name: 'Elektromos autók', emoji: '🔌' },
+        { id: 'ferry', name: 'Komp, hajó', emoji: '⛴️' },
+        { id: 'trams', name: 'Villamos, metró, busz', emoji: '🚋' },
+        { id: 'taxi', name: 'Taxi, telekocsi', emoji: '🚕' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
