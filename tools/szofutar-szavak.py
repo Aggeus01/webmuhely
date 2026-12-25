@@ -21,7 +21,7 @@ for level in ['A1', 'A2', 'B1', 'B2', 'C1']:
         en = re.sub(r'^to ', '', w['en'])
         hu = re.split(r'[;(,/]', w['hu'])[0].strip()
         if (w['level'] != level or not w.get('ex') or len(w['ex']) > 60 or not re.fullmatch(r'[A-Za-z]{3,12}', en) or not 2 <= len(hu) <= 15
-                or re.search(r'[…?!]|\.\.', hu) or hu.lower() == en.lower() or en.lower() in seen or en.lower() in SKIP):
+                or re.search(r'[…?!]|\.\.|-$|^-', hu) or hu.lower() == en.lower() or en.lower() in seen or en.lower() in SKIP):
             continue
         seen.add(en.lower())
         topics.setdefault(w['topic'], []).append([level, en, hu, w['ph'], w['ex'], w['topic']])
