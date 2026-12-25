@@ -818,6 +818,18 @@ export const VOCAB_GROUPS = [
         { id: 'collraise', name: 'raise + főnév', emoji: '⬆️' },
         { id: 'collrun', name: 'run + főnév', emoji: '🏃' },
     ] },
+    { group: 'Fantasy és lovagvilág (olvasáshoz)', items: [
+        { id: 'knights', name: 'Lovagok, harc', emoji: '🛡️' },
+        { id: 'dragons', name: 'Sárkányok, szörnyek', emoji: '🐉' },
+        { id: 'sorcery', name: 'Varázslók, boszorkányok', emoji: '🧙' },
+        { id: 'castles', name: 'Várak, paloták', emoji: '🏰' },
+        { id: 'quests', name: 'Küldetés, kaland', emoji: '🗺️' },
+        { id: 'potions', name: 'Bájitalok, alkímia', emoji: '🧪' },
+        { id: 'creatures', name: 'Mesebeli lények', emoji: '🧚' },
+        { id: 'kingdoms', name: 'Királyság, udvar', emoji: '👑' },
+        { id: 'weaponsold', name: 'Régi fegyverek', emoji: '🏹' },
+        { id: 'legends', name: 'Legendák, jóslatok', emoji: '📜' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
