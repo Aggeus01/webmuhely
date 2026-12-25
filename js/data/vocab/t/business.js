@@ -114,4 +114,37 @@ crowdfunding|közösségi finanszírozás|KRAUDFANDING|B2|👥|a crowdfunding ca
 break even|nullszaldóra jön ki|BRÉJK ÍVÖN|C1|⚖️|We broke even in the first year.
 go bust|csődbe megy|GÓ BASZT|B2|📉|The company went bust.
 scale up|felfuttat|SZKÉJL AP|C1|📈|We want to scale up production.
+annual general meeting|éves közgyűlés|ENJUÖL DZSENRÖL MÍTING|C1|👥|the annual general meeting
+boardroom|tárgyalóterem (igazgatósági)|BORDRÚM|B2|🪑|a meeting in the boardroom
+chairperson|elnök (testületé)|CSERPÖRSZN|B2|🧑‍💼|the chairperson of the board
+managing director|ügyvezető igazgató|MENIDZSING DIREKTER|B2|👔|the managing director
+executive|vezető (cégben)|IGZEKJUTIV|B2|💼|a senior executive
+senior management|felső vezetés|SZÍNIÖR MENIDZSMÖNT|C1|🏢|a decision by senior management
+sales team|értékesítési csapat|SZÉJLZ TÍM|B1|📈|our sales team
+marketing department|marketingosztály|MÁRKITING DIPÁRTMÖNT|B1|📣|She works in the marketing department.
+call centre|ügyfélszolgálati központ|KÓL SZENTER|B1|☎️|a call centre in Debrecen
+head office|központi iroda|HED OFISZ|B1|🏢|The head office is in Budapest.
+business plan|üzleti terv|BIZNISZ PLEN|B1|📋|Write a business plan.
+mission statement|küldetésnyilatkozat|MISÖN SZTÉJTMÖNT|C1|🎯|the company's mission statement
+core values|alapértékek|KOR VELJÚZ|C1|💎|our core values
+quota|kvóta|KVÓTÖ|C1|📊|a sales quota
+stock options|részvényopciók|SZTOK OPSÖNZ|C1|📈|employees get stock options
+quarterly results|negyedéves eredmények|KVORTERLI RIZALTSZ|C1|📊|strong quarterly results
+balance sheet|mérleg (könyvelési)|BELÖNSZ SÍT|C1|📑|the company's balance sheet
+budget cuts|költségvetési megszorítások|BADZSIT KATSZ|B2|✂️|budget cuts in education
+cost-cutting|költségcsökkentés|KOSZT KATING|B2|💸|cost-cutting measures
+downsizing|létszámleépítés|DAUNSZÁJZING|C1|📉|downsizing at the factory
+restructuring|átszervezés|RÍSZTRAKCSERING|C1|🔧|company restructuring
+rebranding|arculatváltás|RÍBRENDING|C1|🎨|a complete rebranding
+product launch|termékbemutató|PRODAKT LÓNCS|B2|🚀|a big product launch
+market research|piackutatás|MÁRKIT RISZÖRCS|B2|📊|do market research
+focus group|fókuszcsoport|FÓKÖSZ GRÚP|C1|👥|a focus group of teenagers
+unique selling point|egyedi értékesítési pont|JUNÍK SZELING POJNT|C1|⭐|What's our unique selling point?
+competitive edge|versenyelőny|KÖMPETITIV EDZS|C1|🏁|a competitive edge
+brand awareness|márkaismertség|BREND ÖVERNESZ|C1|🏷️|increase brand awareness
+customer loyalty|vásárlói hűség|KASZTÖMER LOJÖLTI|B2|❤️|reward customer loyalty
+word of mouth|szájhagyomány (ajánlás)|VÖRD OV MAUTH|B2|🗣️|We grew by word of mouth.
+cold calling|hideghívás|KÓLD KÓLING|C1|📞|I hate cold calling.
+sales pitch|értékesítési prezentáció|SZÉJLZ PICS|B2|🎤|a great sales pitch
+non-disclosure agreement|titoktartási szerződés|NON DISZKLÓZSER ÖGRÍMÖNT|C1|🤐|Sign a non-disclosure agreement.
 `;

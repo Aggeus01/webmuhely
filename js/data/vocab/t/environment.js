@@ -126,4 +126,47 @@ food miles|élelmiszer-szállítási távolság|FÚD MÁJLZ|C1|🚚|Local food h
 energy-efficient|energiatakarékos|ENERDZSI IFISÖNT|B2|💡|energy-efficient light bulbs
 insulation|szigetelés|INSZJULÉJSÖN|B2|🏠|roof insulation
 carbon tax|szén-dioxid-adó|KÁRBÖN TEKSZ|C1|💷|a new carbon tax
+carbon capture|szén-dioxid-leválasztás|KÁRBÖN KEPCSER|C1|🏭|carbon capture technology
+carbon offset|szén-dioxid-kompenzáció|KÁRBÖN OFSZET|C1|🌳|buy carbon offsets for your flight
+emissions target|kibocsátási cél|IMISÖNZ TÁRGIT|C1|🎯|meet the emissions target
+climate summit|klímacsúcs|KLÁJMÖT SZAMIT|B2|🌍|the UN climate summit
+Paris Agreement|Párizsi Megállapodás|PERISZ ÖGRÍMÖNT|C1|📜|the Paris Agreement on climate
+climate refugee|klímamenekült|KLÁJMÖT REFJUDZSÍ|C1|⛺|millions of climate refugees
+heat island|hősziget|HÍT ÁJLÖND|C1|🏙️|the urban heat island effect
+plastic pollution|műanyagszennyezés|PLESZTIK PÖLÚSÖN|B2|🥤|plastic pollution in the sea
+light pollution|fényszennyezés|LÁJT PÖLÚSÖN|B2|💡|light pollution in cities
+noise pollution|zajszennyezés|NOJZ PÖLÚSÖN|B2|🔊|noise pollution near the airport
+water pollution|vízszennyezés|VÓTER PÖLÚSÖN|B2|💧|water pollution from factories
+soil erosion|talajerózió|SZOJL IRÓZSÖN|C1|🟫|soil erosion on farms
+overgrazing|túllegeltetés|ÓVERGRÉJZING|C1|🐑|overgrazing damages the land
+monoculture|monokultúra|MONÖKALCSER|C1|🌽|large monocultures
+habitat loss|élőhely-pusztulás|HEBITET LOSZ|C1|🌳|habitat loss threatens wildlife
+wildlife corridor|ökológiai folyosó|VÁJLDLÁJF KORIDOR|C1|🦌|a wildlife corridor
+conservationist|természetvédő|KONSZÖRVÉJSÖNISZT|C1|🌿|a wildlife conservationist
+environmentalist|környezetvédő|INVÁJRÖNMENTÖLISZT|B2|🌍|a famous environmentalist
+eco-warrior|ökoharcos|ÍKÓ VORIER|C1|✊|young eco-warriors
+carbon-neutral|karbonsemleges|KÁRBÖN NJÚTRÖL|C1|🍃|a carbon-neutral company
+low-carbon|alacsony széndioxid-kibocsátású|LÓ KÁRBÖN|C1|🌱|a low-carbon economy
+solar farm|naperőmű|SZÓLER FÁRM|B2|☀️|a new solar farm
+tidal power|árapály-energia|TÁJDL PAUER|C1|🌊|tidal power stations
+biomass|biomassza|BÁJÓMESZ|C1|🌾|energy from biomass
+biofuel|bioüzemanyag|BÁJÓFJÚÖL|C1|⛽|biofuel from corn
+smart meter|okosmérő|SZMÁRT MÍTER|B2|📟|a smart meter for electricity
+energy bill|energiaszámla|ENERDZSI BIL|B1|🧾|Our energy bill is high.
+power cut|áramszünet|PAUER KAT|B1|🔌|a power cut last night
+blackout|áramkimaradás|BLEKAUT|B2|🌑|a city-wide blackout
+recycling centre|hulladékudvar|RÍSZÁJKLING SZENTER|B1|♻️|Take it to the recycling centre.
+bottle bank|üveggyűjtő konténer|BOTL BENK|B1|🍾|Put bottles in the bottle bank.
+deposit return scheme|betétdíjas rendszer|DIPOZIT RITÖRN SZKÍM|C1|🔄|the bottle deposit return scheme
+refill shop|újratöltő bolt|RÍFIL SOP|B2|🫙|a zero-waste refill shop
+compostable|komposztálható|KOMPOSZTÖBL|B2|🌱|compostable cups
+repair café|javítókávézó|RIPER KEFÉJ|B2|🔧|Fix it at the repair café.
+fast fashion|gyorsdivat|FÁSZT FESÖN|B2|👗|the problem of fast fashion
+food waste|élelmiszer-pazarlás|FÚD VÉJSZT|B1|🗑️|reduce food waste
+plant-based|növényi alapú|PLÁNT BÉJSZT|B2|🥦|a plant-based diet
+locally sourced|helyi forrásból származó|LÓKÖLI SZORSZT|C1|🥕|locally sourced food
+seasonal produce|szezonális termék|SZÍZÖNL PRODJÚSZ|C1|🍓|buy seasonal produce
+tree planting|faültetés|TRÍ PLÁNTING|A2|🌳|a tree planting day
+litter picking|szemétszedés|LITER PIKING|B1|🗑️|litter picking in the park
+beach clean-up|strandtakarítás|BÍCS KLÍN AP|B1|🏖️|a beach clean-up
 `;

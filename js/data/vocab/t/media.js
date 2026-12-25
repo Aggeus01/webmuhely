@@ -98,4 +98,45 @@ talk show|beszélgetős műsor|TÓK SÓ|A2|🎙️|a late-night talk show
 quiz show|kvízműsor|KVIZ SÓ|A2|❓|a TV quiz show
 meme|mém|MÍM|B1|😹|a funny meme
 troll|internetes troll|TRÓL|B2|👹|Don't feed the trolls.
+front-page story|címlapsztori|FRANT PÉJDZS SZTORI|B2|📰|It was the front-page story.
+cover story|címlaptörténet|KAVER SZTORI|B2|📖|the magazine's cover story
+letters page|olvasói levelek rovata|LETERZ PÉJDZS|B2|✉️|I wrote to the letters page.
+horoscope|horoszkóp|HORÖSZKÓP|A2|♈|Read your horoscope.
+obituary|gyászjelentés (nekrológ)|ÖBICSUÖRI|C1|🕯️|His obituary was in The Times.
+agony aunt|lelkisegély-rovatvezető|EGÖNI ÁNT|C1|💌|She writes to an agony aunt.
+weather report|időjárás-jelentés|VEDZER RIPORT|A2|🌦️|the weather report on TV
+sports section|sportrovat|SZPORTSZ SZEKSÖN|A2|⚽|the sports section
+supplement|melléklet|SZAPLIMÖNT|B2|📰|the Sunday supplement
+circulation|példányszám|SZÖRKJULÉJSÖN|C1|📊|a newspaper with a large circulation
+readership|olvasótábor|RÍDERSIP|C1|👥|a young readership
+foreign correspondent|külföldi tudósító|FORIN KORISZPONDÖNT|C1|🌍|a foreign correspondent in Kyiv
+war reporter|haditudósító|VOR RIPORTER|B2|🪖|a brave war reporter
+news agency|hírügynökség|NJÚZ ÉJDZSÖNSZI|B2|📡|the Reuters news agency
+press pass|sajtóigazolvány|PRESZ PÁSZ|B2|🪪|Show your press pass.
+whistleblower|bejelentő (visszaélésé)|VISZLBLÓER|C1|📣|a government whistleblower
+libel|rágalmazás (írásban)|LÁJBL|C1|⚖️|She sued the paper for libel.
+retraction|visszavonás (cikké)|RITREKSÖN|C1|↩️|The paper printed a retraction.
+newsroom|szerkesztőség|NJÚZRÚM|B2|🖥️|a busy newsroom
+editor-in-chief|főszerkesztő|EDITER IN CSÍF|C1|🧑‍💼|the editor-in-chief
+photojournalist|fotóriporter|FÓTÓDZSÖRNÖLISZT|B2|📸|an award-winning photojournalist
+camera crew|forgatócsoport|KEMRÖ KRÚ|B2|🎥|a TV camera crew
+newscaster|hírbemondó|NJÚZKÁSZTER|B2|📺|a famous newscaster
+live broadcast|élő adás|LÁJV BRÓDKÁSZT|B1|🔴|a live broadcast from London
+phone-in|telefonos műsor|FÓN IN|C1|☎️|a radio phone-in
+chat show|beszélgetős show|CSET SÓ|B1|🛋️|a late-night chat show
+panel show|kerekasztal-műsor (vicces)|PENL SÓ|C1|🎙️|a comedy panel show
+box set|teljes sorozat (díszdoboz)|BOKSZ SZET|B2|📦|I bought the box set.
+binge-watch|darálja (sorozatot)|BINDZS VOCS|B2|📺|We binge-watched the whole series.
+spoiler|spoiler (cselekményleleplezés)|SZPOJLER|B1|🤫|No spoilers, please!
+cliffhanger|függővég|KLIFHENGER|B2|🧗|The episode ended on a cliffhanger.
+pilot episode|pilotepizód|PÁJLÖT EPISZÓD|B2|🎬|the pilot episode
+season finale|évadzáró rész|SZÍZÖN FINÁLI|B2|🏁|a shocking season finale
+spin-off|spin-off sorozat|SZPIN OF|C1|🌀|a spin-off of Friends
+reboot|újraindítás (sorozaté)|RÍBÚT|C1|🔄|a reboot of the 90s series
+remake|remake|RÍMÉJK|B1|🎞️|a remake of an old film
+adaptation|feldolgozás (filmes)|EDEPTÉJSÖN|B2|📚|a film adaptation of the novel
+streaming platform|streamingplatform|SZTRÍMING PLETFORM|B1|📲|a new streaming platform
+on demand|lekérhető (bármikor)|ON DIMÁND|B2|▶️|films on demand
+catch-up TV|visszanézhető tévé|KECS AP TÍ VÍ|B2|⏪|Watch it on catch-up TV.
+licence fee|előfizetési díj (tévé)|LÁJSZÖNSZ FÍ|C1|💷|the BBC licence fee
 `;

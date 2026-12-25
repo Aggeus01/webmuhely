@@ -90,4 +90,50 @@ karaoke|karaoke|KERIÓKI|A2|🎤|a karaoke night
 vinyl|bakelitlemez|VÁJNÖL|B2|💿|records on vinyl
 composer|zeneszerző|KÖMPÓZER|B1|🎼|Liszt was a composer.
 symphony|szimfónia|SZIMFÖNI|B2|🎻|Beethoven's Ninth Symphony
+genre|műfaj|ZSONRÖ|B1|🎼|What's your favourite music genre?
+blues|blues|BLÚZ|A2|🎷|He sings the blues.
+opera|opera|OPÖRÖ|A2|🎭|a night at the opera
+folk|népzene|FÓK|B1|🪕|Hungarian folk music
+country|country (zene)|KANTRI|A2|🤠|country music from Nashville
+hip hop|hiphop|HIP HOP|A2|🎤|hip hop artists
+rap|rap|REP|A2|🎙️|a rap song
+reggae|reggae|REGÉJ|A2|🇯🇲|reggae from Jamaica
+techno|techno|TEKNÓ|A2|🎧|a techno party
+heavy metal|heavy metal|HEVI METL|A2|🤘|a heavy metal band
+punk|punk|PANK|B1|🧷|a punk band
+indie|indie|INDI|B1|🎸|indie music
+soul|soul (zene)|SZÓL|B1|🎶|soul music
+gospel|gospel|GOSZPL|B1|⛪|a gospel choir
+soundtrack|filmzene|SZAUNDTREK|B1|🎬|the film's soundtrack
+national anthem|himnusz|NESÖNL ENTHÖM|B1|🇭🇺|the Hungarian national anthem
+lullaby|altatódal|LALÖBÁJ|B1|👶|She sang a lullaby.
+ballad|ballada|BELÖD|B1|🎵|a slow ballad
+remix|remix|RÍMIKSZ|B1|🎧|a dance remix
+single|kislemez|SZINGL|B1|💿|their new single
+debut album|bemutatkozó album|DÉJBJÚ ELBÖM|B2|💿|her debut album
+charts|slágerlista|CSÁRTSZ|B1|📈|top of the charts
+top ten|első tíz|TOP TEN|A2|🔟|a top ten hit
+recording studio|hangstúdió|RIKORDING SZTJÚDIÓ|B1|🎙️|in the recording studio
+producer|producer|PRÖDJÚSZER|B1|🎛️|a music producer
+sound engineer|hangmérnök|SZAUND ENDZSINÍR|B2|🎚️|the sound engineer
+songwriter|dalszerző|SZONGRÁJTER|B1|✍️|a talented songwriter
+lead singer|énekes (frontember)|LÍD SZINGER|A2|🎤|the band's lead singer
+backing vocals|vokál|BEKING VÓKLZ|B2|🎤|She sings backing vocals.
+bassist|basszusgitáros|BÉJSZISZT|B1|🎸|the band's bassist
+guitarist|gitáros|GITÁRISZT|A2|🎸|a famous guitarist
+string quartet|vonósnégyes|SZTRING KVORTET|B2|🎻|a string quartet
+brass band|fúvószenekar|BRÁSZ BEND|B2|🎺|a brass band in the park
+rehearsal|próba|RIHÖRSZL|B1|🎭|a rehearsal on Friday
+world tour|világkörüli turné|VÖRLD TÚR|A2|🌍|a world tour
+sold-out concert|teltházas koncert|SZÓLD AUT KONSZERT|B1|🎟️|a sold-out concert
+play by ear|hallás után játszik|PLÉJ BÁJ ÍR|B2|👂|She plays by ear.
+read music|kottát olvas|RÍD MJÚZIK|B1|🎼|Can you read music?
+scale|skála|SZKÉJL|B1|🎹|Practise your scales.
+chord|akkord|KORD|B1|🎸|three simple chords
+octave|oktáv|OKTIV|C1|🎹|an octave higher
+pitch|hangmagasság|PICS|B2|🎵|perfect pitch
+in tune|tisztán (hangolva)|IN TJÚN|B1|🎶|She sings in tune.
+metronome|metronóm|METRÖNÓM|B2|⏱️|Practise with a metronome.
+amplifier|erősítő|EMPLIFÁJER|B2|🔊|a guitar amplifier
+microphone stand|mikrofonállvány|MÁJKRÖFÓN SZTEND|B1|🎤|Adjust the microphone stand.
 `;
