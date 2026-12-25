@@ -926,6 +926,18 @@ export const VOCAB_GROUPS = [
         { id: 'phrasalspeak', name: 'speak + elöljáró', emoji: '🗣️' },
         { id: 'phrasaltidy', name: 'tidy + elöljáró', emoji: '🧹' },
     ] },
+    { group: 'Idiómák témák szerint III', items: [
+        { id: 'idiomsmusic', name: 'Zene-idiómák', emoji: '🎵' },
+        { id: 'idiomsluck', name: 'Szerencse és balszerencse', emoji: '🍀' },
+        { id: 'idiomstruth', name: 'Igazság és hazugság', emoji: '🤥' },
+        { id: 'idiomsage', name: 'Kor és öregedés', emoji: '👴' },
+        { id: 'idiomsfamily', name: 'Család-idiómák', emoji: '👪' },
+        { id: 'idiomscity', name: 'Város és otthon', emoji: '🏙️' },
+        { id: 'idiomsbooks', name: 'Könyv és írás', emoji: '📚' },
+        { id: 'idiomsmind', name: 'Ész és gondolkodás', emoji: '🧠' },
+        { id: 'idiomstech', name: 'Technika és gépek', emoji: '⚙️' },
+        { id: 'idiomsparty', name: 'Buli és szórakozás', emoji: '🎉' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
