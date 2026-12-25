@@ -394,4 +394,44 @@ amphibian|kétéltű|EMFIBIÖN|B2|🐸|Frogs are amphibians.
 rodent|rágcsáló|RÓDÖNT|B2|🐀|Mice are rodents.
 marsupial|erszényes|MÁRSZÚPIÖL|C1|🦘|Kangaroos are marsupials.
 primate|főemlős|PRÁJMÉJT|B2|🐒|Gorillas are primates.
+okapi|okapi|ÓKÁPI|C1|🦓|An okapi looks like a zebra and a giraffe.
+echidna|hangyászsün|IKIDNÖ|C2|🦔|The echidna lays eggs.
+marmoset|selyemmajom|MÁRMÖZET|C2|🐒|a tiny marmoset
+tamarin|tamarin (majom)|TEMÖRIN|C2|🐒|a golden lion tamarin
+mandrill|mandrill|MENDRIL|C1|🐒|the colourful face of a mandrill
+stoat|hermelin|SZTÓT|C2|🦦|a stoat in winter
+ocelot|ocelot|OSZILOT|C2|🐆|a spotted ocelot
+impala|impala|IMPÁLÖ|C1|🦌|a herd of impala
+chamois|zerge|SEMVÁ|C2|🐐|chamois in the Alps
+lemming|lemming|LEMING|C1|🐹|a lemming in the snow
+capybara|vízidisznó|KEPIBÁRÖ|C1|🦫|The capybara is the biggest rodent.
+dugong|dugong|DÚGONG|C2|🐋|a dugong eating seagrass
+porpoise|disznódelfin|PORPÖSZ|C1|🐬|a porpoise in the bay
+orca|kardszárnyú delfin|ORKÖ|B2|🐋|a pod of orcas
+komodo dragon|komodói varánusz|KÖMÓDÓ DREGÖN|B2|🦎|The komodo dragon is huge.
+axolotl|axolotl|EKSZÖLOTL|C1|🦎|a pink axolotl
+terrapin|mocsári teknős|TERÖPIN|C2|🐢|a pet terrapin
+alligator|aligátor|ELIGÉJTER|B1|🐊|an alligator in Florida
+python|piton|PÁJTHÖN|B1|🐍|a huge python
+viper|vipera|VÁJPER|B2|🐍|a poisonous viper
+rattlesnake|csörgőkígyó|RETLSZNÉJK|B2|🐍|the sound of a rattlesnake
+anaconda|anakonda|ENÖKONDÖ|B2|🐍|an anaconda in the river
+mamba|mamba|MEMBÖ|C1|🐍|a black mamba
+boa|óriáskígyó (boa)|BÓÖ|C1|🐍|a boa constrictor
+bullfinch|süvöltő|BULFINCS|C2|🐦|a bullfinch in the garden
+jackdaw|csóka|DZSEKDÓ|C2|🐦‍⬛|a jackdaw on the chimney
+mallard|tőkés réce|MELÁRD|C2|🦆|a male mallard
+teal|csörgő réce|TÍL|C2|🦆|a small teal
+coot|szárcsa|KÚT|C2|🐦‍⬛|a coot on the lake
+moorhen|vízityúk|MURHEN|C2|🐦|a moorhen by the pond
+tern|csér|TÖRN|C2|🐦|a tern diving for fish
+cormorant|kárókatona|KORMÖRÖNT|C2|🐦‍⬛|a cormorant drying its wings
+barn owl|gyöngybagoly|BÁRN AUL|C1|🦉|a white barn owl
+midge|törpeszúnyog|MIDZS|C2|🦟|midges in Scotland
+stag beetle|szarvasbogár|SZTEG BÍTL|C1|🪲|a big stag beetle
+damselfly|légivadász (szitakötő)|DEMZÖLFLÁJ|C2|🪰|a blue damselfly
+mite|atka|MÁJT|C1|🕷️|dust mites
+millipede|ezerlábú|MILIPÍD|C1|🐛|a millipede under a stone
+earthworm|földigiliszta|ÖRTHVÖRM|B2|🪱|an earthworm in the soil
+leech|pióca|LÍCS|C1|🩸|a leech on my leg
 `;

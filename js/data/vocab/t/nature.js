@@ -238,4 +238,64 @@ crescent moon|holdsarló|KRESZÖNT MÚN|B2|🌙|a crescent moon
 shooting star|hullócsillag|SÚTING SZTÁR|A2|🌠|Make a wish on a shooting star.
 meteor|meteor|MÍTIOR|B1|☄️|a meteor shower
 meteorite|meteorit|MÍTIÖRÁJT|B2|🪨|a meteorite from space
+delta|delta (folyóé)|DELTÖ|B2|🏞️|the Nile delta
+fjord|fjord|FIJORD|B2|🏔️|a Norwegian fjord
+moraine|moréna|MÖRÉJN|C2|🪨|a glacial moraine
+savanna|szavanna|SZÖVENÖ|B2|🦒|the African savanna
+fen|láp|FEN|C2|🌾|the fens of England
+reef|zátony|RÍF|B2|🪸|a coral reef
+archipelago|szigetvilág|ÁRKIPELÖGÓ|C1|🏝️|a Greek archipelago
+isthmus|földszoros|ISZMÖSZ|C2|🗺️|the Isthmus of Panama
+peninsula|félsziget|PÖNINSZJULÖ|B2|🗺️|the Iberian peninsula
+promontory|hegyfok|PROMÖNTÖRI|C2|🏞️|a rocky promontory
+chasm|szakadék|KEZM|C2|🕳️|a deep chasm
+crevasse|gleccserhasadék|KRÖVESZ|C2|🧊|He fell into a crevasse.
+plateau|fennsík|PLETÓ|B2|⛰️|a high plateau
+mesa|asztalhegy|MÉJSZÖ|C2|🏜️|a mesa in Arizona
+escarpment|meredek lejtő|ISZKÁRPMÖNT|C2|⛰️|a steep escarpment
+crag|szikla, kőszirt|KREG|C2|🪨|a rocky crag
+scree|kőgörgeteg|SZKRÍ|C2|🪨|a slope of scree
+shingle|kavicsos part|SINGL|C2|🏖️|a shingle beach
+dune|dűne|DJÚN|B2|🏜️|sand dunes
+caldera|kaldera|KELDERÖ|C2|🌋|a volcanic caldera
+stalactite|cseppkő (lógó)|SZTELÖKTÁJT|C1|🦇|stalactites in a cave
+stalagmite|cseppkő (álló)|SZTELÖGMÁJT|C1|🗻|a tall stalagmite
+cavern|barlang (nagy)|KEVÖRN|C1|🦇|a huge cavern
+grotto|barlang (kis)|GROTÓ|C1|🕯️|a hidden grotto
+watershed|vízválasztó|VÓTERSED|C2|🏔️|a major watershed
+floodplain|ártér|FLADPLÉJN|C1|🌊|houses on the floodplain
+oxbow lake|holtág|OKSZBÓ LÉJK|C2|🏞️|an oxbow lake
+spring|forrás|SZPRING|B1|💧|a mountain spring
+rivulet|patakocska|RIVJULET|C2|💧|a tiny rivulet
+thicket|bozót, sűrű|THIKIT|C1|🌳|a dense thicket
+copse|liget, berek|KOPSZ|C2|🌳|a small copse
+glade|tisztás|GLÉJD|C2|🌲|a sunny glade
+clearing|tisztás|KLÍRING|B2|🌲|a clearing in the forest
+foliage|lombozat|FÓLIIDZS|C1|🍂|autumn foliage
+gorse|rekettye|GORSZ|C2|🌼|yellow gorse
+bracken|saspáfrány|BREKÖN|C2|🌿|bracken on the hills
+sycamore|hegyi juhar|SZIKÖMOR|C1|🍁|an old sycamore
+horse chestnut|vadgesztenye|HORSZ CSESZNAT|B2|🌰|a horse chestnut tree
+walnut|dió (fa)|VÓLNAT|B1|🌰|a walnut tree
+hazel|mogyoró (bokor)|HÉJZL|B2|🌰|a hazel bush
+aspen|rezgő nyár|ESZPÖN|C2|🌳|aspen leaves
+alder|éger|ÓLDER|C2|🌳|alder by the river
+linden|hárs|LINDÖN|C1|🌳|a linden tree
+spruce|lucfenyő|SZPRÚSZ|C1|🌲|a spruce forest
+larch|vörösfenyő|LÁRCS|C2|🌲|larch trees in autumn
+yew|tiszafa|JÚ|C1|🌲|an old yew tree
+juniper|boróka|DZSÚNIPER|C1|🫐|juniper berries
+holly|magyal|HOLI|B2|🎄|holly at Christmas
+hawthorn|galagonya|HÓTHORN|C1|🌸|a hawthorn hedge
+blackthorn|kökény|BLEKTHORN|C2|🫐|blackthorn in spring
+elder|bodza|ELDER|C1|🌼|elder flowers
+rowan|berkenye|RÓÖN|C2|🍒|rowan berries
+eucalyptus|eukaliptusz|JÚKÖLIPTÖSZ|B2|🐨|Koalas eat eucalyptus.
+baobab|majomkenyérfa|BÉJÖBEB|C1|🌳|a huge baobab
+sequoia|mamutfenyő|SZIKVOJÖ|C1|🌲|a giant sequoia
+conifer|tűlevelű fa|KONIFER|C1|🌲|a conifer forest
+sapling|facsemete|SZEPLING|C1|🌱|plant a sapling
+stump|tönk, fatönk|SZTAMP|B2|🪵|a tree stump
+sap|nedv (fáé)|SZEP|C1|💧|maple sap
+resin|gyanta|REZIN|C1|🟠|pine resin
 `;

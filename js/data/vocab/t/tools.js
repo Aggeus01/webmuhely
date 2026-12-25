@@ -96,4 +96,27 @@ hacksaw|fémfűrész|HEKSZÓ|C1|🪚|cut the pipe with a hacksaw
 utility knife|tapétavágó|JUTILITI NÁJF|B2|🔪|a sharp utility knife
 hinge|zsanér|HINDZS|B2|🚪|a squeaky hinge
 drill bit|fúrófej|DRIL BIT|B2|🔩|a 6 mm drill bit
+file|reszelő|FÁJL|B2|🪚|a metal file
+rasp|ráspoly|RÁSZP|C2|🪚|a wood rasp
+bradawl|ár (lyukasztó)|BREDÓL|C2|📍|Make a hole with a bradawl.
+set square|derékszögű vonalzó|SZET SZKVER|B2|📐|draw with a set square
+stud finder|gerendakereső|SZTAD FÁJNDER|C2|🔎|use a stud finder
+sander|csiszológép|SZENDER|B2|🌀|an electric sander
+jigsaw|dekopírfűrész|DZSIGSZÓ|C1|🪚|cut the curve with a jigsaw
+circular saw|körfűrész|SZÖRKJULER SZÓ|B2|⚙️|a circular saw
+handsaw|kézifűrész|HENDSZÓ|B2|🪚|cut it with a handsaw
+Allen key|imbuszkulcs|ELÖN KÍ|B2|🔧|an Allen key for IKEA furniture
+hammer drill|ütvefúró|HEMER DRIL|B2|🔨|drill into concrete with a hammer drill
+nail gun|szegbelövő|NÉJL GAN|C1|🔫|a nail gun
+wheelbarrow|talicska|VÍLBERÓ|B1|🛒|a wheelbarrow of soil
+stepladder|fellépő létra|SZTEPLEDER|B2|🪜|stand on a stepladder
+rivet|szegecs|RIVIT|C1|🔩|steel rivets
+bracket|konzol, tartó|BREKIT|B2|📐|a shelf bracket
+dowel|tipli, facsap|DAUÖL|C1|🪵|wooden dowels
+varnish|lakk|VÁRNIS|B2|🖌️|a coat of varnish
+primer|alapozó|PRÁJMER|C1|🎨|Use primer first.
+sealant|tömítőanyag|SZÍLÖNT|C1|🧴|bathroom sealant
+putty|gitt|PATI|C1|🟫|window putty
+grout|fugázó|GRAUT|C2|⬜|tile grout
+caulk|szilikonnal tömít|KÓK|C2|🧴|caulk the bath
 `;
