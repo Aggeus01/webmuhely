@@ -156,4 +156,68 @@ long jump|távolugrás|LONG DZSAMP|A2|🏃|the long jump
 pole vault|rúdugrás|PÓL VÓLT|B2|🏃|a pole vault champion
 javelin|gerelyhajítás|DZSEVLIN|B2|🎯|throw the javelin
 discus|diszkoszvetés|DISZKÖSZ|B2|🥏|the discus final
+goal kick|kirúgás|GÓL KIK|B1|⚽|The keeper took a goal kick.
+free kick|szabadrúgás|FRÍ KIK|A2|⚽|a free kick near the box
+penalty kick|büntetőrúgás|PENÖLTI KIK|A2|⚽|He scored a penalty kick.
+penalty shoot-out|büntetőpárbaj|PENÖLTI SÚT AUT|B1|🥅|They won on a penalty shoot-out.
+throw-in|bedobás|THRÓ IN|B1|🙌|a throw-in for Hungary
+header|fejes|HEDER|B1|⚽|a goal from a header
+volley|kapásból lövés|VOLI|B2|⚽|a stunning volley
+sent off|kiállították|SZENT OF|B1|🟥|He was sent off.
+own goal|öngól|ÓN GÓL|A2|😬|an unlucky own goal
+clean sheet|kapott gól nélküli meccs|KLÍN SÍT|C1|🧤|The keeper kept a clean sheet.
+equaliser|egyenlítő gól|ÍKVÖLÁJZER|B2|⚖️|a late equaliser
+full-time|a meccs vége|FUL TÁJM|B1|⏱️|The score at full-time was 2-1.
+kick-off|kezdőrúgás|KIK OF|B1|⚽|Kick-off is at 8 pm.
+final whistle|lefújás|FÁJNL VISZL|B1|📣|after the final whistle
+bench|kispad|BENCS|A2|🪑|He started on the bench.
+dugout|kispad (fedett)|DAGAUT|C1|🏟️|the manager in the dugout
+manager|vezetőedző|MENIDZSER|A2|🧑‍💼|the team's manager
+assistant referee|partjelző|ÖSZISZTÖNT REFÖRÍ|B2|🚩|The assistant referee raised his flag.
+VAR|videóbíró|VÍ ÉJ ÁR|B2|📺|The goal was checked by VAR.
+offside trap|lesrontás|OFSZÁJD TREP|C1|🚩|They played the offside trap.
+set piece|pontrúgás (begyakorolt)|SZET PÍSZ|C1|📐|They score from set pieces.
+counter-attack|ellentámadás|KAUNTER ÖTEK|B2|⚡|a fast counter-attack
+possession|labdabirtoklás|PÖZESÖN|B2|📊|60% possession
+dribble|cselez|DRIBL|B1|⚽|He dribbled past three players.
+crossbar|kapufa (felső léc)|KROSZBÁR|B1|🥅|The ball hit the crossbar.
+goalpost|kapufa|GÓLPÓSZT|A2|🥅|It hit the goalpost.
+corner flag|szögletzászló|KORNER FLEG|B1|🚩|by the corner flag
+penalty area|tizenhatos|PENÖLTI ERIÖ|B1|🟩|a foul in the penalty area
+touchline|oldalvonal|TACSLÁJN|B2|📏|The coach stood on the touchline.
+stands|lelátó|SZTENDZ|B1|🏟️|fans in the stands
+away game|idegenbeli meccs|ÖVÉJ GÉJM|B1|🚌|an away game in Madrid
+home game|hazai meccs|HÓM GÉJM|A2|🏟️|We won the home game.
+derby|rangadó (városi)|DÁRBI|B2|🔥|the Budapest derby
+league table|bajnoki tabella|LÍG TÉJBL|B1|📋|top of the league table
+relegation|kiesés (osztályból)|RELIGÉJSÖN|B2|📉|a battle against relegation
+cup final|kupadöntő|KAP FÁJNL|A2|🏆|the cup final
+world record|világrekord|VÖRLD REKORD|A2|🌍|She broke the world record.
+gold medal|aranyérem|GÓLD MEDL|A2|🥇|an Olympic gold medal
+silver medal|ezüstérem|SZILVER MEDL|A2|🥈|He won a silver medal.
+bronze medal|bronzérem|BRONZ MEDL|A2|🥉|a bronze medal in swimming
+Paralympics|paralimpia|PERÖLIMPIKSZ|B1|♿|the Paralympics
+World Cup|világbajnokság (foci)|VÖRLD KAP|A2|🏆|the World Cup final
+Champions League|Bajnokok Ligája|CSEMPIÖNZ LÍG|A2|⭐|a Champions League match
+serve|adogat|SZÖRV|B1|🎾|It's your turn to serve.
+ace|ász (tenisz)|ÉJSZ|B2|🎾|He served an ace.
+deuce|egyenlő (40:40)|DJÚSZ|C1|🎾|The score is deuce.
+rally|labdamenet|RELI|B2|🎾|a long rally
+match point|meccslabda|MECS POJNT|B1|🎾|She saved a match point.
+backhand|fonák|BEKHEND|B2|🎾|a strong backhand
+forehand|tenyeres|FORHEND|B2|🎾|a powerful forehand
+smash|lecsapás|SZMES|B2|🏸|a great smash
+grand slam|Grand Slam|GREND SZLEM|B2|🏆|a grand slam title
+hole in one|egy ütéssel|HÓL IN VAN|B2|⛳|He got a hole in one!
+caddie|golfütőhordó|KEDI|C1|🏌️|The caddie carried his clubs.
+fairway|fairway (golfpálya)|FERVÉJ|C1|⛳|The ball landed on the fairway.
+putt|gurít (golf)|PAT|C1|⛳|a long putt
+uppercut|felütés (boksz)|APÖRKAT|C1|🥊|a powerful uppercut
+black belt|fekete öv|BLEK BELT|B1|🥋|She has a black belt in judo.
+sumo|szumó|SZÚMÓ|B1|🤼|sumo wrestling
+slalom|műlesiklás|SZLÁLÖM|B2|⛷️|the giant slalom
+ski jump|síugrás|SZKÍ DZSAMP|B1|🎿|a ski jump
+biathlon|biatlon|BÁJETHLON|B2|🎿|the biathlon at the Winter Olympics
+figure skating|műkorcsolya|FIGER SZKÉJTING|B1|⛸️|figure skating
+bobsleigh|bob|BOBSZLÉJ|B2|🛷|the Jamaican bobsleigh team
 `;

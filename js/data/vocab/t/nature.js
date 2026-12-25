@@ -195,4 +195,47 @@ steppe|sztyepp|SZTEP|C1|🌾|the Asian steppe
 oasis|oázis|ÓÉJSZISZ|B1|🌴|an oasis in the desert
 lagoon|lagúna|LÖGÚN|B2|🏝️|a blue lagoon
 rapids|zúgó (folyón)|REPIDZ|B2|🌊|rafting on the rapids
+aftershock|utórengés|ÁFTERSOK|C1|🌋|a strong aftershock
+tremor|földmozgás, rengés|TREMER|B2|📳|a small tremor
+landslide|földcsuszamlás|LENDSZLÁJD|B2|⛰️|a landslide after the rain
+mudslide|iszaplavina|MADSZLÁJD|C1|🟫|houses destroyed by a mudslide
+avalanche|lavina|EVÖLÁNS|B2|🏔️|an avalanche in the Alps
+tsunami|cunami|SZUNÁMI|B1|🌊|a deadly tsunami
+eruption|kitörés|IRAPSÖN|B2|🌋|a volcanic eruption
+lava|láva|LÁVÖ|B1|🌋|red-hot lava
+magma|magma|MEGMÖ|C1|🔥|magma under the surface
+ash cloud|hamufelhő|ES KLAUD|B2|🌫️|a volcanic ash cloud
+crater|kráter|KRÉJTER|B1|🕳️|a crater on the moon
+geyser|gejzír|GÍZER|B2|⛲|a geyser in Iceland
+hot spring|hőforrás|HOT SZPRING|B1|♨️|bathing in a hot spring
+sinkhole|víznyelő (beszakadás)|SZINKHÓL|C1|🕳️|a sinkhole in the road
+quicksand|futóhomok|KVIKSZEND|B2|⏳|stuck in quicksand
+iceberg|jéghegy|ÁJSZBÖRG|B1|🧊|The Titanic hit an iceberg.
+ice sheet|jégtakaró|ÁJSZ SÍT|B2|🧊|the Greenland ice sheet
+permafrost|örök fagy|PÖRMÖFROSZT|C1|❄️|melting permafrost
+tundra|tundra|TANDRÖ|B2|🌨️|the Arctic tundra
+taiga|tajga|TÁJGÖ|C1|🌲|the Siberian taiga
+wetland|vizes élőhely|VETLÖND|B2|🦆|protected wetlands
+riverbank|folyópart|RIVERBENK|B1|🏞️|a picnic on the riverbank
+tributary|mellékfolyó|TRIBJUTÖRI|C1|🏞️|a tributary of the Danube
+meander|kanyarulat (folyó)|MIENDER|C1|〰️|the meanders of the river
+cove|kis öböl|KÓV|B2|🏖️|a quiet cove
+headland|földnyelv|HEDLÖND|C1|🪨|a walk on the headland
+atoll|atoll|ETOL|C1|🏝️|a coral atoll
+sandbank|homokpad|SZENDBENK|B2|🏖️|The boat hit a sandbank.
+rock pool|sziklai víztócsa|ROK PÚL|B1|🦀|crabs in the rock pools
+high tide|dagály|HÁJ TÁJD|B1|🌊|at high tide
+low tide|apály|LÓ TÁJD|B1|🏖️|at low tide
+sea breeze|tengeri szellő|SZÍ BRÍZ|B1|🌬️|a cool sea breeze
+constellation|csillagkép|KONSZTÖLÉJSÖN|B2|✨|the constellation Orion
+Milky Way|Tejút|MILKI VÉJ|B1|🌌|the Milky Way at night
+Northern Lights|sarki fény|NORDZERN LÁJTSZ|B1|🌌|the Northern Lights in Norway
+solar eclipse|napfogyatkozás|SZÓLER IKLIPSZ|B2|🌑|a total solar eclipse
+lunar eclipse|holdfogyatkozás|LÚNER IKLIPSZ|B2|🌘|a lunar eclipse
+full moon|telihold|FUL MÚN|A2|🌕|a full moon tonight
+new moon|újhold|NJÚ MÚN|B1|🌑|at new moon
+crescent moon|holdsarló|KRESZÖNT MÚN|B2|🌙|a crescent moon
+shooting star|hullócsillag|SÚTING SZTÁR|A2|🌠|Make a wish on a shooting star.
+meteor|meteor|MÍTIOR|B1|☄️|a meteor shower
+meteorite|meteorit|MÍTIÖRÁJT|B2|🪨|a meteorite from space
 `;

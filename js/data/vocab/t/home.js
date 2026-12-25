@@ -194,4 +194,36 @@ smoke alarm|füstjelző|SZMÓK ÖLÁRM|B1|🚨|Test the smoke alarm.
 burglar alarm|riasztó|BÖRGLER ÖLÁRM|B1|🚨|The burglar alarm went off.
 thermostat|termosztát|THÖRMÖSZTET|B2|🌡️|Turn the thermostat down.
 fuse box|biztosítéktábla|FJÚZ BOKSZ|B2|⚡|The fuse box is in the cellar.
+front door|bejárati ajtó|FRANT DOR|A2|🚪|Lock the front door.
+back door|hátsó ajtó|BEK DOR|A2|🚪|the back door to the garden
+garage door|garázsajtó|GERÁZS DOR|A2|🚗|Open the garage door.
+driveway|kocsibeálló|DRÁJVVÉJ|B1|🏠|a car in the driveway
+front garden|előkert|FRANT GÁRDN|A2|🌷|flowers in the front garden
+back garden|hátsó kert|BEK GÁRDN|A2|🌳|a big back garden
+garden furniture|kerti bútor|GÁRDN FÖRNICSER|A2|🪑|new garden furniture
+deckchair|nyugágy|DEKCSER|B1|🏖️|relax in a deckchair
+hammock|függőágy|HEMÖK|B1|🌴|a hammock between two trees
+swing|hinta|SZVING|A2|🛝|a swing in the garden
+patio heater|teraszfűtő|PETIÓ HÍTER|B2|🔥|a patio heater
+intercom|kaputelefon|INTERKOM|B1|📞|Press the button on the intercom.
+peephole|kémlelőnyílás|PÍPHÓL|B2|🚪|Look through the peephole.
+door chain|ajtólánc|DOR CSÉJN|B2|⛓️|Put the door chain on.
+spare key|pótkulcs|SZPER KÍ|A2|🔑|a spare key under the mat
+key ring|kulcstartó|KÍ RING|A2|🔑|a key ring with five keys
+house number|házszám|HAUSZ NAMBER|A2|🔢|What's your house number?
+mailbox|postaláda|MÉJLBOKSZ|A2|📫|a letter in the mailbox
+recycling bin|szelektív kuka|RÍSZÁJKLING BIN|A2|♻️|Put it in the recycling bin.
+wheelie bin|kerekes kuka|VÍLI BIN|B2|🗑️|Put the wheelie bin out.
+compost bin|komposztáló|KOMPOSZT BIN|B1|🌱|a compost bin in the garden
+water butt|esővízgyűjtő hordó|VÓTER BAT|C1|🛢️|Collect rainwater in a water butt.
+garden hose|locsolótömlő|GÁRDN HÓZ|A2|💦|Water the plants with the garden hose.
+lawnmower|fűnyíró|LÓNMÓER|A2|🚜|a new lawnmower
+leaf blower|lombfúvó|LÍF BLÓER|B2|🍂|a noisy leaf blower
+hedge trimmer|sövényvágó|HEDZS TRIMER|B2|✂️|an electric hedge trimmer
+bird feeder|madáretető|BÖRD FÍDER|A2|🐦|a bird feeder in winter
+birdhouse|madárodú|BÖRDHAUSZ|A2|🏠|We built a birdhouse.
+kennel|kutyaház|KENL|B1|🐕|The dog sleeps in a kennel.
+dog flap|kutyaajtó|DOG FLEP|B1|🐶|a dog flap in the back door
+polytunnel|fóliasátor|POLITANL|C1|🌱|tomatoes in the polytunnel
+vegetable plot|zöldségágyás|VEDZSTÖBL PLOT|B1|🥬|a small vegetable plot
 `;
