@@ -350,6 +350,18 @@ export const VOCAB_GROUPS = [
         { id: 'landforms', name: 'Tájformák, hegyek', emoji: '⛰️' },
         { id: 'sky', name: 'Égbolt, csillagok, évszakok', emoji: '🌌' },
     ] },
+    { group: 'Szakmai szókincs II (B2–C2)', items: [
+        { id: 'publishing', name: 'Könyvkiadás, nyomda', emoji: '📚' },
+        { id: 'archaeology', name: 'Régészet', emoji: '🏺' },
+        { id: 'statistics', name: 'Statisztika', emoji: '📊' },
+        { id: 'robotics', name: 'Robotika, MI', emoji: '🤖' },
+        { id: 'webdesign', name: 'Webdizájn, UX', emoji: '🖥️' },
+        { id: 'surgery', name: 'Sebészet', emoji: '🩺' },
+        { id: 'forensics', name: 'Igazságügyi szakértés', emoji: '🔬' },
+        { id: 'urbanplanning', name: 'Városrendezés', emoji: '🏙️' },
+        { id: 'firefighting', name: 'Tűzoltóság', emoji: '🚒' },
+        { id: 'translation', name: 'Fordítás, tolmácsolás', emoji: '🌐' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
