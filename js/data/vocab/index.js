@@ -554,6 +554,18 @@ export const VOCAB_GROUPS = [
         { id: 'formalwear', name: 'Alkalmi ruha', emoji: '🤵' },
         { id: 'winterclothes', name: 'Téli ruházat', emoji: '🧥' },
     ] },
+    { group: 'Város részletesen', items: [
+        { id: 'buildings', name: 'Épületek', emoji: '🏢' },
+        { id: 'streetfurniture', name: 'Az utcán: pad, lámpa…', emoji: '🚏' },
+        { id: 'parks', name: 'Parkok, terek', emoji: '🌳' },
+        { id: 'nightlife', name: 'Éjszakai élet', emoji: '🌃' },
+        { id: 'cafes', name: 'Kávézó, cukrászda', emoji: '☕' },
+        { id: 'landmarks', name: 'Nevezetességek', emoji: '🗽' },
+        { id: 'cityproblems', name: 'Városi gondok', emoji: '🚧' },
+        { id: 'shoptypes', name: 'Üzletek fajtái', emoji: '🏪' },
+        { id: 'villagelife', name: 'Falusi élet', emoji: '🏡' },
+        { id: 'budapest', name: 'Budapest angolul', emoji: '🌉' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
