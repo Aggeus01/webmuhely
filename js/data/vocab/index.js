@@ -626,6 +626,18 @@ export const VOCAB_GROUPS = [
         { id: 'sun', name: 'Napsütés, hőség', emoji: '☀️' },
         { id: 'wind', name: 'Szél, vihar', emoji: '🌬️' },
     ] },
+    { group: 'Személyiség és jellem', items: [
+        { id: 'traitspositive', name: 'Jó tulajdonságok', emoji: '😇' },
+        { id: 'traitsnegative', name: 'Rossz tulajdonságok', emoji: '😈' },
+        { id: 'habits', name: 'Szokások', emoji: '🔁' },
+        { id: 'values', name: 'Értékek', emoji: '💎' },
+        { id: 'ambitions', name: 'Célok, ambíciók', emoji: '🎯' },
+        { id: 'moods', name: 'Hangulatok', emoji: '🌦️' },
+        { id: 'behaviour', name: 'Viselkedés', emoji: '🙋' },
+        { id: 'reputation', name: 'Hírnév, megítélés', emoji: '⭐' },
+        { id: 'honesty', name: 'Őszinteség, hazugság', emoji: '🤥' },
+        { id: 'patience', name: 'Türelem, türelmetlenség', emoji: '⏳' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
