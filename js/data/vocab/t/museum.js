@@ -31,4 +31,27 @@ artist|művész|ÁRTISZT|A2|🎨|Who is the artist?
 guide|idegenvezető|GÁJD|A2|🧑‍🏫|Our guide was very interesting.
 statue|szobor|SZTECSÚ|A2|🗿|There's a statue of a king.
 dinosaur|dinoszaurusz|DÁJNÖSZÓR|A2|🦖|The kids loved the dinosaur bones.
+curate|kurátorként összeállít|KJURÉJT|B2|🖼️|She curated the new exhibition.
+replica|másolat|REPLIKÖ|B2|🏺|This statue is a replica.
+relic|ereklye|RELIK|B2|⚱️|The museum has relics from the Middle Ages.
+installation|installáció|INSZTÖLÉJSÖN|B2|💡|The light installation was amazing.
+archive|archívum|ÁRKÁJV|B2|🗄️|The photos are kept in the archive.
+fossil|kövület|FOSZL|B2|🦴|The children found a fossil.
+provenance|eredet|PROVÖNÖNSZ|C1|📜|The provenance of the painting is unknown.
+conservator|restaurátor|KÖNSZÖRVÉJTER|C1|🖌️|A conservator restored the fresco.
+antiquities|régiségek|ENTIKVITIZ|C1|🏺|a collection of Greek antiquities
+diorama|dioráma|DÁJÖRÁMÖ|C1|🦕|The diorama shows a prehistoric scene.
+retrospective|retrospektív kiállítás|RETRÖSZPEKTIV|C1|🖼️|a Picasso retrospective
+taxidermy|preparálás|TEKSZIDÖRMI|C1|🦉|The museum has a lot of taxidermy.
+curation|kurátori munka|KJURÉJSÖN|C1|🗂️|The curation of the exhibition was superb.
+artefacts|tárgyi emlékek|ÁRTIFEKTSZ|C1|⚱️|Roman artefacts were found here.
+old|régi|ÓLD|A1|🏺|an old vase
+look|néz|LUK|A1|👀|Look at this picture.
+open|nyitva|ÓPÖN|A1|🔓|The museum is open.
+free|ingyenes|FRÍ|A1|🆓|It's free on Sundays.
+art|művészet|ÁRT|A1|🎨|modern art
+big|nagy|BIG|A1|🏛️|a big museum
+gold|arany|GÓLD|A1|🪙|old gold coins
+king|király|KING|A1|👑|a king's crown
+coin|érme|KOJN|A1|🪙|an old coin
 `;

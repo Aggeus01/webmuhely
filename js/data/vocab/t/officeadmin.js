@@ -51,4 +51,25 @@ birth certificate|születési anyakönyvi kivonat|BÖRT SZERTIFIKIT|B2|📜|Brin
 marriage certificate|házassági anyakönyvi kivonat|MERIDZS SZERTIFIKIT|B2|💍|A copy of your marriage certificate.
 permit|engedély|PÖRMIT|B2|📄|A work permit.
 counter|ablak, pult (hivatalban)|KAUNTER|B1|🪟|Go to counter 3.
+paperwork|papírmunka|PÉJPERVÖRK|B2|📑|I hate all this paperwork.
+affidavit|eskü alatt tett nyilatkozat|EFIDÉJVIT|B2|📜|You need to sign an affidavit.
+notarise|közjegyzővel hitelesít|NÓTÖRÁJZ|B2|🖋️|The document must be notarised.
+amendment|módosítás|ÖMENDMÖNT|B2|✏️|We made an amendment to the form.
+apostille|apostille (hitelesítés)|ÖPOSZTIL|C1|📜|The certificate needs an apostille.
+in triplicate|három példányban|IN TRIPLIKÖT|C1|📄|Fill in the form in triplicate.
+bureaucrat|bürokrata|BJÚRÖKRET|C1|🧑‍💼|a faceless bureaucrat
+authenticate|hitelesít|ÓTENTIKÉJT|C1|✅|The document must be authenticated.
+expedite|meggyorsít|EKSZPIDÁJT|C1|⚡|Can you expedite my application?
+backlog|hátralék, elmaradás|BEKLOG|C1|📚|There's a huge backlog of applications.
+jurisdiction|illetékesség|DZSURISZDIKSÖN|C1|⚖️|That's outside our jurisdiction.
+paper trail|írásos nyom|PÉJPER TRÉJL|C1|📄|Keep a paper trail of everything.
+rubber-stamp|jóváhagy (gépiesen)|RABER SZTEMP|C1|🔖|The board just rubber-stamped it.
+name|név|NÉJM|A1|🏷️|Write your name.
+date|dátum|DÉJT|A1|📅|Write the date.
+photo|fénykép|FÓTÓ|A1|📷|Bring a photo.
+pen|toll|PEN|A1|🖊️|Use a black pen.
+age|kor|ÉJDZS|A1|🎂|your age
+phone number|telefonszám|FÓN NAMBER|A1|📞|your phone number
+sign here|itt írja alá|SZÁJN HÍR|A1|✍️|Please sign here.
+paper|papír|PÉJPER|A1|📄|Here is the paper.
 `;

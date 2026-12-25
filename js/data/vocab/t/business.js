@@ -55,4 +55,21 @@ manager|vezető, menedzser|MENIDZSER|A2|💼|I'd like to speak to the manager.
 job|munka, állás|DZSOB|A2|💼|She has a new job in a bank.
 staff|személyzet|SZTÁF|A2|👥|The staff are very friendly.
 sell|elad|SZEL|A2|🛒|They sell computers.
+conglomerate|konglomerátum|KÖNGLOMERÖT|C1|🏢|The company is part of a huge conglomerate.
+synergy|szinergia|SZINERDZSI|C1|🔗|The merger will create synergy.
+leverage|kihasznál, tőkeáttétel|LÍVÖRIDZS|C1|📈|We can leverage our experience.
+liquidation|felszámolás|LIKVIDÉJSÖN|C1|📉|The firm went into liquidation.
+benchmark|viszonyítási alap|BENCSMÁRK|C1|📏|Use last year's results as a benchmark.
+scalable|bővíthető, skálázható|SZKÉJLÖBL|C1|📶|We need a scalable business model.
+work|dolgozik|VÖRK|A1|💼|I work in an office.
+money|pénz|MANI|A1|💰|We need more money.
+phone|telefon|FÓN|A1|📱|Call me on my phone.
+email|e-mail|ÍMÉJL|A1|📧|Send me an email.
+shop|bolt|SOP|A1|🏪|She has a small shop.
+buy|vesz|BÁJ|A1|🛒|We buy and sell cars.
+price|ár|PRÁJSZ|A1|🏷️|What's the price?
+desk|íróasztal|DESZK|A1|🗄️|My desk is small.
+team|csapat|TÍM|A1|👥|our team
+desk job|irodai munka|DESZK DZSOB|A1|💼|I have a desk job.
+worker|dolgozó|VÖRKER|A1|👷|a good worker
 `;

@@ -32,4 +32,28 @@ page|oldal|PÉJDZS|A2|📄|Open your book at page 12.
 writer|író|RÁJTER|A2|✍️|She's my favourite writer.
 title|cím|TÁJTL|A2|🏷️|What's the title of the book?
 cover|borító|KAVER|A2|📕|I love the cover of this book.
+anthology|antológia|ENTOLÖDZSI|B2|📚|It's an anthology of short stories.
+protagonist|főszereplő|PRÓTEGÖNISZT|B2|🦸|The protagonist is a young doctor.
+memoir|memoár|MEMVÁR|B2|📖|She wrote a memoir about her childhood.
+genre|műfaj|ZSONRÖ|B2|🏷️|What's your favourite genre?
+manuscript|kézirat|MENJUSZKRIPT|B2|📜|The manuscript was lost for years.
+footnote|lábjegyzet|FUTNÓT|B2|📝|The source is in the footnote.
+denouement|végkifejlet|DÉJNÚMON|C1|🏁|The denouement was surprising.
+allegory|allegória|ELIGÖRI|C1|🦁|The novel is an allegory of power.
+prose|próza|PRÓZ|C1|📄|Her prose is beautiful.
+foreword|előszó|FORVÖRD|C1|📖|The foreword was written by a famous author.
+ghostwriter|szellemíró|GÓSZTRÁJTER|C1|👻|The memoir was written by a ghostwriter.
+satire|szatíra|SZETÁJER|C1|🎭|It's a satire on modern politics.
+eponymous|névadó|IPONIMÖSZ|C1|📛|the eponymous hero of the novel
+anthologist|antológia-szerkesztő|ENTOLÖDZSISZT|C1|📚|The anthologist chose 50 poems.
+book|könyv|BUK|A1|📕|I read a book.
+read|olvas|RÍD|A1|📖|I read every night.
+name|név|NÉJM|A1|🏷️|What's the name of the book?
+short|rövid|SÓRT|A1|📏|a short story
+long|hosszú|LONG|A1|📚|a long book
+funny|vicces|FANI|A1|😂|a funny book
+open|kinyit|ÓPÖN|A1|📖|Open your book.
+new|új|NJÚ|A1|✨|a new book
+picture|kép|PIKCSER|A1|🖼️|a book with pictures
+reader|olvasó|RÍDER|A1|👓|I'm a big reader.
 `;

@@ -35,4 +35,34 @@ bill|számla|BIL|A2|🧾|Can we have the bill, please?
 expensive|drága|IKSZPENSZIV|A2|💸|This restaurant is expensive.
 cost|kerül valamibe|KOSZT|A2|💰|How much does it cost?
 wallet|pénztárca|VOLIT|A2|👛|I left my wallet at home.
+overcharge|túlszámláz|ÓVERCSÁRDZS|B2|💸|The taxi driver overcharged us.
+installment|részlet (US)|INSZTÓLMÖNT|B2|📆|We pay in monthly installments.
+direct debit|csoportos beszedés|DIREKT DEBIT|B2|🔁|I pay my bills by direct-debit.
+refundable|visszatérítendő|RIFANDÖBL|B2|↩️|The deposit is refundable.
+surcharge|felár|SZÖRCSÁRDZS|B2|➕|There's a surcharge for card payments.
+cashback|pénzvisszatérítés|KESBEK|B2|💵|This card gives 1% cashback.
+chargeback|visszaterhelés|CSÁRDZSBEK|B2|↩️|I asked my bank for a chargeback.
+remittance advice|átutalási értesítő|RIMITÖNSZ ÖDVÁJSZ|C1|📩|Please send a remittance advice.
+arrears|hátralék|ÖRÍRZ|C1|📉|He's three months in arrears.
+standing order|állandó átutalás|SZTENDING ORDER|C1|🔁|I pay my rent by standing order.
+pro forma invoice|előlegszámla|PRÓ FORMÖ INVOJSZ|C1|📄|We'll send a pro forma invoice.
+escrow|letéti számla|ESZKRÓ|C1|🔒|The money is held in escrow.
+cryptocurrency|kriptovaluta|KRIPTÓKARÖNSZI|C1|🪙|Can I pay in cryptocurrency?
+crowdfunding|közösségi finanszírozás|KRAUDFANDING|C1|👥|The film was funded by crowdfunding.
+legal tender|törvényes fizetőeszköz|LÍGL TENDER|C1|💵|Scottish notes are legal tender in England.
+fintech|pénzügyi technológia|FINTEK|C1|📱|fintech start-ups
+reconcile|egyeztet (számlát)|REKÖNSZÁJL|C1|📊|Reconcile your bank statement.
+overdraft fee|hitelkeret-díj|ÓVERDRÁFT FÍ|C1|🏦|I paid an overdraft fee.
+remittance|átutalás (haza)|RIMITÖNSZ|C1|💸|Migrants send remittances home.
+default|nem fizet (hitelt)|DIFÓLT|C1|⚠️|He defaulted on his loan.
+debit|terhel (számlát)|DEBIT|C1|➖|The amount will be debited tomorrow.
+money|pénz|MANI|A1|💰|I have no money.
+euro|euró|JÚRÓ|A1|💶|five euros
+cheap|olcsó|CSÍP|A1|💲|It's cheap.
+buy|vesz|BÁJ|A1|🛒|I buy a coffee.
+shop|bolt|SOP|A1|🏪|in the shop
+how much|mennyi|HAU MACS|A1|❓|How much is it?
+coin|érme|KOJN|A1|🪙|a one-euro coin
+bank|bank|BENK|A1|🏦|the bank
+euros|euró|JÚRÓZ|A1|💶|ten euros
 `;

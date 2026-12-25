@@ -33,4 +33,28 @@ paper|papír|PÉJPER|A2|📄|Can I have a piece of paper?
 book|könyv|BUK|A2|📘|Open your book.
 bag|táska|BEG|A2|🎒|My school bag is heavy.
 board|tábla|BÓRD|A2|🧑‍🏫|Look at the board.
+clipboard|írótábla|KLIPBÓRD|B2|📋|She was holding a clipboard.
+binder|iratgyűjtő|BÁJNDER|B2|🗂️|Keep your notes in a binder.
+fountain pen|töltőtoll|FAUNTIN PEN|B2|🖋️|He signed with a fountain-pen.
+correction fluid|hibajavító folyadék|KÖREKSÖN FLÚID|B2|⬜|Use correction-fluid to fix the mistake.
+staples|tűzőkapcsok|SZTÉJPLZ|B2|📎|The stapler has run out of staples.
+letterhead|fejléces papír|LETERHED|B2|📄|Print the letter on letterhead.
+ink|tinta|INK|B2|🖋️|The printer is out of ink.
+marker|filctoll|MÁRKER|B2|🖍️|Write it with a marker.
+protractor|szögmérő|PRÖTREKTER|B2|📐|Measure the angle with a protractor.
+eraser|radír|IRÉJZER|B2|🧽|Use an eraser to fix it.
+embossed|dombornyomott|IMBOSZT|C1|✉️|embossed writing paper
+ledger|főkönyv|LEDZSER|C1|📒|an old ledger
+quill|lúdtoll|KVIL|C1|🪶|He wrote with a quill.
+inkwell|tintatartó|INKVEL|C1|🖋️|an antique inkwell
+guillotine|papírvágó|GILÖTÍN|C1|✂️|Cut the paper with a guillotine.
+laminator|laminálógép|LEMINÉJTER|C1|📄|Use the laminator for the signs.
+parchment|pergamen|PÁRCSMÖNT|C1|📜|a scroll of parchment
+stencil|sablon|SZTENSZL|C1|🎨|Paint the letters with a stencil.
+blotting paper|itatós|BLOTING PÉJPER|C1|🧻|Dry the ink with blotting paper.
+dossier|dosszié|DOSZIÉJ|C1|📁|a thick dossier
+blue pen|kék toll|BLÚ PEN|A1|🖊️|a blue pen
+red pen|piros toll|RED PEN|A1|🖍️|a red pen
+desk|íróasztal|DESZK|A1|🗄️|my desk
+notepad|jegyzettömb|NÓTPED|A1|🗒️|a small notepad
 `;

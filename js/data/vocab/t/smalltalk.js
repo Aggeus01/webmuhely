@@ -41,4 +41,28 @@ Lovely to see you.|Örülök, hogy látlak.|LAVLI TU SZÍ JÚ|A2|😊|Lovely to 
 It's so hot today, isn't it?|Nagyon meleg van ma, nem?|ITSZ SZÓ HOT TUDÉJ IZNT IT|A2|🥵|It's so hot today, isn't it?
 Take care!|Vigyázz magadra!|TÉJK KER|A2|💛|Bye, take care!
 Keep in touch!|Tartsuk a kapcsolatot!|KÍP IN TACS|B1|📱|It was great to see you. Keep in touch!
+Small world, isn't it?|Kicsi a világ, ugye?|SZMÓL VÖRLD IZNT IT|B2|🌍|You know Peter too? Small world, isn't it?
+Have you been keeping busy?|Sok dolgod van mostanában?|HEV JU BÍN KÍPING BIZI|B2|🏃|Long time no see! Have you been keeping busy?
+I can't complain.|Nem panaszkodhatok.|ÁJ KÁNT KÖMPLÉJN|B2|🙂|How are things? – I can't complain.
+Are you a local?|Idevalósi vagy?|ÁR JU Ö LÓKL|B2|📍|Are you a local or just visiting?
+Lovely weather we're having.|Kellemes időnk van.|LAVLI VEDZER VÍR HEVING|B2|☀️|Lovely weather we're having, isn't it?
+How's work treating you?|Hogy megy a munka?|HAUZ VÖRK TRÍTING JU|B2|💼|Hi! How's work treating you?
+Did you have a good weekend?|Jó volt a hétvégéd?|DID JU HEV Ö GUD VÍKEND|B2|🌤️|Morning! Did you have a good weekend?
+Are you keeping well?|Jól vagy?|ÁR JU KÍPING VEL|C1|🙂|Are you keeping well?
+Can't complain.|Nem panaszkodhatok.|KÁNT KÖMPLÉJN|C1|👍|How are things? – Can't complain.
+How's life treating you?|Hogy bánik veled az élet?|HAUZ LÁJF TRÍTING JU|C1|🌱|How's life treating you these days?
+I won't keep you.|Nem tartalak fel.|ÁJ VÓNT KÍP JU|C1|⏰|Anyway, I won't keep you.
+Fancy bumping into you here!|Micsoda véletlen, hogy itt futunk össze!|FENSZI BAMPING INTU JU HÍR|C1|😮|Fancy bumping into you here!
+Give my regards to your parents.|Add át üdvözletemet a szüleidnek.|GIV MÁJ RIGÁRDZ TU JOR PERÖNTSZ|C1|💐|Give my regards to your parents.
+Same old, same old.|A szokásos.|SZÉJM ÓLD SZÉJM ÓLD|C1|🔁|What's new? – Same old, same old.
+I've been run off my feet.|Rengeteg dolgom volt.|ÁJV BÍN RAN OF MÁJ FÍT|C1|🏃|I've been run off my feet this week.
+Keeping busy?|Sok a dolgod?|KÍPING BIZI|C1|💼|Keeping busy, are you?
+Mustn't grumble.|Nem panaszkodom.|MASZNT GRAMBL|C1|🙂|How are you? – Mustn't grumble.
+It's been a while.|Rég találkoztunk.|ITSZ BÍN Ö VÁJL|C1|⌛|Hi! It's been a while.
+How are you?|Hogy vagy?|HAU ÁR JU|A1|🙂|Hi! How are you?
+Nice to meet you.|Örülök, hogy megismertelek.|NÁJSZ TU MÍT JU|A1|🤝|I'm Anna. Nice to meet you.
+Where are you from?|Honnan jöttél?|VER ÁR JU FROM|A1|🌍|Where are you from?
+What's your name?|Hogy hívnak?|VOTSZ JOR NÉJM|A1|🏷️|Hi! What's your name?
+Nice day, isn't it?|Szép nap, nem?|NÁJSZ DÉJ IZNT IT|A1|☀️|Nice day, isn't it?
+See you later!|Később találkozunk!|SZÍ JU LÉJTER|A1|👋|Bye! See you later!
 `;

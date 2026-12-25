@@ -25,4 +25,30 @@ front-row seats|első sori helyek|FRANT RÓ SZÍTSZ|B1|💺|We got front-row sea
 sold out show|teltházas előadás|SZÓLD AUT SÓ|B1|🎭|It was a sold out show, every seat was taken.
 booking fee|foglalási díj|BUKING FÍ|B1|💷|There's a small booking fee if you pay online.
 standing ticket|állójegy|SZTENDING TIKIT|B1|🧍|Standing tickets are cheaper than seats.
+reservation|foglalás|REZERVÉJSÖN|B2|📅|I have a reservation under Kovács.
+non-refundable|vissza nem térítendő|NON RIFANDÖBL|B2|🚫|The ticket is non-refundable.
+upgrade|magasabb osztályra vált|APGRÉJD|B2|⬆️|Can I upgrade to first class?
+turnstile|forgókereszt|TÖRNSZTÁJL|B2|🚇|Scan your ticket at the turnstile.
+voucher|utalvány|VAUCSER|B2|🎟️|I paid with a gift voucher.
+scalper|jegyüzér|SZKELPER|B2|💸|We bought tickets from a scalper.
+stub|jegycsonk|SZTAB|B2|🎫|Keep your ticket stub.
+admission|belépés|ÖDMISÖN|B2|🚪|Admission is free for children.
+complimentary ticket|tiszteletjegy|KOMPLIMENTÖRI TIKIT|C1|🎟️|We got complimentary tickets.
+resale|viszonteladás|RÍSZÉJL|C1|🔄|Ticket resale is banned.
+Is there a waiting list?|Van várólista?|IZ DZER Ö VÉJTING LISZT|C1|📋|It's sold out. Is there a waiting list?
+Could I exchange this ticket?|Becserélhetném ezt a jegyet?|KUD ÁJ IKSZCSÉJNDZS DZISZ TIKIT|C1|🔄|Could I exchange this ticket for Friday?
+Are there any restricted-view seats?|Vannak korlátozott kilátású helyek?|ÁR DZER ENI RISZTRIKTID VJÚ SZÍTSZ|C1|🎭|Are there any restricted-view seats left?
+Could I get a refund instead?|Kaphatnék inkább visszatérítést?|KUD ÁJ GET Ö RÍFAND INSZTED|C1|💸|The show is cancelled. Could I get a refund instead?
+Is there a dress code?|Van öltözködési előírás?|IZ DZER Ö DRESZ KÓD|C1|👔|Is there a dress code for the opera?
+Are concessions available?|Van kedvezményes jegy?|ÁR KÖNSZESÖNZ ÖVÉJLÖBL|C1|🎟️|Are concessions available for students?
+Can I print it at home?|Kinyomtathatom otthon?|KEN ÁJ PRINT IT ET HÓM|C1|🖨️|Can I print my ticket at home?
+One ticket, please.|Egy jegyet kérek.|VAN TIKIT PLÍZ|A1|🎫|One ticket, please.
+How much is it?|Mennyibe kerül?|HAU MACS IZ IT|A1|💲|How much is a ticket?
+A ticket to London, please.|Egy jegyet Londonba.|Ö TIKIT TU LANDÖN PLÍZ|A1|🚆|A ticket to London, please.
+Here's your ticket.|Itt a jegye.|HÍRZ JOR TIKIT|A1|🎟️|Here's your ticket.
+Can I pay by card?|Fizethetek kártyával?|KEN ÁJ PÉJ BÁJ KÁRD|A1|💳|Can I pay by card?
+Two adults, please.|Két felnőtt jegyet kérek.|TÚ EDALTSZ PLÍZ|A1|👫|Two adults, please.
+One adult and one child.|Egy felnőtt és egy gyerek.|VAN EDALT END VAN CSÁJLD|A1|👨‍👧|One adult and one child, please.
+Where is my seat?|Hol a helyem?|VER IZ MÁJ SZÍT|A1|💺|Excuse me, where is my seat?
+Where is the box office?|Hol a jegypénztár?|VER IZ DZÖ BOKSZ OFISZ|A1|🎫|Excuse me, where is the box office?
 `;

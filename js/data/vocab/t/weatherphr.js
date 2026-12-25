@@ -28,4 +28,29 @@ It's snowing.|Esik a hó.|ITSZ SZNÓING|A2|🌨️|Look, it's snowing!
 It's cold today.|Ma hideg van.|ITSZ KÓLD TUDÉJ|A2|🥶|Wear a coat, it's cold today.
 It's hot!|Meleg van!|ITSZ HOT|A2|🥵|It's hot! Let's go swimming.
 It's cloudy.|Felhős az idő.|ITSZ KLAUDI|A2|☁️|It's cloudy but it isn't raining.
+It's a scorcher!|Tűz a nap, kánikula van!|ITSZ Ö SZKORCSER|B2|🥵|It's a scorcher today, 36 degrees!
+It's brightening up.|Kezd kitisztulni.|ITSZ BRÁJTÖNING AP|B2|🌤️|It's brightening up, let's go for a walk.
+It's bitterly cold.|Csípős hideg van.|ITSZ BITERLI KÓLD|B2|🥶|Wrap up, it's bitterly cold.
+There's a nip in the air.|Csíp a levegő.|DZERZ Ö NIP IN DZI ER|B2|🍂|Autumn is coming, there's a nip in the air.
+It's close today.|Fülledt idő van.|ITSZ KLÓSZ TUDÉJ|B2|😓|It's close today, there might be a storm.
+The heavens opened.|Leszakadt az ég.|DZÖ HEVÖNZ ÓPÖND|B2|⛈️|We were halfway home when the heavens opened.
+It's spitting.|Szemerkél.|ITSZ SZPITING|B2|🌦️|It's only spitting, we don't need an umbrella.
+It's blowing a gale.|Viharos szél fúj.|ITSZ BLÓING Ö GÉJL|C1|🌬️|Hold on to your hat, it's blowing a gale!
+It's absolutely sweltering.|Fullasztó hőség van.|ITSZ EBSZÖLÚTLI SZVELTERING|C1|🥵|It's absolutely sweltering in here.
+It's bucketing down.|Dézsából öntik.|ITSZ BAKITING DAUN|C1|🪣|Don't go out, it's bucketing down.
+There's a cold snap coming.|Hirtelen lehűlés jön.|DZERZ Ö KÓLD SZNEP KAMING|C1|🥶|Wrap up, there's a cold snap coming.
+It's a real pea-souper.|Sűrű, mint a borsóleves (köd).|ITSZ Ö RÍL PÍ SZÚPER|C1|🌫️|Drive carefully, it's a real pea-souper.
+The weather's set fair.|Tartósan szép idő lesz.|DZÖ VEDZERZ SZET FER|C1|☀️|The weather's set fair for the weekend.
+It's muggy today.|Fülledt idő van ma.|ITSZ MAGI TUDÉJ|C1|😓|It's muggy today, I can't breathe.
+A storm is brewing.|Vihar készülődik.|Ö SZTORM IZ BRÚING|C1|⛈️|Look at those clouds, a storm is brewing.
+It's perishing out there!|Dermesztő hideg van kint!|ITSZ PERISING AUT DZER|C1|❄️|Close the door, it's perishing out there!
+It's cold.|Hideg van.|ITSZ KÓLD|A1|🥶|It's cold. Wear a coat.
+It's hot.|Meleg van.|ITSZ HOT|A1|🥵|It's hot in July.
+What's the weather like?|Milyen az idő?|VOTSZ DZÖ VEDZER LÁJK|A1|🌤️|What's the weather like in London?
+It's a nice day.|Szép nap van.|ITSZ Ö NÁJSZ DÉJ|A1|😊|It's a nice day. Let's go out.
+It's warm.|Meleg van (kellemes).|ITSZ VORM|A1|🌞|It's warm today.
+It's windy today.|Fúj a szél ma.|ITSZ VINDI TUDÉJ|A1|🌬️|It's windy today.
+It's a cold day.|Hideg nap van.|ITSZ Ö KÓLD DÉJ|A1|🥶|It's a cold day.
+It's dark.|Sötét van.|ITSZ DÁRK|A1|🌑|It's dark at six.
+It's very hot today.|Ma nagyon meleg van.|ITSZ VERI HOT TUDÉJ|A1|🥵|It's very hot today.
 `;

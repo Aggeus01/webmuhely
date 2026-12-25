@@ -33,4 +33,28 @@ collect|gyűjt|KÖLEKT|A2|🫙|We collected money at school.
 kind|kedves|KÁJND|A2|💗|That's very kind of you.
 toys|játékok|TOJZ|A2|🧸|The children got new toys.
 hospital|kórház|HOSZPITL|A2|🏥|The money will go to the children's hospital.
+philanthropist|emberbarát, mecénás|FILENTRÖPISZT|B2|💝|The museum was funded by a philanthropist.
+appeal|felhívás, adománygyűjtés|ÖPÍL|B2|📣|The charity launched an appeal for flood victims.
+beneficiary|kedvezményezett|BENIFISÖRI|B2|🎁|Children are the main beneficiaries.
+grant|támogatás|GRÁNT|B2|💶|The charity received a grant from the government.
+trustee|kurátor|TRASZTÍ|B2|🧑‍💼|She is a trustee of the charity.
+endowment|alapítványi tőke|INDAUMÖNT|B2|🏦|The university has a large endowment.
+altruism|önzetlenség|ELTRUIZM|C1|💗|Her work was pure altruism.
+benefactor|jótevő|BENIFEKTER|C1|💰|An anonymous benefactor paid for it.
+humanitarian|humanitárius|HJUMENITERIÖN|C1|🌍|They delivered humanitarian aid.
+patron|pártfogó|PÉJTRÖN|C1|🎩|The prince is a patron of the charity.
+bequest|hagyaték|BIKVESZT|C1|📜|She left a bequest to the hospital.
+pro bono|ingyenes (szakmai munka)|PRÓ BÓNÓ|C1|⚖️|The lawyer works pro bono.
+almsgiving|alamizsnaosztás|ÁMZGIVING|C1|🪙|Almsgiving is part of many religions.
+endow|adományoz, alapítványt tesz|INDAU|C1|🏛️|He endowed a scholarship.
+book|könyv|BUK|A1|📚|Give your old books.
+bag|táska|BEG|A1|👜|a bag of clothes
+children|gyerekek|CSILDRÖN|A1|🧒|We help children.
+water|víz|VÓTER|A1|💧|clean water
+school|iskola|SZKÚL|A1|🏫|a new school
+friend|barát|FREND|A1|🤝|Be a friend.
+old|idős|ÓLD|A1|👵|We help old people.
+happy|boldog|HEPI|A1|😀|Happy children.
+hat|sapka|HET|A1|🧢|a warm hat
+coat|kabát|KÓT|A1|🧥|an old coat
 `;

@@ -38,4 +38,34 @@ lesson|tanóra|LESZÖN|A2|📚|The English lesson starts at eight.
 teacher|tanár|TÍCSER|A2|👩‍🏫|Our teacher is very nice.
 holidays|szünet, vakáció|HOLIDÉJZ|A2|🏖️|The summer holidays start in June.
 test|dolgozat|TESZT|A2|📝|We have a maths test tomorrow.
+truant|iskolakerülő|TRÚÖNT|B2|🏃|He played truant and went fishing.
+curriculum|tanterv|KÖRIKJULÖM|B2|📚|Coding is now on the curriculum.
+expel|kicsap|IKSZPEL|B2|🚪|He was expelled from school.
+coursework|évközi munka|KORSZVÖRK|B2|📝|Coursework counts for 40% of the grade.
+prefect|felügyelő diák|PRÍFEKT|B2|🎖️|She was made a prefect.
+semester|félév|SZIMESZTER|B2|📅|The second semester starts in February.
+invigilator|vizsgafelügyelő|INVIDZSILÉJTER|B2|👀|The invigilator collected the papers.
+extracurricular|tanórán kívüli|EKSZTRÖKÖRIKJULER|B2|🎭|She does many extracurricular activities.
+bully|zaklató|BULI|B2|😠|The bully was suspended.
+valedictorian|évfolyamelső (ünnepi beszédet mond)|VELIDIKTÓRIÖN|C1|🎓|She was the valedictorian of her class.
+pastoral care|tanulói gondoskodás|PÁSZTÖRÖL KER|C1|🤲|The school has excellent pastoral care.
+streaming|képesség szerinti csoportosítás|SZTRÍMING|C1|📊|Streaming starts in year 7.
+rote learning|magolás|RÓT LÖRNING|C1|🔁|Rote learning isn't effective.
+mock exam|próbavizsga|MOK IGZEM|C1|📝|We have mock exams in January.
+exclusion|kizárás (iskolából)|IKSZKLÚZSÖN|C1|🚪|He faced permanent exclusion.
+attainment|eredmény, teljesítmény|ÖTÉJNMÖNT|C1|📈|academic attainment
+truancy|iskolakerülés|TRÚÖNSZI|C1|🚸|Truancy rates are rising.
+peer pressure|kortárs nyomás|PÍR PRESER|C1|👥|Teenagers face a lot of peer pressure.
+expulsion|kicsapás|IKSZPALSÖN|C1|🚪|He faced expulsion.
+tutor group|osztályfőnöki csoport|TJÚTER GRÚP|C1|👥|We meet in our tutor group every morning.
+ofsted|iskolai felügyelet (UK)|OFSZTED|C1|📋|The school got a good Ofsted report.
+pupillage|tanoncidő|PJÚPILIDZS|C1|📚|She did her pupillage in London.
+headship|igazgatói poszt|HEDSIP|C1|🏫|She applied for the headship.
+class|osztály|KLÁSZ|A1|🏫|my class
+book|könyv|BUK|A1|📚|my English book
+pen|toll|PEN|A1|🖊️|a blue pen
+bag|táska|BEG|A1|🎒|my school bag
+friend|barát|FREND|A1|👫|my school friend
+maths|matek|METSZ|A1|➗|I like maths.
+desk|pad|DESZK|A1|🪑|my desk
 `;

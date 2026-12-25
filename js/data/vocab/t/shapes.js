@@ -24,4 +24,31 @@ size|méret|SZÁJZ|A2|📐|What size are these shoes?
 enormous|óriási|INÓRMÖSZ|B1|🦕|An enormous dinosaur skeleton.
 rectangle|téglalap|REKTENGL|B1|▭|Draw a rectangle on the paper.
 circle|kör|SZÖRKL|A2|⭕|Draw a circle.
+hexagon|hatszög|HEKSZÖGÖN|B2|⬡|A honeycomb is made of hexagons.
+diagonal|átló, átlós|DÁJEGÖNÖL|B2|↘️|Draw a diagonal line.
+spiral|spirál|SZPÁJRÖL|B2|🌀|The staircase is a spiral.
+cylinder|henger|SZILINDER|B2|🥫|A can is a cylinder.
+symmetrical|szimmetrikus|SZIMETRIKL|B2|🦋|The building is perfectly symmetrical.
+triangular|háromszög alakú|TRÁJENGJULER|B2|🔺|a triangular sandwich
+jagged|csipkézett, egyenetlen|DZSEGID|B2|⚡|The rocks were jagged.
+cone|kúp|KÓN|B2|🍦|an ice cream cone
+concave|homorú|KONKÉJV|C1|🥣|a concave lens
+convex|domború|KONVEKSZ|C1|🔍|a convex mirror
+elliptical|ellipszis alakú|ILIPTIKÖL|C1|⭕|an elliptical orbit
+polygon|sokszög|POLIGON|C1|🔷|A hexagon is a polygon.
+trapezium|trapéz|TRÖPÍZIÖM|C1|⏢|Draw a trapezium.
+crescent|félhold alakú|KRESZÖNT|C1|🌙|a crescent moon
+tapered|elkeskenyedő|TÉJPERD|C1|📐|tapered trousers
+asymmetrical|aszimmetrikus|ÉJSZIMETRIKÖL|C1|⚖️|an asymmetrical haircut
+bulbous|hagymaszerű, gömbölyű|BALBÖSZ|C1|🧅|a bulbous nose
+angular|szögletes|ENGJULER|C1|📐|an angular face
+big|nagy|BIG|A1|🐘|a big circle
+small|kicsi|SZMÓL|A1|🐜|a small square
+long|hosszú|LONG|A1|📏|a long line
+short|rövid|SÓRT|A1|✂️|a short line
+line|vonal|LÁJN|A1|➖|Draw a line.
+star|csillag|SZTÁR|A1|⭐|a yellow star
+heart|szív|HÁRT|A1|❤️|Draw a heart.
+box|doboz|BOKSZ|A1|📦|a square box
+ball|labda|BÓL|A1|⚽|A ball is round.
 `;

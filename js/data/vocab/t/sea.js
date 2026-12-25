@@ -45,4 +45,19 @@ waves crash|hullámok csapódnak|VÉJVZ KRES|B2|🌊|Waves crash against the roc
 coastline|partvonal|KÓSZTLÁJN|B2|🏖️|A beautiful coastline.
 octopus|polip|OKTOPÖSZ|A2|🐙|An octopus has eight arms.
 shark|cápa|SÁRK|A2|🦈|A shark in the sea!
+maritime|tengeri|MERITÁJM|C1|⚓|maritime law
+buoy|bója|BOJ|C1|🛟|Swim out to the buoy.
+estuary|torkolat|ESZCSUÖRI|C1|🌊|the Thames estuary
+leeward|szélárnyékos|LÍVÖRD|C1|⛵|the leeward side of the island
+starboard|jobb oldal (hajón)|SZTÁRBÖRD|C1|➡️|Turn to starboard!
+port side|bal oldal (hajón)|PORT SZÁJD|C1|⬅️|The lifeboats are on the port side.
+flotilla|kis flotta|FLÖTILÖ|C1|🚤|a flotilla of small boats
+becalmed|szélcsendben vesztegel|BIKÁMD|C1|⛵|The ship was becalmed for days.
+nautical|tengerészeti|NÓTIKÖL|C1|🧭|a nautical mile
+sea|tenger|SZÍ|A1|🌊|the blue sea
+fish|hal|FIS|A1|🐟|a big fish
+swim|úszik|SZVIM|A1|🏊|I swim in the sea.
+water|víz|VÓTER|A1|💧|salty water
+blue|kék|BLÚ|A1|🔵|The sea is blue.
+cold|hideg|KÓLD|A1|🥶|The water is cold.
 `;

@@ -38,4 +38,21 @@ fact|tény|FEKT|A2|📌|Is that a fact or an opinion?
 chart|diagram, táblázat|CSÁRT|A2|📊|Look at the chart on page ten.
 paragraph|bekezdés|PERÖGRÁF|A2|📄|Read the first paragraph.
 report|beszámoló, jelentés|RIPORT|A2|📋|We wrote a report about our trip.
+paradigm|paradigma|PERÖDÁJM|C1|🔄|The discovery caused a paradigm shift.
+methodology|módszertan|METÖDOLÖDZSI|C1|🧪|The methodology of the study was flawed.
+peer reviewed|lektorált|PÍR RIVJÚD|C1|📑|Only use peer-reviewed sources.
+discourse|diskurzus|DISZKORSZ|C1|🗣️|Academic discourse has its own rules.
+corroborate|alátámaszt|KÖROBÖRÉJT|C1|✅|Other studies corroborate these findings.
+study|tanul|SZTADI|A1|📚|I study English every day.
+learn|tanul (megtanul)|LÖRN|A1|🧠|We learn new words.
+read|olvas|RÍD|A1|📖|Read the text.
+write|ír|RÁJT|A1|✍️|Write your name here.
+book|könyv|BUK|A1|📕|Open your book.
+page|oldal|PÉJDZS|A1|📄|Look at page ten.
+word|szó|VÖRD|A1|🔤|What does this word mean?
+list|lista|LISZT|A1|📋|Make a list of words.
+test|teszt|TESZT|A1|📝|We have a test today.
+idea|ötlet|ÁJDÍÖ|A1|💡|That's a good idea.
+true|igaz|TRÚ|A1|✅|Is it true?
+false|hamis|FÓLSZ|A1|❌|True or false?
 `;

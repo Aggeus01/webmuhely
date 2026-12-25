@@ -23,4 +23,33 @@ speeding ticket|gyorshajtási bírság|SZPÍDING TIKIT|B1|🎫|He got a speeding
 Calm down, sir.|Nyugodjon meg, uram.|KÁM DAUN SZÖR|B1|🙏|Calm down, sir, and tell me what happened.
 Have you got any witnesses?|Vannak tanúk?|HEV JÚ GOT ENI VITNESZIZ|B1|👥|Have you got any witnesses?
 Call the police!|Hívd a rendőrséget!|KÓL DZÖ PÖLÍSZ|A2|🚓|Help! Call the police!
+plain-clothes|civil ruhás|PLÉJN KLÓDZ|B2|🕵️|A plain-clothes officer arrested him.
+patrol|járőr|PÖTRÓL|B2|🚓|The police patrol the area at night.
+custody|őrizet|KASZTÖDI|B2|🔒|He was taken into custody.
+warrant|parancs|VORÖNT|B2|📄|They had a search warrant.
+statement|vallomás|SZTÉJTMÖNT|B2|📝|She gave a statement to the police.
+suspect|gyanúsított|SZASZPEKT|B2|👤|The suspect was released.
+I'd like to report a theft.|Lopást szeretnék bejelenteni.|ÁJD LÁJK TU RIPORT Ö TEFT|B2|🦹|Hello, I'd like to report a theft.
+Can you describe the person?|Le tudja írni a személyt?|KEN JU DISZKRÁJB DZÖ PÖRSZÖN|B2|🧑|Can you describe the person who took it?
+You have the right to remain silent.|Joga van hallgatni.|JU HEV DZÖ RÁJT TU RIMÉJN SZÁJLÖNT|B2|🤐|You have the right to remain silent.
+interrogation|kihallgatás|INTERÖGÉJSÖN|C1|🔦|The interrogation lasted hours.
+extradite|kiad (más országnak)|EKSZTRÖDÁJT|C1|✈️|He was extradited to the USA.
+caution|figyelmeztet (jogokra)|KÓSÖN|C1|⚠️|He was arrested and cautioned.
+bail|óvadék|BÉJL|C1|💰|He was released on bail.
+undercover|beépített|ANDERKAVER|C1|🕵️|an undercover officer
+sting|csapda (rendőri akció)|SZTING|C1|🐝|He was caught in a police sting.
+forensic|törvényszéki|FÖRENZIK|C1|🧪|forensic evidence
+ombudsman|ombudsman|OMBUDZMÖN|C1|⚖️|She complained to the police ombudsman.
+manhunt|hajtóvadászat|MENHANT|C1|🔦|A manhunt is under way.
+deterrent|elrettentő eszköz|DITERÖNT|C1|🚫|Cameras act as a deterrent.
+police|rendőrség|PÖLÍSZ|A1|👮|Call the police!
+car|autó|KÁR|A1|🚓|a police car
+help|segítség|HELP|A1|🆘|Help!
+stop|megáll|SZTOP|A1|✋|Stop!
+bag|táska|BEG|A1|👜|My bag is gone.
+name|név|NÉJM|A1|🏷️|What's your name?
+phone|telefon|FÓN|A1|📱|My phone is lost.
+man|férfi|MEN|A1|👨|a tall man
+night|éjszaka|NÁJT|A1|🌙|last night
+station|állomás, őrs|SZTÉJSÖN|A1|🏢|the police station
 `;

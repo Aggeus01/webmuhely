@@ -35,4 +35,31 @@ rent|bérel|RENT|A2|💰|We rented a car for a week.
 price|ár|PRÁJSZ|A2|🏷️|What's the price per day?
 form|űrlap|FORM|A2|📝|Please sign this form.
 seats|ülések|SZÍTSZ|A2|💺|The car has five seats.
+excess|önrész|IKSZESZ|B2|💶|The insurance excess is 500 euros.
+upgrade|magasabb kategória|APGRÉJD|B2|⬆️|They gave us a free upgrade.
+convertible|kabrió|KÖNVÖRTIBL|B2|🚗|We rented a convertible for the coast.
+odometer|kilométer-számláló|ÓDOMITER|B2|🔢|Write down the odometer reading.
+collision|ütközés|KÖLIZSÖN|B2|💥|The policy covers collision damage.
+surcharge|felár|SZÖRCSÁRDZS|B2|💸|There's a surcharge for young drivers.
+roadside|út menti|RÓDSZÁJD|B2|🛣️|Call roadside assistance if the car breaks down.
+liability|felelősség|LÁJÖBILITI|C1|⚖️|Check your liability in case of an accident.
+one-way rental|egyirányú bérlés|VAN VÉJ RENTÖL|C1|➡️|A one-way rental costs more.
+waiver|lemondás, mentesítés|VÉJVER|C1|📝|Do you want the damage waiver?
+roadworthy|közlekedésre alkalmas|RÓDVÖRDZI|C1|✅|Is the car roadworthy?
+pre-authorisation|előzetes zárolás|PRÍ ÓTÖRÁJZÉJSÖN|C1|💳|They took a pre-authorisation on my card.
+fleet|flotta|FLÍT|C1|🚗|The company has a fleet of electric cars.
+mileage cap|kilométerkorlát|MÁJLIDZS KEP|C1|🛣️|There's a mileage cap of 200 km a day.
+telematics|telematika|TELIMETIKSZ|C1|📡|The car has telematics to track driving.
+chauffeur-driven|sofőrrel bérelt|SÓFER DRIVÖN|C1|🚘|a chauffeur-driven car
+handover|átadás|HENDÓVER|C1|🔑|The car handover took ten minutes.
+drive|vezet|DRÁJV|A1|🚗|I can drive.
+day|nap|DÉJ|A1|📅|It's 40 euros a day.
+big|nagy|BIG|A1|🚙|We want a big car.
+small|kicsi|SZMÓL|A1|🚗|a small car
+red|piros|RED|A1|🔴|The red car is mine.
+door|ajtó|DOR|A1|🚪|Close the door.
+pay|fizet|PÉJ|A1|💳|Can I pay by card?
+name|név|NÉJM|A1|🏷️|What's your name?
+blue|kék|BLÚ|A1|🔵|a blue car
+seat|ülés|SZÍT|A1|💺|a baby seat
 `;

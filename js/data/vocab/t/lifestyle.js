@@ -41,4 +41,29 @@ vegetables|zöldségek|VEDZSTÖBLZ|A2|🥕|Vegetables are good for you.
 smoke|dohányzik|SZMÓK|A2|🚬|My dad doesn't smoke now.
 relax|pihen, lazít|RILEKSZ|A2|🛋️|I relax in the evenings.
 sweets|édesség|SZVÍTSZ|A2|🍬|I don't eat many sweets.
+sedentary|ülő, mozgásszegény|SZEDÖNTERI|B2|🪑|Office workers often have a sedentary lifestyle.
+mindfulness|tudatos jelenlét|MÁJNDFULNESZ|B2|🧘|Mindfulness helps reduce stress.
+indulge|kényezteti magát|INDALDZS|B2|🍫|I sometimes indulge in chocolate.
+moderation|mértékletesség|MODÖRÉJSÖN|B2|⚖️|Eat everything in moderation.
+vegan|vegán|VÍGÖN|B2|🌱|She became vegan last year.
+hydrated|hidratált|HÁJDRÉJTID|B2|💧|Stay hydrated in hot weather.
+nutrition|táplálkozás|NJUTRISÖN|B2|🥗|Good nutrition is important for children.
+detox|méregtelenítés|DÍTOKSZ|B2|🍵|She's doing a juice detox.
+holistic|holisztikus|HOLISZTIK|C1|🌿|a holistic approach to health
+hedonistic|élvhajhász|HÍDÖNISZTIK|C1|🍾|a hedonistic lifestyle
+frugal|takarékos|FRÚGÖL|C1|🪙|They live a frugal life.
+ascetic|aszketikus|ÖSZETIK|C1|🧘|He lived an ascetic life.
+abstinence|absztinencia|EBSZTINÖNSZ|C1|🚫|total abstinence from alcohol
+minimalism|minimalizmus|MINIMÖLIZM|C1|⬜|She embraced minimalism.
+nomadic|nomád|NÓMEDIK|C1|🏕️|a nomadic lifestyle
+good|jó|GUD|A1|👍|good food
+run|fut|RAN|A1|🏃|I run in the park.
+bike|bicikli|BÁJK|A1|🚲|I go to work by bike.
+early|korán|ÖRLI|A1|🌅|I get up early.
+late|későn|LÉJT|A1|🌙|I go to bed late.
+happy|boldog|HEPI|A1|😀|a happy life
+bed|ágy|BED|A1|🛏️|Go to bed at ten.
+tea|tea|TÍ|A1|🍵|green tea
+milk|tej|MILK|A1|🥛|a glass of milk
+salad|saláta|SZELÖD|A1|🥗|I eat salad.
 `;

@@ -40,4 +40,33 @@ lunch|ebéd|LANCS|A2|🥪|I have lunch at one.
 job|munka, állás|DZSOB|A2|💼|I love my job.
 weekend|hétvége|VÍKEND|A2|🏖️|I don't work at the weekend.
 team|csapat|TÍM|A2|👥|I work in a small team.
+sabbatical|alkotói szabadság|SZÖBETIKL|B2|🌍|She took a sabbatical to travel.
+redundancy|leépítés|RIDANDÖNSZI|B2|📉|He lost his job through redundancy.
+appraisal|teljesítményértékelés|ÖPRÉJZÖL|B2|📋|I have my annual appraisal next week.
+headhunt|elcsábít (munkaerőt)|HEDHANT|B2|🎯|She was headhunted by a rival company.
+freelance|szabadúszó|FRÍLÁNSZ|B2|💻|He works freelance as a designer.
+perks|juttatások|PÖRKSZ|B2|🎁|The job has great perks.
+unemployment|munkanélküliség|ANIMPLOJMÖNT|B2|📉|Unemployment is high in the region.
+gig economy|platformgazdaság|GIG IKONÖMI|C1|🚲|More people work in the gig economy.
+presenteeism|beteg munkavállalás|PREZÖNTÍIZM|C1|🤧|Presenteeism costs companies money.
+glass ceiling|üvegplafon|GLÁSZ SZÍLING|C1|🔝|She broke through the glass ceiling.
+golden handshake|végkielégítés|GÓLDÖN HENDSÉJK|C1|🤝|He left with a golden handshake.
+moonlighting|mellékállás|MÚNLÁJTING|C1|🌙|He's moonlighting as a taxi driver.
+burnt out|kiégett|BÖRNT AUT|C1|🔥|I'm completely burnt out.
+career ladder|karrierlétra|KÖRÍR LEDER|C1|🪜|climb the career ladder
+side hustle|mellékes kereset|SZÁJD HASZL|C1|💼|She has a side hustle selling cakes.
+downshift|lassít (életmódban)|DAUNSIFT|C1|⬇️|He downshifted to a part-time job.
+overwork|túlhajszolja magát|ÓVERVÖRK|C1|😩|Don't overwork yourself.
+upskill|továbbképez|APSZKIL|C1|📈|Companies need to upskill staff.
+jobshare|munkamegosztás|DZSOBSER|C1|👥|They do a jobshare.
+home|otthon|HÓM|A1|🏠|I work from home.
+money|pénz|MANI|A1|💰|I need money.
+early|korán|ÖRLI|A1|🌅|I start early.
+busy|elfoglalt|BIZI|A1|📞|I'm very busy.
+desk|íróasztal|DESZK|A1|🗄️|my desk
+meeting|megbeszélés|MÍTING|A1|🤝|a meeting at ten
+email|e-mail|ÍMÉJL|A1|📧|a lot of emails
+computer|számítógép|KÖMPJÚTER|A1|💻|I work on a computer.
+coffee|kávé|KOFI|A1|☕|a coffee break
+happy|boldog|HEPI|A1|😀|I'm happy at work.
 `;

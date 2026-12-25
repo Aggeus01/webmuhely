@@ -46,4 +46,25 @@ a crowd of people|tömeg|E KRAUD OV PÍPL|B1|👥|A crowd of people was waiting 
 a flock of sheep|egy birkanyáj|E FLOK OV SÍP|B1|🐑|We saw a flock of sheep on the hill.
 a herd of cows|egy tehéncsorda|E HÖRD OV KAUZ|B1|🐄|A herd of cows blocked the road.
 a bit more|egy kicsit több|E BIT MÓR|A2|➕|Could I have a bit more soup?
+a heap of|egy halom|Ö HÍP OV|B2|🗑️|There was a heap of clothes on the floor.
+a host of|egy sereg|Ö HÓSZT OV|B2|👥|The app offers a host of features.
+a wealth of|rengeteg, gazdag|Ö VELTH OV|B2|💎|The book has a wealth of information.
+a dash of|egy csepp|Ö DES OV|B2|💧|Add a dash of lemon juice.
+a fair amount of|jó adag|Ö FER ÖMAUNT OV|B2|📦|It took a fair amount of work.
+a sprinkling of|egy kevés, elszórva|Ö SZPRINKLING OV|B2|🧂|There was a sprinkling of snow on the hills.
+a mountain of|egy rakás|Ö MAUNTIN OV|B2|⛰️|I have a mountain of work.
+a stack of|egy köteg|Ö SZTEK OV|B2|📚|a stack of books
+a modicum of|egy csekély|Ö MODIKÖM OV|C1|🤏|a modicum of common sense
+a plethora of|bőség, rengeteg|Ö PLETÖRÖ OV|C1|📚|a plethora of options
+a smattering of|egy kevés (tudás)|Ö SZMETERING OV|C1|🗣️|I have a smattering of German.
+a dearth of|hiány|Ö DÖRTH OV|C1|🏜️|a dearth of information
+a myriad of|számtalan|Ö MIRIÖD OV|C1|✨|a myriad of stars
+a raft of|egy sor|Ö RÁFT OV|C1|📋|a raft of new measures
+an abundance of|bőség|ÖN ÖBANDÖNSZ OV|C1|🌾|an abundance of food
+a trickle of|csepegés, kevés|Ö TRIKL OV|C1|💧|a trickle of visitors
+a cup of tea|egy csésze tea|Ö KAP OV TÍ|A1|☕|A cup of tea, please.
+a lot|sok|Ö LOT|A1|💯|I eat a lot.
+two kilos|két kiló|TÚ KÍLÓZ|A1|⚖️|two kilos of apples
+some|néhány, egy kis|SZAM|A1|🍪|some biscuits
+any|bármennyi (kérdésben)|ENI|A1|❓|Have you got any milk?
 `;

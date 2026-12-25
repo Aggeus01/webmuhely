@@ -46,4 +46,30 @@ single ticket / one-way ticket|egyirányú jegy|SZINGL TIKIT / VAN VÉJ TIKIT|A2
 pram / stroller|babakocsi|PREM / SZTRÓLÖ|B1|👶|She pushed the pram to the park. (US: stroller)
 tin / can|konzerv(doboz)|TIN / KEN|A2|🥫|A tin of beans. (US: a can of beans)
 fortnight / two weeks|két hét|FÓRTNÁJT / TÚ VÍKSZ|B1|📅|We're going away for a fortnight. (US: two weeks)
+pavement → sidewalk|járda|PÉJVMÖNT → SZÁJDVÓK|B2|🚶|Walk on the pavement (UK) / sidewalk (US).
+rubbish → garbage|szemét|RABIS → GÁRBIDZS|B2|🗑️|Take out the rubbish (UK) / garbage (US).
+queue → line|sor|KJÚ → LÁJN|B2|🧍|Join the queue (UK) / line (US).
+petrol → gas|benzin|PETRÖL → GESZ|B2|⛽|Fill up with petrol (UK) / gas (US).
+holiday → vacation|szabadság|HOLIDÉJ → VÉJKÉJSÖN|B2|🏖️|We're on holiday (UK) / vacation (US).
+flat → apartment|lakás|FLET → ÖPÁRTMÖNT|B2|🏢|They rent a flat (UK) / apartment (US).
+torch → flashlight|zseblámpa|TORCS → FLESLÁJT|B2|🔦|Where's the torch (UK) / flashlight (US)?
+mobile → cell phone|mobiltelefon|MÓBÁJL → SZEL FÓN|B2|📱|My mobile (UK) / cell phone (US) is dead.
+autumn → fall|ősz|ÓTÖM → FÓL|B2|🍂|I love autumn (UK) / fall (US).
+fortnight → two weeks|két hét|FORTNÁJT → TÚ VÍKSZ|C1|📅|See you in a fortnight (UK) / two weeks (US).
+dual carriageway → divided highway|osztott pályás út|DJÚÖL KERIDZSVÉJ → DIVÁJDID HÁJVÉJ|C1|🛣️|We drove on the dual carriageway (UK) / divided highway (US).
+current account → checking account|folyószámla|KARENT ÖKAUNT → CSEKING ÖKAUNT|C1|🏦|Open a current account (UK) / checking account (US).
+estate agent → realtor|ingatlanügynök|ISZTÉJT ÉJDZSÖNT → RÍLTER|C1|🏠|Call the estate agent (UK) / realtor (US).
+solicitor → attorney|ügyvéd|SZÖLISZITER → ÖTÖRNI|C1|⚖️|Speak to a solicitor (UK) / attorney (US).
+lay-by → rest area|pihenőhely|LÉJ BÁJ → RESZT ERIÖ|C1|🅿️|Pull into a lay-by (UK) / rest area (US).
+nappy → diaper|pelenka|NEPI → DÁJPER|C1|👶|Change the nappy (UK) / diaper (US).
+plaster → Band-Aid|ragtapasz|PLÁSZTER → BEND ÉJD|C1|🩹|Put a plaster (UK) / Band-Aid (US) on it.
+fringe → bangs|frufru|FRINDZS → BENGZ|C1|💇|She cut her fringe (UK) / bangs (US).
+jumper → sweater|pulóver|DZSAMPER → SZVETER|C1|🧶|Put on a jumper (UK) / sweater (US).
+mum / mom|anya|MAM / MOM|A1|👩|My mum is a teacher.
+toilet / bathroom|mosdó|TOJLIT / BÁTHRÚM|A1|🚻|Where's the toilet?
+rubbish / garbage|szemét|RABIS / GÁRBIDZS|A1|🗑️|Put the rubbish in the bin.
+taxi / cab|taxi|TEKSZI / KEB|A1|🚕|Let's take a taxi.
+bus / coach|busz / távolsági busz|BASZ / KÓCS|A1|🚌|We go by coach.
+mobile / cell|mobil|MÓBÁJL / SZEL|A1|📱|Call my mobile.
+ill / sick|beteg|IL / SZIK|A1|🤒|I'm ill today.
 `;

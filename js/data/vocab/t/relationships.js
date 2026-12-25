@@ -57,4 +57,12 @@ mother|anya|MADZER|A2|👩|My mother is kind.
 father|apa|FÁDZER|A2|👨|My father works a lot.
 brother|fiútestvér|BRADZER|A2|👦|I have one brother.
 cousin|unokatestvér|KAZÖN|A2|🧑|My cousin lives in Debrecen.
+estranged|elhidegült|ISZTRÉJNDZSD|B2|💔|She is estranged from her father.
+rapport|jó viszony|REPÓR|B2|🤝|She has a good rapport with her students.
+codependent|társfüggő|KÓDIPENDÖNT|C1|🔗|a codependent relationship
+platonic|plátói|PLÖTONIK|C1|🤝|Our friendship is purely platonic.
+estrangement|elhidegülés|ISZTRÉJNDZSMÖNT|C1|💔|years of estrangement
+reconciliation|kibékülés|REKÖNSZILIÉJSÖN|C1|🕊️|There's no hope of reconciliation.
+kinship|rokonság|KINSIP|C1|👪|a sense of kinship
+family|család|FEMILI|A1|👪|my family
 `;

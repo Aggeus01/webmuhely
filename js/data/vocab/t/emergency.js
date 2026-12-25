@@ -58,4 +58,16 @@ bandage|kötés, pólya|BENDIDZS|B1|🩹|Put a bandage on it.
 plaster|sebtapasz|PLÁSZTER|A2|🩹|A plaster for my finger.
 wound|seb|VÚND|B2|🩸|A deep wound.
 escape|menekül|ISZKÉJP|B1|🏃|They escaped from the fire.
+triage|osztályozás (sérülteké)|TRIÁZS|C1|🏥|Patients go through triage first.
+defibrillator|defibrillátor|DIFIBRILÉJTER|C1|⚡|There's a defibrillator by the door.
+tourniquet|érszorító|TURNIKÉJ|C1|🩸|Apply a tourniquet to stop the bleeding.
+hypothermia|kihűlés|HÁJPÖTÖRMIÖ|C1|🥶|The climber was suffering from hypothermia.
+evacuee|kitelepített|IVEKJUÍ|C1|🧳|The evacuees stayed in a school.
+resuscitate|újraéleszt|RISZASZITÉJT|C1|❤️|They tried to resuscitate him.
+fall|elesik|FÓL|A1|🤕|He falls down.
+doctor|orvos|DOKTER|A1|🩺|Call a doctor!
+quick|gyors|KVIK|A1|⚡|Quick! Call 112!
+car|autó|KÁR|A1|🚗|a car accident
+pain|fájdalom|PÉJN|A1|🤕|I have a pain here.
+blood|vér|BLAD|A1|🩸|There's blood!
 `;

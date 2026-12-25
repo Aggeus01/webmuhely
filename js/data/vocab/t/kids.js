@@ -43,4 +43,20 @@ skipping rope|ugrálókötél|SZKIPING RÓP|B1|🪢|The girls are playing with a
 grow up|felnő|GRÓ AP|A2|🌱|What do you want to be when you grow up?
 nursery rhyme|mondóka, gyerekdal|NÖRSZÖRI RÁJM|B1|🎵|Grandma taught me a nursery rhyme.
 building sandcastles|homokvárépítés|BILDING SZENDKÁSZLZ|A2|🏰|The kids spent the day building sandcastles.
+sibling|testvér|SZIBLING|B2|👧|Do you have any siblings?
+pushchair|sportbabakocsi|PUSCSER|B2|👶|She pushed the pushchair up the hill.
+infant|csecsemő|INFÖNT|B2|👶|The infant was sleeping.
+adolescent|serdülő|EDÖLESZÖNT|B2|🧑|Adolescents need a lot of sleep.
+rascal|kis gazember|RÁSZKL|B2|😜|Come here, you little rascal!
+precocious|koraérett|PRIKÓSÖSZ|C1|🧒|a precocious child
+cherubic|angyali|CSERÚBIK|C1|👼|a cherubic face
+mollycoddle|elkényeztet|MOLIKODL|C1|🧸|Don't mollycoddle him.
+boisterous|zajos, harsány|BOJSZTERÖSZ|C1|📢|boisterous children
+wayward|önfejű|VÉJVÖRD|C1|🙃|a wayward teenager
+fledgling|kezdő, zsenge|FLEDZSLING|C1|🐣|a fledgling business
+juvenile|fiatalkorú|DZSÚVÖNÁJL|C1|🧒|juvenile crime
+toddle|totyog|TODL|C1|👶|The baby toddled across the room.
+play|játszik|PLÉJ|A1|🧸|Children love to play.
+baby|kisbaba|BÉJBI|A1|👶|a new baby
+small|kicsi|SZMÓL|A1|🧒|a small child
 `;

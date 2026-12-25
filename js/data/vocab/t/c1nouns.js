@@ -32,4 +32,13 @@ behaviour|viselkedés|BIHÉJVJÖR|B1|🙋|His behaviour in class was terrible.
 experience|tapasztalat, élmény|IKSZPÍRIÖNSZ|B1|🌟|It was an amazing experience.
 purpose|cél|PÖRPÖSZ|B1|🎯|What is the purpose of your visit?
 effect|hatás|IFEKT|B1|💫|Stress has a bad effect on your health.
+insight|betekintés, meglátás|INSZÁJT|B2|💡|The book gives an insight into her life.
+drawback|hátrány|DRÓBEK|B2|➖|The main drawback is the cost.
+concern|aggodalom|KÖNSZÖRN|B2|😟|There is growing concern about pollution.
+approach|megközelítés|ÖPRÓCS|B2|🛤️|We need a new approach.
+tendency|hajlam, irányzat|TENDÖNSZI|B2|📈|He has a tendency to exaggerate.
+assumption|feltételezés|ÖSZAMPSÖN|B2|🤔|That's a dangerous assumption.
+paradox|ellentmondás|PERÖDOKSZ|B2|🔄|It's a paradox that we have more time but feel busier.
+nuance|árnyalat|NJÚÁNSZ|B2|🎨|He missed the nuance of her words.
+rationale|indoklás|RESÖNÁL|B2|💭|What's the rationale behind this decision?
 `;

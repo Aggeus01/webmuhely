@@ -34,4 +34,14 @@ besides|ráadásul, emellett|BISZÁJDZ|B1|➕|It's too expensive. Besides, I don
 meanwhile|eközben|MÍNVÁJL|B1|⏱️|Meanwhile, the others were waiting outside.
 otherwise|különben|ADZERVÁJZ|B1|⚠️|Hurry up, otherwise we'll miss the bus.
 finally|végül|FÁJNÖLI|B1|🏁|Finally, we arrived at the hotel.
+whereby|amely által|VERBÁJ|B2|🔗|a system whereby students vote online
+likewise|hasonlóképpen|LÁJKVÁJZ|B2|🟰|She left early, and I did likewise.
+accordingly|ennek megfelelően|ÖKORDINGLI|B2|➡️|Read the rules and act accordingly.
+admittedly|kétségtelenül, el kell ismerni|ÖDMITIDLI|B2|🤷|Admittedly, it was a difficult task.
+overall|összességében|ÓVERÓL|B2|🧾|Overall, it was a success.
+conversely|fordítva, ezzel szemben|KONVÖRSZLI|B2|🔁|Conversely, some people prefer the city.
+thereby|ezáltal|DZERBÁJ|B2|🔗|He trained daily, thereby improving his time.
+inasmuch as|amennyiben|INÖZMACS EZ|C1|🔗|He is guilty inasmuch as he knew about it.
+insofar as|amennyiben|INSZÓFÁR EZ|C1|🔗|I'll help insofar as I can.
+whilst|míg, miközben|VÁJLSZT|C1|⏳|Whilst I understand, I cannot agree.
 `;

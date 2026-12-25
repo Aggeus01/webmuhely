@@ -40,4 +40,22 @@ blanket|takaró (NEM blanketta)|BLENKIT|A2|🪤|A warm blanket.
 form|űrlap, nyomtatvány|FORM|A2|📝|Fill in the form.
 sensible|értelmes, józan (nem: szenzibilis)|SZENSZIBL|B2|🧠|That's a sensible decision.
 brand|márka|BREND|B1|🏷️|What brand is your phone?
+sensitive|érzékeny|SZENSZITIV|B2|🥺|She's very sensitive. (érzékeny)
+eventual|végső (nem: esetleges)|IVENCSUÖL|B2|🏁|The eventual winner was a young Swede.
+eventuality|eshetőség|IVENCSUELITI|C1|🔮|We are prepared for every eventuality.
+genial|barátságos (nem zseniális)|DZSÍNIÖL|C1|😊|Our host was very genial.
+sensation|szenzáció, érzés|SZENSZÉJSÖN|C1|✨|I had a strange sensation in my arm.
+pathetic|szánalmas (nem patetikus)|PÖTETIK|C1|😒|What a pathetic excuse!
+camera|fényképezőgép (nem kamra)|KEMÖRÖ|C1|📷|I left my camera at home.
+eventful|eseménydús (nem esetleges)|IVENTFUL|C1|🎢|It was an eventful day.
+fantasy|képzelet (fantázia)|FENTÖZI|C1|🦄|It's just a fantasy.
+confident|magabiztos (nem bizalmas)|KONFIDÖNT|C1|💪|She's a confident speaker.
+gift|ajándék (nem méreg)|GIFT|A1|🎁|a birthday gift
+mist|köd (nem trágya)|MISZT|A1|🌫️|There's mist on the lake.
+fast|gyors (nem böjt)|FÁSZT|A1|💨|a fast car
+bank|bank (nem pad)|BENK|A1|🏦|Go to the bank.
+tag|címke (nem tag)|TEG|A1|🏷️|price tag
+kind|kedves (nem fajta)|KÁJND|A1|💛|She's kind.
+fine|jól (nem finom)|FÁJN|A1|🙂|I'm fine, thanks.
+hall|előszoba (nem hall)|HÓL|A1|🚪|Leave your coat in the hall.
 `;

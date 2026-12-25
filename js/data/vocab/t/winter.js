@@ -34,4 +34,28 @@ coat|kabát|KÓT|A2|🧥|Put on your coat.
 hat|sapka|HET|A2|🧢|Wear a hat, it's cold.
 boots|csizma|BÚTSZ|A2|🥾|My boots are wet.
 Christmas|karácsony|KRISZMÖSZ|A2|🎄|We have snow at Christmas.
+sleet|havas eső|SZLÍT|B2|🌨️|The snow turned to sleet.
+thaw|olvad, olvadás|TÓ|B2|💧|The ice began to thaw.
+snowdrift|hótorlasz|SZNÓDRIFT|B2|❄️|The car got stuck in a snowdrift.
+hibernate|téli álmot alszik|HÁJBERNÉJT|B2|🐻|Bears hibernate in winter.
+toboggan|szánkó|TÖBOGÖN|B2|🛷|We raced down the hill on a toboggan.
+chilblains|fagydaganat|CSILBLÉJNZ|B2|🦶|I get chilblains every winter.
+wintry|téli, zord|VINTRI|B2|🌨️|The weather turned wintry.
+blustery|viharos, szeles|BLASZTERI|B2|🌬️|It was a blustery day.
+hoarfrost|zúzmara|HÓRFROSZT|C1|❄️|The trees were covered in hoarfrost.
+whiteout|teljes hóvakság|VÁJTAUT|C1|🌨️|We got caught in a whiteout.
+slush|latyak|SZLAS|C1|🌨️|The streets were covered in slush.
+permafrost|örökfagy|PÖRMÖFROSZT|C1|🧊|The permafrost is melting.
+sub-zero|fagypont alatti|SZAB ZÍRÓ|C1|🥶|sub-zero temperatures
+frosty|fagyos|FROSZTI|C1|❄️|a frosty morning
+glacial|jeges|GLÉJSIÖL|C1|🧊|a glacial wind
+hibernal|téli|HÁJBÖRNÖL|C1|⛄|hibernal sleep
+ice|jég|ÁJSZ|A1|🧊|The lake is ice.
+white|fehér|VÁJT|A1|⚪|Everything is white.
+December|december|DISZEMBER|A1|📅|It's cold in December.
+warm|meleg|VORM|A1|🔥|a warm room
+cold hands|hideg kéz|KÓLD HENDZ|A1|🥶|I have cold hands.
+snowy|havas|SZNÓI|A1|❄️|a snowy day
+ice cold|jéghideg|ÁJSZ KÓLD|A1|🧊|ice cold water
+skiing|síelés|SZKÍING|A1|⛷️|I love skiing.
 `;

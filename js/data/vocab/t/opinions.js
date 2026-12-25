@@ -45,4 +45,20 @@ I don't think so.|Szerintem nem.|ÁJ DÓNT TINK SZÓ|A2|👎|Will it rain? I don
 I'm not sure.|Nem vagyok benne biztos.|ÁJM NOT SÚR|A2|🤷|Is he coming? I'm not sure.
 Me too.|Én is.|MÍ TÚ|A2|🙋|I love chocolate. – Me too!
 Me neither.|Én sem.|MÍ NÁJDZER|A2|🙅|I don't like fish. – Me neither.
+I'm inclined to agree.|Hajlok rá, hogy egyetértsek.|ÁJM INKLÁJND TU ÖGRÍ|C1|👍|I'm inclined to agree with you.
+I take your point, but ...|Értem, amit mondasz, de ...|ÁJ TÉJK JOR POJNT BAT|C1|☝️|I take your point, but it's too expensive.
+I beg to differ.|Engedd meg, hogy másként lássam.|ÁJ BEG TU DIFER|C1|🙅|I beg to differ. I think it's a great idea.
+It's debatable.|Ez vitatható.|ITSZ DIBÉJTÖBL|C1|⚖️|Whether it works is debatable.
+That's a moot point.|Ez vitás kérdés.|DZETSZ Ö MÚT POJNT|C1|🤷|Whether it was fair is a moot point.
+I have my reservations.|Vannak fenntartásaim.|ÁJ HEV MÁJ REZERVÉJSÖNZ|C1|🤨|I have my reservations about the plan.
+To my mind, ...|Szerintem ...|TU MÁJ MÁJND|C1|🧠|To my mind, this is the best solution.
+I'm not entirely convinced.|Nem vagyok teljesen meggyőzve.|ÁJM NOT INTÁJERLI KÖNVINSZT|C1|🤨|I'm not entirely convinced by his argument.
+I like it.|Tetszik.|ÁJ LÁJK IT|A1|❤️|I like it a lot.
+It's good.|Jó.|ITSZ GUD|A1|👌|The film? It's good.
+It's bad.|Rossz.|ITSZ BED|A1|👎|The food is bad.
+I agree.|Egyetértek.|ÁJ ÖGRÍ|A1|🤝|I agree with you.
+It's great!|Nagyszerű!|ITSZ GRÉJT|A1|🌟|The film? It's great!
+It's boring.|Unalmas.|ITSZ BORING|A1|🥱|This book is boring.
+I love it!|Imádom!|ÁJ LAV IT|A1|❤️|Pizza? I love it!
+It's OK.|Elmegy.|ITSZ ÓKÉJ|A1|🤷|The food? It's OK.
 `;

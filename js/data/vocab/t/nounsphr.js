@@ -37,4 +37,17 @@ bedroom|hálószoba|BEDRÚM|A2|🛏️|My bedroom is small.
 toothbrush|fogkefe|TÚTHBRAS|A2|🪥|I need a new toothbrush.
 birthday|születésnap|BÖRTDÉJ|A2|🎂|When is your birthday?
 homework|házi feladat|HÓMVÖRK|A2|📝|Did you do your homework?
+crackdown|szigorú fellépés|KREKDAUN|B2|🚔|The police launched a crackdown on drugs.
+shutdown|leállás|SATDAUN|B2|⛔|The factory shutdown lasted a week.
+walkout|munkabeszüntetés, kivonulás|VÓKAUT|B2|🚶|The workers staged a walkout.
+bathroom|fürdőszoba|BÁTHRÚM|A1|🛁|The bathroom is upstairs.
+toothpaste|fogkrém|TÚTHPÉJSZT|A1|🪥|a tube of toothpaste
+handbag|kézitáska|HENDBEG|A1|👜|a red handbag
+bus stop|buszmegálló|BASZ SZTOP|A1|🚏|at the bus stop
+haircut|hajvágás|HERKAT|A1|💇|a new haircut
+bookshop|könyvesbolt|BUKSOP|A1|📚|a small bookshop
+bedtime|lefekvés ideje|BEDTÁJM|A1|🌙|It's bedtime.
+raincoat|esőkabát|RÉJNKÓT|A1|🧥|Wear a raincoat.
+snowman|hóember|SZNÓMEN|A1|⛄|Let's make a snowman.
+sunflower|napraforgó|SZANFLAUER|A1|🌻|a big sunflower
 `;

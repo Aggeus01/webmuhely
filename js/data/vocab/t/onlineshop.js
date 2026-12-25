@@ -38,4 +38,39 @@ return|visszaküld|RITÖRN|A2|↩️|I returned the shoes because they were too 
 pay|fizet|PÉJ|A2|💳|You can pay by card.
 online|online, az interneten|ONLÁJN|A2|🌐|I ordered it online.
 cart|kosár (webshop)|KÁRT|A2|🛒|Your cart is empty.
+wishlist|kívánságlista|VISLISZT|B2|📝|I added the book to my wishlist.
+dispatch|felad, elküld|DISZPECS|B2|📦|Your order will be dispatched today.
+backorder|utánrendelés|BEKORDER|B2|⏳|This item is on backorder.
+retailer|kiskereskedő|RITÉJLER|B2|🏬|Buy from an official retailer.
+marketplace|piactér|MÁRKITPLÉJSZ|B2|🛒|I sold my bike on an online marketplace.
+counterfeit|hamisított|KAUNTERFIT|B2|⚠️|The watch was counterfeit.
+voucher|kupon|VAUCSER|B2|🎟️|Enter your voucher code at checkout.
+subscription|előfizetés|SZÖBSZKRIPSÖN|B2|🔁|I cancelled my subscription.
+unboxing|kicsomagolás|ANBOKSZING|B2|📦|He makes unboxing videos.
+seller|eladó|SZELER|B2|🧑‍💼|The seller has great reviews.
+drop-shipping|közvetlen szállítás|DROP SIPING|C1|📦|He runs a drop-shipping business.
+dark pattern|megtévesztő dizájn|DÁRK PETERN|C1|🕳️|Hidden fees are a dark pattern.
+abandoned cart|elhagyott kosár|ÖBENDÖND KÁRT|C1|🛒|Shops email you about abandoned carts.
+fulfilment|teljesítés (rendelésé)|FULFILMÖNT|C1|🏭|Order fulfilment takes two days.
+chargeback|visszaterhelés|CSÁRDZSBEK|C1|💳|I requested a chargeback.
+restock|újratölt (készletet)|RÍSZTOK|C1|🔄|They'll restock next week.
+checkout page|fizetési oldal|CSEKAUT PÉJDZS|C1|💳|The checkout page crashed.
+impulse buy|impulzusvásárlás|IMPALSZ BÁJ|C1|🛍️|It was an impulse buy.
+two-factor authentication|kétlépcsős azonosítás|TÚ FEKTER ÓTENTIKÉJSÖN|C1|🔐|Turn on two-factor authentication.
+consumer rights|fogyasztói jogok|KÖNSZJÚMER RÁJTSZ|C1|⚖️|Know your consumer rights.
+e-commerce|e-kereskedelem|Í KOMÖRSZ|C1|🛒|E-commerce is growing fast.
+returns policy|visszaküldési szabályzat|RITÖRNZ POLISZI|C1|📜|Check the returns policy.
+upsell|drágább terméket ajánl|APSZEL|C1|⬆️|The website tried to upsell me.
+reseller|viszonteladó|RÍSZELER|C1|🔄|an authorised reseller
+storefront|webbolt kirakata|SZTORFRANT|C1|🏪|an online storefront
+click|kattint|KLIK|A1|🖱️|Click here.
+shop|bolt|SOP|A1|🛍️|an online shop
+new|új|NJÚ|A1|✨|new shoes
+bag|táska|BEG|A1|👜|a new bag
+box|doboz|BOKSZ|A1|📦|a box at the door
+cheap|olcsó|CSÍP|A1|💲|cheap clothes
+card|kártya|KÁRD|A1|💳|Pay by card.
+email|e-mail|ÍMÉJL|A1|📧|Check your email.
+phone|telefon|FÓN|A1|📱|I buy on my phone.
+colour|szín|KALÖR|A1|🌈|What colour?
 `;

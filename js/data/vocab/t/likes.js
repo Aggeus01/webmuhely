@@ -30,4 +30,25 @@ It's boring.|Unalmas.|ITSZ BÓRING|A2|🥱|This game is boring.
 My favourite is ...|A kedvencem a ...|MÁJ FÉJVÖRIT IZ|A2|⭐|My favourite colour is blue.
 I like it a lot.|Nagyon tetszik.|ÁJ LÁJK IT Ö LOT|A2|💯|Your new bag? I like it a lot.
 I don't mind.|Nekem mindegy.|ÁJ DÓNT MÁJND|A2|🤷|Tea or coffee? I don't mind.
+I'm not overly keen on ...|Nem rajongok túlzottan ...ért|ÁJM NOT ÓVERLI KÍN ON|B2|😐|I'm not overly keen on jazz.
+It's not really my cup of tea.|Nem igazán az én világom.|ITSZ NOT RÍLI MÁJ KAP OV TÍ|B2|🍵|Opera is not really my cup of tea.
+I've grown to like ...|Megszerettem ...|ÁJV GRÓN TU LÁJK|B2|🌱|I've grown to like spicy food.
+I've gone off ...|Már nem szeretem ...|ÁJV GON OF|B2|👎|I've gone off coffee lately.
+I've got a soft spot for ...|Gyengém ...|ÁJV GOT Ö SZOFT SZPOT FOR|B2|💗|I've got a soft spot for old films.
+... is not to my taste.|... nem az én ízlésem.|IZ NOT TU MÁJ TÉJSZT|B2|🙅|Modern art is not to my taste.
+I'm partial to ...|Kedvelem ...|ÁJM PÁRSÖL TU|B2|🍰|I'm partial to a piece of cake.
+I'm a sucker for ...|Odavagyok ...ért|ÁJM Ö SZAKER FOR|B2|😍|I'm a sucker for romantic comedies.
+I have a penchant for ...|Hajlamom van ...ra, kedvelem|ÁJ HEV Ö PONSON FOR|C1|🍷|I have a penchant for old French films.
+It's not really my scene.|Ez nem igazán az én világom.|ITSZ NOT RÍLI MÁJ SZÍN|C1|🎧|Clubbing is not really my scene.
+I can take it or leave it.|Nem különösebben izgat.|ÁJ KEN TÉJK IT OR LÍV IT|C1|🤷|Chocolate? I can take it or leave it.
+I have an aversion to ...|Irtózom ...tól|ÁJ HEV ÖN ÖVÖRZSÖN TU|C1|🙅|I have an aversion to crowds.
+I'm not one for ...|Nem vagyok az a ... típus|ÁJM NOT VAN FOR|C1|🙃|I'm not one for big parties.
+It leaves me cold.|Hidegen hagy.|IT LÍVZ MÍ KÓLD|C1|🧊|Modern art leaves me cold.
+I'm hooked on ...|Rákattantam ...ra|ÁJM HUKT ON|C1|🎣|I'm hooked on this series.
+It's an acquired taste.|Ehhez hozzá kell szokni.|ITSZ ÖN ÖKVÁJERD TÉJSZT|C1|🫒|Olives are an acquired taste.
+I like it.|Tetszik.|ÁJ LÁJK IT|A1|👍|I like it very much.
+I don't like it.|Nem tetszik.|ÁJ DÓNT LÁJK IT|A1|👎|I don't like it.
+I hate it.|Utálom.|ÁJ HÉJT IT|A1|😖|Rain? I hate it.
+It's OK.|Elmegy.|ITSZ ÓKÉJ|A1|🤷|Do you like it? – It's OK.
+Me too!|Én is!|MÍ TÚ|A1|🙋|I like dogs. – Me too!
 `;

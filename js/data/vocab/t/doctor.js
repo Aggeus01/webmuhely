@@ -39,4 +39,29 @@ It's nothing serious.|Semmi komoly.|ITSZ NASZING SZÍRIÖSZ|A2|😌|Don't worry,
 You need to rest.|Pihennie kell.|JÚ NÍD TU RESZT|A2|🛌|You need to rest for a few days.
 Drink plenty of fluids.|Igyon sok folyadékot.|DRINK PLENTI OV FLÚIDZ|B1|💧|Drink plenty of fluids and stay in bed.
 I've got high blood pressure.|Magas a vérnyomásom.|ÁJV GOT HÁJ BLAD PRESÖ|B1|🩺|I've got high blood pressure, so I take tablets.
+referral|beutaló|RIFÖRÖL|B2|📝|You need a referral to see a specialist.
+diagnosis|diagnózis|DÁJÖGNÓSZISZ|B2|🩺|The diagnosis was good news.
+symptoms|tünetek|SZIMPTÖMZ|B2|🤒|What are your symptoms?
+specialist|szakorvos|SZPESÖLISZT|B2|👨‍⚕️|She was sent to a specialist.
+I've been feeling under the weather.|Nem érzem jól magam mostanában.|ÁJV BÍN FÍLING ANDER DZÖ VEDZER|B2|🤒|I've been feeling under the weather for a week.
+Is it anything serious?|Valami komoly?|IZ IT ENITING SZÍRIÖSZ|B2|😟|Is it anything serious, doctor?
+prognosis|prognózis|PROGNÓSZISZ|C1|📋|The prognosis is good.
+chronic|krónikus|KRONIK|C1|⏳|She suffers from chronic pain.
+benign|jóindulatú|BINÁJN|C1|✅|The tumour was benign.
+malignant|rosszindulatú|MÖLIGNÖNT|C1|⚠️|The tests showed it was malignant.
+relapse|visszaesés|RILEPSZ|C1|🔁|He had a relapse last month.
+I'd like a second opinion.|Szeretnék egy második szakvéleményt.|ÁJD LÁJK Ö SZEKÖND ÖPINJÖN|C1|🩺|Before the operation, I'd like a second opinion.
+What are the treatment options?|Milyen kezelési lehetőségek vannak?|VOT ÁR DZÖ TRÍTMÖNT OPSÖNZ|C1|💊|What are the treatment options, doctor?
+Is it hereditary?|Örökletes?|IZ IT HIREDITERI|C1|🧬|Is this condition hereditary?
+contraindication|ellenjavallat|KONTRÖINDIKÉJSÖN|C1|⚠️|Pregnancy is a contraindication for this drug.
+remission|remisszió|RIMISÖN|C1|🌱|Her cancer is in remission.
+I'm ill.|Beteg vagyok.|ÁJM IL|A1|🤒|Doctor, I'm ill.
+I have a headache.|Fáj a fejem.|ÁJ HEV Ö HEDÉJK|A1|🤕|I have a headache.
+I have a cold.|Megfáztam.|ÁJ HEV Ö KÓLD|A1|🤧|I have a cold.
+My stomach hurts.|Fáj a hasam.|MÁJ SZTAMÖK HÖRTSZ|A1|🤢|My stomach hurts.
+I have a temperature.|Lázas vagyok.|ÁJ HEV Ö TEMPRÖCSER|A1|🌡️|I have a temperature.
+Where does it hurt?|Hol fáj?|VER DAZ IT HÖRT|A1|👆|Where does it hurt?
+Take this medicine.|Vedd be ezt a gyógyszert.|TÉJK DZISZ MEDSZIN|A1|💊|Take this medicine twice a day.
+Stay in bed.|Maradj ágyban.|SZTÉJ IN BED|A1|🛏️|Stay in bed for two days.
+I have a cough.|Köhögök.|ÁJ HEV Ö KOF|A1|😷|I have a cough.
 `;

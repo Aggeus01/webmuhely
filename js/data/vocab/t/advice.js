@@ -25,4 +25,29 @@ I'll give it a try.|Kipróbálom.|ÁJL GIV IT E TRÁJ|B1|👌|Good idea, I'll gi
 It's best to ...|a legjobb, ha ...|ITSZ BESZT TU|B1|👍|It's best to book your tickets early.
 You must ...|...nod kell|JU MASZT|A2|❗|You must see a doctor.
 Don't worry.|Ne aggódj.|DÓNT VARI|A2|😊|Don't worry, it's easy.
+I'd strongly advise you to ...|Erősen javaslom, hogy ...|ÁJD SZTRONGLI ÖDVÁJZ JU TU|B2|❗|I'd strongly advise you to see a lawyer.
+It wouldn't hurt to ...|Nem ártana ...|IT VUDNT HÖRT TU|B2|🙂|It wouldn't hurt to ask.
+You might want to ...|Talán érdemes lenne ...|JU MÁJT VONT TU|B2|💡|You might want to check the timetable.
+If I were in your shoes, ...|A helyedben ...|IF ÁJ VÖR IN JOR SÚZ|B2|👟|If I were in your shoes, I'd take the job.
+Have you considered ...?|Gondoltál már arra, hogy ...?|HEV JU KÖNSZIDERD|B2|🤔|Have you considered studying abroad?
+I'd be inclined to ...|Hajlanék arra, hogy ...|ÁJD BÍ INKLÁJND TU|C1|🤔|I'd be inclined to wait a few days.
+It might be prudent to ...|Bölcs dolog lehet ...|IT MÁJT BÍ PRÚDÖNT TU|C1|🦉|It might be prudent to get a second opinion.
+Far be it from me to ..., but ...|Távol álljon tőlem, hogy ..., de ...|FÁR BÍ IT FROM MÍ TU BAT|C1|🙊|Far be it from me to interfere, but are you sure?
+On reflection, I'd ...|Jobban átgondolva ...|ON RIFLEKSÖN ÁJD|C1|💭|On reflection, I'd rather not invest yet.
+I'd err on the side of caution.|Inkább az óvatosság felé hajlanék.|ÁJD ÖR ON DZÖ SZÁJD OV KÓSÖN|C1|⚠️|I'd err on the side of caution and book now.
+You'd do well to ...|Jól tennéd, ha ...|JUD DU VEL TU|C1|👍|You'd do well to listen to your mother.
+My two cents' worth is ...|Az én szerény véleményem ...|MÁJ TÚ SZENTSZ VÖRTH IZ|C1|🪙|My two cents' worth is that you should accept.
+It's worth bearing in mind that ...|Érdemes szem előtt tartani, hogy ...|ITSZ VÖRTH BERING IN MÁJND DZET|C1|🧠|It's worth bearing in mind that prices change.
+Weigh up the pros and cons.|Mérlegeld az előnyöket és hátrányokat.|VÉJ AP DZÖ PRÓZ END KONZ|C1|⚖️|Weigh up the pros and cons before you decide.
+Sleep on it.|Aludj rá egyet.|SZLÍP ON IT|C1|😴|Don't decide now. Sleep on it.
+You should rest.|Pihenned kellene.|JU SUD RESZT|A1|🛌|You're tired. You should rest.
+Be careful!|Vigyázz!|BÍ KERFUL|A1|⚠️|Be careful! The floor is wet.
+Drink some water.|Igyál egy kis vizet.|DRINK SZAM VÓTER|A1|💧|You look hot. Drink some water.
+Go to bed early.|Feküdj le korán.|GÓ TU BED ÖRLI|A1|🛏️|Go to bed early tonight.
+Ask your teacher.|Kérdezd meg a tanárod.|ÁSZK JOR TÍCSER|A1|🙋|Ask your teacher for help.
+Take an umbrella.|Vigyél esernyőt.|TÉJK ÖN AMBRELÖ|A1|☂️|It's raining. Take an umbrella.
+Wear a coat.|Vegyél kabátot.|VER Ö KÓT|A1|🧥|It's cold. Wear a coat.
+Eat more fruit.|Egyél több gyümölcsöt.|ÍT MÓR FRÚT|A1|🍎|Eat more fruit and vegetables.
+Call the doctor.|Hívd az orvost.|KÓL DZÖ DOKTER|A1|📞|You're ill. Call the doctor.
+Try again.|Próbáld újra.|TRÁJ ÖGEN|A1|🔁|Don't stop. Try again.
 `;

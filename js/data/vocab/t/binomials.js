@@ -31,4 +31,24 @@ boys and girls|fiúk és lányok|BOJZ END GÖRLZ|A2|👫|Good morning, boys and 
 knife and fork|kés és villa|NÁJF END FORK|A2|🍴|Put the knife and fork next to the plate.
 bed and breakfast|szállás reggelivel|BED END BREKFESZT|A2|🛏️|We stayed in a bed and breakfast.
 cup and saucer|csésze és csészealj|KAP END SZÓSZER|A2|☕|She gave me a cup and saucer.
+wear and tear|kopás, elhasználódás|VER END TER|B2|🔧|The damage was just wear and tear.
+touch and go|hajszálon múlik|TACS END GÓ|B2|😬|It was touch and go whether we'd catch the plane.
+first and foremost|mindenekelőtt|FÖRSZT END FÓRMÓSZT|B2|1️⃣|First and foremost, safety is important.
+neck and neck|fej fej mellett|NEK END NEK|C1|🏇|The two candidates are neck and neck.
+part and parcel|szerves része|PÁRT END PÁRSZL|C1|📦|Stress is part and parcel of the job.
+null and void|semmis|NAL END VOJD|C1|❌|The contract is null and void.
+high and dry|cserben hagyva|HÁJ END DRÁJ|C1|🏜️|They left us high and dry.
+cut and dried|eldöntött, egyértelmű|KAT END DRÁJD|C1|✂️|The situation isn't cut and dried.
+spick and span|ragyogóan tiszta|SZPIK END SZPEN|C1|✨|The kitchen was spick and span.
+tooth and nail|foggal-körömmel|TÚTH END NÉJL|C1|🦷|They fought tooth and nail.
+mum and dad|anya és apa|MAM END DED|A1|👪|My mum and dad are at home.
+day and night|éjjel-nappal|DÉJ END NÁJT|A1|🌗|He works day and night.
+cats and dogs|kutyák és macskák|KETSZ END DOGZ|A1|🐱|I like cats and dogs.
+yes or no|igen vagy nem|JESZ OR NÓ|A1|❓|Answer yes or no.
+hot and cold|hideg-meleg|HOT END KÓLD|A1|🌡️|hot and cold water
+in and out|be és ki|IN END AUT|A1|🚪|People go in and out.
+bread and milk|kenyér és tej|BRED END MILK|A1|🥛|I buy bread and milk.
+left and right|balra és jobbra|LEFT END RÁJT|A1|↔️|Look left and right.
+big and small|nagy és kicsi|BIG END SZMÓL|A1|🐘|big and small animals
+tea or coffee|tea vagy kávé|TÍ OR KOFI|A1|☕|Tea or coffee?
 `;

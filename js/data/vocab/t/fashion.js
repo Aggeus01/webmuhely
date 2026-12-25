@@ -29,4 +29,32 @@ modern|modern|MODERN|A2|🆕|She wears modern clothes.
 cool|menő|KÚL|A2|🕶️|Those trainers are really cool.
 shop|bolt|SOP|A2|🏬|Let's go to the clothes shop.
 skirt|szoknya|SZKÖRT|A2|👗|She's wearing a blue skirt.
+tailored|testre szabott|TÉJLERD|B2|✂️|He wears tailored suits.
+garment|ruhadarab|GÁRMÖNT|B2|👕|Each garment is made by hand.
+flattering|előnyös|FLETERING|B2|😍|That colour is very flattering.
+baggy|bő|BEGI|B2|👖|He wears baggy jeans.
+fabric|anyag, szövet|FEBRIK|B2|🧵|What fabric is this dress?
+hem|szegély|HEM|B2|🪡|The hem of my skirt came down.
+designer|tervező|DIZÁJNER|B2|👗|She's a famous fashion designer.
+haute couture|haute couture, divatszalon|ÓT KUTÚR|C1|👗|She only wears haute couture.
+bespoke|egyedi, rendelésre készült|BISZPÓK|C1|✂️|a bespoke suit
+avant-garde|avantgárd|EVON GÁRD|C1|🎨|Her designs are very avant-garde.
+dowdy|divatjamúlt, ízléstelen|DAUDI|C1|👵|She looked a bit dowdy.
+chic|sikkes|SÍK|C1|💃|a chic little black dress
+couturier|divattervező|KUTÚRIÉJ|C1|🪡|a famous Parisian couturier
+dapper|elegáns (férfi)|DEPER|C1|🎩|He looked very dapper in his new suit.
+garish|rikító|GERIS|C1|🌈|a garish shirt
+sartorial|öltözködési|SZÁRTÓRIÖL|C1|👔|his sartorial elegance
+frumpy|divatjamúlt, slampos|FRAMPI|C1|👗|I feel frumpy in this dress.
+ostentatious|hivalkodó|OSZTENTÉJSÖSZ|C1|💎|an ostentatious gold watch
+shirt|ing|SÖRT|A1|👔|a white shirt
+T-shirt|póló|TÍ SÖRT|A1|👕|a blue T-shirt
+shoes|cipő|SÚZ|A1|👟|new shoes
+hat|kalap|HET|A1|🎩|a black hat
+coat|kabát|KÓT|A1|🧥|a warm coat
+trousers|nadrág|TRAUZERZ|A1|👖|grey trousers
+bag|táska|BEG|A1|👜|a nice bag
+socks|zokni|SZOKSZ|A1|🧦|red socks
+nice|szép|NÁJSZ|A1|😊|a nice dress
+new|új|NJÚ|A1|✨|new clothes
 `;

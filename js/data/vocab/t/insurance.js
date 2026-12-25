@@ -42,4 +42,22 @@ form|űrlap|FORM|A2|📝|Fill in this form.
 money|pénz|MANI|A2|💰|They gave me my money back.
 help|segítség|HELP|A2|🆘|Call this number for help.
 office|iroda|OFISZ|A2|🏢|Go to the insurance office.
+underwriter|biztosítási szakértő|ANDERRÁJTER|B2|📋|The underwriter refused the claim.
+deductible|önrész (US)|DIDAKTIBL|B2|💵|The deductible is 300 dollars.
+actuary|biztosításmatematikus|EKCSUÖRI|C1|📊|An actuary calculates the risks.
+indemnity|kártalanítás|INDEMNITI|C1|🛡️|professional indemnity insurance
+loss adjuster|kárszakértő|LOSZ ÖDZSASZTER|C1|🔍|A loss adjuster visited the house.
+subrogation|engedményezés|SZABRÖGÉJSÖN|C1|⚖️|The insurer has rights of subrogation.
+underinsured|alulbiztosított|ANDERINSÚRD|C1|📉|Many homes are underinsured.
+uninsurable|nem biztosítható|ANINSÚRÖBL|C1|🚫|Houses near the river are uninsurable.
+house|ház|HAUSZ|A1|🏠|house insurance
+bag|táska|BEG|A1|👜|My bag is lost.
+phone|telefon|FÓN|A1|📱|phone insurance
+bike|bicikli|BÁJK|A1|🚲|My bike is gone.
+holiday|nyaralás|HOLIDÉJ|A1|🏖️|holiday insurance
+problem|probléma|PROBLÖM|A1|⚠️|What's the problem?
+lose|elveszít|LÚZ|A1|😞|I lose my phone.
+pay for|kifizet|PÉJ FOR|A1|💵|They pay for it.
+cost|kerül (pénzbe)|KOSZT|A1|💲|How much does it cost?
+card|kártya|KÁRD|A1|💳|an insurance card
 `;

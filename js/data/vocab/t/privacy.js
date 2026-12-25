@@ -40,4 +40,26 @@ safe|biztonságos|SZÉJF|A2|🛡️|Is this website safe?
 stranger|idegen|SZTRÉJNDZSER|A2|👤|Don't talk to strangers online.
 phone|telefon|FÓN|A2|📱|Lock your phone with a code.
 username|felhasználónév|JÚZERNÉJM|A2|👤|Choose a username.
+anonymous|névtelen|ÖNONIMÖSZ|B2|🎭|The comments were anonymous.
+consent|beleegyezés|KÖNSZENT|B2|✅|They used my data without consent.
+tracker|nyomkövető|TREKER|B2|📍|The app has hidden trackers.
+spyware|kémprogram|SZPÁJVER|B2|🕵️|Someone installed spyware on his phone.
+breach|adatszivárgás, megsértés|BRÍCS|B2|🔓|The company reported a data breach.
+opt-out|kimaradás, leiratkozás|OPT AUT|B2|🚪|There's an opt-out at the bottom of the email.
+watchdog|felügyeleti szerv|VOCSDOG|B2|🐕|The privacy watchdog fined the company.
+GDPR|GDPR (adatvédelmi rendelet)|DZSÍ DÍ PÍ ÁR|C1|🇪🇺|The company broke GDPR rules.
+anonymise|anonimizál|ÖNONIMÁJZ|C1|🎭|The data was anonymised.
+doxxing|személyes adatok kiteregetése|DOKSZING|C1|📢|She was the victim of doxxing.
+dataveillance|adatalapú megfigyelés|DÉJTÖVÉJLÖNSZ|C1|📡|the rise of dataveillance
+eavesdrop|hallgatózik|ÍVZDROP|C1|👂|Someone was eavesdropping on us.
+lock|zár|LOK|A1|🔒|Lock your phone.
+name|név|NÉJM|A1|🏷️|Don't give your name.
+address|cím|ÖDRESZ|A1|🏠|Don't give your address.
+code|kód|KÓD|A1|🔢|a secret code
+key|kulcs|KÍ|A1|🔑|Keep your key safe.
+door|ajtó|DOR|A1|🚪|Lock the door.
+camera|kamera|KEMÖRÖ|A1|📹|a camera on the street
+friend|barát|FREND|A1|👫|only for friends
+computer|számítógép|KÖMPJÚTER|A1|💻|my computer
+app|alkalmazás|EP|A1|📱|a new app
 `;

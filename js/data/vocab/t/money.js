@@ -56,4 +56,17 @@ direct debit|csoportos beszedés|DIREKT DEBIT|C1|🔄|Pay bills by direct debit.
 savings account|takarékszámla|SZÉJVINGZ EKAUNT|B2|🐷|Open a savings account.
 financial advisor|pénzügyi tanácsadó|FÁJNENSL EDVÁJZER|C1|🧑‍💼|Talk to a financial advisor.
 lend money|pénzt kölcsönad|LEND MANI|A2|🤲|Can you lend me some money?
+austerity|megszorítás|OSZTERITI|C1|📉|The government introduced austerity measures.
+windfall|váratlan nyereség|VINDFÓL|C1|💰|They received a tax windfall.
+fiscal|költségvetési|FISZKÖL|C1|🏛️|fiscal policy
+liquidity|likviditás|LIKVIDITI|C1|💧|The firm has a liquidity problem.
+bankrupt|csődbe ment|BENKRAPT|C1|📉|The company went bankrupt.
+euro|euró|JÚRÓ|A1|💶|ten euros
+cheap|olcsó|CSÍP|A1|💲|It's cheap.
+money|pénz|MANI|A1|💰|I have money.
+buy|vesz|BÁJ|A1|🛒|I buy a T-shirt.
+pound|font|PAUND|A1|💷|five pounds
+pay|fizet|PÉJ|A1|💳|I pay by card.
+poor|szegény|PÚR|A1|🪙|They are poor.
+bank card|bankkártya|BENK KÁRD|A1|💳|my bank card
 `;

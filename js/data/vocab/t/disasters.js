@@ -33,4 +33,22 @@ safe|biztonságban|SZÉJF|A2|🛟|Everyone is safe now.
 lightning|villám|LÁJTNING|A2|⚡|Lightning hit the tree.
 danger|veszély|DÉJNDZSER|A2|⚠️|The town is in danger.
 ice|jég|ÁJSZ|A2|🧊|There was ice on the roads.
+famine|éhínség|FEMIN|B2|🌾|Millions died in the famine.
+epidemic|járvány|EPIDEMIK|B2|🦠|The epidemic spread quickly.
+cataclysm|katasztrófa|KETÖKLIZM|C1|🌋|The war was a cataclysm.
+devastation|pusztítás|DEVÖSZTÉJSÖN|C1|🏚️|The storm left a trail of devastation.
+aftermath|következmények|ÁFTERMÁTH|C1|🧹|In the aftermath of the flood, thousands were homeless.
+torrential|zuhogó|TÖRENSÖL|C1|🌧️|Torrential rain caused flooding.
+seismic|szeizmikus|SZÁJZMIK|C1|📈|Seismic activity has increased.
+inundate|eláraszt|INÖNDÉJT|C1|🌊|The town was inundated.
+snow|hó|SZNÓ|A1|❄️|a lot of snow
+cold|hideg|KÓLD|A1|🥶|It's very cold.
+hot|forró|HOT|A1|🥵|It's very hot.
+house|ház|HAUSZ|A1|🏠|The house is OK.
+run|fut|RAN|A1|🏃|Run!
+wet|vizes|VET|A1|💦|Everything is wet.
+cloud|felhő|KLAUD|A1|☁️|a big black cloud
+fall|esik|FÓL|A1|🌳|The trees fall.
+river|folyó|RIVER|A1|🏞️|The river is high.
+hurt|megsérült|HÖRT|A1|🤕|Nobody is hurt.
 `;

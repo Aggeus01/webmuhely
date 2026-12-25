@@ -41,4 +41,33 @@ garden|kert|GÁRDÖN|A2|🌷|Our gardens are next to each other.
 party|buli|PÁRTI|A2|🎉|The neighbours had a party.
 music|zene|MJÚZIK|A2|🎵|Their music is too loud.
 key|kulcs|KÍ|A2|🔑|The neighbour has our spare key.
+eavesdrop|hallgatózik|ÍVZDROP|B2|👂|I think our neighbour eavesdrops on us.
+boundary|telekhatár|BAUNDÖRI|B2|🚧|We argued about the boundary.
+dispute|vita|DISZPJÚT|B2|⚖️|There's a dispute about the parking space.
+courtyard|udvar|KORTJÁRD|B2|🏛️|The children play in the courtyard.
+landlady|háziasszony, főbérlő (nő)|LENDLÉJDI|B2|👩|Our landlady lives downstairs.
+intercom|kaputelefon|INTERKOM|B2|🔔|Press the intercom to call us.
+tenement|bérház|TENÖMÖNT|B2|🏚️|They grew up in an old tenement.
+busybody|kotnyeles ember|BIZIBODI|C1|👀|Our neighbour is a real busybody.
+cul-de-sac|zsákutca|KAL DÖ SZEK|C1|🏘️|They live in a quiet cul-de-sac.
+nuisance|zavaró dolog, kellemetlenség|NJÚSZÖNSZ|C1|😤|The barking dog is a nuisance.
+encroach|beljebb nyomul, átlép|INKRÓCS|C1|🚧|Their fence encroaches on our land.
+communal|közös|KOMJUNÖL|C1|🏢|There's a communal garden.
+neighbourly|szomszédias, segítőkész|NÉJBÖRLI|C1|🤝|That's very neighbourly of you.
+amicable|barátságos|EMIKÖBL|C1|🙂|We reached an amicable solution.
+feud|viszály|FJÚD|C1|⚔️|The two families have a long feud.
+reclusive|visszavonult|RIKLÚSZIV|C1|🏚️|Our reclusive neighbour never goes out.
+boundary dispute|telekhatár-vita|BAUNDÖRI DISZPJÚT|C1|🚧|They had a boundary dispute.
+party wall|közös fal|PÁRTI VÓL|C1|🧱|We share a party wall.
+cordial|szívélyes|KORDIÖL|C1|🤝|We have cordial relations with them.
+intrusive|tolakodó|INTRÚSZIV|C1|👀|an intrusive neighbour
+door|ajtó|DOR|A1|🚪|next door
+house|ház|HAUSZ|A1|🏠|the house next door
+nice|kedves|NÁJSZ|A1|😊|My neighbours are nice.
+old|idős|ÓLD|A1|👵|an old lady
+cat|macska|KET|A1|🐈|their cat
+loud|hangos|LAUD|A1|🔊|They are loud.
+children|gyerekek|CSILDRÖN|A1|🧒|They have two children.
+street|utca|SZTRÍT|A1|🛣️|We live in the same street.
+hello|szia|HELÓ|A1|👋|Say hello to the neighbours.
 `;

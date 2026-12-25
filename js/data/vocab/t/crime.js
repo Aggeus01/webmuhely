@@ -76,4 +76,14 @@ help|segítség|HELP|A2|🆘|Help! Thief!
 wallet|pénztárca|VOLIT|A2|👛|Someone took my wallet.
 lock|zár, bezár|LOK|A2|🔒|Always lock your door.
 robber|rabló|ROBER|A2|🦹|The robber took all the money.
+money|pénz|MANI|A1|💰|He takes the money.
+bag|táska|BEG|A1|👜|Someone took my bag.
+stop|megáll|SZTOP|A1|✋|Stop! Police!
+car|autó|KÁR|A1|🚗|a police car
+phone|telefon|FÓN|A1|📱|My phone is gone.
+door|ajtó|DOR|A1|🚪|The door is open.
+bike|bicikli|BÁJK|A1|🚲|Someone took my bike.
+key|kulcs|KÍ|A1|🔑|I lost my key.
+man|férfi|MEN|A1|👨|a tall man
+night|éjszaka|NÁJT|A1|🌙|at night
 `;

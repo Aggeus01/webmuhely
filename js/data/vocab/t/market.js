@@ -37,4 +37,27 @@ flowers|virágok|FLAUERZ|A2|💐|She sells flowers at the market.
 honey|méz|HANI|A2|🍯|This honey is from a local farm.
 cheese|sajt|CSÍZ|A2|🧀|We bought some cheese.
 eggs|tojások|EGZ|A2|🥚|Six eggs, please.
+wholesale|nagykereskedelmi|HÓLSZÉJL|B2|📦|They buy fruit wholesale.
+artisan|kézműves|ÁRTIZEN|B2|🧀|They sell artisan cheese.
+produce|termény|PRODJÚSZ|B2|🥕|All the produce is local.
+haggling|alkudozás|HEGLING|B2|🗣️|Haggling is normal here.
+bunch|csokor, fürt|BANCS|B2|🍇|A bunch of grapes, please.
+hawker|utcai árus|HÓKER|B2|🛒|Hawkers were selling snacks.
+punnet|kis kosárka (gyümölcsnek)|PANIT|B2|🍓|A punnet of strawberries is two pounds.
+greengrocer|zöldséges|GRÍNGRÓSZER|B2|🥬|The greengrocer has fresh peaches.
+bargaining|alkudozás|BÁRGINING|B2|🤝|Bargaining is part of the fun.
+souk|arab piac|SZÚK|C1|🕌|We got lost in the souk in Marrakech.
+bric-a-brac|ócska holmi|BRIK Ö BREK|C1|🏺|The stall sold bric-a-brac.
+middleman|közvetítő|MIDLMEN|C1|🤝|Buying direct cuts out the middleman.
+perishable|romlandó|PERISÖBL|C1|🥬|Perishable goods must be sold quickly.
+barter|cserekereskedelem|BÁRTER|C1|🔄|They bartered eggs for flour.
+emporium|nagy áruház|EMPÓRIÖM|C1|🏬|an antiques emporium
+haggler|alkudozó|HEGLER|C1|🗣️|She's a tough haggler.
+commodity|árucikk|KÖMODITI|C1|📦|Coffee is a valuable commodity.
+apples|alma|EPLZ|A1|🍎|a kilo of apples
+tomatoes|paradicsom|TÖMÁTÓZ|A1|🍅|fresh tomatoes
+bread|kenyér|BRED|A1|🍞|fresh bread
+milk|tej|MILK|A1|🥛|a litre of milk
+buy|vesz|BÁJ|A1|🛒|I buy fruit.
+banana|banán|BÖNÁNÖ|A1|🍌|two bananas
 `;

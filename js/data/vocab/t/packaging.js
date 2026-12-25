@@ -29,4 +29,30 @@ cardboard|karton|KÁRDBORD|B1|📦|Cardboard can be recycled.
 paper|papír|PÉJPER|A2|📄|Wrap it in paper.
 plastic|műanyag|PLESZTIK|A2|🛍️|Don't use plastic bags.
 glass|üveg|GLÁSZ|A2|🫙|Glass jars can be recycled.
+shrink-wrap|zsugorfólia|SRINK REP|B2|📦|The books came in shrink-wrap.
+biodegradable|lebomló|BÁJÓDIGRÉJDÖBL|B2|♻️|The bags are biodegradable.
+polystyrene|hungarocell|POLISZTÁJRÍN|B2|📦|The TV was packed in polystyrene.
+tamper-proof|felbontásbiztos|TEMPER PRÚF|B2|🔒|Medicine comes in tamper-proof bottles.
+pallet|raklap|PELIT|B2|🪵|The boxes are on a pallet.
+blister|buborékcsomagolás|BLISZTER|B2|💊|Push the tablet out of the blister.
+sachet|tasak|SESÉJ|B2|🧂|a sachet of sugar
+blister pack|buborékcsomagolás|BLISZTER PEK|C1|💊|The pills come in a blister pack.
+hermetically sealed|légmentesen lezárt|HÖRMETIKLI SZÍLD|C1|🫙|The jar is hermetically sealed.
+compostable|komposztálható|KOMPOSZTÖBL|C1|🌱|compostable coffee cups
+excessive packaging|túlzott csomagolás|IKSZESZIV PEKIDZSING|C1|📦|Excessive packaging is wasteful.
+vacuum-packed|vákuumcsomagolt|VEKJUM PEKT|C1|🥩|vacuum-packed meat
+tamper-evident|felbontást jelző|TEMPER EVIDÖNT|C1|🔒|a tamper-evident seal
+recyclability|újrahasznosíthatóság|RÍSZÁJKLÖBILITI|C1|♻️|We improved the recyclability of our bottles.
+eco-packaging|környezetbarát csomagolás|ÍKÓ PEKIDZSING|C1|🍃|The brand switched to eco-packaging.
+upcycle|újrahasznosít (értékesebbé)|APSZÁJKL|C1|🔄|She upcycled the boxes into shelves.
+single-use|egyszer használatos|SZINGL JÚSZ|C1|🚯|single-use plastics
+cushioning|párnázás|KUSÖNING|C1|📦|Add some cushioning to protect it.
+cellophane|celofán|SZELÖFÉJN|C1|🎁|flowers wrapped in cellophane
+cup|pohár|KAP|A1|🥤|a paper cup
+open|kinyit|ÓPÖN|A1|📦|Open the box.
+small|kicsi|SZMÓL|A1|📦|a small box
+big|nagy|BIG|A1|📦|a big bag
+small bag|kis zacskó|SZMÓL BEG|A1|🛍️|a small bag
+can of cola|kóla doboz|KEN OV KÓLÖ|A1|🥤|a can of cola
+cups|poharak|KAPSZ|A1|🥤|paper cups
 `;

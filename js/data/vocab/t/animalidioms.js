@@ -39,4 +39,7 @@ work like a dog|keményen dolgozik|VÖRK LÁJK Ö DOG|A2|🐕|I worked like a do
 as gentle as a lamb|szelíd, mint egy bárány|EZ DZSENTL EZ Ö LEM|A2|🐑|Their big dog is as gentle as a lamb.
 cat got your tongue|elvitte a cica a nyelvedet|KET GOT JOR TANG|A2|🐈|Why don't you say anything? Cat got your tongue?
 as wise as an owl|bölcs, mint egy bagoly|EZ VÁJZ EZ ÖN AUL|A2|🦉|My grandmother is as wise as an owl.
+a wild goose chase|hiábavaló keresgélés|Ö VÁJLD GÚSZ CSÉJSZ|B2|🪿|It was a wild goose chase, the shop was closed.
+kill two birds with one stone|két legyet üt egy csapásra|KIL TÚ BÖRDZ VIDZ VAN SZTÓN|B2|🐦|I'll kill two birds with one stone and visit Mum on the way.
+the early bird catches the worm|ki korán kel, aranyat lel|DZI ÖRLI BÖRD KECSIZ DZÖ VÖRM|B2|🐛|Get there at seven. The early bird catches the worm!
 `;

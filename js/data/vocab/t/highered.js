@@ -36,4 +36,28 @@ teacher|tanár|TÍCSER|A2|👩‍🏫|Our teacher is from London.
 diploma|oklevél|DIPLÓMÖ|A2|📜|She got her diploma last year.
 dormitory|kollégium|DORMITÖRI|A2|🏠|I live in a student dormitory.
 study|tanul|SZTADI|A2|📖|I study economics.
+postgraduate|posztgraduális|PÓSZTGREDZSUÖT|B2|🎓|She's a postgraduate student.
+thesis|szakdolgozat|TÍSZISZ|B2|📚|He's writing his thesis on climate change.
+faculty|kar|FEKÖLTI|B2|🏛️|She works in the Faculty of Law.
+tutorial|kiscsoportos foglalkozás|TJUTÓRIÖL|B2|👥|We have a tutorial every Thursday.
+plagiarism|plágium|PLÉJDZSÖRIZM|B2|⚠️|Plagiarism is taken very seriously.
+alumni|öregdiákok|ÖLAMNÁJ|B2|🎓|The alumni meet every year.
+tenure|véglegesített állás|TENJER|C1|🎓|She was granted tenure last year.
+viva|szóbeli védés|VÁJVÖ|C1|🗣️|My PhD viva is next month.
+provost|rektorhelyettes|PROVÖSZT|C1|🏛️|The provost approved the budget.
+doctorate|doktorátus|DOKTÖRÖT|C1|📜|She has a doctorate in chemistry.
+interdisciplinary|interdiszciplináris|INTERDISZIPLINÖRI|C1|🔀|an interdisciplinary course
+alma mater|alma mater|ELMÖ MÁTER|C1|🎓|He donated money to his alma mater.
+matriculate|beiratkozik|MÖTRIKJULÉJT|C1|📝|She matriculated in 2020.
+dean|dékán|DÍN|C1|🏛️|The dean of the faculty gave a speech.
+book|könyv|BUK|A1|📚|I need this book.
+learn|tanul|LÖRN|A1|🧠|I learn every day.
+read|olvas|RÍD|A1|📖|Read chapter one.
+class|óra (tanóra)|KLÁSZ|A1|🏫|My class starts at nine.
+friend|barát|FREND|A1|👫|my friend from university
+pen|toll|PEN|A1|🖊️|I need a pen.
+old|idős|ÓLD|A1|👴|an old professor
+young|fiatal|JANG|A1|🧑|young students
+English|angol|INGLIS|A1|🇬🇧|I study English.
+room|terem|RÚM|A1|🚪|room 101
 `;

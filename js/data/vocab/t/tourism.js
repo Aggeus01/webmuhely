@@ -37,4 +37,26 @@ trip|utazás|TRIP|A2|🧳|We had a great trip.
 guide|idegenvezető|GÁJD|A2|🧑‍🏫|Our guide spoke good English.
 photo|fénykép|FÓTÓ|A2|📸|We took lots of photos.
 hotel|szálloda|HÓTEL|A2|🏨|Our hotel was near the beach.
+overtourism|túlturizmus|ÓVERTURIZM|B2|👥|Venice suffers from overtourism.
+heritage|örökség|HERITIDZS|B2|🏛️|It's a UNESCO World Heritage site.
+hospitality|vendéglátás|HOSZPITELITI|B2|🛎️|He works in hospitality.
+off-season|holtszezon|OF SZÍZÖN|B2|📉|Prices are lower in the off-season.
+sightseer|városnéző|SZÁJTSZÍER|B2|📷|The square was full of sightseers.
+ecotourism|ökoturizmus|ÍKÓTURIZM|B2|🌿|Costa Rica is famous for ecotourism.
+voluntourism|önkéntes turizmus|VOLÖNTURIZM|C1|🤝|Voluntourism has its critics.
+gentrification|dzsentrifikáció|DZSENTRIFIKÉJSÖN|C1|🏘️|Tourism leads to gentrification.
+wanderlust|utazási vágy|VONDERLASZT|C1|🧭|She's full of wanderlust.
+globetrotter|világjáró|GLÓBTROTER|C1|🌍|a seasoned globetrotter
+staycationer|otthon nyaraló|SZTÉJKÉJSÖNER|C1|🏡|The beach was full of staycationers.
+touristy|turistás|TURISZTI|C1|📸|It's a bit touristy.
+map|térkép|MEP|A1|🗺️|a map of the city
+museum|múzeum|MJÚZIÖM|A1|🏛️|a famous museum
+beach|strand|BÍCS|A1|🏖️|a beautiful beach
+city|város|SZITI|A1|🏙️|an old city
+bus|busz|BASZ|A1|🚌|a tour bus
+ticket|jegy|TIKIT|A1|🎫|a museum ticket
+castle|vár|KÁSZL|A1|🏰|an old castle
+bridge|híd|BRIDZS|A1|🌉|a famous bridge
+church|templom|CSÖRCS|A1|⛪|an old church
+tour|túra|TÚR|A1|🚌|a city tour
 `;

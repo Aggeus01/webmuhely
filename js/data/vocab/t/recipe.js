@@ -22,4 +22,33 @@ Serve hot.|Forrón tálald.|SZÖRV HOT|A2|🍽️|Serve hot with bread.
 Cover with a lid.|Fedd le fedővel.|KAVÖ VIDZS E LID|B1|🍲|Cover with a lid and wait.
 tablespoon|evőkanál|TÉJBLSZPÚN|A2|🥄|Two tablespoons of oil.
 teaspoon|teáskanál|TÍSZPÚN|A2|🥄|A teaspoon of sugar.
+simmer|lassú tűzön főz|SZIMER|B2|🍲|Let the soup simmer for twenty minutes.
+sauté|hirtelen kisüt|SZÓTÉJ|B2|🍳|Sauté the onions in butter.
+marinate|pácol|MERINÉJT|B2|🥩|Marinate the chicken overnight.
+whisk|habverő, felver|VISZK|B2|🥚|Whisk the eggs and sugar.
+knead|gyúr|NÍD|B2|🍞|Knead the dough for ten minutes.
+drizzle|meglocsol|DRIZL|B2|🫒|Drizzle with olive oil.
+garnish|díszít (ételt)|GÁRNIS|B2|🌿|Garnish with fresh parsley.
+grate|reszel|GRÉJT|B2|🧀|Grate the cheese.
+preheat|előmelegít|PRÍHÍT|B2|🔥|Preheat the oven to 180 degrees.
+braise|párol (sütőben)|BRÉJZ|C1|🥘|Braise the beef for three hours.
+blanch|blansíroz|BLÁNCS|C1|🥦|Blanch the vegetables in boiling water.
+deglaze|felereszt (serpenyőt)|DÍGLÉJZ|C1|🍷|Deglaze the pan with wine.
+emulsify|emulgeál|IMALSZIFÁJ|C1|🥣|Whisk to emulsify the dressing.
+julienne|gyufaszálra vág|DZSÚLIEN|C1|🥕|Julienne the carrots.
+reduce|besűrít (forralással)|RIDJÚSZ|C1|🍲|Reduce the sauce by half.
+caramelise|karamellizál|KERÖMÖLÁJZ|C1|🧅|Caramelise the onions slowly.
+poach|buggyant|PÓCS|C1|🥚|Poach the eggs for three minutes.
+infuse|beáztat, átitat|INFJÚZ|C1|🌿|Infuse the milk with vanilla.
+sear|kérgesre süt|SZÍR|C1|🥩|Sear the steak on both sides.
+egg|tojás|EG|A1|🥚|two eggs
+milk|tej|MILK|A1|🥛|a cup of milk
+sugar|cukor|SUGER|A1|🍬|a little sugar
+salt|só|SZÓLT|A1|🧂|a little salt
+water|víz|VÓTER|A1|💧|hot water
+cook|főz|KUK|A1|🍳|Cook for ten minutes.
+cut|vág|KAT|A1|🔪|Cut the bread.
+cake|torta|KÉJK|A1|🎂|a chocolate cake
+bread|kenyér|BRED|A1|🍞|white bread
+butter|vaj|BATER|A1|🧈|bread and butter
 `;

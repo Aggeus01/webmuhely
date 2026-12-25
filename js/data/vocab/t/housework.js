@@ -48,4 +48,27 @@ tidy|rendes, rendbe tesz|TÁJDI|A2|🧹|Tidy your room, please!
 dishes|edények|DISIZ|A2|🍽️|Whose turn is it to do the dishes?
 vacuum|porszívóz|VEKJUM|A2|🧹|I vacuum the flat on Saturdays.
 laundry|szennyes, mosás|LÓNDRI|A2|🧺|I do the laundry twice a week.
+declutter|szelektál, rendet rak|DÍKLATER|B2|📦|I need to declutter my wardrobe.
+grime|kosz, piszok|GRÁJM|B2|🧽|The oven is covered in grime.
+bleach|hipó, fehérítő|BLÍCS|B2|🧴|Clean the toilet with bleach.
+stain|folt|SZTÉJN|B2|🟤|How do I get this stain out?
+limescale|vízkő|LÁJMSZKÉJL|B2|🚿|Vinegar removes limescale.
+dustpan|szemétlapát|DASZTPEN|B2|🧹|Use the dustpan and brush.
+drudgery|robot, unalmas munka|DRADZSÖRI|C1|😩|Housework is pure drudgery.
+fastidious|kényes, igényes|FESZTIDIÖSZ|C1|🧼|She is fastidious about cleanliness.
+slovenly|rendetlen, hanyag|SZLAVÖNLI|C1|🧦|slovenly habits
+squalor|nyomor, mocsok|SZKVOLER|C1|🏚️|They lived in squalor.
+pristine|makulátlan|PRISZTÍN|C1|✨|The house was pristine.
+disinfect|fertőtlenít|DISZINFEKT|C1|🧴|Disinfect the kitchen surfaces.
+fumigate|füstöl, gázzal fertőtlenít|FJÚMIGÉJT|C1|☁️|They fumigated the flat.
+grimy|koszos|GRÁJMI|C1|🖤|grimy windows
+bed|ágy|BED|A1|🛏️|Make your bed.
+floor|padló|FLOR|A1|🧹|Clean the floor.
+kitchen|konyha|KICSIN|A1|🍳|Clean the kitchen.
+dirty|piszkos|DÖRTI|A1|🟤|The floor is dirty.
+window|ablak|VINDÓ|A1|🪟|Clean the window.
+plates|tányérok|PLÉJTSZ|A1|🍽️|Wash the plates.
+help|segít|HELP|A1|🤝|Help me, please.
+table|asztal|TÉJBL|A1|🍽️|Clean the table.
+room|szoba|RÚM|A1|🛏️|Clean your room.
 `;

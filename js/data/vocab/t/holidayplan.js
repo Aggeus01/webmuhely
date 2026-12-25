@@ -23,4 +23,31 @@ half-term holiday|félévi szünet|HÁF TÖRM HOLIDÉJ|B2|📆|We're going away 
 I can't wait!|Alig várom!|ÁJ KÁNT VÉJT|A2|🤩|Two weeks in Greece? I can't wait!
 staycation|otthon töltött szabadság|SZTÉJKÉJSN|C1|🛋️|We're having a staycation this year.
 suitcase|bőrönd|SZÚTKÉJSZ|A2|🧳|I packed my suitcase last night.
+I'm torn between ... and ...|Nem tudok dönteni ... és ... között|ÁJM TORN BITVÍN|B2|⚖️|I'm torn between Greece and Croatia.
+We're thinking of going to ...|Arra gondolunk, hogy ...ba megyünk|VÍR TINKING OV GÓING TU|B2|💭|We're thinking of going to Portugal.
+off the beaten track|eldugott helyen|OF DZÖ BÍTÖN TREK|B2|🧭|We prefer places off the beaten track.
+book in advance|előre foglal|BUK IN ÖDVÁNSZ|B2|📅|It's cheaper to book in advance.
+all-inclusive package|all inclusive csomag|ÓL INKLÚSZIV PEKIDZS|B2|🍹|We booked an all-inclusive package.
+hidden gem|rejtett kincs|HIDÖN DZSEM|B2|💎|This village is a hidden gem.
+travel insurance|utasbiztosítás|TREVL INSÚRÖNSZ|B2|📄|Don't forget travel insurance.
+peak season|főszezon|PÍK SZÍZÖN|B2|📈|Prices are high in peak season.
+shoulder season|előszezon, utószezon|SÓLDER SZÍZÖN|B2|🍂|Travel in shoulder season to avoid crowds.
+I'm itching to get away.|Már alig várom, hogy elutazzak.|ÁJM ICSING TU GET ÖVÉJ|C1|✈️|Work is crazy. I'm itching to get away.
+We've decided to splash out on ...|Úgy döntöttünk, rászánunk ...|VÍV DISZÁJDID TU SZPLES AUT ON|C1|💸|We've decided to splash out on a five-star hotel.
+a whistle-stop tour|villámtúra|Ö VISZL SZTOP TÚR|C1|🚂|We did a whistle-stop tour of Europe.
+to go backpacking|hátizsákos utazásra megy|TU GÓ BEKPEKING|C1|🎒|We're going backpacking in Asia.
+wanderlust|vándorlási vágy|VONDERLASZT|C1|🌍|I have serious wanderlust.
+a once-in-a-lifetime trip|életre szóló utazás|Ö VANSZ IN Ö LÁJFTÁJM TRIP|C1|🌟|Antarctica was a once-in-a-lifetime trip.
+to get away from it all|elmenekülni mindentől|TU GET ÖVÉJ FROM IT ÓL|C1|🏝️|We want to get away from it all.
+a far-flung destination|távoli úti cél|Ö FÁR FLANG DESZTINÉJSÖN|C1|🗺️|We prefer far-flung destinations.
+to recharge my batteries|feltöltődni|TU RÍCSÁRDZS MÁJ BETÖRIZ|C1|🔋|I need a week off to recharge my batteries.
+I want to go to Italy.|Olaszországba akarok menni.|ÁJ VONT TU GÓ TU ITÖLI|A1|🇮🇹|I want to go to Italy this summer.
+We go by plane.|Repülővel megyünk.|VÍ GÓ BÁJ PLÉJN|A1|✈️|We go by plane.
+We stay in a hotel.|Szállodában lakunk.|VÍ SZTÉJ IN Ö HÓTEL|A1|🏨|We stay in a hotel near the sea.
+For one week.|Egy hétre.|FOR VAN VÍK|A1|📅|We go for one week.
+I like the beach.|Szeretem a strandot.|ÁJ LÁJK DZÖ BÍCS|A1|🏖️|I like the beach.
+In July.|Júliusban.|IN DZSULÁJ|A1|☀️|We go in July.
+With my family.|A családommal.|VIDZ MÁJ FEMILI|A1|👪|I go with my family.
+By train.|Vonattal.|BÁJ TRÉJN|A1|🚆|We go by train.
+I love Italy.|Imádom Olaszországot.|ÁJ LAV ITÖLI|A1|🇮🇹|I love Italy.
 `;

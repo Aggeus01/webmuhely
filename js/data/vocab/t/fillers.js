@@ -26,4 +26,30 @@ Um ...|Öö ...|AM|A2|🤔|Um ... I don't know.
 Let me think.|Hadd gondolkodjam.|LET MÍ TINK|A2|💭|Let me think ... yes, Tuesday.
 Wait a minute.|Várj egy percet.|VÉJT Ö MINIT|A2|✋|Wait a minute, I'll find it.
 OK, ...|Oké, ...|ÓKÉJ|A2|👌|OK, let's start.
+If you know what I mean.|Ha érted, mire gondolok.|IF JU NÓ VOT ÁJ MÍN|B2|😉|It was a bit strange, if you know what I mean.
+That's a good question.|Ez jó kérdés.|DZETSZ Ö GUD KVESCSÖN|B2|🤔|That's a good question. Let me think.
+Come to think of it, ...|Ha jobban belegondolok, ...|KAM TU TINK OV IT|B2|💭|Come to think of it, I've never been there.
+The thing is, ...|Az a helyzet, hogy ...|DZÖ TING IZ|B2|☝️|The thing is, I don't have time.
+In a way, ...|Bizonyos értelemben ...|IN Ö VÉJ|B2|〰️|In a way, I agree with you.
+What I mean is, ...|Úgy értem, ...|VOT ÁJ MÍN IZ|B2|🗣️|What I mean is, we need more time.
+Let me put it this way.|Hadd fogalmazzak így.|LET MÍ PUT IT DZISZ VÉJ|B2|📝|Let me put it this way: it's not cheap.
+How can I put this?|Hogy is mondjam?|HAU KEN ÁJ PUT DZISZ|B2|🤔|How can I put this? It's not ideal.
+For what it's worth, ...|Ha számít valamit, ...|FOR VOT ITSZ VÖRTH|C1|🪙|For what it's worth, I think you did the right thing.
+Mind you, ...|Igaz, persze ...|MÁJND JU|C1|☝️|It's expensive. Mind you, it's very good.
+If anything, ...|Ha valami, akkor inkább ...|IF ENITING|C1|🔄|If anything, it's got worse.
+I dare say ...|Merem állítani ...|ÁJ DER SZÉJ|C1|💬|I dare say you're right.
+As it were, ...|Hogy úgy mondjam ...|EZ IT VÖR|C1|🎭|He's a kind of hero, as it were.
+Having said that, ...|Ugyanakkor ...|HEVING SZED DZET|C1|⚖️|It's a great city. Having said that, it's very crowded.
+To put it mildly, ...|Enyhén szólva ...|TU PUT IT MÁJLDLI|C1|🤏|To put it mildly, he wasn't pleased.
+Be that as it may, ...|Bárhogy is legyen ...|BÍ DZET EZ IT MÉJ|C1|🤷|Be that as it may, we still have to pay.
+Needless to say, ...|Mondanom sem kell ...|NÍDLESZ TU SZÉJ|C1|🙄|Needless to say, we missed the train.
+That said, ...|Ennek ellenére ...|DZET SZED|C1|➡️|It's hard. That said, it's worth it.
+Well ...|Hát ...|VEL|A1|💭|Well ... maybe.
+OK.|Oké.|ÓKÉJ|A1|👌|OK, let's go.
+So ...|Szóval ...|SZÓ|A1|➡️|So ... what now?
+Er ...|Öö ...|Ö|A1|🤔|Er ... yes.
+Oh!|Ó!|Ó|A1|😮|Oh! That's nice.
+Right.|Rendben.|RÁJT|A1|👍|Right. Let's start.
+Hmm ...|Hmm ...|HM|A1|🤨|Hmm ... I'm not sure.
+You know ...|Tudod ...|JU NÓ|A1|🤷|It's, you know, nice.
 `;

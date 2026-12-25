@@ -33,4 +33,33 @@ age|kor, életkor|ÉJDZS|A2|🎂|What age is your grandfather?
 birthday|születésnap|BÖRTDÉJ|A2|🎉|It's his 90th birthday today.
 glasses|szemüveg|GLÁSZIZ|A2|👓|Grandma can't read without her glasses.
 walk|sétál, séta|VÓK|A2|🚶|My grandparents walk every day.
+senior|idős, nyugdíjas|SZÍNIER|B2|👴|There's a discount for seniors.
+frail|törékeny|FRÉJL|B2|🦯|My grandmother is very frail now.
+dementia|demencia|DIMENSÖ|B2|🧠|Her grandfather has dementia.
+longevity|hosszú élet|LONDZSEVITI|B2|⏳|The secret of longevity is a healthy diet.
+pensioners|nyugdíjasok|PENSÖNERZ|B2|👵|Pensioners travel free on buses.
+retiree|nyugdíjas|RITÁJERÍ|B2|🧓|Many retirees move to Spain.
+mobility|mozgásképesség|MÓBILITI|B2|🦽|Exercise helps older people keep their mobility.
+caregiver|gondozó|KERGIVER|B2|🤲|She's a full-time caregiver for her mother.
+geriatric|geriátriai|DZSERIETRIK|C1|🏥|She works in a geriatric ward.
+senility|szenilitás|SZÖNILITI|C1|🧠|He showed signs of senility.
+octogenarian|nyolcvanas éveiben járó|OKTÖDZSINERIÖN|C1|👴|The octogenarian still runs every day.
+centenarian|százéves|SZENTINERIÖN|C1|🎂|The number of centenarians is growing.
+rejuvenate|megfiatalít|RIDZSÚVINÉJT|C1|✨|The holiday rejuvenated her.
+ageism|életkor szerinti diszkrimináció|ÉJDZSIZM|C1|🚫|Ageism is common in the workplace.
+infirm|beteges, gyenge|INFÖRM|C1|🦯|care for the elderly and infirm
+decrepit|rozzant, elaggott|DIKREPIT|C1|🏚️|a decrepit old man
+gerontology|gerontológia|DZSERÖNTOLÖDZSI|C1|📚|She studied gerontology.
+twilight years|élete alkonya|TVÁJLÁJT JÍRZ|C1|🌅|He spent his twilight years by the sea.
+longevity gene|hosszú élet génje|LONDZSEVITI DZSÍN|C1|🧬|Scientists are studying a longevity gene.
+senescence|öregedés (biológiai)|SZENESZÖNSZ|C1|🧬|cellular senescence
+baby|kisbaba|BÉJBI|A1|👶|The baby is sleeping.
+child|gyerek|CSÁJLD|A1|🧒|She is a child.
+man|férfi|MEN|A1|👨|an old man
+woman|nő|VUMÖN|A1|👩|an old woman
+year|év|JÍR|A1|📅|He is eighty years old.
+grey|ősz (haj)|GRÉJ|A1|🩶|My grandpa has grey hair.
+slow|lassú|SZLÓ|A1|🐢|He walks slow.
+eighty|nyolcvan|ÉJTI|A1|8️⃣|My grandma is eighty.
+family|család|FEMILI|A1|👪|a big family
 `;

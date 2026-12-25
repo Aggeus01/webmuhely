@@ -36,4 +36,29 @@ Can you call a taxi for me?|Hívna nekem egy taxit?|KEN JÚ KÓL E TEKSZI FÓR M
 I need a translator.|Tolmácsra van szükségem.|ÁJ NÍD E TRENSZLÉJTÖ|B1|🗣️|I need a translator at the police station.
 Our booking was cancelled.|Törölték a foglalásunkat.|AUÖ BUKING VOZ KENSZLD|B1|📅|Our booking was cancelled without warning.
 I've left my bag on the train.|A vonaton hagytam a táskámat.|ÁJV LEFT MÁJ BEG ON DZSE TRÉJN|A2|👜|I've left my bag on the train to Oxford.
+My flight has been cancelled.|Törölték a járatomat.|MÁJ FLÁJT HEZ BÍN KENSZÖLD|B2|❌|My flight has been cancelled. What are my options?
+I've been overbooked.|Túlfoglalták a járatot.|ÁJV BÍN ÓVERBUKT|B2|🛫|I've been overbooked. Can you help me?
+Am I entitled to compensation?|Jár nekem kártérítés?|EM ÁJ INTÁJTLD TU KOMPÖNSZÉJSÖN|B2|💶|The delay was five hours. Am I entitled to compensation?
+The room isn't as advertised.|A szoba nem olyan, mint amit hirdettek.|DZÖ RÚM IZNT EZ EDVÖRTÁJZD|B2|🏨|The room isn't as advertised. There's no sea view.
+We're stranded.|Itt ragadtunk.|VÍR SZTRENDID|B2|🧍|The roads are closed. We're stranded.
+Our hotel has no record of our booking.|A szálloda nem találja a foglalásunkat.|ÁVER HÓTEL HEZ NÓ REKORD OV ÁVER BUKING|B2|🏨|Our hotel has no record of our booking!
+The car broke down on the motorway.|Lerobbant az autó az autópályán.|DZÖ KÁR BRÓK DAUN ON DZÖ MÓTÖRVÉJ|B2|🚗|The car broke down on the motorway.
+Someone has stolen my wallet.|Valaki ellopta a pénztárcámat.|SZAMVAN HEZ SZTÓLÖN MÁJ VOLIT|B2|👛|Help, someone has stolen my wallet!
+I've been stranded at the airport overnight.|Az éjszakát a reptéren kellett töltenem.|ÁJV BÍN SZTRENDID ET DZI ERPORT ÓVERNÁJT|C1|🛫|I've been stranded at the airport overnight.
+Our connecting flight has been cancelled.|Törölték a csatlakozó járatunkat.|AUER KÖNEKTING FLÁJT HEZ BÍN KENSZÖLD|C1|✈️|Our connecting flight has been cancelled.
+We've been double-booked.|Kétszer adták ki a szobánkat.|VÍV BÍN DABL BUKT|C1|🏨|I'm afraid we've been double-booked.
+My luggage has gone astray.|Elkeveredett a csomagom.|MÁJ LAGIDZS HEZ GON ÖSZTRÉJ|C1|🧳|My luggage has gone astray.
+I've been overcharged for the taxi.|Túlszámlázott a taxi.|ÁJV BÍN ÓVERCSÁRDZSD FOR DZÖ TEKSZI|C1|🚕|I think I've been overcharged for the taxi.
+We missed our connection.|Lekéstük a csatlakozást.|VÍ MISZT AUER KÖNEKSÖN|C1|⏱️|We missed our connection in Frankfurt.
+I'd like to file a complaint.|Panaszt szeretnék tenni.|ÁJD LÁJK TU FÁJL Ö KÖMPLÉJNT|C1|📝|I'd like to file a complaint about the hotel.
+Our booking seems to have been lost.|Úgy tűnik, elveszett a foglalásunk.|AUER BUKING SZÍMZ TU HEV BÍN LOSZT|C1|❓|Our booking seems to have been lost.
+I'm entitled to compensation.|Kártérítés jár nekem.|ÁJM INTÁJTLD TU KOMPÖNSZÉJSÖN|C1|💶|Under EU rules, I'm entitled to compensation.
+I'm lost.|Eltévedtem.|ÁJM LOSZT|A1|🧭|Excuse me, I'm lost.
+Where is my bag?|Hol a táskám?|VER IZ MÁJ BEG|A1|👜|Where is my bag?
+I need help.|Segítség kell.|ÁJ NÍD HELP|A1|🆘|Please, I need help.
+The bus is late.|Késik a busz.|DZÖ BASZ IZ LÉJT|A1|🚌|The bus is late again.
+I'm ill.|Beteg vagyok.|ÁJM IL|A1|🤒|I'm ill. I need a doctor.
+Where is the hotel?|Hol van a szálloda?|VER IZ DZÖ HÓTEL|A1|🏨|Excuse me, where is the hotel?
+I don't understand.|Nem értem.|ÁJ DÓNT ANDERSZTEND|A1|🤷|Sorry, I don't understand.
+Speak slowly, please.|Lassabban, kérem.|SZPÍK SZLÓLI PLÍZ|A1|🐢|Speak slowly, please.
 `;

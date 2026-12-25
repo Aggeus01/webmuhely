@@ -41,4 +41,24 @@ school|iskola|SZKÚL|A2|🏫|Every child can go to school.
 work|dolgozik|VÖRK|A2|💼|Everyone has the right to work.
 safe|biztonságos|SZÉJF|A2|🛡️|Everyone should feel safe.
 equal|egyenlő|ÍKVÖL|A2|🟰|All people are equal.
+suffrage|választójog|SZAFRIDZS|B2|🗳️|Women fought for suffrage.
+discrimination|megkülönböztetés|DISZKRIMINÉJSÖN|B2|🚫|Discrimination at work is illegal.
+disenfranchise|megfoszt a választójogtól|DISZINFRENCSÁJZ|C1|🗳️|Prisoners are often disenfranchised.
+emancipation|emancipáció|IMENSZIPÉJSÖN|C1|⛓️|the emancipation of slaves
+inalienable|elidegeníthetetlen|INÉJLIÖNÖBL|C1|⚖️|inalienable rights
+habeas corpus|habeas corpus|HÉJBIÖSZ KORPÖSZ|C1|📜|the right of habeas corpus
+asylum seeker|menedékkérő|ÖSZÁJLÖM SZÍKER|C1|🛂|the rights of asylum seekers
+due process|tisztességes eljárás|DJÚ PRÓSZESZ|C1|⚖️|the right to due process
+abolition|eltörlés|EBÖLISÖN|C1|⛓️|the abolition of slavery
+liberty|szabadság|LIBERTI|C1|🗽|civil liberty
+help|segít|HELP|A1|🤝|We help people.
+people|emberek|PÍPL|A1|👥|All people are equal.
+child|gyerek|CSÁJLD|A1|🧒|every child
+home|otthon|HÓM|A1|🏠|a safe home
+food|étel|FÚD|A1|🍞|food for everyone
+water|víz|VÓTER|A1|💧|clean water
+good|jó|GUD|A1|👍|a good life
+love|szeretet|LAV|A1|❤️|love and peace
+name|név|NÉJM|A1|🏷️|a right to a name
+happy|boldog|HEPI|A1|😀|a happy life
 `;

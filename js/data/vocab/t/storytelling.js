@@ -27,4 +27,27 @@ Suddenly, ...|Hirtelen ...|SZADÖNLI|B1|⚡|Suddenly, the lights went out.
 First, ...|Először ...|FÖRSZT|A2|1️⃣|First, we went to the beach.
 Then, ...|Aztán ...|DZEN|A2|➡️|Then we had lunch.
 At the end, ...|A végén ...|ET DZI END|A2|🏁|At the end, we were very tired.
+Little did I know that ...|Nem is sejtettem, hogy ...|LITL DID ÁJ NÓ DZET|B2|🤫|Little did I know that my life was about to change.
+No sooner had ... than ...|Alig ..., máris ...|NÓ SZÚNER HED ... DZEN|B2|⚡|No sooner had I arrived than it started raining.
+As luck would have it, ...|Szerencsére ...|EZ LAK VUD HEV IT|B2|🍀|As luck would have it, a taxi came by.
+To cut a long story short, ...|Hogy rövid legyek ...|TU KAT Ö LONG SZTÓRI SÓRT|B2|✂️|To cut a long story short, we missed the plane.
+Little did they know ...|Nem is sejtették ...|LITL DID DZÉJ NÓ|C1|🤫|Little did they know, the house was haunted.
+Out of the blue, ...|Derült égből ...|AUT OV DZÖ BLÚ|C1|🌩️|Out of the blue, he called me.
+Lo and behold, ...|Lám csak ...|LÓ END BIHÓLD|C1|👀|Lo and behold, my keys were in my pocket!
+It dawned on me that ...|Rájöttem, hogy ...|IT DÓND ON MÍ DZET|C1|🌅|It dawned on me that I'd left the oven on.
+Not until later did I realise ...|Csak később jöttem rá ...|NOT ANTIL LÉJTER DID ÁJ RIÖLÁJZ|C1|🕰️|Not until later did I realise my mistake.
+In the blink of an eye, ...|Egy szempillantás alatt ...|IN DZÖ BLINK OV ÖN ÁJ|C1|😉|In the blink of an eye, he was gone.
+And that was the last we saw of him.|És többé nem láttuk.|END DZET VOZ DZÖ LÁSZT VÍ SZÓ OV HIM|C1|👋|And that was the last we saw of him.
+Come to think of it, ...|Ha jobban belegondolok ...|KAM TU THINK OV IT|C1|💭|Come to think of it, he did look nervous.
+Much to my surprise, ...|Nagy meglepetésemre ...|MACS TU MÁJ SZÖRPRÁJZ|C1|😲|Much to my surprise, she said yes.
+Before I knew it, ...|Mire észbe kaptam ...|BIFOR ÁJ NJÚ IT|C1|⏩|Before I knew it, it was midnight.
+Once upon a time, ...|Egyszer volt, hol nem volt ...|VANSZ ÖPON Ö TÁJM|A1|📖|Once upon a time, there was a king.
+One day, ...|Egy nap ...|VAN DÉJ|A1|📅|One day, a cat came to my house.
+Next, ...|Utána ...|NEKSZT|A1|➡️|Next, we went to the park.
+The end.|Vége.|DZI END|A1|🏁|And they lived happily. The end.
+Last week, ...|Múlt héten ...|LÁSZT VÍK|A1|📆|Last week, I went to London.
+Yesterday, ...|Tegnap ...|JESZTERDÉJ|A1|🕰️|Yesterday, I saw a big dog.
+And then ...|És aztán ...|END DZEN|A1|🔜|And then we went home.
+They lived happily ever after.|Boldogan éltek, míg meg nem haltak.|DZÉJ LIVD HEPILI EVER ÁFTER|A1|💕|They lived happily ever after.
+At night, ...|Éjszaka ...|ET NÁJT|A1|🌙|At night, I heard a noise.
 `;

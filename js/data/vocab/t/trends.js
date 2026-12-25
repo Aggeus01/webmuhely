@@ -40,4 +40,28 @@ top|csúcs, legfelső|TOP|A2|🔝|Pizza is at the top of the list.
 half|fele|HÁF|A2|🌓|Half of the students walk to school.
 most|legtöbb|MÓSZT|A2|💯|Most people have a phone.
 change|változás, változik|CSÉJNDZS|A2|🔄|There was a big change.
+upturn|fellendülés|APTÖRN|B2|📈|There was an upturn in sales.
+downturn|visszaesés|DAUNTÖRN|B2|📉|The economic downturn hit small businesses.
+stagnate|stagnál|SZTEGNÉJT|B2|➖|Wages have stagnated.
+skyrocket|az egekbe szökik|SZKÁJROKIT|C1|🚀|Prices have skyrocketed.
+bottom out|eléri a mélypontot|BOTÖM AUT|C1|📉|The market has bottomed out.
+taper off|fokozatosan csökken|TÉJPER OF|C1|📉|Demand tapered off in winter.
+surge|hirtelen megugrás|SZÖRDZS|C1|📈|a surge in demand
+plateau|stagnál, platóra ér|PLETÓ|C1|➖|Sales have plateaued.
+proliferate|elszaporodik|PRÖLIFÖRÉJT|C1|📈|Fake news proliferates online.
+dwindle|megfogyatkozik|DVINDL|C1|📉|Numbers have dwindled.
+burgeoning|virágzó, növekvő|BÖRDZSÖNING|C1|🌱|a burgeoning market
+spike|kiugrás|SZPÁJK|C1|📈|a spike in prices
+nosedive|zuhan|NÓZDÁJV|C1|📉|Sales took a nosedive.
+exponential|exponenciális|EKSZPÖNENSÖL|C1|🚀|exponential growth
+up|fel|AP|A1|⬆️|Prices go up.
+down|le|DAUN|A1|⬇️|Prices go down.
+big|nagy|BIG|A1|📊|a big change
+small|kicsi|SZMÓL|A1|📉|a small change
+many|sok|MENI|A1|👥|many people
+few|kevés|FJÚ|A1|🤏|few people
+new|új|NJÚ|A1|✨|new phones
+year|év|JÍR|A1|📅|every year
+more and more|egyre több|MÓR END MÓR|A1|📈|more and more people
+first|első|FÖRSZT|A1|🥇|first place
 `;

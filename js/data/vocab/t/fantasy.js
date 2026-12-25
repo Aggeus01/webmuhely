@@ -26,4 +26,29 @@ magic|varázslat|MEDZSIK|B1|✨|In the story, the girl can do magic.
 castle|kastély, vár|KÁSZL|B1|🏰|The king lived in a huge castle.
 knight|lovag|NÁJT|B1|🛡️|The brave knight fought the dragon.
 cast a spell|varázsol, megbabonáz|KÁSZT Ö SZPEL|B1|🪄|The witch cast a spell on the prince.
+sorcerer|varázsló|SZORSZERER|B2|🧙|The sorcerer lived in a tower.
+realm|birodalom|RELM|B2|🏰|He ruled the northern realm.
+prophecy|jóslat|PROFÖSZI|B2|📜|The prophecy came true.
+amulet|amulett|EMJULIT|B2|🧿|She wore an amulet for protection.
+goblin|kobold, manó|GOBLIN|B2|👺|A goblin stole the gold.
+sorceress|varázslónő|SZORSZERESZ|B2|🧙‍♀️|The sorceress cast a dark spell.
+necromancer|halottidéző|NEKRÖMENSZER|C1|💀|The necromancer raised an army of the dead.
+sorcery|varázslat, mágia|SZORSZERI|C1|🔮|He was accused of sorcery.
+enchantress|varázslónő|INCSÁNTRESZ|C1|🧚|The enchantress turned him into a swan.
+banshee|halált jósoló szellem|BENSÍ|C1|👻|They heard the banshee wail.
+talisman|talizmán|TELIZMÖN|C1|🧿|He carried a talisman for luck.
+incantation|varázsige|INKENTÉJSÖN|C1|📜|She whispered an incantation.
+fiefdom|hűbérbirtok|FÍFDÖM|C1|🏰|The lord ruled his fiefdom harshly.
+usurper|bitorló|JUZÖRPER|C1|👑|The usurper took the throne.
+lore|hagyomány, legendárium|LÓR|C1|📚|According to elvish lore, ...
+mythical|mitikus|MITIKÖL|C1|🐉|a mythical creature
+king|király|KING|A1|👑|the old king
+queen|királynő|KVÍN|A1|👸|the beautiful queen
+cat|macska|KET|A1|🐈‍⬛|a black cat
+tower|torony|TAUER|A1|🏰|a tall tower
+forest|erdő|FORISZT|A1|🌲|a dark forest
+star|csillag|SZTÁR|A1|⭐|a magic star
+bird|madár|BÖRD|A1|🐦|a talking bird
+gold|arany|GÓLD|A1|🪙|a gold crown
+moon|hold|MÚN|A1|🌙|a full moon
 `;

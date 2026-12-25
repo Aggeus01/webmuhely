@@ -33,4 +33,29 @@ ticket|jegy|TIKIT|A2|🎫|Have you got your ticket?
 dance|táncol|DÁNSZ|A2|💃|We danced all night.
 singer|énekes|SZINGER|A2|🎤|The singer was great.
 tent|sátor|TENT|A2|⛺|We slept in a tent at the festival.
+mosh|pogózik|MOS|B2|🤘|The crowd moshed at the front.
+lineup|fellépők listája|LÁJNAP|B2|📋|The lineup this year is amazing.
+backstage|színfalak mögött|BEKSZTÉJDZS|B2|🎭|We got backstage passes.
+merchandise|ajándéktárgyak|MÖRCSÖNDÁJZ|B2|👕|They sell band merchandise at the stalls.
+glamping|luxuskemping|GLEMPING|B2|⛺|We went glamping at the festival.
+pyrotechnics|pirotechnika|PÁJRÓTEKNIKSZ|B2|🎆|The show ended with pyrotechnics.
+headline|főszereplőként fellép|HEDLÁJN|B2|🎤|Who's headlining on Saturday?
+reveller|mulatozó|REVÖLER|B2|🥳|Thousands of revellers filled the streets.
+crowd-surf|tömeg feletti szörfözés|KRAUD SZÖRF|C1|🙌|The singer crowd-surfed to the back.
+carnival|karnevál|KÁRNIVÖL|C1|🎭|The carnival in Rio is famous.
+jamboree|nagy ünnepség, mulatság|DZSEMBÖRÍ|C1|🎉|a three-day music jamboree
+busker|utcazenész|BASZKER|C1|🎻|A busker was playing outside the gates.
+euphoric|eufórikus|JUFORIK|C1|🤩|The crowd was euphoric.
+throng|tömeg, tolong|TRONG|C1|👥|Thousands thronged the streets.
+merriment|vidámság|MERIMÖNT|C1|🎉|The streets were full of merriment.
+summer|nyár|SZAMER|A1|☀️|a summer festival
+fun|szórakozás|FAN|A1|🎉|It's fun!
+people|emberek|PÍPL|A1|👥|a lot of people
+food|étel|FÚD|A1|🌭|street food
+friends|barátok|FRENDZ|A1|👫|I go with my friends.
+sing|énekel|SZING|A1|🎤|We sing together.
+night|éjszaka|NÁJT|A1|🌙|all night
+loud|hangos|LAUD|A1|🔊|It's very loud.
+party|buli|PÁRTI|A1|🎉|a big party
+happy|boldog|HEPI|A1|😀|happy people
 `;

@@ -27,4 +27,32 @@ picture|kép|PIKCSER|A2|🖼️|Can you take a picture of us?
 smile|mosolyog|SZMÁJL|A2|😁|Smile for the camera!
 phone|telefon|FÓN|A2|📱|I take photos with my phone.
 photo|fotó|FÓTÓ|A2|📸|This is a nice photo of you.
+aperture|rekesz|EPÖRCSER|B2|📷|Use a wide aperture for portraits.
+shutter|zár|SATER|B2|📸|Use a fast shutter speed.
+viewfinder|kereső|VJÚFÁJNDER|B2|👁️|Look through the viewfinder.
+panorama|panoráma|PENÖRÁMÖ|B2|🏞️|I took a panorama of the valley.
+megapixel|megapixel|MEGÖPIKSZÖL|B2|🔢|The camera has 50 megapixels.
+overexposed|túlexponált|ÓVERIKSZPÓZD|B2|☀️|The photo is overexposed.
+retouch|retusál|RÍTACS|B2|🖌️|They retouched the model's skin.
+bokeh|bokeh (elmosott háttér)|BÓKÉJ|C1|✨|The portrait has lovely bokeh.
+composition|kompozíció|KOMPÖZISÖN|C1|🖼️|The composition of this photo is perfect.
+monochrome|fekete-fehér|MONÖKRÓM|C1|⬛|a monochrome portrait
+golden hour|aranyóra|GÓLDÖN AUER|C1|🌅|We shot the photos at golden hour.
+long exposure|hosszú záridő|LONG IKSZPÓZSER|C1|🌌|a long exposure shot of the stars
+depth of field|mélységélesség|DEPTH OV FÍLD|C1|🔭|a shallow depth of field
+photojournalism|fotóriport|FÓTÓDZSÖRNÖLIZM|C1|📰|She works in photojournalism.
+candid|spontán (fotó)|KENDID|C1|📸|I prefer candid shots.
+backlit|háttérvilágítású|BEKLIT|C1|💡|a backlit portrait
+time-lapse|gyorsított felvétel|TÁJM LEPSZ|C1|⏱️|a time-lapse of the sunset
+grainy|szemcsés|GRÉJNI|C1|🌫️|a grainy old photo
+vignette|vinyetta|VINJET|C1|🖼️|Add a soft vignette.
+look|néz|LUK|A1|👀|Look at the camera.
+nice|szép|NÁJSZ|A1|😊|a nice photo
+happy|boldog|HEPI|A1|😀|a happy photo
+smiling|mosolygó|SZMÁJLING|A1|😁|a smiling face
+family photo|családi fotó|FEMILI FÓTÓ|A1|👪|a family photo
+happy face|boldog arc|HEPI FÉJSZ|A1|😀|a happy face
+colour|szín|KALÖR|A1|🌈|a colour photo
+zoom|nagyít|ZÚM|A1|🔍|Zoom in!
+flower|virág|FLAUER|A1|🌸|a photo of a flower
 `;

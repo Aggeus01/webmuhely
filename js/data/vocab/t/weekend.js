@@ -30,4 +30,25 @@ spend time with family|a családdal tölti az időt|SZPEND TÁJM VIDZ FEMILI|B1|
 go hiking|túrázni megy|GÓ HÁJKING|B1|🥾|We often go hiking in the hills on Sundays.
 run errands|elintézi a dolgait|RAN ERÖNDZ|B1|🛒|I usually run errands on Saturday morning.
 Saturday|szombat|SZETÖRDÉJ|A2|📅|What are you doing on Saturday?
+staycation|otthoni szabadság|SZTÉJKÉJSÖN|B2|🏡|We had a staycation this year.
+brunch|villásreggeli|BRANCS|B2|🥞|Let's meet for brunch on Sunday.
+getaway|rövid kiruccanás|GETÖVÉJ|B2|🧳|We went on a weekend getaway to Eger.
+lie-in|lustálkodás|LÁJ IN|B2|🛌|I love a Sunday lie-in.
+leisurely|ráérős|LEZSERLI|B2|🚶|We had a leisurely walk by the river.
+outing|kirándulás|AUTING|B2|🚌|We went on a family outing.
+I'm having a duvet day.|Ma pihenőnapot tartok az ágyban.|ÁJM HEVING Ö DÚVÉJ DÉJ|C1|🛌|I'm having a duvet day today.
+We're off on a mini-break.|Rövid kiruccanásra megyünk.|VÍR OF ON Ö MINI BRÉJK|C1|🧳|We're off on a mini-break to Vienna.
+I've got nothing planned.|Semmit sem terveztem.|ÁJV GOT NATHING PLEND|C1|🗓️|I've got nothing planned this weekend.
+I'm pottering about the house.|Itthon tesz-veszek.|ÁJM POTERING ÖBAUT DZÖ HAUSZ|C1|🏠|I'm just pottering about the house.
+It flew by.|Elrepült.|IT FLÚ BÁJ|C1|💨|The weekend flew by.
+I'm recharging my batteries.|Feltöltöm magam.|ÁJM RÍCSÁRDZSING MÁJ BETÖRIZ|C1|🔋|I'm recharging my batteries in the country.
+Let's play it by ear.|Majd meglátjuk, alakul.|LETSZ PLÉJ IT BÁJ ÍR|C1|👂|Let's play it by ear this weekend.
+We had a whale of a time.|Remekül éreztük magunkat.|VÍ HED Ö VÉJL OV Ö TÁJM|C1|🐋|We had a whale of a time at the festival.
+I'm having friends round.|Barátok jönnek át.|ÁJM HEVING FRENDZ RAUND|C1|🍕|I'm having friends round on Saturday.
+It's my weekend off.|Ez a szabad hétvégém.|ITSZ MÁJ VÍKEND OF|C1|😌|Finally, it's my weekend off.
+I go to the park.|Elmegyek a parkba.|ÁJ GÓ TU DZÖ PÁRK|A1|🌳|On Saturday, I go to the park.
+I watch TV.|Tévét nézek.|ÁJ VOCS TÍ VÍ|A1|📺|On Sunday, I watch TV.
+I play football.|Focizom.|ÁJ PLÉJ FUTBÓL|A1|⚽|I play football at the weekend.
+I sleep late.|Sokáig alszom.|ÁJ SZLÍP LÉJT|A1|😴|On Sunday, I sleep late.
+I visit my grandma.|Meglátogatom a nagymamámat.|ÁJ VIZIT MÁJ GRENMÁ|A1|👵|I visit my grandma on Sundays.
 `;

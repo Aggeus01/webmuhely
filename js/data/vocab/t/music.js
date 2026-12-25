@@ -56,4 +56,17 @@ music video|videoklip|MJÚZIK VIDIÓ|A2|📹|Their new music video.
 sing along|együtt énekel|SZING ELONG|B1|🎤|Everyone sang along.
 catchy|fülbemászó|KECSI|B2|🎶|A catchy song.
 cover version|feldolgozás|KAVER VÖRZSÖN|B2|🔁|A cover version of a Beatles song.
+crescendo|crescendo, fokozás|KRESENDÓ|B2|📈|The song ends in a crescendo.
+ensemble|együttes|ONSZOMBL|B2|🎻|She plays in a jazz ensemble.
+virtuoso|virtuóz|VÖRCSUÓZÓ|C1|🎻|She's a piano virtuoso.
+cadenza|kadencia|KÖDENZÖ|C1|🎼|He played the cadenza beautifully.
+discordant|disszonáns|DISZKORDÖNT|C1|🎵|discordant notes
+libretto|librettó|LIBRETÓ|C1|📜|The libretto was written in Italian.
+improvise|improvizál|IMPRÖVÁJZ|C1|🎷|Jazz musicians often improvise.
+falsetto|falzett|FÓLSZETÓ|C1|🎤|He sang in falsetto.
+acoustics|akusztika|ÖKÚSZTIKSZ|C1|🏛️|The hall has excellent acoustics.
+cacophony|zenei zűrzavar|KÖKOFÖNI|C1|🎺|The band made a cacophony.
+listen|hallgat|LISZN|A1|🎧|I listen to music.
+radio|rádió|RÉJDIÓ|A1|📻|music on the radio
+loud|hangos|LAUD|A1|🔊|The music is loud.
 `;

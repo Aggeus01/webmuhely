@@ -28,4 +28,27 @@ What a coincidence!|Micsoda véletlen!|VOT Ö KÓINSZIDENSZ|B1|🔀|You're from 
 I'm speechless.|Nincsenek szavaim.|ÁJM SZPÍCSLESZ|B1|😶|I'm speechless. It's beautiful!
 Great!|Szuper!|GRÉJT|A2|🎉|You passed? Great!
 Cool!|Menő!|KÚL|A2|😎|You've got a new bike? Cool!
+You're kidding!|Viccelsz!|JUR KIDING|B2|😆|You got the job? You're kidding!
+That's outrageous!|Felháborító!|DZETSZ AUTRÉJDZSÖSZ|B2|😡|They charged you 100 euros? That's outrageous!
+I'm lost for words.|Szóhoz sem jutok.|ÁJM LOSZT FOR VÖRDZ|B2|😶|I'm lost for words. Thank you!
+Well I never!|Ki hitte volna!|VEL ÁJ NEVER|B2|😮|Well I never! She's getting married?
+Serves him right!|Megérdemli!|SZÖRVZ HIM RÁJT|B2|😏|He got a fine? Serves him right!
+That's a shame.|Kár.|DZETSZ Ö SÉJM|B2|😕|You can't come? That's a shame.
+Good riddance!|Jó, hogy megszabadultunk tőle!|GUD RIDÖNSZ|B2|👋|He's left? Good riddance!
+You've got to be kidding me!|Ezt nem mondod komolyan!|JUV GOT TU BÍ KIDING MÍ|C1|😳|They cancelled it? You've got to be kidding me!
+I'm flabbergasted.|Teljesen le vagyok döbbenve.|ÁJM FLEBERGÁSZTID|C1|😮|I'm flabbergasted. I had no idea.
+That takes the biscuit!|Ez már mindennek a teteje!|DZET TÉJKSZ DZÖ BISZKIT|C1|🍪|He blamed me? That takes the biscuit!
+Fair play to you!|Le a kalappal!|FER PLÉJ TU JU|C1|🎩|You finished the marathon? Fair play to you!
+How dare you!|Hogy merészeled!|HAU DER JU|C1|😡|How dare you speak to me like that!
+I'll be damned!|A mindenit!|ÁJL BÍ DEMD|C1|😲|I'll be damned! It actually works!
+Talk about bad timing!|Ez aztán a rossz időzítés!|TÓK ÖBAUT BED TÁJMING|C1|⏰|Rain on our wedding day? Talk about bad timing!
+That's music to my ears.|Ez zene füleimnek.|DZETSZ MJÚZIK TU MÁJ ÍRZ|C1|🎶|A pay rise? That's music to my ears.
+Spare me the details.|Kímélj meg a részletektől.|SZPER MÍ DZÖ DÍTÉJLZ|C1|🙉|Your operation? Spare me the details!
+What a turn-up for the books!|Ki gondolta volna!|VOT Ö TÖRN AP FOR DZÖ BUKSZ|C1|📚|Hungary won? What a turn-up for the books!
+OK!|Oké!|ÓKÉJ|A1|👌|OK! Let's go.
+Yes!|Igen!|JESZ|A1|🙌|We won? Yes!
+No!|Ne!|NÓ|A1|😱|No! My phone!
+Oh dear!|Jaj!|Ó DÍR|A1|😟|Oh dear! Are you OK?
+Nice!|Szuper!|NÁJSZ|A1|😊|A new bike? Nice!
+Thank you!|Köszönöm!|THENK JU|A1|🙏|For me? Thank you!
 `;

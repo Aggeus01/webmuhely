@@ -27,4 +27,27 @@ congratulate on|gratulál valamihez|KONGRECSULÉJT ON|B2|🎉|I congratulated he
 sorry about|sajnálja|SZORI ÖBAUT|A2|😔|I'm sorry about the noise.
 worried about|aggódik ... miatt|VARID ÖBAUT|A2|😟|She's worried about her exam.
 angry with|haragszik valakire|ENGRI VIDZ|A2|😠|Mum is angry with me.
+dependent on|függ valamitől|DIPENDÖNT ON|B2|🔗|The price is dependent on the season.
+critical of|kritikus valamivel szemben|KRITIKL OV|B2|🗯️|He was critical of the decision.
+indifferent to|közömbös valami iránt|INDIFRÖNT TU|B2|😐|She seemed indifferent to the news.
+oblivious to|nem tud róla, nem vesz tudomást|ÖBLIVIÖSZ TU|C1|🙈|He was oblivious to the danger.
+conducive to|kedvez valaminek|KÖNDJÚSZIV TU|C1|🌱|The noise isn't conducive to studying.
+tantamount to|egyenértékű valamivel|TENTÖMAUNT TU|C1|🟰|His silence was tantamount to a confession.
+prone to|hajlamos valamire|PRÓN TU|C1|⚠️|He's prone to headaches.
+averse to|idegenkedik valamitől|ÖVÖRSZ TU|C1|🙅|I'm not averse to a bit of risk.
+devoid of|nélkülöz, mentes|DIVOJD OV|C1|🕳️|The room was devoid of furniture.
+indicative of|jellemző, utaló|INDIKÖTIV OV|C1|📈|This is indicative of a wider problem.
+susceptible to|fogékony valamire|SZÖSZEPTIBL TU|C1|🦠|Children are susceptible to infections.
+commensurate with|arányos valamivel|KÖMENSERÖT VIDZ|C1|⚖️|Salary will be commensurate with experience.
+fraught with|tele van (veszéllyel)|FRÓT VIDZ|C1|⚠️|The journey was fraught with danger.
+listen to|hallgat vmit|LISZN TU|A1|🎧|I listen to music.
+look at|néz vmit|LUK ET|A1|👀|Look at the board.
+wait for|vár vkire|VÉJT FOR|A1|⏳|I wait for the bus.
+talk to|beszél vkivel|TÓK TU|A1|💬|I talk to my friend.
+go to|megy vhova|GÓ TU|A1|🚶|I go to school.
+think about|gondol vmire|THINK ÖBAUT|A1|💭|I think about you.
+live in|lakik vhol|LIV IN|A1|🏠|I live in Budapest.
+come from|származik|KAM FROM|A1|🌍|I come from Hungary.
+ask for|kér vmit|ÁSZK FOR|A1|🙋|Ask for help.
+happy with|elégedett vmivel|HEPI VIDZ|A1|😀|I'm happy with my new phone.
 `;

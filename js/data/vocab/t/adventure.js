@@ -26,4 +26,30 @@ explore|felfedez|IKSZPLÓR|B1|🧭|We explored the old castle.
 get lost|eltéved|GET LOSZT|B1|🗺️|We got lost in the forest.
 map|térkép|MEP|A2|🗺️|We followed the old map.
 island|sziget|ÁJLÖND|A2|🏝️|They found treasure on the island.
+peril|veszedelem|PERIL|B2|⚠️|The crew faced great peril at sea.
+daring|merész|DERING|B2|🦸|It was a daring escape.
+voyage|hajóút|VOJIDZS|B2|⛵|The voyage took three months.
+wilderness|vadon|VILDERNESZ|B2|🌲|They got lost in the wilderness.
+summit|csúcs|SZAMIT|B2|🏔️|They reached the summit at dawn.
+stranded|hajótörött, rekedt|SZTRENDID|B2|🏝️|They were stranded on an island.
+odyssey|odüsszeia|ODISZI|C1|🧭|Their journey became a ten-year odyssey.
+intrepid|rettenthetetlen|INTREPID|C1|🦸|The intrepid explorers crossed the desert.
+foray|portya, kirándulás|FORÉJ|C1|🚶|It was her first foray into the jungle.
+uncharted|feltérképezetlen|ANCSÁRTID|C1|🗺️|They sailed into uncharted waters.
+trek|hosszú, nehéz út|TREK|C1|🥾|The trek to base camp took six days.
+plunder|kifoszt|PLANDER|C1|💰|Pirates plundered the town.
+marooned|lakatlan helyen hagyott|MÖRÚND|C1|🏝️|He was marooned on an island for months.
+hazardous|veszélyes|HEZERDÖSZ|C1|☠️|The route is extremely hazardous.
+feat|bravúr|FÍT|C1|🏅|Climbing it alone was an incredible feat.
+boat|csónak|BÓT|A1|🛶|We go by boat.
+forest|erdő|FORISZT|A1|🌲|They walk in the forest.
+mountain|hegy|MAUNTIN|A1|⛰️|We climb the mountain.
+river|folyó|RIVER|A1|🏞️|The river is long.
+run|fut|RAN|A1|🏃|Run! It's a bear!
+lost|eltévedt|LOSZT|A1|🧭|We are lost.
+gold|arany|GÓLD|A1|🪙|The box is full of gold.
+key|kulcs|KÍ|A1|🔑|Where is the key?
+box|doboz|BOKSZ|A1|📦|Open the box.
+rope|kötél|RÓP|A1|🪢|Hold the rope.
+night|éjszaka|NÁJT|A1|🌙|It's dark at night.
 `;

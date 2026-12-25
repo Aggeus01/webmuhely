@@ -89,4 +89,8 @@ factory|gyár|FEKTÖRI|A2|🏭|My dad works in a factory.
 bank|bank|BENK|A2|🏦|I need to go to the bank.
 buy|vesz, vásárol|BÁJ|A2|🛍️|People buy less in winter.
 worker|munkás|VÖRKER|A2|👷|The factory has 500 workers.
+sell|elad|SZEL|A1|🏷️|They sell cars.
+work|munka|VÖRK|A1|💼|I need work.
+poor|szegény|PÚR|A1|🪙|a poor country
+euro|euró|JÚRÓ|A1|💶|The euro is strong.
 `;

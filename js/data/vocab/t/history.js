@@ -69,4 +69,14 @@ abolish|eltöröl|EBOLIS|C1|⛓️‍💥|Slavery was abolished.
 overthrow|megdönt (hatalmat)|ÓVERTRÓ|C1|⚔️|The king was overthrown.
 annex|bekebelez|ENEKSZ|C1|🗺️|The country annexed the region.
 chronicle|krónika|KRONIKL|C1|📜|An old chronicle tells the story.
+old|régi|ÓLD|A1|🏛️|an old castle
+long ago|régen|LONG ÖGÓ|A1|⏳|long ago
+year|év|JÍR|A1|📅|in the year 1848
+map|térkép|MEP|A1|🗺️|an old map
+gold|arany|GÓLD|A1|🪙|gold coins
+tower|torony|TAUER|A1|🗼|an old tower
+horse|ló|HORSZ|A1|🐎|a king on a horse
+museum|múzeum|MJÚZIÖM|A1|🏛️|Let's go to the museum.
+story|történet|SZTÓRI|A1|📖|an old story
+long|hosszú|LONG|A1|📜|a long history
 `;

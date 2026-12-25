@@ -25,4 +25,29 @@ Drop by any time.|Ugorj be bármikor.|DROP BÁJ ENI TÁJM|B1|🚪|Drop by any ti
 Sorry about the mess.|Bocs a rendetlenségért.|SZORI ÖBAUT DZÖ MESZ|B1|🧹|Come in! Sorry about the mess.
 Welcome!|Isten hozott!|VELKÖM|A2|🤗|Welcome! Come in!
 Enjoy your meal!|Jó étvágyat!|INDZSOJ JOR MÍL|A2|🍽️|Here's dinner. Enjoy your meal!
+Do help yourself.|Csak nyugodtan, vegyél.|DU HELP JORSZELF|B2|🍽️|There's plenty of cake. Do help yourself.
+We must do this again sometime.|Ezt meg kell ismételnünk.|VÍ MASZT DU DZISZ ÖGEN SZAMTÁJM|B2|🥂|What a lovely evening. We must do this again sometime.
+You shouldn't have gone to so much trouble.|Nem kellett volna ennyit fáradnod.|JU SUDNT HEV GON TU SZÓ MACS TRABL|B2|🙏|What a feast! You shouldn't have gone to so much trouble.
+Please don't stand on ceremony.|Kérlek, ne feszengj.|PLÍZ DÓNT SZTEND ON SZERIMÖNI|B2|😊|Please don't stand on ceremony, just relax.
+It was no trouble at all.|Egyáltalán nem volt fáradság.|IT VOZ NÓ TRABL ET ÓL|B2|😊|Thanks for dinner! – It was no trouble at all.
+Any dietary requirements?|Van valami étkezési igényed?|ENI DÁJÖTÖRI RIKVÁJÖRMÖNTSZ|B2|🥗|Any dietary requirements? I can cook vegan.
+I'll put the kettle on.|Felteszem a vizet (teához).|ÁJL PUT DZÖ KETL ON|B2|🫖|Come in, I'll put the kettle on.
+Feel free to ...|Nyugodtan ...|FÍL FRÍ TU|B2|🙌|Feel free to use the shower.
+Let me get you a drink.|Hadd hozzak egy italt.|LET MÍ GET JU Ö DRINK|B2|🍹|Sit down, let me get you a drink.
+Make yourself comfortable.|Helyezd magad kényelembe.|MÉJK JORSZELF KAMFÖRTÖBL|C1|🛋️|Come in, make yourself comfortable.
+I hope you'll forgive the chaos.|Remélem, megbocsátod a felfordulást.|ÁJ HÓP JUL FORGIV DZÖ KÉJOSZ|C1|🌀|I hope you'll forgive the chaos, we're decorating.
+You must stay for dinner.|Maradnod kell vacsorára.|JU MASZT SZTÉJ FOR DINER|C1|🍝|Oh, you must stay for dinner!
+It's been a pleasure having you.|Öröm volt vendégül látni.|ITSZ BÍN Ö PLEZSER HEVING JU|C1|😊|It's been a pleasure having you. Come again soon!
+Can I tempt you to another slice?|Kérsz még egy szeletet?|KEN ÁJ TEMPT JU TU ÖNADZER SZLÁJSZ|C1|🍰|Can I tempt you to another slice of cake?
+Our door is always open.|Nálunk mindig nyitva az ajtó.|ÁVER DÓR IZ ÓLVÉJZ ÓPEN|C1|🚪|Visit any time. Our door is always open.
+I'll leave you to settle in.|Hagylak berendezkedni.|ÁJL LÍV JU TU SZETL IN|C1|🧳|Here's your room. I'll leave you to settle in.
+Shall we retire to the living room?|Átmenjünk a nappaliba?|SEL VÍ RITÁJER TU DZÖ LIVING RÚM|C1|🛋️|Dinner was lovely. Shall we retire to the living room?
+We've laid on a bit of a spread.|Összeütöttünk egy kis lakomát.|VÍV LÉJD ON Ö BIT OV Ö SZPRED|C1|🍽️|Come through, we've laid on a bit of a spread.
+convivial|barátságos, vidám|KÖNVIVIÖL|C1|🥂|It was a convivial evening.
+Sit down, please.|Ülj le, kérlek.|SZIT DAUN PLÍZ|A1|🛋️|Sit down, please.
+Would you like a drink?|Kérsz valamit inni?|VUD JU LÁJK Ö DRINK|A1|🥤|Would you like a drink?
+Help yourself.|Szolgáld ki magad.|HELP JORSZELF|A1|🍪|Help yourself to cake.
+Thanks for coming!|Köszi, hogy eljöttél!|THENKSZ FOR KAMING|A1|🙏|Thanks for coming!
+Good night!|Jó éjszakát!|GUD NÁJT|A1|🌙|Good night! Thanks for coming!
+See you!|Viszlát!|SZÍ JU|A1|👋|Bye! See you!
 `;

@@ -93,4 +93,12 @@ ethical|etikai|ETIKL|C1|⚖️|Ethical questions about cloning.
 theorise|elméletet felállít|TÍERÁJZ|C1|💭|Scientists theorise about dark matter.
 lab coat|laborköpeny|LEB KÓT|B1|🥼|Put on your lab coat.
 breakthrough discovery|áttörést hozó felfedezés|BRÉJKTRÚ DISZKAVERI|C1|🌟|A breakthrough discovery in medicine.
+water|víz|VÓTER|A1|💧|Water is H2O.
+hot|forró|HOT|A1|🔥|very hot water
+cold|hideg|KÓLD|A1|🧊|cold ice
+sun|nap|SZAN|A1|☀️|The sun is a star.
+earth|Föld|ÖRTH|A1|🌍|the Earth
+light|fény|LÁJT|A1|💡|light and dark
+animal|állat|ENIMÖL|A1|🐾|a small animal
+plant|növény|PLÁNT|A1|🌱|a green plant
 `;

@@ -48,4 +48,19 @@ lunch break|ebédszünet|LANCS BRÉJK|A2|🥪|My lunch break is at one.
 open the file|megnyitja a fájlt|ÓPEN DZE FÁJL|A2|📂|Open the file on the desktop.
 save the document|elmenti a dokumentumot|SZÉJV DZE DOKJUMENT|A2|💾|Don't forget to save the document.
 print out|kinyomtat|PRINT AUT|B1|🖨️|Print out the report.
+laminator|laminálógép|LEMINÉJTER|B2|📄|Put the sign through the laminator.
+pigeonhole|levélrekesz|PIDZSÖNHÓL|B2|📬|I left the report in your pigeonhole.
+intranet|belső hálózat|INTRÖNET|B2|🌐|The forms are on the intranet.
+stationer|papírbolt|SZTÉJSÖNER|B2|🏪|Buy more folders from the stationer.
+hot-desking|kötetlen asztalhasználat|HOT DESZKING|C1|💺|Our office has hot-desking.
+open-plan|nyitott terű|ÓPEN PLEN|C1|🏢|an open-plan office
+watercooler|vízadagoló (pletykahely)|VÓTERKÚLER|C1|🚰|watercooler gossip
+franking|bérmentesítés|FRENKING|C1|📮|the franking machine
+dictaphone|diktafon|DIKTÖFÓN|C1|🎙️|He recorded the meeting on a dictaphone.
+paperwork|papírmunka|PÉJPERVÖRK|C1|🗂️|I hate paperwork.
+computer|számítógép|KÖMPJÚTER|A1|💻|my computer
+phone|telefon|FÓN|A1|☎️|the office phone
+chair|szék|CSER|A1|🪑|an office chair
+table|asztal|TÉJBL|A1|🪑|a big table
+book|könyv|BUK|A1|📒|a notebook
 `;

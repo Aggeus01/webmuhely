@@ -45,4 +45,20 @@ My fault.|Az én hibám.|MÁJ FÓLT|A2|😔|My fault, I'm sorry.
 It doesn't matter.|Nem számít.|IT DAZNT METER|A2|🤷|Don't worry, it doesn't matter.
 Excuse me, please.|Elnézést, kérem.|IKSZKJÚZ MÍ PLÍZ|A2|🙋|Excuse me, please. Can I get past?
 I'm really sorry.|Nagyon sajnálom.|ÁJM RÍLI SZORI|A2|😔|I'm really sorry about your phone.
+I owe you an apology.|Bocsánatkéréssel tartozom.|ÁJ Ó JU ÖN ÖPOLÖDZSI|B2|🙏|I owe you an apology for yesterday.
+Please accept my apologies.|Kérem, fogadja bocsánatkérésemet.|PLÍZ ÖKSZEPT MÁJ ÖPOLÖDZSIZ|B2|📩|Please accept my apologies for the delay.
+I hold my hands up.|Beismerem, az én hibám.|ÁJ HÓLD MÁJ HENDZ AP|B2|🙌|I hold my hands up, I made a mistake.
+I can't apologise enough.|Nem tudok elégszer bocsánatot kérni.|ÁJ KÁNT ÖPOLÖDZSÁJZ INAF|C1|🙏|I can't apologise enough for the trouble.
+It was remiss of me.|Hanyagság volt tőlem.|IT VOZ RIMISZ OV MÍ|C1|😔|It was remiss of me not to call you.
+I deeply regret any distress caused.|Mélységesen sajnálom az okozott kellemetlenséget.|ÁJ DÍPLI RIGRET ENI DISZTRESZ KÓZD|C1|📩|I deeply regret any distress caused.
+Mea culpa.|Mea culpa, az én hibám.|MÉJÖ KULPÖ|C1|🙋|Mea culpa, I forgot to book the table.
+I stand corrected.|Igazad van, tévedtem.|ÁJ SZTEND KÖREKTID|C1|☝️|Oh, it's Tuesday? I stand corrected.
+Let bygones be bygones.|Ami elmúlt, elmúlt.|LET BÁJGONZ BÍ BÁJGONZ|C1|🕊️|Let's forget it. Let bygones be bygones.
+I was out of line.|Túlléptem a határt.|ÁJ VOZ AUT OV LÁJN|C1|🚫|I was out of line yesterday. Sorry.
+No hard feelings.|Nincs harag.|NÓ HÁRD FÍLINGZ|C1|🤝|No hard feelings, I understand.
+I'm sorry.|Sajnálom.|ÁJM SZORI|A1|😔|I'm sorry, I'm late.
+My mistake.|Az én hibám.|MÁJ MISZTÉJK|A1|🤦|Oh, my mistake.
+It's OK.|Semmi baj.|ITSZ ÓKÉJ|A1|👌|Sorry! – It's OK.
+No problem.|Nem probléma.|NÓ PROBLÖM|A1|👍|Sorry! – No problem.
+Sorry, I forgot.|Bocs, elfelejtettem.|SZORI ÁJ FÖRGOT|A1|🤔|Sorry, I forgot your book.
 `;

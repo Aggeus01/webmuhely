@@ -28,4 +28,27 @@ dark|sötét|DÁRK|A2|🌑|I'm scared of the dark.
 scary|ijesztő|SZKERI|A2|😱|It was a really scary film.
 witch|boszorkány|VICS|A2|🧙|The witch lived in the forest.
 spider|pók|SZPÁJDER|A2|🕷️|There's a big spider in the bath!
+apparition|jelenés|EPÖRISÖN|B2|👻|She saw an apparition in the mirror.
+sinister|baljós|SZINISZTER|B2|😈|There was something sinister about him.
+gruesome|hátborzongató, véres|GRÚSZÖM|B2|🩸|It was a gruesome murder.
+poltergeist|kopogó szellem|POLTERGÁJSZT|B2|🪑|They thought a poltergeist was moving the chairs.
+exorcism|ördögűzés|EKSZORSZIZM|B2|✝️|The priest performed an exorcism.
+macabre|hátborzongató|MÖKÁBR|B2|💀|He has a macabre sense of humour.
+morgue|hullaház|MORG|B2|🧊|The body was taken to the morgue.
+eldritch|hátborzongató, földöntúli|ELDRICS|C1|🐙|an eldritch horror from the deep
+harrowing|megrázó|HERÓING|C1|😨|a harrowing experience
+wraith|kísértet|RÉJTH|C1|👻|A wraith appeared in the mist.
+ghoulish|morbid|GÚLIS|C1|💀|a ghoulish sense of humour
+uncanny|különös, hátborzongató|ANKENI|C1|🎭|She bears an uncanny resemblance to my mother.
+disembodied|testetlen|DISZIMBODID|C1|🗣️|We heard a disembodied voice.
+night|éjszaka|NÁJT|A1|🌙|a dark night
+cat|macska|KET|A1|🐈‍⬛|a black cat
+house|ház|HAUSZ|A1|🏚️|an old house
+door|ajtó|DOR|A1|🚪|The door opens.
+afraid|fél|ÖFRÉJD|A1|😨|I'm afraid.
+cold|hideg|KÓLD|A1|🥶|The room is cold.
+run|fut|RAN|A1|🏃|Run!
+bat|denevér|BET|A1|🦇|a black bat
+scared|megijedt|SZKERD|A1|😱|I'm scared!
+moon|hold|MÚN|A1|🌕|a full moon
 `;

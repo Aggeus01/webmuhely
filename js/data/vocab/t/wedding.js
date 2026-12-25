@@ -29,4 +29,28 @@ dress|ruha|DRESZ|A2|👗|She wore a white dress.
 party|buli|PÁRTI|A2|🎉|The wedding party lasted all night.
 married|házas|MERID|A2|💑|They got married in June.
 guests|vendégek|GESZTSZ|A2|👥|There were 100 guests.
+engagement|eljegyzés|INGÉJDZSMÖNT|B2|💍|They announced their engagement.
+prenup|házassági szerződés|PRÍNAP|B2|📄|They signed a prenup.
+elopement|szöktetéses házasság|ILÓPMÖNT|B2|💒|Their elopement shocked the family.
+officiate|esketést vezet|ÖFISIÉJT|B2|📜|The mayor officiated at the wedding.
+dowry|hozomány|DAURI|B2|💰|In the past, brides brought a dowry.
+bouquet|menyasszonyi csokor|BUKÉJ|B2|💐|She threw the bouquet.
+nuptials|esküvő|NAPSÖLZ|C1|💒|Their nuptials took place in Rome.
+matrimony|házasság|METRIMÖNI|C1|💍|holy matrimony
+betrothal|eljegyzés|BITRÓDZÖL|C1|💍|Their betrothal was announced.
+officiant|szertartásvezető|ÖFISIÖNT|C1|🧑‍⚖️|The officiant read the vows.
+trousseau|kelengye|TRÚSZÓ|C1|👗|her wedding trousseau
+nuptial|menyegzői|NAPSÖL|C1|💒|the nuptial ceremony
+newlywed|ifjú házas|NJÚLIVED|C1|💑|a newlywed couple
+bigamy|bigámia|BIGÖMI|C1|⚖️|Bigamy is illegal.
+fiancée|menyasszony (jegyes)|FIÁNSZÉJ|C1|💍|his fiancée
+love|szerelem|LAV|A1|❤️|true love
+happy|boldog|HEPI|A1|😀|a happy day
+flowers|virágok|FLAUERZ|A1|💐|beautiful flowers
+music|zene|MJÚZIK|A1|🎶|wedding music
+white|fehér|VÁJT|A1|⚪|a white dress
+dance|táncol|DÁNSZ|A1|💃|We dance all night.
+church|templom|CSÖRCS|A1|⛪|in a church
+family|család|FEMILI|A1|👪|all the family
+kiss|csók|KISZ|A1|💋|a kiss
 `;

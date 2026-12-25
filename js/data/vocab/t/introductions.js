@@ -34,4 +34,24 @@ People say I'm ...|azt mondják rólam, hogy ...|PÍPL SZÉJ ÁJM|B1|🗣️|Peo
 That's a bit about me.|Ennyit magamról.|DZETSZ Ö BIT ÖBAUT MÍ|B1|🙂|So, that's a bit about me. What about you?
 I'm ... too.|Én is ...|ÁJM ... TÚ|A2|🙂|I'm a teacher too.
 Where are you from?|Honnan jöttél?|VER ÁR JU FROM|A2|🌍|Hi! Where are you from?
+Allow me to introduce myself.|Engedje meg, hogy bemutatkozzam.|ÖLAU MÍ TU INTRÖDJÚSZ MÁJSZELF|B2|🤝|Allow me to introduce myself. I'm the new manager.
+I don't think we've met.|Nem hiszem, hogy találkoztunk már.|ÁJ DÓNT TINK VÍV MET|B2|🙂|Hello, I don't think we've met. I'm Kata.
+I've heard a lot about you.|Sokat hallottam rólad.|ÁJV HÖRD Ö LOT ÖBAUT JU|B2|👂|Nice to meet you, I've heard a lot about you.
+I specialise in ...|...ra szakosodtam|ÁJ SZPESÖLÁJZ IN|B2|🎯|I'm a lawyer. I specialise in family law.
+I'm responsible for ...|Én felelek ...ért|ÁJM RISZPONSZIBL FOR|B2|📋|I'm responsible for marketing.
+My background is in ...|...ban van a hátterem|MÁJ BEKGRAUND IZ IN|B2|🎓|My background is in engineering.
+I'm passionate about ...|Szenvedélyesen szeretem ...|ÁJM PESÖNÖT ÖBAUT|B2|❤️|I'm passionate about music.
+I've recently moved here from ...|Nemrég költöztem ide ...ból|ÁJV RÍSZÖNTLI MÚVD HÍR FROM|B2|🧳|I've recently moved here from Debrecen.
+I'm in my final year of ...|...utolsó évét járom|ÁJM IN MÁJ FÁJNL JÍR OV|B2|🎓|I'm in my final year of medical school.
+Please, call me Anna.|Kérlek, szólíts Annának.|PLÍZ KÓL MÍ ENÖ|B2|🙂|Please, call me Anna. No need to be formal.
+I'm by trade a ...|Szakmám szerint ... vagyok|ÁJM BÁJ TRÉJD Ö|C1|🛠️|I'm a carpenter by trade.
+I hail from ...|...ból származom|ÁJ HÉJL FROM|C1|🌍|I hail from a small village near Pécs.
+I've spent the bulk of my career in ...|Pályafutásom nagy részét ...ban töltöttem|ÁJV SZPENT DZÖ BALK OV MÁJ KÖRÍR IN|C1|💼|I've spent the bulk of my career in banking.
+I'm something of a ...|Afféle ... vagyok|ÁJM SZAMTING OV Ö|C1|🎨|I'm something of a film buff.
+I dabble in ...|Belekóstolok ...ba|ÁJ DEBL IN|C1|🖌️|I dabble in photography.
+I'm a ... at heart.|Szívem szerint ... vagyok.|ÁJM Ö ... ET HÁRT|C1|❤️|I'm a country girl at heart.
+I've been fortunate enough to ...|Szerencsém volt ...|ÁJV BÍN FORCSÖNÖT INAF TU|C1|🍀|I've been fortunate enough to travel a lot.
+I wear many hats.|Sok szerepet töltök be.|ÁJ VER MENI HETSZ|C1|🎩|In a small company, I wear many hats.
+I'm a ... through and through.|Ízig-vérig ... vagyok.|ÁJM Ö ... TRÚ END TRÚ|C1|💯|I'm a Budapester through and through.
+I'll spare you my life story.|Megkímélem az élettörténetemtől.|ÁJL SZPER JU MÁJ LÁJF SZTÓRI|C1|😄|I'll spare you my life story, but in short...
 `;

@@ -23,4 +23,31 @@ season ticket|bérlet|SZÍZN TIKIT|B1|🎫|I buy a monthly season ticket.
 cancelled|törölve (járat)|KENSZLD|B1|❌|The 10:30 train is cancelled.
 rail replacement bus|vonatpótló busz|RÉJL RIPLÉJSZMENT BASZ|C1|🚌|There's a rail replacement bus this weekend.
 ticket|jegy|TIKIT|A2|🎫|A ticket to Győr, please.
+sleeper|hálókocsi|SZLÍPER|B2|🛏️|We took the sleeper to Vienna.
+conductor|kalauz|KÖNDAKTER|B2|🎫|The conductor checked our tickets.
+buffet|büfékocsi|BUFÉJ|B2|☕|There's a buffet car on this train.
+derailment|kisiklás|DIRÉJLMÖNT|B2|🚂|There was a derailment near Győr.
+commuter|ingázó|KÖMJÚTER|B2|🚆|The train was full of commuters.
+interchange|átszállóhely|INTERCSÉJNDZS|B2|🔀|Change at the interchange.
+railcard|vasúti kedvezménykártya|RÉJLKÁRD|B2|💳|With a railcard you save a third.
+compartment|fülke|KÖMPÁRTMÖNT|B2|🚃|We had the compartment to ourselves.
+footbridge|gyalogos híd|FUTBRIDZS|B2|🌉|Cross the footbridge to platform 3.
+rolling stock|gördülőállomány|RÓLING SZTOK|C1|🚃|The rolling stock is old.
+signal failure|jelzőhiba|SZIGNÖL FÉJLJER|C1|🚦|Delays due to a signal failure.
+level crossing|vasúti átjáró|LEVL KROSZING|C1|🚧|Stop at the level crossing.
+The train terminates here.|A vonat itt végállomás.|DZÖ TRÉJN TÖRMINÉJTSZ HÍR|C1|🛑|This train terminates here. All change, please.
+Please mind the doors.|Vigyázat, az ajtók záródnak.|PLÍZ MÁJND DZÖ DORZ|C1|🚪|Stand clear and please mind the doors.
+We apologise for the delay.|Elnézést kérünk a késésért.|VÍ ÖPOLÖDZSÁJZ FOR DZÖ DILÉJ|C1|🙏|We apologise for the delay to this service.
+This service is running late.|Ez a járat késik.|DZISZ SZÖRVISZ IZ RANING LÉJT|C1|⏰|This service is running fifteen minutes late.
+Passengers are advised to ...|Az utasokat kérjük, hogy ...|PESZINDZSERZ ÁR ÖDVÁJZD TU|C1|📢|Passengers are advised to keep their luggage with them.
+All change, please.|Mindenki szálljon át.|ÓL CSÉJNDZS PLÍZ|C1|🔄|This is the last stop. All change, please.
+train|vonat|TRÉJN|A1|🚆|The train is late.
+station|állomás|SZTÉJSÖN|A1|🚉|at the station
+seat|ülés|SZÍT|A1|💺|Is this your seat?
+late|késik|LÉJT|A1|⏰|The train is late.
+fast|gyors|FÁSZT|A1|💨|a fast train
+train ticket|vonatjegy|TRÉJN TIKIT|A1|🎫|a train ticket
+window seat|ablak melletti hely|VINDÓ SZÍT|A1|🪟|a window seat
+next stop|következő megálló|NEKSZT SZTOP|A1|🚏|Next stop: Vienna.
+slow|lassú|SZLÓ|A1|🐢|a slow train
 `;

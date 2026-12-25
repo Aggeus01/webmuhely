@@ -33,4 +33,35 @@ milk|tej|MILK|A2|🥛|We need milk.
 bag|szatyor|BEG|A2|🛍️|Do you need a bag?
 till|kassza|TIL|A2|🧾|Pay at the till.
 cheap|olcsó|CSÍP|A2|💲|This shop is cheap.
+loyalty card|törzsvásárlói kártya|LOJÖLTI KÁRD|B2|💳|Do you have a loyalty-card?
+own-brand|saját márkás|ÓN BREND|B2|🏷️|Own-brand products are cheaper.
+best-before|minőségét megőrzi|BESZT BIFÓR|B2|📅|Check the best-before date.
+deli|csemegepult|DELI|B2|🧀|Ask for ham at the deli counter.
+multipack|gyűjtőcsomag|MALTIPEK|B2|📦|a multipack of crisps
+bulk|nagy tétel|BALK|B2|📦|Buying in bulk is cheaper.
+groceries|élelmiszer, bevásárolnivaló|GRÓSZERIZ|B2|🛒|I get my groceries delivered.
+markdown|leárazás|MÁRKDAUN|B2|🏷️|Look for markdowns at the end of the day.
+greengrocery|zöldségrészleg|GRÍNGRÓSZÖRI|B2|🥬|The greengrocery section is on the left.
+barcode|vonalkód|BÁRKÓD|B2|📊|Scan the barcode.
+loss leader|veszteséges csalitermék|LOSZ LÍDER|C1|🏷️|Milk is often a loss leader.
+shrinkage|leltárhiány|SRINKIDZS|C1|📉|Shoplifting causes shrinkage.
+reduced to clear|kiárusítva|RIDJÚSZT TU KLÍR|C1|🏷️|These are reduced to clear.
+point of sale|értékesítési pont|POJNT OV SZÉJL|C1|💳|point of sale displays
+shoplifting|bolti lopás|SOPLIFTING|C1|🚨|Shoplifting is on the rise.
+stockroom|raktár|SZTOKRÚM|C1|📦|I'll check the stockroom.
+price tag|árcédula|PRÁJSZ TEG|C1|🏷️|There's no price tag on this.
+checkout queue|pénztári sor|CSEKAUT KJÚ|C1|🧍|The checkout queue was huge.
+perishables|romlandó áru|PERISÖBLZ|C1|🥬|Keep perishables in the fridge.
+non-perishable|tartós (élelmiszer)|NON PERISÖBL|C1|🥫|Donate non-perishable food.
+till receipt|blokk|TIL RISZÍT|C1|🧾|Keep your till receipt.
+stocktake|leltár|SZTOKTÉJK|C1|📋|The shop is closed for stocktake.
+shelf-stacker|árufeltöltő|SELF SZTEKER|C1|📦|He works as a shelf-stacker.
+reshelve|visszapakol|RÍSELV|C1|🔄|Please reshelve the items.
+eggs|tojás|EGZ|A1|🥚|a box of eggs
+apples|alma|EPLZ|A1|🍎|a kilo of apples
+cheese|sajt|CSÍZ|A1|🧀|some cheese
+rice|rizs|RÁJSZ|A1|🍚|a bag of rice
+water|víz|VÓTER|A1|💧|a bottle of water
+juice|gyümölcslé|DZSÚSZ|A1|🧃|orange juice
+fruit|gyümölcs|FRÚT|A1|🍎|fresh fruit
 `;

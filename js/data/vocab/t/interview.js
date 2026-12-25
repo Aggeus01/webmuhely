@@ -47,4 +47,23 @@ experience|tapasztalat|IKSZPÍRIÖNSZ|A2|🌟|Do you have any experience?
 hours|munkaidő, órák|AUERZ|A2|⏰|What are the hours?
 boss|főnök|BOSZ|A2|👔|You'll meet the boss tomorrow.
 apply|jelentkezik|ÖPLÁJ|A2|📝|I want to apply for this job.
+I thrive under pressure.|Nyomás alatt teljesítek a legjobban.|ÁJ TRÁJV ANDER PRESER|C1|💪|I thrive under pressure and tight deadlines.
+I'm a self-starter.|Önálló, kezdeményező vagyok.|ÁJM Ö SZELF SZTÁRTER|C1|🚀|I'm a self-starter and don't need constant supervision.
+My track record speaks for itself.|Az eredményeim magukért beszélnek.|MÁJ TREK REKORD SZPÍKSZ FOR ITSZELF|C1|📈|My track record speaks for itself.
+transferable skills|átvihető készségek|TRENSZFÖRÖBL SZKILZ|C1|🔁|Teaching gave me many transferable skills.
+I'm keen to broaden my horizons.|Szeretném tágítani a látókörömet.|ÁJM KÍN TU BRÓDÖN MÁJ HÖRÁJZÖNZ|C1|🌍|I'm keen to broaden my horizons in an international team.
+What does a typical day look like?|Milyen egy átlagos nap?|VOT DAZ Ö TIPIKÖL DÉJ LUK LÁJK|C1|📅|What does a typical day in this role look like?
+What are the prospects for progression?|Milyen előrelépési lehetőségek vannak?|VOT ÁR DZÖ PROSZPEKTSZ FOR PRÖGRESÖN|C1|📈|What are the prospects for progression?
+I'm currently serving my notice.|Jelenleg a felmondási időmet töltöm.|ÁJM KARENTLI SZÖRVING MÁJ NÓTISZ|C1|📄|I'm currently serving my notice, so I can start in May.
+remuneration|javadalmazás|RIMJÚNÖRÉJSÖN|C1|💶|The remuneration package is very attractive.
+work|dolgozik|VÖRK|A1|💼|I work in a shop.
+name|név|NÉJM|A1|🏷️|What's your name?
+English|angol|INGLIS|A1|🇬🇧|I speak English.
+team|csapat|TÍM|A1|👥|I like working in a team.
+happy|boldog|HEPI|A1|😀|I'm happy to work here.
+office|iroda|OFISZ|A1|🏢|Our office is big.
+speak|beszél|SZPÍK|A1|🗣️|I speak English.
+help|segít|HELP|A1|🤝|I like to help people.
+drive|vezet|DRÁJV|A1|🚗|I can drive.
+computer|számítógép|KÖMPJÚTER|A1|💻|I can use a computer.
 `;

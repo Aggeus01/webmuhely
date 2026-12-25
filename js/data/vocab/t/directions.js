@@ -42,4 +42,28 @@ Can I walk there?|Oda lehet gyalog menni?|KEN ÁJ VÓK DZSER|A2|👣|Can I walk 
 crossroads|kereszteződés|KROSZRÓDZ|B1|✖️|Turn right at the crossroads.
 I'm looking for ...|... keresek.|ÁJM LUKING FÓR|A2|🔍|Excuse me, I'm looking for the museum.
 Get off at the third stop.|A harmadik megállónál szálljon le.|GET OF ET DZSE TÖRD SZTOP|A2|🚏|Take bus 7 and get off at the third stop.
+It's a stone's throw from ...|Egy kőhajításnyira van ...tól|ITSZ Ö SZTÓNZ TRÓ FROM|B2|🪨|The hotel is a stone's throw from the beach.
+Keep going until you reach ...|Menj tovább, amíg el nem érsz ...ig|KÍP GÓING ANTIL JU RÍCS|B2|➡️|Keep going until you reach the church.
+Take the second exit.|Hajtson ki a második kijáraton.|TÉJK DZÖ SZEKÖND EKSZIT|B2|🔄|At the roundabout, take the second exit.
+It's off the main road.|A főútról nyílik.|ITSZ OF DZÖ MÉJN RÓD|B2|🛣️|The shop is just off the main road.
+Bear left at the fork.|Az elágazásnál tarts balra.|BER LEFT ET DZÖ FORK|B2|↖️|Bear left at the fork in the road.
+You'll see it on your right.|A jobb oldaladon fogod látni.|JUL SZÍ IT ON JOR RÁJT|B2|➡️|Go past the bank and you'll see it on your right.
+I think we've gone the wrong way.|Szerintem rossz irányba mentünk.|ÁJ TINK VÍV GON DZÖ RONG VÉJ|B2|🔙|I think we've gone the wrong way.
+Head straight on for about a mile.|Menj egyenesen kb. egy mérföldet.|HED SZTRÉJT ON FOR ÖBAUT Ö MÁJL|B2|⬆️|Head straight on for about a mile.
+It's tucked away behind ...|...mögött rejtőzik|ITSZ TAKT ÖVÉJ BIHÁJND|B2|🙈|The café is tucked away behind the church.
+Follow the signs for ...|Kövesd a ... táblákat|FOLÓ DZÖ SZÁJNZ FOR|B2|🪧|Follow the signs for the city centre.
+It's a bit of a trek from here.|Elég hosszú út innen.|ITSZ Ö BIT OV Ö TREK FROM HÍR|C1|🥾|The museum? It's a bit of a trek from here.
+You'll come to a T-junction.|Egy T-elágazáshoz érsz.|JUL KAM TU Ö TÍ DZSANKSÖN|C1|🔀|After the bridge you'll come to a T-junction.
+Double back on yourself.|Fordulj vissza.|DABL BEK ON JORSZELF|C1|🔙|You've gone too far. Double back on yourself.
+It's nestled between ...|... között bújik meg|ITSZ NESZLD BITVÍN|C1|🏡|The hotel is nestled between two hills.
+As the crow flies, ...|Légvonalban ...|EZ DZÖ KRÓ FLÁJZ|C1|🐦‍⬛|It's 5 km as the crow flies.
+You'll be able to see it from a mile off.|Messziről látni fogod.|JUL BÍ ÉJBL TU SZÍ IT FROM Ö MÁJL OF|C1|👀|The tower? You'll see it from a mile off.
+It's on the outskirts of town.|A város szélén van.|ITSZ ON DZI AUTSZKÖRTSZ OV TAUN|C1|🏘️|The stadium is on the outskirts of town.
+Take the slip road.|Hajts fel a felhajtóra.|TÉJK DZÖ SZLIP RÓD|C1|🛣️|Take the slip road onto the motorway.
+It's a bit of a maze.|Elég nagy labirintus.|ITSZ Ö BIT OV Ö MÉJZ|C1|🌀|The old town is a bit of a maze.
+I'm hopeless with directions.|Reménytelen vagyok tájékozódásban.|ÁJM HÓPLESZ VIDZ DIREKSÖNZ|C1|🤷|Sorry, I'm hopeless with directions.
+It's near here.|Közel van.|ITSZ NÍR HÍR|A1|📍|The station? It's near here.
+Where is the station?|Hol van az állomás?|VER IZ DZÖ SZTÉJSÖN|A1|🚉|Excuse me, where is the station?
+It's on the left.|Bal oldalon van.|ITSZ ON DZÖ LEFT|A1|👈|The bank? It's on the left.
+next to|mellett|NEKSZT TU|A1|↔️|The shop is next to the bank.
 `;

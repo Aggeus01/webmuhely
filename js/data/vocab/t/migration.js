@@ -43,4 +43,26 @@ job|munka|DZSOB|A2|💼|He found a job in Germany.
 new|új|NJÚ|A2|🆕|Everything was new to them.
 friends|barátok|FRENDZ|A2|👫|She made new friends quickly.
 stranger|idegen|SZTRÉJNDZSER|A2|👤|At first I felt like a stranger.
+assimilate|beilleszkedik, asszimilálódik|ÖSZIMILÉJT|B2|🧩|It took years to assimilate.
+diaspora|diaszpóra|DÁJESZPÖRÖ|B2|🌍|The Hungarian diaspora in Canada is large.
+deportation|kitoloncolás|DÍPORTÉJSÖN|B2|🛫|He faced deportation.
+xenophobia|idegengyűlölet|ZENÖFÓBIÖ|B2|🚫|Xenophobia is rising in some countries.
+naturalisation|honosítás|NECSÖRÖLÁJZÉJSÖN|B2|🛂|She applied for naturalisation.
+remittances|hazautalások|RIMITÖNSZIZ|C1|💸|Remittances make up 10% of the economy.
+statelessness|hontalanság|SZTÉJTLESZNESZ|C1|🌐|Statelessness affects millions of people.
+asylum seeker|menedékkérő|ÖSZÁJLÖM SZÍKER|C1|🛂|The asylum seekers waited at the border.
+repatriation|hazatelepítés|RÍPETRIÉJSÖN|C1|🏠|The repatriation of refugees began.
+integration|beilleszkedés|INTIGRÉJSÖN|C1|🧩|Language is the key to integration.
+learn|tanul|LÖRN|A1|📚|I learn English.
+live|lakik|LIV|A1|🏠|I live in London now.
+London|London|LANDÖN|A1|🇬🇧|I live in London.
+work|dolgozik|VÖRK|A1|💼|I work in a hotel.
+sad|szomorú|SZED|A1|😢|I'm sad. I miss my family.
+English|angol|INGLIS|A1|🇬🇧|I learn English.
+city|város|SZITI|A1|🏙️|a new city
+house|ház|HAUSZ|A1|🏠|a small house
+visa card|vízum (kártya)|VÍZÖ KÁRD|A1|🛂|I need a visa.
+new home|új otthon|NJÚ HÓM|A1|🏠|my new home
+London flat|londoni lakás|LANDÖN FLET|A1|🏢|a small London flat
+school|iskola|SZKÚL|A1|🏫|a new school
 `;

@@ -35,4 +35,25 @@ bedtime|lefekvés ideje|BEDTÁJM|A2|🛏️|It's bedtime, kids!
 cuddle|ölelés, megölel|KADL|A2|🤗|Give me a cuddle.
 pram|babakocsi|PREM|A2|👶|She pushed the pram in the park.
 mum|anya|MAM|A2|👩|My mum works in a hospital.
+upbringing|nevelés|APBRINGING|B2|👪|She had a strict upbringing.
+pushover|engedékeny ember|PUSÓVER|B2|🙇|My dad is a pushover.
+adoption|örökbefogadás|ÖDOPSÖN|B2|🏠|They chose adoption.
+foster|nevelőszülőként gondoz|FOSZTER|B2|🤲|They foster children.
+helicopter parent|helikopterszülő|HELIKOPTER PERÖNT|C1|🚁|She's a real helicopter parent.
+co-parenting|közös szülői felügyelet|KÓ PERÖNTING|C1|👨‍👩‍👦|After the divorce they started co-parenting.
+custody|felügyeleti jog|KASZTÖDI|C1|⚖️|She got custody of the children.
+permissive|engedékeny|PÖRMISZIV|C1|🙌|permissive parenting
+nurture|nevel, gondoz|NÖRCSER|C1|🌱|nature versus nurture
+mollycoddle|elkényeztet|MOLIKODL|C1|🧸|Don't mollycoddle him.
+rear|felnevel|RÍR|C1|👶|They reared five children.
+mother|anya|MADZER|A1|👩|a good mother
+father|apa|FÁDZER|A1|👨|a good father
+son|fia vkinek|SZAN|A1|👦|my son
+daughter|lánya vkinek|DÓTER|A1|👧|my daughter
+play|játszik|PLÉJ|A1|🧸|We play together.
+love|szeret|LAV|A1|❤️|I love my children.
+school|iskola|SZKÚL|A1|🏫|Take them to school.
+bath|fürdetés|BÁTH|A1|🛁|bath time
+bed|ágy|BED|A1|🛏️|Go to bed!
+kids|gyerekek|KIDZ|A1|🧒|my kids
 `;

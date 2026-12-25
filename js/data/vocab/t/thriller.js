@@ -36,4 +36,22 @@ night|éjszaka|NÁJT|A2|🌙|It happened late at night.
 attack|támad|ÖTEK|A2|⚔️|The man attacked him in the dark.
 knife|kés|NÁJF|A2|🔪|The police found a knife.
 door|ajtó|DÓR|A2|🚪|Someone was at the door.
+assassin|bérgyilkos|ÖSZESZIN|B2|🗡️|The assassin waited on the roof.
+espionage|kémkedés|ESZPIÖNÁZS|B2|🕵️|He was arrested for espionage.
+ambush|csapda, rajtaütés|EMBUS|B2|🎯|They walked into an ambush.
+double-cross|átver, elárul|DABL KROSZ|C1|❌|He double-crossed his partner.
+red herring|félrevezető nyom|RED HERING|C1|🐟|The letter was a red herring.
+cloak-and-dagger|titokzatos, kémkedős|KLÓK END DEGER|C1|🗡️|a cloak-and-dagger operation
+whistleblower|bejelentő (visszaélésről)|VISZLBLÓER|C1|📢|The whistleblower leaked the documents.
+paranoia|paranoia|PERÖNOJÖ|C1|👁️|a growing sense of paranoia
+key|kulcs|KÍ|A1|🔑|a secret key
+car|autó|KÁR|A1|🚗|a black car
+phone|telefon|FÓN|A1|📱|a secret phone
+bag|táska|BEG|A1|👜|a bag of money
+stop|megáll|SZTOP|A1|✋|Stop!
+dark|sötét|DÁRK|A1|🌑|a dark street
+fast|gyors|FÁSZT|A1|💨|a fast car
+man|férfi|MEN|A1|👨|a tall man
+money|pénz|MANI|A1|💰|a lot of money
+help|segítség|HELP|A1|🆘|Help!
 `;

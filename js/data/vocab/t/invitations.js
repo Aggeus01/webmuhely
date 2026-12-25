@@ -40,4 +40,25 @@ I'm looking forward to it.|Már nagyon várom.|ÁJM LUKING FÓRVÖD TU IT|B1|�
 Let's grab a coffee sometime.|Igyunk meg egyszer egy kávét.|LETSZ GREB E KOFI SZAMTÁJM|B1|☕|It was nice to meet you. Let's grab a coffee sometime.
 I'll have to check with my partner.|Meg kell beszélnem a párommal.|ÁJL HEV TU CSEK VIDZS MÁJ PÁRTNÖ|B1|💑|I'll have to check with my partner first.
 housewarming party|házavató buli|HAUSZVÓRMING PÁRTI|B2|🏠|We're having a housewarming party on Saturday.
+I'd be delighted to come.|Nagy örömmel jövök.|ÁJD BÍ DILÁJTID TU KAM|B2|😊|Thank you, I'd be delighted to come.
+I'm afraid I have a prior engagement.|Sajnos már van programom.|ÁJM ÖFRÉJD ÁJ HEV Ö PRÁJER INGÉJDZSMÖNT|B2|📅|I'm afraid I have a prior engagement that evening.
+Can I take a rain check?|Halaszthatjuk máskorra?|KEN ÁJ TÉJK Ö RÉJN CSEK|B2|🌧️|I'm busy tonight. Can I take a rain check?
+plus-one|kísérő (meghívón)|PLASZ VAN|B2|➕|Can I bring a plus-one?
+We request the pleasure of your company.|Szeretettel várjuk.|VÍ RIKVESZT DZÖ PLEZSER OV JOR KAMPÖNI|C1|💌|We request the pleasure of your company at our wedding.
+I'm afraid I'll have to decline.|Sajnos le kell mondanom.|ÁJM ÖFRÉJD ÁJL HEV TU DIKLÁJN|C1|🙅|Thank you, but I'm afraid I'll have to decline.
+I wouldn't miss it for the world.|A világért sem hagynám ki.|ÁJ VUDNT MISZ IT FOR DZÖ VÖRLD|C1|🌍|Your birthday? I wouldn't miss it for the world.
+Dress code: black tie.|Öltözet: szmoking.|DRESZ KÓD BLEK TÁJ|C1|🤵|The invitation says "Dress code: black tie".
+Regrets only.|Csak lemondás esetén jelezzen.|RIGRETSZ ÓNLI|C1|📩|The invitation says "Regrets only".
+Do drop by if you're in the area.|Ugorj be, ha a környéken jársz.|DU DROP BÁJ IF JUR IN DZI ERIÖ|C1|🏠|Do drop by if you're in the area.
+It's a bit of a do.|Elég nagyszabású esemény.|ITSZ Ö BIT OV Ö DÚ|C1|🎉|Wear something nice, it's a bit of a do.
+I'd be honoured to attend.|Megtisztelő lenne részt vennem.|ÁJD BÍ ONERD TU ÖTEND|C1|🎖️|Thank you, I'd be honoured to attend.
+I regret that I'm unable to attend.|Sajnálom, de nem tudok részt venni.|ÁJ RIGRET DZET ÁJM ANÉJBL TU ÖTEND|C1|😔|I regret that I'm unable to attend.
+Come to my party!|Gyere el a bulimra!|KAM TU MÁJ PÁRTI|A1|🎉|Come to my party on Saturday!
+Yes, please!|Igen, köszönöm!|JESZ PLÍZ|A1|👍|Do you want to come? – Yes, please!
+Sorry, I can't.|Bocs, nem tudok.|SZORI ÁJ KÁNT|A1|😔|Sorry, I can't. I'm busy.
+Thank you!|Köszönöm!|THENK JU|A1|🙏|Thank you! I'd love to come.
+What time?|Hánykor?|VOT TÁJM|A1|🕗|A party? What time?
+Where is it?|Hol lesz?|VER IZ IT|A1|📍|Where is it?
+See you there!|Ott találkozunk!|SZÍ JU DZER|A1|👋|OK, see you there!
+Can I bring a friend?|Hozhatok egy barátot?|KEN ÁJ BRING Ö FREND|A1|👫|Can I bring a friend?
 `;

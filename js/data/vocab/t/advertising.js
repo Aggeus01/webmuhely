@@ -35,4 +35,25 @@ free|ingyenes|FRÍ|A2|🆓|Get a free bag with every order.
 cheap|olcsó|CSÍP|A2|💲|The advert says it's cheap.
 newspaper|újság|NJÚZPÉJPER|A2|📰|There was an advert in the newspaper.
 magazine|magazin|MEGÖZÍN|A2|📖|She reads a fashion magazine.
+jingle|reklámdal|DZSINGL|B2|🎶|I can't get that jingle out of my head.
+endorsement|ajánlás, reklámarc|INDORSZMÖNT|B2|🌟|Celebrity endorsement sells products.
+subliminal|tudatalatti|SZABLIMINÖL|B2|🧠|Some adverts use subliminal messages.
+infomercial|reklámműsor|INFÓMÖRSÖL|B2|📺|I saw an infomercial for a new mop.
+astroturfing|álcivil kampány|ESZTRÓTÖRFING|C1|🌱|The fake reviews were a case of astroturfing.
+clickbait|kattintásvadász|KLIKBÉJT|C1|🖱️|The headline was pure clickbait.
+product placement|termékelhelyezés|PRODAKT PLÉJSZMÖNT|C1|🥤|The film was full of product placement.
+greenwashing|zöldre mosás|GRÍNVOSING|C1|🍃|Critics accused the company of greenwashing.
+ubiquity|mindenütt jelenlét|JUBIKVITI|C1|📺|The ubiquity of adverts is exhausting.
+demographic|célcsoport|DEMÖGREFIK|C1|👥|The ad targets a younger demographic.
+saturation|telítettség|SZECSÖRÉJSÖN|C1|📺|Market saturation makes advertising harder.
+buy|vesz|BÁJ|A1|🛒|Buy one, get one free!
+new|új|NJÚ|A1|✨|Try our new phone!
+best|legjobb|BESZT|A1|🏆|The best pizza in town!
+price|ár|PRÁJSZ|A1|🏷️|Look at the price.
+shop|bolt|SOP|A1|🏪|Come to our shop.
+TV|tévé|TÍ VÍ|A1|📺|I saw it on TV.
+radio|rádió|RÉJDIÓ|A1|📻|an advert on the radio
+picture|kép|PIKCSER|A1|🖼️|a picture of a car
+sign|tábla, felirat|SZÁJN|A1|🪧|a big sign
+happy|boldog|HEPI|A1|😀|Happy customers!
 `;

@@ -29,4 +29,26 @@ start = begin|kezd|SZTÁRT = BIGIN|A2|▶️|The film starts at eight = begins a
 end = finish|befejez|END = FINIS|A2|🏁|When does the lesson end? = finish?
 quick = fast|gyors|KVIK = FÁSZT|A2|⚡|a quick car = a fast car
 nice = pleasant|kellemes|NÁJSZ = PLEZÖNT|A2|🙂|a nice day = a pleasant day
+huge = immense|óriási|HJÚDZS = IMENSZ|B2|🐘|a huge problem = an immense problem
+clever = shrewd|okos, ravasz|KLEVER = SRÚD|B2|🦊|a clever businessman = a shrewd businessman
+brave = courageous|bátor|BRÉJV = KÖRÉJDZSÖSZ|B2|🦁|a brave decision = a courageous decision
+tired = weary|fáradt|TÁJERD = VÍRI|B2|😴|tired travellers = weary travellers
+strange = peculiar|furcsa|SZTRÉJNDZS = PIKJÚLIER|B2|🤨|a strange smell = a peculiar smell
+begin = commence|kezd|BIGIN = KÖMENSZ|C1|▶️|The ceremony will begin = commence at noon.
+show = demonstrate|mutat|SÓ = DEMÖNSZTRÉJT|C1|📊|The data shows = demonstrates a clear trend.
+enough = sufficient|elég|INAF = SZÖFISÖNT|C1|✅|We have enough = sufficient funds.
+use = utilise|használ|JÚZ = JÚTILÁJZ|C1|🛠️|We use = utilise new technology.
+help = facilitate|segít, elősegít|HELP = FÖSZILITÉJT|C1|🤝|This helps = facilitates learning.
+need = necessitate|igényel|NÍD = NÖSZESZITÉJT|C1|❗|The changes need = necessitate more staff.
+end = terminate|befejez|END = TÖRMINÉJT|C1|🛑|They ended = terminated the contract.
+big – large|nagy|BIG – LÁRDZS|A1|🐘|a big house = a large house
+small – little|kicsi|SZMÓL – LITL|A1|🐜|a small dog = a little dog
+good – nice|jó, kedves|GUD – NÁJSZ|A1|👍|a good day = a nice day
+glad – happy|örül, boldog|GLED – HEPI|A1|😀|I'm glad = I'm happy
+fast – quick|gyors|FÁSZT – KVIK|A1|💨|a fast car = a quick car
+start – begin|kezd|SZTÁRT – BIGIN|A1|▶️|Start now = Begin now
+end – finish|befejez|END – FINIS|A1|🏁|the end = the finish
+shut – close|becsuk|SAT – KLÓZ|A1|🚪|Shut the door = Close the door
+pretty – beautiful|szép|PRITI – BJÚTIFUL|A1|🌸|a pretty girl = a beautiful girl
+sick – ill|beteg|SZIK – IL|A1|🤒|I'm sick = I'm ill
 `;

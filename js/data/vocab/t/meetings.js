@@ -30,4 +30,24 @@ I'm sorry I'm late.|Bocsánat a késésért.|ÁJM SZORI ÁJM LÉJT|A2|⏰|I'm so
 What do you think?|Mit gondolsz?|VOT DU JU TINK|A2|🤔|What do you think, Peter?
 I have an idea.|Van egy ötletem.|ÁJ HEV ÖN ÁJDÍÖ|A2|💡|I have an idea. Let's do it online.
 meeting room|tárgyaló|MÍTING RÚM|A2|🚪|The meeting is in the meeting room.
+Let's table this for now.|Ezt most tegyük félre.|LETSZ TÉJBL DZISZ FOR NAU|B2|⏸️|We're out of time. Let's table this for now.
+Can we circle back to that?|Visszatérhetünk erre?|KEN VÍ SZÖRKL BEK TU DZET|B2|🔁|Good point. Can we circle back to that later?
+Let's not get bogged down in details.|Ne vesszünk el a részletekben.|LETSZ NOT GET BOGD DAUN IN DÍTÉJLZ|C1|🌀|Let's not get bogged down in details.
+Can we park that for now?|Félretehetjük ezt egyelőre?|KEN VÍ PÁRK DZET FOR NAU|C1|🅿️|Good idea, but can we park that for now?
+I'd like to propose a motion.|Szeretnék indítványt tenni.|ÁJD LÁJK TU PRÖPÓZ Ö MÓSÖN|C1|🙋|I'd like to propose a motion.
+Let's take this offline.|Beszéljük meg ezt külön.|LETSZ TÉJK DZISZ OFLÁJN|C1|📴|It's a detail. Let's take this offline.
+To play devil's advocate here ...|Hogy az ördög ügyvédje legyek ...|TU PLÉJ DEVLZ EDVÖKÖT HÍR|C1|😈|To play devil's advocate here, what if it fails?
+Are we all on the same page?|Mindannyian ugyanazt értjük?|ÁR VÍ ÓL ON DZÖ SZÉJM PÉJDZS|C1|📄|Before we move on, are we all on the same page?
+Let's put it to a vote.|Szavazzunk róla.|LETSZ PUT IT TU Ö VÓT|C1|🗳️|We can't agree. Let's put it to a vote.
+I'll defer to your expertise.|Elfogadom a szakértelmed.|ÁJL DIFÖR TU JOR EKSZPÖRTÍZ|C1|🎓|You know more about this. I'll defer to your expertise.
+Let's start.|Kezdjünk.|LETSZ SZTÁRT|A1|▶️|OK, let's start.
+I agree.|Egyetértek.|ÁJ ÖGRÍ|A1|👍|I agree with Anna.
+I don't agree.|Nem értek egyet.|ÁJ DÓNT ÖGRÍ|A1|👎|Sorry, I don't agree.
+Thank you, everyone.|Köszönöm mindenkinek.|THENK JU EVRIVAN|A1|🙏|Thank you, everyone. See you next week.
+Can you repeat that?|Megismételnéd?|KEN JU RIPÍT DZET|A1|🔁|Sorry, can you repeat that?
+Next, please.|A következőt.|NEKSZT PLÍZ|A1|➡️|Thank you. Next, please.
+That's all for today.|Mára ennyi.|DZETSZ ÓL FOR TUDÉJ|A1|✅|That's all for today. Bye!
+Good morning.|Jó reggelt.|GUD MORNING|A1|🌅|Good morning, everyone.
+Sorry I'm late.|Bocs a késésért.|SZORI ÁJM LÉJT|A1|⏰|Sorry I'm late.
+Please sit down.|Kérem, üljenek le.|PLÍZ SZIT DAUN|A1|🪑|Please sit down.
 `;

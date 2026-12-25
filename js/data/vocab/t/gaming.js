@@ -31,4 +31,30 @@ win|nyer|VIN|A2|🏆|I always win this game.
 lose|veszít|LÚZ|A2|😞|We lost the game.
 play|játszik|PLÉJ|A2|🎮|Do you want to play?
 team|csapat|TÍM|A2|👥|We're on the same team.
+respawn|újraéled|RÍSZPÓN|B2|🔄|You respawn at the last checkpoint.
+checkpoint|ellenőrzőpont|CSEKPOJNT|B2|🚩|I saved the game at the checkpoint.
+glitch|hiba|GLICS|B2|👾|There's a glitch in level five.
+leaderboard|ranglista|LÍDERBÓRD|B2|🏆|She's top of the leaderboard.
+esports|e-sport|ÍSZPORTSZ|B2|🎮|Esports tournaments have huge prizes.
+walkthrough|végigjátszás|VÓKTRÚ|B2|📺|I watched a walkthrough on YouTube.
+loot|zsákmány|LÚT|B2|💰|Collect all the loot in the cave.
+stream|közvetít|SZTRÍM|B2|📡|He streams his games every night.
+quest|küldetés|KVESZT|B2|🗺️|Complete the quest to get a new sword.
+speedrun|gyorsított végigjátszás|SZPÍDRAN|C1|⏱️|He set a world record speedrun.
+microtransaction|mikrotranzakció|MÁJKRÓTRENZEKSÖN|C1|💳|The game is full of microtransactions.
+open-world|nyitott világú|ÓPEN VÖRLD|C1|🌍|an open-world adventure game
+modding|játékmódosítás|MODING|C1|🛠️|Modding keeps old games alive.
+nerf|gyengít (játékban)|NÖRF|C1|📉|The developers nerfed the sword.
+grind|robotolás (játékban)|GRÁJND|C1|🔁|Reaching level 50 is a real grind.
+lag|akadás, késés|LEG|C1|🐢|There's terrible lag tonight.
+emulator|emulátor|EMJULÉJTER|C1|🕹️|I play old games on an emulator.
+toxic|mérgező (viselkedés)|TOKSZIK|C1|☣️|The online chat was really toxic.
+immersive|magával ragadó|IMÖRSZIV|C1|🥽|The VR game is incredibly immersive.
+game|játék|GÉJM|A1|🎮|I play a game.
+fun|szórakoztató|FAN|A1|🎉|This game is fun.
+easy|könnyű|ÍZI|A1|✅|This level is easy.
+hard|nehéz|HÁRD|A1|💪|This level is hard.
+start|kezd|SZTÁRT|A1|▶️|Press start.
+phone|telefon|FÓN|A1|📱|a game on my phone
+first|első|FÖRSZT|A1|🥇|I'm first!
 `;

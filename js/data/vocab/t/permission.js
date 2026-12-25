@@ -25,4 +25,29 @@ No way!|Szó sem lehet róla!|NÓ VÉJ|A2|🙅|"Can I borrow your car?" "No way!
 Can I ...?|...hatok?|KEN ÁJ|A2|🙋|Can I sit here?
 Sorry, you can't.|Sajnálom, nem lehet.|SZORI JU KÁNT|A2|🙅|Sorry, you can't take photos here.
 Is it OK if ...?|Rendben van, ha ...?|IZ IT ÓKÉJ IF|A2|🙋|Is it OK if I open the window?
+Would you mind if I ...?|Nem bánja, ha ...?|VUD JU MÁJND IF ÁJ|B2|🙋|Would you mind if I left early?
+I was wondering if I could ...|Azon gondolkodtam, hogy ... esetleg|ÁJ VOZ VANDERING IF ÁJ KUD|B2|💭|I was wondering if I could borrow your car.
+Is it all right if ...?|Rendben van, ha ...?|IZ IT ÓL RÁJT IF|B2|👌|Is it all right if I bring a friend?
+By all means.|Hogyne, természetesen.|BÁJ ÓL MÍNZ|B2|✅|Can I sit here? – By all means.
+Do I have your permission to ...?|Engedélyezi, hogy ...?|DU ÁJ HEV JOR PÖRMISÖN TU|B2|📝|Do I have your permission to record this?
+Feel free.|Nyugodtan.|FÍL FRÍ|B2|🙂|Can I use your phone? – Feel free.
+Is it permitted to ...?|Megengedett ...?|IZ IT PÖRMITID TU|B2|📜|Is it permitted to take photos inside?
+Would it be acceptable to ...?|Elfogadható lenne ...?|VUD IT BÍ ÖKSZEPTÖBL TU|C1|✅|Would it be acceptable to submit it on Monday?
+I'd like to seek your approval for ...|Szeretném a jóváhagyását kérni ...hoz|ÁJD LÁJK TU SZÍK JOR ÖPRÚVÖL FOR|C1|📝|I'd like to seek your approval for the budget.
+You have my blessing.|Megvan rá az áldásom.|JU HEV MÁJ BLESZING|C1|🙏|Go ahead, you have my blessing.
+I'm not at liberty to ...|Nem áll módomban ...|ÁJM NOT ET LIBERTI TU|C1|🤐|I'm not at liberty to discuss that.
+That's out of the question.|Szó sem lehet róla.|DZETSZ AUT OV DZÖ KVESCSÖN|C1|🚫|A pay rise? That's out of the question.
+Permission granted.|Engedély megadva.|PÖRMISÖN GRÁNTID|C1|✅|Can I leave early? – Permission granted.
+I'll turn a blind eye this time.|Ezúttal szemet hunyok felette.|ÁJL TÖRN Ö BLÁJND ÁJ DZISZ TÁJM|C1|🙈|I'll turn a blind eye this time.
+Strictly prohibited.|Szigorúan tilos.|SZTRIKTLI PRÖHIBITID|C1|⛔|Smoking is strictly prohibited.
+Subject to approval.|Jóváhagyás függvényében.|SZABDZSEKT TU ÖPRÚVÖL|C1|📋|All changes are subject to approval.
+I'd sooner you didn't.|Jobb szeretném, ha nem tennéd.|ÁJD SZÚNER JU DIDNT|C1|🙅|Can I borrow your car? – I'd sooner you didn't.
+Can I go?|Mehetek?|KEN ÁJ GÓ|A1|🚪|Can I go to the toilet?
+Can I come in?|Bejöhetek?|KEN ÁJ KAM IN|A1|🙋|Can I come in?
+Yes, of course.|Igen, persze.|JESZ OV KORSZ|A1|👍|Can I sit here? – Yes, of course.
+No, sorry.|Nem, bocs.|NÓ SZORI|A1|👎|Can I use your phone? – No, sorry.
+Can I open the window?|Kinyithatom az ablakot?|KEN ÁJ ÓPÖN DZÖ VINDÓ|A1|🪟|It's hot. Can I open the window?
+Sure!|Persze!|SÚR|A1|😊|Can I have one? – Sure!
+Can I have one?|Kaphatok egyet?|KEN ÁJ HEV VAN|A1|🍪|Can I have one, please?
+Can I help?|Segíthetek?|KEN ÁJ HELP|A1|🙋|Can I help?
 `;

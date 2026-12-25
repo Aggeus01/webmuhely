@@ -41,4 +41,31 @@ put on speakerphone|kihangosít|PUT ON SZPÍKÖFÓN|B1|🔊|Put me on speakerpho
 call back|visszahív|KÓL BEK|A2|↩️|I'll call back in ten minutes.
 area code|körzetszám|ERIÖ KÓD|B1|☎️|What's the area code for Budapest?
 I'll send you a message.|Küldök neked üzenetet.|ÁJL SZEND JÚ E MESZIDZS|A2|💬|I'll send you a message with the address.
+Can I put you on hold?|Tarthatom?|KEN ÁJ PUT JU ON HÓLD|B2|⏸️|Can I put you on hold for a moment?
+Who's calling, please?|Ki keresi?|HÚZ KÓLING PLÍZ|B2|❓|Who's calling, please?
+I think you've got the wrong number.|Szerintem rossz számot hívott.|ÁJ TINK JUV GOT DZÖ RONG NAMBER|B2|🔢|I think you've got the wrong number.
+I'm afraid he's not available.|Sajnos nem elérhető.|ÁJM ÖFRÉJD HÍZ NOT ÖVÉJLÖBL|B2|🙅|I'm afraid he's not available. Can I take a message?
+Can I leave a message?|Hagyhatok üzenetet?|KEN ÁJ LÍV Ö MESZIDZS|B2|📝|He's out? Can I leave a message?
+The line is engaged.|Foglalt a vonal.|DZÖ LÁJN IZ INGÉJDZSD|B2|📵|I tried to call, but the line is engaged.
+My battery is about to die.|Mindjárt lemerül a telefonom.|MÁJ BETÖRI IZ ÖBAUT TU DÁJ|B2|🪫|Quick, my battery is about to die!
+I've got no signal here.|Nincs térerőm itt.|ÁJV GOT NÓ SZIGNÖL HÍR|B2|📶|I've got no signal here, I'll call you later.
+Sorry, I must have dialled the wrong number.|Elnézést, rossz számot tárcsáztam.|SZORI ÁJ MASZT HEV DÁJÖLD DZÖ RONG NAMBER|B2|☎️|Sorry, I must have dialled the wrong number.
+I'm afraid you've caught me at a bad time.|Sajnos rosszkor hívsz.|ÁJM ÖFRÉJD JUV KÓT MÍ ET Ö BED TÁJM|C1|⏰|I'm afraid you've caught me at a bad time.
+I'll text you the details.|Átküldöm SMS-ben a részleteket.|ÁJL TEKSZT JU DZÖ DÍTÉJLZ|C1|💬|I'll text you the details later.
+Let's touch base next week.|Jövő héten beszéljünk.|LETSZ TACS BÉJSZ NEKSZT VÍK|C1|📞|Let's touch base next week.
+I'm being cut off.|Megszakad a vonal.|ÁJM BÍING KAT OF|C1|📵|Sorry, I'm being cut off.
+I'll be brief.|Rövid leszek.|ÁJL BÍ BRÍF|C1|⏱️|I'll be brief, I know you're busy.
+Could you hold the line?|Tartaná a vonalat?|KUD JU HÓLD DZÖ LÁJN|C1|⏸️|Could you hold the line, please?
+I'm returning your call.|Visszahívom.|ÁJM RITÖRNING JOR KÓL|C1|📞|Hello, I'm returning your call from this morning.
+It went straight to voicemail.|Rögtön a hangposta jelentkezett.|IT VENT SZTRÉJT TU VOJSZMÉJL|C1|📭|I called, but it went straight to voicemail.
+screen calls|szűri a hívásokat|SZKRÍN KÓLZ|C1|📱|I always screen calls from unknown numbers.
+butt-dial|véletlen hívás (zsebből)|BAT DÁJÖL|C1|🤦|Sorry, that was a butt-dial.
+call|hív|KÓL|A1|📞|Call me tonight.
+phone|telefon|FÓN|A1|📱|my phone
+number|szám|NAMBER|A1|🔢|What's your number?
+Hello?|Halló?|HELÓ|A1|📞|Hello? Who is it?
+message|üzenet|MESZIDZS|A1|💬|Send me a message.
+Bye!|Szia!|BÁJ|A1|👋|OK, bye!
+mobile|mobil|MÓBÁJL|A1|📱|my mobile
+call me|hívj fel|KÓL MÍ|A1|📞|Call me tonight.
 `;

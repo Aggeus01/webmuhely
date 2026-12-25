@@ -39,4 +39,28 @@ late|késő|LÉJT|A2|⏰|Sorry I'm late.
 wait|vár|VÉJT|A2|⌛|Wait for me!
 diary|határidőnapló|DÁJÖRI|A2|📔|I write everything in my diary.
 minute|perc|MINIT|A2|⏲️|I'll be ready in a minute.
+delegate|átruház, delegál|DELIGÉJT|B2|👥|A good manager knows how to delegate.
+bottleneck|szűk keresztmetszet|BOTLNEK|B2|🍾|The approval process is a bottleneck.
+milestone|mérföldkő|MÁJLSZTÓN|B2|🏁|We've reached an important milestone.
+timeframe|időkeret|TÁJMFRÉJM|B2|📆|What's the timeframe for this project?
+overdue|késedelmes|ÓVERDJÚ|B2|⏰|The report is three days overdue.
+streamline|egyszerűsít|SZTRÍMLÁJN|B2|⚙️|We need to streamline the process.
+time-blocking|időblokkolás|TÁJM BLOKING|C1|🧱|I use time-blocking to plan my day.
+Pareto principle|Pareto-elv|PÖRÉTÓ PRINSZIPL|C1|📊|The Pareto principle says 20% of effort brings 80% of results.
+timebox|időkeretet szab|TÁJMBOKSZ|C1|📦|Let's timebox the meeting to 30 minutes.
+deprioritise|hátrébb sorol|DÍPRÁJORITÁJZ|C1|⬇️|We had to deprioritise that project.
+backlog|elmaradás|BEKLOG|C1|📚|We have a backlog of work.
+punctuality|pontosság|PANKCSUELITI|C1|⏰|Punctuality is important here.
+dawdle|lődörög, húzza az időt|DÓDL|C1|🐌|Stop dawdling!
+expedite|felgyorsít|EKSZPÖDÁJT|C1|⚡|We need to expedite the process.
+time|idő|TÁJM|A1|⏰|I have no time.
+clock|óra (fali)|KLOK|A1|🕰️|Look at the clock.
+watch|karóra|VOCS|A1|⌚|my new watch
+early|korán|ÖRLI|A1|🌅|Get up early.
+fast|gyors|FÁSZT|A1|💨|Be fast!
+week|hét|VÍK|A1|📅|this week
+hour|óra (60 perc)|AUER|A1|⏳|one hour
+today|ma|TUDÉJ|A1|☀️|Do it today.
+tomorrow|holnap|TUMORÓ|A1|🌅|Do it tomorrow.
+quick|gyors|KVIK|A1|⚡|a quick lunch
 `;

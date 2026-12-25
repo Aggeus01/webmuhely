@@ -31,4 +31,24 @@ How do you pronounce this?|Hogy kell ezt kiejteni?|HAU DU JU PRONAUNSZ DZISZ|B1|
 Can I use a dictionary?|Használhatok szótárt?|KEN ÁJ JÚZ Ö DIKSÖNÖRI|B1|📖|Can I use a dictionary in the test?
 When is the deadline?|Mikor a határidő?|VEN IZ DZÖ DEDLÁJN|B1|📅|When is the deadline for the essay?
 Can I borrow a pen?|Kölcsönkérhetek egy tollat?|KEN ÁJ BORÓ Ö PEN|A2|🖊️|Sorry, can I borrow a pen?
+Could you elaborate on that?|Kifejtené ezt bővebben?|KUD JU ILEBÖRÉJT ON DZET|B2|🗣️|Interesting. Could you elaborate on that?
+I'm not sure I follow.|Nem biztos, hogy értem.|ÁJM NOT SÚR ÁJ FOLÓ|B2|🤔|Sorry, I'm not sure I follow.
+What's the difference in meaning?|Mi a jelentésbeli különbség?|VOTSZ DZÖ DIFRÖNSZ IN MÍNING|B2|🔍|What's the difference in meaning between "rob" and "steal"?
+Is there a rule for this?|Van erre szabály?|IZ DZER Ö RÚL FOR DZISZ|B2|📏|Is there a rule for this, or is it an exception?
+Can we go over this again?|Átvehetnénk ezt újra?|KEN VÍ GÓ ÓVER DZISZ ÖGEN|B2|🔁|Can we go over this again before the test?
+Could you give us some feedback?|Adna visszajelzést?|KUD JU GIV ASZ SZAM FÍDBEK|B2|💬|Could you give us some feedback on our essays?
+How would you say this more formally?|Hogy mondaná ezt hivatalosabban?|HAU VUD JU SZÉJ DZISZ MÓR FORMÖLI|B2|🎩|How would you say this more formally?
+Is this a common expression?|Ez gyakori kifejezés?|IZ DZISZ Ö KOMÖN IKSZPRESÖN|B2|❓|Is this a common expression in Britain?
+I'd like to practise speaking.|Szeretnék beszédet gyakorolni.|ÁJD LÁJK TU PREKTISZ SZPÍKING|B2|🗣️|I'd like to practise speaking more.
+What's the collocation?|Melyik szóval kapcsolódik?|VOTSZ DZÖ KOLÖKÉJSÖN|B2|🔗|What's the collocation: make or do a mistake?
+Could you unpack that a little?|Ki tudnád ezt fejteni egy kicsit?|KUD JU ANPEK DZET Ö LITL|C1|📦|Interesting idea. Could you unpack that a little?
+Would it be accurate to say ...?|Helytálló lenne azt mondani, hogy ...?|VUD IT BÍ EKJURÖT TU SZÉJ|C1|🎯|Would it be accurate to say the author is ironic?
+I'm not entirely convinced.|Nem vagyok teljesen meggyőzve.|ÁJM NOT INTÁJÖRLI KÖNVINSZT|C1|🤨|I'm not entirely convinced by that argument.
+Could you play devil's advocate?|Eljátszanád az ördög ügyvédjét?|KUD JU PLÉJ DEVLZ EDVÖKÖT|C1|😈|Could you play devil's advocate for a minute?
+That's a valid point, however ...|Ez jogos érv, azonban ...|DZETSZ Ö VELID POJNT HAUEVER|C1|☝️|That's a valid point, however it ignores the cost.
+What's the underlying assumption?|Mi a mögöttes feltételezés?|VOTSZ DZI ANDERLÁJING ÖSZAMPSÖN|C1|🔍|What's the underlying assumption here?
+Is this register appropriate?|Megfelelő ez a stílusréteg?|IZ DZISZ REDZSISZTER ÖPRÓPRIÖT|C1|🎩|Is this register appropriate for a formal letter?
+Can you think of a counterexample?|Tudsz ellenpéldát mondani?|KEN JU TINK OV Ö KAUNTERIGZÁMPL|C1|🔄|Can you think of a counterexample?
+I'd like to build on what Anna said.|Szeretnék Anna gondolatára építeni.|ÁJD LÁJK TU BILD ON VOT ENÖ SZED|C1|🧱|I'd like to build on what Anna said.
+To play devil's advocate, ...|Hogy az ördög ügyvédje legyek ...|TU PLÉJ DEVLZ EDVÖKÖT|C1|😈|To play devil's advocate, maybe homework is useful.
 `;

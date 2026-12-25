@@ -29,4 +29,27 @@ dance|táncol|DÁNSZ|A2|💃|She loves to dance.
 fall|elesik|FÓL|A2|🤕|Be careful, don't fall!
 sit|ül|SZIT|A2|🪑|Please sit down.
 stand|áll|SZTEND|A2|🧍|Stand up, please.
+sprint|sprintel|SZPRINT|B2|🏃|She sprinted to catch the bus.
+stagger|tántorog|SZTEGER|B2|🥴|He staggered out of the pub.
+dash|rohan|DES|B2|💨|I dashed to the shop before it closed.
+crouch|guggol|KRAUCS|B2|🧎|She crouched behind the car.
+limp|sántít|LIMP|B2|🦵|He was limping after the match.
+saunter|ráérősen sétál|SZÓNTER|C1|🚶|He sauntered into the room.
+lurch|megbillen, meglódul|LÖRCS|C1|🚌|The bus lurched forward.
+traipse|kóvályog, vonszolja magát|TRÉJPSZ|C1|🥱|We traipsed around the shops all day.
+amble|ballag|EMBL|C1|🚶|We ambled along the beach.
+scurry|szaladgál, iszkol|SZKARI|C1|🐭|Mice scurried across the floor.
+trudge|vánszorog|TRADZS|C1|🥾|We trudged through the snow.
+lope|nagy léptekkel fut|LÓP|C1|🐺|The wolf loped across the field.
+clamber|kapaszkodik, mászik|KLEMBER|C1|🧗|The kids clambered over the rocks.
+hobble|biceg|HOBL|C1|🦯|He hobbled to the door.
+go|megy|GÓ|A1|🚶|I go to school.
+come|jön|KAM|A1|🙋|Come here!
+stop|megáll|SZTOP|A1|✋|Stop here!
+fly|repül|FLÁJ|A1|🕊️|Birds fly.
+push|tol|PUS|A1|👐|Push the door.
+go up|felmegy|GÓ AP|A1|⬆️|Go up the stairs.
+go down|lemegy|GÓ DAUN|A1|⬇️|Go down the stairs.
+pull|húz|PUL|A1|🫸|Pull the door.
+turn|fordul|TÖRN|A1|🔄|Turn left.
 `;

@@ -32,4 +32,31 @@ repeat|ismétel|RIPÍT|A2|🔁|Repeat after me.
 words|szavak|VÖRDZ|A2|🔤|Learn these words for tomorrow.
 dictionary|szótár|DIKSÖNÖRI|A2|📕|Look it up in the dictionary.
 mistake|hiba|MISZTÉJK|A2|❌|Don't worry about mistakes.
+annotate|jegyzetekkel lát el|ENÖTÉJT|B2|✏️|Annotate the text as you read.
+paraphrase|átfogalmaz|PERÖFRÉJZ|B2|🔁|Paraphrase the sentence in your own words.
+skim|átfut|SZKIM|B2|👀|Skim the text for the main idea.
+scan|kikeres (szövegből)|SZKEN|B2|🔍|Scan the text for dates.
+mnemonic|emlékeztető, memoriter-segéd|NIMONIK|B2|🧠|Use a mnemonic to remember the order.
+syllabus|tananyag|SZILÖBÖSZ|B2|📋|Check the syllabus for the exam topics.
+outline|vázlat|AUTLÁJN|B2|📝|Write an outline before your essay.
+revision|ismétlés (vizsgára)|RIVIZSÖN|B2|📚|I need to do some revision.
+metacognition|metakogníció|METÖKOGNISÖN|C1|🧠|Metacognition helps you learn better.
+spaced repetition|időközönkénti ismétlés|SZPÉJSZT REPITISÖN|C1|🔁|Spaced repetition is great for vocabulary.
+plagiarism|plágium|PLÉJDZSÖRIZM|C1|🚫|Plagiarism is taken very seriously.
+bibliography|irodalomjegyzék|BIBLIOGRÖFI|C1|📚|Add a bibliography at the end.
+citation|hivatkozás|SZÁJTÉJSÖN|C1|❝|Every citation needs a page number.
+synopsis|szinopszis|SZINOPSZISZ|C1|📝|Write a short synopsis.
+erudite|művelt, tudós|ERUDÁJT|C1|🎓|an erudite professor
+glossary|szójegyzék|GLOSZÖRI|C1|📖|Check the glossary.
+digest|feldolgoz (tudást)|DÁJDZSESZT|C1|🧠|It takes time to digest the information.
+study|tanul|SZTADI|A1|📚|I study every day.
+book|könyv|BUK|A1|📕|my English book
+test|teszt|TESZT|A1|📝|a test on Friday
+answer|válasz|ÁNSZER|A1|✅|the right answer
+question|kérdés|KVESCSÖN|A1|❓|a good question
+easy|könnyű|ÍZI|A1|🙂|It's easy.
+hard|nehéz|HÁRD|A1|😩|It's hard.
+school|iskola|SZKÚL|A1|🏫|at school
+pen|toll|PEN|A1|🖊️|Take your pen.
+home|otthon|HÓM|A1|🏠|I study at home.
 `;

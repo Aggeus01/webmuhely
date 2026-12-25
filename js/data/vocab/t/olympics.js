@@ -32,4 +32,28 @@ runner|futó|RANER|A2|🏃|The runners started the race.
 champion|bajnok|CSEMPIÖN|A2|🥇|She's the world champion.
 gold|arany|GÓLD|A2|🥇|Hungary won three gold medals.
 team|csapat|TÍM|A2|👥|Our team won!
+relay|váltó|RÍLÉJ|B2|🏃|Our team won the relay.
+decathlon|tízpróba|DIKETLON|B2|🏅|He's a decathlon champion.
+torch|fáklya|TORCS|B2|🔥|The Olympic torch arrived in the city.
+marathon|maraton|MERÖTÖN|B2|🏃|She ran the marathon in three hours.
+podium finish|dobogós helyezés|PÓDIÖM FINIS|C1|🥉|She just missed a podium finish.
+heptathlon|hétpróba|HEPTETLON|C1|🏃‍♀️|She won the heptathlon.
+dressage|díjlovaglás|DRESZÁZS|C1|🐎|Germany won gold in dressage.
+pentathlon|öttusa|PENTETLON|C1|🤺|Hungary is strong in modern pentathlon.
+anti-doping|doppingellenes|ENTI DÓPING|C1|💉|anti-doping tests
+qualifier|selejtező|KVOLIFÁJER|C1|🏁|She won the qualifier.
+sportsmanship|sportszerűség|SZPORTSZMÖNSIP|C1|🤝|a great example of sportsmanship
+host city|rendező város|HÓSZT SZITI|C1|🏙️|Paris was the host city in 2024.
+boycott|bojkott|BOJKOT|C1|🚫|Several countries boycotted the Games.
+torchbearer|fáklyavivő|TORCSBERER|C1|🔥|She was an Olympic torchbearer.
+win|nyer|VIN|A1|🏆|She wins gold.
+run|fut|RAN|A1|🏃|He runs fast.
+swim|úszik|SZVIM|A1|🏊|She swims very fast.
+fast|gyors|FÁSZT|A1|💨|very fast
+first|első|FÖRSZT|A1|🥇|She is first!
+silver|ezüst|SZILVER|A1|🥈|a silver medal
+ball|labda|BÓL|A1|🏐|a volleyball
+jump|ugrik|DZSAMP|A1|🦘|a long jump
+play|játszik|PLÉJ|A1|⚽|They play football.
+flag|zászló|FLEG|A1|🏳️|the Hungarian flag
 `;

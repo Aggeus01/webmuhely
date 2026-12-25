@@ -39,4 +39,20 @@ it's vs its|az (it is) – annak a ...-ja|ITSZ|A2|✏️|It's a dog. Its name is
 their vs there vs they're|övék – ott – ők (they are)|DZSER|A2|📍|They're over there with their dog.
 your vs you're|tiéd – te vagy (you are)|JÓR|A2|✏️|You're right, it's your turn.
 nervous vs anxious|ideges (izgul) – aggódó|NÖRVÖSZ / ENKSÖSZ|B2|😰|I'm nervous before exams. She's anxious about her son.
+imply vs infer|sugall vs következtet|IMPLÁJ VÖRSZÖSZ INFÖR|C1|💭|The speaker implies; the listener infers.
+complement vs compliment|kiegészít vs bók|KOMPLIMÖNT VÖRSZÖSZ KOMPLIMÖNT|C1|🎁|The wine complements the meal. He paid her a compliment.
+principal vs principle|igazgató/fő vs elv|PRINSZIPÖL VÖRSZÖSZ PRINSZIPL|C1|🏫|The principal has strong principles.
+stationary vs stationery|álló vs írószer|SZTÉJSÖNERI VÖRSZÖSZ SZTÉJSÖNERI|C1|🚗|The car was stationary. Buy some stationery.
+discreet vs discrete|tapintatos vs különálló|DISZKRÍT VÖRSZÖSZ DISZKRÍT|C1|🤫|Be discreet. These are discrete categories.
+elicit vs illicit|kicsal vs tiltott|ILISZIT VÖRSZÖSZ ILISZIT|C1|🔍|The question elicited a reply. Illicit drugs were found.
+look / see|néz / lát|LUK / SZÍ|A1|👀|Look at me! I can see you.
+listen / hear|hallgat / hall|LISZN / HÍR|A1|👂|Listen! Can you hear it?
+say / tell|mond / elmond|SZÉJ / TEL|A1|🗣️|Say hello. Tell me your name.
+come / go|jön / megy|KAM / GÓ|A1|🚶|Come here! Go home!
+bring / take|hoz / visz|BRING / TÉJK|A1|🎁|Bring me a pen. Take this bag.
+do / make|csinál / készít|DÚ / MÉJK|A1|🔨|Do your homework. Make a cake.
+borrow / lend|kölcsönkér / kölcsönad|BOROU / LEND|A1|🤝|Can I borrow your pen? Can you lend me a pen?
+win / earn|nyer / keres (pénzt)|VIN / ÖRN|A1|🏆|I win the game. I earn money.
+lose / miss|elveszít / lekésik|LÚZ / MISZ|A1|😩|I lose my keys. I miss the bus.
+fun / funny|szórakoztató / vicces|FAN / FANI|A1|😄|The party is fun. The joke is funny.
 `;

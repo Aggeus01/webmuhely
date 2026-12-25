@@ -24,4 +24,33 @@ stone|kő|SZTÓN|A2|🪨|An old stone wall.
 copper|réz|KOPÖ|B2|🟠|Copper wires carry electricity.
 made of|...ból készült|MÉJD OV|B1|🧵|This table is made of oak.
 plastic bottle|műanyag palack|PLESZTIK BOTL|B1|🍼|Recycle your plastic bottles.
+synthetic|műanyag, szintetikus|SZINTETIK|B2|🧪|This jacket is made of synthetic fibres.
+porcelain|porcelán|PORSZÖLIN|B2|🍵|She collects porcelain cups.
+marble|márvány|MÁRBL|B2|🏛️|The floor is made of marble.
+aluminium|alumínium|ELJUMINIÖM|B2|🥫|Aluminium cans can be recycled.
+denim|farmeranyag|DENIM|B2|👖|I love my denim jacket.
+linen|lenvászon|LININ|B2|👔|Linen is cool in summer.
+velvet|bársony|VELVIT|B2|🛋️|She bought a velvet sofa.
+fibre|rost, szál|FÁJBER|B2|🧵|Cotton is a natural fibre.
+timber|faanyag|TIMBER|B2|🪵|The house is built from timber.
+alloy|ötvözet|ELOJ|C1|🔩|Bronze is an alloy of copper and tin.
+composite|kompozit|KOMPÖZIT|C1|🧱|The bike frame is made of composite materials.
+malleable|alakítható|MELIÖBL|C1|🔨|Gold is very malleable.
+brittle|törékeny, rideg|BRITL|C1|💔|Glass is brittle.
+ductile|nyújtható|DAKTÁJL|C1|〰️|Copper is ductile.
+corrugated|hullámos|KORÖGÉJTID|C1|〰️|a corrugated iron roof
+laminate|laminált|LEMINÖT|C1|🪵|laminate flooring
+veneer|furnér|VÖNÍR|C1|🪵|oak veneer
+filament|izzószál, szál|FILÖMÖNT|C1|💡|The filament in the bulb broke.
+tensile|szakító-|TENSZÁJL|C1|🧵|high tensile strength
+hard|kemény|HÁRD|A1|🪨|Stone is hard.
+soft|puha|SZOFT|A1|🧸|Wool is soft.
+paper bag|papírzacskó|PÉJPER BEG|A1|🛍️|a paper bag
+wood table|fa asztal|VUD TÉJBL|A1|🪵|a wood table
+heavy|nehéz|HEVI|A1|🏋️|Metal is heavy.
+light|könnyű|LÁJT|A1|🪶|Paper is light.
+cold|hideg|KÓLD|A1|🧊|Glass is cold.
+gold ring|aranygyűrű|GÓLD RING|A1|💍|a gold ring
+soft toy|plüssjáték|SZOFT TOJ|A1|🧸|a soft toy
+sand|homok|SZEND|A1|🏖️|Glass is made of sand.
 `;

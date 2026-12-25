@@ -47,4 +47,18 @@ soldiers|katonák|SZÓLDZSERZ|A2|💂|The soldiers marched past.
 fight|harcol|FÁJT|A2|⚔️|They fought for their country.
 flag|zászló|FLEG|A2|🚩|The soldiers carried the flag.
 sailor|tengerész|SZÉJLER|A2|⚓|My grandfather was a sailor.
+insurgency|felkelés|INSZÖRDZSÖNSZI|C1|⚔️|The army fought the insurgency.
+armistice|fegyverszünet|ÁRMISZTISZ|C1|🕊️|The armistice was signed in 1918.
+reconnaissance|felderítés|RIKONISZÖNSZ|C1|🔭|a reconnaissance mission
+ship|hajó|SIP|A1|🚢|a big ship
+plane|repülő|PLÉJN|A1|✈️|a war plane
+green|zöld|GRÍN|A1|💚|a green uniform
+red|piros|RED|A1|🔴|a red flag
+big|nagy|BIG|A1|🚢|a big ship
+man|férfi|MEN|A1|👨|a brave man
+boat|csónak|BÓT|A1|🛶|a small boat
+boots|bakancs|BÚTSZ|A1|🥾|black boots
+brave|bátor|BRÉJV|A1|🦁|a brave soldier
+army boots|katonai bakancs|ÁRMI BÚTSZ|A1|🥾|black army boots
+gun shot|lövés|GAN SOT|A1|💥|a loud gun shot
 `;

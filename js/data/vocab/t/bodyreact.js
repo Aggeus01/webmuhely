@@ -38,4 +38,23 @@ smile|mosolyog|SZMÁJL|A2|😊|She smiled at me.
 shout|kiabál|SAUT|A2|📢|Don't shout, I can hear you.
 breathe|lélegzik|BRÍDZ|A2|🌬️|Breathe slowly and relax.
 scream|sikít|SZKRÍM|A2|😱|The children screamed with joy.
+flinch|összerezzen|FLINCS|B2|😬|She didn't even flinch.
+wince|összerándul (fájdalomtól)|VINSZ|B2|😣|He winced with pain.
+sob|zokog|SZOB|B2|😭|She sobbed quietly in her room.
+recoil|visszahőköl|RIKOJL|C1|😨|She recoiled in horror.
+quiver|remeg|KVIVER|C1|🫨|Her lip quivered.
+grimace|grimaszol|GRIMÖSZ|C1|😖|He grimaced as he drank the medicine.
+cringe|feszeng, szégyenkezik|KRINDZS|C1|😬|I cringe when I see my old photos.
+squint|hunyorít|SZKVINT|C1|🤨|She squinted in the bright sun.
+shudder|borzong|SADER|C1|😖|I shudder to think what might happen.
+sleep|alszik|SZLÍP|A1|😴|I sleep eight hours.
+eat|eszik|ÍT|A1|🍽️|I eat breakfast.
+drink|iszik|DRINK|A1|🥤|I drink water.
+hot|melege van|HOT|A1|🥵|I'm hot.
+cold|fázik|KÓLD|A1|🥶|I'm cold.
+hungry|éhes|HANGRI|A1|🍔|I'm hungry.
+thirsty|szomjas|THÖRSZTI|A1|🥤|I'm thirsty.
+tired|fáradt|TÁJERD|A1|😩|I'm tired.
+ill|beteg|IL|A1|🤒|I feel ill.
+happy|boldog|HEPI|A1|😀|I'm happy today.
 `;

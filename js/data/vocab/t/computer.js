@@ -28,4 +28,29 @@ upload|feltölt|APLÓD|B1|⬆️|Upload your photos to the cloud.
 back up|biztonsági mentést készít|BEK AP|B1|💾|Always back up your important files.
 crash|lefagy, összeomlik|KRES|B1|💥|My computer crashed and I lost my work.
 virus|vírus|VÁJRÖSZ|B1|🦠|Don't open that email, it might have a virus.
+spreadsheet|táblázat|SZPREDSÍT|B2|📊|I keep my budget in a spreadsheet.
+bandwidth|sávszélesség|BENDVIDTH|B2|📶|Video calls need a lot of bandwidth.
+malware|kártevő program|MELVER|B2|🦠|The file contained malware.
+firewall|tűzfal|FÁJERVÓL|B2|🧱|The firewall blocked the website.
+server|szerver|SZÖRVER|B2|🖥️|The server is down.
+browser|böngésző|BRAUZER|B2|🌐|Which browser do you use?
+cursor|kurzor|KÖRSZER|B2|🖱️|Move the cursor to the top.
+interface|felület|INTERFÉJSZ|B2|🖥️|The new interface is easy to use.
+hardware|hardver|HÁRDVER|B2|🔩|The hardware is old.
+software|szoftver|SZOFTVER|B2|💾|Install the latest software.
+encryption|titkosítás|INKRIPSÖN|C1|🔐|The files are protected by encryption.
+latency|késleltetés|LÉJTÖNSZI|C1|⏱️|High latency makes gaming difficult.
+debug|hibát keres|DÍBAG|C1|🐞|It took hours to debug the code.
+open source|nyílt forráskódú|ÓPEN SZORSZ|C1|🔓|Linux is open-source software.
+virtualisation|virtualizáció|VÖRCSUÖLÁJZÉJSÖN|C1|🖥️|Virtualisation saves hardware costs.
+backend|háttérrendszer|BEKEND|C1|⚙️|The backend runs on a cloud server.
+glitchy|hibás, akadozó|GLICSI|C1|👾|The new app is a bit glitchy.
+obsolete|elavult|OBSZÖLÍT|C1|📼|This software is obsolete.
+cloud computing|felhőalapú számítástechnika|KLAUD KÖMPJÚTING|C1|☁️|Cloud computing is cheaper for small firms.
+compatibility|kompatibilitás|KÖMPETIBILITI|C1|🔌|Check the compatibility before you buy.
+computer|számítógép|KÖMPJÚTER|A1|💻|I use my computer.
+game|játék|GÉJM|A1|🎮|a computer game
+email|e-mail|ÍMÉJL|A1|📧|I write an email.
+open|megnyit|ÓPÖN|A1|📂|Open the file.
+password|jelszó|PÁSZVÖRD|A1|🔑|What's your password?
 `;

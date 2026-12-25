@@ -29,4 +29,27 @@ hammer|kalapács|HEMER|A2|🔨|Pass me the hammer.
 worker|munkás|VÖRKER|A2|👷|The workers start at seven.
 floor|emelet, padló|FLÓR|A2|🏢|The building has ten floors.
 paint|festék, fest|PÉJNT|A2|🎨|We need white paint for the walls.
+contractor|vállalkozó|KONTREKTER|B2|👷|The contractor finished the work on time.
+plaster|vakolat|PLÁSZTER|B2|🧱|The plaster is cracking.
+insulation|szigetelés|INSZJULÉJSÖN|B2|🏠|Good insulation saves energy.
+beam|gerenda|BÍM|B2|🪵|The roof is held up by wooden beams.
+blueprint|tervrajz|BLÚPRINT|B2|📐|The architect showed us the blueprint.
+bulldozer|buldózer|BULDÓZER|B2|🚜|A bulldozer knocked down the old house.
+load-bearing|teherhordó|LÓD BERING|C1|🧱|Don't remove that wall, it's load-bearing.
+subsidence|talajsüllyedés|SZÖBSZÁJDÖNSZ|C1|🏚️|The house has problems with subsidence.
+prefabricated|előregyártott|PRÍFEBRIKÉJTID|C1|🏗️|They live in a prefabricated house.
+surveyor|földmérő, felmérő|SZÖRVÉJER|C1|📐|The surveyor found damp in the walls.
+joist|gerenda|DZSOJSZT|C1|🪵|The floor joists are rotten.
+masonry|kőművesmunka|MÉJSZÖNRI|C1|🧱|The masonry needs repairing.
+girder|tartógerenda|GÖRDER|C1|🏗️|Steel girders support the bridge.
+cladding|burkolat|KLEDING|C1|🏢|The building's cladding was flammable.
+door|ajtó|DOR|A1|🚪|a new door
+window|ablak|VINDÓ|A1|🪟|The window is open.
+room|szoba|RÚM|A1|🛏️|a big room
+big|nagy|BIG|A1|🏗️|a big building
+high|magas|HÁJ|A1|📏|a high wall
+red|piros|RED|A1|🧱|red bricks
+stairs|lépcső|SZTERZ|A1|🪜|Go up the stairs.
+garden|kert|GÁRDÖN|A1|🌷|a house with a garden
+stone|kő|SZTÓN|A1|🪨|a stone wall
 `;

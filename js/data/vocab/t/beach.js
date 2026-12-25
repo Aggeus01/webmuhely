@@ -30,4 +30,30 @@ promenade|sétány|PROMÖNÁD|B1|🚶|We walked along the promenade at sunset.
 shell|kagyló|SEL|B1|🐚|The children collected shells.
 seaweed|hínár|SZÍVÍD|B1|🌿|There was a lot of seaweed on the sand.
 coastline|partvonal|KÓSZTLÁJN|B1|🏝️|The coastline here is beautiful.
+tide|árapály|TÁJD|B2|🌊|The tide comes in very fast here.
+cove|kis öböl|KÓV|B2|🏝️|We found a quiet cove.
+undertow|visszaáramlás|ANDERTÓ|B2|⚠️|Be careful of the undertow.
+lagoon|lagúna|LÖGÚN|B2|💙|We swam in the warm lagoon.
+breakwater|hullámtörő|BRÉJKVÓTER|B2|🧱|We walked along the breakwater.
+dune|homokdűne|DJÚN|B2|🏜️|The children ran down the dune.
+erosion|erózió|IRÓZSÖN|C1|🌊|Coastal erosion is a serious problem.
+riptide|visszaáramlás|RIPTÁJD|C1|⚠️|A swimmer was caught in a riptide.
+shoreline|partvonal|SÓRLÁJN|C1|🏖️|They walked along the shoreline.
+pebbly|kavicsos|PEBLI|C1|🪨|It's a pebbly beach.
+sun-drenched|napsütötte|SZAN DRENCST|C1|☀️|sun-drenched beaches of the Mediterranean
+secluded|félreeső|SZIKLÚDID|C1|🏝️|We found a secluded beach.
+flotsam|uszadék|FLOTSZÖM|C1|🪵|The beach was covered in flotsam.
+bask|sütkérezik|BÁSZK|C1|🦎|The seals were basking in the sun.
+surf|hullámzás, tajték|SZÖRF|C1|🏄|We listened to the sound of the surf.
+estuarine|torkolati|ESZCSUÖRÁJN|C1|🌊|estuarine birds
+sea|tenger|SZÍ|A1|🌊|The sea is blue.
+sand|homok|SZEND|A1|🏖️|The sand is hot.
+sun|nap|SZAN|A1|☀️|The sun is hot.
+swim|úszik|SZVIM|A1|🏊|I swim in the sea.
+hot|forró|HOT|A1|🥵|It's very hot today.
+hat|kalap|HET|A1|👒|Wear a hat.
+ball|labda|BÓL|A1|⚽|Let's play with a ball.
+ice cream|fagyi|ÁJSZ KRÍM|A1|🍦|I want an ice cream.
+water|víz|VÓTER|A1|💧|The water is cold.
+towel|törölköző|TAUÖL|A1|🏖️|Where's my towel?
 `;

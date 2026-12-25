@@ -52,4 +52,14 @@ Antarctica|Antarktisz|ENTÁRKTIKE|B1|🐧|Penguins live in Antarctica.
 mountain range|hegylánc|MAUNTIN RÉJNDZS|B2|⛰️|The Carpathian mountain range.
 sea level|tengerszint|SZÍ LEVL|B2|🌊|1,000 metres above sea level.
 source|forrás (folyó)|SZORSZ|B2|💧|The source of the river.
+plateau|fennsík|PLETÓ|B2|⛰️|The town is on a high plateau.
+estuary|torkolat|ESZCSUÖRI|B2|🌊|Birds feed in the estuary.
+tundra|tundra|TANDRÖ|C1|❄️|Few trees grow on the tundra.
+topography|domborzat|TÖPOGRÖFI|C1|🗺️|The topography of the region is varied.
+fjord|fjord|FJORD|C1|🏔️|We sailed along a Norwegian fjord.
+watershed|vízválasztó|VÓTERSED|C1|⛰️|The ridge is a watershed.
+country|ország|KANTRI|A1|🗺️|Hungary is a small country.
+city|város|SZITI|A1|🏙️|Budapest is a big city.
+world|világ|VÖRLD|A1|🌍|around the world
+sky|ég|SZKÁJ|A1|☁️|a blue sky
 `;

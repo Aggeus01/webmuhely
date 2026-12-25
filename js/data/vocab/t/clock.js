@@ -32,4 +32,23 @@ It's almost midnight.|Mindjárt éjfél.|ITSZ ÓLMÓSZT MIDNÁJT|B1|🌙|It's al
 It's late.|Késő van.|ITSZ LÉJT|A2|🌙|It's late, I have to go home.
 It's early.|Korán van.|ITSZ ÖRLI|A2|🌅|It's early, let's have breakfast.
 What time is it?|Hány óra van?|VOT TÁJM IZ IT|A2|🕐|Excuse me, what time is it?
+It's high time ...|Itt az ideje, hogy ...|ITSZ HÁJ TÁJM|B2|⏰|It's high time we left.
+in the small hours|a hajnali órákban|IN DZÖ SZMÓL AUERZ|B2|🌌|We talked until the small hours.
+around the clock|éjjel-nappal|ÖRAUND DZÖ KLOK|B2|🔄|Nurses work around the clock.
+against the clock|versenyt futva az idővel|ÖGENSZT DZÖ KLOK|B2|⏱️|We were working against the clock.
+turn back the clock|visszaforgatja az idő kerekét|TÖRN BEK DZÖ KLOK|B2|⏪|I wish I could turn back the clock.
+I lost track of time.|Elfelejtettem az időt.|ÁJ LOSZT TREK OV TÁJM|B2|🌀|Sorry I'm late, I lost track of time.
+in the nick of time|az utolsó pillanatban|IN DZÖ NIK OV TÁJM|B2|⌛|We arrived in the nick of time.
+a quarter of an hour|negyed óra|Ö KVÓRTER OV ÖN AUER|B2|🕒|I'll be there in a quarter of an hour.
+time is running out|fogy az idő|TÁJM IZ RANING AUT|B2|⏳|Hurry, time is running out.
+at the eleventh hour|az utolsó pillanatban|ET DZI ILEVÖNTH AUER|C1|⌛|They signed the deal at the eleventh hour.
+in the fullness of time|idővel, majd ha eljön az ideje|IN DZÖ FULNESZ OV TÁJM|C1|🌕|All will be revealed in the fullness of time.
+time is of the essence|az idő sürget|TÁJM IZ OV DZI ESZÖNSZ|C1|⏱️|Please hurry, time is of the essence.
+on borrowed time|kölcsönidőben|ON BORÓD TÁJM|C1|⏳|The old factory is living on borrowed time.
+behind the times|elmaradott|BIHÁJND DZÖ TÁJMZ|C1|🦕|My dad is a bit behind the times.
+ahead of its time|megelőzte korát|ÖHED OV ITSZ TÁJM|C1|🚀|The design was ahead of its time.
+in the dead of night|az éjszaka közepén|IN DZÖ DED OV NÁJT|C1|🌑|They left in the dead of night.
+for the time being|egyelőre|FOR DZÖ TÁJM BÍING|C1|⏸️|Let's leave it for the time being.
+round the clock|éjjel-nappali|RAUND DZÖ KLOK|C1|🕐|round-the-clock care
+the witching hour|éjfél, kísértetjárás ideje|DZÖ VICSING AUER|C1|🧙|The house was silent at the witching hour.
 `;

@@ -29,4 +29,33 @@ trainer|edző|TRÉJNER|A2|🧑‍🏫|My trainer is very strict.
 mat|matrac (tornához)|MET|A2|🧘|Bring your yoga mat.
 towel|törölköző|TAUÖL|A2|🧺|Don't forget your towel.
 bike|szobabicikli, bicikli|BÁJK|A2|🚲|I ride the exercise bike for twenty minutes.
+cardio|kardio|KÁRDIÓ|B2|❤️|I do cardio three times a week.
+dumbbell|kézisúlyzó|DAMBEL|B2|🏋️|Grab a pair of dumbbells.
+reps|ismétlések|REPSZ|B2|🔁|Do three sets of ten reps.
+stamina|állóképesség|SZTEMINÖ|B2|🏃|Running builds stamina.
+flexibility|hajlékonyság|FLEKSZIBILITI|B2|🧘|Yoga improves flexibility.
+spin|spinning|SZPIN|B2|🚴|I go to a spin class on Mondays.
+protein|fehérje|PRÓTÍN|B2|🥩|He drinks a protein shake after training.
+abs|hasizom|EBZ|B2|💪|These exercises are great for your abs.
+calorie|kalória|KELÖRI|B2|🔥|This workout burns 500 calories.
+plyometrics|plyometria|PLÁJÓMETRIKSZ|C1|🦘|Plyometrics improve explosive power.
+hypertrophy|izomnövekedés|HÁJPÖRTRÖFI|C1|💪|This programme focuses on hypertrophy.
+kettlebell|kettlebell|KETLBEL|C1|🏋️|Swing the kettlebell between your legs.
+deadlift|felhúzás|DEDLIFT|C1|🏋️|He can deadlift 200 kg.
+burpee|fekvőtámasz-felugrás|BÖRPÍ|C1|🤸|Do twenty burpees.
+lactic|tejsav-|LEKTIK|C1|🔥|I could feel the lactic acid in my legs.
+regimen|edzésrend, étrend|REDZSIMÖN|C1|📋|He follows a strict training regimen.
+endurance|kitartás, állóképesség|INDJÚRÖNSZ|C1|🏃|Marathon running requires endurance.
+plateau|elakadás (fejlődésben)|PLETÓ|C1|➖|I've hit a plateau in my training.
+mobility|mobilitás|MÓBILITI|C1|🧘|Mobility exercises help prevent injuries.
+run|fut|RAN|A1|🏃|I run every day.
+swim|úszik|SZVIM|A1|🏊|I swim on Mondays.
+strong|erős|SZTRONG|A1|💪|He is very strong.
+water|víz|VÓTER|A1|💧|Drink water.
+ball|labda|BÓL|A1|⚽|a big ball
+sport|sport|SZPORT|A1|🏅|I love sport.
+jump|ugrik|DZSAMP|A1|🦘|Jump ten times.
+fit|fitt|FIT|A1|🏋️|I want to be fit.
+bag|táska|BEG|A1|🎒|my gym bag
+ten|tíz|TEN|A1|🔟|ten minutes
 `;

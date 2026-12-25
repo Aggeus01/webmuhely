@@ -23,4 +23,33 @@ storage is full|megtelt a tárhely|SZTÓRIDZS IZ FUL|B1|📦|I can't take photos
 spam|kéretlen levél|SZPEM|B1|🗑️|Check your spam folder.
 two-factor authentication|kétlépcsős azonosítás|TÚ FEKTÖ ÓSZENTIKÉJSN|C1|🛡️|Turn on two-factor authentication.
 password|jelszó|PÁSZVÖRD|A2|🔑|I forgot my password.
+reboot|újraindít|RÍBÚT|B2|🔄|Try rebooting the router.
+troubleshoot|hibát elhárít|TRABLSÚT|B2|🛠️|Let's troubleshoot the problem.
+firmware|belső vezérlőprogram|FÖRMVER|B2|💾|Update the firmware.
+router|router|RÚTER|B2|📶|Unplug the router and plug it in again.
+driver|illesztőprogram|DRÁJVER|B2|🖨️|Install the printer driver.
+cache|gyorsítótár|KES|B2|🗃️|Clear the cache in your browser.
+frozen|lefagyott|FRÓZÖN|B2|🧊|The screen is frozen.
+settings|beállítások|SZETINGZ|B2|⚙️|Go to settings and turn on Wi-Fi.
+helpdesk|ügyfélszolgálat (informatikai)|HELPDESZK|B2|☎️|Call the helpdesk.
+patch|javítás (szoftver)|PECS|B2|🩹|Install the latest security patch.
+sandbox|homokozó (tesztkörnyezet)|SZENDBOKSZ|C1|🏖️|Test it in a sandbox first.
+debug|hibát keres|DÍBAG|C1|🐞|We need to debug the code.
+The system is down for maintenance.|A rendszer karbantartás miatt nem elérhető.|DZÖ SZISZTÖM IZ DAUN FOR MÉJNTÖNÖNSZ|C1|🛠️|Sorry, the system is down for maintenance.
+I'll escalate this to IT.|Továbbítom az informatikának.|ÁJL ESZKÖLÉJT DZISZ TU ÁJ TÍ|C1|⬆️|I'll escalate this to IT.
+Have you cleared your cache?|Törölted a gyorsítótárat?|HEV JU KLÍRD JOR KES|C1|🧹|Have you cleared your cache?
+It's a compatibility issue.|Kompatibilitási probléma.|ITSZ Ö KÖMPETIBILITI ISÚ|C1|🧩|It's a compatibility issue with the old version.
+Can you share your screen?|Megosztod a képernyőd?|KEN JU SER JOR SZKRÍN|C1|🖥️|Can you share your screen so I can see?
+Your session has expired.|A munkamenet lejárt.|JOR SZESÖN HEZ IKSZPÁJERD|C1|⏱️|Your session has expired. Please log in again.
+Try running it in safe mode.|Próbáld csökkentett módban futtatni.|TRÁJ RANING IT IN SZÉJF MÓD|C1|🛡️|Try running it in safe mode.
+It doesn't work.|Nem működik.|IT DAZNT VÖRK|A1|🚫|My phone doesn't work.
+Turn it off.|Kapcsold ki.|TÖRN IT OF|A1|📴|Turn it off and on again.
+Turn it on.|Kapcsold be.|TÖRN IT ON|A1|🔛|Turn it on, please.
+Click here.|Kattints ide.|KLIK HÍR|A1|🖱️|Click here to start.
+What's the Wi-Fi password?|Mi a wifijelszó?|VOTSZ DZÖ VÁJFÁJ PÁSZVÖRD|A1|📶|What's the Wi-Fi password?
+I need help.|Segítség kell.|ÁJ NÍD HELP|A1|🆘|I need help with my computer.
+My phone is broken.|Elromlott a telefonom.|MÁJ FÓN IZ BRÓKÖN|A1|📱|My phone is broken.
+Can you help me?|Tudsz segíteni?|KEN JU HELP MÍ|A1|🙋|Can you help me with this?
+It's very slow.|Nagyon lassú.|ITSZ VERI SZLÓ|A1|🐢|My computer is very slow.
+Press this button.|Nyomd meg ezt a gombot.|PRESZ DZISZ BATN|A1|🔘|Press this button.
 `;

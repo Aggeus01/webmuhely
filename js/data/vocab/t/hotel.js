@@ -42,4 +42,28 @@ cot|kiságy|KOT|B1|🛏️|Could we have a cot for the baby?
 balcony|erkély|BELKÖNI|A2|🌅|Our room has a balcony with a sea view.
 I'd like to check out.|Szeretnék kijelentkezni.|ÁJD LÁJK TU CSEK AUT|A2|🧳|Good morning, I'd like to check out.
 Can I pay the bill now?|Kifizethetem most a számlát?|KEN ÁJ PÉJ DZSE BIL NAU|A2|💳|Can I pay the bill now? We leave early.
+amenities|szolgáltatások, felszereltség|ÖMÍNITIZ|B2|🛎️|The hotel has excellent amenities.
+concierge|portás, concierge|KONSZIERZS|B2|🛎️|Ask the concierge to book a taxi.
+housekeeping|takarítószolgálat|HAUSZKÍPING|B2|🧹|Housekeeping cleaned the room.
+suite|lakosztály|SZVÍT|B2|🛏️|They stayed in the honeymoon suite.
+complimentary|ingyenes|KOMPLIMENTÖRI|B2|🎁|There's complimentary breakfast.
+turndown service|esti ágyazás|TÖRNDAUN SZÖRVISZ|C1|🛏️|The hotel offers a turndown service.
+bellhop|londiner|BELHOP|C1|🧳|The bellhop carried our bags.
+boutique hotel|butikhotel|BÚTÍK HÓTEL|C1|🏨|We stayed in a small boutique hotel.
+occupancy|kihasználtság|OKJUPÖNSZI|C1|📊|The hotel has 90% occupancy.
+upmarket|előkelő|APMÁRKIT|C1|💎|an upmarket hotel
+penthouse|tetőtéri lakosztály|PENTHAUSZ|C1|🌆|They booked the penthouse suite.
+overbook|túlfoglal|ÓVERBUK|C1|📅|The hotel had overbooked.
+sumptuous|pazar|SZAMPCSUÖSZ|C1|✨|a sumptuous breakfast buffet
+valet|parkolóinas|VELÉJ|C1|🚗|Valet parking is available.
+no-show|meg nem jelenés|NÓ SÓ|C1|🚫|They charge a fee for no-shows.
+room|szoba|RÚM|A1|🛏️|a double room
+key|kulcs|KÍ|A1|🔑|Here is your key.
+bed|ágy|BED|A1|🛏️|a big bed
+breakfast|reggeli|BREKFÖSZT|A1|🍳|Breakfast is at eight.
+night|éjszaka|NÁJT|A1|🌙|for two nights
+shower|zuhany|SAUER|A1|🚿|The shower is hot.
+towel|törölköző|TAUÖL|A1|🏖️|a clean towel
+TV|tévé|TÍ VÍ|A1|📺|The TV doesn't work.
+door|ajtó|DOR|A1|🚪|Close the door.
 `;

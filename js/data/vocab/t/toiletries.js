@@ -33,4 +33,26 @@ moisturiser|hidratáló krém|MOJSZCSÖRÁJZER|B1|🧴|Use a moisturiser after w
 mirror|tükör|MIRER|A2|🪞|Look in the mirror.
 cream|krém|KRÍM|A2|🧴|Put some cream on your hands.
 brush|kefe|BRAS|A2|🪥|Where's my brush?
+exfoliator|bőrradír|IKSZFÓLIÉJTER|B2|🧴|Use an exfoliator once a week.
+cleanser|arctisztító|KLENZER|B2|🧼|Wash your face with a gentle cleanser.
+toner|arctonik|TÓNER|B2|💧|Apply toner after cleansing.
+antiperspirant|izzadásgátló|ENTIPÖRSZPÖRÖNT|B2|🧴|This antiperspirant lasts 48 hours.
+mascara|szempillaspirál|MESZKÁRÖ|B2|👁️|She put on some mascara.
+foundation|alapozó|FAUNDÉJSÖN|B2|💄|This foundation is too dark.
+eyeliner|szemceruza|ÁJLÁJNER|B2|✏️|She wears black eyeliner.
+cotton wool|vatta|KOTÖN VUL|B2|☁️|Use cotton-wool to remove make-up.
+nail varnish|körömlakk|NÉJL VÁRNIS|B2|💅|She wore red nail-varnish.
+dry shampoo|szárazsampon|DRÁJ SEMPÚ|C1|💨|I use dry shampoo when I'm in a hurry.
+serum|szérum|SZÍRÖM|C1|💧|a vitamin C serum
+emollient|bőrpuhító|IMOLIÖNT|C1|🧴|an emollient cream
+astringent|összehúzó (szer)|ÖSZTRINDZSÖNT|C1|💧|an astringent toner
+pumice|habkő|PAMISZ|C1|🪨|Use pumice on rough skin.
+loofah|luffa szivacs|LÚFÖ|C1|🧽|a natural loofah
+talc|hintőpor|TELK|C1|🤍|a bottle of talc
+depilatory|szőrtelenítő|DIPILÖTÖRI|C1|🪒|depilatory cream
+cologne|kölni|KÖLÓN|C1|🌸|He wore expensive cologne.
+manicure|manikűr|MENIKJÚR|C1|💅|I had a manicure.
+bath|fürdőkád|BÁTH|A1|🛁|a hot bath
+shower|zuhany|SAUER|A1|🚿|a quick shower
+water|víz|VÓTER|A1|💧|hot water
 `;

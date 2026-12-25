@@ -44,4 +44,20 @@ See you soon!|Hamarosan találkozunk!|SZÍ JU SZÚN|A2|👋|See you soon! Love, 
 Write back soon.|Írj hamar.|RÁJT BEK SZÚN|A2|✍️|Write back soon and tell me your news.
 Love,|Szeretettel,|LAV|A2|❤️|Love, Grandma
 Dear Tom,|Kedves Tom!|DÍR TOM|A2|✉️|Dear Tom, thank you for your letter.
+Further to my previous email, ...|Előző e-mailemre hivatkozva ...|FÖRDZER TU MÁJ PRÍVIÖSZ ÍMÉJL|C1|📧|Further to my previous email, I attach the invoice.
+Please do not hesitate to contact me.|Kérem, forduljon hozzám bizalommal.|PLÍZ DU NOT HEZITÉJT TU KONTEKT MÍ|C1|📞|Please do not hesitate to contact me if you have questions.
+I am writing to enquire about ...|Azért írok, hogy érdeklődjek ...|ÁJ EM RÁJTING TU INKVÁJER ÖBAUT|C1|✍️|I am writing to enquire about the position.
+With reference to ...|Hivatkozással ...ra|VIDZ REFRÖNSZ TU|C1|🔗|With reference to your letter of 5 May, ...
+Please find enclosed ...|Mellékelten küldöm ...|PLÍZ FÁJND INKLÓZD|C1|📎|Please find enclosed my CV.
+I look forward to hearing from you.|Várom válaszát.|ÁJ LUK FORVÖRD TU HÍRING FROM JU|C1|📩|I look forward to hearing from you soon.
+Kindly note that ...|Kérjük, vegye figyelembe ...|KÁJNDLI NÓT DZET|C1|📝|Kindly note that our office will be closed on Friday.
+Dear Anna,|Kedves Anna!|DÍR ENÖ|A1|✉️|Dear Anna, how are you?
+How are you?|Hogy vagy?|HAU ÁR JU|A1|🙂|Hi Peter, how are you?
+Write soon!|Írj hamar!|RÁJT SZÚN|A1|✍️|Write soon!
+Hello!|Helló!|HELÓ|A1|👋|Hello! How are you?
+Thanks for your email.|Köszi az e-mailt.|THENKSZ FOR JOR ÍMÉJL|A1|📧|Thanks for your email.
+Bye for now,|Most ennyi,|BÁJ FOR NAU|A1|👋|Bye for now, Anna
+Here is my photo.|Itt a fényképem.|HÍR IZ MÁJ FÓTÓ|A1|📷|Here is my photo.
+I'm fine.|Jól vagyok.|ÁJM FÁJN|A1|🙂|I'm fine, thanks.
+Hi Tom,|Szia Tom!|HÁJ TOM|A1|👋|Hi Tom, thanks for the photos.
 `;

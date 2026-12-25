@@ -26,4 +26,28 @@ It'll all work out.|Minden rendbe jön.|ITL ÓL VÖRK AUT|B1|🌈|Don't worry, i
 I'm sure you'll be fine.|Biztos vagyok benne, hogy rendben leszel.|ÁJM SÚR JUL BÍ FÁJN|B1|🤗|It's only an exam. I'm sure you'll be fine.
 Try not to worry too much.|Próbálj nem túl sokat aggódni.|TRÁJ NOT TU VARI TÚ MACS|B1|🫂|Try not to worry too much about it.
 Don't cry.|Ne sírj.|DÓNT KRÁJ|A2|🫂|Don't cry, it's OK.
+I can only imagine how you feel.|El tudom képzelni, mit érzel.|ÁJ KEN ÓNLI IMEDZSIN HAU JU FÍL|B2|🫂|I can only imagine how you feel right now.
+My thoughts are with you.|Gondolatban veled vagyok.|MÁJ TÓTSZ ÁR VIDZ JU|B2|💭|My thoughts are with you and your family.
+It's perfectly normal to feel that way.|Teljesen normális, hogy így érzel.|ITSZ PÖRFIKTLI NORMÖL TU FÍL DZET VÉJ|B2|🙂|It's perfectly normal to feel that way.
+Don't be too hard on yourself.|Ne légy túl szigorú magadhoz.|DÓNT BÍ TÚ HÁRD ON JORSZELF|B2|💛|Don't be too hard on yourself, it was an accident.
+This too shall pass.|Ez is elmúlik.|DZISZ TÚ SEL PÁSZ|B2|🌅|I know it's hard, but this too shall pass.
+I'm truly sorry for your loss.|Őszinte részvétem.|ÁJM TRÚLI SZORI FOR JOR LOSZ|C1|🕯️|I'm truly sorry for your loss.
+Words can't express how sorry I am.|Szavakkal nem tudom kifejezni, mennyire sajnálom.|VÖRDZ KÁNT IKSZPRESZ HAU SZORI ÁJ EM|C1|💔|Words can't express how sorry I am.
+You've shown remarkable strength.|Rendkívüli erőt mutattál.|JUV SÓN RIMÁRKÖBL SZTRENGTH|C1|💪|You've shown remarkable strength this year.
+It's a lot to take in.|Ezt sok egyszerre feldolgozni.|ITSZ Ö LOT TU TÉJK IN|C1|🌊|I know, it's a lot to take in.
+Be gentle with yourself.|Légy elnéző magaddal.|BÍ DZSENTL VIDZ JORSZELF|C1|🌸|Be gentle with yourself, you've been through a lot.
+There's light at the end of the tunnel.|Van fény az alagút végén.|DZERZ LÁJT ET DZI END OV DZÖ TANL|C1|🔦|Keep going, there's light at the end of the tunnel.
+You can lean on me.|Számíthatsz rám.|JU KEN LÍN ON MÍ|C1|🫂|Whatever happens, you can lean on me.
+Time is a great healer.|Az idő mindent begyógyít.|TÁJM IZ Ö GRÉJT HÍLER|C1|⏳|It hurts now, but time is a great healer.
+It's okay not to be okay.|Rendben van, ha nem vagy rendben.|ITSZ ÓKÉJ NOT TU BÍ ÓKÉJ|C1|💛|Remember, it's okay not to be okay.
+Are you OK?|Jól vagy?|ÁR JU ÓKÉJ|A1|🤗|You look sad. Are you OK?
+I'm here.|Itt vagyok.|ÁJM HÍR|A1|🫂|Don't worry, I'm here.
+It's OK.|Semmi baj.|ITSZ ÓKÉJ|A1|👌|It's OK, it's not your fault.
+Poor you!|Szegénykém!|PÚR JU|A1|🥺|You're ill? Poor you!
+Can I help?|Segíthetek?|KEN ÁJ HELP|A1|🙋|You look sad. Can I help?
+Come here.|Gyere ide.|KAM HÍR|A1|🤗|Come here, give me a hug.
+Get well soon!|Jobbulást!|GET VEL SZÚN|A1|💐|Get well soon!
+Don't be sad.|Ne légy szomorú.|DÓNT BÍ SZED|A1|🙂|Don't be sad. I'm here.
+Have a hug.|Ölelj meg.|HEV Ö HAG|A1|🤗|Come here, have a hug.
+I'm sorry.|Sajnálom.|ÁJM SZORI|A1|😔|I'm sorry, Anna.
 `;

@@ -78,4 +78,11 @@ because of|... miatt|BIKOZ OV|A2|🔗|We stayed home because of the rain.
 first of all|először is|FÖRSZT OV ÓL|A2|1️⃣|First of all, thank you for coming.
 secondly|másodszor|SZEKÖNDLI|A2|2️⃣|Firstly, it is cheap. Secondly, it is fast.
 either|sem (tagadásban), is|ÁJDZER|A2|🔁|I don't like it either.
+notwithstanding the fact that|annak ellenére, hogy|NOTVIDZSZTENDING DZÖ FEKT DZET|C1|🔗|Notwithstanding the fact that it rained, we had fun.
+in the event that|abban az esetben, ha|IN DZI IVENT DZET|C1|❓|In the event that the flight is cancelled, call me.
+lest|nehogy|LESZT|C1|⚠️|He wrote it down lest he forget.
+hence why|ezért is|HENSZ VÁJ|C1|➡️|I was ill, hence why I didn't come.
+heretofore|ez idáig|HÍRTUFOR|C1|📜|a heretofore unknown fact
+insofar as|amennyiben|INSZÓFÁR EZ|C1|📏|Insofar as I know, it's true.
+thereby|ezáltal|DZERBÁJ|C1|➡️|He resigned, thereby avoiding a scandal.
 `;

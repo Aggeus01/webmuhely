@@ -49,4 +49,23 @@ road|út|RÓD|A2|🛣️|The road is very busy.
 stop|megáll|SZTOP|A2|🛑|Stop at the red light.
 turn|fordul|TÖRN|A2|↪️|Turn left at the corner.
 fast|gyors|FÁSZT|A2|🏎️|Don't drive too fast.
+aquaplaning|vízen csúszás|EKVÖPLÉJNING|C1|💦|Slow down in heavy rain to avoid aquaplaning.
+tailgate|szorosan követ|TÉJLGÉJT|C1|🚗|The driver behind was tailgating me.
+hard shoulder|leállósáv|HÁRD SÓLDER|C1|🛣️|We stopped on the hard shoulder.
+rubbernecking|bámészkodás (balesetnél)|RABERNEKING|C1|👀|Rubbernecking caused a traffic jam.
+road rage|közúti agresszió|RÓD RÉJDZS|C1|😡|He was arrested for road rage.
+gridlock|teljes forgalmi dugó|GRIDLOK|C1|🚦|The city centre was in gridlock.
+blind spot|holttér|BLÁJND SZPOT|C1|👁️|Check your blind spot before changing lanes.
+skid|megcsúszik|SZKID|C1|🛞|The car skidded on the ice.
+jaywalking|szabálytalan átkelés|DZSÉJVÓKING|C1|🚶|Jaywalking is illegal in some cities.
+write-off|totálkár|RÁJT OF|C1|💥|The car was a write-off.
+chicane|sikán|SIKÉJN|C1|🏎️|Slow down before the chicane.
+bus|busz|BASZ|A1|🚌|I go by bus.
+taxi|taxi|TEKSZI|A1|🚕|Call a taxi.
+left|bal|LEFT|A1|⬅️|Turn left.
+right|jobb|RÁJT|A1|➡️|Turn right.
+go|megy|GÓ|A1|🟢|Green means go.
+car park|parkoló|KÁR PÁRK|A1|🅿️|The car park is full.
+slow|lassú|SZLÓ|A1|🐢|Slow down!
+red|piros|RED|A1|🔴|Stop at red.
 `;

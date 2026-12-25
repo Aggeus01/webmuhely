@@ -28,4 +28,32 @@ queue|sorban állás, sor|KJÚ|A2|🧍|Always wait in the queue!
 football|foci|FUTBÓL|A2|⚽|Football is very popular in England.
 weather|időjárás|VEDZER|A2|🌦️|British people love to talk about the weather.
 bus|busz|BASZ|A2|🚌|London buses are red.
+banter|ugratás|BENTER|B2|😄|British humour is full of banter.
+fortnightly|kéthetente|FORTNÁJTLI|B2|📆|The bins are collected fortnightly.
+chippy|halsütöde|CSIPI|B2|🐟|Let's get fish and chips from the chippy.
+bloke|pasas|BLÓK|B2|🧔|He's a nice bloke.
+cuppa|egy csésze tea|KAPÖ|B2|🍵|Fancy a cuppa?
+quid|font (szleng)|KVID|B2|💷|It cost me twenty quid.
+knackered|hulla fáradt|NEKERD|B2|😴|I'm absolutely knackered.
+gobsmacked|teljesen ledöbbent|GOBSZMEKT|B2|😲|I was gobsmacked when I heard.
+stiff upper lip|rezzenéstelen arc|SZTIF APER LIP|C1|😐|keep a stiff upper lip
+Burns Night|Burns-est (skót ünnep)|BÖRNZ NÁJT|C1|🏴|We eat haggis on Burns Night.
+Hogmanay|szilveszter (skót)|HOGMÖNÉJ|C1|🎆|Edinburgh celebrates Hogmanay.
+chuffed|nagyon elégedett|CSAFT|C1|😊|I'm chuffed to bits.
+skint|leégett (pénztelen)|SZKINT|C1|💸|I'm skint until payday.
+gutted|csalódott|GATID|C1|😞|I was gutted when we lost.
+naff|ciki, gagyi|NEF|C1|🙄|That jumper is a bit naff.
+cheeky|szemtelen|CSÍKI|C1|😜|a cheeky grin
+faff|szöszmötöl|FEF|C1|🌀|Stop faffing about!
+quango|félállami szerv|KVENGÓ|C1|🏛️|another government quango
+London|London|LANDÖN|A1|🇬🇧|the capital, London
+red bus|piros busz|RED BASZ|A1|🚌|a red bus in London
+the Queen|a királynő|DZÖ KVÍN|A1|👸|the Queen
+fish and chips|hal sült krumplival|FIS END CSIPSZ|A1|🐟|We eat fish and chips.
+rain|eső|RÉJN|A1|🌧️|It rains a lot.
+umbrella|esernyő|AMBRELÖ|A1|☂️|Take an umbrella.
+cup of tea|csésze tea|KAP OV TÍ|A1|☕|a nice cup of tea
+milk|tej|MILK|A1|🥛|tea with milk
+Christmas|karácsony|KRISZMÖSZ|A1|🎄|Christmas in England
+king|király|KING|A1|👑|the King
 `;

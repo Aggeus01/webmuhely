@@ -32,4 +32,31 @@ medicine|gyógyszer|MEDSZIN|A2|💊|Take this medicine twice a day.
 pills|tabletták|PILZ|A2|💊|I need some pills for my headache.
 headache|fejfájás|HEDÉJK|A2|🤕|I've got a terrible headache.
 cough|köhögés|KOF|A2|😷|Have you got anything for a cough?
+dosage|adagolás|DÓSZIDZS|B2|💊|Don't exceed the recommended dosage.
+side-effect|mellékhatás|SZÁJD IFEKT|B2|⚠️|Drowsiness is a common side-effect.
+antihistamine|antihisztamin|ENTIHISZTÖMÍN|B2|🤧|Take an antihistamine for hay fever.
+inhaler|inhalátor|INHÉJLER|B2|🫁|He always carries his inhaler.
+lozenge|szopogatós tabletta|LOZINDZS|B2|🍬|These lozenges are good for a sore throat.
+over-the-counter|vény nélkül kapható|ÓVER DZÖ KAUNTER|B2|🏪|You can buy it over-the-counter.
+generic|generikus|DZSENERIK|B2|💊|The generic version is cheaper.
+pharmacology|gyógyszertan|FÁRMÖKOLÖDZSI|C1|🔬|She studied pharmacology.
+placebo|placebo|PLÖSZÍBÓ|C1|💊|The patients were given a placebo.
+dispense|kiad (gyógyszert)|DISZPENSZ|C1|🏥|Pharmacists dispense medicine.
+sedative|nyugtató|SZEDÖTIV|C1|😴|The doctor gave her a sedative.
+analgesic|fájdalomcsillapító|ENÖLDZSÍZIK|C1|💊|a mild analgesic
+contraceptive|fogamzásgátló|KONTRÖSZEPTIV|C1|💊|oral contraceptives
+expectorant|köptető|IKSZPEKTÖRÖNT|C1|🍯|a cough expectorant
+efficacy|hatásosság|EFIKÖSZI|C1|📈|The efficacy of the drug was proven.
+dosage form|gyógyszerforma|DÓSZIDZS FORM|C1|💊|Tablets are a common dosage form.
+interaction|kölcsönhatás|INTERÖKSÖN|C1|⚠️|Check for drug interactions.
+pill|tabletta|PIL|A1|💊|Take one pill.
+water|víz|VÓTER|A1|💧|with water
+ill|beteg|IL|A1|🤒|I'm ill.
+cold|nátha|KÓLD|A1|🤧|I have a cold.
+day|nap|DÉJ|A1|📅|three times a day
+open|nyitva|ÓPÖN|A1|🔓|The pharmacy is open.
+child|gyerek|CSÁJLD|A1|🧒|for children
+help|segít|HELP|A1|🤝|Can you help me?
+cream for skin|bőrkrém|KRÍM FOR SZKIN|A1|🧴|cream for dry skin
+sick|beteg|SZIK|A1|🤒|I feel sick.
 `;

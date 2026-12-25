@@ -23,4 +23,31 @@ hair gel|hajzselé|HER DZSEL|B1|🧴|He uses too much hair gel.
 It looks great, thank you.|Nagyon jól néz ki, köszönöm.|IT LUKSZ GRÉJT TENK JÚ|A2|😊|Wow, it looks great, thank you.
 barber|férfifodrász, borbély|BÁRBÖ|B1|💈|I go to the barber once a month.
 haircut|hajvágás|HERKAT|A2|💇|I need a haircut.
+bob|bubifrizura|BOB|B2|💇|She had her hair cut into a bob.
+perm|dauer|PÖRM|B2|🌀|My mum had a perm in the 80s.
+dye|hajfesték, fest|DÁJ|B2|🎨|She dyed her hair red.
+dandruff|korpa|DENDRAF|B2|❄️|This shampoo is good for dandruff.
+ponytail|lófarok|PÓNITÉJL|B2|👱‍♀️|She wears her hair in a ponytail.
+bald|kopasz|BÓLD|B2|👨‍🦲|He went bald in his thirties.
+stylist|fodrász, stylist|SZTÁJLISZT|B2|💇|My stylist recommended a shorter cut.
+balayage|balayage (festési technika)|BELÖJÁZS|C1|🎨|I'd like a balayage, please.
+undercut|oldalt felnyírt frizura|ANDERKAT|C1|💈|He has an undercut.
+keratin|keratin|KERÖTIN|C1|✨|She had a keratin treatment.
+frizzy|göndör, szöszös|FRIZI|C1|🌀|Humidity makes my hair frizzy.
+tousled|kócos|TAUZLD|C1|💇|He had tousled hair.
+coiffure|frizura|KVÁFJÚR|C1|👸|She had an elaborate coiffure.
+cowlick|forgó (hajban)|KAULIK|C1|🐄|He has a cowlick at the front.
+lowlights|sötétebb tincsek|LÓLÁJTSZ|C1|🎨|She added some lowlights.
+thinning|ritkuló|TINING|C1|👨‍🦲|His hair is thinning.
+pomade|hajzselé, pomádé|PÖMÉJD|C1|💈|He styles his hair with pomade.
+hair|haj|HER|A1|💇|long hair
+cut|vág|KAT|A1|✂️|Cut my hair, please.
+short|rövid|SÓRT|A1|📏|short hair
+long|hosszú|LONG|A1|💁|long hair
+wash|mos|VOS|A1|🚿|Wash my hair, please.
+brown|barna|BRAUN|A1|🟤|brown hair
+blonde|szőke|BLOND|A1|👱|blonde hair
+comb|fésű|KÓM|A1|🪮|a small comb
+mirror|tükör|MIRER|A1|🪞|Look in the mirror.
+black|fekete|BLEK|A1|⚫|black hair
 `;
