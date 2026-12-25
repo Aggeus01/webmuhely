@@ -232,4 +232,102 @@ well-built|jó felépítésű|VEL BILT|B2|💪|a well-built man
 middle-aged|középkorú|MIDL ÉJDZSD|B1|🧑|a middle-aged woman
 youthful|fiatalos|JÚTHFUL|B2|🧒|a youthful face
 shoulder-length|vállig érő|SÓLDER LENGTH|B1|💇|shoulder-length hair
+abundant|bőséges|ÖBANDÖNT|C1|🌾|abundant fruit
+accessible|elérhető, hozzáférhető|ÖKSZESZIBL|B2|♿|easily accessible by bus
+affordable|megfizethető|ÖFORDÖBL|B1|💷|affordable housing
+alarming|riasztó|ÖLÁRMING|B2|🚨|an alarming rise in prices
+appalling|borzalmas|ÖPÓLING|C1|😖|appalling weather
+apparent|nyilvánvaló|ÖPERÖNT|C1|👀|for no apparent reason
+authentic|eredeti, hiteles|ÓTHENTIK|B2|✅|authentic Italian food
+bizarre|bizarr, furcsa|BIZÁR|B2|🦄|a bizarre story
+bland|ízetlen|BLEND|B2|🥣|bland food
+bleak|sivár|BLÍK|C1|🌫️|a bleak future
+breathtaking|lélegzetelállító|BRETHTÉJKING|B2|🏔️|a breathtaking view
+brittle|rideg, törékeny|BRITL|C1|🦴|brittle bones
+bulky|terjedelmes|BALKI|B2|📦|a bulky parcel
+chaotic|kaotikus|KÉJOTIK|B2|🌪️|a chaotic morning
+coarse|durva (anyag)|KORSZ|C1|🧱|coarse sand
+compact|kompakt, tömör|KOMPEKT|B2|📱|a compact car
+complex|összetett|KOMPLEKSZ|B2|🧩|a complex problem
+conspicuous|feltűnő|KÖNSZPIKJUÖSZ|C1|🔴|a conspicuous red hat
+crisp|ropogós|KRISZP|B2|🍏|a crisp apple
+crude|nyers, durva|KRÚD|C1|🪨|crude oil
+damp|nyirkos|DEMP|B1|💧|a damp towel
+delicate|kényes, finom|DELIKÖT|B2|🌸|a delicate flower
+dense|sűrű|DENSZ|B2|🌳|a dense forest
+desolate|kietlen|DESZÖLÖT|C1|🏜️|a desolate landscape
+distinct|határozott, elkülönülő|DISZTINKT|C1|🔍|a distinct smell
+durable|tartós|DJÚRÖBL|B2|🪨|durable material
+eerie|hátborzongató|ÍRI|C1|👻|an eerie silence
+elaborate|kidolgozott, bonyolult|ILEBÖRÖT|C1|🌀|an elaborate plan
+faint|halvány|FÉJNT|B2|🌫️|a faint smell
+feeble|gyenge, erőtlen|FÍBL|C1|🥀|a feeble excuse
+fertile|termékeny|FÖRTÁJL|C1|🌱|fertile soil
+fierce|heves, vad|FÍRSZ|B2|🐯|a fierce dog
+flimsy|vékony, gyenge|FLIMZI|C1|📄|a flimsy box
+fluffy|pihe-puha|FLAFI|B1|☁️|a fluffy towel
+foul|bűzös, undorító|FAUL|C1|🦨|a foul smell
+gloomy|borongós|GLÚMI|B2|☁️|a gloomy day
+grim|komor, zord|GRIM|C1|😐|grim news
+gritty|homokos; kemény (valósághű)|GRITI|C1|🎬|a gritty drama
+hazy|párás, ködös|HÉJZI|B2|🌫️|a hazy morning
+hectic|zsúfolt, rohanós|HEKTIK|B2|🏃|a hectic week
+hefty|tetemes, súlyos|HEFTI|C1|🏋️|a hefty bill
+humid|párás|HJÚMID|B1|💦|hot and humid
+idyllic|idilli|IDILIK|C1|🏡|an idyllic village
+immense|óriási|IMENSZ|B2|🐋|immense pressure
+impeccable|kifogástalan|IMPEKÖBL|C1|✨|impeccable manners
+lavish|fényűző|LEVIS|C1|💎|a lavish party
+lush|buja, dús|LAS|C1|🌿|lush green hills
+luxurious|luxus, fényűző|LAGZSÚRIÖSZ|B2|🛁|a luxurious hotel
+magnificent|pompás|MEGNIFISZÖNT|B2|🏰|a magnificent palace
+majestic|fenséges|MÖDZSESZTIK|C1|🦁|majestic mountains
+meagre|szegényes|MÍGER|C1|🥣|a meagre meal
+mediocre|középszerű|MÍDIÓKER|C1|😐|a mediocre film
+minute|parányi|MÁJNJÚT|C1|🔬|minute details
+moist|nedves (kellemesen)|MOJSZT|B2|🍰|a moist cake
+monotonous|egyhangú|MÖNOTÖNÖSZ|C1|😴|a monotonous job
+murky|zavaros, sötét|MÖRKI|C1|🌊|murky water
+mysterious|rejtélyes|MISZTÍRIÖSZ|B1|🕵️|a mysterious stranger
+opaque|átlátszatlan|ÓPÉJK|C1|🧱|opaque glass
+ornate|díszes|ORNÉJT|C1|🏛️|an ornate ceiling
+picturesque|festői|PIKCSERESZK|B2|🏞️|a picturesque village
+pristine|érintetlen, makulátlan|PRISZTÍN|C1|🏝️|pristine beaches
+quaint|különös, régies (bájos)|KVÉJNT|C1|🏘️|a quaint old shop
+radiant|sugárzó|RÉJDIÖNT|C1|☀️|a radiant smile
+rickety|rozoga|RIKITI|C1|🪑|a rickety old chair
+ripe|érett|RÁJP|B1|🍌|ripe bananas
+robust|erős, robusztus|RÓBASZT|C1|💪|a robust system
+rotten|rothadt|ROTN|B1|🍎|a rotten apple
+rough|durva, érdes|RAF|B1|🪵|rough skin
+rustic|rusztikus|RASZTIK|C1|🪵|a rustic kitchen
+scenic|festői (tájú)|SZÍNIK|B2|🏞️|a scenic route
+secluded|félreeső|SZIKLÚDID|C1|🏡|a secluded beach
+shallow|sekély|SELÓ|B1|🏊|shallow water
+sheer|meredek; puszta|SÍR|C1|🧗|a sheer cliff
+shimmering|csillogó|SIMERING|C1|✨|a shimmering lake
+silky|selymes|SZILKI|B2|🧣|silky hair
+slimy|nyálkás|SZLÁJMI|B2|🐌|a slimy snail
+sloppy|hanyag|SZLOPI|C1|🙄|sloppy work
+soggy|ázott, szottyos|SZOGI|C1|🥪|a soggy sandwich
+sparse|gyér|SZPÁRSZ|C1|🌵|sparse vegetation
+spacious|tágas|SZPÉJSÖSZ|B2|🏠|a spacious flat
+spectacular|látványos|SZPEKTEKJULER|B2|🎆|a spectacular show
+splendid|pompás|SZPLENDID|B2|🌟|a splendid idea
+stale|állott|SZTÉJL|B2|🍞|stale bread
+steep|meredek|SZTÍP|B1|⛰️|a steep hill
+sticky|ragacsos|SZTIKI|B1|🍯|sticky fingers
+stiff|merev|SZTIF|B2|🧍|a stiff neck
+stunning|lenyűgöző|SZTANING|B2|😍|a stunning view
+subtle|finom, árnyalt|SZATL|C1|🎨|a subtle difference
+tacky|giccses|TEKI|C1|🎄|tacky decorations
+tedious|fárasztó, unalmas|TÍDIÖSZ|C1|😩|a tedious task
+tender|puha, gyengéd|TENDER|B2|🥩|tender meat
+tranquil|nyugodt, csendes|TRENKVIL|C1|🧘|a tranquil garden
+trendy|divatos|TRENDI|B1|🕶️|a trendy café
+vibrant|élénk|VÁJBRÖNT|C1|🎨|vibrant colours
+vivid|élénk|VIVID|B2|🌈|a vivid dream
+weird|furcsa|VÍRD|B1|👽|a weird noise
+wobbly|billegő|VOBLI|B2|🪑|a wobbly table
+worn-out|elnyűtt|VORN AUT|B2|👟|worn-out shoes
 `;

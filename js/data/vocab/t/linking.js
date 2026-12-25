@@ -85,4 +85,36 @@ hence why|ezért is|HENSZ VÁJ|C1|➡️|I was ill, hence why I didn't come.
 heretofore|ez idáig|HÍRTUFOR|C1|📜|a heretofore unknown fact
 insofar as|amennyiben|INSZÓFÁR EZ|C1|📏|Insofar as I know, it's true.
 thereby|ezáltal|DZERBÁJ|C1|➡️|He resigned, thereby avoiding a scandal.
+though|bár; mégis|DZÓ|B2|↔️|It's cold. I like it, though.
+on the contrary|éppen ellenkezőleg|ON DZÖ KONTRÖRI|B2|🔄|On the contrary, I loved it.
+conversely|fordítva|KONVÖRSZLI|C1|🔁|Conversely, prices fell.
+yet|mégis|JET|B2|⚖️|It's simple, yet effective.
+due to|miatt|DJÚ TU|B2|➡️|The train was late due to snow.
+owing to|következtében|ÓING TU|C1|➡️|owing to bad weather
+thanks to|köszönhetően|THENKSZ TU|B1|🙏|thanks to your help
+so as to|azért, hogy|SZÓ EZ TU|C1|🎯|He left early so as to catch the train.
+even if|még ha|ÍVÖN IF|B1|🤷|I'll go even if it rains.
+what is more|ráadásul|VOT IZ MOR|B2|➕|What is more, it's cheap.
+firstly|először is|FÖRSZTLI|B1|1️⃣|Firstly, let me thank you.
+lastly|végül|LÁSZTLI|B1|🔚|Lastly, check your answers.
+to begin with|először is|TU BIGIN VIDZ|B1|▶️|To begin with, it's too expensive.
+in summary|összefoglalva|IN SZAMÖRI|B2|📝|In summary, it was a success.
+overall|összességében|ÓVERÓL|B2|🌐|Overall, I liked it.
+for instance|például|FOR INSZTÖNSZ|B1|👉|for instance, apples
+namely|mégpedig|NÉJMLI|C1|🎯|two countries, namely Spain and Italy
+that is to say|azaz|DZET IZ TU SZÉJ|C1|💬|next month, that is to say June
+to put it another way|másképp fogalmazva|TU PUT IT ÖNADZER VÉJ|C1|🔄|To put it another way, we failed.
+indeed|valóban|INDÍD|B2|✅|It was indeed a mistake.
+in particular|különösen|IN PÖRTIKJULER|B2|🎯|I like fruit, apples in particular.
+likewise|hasonlóképpen|LÁJKVÁJZ|C1|🟰|Likewise, the second group improved.
+in the same way|ugyanígy|IN DZÖ SZÉJM VÉJ|B2|🟰|In the same way, ...
+meanwhile|közben|MÍNVÁJL|B2|⏳|Meanwhile, Anna was cooking.
+in the meantime|addig is|IN DZÖ MÍNTÁJM|B2|⏳|In the meantime, have a coffee.
+at the same time|ugyanakkor|ET DZÖ SZÉJM TÁJM|B1|⏱️|It's cheap; at the same time, it's good.
+given that|tekintve, hogy|GIVN DZET|C1|📌|Given that it's late, let's go.
+regarding|illetően|RIGÁRDING|B2|📋|regarding your email
+as for|ami ...-t illeti|EZ FOR|B2|👉|As for me, I'm staying.
+in terms of|szempontjából|IN TÖRMZ OV|C1|📏|in terms of price
+except for|kivéve|IKSZEPT FOR|B1|🚫|everyone except for Tom
+rather than|ahelyett, hogy|RÁDZER DZEN|B2|🔀|I'll walk rather than take the bus.
 `;
