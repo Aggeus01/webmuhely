@@ -338,6 +338,18 @@ export const VOCAB_GROUPS = [
         { id: 'grief', name: 'Gyász, részvét', emoji: '🕯️' },
         { id: 'communication', name: 'Kommunikáció, beszélgetés', emoji: '💬' },
     ] },
+    { group: 'Természet részletesen', items: [
+        { id: 'trees', name: 'Fák, erdő', emoji: '🌳' },
+        { id: 'flowers', name: 'Virágok, növények', emoji: '🌸' },
+        { id: 'insects', name: 'Rovarok, bogarak', emoji: '🐞' },
+        { id: 'birds', name: 'Madarak', emoji: '🐦' },
+        { id: 'marinelife', name: 'Tengeri élővilág', emoji: '🐙' },
+        { id: 'reptiles', name: 'Hüllők, kétéltűek', emoji: '🦎' },
+        { id: 'rivers', name: 'Folyók, tavak', emoji: '🏞️' },
+        { id: 'desert', name: 'Sivatag, szavanna', emoji: '🏜️' },
+        { id: 'landforms', name: 'Tájformák, hegyek', emoji: '⛰️' },
+        { id: 'sky', name: 'Égbolt, csillagok, évszakok', emoji: '🌌' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
