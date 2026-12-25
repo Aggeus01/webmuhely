@@ -30,4 +30,14 @@ angry with|haragszik valakire|ENGRI VIDZ|A2|😠|Mum is angry with me.
 dependent on|függ valamitől|DIPENDÖNT ON|B2|🔗|The price is dependent on the season.
 critical of|kritikus valamivel szemben|KRITIKL OV|B2|🗯️|He was critical of the decision.
 indifferent to|közömbös valami iránt|INDIFRÖNT TU|B2|😐|She seemed indifferent to the news.
+oblivious to|nem tud róla, nem vesz tudomást|ÖBLIVIÖSZ TU|C1|🙈|He was oblivious to the danger.
+conducive to|kedvez valaminek|KÖNDJÚSZIV TU|C1|🌱|The noise isn't conducive to studying.
+tantamount to|egyenértékű valamivel|TENTÖMAUNT TU|C1|🟰|His silence was tantamount to a confession.
+prone to|hajlamos valamire|PRÓN TU|C1|⚠️|He's prone to headaches.
+averse to|idegenkedik valamitől|ÖVÖRSZ TU|C1|🙅|I'm not averse to a bit of risk.
+devoid of|nélkülöz, mentes|DIVOJD OV|C1|🕳️|The room was devoid of furniture.
+indicative of|jellemző, utaló|INDIKÖTIV OV|C1|📈|This is indicative of a wider problem.
+susceptible to|fogékony valamire|SZÖSZEPTIBL TU|C1|🦠|Children are susceptible to infections.
+commensurate with|arányos valamivel|KÖMENSERÖT VIDZ|C1|⚖️|Salary will be commensurate with experience.
+fraught with|tele van (veszéllyel)|FRÓT VIDZ|C1|⚠️|The journey was fraught with danger.
 `;

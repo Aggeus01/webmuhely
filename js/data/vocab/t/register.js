@@ -39,4 +39,9 @@ gonna → going to|fogok (beszélt) → fogok|GONÖ → GÓING TU|A2|➡️|I'm 
 wanna → want to|akarok (beszélt) → akarok|VONÖ → VONT TU|A2|🙋|I want to ask a question.
 OK → all right|oké → rendben|ÓKÉJ → ÓL RÁJT|A2|👌|All right, I'll do it.
 loads of → a lot of|rengeteg → sok|LÓDZ OV → Ö LOT OV|A2|📦|We have a lot of work.
+commence → begin|megkezd|KÖMENSZ → BIGIN|C1|▶️|The meeting will commence at nine.
+endeavour → try|igyekszik|INDEVER → TRÁJ|C1|💪|We will endeavour to reply within 24 hours.
+reside → live|lakik|RIZÁJD → LIV|C1|🏠|Where do you currently reside?
+ascertain → find out|megállapít|ESZERTÉJN → FÁJND AUT|C1|🔍|We need to ascertain the facts.
+deem → consider|ítél, tart|DÍM → KÖNSZIDER|C1|⚖️|Do whatever you deem necessary.
 `;

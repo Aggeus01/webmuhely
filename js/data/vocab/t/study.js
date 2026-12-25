@@ -40,4 +40,13 @@ mnemonic|emlékeztető, memoriter-segéd|NIMONIK|B2|🧠|Use a mnemonic to remem
 syllabus|tananyag|SZILÖBÖSZ|B2|📋|Check the syllabus for the exam topics.
 outline|vázlat|AUTLÁJN|B2|📝|Write an outline before your essay.
 revision|ismétlés (vizsgára)|RIVIZSÖN|B2|📚|I need to do some revision.
+metacognition|metakogníció|METÖKOGNISÖN|C1|🧠|Metacognition helps you learn better.
+spaced repetition|időközönkénti ismétlés|SZPÉJSZT REPITISÖN|C1|🔁|Spaced repetition is great for vocabulary.
+plagiarism|plágium|PLÉJDZSÖRIZM|C1|🚫|Plagiarism is taken very seriously.
+bibliography|irodalomjegyzék|BIBLIOGRÖFI|C1|📚|Add a bibliography at the end.
+citation|hivatkozás|SZÁJTÉJSÖN|C1|❝|Every citation needs a page number.
+synopsis|szinopszis|SZINOPSZISZ|C1|📝|Write a short synopsis.
+erudite|művelt, tudós|ERUDÁJT|C1|🎓|an erudite professor
+glossary|szójegyzék|GLOSZÖRI|C1|📖|Check the glossary.
+digest|feldolgoz (tudást)|DÁJDZSESZT|C1|🧠|It takes time to digest the information.
 `;

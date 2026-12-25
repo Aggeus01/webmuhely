@@ -38,4 +38,14 @@ relocate|áttelepül|RÍLÓKÉJT|B2|🚚|The company relocated to Vienna.
 downsize|kisebbre költözik|DAUNSZÁJZ|B2|🏠|After the kids left, they downsized.
 inventory|leltár|INVÖNTÖRI|B2|📋|The landlord made an inventory of the furniture.
 sublet|albérletbe kiad|SZABLET|B2|🔑|We sublet our flat for the summer.
+upheaval|felfordulás|APHÍVÖL|C1|🌪️|Moving house is a huge upheaval.
+uproot|gyökereitől elszakít|APRÚT|C1|🌳|We didn't want to uproot the children.
+conveyancing|ingatlan-átruházás|KÖNVÉJÖNSZING|C1|📜|The solicitor handled the conveyancing.
+completion|adásvétel lezárása|KÖMPLÍSÖN|C1|✅|Completion is on Friday.
+gazump|felülígér|GÖZAMP|C1|💸|We were gazumped at the last minute.
+chattels|ingóságok|CSETLZ|C1|🪑|The chattels are not included in the sale.
+freehold|tulajdonjog (teljes)|FRÍHÓLD|C1|🏡|They bought the freehold.
+leasehold|bérleti jog|LÍSZHÓLD|C1|📜|It's a leasehold flat.
+surveyor|felmérő|SZÖRVÉJER|C1|📋|The surveyor found subsidence.
+transient|átmeneti|TRENZIÖNT|C1|🧳|a transient population
 `;

@@ -47,4 +47,14 @@ concierge|portás, concierge|KONSZIERZS|B2|🛎️|Ask the concierge to book a t
 housekeeping|takarítószolgálat|HAUSZKÍPING|B2|🧹|Housekeeping cleaned the room.
 suite|lakosztály|SZVÍT|B2|🛏️|They stayed in the honeymoon suite.
 complimentary|ingyenes|KOMPLIMENTÖRI|B2|🎁|There's complimentary breakfast.
+turndown service|esti ágyazás|TÖRNDAUN SZÖRVISZ|C1|🛏️|The hotel offers a turndown service.
+bellhop|londiner|BELHOP|C1|🧳|The bellhop carried our bags.
+boutique hotel|butikhotel|BÚTÍK HÓTEL|C1|🏨|We stayed in a small boutique hotel.
+occupancy|kihasználtság|OKJUPÖNSZI|C1|📊|The hotel has 90% occupancy.
+upmarket|előkelő|APMÁRKIT|C1|💎|an upmarket hotel
+penthouse|tetőtéri lakosztály|PENTHAUSZ|C1|🌆|They booked the penthouse suite.
+overbook|túlfoglal|ÓVERBUK|C1|📅|The hotel had overbooked.
+sumptuous|pazar|SZAMPCSUÖSZ|C1|✨|a sumptuous breakfast buffet
+valet|parkolóinas|VELÉJ|C1|🚗|Valet parking is available.
+no-show|meg nem jelenés|NÓ SÓ|C1|🚫|They charge a fee for no-shows.
 `;

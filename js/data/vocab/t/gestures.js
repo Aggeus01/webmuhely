@@ -63,4 +63,8 @@ shake hands|kezet fog|SÉJK HENDZ|A2|🤝|They shook hands and smiled.
 look away|elnéz, félrenéz|LUK ÖVÉJ|A2|🙈|She looked away when he smiled.
 point at|rámutat|POJNT ET|A2|👉|Don't point at people.
 kiss|megpuszil|KISZ|A2|😘|She kissed her mum goodbye.
+gesticulate|gesztikulál|DZSESZTIKJULÉJT|C1|🙌|He gesticulated wildly.
+nudge|meglök (könyökkel)|NADZS|C1|👈|She nudged me to stop talking.
+smirk|önelégülten mosolyog|SZMÖRK|C1|😏|He smirked when I fell.
+glower|komoran néz|GLAUER|C1|😠|She glowered at him across the room.
 `;

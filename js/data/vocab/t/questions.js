@@ -44,4 +44,14 @@ Has it ever occurred to you that ...?|Eszedbe jutott már, hogy ...?|HEZ IT EVER
 Why on earth ...?|Mi a csudáért ...?|VÁJ ON ÖRTH|B2|😲|Why on earth did you do that?
 How would you go about ...?|Hogy fognál hozzá ...hoz?|HAU VUD JU GÓ ÖBAUT|B2|🛠️|How would you go about finding a flat?
 What's it got to do with ...?|Mi köze ehhez ...nak?|VOTSZ IT GOT TU DU VIDZ|B2|❓|What's it got to do with you?
+What prompted you to ...?|Mi késztetett arra, hogy ...?|VOT PROMPTID JU TU|C1|💡|What prompted you to change careers?
+Would you care to elaborate?|Kifejtené bővebben?|VUD JU KER TU ILEBÖRÉJT|C1|🗣️|Would you care to elaborate on that?
+What do you make of ...?|Mit gondolsz ...ról?|VOT DU JU MÉJK OV|C1|🤔|What do you make of the new boss?
+How do you account for ...?|Mivel magyarázod ...?|HAU DU JU ÖKAUNT FOR|C1|📊|How do you account for the drop in sales?
+To what do I owe the pleasure?|Minek köszönhetem a látogatást?|TU VOT DU ÁJ Ó DZÖ PLEZSER|C1|🎩|Ah, Mr Smith! To what do I owe the pleasure?
+Is it fair to say that ...?|Mondhatjuk, hogy ...?|IZ IT FER TU SZÉJ DZET|C1|⚖️|Is it fair to say that you were unhappy?
+What are the implications of ...?|Milyen következményei vannak ...?|VOT ÁR DZI IMPLIKÉJSÖNZ OV|C1|🔮|What are the implications of this decision?
+Where do you stand on ...?|Mi az álláspontod ...?|VER DU JU SZTEND ON|C1|🧍|Where do you stand on nuclear power?
+What's your take on ...?|Mi a véleményed ...ról?|VOTSZ JOR TÉJK ON|C1|💭|What's your take on the election?
+Wouldn't you agree that ...?|Nem értesz egyet azzal, hogy ...?|VUDNT JU ÖGRÍ DZET|C1|🤝|Wouldn't you agree that it's too late?
 `;

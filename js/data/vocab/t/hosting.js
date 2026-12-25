@@ -34,4 +34,14 @@ Any dietary requirements?|Van valami étkezési igényed?|ENI DÁJÖTÖRI RIKVÁ
 I'll put the kettle on.|Felteszem a vizet (teához).|ÁJL PUT DZÖ KETL ON|B2|🫖|Come in, I'll put the kettle on.
 Feel free to ...|Nyugodtan ...|FÍL FRÍ TU|B2|🙌|Feel free to use the shower.
 Let me get you a drink.|Hadd hozzak egy italt.|LET MÍ GET JU Ö DRINK|B2|🍹|Sit down, let me get you a drink.
+Make yourself comfortable.|Helyezd magad kényelembe.|MÉJK JORSZELF KAMFÖRTÖBL|C1|🛋️|Come in, make yourself comfortable.
+I hope you'll forgive the chaos.|Remélem, megbocsátod a felfordulást.|ÁJ HÓP JUL FORGIV DZÖ KÉJOSZ|C1|🌀|I hope you'll forgive the chaos, we're decorating.
+You must stay for dinner.|Maradnod kell vacsorára.|JU MASZT SZTÉJ FOR DINER|C1|🍝|Oh, you must stay for dinner!
+It's been a pleasure having you.|Öröm volt vendégül látni.|ITSZ BÍN Ö PLEZSER HEVING JU|C1|😊|It's been a pleasure having you. Come again soon!
+Can I tempt you to another slice?|Kérsz még egy szeletet?|KEN ÁJ TEMPT JU TU ÖNADZER SZLÁJSZ|C1|🍰|Can I tempt you to another slice of cake?
+Our door is always open.|Nálunk mindig nyitva az ajtó.|ÁVER DÓR IZ ÓLVÉJZ ÓPEN|C1|🚪|Visit any time. Our door is always open.
+I'll leave you to settle in.|Hagylak berendezkedni.|ÁJL LÍV JU TU SZETL IN|C1|🧳|Here's your room. I'll leave you to settle in.
+Shall we retire to the living room?|Átmenjünk a nappaliba?|SEL VÍ RITÁJER TU DZÖ LIVING RÚM|C1|🛋️|Dinner was lovely. Shall we retire to the living room?
+We've laid on a bit of a spread.|Összeütöttünk egy kis lakomát.|VÍV LÉJD ON Ö BIT OV Ö SZPRED|C1|🍽️|Come through, we've laid on a bit of a spread.
+convivial|barátságos, vidám|KÖNVIVIÖL|C1|🥂|It was a convivial evening.
 `;

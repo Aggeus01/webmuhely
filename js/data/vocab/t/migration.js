@@ -48,4 +48,9 @@ diaspora|diaszpóra|DÁJESZPÖRÖ|B2|🌍|The Hungarian diaspora in Canada is la
 deportation|kitoloncolás|DÍPORTÉJSÖN|B2|🛫|He faced deportation.
 xenophobia|idegengyűlölet|ZENÖFÓBIÖ|B2|🚫|Xenophobia is rising in some countries.
 naturalisation|honosítás|NECSÖRÖLÁJZÉJSÖN|B2|🛂|She applied for naturalisation.
+remittances|hazautalások|RIMITÖNSZIZ|C1|💸|Remittances make up 10% of the economy.
+statelessness|hontalanság|SZTÉJTLESZNESZ|C1|🌐|Statelessness affects millions of people.
+asylum seeker|menedékkérő|ÖSZÁJLÖM SZÍKER|C1|🛂|The asylum seekers waited at the border.
+repatriation|hazatelepítés|RÍPETRIÉJSÖN|C1|🏠|The repatriation of refugees began.
+integration|beilleszkedés|INTIGRÉJSÖN|C1|🧩|Language is the key to integration.
 `;

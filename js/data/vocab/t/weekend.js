@@ -36,4 +36,14 @@ getaway|rövid kiruccanás|GETÖVÉJ|B2|🧳|We went on a weekend getaway to Ege
 lie-in|lustálkodás|LÁJ IN|B2|🛌|I love a Sunday lie-in.
 leisurely|ráérős|LEZSERLI|B2|🚶|We had a leisurely walk by the river.
 outing|kirándulás|AUTING|B2|🚌|We went on a family outing.
+I'm having a duvet day.|Ma pihenőnapot tartok az ágyban.|ÁJM HEVING Ö DÚVÉJ DÉJ|C1|🛌|I'm having a duvet day today.
+We're off on a mini-break.|Rövid kiruccanásra megyünk.|VÍR OF ON Ö MINI BRÉJK|C1|🧳|We're off on a mini-break to Vienna.
+I've got nothing planned.|Semmit sem terveztem.|ÁJV GOT NATHING PLEND|C1|🗓️|I've got nothing planned this weekend.
+I'm pottering about the house.|Itthon tesz-veszek.|ÁJM POTERING ÖBAUT DZÖ HAUSZ|C1|🏠|I'm just pottering about the house.
+It flew by.|Elrepült.|IT FLÚ BÁJ|C1|💨|The weekend flew by.
+I'm recharging my batteries.|Feltöltöm magam.|ÁJM RÍCSÁRDZSING MÁJ BETÖRIZ|C1|🔋|I'm recharging my batteries in the country.
+Let's play it by ear.|Majd meglátjuk, alakul.|LETSZ PLÉJ IT BÁJ ÍR|C1|👂|Let's play it by ear this weekend.
+We had a whale of a time.|Remekül éreztük magunkat.|VÍ HED Ö VÉJL OV Ö TÁJM|C1|🐋|We had a whale of a time at the festival.
+I'm having friends round.|Barátok jönnek át.|ÁJM HEVING FRENDZ RAUND|C1|🍕|I'm having friends round on Saturday.
+It's my weekend off.|Ez a szabad hétvégém.|ITSZ MÁJ VÍKEND OF|C1|😌|Finally, it's my weekend off.
 `;

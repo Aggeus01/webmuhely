@@ -42,4 +42,12 @@ faculty|kar|FEKÖLTI|B2|🏛️|She works in the Faculty of Law.
 tutorial|kiscsoportos foglalkozás|TJUTÓRIÖL|B2|👥|We have a tutorial every Thursday.
 plagiarism|plágium|PLÉJDZSÖRIZM|B2|⚠️|Plagiarism is taken very seriously.
 alumni|öregdiákok|ÖLAMNÁJ|B2|🎓|The alumni meet every year.
+tenure|véglegesített állás|TENJER|C1|🎓|She was granted tenure last year.
+viva|szóbeli védés|VÁJVÖ|C1|🗣️|My PhD viva is next month.
+provost|rektorhelyettes|PROVÖSZT|C1|🏛️|The provost approved the budget.
+doctorate|doktorátus|DOKTÖRÖT|C1|📜|She has a doctorate in chemistry.
+interdisciplinary|interdiszciplináris|INTERDISZIPLINÖRI|C1|🔀|an interdisciplinary course
+alma mater|alma mater|ELMÖ MÁTER|C1|🎓|He donated money to his alma mater.
+matriculate|beiratkozik|MÖTRIKJULÉJT|C1|📝|She matriculated in 2020.
+dean|dékán|DÍN|C1|🏛️|The dean of the faculty gave a speech.
 `;

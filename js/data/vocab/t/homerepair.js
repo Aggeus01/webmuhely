@@ -39,4 +39,16 @@ fuse box|biztosítéktábla|FJÚZ BOKSZ|B2|⚡|The fuse box is under the stairs.
 plasterer|vakoló kőműves|PLÁSZTERER|B2|🧱|We need a plasterer for the ceiling.
 sander|csiszológép|SZENDER|B2|🪚|Use a sander to smooth the wood.
 wrench|csavarkulcs|RENCS|B2|🔧|Pass me the wrench.
+rewire|újrahuzaloz|RÍVÁJER|C1|⚡|The house needs rewiring.
+damp proofing|nedvesség elleni szigetelés|DEMP PRÚFING|C1|💧|They did the damp-proofing last year.
+caulk|tömít, kittel|KÓK|C1|🧴|Caulk the gaps around the window.
+spirit level|vízmérték|SZPIRIT LEVL|C1|📏|Use a spirit level to hang the shelf.
+dilapidated|rozoga|DILEPIDÉJTID|C1|🏚️|They bought a dilapidated farmhouse.
+subcontractor|alvállalkozó|SZABKONTREKTER|C1|👷|The work was done by a subcontractor.
+renovation|felújítás|RENÖVÉJSÖN|C1|🔨|The renovation took six months.
+skirting board|szegélyléc|SZKÖRTING BÓRD|C1|🪵|Paint the skirting boards white.
+grouting|fugázás|GRAUTING|C1|🧱|The grouting is going black.
+plumb|függőleges, vízvezetéket szerel|PLAM|C1|📐|Is the wall plumb?
+joinery|asztalosmunka|DZSOJNÖRI|C1|🪚|The joinery in the house is excellent.
+retrofit|utólag felszerel|RETRÓFIT|C1|🔧|We retrofitted solar panels.
 `;

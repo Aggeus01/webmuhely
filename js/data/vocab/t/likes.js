@@ -38,4 +38,12 @@ I've got a soft spot for ...|Gyengém ...|ÁJV GOT Ö SZOFT SZPOT FOR|B2|💗|I'
 ... is not to my taste.|... nem az én ízlésem.|IZ NOT TU MÁJ TÉJSZT|B2|🙅|Modern art is not to my taste.
 I'm partial to ...|Kedvelem ...|ÁJM PÁRSÖL TU|B2|🍰|I'm partial to a piece of cake.
 I'm a sucker for ...|Odavagyok ...ért|ÁJM Ö SZAKER FOR|B2|😍|I'm a sucker for romantic comedies.
+I have a penchant for ...|Hajlamom van ...ra, kedvelem|ÁJ HEV Ö PONSON FOR|C1|🍷|I have a penchant for old French films.
+It's not really my scene.|Ez nem igazán az én világom.|ITSZ NOT RÍLI MÁJ SZÍN|C1|🎧|Clubbing is not really my scene.
+I can take it or leave it.|Nem különösebben izgat.|ÁJ KEN TÉJK IT OR LÍV IT|C1|🤷|Chocolate? I can take it or leave it.
+I have an aversion to ...|Irtózom ...tól|ÁJ HEV ÖN ÖVÖRZSÖN TU|C1|🙅|I have an aversion to crowds.
+I'm not one for ...|Nem vagyok az a ... típus|ÁJM NOT VAN FOR|C1|🙃|I'm not one for big parties.
+It leaves me cold.|Hidegen hagy.|IT LÍVZ MÍ KÓLD|C1|🧊|Modern art leaves me cold.
+I'm hooked on ...|Rákattantam ...ra|ÁJM HUKT ON|C1|🎣|I'm hooked on this series.
+It's an acquired taste.|Ehhez hozzá kell szokni.|ITSZ ÖN ÖKVÁJERD TÉJSZT|C1|🫒|Olives are an acquired taste.
 `;

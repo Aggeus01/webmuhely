@@ -59,4 +59,8 @@ figure out|kitalál, rájön|FIGER AUT|B2|🧩|I can't figure it out.
 dream|álom, álmodik|DRÍM|A2|💭|I had a strange dream.
 clever|okos|KLEVER|A2|🧠|She's very clever.
 brain|agy|BRÉJN|A2|🧠|Use your brain!
+cognition|megismerés, kogníció|KOGNISÖN|C1|🧠|Sleep improves cognition.
+subconscious|tudatalatti|SZABKONSÖSZ|C1|💭|It's in your subconscious.
+introspection|önvizsgálat|INTRÖSZPEKSÖN|C1|🪞|a moment of introspection
+cogitate|elmélkedik|KODZSITÉJT|C1|🤔|He cogitated on the problem.
 `;

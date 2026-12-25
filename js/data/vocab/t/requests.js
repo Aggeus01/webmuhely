@@ -35,4 +35,13 @@ I hate to ask, but ...|Nem szívesen kérem, de ...|ÁJ HÉJT TU ÁSZK BAT|B2|�
 Could you do me a big favour?|Megtennél nekem egy nagy szívességet?|KUD JU DU MÍ Ö BIG FÉJVER|B2|🎁|Could you do me a big favour and feed my cat?
 If it's not too much trouble, ...|Ha nem nagy fáradság ...|IF ITSZ NOT TÚ MACS TRABL|B2|🙂|If it's not too much trouble, could you call me back?
 Do you think you could ...?|Gondolod, hogy tudnál ...?|DU JU TINK JU KUD|B2|💭|Do you think you could turn the music down?
+I wonder if I might trouble you for ...|Megkérhetném ...?|ÁJ VANDER IF ÁJ MÁJT TRABL JU FOR|C1|🙏|I wonder if I might trouble you for a glass of water.
+Would you be so good as to ...?|Lenne olyan szíves ...?|VUD JU BÍ SZÓ GUD EZ TU|C1|🎩|Would you be so good as to close the door?
+It would be much appreciated if ...|Nagyon megköszönném, ha ...|IT VUD BÍ MACS ÖPRÍSIÉJTID IF|C1|💐|It would be much appreciated if you could reply.
+I'd be eternally grateful if ...|Örökké hálás lennék, ha ...|ÁJD BÍ ITÖRNÖLI GRÉJTFUL IF|C1|🙏|I'd be eternally grateful if you could help.
+Might I suggest ...?|Javasolhatnám ...?|MÁJT ÁJ SZÖDZSESZT|C1|💡|Might I suggest a different approach?
+I'm going to have to ask you to ...|Meg kell kérjem, hogy ...|ÁJM GÓING TU HEV TU ÁSZK JU TU|C1|✋|I'm going to have to ask you to leave.
+Could I prevail upon you to ...?|Rávehetném, hogy ...?|KUD ÁJ PRIVÉJL ÖPON JU TU|C1|🤝|Could I prevail upon you to stay a little longer?
+Any chance of ...?|Van esély ...ra?|ENI CSÁNSZ OV|C1|🤞|Any chance of a lift home?
+Would you mind awfully if ...?|Nagyon bánnád, ha ...?|VUD JU MÁJND ÓFLI IF|C1|🙏|Would you mind awfully if I left early?
 `;

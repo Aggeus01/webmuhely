@@ -45,4 +45,14 @@ So we agree on ...|Tehát ...-ban egyetértünk.|SZÓ VÍ EGRÍ ON|B1|🤝|So we
 That's an interesting question.|Ez érdekes kérdés.|DZETSZ ÖN INTRESZTING KVESCSÖN|B2|🤔|That's an interesting question. Let me think.
 Could you rephrase the question?|Át tudná fogalmazni a kérdést?|KUD JU RÍFRÉJZ DZÖ KVESCSÖN|B2|🔁|Sorry, could you rephrase the question?
 I'd like to add that ...|Hozzátenném, hogy ...|ÁJD LÁJK TU ED DZET|B2|➕|I'd like to add that it's also cheaper.
+That's a tricky one.|Ez egy fogós kérdés.|DZETSZ Ö TRIKI VAN|C1|🤔|Hmm, that's a tricky one.
+I've never really thought about it, but ...|Még nem gondolkodtam ezen, de ...|ÁJV NEVER RÍLI TÓT ÖBAUT IT BAT|C1|💭|I've never really thought about it, but I'd say yes.
+It depends on how you look at it.|Attól függ, hogy nézzük.|IT DIPENDZ ON HAU JU LUK ET IT|C1|👓|It depends on how you look at it.
+On balance, I'd say ...|Mindent összevetve azt mondanám ...|ON BELÖNSZ ÁJD SZÉJ|C1|⚖️|On balance, I'd say technology helps us.
+There's a lot to be said for ...|Sok szól ... mellett|DZERZ Ö LOT TU BÍ SZED FOR|C1|👍|There's a lot to be said for living abroad.
+I'd go along with that.|Ezzel egyetértenék.|ÁJD GÓ ÖLONG VIDZ DZET|C1|🤝|I'd go along with that, up to a point.
+Let me put it another way.|Hadd fogalmazzam meg másként.|LET MÍ PUT IT ÖNADZER VÉJ|C1|🔁|Let me put it another way.
+If I could just come in here ...|Ha szabad itt közbeszólnom ...|IF ÁJ KUD DZSASZT KAM IN HÍR|C1|✋|If I could just come in here, I disagree.
+It's a double-edged sword.|Kétélű fegyver.|ITSZ Ö DABL EDZSD SZÓRD|C1|🗡️|Social media is a double-edged sword.
+I'm of the opinion that ...|Az a véleményem, hogy ...|ÁJM OV DZI ÖPINJÖN DZET|C1|💬|I'm of the opinion that school starts too early.
 `;

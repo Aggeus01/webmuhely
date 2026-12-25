@@ -46,4 +46,14 @@ Can I get a gift receipt?|Kaphatok ajándékblokkot?|KEN ÁJ GET Ö GIFT RISZÍT
 Does it come with a guarantee?|Van rá garancia?|DAZ IT KAM VIDZ Ö GERÖNTÍ|B2|📃|Does it come with a guarantee?
 It doesn't suit me.|Nem áll jól nekem.|IT DAZNT SZÚT MÍ|B2|🙅|It's nice, but it doesn't suit me.
 Could you gift-wrap it?|Becsomagolná ajándéknak?|KUD JU GIFT REP IT|B2|🎀|Could you gift-wrap it, please?
+Would you be able to price-match?|Tudnák a versenytárs árát adni?|VUD JU BÍ ÉJBL TU PRÁJSZ MECS|C1|🏷️|It's cheaper online. Would you be able to price-match?
+Is there any wiggle room on the price?|Van mozgástér az árban?|IZ DZER ENI VIGL RÚM ON DZÖ PRÁJSZ|C1|🤏|Is there any wiggle room on the price?
+I'll have to think it over.|Át kell gondolnom.|ÁJL HEV TU TINK IT ÓVER|C1|🤔|It's a lot of money. I'll have to think it over.
+Do you offer a trade-in?|Beszámítják a régit?|DU JU OFER Ö TRÉJD IN|C1|🔄|Do you offer a trade-in for my old phone?
+It's a bit out of my price range.|Kicsit kívül esik az árkategóriámon.|ITSZ Ö BIT AUT OV MÁJ PRÁJSZ RÉJNDZS|C1|💸|It's lovely, but a bit out of my price range.
+Is this the last one in stock?|Ez az utolsó darab raktáron?|IZ DZISZ DZÖ LÁSZT VAN IN SZTOK|C1|📦|Is this the last one in stock?
+Could you order one in for me?|Rendelnének nekem egyet?|KUD JU ORDER VAN IN FOR MÍ|C1|📋|You don't have my size? Could you order one in for me?
+I'm afraid it's faulty.|Sajnos hibás.|ÁJM ÖFRÉJD ITSZ FÓLTI|C1|⚠️|I bought this yesterday. I'm afraid it's faulty.
+I was led to believe ...|Úgy tájékoztattak, hogy ...|ÁJ VOZ LED TU BILÍV|C1|🤨|I was led to believe it was waterproof.
+Do you have a loyalty scheme?|Van hűségprogramjuk?|DU JU HEV Ö LOJÖLTI SZKÍM|C1|💳|Do you have a loyalty scheme?
 `;

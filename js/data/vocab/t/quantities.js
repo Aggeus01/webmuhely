@@ -54,4 +54,12 @@ a fair amount of|jó adag|Ö FER ÖMAUNT OV|B2|📦|It took a fair amount of wor
 a sprinkling of|egy kevés, elszórva|Ö SZPRINKLING OV|B2|🧂|There was a sprinkling of snow on the hills.
 a mountain of|egy rakás|Ö MAUNTIN OV|B2|⛰️|I have a mountain of work.
 a stack of|egy köteg|Ö SZTEK OV|B2|📚|a stack of books
+a modicum of|egy csekély|Ö MODIKÖM OV|C1|🤏|a modicum of common sense
+a plethora of|bőség, rengeteg|Ö PLETÖRÖ OV|C1|📚|a plethora of options
+a smattering of|egy kevés (tudás)|Ö SZMETERING OV|C1|🗣️|I have a smattering of German.
+a dearth of|hiány|Ö DÖRTH OV|C1|🏜️|a dearth of information
+a myriad of|számtalan|Ö MIRIÖD OV|C1|✨|a myriad of stars
+a raft of|egy sor|Ö RÁFT OV|C1|📋|a raft of new measures
+an abundance of|bőség|ÖN ÖBANDÖNSZ OV|C1|🌾|an abundance of food
+a trickle of|csepegés, kevés|Ö TRIKL OV|C1|💧|a trickle of visitors
 `;

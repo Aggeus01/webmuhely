@@ -32,4 +32,14 @@ symmetrical|szimmetrikus|SZIMETRIKL|B2|🦋|The building is perfectly symmetrica
 triangular|háromszög alakú|TRÁJENGJULER|B2|🔺|a triangular sandwich
 jagged|csipkézett, egyenetlen|DZSEGID|B2|⚡|The rocks were jagged.
 cone|kúp|KÓN|B2|🍦|an ice cream cone
+concave|homorú|KONKÉJV|C1|🥣|a concave lens
+convex|domború|KONVEKSZ|C1|🔍|a convex mirror
+elliptical|ellipszis alakú|ILIPTIKÖL|C1|⭕|an elliptical orbit
+polygon|sokszög|POLIGON|C1|🔷|A hexagon is a polygon.
+trapezium|trapéz|TRÖPÍZIÖM|C1|⏢|Draw a trapezium.
+crescent|félhold alakú|KRESZÖNT|C1|🌙|a crescent moon
+tapered|elkeskenyedő|TÉJPERD|C1|📐|tapered trousers
+asymmetrical|aszimmetrikus|ÉJSZIMETRIKÖL|C1|⚖️|an asymmetrical haircut
+bulbous|hagymaszerű, gömbölyű|BALBÖSZ|C1|🧅|a bulbous nose
+angular|szögletes|ENGJULER|C1|📐|an angular face
 `;

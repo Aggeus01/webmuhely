@@ -42,4 +42,12 @@ toboggan|szánkó|TÖBOGÖN|B2|🛷|We raced down the hill on a toboggan.
 chilblains|fagydaganat|CSILBLÉJNZ|B2|🦶|I get chilblains every winter.
 wintry|téli, zord|VINTRI|B2|🌨️|The weather turned wintry.
 blustery|viharos, szeles|BLASZTERI|B2|🌬️|It was a blustery day.
+hoarfrost|zúzmara|HÓRFROSZT|C1|❄️|The trees were covered in hoarfrost.
+whiteout|teljes hóvakság|VÁJTAUT|C1|🌨️|We got caught in a whiteout.
+slush|latyak|SZLAS|C1|🌨️|The streets were covered in slush.
+permafrost|örökfagy|PÖRMÖFROSZT|C1|🧊|The permafrost is melting.
+sub-zero|fagypont alatti|SZAB ZÍRÓ|C1|🥶|sub-zero temperatures
+frosty|fagyos|FROSZTI|C1|❄️|a frosty morning
+glacial|jeges|GLÉJSIÖL|C1|🧊|a glacial wind
+hibernal|téli|HÁJBÖRNÖL|C1|⛄|hibernal sleep
 `;

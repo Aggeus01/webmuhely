@@ -44,4 +44,10 @@ help|segítség|HELP|A2|🆘|Call this number for help.
 office|iroda|OFISZ|A2|🏢|Go to the insurance office.
 underwriter|biztosítási szakértő|ANDERRÁJTER|B2|📋|The underwriter refused the claim.
 deductible|önrész (US)|DIDAKTIBL|B2|💵|The deductible is 300 dollars.
+actuary|biztosításmatematikus|EKCSUÖRI|C1|📊|An actuary calculates the risks.
+indemnity|kártalanítás|INDEMNITI|C1|🛡️|professional indemnity insurance
+loss adjuster|kárszakértő|LOSZ ÖDZSASZTER|C1|🔍|A loss adjuster visited the house.
+subrogation|engedményezés|SZABRÖGÉJSÖN|C1|⚖️|The insurer has rights of subrogation.
+underinsured|alulbiztosított|ANDERINSÚRD|C1|📉|Many homes are underinsured.
+uninsurable|nem biztosítható|ANINSÚRÖBL|C1|🚫|Houses near the river are uninsurable.
 `;

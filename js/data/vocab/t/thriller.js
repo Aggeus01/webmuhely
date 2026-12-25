@@ -39,4 +39,9 @@ door|ajtó|DÓR|A2|🚪|Someone was at the door.
 assassin|bérgyilkos|ÖSZESZIN|B2|🗡️|The assassin waited on the roof.
 espionage|kémkedés|ESZPIÖNÁZS|B2|🕵️|He was arrested for espionage.
 ambush|csapda, rajtaütés|EMBUS|B2|🎯|They walked into an ambush.
+double-cross|átver, elárul|DABL KROSZ|C1|❌|He double-crossed his partner.
+red herring|félrevezető nyom|RED HERING|C1|🐟|The letter was a red herring.
+cloak-and-dagger|titokzatos, kémkedős|KLÓK END DEGER|C1|🗡️|a cloak-and-dagger operation
+whistleblower|bejelentő (visszaélésről)|VISZLBLÓER|C1|📢|The whistleblower leaked the documents.
+paranoia|paranoia|PERÖNOJÖ|C1|👁️|a growing sense of paranoia
 `;

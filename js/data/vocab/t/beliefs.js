@@ -50,4 +50,7 @@ confession|gyónás; vallomás|KONFESÖN|C1|🙏|He made a confession.
 Easter|húsvét|ÍSZTER|A2|🐣|We paint eggs at Easter.
 prayer|ima|PRER|A2|🙏|She says a prayer every night.
 candle|gyertya|KENDL|A2|🕯️|We lit a candle in the church.
+agnostic|agnosztikus|EGNOSZTIK|C1|🤷|I'm not an atheist, I'm agnostic.
+secular|világi|SZEKJULER|C1|🏛️|France is a secular state.
+dogma|dogma|DOGMÖ|C1|📜|He rejected religious dogma.
 `;

@@ -42,4 +42,18 @@ refundable|visszatérítendő|RIFANDÖBL|B2|↩️|The deposit is refundable.
 surcharge|felár|SZÖRCSÁRDZS|B2|➕|There's a surcharge for card payments.
 cashback|pénzvisszatérítés|KESBEK|B2|💵|This card gives 1% cashback.
 chargeback|visszaterhelés|CSÁRDZSBEK|B2|↩️|I asked my bank for a chargeback.
+remittance advice|átutalási értesítő|RIMITÖNSZ ÖDVÁJSZ|C1|📩|Please send a remittance advice.
+arrears|hátralék|ÖRÍRZ|C1|📉|He's three months in arrears.
+standing order|állandó átutalás|SZTENDING ORDER|C1|🔁|I pay my rent by standing order.
+pro forma invoice|előlegszámla|PRÓ FORMÖ INVOJSZ|C1|📄|We'll send a pro forma invoice.
+escrow|letéti számla|ESZKRÓ|C1|🔒|The money is held in escrow.
+cryptocurrency|kriptovaluta|KRIPTÓKARÖNSZI|C1|🪙|Can I pay in cryptocurrency?
+crowdfunding|közösségi finanszírozás|KRAUDFANDING|C1|👥|The film was funded by crowdfunding.
+legal tender|törvényes fizetőeszköz|LÍGL TENDER|C1|💵|Scottish notes are legal tender in England.
+fintech|pénzügyi technológia|FINTEK|C1|📱|fintech start-ups
+reconcile|egyeztet (számlát)|REKÖNSZÁJL|C1|📊|Reconcile your bank statement.
+overdraft fee|hitelkeret-díj|ÓVERDRÁFT FÍ|C1|🏦|I paid an overdraft fee.
+remittance|átutalás (haza)|RIMITÖNSZ|C1|💸|Migrants send remittances home.
+default|nem fizet (hitelt)|DIFÓLT|C1|⚠️|He defaulted on his loan.
+debit|terhel (számlát)|DEBIT|C1|➖|The amount will be debited tomorrow.
 `;

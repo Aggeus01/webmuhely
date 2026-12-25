@@ -38,4 +38,9 @@ fact|tény|FEKT|A2|📌|Is that a fact or an opinion?
 chart|diagram, táblázat|CSÁRT|A2|📊|Look at the chart on page ten.
 paragraph|bekezdés|PERÖGRÁF|A2|📄|Read the first paragraph.
 report|beszámoló, jelentés|RIPORT|A2|📋|We wrote a report about our trip.
+paradigm|paradigma|PERÖDÁJM|C1|🔄|The discovery caused a paradigm shift.
+methodology|módszertan|METÖDOLÖDZSI|C1|🧪|The methodology of the study was flawed.
+peer reviewed|lektorált|PÍR RIVJÚD|C1|📑|Only use peer-reviewed sources.
+discourse|diskurzus|DISZKORSZ|C1|🗣️|Academic discourse has its own rules.
+corroborate|alátámaszt|KÖROBÖRÉJT|C1|✅|Other studies corroborate these findings.
 `;

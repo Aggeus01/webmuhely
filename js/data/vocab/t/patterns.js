@@ -33,4 +33,14 @@ paisley|kasmírminta|PÉJZLI|B2|🌀|He wore a paisley tie.
 houndstooth|tyúklábminta|HAUNDZTÚTH|B2|🧥|a houndstooth jacket
 pinstripe|tűcsíkos|PINSZTRÁJP|B2|👔|a pinstripe suit
 camouflage|terepszínű|KEMÖFLÁZS|B2|🪖|camouflage trousers
+herringbone|halszálka minta|HERINGBÓN|C1|🐟|a herringbone floor
+argyle|rombuszminta|ÁRGÁJL|C1|🧦|argyle socks
+chequered|kockás|CSEKERD|C1|🏁|a chequered flag
+iridescent|irizáló|IRIDESZÖNT|C1|🫧|iridescent feathers
+mottled|foltos, márványos|MOTLD|C1|🐆|mottled skin
+dappled|pettyes, foltos (fény)|DEPLD|C1|🌳|dappled sunlight
+monochrome|egyszínű, fekete-fehér|MONÖKRÓM|C1|⬛|a monochrome outfit
+pastel|pasztell|PESZTL|C1|🎀|pastel colours
+gaudy|rikító|GÓDI|C1|🦚|gaudy colours
+variegated|tarka|VERIÖGÉJTID|C1|🌿|variegated leaves
 `;

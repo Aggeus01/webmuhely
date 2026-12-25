@@ -42,4 +42,16 @@ hydropower|vízenergia|HÁJDRÓPAUER|B2|💧|Norway uses a lot of hydropower.
 insulate|szigetel|INSZJULÉJT|B2|🏠|Insulate your home to save energy.
 tariff|díjszabás|TERIF|B2|📄|We changed to a cheaper tariff.
 outage|áramszünet|AUTIDZS|B2|🔌|There was a power outage last night.
+decarbonise|szén-dioxid-mentesít|DÍKÁRBÖNÁJZ|C1|🌍|We must decarbonise the economy.
+geothermal|geotermikus|DZSÍÓTÖRMÖL|C1|♨️|Iceland uses geothermal energy.
+photovoltaic|fotovoltaikus|FÓTÓVOLTÉJIK|C1|☀️|photovoltaic panels on the roof
+megawatt|megawatt|MEGÖVOT|C1|⚡|The plant produces 500 megawatts.
+fracking|hidraulikus rétegrepesztés|FREKING|C1|🛢️|Fracking is banned in some countries.
+grid parity|hálózati paritás|GRID PERITI|C1|⚡|Solar power has reached grid parity.
+biomass|biomassza|BÁJÓMESZ|C1|🌾|The plant burns biomass.
+carbon-neutral|karbonsemleges|KÁRBÖN NJÚTRÖL|C1|🌍|The city aims to be carbon-neutral by 2040.
+smart meter|okos mérőóra|SZMÁRT MÍTER|C1|📟|We had a smart meter installed.
+cogeneration|kapcsolt energiatermelés|KÓDZSENÖRÉJSÖN|C1|♨️|The factory uses cogeneration.
+turbine|turbina|TÖRBÁJN|C1|🌀|The turbine produces electricity.
+wattage|teljesítmény (watt)|VOTIDZS|C1|💡|Check the wattage of the bulb.
 `;

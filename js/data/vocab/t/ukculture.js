@@ -36,4 +36,14 @@ cuppa|egy csésze tea|KAPÖ|B2|🍵|Fancy a cuppa?
 quid|font (szleng)|KVID|B2|💷|It cost me twenty quid.
 knackered|hulla fáradt|NEKERD|B2|😴|I'm absolutely knackered.
 gobsmacked|teljesen ledöbbent|GOBSZMEKT|B2|😲|I was gobsmacked when I heard.
+stiff upper lip|rezzenéstelen arc|SZTIF APER LIP|C1|😐|keep a stiff upper lip
+Burns Night|Burns-est (skót ünnep)|BÖRNZ NÁJT|C1|🏴|We eat haggis on Burns Night.
+Hogmanay|szilveszter (skót)|HOGMÖNÉJ|C1|🎆|Edinburgh celebrates Hogmanay.
+chuffed|nagyon elégedett|CSAFT|C1|😊|I'm chuffed to bits.
+skint|leégett (pénztelen)|SZKINT|C1|💸|I'm skint until payday.
+gutted|csalódott|GATID|C1|😞|I was gutted when we lost.
+naff|ciki, gagyi|NEF|C1|🙄|That jumper is a bit naff.
+cheeky|szemtelen|CSÍKI|C1|😜|a cheeky grin
+faff|szöszmötöl|FEF|C1|🌀|Stop faffing about!
+quango|félállami szerv|KVENGÓ|C1|🏛️|another government quango
 `;

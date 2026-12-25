@@ -39,4 +39,11 @@ upbringing|nevelés|APBRINGING|B2|👪|She had a strict upbringing.
 pushover|engedékeny ember|PUSÓVER|B2|🙇|My dad is a pushover.
 adoption|örökbefogadás|ÖDOPSÖN|B2|🏠|They chose adoption.
 foster|nevelőszülőként gondoz|FOSZTER|B2|🤲|They foster children.
+helicopter parent|helikopterszülő|HELIKOPTER PERÖNT|C1|🚁|She's a real helicopter parent.
+co-parenting|közös szülői felügyelet|KÓ PERÖNTING|C1|👨‍👩‍👦|After the divorce they started co-parenting.
+custody|felügyeleti jog|KASZTÖDI|C1|⚖️|She got custody of the children.
+permissive|engedékeny|PÖRMISZIV|C1|🙌|permissive parenting
+nurture|nevel, gondoz|NÖRCSER|C1|🌱|nature versus nurture
+mollycoddle|elkényeztet|MOLIKODL|C1|🧸|Don't mollycoddle him.
+rear|felnevel|RÍR|C1|👶|They reared five children.
 `;

@@ -48,4 +48,8 @@ loud noise|hangos zaj|LAUD NOJZ|A2|📢|A loud noise woke me up.
 fragrance|illat|FRÉJGRÖNSZ|B2|🌸|I love the fragrance of roses.
 pungent|csípős szagú|PANDZSÖNT|B2|🧄|The cheese had a pungent smell.
 murmur|mormol, morajlás|MÖRMER|B2|🗣️|I heard a murmur of voices.
+olfactory|szaglási|OLFEKTÖRI|C1|👃|the olfactory nerve
+tactile|tapintási|TEKTÁJL|C1|✋|a tactile experience
+auditory|hallási|ÓDITÖRI|C1|👂|auditory processing
+cacophony|kakofónia|KÖKOFÖNI|C1|📢|a cacophony of car horns
 `;

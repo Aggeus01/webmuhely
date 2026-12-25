@@ -38,4 +38,14 @@ spin|spinning|SZPIN|B2|🚴|I go to a spin class on Mondays.
 protein|fehérje|PRÓTÍN|B2|🥩|He drinks a protein shake after training.
 abs|hasizom|EBZ|B2|💪|These exercises are great for your abs.
 calorie|kalória|KELÖRI|B2|🔥|This workout burns 500 calories.
+plyometrics|plyometria|PLÁJÓMETRIKSZ|C1|🦘|Plyometrics improve explosive power.
+hypertrophy|izomnövekedés|HÁJPÖRTRÖFI|C1|💪|This programme focuses on hypertrophy.
+kettlebell|kettlebell|KETLBEL|C1|🏋️|Swing the kettlebell between your legs.
+deadlift|felhúzás|DEDLIFT|C1|🏋️|He can deadlift 200 kg.
+burpee|fekvőtámasz-felugrás|BÖRPÍ|C1|🤸|Do twenty burpees.
+lactic|tejsav-|LEKTIK|C1|🔥|I could feel the lactic acid in my legs.
+regimen|edzésrend, étrend|REDZSIMÖN|C1|📋|He follows a strict training regimen.
+endurance|kitartás, állóképesség|INDJÚRÖNSZ|C1|🏃|Marathon running requires endurance.
+plateau|elakadás (fejlődésben)|PLETÓ|C1|➖|I've hit a plateau in my training.
+mobility|mobilitás|MÓBILITI|C1|🧘|Mobility exercises help prevent injuries.
 `;

@@ -34,4 +34,12 @@ forensics|törvényszéki szakértés|FÖRENZIKSZ|B2|🧪|Forensics found DNA on
 autopsy|boncolás|ÓTOPSZI|B2|🩻|The autopsy showed he was poisoned.
 hunch|megérzés|HANCS|B2|💭|I have a hunch she's lying.
 sleuth|nyomozó (irodalmi)|SZLÚTH|B2|🕵️|The old lady was an amateur sleuth.
+modus operandi|elkövetési mód|MÓDÖSZ OPERENDÁJ|C1|🔍|The killer had the same modus operandi.
+circumstantial|közvetett (bizonyíték)|SZÖRKÖMSZTENSÖL|C1|🧩|The evidence is only circumstantial.
+perpetrator|elkövető|PÖRPITRÉJTER|C1|👤|The police caught the perpetrator.
+incriminate|bűnösséget bizonyít|INKRIMINÉJT|C1|📄|The letter incriminated him.
+exonerate|felment|IGZONERÉJT|C1|✅|New DNA evidence exonerated her.
+cold case|lezáratlan régi ügy|KÓLD KÉJSZ|C1|🧊|Detectives reopened the cold case.
+sleuthing|nyomozás|SZLÚTHING|C1|🕵️|After some sleuthing, she found him.
+whodunit|krimi (ki tette?)|HÚDANIT|C1|🕵️|It's a classic whodunit.
 `;

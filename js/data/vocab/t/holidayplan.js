@@ -32,4 +32,13 @@ hidden gem|rejtett kincs|HIDÖN DZSEM|B2|💎|This village is a hidden gem.
 travel insurance|utasbiztosítás|TREVL INSÚRÖNSZ|B2|📄|Don't forget travel insurance.
 peak season|főszezon|PÍK SZÍZÖN|B2|📈|Prices are high in peak season.
 shoulder season|előszezon, utószezon|SÓLDER SZÍZÖN|B2|🍂|Travel in shoulder season to avoid crowds.
+I'm itching to get away.|Már alig várom, hogy elutazzak.|ÁJM ICSING TU GET ÖVÉJ|C1|✈️|Work is crazy. I'm itching to get away.
+We've decided to splash out on ...|Úgy döntöttünk, rászánunk ...|VÍV DISZÁJDID TU SZPLES AUT ON|C1|💸|We've decided to splash out on a five-star hotel.
+a whistle-stop tour|villámtúra|Ö VISZL SZTOP TÚR|C1|🚂|We did a whistle-stop tour of Europe.
+to go backpacking|hátizsákos utazásra megy|TU GÓ BEKPEKING|C1|🎒|We're going backpacking in Asia.
+wanderlust|vándorlási vágy|VONDERLASZT|C1|🌍|I have serious wanderlust.
+a once-in-a-lifetime trip|életre szóló utazás|Ö VANSZ IN Ö LÁJFTÁJM TRIP|C1|🌟|Antarctica was a once-in-a-lifetime trip.
+to get away from it all|elmenekülni mindentől|TU GET ÖVÉJ FROM IT ÓL|C1|🏝️|We want to get away from it all.
+a far-flung destination|távoli úti cél|Ö FÁR FLANG DESZTINÉJSÖN|C1|🗺️|We prefer far-flung destinations.
+to recharge my batteries|feltöltődni|TU RÍCSÁRDZS MÁJ BETÖRIZ|C1|🔋|I need a week off to recharge my batteries.
 `;

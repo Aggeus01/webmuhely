@@ -35,4 +35,12 @@ splinter|szálka|SZPLINTER|B2|🪵|I've got a splinter in my finger.
 laceration|tépett seb|LESZÖRÉJSÖN|B2|🩸|He had a deep laceration on his leg.
 abrasion|horzsolás|ÖBRÉJZSÖN|B2|🩹|The fall left an abrasion on her knee.
 contusion|zúzódás|KÖNTJÚZSÖN|B2|🟣|The doctor said it was only a contusion.
+haemorrhage|vérzés|HEMÖRIDZS|C1|🩸|He died of a brain haemorrhage.
+ligament|szalag|LIGÖMÖNT|C1|🦵|She tore a ligament in her knee.
+tendon|ín|TENDÖN|C1|🦶|He injured his Achilles tendon.
+cartilage|porc|KÁRTILIDZS|C1|🦴|The cartilage in his knee is damaged.
+incapacitated|munkaképtelen|INKÖPESZITÉJTID|C1|🛌|He was incapacitated for weeks.
+debilitating|legyengítő|DIBILITÉJTING|C1|😣|a debilitating illness
+excruciating|gyötrelmes|IKSZKRÚSIÉJTING|C1|😖|The pain was excruciating.
+gash|mély vágás|GES|C1|🩸|He had a deep gash on his forehead.
 `;

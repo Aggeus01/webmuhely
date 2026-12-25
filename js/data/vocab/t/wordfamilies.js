@@ -50,4 +50,12 @@ play – player|játszik – játékos|PLÉJ – PLÉJER|A2|⚽|She plays footba
 dance – dancer|táncol – táncos|DÁNSZ – DÁNSZER|A2|💃|He dances. He's a dancer.
 drive – driver|vezet – sofőr|DRÁJV – DRÁJVER|A2|🚗|She drives a bus. She's a driver.
 write – writer|ír – író|RÁJT – RÁJTER|A2|✍️|He writes books. He's a writer.
+analyse – analysis – analytical|elemez – elemzés – elemző|ENÖLÁJZ – ÖNELISZISZ – ENÖLITIKÖL|C1|🔍|She has an analytical mind.
+persuade – persuasion – persuasive|meggyőz – meggyőzés – meggyőző|PÖRSZVÉJD – PÖRSZVÉJZSÖN – PÖRSZVÉJSZIV|C1|🗣️|a persuasive argument
+deceive – deception – deceptive|becsap – megtévesztés – megtévesztő|DISZÍV – DISZEPSÖN – DISZEPTIV|C1|🎭|Appearances can be deceptive.
+apply – application – applicable|alkalmaz – alkalmazás – alkalmazható|ÖPLÁJ – EPLIKÉJSÖN – ÖPLIKÖBL|C1|📋|Delete where not applicable.
+vary – variety – various|változik – változatosság – különféle|VERI – VÖRÁJÖTI – VERIÖSZ|C1|🎨|a variety of options
+sympathy – sympathise – sympathetic|együttérzés – együttérez – együttérző|SZIMPÖTI – SZIMPÖTÁJZ – SZIMPÖTETIK|C1|🫂|She was very sympathetic.
+contend – contention – contentious|vitat – vita – vitatott|KÖNTEND – KÖNTENSÖN – KÖNTENSÖSZ|C1|⚔️|a contentious issue
+prefer – preference – preferable|jobban szeret – előny – előnyösebb|PRIFÖR – PREFÖRÖNSZ – PREFÖRÖBL|C1|⭐|A train is preferable to a bus.
 `;

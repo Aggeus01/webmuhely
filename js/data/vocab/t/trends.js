@@ -43,4 +43,15 @@ change|változás, változik|CSÉJNDZS|A2|🔄|There was a big change.
 upturn|fellendülés|APTÖRN|B2|📈|There was an upturn in sales.
 downturn|visszaesés|DAUNTÖRN|B2|📉|The economic downturn hit small businesses.
 stagnate|stagnál|SZTEGNÉJT|B2|➖|Wages have stagnated.
+skyrocket|az egekbe szökik|SZKÁJROKIT|C1|🚀|Prices have skyrocketed.
+bottom out|eléri a mélypontot|BOTÖM AUT|C1|📉|The market has bottomed out.
+taper off|fokozatosan csökken|TÉJPER OF|C1|📉|Demand tapered off in winter.
+surge|hirtelen megugrás|SZÖRDZS|C1|📈|a surge in demand
+plateau|stagnál, platóra ér|PLETÓ|C1|➖|Sales have plateaued.
+proliferate|elszaporodik|PRÖLIFÖRÉJT|C1|📈|Fake news proliferates online.
+dwindle|megfogyatkozik|DVINDL|C1|📉|Numbers have dwindled.
+burgeoning|virágzó, növekvő|BÖRDZSÖNING|C1|🌱|a burgeoning market
+spike|kiugrás|SZPÁJK|C1|📈|a spike in prices
+nosedive|zuhan|NÓZDÁJV|C1|📉|Sales took a nosedive.
+exponential|exponenciális|EKSZPÖNENSÖL|C1|🚀|exponential growth
 `;

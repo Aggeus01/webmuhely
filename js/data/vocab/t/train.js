@@ -32,4 +32,13 @@ interchange|átszállóhely|INTERCSÉJNDZS|B2|🔀|Change at the interchange.
 railcard|vasúti kedvezménykártya|RÉJLKÁRD|B2|💳|With a railcard you save a third.
 compartment|fülke|KÖMPÁRTMÖNT|B2|🚃|We had the compartment to ourselves.
 footbridge|gyalogos híd|FUTBRIDZS|B2|🌉|Cross the footbridge to platform 3.
+rolling stock|gördülőállomány|RÓLING SZTOK|C1|🚃|The rolling stock is old.
+signal failure|jelzőhiba|SZIGNÖL FÉJLJER|C1|🚦|Delays due to a signal failure.
+level crossing|vasúti átjáró|LEVL KROSZING|C1|🚧|Stop at the level crossing.
+The train terminates here.|A vonat itt végállomás.|DZÖ TRÉJN TÖRMINÉJTSZ HÍR|C1|🛑|This train terminates here. All change, please.
+Please mind the doors.|Vigyázat, az ajtók záródnak.|PLÍZ MÁJND DZÖ DORZ|C1|🚪|Stand clear and please mind the doors.
+We apologise for the delay.|Elnézést kérünk a késésért.|VÍ ÖPOLÖDZSÁJZ FOR DZÖ DILÉJ|C1|🙏|We apologise for the delay to this service.
+This service is running late.|Ez a járat késik.|DZISZ SZÖRVISZ IZ RANING LÉJT|C1|⏰|This service is running fifteen minutes late.
+Passengers are advised to ...|Az utasokat kérjük, hogy ...|PESZINDZSERZ ÁR ÖDVÁJZD TU|C1|📢|Passengers are advised to keep their luggage with them.
+All change, please.|Mindenki szálljon át.|ÓL CSÉJNDZS PLÍZ|C1|🔄|This is the last stop. All change, please.
 `;

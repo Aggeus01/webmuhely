@@ -44,4 +44,9 @@ sad|szomorú|SZED|A2|😢|It's a sad story.
 food|élelmiszer|FÚD|A2|🍞|Some families can't buy food.
 marginalised|marginalizált|MÁRDZSINÖLÁJZD|B2|🧍|Marginalised groups need support.
 deprivation|nélkülözés|DEPRIVÉJSÖN|B2|🏚️|Many children live in deprivation.
+disenfranchisement|jogfosztottság|DISZINFRENCSIZMÖNT|C1|🗳️|the disenfranchisement of the poor
+destitution|nyomor|DESZTITJÚSÖN|C1|🏚️|Many families live in destitution.
+stigmatise|megbélyegez|SZTIGMÖTÁJZ|C1|🏷️|Mental illness is still stigmatised.
+underclass|alsó réteg|ANDERKLÁSZ|C1|📉|the urban underclass
+gentrify|dzsentrifikál|DZSENTRIFÁJ|C1|🏙️|The area is being gentrified.
 `;

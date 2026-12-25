@@ -31,4 +31,14 @@ drizzle|meglocsol|DRIZL|B2|🫒|Drizzle with olive oil.
 garnish|díszít (ételt)|GÁRNIS|B2|🌿|Garnish with fresh parsley.
 grate|reszel|GRÉJT|B2|🧀|Grate the cheese.
 preheat|előmelegít|PRÍHÍT|B2|🔥|Preheat the oven to 180 degrees.
+braise|párol (sütőben)|BRÉJZ|C1|🥘|Braise the beef for three hours.
+blanch|blansíroz|BLÁNCS|C1|🥦|Blanch the vegetables in boiling water.
+deglaze|felereszt (serpenyőt)|DÍGLÉJZ|C1|🍷|Deglaze the pan with wine.
+emulsify|emulgeál|IMALSZIFÁJ|C1|🥣|Whisk to emulsify the dressing.
+julienne|gyufaszálra vág|DZSÚLIEN|C1|🥕|Julienne the carrots.
+reduce|besűrít (forralással)|RIDJÚSZ|C1|🍲|Reduce the sauce by half.
+caramelise|karamellizál|KERÖMÖLÁJZ|C1|🧅|Caramelise the onions slowly.
+poach|buggyant|PÓCS|C1|🥚|Poach the eggs for three minutes.
+infuse|beáztat, átitat|INFJÚZ|C1|🌿|Infuse the milk with vanilla.
+sear|kérgesre süt|SZÍR|C1|🥩|Sear the steak on both sides.
 `;

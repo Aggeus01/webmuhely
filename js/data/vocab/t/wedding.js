@@ -35,4 +35,13 @@ elopement|szöktetéses házasság|ILÓPMÖNT|B2|💒|Their elopement shocked th
 officiate|esketést vezet|ÖFISIÉJT|B2|📜|The mayor officiated at the wedding.
 dowry|hozomány|DAURI|B2|💰|In the past, brides brought a dowry.
 bouquet|menyasszonyi csokor|BUKÉJ|B2|💐|She threw the bouquet.
+nuptials|esküvő|NAPSÖLZ|C1|💒|Their nuptials took place in Rome.
+matrimony|házasság|METRIMÖNI|C1|💍|holy matrimony
+betrothal|eljegyzés|BITRÓDZÖL|C1|💍|Their betrothal was announced.
+officiant|szertartásvezető|ÖFISIÖNT|C1|🧑‍⚖️|The officiant read the vows.
+trousseau|kelengye|TRÚSZÓ|C1|👗|her wedding trousseau
+nuptial|menyegzői|NAPSÖL|C1|💒|the nuptial ceremony
+newlywed|ifjú házas|NJÚLIVED|C1|💑|a newlywed couple
+bigamy|bigámia|BIGÖMI|C1|⚖️|Bigamy is illegal.
+fiancée|menyasszony (jegyes)|FIÁNSZÉJ|C1|💍|his fiancée
 `;

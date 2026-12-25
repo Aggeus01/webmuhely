@@ -40,4 +40,14 @@ walkthrough|végigjátszás|VÓKTRÚ|B2|📺|I watched a walkthrough on YouTube.
 loot|zsákmány|LÚT|B2|💰|Collect all the loot in the cave.
 stream|közvetít|SZTRÍM|B2|📡|He streams his games every night.
 quest|küldetés|KVESZT|B2|🗺️|Complete the quest to get a new sword.
+speedrun|gyorsított végigjátszás|SZPÍDRAN|C1|⏱️|He set a world record speedrun.
+microtransaction|mikrotranzakció|MÁJKRÓTRENZEKSÖN|C1|💳|The game is full of microtransactions.
+open-world|nyitott világú|ÓPEN VÖRLD|C1|🌍|an open-world adventure game
+modding|játékmódosítás|MODING|C1|🛠️|Modding keeps old games alive.
+nerf|gyengít (játékban)|NÖRF|C1|📉|The developers nerfed the sword.
+grind|robotolás (játékban)|GRÁJND|C1|🔁|Reaching level 50 is a real grind.
+lag|akadás, késés|LEG|C1|🐢|There's terrible lag tonight.
+emulator|emulátor|EMJULÉJTER|C1|🕹️|I play old games on an emulator.
+toxic|mérgező (viselkedés)|TOKSZIK|C1|☣️|The online chat was really toxic.
+immersive|magával ragadó|IMÖRSZIV|C1|🥽|The VR game is incredibly immersive.
 `;

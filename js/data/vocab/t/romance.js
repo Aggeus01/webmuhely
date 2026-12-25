@@ -40,4 +40,13 @@ courtship|udvarlás|KORTSIP|B2|💐|Their courtship lasted two years.
 smitten|belehabarodott|SZMITÖN|B2|💘|She's completely smitten with him.
 elope|megszökik (házasodni)|ILÓP|B2|💒|They eloped to Las Vegas.
 fling|futó kaland|FLING|B2|🏖️|It was just a summer fling.
+unrequited|viszonzatlan|ANRIKVÁJTID|C1|💔|unrequited love
+amorous|szerelmes|EMÖRÖSZ|C1|💘|amorous glances
+paramour|szerető|PERÖMÚR|C1|🌹|She met her paramour in secret.
+besotted|teljesen belebolondult|BISZOTID|C1|😍|He's besotted with her.
+ardent|lelkes, tüzes|ÁRDÖNT|C1|🔥|an ardent admirer
+dalliance|kaland, flört|DELIÖNSZ|C1|💋|a brief dalliance
+betrothed|jegyes|BITRÓDZD|C1|💍|his betrothed
+swoon|elalél|SZVÚN|C1|😵|She swooned when he smiled.
+tryst|titkos randevú|TRISZT|C1|🌙|a secret tryst
 `;

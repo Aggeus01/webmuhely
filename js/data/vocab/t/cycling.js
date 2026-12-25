@@ -39,4 +39,14 @@ tandem|tandem kerékpár|TENDÖM|B2|🚲|They rode a tandem across Europe.
 saddlebag|nyeregtáska|SZEDLBEG|B2|👜|The pump is in the saddlebag.
 crossbar|váz felső csöve|KROSZBÁR|B2|🚲|She sat on the crossbar.
 sprocket|lánckerék|SZPROKIT|B2|⚙️|The sprocket is worn out.
+cadence|pedálfordulat|KÉJDÖNSZ|C1|🔄|Keep a steady cadence on hills.
+drafting|szélárnyékban haladás|DRÁFTING|C1|💨|Drafting saves a lot of energy.
+velodrome|velodrom|VELÖDRÓM|C1|🏟️|They raced in the velodrome.
+saddle sore|nyereg okozta feltörés|SZEDL SZÓR|C1|😣|After 100 km I had saddle sore.
+bonk|teljes kimerülés|BONK|C1|🥴|I bonked halfway up the mountain.
+domestique|segítő (kerékpáros)|DOMESZTÍK|C1|🚴|The domestique helped the team leader.
+time trial|időfutam|TÁJM TRÁJÖL|C1|⏱️|He won the time trial.
+breakaway|szökés (versenyben)|BRÉJKÖVÉJ|C1|💨|The breakaway group had a two-minute lead.
+crosswind|oldalszél|KROSZVIND|C1|🌬️|The crosswind made it hard to ride.
+pacer|iramfutó, iramdiktáló|PÉJSZER|C1|⏱️|The pacer kept a steady speed.
 `;

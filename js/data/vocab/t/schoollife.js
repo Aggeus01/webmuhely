@@ -47,4 +47,18 @@ semester|félév|SZIMESZTER|B2|📅|The second semester starts in February.
 invigilator|vizsgafelügyelő|INVIDZSILÉJTER|B2|👀|The invigilator collected the papers.
 extracurricular|tanórán kívüli|EKSZTRÖKÖRIKJULER|B2|🎭|She does many extracurricular activities.
 bully|zaklató|BULI|B2|😠|The bully was suspended.
+valedictorian|évfolyamelső (ünnepi beszédet mond)|VELIDIKTÓRIÖN|C1|🎓|She was the valedictorian of her class.
+pastoral care|tanulói gondoskodás|PÁSZTÖRÖL KER|C1|🤲|The school has excellent pastoral care.
+streaming|képesség szerinti csoportosítás|SZTRÍMING|C1|📊|Streaming starts in year 7.
+rote learning|magolás|RÓT LÖRNING|C1|🔁|Rote learning isn't effective.
+mock exam|próbavizsga|MOK IGZEM|C1|📝|We have mock exams in January.
+exclusion|kizárás (iskolából)|IKSZKLÚZSÖN|C1|🚪|He faced permanent exclusion.
+attainment|eredmény, teljesítmény|ÖTÉJNMÖNT|C1|📈|academic attainment
+truancy|iskolakerülés|TRÚÖNSZI|C1|🚸|Truancy rates are rising.
+peer pressure|kortárs nyomás|PÍR PRESER|C1|👥|Teenagers face a lot of peer pressure.
+expulsion|kicsapás|IKSZPALSÖN|C1|🚪|He faced expulsion.
+tutor group|osztályfőnöki csoport|TJÚTER GRÚP|C1|👥|We meet in our tutor group every morning.
+ofsted|iskolai felügyelet (UK)|OFSZTED|C1|📋|The school got a good Ofsted report.
+pupillage|tanoncidő|PJÚPILIDZS|C1|📚|She did her pupillage in London.
+headship|igazgatói poszt|HEDSIP|C1|🏫|She applied for the headship.
 `;

@@ -48,4 +48,15 @@ Are you a local?|Idevalósi vagy?|ÁR JU Ö LÓKL|B2|📍|Are you a local or jus
 Lovely weather we're having.|Kellemes időnk van.|LAVLI VEDZER VÍR HEVING|B2|☀️|Lovely weather we're having, isn't it?
 How's work treating you?|Hogy megy a munka?|HAUZ VÖRK TRÍTING JU|B2|💼|Hi! How's work treating you?
 Did you have a good weekend?|Jó volt a hétvégéd?|DID JU HEV Ö GUD VÍKEND|B2|🌤️|Morning! Did you have a good weekend?
+Are you keeping well?|Jól vagy?|ÁR JU KÍPING VEL|C1|🙂|Are you keeping well?
+Can't complain.|Nem panaszkodhatok.|KÁNT KÖMPLÉJN|C1|👍|How are things? – Can't complain.
+How's life treating you?|Hogy bánik veled az élet?|HAUZ LÁJF TRÍTING JU|C1|🌱|How's life treating you these days?
+I won't keep you.|Nem tartalak fel.|ÁJ VÓNT KÍP JU|C1|⏰|Anyway, I won't keep you.
+Fancy bumping into you here!|Micsoda véletlen, hogy itt futunk össze!|FENSZI BAMPING INTU JU HÍR|C1|😮|Fancy bumping into you here!
+Give my regards to your parents.|Add át üdvözletemet a szüleidnek.|GIV MÁJ RIGÁRDZ TU JOR PERÖNTSZ|C1|💐|Give my regards to your parents.
+Same old, same old.|A szokásos.|SZÉJM ÓLD SZÉJM ÓLD|C1|🔁|What's new? – Same old, same old.
+I've been run off my feet.|Rengeteg dolgom volt.|ÁJV BÍN RAN OF MÁJ FÍT|C1|🏃|I've been run off my feet this week.
+Keeping busy?|Sok a dolgod?|KÍPING BIZI|C1|💼|Keeping busy, are you?
+Mustn't grumble.|Nem panaszkodom.|MASZNT GRAMBL|C1|🙂|How are you? – Mustn't grumble.
+It's been a while.|Rég találkoztunk.|ITSZ BÍN Ö VÁJL|C1|⌛|Hi! It's been a while.
 `;

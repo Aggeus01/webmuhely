@@ -30,4 +30,14 @@ It wouldn't hurt to ...|Nem ártana ...|IT VUDNT HÖRT TU|B2|🙂|It wouldn't hu
 You might want to ...|Talán érdemes lenne ...|JU MÁJT VONT TU|B2|💡|You might want to check the timetable.
 If I were in your shoes, ...|A helyedben ...|IF ÁJ VÖR IN JOR SÚZ|B2|👟|If I were in your shoes, I'd take the job.
 Have you considered ...?|Gondoltál már arra, hogy ...?|HEV JU KÖNSZIDERD|B2|🤔|Have you considered studying abroad?
+I'd be inclined to ...|Hajlanék arra, hogy ...|ÁJD BÍ INKLÁJND TU|C1|🤔|I'd be inclined to wait a few days.
+It might be prudent to ...|Bölcs dolog lehet ...|IT MÁJT BÍ PRÚDÖNT TU|C1|🦉|It might be prudent to get a second opinion.
+Far be it from me to ..., but ...|Távol álljon tőlem, hogy ..., de ...|FÁR BÍ IT FROM MÍ TU BAT|C1|🙊|Far be it from me to interfere, but are you sure?
+On reflection, I'd ...|Jobban átgondolva ...|ON RIFLEKSÖN ÁJD|C1|💭|On reflection, I'd rather not invest yet.
+I'd err on the side of caution.|Inkább az óvatosság felé hajlanék.|ÁJD ÖR ON DZÖ SZÁJD OV KÓSÖN|C1|⚠️|I'd err on the side of caution and book now.
+You'd do well to ...|Jól tennéd, ha ...|JUD DU VEL TU|C1|👍|You'd do well to listen to your mother.
+My two cents' worth is ...|Az én szerény véleményem ...|MÁJ TÚ SZENTSZ VÖRTH IZ|C1|🪙|My two cents' worth is that you should accept.
+It's worth bearing in mind that ...|Érdemes szem előtt tartani, hogy ...|ITSZ VÖRTH BERING IN MÁJND DZET|C1|🧠|It's worth bearing in mind that prices change.
+Weigh up the pros and cons.|Mérlegeld az előnyöket és hátrányokat.|VÉJ AP DZÖ PRÓZ END KONZ|C1|⚖️|Weigh up the pros and cons before you decide.
+Sleep on it.|Aludj rá egyet.|SZLÍP ON IT|C1|😴|Don't decide now. Sleep on it.
 `;

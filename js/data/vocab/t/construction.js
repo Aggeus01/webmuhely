@@ -35,4 +35,12 @@ insulation|szigetelés|INSZJULÉJSÖN|B2|🏠|Good insulation saves energy.
 beam|gerenda|BÍM|B2|🪵|The roof is held up by wooden beams.
 blueprint|tervrajz|BLÚPRINT|B2|📐|The architect showed us the blueprint.
 bulldozer|buldózer|BULDÓZER|B2|🚜|A bulldozer knocked down the old house.
+load-bearing|teherhordó|LÓD BERING|C1|🧱|Don't remove that wall, it's load-bearing.
+subsidence|talajsüllyedés|SZÖBSZÁJDÖNSZ|C1|🏚️|The house has problems with subsidence.
+prefabricated|előregyártott|PRÍFEBRIKÉJTID|C1|🏗️|They live in a prefabricated house.
+surveyor|földmérő, felmérő|SZÖRVÉJER|C1|📐|The surveyor found damp in the walls.
+joist|gerenda|DZSOJSZT|C1|🪵|The floor joists are rotten.
+masonry|kőművesmunka|MÉJSZÖNRI|C1|🧱|The masonry needs repairing.
+girder|tartógerenda|GÖRDER|C1|🏗️|Steel girders support the bridge.
+cladding|burkolat|KLEDING|C1|🏢|The building's cladding was flammable.
 `;

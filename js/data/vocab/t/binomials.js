@@ -34,4 +34,11 @@ cup and saucer|csésze és csészealj|KAP END SZÓSZER|A2|☕|She gave me a cup 
 wear and tear|kopás, elhasználódás|VER END TER|B2|🔧|The damage was just wear and tear.
 touch and go|hajszálon múlik|TACS END GÓ|B2|😬|It was touch and go whether we'd catch the plane.
 first and foremost|mindenekelőtt|FÖRSZT END FÓRMÓSZT|B2|1️⃣|First and foremost, safety is important.
+neck and neck|fej fej mellett|NEK END NEK|C1|🏇|The two candidates are neck and neck.
+part and parcel|szerves része|PÁRT END PÁRSZL|C1|📦|Stress is part and parcel of the job.
+null and void|semmis|NAL END VOJD|C1|❌|The contract is null and void.
+high and dry|cserben hagyva|HÁJ END DRÁJ|C1|🏜️|They left us high and dry.
+cut and dried|eldöntött, egyértelmű|KAT END DRÁJD|C1|✂️|The situation isn't cut and dried.
+spick and span|ragyogóan tiszta|SZPIK END SZPEN|C1|✨|The kitchen was spick and span.
+tooth and nail|foggal-körömmel|TÚTH END NÉJL|C1|🦷|They fought tooth and nail.
 `;

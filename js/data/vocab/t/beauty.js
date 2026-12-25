@@ -55,4 +55,13 @@ highlights|melír|HÁJLÁJTSZ|B2|✨|She has blonde highlights.
 tattoo|tetoválás|TETÚ|B1|🖋️|He has a tattoo on his arm.
 piercing|piercing|PÍRSZING|B2|💍|An ear piercing.
 cosmetics|kozmetikumok|KOZMETIKSZ|B2|💄|Natural cosmetics.
+complexion|arcszín, bőr|KÖMPLEKSÖN|C1|🧖|She has a flawless complexion.
+blemish|szépséghiba|BLEMIS|C1|🔴|This cream hides blemishes.
+cosmetic surgery|plasztikai sebészet|KOZMETIK SZÖRDZSERI|C1|💉|She had cosmetic surgery.
+pore|pórus|PÓR|C1|🔍|This mask cleans your pores.
+alluring|csábító|ÖLÚRING|C1|💃|an alluring smile
+radiant|ragyogó|RÉJDIÖNT|C1|✨|She looked radiant at her wedding.
+unkempt|ápolatlan|ANKEMPT|C1|🧔|He had long, unkempt hair.
+botox|botox|BÓTOKSZ|C1|💉|She denies having botox.
+dermatologist|bőrgyógyász|DÖRMÖTOLÖDZSISZT|C1|👩‍⚕️|See a dermatologist about that rash.
 `;

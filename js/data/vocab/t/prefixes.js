@@ -55,4 +55,11 @@ unlock|kinyit (zárat)|ANLOK|A2|🔓|Unlock the door, please.
 unkind|nem kedves|ANKÁJND|A2|😠|Don't be unkind to your sister.
 impolite|udvariatlan|IMPÖLÁJT|A2|🙅|It's impolite to talk with your mouth full.
 dishonest|becstelen|DISZONISZT|A2|🤥|He was dishonest with me.
+counterproductive|kontraproduktív|KAUNTERPRÖDAKTIV|C1|🔄|Punishment can be counterproductive.
+hyperactive|hiperaktív|HÁJPERÖKTIV|C1|⚡|a hyperactive child
+pseudoscience|áltudomány|SZJÚDÓSZÁJÖNSZ|C1|🔮|Astrology is a pseudoscience.
+megalomaniac|nagyzási hóbortos|MEGÖLÓMÉJNIEK|C1|👑|a megalomaniac dictator
+malpractice|műhiba|MELPREKTISZ|C1|⚕️|medical malpractice
+omnipresent|mindenütt jelen lévő|OMNIPREZÖNT|C1|🌐|Phones are omnipresent.
+transatlantic|transzatlanti|TRENZÖTLENTIK|C1|🌊|a transatlantic flight
 `;

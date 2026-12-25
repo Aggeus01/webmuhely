@@ -52,4 +52,12 @@ estimate|becsül|ESZTIMÉJT|B2|🤔|Can you estimate how many people came?
 decimal|tizedes|DESZIMÖL|B2|🔢|Write the answer as a decimal.
 quotient|hányados|KVÓSÖNT|B2|➗|The quotient of 10 and 2 is 5.
 integer|egész szám|INTIDZSER|B2|🔢|Seven is an integer.
+algorithm|algoritmus|ELGÖRIDZM|C1|🧮|The algorithm sorts the data.
+logarithm|logaritmus|LOGÖRIDZM|C1|📈|Calculate the logarithm.
+calculus|analízis|KELKJULÖSZ|C1|∫|She's studying calculus.
+probability|valószínűség|PROBÖBILITI|C1|🎲|What's the probability of rain?
+variable|változó|VERIÖBL|C1|🔣|x is a variable.
+coefficient|együttható|KÓIFISÖNT|C1|🔢|the coefficient of x
+exponential|exponenciális|EKSZPÖNENSÖL|C1|📈|exponential growth
+median|medián|MÍDIÖN|C1|📊|The median salary is lower than the average.
 `;

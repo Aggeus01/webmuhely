@@ -35,4 +35,13 @@ There's a nip in the air.|Csíp a levegő.|DZERZ Ö NIP IN DZI ER|B2|🍂|Autumn
 It's close today.|Fülledt idő van.|ITSZ KLÓSZ TUDÉJ|B2|😓|It's close today, there might be a storm.
 The heavens opened.|Leszakadt az ég.|DZÖ HEVÖNZ ÓPÖND|B2|⛈️|We were halfway home when the heavens opened.
 It's spitting.|Szemerkél.|ITSZ SZPITING|B2|🌦️|It's only spitting, we don't need an umbrella.
+It's blowing a gale.|Viharos szél fúj.|ITSZ BLÓING Ö GÉJL|C1|🌬️|Hold on to your hat, it's blowing a gale!
+It's absolutely sweltering.|Fullasztó hőség van.|ITSZ EBSZÖLÚTLI SZVELTERING|C1|🥵|It's absolutely sweltering in here.
+It's bucketing down.|Dézsából öntik.|ITSZ BAKITING DAUN|C1|🪣|Don't go out, it's bucketing down.
+There's a cold snap coming.|Hirtelen lehűlés jön.|DZERZ Ö KÓLD SZNEP KAMING|C1|🥶|Wrap up, there's a cold snap coming.
+It's a real pea-souper.|Sűrű, mint a borsóleves (köd).|ITSZ Ö RÍL PÍ SZÚPER|C1|🌫️|Drive carefully, it's a real pea-souper.
+The weather's set fair.|Tartósan szép idő lesz.|DZÖ VEDZERZ SZET FER|C1|☀️|The weather's set fair for the weekend.
+It's muggy today.|Fülledt idő van ma.|ITSZ MAGI TUDÉJ|C1|😓|It's muggy today, I can't breathe.
+A storm is brewing.|Vihar készülődik.|Ö SZTORM IZ BRÚING|C1|⛈️|Look at those clouds, a storm is brewing.
+It's perishing out there!|Dermesztő hideg van kint!|ITSZ PERISING AUT DZER|C1|❄️|Close the door, it's perishing out there!
 `;

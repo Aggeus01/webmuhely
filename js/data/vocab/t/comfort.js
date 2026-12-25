@@ -31,4 +31,13 @@ My thoughts are with you.|Gondolatban veled vagyok.|MÁJ TÓTSZ ÁR VIDZ JU|B2|�
 It's perfectly normal to feel that way.|Teljesen normális, hogy így érzel.|ITSZ PÖRFIKTLI NORMÖL TU FÍL DZET VÉJ|B2|🙂|It's perfectly normal to feel that way.
 Don't be too hard on yourself.|Ne légy túl szigorú magadhoz.|DÓNT BÍ TÚ HÁRD ON JORSZELF|B2|💛|Don't be too hard on yourself, it was an accident.
 This too shall pass.|Ez is elmúlik.|DZISZ TÚ SEL PÁSZ|B2|🌅|I know it's hard, but this too shall pass.
+I'm truly sorry for your loss.|Őszinte részvétem.|ÁJM TRÚLI SZORI FOR JOR LOSZ|C1|🕯️|I'm truly sorry for your loss.
+Words can't express how sorry I am.|Szavakkal nem tudom kifejezni, mennyire sajnálom.|VÖRDZ KÁNT IKSZPRESZ HAU SZORI ÁJ EM|C1|💔|Words can't express how sorry I am.
+You've shown remarkable strength.|Rendkívüli erőt mutattál.|JUV SÓN RIMÁRKÖBL SZTRENGTH|C1|💪|You've shown remarkable strength this year.
+It's a lot to take in.|Ezt sok egyszerre feldolgozni.|ITSZ Ö LOT TU TÉJK IN|C1|🌊|I know, it's a lot to take in.
+Be gentle with yourself.|Légy elnéző magaddal.|BÍ DZSENTL VIDZ JORSZELF|C1|🌸|Be gentle with yourself, you've been through a lot.
+There's light at the end of the tunnel.|Van fény az alagút végén.|DZERZ LÁJT ET DZI END OV DZÖ TANL|C1|🔦|Keep going, there's light at the end of the tunnel.
+You can lean on me.|Számíthatsz rám.|JU KEN LÍN ON MÍ|C1|🫂|Whatever happens, you can lean on me.
+Time is a great healer.|Az idő mindent begyógyít.|TÁJM IZ Ö GRÉJT HÍLER|C1|⏳|It hurts now, but time is a great healer.
+It's okay not to be okay.|Rendben van, ha nem vagy rendben.|ITSZ ÓKÉJ NOT TU BÍ ÓKÉJ|C1|💛|Remember, it's okay not to be okay.
 `;

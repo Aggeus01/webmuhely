@@ -46,4 +46,12 @@ hawker|utcai árus|HÓKER|B2|🛒|Hawkers were selling snacks.
 punnet|kis kosárka (gyümölcsnek)|PANIT|B2|🍓|A punnet of strawberries is two pounds.
 greengrocer|zöldséges|GRÍNGRÓSZER|B2|🥬|The greengrocer has fresh peaches.
 bargaining|alkudozás|BÁRGINING|B2|🤝|Bargaining is part of the fun.
+souk|arab piac|SZÚK|C1|🕌|We got lost in the souk in Marrakech.
+bric-a-brac|ócska holmi|BRIK Ö BREK|C1|🏺|The stall sold bric-a-brac.
+middleman|közvetítő|MIDLMEN|C1|🤝|Buying direct cuts out the middleman.
+perishable|romlandó|PERISÖBL|C1|🥬|Perishable goods must be sold quickly.
+barter|cserekereskedelem|BÁRTER|C1|🔄|They bartered eggs for flour.
+emporium|nagy áruház|EMPÓRIÖM|C1|🏬|an antiques emporium
+haggler|alkudozó|HEGLER|C1|🗣️|She's a tough haggler.
+commodity|árucikk|KÖMODITI|C1|📦|Coffee is a valuable commodity.
 `;

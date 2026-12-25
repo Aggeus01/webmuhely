@@ -32,4 +32,13 @@ voyage|hajóút|VOJIDZS|B2|⛵|The voyage took three months.
 wilderness|vadon|VILDERNESZ|B2|🌲|They got lost in the wilderness.
 summit|csúcs|SZAMIT|B2|🏔️|They reached the summit at dawn.
 stranded|hajótörött, rekedt|SZTRENDID|B2|🏝️|They were stranded on an island.
+odyssey|odüsszeia|ODISZI|C1|🧭|Their journey became a ten-year odyssey.
+intrepid|rettenthetetlen|INTREPID|C1|🦸|The intrepid explorers crossed the desert.
+foray|portya, kirándulás|FORÉJ|C1|🚶|It was her first foray into the jungle.
+uncharted|feltérképezetlen|ANCSÁRTID|C1|🗺️|They sailed into uncharted waters.
+trek|hosszú, nehéz út|TREK|C1|🥾|The trek to base camp took six days.
+plunder|kifoszt|PLANDER|C1|💰|Pirates plundered the town.
+marooned|lakatlan helyen hagyott|MÖRÚND|C1|🏝️|He was marooned on an island for months.
+hazardous|veszélyes|HEZERDÖSZ|C1|☠️|The route is extremely hazardous.
+feat|bravúr|FÍT|C1|🏅|Climbing it alone was an incredible feat.
 `;

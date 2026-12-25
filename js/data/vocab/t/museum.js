@@ -37,4 +37,12 @@ relic|ereklye|RELIK|B2|⚱️|The museum has relics from the Middle Ages.
 installation|installáció|INSZTÖLÉJSÖN|B2|💡|The light installation was amazing.
 archive|archívum|ÁRKÁJV|B2|🗄️|The photos are kept in the archive.
 fossil|kövület|FOSZL|B2|🦴|The children found a fossil.
+provenance|eredet|PROVÖNÖNSZ|C1|📜|The provenance of the painting is unknown.
+conservator|restaurátor|KÖNSZÖRVÉJTER|C1|🖌️|A conservator restored the fresco.
+antiquities|régiségek|ENTIKVITIZ|C1|🏺|a collection of Greek antiquities
+diorama|dioráma|DÁJÖRÁMÖ|C1|🦕|The diorama shows a prehistoric scene.
+retrospective|retrospektív kiállítás|RETRÖSZPEKTIV|C1|🖼️|a Picasso retrospective
+taxidermy|preparálás|TEKSZIDÖRMI|C1|🦉|The museum has a lot of taxidermy.
+curation|kurátori munka|KJURÉJSÖN|C1|🗂️|The curation of the exhibition was superb.
+artefacts|tárgyi emlékek|ÁRTIFEKTSZ|C1|⚱️|Roman artefacts were found here.
 `;

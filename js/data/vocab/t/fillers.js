@@ -34,4 +34,14 @@ In a way, ...|Bizonyos értelemben ...|IN Ö VÉJ|B2|〰️|In a way, I agree wi
 What I mean is, ...|Úgy értem, ...|VOT ÁJ MÍN IZ|B2|🗣️|What I mean is, we need more time.
 Let me put it this way.|Hadd fogalmazzak így.|LET MÍ PUT IT DZISZ VÉJ|B2|📝|Let me put it this way: it's not cheap.
 How can I put this?|Hogy is mondjam?|HAU KEN ÁJ PUT DZISZ|B2|🤔|How can I put this? It's not ideal.
+For what it's worth, ...|Ha számít valamit, ...|FOR VOT ITSZ VÖRTH|C1|🪙|For what it's worth, I think you did the right thing.
+Mind you, ...|Igaz, persze ...|MÁJND JU|C1|☝️|It's expensive. Mind you, it's very good.
+If anything, ...|Ha valami, akkor inkább ...|IF ENITING|C1|🔄|If anything, it's got worse.
+I dare say ...|Merem állítani ...|ÁJ DER SZÉJ|C1|💬|I dare say you're right.
+As it were, ...|Hogy úgy mondjam ...|EZ IT VÖR|C1|🎭|He's a kind of hero, as it were.
+Having said that, ...|Ugyanakkor ...|HEVING SZED DZET|C1|⚖️|It's a great city. Having said that, it's very crowded.
+To put it mildly, ...|Enyhén szólva ...|TU PUT IT MÁJLDLI|C1|🤏|To put it mildly, he wasn't pleased.
+Be that as it may, ...|Bárhogy is legyen ...|BÍ DZET EZ IT MÉJ|C1|🤷|Be that as it may, we still have to pay.
+Needless to say, ...|Mondanom sem kell ...|NÍDLESZ TU SZÉJ|C1|🙄|Needless to say, we missed the train.
+That said, ...|Ennek ellenére ...|DZET SZED|C1|➡️|It's hard. That said, it's worth it.
 `;

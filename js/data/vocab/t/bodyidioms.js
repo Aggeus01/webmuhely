@@ -35,4 +35,10 @@ face to face|szemtől szemben|FÉJSZ TU FÉJSZ|A2|👥|Let's talk face to face.
 heart of gold|aranyszív|HÁRT OV GÓLD|A2|💛|My aunt has a heart of gold.
 keep an eye out|figyel, résen van|KÍP ÖN ÁJ AUT|A2|👀|Keep an eye out for a taxi.
 head over heels|fülig szerelmes|HED ÓVER HÍLZ|A2|😍|He's head over heels in love with her.
+keep your nose to the grindstone|keményen dolgozik|KÍP JOR NÓZ TU DZÖ GRÁJNDSZTÓN|C1|👃|If you keep your nose to the grindstone, you'll pass.
+by the skin of your teeth|hajszál híján|BÁJ DZÖ SZKIN OV JOR TÍTH|C1|🦷|I passed the exam by the skin of my teeth.
+put your foot in it|baklövést követ el|PUT JOR FUT IN IT|C1|🦶|I really put my foot in it when I asked about her ex.
+bite your tongue|visszafogja magát|BÁJT JOR TANG|C1|👅|I had to bite my tongue.
+have a chip on your shoulder|sértett, frusztrált|HEV Ö CSIP ON JOR SÓLDER|C1|🤨|He has a chip on his shoulder about not going to university.
+twist someone's arm|rábeszél valakit|TVISZT SZAMVANZ ÁRM|C1|💪|OK, you've twisted my arm, I'll come.
 `;

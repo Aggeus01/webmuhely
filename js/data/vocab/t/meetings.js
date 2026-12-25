@@ -32,4 +32,12 @@ I have an idea.|Van egy ötletem.|ÁJ HEV ÖN ÁJDÍÖ|A2|💡|I have an idea. L
 meeting room|tárgyaló|MÍTING RÚM|A2|🚪|The meeting is in the meeting room.
 Let's table this for now.|Ezt most tegyük félre.|LETSZ TÉJBL DZISZ FOR NAU|B2|⏸️|We're out of time. Let's table this for now.
 Can we circle back to that?|Visszatérhetünk erre?|KEN VÍ SZÖRKL BEK TU DZET|B2|🔁|Good point. Can we circle back to that later?
+Let's not get bogged down in details.|Ne vesszünk el a részletekben.|LETSZ NOT GET BOGD DAUN IN DÍTÉJLZ|C1|🌀|Let's not get bogged down in details.
+Can we park that for now?|Félretehetjük ezt egyelőre?|KEN VÍ PÁRK DZET FOR NAU|C1|🅿️|Good idea, but can we park that for now?
+I'd like to propose a motion.|Szeretnék indítványt tenni.|ÁJD LÁJK TU PRÖPÓZ Ö MÓSÖN|C1|🙋|I'd like to propose a motion.
+Let's take this offline.|Beszéljük meg ezt külön.|LETSZ TÉJK DZISZ OFLÁJN|C1|📴|It's a detail. Let's take this offline.
+To play devil's advocate here ...|Hogy az ördög ügyvédje legyek ...|TU PLÉJ DEVLZ EDVÖKÖT HÍR|C1|😈|To play devil's advocate here, what if it fails?
+Are we all on the same page?|Mindannyian ugyanazt értjük?|ÁR VÍ ÓL ON DZÖ SZÉJM PÉJDZS|C1|📄|Before we move on, are we all on the same page?
+Let's put it to a vote.|Szavazzunk róla.|LETSZ PUT IT TU Ö VÓT|C1|🗳️|We can't agree. Let's put it to a vote.
+I'll defer to your expertise.|Elfogadom a szakértelmed.|ÁJL DIFÖR TU JOR EKSZPÖRTÍZ|C1|🎓|You know more about this. I'll defer to your expertise.
 `;

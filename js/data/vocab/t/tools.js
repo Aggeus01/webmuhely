@@ -68,4 +68,12 @@ socket|konnektor|SZOKIT|B2|🔌|There's no socket near the bed.
 wrench|csavarkulcs (US)|RENCS|B2|🔧|Hand me the wrench.
 padlock|lakat|PEDLOK|B2|🔐|Lock your bike with a padlock.
 lever|emelő, kar|LÍVER|C1|🕹️|Pull the lever.
+chisel|véső|CSIZL|C1|🔨|He carved it with a chisel.
+vice|satu|VÁJSZ|C1|🗜️|Hold the wood in a vice.
+lathe|esztergagép|LÉJDZ|C1|⚙️|He made the bowl on a lathe.
+mallet|fakalapács|MELIT|C1|🔨|Tap it gently with a mallet.
+plane|gyalu|PLÉJN|C1|🪚|Smooth the wood with a plane.
+soldering iron|forrasztópáka|SZOLDERING ÁJERN|C1|🔥|He fixed the wire with a soldering iron.
+clamp|szorító|KLEMP|C1|🗜️|Use a clamp to hold the pieces.
+awl|ár (szerszám)|ÓL|C1|📍|Make a hole with an awl.
 `;

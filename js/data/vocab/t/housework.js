@@ -54,4 +54,12 @@ bleach|hipó, fehérítő|BLÍCS|B2|🧴|Clean the toilet with bleach.
 stain|folt|SZTÉJN|B2|🟤|How do I get this stain out?
 limescale|vízkő|LÁJMSZKÉJL|B2|🚿|Vinegar removes limescale.
 dustpan|szemétlapát|DASZTPEN|B2|🧹|Use the dustpan and brush.
+drudgery|robot, unalmas munka|DRADZSÖRI|C1|😩|Housework is pure drudgery.
+fastidious|kényes, igényes|FESZTIDIÖSZ|C1|🧼|She is fastidious about cleanliness.
+slovenly|rendetlen, hanyag|SZLAVÖNLI|C1|🧦|slovenly habits
+squalor|nyomor, mocsok|SZKVOLER|C1|🏚️|They lived in squalor.
+pristine|makulátlan|PRISZTÍN|C1|✨|The house was pristine.
+disinfect|fertőtlenít|DISZINFEKT|C1|🧴|Disinfect the kitchen surfaces.
+fumigate|füstöl, gázzal fertőtlenít|FJÚMIGÉJT|C1|☁️|They fumigated the flat.
+grimy|koszos|GRÁJMI|C1|🖤|grimy windows
 `;

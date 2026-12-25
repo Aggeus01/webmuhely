@@ -45,4 +45,14 @@ symptoms|tünetek|SZIMPTÖMZ|B2|🤒|What are your symptoms?
 specialist|szakorvos|SZPESÖLISZT|B2|👨‍⚕️|She was sent to a specialist.
 I've been feeling under the weather.|Nem érzem jól magam mostanában.|ÁJV BÍN FÍLING ANDER DZÖ VEDZER|B2|🤒|I've been feeling under the weather for a week.
 Is it anything serious?|Valami komoly?|IZ IT ENITING SZÍRIÖSZ|B2|😟|Is it anything serious, doctor?
+prognosis|prognózis|PROGNÓSZISZ|C1|📋|The prognosis is good.
+chronic|krónikus|KRONIK|C1|⏳|She suffers from chronic pain.
+benign|jóindulatú|BINÁJN|C1|✅|The tumour was benign.
+malignant|rosszindulatú|MÖLIGNÖNT|C1|⚠️|The tests showed it was malignant.
+relapse|visszaesés|RILEPSZ|C1|🔁|He had a relapse last month.
+I'd like a second opinion.|Szeretnék egy második szakvéleményt.|ÁJD LÁJK Ö SZEKÖND ÖPINJÖN|C1|🩺|Before the operation, I'd like a second opinion.
+What are the treatment options?|Milyen kezelési lehetőségek vannak?|VOT ÁR DZÖ TRÍTMÖNT OPSÖNZ|C1|💊|What are the treatment options, doctor?
+Is it hereditary?|Örökletes?|IZ IT HIREDITERI|C1|🧬|Is this condition hereditary?
+contraindication|ellenjavallat|KONTRÖINDIKÉJSÖN|C1|⚠️|Pregnancy is a contraindication for this drug.
+remission|remisszió|RIMISÖN|C1|🌱|Her cancer is in remission.
 `;

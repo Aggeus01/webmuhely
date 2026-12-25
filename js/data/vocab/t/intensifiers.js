@@ -39,4 +39,5 @@ so much|annyira, nagyon|SZÓ MACS|A2|❤️|I love you so much.
 really bad|nagyon rossz|RÍLI BED|A2|👎|The film was really bad.
 utterly exhausted|teljesen kimerült|ATERLI IGZÓSZTID|B2|😩|After the race I was utterly exhausted.
 deeply moved|mélyen meghatódott|DÍPLI MÚVD|B2|🥹|We were deeply moved by the film.
+abjectly miserable|végtelenül nyomorult|EBDZSEKTLI MIZÖRÖBL|C1|😞|He was abjectly miserable after the break-up.
 `;

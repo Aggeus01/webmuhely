@@ -39,4 +39,14 @@ sprawl|terjeszkedés|SZPRÓL|B2|🏘️|Urban sprawl is destroying farmland.
 hamlet|tanya, kis falu|HEMLIT|B2|🏡|They live in a tiny hamlet.
 outskirts|külváros|AUTSZKÖRTSZ|B2|🏙️|We live on the outskirts of Budapest.
 tranquil|nyugodt, csendes|TRENKVIL|B2|🌾|It's a tranquil place to live.
+gentrification|dzsentrifikáció|DZSENTRIFIKÉJSÖN|C1|🏙️|Gentrification is pushing up rents.
+conurbation|agglomeráció|KONÖRBÉJSÖN|C1|🌆|Manchester is a large conurbation.
+bucolic|idilli, vidéki|BJUKOLIK|C1|🐄|a bucolic landscape
+idyllic|idilli|IDILIK|C1|🌷|The village is idyllic.
+metropolis|világváros|MITROPÖLISZ|C1|🌃|Tokyo is a huge metropolis.
+pastoral|pásztori, vidéki|PÁSZTÖRÖL|C1|🌾|a pastoral scene
+hinterland|hátország|HINTERLEND|C1|🗺️|the rural hinterland of the city
+exodus|tömeges elvándorlás|EKSZÖDÖSZ|C1|🚶|There's been an exodus from the countryside.
+commuter belt|ingázó övezet|KÖMJÚTER BELT|C1|🚆|They live in the commuter belt.
+inner city|belváros (szegény negyed)|INER SZITI|C1|🏚️|Inner city schools need more funding.
 `;

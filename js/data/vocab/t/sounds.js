@@ -35,4 +35,10 @@ gurgle|bugyborékol|GÖRGL|B2|💧|The baby gurgled happily.
 crackle|ropog|KREKL|B2|🔥|The fire crackled.
 thump|puffan|TAMP|B2|👊|I heard a thump upstairs.
 whirr|zúg, búg|VÖR|B2|🌀|The fan whirred quietly.
+reverberate|visszhangzik|RIVÖRBÖRÉJT|C1|🔊|His voice reverberated around the hall.
+cacophonous|zajos, fülsértő|KÖKOFÖNÖSZ|C1|📢|cacophonous traffic
+muffled|tompa|MAFLD|C1|🔇|We heard muffled voices.
+dissonance|disszonancia|DISZÖNÖNSZ|C1|🎵|a moment of dissonance
+clang|csörömpöl|KLENG|C1|🔔|The gate clanged shut.
+shrill|éles, fülsértő|SRIL|C1|📢|a shrill whistle
 `;

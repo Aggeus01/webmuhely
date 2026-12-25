@@ -32,4 +32,14 @@ suspect|gyanúsított|SZASZPEKT|B2|👤|The suspect was released.
 I'd like to report a theft.|Lopást szeretnék bejelenteni.|ÁJD LÁJK TU RIPORT Ö TEFT|B2|🦹|Hello, I'd like to report a theft.
 Can you describe the person?|Le tudja írni a személyt?|KEN JU DISZKRÁJB DZÖ PÖRSZÖN|B2|🧑|Can you describe the person who took it?
 You have the right to remain silent.|Joga van hallgatni.|JU HEV DZÖ RÁJT TU RIMÉJN SZÁJLÖNT|B2|🤐|You have the right to remain silent.
+interrogation|kihallgatás|INTERÖGÉJSÖN|C1|🔦|The interrogation lasted hours.
+extradite|kiad (más országnak)|EKSZTRÖDÁJT|C1|✈️|He was extradited to the USA.
+caution|figyelmeztet (jogokra)|KÓSÖN|C1|⚠️|He was arrested and cautioned.
+bail|óvadék|BÉJL|C1|💰|He was released on bail.
+undercover|beépített|ANDERKAVER|C1|🕵️|an undercover officer
+sting|csapda (rendőri akció)|SZTING|C1|🐝|He was caught in a police sting.
+forensic|törvényszéki|FÖRENZIK|C1|🧪|forensic evidence
+ombudsman|ombudsman|OMBUDZMÖN|C1|⚖️|She complained to the police ombudsman.
+manhunt|hajtóvadászat|MENHANT|C1|🔦|A manhunt is under way.
+deterrent|elrettentő eszköz|DITERÖNT|C1|🚫|Cameras act as a deterrent.
 `;
