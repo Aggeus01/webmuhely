@@ -782,6 +782,18 @@ export const VOCAB_GROUPS = [
         { id: 'compost', name: 'Komposzt, talaj', emoji: '🪱' },
         { id: 'weeds', name: 'Gyomok, kártevők', emoji: '🐛' },
     ] },
+    { group: 'Elöljárós igék igénként III', items: [
+        { id: 'phrasalcall', name: 'call + elöljáró', emoji: '📞' },
+        { id: 'phrasalcheck', name: 'check + elöljáró', emoji: '✅' },
+        { id: 'phrasaldrop', name: 'drop + elöljáró', emoji: '💧' },
+        { id: 'phrasalhang', name: 'hang + elöljáró', emoji: '🪝' },
+        { id: 'phrasalshow', name: 'show + elöljáró', emoji: '🎭' },
+        { id: 'phrasalsort', name: 'sort + elöljáró', emoji: '🗂️' },
+        { id: 'phrasalstand', name: 'stand + elöljáró', emoji: '🧍' },
+        { id: 'phrasalthrow', name: 'throw + elöljáró', emoji: '🤾' },
+        { id: 'phrasalwork', name: 'work + elöljáró', emoji: '💪' },
+        { id: 'phrasalpass', name: 'pass + elöljáró', emoji: '🏈' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
