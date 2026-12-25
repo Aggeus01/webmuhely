@@ -410,6 +410,18 @@ export const VOCAB_GROUPS = [
         { id: 'circus', name: 'Cirkusz, vásár', emoji: '🎪' },
         { id: 'magic', name: 'Bűvészet, varázslat', emoji: '🪄' },
     ] },
+    { group: 'Sportágak részletesen', items: [
+        { id: 'basketball', name: 'Kosárlabda', emoji: '🏀' },
+        { id: 'golf', name: 'Golf', emoji: '⛳' },
+        { id: 'boxing', name: 'Ökölvívás, küzdősportok', emoji: '🥊' },
+        { id: 'motorsport', name: 'Autó- és motorsport', emoji: '🏎️' },
+        { id: 'athletics', name: 'Atlétika', emoji: '🏃' },
+        { id: 'volleyball', name: 'Röplabda, kézilabda', emoji: '🏐' },
+        { id: 'waterpolo', name: 'Vízilabda, kajak-kenu', emoji: '🤽' },
+        { id: 'icehockey', name: 'Jégkorong, korcsolya', emoji: '🏒' },
+        { id: 'gymnastics', name: 'Torna', emoji: '🤸' },
+        { id: 'cricketrugby', name: 'Krikett, rögbi', emoji: '🏉' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
