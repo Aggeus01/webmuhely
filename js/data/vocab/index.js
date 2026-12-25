@@ -614,6 +614,18 @@ export const VOCAB_GROUPS = [
         { id: 'mapreading', name: 'Térkép, irányok', emoji: '🗺️' },
         { id: 'nationalities', name: 'Országok, nemzetiségek', emoji: '🏳️' },
     ] },
+    { group: 'Idő és időjárás részletesen', items: [
+        { id: 'days', name: 'A hét napjai, napszakok', emoji: '📆' },
+        { id: 'months', name: 'Hónapok, évszakok', emoji: '🗓️' },
+        { id: 'clocktime', name: 'Az óra, pontos idő', emoji: '🕰️' },
+        { id: 'timeexpressions', name: 'Időhatározók', emoji: '⏳' },
+        { id: 'frequency', name: 'Gyakoriság', emoji: '🔁' },
+        { id: 'punctuality', name: 'Késés, pontosság', emoji: '⏰' },
+        { id: 'rain', name: 'Eső', emoji: '🌧️' },
+        { id: 'snow', name: 'Hó, fagy', emoji: '❄️' },
+        { id: 'sun', name: 'Napsütés, hőség', emoji: '☀️' },
+        { id: 'wind', name: 'Szél, vihar', emoji: '🌬️' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
