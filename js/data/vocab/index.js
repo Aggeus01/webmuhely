@@ -866,6 +866,18 @@ export const VOCAB_GROUPS = [
         { id: 'phrasalstep', name: 'step + elöljáró', emoji: '👣' },
         { id: 'phrasalwear', name: 'wear + elöljáró', emoji: '👕' },
     ] },
+    { group: 'Szinonimák: mondd szebben', items: [
+        { id: 'synhappy', name: 'happy helyett', emoji: '😄' },
+        { id: 'synsad', name: 'sad helyett', emoji: '😢' },
+        { id: 'synangry', name: 'angry helyett', emoji: '😠' },
+        { id: 'synbig', name: 'big helyett', emoji: '🐘' },
+        { id: 'synsmall', name: 'small helyett', emoji: '🐜' },
+        { id: 'syngood', name: 'good helyett', emoji: '👍' },
+        { id: 'synbad', name: 'bad helyett', emoji: '👎' },
+        { id: 'synsay', name: 'say helyett', emoji: '🗣️' },
+        { id: 'synwalk', name: 'walk helyett', emoji: '🚶' },
+        { id: 'synlook', name: 'look helyett', emoji: '👀' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
