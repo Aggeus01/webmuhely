@@ -68,4 +68,84 @@ prerogative|előjog|PRIROGÖTIV|C1|👑|It's your prerogative.
 rapport|jó viszony|REPOR|C1|🤝|a good rapport with students
 stigma|megbélyegzés|SZTIGMÖ|C1|🏷️|the stigma of mental illness
 upheaval|felfordulás|APHÍVÖL|C1|🌪️|political upheaval
+paradigm|paradigma|PERÖDÁJM|C2|🔲|a paradigm shift
+conundrum|talány, fejtörő|KÖNANDRÖM|C2|🧩|a real conundrum
+quandary|dilemma|KVONDÖRI|C2|🤔|I'm in a quandary.
+impasse|zsákutca (helyzet)|EMPÁSZ|C2|🚧|The talks reached an impasse.
+stalemate|patthelyzet|SZTÉJLMÉJT|C2|♟️|a political stalemate
+deadlock|holtpont|DEDLOK|C1|🔒|break the deadlock
+catharsis|katarzis|KÖTHÁRSZISZ|C2|🌊|a sense of catharsis
+epiphany|hirtelen felismerés|IPIFÖNI|C2|💡|I had an epiphany.
+hubris|gőg|HJÚBRISZ|C2|🦚|His hubris destroyed him.
+nemesis|ősellenség|NEMÖSZISZ|C2|🦹|his old nemesis
+zeitgeist|korszellem|ZÁJTGÁJSZT|C2|🕰️|the zeitgeist of the 60s
+panacea|csodaszer|PENÖSZÍÖ|C2|💊|not a panacea
+anomaly|anomália, rendellenesség|ÖNOMÖLI|C1|❓|a statistical anomaly
+aberration|tévelygés, eltérés|EBÖRÉJSÖN|C2|↪️|a temporary aberration
+idiosyncrasy|egyéni sajátosság|IDIÓSZINKRÖSZI|C2|🎨|his little idiosyncrasies
+propensity|hajlam|PRÖPENSZITI|C2|📈|a propensity for violence
+proclivity|hajlam, vonzódás|PRÖKLIVITI|C2|🧲|a proclivity for risk
+penchant|előszeretet|PONSON|C2|💚|a penchant for chocolate
+predilection|előszeretet|PRÍDILEKSÖN|C2|❤️|a predilection for jazz
+aversion|ellenszenv, irtózás|ÖVÖRSÖN|C1|🙅|an aversion to cats
+antipathy|ellenszenv|ENTIPÖTHI|C2|😒|a deep antipathy
+animosity|ellenségeskedés|ENIMOSZITI|C2|😠|animosity between them
+enmity|ellenségesség|ENMITI|C2|⚔️|old enmity
+rancour|gyűlölet|RENKER|C2|😡|without rancour
+acrimony|keserűség, epésség|EKRIMÖNI|C2|🍋|a divorce full of acrimony
+vitriol|maró gúny|VITRIÖL|C2|🧪|online vitriol
+invective|szidalom|INVEKTIV|C2|🗯️|a stream of invective
+diatribe|kirohanás|DÁJÖTRÁJB|C2|📢|a long diatribe
+tirade|szóáradat (dühös)|TÁJRÉJD|C2|🗯️|an angry tirade
+harangue|prédikáció, kioktatás|HÖRENG|C2|📢|a harangue from the coach
+eulogy|gyászbeszéd|JÚLÖDZSI|C2|🕯️|She gave the eulogy.
+elegy|elégia|ELÖDZSI|C2|📜|an elegy for a friend
+epitaph|sírfelirat|EPITÁF|C2|🪦|the epitaph on his grave
+euphemism|szépítő kifejezés|JÚFÖMIZM|C1|🌸|a euphemism for death
+hyperbole|túlzás|HÁJPÖRBÖLI|C2|📣|That's pure hyperbole.
+oxymoron|oximoron|OKSZIMORON|C2|🔀|"Bittersweet" is an oxymoron.
+platitude|közhely|PLETITJÚD|C2|🥱|empty platitudes
+truism|nyilvánvaló igazság|TRÚIZM|C2|✔️|It's a truism.
+axiom|alaptétel|EKSZIÖM|C2|📐|a basic axiom
+maxim|életbölcsesség|MEKSZIM|C2|📜|an old maxim
+adage|szólás, mondás|EDIDZS|C2|💬|the old adage
+aphorism|aforizma|EFÖRIZM|C2|✒️|a famous aphorism
+dogma|dogma|DOGMÖ|C2|📕|religious dogma
+tenet|alapelv|TENIT|C2|🧱|a basic tenet
+demagogue|demagóg|DEMÖGOG|C2|📢|a dangerous demagogue
+charlatan|sarlatán|SÁRLÖTÖN|C2|🎩|He's a charlatan.
+sycophant|talpnyaló|SZIKÖFÖNT|C2|🙇|surrounded by sycophants
+pariah|kitaszított|PÖRÁJÖ|C2|🚷|a social pariah
+maverick|különc, önjáró|MEVÖRIK|C2|🐎|a political maverick
+iconoclast|bálványromboló|ÁJKONÖKLESZT|C2|🔨|an artistic iconoclast
+dilettante|műkedvelő|DILÖTÁNTI|C2|🎨|a mere dilettante
+aficionado|rajongó, ínyenc|ÖFISÖNÁDÓ|C2|🎷|a jazz aficionado
+protege|pártfogolt|PROTÖZSÉJ|C2|🌱|his young protege
+acolyte|követő, híve|EKÖLÁJT|C2|🙇|his loyal acolytes
+zealot|fanatikus|ZELÖT|C2|🔥|a religious zealot
+bigot|bigott, előítéletes|BIGÖT|C2|🚫|a racist bigot
+misanthrope|embergyűlölő|MISZÖNTHRÓP|C2|😾|a grumpy misanthrope
+polymath|polihisztor|POLIMETH|C2|🧠|Leonardo was a polymath.
+savant|tudós (zseni)|SZEVÖNT|C2|🎓|a musical savant
+sage|bölcs|SZÉJDZS|C2|🧙|an old sage
+pundit|szakértő (médiában)|PANDIT|C2|📺|political pundits
+luminary|kiválóság|LÚMINÖRI|C2|🌟|a luminary of science
+magnate|mágnás|MEGNÉJT|C2|🏭|a shipping magnate
+mogul|mogul, nagytőkés|MÓGL|C2|🎬|a media mogul
+plutocrat|plutokrata|PLÚTÖKRET|C2|💰|a wealthy plutocrat
+oligarch|oligarcha|OLIGÁRK|C2|🛥️|a Russian oligarch
+despot|zsarnok|DESZPOT|C2|👑|a cruel despot
+autocrat|autokrata|ÓTÖKRET|C2|👑|an autocrat in power
+hegemony|hegemónia|HIGEMÖNI|C2|🌐|economic hegemony
+oligarchy|oligarchia|OLIGÁRKI|C2|🏛️|ruled by an oligarchy
+nepotism|nepotizmus|NEPÖTIZM|C2|👪|nepotism in politics
+cronyism|haverkodás|KRÓNIIZM|C2|🤝|corruption and cronyism
+sinecure|szinekúra (könnyű állás)|SZÁJNIKJUÖR|C2|🛋️|a comfortable sinecure
+largesse|bőkezűség|LÁRZSESZ|C2|🎁|the king's largesse
+munificence|nagylelkűség|MJUNIFISZÖNSZ|C2|🎁|thanks to her munificence
+frugality|takarékosság|FRUGELITI|C2|🪙|a life of frugality
+opulence|fényűzés|OPJULÖNSZ|C2|💎|the opulence of the palace
+affluence|jómód|EFLUÖNSZ|C2|🏡|growing affluence
+penury|nyomor|PENJURI|C2|🥀|living in penury
+destitution|nincstelenség|DESZTITJÚSÖN|C2|🏚️|extreme destitution
 `;

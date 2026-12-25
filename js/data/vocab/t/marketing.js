@@ -30,4 +30,34 @@ billboard|óriásplakát|BILBORD|B2|🪧|a huge billboard
 consumer behaviour|fogyasztói magatartás|KÖNSZJÚMER BIHÉJVJER|C1|🛒|research on consumer behaviour
 B2C|vállalkozás–fogyasztó (B2C)|BÍ TU SZÍ|C1|🛍️|a B2C company
 market leader|piacvezető|MÁRKIT LÍDER|B2|🥇|the market leader
+branding|márkaépítés|BRENDING|B2|🏷️|good branding
+slogan|szlogen|SZLÓGÖN|B1|💬|a catchy slogan
+logo|logó|LÓGÓ|A2|🔷|the company logo
+advert|reklám|EDVÖRT|A2|📺|a TV advert
+commercial|reklámfilm|KÖMÖRSL|B1|📺|a funny commercial
+promotion|akció, promóció|PRÖMÓSÖN|B1|🎉|a special promotion
+discount|kedvezmény|DISZKAUNT|A2|🏷️|a 10% discount
+voucher|utalvány|VAUCSER|B1|🎟️|a gift voucher
+coupon|kupon|KÚPON|B1|✂️|a discount coupon
+retailer|kiskereskedő|RÍTÉJLER|B2|🏪|a large retailer
+wholesaler|nagykereskedő|HÓLSZÉJLER|C1|🏭|buy from a wholesaler
+distributor|forgalmazó|DISZTRIBJUTER|C1|🚚|a distributor in Europe
+outlet|üzlet, értékesítési pont|AUTLET|B2|🛍️|a retail outlet
+footfall|vásárlói forgalom|FUTFÓL|C2|👣|high footfall in the mall
+demographic|célcsoport (népességi)|DEMÖGREFIK|C1|👥|a young demographic
+persona|vásárlói típus|PÖRSZÓNÖ|C2|🧑|a buyer persona
+analytics|analitika|ENÖLITIKSZ|C1|📊|website analytics
+metrics|mérőszámok|METRIKSZ|C1|📏|key metrics
+impression|megjelenés (hirdetésé)|IMPRESÖN|C2|👁️|a million impressions
+reach|elérés|RÍCS|B2|📡|the reach of the campaign
+clickbait|kattintásvadász cím|KLIKBÉJT|C1|🎣|That headline is clickbait.
+copywriter|szövegíró|KOPIRÁJTER|C1|✍️|an advertising copywriter
+jingle|reklámdal|DZSINGL|C1|🎵|a radio jingle
+mascot|kabala|MESZKOT|B2|🐻|the team mascot
+giveaway|nyereményjáték, ajándék|GIVÖVÉJ|B2|🎁|a free giveaway
+freebie|ingyen ajándék|FRÍBI|C1|🎁|freebies at the fair
+merchandise|reklámtermék|MÖRCSÖNDÁJZ|C1|👕|band merchandise
+rebate|visszatérítés|RÍBÉJT|C2|💸|a cashback rebate
+markup|árrés|MÁRKAP|C2|➕|a 50% markup
+margin|haszonkulcs|MÁRDZSIN|C1|📐|a low profit margin
 `;
