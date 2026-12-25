@@ -153,4 +153,39 @@ lecture hall|előadóterem|LEKCSER HÓL|B2|🏛️|The lecture hall was full.
 assessment|értékelés|ESZESZMENT|B2|📊|Continuous assessment.
 extracurricular|tanórán kívüli|EKSZTREKERIKJULER|C1|🎭|Extracurricular activities.
 gap year|szabadév (egyetem előtt)|GEP JÍR|B2|🌍|I took a gap year.
+deputy head|igazgatóhelyettes|DEPJUTI HED|B1|🧑‍🏫|the deputy head
+form tutor|osztályfőnök|FORM TJÚTER|B1|👩‍🏫|my form tutor
+supply teacher|helyettesítő tanár|SZÖPLÁJ TÍCSER|B2|🧑‍🏫|We had a supply teacher today.
+teaching assistant|tanársegéd|TÍCSING ÖSZISZTÖNT|B1|🧑‍🏫|a teaching assistant
+caretaker|gondnok|KERTÉJKER|B1|🔧|the school caretaker
+prefect|felügyelő diák|PRÍFEKT|B2|🎖️|a school prefect
+head girl|diákelnök (lány)|HED GÖRL|B2|👧|She's head girl.
+register|névsor|REDZSISZTER|B1|📋|The teacher takes the register.
+assembly|reggeli gyűlés|ÖSZEMBLI|B1|👥|morning assembly
+break time|szünet|BRÉJK TÁJM|A2|⏰|at break time
+lunch break|ebédszünet|LANCS BRÉJK|A2|🥪|a 30-minute lunch break
+coursework|beadandó munka|KORSZVÖRK|B2|📁|Coursework is due on Friday.
+report card|bizonyítvány|RIPORT KÁRD|A2|📄|a good report card
+retake|ismétlővizsga|RÍTÉJK|B2|🔁|I have a retake in June.
+mock exam|próbavizsga|MOK IGZEM|B1|📝|a mock exam
+revision|ismétlés (vizsgára)|RIVIZSÖN|B1|📚|revision for the exam
+cheat sheet|puska|CSÍT SÍT|B1|📄|He used a cheat sheet.
+protractor|szögmérő|PRÖTREKTER|B1|📐|Measure the angle with a protractor.
+compass|körző|KAMPÖSZ|B1|⭕|Draw a circle with a compass.
+whiteboard|tábla (fehér)|VÁJTBORD|A2|⬜|Write it on the whiteboard.
+blackboard|tábla (fekete)|BLEKBORD|A2|⬛|chalk on the blackboard
+chalk|kréta|CSÓK|A2|🖍️|a piece of chalk
+projector|projektor|PRÖDZSEKTER|A2|📽️|Turn on the projector.
+locker|szekrény (öltöző)|LOKER|A2|🔐|my school locker
+satchel|iskolatáska (vállas)|SZECSL|B2|🎒|a leather satchel
+PE kit|tornacucc|PÍ Í KIT|A2|👟|Don't forget your PE kit.
+staffroom|tanári|SZTÁFRÚM|B1|☕|The teachers are in the staffroom.
+science lab|szertár, labor|SZÁJÖNSZ LEB|A2|🧪|the science lab
+boarding school|bentlakásos iskola|BORDING SZKÚL|B1|🏫|He goes to boarding school.
+private school|magániskola|PRÁJVIT SZKÚL|A2|🏫|an expensive private school
+state school|állami iskola|SZTÉJT SZKÚL|B1|🏫|a state school
+sixth form|érettségi előtti 2 év|SZIKSZTH FORM|B2|🎓|She's in the sixth form.
+play truant|lóg az iskolából|PLÉJ TRÚÖNT|B2|🏃|He played truant.
+expel|kicsap (iskolából)|IKSZPEL|B2|🚪|He was expelled.
+diploma|oklevél|DIPLÓMÖ|B1|📜|a high school diploma
 `;

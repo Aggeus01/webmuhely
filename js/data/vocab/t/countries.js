@@ -146,4 +146,67 @@ New Zealand|Új-Zéland|NJÚ ZÍLEND|A2|🇳🇿|New Zealand has beautiful natur
 Wales|Wales|VÉJLZ|A2|🏴|Cardiff is the capital of Wales.
 Welsh|walesi|VELS|B1|🏴|The Welsh language.
 Israel|Izrael|IZRÉJL|A2|🇮🇱|Tel Aviv is in Israel.
+Albania|Albánia|ELBÉJNIÖ|B1|🇦🇱|Tirana is in Albania.
+Algeria|Algéria|ELDZSÍRIÖ|B1|🇩🇿|Algeria is in North Africa.
+Armenia|Örményország|ÁRMÍNIÖ|B1|🇦🇲|Yerevan is the capital of Armenia.
+Azerbaijan|Azerbajdzsán|EZERBÁJDZSÁN|B2|🇦🇿|Baku is in Azerbaijan.
+Bangladesh|Banglades|BENGLÖDES|B1|🇧🇩|clothes made in Bangladesh
+Belarus|Fehéroroszország|BELÖRUSZ|B1|🇧🇾|Minsk is in Belarus.
+Bolivia|Bolívia|BÖLIVIÖ|B1|🇧🇴|Bolivia has no coast.
+Bosnia|Bosznia|BOZNIÖ|B1|🇧🇦|Sarajevo is in Bosnia.
+Bulgaria|Bulgária|BALGERIÖ|A2|🇧🇬|holidays in Bulgaria
+Cambodia|Kambodzsa|KEMBÓDIÖ|B1|🇰🇭|Angkor Wat is in Cambodia.
+Cameroon|Kamerun|KEMÖRÚN|B2|🇨🇲|Cameroon is in Africa.
+Chile|Chile|CSILI|A2|🇨🇱|Chile is a long country.
+Colombia|Kolumbia|KÖLAMBIÖ|A2|🇨🇴|coffee from Colombia
+Cuba|Kuba|KJÚBÖ|A2|🇨🇺|Havana, Cuba
+Cyprus|Ciprus|SZÁJPRÖSZ|A2|🇨🇾|a holiday in Cyprus
+the Czech Republic|Csehország|DZÖ CSEK RIPABLIK|A2|🇨🇿|Prague is in the Czech Republic.
+Ecuador|Ecuador|EKVÖDOR|B1|🇪🇨|Ecuador is on the Equator.
+Estonia|Észtország|ESZTÓNIÖ|B1|🇪🇪|Tallinn, Estonia
+Ethiopia|Etiópia|ÍTHIÓPIÖ|B1|🇪🇹|coffee from Ethiopia
+Georgia|Grúzia|DZSORDZSÖ|B1|🇬🇪|Tbilisi is in Georgia.
+Ghana|Ghána|GÁNÖ|B1|🇬🇭|Accra, Ghana
+Iceland|Izland|ÁJSZLÖND|A2|🇮🇸|volcanoes in Iceland
+Indonesia|Indonézia|INDÖNÍZSÖ|B1|🇮🇩|Bali is in Indonesia.
+Iran|Irán|IRÁN|A2|🇮🇷|Tehran, Iran
+Iraq|Irak|IRÁK|A2|🇮🇶|Baghdad, Iraq
+Jamaica|Jamaica|DZSÖMÉJKÖ|A2|🇯🇲|reggae from Jamaica
+Jordan|Jordánia|DZSORDN|B1|🇯🇴|Petra is in Jordan.
+Kazakhstan|Kazahsztán|KEZEKSZTÁN|B1|🇰🇿|Kazakhstan is huge.
+Kenya|Kenya|KENJÖ|A2|🇰🇪|a safari in Kenya
+Kosovo|Koszovó|KOSZÖVÓ|B1|🇽🇰|Pristina, Kosovo
+Latvia|Lettország|LETVIÖ|B1|🇱🇻|Riga is in Latvia.
+Lebanon|Libanon|LEBÖNÖN|B1|🇱🇧|Beirut, Lebanon
+Lithuania|Litvánia|LITHJUÉJNIÖ|B1|🇱🇹|Vilnius, Lithuania
+Luxembourg|Luxemburg|LAKSZÖMBÖRG|B1|🇱🇺|Luxembourg is small.
+Malaysia|Malajzia|MÖLÉJZSÖ|B1|🇲🇾|Kuala Lumpur, Malaysia
+Malta|Málta|MÓLTÖ|A2|🇲🇹|English is spoken in Malta.
+Moldova|Moldova|MOLDÓVÖ|B1|🇲🇩|wine from Moldova
+Mongolia|Mongólia|MONGÓLIÖ|B1|🇲🇳|horses in Mongolia
+Montenegro|Montenegró|MONTINÍGRÓ|B1|🇲🇪|beaches in Montenegro
+Morocco|Marokkó|MÖROKÓ|A2|🇲🇦|Marrakech, Morocco
+Nepal|Nepál|NIPÓL|B1|🇳🇵|Mount Everest is in Nepal.
+the Netherlands|Hollandia|DZÖ NEDZERLÖNDZ|A2|🇳🇱|Amsterdam is in the Netherlands.
+Nigeria|Nigéria|NÁJDZSÍRIÖ|B1|🇳🇬|Lagos, Nigeria
+North Macedonia|Észak-Macedónia|NORTH MESZIDÓNIÖ|B2|🇲🇰|Skopje, North Macedonia
+Pakistan|Pakisztán|PEKISZTÁN|A2|🇵🇰|Islamabad, Pakistan
+Peru|Peru|PÖRÚ|A2|🇵🇪|Machu Picchu is in Peru.
+the Philippines|Fülöp-szigetek|DZÖ FILIPÍNZ|B1|🇵🇭|Manila, the Philippines
+Saudi Arabia|Szaúd-Arábia|SZAUDI ÖRÉJBIÖ|B1|🇸🇦|oil in Saudi Arabia
+Singapore|Szingapúr|SZINGÖPOR|A2|🇸🇬|Singapore is very clean.
+South Korea|Dél-Korea|SZAUTH KÖRÍÖ|A2|🇰🇷|Seoul, South Korea
+Sri Lanka|Srí Lanka|SZRÍ LENKÖ|B1|🇱🇰|tea from Sri Lanka
+Syria|Szíria|SZIRIÖ|B1|🇸🇾|Damascus, Syria
+Tunisia|Tunézia|TJÚNIZIÖ|B1|🇹🇳|a holiday in Tunisia
+the United Arab Emirates|Egyesült Arab Emírségek|DZÖ JUNÁJTID ERÖB EMIRÖTSZ|B1|🇦🇪|Dubai is in the United Arab Emirates.
+Uruguay|Uruguay|JÚRÖGVÁJ|B1|🇺🇾|Montevideo, Uruguay
+Uzbekistan|Üzbegisztán|UZBEKISZTÁN|B2|🇺🇿|Samarkand, Uzbekistan
+Venezuela|Venezuela|VENÖZVÉJLÖ|B1|🇻🇪|Caracas, Venezuela
+Bulgarian|bolgár|BALGERIÖN|B1|🇧🇬|Bulgarian yoghurt
+Czech|cseh|CSEK|A2|🇨🇿|Czech beer
+Slovenian|szlovén|SZLÓVÍNIÖN|B1|🇸🇮|a Slovenian lake
+Vietnamese|vietnami|VIETNÖMÍZ|B1|🇻🇳|Vietnamese food
+Thai|thai|TÁJ|A2|🇹🇭|Thai curry
+Argentinian|argentin|ÁRDZSÖNTINIÖN|B1|🇦🇷|Argentinian steak
 `;

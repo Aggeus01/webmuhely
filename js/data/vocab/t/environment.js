@@ -97,4 +97,33 @@ earth|Föld|ÖRTH|A1|🌍|Love the Earth.
 flower|virág|FLAUER|A1|🌸|a beautiful flower
 sea|tenger|SZÍ|A1|🌊|a clean sea
 park|park|PÁRK|A1|🌳|a clean park
+desertification|elsivatagosodás|DIZÖRTIFIKÉJSÖN|C1|🏜️|Desertification is spreading.
+endangered species|veszélyeztetett faj|INDÉJNDZSERD SZPÍSÍZ|B2|🐼|Pandas are an endangered species.
+extinction|kihalás|IKSZTINKSÖN|B2|🦤|in danger of extinction
+poaching|orvvadászat|PÓCSING|C1|🐘|elephant poaching
+overfishing|túlhalászat|ÓVERFISING|C1|🎣|Overfishing empties the seas.
+net zero|nettó zéró|NET ZÍRÓ|C1|0️⃣|net zero by 2050
+sea level rise|tengerszint-emelkedés|SZÍ LEVL RÁJZ|B2|🌊|sea level rise threatens cities
+wind turbine|szélturbina|VIND TÖRBÁJN|B1|🌬️|a wind turbine on the hill
+hydroelectric|vízerőművi|HÁJDRÓILEKTRIK|C1|💧|a hydroelectric dam
+geothermal|geotermikus|DZSÍÓTHÖRMÖL|C1|♨️|geothermal energy
+coal|szén|KÓL|B1|⛏️|a coal mine
+fracking|repesztéses kitermelés|FREKING|C1|🛢️|protests against fracking
+single-use plastic|egyszer használatos műanyag|SZINGL JÚZ PLESZTIK|B2|🥤|ban single-use plastic
+microplastics|mikroműanyag|MÁJKRÓPLESZTIKSZ|C1|🔬|microplastics in the ocean
+reusable|újrahasználható|RÍJÚZÖBL|B1|♻️|a reusable bag
+biodegradable|lebomló|BÁJÓDIGRÉJDÖBL|B2|🍂|biodegradable packaging
+pesticides|rovarirtók|PESZTISZÁJDZ|B2|🧴|fruit without pesticides
+ozone layer|ózonréteg|ÓZÓN LÉJER|B2|🌍|a hole in the ozone layer
+air quality|levegőminőség|ER KVOLITI|B1|🌫️|poor air quality
+wildfire|erdőtűz|VÁJLDFÁJER|B1|🔥|wildfires in California
+activist|aktivista|EKTIVISZT|B2|📣|a climate activist
+climate strike|klímasztrájk|KLÁJMÖT SZTRÁJK|B2|✊|a school climate strike
+green energy|zöld energia|GRÍN ENERDZSI|B1|🌱|switch to green energy
+electric vehicle|elektromos jármű|ILEKTRIK VÍIKL|B1|🚗|an electric vehicle
+car-sharing|autómegosztás|KÁR SERING|B2|🚘|a car-sharing app
+food miles|élelmiszer-szállítási távolság|FÚD MÁJLZ|C1|🚚|Local food has fewer food miles.
+energy-efficient|energiatakarékos|ENERDZSI IFISÖNT|B2|💡|energy-efficient light bulbs
+insulation|szigetelés|INSZJULÉJSÖN|B2|🏠|roof insulation
+carbon tax|szén-dioxid-adó|KÁRBÖN TEKSZ|C1|💷|a new carbon tax
 `;

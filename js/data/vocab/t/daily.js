@@ -139,4 +139,29 @@ to-do list|teendőlista|TU DÚ LISZT|B1|📝|I make a to-do list every day.
 breakfast|reggeli|BREKFESZT|A2|🍳|I have breakfast at seven.
 shower|zuhany|SAUER|A2|🚿|I have a shower every morning.
 snooze|szundi gomb, szundít|SZNÚZ|B2|⏰|I pressed snooze three times.
+catch the bus|eléri a buszt|KECS DZÖ BASZ|A2|🚌|I catch the bus at 7.
+hang out the washing|kiteregeti a ruhát|HENG AUT DZÖ VOSING|B1|👕|Hang out the washing.
+feed the cat|megeteti a macskát|FÍD DZÖ KET|A2|🐈|I feed the cat every morning.
+pick up the kids|elhozza a gyerekeket|PIK AP DZÖ KIDZ|A2|🧒|I pick up the kids at four.
+drop off the kids|leteszi a gyerekeket|DROP OF DZÖ KIDZ|B1|🏫|I drop off the kids at school.
+do the school run|viszi a gyerekeket iskolába|DU DZÖ SZKÚL RAN|B2|🚗|Dad does the school run.
+have a nap|szundít egyet|HEV Ö NEP|A2|😴|I have a nap after lunch.
+put on make-up|kisminkeli magát|PUT ON MÉJK AP|A2|💄|She puts on make-up.
+shave|borotválkozik|SÉJV|A2|🪒|He shaves every day.
+comb your hair|megfésülködik|KÓM JOR HER|A2|💇|Comb your hair!
+floss|fogselymez|FLOSZ|B1|🦷|Floss your teeth.
+take a bath|fürdik (kádban)|TÉJK Ö BÁTH|A2|🛁|I take a bath on Sundays.
+clock in|beblokkol|KLOK IN|B2|🕘|Clock in at nine.
+clock out|kiblokkol|KLOK AUT|B2|🕔|I clock out at five.
+grab a coffee|bekap egy kávét|GREB Ö KOFI|B1|☕|Let's grab a coffee.
+skip breakfast|kihagyja a reggelit|SZKIP BREKFÖSZT|B1|🍳|Don't skip breakfast.
+have a snack|eszik valami aprót|HEV Ö SZNEK|A2|🍎|I have a snack at eleven.
+get stuck in traffic|dugóba kerül|GET SZTAK IN TREFIK|B1|🚗|I got stuck in traffic.
+vacuum|porszívóz|VEKJÚM|A2|🧹|I vacuum on Saturdays.
+dust|port töröl|DASZT|A2|🪶|Dust the shelves.
+mop the floor|felmossa a padlót|MOP DZÖ FLOR|A2|🧽|Mop the floor.
+load the dishwasher|bepakolja a mosogatógépet|LÓD DZÖ DISVOSER|B1|🍽️|Load the dishwasher.
+unload the dishwasher|kipakolja a mosogatógépet|ANLÓD DZÖ DISVOSER|B1|🍽️|Can you unload the dishwasher?
+get home|hazaér|GET HÓM|A2|🏠|I get home at six.
+scroll through social media|görgeti a közösségi médiát|SZKRÓL THRÚ SZÓSÖL MÍDIÖ|B1|📱|I scroll through social media in bed.
 `;
