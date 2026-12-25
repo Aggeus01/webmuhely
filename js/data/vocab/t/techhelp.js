@@ -42,4 +42,14 @@ It's a compatibility issue.|Kompatibilitási probléma.|ITSZ Ö KÖMPETIBILITI I
 Can you share your screen?|Megosztod a képernyőd?|KEN JU SER JOR SZKRÍN|C1|🖥️|Can you share your screen so I can see?
 Your session has expired.|A munkamenet lejárt.|JOR SZESÖN HEZ IKSZPÁJERD|C1|⏱️|Your session has expired. Please log in again.
 Try running it in safe mode.|Próbáld csökkentett módban futtatni.|TRÁJ RANING IT IN SZÉJF MÓD|C1|🛡️|Try running it in safe mode.
+It doesn't work.|Nem működik.|IT DAZNT VÖRK|A1|🚫|My phone doesn't work.
+Turn it off.|Kapcsold ki.|TÖRN IT OF|A1|📴|Turn it off and on again.
+Turn it on.|Kapcsold be.|TÖRN IT ON|A1|🔛|Turn it on, please.
+Click here.|Kattints ide.|KLIK HÍR|A1|🖱️|Click here to start.
+What's the Wi-Fi password?|Mi a wifijelszó?|VOTSZ DZÖ VÁJFÁJ PÁSZVÖRD|A1|📶|What's the Wi-Fi password?
+I need help.|Segítség kell.|ÁJ NÍD HELP|A1|🆘|I need help with my computer.
+My phone is broken.|Elromlott a telefonom.|MÁJ FÓN IZ BRÓKÖN|A1|📱|My phone is broken.
+Can you help me?|Tudsz segíteni?|KEN JU HELP MÍ|A1|🙋|Can you help me with this?
+It's very slow.|Nagyon lassú.|ITSZ VERI SZLÓ|A1|🐢|My computer is very slow.
+Press this button.|Nyomd meg ezt a gombot.|PRESZ DZISZ BATN|A1|🔘|Press this button.
 `;

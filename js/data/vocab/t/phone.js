@@ -60,4 +60,12 @@ I'm returning your call.|Visszahívom.|ÁJM RITÖRNING JOR KÓL|C1|📞|Hello, I
 It went straight to voicemail.|Rögtön a hangposta jelentkezett.|IT VENT SZTRÉJT TU VOJSZMÉJL|C1|📭|I called, but it went straight to voicemail.
 screen calls|szűri a hívásokat|SZKRÍN KÓLZ|C1|📱|I always screen calls from unknown numbers.
 butt-dial|véletlen hívás (zsebből)|BAT DÁJÖL|C1|🤦|Sorry, that was a butt-dial.
+call|hív|KÓL|A1|📞|Call me tonight.
+phone|telefon|FÓN|A1|📱|my phone
+number|szám|NAMBER|A1|🔢|What's your number?
+Hello?|Halló?|HELÓ|A1|📞|Hello? Who is it?
+message|üzenet|MESZIDZS|A1|💬|Send me a message.
+Bye!|Szia!|BÁJ|A1|👋|OK, bye!
+mobile|mobil|MÓBÁJL|A1|📱|my mobile
+call me|hívj fel|KÓL MÍ|A1|📞|Call me tonight.
 `;

@@ -63,4 +63,14 @@ returns policy|visszaküldési szabályzat|RITÖRNZ POLISZI|C1|📜|Check the re
 upsell|drágább terméket ajánl|APSZEL|C1|⬆️|The website tried to upsell me.
 reseller|viszonteladó|RÍSZELER|C1|🔄|an authorised reseller
 storefront|webbolt kirakata|SZTORFRANT|C1|🏪|an online storefront
+click|kattint|KLIK|A1|🖱️|Click here.
+shop|bolt|SOP|A1|🛍️|an online shop
+new|új|NJÚ|A1|✨|new shoes
+bag|táska|BEG|A1|👜|a new bag
+box|doboz|BOKSZ|A1|📦|a box at the door
+cheap|olcsó|CSÍP|A1|💲|cheap clothes
+card|kártya|KÁRD|A1|💳|Pay by card.
+email|e-mail|ÍMÉJL|A1|📧|Check your email.
+phone|telefon|FÓN|A1|📱|I buy on my phone.
+colour|szín|KALÖR|A1|🌈|What colour?
 `;

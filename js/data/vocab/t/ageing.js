@@ -53,4 +53,13 @@ gerontology|gerontológia|DZSERÖNTOLÖDZSI|C1|📚|She studied gerontology.
 twilight years|élete alkonya|TVÁJLÁJT JÍRZ|C1|🌅|He spent his twilight years by the sea.
 longevity gene|hosszú élet génje|LONDZSEVITI DZSÍN|C1|🧬|Scientists are studying a longevity gene.
 senescence|öregedés (biológiai)|SZENESZÖNSZ|C1|🧬|cellular senescence
+baby|kisbaba|BÉJBI|A1|👶|The baby is sleeping.
+child|gyerek|CSÁJLD|A1|🧒|She is a child.
+man|férfi|MEN|A1|👨|an old man
+woman|nő|VUMÖN|A1|👩|an old woman
+year|év|JÍR|A1|📅|He is eighty years old.
+grey|ősz (haj)|GRÉJ|A1|🩶|My grandpa has grey hair.
+slow|lassú|SZLÓ|A1|🐢|He walks slow.
+eighty|nyolcvan|ÉJTI|A1|8️⃣|My grandma is eighty.
+family|család|FEMILI|A1|👪|a big family
 `;

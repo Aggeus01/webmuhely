@@ -44,4 +44,12 @@ To put it mildly, ...|Enyhén szólva ...|TU PUT IT MÁJLDLI|C1|🤏|To put it m
 Be that as it may, ...|Bárhogy is legyen ...|BÍ DZET EZ IT MÉJ|C1|🤷|Be that as it may, we still have to pay.
 Needless to say, ...|Mondanom sem kell ...|NÍDLESZ TU SZÉJ|C1|🙄|Needless to say, we missed the train.
 That said, ...|Ennek ellenére ...|DZET SZED|C1|➡️|It's hard. That said, it's worth it.
+Well ...|Hát ...|VEL|A1|💭|Well ... maybe.
+OK.|Oké.|ÓKÉJ|A1|👌|OK, let's go.
+So ...|Szóval ...|SZÓ|A1|➡️|So ... what now?
+Er ...|Öö ...|Ö|A1|🤔|Er ... yes.
+Oh!|Ó!|Ó|A1|😮|Oh! That's nice.
+Right.|Rendben.|RÁJT|A1|👍|Right. Let's start.
+Hmm ...|Hmm ...|HM|A1|🤨|Hmm ... I'm not sure.
+You know ...|Tudod ...|JU NÓ|A1|🤷|It's, you know, nice.
 `;

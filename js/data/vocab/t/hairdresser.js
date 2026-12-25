@@ -40,4 +40,14 @@ cowlick|forgó (hajban)|KAULIK|C1|🐄|He has a cowlick at the front.
 lowlights|sötétebb tincsek|LÓLÁJTSZ|C1|🎨|She added some lowlights.
 thinning|ritkuló|TINING|C1|👨‍🦲|His hair is thinning.
 pomade|hajzselé, pomádé|PÖMÉJD|C1|💈|He styles his hair with pomade.
+hair|haj|HER|A1|💇|long hair
+cut|vág|KAT|A1|✂️|Cut my hair, please.
+short|rövid|SÓRT|A1|📏|short hair
+long|hosszú|LONG|A1|💁|long hair
+wash|mos|VOS|A1|🚿|Wash my hair, please.
+brown|barna|BRAUN|A1|🟤|brown hair
+blonde|szőke|BLOND|A1|👱|blonde hair
+comb|fésű|KÓM|A1|🪮|a small comb
+mirror|tükör|MIRER|A1|🪞|Look in the mirror.
+black|fekete|BLEK|A1|⚫|black hair
 `;

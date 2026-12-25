@@ -45,4 +45,13 @@ retrospective|retrospektív kiállítás|RETRÖSZPEKTIV|C1|🖼️|a Picasso ret
 taxidermy|preparálás|TEKSZIDÖRMI|C1|🦉|The museum has a lot of taxidermy.
 curation|kurátori munka|KJURÉJSÖN|C1|🗂️|The curation of the exhibition was superb.
 artefacts|tárgyi emlékek|ÁRTIFEKTSZ|C1|⚱️|Roman artefacts were found here.
+old|régi|ÓLD|A1|🏺|an old vase
+look|néz|LUK|A1|👀|Look at this picture.
+open|nyitva|ÓPÖN|A1|🔓|The museum is open.
+free|ingyenes|FRÍ|A1|🆓|It's free on Sundays.
+art|művészet|ÁRT|A1|🎨|modern art
+big|nagy|BIG|A1|🏛️|a big museum
+gold|arany|GÓLD|A1|🪙|old gold coins
+king|király|KING|A1|👑|a king's crown
+coin|érme|KOJN|A1|🪙|an old coin
 `;

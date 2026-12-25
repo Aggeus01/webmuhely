@@ -43,4 +43,13 @@ joist|gerenda|DZSOJSZT|C1|🪵|The floor joists are rotten.
 masonry|kőművesmunka|MÉJSZÖNRI|C1|🧱|The masonry needs repairing.
 girder|tartógerenda|GÖRDER|C1|🏗️|Steel girders support the bridge.
 cladding|burkolat|KLEDING|C1|🏢|The building's cladding was flammable.
+door|ajtó|DOR|A1|🚪|a new door
+window|ablak|VINDÓ|A1|🪟|The window is open.
+room|szoba|RÚM|A1|🛏️|a big room
+big|nagy|BIG|A1|🏗️|a big building
+high|magas|HÁJ|A1|📏|a high wall
+red|piros|RED|A1|🧱|red bricks
+stairs|lépcső|SZTERZ|A1|🪜|Go up the stairs.
+garden|kert|GÁRDÖN|A1|🌷|a house with a garden
+stone|kő|SZTÓN|A1|🪨|a stone wall
 `;

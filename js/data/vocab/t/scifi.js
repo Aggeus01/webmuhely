@@ -46,4 +46,12 @@ post-apocalyptic|posztapokaliptikus|PÓSZT ÖPOKÖLIPTIK|C1|☢️|a post-apocal
 xenomorph|idegen lény|ZENÖMORF|C1|👾|The xenomorph attacked the crew.
 cybernetic|kibernetikus|SZÁJBERNETIK|C1|🦾|cybernetic implants
 interstellar|csillagközi|INTERSZTELER|C1|🌌|interstellar travel
+metal|fém|METL|A1|🔩|a metal robot
+fly|repül|FLÁJ|A1|🚀|We fly to Mars.
+spaceman|űrhajós|SZPÉJSZMEN|A1|👨‍🚀|a spaceman
+green|zöld|GRÍN|A1|👽|little green men
+light|fény|LÁJT|A1|💡|a strange light
+sky|ég|SZKÁJ|A1|🌌|a ship in the sky
+fast|gyors|FÁSZT|A1|⚡|very fast
+big|nagy|BIG|A1|🛸|a big spaceship
 `;

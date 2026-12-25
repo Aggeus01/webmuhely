@@ -60,4 +60,12 @@ skid|megcsúszik|SZKID|C1|🛞|The car skidded on the ice.
 jaywalking|szabálytalan átkelés|DZSÉJVÓKING|C1|🚶|Jaywalking is illegal in some cities.
 write-off|totálkár|RÁJT OF|C1|💥|The car was a write-off.
 chicane|sikán|SIKÉJN|C1|🏎️|Slow down before the chicane.
+bus|busz|BASZ|A1|🚌|I go by bus.
+taxi|taxi|TEKSZI|A1|🚕|Call a taxi.
+left|bal|LEFT|A1|⬅️|Turn left.
+right|jobb|RÁJT|A1|➡️|Turn right.
+go|megy|GÓ|A1|🟢|Green means go.
+car park|parkoló|KÁR PÁRK|A1|🅿️|The car park is full.
+slow|lassú|SZLÓ|A1|🐢|Slow down!
+red|piros|RED|A1|🔴|Stop at red.
 `;

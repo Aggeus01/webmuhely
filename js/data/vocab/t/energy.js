@@ -54,4 +54,14 @@ smart meter|okos mérőóra|SZMÁRT MÍTER|C1|📟|We had a smart meter installe
 cogeneration|kapcsolt energiatermelés|KÓDZSENÖRÉJSÖN|C1|♨️|The factory uses cogeneration.
 turbine|turbina|TÖRBÁJN|C1|🌀|The turbine produces electricity.
 wattage|teljesítmény (watt)|VOTIDZS|C1|💡|Check the wattage of the bulb.
+lights|lámpák|LÁJTSZ|A1|💡|Turn off the lights.
+warm|meleg|VORM|A1|🔥|The room is warm.
+cold|hideg|KÓLD|A1|❄️|The house is cold.
+TV|tévé|TÍ VÍ|A1|📺|Turn off the TV.
+phone|telefon|FÓN|A1|📱|My phone is dead.
+off|ki (kikapcsolva)|OF|A1|📴|Turn it off.
+on|be (bekapcsolva)|ON|A1|🔛|Turn it on.
+oil|olaj|OJL|A1|🛢️|We use oil.
+car|autó|KÁR|A1|🚗|an electric car
+heater|fűtőtest|HÍTER|A1|♨️|Turn on the heater.
 `;

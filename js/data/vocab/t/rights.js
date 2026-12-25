@@ -51,4 +51,14 @@ asylum seeker|menedékkérő|ÖSZÁJLÖM SZÍKER|C1|🛂|the rights of asylum se
 due process|tisztességes eljárás|DJÚ PRÓSZESZ|C1|⚖️|the right to due process
 abolition|eltörlés|EBÖLISÖN|C1|⛓️|the abolition of slavery
 liberty|szabadság|LIBERTI|C1|🗽|civil liberty
+help|segít|HELP|A1|🤝|We help people.
+people|emberek|PÍPL|A1|👥|All people are equal.
+child|gyerek|CSÁJLD|A1|🧒|every child
+home|otthon|HÓM|A1|🏠|a safe home
+food|étel|FÚD|A1|🍞|food for everyone
+water|víz|VÓTER|A1|💧|clean water
+good|jó|GUD|A1|👍|a good life
+love|szeretet|LAV|A1|❤️|love and peace
+name|név|NÉJM|A1|🏷️|a right to a name
+happy|boldog|HEPI|A1|😀|a happy life
 `;

@@ -44,4 +44,14 @@ nest egg|félretett pénz|NESZT EG|C1|🥚|We have a small nest egg.
 moneyed|tehetős|MANID|C1|💰|the moneyed classes
 lavish|pazar|LEVIS|C1|🥂|a lavish party
 squander|elherdál|SZKVONDER|C1|💸|He squandered his fortune.
+big house|nagy ház|BIG HAUSZ|A1|🏠|a big house
+nice car|szép autó|NÁJSZ KÁR|A1|🚗|a nice car
+boat|hajó|BÓT|A1|🛥️|a big boat
+pool|medence|PÚL|A1|🏊|a swimming pool
+gift|ajándék|GIFT|A1|🎁|an expensive gift
+king|király|KING|A1|👑|rich like a king
+ring|gyűrű|RING|A1|💍|a gold ring
+watch|karóra|VOCS|A1|⌚|an expensive watch
+garden|kert|GÁRDÖN|A1|🌳|a big garden
+holiday|nyaralás|HOLIDÉJ|A1|🏝️|a holiday in Dubai
 `;

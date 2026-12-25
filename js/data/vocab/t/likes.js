@@ -46,4 +46,9 @@ I'm not one for ...|Nem vagyok az a ... típus|ÁJM NOT VAN FOR|C1|🙃|I'm not 
 It leaves me cold.|Hidegen hagy.|IT LÍVZ MÍ KÓLD|C1|🧊|Modern art leaves me cold.
 I'm hooked on ...|Rákattantam ...ra|ÁJM HUKT ON|C1|🎣|I'm hooked on this series.
 It's an acquired taste.|Ehhez hozzá kell szokni.|ITSZ ÖN ÖKVÁJERD TÉJSZT|C1|🫒|Olives are an acquired taste.
+I like it.|Tetszik.|ÁJ LÁJK IT|A1|👍|I like it very much.
+I don't like it.|Nem tetszik.|ÁJ DÓNT LÁJK IT|A1|👎|I don't like it.
+I hate it.|Utálom.|ÁJ HÉJT IT|A1|😖|Rain? I hate it.
+It's OK.|Elmegy.|ITSZ ÓKÉJ|A1|🤷|Do you like it? – It's OK.
+Me too!|Én is!|MÍ TÚ|A1|🙋|I like dogs. – Me too!
 `;

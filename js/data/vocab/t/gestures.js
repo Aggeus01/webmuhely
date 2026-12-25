@@ -67,4 +67,11 @@ gesticulate|gesztikulál|DZSESZTIKJULÉJT|C1|🙌|He gesticulated wildly.
 nudge|meglök (könyökkel)|NADZS|C1|👈|She nudged me to stop talking.
 smirk|önelégülten mosolyog|SZMÖRK|C1|😏|He smirked when I fell.
 glower|komoran néz|GLAUER|C1|😠|She glowered at him across the room.
+hands|kezek|HENDZ|A1|👐|Wash your hands.
+yes|igen|JESZ|A1|👍|Nod for yes.
+no|nem|NÓ|A1|👎|Shake your head for no.
+look|néz|LUK|A1|👀|Look at me.
+hand|kéz|HEND|A1|✋|Give me your hand.
+head|fej|HED|A1|🙆|Shake your head.
+arms|karok|ÁRMZ|A1|💪|Open your arms.
 `;

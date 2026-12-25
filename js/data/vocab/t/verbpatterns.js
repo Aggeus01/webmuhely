@@ -40,4 +40,14 @@ purport to do|állítja magáról|PÖRPORT TU DU|C1|🎭|He purports to be an ex
 deign to do|kegyeskedik|DÉJN TU DU|C1|👑|She didn't even deign to reply.
 venture to do|megkockáztat|VENCSER TU DU|C1|🎲|I'd venture to say it's wrong.
 refrain from doing|tartózkodik vmitől|RIFRÉJN FROM DÚING|C1|🚭|Please refrain from smoking.
+want to|akar|VONT TU|A1|🙋|I want to go home.
+can do|tud csinálni|KEN DU|A1|💪|I can swim.
+need to|kell|NÍD TU|A1|❗|I need to go.
+go swimming|úszni megy|GÓ SZVIMING|A1|🏊|We go swimming on Sundays.
+go shopping|vásárolni megy|GÓ SOPING|A1|🛍️|Let's go shopping.
+would like to|szeretne|VUD LÁJK TU|A1|☕|I would like to have a coffee.
+let's go|menjünk|LETSZ GÓ|A1|🚶|Let's go to the park.
+start doing|kezd csinálni|SZTÁRT DÚING|A1|▶️|I start working at nine.
+try to|próbál|TRÁJ TU|A1|🙂|Try to sleep.
+have to|muszáj|HEV TU|A1|❗|I have to go now.
 `;

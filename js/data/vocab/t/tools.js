@@ -76,4 +76,10 @@ plane|gyalu|PLÉJN|C1|🪚|Smooth the wood with a plane.
 soldering iron|forrasztópáka|SZOLDERING ÁJERN|C1|🔥|He fixed the wire with a soldering iron.
 clamp|szorító|KLEMP|C1|🗜️|Use a clamp to hold the pieces.
 awl|ár (szerszám)|ÓL|C1|📍|Make a hole with an awl.
+cut|vág|KAT|A1|✂️|Cut the paper.
+open|kinyit|ÓPÖN|A1|🔓|Open the box.
+big|nagy|BIG|A1|🔨|a big hammer
+small|kicsi|SZMÓL|A1|🔧|a small key
+help|segít|HELP|A1|🤝|Help me, please.
+pen knife|zsebkés|PEN NÁJF|A1|🔪|a small pen knife
 `;

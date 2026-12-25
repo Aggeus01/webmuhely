@@ -53,4 +53,12 @@ Do drop by if you're in the area.|Ugorj be, ha a környéken jársz.|DU DROP BÁ
 It's a bit of a do.|Elég nagyszabású esemény.|ITSZ Ö BIT OV Ö DÚ|C1|🎉|Wear something nice, it's a bit of a do.
 I'd be honoured to attend.|Megtisztelő lenne részt vennem.|ÁJD BÍ ONERD TU ÖTEND|C1|🎖️|Thank you, I'd be honoured to attend.
 I regret that I'm unable to attend.|Sajnálom, de nem tudok részt venni.|ÁJ RIGRET DZET ÁJM ANÉJBL TU ÖTEND|C1|😔|I regret that I'm unable to attend.
+Come to my party!|Gyere el a bulimra!|KAM TU MÁJ PÁRTI|A1|🎉|Come to my party on Saturday!
+Yes, please!|Igen, köszönöm!|JESZ PLÍZ|A1|👍|Do you want to come? – Yes, please!
+Sorry, I can't.|Bocs, nem tudok.|SZORI ÁJ KÁNT|A1|😔|Sorry, I can't. I'm busy.
+Thank you!|Köszönöm!|THENK JU|A1|🙏|Thank you! I'd love to come.
+What time?|Hánykor?|VOT TÁJM|A1|🕗|A party? What time?
+Where is it?|Hol lesz?|VER IZ IT|A1|📍|Where is it?
+See you there!|Ott találkozunk!|SZÍ JU DZER|A1|👋|OK, see you there!
+Can I bring a friend?|Hozhatok egy barátot?|KEN ÁJ BRING Ö FREND|A1|👫|Can I bring a friend?
 `;

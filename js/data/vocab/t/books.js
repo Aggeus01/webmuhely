@@ -46,4 +46,14 @@ ghostwriter|szellemíró|GÓSZTRÁJTER|C1|👻|The memoir was written by a ghost
 satire|szatíra|SZETÁJER|C1|🎭|It's a satire on modern politics.
 eponymous|névadó|IPONIMÖSZ|C1|📛|the eponymous hero of the novel
 anthologist|antológia-szerkesztő|ENTOLÖDZSISZT|C1|📚|The anthologist chose 50 poems.
+book|könyv|BUK|A1|📕|I read a book.
+read|olvas|RÍD|A1|📖|I read every night.
+name|név|NÉJM|A1|🏷️|What's the name of the book?
+short|rövid|SÓRT|A1|📏|a short story
+long|hosszú|LONG|A1|📚|a long book
+funny|vicces|FANI|A1|😂|a funny book
+open|kinyit|ÓPÖN|A1|📖|Open your book.
+new|új|NJÚ|A1|✨|a new book
+picture|kép|PIKCSER|A1|🖼️|a book with pictures
+reader|olvasó|RÍDER|A1|👓|I'm a big reader.
 `;

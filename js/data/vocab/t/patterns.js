@@ -43,4 +43,12 @@ monochrome|egyszínű, fekete-fehér|MONÖKRÓM|C1|⬛|a monochrome outfit
 pastel|pasztell|PESZTL|C1|🎀|pastel colours
 gaudy|rikító|GÓDI|C1|🦚|gaudy colours
 variegated|tarka|VERIÖGÉJTID|C1|🌿|variegated leaves
+red|piros|RED|A1|🔴|a red dress
+blue|kék|BLÚ|A1|🔵|a blue shirt
+green|zöld|GRÍN|A1|🟢|a green bag
+yellow|sárga|JELÓ|A1|🟡|a yellow hat
+black|fekete|BLEK|A1|⚫|black shoes
+white|fehér|VÁJT|A1|⚪|a white T-shirt
+pink|rózsaszín|PINK|A1|🩷|a pink skirt
+brown|barna|BRAUN|A1|🟤|brown boots
 `;

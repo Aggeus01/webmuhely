@@ -59,4 +59,10 @@ humble|alázatos, szerény|HAMBL|C1|🙏|A humble leader.
 decisive|határozott|DISZÁJSZIV|C1|⚡|A decisive manager.|indecisive
 indecisive|határozatlan|INDISZÁJSZIV|C1|🤷|I'm so indecisive.|decisive
 witty|szellemes|VITI|C1|😏|A witty remark.
+nice|kedves|NÁJSZ|A1|😊|He is very nice.
+good|jó|GUD|A1|👍|a good boy
+happy|vidám|HEPI|A1|😀|She is always happy.
+sad|szomorú|SZED|A1|😢|He is often sad.
+bad|rossz|BED|A1|👎|a bad boy
+nice person|kedves ember|NÁJSZ PÖRSZÖN|A1|😊|She's a nice person.
 `;

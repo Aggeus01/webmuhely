@@ -60,4 +60,11 @@ variable|változó|VERIÖBL|C1|🔣|x is a variable.
 coefficient|együttható|KÓIFISÖNT|C1|🔢|the coefficient of x
 exponential|exponenciális|EKSZPÖNENSÖL|C1|📈|exponential growth
 median|medián|MÍDIÖN|C1|📊|The median salary is lower than the average.
+number|szám|NAMBER|A1|🔢|Write the number.
+one|egy|VAN|A1|1️⃣|one plus one is two
+two|kettő|TÚ|A1|2️⃣|two times two
+ten|tíz|TEN|A1|🔟|ten minus five
+hundred|száz|HANDRÖD|A1|💯|a hundred
+count|számol|KAUNT|A1|🧮|Count to ten.
+three|három|THRÍ|A1|3️⃣|three plus three
 `;

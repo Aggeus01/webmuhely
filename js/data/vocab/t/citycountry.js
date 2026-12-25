@@ -49,4 +49,13 @@ hinterland|hátország|HINTERLEND|C1|🗺️|the rural hinterland of the city
 exodus|tömeges elvándorlás|EKSZÖDÖSZ|C1|🚶|There's been an exodus from the countryside.
 commuter belt|ingázó övezet|KÖMJÚTER BELT|C1|🚆|They live in the commuter belt.
 inner city|belváros (szegény negyed)|INER SZITI|C1|🏚️|Inner city schools need more funding.
+city|város|SZITI|A1|🏙️|I live in a big city.
+house|ház|HAUSZ|A1|🏠|a house in the country
+cow|tehén|KAU|A1|🐄|There are cows on the farm.
+car|autó|KÁR|A1|🚗|There are a lot of cars.
+shop|bolt|SOP|A1|🏪|There's a shop near my house.
+park|park|PÁRK|A1|🌳|We go to the park.
+bus|busz|BASZ|A1|🚌|I take the bus.
+tree|fa|TRÍ|A1|🌳|a lot of trees
+bike|bicikli|BÁJK|A1|🚲|I go by bike.
 `;

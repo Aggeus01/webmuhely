@@ -43,4 +43,13 @@ Herend|herendi porcelán|HEREND|C1|🫖|Herend porcelain is famous worldwide.
 Unicum|Unicum|JÚNIKUM|C1|🥃|Unicum is a herbal liqueur.
 Finno-Ugric|finnugor|FINÓ JÚGRIK|C1|🗣️|Hungarian is a Finno-Ugric language.
 Kodály method|Kodály-módszer|KODÁJ METÖD|C1|🎶|The Kodály method is used worldwide.
+Danube|Duna|DENJÚB|A1|🌊|the Danube in Budapest
+Hungary|Magyarország|HANGÖRI|A1|🇭🇺|I'm from Hungary.
+soup|leves|SZÚP|A1|🍲|fish soup
+bath|fürdő|BÁTH|A1|♨️|a hot bath
+river|folyó|RIVER|A1|🌊|a big river
+lake|tó|LÉJK|A1|🏞️|a big lake
+wine|bor|VÁJN|A1|🍷|Hungarian wine
+cake|sütemény|KÉJK|A1|🍰|a Hungarian cake
+Hungarian food|magyar étel|HANGERIÖN FÚD|A1|🍲|I love Hungarian food.
 `;

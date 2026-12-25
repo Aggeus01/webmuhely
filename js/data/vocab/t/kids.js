@@ -56,4 +56,7 @@ wayward|önfejű|VÉJVÖRD|C1|🙃|a wayward teenager
 fledgling|kezdő, zsenge|FLEDZSLING|C1|🐣|a fledgling business
 juvenile|fiatalkorú|DZSÚVÖNÁJL|C1|🧒|juvenile crime
 toddle|totyog|TODL|C1|👶|The baby toddled across the room.
+play|játszik|PLÉJ|A1|🧸|Children love to play.
+baby|kisbaba|BÉJBI|A1|👶|a new baby
+small|kicsi|SZMÓL|A1|🧒|a small child
 `;

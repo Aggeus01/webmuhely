@@ -66,4 +66,7 @@ improvise|improvizál|IMPRÖVÁJZ|C1|🎷|Jazz musicians often improvise.
 falsetto|falzett|FÓLSZETÓ|C1|🎤|He sang in falsetto.
 acoustics|akusztika|ÖKÚSZTIKSZ|C1|🏛️|The hall has excellent acoustics.
 cacophony|zenei zűrzavar|KÖKOFÖNI|C1|🎺|The band made a cacophony.
+listen|hallgat|LISZN|A1|🎧|I listen to music.
+radio|rádió|RÉJDIÓ|A1|📻|music on the radio
+loud|hangos|LAUD|A1|🔊|The music is loud.
 `;

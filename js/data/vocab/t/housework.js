@@ -62,4 +62,13 @@ pristine|makulátlan|PRISZTÍN|C1|✨|The house was pristine.
 disinfect|fertőtlenít|DISZINFEKT|C1|🧴|Disinfect the kitchen surfaces.
 fumigate|füstöl, gázzal fertőtlenít|FJÚMIGÉJT|C1|☁️|They fumigated the flat.
 grimy|koszos|GRÁJMI|C1|🖤|grimy windows
+bed|ágy|BED|A1|🛏️|Make your bed.
+floor|padló|FLOR|A1|🧹|Clean the floor.
+kitchen|konyha|KICSIN|A1|🍳|Clean the kitchen.
+dirty|piszkos|DÖRTI|A1|🟤|The floor is dirty.
+window|ablak|VINDÓ|A1|🪟|Clean the window.
+plates|tányérok|PLÉJTSZ|A1|🍽️|Wash the plates.
+help|segít|HELP|A1|🤝|Help me, please.
+table|asztal|TÉJBL|A1|🍽️|Clean the table.
+room|szoba|RÚM|A1|🛏️|Clean your room.
 `;

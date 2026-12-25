@@ -50,4 +50,14 @@ loss adjuster|kárszakértő|LOSZ ÖDZSASZTER|C1|🔍|A loss adjuster visited th
 subrogation|engedményezés|SZABRÖGÉJSÖN|C1|⚖️|The insurer has rights of subrogation.
 underinsured|alulbiztosított|ANDERINSÚRD|C1|📉|Many homes are underinsured.
 uninsurable|nem biztosítható|ANINSÚRÖBL|C1|🚫|Houses near the river are uninsurable.
+house|ház|HAUSZ|A1|🏠|house insurance
+bag|táska|BEG|A1|👜|My bag is lost.
+phone|telefon|FÓN|A1|📱|phone insurance
+bike|bicikli|BÁJK|A1|🚲|My bike is gone.
+holiday|nyaralás|HOLIDÉJ|A1|🏖️|holiday insurance
+problem|probléma|PROBLÖM|A1|⚠️|What's the problem?
+lose|elveszít|LÚZ|A1|😞|I lose my phone.
+pay for|kifizet|PÉJ FOR|A1|💵|They pay for it.
+cost|kerül (pénzbe)|KOSZT|A1|💲|How much does it cost?
+card|kártya|KÁRD|A1|💳|an insurance card
 `;

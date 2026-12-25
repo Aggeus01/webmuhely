@@ -40,4 +40,14 @@ I'll hand over to my colleague.|Átadom a szót a kollégámnak.|ÁJL HEND ÓVER
 Bear with me.|Kérem, legyenek türelemmel.|BER VIDZ MÍ|C1|⏳|Bear with me, the video is loading.
 I'll keep this brief.|Röviden fogalmazok.|ÁJL KÍP DZISZ BRÍF|C1|⏱️|I know it's late, so I'll keep this brief.
 Without further ado, ...|Minden további nélkül ...|VIDZAUT FÖRDZER ÖDÚ|C1|🎬|Without further ado, let's begin.
+Hello, my name is ...|Helló, a nevem ...|HELÓ MÁJ NÉJM IZ|A1|👋|Hello, my name is Anna.
+This is my family.|Ez a családom.|DZISZ IZ MÁJ FEMILI|A1|👪|This is my family.
+Look at this picture.|Nézzétek ezt a képet.|LUK ET DZISZ PIKCSER|A1|🖼️|Look at this picture.
+This is ...|Ez ...|DZISZ IZ|A1|👉|This is my town.
+Thank you.|Köszönöm.|THENK JU|A1|🙏|That's all. Thank you.
+Any questions?|Van kérdés?|ENI KVESCSÖNZ|A1|❓|Any questions?
+I like ... because ...|Szeretem ..., mert ...|ÁJ LÁJK ... BIKOZ|A1|❤️|I like London because it's big.
+My favourite ... is ...|A kedvenc ...m ...|MÁJ FÉJVÖRIT ... IZ|A1|⭐|My favourite food is pizza.
+First, ...|Először ...|FÖRSZT|A1|1️⃣|First, I get up at seven.
+Finally, ...|Végül ...|FÁJNÖLI|A1|🏁|Finally, I go to bed.
 `;

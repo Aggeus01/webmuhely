@@ -59,4 +59,14 @@ downshift|lassít (életmódban)|DAUNSIFT|C1|⬇️|He downshifted to a part-tim
 overwork|túlhajszolja magát|ÓVERVÖRK|C1|😩|Don't overwork yourself.
 upskill|továbbképez|APSZKIL|C1|📈|Companies need to upskill staff.
 jobshare|munkamegosztás|DZSOBSER|C1|👥|They do a jobshare.
+home|otthon|HÓM|A1|🏠|I work from home.
+money|pénz|MANI|A1|💰|I need money.
+early|korán|ÖRLI|A1|🌅|I start early.
+busy|elfoglalt|BIZI|A1|📞|I'm very busy.
+desk|íróasztal|DESZK|A1|🗄️|my desk
+meeting|megbeszélés|MÍTING|A1|🤝|a meeting at ten
+email|e-mail|ÍMÉJL|A1|📧|a lot of emails
+computer|számítógép|KÖMPJÚTER|A1|💻|I work on a computer.
+coffee|kávé|KOFI|A1|☕|a coffee break
+happy|boldog|HEPI|A1|😀|I'm happy at work.
 `;

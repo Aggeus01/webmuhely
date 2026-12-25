@@ -57,4 +57,11 @@ till receipt|blokk|TIL RISZÍT|C1|🧾|Keep your till receipt.
 stocktake|leltár|SZTOKTÉJK|C1|📋|The shop is closed for stocktake.
 shelf-stacker|árufeltöltő|SELF SZTEKER|C1|📦|He works as a shelf-stacker.
 reshelve|visszapakol|RÍSELV|C1|🔄|Please reshelve the items.
+eggs|tojás|EGZ|A1|🥚|a box of eggs
+apples|alma|EPLZ|A1|🍎|a kilo of apples
+cheese|sajt|CSÍZ|A1|🧀|some cheese
+rice|rizs|RÁJSZ|A1|🍚|a bag of rice
+water|víz|VÓTER|A1|💧|a bottle of water
+juice|gyümölcslé|DZSÚSZ|A1|🧃|orange juice
+fruit|gyümölcs|FRÚT|A1|🍎|fresh fruit
 `;

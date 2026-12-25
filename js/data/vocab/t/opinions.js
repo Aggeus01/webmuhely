@@ -53,4 +53,12 @@ That's a moot point.|Ez vitás kérdés.|DZETSZ Ö MÚT POJNT|C1|🤷|Whether it
 I have my reservations.|Vannak fenntartásaim.|ÁJ HEV MÁJ REZERVÉJSÖNZ|C1|🤨|I have my reservations about the plan.
 To my mind, ...|Szerintem ...|TU MÁJ MÁJND|C1|🧠|To my mind, this is the best solution.
 I'm not entirely convinced.|Nem vagyok teljesen meggyőzve.|ÁJM NOT INTÁJERLI KÖNVINSZT|C1|🤨|I'm not entirely convinced by his argument.
+I like it.|Tetszik.|ÁJ LÁJK IT|A1|❤️|I like it a lot.
+It's good.|Jó.|ITSZ GUD|A1|👌|The film? It's good.
+It's bad.|Rossz.|ITSZ BED|A1|👎|The food is bad.
+I agree.|Egyetértek.|ÁJ ÖGRÍ|A1|🤝|I agree with you.
+It's great!|Nagyszerű!|ITSZ GRÉJT|A1|🌟|The film? It's great!
+It's boring.|Unalmas.|ITSZ BORING|A1|🥱|This book is boring.
+I love it!|Imádom!|ÁJ LAV IT|A1|❤️|Pizza? I love it!
+It's OK.|Elmegy.|ITSZ ÓKÉJ|A1|🤷|The food? It's OK.
 `;

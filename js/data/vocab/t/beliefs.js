@@ -53,4 +53,13 @@ candle|gyertya|KENDL|A2|🕯️|We lit a candle in the church.
 agnostic|agnosztikus|EGNOSZTIK|C1|🤷|I'm not an atheist, I'm agnostic.
 secular|világi|SZEKJULER|C1|🏛️|France is a secular state.
 dogma|dogma|DOGMÖ|C1|📜|He rejected religious dogma.
+believe|hisz|BILÍV|A1|🙏|I believe in God.
+good|jó|GUD|A1|👍|a good person
+bad|rossz|BED|A1|👎|a bad person
+kind|kedves|KÁJND|A1|💛|Be kind to others.
+help|segít|HELP|A1|🤝|We help people.
+Sunday|vasárnap|SZANDÉJ|A1|📅|We go to church on Sunday.
+light|fény|LÁJT|A1|🕯️|the light of a candle
+love|szeretet|LAV|A1|❤️|God is love.
+star|csillag|SZTÁR|A1|⭐|a star in the sky
 `;

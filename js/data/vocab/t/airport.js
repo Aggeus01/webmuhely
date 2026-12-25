@@ -57,4 +57,14 @@ taxi|gurul (repülő)|TEKSZI|C1|🛫|The plane taxied to the runway.
 fuselage|törzs (repülőgépé)|FJÚZÖLÁZS|C1|✈️|There was a crack in the fuselage.
 holding pattern|várakozó kör|HÓLDING PETERN|C1|🔄|We were in a holding pattern for 20 minutes.
 deplane|kiszáll (repülőből)|DÍPLÉJN|C1|🚶|Passengers may now deplane.
+plane|repülő|PLÉJN|A1|✈️|The plane is late.
+fly|repül|FLÁJ|A1|🛫|We fly to London.
+bag|táska|BEG|A1|👜|This is my bag.
+suitcase|bőrönd|SZÚTKÉJSZ|A1|🧳|My suitcase is heavy.
+passport|útlevél|PÁSZPORT|A1|🛂|Show me your passport.
+ticket|jegy|TIKIT|A1|🎫|Here is my ticket.
+flight|járat|FLÁJT|A1|🛩️|My flight is at six.
+pilot|pilóta|PÁJLÖT|A1|👨‍✈️|The pilot is friendly.
+seat|ülés|SZÍT|A1|💺|This is your seat.
+late|késik|LÉJT|A1|⏰|The flight is late.
 `;

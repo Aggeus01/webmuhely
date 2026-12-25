@@ -42,4 +42,13 @@ Could I get a refund instead?|Kaphatnék inkább visszatérítést?|KUD ÁJ GET 
 Is there a dress code?|Van öltözködési előírás?|IZ DZER Ö DRESZ KÓD|C1|👔|Is there a dress code for the opera?
 Are concessions available?|Van kedvezményes jegy?|ÁR KÖNSZESÖNZ ÖVÉJLÖBL|C1|🎟️|Are concessions available for students?
 Can I print it at home?|Kinyomtathatom otthon?|KEN ÁJ PRINT IT ET HÓM|C1|🖨️|Can I print my ticket at home?
+One ticket, please.|Egy jegyet kérek.|VAN TIKIT PLÍZ|A1|🎫|One ticket, please.
+How much is it?|Mennyibe kerül?|HAU MACS IZ IT|A1|💲|How much is a ticket?
+A ticket to London, please.|Egy jegyet Londonba.|Ö TIKIT TU LANDÖN PLÍZ|A1|🚆|A ticket to London, please.
+Here's your ticket.|Itt a jegye.|HÍRZ JOR TIKIT|A1|🎟️|Here's your ticket.
+Can I pay by card?|Fizethetek kártyával?|KEN ÁJ PÉJ BÁJ KÁRD|A1|💳|Can I pay by card?
+Two adults, please.|Két felnőtt jegyet kérek.|TÚ EDALTSZ PLÍZ|A1|👫|Two adults, please.
+One adult and one child.|Egy felnőtt és egy gyerek.|VAN EDALT END VAN CSÁJLD|A1|👨‍👧|One adult and one child, please.
+Where is my seat?|Hol a helyem?|VER IZ MÁJ SZÍT|A1|💺|Excuse me, where is my seat?
+Where is the box office?|Hol a jegypénztár?|VER IZ DZÖ BOKSZ OFISZ|A1|🎫|Excuse me, where is the box office?
 `;

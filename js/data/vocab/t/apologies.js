@@ -56,4 +56,9 @@ I stand corrected.|Igazad van, tévedtem.|ÁJ SZTEND KÖREKTID|C1|☝️|Oh, it'
 Let bygones be bygones.|Ami elmúlt, elmúlt.|LET BÁJGONZ BÍ BÁJGONZ|C1|🕊️|Let's forget it. Let bygones be bygones.
 I was out of line.|Túlléptem a határt.|ÁJ VOZ AUT OV LÁJN|C1|🚫|I was out of line yesterday. Sorry.
 No hard feelings.|Nincs harag.|NÓ HÁRD FÍLINGZ|C1|🤝|No hard feelings, I understand.
+I'm sorry.|Sajnálom.|ÁJM SZORI|A1|😔|I'm sorry, I'm late.
+My mistake.|Az én hibám.|MÁJ MISZTÉJK|A1|🤦|Oh, my mistake.
+It's OK.|Semmi baj.|ITSZ ÓKÉJ|A1|👌|Sorry! – It's OK.
+No problem.|Nem probléma.|NÓ PROBLÖM|A1|👍|Sorry! – No problem.
+Sorry, I forgot.|Bocs, elfelejtettem.|SZORI ÁJ FÖRGOT|A1|🤔|Sorry, I forgot your book.
 `;

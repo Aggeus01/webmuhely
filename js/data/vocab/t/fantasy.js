@@ -42,4 +42,13 @@ fiefdom|hűbérbirtok|FÍFDÖM|C1|🏰|The lord ruled his fiefdom harshly.
 usurper|bitorló|JUZÖRPER|C1|👑|The usurper took the throne.
 lore|hagyomány, legendárium|LÓR|C1|📚|According to elvish lore, ...
 mythical|mitikus|MITIKÖL|C1|🐉|a mythical creature
+king|király|KING|A1|👑|the old king
+queen|királynő|KVÍN|A1|👸|the beautiful queen
+cat|macska|KET|A1|🐈‍⬛|a black cat
+tower|torony|TAUER|A1|🏰|a tall tower
+forest|erdő|FORISZT|A1|🌲|a dark forest
+star|csillag|SZTÁR|A1|⭐|a magic star
+bird|madár|BÖRD|A1|🐦|a talking bird
+gold|arany|GÓLD|A1|🪙|a gold crown
+moon|hold|MÚN|A1|🌙|a full moon
 `;

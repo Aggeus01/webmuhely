@@ -49,4 +49,13 @@ limelight|reflektorfény|LÁJMLÁJT|C1|🔦|She loves being in the limelight.
 stardom|sztárság|SZTÁRDÖM|C1|🌟|He rose to stardom quickly.
 socialite|társasági ember|SZÓSÖLÁJT|C1|🥂|She's a famous socialite.
 incognito|inkognitóban|INKOGNÍTÓ|C1|🕶️|He travelled incognito.
+film|film|FILM|A1|🎬|She is in a new film.
+TV|tévé|TÍ VÍ|A1|📺|He is on TV.
+rich|gazdag|RICS|A1|💰|She is very rich.
+song|dal|SZONG|A1|🎵|her new song
+happy|boldog|HEPI|A1|😀|He looks happy.
+beautiful|gyönyörű|BJÚTIFUL|A1|✨|a beautiful actress
+camera|kamera|KEMÖRÖ|A1|📷|Smile for the camera!
+dance|táncol|DÁNSZ|A1|💃|She can dance.
+pretty|csinos|PRITI|A1|🌸|a pretty singer
 `;

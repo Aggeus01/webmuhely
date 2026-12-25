@@ -48,4 +48,14 @@ regimen|edzésrend, étrend|REDZSIMÖN|C1|📋|He follows a strict training regi
 endurance|kitartás, állóképesség|INDJÚRÖNSZ|C1|🏃|Marathon running requires endurance.
 plateau|elakadás (fejlődésben)|PLETÓ|C1|➖|I've hit a plateau in my training.
 mobility|mobilitás|MÓBILITI|C1|🧘|Mobility exercises help prevent injuries.
+run|fut|RAN|A1|🏃|I run every day.
+swim|úszik|SZVIM|A1|🏊|I swim on Mondays.
+strong|erős|SZTRONG|A1|💪|He is very strong.
+water|víz|VÓTER|A1|💧|Drink water.
+ball|labda|BÓL|A1|⚽|a big ball
+sport|sport|SZPORT|A1|🏅|I love sport.
+jump|ugrik|DZSAMP|A1|🦘|Jump ten times.
+fit|fitt|FIT|A1|🏋️|I want to be fit.
+bag|táska|BEG|A1|🎒|my gym bag
+ten|tíz|TEN|A1|🔟|ten minutes
 `;

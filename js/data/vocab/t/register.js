@@ -44,4 +44,14 @@ endeavour → try|igyekszik|INDEVER → TRÁJ|C1|💪|We will endeavour to reply
 reside → live|lakik|RIZÁJD → LIV|C1|🏠|Where do you currently reside?
 ascertain → find out|megállapít|ESZERTÉJN → FÁJND AUT|C1|🔍|We need to ascertain the facts.
 deem → consider|ítél, tart|DÍM → KÖNSZIDER|C1|⚖️|Do whatever you deem necessary.
+dad → father|apu → apa|DED → FÁDZER|A1|👨|my dad / my father
+want → would like|akar → szeretne|VONT → VUD LÁJK|A1|🙋|I want tea. / I would like tea.
+nope → no|nem → nem (udvarias)|NÓP → NÓ|A1|❌|Nope! / No, thank you.
+hiya → good morning|szia → jó reggelt|HÁJJÖ → GUD MORNING|A1|🌅|Hiya! / Good morning.
+cheers → thank you|kösz → köszönöm|CSÍRZ → THENK JU|A1|🙏|Cheers! / Thank you.
+see ya → goodbye|szia → viszontlátásra|SZÍ JÖ → GUDBÁJ|A1|👋|See ya! / Goodbye.
+lots of → many|sok|LOTSZ OV → MENI|A1|💯|lots of people / many people
+guy → man|srác → férfi|GÁJ → MEN|A1|👨|a nice guy / a nice man
+yep → yes|aha → igen|JEP → JESZ|A1|✅|Yep! / Yes, of course.
+bye-bye → goodbye|pápá → viszontlátásra|BÁJBÁJ → GUDBÁJ|A1|👋|Bye-bye! / Goodbye.
 `;

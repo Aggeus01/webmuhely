@@ -40,4 +40,14 @@ My two cents' worth is ...|Az én szerény véleményem ...|MÁJ TÚ SZENTSZ VÖ
 It's worth bearing in mind that ...|Érdemes szem előtt tartani, hogy ...|ITSZ VÖRTH BERING IN MÁJND DZET|C1|🧠|It's worth bearing in mind that prices change.
 Weigh up the pros and cons.|Mérlegeld az előnyöket és hátrányokat.|VÉJ AP DZÖ PRÓZ END KONZ|C1|⚖️|Weigh up the pros and cons before you decide.
 Sleep on it.|Aludj rá egyet.|SZLÍP ON IT|C1|😴|Don't decide now. Sleep on it.
+You should rest.|Pihenned kellene.|JU SUD RESZT|A1|🛌|You're tired. You should rest.
+Be careful!|Vigyázz!|BÍ KERFUL|A1|⚠️|Be careful! The floor is wet.
+Drink some water.|Igyál egy kis vizet.|DRINK SZAM VÓTER|A1|💧|You look hot. Drink some water.
+Go to bed early.|Feküdj le korán.|GÓ TU BED ÖRLI|A1|🛏️|Go to bed early tonight.
+Ask your teacher.|Kérdezd meg a tanárod.|ÁSZK JOR TÍCSER|A1|🙋|Ask your teacher for help.
+Take an umbrella.|Vigyél esernyőt.|TÉJK ÖN AMBRELÖ|A1|☂️|It's raining. Take an umbrella.
+Wear a coat.|Vegyél kabátot.|VER Ö KÓT|A1|🧥|It's cold. Wear a coat.
+Eat more fruit.|Egyél több gyümölcsöt.|ÍT MÓR FRÚT|A1|🍎|Eat more fruit and vegetables.
+Call the doctor.|Hívd az orvost.|KÓL DZÖ DOKTER|A1|📞|You're ill. Call the doctor.
+Try again.|Próbáld újra.|TRÁJ ÖGEN|A1|🔁|Don't stop. Try again.
 `;

@@ -52,4 +52,7 @@ talc|hintőpor|TELK|C1|🤍|a bottle of talc
 depilatory|szőrtelenítő|DIPILÖTÖRI|C1|🪒|depilatory cream
 cologne|kölni|KÖLÓN|C1|🌸|He wore expensive cologne.
 manicure|manikűr|MENIKJÚR|C1|💅|I had a manicure.
+bath|fürdőkád|BÁTH|A1|🛁|a hot bath
+shower|zuhany|SAUER|A1|🚿|a quick shower
+water|víz|VÓTER|A1|💧|hot water
 `;

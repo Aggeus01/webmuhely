@@ -46,4 +46,10 @@ Penalty for improper use|Indokolatlan használatért bírság|PENÖLTI FOR IMPRO
 Subject to availability|A készlet erejéig|SZABDZSEKT TU ÖVÉJLÖBILITI|C1|📦|All offers are subject to availability.
 Diversion|Terelőút|DÁJVÖRZSÖN|C1|↪️|Diversion: follow the yellow signs.
 Alight here for the museum|Itt szálljon le a múzeumhoz|ÖLÁJT HÍR FOR DZÖ MJÚZIÖM|C1|🚏|Alight here for the museum.
+Stop|Állj|SZTOP|A1|🛑|The sign says Stop.
+Bus stop|Buszmegálló|BASZ SZTOP|A1|🚏|Wait at the bus stop.
+Hospital|Kórház|HOSZPITL|A1|🏥|The sign says Hospital.
+Danger|Veszély|DÉJNDZSER|A1|⚠️|Danger! Keep out!
+Taxi|Taxi|TEKSZI|A1|🚕|Taxi rank this way.
+Information|Információ|INFÖRMÉJSÖN|A1|ℹ️|Ask at Information.
 `;

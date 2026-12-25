@@ -43,4 +43,14 @@ laminate|laminált|LEMINÖT|C1|🪵|laminate flooring
 veneer|furnér|VÖNÍR|C1|🪵|oak veneer
 filament|izzószál, szál|FILÖMÖNT|C1|💡|The filament in the bulb broke.
 tensile|szakító-|TENSZÁJL|C1|🧵|high tensile strength
+hard|kemény|HÁRD|A1|🪨|Stone is hard.
+soft|puha|SZOFT|A1|🧸|Wool is soft.
+paper bag|papírzacskó|PÉJPER BEG|A1|🛍️|a paper bag
+wood table|fa asztal|VUD TÉJBL|A1|🪵|a wood table
+heavy|nehéz|HEVI|A1|🏋️|Metal is heavy.
+light|könnyű|LÁJT|A1|🪶|Paper is light.
+cold|hideg|KÓLD|A1|🧊|Glass is cold.
+gold ring|aranygyűrű|GÓLD RING|A1|💍|a gold ring
+soft toy|plüssjáték|SZOFT TOJ|A1|🧸|a soft toy
+sand|homok|SZEND|A1|🏖️|Glass is made of sand.
 `;

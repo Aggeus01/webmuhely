@@ -53,4 +53,16 @@ statelessness|hontalanság|SZTÉJTLESZNESZ|C1|🌐|Statelessness affects million
 asylum seeker|menedékkérő|ÖSZÁJLÖM SZÍKER|C1|🛂|The asylum seekers waited at the border.
 repatriation|hazatelepítés|RÍPETRIÉJSÖN|C1|🏠|The repatriation of refugees began.
 integration|beilleszkedés|INTIGRÉJSÖN|C1|🧩|Language is the key to integration.
+learn|tanul|LÖRN|A1|📚|I learn English.
+live|lakik|LIV|A1|🏠|I live in London now.
+London|London|LANDÖN|A1|🇬🇧|I live in London.
+work|dolgozik|VÖRK|A1|💼|I work in a hotel.
+sad|szomorú|SZED|A1|😢|I'm sad. I miss my family.
+English|angol|INGLIS|A1|🇬🇧|I learn English.
+city|város|SZITI|A1|🏙️|a new city
+house|ház|HAUSZ|A1|🏠|a small house
+visa card|vízum (kártya)|VÍZÖ KÁRD|A1|🛂|I need a visa.
+new home|új otthon|NJÚ HÓM|A1|🏠|my new home
+London flat|londoni lakás|LANDÖN FLET|A1|🏢|a small London flat
+school|iskola|SZKÚL|A1|🏫|a new school
 `;

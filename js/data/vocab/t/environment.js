@@ -87,4 +87,14 @@ waste disposal|hulladékkezelés|VÉJSZT DISZPÓZL|C1|🚛|Waste disposal costs 
 tree|fa|TRÍ|A2|🌳|We planted a tree at school.
 clean|tiszta|KLÍN|A2|🧼|Keep the park clean.
 dirty|piszkos|DÖRTI|A2|💩|The river is very dirty.
+green|zöld|GRÍN|A1|💚|Go green!
+water|víz|VÓTER|A1|💧|Save water.
+air|levegő|ER|A1|🌬️|fresh air
+bottle|palack|BOTL|A1|🍾|a plastic bottle
+bag|zacskó|BEG|A1|🛍️|a paper bag
+animal|állat|ENIMÖL|A1|🐼|Save the animals.
+earth|Föld|ÖRTH|A1|🌍|Love the Earth.
+flower|virág|FLAUER|A1|🌸|a beautiful flower
+sea|tenger|SZÍ|A1|🌊|a clean sea
+park|park|PÁRK|A1|🌳|a clean park
 `;

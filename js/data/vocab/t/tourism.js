@@ -49,4 +49,14 @@ wanderlust|utazási vágy|VONDERLASZT|C1|🧭|She's full of wanderlust.
 globetrotter|világjáró|GLÓBTROTER|C1|🌍|a seasoned globetrotter
 staycationer|otthon nyaraló|SZTÉJKÉJSÖNER|C1|🏡|The beach was full of staycationers.
 touristy|turistás|TURISZTI|C1|📸|It's a bit touristy.
+map|térkép|MEP|A1|🗺️|a map of the city
+museum|múzeum|MJÚZIÖM|A1|🏛️|a famous museum
+beach|strand|BÍCS|A1|🏖️|a beautiful beach
+city|város|SZITI|A1|🏙️|an old city
+bus|busz|BASZ|A1|🚌|a tour bus
+ticket|jegy|TIKIT|A1|🎫|a museum ticket
+castle|vár|KÁSZL|A1|🏰|an old castle
+bridge|híd|BRIDZS|A1|🌉|a famous bridge
+church|templom|CSÖRCS|A1|⛪|an old church
+tour|túra|TÚR|A1|🚌|a city tour
 `;

@@ -46,4 +46,14 @@ sportsmanship|sportszerűség|SZPORTSZMÖNSIP|C1|🤝|a great example of sportsm
 host city|rendező város|HÓSZT SZITI|C1|🏙️|Paris was the host city in 2024.
 boycott|bojkott|BOJKOT|C1|🚫|Several countries boycotted the Games.
 torchbearer|fáklyavivő|TORCSBERER|C1|🔥|She was an Olympic torchbearer.
+win|nyer|VIN|A1|🏆|She wins gold.
+run|fut|RAN|A1|🏃|He runs fast.
+swim|úszik|SZVIM|A1|🏊|She swims very fast.
+fast|gyors|FÁSZT|A1|💨|very fast
+first|első|FÖRSZT|A1|🥇|She is first!
+silver|ezüst|SZILVER|A1|🥈|a silver medal
+ball|labda|BÓL|A1|🏐|a volleyball
+jump|ugrik|DZSAMP|A1|🦘|a long jump
+play|játszik|PLÉJ|A1|⚽|They play football.
+flag|zászló|FLEG|A1|🏳️|the Hungarian flag
 `;

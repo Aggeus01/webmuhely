@@ -43,4 +43,14 @@ incapacitated|munkaképtelen|INKÖPESZITÉJTID|C1|🛌|He was incapacitated for 
 debilitating|legyengítő|DIBILITÉJTING|C1|😣|a debilitating illness
 excruciating|gyötrelmes|IKSZKRÚSIÉJTING|C1|😖|The pain was excruciating.
 gash|mély vágás|GES|C1|🩸|He had a deep gash on his forehead.
+blood|vér|BLAD|A1|🩸|There's blood on my hand.
+arm|kar|ÁRM|A1|💪|My arm hurts.
+leg|láb|LEG|A1|🦵|I hurt my leg.
+head|fej|HED|A1|🤕|My head hurts.
+hand|kéz|HEND|A1|✋|a cut on my hand
+finger|ujj|FINGER|A1|☝️|My finger hurts.
+knee|térd|NÍ|A1|🦵|I fell on my knee.
+foot|lábfej|FUT|A1|🦶|My foot hurts.
+doctor|orvos|DOKTER|A1|🩺|See a doctor.
+eye|szem|ÁJ|A1|👁️|My eye hurts.
 `;

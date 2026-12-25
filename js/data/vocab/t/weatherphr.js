@@ -44,4 +44,13 @@ The weather's set fair.|Tartósan szép idő lesz.|DZÖ VEDZERZ SZET FER|C1|☀�
 It's muggy today.|Fülledt idő van ma.|ITSZ MAGI TUDÉJ|C1|😓|It's muggy today, I can't breathe.
 A storm is brewing.|Vihar készülődik.|Ö SZTORM IZ BRÚING|C1|⛈️|Look at those clouds, a storm is brewing.
 It's perishing out there!|Dermesztő hideg van kint!|ITSZ PERISING AUT DZER|C1|❄️|Close the door, it's perishing out there!
+It's cold.|Hideg van.|ITSZ KÓLD|A1|🥶|It's cold. Wear a coat.
+It's hot.|Meleg van.|ITSZ HOT|A1|🥵|It's hot in July.
+What's the weather like?|Milyen az idő?|VOTSZ DZÖ VEDZER LÁJK|A1|🌤️|What's the weather like in London?
+It's a nice day.|Szép nap van.|ITSZ Ö NÁJSZ DÉJ|A1|😊|It's a nice day. Let's go out.
+It's warm.|Meleg van (kellemes).|ITSZ VORM|A1|🌞|It's warm today.
+It's windy today.|Fúj a szél ma.|ITSZ VINDI TUDÉJ|A1|🌬️|It's windy today.
+It's a cold day.|Hideg nap van.|ITSZ Ö KÓLD DÉJ|A1|🥶|It's a cold day.
+It's dark.|Sötét van.|ITSZ DÁRK|A1|🌑|It's dark at six.
+It's very hot today.|Ma nagyon meleg van.|ITSZ VERI HOT TUDÉJ|A1|🥵|It's very hot today.
 `;

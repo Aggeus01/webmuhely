@@ -50,4 +50,14 @@ interdisciplinary|interdiszciplináris|INTERDISZIPLINÖRI|C1|🔀|an interdiscip
 alma mater|alma mater|ELMÖ MÁTER|C1|🎓|He donated money to his alma mater.
 matriculate|beiratkozik|MÖTRIKJULÉJT|C1|📝|She matriculated in 2020.
 dean|dékán|DÍN|C1|🏛️|The dean of the faculty gave a speech.
+book|könyv|BUK|A1|📚|I need this book.
+learn|tanul|LÖRN|A1|🧠|I learn every day.
+read|olvas|RÍD|A1|📖|Read chapter one.
+class|óra (tanóra)|KLÁSZ|A1|🏫|My class starts at nine.
+friend|barát|FREND|A1|👫|my friend from university
+pen|toll|PEN|A1|🖊️|I need a pen.
+old|idős|ÓLD|A1|👴|an old professor
+young|fiatal|JANG|A1|🧑|young students
+English|angol|INGLIS|A1|🇬🇧|I study English.
+room|terem|RÚM|A1|🚪|room 101
 `;

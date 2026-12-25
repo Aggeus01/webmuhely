@@ -46,4 +46,14 @@ encampment|tábor|INKEMPMÖNT|C1|🏕️|The soldiers set up an encampment.
 backcountry|vadon, eldugott vidék|BEKKANTRI|C1|🌄|We spent a week in the backcountry.
 dehydrated|szárított, kiszáradt|DÍHÁJDRÉJTID|C1|🥫|We ate dehydrated food.
 tarpaulin|ponyva|TÁRPÓLIN|C1|⛺|We covered the wood with a tarpaulin.
+sleep|alszik|SZLÍP|A1|😴|We sleep in a tent.
+walk|sétál|VÓK|A1|🚶|We walk in the forest.
+tree|fa|TRÍ|A1|🌳|a big tree
+water|víz|VÓTER|A1|💧|Take some water.
+fire|tűz|FÁJER|A1|🔥|Make a fire.
+night|éjszaka|NÁJT|A1|🌙|It's cold at night.
+star|csillag|SZTÁR|A1|⭐|Look at the stars!
+lake|tó|LÉJK|A1|🏞️|We swim in the lake.
+cold|hideg|KÓLD|A1|🥶|The night is cold.
+sun|nap|SZAN|A1|☀️|The sun is hot.
 `;

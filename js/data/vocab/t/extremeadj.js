@@ -40,4 +40,29 @@ stupendous|bámulatos|SZTJUPENDÖSZ|C1|🌟|a stupendous achievement
 dumbfounded|elképedt|DAMFAUNDID|C1|😲|She was dumbfounded.
 abysmal|borzalmas|ÖBIZMÖL|C1|👎|The service was abysmal.
 ludicrous|nevetséges|LÚDIKRÖSZ|C1|🤡|That's a ludicrous idea.
+very big|nagyon nagy|VERI BIG|A1|🐘|It's very big.
+very small|nagyon kicsi|VERI SZMÓL|A1|🐜|It's very small.
+very good|nagyon jó|VERI GUD|A1|👍|It's very good.
+very bad|nagyon rossz|VERI BED|A1|👎|It's very bad.
+great|nagyszerű|GRÉJT|A1|🌟|That's great!
+super|szuper|SZÚPER|A1|🦸|Super!
+lovely|kedves, aranyos|LAVLI|A1|🥰|What a lovely day!
+very cold|nagyon hideg|VERI KÓLD|A1|🥶|It's very cold.
+very hot|nagyon meleg|VERI HOT|A1|🥵|It's very hot.
+very tired|nagyon fáradt|VERI TÁJERD|A1|😩|I'm very tired.
+cool|menő|KÚL|A1|😎|That's cool!
+beautiful|gyönyörű|BJÚTIFUL|A1|✨|a beautiful day
+very happy|nagyon boldog|VERI HEPI|A1|😁|I'm very happy.
+very sad|nagyon szomorú|VERI SZED|A1|😭|She's very sad.
+very fast|nagyon gyors|VERI FÁSZT|A1|💨|It's very fast.
+very nice|nagyon szép|VERI NÁJSZ|A1|😊|It's very nice.
+very old|nagyon régi|VERI ÓLD|A1|🏚️|It's very old.
+very easy|nagyon könnyű|VERI ÍZI|A1|✅|It's very easy.
+very funny|nagyon vicces|VERI FANI|A1|😂|It's very funny.
+very long|nagyon hosszú|VERI LONG|A1|📏|It's very long.
+very small house|nagyon kicsi ház|VERI SZMÓL HAUSZ|A1|🏠|It's a very small house.
+perfect|tökéletes|PÖRFIKT|A1|💯|It's perfect!
+awesome|király, szuper|ÓSZÖM|A1|🤩|That's awesome!
+yummy|fincsi|JAMI|A1|😋|This cake is yummy.
+crazy|őrült|KRÉJZI|A1|🤪|That's crazy!
 `;

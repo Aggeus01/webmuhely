@@ -49,4 +49,14 @@ synopsis|szinopszis|SZINOPSZISZ|C1|📝|Write a short synopsis.
 erudite|művelt, tudós|ERUDÁJT|C1|🎓|an erudite professor
 glossary|szójegyzék|GLOSZÖRI|C1|📖|Check the glossary.
 digest|feldolgoz (tudást)|DÁJDZSESZT|C1|🧠|It takes time to digest the information.
+study|tanul|SZTADI|A1|📚|I study every day.
+book|könyv|BUK|A1|📕|my English book
+test|teszt|TESZT|A1|📝|a test on Friday
+answer|válasz|ÁNSZER|A1|✅|the right answer
+question|kérdés|KVESCSÖN|A1|❓|a good question
+easy|könnyű|ÍZI|A1|🙂|It's easy.
+hard|nehéz|HÁRD|A1|😩|It's hard.
+school|iskola|SZKÚL|A1|🏫|at school
+pen|toll|PEN|A1|🖊️|Take your pen.
+home|otthon|HÓM|A1|🏠|I study at home.
 `;

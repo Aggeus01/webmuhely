@@ -49,4 +49,12 @@ time trial|időfutam|TÁJM TRÁJÖL|C1|⏱️|He won the time trial.
 breakaway|szökés (versenyben)|BRÉJKÖVÉJ|C1|💨|The breakaway group had a two-minute lead.
 crosswind|oldalszél|KROSZVIND|C1|🌬️|The crosswind made it hard to ride.
 pacer|iramfutó, iramdiktáló|PÉJSZER|C1|⏱️|The pacer kept a steady speed.
+fast|gyors|FÁSZT|A1|💨|My bike is fast.
+park|park|PÁRK|A1|🌳|We ride in the park.
+road|út|RÓD|A1|🛣️|Be careful on the road.
+red|piros|RED|A1|🔴|a red bike
+new|új|NJÚ|A1|✨|a new bike
+ring|csenget|RING|A1|🔔|Ring the bell.
+slow|lassú|SZLÓ|A1|🐢|Slow down.
+stop|megáll|SZTOP|A1|✋|Stop at the red light.
 `;

@@ -46,4 +46,9 @@ Let's play it by ear.|Majd meglátjuk, alakul.|LETSZ PLÉJ IT BÁJ ÍR|C1|👂|L
 We had a whale of a time.|Remekül éreztük magunkat.|VÍ HED Ö VÉJL OV Ö TÁJM|C1|🐋|We had a whale of a time at the festival.
 I'm having friends round.|Barátok jönnek át.|ÁJM HEVING FRENDZ RAUND|C1|🍕|I'm having friends round on Saturday.
 It's my weekend off.|Ez a szabad hétvégém.|ITSZ MÁJ VÍKEND OF|C1|😌|Finally, it's my weekend off.
+I go to the park.|Elmegyek a parkba.|ÁJ GÓ TU DZÖ PÁRK|A1|🌳|On Saturday, I go to the park.
+I watch TV.|Tévét nézek.|ÁJ VOCS TÍ VÍ|A1|📺|On Sunday, I watch TV.
+I play football.|Focizom.|ÁJ PLÉJ FUTBÓL|A1|⚽|I play football at the weekend.
+I sleep late.|Sokáig alszom.|ÁJ SZLÍP LÉJT|A1|😴|On Sunday, I sleep late.
+I visit my grandma.|Meglátogatom a nagymamámat.|ÁJ VIZIT MÁJ GRENMÁ|A1|👵|I visit my grandma on Sundays.
 `;

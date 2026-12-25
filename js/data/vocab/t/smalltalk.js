@@ -59,4 +59,10 @@ I've been run off my feet.|Rengeteg dolgom volt.|ÁJV BÍN RAN OF MÁJ FÍT|C1|�
 Keeping busy?|Sok a dolgod?|KÍPING BIZI|C1|💼|Keeping busy, are you?
 Mustn't grumble.|Nem panaszkodom.|MASZNT GRAMBL|C1|🙂|How are you? – Mustn't grumble.
 It's been a while.|Rég találkoztunk.|ITSZ BÍN Ö VÁJL|C1|⌛|Hi! It's been a while.
+How are you?|Hogy vagy?|HAU ÁR JU|A1|🙂|Hi! How are you?
+Nice to meet you.|Örülök, hogy megismertelek.|NÁJSZ TU MÍT JU|A1|🤝|I'm Anna. Nice to meet you.
+Where are you from?|Honnan jöttél?|VER ÁR JU FROM|A1|🌍|Where are you from?
+What's your name?|Hogy hívnak?|VOTSZ JOR NÉJM|A1|🏷️|Hi! What's your name?
+Nice day, isn't it?|Szép nap, nem?|NÁJSZ DÉJ IZNT IT|A1|☀️|Nice day, isn't it?
+See you later!|Később találkozunk!|SZÍ JU LÉJTER|A1|👋|Bye! See you later!
 `;

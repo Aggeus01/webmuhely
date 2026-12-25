@@ -47,4 +47,14 @@ bequest|hagyaték|BIKVESZT|C1|📜|She left a bequest to the hospital.
 pro bono|ingyenes (szakmai munka)|PRÓ BÓNÓ|C1|⚖️|The lawyer works pro bono.
 almsgiving|alamizsnaosztás|ÁMZGIVING|C1|🪙|Almsgiving is part of many religions.
 endow|adományoz, alapítványt tesz|INDAU|C1|🏛️|He endowed a scholarship.
+book|könyv|BUK|A1|📚|Give your old books.
+bag|táska|BEG|A1|👜|a bag of clothes
+children|gyerekek|CSILDRÖN|A1|🧒|We help children.
+water|víz|VÓTER|A1|💧|clean water
+school|iskola|SZKÚL|A1|🏫|a new school
+friend|barát|FREND|A1|🤝|Be a friend.
+old|idős|ÓLD|A1|👵|We help old people.
+happy|boldog|HEPI|A1|😀|Happy children.
+hat|sapka|HET|A1|🧢|a warm hat
+coat|kabát|KÓT|A1|🧥|an old coat
 `;

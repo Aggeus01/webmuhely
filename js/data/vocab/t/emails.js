@@ -51,4 +51,13 @@ With reference to ...|Hivatkozással ...ra|VIDZ REFRÖNSZ TU|C1|🔗|With refere
 Please find enclosed ...|Mellékelten küldöm ...|PLÍZ FÁJND INKLÓZD|C1|📎|Please find enclosed my CV.
 I look forward to hearing from you.|Várom válaszát.|ÁJ LUK FORVÖRD TU HÍRING FROM JU|C1|📩|I look forward to hearing from you soon.
 Kindly note that ...|Kérjük, vegye figyelembe ...|KÁJNDLI NÓT DZET|C1|📝|Kindly note that our office will be closed on Friday.
+Dear Anna,|Kedves Anna!|DÍR ENÖ|A1|✉️|Dear Anna, how are you?
+How are you?|Hogy vagy?|HAU ÁR JU|A1|🙂|Hi Peter, how are you?
+Write soon!|Írj hamar!|RÁJT SZÚN|A1|✍️|Write soon!
+Hello!|Helló!|HELÓ|A1|👋|Hello! How are you?
+Thanks for your email.|Köszi az e-mailt.|THENKSZ FOR JOR ÍMÉJL|A1|📧|Thanks for your email.
+Bye for now,|Most ennyi,|BÁJ FOR NAU|A1|👋|Bye for now, Anna
+Here is my photo.|Itt a fényképem.|HÍR IZ MÁJ FÓTÓ|A1|📷|Here is my photo.
+I'm fine.|Jól vagyok.|ÁJM FÁJN|A1|🙂|I'm fine, thanks.
+Hi Tom,|Szia Tom!|HÁJ TOM|A1|👋|Hi Tom, thanks for the photos.
 `;

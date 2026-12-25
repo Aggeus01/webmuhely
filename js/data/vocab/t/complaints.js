@@ -47,4 +47,13 @@ This is completely unacceptable.|Ez teljességgel elfogadhatatlan.|DZISZ IZ KÖM
 I'd like this escalated.|Szeretném, ha feljebb vinnék az ügyet.|ÁJD LÁJK DZISZ ESZKÖLÉJTID|C1|⬆️|I'd like this escalated to a manager.
 I've been fobbed off.|Lerázták.|ÁJV BÍN FOBD OF|C1|🙄|Every time I call, I've been fobbed off.
 redress|jóvátétel|RIDRESZ|C1|⚖️|We are seeking redress for the damage.
+It's cold.|Hideg.|ITSZ KÓLD|A1|🥶|My soup is cold.
+It's dirty.|Piszkos.|ITSZ DÖRTI|A1|🧽|The room is dirty.
+There's no hot water.|Nincs meleg víz.|DZERZ NÓ HOT VÓTER|A1|🚿|There's no hot water in my room.
+This is wrong.|Ez nem jó.|DZISZ IZ RONG|A1|❌|This is wrong. I want tea, not coffee.
+I'm not happy.|Nem vagyok elégedett.|ÁJM NOT HEPI|A1|😠|I'm not happy with my room.
+Can I speak to the manager?|Beszélhetnék a vezetővel?|KEN ÁJ SZPÍK TU DZÖ MENIDZSER|A1|🧑‍💼|Can I speak to the manager, please?
+It's too hot.|Túl meleg van.|ITSZ TÚ HOT|A1|🥵|My room is too hot.
+It's too small.|Túl kicsi.|ITSZ TÚ SZMÓL|A1|📏|This room is too small.
+It's very slow.|Nagyon lassú.|ITSZ VERI SZLÓ|A1|🐢|The Wi-Fi is very slow.
 `;

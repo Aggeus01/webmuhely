@@ -65,4 +65,10 @@ clout|befolyás, népszerűség|KLAUT|C1|💪|She has a lot of clout online.
 shadowban|árnyéktiltás|SEDÓBEN|C1|🚫|He claims he was shadowbanned.
 trolling|trollkodás|TRÓLING|C1|🧌|Trolling is a form of harassment.
 astroturf|álcivil kampány|ESZTRÓTÖRF|C1|🌱|The campaign was pure astroturf.
+friend|barát|FREND|A1|👫|my friend online
+photo|fénykép|FÓTÓ|A1|📷|a new photo
+phone|telefon|FÓN|A1|📱|on my phone
+video|videó|VIDIÓ|A1|🎥|a funny video
+post a photo|fényképet posztol|PÓSZT Ö FÓTÓ|A1|📸|I post a photo every day.
+text|üzenet|TEKSZT|A1|💬|Send me a text.
 `;

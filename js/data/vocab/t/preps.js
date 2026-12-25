@@ -67,4 +67,14 @@ unbeknown|tudta nélkül|ANBINÓN|C1|🤫|unbeknown to her parents
 whence|ahonnan|VENSZ|C1|↩️|He returned whence he came.
 thereof|annak|DZERÓV|C1|📄|or the lack thereof
 underpinning|alátámasztás|ANDERPINING|C1|🧱|the underpinning of the theory
+in|-ban, -ben|IN|A1|📦|in the box
+on|-on, -en|ON|A1|🔝|on the table
+under|alatt|ANDER|A1|⬇️|under the bed
+next to|mellett|NEKSZT TU|A1|↔️|next to the window
+in front of|előtt|IN FRANT OV|A1|⬆️|in front of the house
+at|-nál, -nél|ET|A1|📍|at home
+from|-ból, -ből|FROM|A1|🌍|from Hungary
+with|-val, -vel|VIDZ|A1|🤝|with my friend
+over|fölött|ÓVER|A1|⬆️|a lamp over the table
+to|-ba, -be|TU|A1|➡️|I go to school.
 `;

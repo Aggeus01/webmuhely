@@ -54,4 +54,10 @@ barter|cserekereskedelem|BÁRTER|C1|🔄|They bartered eggs for flour.
 emporium|nagy áruház|EMPÓRIÖM|C1|🏬|an antiques emporium
 haggler|alkudozó|HEGLER|C1|🗣️|She's a tough haggler.
 commodity|árucikk|KÖMODITI|C1|📦|Coffee is a valuable commodity.
+apples|alma|EPLZ|A1|🍎|a kilo of apples
+tomatoes|paradicsom|TÖMÁTÓZ|A1|🍅|fresh tomatoes
+bread|kenyér|BRED|A1|🍞|fresh bread
+milk|tej|MILK|A1|🥛|a litre of milk
+buy|vesz|BÁJ|A1|🛒|I buy fruit.
+banana|banán|BÖNÁNÖ|A1|🍌|two bananas
 `;

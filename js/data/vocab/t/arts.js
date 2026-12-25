@@ -70,4 +70,8 @@ illustration|illusztráció|ILÖSZTRÉJSÖN|B2|🎨|The book has lovely illustra
 lyrics|dalszöveg|LIRIKSZ|B1|📝|I don't know the lyrics.
 encore|ráadás|ONKOR|C1|👏|The band played an encore.
 prose|próza|PRÓZ|C1|📖|Her prose is simple and clear.
+paint|fest|PÉJNT|A1|🎨|She paints flowers.
+colour|szín|KALÖR|A1|🌈|What colour is it?
+photo|fénykép|FÓTÓ|A1|📷|a nice photo
+music|zene|MJÚZIK|A1|🎶|I love music.
 `;

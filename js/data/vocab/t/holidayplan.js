@@ -41,4 +41,13 @@ a once-in-a-lifetime trip|életre szóló utazás|Ö VANSZ IN Ö LÁJFTÁJM TRIP
 to get away from it all|elmenekülni mindentől|TU GET ÖVÉJ FROM IT ÓL|C1|🏝️|We want to get away from it all.
 a far-flung destination|távoli úti cél|Ö FÁR FLANG DESZTINÉJSÖN|C1|🗺️|We prefer far-flung destinations.
 to recharge my batteries|feltöltődni|TU RÍCSÁRDZS MÁJ BETÖRIZ|C1|🔋|I need a week off to recharge my batteries.
+I want to go to Italy.|Olaszországba akarok menni.|ÁJ VONT TU GÓ TU ITÖLI|A1|🇮🇹|I want to go to Italy this summer.
+We go by plane.|Repülővel megyünk.|VÍ GÓ BÁJ PLÉJN|A1|✈️|We go by plane.
+We stay in a hotel.|Szállodában lakunk.|VÍ SZTÉJ IN Ö HÓTEL|A1|🏨|We stay in a hotel near the sea.
+For one week.|Egy hétre.|FOR VAN VÍK|A1|📅|We go for one week.
+I like the beach.|Szeretem a strandot.|ÁJ LÁJK DZÖ BÍCS|A1|🏖️|I like the beach.
+In July.|Júliusban.|IN DZSULÁJ|A1|☀️|We go in July.
+With my family.|A családommal.|VIDZ MÁJ FEMILI|A1|👪|I go with my family.
+By train.|Vonattal.|BÁJ TRÉJN|A1|🚆|We go by train.
+I love Italy.|Imádom Olaszországot.|ÁJ LAV ITÖLI|A1|🇮🇹|I love Italy.
 `;

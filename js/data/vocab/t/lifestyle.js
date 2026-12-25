@@ -56,4 +56,14 @@ ascetic|aszketikus|ÖSZETIK|C1|🧘|He lived an ascetic life.
 abstinence|absztinencia|EBSZTINÖNSZ|C1|🚫|total abstinence from alcohol
 minimalism|minimalizmus|MINIMÖLIZM|C1|⬜|She embraced minimalism.
 nomadic|nomád|NÓMEDIK|C1|🏕️|a nomadic lifestyle
+good|jó|GUD|A1|👍|good food
+run|fut|RAN|A1|🏃|I run in the park.
+bike|bicikli|BÁJK|A1|🚲|I go to work by bike.
+early|korán|ÖRLI|A1|🌅|I get up early.
+late|későn|LÉJT|A1|🌙|I go to bed late.
+happy|boldog|HEPI|A1|😀|a happy life
+bed|ágy|BED|A1|🛏️|Go to bed at ten.
+tea|tea|TÍ|A1|🍵|green tea
+milk|tej|MILK|A1|🥛|a glass of milk
+salad|saláta|SZELÖD|A1|🥗|I eat salad.
 `;

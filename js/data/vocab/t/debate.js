@@ -40,4 +40,14 @@ reason|ok|RÍZÖN|A2|❓|Give me one reason.
 idea|ötlet|ÁJDÍÖ|A2|💡|That's a great idea.
 better|jobb|BETER|A2|⬆️|I think the city is better.
 rebuttal|cáfolat|RIBATÖL|C1|🛡️|Her rebuttal was very convincing.
+yes|igen|JESZ|A1|👍|Yes, I agree.
+no|nem|NÓ|A1|👎|No, I don't agree.
+like|szeret|LÁJK|A1|❤️|I like this idea.
+say|mond|SZÉJ|A1|🗣️|What do you say?
+good|jó|GUD|A1|👍|It's a good idea.
+bad|rossz|BED|A1|👎|It's a bad idea.
+true|igaz|TRÚ|A1|✅|That's true.
+talk|beszél|TÓK|A1|💬|Let's talk about it.
+why|miért|VÁJ|A1|❓|Why do you think that?
+answer|válasz|ÁNSZER|A1|💬|a good answer
 `;

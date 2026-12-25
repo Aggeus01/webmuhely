@@ -56,4 +56,14 @@ What does a typical day look like?|Milyen egy átlagos nap?|VOT DAZ Ö TIPIKÖL 
 What are the prospects for progression?|Milyen előrelépési lehetőségek vannak?|VOT ÁR DZÖ PROSZPEKTSZ FOR PRÖGRESÖN|C1|📈|What are the prospects for progression?
 I'm currently serving my notice.|Jelenleg a felmondási időmet töltöm.|ÁJM KARENTLI SZÖRVING MÁJ NÓTISZ|C1|📄|I'm currently serving my notice, so I can start in May.
 remuneration|javadalmazás|RIMJÚNÖRÉJSÖN|C1|💶|The remuneration package is very attractive.
+work|dolgozik|VÖRK|A1|💼|I work in a shop.
+name|név|NÉJM|A1|🏷️|What's your name?
+English|angol|INGLIS|A1|🇬🇧|I speak English.
+team|csapat|TÍM|A1|👥|I like working in a team.
+happy|boldog|HEPI|A1|😀|I'm happy to work here.
+office|iroda|OFISZ|A1|🏢|Our office is big.
+speak|beszél|SZPÍK|A1|🗣️|I speak English.
+help|segít|HELP|A1|🤝|I like to help people.
+drive|vezet|DRÁJV|A1|🚗|I can drive.
+computer|számítógép|KÖMPJÚTER|A1|💻|I can use a computer.
 `;

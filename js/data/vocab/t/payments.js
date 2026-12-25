@@ -56,4 +56,13 @@ overdraft fee|hitelkeret-díj|ÓVERDRÁFT FÍ|C1|🏦|I paid an overdraft fee.
 remittance|átutalás (haza)|RIMITÖNSZ|C1|💸|Migrants send remittances home.
 default|nem fizet (hitelt)|DIFÓLT|C1|⚠️|He defaulted on his loan.
 debit|terhel (számlát)|DEBIT|C1|➖|The amount will be debited tomorrow.
+money|pénz|MANI|A1|💰|I have no money.
+euro|euró|JÚRÓ|A1|💶|five euros
+cheap|olcsó|CSÍP|A1|💲|It's cheap.
+buy|vesz|BÁJ|A1|🛒|I buy a coffee.
+shop|bolt|SOP|A1|🏪|in the shop
+how much|mennyi|HAU MACS|A1|❓|How much is it?
+coin|érme|KOJN|A1|🪙|a one-euro coin
+bank|bank|BENK|A1|🏦|the bank
+euros|euró|JÚRÓZ|A1|💶|ten euros
 `;

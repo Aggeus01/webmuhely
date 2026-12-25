@@ -49,4 +49,14 @@ destitution|nyomor|DESZTITJÚSÖN|C1|🏚️|Many families live in destitution.
 stigmatise|megbélyegez|SZTIGMÖTÁJZ|C1|🏷️|Mental illness is still stigmatised.
 underclass|alsó réteg|ANDERKLÁSZ|C1|📉|the urban underclass
 gentrify|dzsentrifikál|DZSENTRIFÁJ|C1|🏙️|The area is being gentrified.
+home|otthon|HÓM|A1|🏠|He has no home.
+ill|beteg|IL|A1|🤒|He is ill.
+school|iskola|SZKÚL|A1|🏫|Every child needs school.
+children|gyerekek|CSILDRÖN|A1|🧒|poor children
+old people|idős emberek|ÓLD PÍPL|A1|👵|Help old people.
+water|víz|VÓTER|A1|💧|clean water
+doctor|orvos|DOKTER|A1|🩺|They need a doctor.
+cold|hideg|KÓLD|A1|🥶|They are cold.
+house|ház|HAUSZ|A1|🏠|a small house
+bad|rossz|BED|A1|👎|a bad life
 `;

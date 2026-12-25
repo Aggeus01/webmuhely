@@ -62,4 +62,14 @@ megalomaniac|nagyzási hóbortos|MEGÖLÓMÉJNIEK|C1|👑|a megalomaniac dictato
 malpractice|műhiba|MELPREKTISZ|C1|⚕️|medical malpractice
 omnipresent|mindenütt jelen lévő|OMNIPREZÖNT|C1|🌐|Phones are omnipresent.
 transatlantic|transzatlanti|TRENZÖTLENTIK|C1|🌊|a transatlantic flight
+unwell|beteg, rosszul|ANVEL|A1|🤒|I feel unwell.
+unpack|kicsomagol|ANPEK|A1|🧳|Unpack your bag.
+replay|újrajátszik|RÍPLÉJ|A1|🔁|Replay the video.
+useful|hasznos|JÚSZFUL|A1|👍|a useful book
+helpful|segítőkész|HELPFUL|A1|🤝|She's very helpful.
+careful|óvatos|KERFUL|A1|⚠️|Be careful!
+quickly|gyorsan|KVIKLI|A1|💨|Come quickly!
+slowly|lassan|SZLÓLI|A1|🐢|Speak slowly, please.
+singer|énekes|SZINGER|A1|🎤|She's a singer.
+teacher|tanár|TÍCSER|A1|👩‍🏫|My teacher is nice.
 `;

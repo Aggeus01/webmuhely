@@ -44,4 +44,10 @@ I'm going to have to ask you to ...|Meg kell kérjem, hogy ...|ÁJM GÓING TU HE
 Could I prevail upon you to ...?|Rávehetném, hogy ...?|KUD ÁJ PRIVÉJL ÖPON JU TU|C1|🤝|Could I prevail upon you to stay a little longer?
 Any chance of ...?|Van esély ...ra?|ENI CSÁNSZ OV|C1|🤞|Any chance of a lift home?
 Would you mind awfully if ...?|Nagyon bánnád, ha ...?|VUD JU MÁJND ÓFLI IF|C1|🙏|Would you mind awfully if I left early?
+Can I have a coffee?|Kaphatok egy kávét?|KEN ÁJ HEV Ö KOFI|A1|☕|Can I have a coffee, please?
+Please help me.|Kérlek, segíts.|PLÍZ HELP MÍ|A1|🙏|Please help me with this bag.
+Open the door, please.|Nyisd ki az ajtót, kérlek.|ÓPÖN DZÖ DOR PLÍZ|A1|🚪|Open the door, please.
+Can you repeat, please?|Megismételnéd?|KEN JU RIPÍT PLÍZ|A1|🔁|Can you repeat, please?
+Wait, please.|Várj, kérlek.|VÉJT PLÍZ|A1|⏳|Wait, please. I'm coming.
+Can I have water?|Kaphatok vizet?|KEN ÁJ HEV VÓTER|A1|💧|Can I have water, please?
 `;
