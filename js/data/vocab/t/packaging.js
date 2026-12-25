@@ -22,4 +22,8 @@ sack|zsák|SZEK|B1|🛍️|A sack of potatoes.
 can|doboz (üdítő)|KEN|A2|🥤|A can of cola.
 reusable bag|többször használható szatyor|RÍJÚZÖBL BEG|B1|👜|Bring a reusable bag.
 open here|itt nyitandó|ÓPN HÍR|A2|✂️|The packet says 'Open here'.
+plastic packaging|műanyag csomagolás|PLESZTIK PEKIDZSING|B1|🛍️|Supermarkets use too much plastic packaging.
+container|tároló, doboz|KONTÉJNER|B1|🥡|Keep the soup in a plastic container.
+foil|fólia|FOJL|B1|🥡|Wrap the sandwich in foil.
+cardboard|karton|KÁRDBORD|B1|📦|Cardboard can be recycled.
 `;

@@ -22,4 +22,14 @@ overnight success|egyik napról a másikra jött siker|ÓVÖNÁJT SZÖKSZESZ|C1|
 followers|követők|FOLÓÖZ|A2|👥|She has ten million followers.
 go viral|terjed, mint a futótűz (online)|GÓ VÁJRÖL|B2|📈|His video went viral.
 A-list|első vonalbeli (sztár)|É LISZT|C1|🌟|An A-list Hollywood star.
+film star|filmsztár|FILM SZTÁR|B1|🌟|She met a famous film star at the airport.
+fan club|rajongói klub|FEN KLAB|B1|💖|My sister is in his fan club.
+selfie with a celebrity|szelfi egy hírességgel|SZELFI VIDZ Ö SZELEBRITI|B1|🤳|He posted a selfie with a celebrity.
+famous for|híres ...ról|FÉJMÖSZ FOR|B1|🏆|She's famous for her beautiful voice.
+singer|énekes|SZINGER|B1|🎤|She's a famous pop singer.
+actor|színész|EKTER|B1|🎬|He's my favourite actor.
+superstar|szupersztár|SZÚPERSZTÁR|B1|🌟|She became a superstar overnight.
+premiere|bemutató, premier|PREMIER|B1|🎬|The stars arrived at the premiere.
+idol|bálvány, példakép|ÁJDL|B1|💖|He was my idol when I was young.
+bodyguard|testőr|BODIGÁRD|B1|🕶️|The singer always has a bodyguard.
 `;

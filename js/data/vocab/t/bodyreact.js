@@ -22,4 +22,14 @@ my mouth is watering|összefut a nyál a számban|MÁJ MAUSZ IZ VÓTÖRING|B2|�
 butterflies in my stomach|gombóc a gyomromban|BATÖFLÁJZ IN MÁJ SZTAMÖK|B2|🦋|I've got butterflies in my stomach.
 my heart is pounding|kalapál a szívem|MÁJ HÁRT IZ PAUNDING|B2|💓|My heart is pounding before the exam.
 lump in my throat|gombóc a torkomban|LAMP IN MÁJ SZRÓT|C1|🥲|I had a lump in my throat at the wedding.
+sweat a lot|sokat izzad|SZVET Ö LOT|B1|💦|I sweat a lot when I'm nervous.
+go red|elvörösödik|GÓ RED|B1|😳|He went red when she smiled at him.
+cry your eyes out|kisírja a szemét|KRÁJ JOR ÁJZ AUT|B1|😭|She cried her eyes out after the film.
+burst into tears|sírva fakad|BÖRSZT INTU TÍRZ|B1|😢|The little boy burst into tears.
+burst out laughing|kitör belőle a nevetés|BÖRSZT AUT LÁFING|B1|😂|We all burst out laughing at his joke.
+shake with fear|remeg a félelemtől|SÉJK VIDZ FÍR|B1|😨|The dog was shaking with fear during the storm.
+stretch|nyújtózkodik|SZTRECS|B1|🙆|He stretched and got out of bed.
+nod|bólint|NOD|B1|🙂|He nodded and smiled.
+scratch|vakar|SZKRECS|B1|🤚|Stop scratching your arm.
+tremor|remegés|TREMER|B1|🫨|I felt a tremor in my hands.
 `;

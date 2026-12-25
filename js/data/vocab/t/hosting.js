@@ -22,4 +22,5 @@ The bathroom is upstairs.|A fürdő az emeleten van.|DZSE BÁSZRÚM IZ APSZTERZ|
 Don't be shy.|Ne légy szégyenlős.|DÓNT BÍ SÁJ|A2|😊|Don't be shy, take another one.
 I'll see you out.|Kikísérlek.|ÁJL SZÍ JÚ AUT|B2|👋|It was great. I'll see you out.
 Drop by any time.|Ugorj be bármikor.|DROP BÁJ ENI TÁJM|B1|🚪|Drop by any time you like.
+Sorry about the mess.|Bocs a rendetlenségért.|SZORI ÖBAUT DZÖ MESZ|B1|🧹|Come in! Sorry about the mess.
 `;

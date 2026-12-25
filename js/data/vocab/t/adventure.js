@@ -22,4 +22,6 @@ trap|csapda|TREP|B1|🪤|They fell into a trap.
 raft|tutaj|RÁFT|B1|🛶|They built a raft from wood.
 ancient ruins|ősi romok|ÉJNSÖNT RÚINZ|B2|🏛️|They found ancient ruins in the jungle.
 against all odds|minden esély ellenére|EGENSZT ÓL ODZ|C1|🎯|Against all odds, they made it home.
+explore|felfedez|IKSZPLÓR|B1|🧭|We explored the old castle.
+get lost|eltéved|GET LOSZT|B1|🗺️|We got lost in the forest.
 `;

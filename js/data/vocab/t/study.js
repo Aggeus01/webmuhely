@@ -22,4 +22,5 @@ deadline|határidő|DEDLÁJN|B1|⏰|The deadline for the essay is Friday.
 brush up on|felfrissíti a tudását|BRAS AP ON|B2|🖌️|I need to brush up on my grammar.
 self-study|önálló tanulás|SZELF SZTADI|B1|🧑‍💻|I prefer self-study at home.
 exam nerves|vizsgadrukk|IGZEM NÖRVZ|B2|😬|Deep breathing helps with exam nerves.
+summarise|összefoglal|SZAMÖRÁJZ|B1|📝|Summarise the text in five sentences.
 `;

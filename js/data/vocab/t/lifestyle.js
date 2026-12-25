@@ -22,4 +22,14 @@ bad habit|rossz szokás|BED HEBIT|A2|🙈|Biting your nails is a bad habit.
 break a habit|leszokik egy szokásról|BRÉJK E HEBIT|B2|⛓️|It's hard to break a habit.
 wellbeing|jóllét|VELBÍING|C1|🌻|Employers care about staff wellbeing.
 check-up|kivizsgálás|CSEK AP|B1|🩺|Go for a check-up once a year.
+early riser|korán kelő|ÖRLI RÁJZER|B1|🌅|My dad is an early riser, he's up at five.
+cut back on|visszafog, kevesebbet fogyaszt|KAT BEK ON|B1|✂️|I'm trying to cut back on coffee.
+daily routine|napi rutin|DÉJLI RUTÍN|B1|📅|Exercise is part of my daily routine.
+healthy|egészséges|HELTI|B1|🥗|She has a very healthy diet.
+habit|szokás|HEBIT|B1|🔁|Smoking is a bad habit.
+exercise|testmozgás, edz|EKSZÖSZÁJZ|B1|🏃|I exercise three times a week.
+stress|stressz|SZTRESZ|B1|😫|Exercise helps with stress.
+sleep|alvás, alszik|SZLÍP|B1|😴|Sleep is very important for your health.
+diet|étrend, diéta|DÁJÖT|B1|🥦|I'm on a diet.
+vegetarian|vegetáriánus|VEDZSITERIÖN|B1|🥕|She has been vegetarian for years.
 `;

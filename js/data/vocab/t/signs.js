@@ -22,4 +22,6 @@ No parking|Parkolni tilos|NÓ PÁRKING|A2|🅿️|You can't leave the car here, 
 Opening hours|Nyitvatartás|ÓPNING AUÖZ|A2|🕘|Check the opening hours on the door.
 Do not lean out of the window|Kihajolni veszélyes|DU NOT LÍN AUT OV DZSE VINDÓ|B1|🪟|On old trains: 'Do not lean out of the window'.
 Lost and found|Talált tárgyak|LOSZT END FAUND|A2|🔎|Ask at the lost and found office.
+Keep left|Balra tarts|KÍP LEFT|B1|⬅️|The sign says "Keep left".
+No through road|Zsákutca|NÓ TRÚ RÓD|B1|🚫|We can't go this way, it's no through road.
 `;

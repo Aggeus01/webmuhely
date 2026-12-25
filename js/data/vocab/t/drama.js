@@ -22,4 +22,19 @@ humiliate|megaláz|HJÚMILIÉJT|B2|😖|They humiliated her in public.
 forgive|megbocsát|FÖRGIV|B1|🕊️|Can you ever forgive him?
 confront|szembesít, szembeszáll|KÖNFRANT|B2|😠|She confronted him about the lies.
 turn the tables|megfordítja a helyzetet|TÖRN DZSE TÉJBLZ|C1|🔄|In the last episode, she turned the tables.
+lie|hazudik, hazugság|LÁJ|B1|🤥|He lied to his family for years.
+find out the truth|kideríti az igazságot|FÁJND AUT DZÖ TRÚTH|B1|🔍|She finally found out the truth about her father.
+argue|veszekszik|ÁRGJÚ|B1|🗯️|The brothers argued about money.
+cheat on|megcsal|CSÍT ON|B1|💔|He found out that his wife was cheating on him.
+keep a secret|megtart egy titkot|KÍP Ö SZÍKRET|B1|🤫|Can you keep a secret?
+jealous of|féltékeny valakire|DZSELÖSZ OV|B1|😒|She was jealous of her rich sister.
+make up|kibékül|MÉJK AP|B1|🤝|They argued but made up the next day.
+run away|elszökik|RAN ÖVÉJ|B1|🏃|The girl ran away from home.
+rich family|gazdag család|RICS FEMILI|B1|💰|He was born into a rich family.
+liar|hazug|LÁJER|B1|🤥|He's a terrible liar.
+divorce|válás, elválik|DIVORSZ|B1|💔|Her parents got a divorce.
+jealousy|féltékenység|DZSELÖSZI|B1|😒|Jealousy destroyed their marriage.
+rival|rivális, vetélytárs|RÁJVL|B1|⚔️|She was his rival at work.
+stepmother|mostoha, mostohaanya|SZTEPMADZER|B1|👩|Her stepmother was cruel to her.
+millionaire|milliomos|MILJÖNER|B1|💰|He pretended he wasn't a millionaire.
 `;

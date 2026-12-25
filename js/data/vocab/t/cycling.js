@@ -22,4 +22,9 @@ gear|sebesség(fokozat)|GÍR|B1|⚙️|Change gear before the hill.
 reflector|prizma (fényvisszaverő)|RIFLEKTÖ|B2|🔴|You need reflectors at night.
 bike path|kerékpárút|BÁJK PÁSZ|A2|🛤️|There's a bike path around Lake Balaton.
 uphill|emelkedőn felfelé|APHIL|B1|⛰️|Cycling uphill is hard work.|downhill
+cycle to work|biciklivel jár dolgozni|SZÁJKL TU VÖRK|B1|🚲|I cycle to work when the weather is nice.
+get a flat tyre|defektet kap|GET Ö FLET TÁJER|B1|🛞|I got a flat tyre on the way home.
+kickstand|kitámasztó|KIKSZTEND|B1|🚲|Put the bike on its kickstand.
+spokes|küllők|SZPÓKSZ|B1|☸️|One of the spokes is broken.
+bell|csengő|BEL|B1|🔔|Ring your bell when you pass people.
 `;

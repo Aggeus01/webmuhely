@@ -22,4 +22,7 @@ the ageing population|az elöregedő társadalom|DZSI ÉJDZSING POPJULÉJSN|C1|�
 grandparents|nagyszülők|GRENDPERENTSZ|A1|👴👵|My grandparents live in the country.
 golden years|időskor szép évei|GÓLDN JÍRZ|C1|🌅|Enjoy your golden years!
 young at heart|lélekben fiatal|JANG ET HÁRT|B2|💖|She's 80 but young at heart.
+pension|nyugdíj|PENSÖN|B1|💶|She lives on a small pension.
+nursing home|idősek otthona|NÖRSZING HÓM|B1|🏠|Her grandmother lives in a nursing home.
+lifespan|élettartam|LÁJFSZPEN|B1|⏳|People's lifespan is getting longer.
 `;

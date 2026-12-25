@@ -22,4 +22,13 @@ eat like a bird|keveset eszik|ÍT LÁJK E BÖRD|B2|🐦|She eats like a bird.
 eat like a horse|sokat eszik|ÍT LÁJK E HÓRSZ|B2|🐴|My son eats like a horse.
 the best thing since sliced bread|a legnagyobb találmány|DZSE BESZT SZING SZINSZ SZLÁJSZT BRED|C1|🍞|He thinks his new app is the best thing since sliced bread.
 a hot potato|kényes téma|E HOT PÖTÉJTÓ|C1|🥔|Immigration is a political hot potato.
+the big cheese|a nagyfőnök|DZÖ BIG CSÍZ|B1|🧀|He's the big cheese in this company.
+a smart cookie|okos ember|Ö SZMÁRT KUKI|B1|🍪|Your daughter is a smart cookie.
+go nuts|megőrül, kiakad|GÓ NATSZ|B1|🥜|My mum will go nuts when she sees this mess.
+nutshell|dióhéj|NATSEL|B1|🌰|In a nutshell, the trip was a disaster.
+as easy as pie|pofonegyszerű|EZ ÍZI EZ PÁJ|B1|🥧|The test was as easy as pie.
+like two peas in a pod|mint két tojás|LÁJK TÚ PÍZ IN Ö POD|B1|🫛|The twins are like two peas in a pod.
+couch potato|kanapén heverésző ember|KAUCS PÖTÉJTÓ|B1|🛋️|Stop being a couch potato and go outside!
+packed like sardines|össze vannak zsúfolva, mint a heringek|PEKT LÁJK SZÁRDÍNZ|B1|🐟|We were packed like sardines on the bus.
+have a sweet tooth|édesszájú|HEV Ö SZVÍT TÚTH|B1|🍬|My dad has a sweet tooth, he loves cakes.
 `;

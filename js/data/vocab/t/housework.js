@@ -41,4 +41,5 @@ duster|portörlő rongy|DASZTÖ|B1|🧽|Pass me the duster, please.
 rubber gloves|gumikesztyű|RABÖ GLAVZ|B1|🧤|Wear rubber gloves when you clean the oven.
 messy|rendetlen|MESZI|A2|🌪️|His room is always messy.|tidy
 it's my turn|én jövök (a sorban)|ITSZ MÁJ TÖRN|A2|🔄|It's my turn to cook tonight.
+iron|vasal, vasaló|ÁJERN|B1|👔|I hate ironing shirts.
 `;

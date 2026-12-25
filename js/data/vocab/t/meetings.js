@@ -22,4 +22,5 @@ Let's keep it short.|Legyünk rövidek.|LETSZ KÍP IT SÓRT|B1|⏱️|Let's keep
 Does anyone have any questions?|Van kérdés?|DAZ ENIVAN HEV ENI KVESCSÖNZ|A2|❓|Does anyone have any questions?
 join the call|csatlakozik a híváshoz|DZSOJN DZSE KÓL|B1|💻|Can everyone join the call at ten?
 You're on mute.|Le vagy némítva.|JÚR ON MJÚT|B1|🔇|Sorry, Peter, you're on mute.
+Let's get down to business.|Térjünk a lényegre.|LETSZ GET DAUN TU BIZNISZ|B1|📋|OK, everyone's here. Let's get down to business.
 `;

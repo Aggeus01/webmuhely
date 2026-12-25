@@ -22,4 +22,5 @@ warning|figyelmeztetés|VÓRNING|B1|⚠️|There's a storm warning for tonight.
 shelter|menedék|SELTÖ|B1|🏠|Thousands slept in shelters.
 aftershock|utórengés|ÁFTÖSOK|C1|📈|There were several aftershocks.
 rebuild|újjáépít|RÍBILD|B2|🏗️|It took years to rebuild the city.
+hit by|lesújt rá, eltalálja|HIT BÁJ|B1|🌪️|The town was hit by a storm last night.
 `;

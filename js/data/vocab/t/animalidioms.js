@@ -22,4 +22,11 @@ have butterflies in your stomach|izgul, gombóc van a torkában|HEV BATÖFLÁJZ 
 in the doghouse|kegyvesztett|IN DZSE DOGHAUSZ|C1|🏚️|He forgot her birthday, so he's in the doghouse.
 a guinea pig|kísérleti nyúl|E GINI PIG|B2|🐹|I was the guinea pig for her new recipe.
 monkey business|ügyeskedés, csalafintaság|MANKI BIZNISZ|C1|🐒|No monkey business while I'm away!
+as quiet as a mouse|csendes, mint egy egér|EZ KVÁJÖT EZ Ö MAUSZ|B1|🐭|She was as quiet as a mouse during the lesson.
+it's raining cats and dogs|esik, mintha dézsából öntenék|ITSZ RÉJNING KETSZ END DOGZ|B1|🌧️|Take an umbrella, it's raining cats and dogs!
+as free as a bird|szabad, mint a madár|EZ FRÍ EZ Ö BÖRD|B1|🐦|After the exams I felt as free as a bird.
+the elephant in the room|a kínos téma, amiről senki nem beszél|DZI ELIFÖNT IN DZÖ RÚM|B1|🐘|Nobody mentioned the money, the elephant in the room.
+let the cat out of the bag|eljár a szája|LET DZÖ KET AUT OV DZÖ BEG|B1|🐱|I let the cat out of the bag about the party.
+hold your horses|lassan a testtel|HÓLD JOR HORSZIZ|B1|🐴|Hold your horses! Let's think about it first.
+a busy bee|szorgos ember|Ö BIZI BÍ|B1|🐝|My grandma is a busy bee, she never stops.
 `;

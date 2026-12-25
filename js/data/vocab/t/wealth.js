@@ -22,4 +22,5 @@ disguise oneself as|álcázza magát valaminek|DISZGÁJZ VANSZELF EZ|C1|🥸|The
 gold digger|pénzéhes partner|GÓLD DIGÖ|C1|💍|Her family thought she was a gold digger.
 the upper class|a felső osztály|DZSI APÖ KLÁSZ|B2|🎩|She married into the upper class.
 live from hand to mouth|a mából él|LIV FROM HEND TU MAUSZ|C1|🍞|They live from hand to mouth.
+rich|gazdag|RICS|B1|💰|He became rich very young.
 `;

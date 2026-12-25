@@ -43,4 +43,5 @@ change gear|sebességet vált|CSÉJNDZS GÍR|B1|⚙️|Change gear before the hi
 toll|útdíj|TÓL|B1|🛣️|You have to pay a toll on this motorway.
 sat nav|navigáció (GPS)|SZET NEV|B1|🗺️|The sat nav took us the wrong way.
 drink-driving|ittas vezetés|DRINK DRÁJVING|B2|🍺|Drink-driving is a serious crime.
+seatbelt|biztonsági öv|SZÍTBELT|B1|🔒|Fasten your seatbelt.
 `;

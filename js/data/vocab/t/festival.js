@@ -22,4 +22,10 @@ earplugs|füldugó|ÍRPLAGZ|B1|👂|Bring earplugs, it's loud.
 muddy|sáros|MADI|B1|🥾|After the rain, everything was muddy.
 dance all night|egész éjjel táncol|DÁNSZ ÓL NÁJT|A2|💃|We danced all night.
 it was a blast|óriási buli volt|IT VOZ E BLÁSZT|C1|🥳|The festival? It was a blast!
+festival pass|fesztiválbérlet|FESZTIVL PÁSZ|B1|🎫|A three-day festival pass costs a lot.
+open-air concert|szabadtéri koncert|ÓPEN ER KONSZERT|B1|🎶|We went to an open-air concert in the park.
+street party|utcabál|SZTRÍT PÁRTI|B1|🎉|The whole town came to the street party.
+festival|fesztivál|FESZTIVL|B1|🎪|The festival lasts three days.
+band|együttes|BEND|B1|🎸|My favourite band is playing tonight.
+concert|koncert|KONSZERT|B1|🎶|The concert was amazing.
 `;

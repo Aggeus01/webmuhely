@@ -22,4 +22,9 @@ well-behaved|jól nevelt|VEL BIHÉJVD|B1|😇|Their children are well-behaved.|b
 overprotective|túlféltő|ÓVÖPRÖTEKTIV|C1|🛡️|Overprotective parents.
 quality time|minőségi idő együtt|KVOLITI TÁJM|B2|⏰|Spend quality time with your family.
 sibling rivalry|testvérféltékenység|SZIBLING RÁJVÖLRI|C1|⚔️|Sibling rivalry is normal.
+bedtime routine|esti lefekvési szokás|BEDTÁJM RUTÍN|B1|🛏️|A calm bedtime routine helps children sleep.
+reward chart|jutalomtábla|RIVÓRD CSÁRT|B1|⭐|We use a reward chart for good behaviour.
+childcare|gyermekfelügyelet|CSÁJLDKER|B1|🧸|Childcare is very expensive in big cities.
+toddler|kisgyerek, totyogós|TODLER|B1|🧒|Toddlers need a lot of attention.
+babysitter|bébiszitter|BÉJBISZITER|B1|👩‍🍼|We need a babysitter for Saturday.
 `;

@@ -22,4 +22,9 @@ consumerism|fogyasztói társadalom|KÖNSZJÚMÖRIZM|C1|🛒|Consumerism is bad 
 endorse|reklámarcként támogat|INDÓRSZ|C1|⭐|A famous footballer endorses the drink.
 special offer|akciós ajánlat|SZPESL OFÖ|A2|🏷️|Special offer: two for one!
 fine print|apró betű|FÁJN PRINT|C1|🔍|Always read the fine print.
+TV advert|tévéreklám|TÍ VÍ EDVÖRT|B1|📺|That TV advert is really funny.
+buy one get one free|kettőt egy áráért|BÁJ VAN GET VAN FRÍ|B1|🛍️|The shop has a buy one get one free offer.
+leaflet|szórólap|LÍFLET|B1|📄|They handed out leaflets in the street.
+poster|plakát|PÓSZTER|B1|🖼️|There's a big poster for the new film.
+sponsor|szponzor, támogat|SZPONSZER|B1|🤝|A bank sponsors the football team.
 `;

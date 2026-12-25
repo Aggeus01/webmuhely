@@ -22,4 +22,14 @@ cyberbullying|internetes zaklatás|SZÁJBÖBULIING|B2|📵|Cyberbullying can be 
 deepfake|mélyhamisítvány|DÍPFÉJK|C1|🎭|A deepfake video of the president.
 screen addiction|képernyőfüggőség|SZKRÍN EDIKSN|B2|📱|Screen addiction affects sleep.
 terms and conditions|felhasználási feltételek|TÖRMZ END KÖNDISNZ|B2|📜|Nobody reads the terms and conditions.
+share personal information|személyes adatokat oszt meg|SER PÖRSZÖNL INFORMÉJSÖN|B1|🔐|Be careful when you share personal information online.
+strong password|erős jelszó|SZTRONG PÁSZVÖRD|B1|🔑|Use a strong password with numbers and symbols.
+spam|kéretlen levél|SZPEM|B1|📧|My inbox is full of spam.
+private account|privát fiók|PRÁJVÖT ÖKAUNT|B1|🔒|Her Instagram is a private account.
+online safety|biztonság az interneten|ONLÁJN SZÉJFTI|B1|🛡️|Schools teach children about online safety.
+scam|átverés|SZKEM|B1|🎣|That email is a scam.
+account|fiók|ÖKAUNT|B1|👤|Someone hacked my account.
+virus|vírus|VÁJRÖSZ|B1|🦠|My laptop has a virus.
+private|privát, magán|PRÁJVÖT|B1|🔒|Keep your messages private.
+data|adat|DÉJTÖ|B1|📊|They collect our data.
 `;

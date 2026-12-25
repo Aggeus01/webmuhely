@@ -22,4 +22,11 @@ viewing|lakásmegtekintés|VJÚING|B2|👀|We've got a viewing at five.
 spacious|tágas|SZPÉJSÖSZ|B2|🏠|The living room is very spacious.|cramped
 cramped|szűkös|KREMPT|B2|📦|The flat is a bit cramped.|spacious
 settle in|beilleszkedik, berendezkedik|SZETL IN|B1|🛋️|Have you settled in yet?
+storage unit|raktárhelyiség|SZTÓRIDZS JÚNIT|B1|📦|We kept our furniture in a storage unit.
+change of address|lakcímváltozás|CSÉJNDZS OV ÖDRESZ|B1|📮|Tell the bank about your change of address.
+removals|költöztetés|RIMÚVLZ|B1|🚚|We hired a removals company.
+boxes|dobozok|BOKSZIZ|B1|📦|We need more boxes.
+utilities|közművek|JUTILITIZ|B1|💡|Are utilities included in the rent?
+address|cím|ÖDRESZ|B1|🏠|What's your new address?
+housewarming|házavató|HAUSZVÓRMING|B1|🎉|We're having a housewarming on Saturday.
 `;

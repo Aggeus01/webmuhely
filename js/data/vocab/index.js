@@ -2,7 +2,7 @@
 // es csak akkor toltodnek be, amikor valaki megnyitja a temat (igy az oldal gyors marad).
 // Sor formatum a temafajlokban:  angol | magyar | magyaros kiejtes | szint | emoji | peldamondat | ellentet
 // (az utolso harom elhagyhato). Uj tema: ide egy sor + egy fajl a t/ mappaba, majd `node js/data/vocab/count.mjs`.
-import { COUNTS } from './counts.js';
+import { COUNTS, PLAY } from './counts.js';
 
 export const VOCAB_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
@@ -234,7 +234,7 @@ export const VOCAB_GROUPS = [
     ] },
 ];
 
-export const VOCAB_TOPICS = VOCAB_GROUPS.flatMap(g => g.items.map(i => ({ ...i, group: g.group, counts: COUNTS[i.id] || {} })));
+export const VOCAB_TOPICS = VOCAB_GROUPS.flatMap(g => g.items.map(i => ({ ...i, group: g.group, counts: COUNTS[i.id] || {}, play: PLAY[i.id] || {} })));
 export const topicById = (id) => VOCAB_TOPICS.find(t => t.id === id) || null;
 export const topicTotal = (t) => Object.values(t.counts || {}).reduce((a, b) => a + b, 0);
 export const vocabTotal = () => VOCAB_TOPICS.reduce((a, t) => a + topicTotal(t), 0);

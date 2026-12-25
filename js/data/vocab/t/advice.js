@@ -22,4 +22,5 @@ Take my advice.|Fogadd meg a tanácsom.|TÉJK MÁJ EDVÁJSZ|B1|🤝|Take my advi
 If you ask me, ...|Ha engem kérdezel ...|IF JÚ ÁSZK MÍ|B2|🙋|If you ask me, it's too expensive.
 Thanks, that's really helpful.|Köszi, ez sokat segít.|TENKSZ DZSETSZ RÍLI HELPFUL|A2|😊|Thanks, that's really helpful advice.
 I'll give it a try.|Kipróbálom.|ÁJL GIV IT E TRÁJ|B1|👌|Good idea, I'll give it a try.
+It's best to ...|a legjobb, ha ...|ITSZ BESZT TU|B1|👍|It's best to book your tickets early.
 `;

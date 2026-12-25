@@ -22,4 +22,5 @@ I adore ...|Imádom ...|ÁJ EDÓR|B2|😍|I adore Italian food.
 I loathe ...|Gyűlölöm ...|ÁJ LÓDZS|C1|😤|I loathe ironing.
 It's right up my street.|Pont nekem való.|ITSZ RÁJT AP MÁJ SZTRÍT|C1|🎯|A cooking holiday? It's right up my street!
 Do you like ...?|Szereted ...?|DU JÚ LÁJK|A1|❓|Do you like dancing?
+I'm not a big fan of ...|nem vagyok nagy rajongója ...nak|ÁJM NOT Ö BIG FEN OV|B1|👎|I'm not a big fan of horror films.
 `;

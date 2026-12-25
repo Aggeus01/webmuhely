@@ -22,4 +22,8 @@ narrator|elbeszélő|NÖRÉJTÖ|C1|🗣️|The narrator is the dog.
 bookworm|könyvmoly|BUKVÖRM|B1|🐛|My sister is a real bookworm.
 can't put it down|nem tudja letenni|KÁNT PUT IT DAUN|B1|🤩|It's so good, I can't put it down.
 library card|olvasójegy|LÁJBRÖRI KÁRD|A2|💳|You need a library card to borrow books.
+short story|novella|SÓRT SZTÓRI|B1|📖|We read a short story by Roald Dahl.
+publisher|kiadó|PABLISER|B1|🏢|The publisher liked her first novel.
+poetry|költészet|PÓITRI|B1|📜|She loves reading poetry.
+review|kritika, ismertető|RIVJÚ|B1|⭐|The book got great reviews.
 `;

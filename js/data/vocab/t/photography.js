@@ -22,4 +22,5 @@ exposure|expozíció, megvilágítás|IKSZPÓZSÖ|C1|☀️|The exposure is too 
 photo album|fényképalbum|FÓTÓ ELBÖM|A2|📔|Grandma showed us her photo album.
 print|kinyomtat; nyomat|PRINT|A2|🖨️|I want to print this photo.
 memory card|memóriakártya|MEMÖRI KÁRD|B1|💾|The memory card is full.
+snapshot|pillanatfelvétel|SZNEPSOT|B1|📸|Here's a snapshot from our holiday.
 `;

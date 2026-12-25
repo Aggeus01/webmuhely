@@ -22,4 +22,6 @@ brick|tégla|BRIK|A2|🧱|They live in a red brick house.
 rubber|gumi|RABÖ|B1|🎈|Tyres are made of rubber.
 stone|kő|SZTÓN|A2|🪨|An old stone wall.
 copper|réz|KOPÖ|B2|🟠|Copper wires carry electricity.
+made of|...ból készült|MÉJD OV|B1|🧵|This table is made of oak.
+plastic bottle|műanyag palack|PLESZTIK BOTL|B1|🍼|Recycle your plastic bottles.
 `;

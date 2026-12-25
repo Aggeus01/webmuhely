@@ -41,4 +41,7 @@ paw|mancs|PÓ|A2|🐾|The dog gave me its paw.
 tail|farok|TÉJL|A1|🐕|The dog is wagging its tail.
 take the dog for a walk|elviszi sétálni a kutyát|TÉJK DZSE DOG FÓR E VÓK|A2|🦮|I take the dog for a walk every morning.
 look after a pet|gondoz egy háziállatot|LUK ÁFTÖ E PET|A2|❤️|Can you look after our cat while we're away?
+pet shop|állatkereskedés|PET SOP|B1|🐾|We bought a cage at the pet shop.
+leash|póráz|LÍS|B1|🦮|Keep your dog on a leash.
+goldfish|aranyhal|GÓLDFIS|B1|🐠|We have a goldfish in a bowl.
 `;

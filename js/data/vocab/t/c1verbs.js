@@ -22,4 +22,14 @@ sustain|fenntart|SZÖSZTÉJN|C1|♻️|We can't sustain this growth.
 thrive|virágzik, jól boldogul|SZRÁJV|C1|🌻|Some plants thrive in shade.
 overcome|legyőz, leküzd|ÓVÖKAM|B2|🏔️|She overcame her fear.
 attain|elér (célt)|ETÉJN|C1|🎯|He attained his goal.
+achieve|elér, megvalósít|ÖCSÍV|B1|🏆|She achieved her goal of running a marathon.
+improve|javít, fejlődik|IMPRÚV|B1|📈|I want to improve my English.
+increase|növekszik, növel|INKRÍSZ|B1|⬆️|Prices have increased a lot this year.
+reduce|csökkent|RIDJÚSZ|B1|⬇️|We need to reduce the amount of plastic we use.
+support|támogat|SZÖPORT|B1|🤝|My parents always support me.
+develop|fejleszt, fejlődik|DIVELÖP|B1|🌱|Children develop very quickly.
+avoid|elkerül|ÖVOJD|B1|🚧|Try to avoid sugary drinks.
+suggest|javasol|SZÖDZSESZT|B1|💬|I suggest we take a taxi.
+require|igényel, megkövetel|RIKVÁJER|B1|📝|This job requires good English.
+prevent|megelőz, megakadályoz|PRIVENT|B1|🛑|Washing your hands helps prevent illness.
 `;

@@ -22,4 +22,14 @@ look out for each other|vigyáznak egymásra|LUK AUT FÓR ÍCS ADZSÖ|B2|🤗|Ne
 noise complaint|zajpanasz|NOJZ KOMPLÉJNT|B2|📢|We got a noise complaint.
 caretaker|gondnok, házmester|KERTÉJKÖ|B1|🔧|Ask the caretaker to fix the light.
 I've just moved in.|Most költöztem ide.|ÁJV DZSASZT MÚVD IN|A2|📦|Hello, I've just moved in next door.
+neighbourhood watch|szomszédőrség|NÉJBÖRHUD VOCS|B1|👀|Our street has a neighbourhood watch group.
+thin walls|vékony falak|TIN VÓLZ|B1|🧱|The walls are so thin I can hear everything.
+noisy|zajos|NOJZI|B1|🔊|The people upstairs are so noisy.
+resident|lakó|REZIDÖNT|B1|🏢|All residents must keep the stairs clean.
+complain|panaszkodik|KOMPLÉJN|B1|😠|They complained about the noise.
+borrow|kölcsönkér|BORÓ|B1|🤲|Can I borrow your ladder?
+neighbourhood|környék|NÉJBÖRHUD|B1|🏘️|It's a quiet neighbourhood.
+doorbell|csengő|DORBEL|B1|🔔|Someone rang the doorbell.
+fence|kerítés|FENSZ|B1|🚧|There's a fence between our gardens.
+gossip|pletykál|GOSZIP|B1|🗣️|The neighbours love to gossip.
 `;

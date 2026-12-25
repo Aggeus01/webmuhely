@@ -22,4 +22,9 @@ board game|társasjáték|BÓRD GÉJM|A2|🎲|Let's play a board game.
 roll the dice|dob a kockával|RÓL DZSE DÁJSZ|A2|🎲|It's your turn to roll the dice.
 It's your turn.|Te jössz.|ITSZ JÓR TÖRN|A1|🔄|Come on, it's your turn.
 team up|összefog, csapatot alkot|TÍM AP|B1|🤝|Let's team up and beat them.
+in-game purchase|játékon belüli vásárlás|IN GÉJM PÖRCSÖSZ|B1|💳|Some games make money from in-game purchases.
+complete a level|teljesít egy pályát|KOMPLÍT Ö LEVL|B1|🏁|I finally completed level ten!
+multiplayer|többjátékos|MALTIPLÉJER|B1|👥|We played a multiplayer game online.
+joystick|botkormány|DZSOJSZTIK|B1|🕹️|The joystick doesn't work.
+avatar|avatár, figura|EVÖTÁR|B1|👾|You can choose your avatar.
 `;

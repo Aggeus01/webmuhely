@@ -22,4 +22,14 @@ integrity|feddhetetlenség|INTEGRITI|C1|🛡️|A man of integrity.
 outcome|kimenetel|AUTKAM|B2|🏁|The outcome was positive.
 priority|prioritás|PRÁJORITI|B2|🔝|Safety is our top priority.
 reluctance|vonakodás|RILAKTÖNSZ|C1|😕|He showed some reluctance.
+challenge|kihívás|CSELINDZS|B1|🧗|Learning a language is a challenge.
+opportunity|lehetőség|OPORTJÚNITI|B1|🚪|This job is a great opportunity.
+advantage|előny|ÖDVÁNTIDZS|B1|➕|One advantage of city life is public transport.
+disadvantage|hátrány|DISZÖDVÁNTIDZS|B1|➖|The main disadvantage is the price.
+solution|megoldás|SZÖLÚSÖN|B1|💡|We need to find a solution.
+attitude|hozzáállás|ETITJÚD|B1|😊|She has a positive attitude.
+behaviour|viselkedés|BIHÉJVJÖR|B1|🙋|His behaviour in class was terrible.
+experience|tapasztalat, élmény|IKSZPÍRIÖNSZ|B1|🌟|It was an amazing experience.
+purpose|cél|PÖRPÖSZ|B1|🎯|What is the purpose of your visit?
+effect|hatás|IFEKT|B1|💫|Stress has a bad effect on your health.
 `;

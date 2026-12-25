@@ -22,4 +22,6 @@ host country|rendező ország|HÓSZT KANTRI|B2|🏟️|France was the host count
 national anthem|himnusz|NESÖNÖL ENSZÖM|B2|🎶|They played the national anthem.
 qualify|kvalifikálja magát|KVOLIFÁJ|B2|✅|Our team qualified for the Olympics.
 cheer on|szurkol, buzdít|CSÍR ON|B1|📣|We cheered on our team.
+medal|érem|MEDL|B1|🥇|She won a gold medal.
+stadium|stadion|SZTÉJDIÖM|B1|🏟️|The stadium was full.
 `;

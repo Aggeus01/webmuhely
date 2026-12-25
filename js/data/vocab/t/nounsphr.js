@@ -22,4 +22,10 @@ break-in|betörés|BRÉJK IN|B2|🚪|There was a break-in next door.
 cutback|leépítés, megszorítás|KATBEK|C1|✂️|Cutbacks in the health service.
 getaway|kiruccanás; menekülés|GETEVÉJ|B2|🏝️|A weekend getaway to Vienna.
 overview|áttekintés|ÓVÖVJÚ|B2|🗺️|Here's a quick overview of the plan.
+breakup|szakítás|BRÉJKAP|B1|💔|She was sad after the breakup.
+check-in|bejelentkezés|CSEK IN|B1|🛫|Check-in opens two hours before the flight.
+lookalike|hasonmás|LUKÖLÁJK|B1|👯|He's a Brad Pitt lookalike.
+pick-up|felvétel, elvitel|PIK AP|B1|🚗|What time is the pick-up from the airport?
+set-up|elrendezés, felállás|SZET AP|B1|🛠️|I like the set-up of your new office.
+warm-up|bemelegítés|VÓRM AP|B1|🤸|Always do a warm-up before you run.
 `;

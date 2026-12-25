@@ -22,4 +22,8 @@ unicorn|egyszarvú|JÚNIKÓRN|B1|🦄|A white unicorn appeared.
 once upon a time|egyszer volt, hol nem volt|VANSZ EPON E TÁJM|A2|📖|Once upon a time, there was a king.
 happily ever after|boldogan éltek, míg meg nem haltak|HEPILI EVÖR ÁFTÖ|A2|💖|And they lived happily ever after.
 enchanted|elvarázsolt|INCSÁNTID|B2|🌲|An enchanted forest.
+magic|varázslat|MEDZSIK|B1|✨|In the story, the girl can do magic.
+castle|kastély, vár|KÁSZL|B1|🏰|The king lived in a huge castle.
+knight|lovag|NÁJT|B1|🛡️|The brave knight fought the dragon.
+cast a spell|varázsol, megbabonáz|KÁSZT Ö SZPEL|B1|🪄|The witch cast a spell on the prince.
 `;

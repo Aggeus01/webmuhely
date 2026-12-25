@@ -22,4 +22,6 @@ Leave it to me.|Bízd rám.|LÍV IT TU MÍ|B1|💪|Leave it to me, I'll sort it 
 Can I borrow your pen?|Kölcsönkérhetem a tollad?|KEN ÁJ BORÓ JÓR PEN|A1|🖊️|Can I borrow your pen for a second?
 Could you lend me some money?|Kölcsönadnál egy kis pénzt?|KUD JÚ LEND MÍ SZAM MANI|A2|💶|Could you lend me some money till Friday?
 Don't mention it.|Szóra sem érdemes.|DÓNT MENSN IT|B1|🙂|"Thanks!" "Don't mention it."
+Would it be possible to ...?|Lehetséges lenne ...?|VUD IT BÍ POSZIBL TU|B1|❓|Would it be possible to change my room?
+Could you give me a hand with ...?|Tudnál segíteni ...ban?|KUD JU GIV MÍ Ö HEND VIDZ|B1|🤝|Could you give me a hand with these boxes?
 `;

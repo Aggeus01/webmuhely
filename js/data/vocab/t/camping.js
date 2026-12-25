@@ -22,4 +22,7 @@ mosquito bite|szúnyogcsípés|MÖSZKÍTÓ BÁJT|B1|🦟|I've got mosquito bites
 pitch|sátorhely; felállít (sátrat)|PICS|B2|⛺|We pitched our tent near the river.
 outdoors|a szabadban|AUTDÓRZ|B1|🌲|The kids love playing outdoors.|indoors
 wildlife|vadvilág|VÁJLDLÁJF|B1|🦌|We saw a lot of wildlife on the trip.
+flask|termosz|FLÁSZK|B1|🫖|Bring a flask of hot tea.
+mosquito|szúnyog|MÖSZKÍTÓ|B1|🦟|The mosquitoes bit me all night.
+lantern|lámpás|LENTERN|B1|🏮|We hung a lantern in the tent.
 `;

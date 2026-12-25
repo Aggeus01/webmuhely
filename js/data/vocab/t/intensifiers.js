@@ -22,4 +22,9 @@ fast asleep|mélyen alszik|FÁSZT ESZLÍP|B2|😴|The baby is fast asleep.
 wide awake|teljesen éber|VÁJD EVÉJK|B2|👀|At 3 am I was wide awake.
 stark contrast|éles ellentét|SZTÁRK KONTRÁSZT|C1|⚫|In stark contrast to last year.
 blissfully unaware|boldog tudatlanságban|BLISZFULI ANEVER|C1|😇|He was blissfully unaware of the danger.
+really tired|nagyon fáradt|RÍLI TÁJERD|B1|😴|I'm really tired after work.
+so happy|olyan boldog|SZÓ HEPI|B1|😊|I'm so happy for you!
+extremely cold|rendkívül hideg|IKSZTRÍMLI KÓLD|B1|🥶|It was extremely cold last night.
+absolutely amazing|egyszerűen fantasztikus|EBSZÖLÚTLI ÖMÉJZING|B1|🤩|The concert was absolutely amazing.
+pretty good|elég jó|PRITI GUD|B1|👌|The food was pretty good.
 `;
