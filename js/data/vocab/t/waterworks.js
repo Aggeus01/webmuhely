@@ -13,7 +13,7 @@ blocked|eldugult|BLOKT|B1|🚫|a blocked sink
 manhole|csatornafedél, akna|MENHÓL|C1|🕳️|an open manhole
 treatment plant|tisztítómű|TRÍTMÖNT PLÁNT|C1|🏭|a water treatment plant
 filter|szűrő, szűr|FILTER|B1|🫗|filter the water
-reservoir|víztározó|REZERVVÁR|C1|🏞️|The reservoir is almost empty.
+reservoir|víztározó|REZÖRVVÁR|C1|🏞️|The reservoir is almost empty.
 water tower|víztorony|VÓTER TAUER|B2|🗼|an old water tower
 pressure|nyomás|PRESER|B2|📈|low water pressure
 hard water|kemény víz|HÁRD VÓTER|C1|🫧|Hard water leaves limescale.

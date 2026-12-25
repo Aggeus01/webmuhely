@@ -902,6 +902,18 @@ export const VOCAB_GROUPS = [
         { id: 'railways', name: 'Vasút szakmai', emoji: '🚂' },
         { id: 'waterworks', name: 'Vízművek, csatorna', emoji: '🚰' },
     ] },
+    { group: 'Szókapcsolatok III', items: [
+        { id: 'colllose', name: 'lose + főnév', emoji: '💸' },
+        { id: 'collwin', name: 'win + főnév', emoji: '🏆' },
+        { id: 'collspend', name: 'spend + főnév', emoji: '⌛' },
+        { id: 'colltell', name: 'tell + főnév', emoji: '🗣️' },
+        { id: 'collsay', name: 'say + főnév', emoji: '💬' },
+        { id: 'collfree', name: 'free + főnév', emoji: '🆓' },
+        { id: 'collopen', name: 'open + főnév', emoji: '🔓' },
+        { id: 'colllight', name: 'light + főnév', emoji: '💡' },
+        { id: 'collsharp', name: 'sharp + főnév', emoji: '🔪' },
+        { id: 'collcommon', name: 'common + főnév', emoji: '👥' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
