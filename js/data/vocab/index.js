@@ -542,6 +542,18 @@ export const VOCAB_GROUPS = [
         { id: 'jobverbs', name: 'Munkával kapcsolatos igék', emoji: '🛠️' },
         { id: 'workplaces', name: 'Munkahelyek', emoji: '🏭' },
     ] },
+    { group: 'Ruha és kiegészítők részletesen', items: [
+        { id: 'clothesparts', name: 'Ruha részei: gomb, cipzár…', emoji: '🧵' },
+        { id: 'jewellery', name: 'Ékszerek', emoji: '💍' },
+        { id: 'bags', name: 'Táskák, pénztárcák', emoji: '👜' },
+        { id: 'shoes', name: 'Cipők', emoji: '👟' },
+        { id: 'hats', name: 'Kalapok, sapkák, sálak', emoji: '🎩' },
+        { id: 'underwear', name: 'Fehérnemű, hálóruha', emoji: '🩲' },
+        { id: 'fabrics', name: 'Anyagok, textilek', emoji: '🧶' },
+        { id: 'sportswear', name: 'Sportruházat', emoji: '🎽' },
+        { id: 'formalwear', name: 'Alkalmi ruha', emoji: '🤵' },
+        { id: 'winterclothes', name: 'Téli ruházat', emoji: '🧥' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
