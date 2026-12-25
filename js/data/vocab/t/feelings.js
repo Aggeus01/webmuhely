@@ -165,4 +165,58 @@ giddy|szédült (örömtől)|GIDI|C1|😵‍💫|giddy with excitement
 flustered|zavart, ideges|FLASZTERD|C1|😳|She got flustered.
 petrified|halálra rémült|PETRIFÁJD|B2|😨|I was petrified.
 crestfallen|lesújtott|KRESZTFÓLÖN|C1|😞|He looked crestfallen.
+on edge|feszült|ON EDZS|B2|😬|I'm a bit on edge today.
+at ease|nyugodt, felszabadult|ET ÍZ|B2|😌|I feel at ease with her.
+fed up|elege van|FED AP|B1|😤|I'm fed up with waiting.
+over the moon|a hetedik mennyországban|ÓVER DZÖ MÚN|B2|🌙|She was over the moon.
+down in the dumps|lehangolt|DAUN IN DZÖ DAMPSZ|C1|😞|He's down in the dumps.
+in a bad mood|rossz kedvében|IN Ö BED MÚD|A2|😠|Dad is in a bad mood.
+in a good mood|jó kedvében|IN Ö GUD MÚD|A2|😊|I'm in a good mood today.
+on top of the world|a világ tetején érzi magát|ON TOP OV DZÖ VÖRLD|B2|🏔️|I feel on top of the world.
+at your wits' end|a végét járja (idegileg)|ET JOR VITSZ END|C1|🤯|I'm at my wits' end.
+beside yourself|magán kívül|BISZÁJD JORSZELF|C1|😫|She was beside herself with worry.
+scared stiff|halálra rémült|SZKERD SZTIF|B2|😨|I was scared stiff.
+bored stiff|halálra unja magát|BORD SZTIF|B2|🥱|I was bored stiff.
+worried sick|halálra aggódja magát|VARID SZIK|B2|😟|We were worried sick.
+tickled pink|nagyon örül|TIKLD PINK|C1|🩷|She was tickled pink.
+chuffed|nagyon elégedett|CSAFT|C1|😁|I'm chuffed to bits!
+gutted|nagyon csalódott|GATID|B2|😩|I was gutted when we lost.
+knackered|hulla fáradt|NEKERD|B2|😴|I'm knackered.
+shattered|kimerült|SETERD|B2|🥱|I'm absolutely shattered.
+stressed out|stresszes|SZTRESZT AUT|B1|😫|I'm so stressed out.
+freaked out|kiborult|FRÍKT AUT|B2|😱|I was totally freaked out.
+choked up|elérzékenyült|CSÓKT AP|C1|🥹|I got choked up at the wedding.
+blown away|lenyűgözött|BLÓN ÖVÉJ|B2|🤯|I was blown away by the show.
+overjoyed|nagyon boldog|ÓVERDZSOJD|B2|🥳|We were overjoyed.
+distraught|feldúlt|DISZTRÓT|C1|😭|She was distraught.
+disillusioned|kiábrándult|DISZILÚZSÖND|C1|😔|disillusioned with politics
+exasperated|elkeseredett, felbosszantott|IGZÁSZPERÉJTID|C1|😤|I was exasperated.
+infuriated|feldühödött|INFJURIÉJTID|C1|😡|He was infuriated.
+livid|dühös|LIVID|C1|🤬|Mum was livid.
+irate|ingerült|ÁJRÉJT|C1|😠|an irate customer
+mortified|megszégyenült|MORTIFÁJD|C1|😳|I was mortified.
+humiliated|megalázott|HJUMILIÉJTID|B2|😞|He felt humiliated.
+appalled|megdöbbent|ÖPÓLD|C1|😧|I was appalled.
+aghast|elképedt|ÖGÁSZT|C1|😱|She stared aghast.
+startled|megriadt|SZTÁRTLD|B2|😯|The noise startled me.
+astonished|elképedt|ÖSZTONIST|B2|😮|I was astonished.
+flabbergasted|teljesen megdöbbent|FLEBERGÁSZTID|C1|😲|I was flabbergasted.
+dumbfounded|elképedt, szóhoz sem jut|DAMFAUNDID|C1|😶|We were dumbfounded.
+perplexed|tanácstalan|PÖRPLEKSZT|C1|🤔|She looked perplexed.
+baffled|értetlen|BEFLD|C1|🤷|I'm baffled.
+intrigued|kíváncsi, érdeklődő|INTRÍGD|C1|🧐|I'm intrigued.
+fascinated|elbűvölt|FESZINÉJTID|B2|🤩|I'm fascinated by space.
+enthralled|elragadtatott|INTHRÓLD|C1|😍|The audience was enthralled.
+euphoric|eufórikus|JÚFORIK|C1|🥳|a euphoric crowd
+jubilant|ujjongó|DZSÚBILÖNT|C1|🎉|jubilant fans
+serene|derűs, nyugodt|SZÖRÍN|C1|😌|a serene smile
+apathetic|közönyös|EPÖTHETIK|C1|😑|apathetic voters
+wary|óvatos|VERI|C1|👀|I'm wary of strangers.
+bashful|szemérmes|BESFUL|C1|☺️|a bashful smile
+self-conscious|gátlásos|SZELF KONSÖSZ|B2|😳|I feel self-conscious.
+remorseful|bűnbánó|RIMORSZFUL|C1|😔|He was remorseful.
+regretful|sajnálkozó|RIGRETFUL|C1|😞|a regretful look
+despondent|csüggedt|DISZPONDÖNT|C1|😞|She grew despondent.
+dejected|levert|DIDZSEKTID|C1|😔|He looked dejected.
+grief-stricken|gyászba borult|GRÍF SZTRIKÖN|C1|🖤|a grief-stricken family
 `;
