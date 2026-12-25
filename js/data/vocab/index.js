@@ -590,6 +590,18 @@ export const VOCAB_GROUPS = [
         { id: 'interrupting', name: 'Közbeszólás, szóváltás', emoji: '✋' },
         { id: 'clarifying', name: 'Visszakérdezés', emoji: '❓' },
     ] },
+    { group: 'Állatok részletesen', items: [
+        { id: 'dogs', name: 'Kutyák', emoji: '🐕' },
+        { id: 'cats', name: 'Macskák', emoji: '🐈' },
+        { id: 'horses', name: 'Lovak, lovaglás', emoji: '🐎' },
+        { id: 'farmanimals', name: 'Háziállatok a tanyán', emoji: '🐄' },
+        { id: 'safari', name: 'Szafari, Afrika', emoji: '🦁' },
+        { id: 'arcticanimals', name: 'Sarkvidéki állatok', emoji: '🐧' },
+        { id: 'rainforest', name: 'Esőerdő', emoji: '🦜' },
+        { id: 'animalsounds', name: 'Állathangok, mozgás', emoji: '🔊' },
+        { id: 'animalbabies', name: 'Állatkölykök', emoji: '🐣' },
+        { id: 'petcare', name: 'Állattartás, állatorvos', emoji: '🩺' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
