@@ -29,4 +29,9 @@ boxes|dobozok|BOKSZIZ|B1|📦|We need more boxes.
 utilities|közművek|JUTILITIZ|B1|💡|Are utilities included in the rent?
 address|cím|ÖDRESZ|B1|🏠|What's your new address?
 housewarming|házavató|HAUSZVÓRMING|B1|🎉|We're having a housewarming on Saturday.
+flat|lakás|FLET|A2|🏢|We moved into a new flat.
+house|ház|HAUSZ|A2|🏠|They bought a house in the country.
+move|költözik|MÚV|A2|🚚|We're moving next month.
+room|szoba|RÚM|A2|🚪|My new room is bigger.
+furniture|bútor|FÖRNICSER|A2|🛋️|We need new furniture.
 `;

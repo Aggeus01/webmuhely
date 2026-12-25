@@ -28,4 +28,10 @@ snowstorm|hóvihar|SZNÓSZTORM|B1|🌨️|The snowstorm closed the roads.
 frost|fagy, dér|FROSZT|B1|❄️|There was frost on the car this morning.
 skates|korcsolya|SZKÉJTSZ|B1|⛸️|I got new skates for Christmas.
 freezing|fagyos, dermesztő|FRÍZING|B1|🥶|It's freezing outside!
+snow|hó|SZNÓ|A2|❄️|There's a lot of snow today.
+cold|hideg|KÓLD|A2|🥶|It's very cold outside.
+coat|kabát|KÓT|A2|🧥|Put on your coat.
+hat|sapka|HET|A2|🧢|Wear a hat, it's cold.
+boots|csizma|BÚTSZ|A2|🥾|My boots are wet.
+Christmas|karácsony|KRISZMÖSZ|A2|🎄|We have snow at Christmas.
 `;

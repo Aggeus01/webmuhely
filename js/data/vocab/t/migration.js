@@ -34,4 +34,13 @@ abroad|külföldön|ÖBRÓD|B1|🌍|She lives abroad now.
 nationality|állampolgárság|NESÖNELITI|B1|🏳️|What's your nationality?
 newcomer|újonnan érkezett|NJÚKAMER|B1|🧳|The town welcomes newcomers.
 embassy|nagykövetség|EMBÖSZI|B1|🏛️|Go to the embassy for a visa.
+country|ország|KANTRI|A2|🌍|They moved to another country.
+language|nyelv|LENGVIDZS|A2|🗣️|He speaks three languages.
+travel|utazik|TREVL|A2|✈️|They travelled to England for work.
+home|otthon|HÓM|A2|🏠|I miss my home.
+family|család|FEMILI|A2|👨‍👩‍👧|Her family stayed in Hungary.
+job|munka|DZSOB|A2|💼|He found a job in Germany.
+new|új|NJÚ|A2|🆕|Everything was new to them.
+friends|barátok|FRENDZ|A2|👫|She made new friends quickly.
+stranger|idegen|SZTRÉJNDZSER|A2|👤|At first I felt like a stranger.
 `;

@@ -70,4 +70,12 @@ not only ... but also|nemcsak ..., hanem ... is|NOT ÓNLI BAT ÓLSZÓ|B2|➕|Not
 all in all|mindent összevetve|ÓL IN ÓL|B2|🧮|All in all, it was a great trip.
 having said that|ezzel együtt|HEVING SZED DZET|C1|⚖️|It's expensive. Having said that, it's worth it.
 by contrast|ezzel szemben|BÁJ KONTRÁSZT|C1|↔️|By contrast, the north is cold.
+later|később|LÉJTER|A2|⏰|I'll call you later.
+suddenly|hirtelen|SZADÖNLI|A2|⚡|Suddenly, the lights went out.
+than|mint (összehasonlításban)|DZEN|A2|⚖️|She's taller than me.
+as|mivel, ahogy|EZ|A2|🔗|As it was raining, we stayed in.
+because of|... miatt|BIKOZ OV|A2|🔗|We stayed home because of the rain.
+first of all|először is|FÖRSZT OV ÓL|A2|1️⃣|First of all, thank you for coming.
+secondly|másodszor|SZEKÖNDLI|A2|2️⃣|Firstly, it is cheap. Secondly, it is fast.
+either|sem (tagadásban), is|ÁJDZER|A2|🔁|I don't like it either.
 `;

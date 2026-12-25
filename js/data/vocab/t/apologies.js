@@ -39,4 +39,10 @@ Apology accepted.|Bocsánatkérés elfogadva.|EPOLEDZSI EKSZEPTID|B1|🤝|Apolog
 I didn't realise.|Nem tudtam. / Nem vettem észre.|ÁJ DIDNT RÍELÁJZ|B1|😳|Sorry, I didn't realise you were busy.
 I'm sorry for your loss.|Részvétem.|ÁJM SZORI FÓR JÓR LOSZ|B1|🕊️|I'm so sorry for your loss.
 Pardon?|Tessék? (nem hallottam)|PÁRDN|A1|👂|Pardon? Could you say that again?
+Sorry!|Bocsánat!|SZORI|A2|🙏|Sorry! I didn't see you.
+I forgot.|Elfelejtettem.|ÁJ FORGOT|A2|🤦|Sorry, I forgot your book.
+My fault.|Az én hibám.|MÁJ FÓLT|A2|😔|My fault, I'm sorry.
+It doesn't matter.|Nem számít.|IT DAZNT METER|A2|🤷|Don't worry, it doesn't matter.
+Excuse me, please.|Elnézést, kérem.|IKSZKJÚZ MÍ PLÍZ|A2|🙋|Excuse me, please. Can I get past?
+I'm really sorry.|Nagyon sajnálom.|ÁJM RÍLI SZORI|A2|😔|I'm really sorry about your phone.
 `;

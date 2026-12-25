@@ -26,4 +26,13 @@ special price|különleges ár|SZPESÖL PRÁJSZ|B1|🏷️|Can you give me a spe
 Is that your best price?|Ez a legjobb ára?|IZ DZET JOR BESZT PRÁJSZ|B1|🏷️|Hmm, is that your best price?
 It's a deal!|Áll az alku!|ITSZ Ö DÍL|B1|🤝|Fifty euros? It's a deal!
 fair price|tisztességes ár|FER PRÁJSZ|B1|⚖️|I think that's a fair price for a used bike.
+price|ár|PRÁJSZ|A2|🏷️|Can we talk about the price?
+cheaper|olcsóbb|CSÍPER|A2|💲|Can you make it cheaper?
+pay|fizet|PÉJ|A2|💳|I can pay 50 euros.
+offer|ajánlat|OFER|A2|📨|That's a good offer.
+agree|megegyezik|ÖGRÍ|A2|🤝|OK, I agree.
+less|kevesebb|LESZ|A2|➖|Can you take less?
+more|több|MÓR|A2|➕|I can't pay more.
+sell|elad|SZEL|A2|🛒|I want to sell my car.
+buyer|vevő|BÁJER|A2|🧑|The buyer wanted a lower price.
 `;

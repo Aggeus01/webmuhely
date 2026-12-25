@@ -27,4 +27,8 @@ get a flat tyre|defektet kap|GET Ö FLET TÁJER|B1|🛞|I got a flat tyre on the
 kickstand|kitámasztó|KIKSZTEND|B1|🚲|Put the bike on its kickstand.
 spokes|küllők|SZPÓKSZ|B1|☸️|One of the spokes is broken.
 bell|csengő|BEL|B1|🔔|Ring your bell when you pass people.
+ride|kerékpározik, lovagol|RÁJD|A2|🚴|I ride my bike to school.
+wheel|kerék|VÍL|A2|☸️|The front wheel is broken.
+lights|lámpák|LÁJTSZ|A2|💡|Turn on your bike lights at night.
+basket|kosár|BÁSZKIT|A2|🧺|My bike has a basket.
 `;

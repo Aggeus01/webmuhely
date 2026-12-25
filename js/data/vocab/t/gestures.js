@@ -55,4 +55,12 @@ cross your fingers|szorít (ujjait keresztbe)|KROSZ JOR FINGERZ|B1|🤞|Cross yo
 beckon|int, hogy jöjjön|BEKN|C1|🫴|She beckoned me over.
 turn around|megfordul|TÖRN ERAUND|A2|🔄|Turn around!
 jump up and down|ugrál|DZSAMP AP END DAUN|A2|🦘|The kids jumped up and down.
+wave goodbye|integetve búcsúzik|VÉJV GUDBÁJ|A2|👋|The children waved goodbye.
+thumbs-up|felfelé tartott hüvelykujj|TAMZ AP|A2|👍|He gave me a thumbs-up.
+stamp|dobbant|SZTEMP|A2|🦶|She stamped her foot angrily.
+whistle|fütyül|VISZL|A2|😗|He whistled to call the dog.
+shake hands|kezet fog|SÉJK HENDZ|A2|🤝|They shook hands and smiled.
+look away|elnéz, félrenéz|LUK ÖVÉJ|A2|🙈|She looked away when he smiled.
+point at|rámutat|POJNT ET|A2|👉|Don't point at people.
+kiss|megpuszil|KISZ|A2|😘|She kissed her mum goodbye.
 `;

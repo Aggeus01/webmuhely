@@ -26,4 +26,7 @@ plastic packaging|műanyag csomagolás|PLESZTIK PEKIDZSING|B1|🛍️|Supermarke
 container|tároló, doboz|KONTÉJNER|B1|🥡|Keep the soup in a plastic container.
 foil|fólia|FOJL|B1|🥡|Wrap the sandwich in foil.
 cardboard|karton|KÁRDBORD|B1|📦|Cardboard can be recycled.
+paper|papír|PÉJPER|A2|📄|Wrap it in paper.
+plastic|műanyag|PLESZTIK|A2|🛍️|Don't use plastic bags.
+glass|üveg|GLÁSZ|A2|🫙|Glass jars can be recycled.
 `;

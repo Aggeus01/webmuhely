@@ -29,4 +29,10 @@ cyborg|kiborg|SZÁJBORG|B1|🦾|The hero was half man, half cyborg.
 starship|csillaghajó|SZTÁRSIP|B1|🚀|The starship left the galaxy.
 spacecraft|űrjármű|SZPÉJSZKRÁFT|B1|🛸|The spacecraft landed on Mars.
 wormhole|féregjárat|VÖRMHÓL|B1|🌀|They travelled through a wormhole.
+future|jövő|FJÚCSER|A2|🔮|The film is about the future.
+space|világűr|SZPÉJSZ|A2|🌌|They travelled into space.
+star|csillag|SZTÁR|A2|⭐|The ship flew to a far star.
+moon|hold|MÚN|A2|🌙|They built a city on the moon.
+rocket|rakéta|ROKIT|A2|🚀|The rocket flew to Mars.
+computer|számítógép|KOMPJÚTER|A2|💻|The computer could talk.
 `;

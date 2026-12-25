@@ -23,4 +23,13 @@ gold digger|pénzéhes partner|GÓLD DIGÖ|C1|💍|Her family thought she was a 
 the upper class|a felső osztály|DZSI APÖ KLÁSZ|B2|🎩|She married into the upper class.
 live from hand to mouth|a mából él|LIV FROM HEND TU MAUSZ|C1|🍞|They live from hand to mouth.
 rich|gazdag|RICS|B1|💰|He became rich very young.
+money|pénz|MANI|A2|💰|They have a lot of money.
+poor|szegény|PÓR|A2|🪙|He was born poor.
+expensive|drága|IKSZPENSZIV|A2|💸|She only buys expensive clothes.
+house|ház|HAUSZ|A2|🏠|They have a huge house.
+car|autó|KÁR|A2|🚗|He drives a very expensive car.
+gold|arany|GÓLD|A2|🥇|She wears a gold watch.
+palace|palota|PELÖSZ|A2|🏰|The king lives in a palace.
+lucky|szerencsés|LAKI|A2|🍀|You're so lucky!
+lottery|lottó|LOTÖRI|A2|🎰|He won the lottery.
 `;

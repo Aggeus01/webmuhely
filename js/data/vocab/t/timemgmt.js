@@ -31,4 +31,12 @@ delay|késés, elhalaszt|DILÉJ|B1|⏳|Sorry for the delay.
 organised|szervezett|ORGÖNÁJZD|B1|🗂️|She's very organised.
 calendar|naptár|KELENDER|B1|📅|I'll put it in my calendar.
 punctual|pontos|PANKCSUÖL|B1|⏰|Please be punctual.
+busy|elfoglalt|BIZI|A2|🏃|I'm very busy this week.
+hurry|siet|HARI|A2|⏱️|Hurry up, we're late!
+plan|terv, tervez|PLEN|A2|🗒️|What's the plan for today?
+list|lista|LISZT|A2|📋|I made a list of things to do.
+late|késő|LÉJT|A2|⏰|Sorry I'm late.
+wait|vár|VÉJT|A2|⌛|Wait for me!
+diary|határidőnapló|DÁJÖRI|A2|📔|I write everything in my diary.
+minute|perc|MINIT|A2|⏲️|I'll be ready in a minute.
 `;

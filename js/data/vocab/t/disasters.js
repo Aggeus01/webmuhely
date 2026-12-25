@@ -23,4 +23,14 @@ shelter|menedék|SELTÖ|B1|🏠|Thousands slept in shelters.
 aftershock|utórengés|ÁFTÖSOK|C1|📈|There were several aftershocks.
 rebuild|újjáépít|RÍBILD|B2|🏗️|It took years to rebuild the city.
 hit by|lesújt rá, eltalálja|HIT BÁJ|B1|🌪️|The town was hit by a storm last night.
+storm|vihar|SZTORM|A2|⛈️|The storm broke many trees.
+fire|tűz|FÁJER|A2|🔥|There was a fire in the forest.
+rain|eső|RÉJN|A2|🌧️|The rain didn't stop for days.
+wind|szél|VIND|A2|💨|The wind was very strong.
+water|víz|VÓTER|A2|💧|There was water in the streets.
+help|segítség|HELP|A2|🆘|People needed help.
+safe|biztonságban|SZÉJF|A2|🛟|Everyone is safe now.
+lightning|villám|LÁJTNING|A2|⚡|Lightning hit the tree.
+danger|veszély|DÉJNDZSER|A2|⚠️|The town is in danger.
+ice|jég|ÁJSZ|A2|🧊|There was ice on the roads.
 `;

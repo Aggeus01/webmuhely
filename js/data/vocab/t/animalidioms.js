@@ -29,4 +29,14 @@ the elephant in the room|a kínos téma, amiről senki nem beszél|DZI ELIFÖNT 
 let the cat out of the bag|eljár a szája|LET DZÖ KET AUT OV DZÖ BEG|B1|🐱|I let the cat out of the bag about the party.
 hold your horses|lassan a testtel|HÓLD JOR HORSZIZ|B1|🐴|Hold your horses! Let's think about it first.
 a busy bee|szorgos ember|Ö BIZI BÍ|B1|🐝|My grandma is a busy bee, she never stops.
+as happy as a lark|boldog, mint a pacsirta|EZ HEPI EZ Ö LÁRK|A2|🐦|She's as happy as a lark today.
+as slow as a snail|lassú, mint a csiga|EZ SZLÓ EZ Ö SZNÉJL|A2|🐌|The bus was as slow as a snail.
+as strong as an ox|erős, mint a bivaly|EZ SZTRONG EZ ÖN OKSZ|A2|🐂|My uncle is as strong as an ox.
+as brave as a lion|bátor, mint az oroszlán|EZ BRÉJV EZ Ö LÁJÖN|A2|🦁|The little boy was as brave as a lion.
+eat like a pig|zabál, mint egy disznó|ÍT LÁJK Ö PIG|A2|🐷|Don't eat like a pig!
+as blind as a bat|vak, mint a ló|EZ BLÁJND EZ Ö BET|A2|🦇|I'm as blind as a bat without my glasses.
+work like a dog|keményen dolgozik|VÖRK LÁJK Ö DOG|A2|🐕|I worked like a dog all week.
+as gentle as a lamb|szelíd, mint egy bárány|EZ DZSENTL EZ Ö LEM|A2|🐑|Their big dog is as gentle as a lamb.
+cat got your tongue|elvitte a cica a nyelvedet|KET GOT JOR TANG|A2|🐈|Why don't you say anything? Cat got your tongue?
+as wise as an owl|bölcs, mint egy bagoly|EZ VÁJZ EZ ÖN AUL|A2|🦉|My grandmother is as wise as an owl.
 `;

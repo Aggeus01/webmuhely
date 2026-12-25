@@ -27,4 +27,11 @@ urban|városi|ÖRBÖN|B1|🏙️|Urban areas are often very noisy.
 fresh produce|friss termény|FRES PRODJÚSZ|B1|🥕|In the country you can buy fresh produce from farms.
 skyscraper|felhőkarcoló|SZKÁJSZKRÉJPER|B1|🏙️|New York is full of skyscrapers.
 farmland|termőföld|FÁRMLEND|B1|🌾|The road goes through farmland.
+town|város|TAUN|A2|🏘️|I live in a small town.
+farm|farm, tanya|FÁRM|A2|🚜|My uncle lives on a farm.
+quiet|csendes|KVÁJÖT|A2|🤫|The village is very quiet.
+noisy|zajos|NOJZI|A2|🔊|The city is too noisy.
+street|utca|SZTRÍT|A2|🛣️|Our street is very busy.
+river|folyó|RIVER|A2|🏞️|There's a river near the village.
+hill|domb|HIL|A2|⛰️|There's a small house on the hill.
 `;

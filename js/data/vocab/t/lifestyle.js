@@ -32,4 +32,13 @@ stress|stressz|SZTRESZ|B1|😫|Exercise helps with stress.
 sleep|alvás, alszik|SZLÍP|B1|😴|Sleep is very important for your health.
 diet|étrend, diéta|DÁJÖT|B1|🥦|I'm on a diet.
 vegetarian|vegetáriánus|VEDZSITERIÖN|B1|🥕|She has been vegetarian for years.
+fruit|gyümölcs|FRÚT|A2|🍎|Eat more fruit.
+water|víz|VÓTER|A2|💧|Drink a lot of water.
+sport|sport|SZPORT|A2|⚽|I do sport twice a week.
+walk|sétál|VÓK|A2|🚶|I walk to work every day.
+tired|fáradt|TÁJERD|A2|😴|I'm always tired.
+vegetables|zöldségek|VEDZSTÖBLZ|A2|🥕|Vegetables are good for you.
+smoke|dohányzik|SZMÓK|A2|🚬|My dad doesn't smoke now.
+relax|pihen, lazít|RILEKSZ|A2|🛋️|I relax in the evenings.
+sweets|édesség|SZVÍTSZ|A2|🍬|I don't eat many sweets.
 `;

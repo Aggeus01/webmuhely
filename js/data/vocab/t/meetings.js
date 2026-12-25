@@ -23,4 +23,11 @@ Does anyone have any questions?|Van kérdés?|DAZ ENIVAN HEV ENI KVESCSÖNZ|A2|�
 join the call|csatlakozik a híváshoz|DZSOJN DZSE KÓL|B1|💻|Can everyone join the call at ten?
 You're on mute.|Le vagy némítva.|JÚR ON MJÚT|B1|🔇|Sorry, Peter, you're on mute.
 Let's get down to business.|Térjünk a lényegre.|LETSZ GET DAUN TU BIZNISZ|B1|📋|OK, everyone's here. Let's get down to business.
+Hello, everyone.|Sziasztok mindenki!|HELÓ EVRIVAN|A2|👋|Hello, everyone. Let's start.
+Any questions?|Van kérdés?|ENI KVESCSÖNZ|A2|❓|That's all. Any questions?
+See you next week.|Jövő héten találkozunk.|SZÍ JU NEKSZT VÍK|A2|📅|Thanks. See you next week.
+I'm sorry I'm late.|Bocsánat a késésért.|ÁJM SZORI ÁJM LÉJT|A2|⏰|I'm sorry I'm late. The bus was slow.
+What do you think?|Mit gondolsz?|VOT DU JU TINK|A2|🤔|What do you think, Peter?
+I have an idea.|Van egy ötletem.|ÁJ HEV ÖN ÁJDÍÖ|A2|💡|I have an idea. Let's do it online.
+meeting room|tárgyaló|MÍTING RÚM|A2|🚪|The meeting is in the meeting room.
 `;

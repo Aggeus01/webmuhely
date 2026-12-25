@@ -48,4 +48,11 @@ cash flow|pénzforgalom|KES FLÓ|C1|💵|Small firms often have cash flow proble
 trade fair|vásár, kiállítás (szakmai)|TRÉJD FER|B2|🎪|We met new clients at the trade fair.
 profit|nyereség|PROFIT|B1|💹|The company made a big profit.
 customer|vásárló, ügyfél|KASZTÖMER|B1|🧑‍💼|The customer is always right.
+office|iroda|OFISZ|A2|🏢|Her office is on the fifth floor.
+boss|főnök|BOSZ|A2|👔|My boss is very nice.
+company|cég|KAMPÖNI|A2|🏭|He works for a big company.
+manager|vezető, menedzser|MENIDZSER|A2|💼|I'd like to speak to the manager.
+job|munka, állás|DZSOB|A2|💼|She has a new job in a bank.
+staff|személyzet|SZTÁF|A2|👥|The staff are very friendly.
+sell|elad|SZEL|A2|🛒|They sell computers.
 `;

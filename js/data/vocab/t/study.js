@@ -23,4 +23,13 @@ brush up on|felfrissíti a tudását|BRAS AP ON|B2|🖌️|I need to brush up on
 self-study|önálló tanulás|SZELF SZTADI|B1|🧑‍💻|I prefer self-study at home.
 exam nerves|vizsgadrukk|IGZEM NÖRVZ|B2|😬|Deep breathing helps with exam nerves.
 summarise|összefoglal|SZAMÖRÁJZ|B1|📝|Summarise the text in five sentences.
+learn|tanul|LÖRN|A2|📚|I learn ten new words every day.
+practise|gyakorol|PREKTISZ|A2|🔁|Practise speaking every day.
+read|olvas|RÍD|A2|📖|Read the text carefully.
+write|ír|RÁJT|A2|✍️|Write the words in your notebook.
+listen|figyel, hallgat|LISZN|A2|🎧|Listen and repeat.
+repeat|ismétel|RIPÍT|A2|🔁|Repeat after me.
+words|szavak|VÖRDZ|A2|🔤|Learn these words for tomorrow.
+dictionary|szótár|DIKSÖNÖRI|A2|📕|Look it up in the dictionary.
+mistake|hiba|MISZTÉJK|A2|❌|Don't worry about mistakes.
 `;

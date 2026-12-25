@@ -31,4 +31,13 @@ colleague|kolléga|KOLÍG|B1|👥|My colleagues are very helpful.
 holiday|szabadság|HOLIDÉJ|B1|🏖️|I've got two weeks' holiday in August.
 promotion|előléptetés|PRÖMÓSÖN|B1|📈|He got a promotion last month.
 shift|műszak|SIFT|B1|🕗|I work the night shift.
+work|dolgozik, munka|VÖRK|A2|💼|I work from nine to five.
+office|iroda|OFISZ|A2|🏢|I work in an office.
+boss|főnök|BOSZ|A2|👔|My boss is very kind.
+tired|fáradt|TÁJERD|A2|😴|I'm tired after work.
+break|szünet|BRÉJK|A2|☕|Let's have a break.
+lunch|ebéd|LANCS|A2|🥪|I have lunch at one.
+job|munka, állás|DZSOB|A2|💼|I love my job.
+weekend|hétvége|VÍKEND|A2|🏖️|I don't work at the weekend.
+team|csapat|TÍM|A2|👥|I work in a small team.
 `;

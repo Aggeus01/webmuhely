@@ -28,4 +28,11 @@ date|randevú|DÉJT|B1|💐|They went on a date last Friday.
 boyfriend|barát (fiú)|BOJFREND|B1|👦|Her boyfriend is from Italy.
 girlfriend|barátnő|GÖRLFREND|B1|👧|He's taking his girlfriend to Paris.
 valentine|Valentin-napi üdvözlet|VELÖNTÁJN|B1|💌|I got a valentine from a secret admirer.
+love|szerelem, szeret|LAV|A2|❤️|I love you.
+flowers|virágok|FLAUERZ|A2|💐|He gave her flowers.
+heart|szív|HÁRT|A2|💗|She drew a heart on the card.
+together|együtt|TÖGEDZER|A2|👫|They've been together for five years.
+wife|feleség|VÁJF|A2|👰|This is my wife, Anna.
+husband|férj|HAZBÖND|A2|🤵|Her husband is very romantic.
+darling|drágám|DÁRLING|A2|💕|Good night, darling.
 `;

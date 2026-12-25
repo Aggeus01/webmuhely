@@ -103,4 +103,8 @@ put your foot in it|bakot lő|PUT JOR FUT IN IT|C1|🦶|I really put my foot in 
 on the house|a ház ajándéka|ON DZE HAUSZ|B2|🍷|The drinks are on the house.
 keep a low profile|meghúzza magát|KÍP E LÓ PRÓFÁJL|C1|🕶️|He's keeping a low profile.
 a rule of thumb|ökölszabály|E RÚL OV TAM|C1|👍|As a rule of thumb, drink 2 litres a day.
+in a hurry|sietve, sietségben|IN Ö HARI|A2|🏃|Sorry, I'm in a hurry.
+on time|pontosan, időben|ON TÁJM|A2|⏰|The bus was on time.
+no way|kizárt, szó sem lehet róla|NÓ VÉJ|A2|🙅|No way! I'm not going in there.
+Good luck!|Sok szerencsét!|GUD LAK|A2|🍀|Good luck in your exam!
 `;

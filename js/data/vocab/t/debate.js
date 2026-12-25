@@ -29,4 +29,14 @@ That's a good point.|Ez jó érv.|DZETSZ Ö GUD POJNT|B1|☝️|That's a good po
 On the one hand, ...|Egyrészt ...|ON DZÖ VAN HEND|B1|🤚|On the one hand, cars are convenient.
 for and against|mellette és ellene|FOR END ÖGENSZT|B1|⚖️|Write an essay for and against school uniforms.
 I see what you mean, but ...|Értem, mire gondolsz, de ...|ÁJ SZÍ VOT JU MÍN BAT|B1|🤔|I see what you mean, but I don't agree.
+agree|egyetért|ÖGRÍ|A2|👍|I agree with you.
+disagree|nem ért egyet|DISZÖGRÍ|A2|👎|I disagree with him.
+opinion|vélemény|ÖPINJÖN|A2|💭|What's your opinion?
+think|gondol|TINK|A2|🤔|I think it's a good idea.
+right|igaz, helyes|RÁJT|A2|✔️|You're right.
+wrong|téves, helytelen|RONG|A2|✖️|I think you're wrong.
+because|mert|BIKOZ|A2|🔗|I like it because it's fun.
+reason|ok|RÍZÖN|A2|❓|Give me one reason.
+idea|ötlet|ÁJDÍÖ|A2|💡|That's a great idea.
+better|jobb|BETER|A2|⬆️|I think the city is better.
 `;

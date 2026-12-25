@@ -22,4 +22,10 @@ stable|istálló (lóé)|SZTÉJBL|B1|🐴|The horses are in the stable.
 pigsty|disznóól|PIGSZTÁJ|B2|🐖|Your room looks like a pigsty!
 henhouse|tyúkól|HENHAUSZ|B1|🐔|We collect eggs from the henhouse.
 scarecrow|madárijesztő|SZKERKRÓ|B1|🎃|There's a scarecrow in the middle of the field.
+cow|tehén|KAU|A2|🐄|The cow gives milk.
+pig|disznó|PIG|A2|🐖|There are pigs on the farm.
+sheep|juh, bárány|SÍP|A2|🐑|The sheep are in the field.
+horse|ló|HORSZ|A2|🐎|She rides a horse every weekend.
+chicken|csirke, tyúk|CSIKIN|A2|🐔|The chickens lay eggs.
+goat|kecske|GÓT|A2|🐐|The goat ate my hat!
 `;

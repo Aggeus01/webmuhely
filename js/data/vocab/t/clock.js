@@ -29,4 +29,7 @@ set the alarm|beállítja az ébresztőt|SZET DZI ÖLÁRM|B1|🔔|I set the alar
 digital clock|digitális óra|DIDZSITL KLOK|B1|📟|There's a digital clock on the oven.
 put the clocks forward|előreállítja az órát|PUT DZÖ KLOKSZ FORVÖRD|B1|⏩|We put the clocks forward in March.
 It's almost midnight.|Mindjárt éjfél.|ITSZ ÓLMÓSZT MIDNÁJT|B1|🌙|It's almost midnight, let's go to bed.
+It's late.|Késő van.|ITSZ LÉJT|A2|🌙|It's late, I have to go home.
+It's early.|Korán van.|ITSZ ÖRLI|A2|🌅|It's early, let's have breakfast.
+What time is it?|Hány óra van?|VOT TÁJM IZ IT|A2|🕐|Excuse me, what time is it?
 `;

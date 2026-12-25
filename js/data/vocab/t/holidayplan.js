@@ -22,4 +22,5 @@ holiday home|nyaraló|HOLIDÉJ HÓM|B1|🏡|They have a holiday home at Balaton.
 half-term holiday|félévi szünet|HÁF TÖRM HOLIDÉJ|B2|📆|We're going away for half-term.
 I can't wait!|Alig várom!|ÁJ KÁNT VÉJT|A2|🤩|Two weeks in Greece? I can't wait!
 staycation|otthon töltött szabadság|SZTÉJKÉJSN|C1|🛋️|We're having a staycation this year.
+suitcase|bőrönd|SZÚTKÉJSZ|A2|🧳|I packed my suitcase last night.
 `;

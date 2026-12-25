@@ -32,4 +32,14 @@ theft|lopás|TEFT|B1|🦹|Is the bike insured against theft?
 accident|baleset|EKSZIDÖNT|B1|🚑|He had an accident on the motorway.
 injury|sérülés|INDZSÖRI|B1|🤕|The insurance covers injury.
 burglary|betörés|BÖRGLÖRI|B1|🏚️|We were insured against burglary.
+doctor|orvos|DOKTER|A2|👨‍⚕️|The insurance pays for the doctor.
+pay|fizet|PÉJ|A2|💳|You pay every month.
+safe|biztonságban|SZÉJF|A2|🛡️|Insurance helps you feel safe.
+car|autó|KÁR|A2|🚗|My car needs insurance.
+hospital|kórház|HOSZPITL|A2|🏥|The insurance covers the hospital.
+lost|elveszett|LOSZT|A2|❓|My bag was lost at the airport.
+form|űrlap|FORM|A2|📝|Fill in this form.
+money|pénz|MANI|A2|💰|They gave me my money back.
+help|segítség|HELP|A2|🆘|Call this number for help.
+office|iroda|OFISZ|A2|🏢|Go to the insurance office.
 `;

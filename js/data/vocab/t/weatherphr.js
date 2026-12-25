@@ -22,4 +22,10 @@ a heatwave|hőség, hőhullám|E HÍTVÉJV|B1|🔥|There's a heatwave in souther
 It's mild for December.|Enyhe az idő decemberhez képest.|ITSZ MÁJLD FÓR DISZEMBÖ|B2|🌡️|It's mild for December.
 It looks like rain.|Esőre áll.|IT LUKSZ LÁJK RÉJN|B1|🌥️|It looks like rain. Bring a jacket.
 Lovely weather for ducks!|Kacsáknak való idő! (tréfás)|LAVLI VEDZSÖ FÓR DAKSZ|C1|🦆|Lovely weather for ducks, isn't it?
+It's sunny.|Napos idő van.|ITSZ SZANI|A2|☀️|It's sunny today.
+It's raining.|Esik az eső.|ITSZ RÉJNING|A2|🌧️|Take an umbrella, it's raining.
+It's snowing.|Esik a hó.|ITSZ SZNÓING|A2|🌨️|Look, it's snowing!
+It's cold today.|Ma hideg van.|ITSZ KÓLD TUDÉJ|A2|🥶|Wear a coat, it's cold today.
+It's hot!|Meleg van!|ITSZ HOT|A2|🥵|It's hot! Let's go swimming.
+It's cloudy.|Felhős az idő.|ITSZ KLAUDI|A2|☁️|It's cloudy but it isn't raining.
 `;

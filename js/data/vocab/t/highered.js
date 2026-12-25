@@ -26,4 +26,14 @@ first-year student|elsőéves hallgató|FÖRSZT JÍR SZTJÚDÖNT|B1|🎒|First-y
 graduation ceremony|diplomaosztó|GREDZSUÉJSÖN SZERIMÖNI|B1|🎓|My parents came to my graduation ceremony.
 tuition|tandíj, oktatás|TJUISÖN|B1|💷|Tuition is free in some countries.
 professor|professzor|PRÖFESZER|B1|👨‍🏫|The professor gave a great lecture.
+student|egyetemista, diák|SZTJÚDÖNT|A2|🎓|She's a student at Szeged University.
+course|tanfolyam, szak|KORSZ|A2|📚|I'm doing a computer course.
+exam|vizsga|IGZEM|A2|📝|I passed all my exams.
+classes|órák|KLÁSZIZ|A2|🏫|My classes start at nine.
+library|könyvtár|LÁJBRERI|A2|📚|I study in the university library.
+subject|tantárgy|SZABDZSEKT|A2|📖|What subject are you studying?
+teacher|tanár|TÍCSER|A2|👩‍🏫|Our teacher is from London.
+diploma|oklevél|DIPLÓMÖ|A2|📜|She got her diploma last year.
+dormitory|kollégium|DORMITÖRI|A2|🏠|I live in a student dormitory.
+study|tanul|SZTADI|A2|📖|I study economics.
 `;

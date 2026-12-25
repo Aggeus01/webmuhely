@@ -24,4 +24,7 @@ Believe it or not, ...|Akár hiszed, akár nem ...|BILÍV IT ÓR NOT|B1|😮|Bel
 And that's how ...|És így ...|END DZSETSZ HAU|B1|🎀|And that's how I met your mother.
 Once upon a time ...|Egyszer volt, hol nem volt ...|VANSZ ÖPON Ö TÁJM|B1|📜|Once upon a time, there was a poor farmer.
 Suddenly, ...|Hirtelen ...|SZADÖNLI|B1|⚡|Suddenly, the lights went out.
+First, ...|Először ...|FÖRSZT|A2|1️⃣|First, we went to the beach.
+Then, ...|Aztán ...|DZEN|A2|➡️|Then we had lunch.
+At the end, ...|A végén ...|ET DZI END|A2|🏁|At the end, we were very tired.
 `;

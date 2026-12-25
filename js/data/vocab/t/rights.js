@@ -32,4 +32,13 @@ go on strike|sztrájkba lép|GÓ ON SZTRÁJK|B1|🪧|The teachers went on strike
 racism|rasszizmus|RÉJSZIZM|B1|🚫|We must fight racism.
 citizen|állampolgár|SZITIZÖN|B1|🧑|Every citizen has the right to vote.
 democracy|demokrácia|DIMOKRÖSZI|B1|🗳️|Free elections are part of democracy.
+right|jog|RÁJT|A2|⚖️|Children have the right to play.
+free|szabad|FRÍ|A2|🕊️|We are free to choose.
+rule|szabály|RÚL|A2|📏|Everyone must follow the rules.
+women|nők|VIMIN|A2|👩|Women can vote.
+men|férfiak|MEN|A2|👨|Men and women are equal.
+school|iskola|SZKÚL|A2|🏫|Every child can go to school.
+work|dolgozik|VÖRK|A2|💼|Everyone has the right to work.
+safe|biztonságos|SZÉJF|A2|🛡️|Everyone should feel safe.
+equal|egyenlő|ÍKVÖL|A2|🟰|All people are equal.
 `;

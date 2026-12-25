@@ -24,4 +24,7 @@ succeed in|sikerül valami|SZAKSZÍD IN|B2|🏆|She succeeded in passing the exa
 complain about|panaszkodik valamiről|KOMPLÉJN EBAUT|B1|😤|They complained about the noise.
 consist of|áll valamiből|KONSZISZT OV|B2|🧩|The test consists of four parts.
 congratulate on|gratulál valamihez|KONGRECSULÉJT ON|B2|🎉|I congratulated her on her new job.
+sorry about|sajnálja|SZORI ÖBAUT|A2|😔|I'm sorry about the noise.
+worried about|aggódik ... miatt|VARID ÖBAUT|A2|😟|She's worried about her exam.
+angry with|haragszik valakire|ENGRI VIDZ|A2|😠|Mum is angry with me.
 `;

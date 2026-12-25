@@ -32,4 +32,12 @@ account|fiók|ÖKAUNT|B1|👤|Someone hacked my account.
 virus|vírus|VÁJRÖSZ|B1|🦠|My laptop has a virus.
 private|privát, magán|PRÁJVÖT|B1|🔒|Keep your messages private.
 data|adat|DÉJTÖ|B1|📊|They collect our data.
+secret|titok|SZÍKRET|A2|🤫|Don't tell anyone, it's a secret.
+online|online|ONLÁJN|A2|🌐|Be careful what you post online.
+photo|fénykép|FÓTÓ|A2|📸|Don't post that photo!
+email|e-mail|ÍMÉJL|A2|📧|Don't open emails from strangers.
+safe|biztonságos|SZÉJF|A2|🛡️|Is this website safe?
+stranger|idegen|SZTRÉJNDZSER|A2|👤|Don't talk to strangers online.
+phone|telefon|FÓN|A2|📱|Lock your phone with a code.
+username|felhasználónév|JÚZERNÉJM|A2|👤|Choose a username.
 `;

@@ -22,4 +22,5 @@ turn it off and on again|kikapcsolja, majd újra be|TÖRN IT OF END ON EGEN|B1|�
 storage is full|megtelt a tárhely|SZTÓRIDZS IZ FUL|B1|📦|I can't take photos, my storage is full.
 spam|kéretlen levél|SZPEM|B1|🗑️|Check your spam folder.
 two-factor authentication|kétlépcsős azonosítás|TÚ FEKTÖ ÓSZENTIKÉJSN|C1|🛡️|Turn on two-factor authentication.
+password|jelszó|PÁSZVÖRD|A2|🔑|I forgot my password.
 `;

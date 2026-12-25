@@ -31,4 +31,10 @@ landmark|nevezetesség|LENDMÁRK|B1|🗽|The Eiffel Tower is a famous landmark.
 excursion|kirándulás|IKSZKÖRZSÖN|B1|🚌|We went on an excursion to the lake.
 resort|üdülőhely|RIZORT|B1|🏖️|We stayed at a beach resort.
 brochure|prospektus|BRÓSER|B1|📄|Take a brochure from the desk.
+holiday|szabadság, nyaralás|HOLIDÉJ|A2|🏖️|We're going on holiday to Greece.
+visit|meglátogat|VIZIT|A2|🏛️|We visited the castle.
+trip|utazás|TRIP|A2|🧳|We had a great trip.
+guide|idegenvezető|GÁJD|A2|🧑‍🏫|Our guide spoke good English.
+photo|fénykép|FÓTÓ|A2|📸|We took lots of photos.
+hotel|szálloda|HÓTEL|A2|🏨|Our hotel was near the beach.
 `;

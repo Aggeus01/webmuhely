@@ -32,4 +32,6 @@ I've always wanted to ...|mindig is ...akartam|ÁJV ÓLVÉJZ VONTID TU|B1|✨|I'
 I've been learning English for ...|... óta tanulok angolul|ÁJV BÍN LÖRNING INGLIS FOR|B1|📚|I've been learning English for two years.
 People say I'm ...|azt mondják rólam, hogy ...|PÍPL SZÉJ ÁJM|B1|🗣️|People say I'm a good listener.
 That's a bit about me.|Ennyit magamról.|DZETSZ Ö BIT ÖBAUT MÍ|B1|🙂|So, that's a bit about me. What about you?
+I'm ... too.|Én is ...|ÁJM ... TÚ|A2|🙂|I'm a teacher too.
+Where are you from?|Honnan jöttél?|VER ÁR JU FROM|A2|🌍|Hi! Where are you from?
 `;

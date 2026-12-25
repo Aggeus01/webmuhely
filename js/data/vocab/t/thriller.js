@@ -29,4 +29,11 @@ escape from|megszökik ...ból|ISZKÉJP FROM|B1|🏃|He escaped from prison.
 gun|fegyver, pisztoly|GAN|B1|🔫|The robber had a gun.
 scream|sikít, sikoly|SZKRÍM|B1|😱|We heard a scream in the dark.
 detective|nyomozó|DITEKTIV|B1|🕵️|The detective found a clue.
+run|fut, menekül|RAN|A2|🏃|Run! He's coming!
+afraid|fél|ÖFRÉJD|A2|😨|Don't be afraid.
+police|rendőrség|PÖLÍSZ|A2|🚓|The police were looking for him.
+night|éjszaka|NÁJT|A2|🌙|It happened late at night.
+attack|támad|ÖTEK|A2|⚔️|The man attacked him in the dark.
+knife|kés|NÁJF|A2|🔪|The police found a knife.
+door|ajtó|DÓR|A2|🚪|Someone was at the door.
 `;

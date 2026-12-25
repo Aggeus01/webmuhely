@@ -26,4 +26,6 @@ You must be joking!|Ezt nem mondod komolyan!|JU MASZT BÍ DZSÓKING|B1|😲|You 
 That's a relief!|Micsoda megkönnyebbülés!|DZETSZ Ö RILÍF|B1|😮‍💨|You found your keys? That's a relief!
 What a coincidence!|Micsoda véletlen!|VOT Ö KÓINSZIDENSZ|B1|🔀|You're from Pécs too? What a coincidence!
 I'm speechless.|Nincsenek szavaim.|ÁJM SZPÍCSLESZ|B1|😶|I'm speechless. It's beautiful!
+Great!|Szuper!|GRÉJT|A2|🎉|You passed? Great!
+Cool!|Menő!|KÚL|A2|😎|You've got a new bike? Cool!
 `;

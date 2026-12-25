@@ -31,4 +31,10 @@ windscreen|szélvédő|VINDSZKRÍN|B1|🚘|There's a crack in the windscreen.
 bonnet|motorháztető|BONIT|B1|🚗|Open the bonnet, please.
 wipers|ablaktörlő|VÁJPERZ|B1|🌧️|The wipers aren't working.
 oil|olaj|OJL|B1|🛢️|Check the oil before a long trip.
+car|autó|KÁR|A2|🚗|My car is at the garage.
+wheel|kerék|VÍL|A2|☸️|Change the wheel, please.
+fix|megjavít|FIKSZ|A2|🔧|Can you fix my car today?
+broken|elromlott|BRÓKÖN|A2|💔|The light is broken.
+petrol|benzin|PETRÖL|A2|⛽|We need petrol.
+garage|autószerviz, garázs|GERÁZS|A2|🏚️|I took the car to the garage.
 `;

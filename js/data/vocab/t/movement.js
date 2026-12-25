@@ -22,4 +22,11 @@ wander|kóborol, bóklászik|VONDÖ|B2|🚶|We wandered around the old town.
 turn around|megfordul|TÖRN ERAUND|A2|🔄|Turn around and look at me.
 shiver|reszket, didereg|SIVÖ|B2|🥶|I was shivering with cold.
 nod off|elbóbiskol|NOD OF|C1|😴|Grandpa nodded off in front of the TV.
+run|fut|RAN|A2|🏃|I run in the park every morning.
+walk|sétál, gyalogol|VÓK|A2|🚶|We walked to the station.
+swim|úszik|SZVIM|A2|🏊|Can you swim?
+dance|táncol|DÁNSZ|A2|💃|She loves to dance.
+fall|elesik|FÓL|A2|🤕|Be careful, don't fall!
+sit|ül|SZIT|A2|🪑|Please sit down.
+stand|áll|SZTEND|A2|🧍|Stand up, please.
 `;

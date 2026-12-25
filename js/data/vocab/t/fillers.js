@@ -22,4 +22,8 @@ Or something|Vagy valami ilyesmi|ÓR SZAMSZING|B1|🤷|Let's get a pizza or some
 Or whatever|Vagy bármi|ÓR VOTEVÖ|B2|🤷|Bring wine, beer, or whatever.
 As I was saying, ...|Ahogy mondtam, ...|EZ ÁJ VOZ SZÉJING|B1|🔙|As I was saying, the trip was great.
 Where was I?|Hol is tartottam?|VER VOZ ÁJ|B1|🧭|Sorry, where was I?
+Um ...|Öö ...|AM|A2|🤔|Um ... I don't know.
+Let me think.|Hadd gondolkodjam.|LET MÍ TINK|A2|💭|Let me think ... yes, Tuesday.
+Wait a minute.|Várj egy percet.|VÉJT Ö MINIT|A2|✋|Wait a minute, I'll find it.
+OK, ...|Oké, ...|ÓKÉJ|A2|👌|OK, let's start.
 `;

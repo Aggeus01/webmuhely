@@ -32,4 +32,6 @@ What's it like living in ...?|Milyen ...ban élni?|VOTSZ IT LÁJK LIVING IN|B1|�
 How did it go?|Hogy ment?|HAU DID IT GÓ|B1|📝|You had an exam today. How did it go?
 What made you decide to ...?|Mi vette rá, hogy ...?|VOT MÉJD JU DISZÁJD TU|B1|💡|What made you decide to learn English?
 Would you rather ... or ...?|Inkább ... vagy ...?|VUD JU RÁDZER ... OR|B1|⚖️|Would you rather live in the city or the country?
+Who is that?|Ki az?|HÚ IZ DZET|A2|👤|Who is that man?
+Where is the toilet?|Hol a mosdó?|VER IZ DZÖ TOJLET|A2|🚻|Excuse me, where is the toilet?
 `;

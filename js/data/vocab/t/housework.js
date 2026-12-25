@@ -42,4 +42,10 @@ rubber gloves|gumikesztyű|RABÖ GLAVZ|B1|🧤|Wear rubber gloves when you clean
 messy|rendetlen|MESZI|A2|🌪️|His room is always messy.|tidy
 it's my turn|én jövök (a sorban)|ITSZ MÁJ TÖRN|A2|🔄|It's my turn to cook tonight.
 iron|vasal, vasaló|ÁJERN|B1|👔|I hate ironing shirts.
+wash|mos|VOS|A2|🧽|I'll wash the dishes.
+cook|főz|KUK|A2|🍳|Dad cooks dinner every evening.
+tidy|rendes, rendbe tesz|TÁJDI|A2|🧹|Tidy your room, please!
+dishes|edények|DISIZ|A2|🍽️|Whose turn is it to do the dishes?
+vacuum|porszívóz|VEKJUM|A2|🧹|I vacuum the flat on Saturdays.
+laundry|szennyes, mosás|LÓNDRI|A2|🧺|I do the laundry twice a week.
 `;

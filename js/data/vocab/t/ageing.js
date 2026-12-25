@@ -25,4 +25,12 @@ young at heart|lélekben fiatal|JANG ET HÁRT|B2|💖|She's 80 but young at hear
 pension|nyugdíj|PENSÖN|B1|💶|She lives on a small pension.
 nursing home|idősek otthona|NÖRSZING HÓM|B1|🏠|Her grandmother lives in a nursing home.
 lifespan|élettartam|LÁJFSZPEN|B1|⏳|People's lifespan is getting longer.
+old|idős, öreg|ÓLD|A2|👴|My grandad is very old now.
+grandma|nagymama|GRENMÁ|A2|👵|My grandma is 80 years old.
+grandpa|nagypapa|GRENPÁ|A2|👴|My grandpa likes gardening.
+young|fiatal|JANG|A2|🧒|She looks young for her age.
+age|kor, életkor|ÉJDZS|A2|🎂|What age is your grandfather?
+birthday|születésnap|BÖRTDÉJ|A2|🎉|It's his 90th birthday today.
+glasses|szemüveg|GLÁSZIZ|A2|👓|Grandma can't read without her glasses.
+walk|sétál, séta|VÓK|A2|🚶|My grandparents walk every day.
 `;

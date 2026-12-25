@@ -29,4 +29,8 @@ sharpener|hegyező|SÁRPÖNER|B1|✏️|Have you got a sharpener?
 glue|ragasztó|GLÚ|B1|🧴|We need glue for this project.
 crayon|zsírkréta|KRÉJON|B1|🖍️|The kids drew with crayons.
 paperclip|gemkapocs|PÉJPERKLIP|B1|📎|Hold the pages with a paperclip.
+paper|papír|PÉJPER|A2|📄|Can I have a piece of paper?
+book|könyv|BUK|A2|📘|Open your book.
+bag|táska|BEG|A2|🎒|My school bag is heavy.
+board|tábla|BÓRD|A2|🧑‍🏫|Look at the board.
 `;

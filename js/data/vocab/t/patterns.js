@@ -22,4 +22,11 @@ turquoise|türkiz|TÖRKVOJZ|B2|🩵|Turquoise water.
 golden|arany színű|GÓLDN|B1|🌟|Golden hair.
 silver|ezüst színű|SZILVÖ|A2|🩶|A silver car.
 multicoloured|tarka, sokszínű|MALTIKALÖD|B2|🌈|A multicoloured umbrella.
+stripes|csíkok|SZTRÁJPSZ|A2|🦓|I like the shirt with the stripes.
+spots|pöttyök|SZPOTSZ|A2|🔴|Her dress has white spots.
+dark|sötét|DÁRK|A2|🌑|He's wearing a dark jacket.
+light|világos|LÁJT|A2|☀️|I want a light blue shirt.
+gold|arany színű|GÓLD|A2|🟨|She has a gold watch.
+pattern|minta|PETERN|A2|🔶|I like the pattern on your shirt.
+colour|szín|KALER|A2|🎨|What colour is your car?
 `;

@@ -28,4 +28,14 @@ survey|felmérés|SZÖRVÉJ|B1|📋|We did a survey of 200 students.
 compare|összehasonlít|KOMPER|B1|⚖️|Compare the two results.
 example|példa|IGZÁMPL|B1|💡|Can you give an example?
 conclusion|következtetés|KONKLÚZSÖN|B1|🏁|What is your conclusion?
+essay|esszé, fogalmazás|ESZÉJ|A2|📝|Write an essay about your town.
+notes|jegyzetek|NÓTSZ|A2|🗒️|Take notes during the lesson.
+answer|válasz, válaszol|ÁNSZER|A2|✅|Write your answer here.
+question|kérdés|KVESCSÖN|A2|❓|Do you have any questions?
+explain|elmagyaráz|IKSZPLÉJN|A2|🗣️|Can you explain this word?
+topic|téma|TOPIK|A2|📚|The topic of the essay is the environment.
+fact|tény|FEKT|A2|📌|Is that a fact or an opinion?
+chart|diagram, táblázat|CSÁRT|A2|📊|Look at the chart on page ten.
+paragraph|bekezdés|PERÖGRÁF|A2|📄|Read the first paragraph.
+report|beszámoló, jelentés|RIPORT|A2|📋|We wrote a report about our trip.
 `;
