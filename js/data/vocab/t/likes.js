@@ -62,4 +62,6 @@ It's not bad.|Nem rossz.|ITSZ NOT BED|A2|👌|The food? It's not bad.
 What do you like doing?|Mit szeretsz csinálni?|VOT DU JU LÁJK DÚING|A2|❓|What do you like doing at weekends?
 I really enjoy it.|Nagyon élvezem.|ÁJ RÍLI INDZSOJ IT|A2|😊|Swimming? I really enjoy it.
 I'm not a fan.|Nem vagyok rajongója.|ÁJM NOT Ö FEN|B1|🙅|Horror films? I'm not a fan.
+I'm not keen on ...|Nem rajongok ...|ÁJM NOT KÍN ON|B1|😐|I'm not keen on spicy food.
+It's not really my thing.|Nem igazán az én világom.|ITSZ NOT RÍLI MÁJ THING|B1|🤷|Opera's not really my thing.
 `;

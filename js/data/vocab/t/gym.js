@@ -61,4 +61,10 @@ ten|tíz|TEN|A1|🔟|ten minutes
 rowing machine|evezőgép|RÓING MÖSÍN|A2|🚣|the rowing machine
 yoga mat|jógamatrac|JÓGÖ MET|A2|🧘|a pink yoga mat
 pull-up|húzódzkodás|PUL AP|B1|💪|Do ten pull-ups.
+gym bag|edzőtáska|DZSIM BEG|A2|🎒|Don't forget your gym bag.
+leg day|lábnap|LEG DÉJ|B1|🦵|Today is leg day.
+personal best|egyéni csúcs|PÖRSZÖNÖL BESZT|B1|🏆|I set a new personal best.
+sets and reps|sorozatok és ismétlések|SZETSZ END REPSZ|B1|🔁|three sets of ten reps
+bench press|fekvenyomás|BENCS PRESZ|B1|🏋️|I can bench press 80 kilos.
+plank|alkartámasz|PLENK|A2|🧍|Hold the plank for a minute.
 `;

@@ -58,4 +58,9 @@ tag|címke (nem tag)|TEG|A1|🏷️|price tag
 kind|kedves (nem fajta)|KÁJND|A1|💛|She's kind.
 fine|jól (nem finom)|FÁJN|A1|🙂|I'm fine, thanks.
 hall|előszoba (nem hall)|HÓL|A1|🚪|Leave your coat in the hall.
+sympathy|együttérzés (nem szimpátia)|SZIMPÖTHI|B2|🫂|You have my sympathy.
+argument|vita (nem csak érv)|ÁRGJUMÖNT|B1|🗣️|They had an argument.
+preservative|tartósítószer (nem óvszer)|PRIZÖRVÖTIV|B2|🥫|no preservatives
+mandarin|mandarin (gyümölcs és nyelv)|MENDÖRIN|B1|🍊|Mandarin Chinese
+dress|ruha (nem dressz)|DRESZ|A2|👗|a red dress
 `;

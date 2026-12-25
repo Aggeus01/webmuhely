@@ -59,4 +59,10 @@ Shall I put the kettle on?|Feltegyem a vizet (teához)?|SEL ÁJ PUT DZÖ KETL ON
 Is there anything you don't eat?|Van, amit nem eszel?|IZ DZER ENITHING JU DÓNT ÍT|B1|🥗|Is there anything you don't eat?
 Mind the step.|Vigyázz, lépcső.|MÁJND DZÖ SZTEP|B1|⚠️|Come in. Mind the step.
 Have a safe trip home.|Jó hazautat!|HEV Ö SZÉJF TRIP HÓM|A2|🚗|Bye! Have a safe trip home.
+Make yourself comfortable on the sofa.|Helyezd magad kényelembe a kanapén.|MÉJK JORSZELF KAMFTÖBL ON DZÖ SZÓFÖ|B1|🛋️|Make yourself comfortable on the sofa.
+Can I get you anything else?|Hozhatok még valamit?|KEN ÁJ GET JU ENITHING ELSZ|A2|🍷|Can I get you anything else?
+Dinner will be ready in ten minutes.|Tíz perc múlva kész a vacsora.|DINER VIL BÍ REDI IN TEN MINITSZ|A2|⏲️|Dinner will be ready in ten minutes.
+We've made up the spare bed.|Megágyaztunk a vendégágyon.|VÍV MÉJD AP DZÖ SZPER BED|B2|🛏️|We've made up the spare bed for you.
+The Wi-Fi password is on the fridge.|A wifi jelszava a hűtőn van.|DZÖ VÁJFÁJ PÁSZVÖRD IZ ON DZÖ FRIDZS|A2|📶|The Wi-Fi password is on the fridge.
+Let me take that for you.|Hadd vegyem el.|LET MÍ TÉJK DZET FOR JU|A2|🧳|Let me take that bag for you.
 `;

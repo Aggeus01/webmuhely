@@ -68,4 +68,5 @@ straw|szalma|SZTRÓ|A2|👒|a straw hat
 suede|velúr|SZVÉJD|B2|👞|suede shoes
 tin|ón; bádog|TIN|B1|🥫|a tin roof
 wax|viasz|VEKSZ|B1|🕯️|a wax candle
+brass|sárgaréz|BRÁSZ|B2|🎺|a brass door handle
 `;

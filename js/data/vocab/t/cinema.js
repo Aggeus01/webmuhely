@@ -69,4 +69,6 @@ watch|néz|VOCS|A1|👀|We watch a film.
 sad|szomorú|SZED|A1|😢|It's a sad film.
 big|nagy|BIG|A1|🎬|a big screen
 night|este|NÁJT|A1|🌙|a film night
+prequel|előzményfilm|PRÍKVÖL|B2|⏮️|a prequel to the series
+usher|jegyszedő|ASER|C1|🔦|The usher showed us to our seats.
 `;

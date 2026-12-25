@@ -157,4 +157,41 @@ patio|terasz (kövezett)|PETIÓU|B1|🪴|We had lunch on the patio.
 swimming pool|úszómedence|SZVIMING PÚL|A2|🏊|The villa has a swimming pool.
 flatmate|lakótárs|FLETMÉJT|B1|🧑‍🤝‍🧑|My flatmate is from Spain.
 studio flat|garzonlakás|SZTJÚDIÓU FLET|B1|🏢|A small studio flat.
+cellar|pince|SZELER|B1|🍷|wine in the cellar
+landing|lépcsőforduló|LENDING|B2|🪜|the upstairs landing
+hallway|előszoba|HÓLVÉJ|A2|🚪|coats in the hallway
+terrace|terasz|TERISZ|A2|☀️|breakfast on the terrace
+conservatory|télikert|KÖNSZÖRVÖTRI|B2|🪴|plants in the conservatory
+utility room|mosókonyha|JUTILITI RÚM|B2|🧺|the washing machine is in the utility room
+en suite|saját fürdőszoba|ON SZVÍT|B2|🛁|a bedroom with en suite
+fireplace|kandalló|FÁJERPLÉJSZ|A2|🔥|sit by the fireplace
+boiler|kazán|BOJLER|B1|♨️|The boiler's broken.
+skylight|tetőablak|SZKÁJLÁJT|B2|🪟|a skylight in the attic
+banister|korlát (lépcső)|BENISZTER|C1|🪜|Hold the banister.
+curtains|függöny|KÖRTNZ|A2|🪟|Close the curtains.
+blinds|redőny, roló|BLÁJNDZ|B1|🪟|Open the blinds.
+shutters|zsalugáter|SATERZ|B2|🪟|wooden shutters
+floorboards|padlódeszka|FLORBORDZ|B2|🪵|creaky floorboards
+tiles|csempe|TÁJLZ|B1|🔲|bathroom tiles
+light switch|villanykapcsoló|LÁJT SZVICS|A2|💡|Where's the light switch?
+extension lead|hosszabbító|IKSZTENSÖN LÍD|B1|🔌|I need an extension lead.
+lampshade|lámpaernyő|LEMPSÉJD|B1|💡|a red lampshade
+chandelier|csillár|SENDÖLÍR|B2|💎|a crystal chandelier
+bunk bed|emeletes ágy|BANK BED|A2|🛏️|The kids sleep in a bunk bed.
+cot|kiságy|KOT|B1|👶|The baby is in her cot.
+mattress|matrac|METRESZ|A2|🛏️|a new mattress
+pillowcase|párnahuzat|PILÓKÉJSZ|B1|🛏️|a clean pillowcase
+quilt|paplan|KVILT|B1|🛏️|a warm quilt
+coffee table|dohányzóasztal|KOFI TÉJBL|A2|☕|magazines on the coffee table
+sideboard|tálalószekrény|SZÁJDBORD|C1|🗄️|plates in the sideboard
+dressing table|fésülködőasztal|DRESZING TÉJBL|B1|🪞|her dressing table
+shoe rack|cipőtartó|SÚ REK|A2|👟|Put your shoes on the shoe rack.
+bucket|vödör|BAKIT|A2|🪣|a bucket of water
+dustpan|lapát (szemét)|DASZTPEN|B1|🧹|a dustpan and brush
+laundry basket|szennyeskosár|LÓNDRI BÁSZKIT|A2|🧺|the laundry basket is full
+clothes peg|ruhacsipesz|KLÓDZ PEG|B1|📎|hang it with clothes pegs
+smoke alarm|füstjelző|SZMÓK ÖLÁRM|B1|🚨|Test the smoke alarm.
+burglar alarm|riasztó|BÖRGLER ÖLÁRM|B1|🚨|The burglar alarm went off.
+thermostat|termosztát|THÖRMÖSZTET|B2|🌡️|Turn the thermostat down.
+fuse box|biztosítéktábla|FJÚZ BOKSZ|B2|⚡|The fuse box is in the cellar.
 `;

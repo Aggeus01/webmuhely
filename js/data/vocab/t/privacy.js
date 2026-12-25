@@ -62,4 +62,7 @@ camera|kamera|KEMÖRÖ|A1|📹|a camera on the street
 friend|barát|FREND|A1|👫|only for friends
 computer|számítógép|KÖMPJÚTER|A1|💻|my computer
 app|alkalmazás|EP|A1|📱|a new app
+two-factor authentication|kétlépcsős azonosítás|TÚ FEKTER OTHENTIKÉJSÖN|B2|🔐|Turn on two-factor authentication.
+password manager|jelszókezelő|PÁSZVÖRD MENIDZSER|B1|🗝️|I use a password manager.
+data protection|adatvédelem|DÉJTÖ PRÖTEKSÖN|B2|🛡️|data protection laws
 `;

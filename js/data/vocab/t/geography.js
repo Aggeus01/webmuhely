@@ -62,4 +62,10 @@ country|ország|KANTRI|A1|🗺️|Hungary is a small country.
 city|város|SZITI|A1|🏙️|Budapest is a big city.
 world|világ|VÖRLD|A1|🌍|around the world
 sky|ég|SZKÁJ|A1|☁️|a blue sky
+canyon|kanyon|KENYÖN|B1|🏜️|the Grand Canyon
+delta|delta|DELTÖ|B2|🗺️|the Danube delta
+coastline|partvonal|KÓSZTLÁJN|B1|🏖️|a rocky coastline
+lowland|alföld|LÓLÖND|B2|🌾|lowland areas
+highlands|felföld|HÁJLÖNDZ|B2|⛰️|the Scottish Highlands
+the Equator|az Egyenlítő|DZI IKVÉJTER|B1|🌍|near the Equator
 `;

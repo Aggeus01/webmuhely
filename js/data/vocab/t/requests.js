@@ -62,4 +62,5 @@ Can you keep an eye on my bag?|Figyelnél a táskámra?|KEN JU KÍP ÖN ÁJ ON M
 Could you check this for me?|Átnéznéd ezt nekem?|KUD JU CSEK DZISZ FOR MÍ|B1|✅|Could you check this for me?
 Could you speak up a bit?|Beszélnél hangosabban?|KUD JU SZPÍK AP Ö BIT|B1|🔊|Could you speak up a bit?
 No problem at all.|Semmi gond.|NÓ PROBLÖM ET ÓL|A2|👍|Can you help? – No problem at all.
+Can you give me a hand?|Segítenél?|KEN JU GIV MÍ Ö HEND|A2|🤝|Can you give me a hand with this box?
 `;

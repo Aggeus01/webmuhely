@@ -62,4 +62,7 @@ That's fine by me.|Nekem rendben van.|DZETSZ FÁJN BÁJ MÍ|B1|👌|Can I leave 
 No photos, please.|Fényképezni tilos.|NÓ FÓTÓZ PLÍZ|A2|🚫|Sorry, no photos, please.
 Can I take this chair?|Elvihetem ezt a széket?|KEN ÁJ TÉJK DZISZ CSER|A2|🪑|Excuse me, can I take this chair?
 Please do.|Kérem, tegye.|PLÍZ DÚ|B1|🙂|May I sit? – Please do.
+Do you mind if I open the window?|Nem bánod, ha kinyitom az ablakot?|DU JU MÁJND IF ÁJ ÓPÖN DZÖ VINDÓ|B1|🪟|Do you mind if I open the window?
+Is it OK if I leave early?|Elmehetek korábban?|IZ IT ÓKÉJ IF ÁJ LÍV ÖRLI|A2|🚪|Is it OK if I leave early today?
+You're not allowed to smoke here.|Itt nem szabad dohányozni.|JUR NOT ÖLAUD TU SZMÓK HÍR|A2|🚭|You're not allowed to smoke here.
 `;

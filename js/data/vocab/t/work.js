@@ -168,4 +168,37 @@ meet expectations|megfelel az elvárásoknak|MÍT EKSZPEKTÉJSÖNZ|B2|✅|Her wo
 job satisfaction|munkával való elégedettség|DZSOB SZETISZFEKSÖN|B2|😊|Job satisfaction matters more than money.
 shift work|műszakos munka|SIFT VÖRK|B2|🌙|Nurses do shift work.
 take on responsibility|felelősséget vállal|TÉJK ON RISZPONSZIBILITI|B2|🎒|She took on more responsibility.
+barber|borbély|BÁRBER|B1|💈|I go to the barber's.
+bricklayer|kőműves|BRIKLÉJER|B2|🧱|a bricklayer builds walls
+florist|virágárus|FLORISZT|B1|💐|flowers from the florist
+librarian|könyvtáros|LÁJBRERIÖN|A2|📚|Ask the librarian.
+midwife|szülésznő|MIDVÁJF|B2|👶|The midwife helped her.
+optician|optikus|OPTISÖN|B1|👓|an eye test at the optician's
+sailor|tengerész|SZÉJLER|A2|⚓|an old sailor
+surgeon|sebész|SZÖRDZSÖN|B1|🩺|a heart surgeon
+tailor|szabó|TÉJLER|B1|🧵|a suit from the tailor
+welder|hegesztő|VELDER|B2|🔥|He works as a welder.
+plasterer|vakoló|PLÁSZTERER|C1|🧱|a plasterer
+roofer|tetőfedő|RÚFER|B2|🏠|The roofer fixed the leak.
+locksmith|lakatos|LOKSZMITH|B2|🔑|Call a locksmith.
+upholsterer|kárpitos|APHÓLSZTERER|C1|🛋️|an upholsterer
+cobbler|cipész|KOBLER|C1|👞|The cobbler fixed my shoes.
+glazier|üveges|GLÉJZIER|C1|🪟|The glazier replaced the window.
+courier|futár|KURIER|B1|📦|a bike courier
+paramedic|mentőtiszt|PERÖMEDIK|B1|🚑|The paramedics arrived.
+physiotherapist|gyógytornász|FIZIÓTHERÖPISZT|B2|🦵|I see a physiotherapist.
+auditor|könyvvizsgáló|ÓDITER|C1|📊|an external auditor
+recruiter|toborzó|RIKRÚTER|B2|🧑‍💼|a job recruiter
+consultant|tanácsadó|KÖNSZALTÖNT|B2|💼|a business consultant
+freelancer|szabadúszó|FRÍLÁNSZER|B2|💻|She's a freelancer.
+intern|gyakornok|INTÖRN|B1|🧑‍🎓|a summer intern
+apprentice|tanonc|ÖPRENTISZ|B2|🔧|an apprentice electrician
+supervisor|felügyelő|SZÚPERVÁJZER|B1|👔|my supervisor
+foreman|művezető|FORMÖN|C1|👷|the site foreman
+payroll|bérszámfejtés|PÉJRÓL|C1|🧾|the payroll department
+night shift|éjszakai műszak|NÁJT SIFT|B1|🌙|I work the night shift.
+resignation|felmondás|REZIGNÉJSÖN|B2|✉️|She handed in her resignation.
+paternity leave|apasági szabadság|PÖTÖRNITI LÍV|B2|👨‍🍼|two weeks' paternity leave
+workplace|munkahely|VÖRKPLÉJSZ|B1|🏢|a safe workplace
+commute|ingázás|KÖMJÚT|B1|🚆|a long commute
 `;

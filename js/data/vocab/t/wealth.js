@@ -62,4 +62,7 @@ diamond|gyémánt|DÁJMÖND|A2|💎|a diamond necklace
 limousine|limuzin|LIMÖZÍN|B1|🚘|a black limousine
 penthouse|penthouse|PENTHAUSZ|B2|🏙️|a penthouse in New York
 trust fund|vagyonkezelői alap|TRASZT FAND|C1|🏦|He lives off a trust fund.
+self-made|saját erejéből gazdag|SZELF MÉJD|B2|💪|a self-made millionaire
+old money|régi pénz (nemesi vagyon)|ÓLD MANI|C1|🏰|They're old money.
+tax haven|adóparadicsom|TEKSZ HÉJVÖN|B2|🏝️|money in a tax haven
 `;

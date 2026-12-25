@@ -79,4 +79,7 @@ horse|ló|HORSZ|A1|🐎|a king on a horse
 museum|múzeum|MJÚZIÖM|A1|🏛️|Let's go to the museum.
 story|történet|SZTÓRI|A1|📖|an old story
 long|hosszú|LONG|A1|📜|a long history
+pharaoh|fáraó|FERÓ|B1|🏺|an Egyptian pharaoh
+archaeologist|régész|ÁRKIOLÖDZSISZT|B2|🏺|an archaeologist found it
+monarch|uralkodó|MONÖRK|B2|👑|the reigning monarch
 `;

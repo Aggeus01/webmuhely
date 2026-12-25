@@ -124,4 +124,75 @@ moss|moha|MOSZ|B2|🌿|Moss grows on the north side.
 thorn|tüske|TORN|B2|🌹|Roses have thorns.
 bark|kéreg (fa)|BÁRK|B2|🪵|The bark of this tree is white.
 dew|harmat|DJÚ|C1|💧|The grass was wet with dew.
+birch|nyírfa|BÖRCS|B1|🌳|a white birch
+willow|fűzfa|VILÓ|B1|🌳|a willow by the river
+maple|juhar|MÉJPL|B1|🍁|maple syrup
+beech|bükk|BÍCS|B2|🌳|a beech forest
+chestnut|gesztenye|CSESZNAT|A2|🌰|roasted chestnuts
+poplar|nyárfa|POPLER|B2|🌳|a row of poplars
+elm|szilfa|ELM|C1|🌳|an old elm
+ash|kőris|ES|C1|🌳|an ash tree
+fir|fenyő (jegenye)|FÖR|B2|🌲|a fir tree
+cedar|cédrus|SZÍDER|B2|🌲|a cedar of Lebanon
+cypress|ciprus|SZÁJPRÖSZ|C1|🌲|tall cypresses
+palm tree|pálmafa|PÁM TRÍ|A2|🌴|a palm tree on the beach
+bamboo|bambusz|BEMBÚ|B1|🎋|Pandas eat bamboo.
+fern|páfrány|FÖRN|B2|🌿|ferns in the forest
+ivy|borostyán|ÁJVI|B1|🌿|ivy on the wall
+thistle|bogáncs|THISZL|B2|🌾|a purple thistle
+nettle|csalán|NETL|B2|🌿|stung by nettles
+clover|lóhere|KLÓVER|B1|🍀|a four-leaf clover
+dandelion|pitypang|DENDILÁJÖN|B1|🌼|blow a dandelion
+daisy|százszorszép|DÉJZI|A2|🌼|daisies in the grass
+poppy|pipacs|POPI|B1|🌺|red poppies
+lavender|levendula|LEVÖNDER|B1|💜|lavender fields
+heather|hanga|HEDZER|B2|🌸|heather on the hills
+tulip|tulipán|TJÚLIP|A2|🌷|red tulips
+daffodil|nárcisz|DEFÖDIL|B1|🌼|yellow daffodils
+orchid|orchidea|ORKID|B1|🌸|a white orchid
+lily|liliom|LILI|B1|🌸|a water lily
+violet|ibolya|VÁJÖLIT|B1|🪻|sweet violets
+cactus|kaktusz|KEKTÖSZ|A2|🌵|a cactus in the desert
+mushroom|gomba|MASRÚM|A2|🍄|mushrooms in the forest
+toadstool|mérges gomba|TÓDSZTÚL|B2|🍄|Don't eat that toadstool!
+acorn|makk|ÉJKORN|B1|🌰|Squirrels eat acorns.
+pine cone|fenyőtoboz|PÁJN KÓN|A2|🌲|a pine cone
+twig|gally|TVIG|B2|🌿|a small twig
+trunk|fatörzs|TRANK|B1|🌳|a thick trunk
+petal|szirom|PETL|B1|🌸|rose petals
+pollen|virágpor|POLÖN|B2|🌼|pollen allergy
+bog|láp|BOG|C1|🟫|a peat bog
+brook|patak|BRUK|B2|💧|a little brook
+creek|patak, öböl|KRÍK|B2|🏞️|a creek in the woods
+gorge|szurdok|GORDZS|B2|🏞️|a deep gorge
+boulder|szikla(tömb)|BÓLDER|B2|🪨|a huge boulder
+ridge|gerinc (hegy)|RIDZS|B2|⛰️|walk along the ridge
+summit|csúcs|SZAMIT|B1|🏔️|We reached the summit.
+foothills|hegylábak|FUTHILZ|C1|⛰️|the foothills of the Alps
+woodland|erdőség|VUDLÖND|B1|🌲|woodland walks
+grove|liget|GRÓV|B2|🫒|an olive grove
+undergrowth|aljnövényzet|ANDERGRÓTH|C1|🌿|thick undergrowth
+canopy|lombkorona|KENÖPI|C1|🌳|the rainforest canopy
+hedgerow|sövény (mezei)|HEDZSRÓ|C1|🌿|birds in the hedgerows
+puddle|tócsa|PADL|A2|💧|jump in a puddle
+frost|dér|FROSZT|B1|❄️|frost on the grass
+mist|köd (enyhe)|MISZT|B1|🌫️|morning mist
+rainbow|szivárvány|RÉJNBÓ|A2|🌈|a beautiful rainbow
+sunset|naplemente|SZANSZET|A2|🌇|a red sunset
+sunrise|napfelkelte|SZANRÁJZ|A2|🌅|We watched the sunrise.
+dusk|alkonyat|DASZK|B2|🌆|at dusk
+dawn|hajnal|DÓN|B1|🌄|at dawn
+wildflower|vadvirág|VÁJLDFLAUER|B1|🌼|a meadow of wildflowers
+evergreen|örökzöld|EVERGRÍN|B2|🌲|evergreen trees
+deciduous|lombhullató|DISZIDJUÖSZ|C1|🍂|deciduous forests
+lichen|zuzmó|LÁJKÖN|C1|🪨|lichen on rocks
+algae|alga|ELDZSÍ|B2|🟢|green algae
+coral reef|korallzátony|KORÖL RÍF|B2|🪸|the Great Barrier Reef is a coral reef
+mangrove|mangrove|MENGRÓV|C1|🌳|mangrove swamps
+savannah|szavanna|SZÖVENÖ|B2|🦒|the African savannah
+prairie|préri|PRERI|B2|🌾|the American prairie
+steppe|sztyepp|SZTEP|C1|🌾|the Asian steppe
+oasis|oázis|ÓÉJSZISZ|B1|🌴|an oasis in the desert
+lagoon|lagúna|LÖGÚN|B2|🏝️|a blue lagoon
+rapids|zúgó (folyón)|REPIDZ|B2|🌊|rafting on the rapids
 `;

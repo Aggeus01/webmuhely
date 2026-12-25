@@ -69,4 +69,25 @@ cacophony|zenei zűrzavar|KÖKOFÖNI|C1|🎺|The band made a cacophony.
 listen|hallgat|LISZN|A1|🎧|I listen to music.
 radio|rádió|RÉJDIÓ|A1|📻|music on the radio
 loud|hangos|LAUD|A1|🔊|The music is loud.
+drummer|dobos|DRAMER|A2|🥁|the band's drummer
+violinist|hegedűs|VÁJÖLINISZT|B1|🎻|a talented violinist
+encore|ráadás|ONKOR|B2|👏|They played an encore.
+verse|versszak|VÖRSZ|B1|📝|the second verse
+tempo|tempó|TEMPÓ|B2|⏱️|a fast tempo
+riff|riff|RIF|C1|🎸|a guitar riff
+duet|duett|DJUET|B1|👫|a romantic duet
+soprano|szoprán|SZÖPRÁNÓ|B2|🎤|a famous soprano
+tenor|tenor|TENER|B2|🎤|an opera tenor
+harp|hárfa|HÁRP|B1|🎼|She plays the harp.
+clarinet|klarinét|KLERINET|B1|🎷|a jazz clarinet
+accordion|harmonika|ÖKORDIÖN|B1|🪗|an old accordion
+xylophone|xilofon|ZÁJLÖFÓN|B1|🎶|a toy xylophone
+tambourine|csörgődob|TEMBÖRÍN|B1|🥁|shake the tambourine
+headliner|főfellépő|HEDLÁJNER|B2|🌟|the festival headliner
+setlist|dallista|SZETLISZT|C1|📝|the band's setlist
+busker|utcazenész|BASZKER|B2|🎸|a busker in the underground
+karaoke|karaoke|KERIÓKI|A2|🎤|a karaoke night
+vinyl|bakelitlemez|VÁJNÖL|B2|💿|records on vinyl
+composer|zeneszerző|KÖMPÓZER|B1|🎼|Liszt was a composer.
+symphony|szimfónia|SZIMFÖNI|B2|🎻|Beethoven's Ninth Symphony
 `;

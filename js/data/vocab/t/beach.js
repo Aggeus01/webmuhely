@@ -68,4 +68,5 @@ sunglasses|napszemüveg|SZANGLÁSZIZ|A2|🕶️|Don't forget your sunglasses.
 surfboard|szörfdeszka|SZÖRFBORD|A2|🏄|a new surfboard
 wetsuit|búvárruha|VETSZÚT|B1|🤿|I need a wetsuit.
 windbreak|szélfogó|VINDBRÉJK|B2|🏖️|Put up the windbreak.
+paddle|pancsol|PEDL|B1|🦶|The kids paddled in the sea.
 `;
