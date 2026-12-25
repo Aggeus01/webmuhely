@@ -71,4 +71,7 @@ social worker|szociális munkás|SZÓSÖL VÖRKER|B1|🤝|She's a social worker.
 teenage pregnancy|tinédzserkori terhesség|TÍNÉJDZS PREGNÖNSZI|B2|🤰|teenage pregnancy rates
 underprivileged|hátrányos helyzetű|ANDERPRIVÖLIDZSD|C1|🏚️|underprivileged children
 youth unemployment|ifjúsági munkanélküliség|JÚTH ANIMPLOJMÖNT|B2|📉|high youth unemployment
+Homelessness is on the rise.|Nő a hajléktalanság.|HÓMLESZNESZ IZ ON DZSÖ RÁJZ|B2|🏕️|Homelessness is on the rise.
+The gap between rich and poor is growing.|Nő a szakadék gazdagok és szegények között.|DZSÖ GEP BITVÍN RICS END PUR IZ GRÓING|B2|📊|The gap between rich and poor is growing.
+We need to tackle poverty.|Fel kell lépnünk a szegénység ellen.|VÍ NÍD TU TEKL POVERTI|C1|🤲|We need to tackle poverty.
 `;

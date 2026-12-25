@@ -71,4 +71,8 @@ phone|telefon|FÓN|A1|📱|on my phone
 video|videó|VIDIÓ|A1|🎥|a funny video
 post a photo|fényképet posztol|PÓSZT Ö FÓTÓ|A1|📸|I post a photo every day.
 text|üzenet|TEKSZT|A1|💬|Send me a text.
+Let's hang out this weekend.|Lógjunk együtt a hétvégén.|LETSZ HENG AUT DZSISZ VÍKEND|B1|🛋️|Let's hang out this weekend.
+I'm meeting some friends for a drink.|Iszom egyet a barátaimmal.|ÁJM MÍTING SZAM FRENDZ FOR Ö DRINK|A2|🍻|I'm meeting some friends for a drink.
+It's been ages!|Ezer éve nem láttalak!|ITSZ BÍN ÉJDZSIZ|B1|🤗|Anna! It's been ages!
+I'm not much of a party person.|Nem vagyok nagy bulizós.|ÁJM NOT MACS OV Ö PÁRTI PÖRSZN|B2|🎉|I'm not much of a party person.
 `;

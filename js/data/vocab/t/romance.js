@@ -65,4 +65,8 @@ online dating|online randizás|ONLÁJN DÉJTING|B1|📱|They met through online 
 romantic comedy|romantikus vígjáték|RÖMENTIK KOMÖDI|A2|🎬|a romantic comedy
 true love|igaz szerelem|TRÚ LAV|A2|❤️|She found true love.
 whirlwind romance|forgószélszerű szerelem|VÖRLVIND RÓMENSZ|C1|🌪️|a whirlwind romance
+It was love at first sight.|Szerelem volt első látásra.|IT VÖZ LAV ET FÖRSZT SZÁJT|B1|😍|It was love at first sight.
+He's head over heels in love.|Fülig szerelmes.|HÍZ HED ÓVER HÍLZ IN LAV|C1|💘|He's head over heels in love.
+Will you marry me?|Hozzám jössz feleségül?|VIL JÚ MERI MÍ|A2|💍|Will you marry me?
+They're made for each other.|Egymásnak teremtették őket.|DZSER MÉJD FOR ÍCS ADZSER|B2|💑|They're made for each other.
 `;

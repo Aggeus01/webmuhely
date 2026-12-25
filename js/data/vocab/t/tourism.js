@@ -68,4 +68,7 @@ holiday resort|üdülőhely|HOLIDÉJ RIZORT|B1|🏖️|a holiday resort
 world heritage site|világörökségi helyszín|VÖRLD HERITIDZS SZÁJT|B2|🏛️|a UNESCO world heritage site
 day trip|egynapos kirándulás|DÉJ TRIP|A2|🚗|a day trip to Vienna
 tourist season|turistaszezon|TURISZT SZÍZÖN|B1|☀️|the tourist season
+It's a real tourist trap.|Igazi turistacsapda.|ITSZ Ö RIÖL TURISZT TREP|B2|🪤|Don't eat there, it's a real tourist trap.
+Where's the tourist information office?|Hol van a turistainformáció?|VERZ DZSÖ TURISZT INFORMÉJSÖN OFISZ|A2|ℹ️|Where's the tourist information office?
+It's a must-see.|Ezt látni kell.|ITSZ Ö MASZT SZÍ|B1|⭐|The castle is a must-see.
 `;

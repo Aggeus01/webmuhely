@@ -62,4 +62,7 @@ snow chains|hólánc|SZNÓ CSÉJNZ|B1|⛓️|Put on snow chains.
 ski pass|síbérlet|SZKÍ PÁSZ|A2|🎿|a weekly ski pass
 ice rink|jégpálya|ÁJSZ RINK|A2|⛸️|Let's go to the ice rink.
 winter coat|téli kabát|VINTER KÓT|A2|🧥|a warm winter coat
+Wrap up warm.|Öltözz fel melegen.|REP AP VORM|B1|🧣|It's cold outside. Wrap up warm.
+The roads are covered in snow.|Hó borítja az utakat.|DZSÖ RÓDZ ÁR KAVERD IN SZNÓ|A2|❄️|The roads are covered in snow.
+Let's build a snowman!|Építsünk hóembert!|LETSZ BILD Ö SZNÓMEN|A2|☃️|Let's build a snowman!
 `;

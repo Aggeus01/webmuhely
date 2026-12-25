@@ -67,4 +67,61 @@ sway|ring, imbolyog|SZVÉJ|B2|🌳|The trees swayed in the wind.
 swing|hintázik|SZVING|A2|🎠|The kids swing in the park.
 waddle|totyog|VODL|C1|🦆|The duck waddled to the pond.
 zigzag|cikcakkban halad|ZIGZEG|B2|〰️|The rabbit zigzagged across the field.
+stride|nagy léptekkel megy|SZTRÁJD|B2|🚶|She strode into the room.
+plod|vánszorog|PLOD|C2|🐢|We plodded through the mud.
+shuffle|csoszog|SAFL|B2|👟|He shuffled to the door.
+totter|tántorog|TOTER|C2|🥴|The old man tottered along.
+sneak|lopakodik|SZNÍK|B2|🥷|He sneaked out of the house.
+prowl|ólálkodik|PRAUL|C2|🐆|A fox prowled the garden.
+dart|cikázik, elsuhan|DÁRT|C1|💨|A cat darted across the road.
+scamper|szaladgál|SZKEMPER|C2|🐿️|The squirrel scampered up the tree.
+scuttle|iszkol|SZKATL|C2|🦀|A crab scuttled away.
+bolt|elrohan, megugrik|BÓLT|C1|🐎|The horse bolted.
+charge|rohamoz|CSÁRDZS|B2|🐂|The bull charged at us.
+hurtle|száguld|HÖRTL|C2|🚀|The train hurtled past.
+zoom|elsuhan, elhúz|ZÚM|B1|🏎️|A car zoomed past.
+whizz|elzúg|VIZ|C1|💨|Bullets whizzed past.
+drift|sodródik|DRIFT|B2|🍃|The boat drifted out to sea.
+hover|lebeg, köröz|HOVER|B2|🚁|A helicopter hovered above.
+soar|szárnyal|SZOR|C1|🦅|An eagle soared above us.
+swoop|lecsap (madár)|SZVÚP|C1|🦅|The owl swooped down.
+plunge|zuhan, belevetik magát|PLANDZS|C1|🤿|He plunged into the water.
+plummet|zuhan|PLAMIT|C1|📉|The plane plummeted.
+topple|felborul|TOPL|C1|🗿|The statue toppled over.
+slither|csúszik (kígyóként)|SZLIDZSER|C2|🐍|The snake slithered away.
+wriggle|fészkelődik, tekereg|RIGL|C1|🪱|The worm wriggled.
+squirm|feszeng|SZKVÖRM|C1|😖|He squirmed with embarrassment.
+writhe|vonaglik|RÁJDZS|C2|😫|She writhed in pain.
+wobble|inog|VOBL|B2|🍮|The table wobbles.
+quiver|remeg|KVIVER|C1|🍃|Her lips quivered.
+tremble|reszket|TREMBL|B2|😨|His hands were trembling.
+shudder|megborzong|SADER|C1|😖|She shuddered at the thought.
+twitch|rángatózik|TVICS|C1|👁️|My eye keeps twitching.
+fidget|izeg-mozog|FIDZSIT|C1|🪑|Stop fidgeting!
+jerk|ránt|DZSÖRK|C1|↩️|He jerked his hand away.
+flinch|összerezzen|FLINCS|C1|😬|She didn't flinch.
+cringe|összerándul (szégyenében)|KRINDZS|C1|😬|I cringe when I see that photo.
+cower|lapul, kushad|KAUER|C2|🙈|The dog cowered in the corner.
+recoil|visszahőköl|RIKOJL|C2|😱|She recoiled in horror.
+lunge|előreugrik|LANDZS|C1|🤺|He lunged at me.
+pounce|ráveti magát|PAUNSZ|C1|🐈|The cat pounced on the mouse.
+bound|szökell|BAUND|C1|🦘|The dog bounded towards us.
+vault|átugrik (kézzel)|VÓLT|C1|🤸|He vaulted over the fence.
+scramble|kapaszkodik, mászik|SZKREMBL|C1|🧗|We scrambled up the rocks.
+scale|megmászik|SZKÉJL|C1|🏔️|to scale a wall
+abseil|ereszkedik (kötélen)|EBSZÉJL|C2|🧗|They abseiled down the cliff.
+wade|gázol (vízben)|VÉJD|B2|🌊|We waded across the river.
+paddle|lubickol, evez|PEDL|B1|🛶|The kids paddled in the sea.
+trek|túrázik (hosszan)|TREK|B2|🥾|We trekked through the jungle.
+hike|túrázik|HÁJK|A2|🥾|We hiked up the mountain.
+roam|kóborol|RÓM|C1|🌍|Wild horses roam the plains.
+meander|kanyarog|MIENDER|C1|〰️|The river meanders through the valley.
+ramble|barangol|REMBL|C1|🥾|We rambled through the hills.
+parade|felvonul|PÖRÉJD|B2|🎺|They paraded through the streets.
+file|libasorban vonul|FÁJL|C2|🚶‍♂️|The students filed into the hall.
+troop|csapatostul megy|TRÚP|C2|👥|The kids trooped out.
+flock|özönlik|FLOK|C1|🐑|Tourists flock to the city.
+swarm|nyüzsög|SZVORM|C1|🐝|Fans swarmed around him.
+throng|tolong|THRONG|C2|👥|Crowds thronged the streets.
+mill around|ténfereg|MIL ÖRAUND|C2|🚶|People milled around outside.
 `;

@@ -142,4 +142,8 @@ secession|elszakadás|SZISZESÖN|C2|✂️|the secession of the south
 statesman|államférfi|SZTÉJTSZMÖN|C2|🎩|a respected statesman
 suffrage|választójog|SZAFRIDZS|C2|🗳️|women's suffrage
 totalitarian|totalitárius|TÓTELITERIÖN|C2|🚫|a totalitarian regime
+Who did you vote for?|Kire szavaztál?|HÚ DID JÚ VÓT FOR|B1|🗳️|Who did you vote for?
+The government has resigned.|A kormány lemondott.|DZSÖ GAVERNMÖNT HEZ RIZÁJND|B2|🏛️|The government has resigned.
+I'm not interested in politics.|Nem érdekel a politika.|ÁJM NOT INTRESZTID IN POLITIKSZ|A2|🤷|I'm not interested in politics.
+It's a political hot potato.|Ez egy kényes politikai kérdés.|ITSZ Ö PÖLITIKL HOT PÖTÉJTÓ|C2|🥔|Immigration is a political hot potato.
 `;

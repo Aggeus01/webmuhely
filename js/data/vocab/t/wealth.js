@@ -65,4 +65,7 @@ trust fund|vagyonkezelői alap|TRASZT FAND|C1|🏦|He lives off a trust fund.
 self-made|saját erejéből gazdag|SZELF MÉJD|B2|💪|a self-made millionaire
 old money|régi pénz (nemesi vagyon)|ÓLD MANI|C1|🏰|They're old money.
 tax haven|adóparadicsom|TEKSZ HÉJVÖN|B2|🏝️|money in a tax haven
+He's rolling in it.|Dúsgazdag.|HÍZ RÓLING IN IT|C1|💰|He's rolling in it.
+They live from hand to mouth.|A napi betevőjükért küzdenek.|DZSÉJ LIV FROM HEND TU MAUTH|C1|🍞|They live from hand to mouth.
+Money can't buy happiness.|A pénz nem boldogít.|MANI KÁNT BÁJ HEPINESZ|B1|💸|Money can't buy happiness.
 `;

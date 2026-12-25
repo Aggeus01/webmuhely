@@ -240,4 +240,42 @@ I can't wait!|Alig várom!|ÁJ KÁNT VÉJT|A2|🤩|We're going to Paris tomorrow
 I was scared to death.|Halálra rémültem.|ÁJ VÖZ SZKERD TU DETH|B2|😱|I was scared to death.
 I'm torn between the two.|Őrlődöm a kettő között.|ÁJM TORN BITVÍN DZSÖ TÚ|C1|⚖️|I'm torn between the two jobs.
 It breaks my heart.|Ez összetöri a szívem.|IT BRÉJKSZ MÁJ HÁRT|B2|💔|It breaks my heart to see him like this.
+gleeful|kárörvendő, vidám|GLÍFUL|C2|😁|a gleeful laugh
+buoyant|derűs, bizakodó|BOJÖNT|C2|🎈|in a buoyant mood
+tranquil|nyugodt, csendes|TRENKVIL|C1|🕊️|a tranquil lake
+disheartened|elkedvetlenedett|DISZHÁRTND|C1|😞|Don't be disheartened.
+desolate|vigasztalan, elhagyatott|DESZÖLÖT|C2|🏜️|She felt desolate.
+bereft|megfosztott, gyászoló|BIREFT|C2|🖤|bereft after her death
+anguished|gyötrődő|ENGVIST|C2|😫|an anguished cry
+inconsolable|vigasztalhatatlan|INKÖNSZÓLÖBL|C2|😭|She was inconsolable.
+jittery|ideges, remegő|DZSITÖRI|C1|😬|I feel jittery before exams.
+edgy|feszült, ideges|EDZSI|C1|😠|He's been edgy all day.
+fraught|feszült (helyzet)|FRÓT|C2|⚡|a fraught meeting
+overwrought|túlfeszített|ÓVERRÓT|C2|😵|She was overwrought.
+frazzled|kimerült, zaklatott|FREZLD|C2|😵‍💫|frazzled parents
+rattled|zaklatott, ideges|RETLD|C1|😧|He was rattled by the question.
+perturbed|nyugtalan|PÖRTÖRBD|C2|😟|She seemed perturbed.
+unnerved|elbizonytalanodott|ANNÖRVD|C2|😨|The silence unnerved him.
+stunned|döbbent|SZTAND|B2|😳|a stunned silence
+nonplussed|zavarba jött|NONPLASZT|C2|😶|He looked nonplussed.
+incensed|feldühödött|INSZENSZT|C2|😡|Residents are incensed.
+seething|forrongó (dühtől)|SZÍDZSING|C2|🌋|He was seething with anger.
+peeved|bosszús|PÍVD|C2|😒|She was a bit peeved.
+miffed|sértődött|MIFT|C2|😤|He was miffed about it.
+put out|megbántott, bosszús|PUT AUT|C1|😕|She felt a bit put out.
+chagrined|bosszús, csalódott|SÖGRIND|C2|😣|He was chagrined to lose.
+contrite|bűnbánó|KÖNTRÁJT|C2|😔|a contrite apology
+rueful|bánatos, szomorkás|RÚFUL|C2|😕|a rueful smile
+besotted|szerelemtől elvakult|BISZOTID|C2|😍|He's besotted with her.
+infatuated|bele van zúgva|INFECSUÉJTID|C1|💘|She's infatuated with him.
+enamoured|elbűvölt, szerelmes|INEMERD|C2|😍|enamoured of the city
+begrudging|irigykedő, kelletlen|BIGRADZSING|C2|😒|begrudging respect
+spiteful|rosszindulatú|SZPÁJTFUL|C1|😈|a spiteful comment
+vindictive|bosszúálló|VINDIKTIV|C1|🗡️|a vindictive ex
+leery|gyanakvó|LÍRI|C2|🤨|leery of strangers
+sceptical|szkeptikus|SZKEPTIKL|B2|🤨|I'm sceptical about it.
+ambivalent|kettős érzésű|EMBIVÖLÖNT|C1|⚖️|I feel ambivalent about moving.
+listless|bágyadt|LISZTLESZ|C1|🥱|She felt listless.
+weary|fáradt, megfáradt|VÍRI|C1|😩|a weary traveller
+world-weary|életunt|VÖRLD VÍRI|C2|🥀|a world-weary detective
 `;

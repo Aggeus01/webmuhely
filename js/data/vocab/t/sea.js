@@ -66,4 +66,7 @@ open sea|nyílt tenger|ÓPÖN SZÍ|B1|🛳️|on the open sea
 coral|korall|KORÖL|A2|🪸|colourful coral
 ocean liner|óceánjáró|ÓSÖN LÁJNER|B2|🚢|a huge ocean liner
 seaside|tengerpart|SZÍSZÁJD|A2|🏖️|a day at the seaside
+The sea is rough today.|Ma viharos a tenger.|DZSÖ SZÍ IZ RAF TUDÉJ|B1|🌊|The sea is rough today.
+I get seasick.|Tengeribeteg leszek.|ÁJ GET SZÍSZIK|B1|🤢|I don't like boats, I get seasick.
+The tide is coming in.|Jön a dagály.|DZSÖ TÁJD IZ KAMING IN|B2|🌊|Move the towels, the tide is coming in.
 `;

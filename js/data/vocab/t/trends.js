@@ -64,4 +64,7 @@ new|új|NJÚ|A1|✨|new phones
 year|év|JÍR|A1|📅|every year
 more and more|egyre több|MÓR END MÓR|A1|📈|more and more people
 first|első|FÖRSZT|A1|🥇|first place
+It's all the rage.|Ez most a nagy divat.|ITSZ ÓL DZSÖ RÉJDZS|C1|🔥|These sneakers are all the rage.
+It's just a passing fad.|Ez csak múló hóbort.|ITSZ DZSASZT Ö PÁSZING FED|C1|💨|It's just a passing fad.
+Everyone's talking about it.|Mindenki erről beszél.|EVRIVANZ TÓKING ÖBAUT IT|A2|🗣️|Have you seen the new series? Everyone's talking about it.
 `;

@@ -65,4 +65,7 @@ right to privacy|magánélethez való jog|RÁJT TU PRIVÖSZI|B2|🔒|the right t
 child labour|gyerekmunka|CSÁJLD LÉJBER|B2|🧒|Child labour is illegal.
 equal pay|egyenlő bérezés|ÍKVÖL PÉJ|B1|⚖️|equal pay for women
 freedom of the press|sajtószabadság|FRÍDÖM OV DZÖ PRESZ|B2|📰|freedom of the press
+Everyone has the right to vote.|Mindenkinek joga van szavazni.|EVRIVAN HEZ DZSÖ RÁJT TU VÓT|B1|🗳️|Everyone has the right to vote.
+It's a basic human right.|Ez alapvető emberi jog.|ITSZ Ö BÉJSZIK HJÚMÖN RÁJT|B2|✊|Clean water is a basic human right.
+Women fought for equal pay.|A nők harcoltak az egyenlő bérért.|VIMIN FÓT FOR ÍKVÖL PÉJ|B2|⚖️|Women fought for equal pay.
 `;
