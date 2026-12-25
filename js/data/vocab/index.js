@@ -506,6 +506,18 @@ export const VOCAB_GROUPS = [
         { id: 'worldfestivals', name: 'A világ ünnepei', emoji: '🪔' },
         { id: 'anniversaries', name: 'Évfordulók, köszöntők', emoji: '🥂' },
     ] },
+    { group: 'Érzelmek részletesen', items: [
+        { id: 'anger', name: 'Düh, bosszúság', emoji: '😠' },
+        { id: 'fear', name: 'Félelem, aggodalom', emoji: '😨' },
+        { id: 'happiness', name: 'Öröm, boldogság', emoji: '😄' },
+        { id: 'sadness', name: 'Szomorúság', emoji: '😢' },
+        { id: 'surprise', name: 'Meglepetés, csodálkozás', emoji: '😲' },
+        { id: 'jealousy', name: 'Féltékenység, irigység', emoji: '💚' },
+        { id: 'confidence', name: 'Önbizalom, szégyenlősség', emoji: '💪' },
+        { id: 'stress', name: 'Stressz, kiégés', emoji: '🤯' },
+        { id: 'boredom', name: 'Unalom, motiváció', emoji: '🥱' },
+        { id: 'gratitude', name: 'Hála, megbecsülés', emoji: '🙏' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
