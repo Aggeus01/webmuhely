@@ -67,4 +67,36 @@ ten|tíz|TEN|A1|🔟|ten minus five
 hundred|száz|HANDRÖD|A1|💯|a hundred
 count|számol|KAUNT|A1|🧮|Count to ten.
 three|három|THRÍ|A1|3️⃣|three plus three
+difference|különbség|DIFRÖNSZ|A2|➖|The difference between 10 and 7 is 3.
+product|szorzat|PRODAKT|B2|✖️|The product of 3 and 4 is 12.
+remainder|maradék|RIMÉJNDER|B2|➗|10 divided by 3 is 3, remainder 1.
+ratio|arány|RÉJSIÓ|B2|⚖️|a ratio of 2 to 1
+proportion|arány(osság)|PRÖPORSÖN|B2|📊|a large proportion
+mean|átlag (számtani)|MÍN|B2|📊|the mean value
+range|terjedelem|RÉJNDZS|B2|↔️|the range of the data
+odd number|páratlan szám|OD NAMBER|A2|1️⃣|7 is an odd number.
+even number|páros szám|ÍVÖN NAMBER|A2|2️⃣|8 is an even number.
+prime number|prímszám|PRÁJM NAMBER|B1|🔢|13 is a prime number.
+cube root|köbgyök|KJÚB RÚT|B2|∛|the cube root of 27
+to the power of|hatványon|TU DZÖ PAUER OV|B2|⁴|2 to the power of 4 is 16.
+squared|négyzeten|SZKVERD|B1|²|5 squared is 25.
+cubed|köbön|KJÚBD|B2|³|2 cubed is 8.
+trigonometry|trigonometria|TRIGÖNOMÖTRI|C1|📐|sine and cosine in trigonometry
+statistics|statisztika|SZTÖTISZTIKSZ|B2|📊|I study statistics.
+axis|tengely|EKSZISZ|B2|📈|the x-axis
+coordinate|koordináta|KÓORDINÖT|B2|📍|the coordinates of the point
+perimeter|kerület|PÖRIMITER|B2|⬜|the perimeter of the square
+circumference|kerület (köré)|SZÖRKAMFÖRÖNSZ|C1|⭕|the circumference of a circle
+radius|sugár|RÉJDIÖSZ|B2|📏|the radius of the circle
+parallel|párhuzamos|PERÖLEL|B2|⏸️|parallel lines
+perpendicular|merőleges|PÖRPÖNDIKJULER|C1|⊥|perpendicular lines
+vertical|függőleges|VÖRTIKL|B1|↕️|a vertical line
+horizontal|vízszintes|HORIZONTL|B1|↔️|a horizontal line
+numerator|számláló|NJÚMÖRÉJTER|C1|🔢|the numerator of a fraction
+denominator|nevező|DINOMINÉJTER|C1|🔢|the denominator of a fraction
+digit|számjegy|DIDZSIT|B1|🔢|a four-digit number
+negative number|negatív szám|NEGÖTIV NAMBER|B1|➖|-5 is a negative number.
+infinity|végtelen|INFINITI|B2|♾️|to infinity
+solve|megold|SZOLV|A2|🧩|Solve the equation.
+theorem|tétel|THÍÖRÖM|C1|📜|Pythagoras' theorem
 `;

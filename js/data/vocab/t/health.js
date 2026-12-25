@@ -184,4 +184,44 @@ bacteria|baktériumok|BEKTÍRIÖ|B1|🦠|harmful bacteria
 inflamed|gyulladt|INFLÉJMD|B2|🔴|an inflamed knee
 itchy|viszkető|ICSI|B1|🦟|itchy skin
 numb|zsibbadt|NAM|B2|🥶|My fingers are numb.
+CPR|újraélesztés|SZÍ PÍ ÁR|B2|❤️‍🩹|She gave him CPR.
+recovery position|stabil oldalfekvés|RIKAVÖRI PÖZISÖN|C1|🧍|Put him in the recovery position.
+defibrillator|defibrillátor|DÍFIBRILÉJTER|C1|⚡|a defibrillator at the station
+A&E|sürgősségi osztály|ÉJ END Í|B2|🚑|We spent the night in A&E.
+intensive care|intenzív osztály|INTENSZIV KER|B2|🏥|He's in intensive care.
+anaesthetist|aneszteziológus|ÖNÍSZTHÖTISZT|C1|💉|the anaesthetist
+dermatologist|bőrgyógyász|DÖRMÖTOLÖDZSISZT|B2|🧴|see a dermatologist
+cardiologist|kardiológus|KÁRDIOLÖDZSISZT|B2|❤️|a heart specialist, a cardiologist
+paediatrician|gyermekorvos|PÍDIÖTRISÖN|B2|🧒|the children's paediatrician
+psychiatrist|pszichiáter|SZÁJKÁJÖTRISZT|B2|🧠|She sees a psychiatrist.
+dietitian|dietetikus|DÁJÖTISÖN|C1|🥗|advice from a dietitian
+acupuncture|akupunktúra|EKJUPANKCSER|B2|📍|acupuncture for back pain
+herbal remedy|gyógynövényes szer|HÖRBL REMÖDI|B2|🌿|a herbal remedy
+vitamins|vitaminok|VITÖMINZ|A2|💊|Take your vitamins.
+supplements|étrend-kiegészítők|SZAPLIMÖNTSZ|B2|💊|vitamin supplements
+screening|szűrés|SZKRÍNING|B2|🩺|cancer screening
+ultrasound|ultrahang|ALTRÖSZAUND|B2|🖥️|an ultrasound scan
+blood donor|véradó|BLAD DÓNER|B1|🩸|I'm a blood donor.
+organ donor|szervdonor|ORGÖN DÓNER|B2|🫀|Become an organ donor.
+chemotherapy|kemoterápia|KÍMÓTHERÖPI|B2|💉|a course of chemotherapy
+tumour|daganat|TJÚMER|B2|🎗️|a brain tumour
+leukaemia|leukémia|LÚKÍMIÖ|C1|🩸|She has leukaemia.
+dementia|demencia|DIMENSÖ|B2|🧠|My grandpa has dementia.
+epilepsy|epilepszia|EPILEPSZI|B2|⚡|He has epilepsy.
+autism|autizmus|ÓTIZM|B2|🧩|a child with autism
+dyslexia|diszlexia|DISZLEKSZIÖ|B2|📖|She has dyslexia.
+malnutrition|alultápláltság|MELNJÚTRISÖN|C1|🍽️|children suffering from malnutrition
+dehydration|kiszáradás|DÍHÁJDRÉJSÖN|B2|💧|Drink water to avoid dehydration.
+hypothermia|kihűlés|HÁJPÖTHÖRMIÖ|C1|🥶|suffering from hypothermia
+heatstroke|hőguta|HÍTSZTRÓK|B2|🥵|He got heatstroke.
+jet lag|időeltolódás okozta fáradtság|DZSET LEG|B1|✈️|I've got terrible jet lag.
+hangover|másnaposság|HENGÓVER|B1|🤕|a bad hangover
+burnout|kiégés|BÖRNAUT|B2|🔥|suffering from burnout
+panic attack|pánikroham|PENIK ÖTEK|B2|😰|She had a panic attack.
+eating disorder|evészavar|ÍTING DISZORDER|B2|🍽️|treatment for an eating disorder
+addiction|függőség|ÖDIKSÖN|B2|⛓️|drug addiction
+rehab|elvonókúra|RÍHEB|B2|🏥|He's in rehab.
+booster jab|emlékeztető oltás|BÚSZTER DZSEB|B2|💉|Get your booster jab.
+overdose|túladagolás|ÓVERDÓSZ|B2|💊|a drug overdose
+placebo|placebo|PLÖSZÍBÓ|C1|💊|the placebo effect
 `;
