@@ -55,4 +55,29 @@ test|teszt|TESZT|A1|📝|We have a test today.
 idea|ötlet|ÁJDÍÖ|A1|💡|That's a good idea.
 true|igaz|TRÚ|A1|✅|Is it true?
 false|hamis|FÓLSZ|A1|❌|True or false?
+abstract|kivonat, absztrakt|EBSZTREKT|B2|📄|Read the abstract first.
+appendix|függelék|ÖPENDIKSZ|B2|📎|See the appendix for the data.
+argument|érv|ÁRGJUMÖNT|B1|🗣️|a strong argument
+assignment|beadandó feladat|ÖSZÁJNMÖNT|B1|📝|The assignment is due on Friday.
+bias|elfogultság|BÁJÖSZ|B2|⚖️|The study shows a clear bias.
+case study|esettanulmány|KÉJSZ SZTADI|B2|📂|a case study of three schools
+claim|állítás|KLÉJM|B1|💬|There is no evidence for this claim.
+coherent|összefüggő|KÓHÍRÖNT|C1|🔗|a coherent argument
+criteria|kritériumok|KRÁJTÍRIÖ|B2|✅|the criteria for success
+deadline|határidő|DEDLÁJN|B1|⏰|The deadline is Monday.
+draft|vázlat|DRÁFT|B1|✏️|the first draft of my essay
+findings|eredmények|FÁJNDINGZ|B2|🔎|The findings were surprising.
+footnote|lábjegyzet|FUTNÓT|B2|🔢|Add a footnote here.
+literature review|szakirodalmi áttekintés|LITRÖCSER RIVJÚ|C1|📚|Start with a literature review.
+objective|célkitűzés|ÖBDZSEKTIV|B2|🎯|the main objective of the study
+outline|vázlat, felvázol|AUTLÁJN|B1|🗒️|Outline your main points.
+participant|résztvevő|PÁRTISZIPÖNT|B2|🙋|There were 200 participants.
+qualitative|minőségi|KVOLITÖTIV|C1|📊|qualitative research
+quantitative|mennyiségi|KVONTITÖTIV|C1|🔢|quantitative data
+questionnaire|kérdőív|KVESCSÖNER|B1|📋|Fill in the questionnaire.
+quotation|idézet|KVÓTÉJSÖN|B1|❝|Start with a quotation.
+reference|hivatkozás|REFÖRÖNSZ|B1|📚|Add the references at the end.
+sample size|mintanagyság|SZÁMPL SZÁJZ|C1|👥|The sample size was too small.
+summary|összefoglaló|SZAMÖRI|A2|📝|Write a short summary.
+thesis statement|tézismondat|THÍSZISZ SZTÉJTMÖNT|C1|🎯|Your thesis statement is unclear.
 `;

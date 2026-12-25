@@ -51,4 +51,22 @@ Is this register appropriate?|Megfelelő ez a stílusréteg?|IZ DZISZ REDZSISZTE
 Can you think of a counterexample?|Tudsz ellenpéldát mondani?|KEN JU TINK OV Ö KAUNTERIGZÁMPL|C1|🔄|Can you think of a counterexample?
 I'd like to build on what Anna said.|Szeretnék Anna gondolatára építeni.|ÁJD LÁJK TU BILD ON VOT ENÖ SZED|C1|🧱|I'd like to build on what Anna said.
 To play devil's advocate, ...|Hogy az ördög ügyvédje legyek ...|TU PLÉJ DEVLZ EDVÖKÖT|C1|😈|To play devil's advocate, maybe homework is useful.
+Can you show me?|Megmutatnád?|KEN JU SÓ MÍ|A2|👉|I don't get it. Can you show me?
+Whose turn is it?|Ki jön?|HÚZ TÖRN IZ IT|A2|🔄|Whose turn is it?
+Sorry I'm late.|Bocsánat a késésért.|SZORI ÁJM LÉJT|A2|⏰|Sorry I'm late. The bus was slow.
+Can I sit next to Anna?|Ülhetek Anna mellé?|KEN ÁJ SZIT NEKSZT TU ENÖ|A2|🪑|Can I sit next to Anna?
+What's the homework?|Mi a házi feladat?|VOTSZ DZÖ HÓMVÖRK|A2|📝|What's the homework for Friday?
+Can you check my answers?|Ellenőriznéd a válaszaimat?|KEN JU CSEK MÁJ ÁNSZERZ|A2|✅|Can you check my answers?
+I need more time.|Több idő kell.|ÁJ NÍD MÓR TÁJM|A2|⏳|Sorry, I need more time.
+Shall I read it aloud?|Felolvassam?|SEL ÁJ RÍD IT ÖLAUD|B1|📖|Shall I read it aloud?
+Is it countable or uncountable?|Megszámlálható vagy megszámlálhatatlan?|IZ IT KAUNTÖBL OR ANKAUNTÖBL|B1|🔢|Is "advice" countable or uncountable?
+What tense is this?|Milyen igeidő ez?|VOT TENSZ IZ DZISZ|B1|⏱️|What tense is this?
+Could you correct my mistakes?|Kijavítanád a hibáimat?|KUD JU KÖREKT MÁJ MISZTÉJKSZ|B1|✏️|Could you correct my mistakes?
+Can we have a break?|Tarthatunk szünetet?|KEN VÍ HEV Ö BRÉJK|A2|☕|Can we have a break?
+Turn over the page.|Lapozz.|TÖRN ÓVER DZÖ PÉJDZS|A2|📄|Turn over the page.
+Check with your partner.|Ellenőrizd a pároddal.|CSEK VIDZ JOR PÁRTNER|A2|👥|Check with your partner.
+Hands up!|Kezeket fel!|HENDZ AP|A2|🙋|Who knows? Hands up!
+Is this right or wrong?|Ez jó vagy rossz?|IZ DZISZ RÁJT OR RONG|A2|❓|Is this right or wrong?
+What's the opposite of ...?|Mi az ellentéte ...?|VOTSZ DZI OPÖZIT OV|A2|↔️|What's the opposite of "hot"?
+Can you give us a hint?|Adnál egy tippet?|KEN JU GIV ASZ Ö HINT|B1|💡|It's hard. Can you give us a hint?
 `;

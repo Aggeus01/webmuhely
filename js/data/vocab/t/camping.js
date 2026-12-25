@@ -56,4 +56,12 @@ star|csillag|SZTÁR|A1|⭐|Look at the stars!
 lake|tó|LÉJK|A1|🏞️|We swim in the lake.
 cold|hideg|KÓLD|A1|🥶|The night is cold.
 sun|nap|SZAN|A1|☀️|The sun is hot.
+camp bed|tábori ágy|KEMP BED|B1|🛏️|I slept on a camp bed.
+campfire song|tábortűzi dal|KEMPFÁJER SZONG|A2|🎶|We sang campfire songs.
+cool box|hűtőtáska|KÚL BOKSZ|A2|🧊|Put the drinks in the cool box.
+mallet|kalapács (sátorhoz)|MELIT|B2|🔨|Hit the pegs with a mallet.
+penknife|zsebkés|PENNÁJF|B1|🔪|a penknife
+rucksack|hátizsák|RAKSZEK|A2|🎒|a heavy rucksack
+sleeping mat|polifoam|SZLÍPING MET|B1|🛏️|a sleeping mat
+tent pole|sátorrúd|TENT PÓL|B1|⛺|a broken tent pole
 `;

@@ -62,4 +62,16 @@ grey|ősz (haj)|GRÉJ|A1|🩶|My grandpa has grey hair.
 slow|lassú|SZLÓ|A1|🐢|He walks slow.
 eighty|nyolcvan|ÉJTI|A1|8️⃣|My grandma is eighty.
 family|család|FEMILI|A1|👪|a big family
+age gap|korkülönbség|ÉJDZS GEP|B2|↔️|There's a big age gap between them.
+anti-ageing|öregedésgátló|ENTI ÉJDZSING|B2|🧴|anti-ageing cream
+bucket list|bakancslista|BAKIT LISZT|B2|📝|Skydiving is on my bucket list.
+elderly care|idősgondozás|ELDERLI KER|B2|🤲|Elderly care is expensive.
+great-grandmother|dédnagymama|GRÉJT GRENMADZER|A2|👵|My great-grandmother is 95.
+hearing loss|halláscsökkenés|HÍRING LOSZ|B2|👂|age-related hearing loss
+mature|érett|MÖCSÚR|B1|🧑|She's very mature for her age.
+midlife crisis|kapuzárási pánik|MIDLÁJF KRÁJSZISZ|B2|🏍️|He bought a motorbike. Midlife crisis?
+retirement age|nyugdíjkorhatár|RITÁJERMÖNT ÉJDZS|B2|🎂|The retirement age is 65.
+silver surfer|internetező idős ember|SZILVER SZÖRFER|C1|💻|My grandma is a silver surfer.
+teenager|tinédzser|TÍNÉJDZSER|A2|🧑|a teenager of fifteen
+wise|bölcs|VÁJZ|B1|🦉|a wise old woman
 `;

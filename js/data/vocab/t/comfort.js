@@ -50,4 +50,24 @@ Get well soon!|Jobbulást!|GET VEL SZÚN|A1|💐|Get well soon!
 Don't be sad.|Ne légy szomorú.|DÓNT BÍ SZED|A1|🙂|Don't be sad. I'm here.
 Have a hug.|Ölelj meg.|HEV Ö HAG|A1|🤗|Come here, have a hug.
 I'm sorry.|Sajnálom.|ÁJM SZORI|A1|😔|I'm sorry, Anna.
+Everything will be fine.|Minden rendben lesz.|EVRITHING VIL BÍ FÁJN|A2|🌈|Don't cry. Everything will be fine.
+I'm here if you need me.|Itt vagyok, ha kellek.|ÁJM HÍR IF JU NÍD MÍ|B1|🫂|Call me. I'm here if you need me.
+Take a deep breath.|Vegyél egy mély levegőt.|TÉJK Ö DÍP BRETH|A2|😮‍💨|Take a deep breath and relax.
+Sit down for a minute.|Ülj le egy percre.|SZIT DAUN FOR Ö MINIT|A2|🪑|You look pale. Sit down for a minute.
+It's not the end of the world.|Nem dől össze a világ.|ITSZ NOT DZI END OV DZÖ VÖRLD|B1|🌍|You failed? It's not the end of the world.
+You'll get through this.|Túl leszel rajta.|JUL GET THRÚ DZISZ|B1|💪|It's hard, but you'll get through this.
+It's OK to cry.|Nyugodtan sírj.|ITSZ ÓKÉJ TU KRÁJ|A2|😢|It's OK to cry.
+I believe in you.|Hiszek benned.|ÁJ BILÍV IN JU|A2|⭐|You can do it. I believe in you.
+I'm always here for you.|Mindig számíthatsz rám.|ÁJM ÓLVÉJZ HÍR FOR JU|A2|🤝|Remember, I'm always here for you.
+Let me know how I can help.|Szólj, miben segíthetek.|LET MÍ NÓ HAU ÁJ KEN HELP|B1|🙋|Let me know how I can help.
+Don't blame yourself.|Ne hibáztasd magad.|DÓNT BLÉJM JORSZELF|B1|💛|Don't blame yourself. It was an accident.
+There's no rush.|Nem sürgős.|DZERZ NÓ RAS|B1|⏳|Take your time. There's no rush.
+That sounds really tough.|Ez nagyon nehéznek hangzik.|DZET SZAUNDZ RÍLI TAF|B2|😔|That sounds really tough.
+You're doing great.|Remekül csinálod.|JUR DÚING GRÉJT|A2|👏|Keep going. You're doing great.
+It'll be over soon.|Hamarosan vége lesz.|ITL BÍ ÓVER SZÚN|A2|⌛|Don't worry, it'll be over soon.
+Lean on me.|Támaszkodj rám.|LÍN ON MÍ|B2|🤲|Lean on me when you're not strong.
+Every cloud has a silver lining.|Minden rosszban van valami jó.|EVRI KLAUD HEZ Ö SZILVER LÁJNING|B2|🌥️|You lost your job, but every cloud has a silver lining.
+You've got this!|Menni fog!|JUV GOT DZISZ|B1|💪|Exam tomorrow? You've got this!
+I'm sending you a big hug.|Küldök egy nagy ölelést.|ÁJM SZENDING JU Ö BIG HAG|A2|🤗|I'm sending you a big hug.
+Things happen.|Megesik.|THINGZ HEPÖN|B1|🤷|Don't worry, things happen.
 `;

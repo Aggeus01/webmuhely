@@ -41,4 +41,17 @@ contribute|hozzájárul|KÖNTRIBJÚT|B2|🤝|Everyone contributed to the project
 obtain|megszerez|ÖBTÉJN|B2|📜|You need to obtain a visa.
 pursue|űz, folytat|PÖRSZJÚ|B2|🏃|She wants to pursue a career in law.
 resolve|megold, elhatároz|RIZOLV|B2|✅|We need to resolve this problem.
+advocate|támogat, kiáll|EDVÖKÉJT|C1|📢|She advocates equal pay.
+bolster|megerősít|BÓLSZTER|C1|🛡️|to bolster confidence
+circumvent|megkerül|SZÖRKÖMVENT|C1|↪️|to circumvent the rules
+consolidate|megszilárdít|KÖNSZOLIDÉJT|C1|🧱|to consolidate power
+curtail|korlátoz|KÖRTÉJL|C1|✂️|to curtail spending
+discern|kivesz, megkülönböztet|DISZÖRN|C1|👁️|I could discern a shape.
+elicit|kivált (választ)|ILISZIT|C1|💬|to elicit a response
+exacerbate|súlyosbít|IGZESZÖRBÉJT|C1|🔥|to exacerbate the problem
+mitigate|enyhít|MITIGÉJT|C1|🩹|to mitigate the risk
+reconcile|összeegyeztet|REKÖNSZÁJL|C1|🤝|to reconcile two views
+substantiate|alátámaszt|SZÖBSZTENSIÉJT|C1|📑|to substantiate a claim
+surpass|felülmúl|SZÖRPÁSZ|C1|🏆|to surpass expectations
+underpin|alátámaszt|ANDERPIN|C1|🧱|Research underpins the theory.
 `;

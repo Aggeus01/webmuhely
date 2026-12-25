@@ -56,4 +56,24 @@ radio|rádió|RÉJDIÓ|A1|📻|an advert on the radio
 picture|kép|PIKCSER|A1|🖼️|a picture of a car
 sign|tábla, felirat|SZÁJN|A1|🪧|a big sign
 happy|boldog|HEPI|A1|😀|Happy customers!
+advertiser|hirdető|EDVÖRTÁJZER|B2|📢|Advertisers target young people.
+banner ad|reklámcsík|BENER ED|B1|🖥️|I hate banner ads.
+brand ambassador|márkanagykövet|BREND EMBESZÖDER|B2|🤝|She's a brand ambassador for Nike.
+campaign|kampány|KEMPÉJN|B1|📣|a new advertising campaign
+claim|állítás|KLÉJM|B2|💬|false claims in adverts
+eye-catching|szemet gyönyörködtető, figyelemfelkeltő|ÁJ KECSING|B2|👀|an eye-catching poster
+flyer|szórólap|FLÁJER|A2|📄|They handed out flyers.
+gimmick|reklámfogás|GIMIK|C1|🎪|It's just a marketing gimmick.
+hype|felhajtás|HÁJP|B2|🔥|There's a lot of hype about the new phone.
+launch|bevezet (terméket)|LÓNCS|B1|🚀|They launched a new product.
+mascot|kabala|MESZKÖT|B1|🐻|the company mascot
+market research|piackutatás|MÁRKIT RISZÖRCS|B2|📊|We did some market research.
+promote|reklámoz|PRÖMÓT|B1|📢|They promote it on TV.
+promotion|akció, promóció|PRÖMÓSÖN|B1|🏷️|a special promotion
+rebrand|arculatot vált|RÍBREND|C1|🔄|The company rebranded last year.
+target|célcsoport, célba vesz|TÁRGIT|B1|🎯|They target teenagers.
+testimonial|ajánlás (vásárlói)|TESZTIMÓNIÖL|C1|💬|customer testimonials
+viral|virális|VÁJRÖL|B2|📈|The advert went viral.
+unique selling point|egyedi előny|JUNÍK SZELING POJNT|C1|⭐|What's your unique selling point?
+word of mouth|szájreklám|VÖRD OV MAUTH|B2|🗣️|Most customers come by word of mouth.
 `;

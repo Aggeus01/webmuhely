@@ -44,4 +44,24 @@ thereby|ezáltal|DZERBÁJ|B2|🔗|He trained daily, thereby improving his time.
 inasmuch as|amennyiben|INÖZMACS EZ|C1|🔗|He is guilty inasmuch as he knew about it.
 insofar as|amennyiben|INSZÓFÁR EZ|C1|🔗|I'll help insofar as I can.
 whilst|míg, miközben|VÁJLSZT|C1|⏳|Whilst I understand, I cannot agree.
+in the event that|abban az esetben, ha|IN DZI IVENT DZET|C1|⚠️|In the event that you are late, call us.
+on account of|miatt|ON ÖKAUNT OV|C1|📋|The match was cancelled on account of rain.
+owing to|miatt, következtében|ÓING TU|C1|➡️|Owing to the strike, trains are delayed.
+in order to|azért, hogy|IN ORDER TU|B2|🎯|I left early in order to catch the train.
+so as to|azért, hogy|SZÓ EZ TU|B2|🎯|We whispered so as not to wake him.
+by contrast|ezzel szemben|BÁJ KONTRÁSZT|C1|↔️|By contrast, the north is dry.
+that said|ennek ellenére|DZET SZED|C1|💬|It's expensive. That said, it's worth it.
+having said that|ezzel együtt|HEVING SZED DZET|C1|💬|Having said that, I still like him.
+to that end|e célból|TU DZET END|C1|🎯|We want to grow. To that end, we're hiring.
+in essence|lényegében|IN ESZÖNSZ|C1|💎|In essence, the plan is simple.
+first and foremost|mindenekelőtt|FÖRSZT END FORMÓSZT|C1|1️⃣|First and foremost, safety matters.
+by and large|nagyjából|BÁJ END LÁRDZS|C1|🌍|By and large, people are kind.
+not only ... but also|nemcsak ..., hanem ... is|NOT ÓNLI ... BAT ÓLSZÓ|B2|➕|She's not only clever but also kind.
+as long as|amíg, feltéve, hogy|EZ LONG EZ|B1|⏳|You can go as long as you're back by ten.
+even though|habár|ÍVN DZÓ|B1|🔄|Even though it rained, we went out.
+regardless of|függetlenül|RIGÁRDLESZ OV|C1|🤷|regardless of the cost
+in view of|tekintettel|IN VJÚ OV|C1|👁️|In view of the weather, we stayed home.
+as opposed to|szemben vmivel|EZ ÖPÓZD TU|C1|↔️|cats as opposed to dogs
+lest|nehogy|LESZT|C1|⚠️|He hid lest they see him.
+granted|igaz, elismerem|GRÁNTID|C1|👍|Granted, it's not perfect.
 `;

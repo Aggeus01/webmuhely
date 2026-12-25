@@ -51,4 +51,15 @@ bread and milk|kenyér és tej|BRED END MILK|A1|🥛|I buy bread and milk.
 left and right|balra és jobbra|LEFT END RÁJT|A1|↔️|Look left and right.
 big and small|nagy és kicsi|BIG END SZMÓL|A1|🐘|big and small animals
 tea or coffee|tea vagy kávé|TÍ OR KOFI|A1|☕|Tea or coffee?
+time and again|újra meg újra|TÁJM END ÖGEN|B2|🔁|I told him time and again.
+alive and kicking|életerős|ÖLÁJV END KIKING|B2|💪|My grandpa is alive and kicking.
+short and sweet|rövid és velős|SÓRT END SZVÍT|B2|🍬|Keep it short and sweet.
+song and dance|felhajtás|SZONG END DÁNSZ|C1|💃|He made a song and dance about it.
+far and wide|széles körben|FÁR END VÁJD|B2|🌍|People came from far and wide.
+heart and soul|szívvel-lélekkel|HÁRT END SZÓL|B2|❤️|She put her heart and soul into it.
+fair and square|becsületesen|FER END SZKVER|B2|⚖️|We won fair and square.
+black and blue|kék-zöld (ütéstől)|BLEK END BLÚ|B2|🤕|He was black and blue after the fall.
+over and over|újra meg újra|ÓVER END ÓVER|B1|🔁|I read it over and over.
+rise and shine|kelj fel|RÁJZ END SÁJN|B1|🌅|Rise and shine! It's eight o'clock.
+peace and love|béke és szeretet|PÍSZ END LAV|A2|☮️|peace and love
 `;

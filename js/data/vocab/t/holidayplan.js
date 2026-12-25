@@ -50,4 +50,16 @@ In July.|Júliusban.|IN DZSULÁJ|A1|☀️|We go in July.
 With my family.|A családommal.|VIDZ MÁJ FEMILI|A1|👪|I go with my family.
 By train.|Vonattal.|BÁJ TRÉJN|A1|🚆|We go by train.
 I love Italy.|Imádom Olaszországot.|ÁJ LAV ITÖLI|A1|🇮🇹|I love Italy.
+Have you booked anything yet?|Foglaltál már valamit?|HEV JU BUKT ENITHING JET|B1|📅|Have you booked anything yet?
+It's within our budget.|Belefér a költségvetésünkbe.|ITSZ VIDZIN AUER BADZSIT|B2|💰|The hotel is within our budget.
+We'd rather stay somewhere quiet.|Inkább csendes helyen maradnánk.|VÍD RÁDZER SZTÉJ SZAMVER KVÁJÖT|B1|🤫|We'd rather stay somewhere quiet.
+Let's compare prices.|Hasonlítsuk össze az árakat.|LETSZ KÖMPER PRÁJSZIZ|A2|⚖️|Let's compare prices online.
+Is breakfast included?|Benne van a reggeli?|IZ BREKFÖSZT INKLÚDID|A2|🍳|Is breakfast included?
+We want to see the sights.|Meg akarjuk nézni a látnivalókat.|VÍ VONT TU SZÍ DZÖ SZÁJTSZ|A2|🏛️|We want to see the sights.
+How long are you going for?|Mennyi időre mentek?|HAU LONG ÁR JU GÓING FOR|A2|⏳|How long are you going for?
+We'll travel light.|Kevés csomaggal utazunk.|VÍL TREVL LÁJT|B2|🎒|We'll travel light this time.
+I need to renew my passport.|Meg kell újítanom az útlevelem.|ÁJ NÍD TU RINJÚ MÁJ PÁSZPORT|B1|🛂|I need to renew my passport.
+Shall we hire a car?|Béreljünk autót?|SEL VÍ HÁJER Ö KÁR|B1|🚗|Shall we hire a car?
+half board|félpanzió|HÁF BORD|B1|🍽️|half board, please
+travel agency|utazási iroda|TREVL ÉJDZSÖNSZI|A2|🧳|We booked at a travel agency.
 `;

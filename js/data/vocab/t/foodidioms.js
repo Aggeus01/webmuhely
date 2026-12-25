@@ -42,4 +42,22 @@ apple of my eye|a szemem fénye|EPL OV MÁJ ÁJ|A2|🍎|My grandson is the apple
 as easy as ABC|pofonegyszerű|EZ ÍZI EZ É BÍ SZÍ|A2|🔤|This game is as easy as ABC.
 cheesy smile|erőltetett mosoly|CSÍZI SZMÁJL|A2|😁|Give me a big cheesy smile for the photo!
 bite off more than you can chew|túl nagy fába vágja a fejszéjét|BÁJT OF MÓR DZEN JU KEN CSÚ|B2|😵|I bit off more than I could chew with this project.
+a recipe for disaster|biztos kudarc|Ö RESZIPI FOR DIZÁSZTER|B2|💥|No plan? That's a recipe for disaster.
+bear fruit|meghozza gyümölcsét|BER FRÚT|C1|🍎|Our hard work bore fruit.
+bread winner|kenyérkereső|BRED VINER|B2|🍞|She's the bread winner in the family.
+cheap as chips|nagyon olcsó|CSÍP EZ CSIPSZ|B2|🍟|These shoes were cheap as chips.
+chew the fat|beszélget, trécsel|CSÚ DZÖ FET|C1|💬|We sat and chewed the fat.
+cream of the crop|a legjava|KRÍM OV DZÖ KROP|C1|🏆|These students are the cream of the crop.
+have your cake and eat it|a kecske is jóllakik, a káposzta is megmarad|HEV JOR KÉJK END ÍT IT|C1|🍰|You can't have your cake and eat it.
+in a nutshell|dióhéjban|IN Ö NATSEL|B2|🥜|In a nutshell, we need more money.
+life is just a bowl of cherries|az élet habostorta|LÁJF IZ DZSASZT Ö BÓL OV CSERIZ|C1|🍒|Life isn't always a bowl of cherries.
+not worth a bean|egy fabatkát sem ér|NOT VÖRTH Ö BÍN|C1|🫘|That old car is not worth a bean.
+out to lunch|elszállt, nincs magánál|AUT TU LANCS|C1|🥪|Sorry, I was out to lunch for a moment.
+put all your eggs in one basket|mindent egy lapra tesz fel|PUT ÓL JOR EGZ IN VAN BÁSZKIT|C1|🧺|Don't put all your eggs in one basket.
+sour grapes|savanyú a szőlő|SZAUER GRÉJPSZ|C1|🍇|He says he didn't want the job, but it's sour grapes.
+the proof of the pudding is in the eating|a puding próbája az evés|DZÖ PRÚF OV DZÖ PUDING IZ IN DZI ÍTING|C1|🍮|Let's try it. The proof of the pudding is in the eating.
+walk on eggshells|tojáshéjakon jár|VÓK ON EGSELZ|C1|🥚|I have to walk on eggshells around him.
+a tough cookie|kemény ember|Ö TAF KUKI|B2|🍪|She's a tough cookie.
+take the cake|mindennek a teteje|TÉJK DZÖ KÉJK|C1|🎂|That really takes the cake!
+go pear-shaped|félresikerül|GÓ PER SÉJPT|C1|🍐|The plan went pear-shaped.
 `;

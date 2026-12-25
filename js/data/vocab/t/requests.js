@@ -50,4 +50,16 @@ Open the door, please.|Nyisd ki az ajtót, kérlek.|ÓPÖN DZÖ DOR PLÍZ|A1|�
 Can you repeat, please?|Megismételnéd?|KEN JU RIPÍT PLÍZ|A1|🔁|Can you repeat, please?
 Wait, please.|Várj, kérlek.|VÉJT PLÍZ|A1|⏳|Wait, please. I'm coming.
 Can I have water?|Kaphatok vizet?|KEN ÁJ HEV VÓTER|A1|💧|Can I have water, please?
+Could you turn it down?|Lehalkítanád?|KUD JU TÖRN IT DAUN|A2|🔉|The music is loud. Could you turn it down?
+Can you hold this for a second?|Megfognád egy pillanatra?|KEN JU HÓLD DZISZ FOR Ö SZEKÖND|A2|✋|Can you hold this for a second?
+Could you send it to me?|Elküldenéd nekem?|KUD JU SZEND IT TU MÍ|A2|📧|Could you send it to me?
+Would you mind closing the door?|Becsuknád az ajtót?|VUD JU MÁJND KLÓZING DZÖ DOR|B1|🚪|Would you mind closing the door?
+Could you remind me tomorrow?|Emlékeztetnél holnap?|KUD JU RIMÁJND MÍ TUMORÓ|B1|⏰|Could you remind me tomorrow?
+Can you pick me up at six?|Fel tudnál venni hatkor?|KEN JU PIK MÍ AP ET SZIKSZ|A2|🚗|Can you pick me up at six?
+Could you take a photo of us?|Lefényképeznél minket?|KUD JU TÉJK Ö FÓTÓ OV ASZ|A2|📷|Excuse me, could you take a photo of us?
+Could you water my plants?|Meglocsolnád a növényeimet?|KUD JU VÓTER MÁJ PLÁNTSZ|B1|🪴|Could you water my plants while I'm away?
+Can you keep an eye on my bag?|Figyelnél a táskámra?|KEN JU KÍP ÖN ÁJ ON MÁJ BEG|B1|👀|Can you keep an eye on my bag?
+Could you check this for me?|Átnéznéd ezt nekem?|KUD JU CSEK DZISZ FOR MÍ|B1|✅|Could you check this for me?
+Could you speak up a bit?|Beszélnél hangosabban?|KUD JU SZPÍK AP Ö BIT|B1|🔊|Could you speak up a bit?
+No problem at all.|Semmi gond.|NÓ PROBLÖM ET ÓL|A2|👍|Can you help? – No problem at all.
 `;

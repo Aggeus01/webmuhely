@@ -50,4 +50,19 @@ train ticket|vonatjegy|TRÉJN TIKIT|A1|🎫|a train ticket
 window seat|ablak melletti hely|VINDÓ SZÍT|A1|🪟|a window seat
 next stop|következő megálló|NEKSZT SZTOP|A1|🚏|Next stop: Vienna.
 slow|lassú|SZLÓ|A1|🐢|a slow train
+Does this train stop at ...?|Megáll ez a vonat ...?|DAZ DZISZ TRÉJN SZTOP ET|A2|🚉|Does this train stop at Győr?
+When's the next train to ...?|Mikor indul a következő vonat ...?|VENZ DZÖ NEKSZT TRÉJN TU|A2|⏰|When's the next train to Vienna?
+Is there a buffet car?|Van büfékocsi?|IZ DZER Ö BUFÉJ KÁR|B1|☕|Is there a buffet car on this train?
+I'd like a return ticket.|Retúrjegyet kérek.|ÁJD LÁJK Ö RITÖRN TIKIT|A2|🎫|I'd like a return ticket to Pécs.
+Do I need to change?|Át kell szállnom?|DU ÁJ NÍD TU CSÉJNDZS|A2|🔄|Do I need to change?
+The train is packed.|Tömve van a vonat.|DZÖ TRÉJN IZ PEKT|B1|👥|The train is packed this morning.
+Tickets, please!|Jegyeket kérem!|TIKITSZ PLÍZ|A2|🎟️|Tickets, please!
+high-speed train|nagysebességű vonat|HÁJ SZPÍD TRÉJN|B1|🚄|a high-speed train to Paris
+off-peak|csúcsidőn kívüli|OF PÍK|B2|🕐|an off-peak ticket
+peak time|csúcsidő|PÍK TÁJM|B1|⏰|Trains are full at peak time.
+railway line|vasútvonal|RÉJLVÉJ LÁJN|B1|🛤️|a new railway line
+single ticket|egyirányú jegy|SZINGL TIKIT|A2|🎫|a single ticket to Szeged
+track|vágány|TREK|B1|🛤️|Don't walk on the tracks.
+tunnel|alagút|TANL|A2|🚇|The train went into a tunnel.
+underground|metró|ANDERGRAUND|A2|🚇|Take the underground.
 `;

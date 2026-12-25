@@ -51,4 +51,23 @@ cloud|felhő|KLAUD|A1|☁️|a big black cloud
 fall|esik|FÓL|A1|🌳|The trees fall.
 river|folyó|RIVER|A1|🏞️|The river is high.
 hurt|megsérült|HÖRT|A1|🤕|Nobody is hurt.
+blackout|áramszünet|BLEKAUT|B1|🌑|There was a blackout last night.
+collapse|összeomlik|KÖLEPSZ|B1|🏚️|The building collapsed.
+debris|törmelék|DEBRÍ|B2|🧱|debris on the road
+disaster relief|katasztrófasegély|DIZÁSZTER RILÍF|B2|📦|disaster relief for the victims
+emergency services|mentőszolgálatok|IMÖRDZSÖNSZI SZÖRVISZIZ|B1|🚑|The emergency services arrived.
+epicentre|epicentrum|EPISZENTER|C1|🎯|the epicentre of the earthquake
+evacuation|kiürítés|IVEKJUÉJSÖN|B2|🚸|the evacuation of the town
+eruption|kitörés|IRAPSÖN|B2|🌋|a volcanic eruption
+flash flood|villámárvíz|FLES FLAD|B2|🌊|A flash flood hit the village.
+heatwave|hőség|HÍTVÉJV|B1|🥵|a summer heatwave
+hailstorm|jégeső|HÉJLSZTORM|B1|🧊|a terrible hailstorm
+homeless|hajléktalan|HÓMLESZ|B1|🏚️|Thousands were left homeless.
+mudslide|sárlavina|MADSZLÁJD|B2|🟫|A mudslide buried the road.
+rescue worker|mentő|RESZKJÚ VÖRKER|B1|🦺|Rescue workers searched all night.
+rubble|romhalmaz|RABL|B2|🧱|They dug through the rubble.
+sandbag|homokzsák|SZENDBEG|B2|🧱|They put sandbags by the door.
+tremor|rengés|TREMER|C1|〰️|We felt a small tremor.
+typhoon|tájfun|TÁJFÚN|B2|🌀|A typhoon hit Japan.
+victim|áldozat|VIKTIM|B1|🙏|the victims of the flood
 `;

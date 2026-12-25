@@ -50,4 +50,20 @@ OK|rendben|ÓKÉJ|A1|👌|OK, it's a deal.
 euros|euró|JÚRÓZ|A1|💶|fifty euros
 want|akar|VONT|A1|🙋|I want this one.
 price tag|árcédula|PRÁJSZ TEG|A1|🏷️|Look at the price tag.
+Can we meet in the middle?|Találkozhatunk félúton?|KEN VÍ MÍT IN DZÖ MIDL|B1|🤝|You want 100, I offer 60. Can we meet in the middle?
+That's too much for me.|Ez nekem túl sok.|DZETSZ TÚ MACS FOR MÍ|A2|💸|Fifty euros? That's too much for me.
+What's included in the price?|Mi van benne az árban?|VOTSZ INKLÚDID IN DZÖ PRÁJSZ|B1|📦|What's included in the price?
+If you buy two, ...|Ha kettőt vesz, ...|IF JU BÁJ TÚ|A2|2️⃣|If you buy two, you get a discount.
+I can offer you ...|Felajánlhatok ...|ÁJ KEN OFER JU|B1|💬|I can offer you 10% off.
+That's my last offer.|Ez az utolsó ajánlatom.|DZETSZ MÁJ LÁSZT OFER|B1|🛑|Eighty euros. That's my last offer.
+We have a deal.|Megegyeztünk.|VÍ HEV Ö DÍL|B1|🤝|Great, we have a deal.
+Take it or leave it.|Vagy elfogadod, vagy nem.|TÉJK IT OR LÍV IT|B2|🤷|That's the price. Take it or leave it.
+Let me think about it.|Hadd gondoljam át.|LET MÍ THINK ÖBAUT IT|A2|🤔|Let me think about it.
+Can you throw in ...?|Hozzá tudja tenni ingyen ...?|KEN JU THRÓ IN|B2|🎁|Can you throw in free delivery?
+We're not far apart.|Nem vagyunk messze egymástól.|VÍR NOT FÁR ÖPÁRT|C1|↔️|We're not far apart. Let's talk.
+Is there any flexibility?|Van mozgástér?|IZ DZER ENI FLEKSZIBILITI|B2|🧘|Is there any flexibility on the price?
+bargain|alku; jó vétel|BÁRGIN|B1|🏷️|What a bargain!
+haggle|alkudozik|HEGL|B2|🗣️|We haggled at the market.
+mediator|közvetítő|MÍDIÉJTER|C1|⚖️|They called in a mediator.
+walk away|kiszáll (alkuból)|VÓK ÖVÉJ|B2|🚶|Be ready to walk away.
 `;

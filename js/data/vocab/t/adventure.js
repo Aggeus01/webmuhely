@@ -52,4 +52,25 @@ key|kulcs|KÍ|A1|🔑|Where is the key?
 box|doboz|BOKSZ|A1|📦|Open the box.
 rope|kötél|RÓP|A1|🪢|Hold the rope.
 night|éjszaka|NÁJT|A1|🌙|It's dark at night.
+backpack|hátizsák|BEKPEK|A2|🎒|Pack your backpack.
+canoe|kenu|KÖNÚ|A2|🛶|We went down the river by canoe.
+cliffhanger|izgalmas befejezés|KLIFHENGER|B2|😱|The episode ended on a cliffhanger.
+daredevil|vakmerő ember|DERDEVL|B2|🏍️|He's a real daredevil.
+footprints|lábnyomok|FUTPRINTSZ|A2|👣|footprints in the sand
+glacier|gleccser|GLÉJSZIER|B2|🧊|We walked on a glacier.
+guide|vezető|GÁJD|A2|🧭|Our guide knew the jungle.
+hike|túrázik|HÁJK|A2|🥾|We hiked for six hours.
+lifeboat|mentőcsónak|LÁJFBÓT|B1|🛟|They jumped into the lifeboat.
+quicksand|futóhomok|KVIKSZEND|B2|⏳|He fell into quicksand.
+rapids|zuhatag|REPIDZ|B2|🌊|The canoe went over the rapids.
+rope bridge|kötélhíd|RÓP BRIDZS|B1|🌉|a rope bridge over the river
+scout|felderítő|SZKAUT|B2|🔭|The scout went ahead.
+shelter|menedék|SELTER|B1|⛺|We built a shelter.
+signal|jelez|SZIGNÖL|B1|🔦|Signal for help!
+storm|vihar|SZTORM|A2|⛈️|A storm hit the ship.
+swamp|mocsár|SZVOMP|B2|🐊|They crossed the swamp.
+thrill|izgalom|THRIL|B2|🎢|the thrill of adventure
+torchlight|zseblámpafény|TORCSLÁJT|B1|🔦|We walked by torchlight.
+volcano|vulkán|VOLKÉJNÓ|A2|🌋|They climbed the volcano.
+wreck|roncs|REK|B2|⚓|They dived to the wreck.
 `;

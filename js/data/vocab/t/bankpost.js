@@ -61,4 +61,14 @@ cash|készpénz|KES|A1|💶|I have no cash.
 address|cím|ÖDRESZ|A1|🏠|What's your address?
 open|nyitva|ÓPÖN|A1|🔓|The bank is open.
 pound|font (pénz)|PAUND|A1|💷|ten pounds
+ATM|bankautomata|ÉJ TÍ EM|A2|🏧|Is there an ATM near here?
+bank holiday|munkaszüneti nap|BENK HOLIDÉJ|B1|📅|Banks are closed on bank holidays.
+bank teller|banki ügyintéző|BENK TELER|B1|🧑‍💼|Ask the bank teller.
+first class stamp|elsőbbségi bélyeg|FÖRSZT KLÁSZ SZTEMP|B1|📮|a first class stamp
+interest rate|kamatláb|INTRESZT RÉJT|B2|📈|The interest rate is 5%.
+online banking|netbank|ONLÁJN BENKING|A2|💻|I use online banking.
+P.O. box|postafiók|PÍ Ó BOKSZ|B1|📬|Send it to my P.O. box.
+postage|postaköltség|PÓSZTIDZS|B1|💷|How much is the postage?
+recorded delivery|ajánlott küldemény|RIKORDID DILIVÖRI|B2|✍️|Send it by recorded delivery.
+wire transfer|átutalás|VÁJER TRENSZFÖR|B2|💸|I sent the money by wire transfer.
 `;

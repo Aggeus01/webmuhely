@@ -51,4 +51,18 @@ star|csillag|SZTÁR|A1|⭐|a yellow star
 heart|szív|HÁRT|A1|❤️|Draw a heart.
 box|doboz|BOKSZ|A1|📦|a square box
 ball|labda|BÓL|A1|⚽|A ball is round.
+arch|ív|ÁRCS|B1|🌈|a stone arch
+arrow|nyíl|ERÓ|A2|➡️|Follow the arrow.
+bumpy|göröngyös|BAMPI|B1|🛣️|a bumpy road
+cross|kereszt|KROSZ|A2|❌|Draw a cross.
+diamond shape|rombusz alak|DÁJMÖND SÉJP|B1|🔷|a diamond shape
+dot|pont|DOT|A2|⚫|a red dot
+edge|él, szél|EDZS|B1|📏|the edge of the table
+hollow|üreges|HOLÓ|B2|🪵|a hollow tree
+octagon|nyolcszög|OKTÖGÖN|B2|🛑|A stop sign is an octagon.
+pentagon|ötszög|PENTÖGÖN|B2|⬠|Draw a pentagon.
+semicircle|félkör|SZEMISZÖRKL|B2|◗|a semicircle of chairs
+slope|lejtő|SZLÓP|B1|⛷️|a steep slope
+smooth|sima|SZMÚDZ|A2|🫧|smooth skin
+spiky|tüskés|SZPÁJKI|B1|🌵|spiky hair
 `;

@@ -39,4 +39,39 @@ rule out|kizár|RÚL AUT|B2|🚫|We can't rule out a strike.
 fall through|meghiúsul|FÓL TRÚ|B2|💥|Our holiday plans fell through.
 look up to|felnéz valakire|LUK AP TU|B2|🙌|I always looked up to my brother.
 get across|megértet|GET ÖKROSZ|B2|🗣️|He couldn't get his message across.
+account for|megmagyaráz|ÖKAUNT FOR|C1|📊|How do you account for the losses?
+back down|meghátrál|BEK DAUN|C1|🔙|He refused to back down.
+bank on|számít vmire|BENK ON|C1|🏦|Don't bank on it.
+bear out|igazol|BER AUT|C1|✅|The data bears out our theory.
+boil down to|vmire vezethető vissza|BOJL DAUN TU|C1|🍲|It boils down to money.
+branch out|terjeszkedik|BRÁNCS AUT|C1|🌿|The company is branching out into Asia.
+brush up on|felfrissít (tudást)|BRAS AP ON|B2|🖌️|I need to brush up on my French.
+butt in|közbevág|BAT IN|C1|✋|Sorry to butt in, but ...
+cave in|enged, beadja a derekát|KÉJV IN|C1|🏚️|The government caved in to pressure.
+clamp down on|szigorúan fellép|KLEMP DAUN ON|C1|🗜️|Police are clamping down on speeding.
+cut back on|visszafog|KAT BEK ON|B2|✂️|We're cutting back on sugar.
+dawn on|ráébred|DÓN ON|C1|🌅|It dawned on me that I was wrong.
+dwell on|rágódik vmin|DVEL ON|C1|💭|Don't dwell on the past.
+egg on|biztat (rosszra)|EG ON|C1|🥚|His friends egged him on.
+factor in|beszámít|FEKTER IN|C1|➕|Factor in the cost of travel.
+fall back on|vmihez folyamodik|FÓL BEK ON|C1|🛟|We can fall back on our savings.
+fizzle out|elhal, kifullad|FIZL AUT|C1|🎆|The protest fizzled out.
+get round to|sort kerít vmire|GET RAUND TU|B2|⏳|I never got round to calling her.
+hammer out|kidolgoz (alkuban)|HEMER AUT|C1|🔨|They hammered out a deal.
+hinge on|vmin múlik|HINDZS ON|C1|🚪|Everything hinges on the vote.
+lay off|elbocsát|LÉJ OF|B2|📦|The factory laid off 200 workers.
+live up to|megfelel (elvárásnak)|LIV AP TU|B2|⭐|The film didn't live up to the hype.
+own up to|beismer|ÓN AP TU|C1|🙋|He owned up to his mistake.
+phase out|fokozatosan kivezet|FÉJZ AUT|C1|📉|Plastic bags are being phased out.
+pull through|felépül, átvészel|PUL THRÚ|B2|💪|The patient pulled through.
+root out|kiirt|RÚT AUT|C1|🌱|to root out corruption
+scale back|csökkent|SZKÉJL BEK|C1|📉|They scaled back their plans.
+sink in|leesik (megérti)|SZINK IN|B2|💡|The news hasn't sunk in yet.
+spell out|részletesen elmagyaráz|SZPEL AUT|C1|🔤|Do I have to spell it out for you?
+step down|lemond (posztról)|SZTEP DAUN|B2|🪜|The CEO stepped down.
+stem from|ered vmiből|SZTEM FROM|C1|🌿|The problem stems from poor planning.
+talk down to|lekezelően beszél|TÓK DAUN TU|C1|🙄|Don't talk down to me.
+touch on|érint (témát)|TACS ON|B2|👆|He touched on the subject briefly.
+usher in|bevezet (korszakot)|ASER IN|C1|🚪|to usher in a new era
+whip up|gyorsan összeüt|VIP AP|C1|🍳|I'll whip up something to eat.
 `;

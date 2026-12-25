@@ -42,4 +42,14 @@ as wise as an owl|bölcs, mint egy bagoly|EZ VÁJZ EZ ÖN AUL|A2|🦉|My grandmo
 a wild goose chase|hiábavaló keresgélés|Ö VÁJLD GÚSZ CSÉJSZ|B2|🪿|It was a wild goose chase, the shop was closed.
 kill two birds with one stone|két legyet üt egy csapásra|KIL TÚ BÖRDZ VIDZ VAN SZTÓN|B2|🐦|I'll kill two birds with one stone and visit Mum on the way.
 the early bird catches the worm|ki korán kel, aranyat lel|DZI ÖRLI BÖRD KECSIZ DZÖ VÖRM|B2|🐛|Get there at seven. The early bird catches the worm!
+a fish out of water|mint hal a szárazon|Ö FIS AUT OV VÓTER|B2|🐟|I felt like a fish out of water at the party.
+as sick as a dog|nagyon beteg|EZ SZIK EZ Ö DOG|B2|🤢|I was as sick as a dog.
+take the bull by the horns|szarvánál ragadja meg a bikát|TÉJK DZÖ BUL BÁJ DZÖ HORNZ|C1|🐂|Take the bull by the horns and ask him.
+a snake in the grass|alattomos ember|Ö SZNÉJK IN DZÖ GRÁSZ|C1|🐍|Don't trust him. He's a snake in the grass.
+when pigs fly|majd ha piros hó esik|VEN PIGZ FLÁJ|B2|🐖|He'll pay you back when pigs fly.
+a bird's-eye view|madártávlat|Ö BÖRDZ ÁJ VJÚ|B2|🦅|a bird's-eye view of the city
+have bigger fish to fry|fontosabb dolga van|HEV BIGER FIS TU FRÁJ|C1|🐠|I can't help. I have bigger fish to fry.
+like water off a duck's back|lepereg róla|LÁJK VÓTER OF Ö DAKSZ BEK|C1|🦆|Criticism is like water off a duck's back for him.
+a sitting duck|könnyű célpont|Ö SZITING DAK|C1|🎯|Without a guard, we're sitting ducks.
+the cat's whiskers|a legjobb dolog|DZÖ KETSZ VISZKERZ|C1|🐱|He thinks he's the cat's whiskers.
 `;

@@ -74,4 +74,16 @@ paint|fest|PÉJNT|A1|🎨|She paints flowers.
 colour|szín|KALÖR|A1|🌈|What colour is it?
 photo|fénykép|FÓTÓ|A1|📷|a nice photo
 music|zene|MJÚZIK|A1|🎶|I love music.
+brushstroke|ecsetvonás|BRASSZTRÓK|B2|🖌️|bold brushstrokes
+ceramics|kerámia|SZÖREMIKSZ|B1|🏺|a ceramics class
+collage|kollázs|KÖLÁZS|B1|✂️|The children made a collage.
+easel|festőállvány|ÍZL|B1|🎨|The painting is on an easel.
+fresco|freskó|FRESZKÓ|B2|🏛️|a fresco on the ceiling
+graffiti|graffiti|GRÖFÍTI|B1|🎨|graffiti on the wall
+mosaic|mozaik|MÓZÉJIK|B2|🧩|a Roman mosaic
+mural|falfestmény|MJÚRÖL|B2|🖼️|a huge mural
+pottery|fazekasság|POTÖRI|B1|🏺|I'm learning pottery.
+sketch|vázlat|SZKECS|B1|✏️|a quick sketch
+still life|csendélet|SZTIL LÁJF|B2|🍎|a still life of fruit
+watercolour|akvarell|VÓTERKALÖR|B1|💧|a watercolour painting
 `;

@@ -56,4 +56,19 @@ open|kinyit|ÓPÖN|A1|📖|Open your book.
 new|új|NJÚ|A1|✨|a new book
 picture|kép|PIKCSER|A1|🖼️|a book with pictures
 reader|olvasó|RÍDER|A1|👓|I'm a big reader.
+audiobook|hangoskönyv|ÓDIÓBUK|A2|🎧|I listen to audiobooks.
+blurb|fülszöveg|BLÖRB|B2|📖|Read the blurb on the back.
+book club|olvasókör|BUK KLAB|B1|👥|I joined a book club.
+bookmark|könyvjelző|BUKMÁRK|A2|🔖|Where's my bookmark?
+bookshelf|könyvespolc|BUKSELF|A2|📚|a full bookshelf
+comic|képregény|KOMIK|A2|💥|I read comics.
+edition|kiadás|IDISÖN|B2|📕|the first edition
+fairy tale|tündérmese|FERI TÉJL|A2|🧚|a fairy tale for children
+fan fiction|rajongói irodalom|FEN FIKSÖN|B2|✍️|She writes fan fiction.
+graphic novel|képregényregény|GREFIK NOVÖL|B2|🖼️|a graphic novel about war
+index|tárgymutató|INDEKSZ|B2|🔤|Look it up in the index.
+novella|kisregény|NÖVELÖ|C1|📘|a short novella
+plot twist|fordulat|PLOT TVISZT|B2|🌀|What a plot twist!
+spoiler|spoiler, cselekmény elárulása|SZPOJLER|B1|🤐|No spoilers, please!
+table of contents|tartalomjegyzék|TÉJBL OV KONTENTSZ|B1|📑|Check the table of contents.
 `;

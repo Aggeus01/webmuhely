@@ -50,4 +50,22 @@ live in|lakik vhol|LIV IN|A1|🏠|I live in Budapest.
 come from|származik|KAM FROM|A1|🌍|I come from Hungary.
 ask for|kér vmit|ÁSZK FOR|A1|🙋|Ask for help.
 happy with|elégedett vmivel|HEPI VIDZ|A1|😀|I'm happy with my new phone.
+addicted to|függő vmitől|ÖDIKTID TU|B2|📱|He's addicted to his phone.
+ashamed of|szégyell vmit|ÖSÉJMD OV|B1|😳|I'm ashamed of what I did.
+bored with|un vmit|BORD VIDZ|A2|🥱|I'm bored with this game.
+excited about|izgatott vmi miatt|IKSZÁJTID ÖBAUT|A2|🤩|I'm excited about the trip.
+full of|tele vmivel|FUL OV|A2|🧺|The box is full of toys.
+jealous of|féltékeny vkire|DZSELÖSZ OV|B1|😒|She's jealous of her sister.
+nervous about|ideges vmi miatt|NÖRVÖSZ ÖBAUT|A2|😬|I'm nervous about the exam.
+pleased with|elégedett vmivel|PLÍZD VIDZ|B1|😊|I'm pleased with the result.
+scared of|fél vmitől|SZKERD OV|A2|😨|I'm scared of spiders.
+suitable for|alkalmas vmire|SZÚTÖBL FOR|B1|✅|This film is suitable for children.
+typical of|jellemző vkire|TIPIKÖL OV|B1|🙄|It's typical of him to be late.
+used to|hozzászokott vmihez|JÚZD TU|B1|🔁|I'm used to the cold.
+grateful for|hálás vmiért|GRÉJTFUL FOR|B1|🙏|I'm grateful for your help.
+crazy about|bolondul vmiért|KRÉJZI ÖBAUT|A2|😍|She's crazy about football.
+qualified for|képesített vmire|KVOLIFÁJD FOR|B2|🎓|He's qualified for the job.
+involved in|részt vesz vmiben|INVOLVD IN|B2|🤝|She's involved in charity work.
+opposed to|ellenez|ÖPÓZD TU|B2|🙅|I'm opposed to the plan.
+superior to|felülmúl|SZUPÍRIER TU|C1|🏆|This model is superior to the old one.
 `;

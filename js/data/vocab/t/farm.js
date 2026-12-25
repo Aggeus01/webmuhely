@@ -51,4 +51,21 @@ apple|alma|EPL|A1|🍎|a red apple
 cat|macska|KET|A1|🐈|a farm cat
 rabbit|nyúl|REBIT|A1|🐇|a small rabbit
 farm|farm, tanya|FÁRM|A1|🚜|I live on a farm.
+calf|borjú|KÁF|B1|🐄|a newborn calf
+combine harvester|kombájn|KOMBÁJN HÁRVESZTER|B2|🚜|a combine harvester in the field
+dairy farm|tejgazdaság|DERI FÁRM|B1|🥛|a dairy farm
+feed|takarmány; etet|FÍD|A2|🌾|Feed the chickens.
+flock|nyáj|FLOK|B1|🐑|a flock of sheep
+greenhouse|üvegház|GRÍNHAUSZ|B1|🏠|tomatoes in the greenhouse
+hayloft|szénapadlás|HÉJLOFT|C1|🌾|The kids played in the hayloft.
+herd|csorda|HÖRD|B1|🐄|a herd of cows
+lamb|bárány|LEM|A2|🐑|a little lamb
+manure|trágya|MÖNJÚR|B2|💩|manure for the fields
+muddy|sáros|MADI|A2|🟫|muddy boots
+pitchfork|vasvilla|PICSFORK|B2|🔱|He used a pitchfork.
+rooster|kakas|RÚSZTER|A2|🐓|The rooster crowed.
+shear|nyír (juhot)|SÍR|B2|✂️|They shear the sheep in spring.
+sow|vet|SZÓ|B2|🌱|Sow the seeds in March.
+tractor driver|traktoros|TREKTER DRÁJVER|A2|🚜|He's a tractor driver.
+trough|vályú|TROF|C1|🪣|The pigs ate from the trough.
 `;

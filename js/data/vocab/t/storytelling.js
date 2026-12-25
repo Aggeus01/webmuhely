@@ -50,4 +50,17 @@ Yesterday, ...|Tegnap ...|JESZTERDÉJ|A1|🕰️|Yesterday, I saw a big dog.
 And then ...|És aztán ...|END DZEN|A1|🔜|And then we went home.
 They lived happily ever after.|Boldogan éltek, míg meg nem haltak.|DZÉJ LIVD HEPILI EVER ÁFTER|A1|💕|They lived happily ever after.
 At night, ...|Éjszaka ...|ET NÁJT|A1|🌙|At night, I heard a noise.
+That reminds me of the time ...|Ez eszembe juttatja, amikor ...|DZET RIMÁJNDZ MÍ OV DZÖ TÁJM|B2|💭|That reminds me of the time I got lost.
+You won't believe what happened.|El sem hiszed, mi történt.|JU VÓNT BILÍV VOT HEPÖND|B1|😲|You won't believe what happened!
+So there I was, ...|Szóval ott voltam ...|SZÓ DZER ÁJ VOZ|B2|📍|So there I was, alone in the dark.
+The funny thing is ...|Az a vicces, hogy ...|DZÖ FANI THING IZ|B1|😂|The funny thing is, he was right.
+To make matters worse, ...|Hogy még rosszabb legyen ...|TU MÉJK METERZ VÖRSZ|B2|😩|To make matters worse, it started to rain.
+Without warning, ...|Figyelmeztetés nélkül ...|VIDZAUT VORNING|B2|⚡|Without warning, the lights went out.
+At that moment, ...|Abban a pillanatban ...|ET DZET MÓMÖNT|B1|⏱️|At that moment, the phone rang.
+A few minutes later, ...|Néhány perccel később ...|Ö FJÚ MINITSZ LÉJTER|A2|⏳|A few minutes later, she came back.
+Finally, ...|Végül ...|FÁJNÖLI|A2|🏁|Finally, we found the house.
+I'll never forget the day ...|Soha nem felejtem el a napot ...|ÁJL NEVER FÖRGET DZÖ DÉJ|B1|📅|I'll never forget the day I met her.
+As it turned out, ...|Mint kiderült ...|EZ IT TÖRND AUT|B2|🔍|As it turned out, he was her brother.
+In the meantime, ...|Időközben ...|IN DZÖ MÍNTÁJM|B1|⏳|In the meantime, Tom called the police.
+It was a dark and stormy night.|Sötét, viharos éjszaka volt.|IT VOZ Ö DÁRK END SZTORMI NÁJT|B1|⛈️|It was a dark and stormy night.
 `;

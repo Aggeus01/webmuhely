@@ -51,4 +51,18 @@ cut|vág|KAT|A1|🔪|Cut the bread.
 cake|torta|KÉJK|A1|🎂|a chocolate cake
 bread|kenyér|BRED|A1|🍞|white bread
 butter|vaj|BATER|A1|🧈|bread and butter
+Wash the vegetables.|Mosd meg a zöldségeket.|VOS DZÖ VEDZSTÖBLZ|A2|🥕|First, wash the vegetables.
+Boil the water.|Forrald fel a vizet.|BOJL DZÖ VÓTER|A2|♨️|Boil the water for the pasta.
+Cut into small pieces.|Vágd kis darabokra.|KAT INTU SZMÓL PÍSZIZ|A2|🔪|Cut the meat into small pieces.
+Add the eggs one by one.|Add hozzá a tojásokat egyenként.|ED DZI EGZ VAN BÁJ VAN|B1|🥚|Add the eggs one by one.
+Heat the oil in a pan.|Hevítsd fel az olajat egy serpenyőben.|HÍT DZI OJL IN Ö PEN|A2|🍳|Heat the oil in a pan.
+Taste and add salt.|Kóstold meg és sózd.|TÉJSZT END ED SZÓLT|B1|🧂|Taste and add salt if needed.
+Spread the butter.|Kend meg vajjal.|SZPRED DZÖ BATER|B1|🧈|Spread the butter on the bread.
+Roll out the dough.|Nyújtsd ki a tésztát.|RÓL AUT DZÖ DÓ|B1|🫓|Roll out the dough thinly.
+Whisk the cream.|Verd fel a tejszínt.|VISZK DZÖ KRÍM|B1|🥣|Whisk the cream until stiff.
+Turn down the heat.|Vedd lejjebb a lángot.|TÖRN DAUN DZÖ HÍT|B1|🔥|Turn down the heat and wait.
+Sprinkle with cheese.|Szórd meg sajttal.|SZPRINKL VIDZ CSÍZ|B1|🧀|Sprinkle with cheese and bake.
+Serve with rice.|Rizzsel tálald.|SZÖRV VIDZ RÁJSZ|A2|🍚|Serve with rice.
+flour|liszt|FLAUER|A2|🌾|two cups of flour
+mixing bowl|keverőtál|MIKSZING BÓL|B1|🥣|a large mixing bowl
 `;

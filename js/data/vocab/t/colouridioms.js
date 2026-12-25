@@ -42,4 +42,24 @@ golden rule|aranyszabály|GÓLDÖN RÚL|A2|🥇|The golden rule is: never give u
 black coffee|feketekávé|BLEK KOFI|A2|☕|I'd like a black coffee, please.
 the silver screen|a mozivászon|DZÖ SZILVER SZKRÍN|A2|🎞️|She was a star of the silver screen.
 pink with joy|rózsaszín az örömtől|PINK VIDZ DZSOJ|A2|🩷|She went pink with joy.
+blue-collar|fizikai (munkás)|BLÚ KOLER|B2|👷|a blue-collar worker
+white-collar|szellemi (dolgozó)|VÁJT KOLER|B2|👔|white-collar jobs
+a white elephant|fölösleges drága dolog|Ö VÁJT ELIFÖNT|C1|🐘|The new stadium is a white elephant.
+black market|feketepiac|BLEK MÁRKIT|B2|🕶️|They bought it on the black market.
+blackmail|zsarolás|BLEKMÉJL|B2|✉️|He was a victim of blackmail.
+the blues|levertség; blues|DZÖ BLÚZ|B2|😔|I've got the Monday blues.
+blue-sky thinking|kreatív, korlátlan gondolkodás|BLÚ SZKÁJ THINKING|C1|☁️|We need some blue-sky thinking.
+born with a silver spoon|aranykanállal a szájában született|BORN VIDZ Ö SZILVER SZPÚN|C1|🥄|He was born with a silver spoon in his mouth.
+green belt|zöldövezet|GRÍN BELT|B2|🌳|They want to build on the green belt.
+greenhorn|zöldfülű|GRÍNHORN|C1|🌱|He's a greenhorn in business.
+grey matter|szürkeállomány|GRÉJ METER|C1|🧠|Use your grey matter!
+in the pink|kitűnő egészségben|IN DZÖ PINK|C1|🌸|Grandma is in the pink.
+see the world through rose-tinted glasses|rózsaszín szemüvegen át látja a világot|SZÍ DZÖ VÖRLD THRÚ RÓZ TINTID GLÁSZIZ|C1|🕶️|He sees the world through rose-tinted glasses.
+red herring|félrevezető nyom|RED HERING|C1|🐟|The clue was a red herring.
+red-eye|éjszakai járat|RED ÁJ|C1|✈️|I took the red-eye to New York.
+the black sheep|a család fekete báránya|DZÖ BLEK SÍP|B2|🐑|He's the black sheep of the family.
+a black mark|rossz pont|Ö BLEK MÁRK|C1|❌|It's a black mark on his record.
+whitewash|eltussol|VÁJTVOS|C1|🪣|The report was a whitewash.
+yellow card|sárga lap|JELÓ KÁRD|B1|🟨|He got a yellow card.
+golden handshake|végkielégítés|GÓLDÖN HENDSÉJK|C1|🤝|He left with a golden handshake.
 `;
