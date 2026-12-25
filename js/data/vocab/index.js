@@ -494,6 +494,18 @@ export const VOCAB_GROUPS = [
         { id: 'studytips', name: 'Tanulási módszerek', emoji: '💡' },
         { id: 'unilife', name: 'Egyetemi élet', emoji: '🎓' },
     ] },
+    { group: 'Ünnepek részletesen', items: [
+        { id: 'christmas', name: 'Karácsony', emoji: '🎄' },
+        { id: 'easter', name: 'Húsvét', emoji: '🐣' },
+        { id: 'newyear', name: 'Szilveszter, újév', emoji: '🎆' },
+        { id: 'birthday', name: 'Születésnap', emoji: '🎂' },
+        { id: 'halloween', name: 'Halloween', emoji: '🎃' },
+        { id: 'valentines', name: 'Valentin-nap', emoji: '💝' },
+        { id: 'hungarianholidays', name: 'Magyar ünnepek angolul', emoji: '🇭🇺' },
+        { id: 'ukusholidays', name: 'Angol és amerikai ünnepek', emoji: '🦃' },
+        { id: 'worldfestivals', name: 'A világ ünnepei', emoji: '🪔' },
+        { id: 'anniversaries', name: 'Évfordulók, köszöntők', emoji: '🥂' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
