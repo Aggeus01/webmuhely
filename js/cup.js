@@ -64,7 +64,7 @@ export async function cupHome(el, invite = true) {
     const left = st.daily.total - st.daily.answered;
     const c = chase(st);
     const text = !st.joined ? '<b>Heti bajnokság:</b> napi 10 kérdés a saját szinteden, ranglistával. Beszállsz?'
-        : `${c.me ? `<b>${c.me.place}. hely</b> · ${c.pts} pont` : '<b>Heti bajnokság</b>'}${c.next ? ` · még ${c.gap} pont, és megelőzöd: ${esc(c.next.nick)}` : c.me ? ' · te vezetsz! 👑' : ''}${left ? '' : ' · a mai kihívás kész ✓'}`;
+        : `${c.me ? `<b>Heti bajnokság: ${c.me.place}. hely</b> · ${c.pts} bajnoki pont` : '<b>Heti bajnokság</b>'}${c.next ? ` · még ${c.gap} pont, és megelőzöd: ${esc(c.next.nick)}` : c.me ? ' · te vezetsz! 👑' : ''}${left ? '' : ' · a mai kihívás kész ✓'}`;
     el.innerHTML = `<div class="lp-banner lp-cup-home"><span class="ico">🏆</span><div class="flex-grow-1">${text}</div>
         <a href="${st.joined && left ? '#/cup/play' : '#/cup'}" class="btn btn-sm btn-ink">${!st.joined ? 'Megnézem' : left ? 'Mai kihívás' : 'Ranglista'}</a></div>`;
 }

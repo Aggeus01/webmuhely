@@ -77,6 +77,8 @@ export async function viewReport(main, userId, offArg) {
             <div class="col-6 col-md-3"><div class="lp-box lp-stat mb-0"><div class="num">${done.length}</div><div class="lbl">elvégzett feladat${avg != null ? ` · ${avg}%` : ''}</div></div></div>
             <div class="col-6 col-md-3"><div class="lp-box lp-stat mb-0"><div class="num">${newWords.length}</div><div class="lbl">új szó</div></div></div>
         </div>
+        <div class="lp-box small"><b>Eddig összesen:</b> ${days.reduce((s, d) => s + d.score, 0).toLocaleString('hu-HU')} pont · ${progress.length} elvégzett lecke · ${gloss.length} szó a szószedetben · ${mistakes.length} rögzített hiba
+            <div class="text-muted mt-1">Pont jár minden leckéért (10), ismételt szóért (1), 10 gyakorló mondatért (5), próbavizsgáért (20) és a játékokért is.</div></div>
         <div class="row g-3">
           <div class="col-md-6">
             <div class="lp-box"><h3>Napok</h3>

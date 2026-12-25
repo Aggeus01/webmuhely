@@ -7,6 +7,7 @@ import { SKILL_HU, PRACTICE, examsOf, passRule, passText } from '../data/exams.j
 import { Score } from './exam.js';
 import { oralResults } from './oral.js';
 import { MODULES } from '../modules.js';
+import { loadPlanCtx, renderReadiness } from './today.js';
 
 const FAMILIES = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -69,7 +70,8 @@ export async function viewPredict(main) {
         for (const f of FAMILIES) for (const l of LEVELS) { const r = mockRuns(f, l)[0]; if (r && (!best || r.at > best.at)) best = { f, l, at: r.at }; }
         fam = best ? best.f : 'ECL'; lv = best ? best.l : (LEVELS.includes(user.level) ? user.level : 'B1');
     }
-    const [progress, mistakes] = await Promise.all([store.progressList().catch(() => []), store.mistakeList().catch(() => [])]);
+    const ctx = await loadPlanCtx().catch(() => null);
+    const { progress, mistakes } = ctx || { progress: [], mistakes: [] };
     const done = new Set(progress.map(p => p.module_id));
     const Draw = () => {
         const p = predict(fam, lv);
@@ -84,7 +86,9 @@ export async function viewPredict(main) {
                 <p class="text-muted">${/^[EO]/.test(fam) ? 'Az' : 'A'} ${esc(fam)} ${lv} becsléshez írj meg egy teljes próbavizsgát (minden résszel), vagy menj végig a vizsganap-szimulátoron.</p>
                 <div class="d-flex flex-wrap gap-2 justify-content-center">${exams.map(e => `<a class="btn btn-lp" href="#/exam/${e.id}"><i class="fa-solid fa-file-pen me-1"></i>${esc(e.full ? `${e.set}. próbavizsga` : 'Rövid próba')}</a>`).join('')}
                 <a class="btn btn-ink" href="#/sim"><i class="fa-solid fa-stopwatch me-1"></i>Vizsganap-szimulátor</a></div></div>`}
+            <div id="lp_ready_all"></div>
         </div></div>`;
+        if (ctx) renderReadiness(document.getElementById('lp_ready_all'), ctx);
         main.querySelectorAll('[data-fam]').forEach(b => b.addEventListener('click', () => { fam = b.dataset.fam; localStorage.setItem('lp_pred_fam', fam); localStorage.setItem('lp_pred_lv', lv); Draw(); }));
         main.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { lv = b.dataset.lv; localStorage.setItem('lp_pred_lv', lv); localStorage.setItem('lp_pred_fam', fam); Draw(); }));
     };
