@@ -314,6 +314,18 @@ export const VOCAB_GROUPS = [
         { id: 'travelhealth', name: 'Egészség utazáskor', emoji: '💉' },
         { id: 'souvenirs', name: 'Ajándék, emlék, vásárlás külföldön', emoji: '🎁' },
     ] },
+    { group: 'Munka részletesen', items: [
+        { id: 'jobhunting', name: 'Álláskeresés', emoji: '🔎' },
+        { id: 'cv', name: 'Önéletrajz, motivációs levél', emoji: '📄' },
+        { id: 'remotework', name: 'Home office, távmunka', emoji: '🏠' },
+        { id: 'salary', name: 'Fizetés, juttatások', emoji: '💰' },
+        { id: 'teamwork', name: 'Csapatmunka', emoji: '🤝' },
+        { id: 'leadership', name: 'Vezetés, menedzsment', emoji: '🧭' },
+        { id: 'startup', name: 'Vállalkozás, startup', emoji: '🚀' },
+        { id: 'officepolitics', name: 'Munkahelyi kapcsolatok', emoji: '🗣️' },
+        { id: 'careerchange', name: 'Karrier, pályaváltás', emoji: '🪜' },
+        { id: 'retirement', name: 'Nyugdíj, nyugdíjas évek', emoji: '🏖️' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
