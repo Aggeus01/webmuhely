@@ -136,4 +136,18 @@ probation|próbaidő (bírói)|PRÖBÉJSÖN|C1|📋|two years' probation
 prosecutor|ügyész|PROSZIKJÚTER|C1|⚖️|the public prosecutor
 defence lawyer|védőügyvéd|DIFENSZ LÓJER|B2|💼|a famous defence lawyer
 courtroom|tárgyalóterem|KORTRÚM|B2|🏛️|silence in the courtroom
+abscond|megszökik (pénzzel)|ÖBSZKOND|C2|🏃|He absconded with the money.
+acquittal|felmentés|ÖKVITL|C2|⚖️|The trial ended in acquittal.
+affidavit|eskü alatti nyilatkozat|EFIDÉJVIT|C2|📜|a sworn affidavit
+arraignment|vádemelési meghallgatás|ÖRÉJNMÖNT|C2|⚖️|the arraignment hearing
+contraband|csempészáru|KONTRÖBEND|C2|📦|contraband cigarettes
+culpable|vétkes|KALPÖBL|C2|👉|culpable negligence
+extradition|kiadatás|EKSZTRÖDISÖN|C2|✈️|an extradition request
+felony|súlyos bűncselekmény|FELÖNI|C2|🚨|a felony charge
+incarceration|bebörtönzés|INKÁRSZÖRÉJSÖN|C2|⛓️|long-term incarceration
+indictment|vádirat|INDÁJTMÖNT|C2|📄|an indictment for fraud
+larceny|lopás (jogi)|LÁRSZÖNI|C2|🦹|petty larceny
+misdemeanour|vétség|MISZDIMÍNER|C2|📋|a minor misdemeanour
+recidivism|visszaesés (bűnözésbe)|RISZIDIVIZM|C2|🔁|high rates of recidivism
+subpoena|idézés (bírósági)|SZÖPÍNÖ|C2|📨|a subpoena to testify
 `;

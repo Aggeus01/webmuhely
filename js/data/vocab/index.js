@@ -214,6 +214,18 @@ export const VOCAB_GROUPS = [
         { id: 'housework', name: 'Házimunka', emoji: '🧹' },
         { id: 'homerepair', name: 'Otthoni javítások', emoji: '🔧' },
     ] },
+    { group: 'Szakmai szókincs (B2–C2)', items: [
+        { id: 'law', name: 'Jog, bíróság (szakmai)', emoji: '⚖️' },
+        { id: 'medicine', name: 'Orvosi szaknyelv', emoji: '🩺' },
+        { id: 'finance', name: 'Pénzügy, befektetés', emoji: '💹' },
+        { id: 'itpro', name: 'Informatika (szakmai)', emoji: '🖥️' },
+        { id: 'engineering', name: 'Műszaki, mérnöki szavak', emoji: '⚙️' },
+        { id: 'marketing', name: 'Marketing, értékesítés', emoji: '📣' },
+        { id: 'hr', name: 'Munkaügy, HR', emoji: '🧑‍💼' },
+        { id: 'psychology', name: 'Pszichológia', emoji: '🧠' },
+        { id: 'architecture', name: 'Építészet, belsőépítészet', emoji: '🏛️' },
+        { id: 'education', name: 'Oktatás, pedagógia', emoji: '🍎' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },

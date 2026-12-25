@@ -120,4 +120,26 @@ censorship|cenzúra|SZENSZÖRSIP|B2|🚫|internet censorship
 propaganda|propaganda|PROPÖGENDÖ|B2|📢|war propaganda
 demonstration|tüntetés|DEMÖNSZTRÉJSÖN|B1|🪧|a peaceful demonstration
 petition|petíció|PÖTISÖN|B2|📝|Sign the petition.
+autocracy|önkényuralom|OTOKRÖSZI|C2|👑|a slide into autocracy
+demagogue|demagóg|DEMÖGOG|C2|📢|a dangerous demagogue
+disenfranchise|megfoszt a választójogtól|DISZINFRENCSÁJZ|C2|🗳️|disenfranchised voters
+filibuster|obstrukció (szónoklással)|FILIBASZTER|C2|🎙️|a 24-hour filibuster
+gerrymandering|választókerület-manipuláció|DZSERIMENDÖRING|C2|🗺️|accusations of gerrymandering
+hegemony|hegemónia|HIDZSEMÖNI|C2|🌐|cultural hegemony
+incumbent|hivatalban lévő|INKAMBÖNT|C2|🏛️|the incumbent president
+insurgency|felkelés|INSZÖRDZSÖNSZI|C2|🔥|an armed insurgency
+junta|katonai junta|DZSANTÖ|C2|🪖|a military junta
+kleptocracy|kleptokrácia|KLEPTOKRÖSZI|C2|💰|a corrupt kleptocracy
+lame duck|leköszönő (hatalom nélküli)|LÉJM DAK|C2|🦆|a lame duck president
+nepotism|nepotizmus|NEPÖTIZM|C2|👨‍👦|accused of nepotism
+oligarchy|oligarchia|OLIGÁRKI|C2|💼|a ruling oligarchy
+partisan|pártos, elfogult|PÁRTIZEN|C2|🎗️|partisan politics
+plebiscite|népszavazás|PLEBISZÁJT|C2|🗳️|a national plebiscite
+polarisation|polarizáció|PÓLÖRÁJZÉJSÖN|C2|↔️|political polarisation
+quagmire|ingovány, kátyú (helyzet)|KVEGMÁJER|C2|🌫️|a political quagmire
+rhetoric|retorika|RETÖRIK|C2|🎤|empty rhetoric
+secession|elszakadás|SZISZESÖN|C2|✂️|the secession of the south
+statesman|államférfi|SZTÉJTSZMÖN|C2|🎩|a respected statesman
+suffrage|választójog|SZAFRIDZS|C2|🗳️|women's suffrage
+totalitarian|totalitárius|TÓTELITERIÖN|C2|🚫|a totalitarian regime
 `;

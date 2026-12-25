@@ -149,4 +149,15 @@ ecology|ökológia|IKOLÖDZSI|B2|🌳|forest ecology
 researcher|kutató|RISZÖRCSER|B1|🔬|a medical researcher
 invention|találmány|INVENSÖN|B1|💡|a great invention
 patent|szabadalom|PÉJTÖNT|C1|📜|a patent for the design
+catalyst|katalizátor|KETÖLISZT|C2|⚗️|a catalyst for change
+entropy|entrópia|ENTRÖPI|C2|🌀|the law of entropy
+isotope|izotóp|ÁJSZÖTÓP|C2|⚛️|a radioactive isotope
+mutation|mutáció|MJUTÉJSÖN|C1|🧬|a genetic mutation
+osmosis|ozmózis|OZMÓSZISZ|C2|💧|learning by osmosis
+symbiosis|szimbiózis|SZIMBÁJÓSZISZ|C2|🤝|a perfect symbiosis
+viscosity|viszkozitás|VISZKOSZITI|C2|🍯|the viscosity of honey
+genome|genom|DZSÍNÓM|C2|🧬|the human genome
+pathogen|kórokozó|PETHÖDZSÖN|C2|🦠|a dangerous pathogen
+inertia|tehetetlenség|INÖRSÖ|C2|🪨|the law of inertia
+centrifugal|centrifugális|SZENTRIFJÚGL|C2|🌀|centrifugal force
 `;
