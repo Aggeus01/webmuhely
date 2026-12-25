@@ -29,4 +29,10 @@ hammer|kalapács|HEMER|A2|🔨|Pass me the hammer.
 worker|munkás|VÖRKER|A2|👷|The workers start at seven.
 floor|emelet, padló|FLÓR|A2|🏢|The building has ten floors.
 paint|festék, fest|PÉJNT|A2|🎨|We need white paint for the walls.
+contractor|vállalkozó|KONTREKTER|B2|👷|The contractor finished the work on time.
+plaster|vakolat|PLÁSZTER|B2|🧱|The plaster is cracking.
+insulation|szigetelés|INSZJULÉJSÖN|B2|🏠|Good insulation saves energy.
+beam|gerenda|BÍM|B2|🪵|The roof is held up by wooden beams.
+blueprint|tervrajz|BLÚPRINT|B2|📐|The architect showed us the blueprint.
+bulldozer|buldózer|BULDÓZER|B2|🚜|A bulldozer knocked down the old house.
 `;

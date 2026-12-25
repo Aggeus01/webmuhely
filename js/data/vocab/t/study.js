@@ -32,4 +32,12 @@ repeat|ismétel|RIPÍT|A2|🔁|Repeat after me.
 words|szavak|VÖRDZ|A2|🔤|Learn these words for tomorrow.
 dictionary|szótár|DIKSÖNÖRI|A2|📕|Look it up in the dictionary.
 mistake|hiba|MISZTÉJK|A2|❌|Don't worry about mistakes.
+annotate|jegyzetekkel lát el|ENÖTÉJT|B2|✏️|Annotate the text as you read.
+paraphrase|átfogalmaz|PERÖFRÉJZ|B2|🔁|Paraphrase the sentence in your own words.
+skim|átfut|SZKIM|B2|👀|Skim the text for the main idea.
+scan|kikeres (szövegből)|SZKEN|B2|🔍|Scan the text for dates.
+mnemonic|emlékeztető, memoriter-segéd|NIMONIK|B2|🧠|Use a mnemonic to remember the order.
+syllabus|tananyag|SZILÖBÖSZ|B2|📋|Check the syllabus for the exam topics.
+outline|vázlat|AUTLÁJN|B2|📝|Write an outline before your essay.
+revision|ismétlés (vizsgára)|RIVIZSÖN|B2|📚|I need to do some revision.
 `;

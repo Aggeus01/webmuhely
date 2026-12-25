@@ -42,4 +42,9 @@ cot|kiságy|KOT|B1|🛏️|Could we have a cot for the baby?
 balcony|erkély|BELKÖNI|A2|🌅|Our room has a balcony with a sea view.
 I'd like to check out.|Szeretnék kijelentkezni.|ÁJD LÁJK TU CSEK AUT|A2|🧳|Good morning, I'd like to check out.
 Can I pay the bill now?|Kifizethetem most a számlát?|KEN ÁJ PÉJ DZSE BIL NAU|A2|💳|Can I pay the bill now? We leave early.
+amenities|szolgáltatások, felszereltség|ÖMÍNITIZ|B2|🛎️|The hotel has excellent amenities.
+concierge|portás, concierge|KONSZIERZS|B2|🛎️|Ask the concierge to book a taxi.
+housekeeping|takarítószolgálat|HAUSZKÍPING|B2|🧹|Housekeeping cleaned the room.
+suite|lakosztály|SZVÍT|B2|🛏️|They stayed in the honeymoon suite.
+complimentary|ingyenes|KOMPLIMENTÖRI|B2|🎁|There's complimentary breakfast.
 `;

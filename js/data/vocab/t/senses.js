@@ -45,4 +45,7 @@ taste buds|ízlelőbimbók|TÉJSZT BADZ|C1|👅|Spicy food burns my taste buds.
 sight|látás; látvány|SZÁJT|B1|👁️|A beautiful sight.
 hearing|hallás|HÍRING|B1|👂|Good hearing.
 loud noise|hangos zaj|LAUD NOJZ|A2|📢|A loud noise woke me up.
+fragrance|illat|FRÉJGRÖNSZ|B2|🌸|I love the fragrance of roses.
+pungent|csípős szagú|PANDZSÖNT|B2|🧄|The cheese had a pungent smell.
+murmur|mormol, morajlás|MÖRMER|B2|🗣️|I heard a murmur of voices.
 `;

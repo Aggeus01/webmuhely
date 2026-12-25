@@ -40,4 +40,7 @@ top|csúcs, legfelső|TOP|A2|🔝|Pizza is at the top of the list.
 half|fele|HÁF|A2|🌓|Half of the students walk to school.
 most|legtöbb|MÓSZT|A2|💯|Most people have a phone.
 change|változás, változik|CSÉJNDZS|A2|🔄|There was a big change.
+upturn|fellendülés|APTÖRN|B2|📈|There was an upturn in sales.
+downturn|visszaesés|DAUNTÖRN|B2|📉|The economic downturn hit small businesses.
+stagnate|stagnál|SZTEGNÉJT|B2|➖|Wages have stagnated.
 `;

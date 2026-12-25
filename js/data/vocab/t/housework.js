@@ -48,4 +48,10 @@ tidy|rendes, rendbe tesz|TÁJDI|A2|🧹|Tidy your room, please!
 dishes|edények|DISIZ|A2|🍽️|Whose turn is it to do the dishes?
 vacuum|porszívóz|VEKJUM|A2|🧹|I vacuum the flat on Saturdays.
 laundry|szennyes, mosás|LÓNDRI|A2|🧺|I do the laundry twice a week.
+declutter|szelektál, rendet rak|DÍKLATER|B2|📦|I need to declutter my wardrobe.
+grime|kosz, piszok|GRÁJM|B2|🧽|The oven is covered in grime.
+bleach|hipó, fehérítő|BLÍCS|B2|🧴|Clean the toilet with bleach.
+stain|folt|SZTÉJN|B2|🟤|How do I get this stain out?
+limescale|vízkő|LÁJMSZKÉJL|B2|🚿|Vinegar removes limescale.
+dustpan|szemétlapát|DASZTPEN|B2|🧹|Use the dustpan and brush.
 `;

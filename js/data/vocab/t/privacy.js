@@ -40,4 +40,11 @@ safe|biztonságos|SZÉJF|A2|🛡️|Is this website safe?
 stranger|idegen|SZTRÉJNDZSER|A2|👤|Don't talk to strangers online.
 phone|telefon|FÓN|A2|📱|Lock your phone with a code.
 username|felhasználónév|JÚZERNÉJM|A2|👤|Choose a username.
+anonymous|névtelen|ÖNONIMÖSZ|B2|🎭|The comments were anonymous.
+consent|beleegyezés|KÖNSZENT|B2|✅|They used my data without consent.
+tracker|nyomkövető|TREKER|B2|📍|The app has hidden trackers.
+spyware|kémprogram|SZPÁJVER|B2|🕵️|Someone installed spyware on his phone.
+breach|adatszivárgás, megsértés|BRÍCS|B2|🔓|The company reported a data breach.
+opt-out|kimaradás, leiratkozás|OPT AUT|B2|🚪|There's an opt-out at the bottom of the email.
+watchdog|felügyeleti szerv|VOCSDOG|B2|🐕|The privacy watchdog fined the company.
 `;

@@ -45,4 +45,7 @@ My fault.|Az én hibám.|MÁJ FÓLT|A2|😔|My fault, I'm sorry.
 It doesn't matter.|Nem számít.|IT DAZNT METER|A2|🤷|Don't worry, it doesn't matter.
 Excuse me, please.|Elnézést, kérem.|IKSZKJÚZ MÍ PLÍZ|A2|🙋|Excuse me, please. Can I get past?
 I'm really sorry.|Nagyon sajnálom.|ÁJM RÍLI SZORI|A2|😔|I'm really sorry about your phone.
+I owe you an apology.|Bocsánatkéréssel tartozom.|ÁJ Ó JU ÖN ÖPOLÖDZSI|B2|🙏|I owe you an apology for yesterday.
+Please accept my apologies.|Kérem, fogadja bocsánatkérésemet.|PLÍZ ÖKSZEPT MÁJ ÖPOLÖDZSIZ|B2|📩|Please accept my apologies for the delay.
+I hold my hands up.|Beismerem, az én hibám.|ÁJ HÓLD MÁJ HENDZ AP|B2|🙌|I hold my hands up, I made a mistake.
 `;

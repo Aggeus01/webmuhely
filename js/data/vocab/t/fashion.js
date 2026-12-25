@@ -29,4 +29,11 @@ modern|modern|MODERN|A2|🆕|She wears modern clothes.
 cool|menő|KÚL|A2|🕶️|Those trainers are really cool.
 shop|bolt|SOP|A2|🏬|Let's go to the clothes shop.
 skirt|szoknya|SZKÖRT|A2|👗|She's wearing a blue skirt.
+tailored|testre szabott|TÉJLERD|B2|✂️|He wears tailored suits.
+garment|ruhadarab|GÁRMÖNT|B2|👕|Each garment is made by hand.
+flattering|előnyös|FLETERING|B2|😍|That colour is very flattering.
+baggy|bő|BEGI|B2|👖|He wears baggy jeans.
+fabric|anyag, szövet|FEBRIK|B2|🧵|What fabric is this dress?
+hem|szegély|HEM|B2|🪡|The hem of my skirt came down.
+designer|tervező|DIZÁJNER|B2|👗|She's a famous fashion designer.
 `;

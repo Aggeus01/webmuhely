@@ -40,4 +40,8 @@ I'm looking forward to it.|Már nagyon várom.|ÁJM LUKING FÓRVÖD TU IT|B1|�
 Let's grab a coffee sometime.|Igyunk meg egyszer egy kávét.|LETSZ GREB E KOFI SZAMTÁJM|B1|☕|It was nice to meet you. Let's grab a coffee sometime.
 I'll have to check with my partner.|Meg kell beszélnem a párommal.|ÁJL HEV TU CSEK VIDZS MÁJ PÁRTNÖ|B1|💑|I'll have to check with my partner first.
 housewarming party|házavató buli|HAUSZVÓRMING PÁRTI|B2|🏠|We're having a housewarming party on Saturday.
+I'd be delighted to come.|Nagy örömmel jövök.|ÁJD BÍ DILÁJTID TU KAM|B2|😊|Thank you, I'd be delighted to come.
+I'm afraid I have a prior engagement.|Sajnos már van programom.|ÁJM ÖFRÉJD ÁJ HEV Ö PRÁJER INGÉJDZSMÖNT|B2|📅|I'm afraid I have a prior engagement that evening.
+Can I take a rain check?|Halaszthatjuk máskorra?|KEN ÁJ TÉJK Ö RÉJN CSEK|B2|🌧️|I'm busy tonight. Can I take a rain check?
+plus-one|kísérő (meghívón)|PLASZ VAN|B2|➕|Can I bring a plus-one?
 `;

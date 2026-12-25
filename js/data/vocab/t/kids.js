@@ -43,4 +43,9 @@ skipping rope|ugrálókötél|SZKIPING RÓP|B1|🪢|The girls are playing with a
 grow up|felnő|GRÓ AP|A2|🌱|What do you want to be when you grow up?
 nursery rhyme|mondóka, gyerekdal|NÖRSZÖRI RÁJM|B1|🎵|Grandma taught me a nursery rhyme.
 building sandcastles|homokvárépítés|BILDING SZENDKÁSZLZ|A2|🏰|The kids spent the day building sandcastles.
+sibling|testvér|SZIBLING|B2|👧|Do you have any siblings?
+pushchair|sportbabakocsi|PUSCSER|B2|👶|She pushed the pushchair up the hill.
+infant|csecsemő|INFÖNT|B2|👶|The infant was sleeping.
+adolescent|serdülő|EDÖLESZÖNT|B2|🧑|Adolescents need a lot of sleep.
+rascal|kis gazember|RÁSZKL|B2|😜|Come here, you little rascal!
 `;

@@ -26,4 +26,9 @@ It'll all work out.|Minden rendbe jön.|ITL ÓL VÖRK AUT|B1|🌈|Don't worry, i
 I'm sure you'll be fine.|Biztos vagyok benne, hogy rendben leszel.|ÁJM SÚR JUL BÍ FÁJN|B1|🤗|It's only an exam. I'm sure you'll be fine.
 Try not to worry too much.|Próbálj nem túl sokat aggódni.|TRÁJ NOT TU VARI TÚ MACS|B1|🫂|Try not to worry too much about it.
 Don't cry.|Ne sírj.|DÓNT KRÁJ|A2|🫂|Don't cry, it's OK.
+I can only imagine how you feel.|El tudom képzelni, mit érzel.|ÁJ KEN ÓNLI IMEDZSIN HAU JU FÍL|B2|🫂|I can only imagine how you feel right now.
+My thoughts are with you.|Gondolatban veled vagyok.|MÁJ TÓTSZ ÁR VIDZ JU|B2|💭|My thoughts are with you and your family.
+It's perfectly normal to feel that way.|Teljesen normális, hogy így érzel.|ITSZ PÖRFIKTLI NORMÖL TU FÍL DZET VÉJ|B2|🙂|It's perfectly normal to feel that way.
+Don't be too hard on yourself.|Ne légy túl szigorú magadhoz.|DÓNT BÍ TÚ HÁRD ON JORSZELF|B2|💛|Don't be too hard on yourself, it was an accident.
+This too shall pass.|Ez is elmúlik.|DZISZ TÚ SEL PÁSZ|B2|🌅|I know it's hard, but this too shall pass.
 `;

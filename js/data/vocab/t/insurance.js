@@ -42,4 +42,6 @@ form|űrlap|FORM|A2|📝|Fill in this form.
 money|pénz|MANI|A2|💰|They gave me my money back.
 help|segítség|HELP|A2|🆘|Call this number for help.
 office|iroda|OFISZ|A2|🏢|Go to the insurance office.
+underwriter|biztosítási szakértő|ANDERRÁJTER|B2|📋|The underwriter refused the claim.
+deductible|önrész (US)|DIDAKTIBL|B2|💵|The deductible is 300 dollars.
 `;

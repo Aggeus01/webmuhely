@@ -42,4 +42,13 @@ waiter|pincér|VÉJTÖ|A1|🤵|The waiter brought us the menu.
 It's on me.|Ezt én fizetem.|ITSZ ON MÍ|B1|💳|Put your money away, it's on me.
 Could I have a glass of tap water?|Kaphatnék egy pohár csapvizet?|KUD ÁJ HEV E GLÁSZ OV TEP VÓTÖ|B1|🚰|Could I have a glass of tap water, please?
 gluten-free|gluténmentes|GLÚTN FRÍ|B1|🌾|Do you have any gluten-free dishes?
+Could we see the wine list?|Megnézhetnénk a borlapot?|KUD VÍ SZÍ DZÖ VÁJN LISZT|B2|🍷|Could we see the wine list, please?
+I'm allergic to nuts.|Allergiás vagyok a diófélékre.|ÁJM ÖLÖRDZSIK TU NATSZ|B2|🥜|Does this contain nuts? I'm allergic to nuts.
+Could we split the bill?|Külön fizethetünk?|KUD VÍ SZPLIT DZÖ BIL|B2|➗|Could we split the bill, please?
+My compliments to the chef.|Gratulálok a séfnek.|MÁJ KOMPLIMÖNTSZ TU DZÖ SEF|B2|👏|Delicious! My compliments to the chef.
+We'd like a table for four.|Négyfős asztalt szeretnénk.|VÍD LÁJK Ö TÉJBL FOR FOR|B2|🪑|Good evening, we'd like a table for four.
+sommelier|borpincér|SZOMELIÉJ|B2|🍷|Ask the sommelier for advice.
+Could we have the bill, please?|Kérhetnénk a számlát?|KUD VÍ HEV DZÖ BIL PLÍZ|B2|🧾|That was lovely. Could we have the bill, please?
+I'll have the same.|Én is ugyanazt kérem.|ÁJL HEV DZÖ SZÉJM|B2|👍|I'll have the same, please.
+Is it suitable for vegetarians?|Alkalmas vegetáriánusoknak?|IZ IT SZÚTÖBL FOR VEDZSITERIÖNZ|B2|🥗|Is the soup suitable for vegetarians?
 `;

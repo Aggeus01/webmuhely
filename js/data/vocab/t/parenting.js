@@ -35,4 +35,8 @@ bedtime|lefekvés ideje|BEDTÁJM|A2|🛏️|It's bedtime, kids!
 cuddle|ölelés, megölel|KADL|A2|🤗|Give me a cuddle.
 pram|babakocsi|PREM|A2|👶|She pushed the pram in the park.
 mum|anya|MAM|A2|👩|My mum works in a hospital.
+upbringing|nevelés|APBRINGING|B2|👪|She had a strict upbringing.
+pushover|engedékeny ember|PUSÓVER|B2|🙇|My dad is a pushover.
+adoption|örökbefogadás|ÖDOPSÖN|B2|🏠|They chose adoption.
+foster|nevelőszülőként gondoz|FOSZTER|B2|🤲|They foster children.
 `;

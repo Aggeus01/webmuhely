@@ -37,4 +37,7 @@ bedroom|hálószoba|BEDRÚM|A2|🛏️|My bedroom is small.
 toothbrush|fogkefe|TÚTHBRAS|A2|🪥|I need a new toothbrush.
 birthday|születésnap|BÖRTDÉJ|A2|🎂|When is your birthday?
 homework|házi feladat|HÓMVÖRK|A2|📝|Did you do your homework?
+crackdown|szigorú fellépés|KREKDAUN|B2|🚔|The police launched a crackdown on drugs.
+shutdown|leállás|SATDAUN|B2|⛔|The factory shutdown lasted a week.
+walkout|munkabeszüntetés, kivonulás|VÓKAUT|B2|🚶|The workers staged a walkout.
 `;

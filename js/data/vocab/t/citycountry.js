@@ -34,4 +34,9 @@ noisy|zajos|NOJZI|A2|🔊|The city is too noisy.
 street|utca|SZTRÍT|A2|🛣️|Our street is very busy.
 river|folyó|RIVER|A2|🏞️|There's a river near the village.
 hill|domb|HIL|A2|⛰️|There's a small house on the hill.
+congestion|torlódás|KÖNDZSESZCSÖN|B2|🚗|Congestion is a big problem in the city.
+sprawl|terjeszkedés|SZPRÓL|B2|🏘️|Urban sprawl is destroying farmland.
+hamlet|tanya, kis falu|HEMLIT|B2|🏡|They live in a tiny hamlet.
+outskirts|külváros|AUTSZKÖRTSZ|B2|🏙️|We live on the outskirts of Budapest.
+tranquil|nyugodt, csendes|TRENKVIL|B2|🌾|It's a tranquil place to live.
 `;

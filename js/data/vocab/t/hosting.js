@@ -25,4 +25,13 @@ Drop by any time.|Ugorj be bármikor.|DROP BÁJ ENI TÁJM|B1|🚪|Drop by any ti
 Sorry about the mess.|Bocs a rendetlenségért.|SZORI ÖBAUT DZÖ MESZ|B1|🧹|Come in! Sorry about the mess.
 Welcome!|Isten hozott!|VELKÖM|A2|🤗|Welcome! Come in!
 Enjoy your meal!|Jó étvágyat!|INDZSOJ JOR MÍL|A2|🍽️|Here's dinner. Enjoy your meal!
+Do help yourself.|Csak nyugodtan, vegyél.|DU HELP JORSZELF|B2|🍽️|There's plenty of cake. Do help yourself.
+We must do this again sometime.|Ezt meg kell ismételnünk.|VÍ MASZT DU DZISZ ÖGEN SZAMTÁJM|B2|🥂|What a lovely evening. We must do this again sometime.
+You shouldn't have gone to so much trouble.|Nem kellett volna ennyit fáradnod.|JU SUDNT HEV GON TU SZÓ MACS TRABL|B2|🙏|What a feast! You shouldn't have gone to so much trouble.
+Please don't stand on ceremony.|Kérlek, ne feszengj.|PLÍZ DÓNT SZTEND ON SZERIMÖNI|B2|😊|Please don't stand on ceremony, just relax.
+It was no trouble at all.|Egyáltalán nem volt fáradság.|IT VOZ NÓ TRABL ET ÓL|B2|😊|Thanks for dinner! – It was no trouble at all.
+Any dietary requirements?|Van valami étkezési igényed?|ENI DÁJÖTÖRI RIKVÁJÖRMÖNTSZ|B2|🥗|Any dietary requirements? I can cook vegan.
+I'll put the kettle on.|Felteszem a vizet (teához).|ÁJL PUT DZÖ KETL ON|B2|🫖|Come in, I'll put the kettle on.
+Feel free to ...|Nyugodtan ...|FÍL FRÍ TU|B2|🙌|Feel free to use the shower.
+Let me get you a drink.|Hadd hozzak egy italt.|LET MÍ GET JU Ö DRINK|B2|🍹|Sit down, let me get you a drink.
 `;

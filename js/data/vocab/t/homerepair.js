@@ -33,4 +33,10 @@ toolbox|szerszámosláda|TÚLBOKSZ|A2|🧰|The hammer is in the toolbox.
 screwdriver|csavarhúzó|SZKRÚDRÁJVER|A2|🪛|I need a screwdriver.
 ladder|létra|LEDER|A2|🪜|Hold the ladder, please.
 nail|szög|NÉJL|A2|📌|Hit the nail with the hammer.
+grout|fugázó anyag|GRAUT|B2|🧱|The grout between the tiles is dirty.
+sealant|tömítőanyag|SZÍLÖNT|B2|🧴|Put some sealant around the bath.
+fuse box|biztosítéktábla|FJÚZ BOKSZ|B2|⚡|The fuse box is under the stairs.
+plasterer|vakoló kőműves|PLÁSZTERER|B2|🧱|We need a plasterer for the ceiling.
+sander|csiszológép|SZENDER|B2|🪚|Use a sander to smooth the wood.
+wrench|csavarkulcs|RENCS|B2|🔧|Pass me the wrench.
 `;

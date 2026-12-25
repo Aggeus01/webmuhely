@@ -39,4 +39,10 @@ It's nothing serious.|Semmi komoly.|ITSZ NASZING SZÍRIÖSZ|A2|😌|Don't worry,
 You need to rest.|Pihennie kell.|JÚ NÍD TU RESZT|A2|🛌|You need to rest for a few days.
 Drink plenty of fluids.|Igyon sok folyadékot.|DRINK PLENTI OV FLÚIDZ|B1|💧|Drink plenty of fluids and stay in bed.
 I've got high blood pressure.|Magas a vérnyomásom.|ÁJV GOT HÁJ BLAD PRESÖ|B1|🩺|I've got high blood pressure, so I take tablets.
+referral|beutaló|RIFÖRÖL|B2|📝|You need a referral to see a specialist.
+diagnosis|diagnózis|DÁJÖGNÓSZISZ|B2|🩺|The diagnosis was good news.
+symptoms|tünetek|SZIMPTÖMZ|B2|🤒|What are your symptoms?
+specialist|szakorvos|SZPESÖLISZT|B2|👨‍⚕️|She was sent to a specialist.
+I've been feeling under the weather.|Nem érzem jól magam mostanában.|ÁJV BÍN FÍLING ANDER DZÖ VEDZER|B2|🤒|I've been feeling under the weather for a week.
+Is it anything serious?|Valami komoly?|IZ IT ENITING SZÍRIÖSZ|B2|😟|Is it anything serious, doctor?
 `;

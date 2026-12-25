@@ -30,4 +30,10 @@ promenade|sétány|PROMÖNÁD|B1|🚶|We walked along the promenade at sunset.
 shell|kagyló|SEL|B1|🐚|The children collected shells.
 seaweed|hínár|SZÍVÍD|B1|🌿|There was a lot of seaweed on the sand.
 coastline|partvonal|KÓSZTLÁJN|B1|🏝️|The coastline here is beautiful.
+tide|árapály|TÁJD|B2|🌊|The tide comes in very fast here.
+cove|kis öböl|KÓV|B2|🏝️|We found a quiet cove.
+undertow|visszaáramlás|ANDERTÓ|B2|⚠️|Be careful of the undertow.
+lagoon|lagúna|LÖGÚN|B2|💙|We swam in the warm lagoon.
+breakwater|hullámtörő|BRÉJKVÓTER|B2|🧱|We walked along the breakwater.
+dune|homokdűne|DJÚN|B2|🏜️|The children ran down the dune.
 `;

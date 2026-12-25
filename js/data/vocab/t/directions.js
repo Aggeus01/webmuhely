@@ -42,4 +42,14 @@ Can I walk there?|Oda lehet gyalog menni?|KEN ÁJ VÓK DZSER|A2|👣|Can I walk 
 crossroads|kereszteződés|KROSZRÓDZ|B1|✖️|Turn right at the crossroads.
 I'm looking for ...|... keresek.|ÁJM LUKING FÓR|A2|🔍|Excuse me, I'm looking for the museum.
 Get off at the third stop.|A harmadik megállónál szálljon le.|GET OF ET DZSE TÖRD SZTOP|A2|🚏|Take bus 7 and get off at the third stop.
+It's a stone's throw from ...|Egy kőhajításnyira van ...tól|ITSZ Ö SZTÓNZ TRÓ FROM|B2|🪨|The hotel is a stone's throw from the beach.
+Keep going until you reach ...|Menj tovább, amíg el nem érsz ...ig|KÍP GÓING ANTIL JU RÍCS|B2|➡️|Keep going until you reach the church.
+Take the second exit.|Hajtson ki a második kijáraton.|TÉJK DZÖ SZEKÖND EKSZIT|B2|🔄|At the roundabout, take the second exit.
+It's off the main road.|A főútról nyílik.|ITSZ OF DZÖ MÉJN RÓD|B2|🛣️|The shop is just off the main road.
+Bear left at the fork.|Az elágazásnál tarts balra.|BER LEFT ET DZÖ FORK|B2|↖️|Bear left at the fork in the road.
+You'll see it on your right.|A jobb oldaladon fogod látni.|JUL SZÍ IT ON JOR RÁJT|B2|➡️|Go past the bank and you'll see it on your right.
+I think we've gone the wrong way.|Szerintem rossz irányba mentünk.|ÁJ TINK VÍV GON DZÖ RONG VÉJ|B2|🔙|I think we've gone the wrong way.
+Head straight on for about a mile.|Menj egyenesen kb. egy mérföldet.|HED SZTRÉJT ON FOR ÖBAUT Ö MÁJL|B2|⬆️|Head straight on for about a mile.
+It's tucked away behind ...|...mögött rejtőzik|ITSZ TAKT ÖVÉJ BIHÁJND|B2|🙈|The café is tucked away behind the church.
+Follow the signs for ...|Kövesd a ... táblákat|FOLÓ DZÖ SZÁJNZ FOR|B2|🪧|Follow the signs for the city centre.
 `;

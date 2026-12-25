@@ -28,4 +28,12 @@ queue|sorban állás, sor|KJÚ|A2|🧍|Always wait in the queue!
 football|foci|FUTBÓL|A2|⚽|Football is very popular in England.
 weather|időjárás|VEDZER|A2|🌦️|British people love to talk about the weather.
 bus|busz|BASZ|A2|🚌|London buses are red.
+banter|ugratás|BENTER|B2|😄|British humour is full of banter.
+fortnightly|kéthetente|FORTNÁJTLI|B2|📆|The bins are collected fortnightly.
+chippy|halsütöde|CSIPI|B2|🐟|Let's get fish and chips from the chippy.
+bloke|pasas|BLÓK|B2|🧔|He's a nice bloke.
+cuppa|egy csésze tea|KAPÖ|B2|🍵|Fancy a cuppa?
+quid|font (szleng)|KVID|B2|💷|It cost me twenty quid.
+knackered|hulla fáradt|NEKERD|B2|😴|I'm absolutely knackered.
+gobsmacked|teljesen ledöbbent|GOBSZMEKT|B2|😲|I was gobsmacked when I heard.
 `;

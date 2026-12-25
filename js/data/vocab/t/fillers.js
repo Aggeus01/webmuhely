@@ -26,4 +26,12 @@ Um ...|Öö ...|AM|A2|🤔|Um ... I don't know.
 Let me think.|Hadd gondolkodjam.|LET MÍ TINK|A2|💭|Let me think ... yes, Tuesday.
 Wait a minute.|Várj egy percet.|VÉJT Ö MINIT|A2|✋|Wait a minute, I'll find it.
 OK, ...|Oké, ...|ÓKÉJ|A2|👌|OK, let's start.
+If you know what I mean.|Ha érted, mire gondolok.|IF JU NÓ VOT ÁJ MÍN|B2|😉|It was a bit strange, if you know what I mean.
+That's a good question.|Ez jó kérdés.|DZETSZ Ö GUD KVESCSÖN|B2|🤔|That's a good question. Let me think.
+Come to think of it, ...|Ha jobban belegondolok, ...|KAM TU TINK OV IT|B2|💭|Come to think of it, I've never been there.
+The thing is, ...|Az a helyzet, hogy ...|DZÖ TING IZ|B2|☝️|The thing is, I don't have time.
+In a way, ...|Bizonyos értelemben ...|IN Ö VÉJ|B2|〰️|In a way, I agree with you.
+What I mean is, ...|Úgy értem, ...|VOT ÁJ MÍN IZ|B2|🗣️|What I mean is, we need more time.
+Let me put it this way.|Hadd fogalmazzak így.|LET MÍ PUT IT DZISZ VÉJ|B2|📝|Let me put it this way: it's not cheap.
+How can I put this?|Hogy is mondjam?|HAU KEN ÁJ PUT DZISZ|B2|🤔|How can I put this? It's not ideal.
 `;

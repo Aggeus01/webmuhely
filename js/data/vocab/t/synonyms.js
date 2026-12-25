@@ -29,4 +29,9 @@ start = begin|kezd|SZTÁRT = BIGIN|A2|▶️|The film starts at eight = begins a
 end = finish|befejez|END = FINIS|A2|🏁|When does the lesson end? = finish?
 quick = fast|gyors|KVIK = FÁSZT|A2|⚡|a quick car = a fast car
 nice = pleasant|kellemes|NÁJSZ = PLEZÖNT|A2|🙂|a nice day = a pleasant day
+huge = immense|óriási|HJÚDZS = IMENSZ|B2|🐘|a huge problem = an immense problem
+clever = shrewd|okos, ravasz|KLEVER = SRÚD|B2|🦊|a clever businessman = a shrewd businessman
+brave = courageous|bátor|BRÉJV = KÖRÉJDZSÖSZ|B2|🦁|a brave decision = a courageous decision
+tired = weary|fáradt|TÁJERD = VÍRI|B2|😴|tired travellers = weary travellers
+strange = peculiar|furcsa|SZTRÉJNDZS = PIKJÚLIER|B2|🤨|a strange smell = a peculiar smell
 `;

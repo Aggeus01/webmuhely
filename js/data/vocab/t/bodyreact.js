@@ -38,4 +38,7 @@ smile|mosolyog|SZMÁJL|A2|😊|She smiled at me.
 shout|kiabál|SAUT|A2|📢|Don't shout, I can hear you.
 breathe|lélegzik|BRÍDZ|A2|🌬️|Breathe slowly and relax.
 scream|sikít|SZKRÍM|A2|😱|The children screamed with joy.
+flinch|összerezzen|FLINCS|B2|😬|She didn't even flinch.
+wince|összerándul (fájdalomtól)|VINSZ|B2|😣|He winced with pain.
+sob|zokog|SZOB|B2|😭|She sobbed quietly in her room.
 `;

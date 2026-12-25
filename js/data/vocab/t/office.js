@@ -48,4 +48,8 @@ lunch break|ebédszünet|LANCS BRÉJK|A2|🥪|My lunch break is at one.
 open the file|megnyitja a fájlt|ÓPEN DZE FÁJL|A2|📂|Open the file on the desktop.
 save the document|elmenti a dokumentumot|SZÉJV DZE DOKJUMENT|A2|💾|Don't forget to save the document.
 print out|kinyomtat|PRINT AUT|B1|🖨️|Print out the report.
+laminator|laminálógép|LEMINÉJTER|B2|📄|Put the sign through the laminator.
+pigeonhole|levélrekesz|PIDZSÖNHÓL|B2|📬|I left the report in your pigeonhole.
+intranet|belső hálózat|INTRÖNET|B2|🌐|The forms are on the intranet.
+stationer|papírbolt|SZTÉJSÖNER|B2|🏪|Buy more folders from the stationer.
 `;

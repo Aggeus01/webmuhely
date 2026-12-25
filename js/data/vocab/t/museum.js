@@ -31,4 +31,10 @@ artist|művész|ÁRTISZT|A2|🎨|Who is the artist?
 guide|idegenvezető|GÁJD|A2|🧑‍🏫|Our guide was very interesting.
 statue|szobor|SZTECSÚ|A2|🗿|There's a statue of a king.
 dinosaur|dinoszaurusz|DÁJNÖSZÓR|A2|🦖|The kids loved the dinosaur bones.
+curate|kurátorként összeállít|KJURÉJT|B2|🖼️|She curated the new exhibition.
+replica|másolat|REPLIKÖ|B2|🏺|This statue is a replica.
+relic|ereklye|RELIK|B2|⚱️|The museum has relics from the Middle Ages.
+installation|installáció|INSZTÖLÉJSÖN|B2|💡|The light installation was amazing.
+archive|archívum|ÁRKÁJV|B2|🗄️|The photos are kept in the archive.
+fossil|kövület|FOSZL|B2|🦴|The children found a fossil.
 `;

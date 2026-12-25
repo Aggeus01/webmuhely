@@ -27,4 +27,11 @@ picture|kép|PIKCSER|A2|🖼️|Can you take a picture of us?
 smile|mosolyog|SZMÁJL|A2|😁|Smile for the camera!
 phone|telefon|FÓN|A2|📱|I take photos with my phone.
 photo|fotó|FÓTÓ|A2|📸|This is a nice photo of you.
+aperture|rekesz|EPÖRCSER|B2|📷|Use a wide aperture for portraits.
+shutter|zár|SATER|B2|📸|Use a fast shutter speed.
+viewfinder|kereső|VJÚFÁJNDER|B2|👁️|Look through the viewfinder.
+panorama|panoráma|PENÖRÁMÖ|B2|🏞️|I took a panorama of the valley.
+megapixel|megapixel|MEGÖPIKSZÖL|B2|🔢|The camera has 50 megapixels.
+overexposed|túlexponált|ÓVERIKSZPÓZD|B2|☀️|The photo is overexposed.
+retouch|retusál|RÍTACS|B2|🖌️|They retouched the model's skin.
 `;

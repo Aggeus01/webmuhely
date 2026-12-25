@@ -52,4 +52,6 @@ Antarctica|Antarktisz|ENTÁRKTIKE|B1|🐧|Penguins live in Antarctica.
 mountain range|hegylánc|MAUNTIN RÉJNDZS|B2|⛰️|The Carpathian mountain range.
 sea level|tengerszint|SZÍ LEVL|B2|🌊|1,000 metres above sea level.
 source|forrás (folyó)|SZORSZ|B2|💧|The source of the river.
+plateau|fennsík|PLETÓ|B2|⛰️|The town is on a high plateau.
+estuary|torkolat|ESZCSUÖRI|B2|🌊|Birds feed in the estuary.
 `;

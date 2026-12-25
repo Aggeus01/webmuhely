@@ -35,4 +35,11 @@ rent|bérel|RENT|A2|💰|We rented a car for a week.
 price|ár|PRÁJSZ|A2|🏷️|What's the price per day?
 form|űrlap|FORM|A2|📝|Please sign this form.
 seats|ülések|SZÍTSZ|A2|💺|The car has five seats.
+excess|önrész|IKSZESZ|B2|💶|The insurance excess is 500 euros.
+upgrade|magasabb kategória|APGRÉJD|B2|⬆️|They gave us a free upgrade.
+convertible|kabrió|KÖNVÖRTIBL|B2|🚗|We rented a convertible for the coast.
+odometer|kilométer-számláló|ÓDOMITER|B2|🔢|Write down the odometer reading.
+collision|ütközés|KÖLIZSÖN|B2|💥|The policy covers collision damage.
+surcharge|felár|SZÖRCSÁRDZS|B2|💸|There's a surcharge for young drivers.
+roadside|út menti|RÓDSZÁJD|B2|🛣️|Call roadside assistance if the car breaks down.
 `;

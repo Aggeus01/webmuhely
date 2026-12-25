@@ -36,4 +36,7 @@ night|éjszaka|NÁJT|A2|🌙|It happened late at night.
 attack|támad|ÖTEK|A2|⚔️|The man attacked him in the dark.
 knife|kés|NÁJF|A2|🔪|The police found a knife.
 door|ajtó|DÓR|A2|🚪|Someone was at the door.
+assassin|bérgyilkos|ÖSZESZIN|B2|🗡️|The assassin waited on the roof.
+espionage|kémkedés|ESZPIÖNÁZS|B2|🕵️|He was arrested for espionage.
+ambush|csapda, rajtaütés|EMBUS|B2|🎯|They walked into an ambush.
 `;

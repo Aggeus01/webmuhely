@@ -55,4 +55,9 @@ instead|helyette|INSZTED|B1|🔁|Let's walk instead.
 otherwise|különben|ADZERVÁJZ|B2|⚠️|Hurry, otherwise we'll be late.
 likewise|hasonlóképpen|LÁJKVÁJZ|C1|🔁|Nice to meet you. — Likewise.
 probably|valószínűleg|PROBÖBLI|B1|🤷|It will probably rain tomorrow.
+gradually|fokozatosan|GREDZSUÖLI|B2|📈|The weather gradually improved.
+entirely|teljesen|INTÁJÖRLI|B2|💯|It was entirely my fault.
+roughly|nagyjából|RAFLI|B2|≈|There were roughly fifty people.
+frankly|őszintén|FRENKLI|B2|🗣️|Frankly, I don't care.
+deliberately|szándékosan|DILIBÖRÖTLI|B2|🎯|He broke it deliberately.
 `;

@@ -27,4 +27,8 @@ Suddenly, ...|Hirtelen ...|SZADÖNLI|B1|⚡|Suddenly, the lights went out.
 First, ...|Először ...|FÖRSZT|A2|1️⃣|First, we went to the beach.
 Then, ...|Aztán ...|DZEN|A2|➡️|Then we had lunch.
 At the end, ...|A végén ...|ET DZI END|A2|🏁|At the end, we were very tired.
+Little did I know that ...|Nem is sejtettem, hogy ...|LITL DID ÁJ NÓ DZET|B2|🤫|Little did I know that my life was about to change.
+No sooner had ... than ...|Alig ..., máris ...|NÓ SZÚNER HED ... DZEN|B2|⚡|No sooner had I arrived than it started raining.
+As luck would have it, ...|Szerencsére ...|EZ LAK VUD HEV IT|B2|🍀|As luck would have it, a taxi came by.
+To cut a long story short, ...|Hogy rövid legyek ...|TU KAT Ö LONG SZTÓRI SÓRT|B2|✂️|To cut a long story short, we missed the plane.
 `;

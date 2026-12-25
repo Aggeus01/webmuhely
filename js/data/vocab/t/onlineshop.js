@@ -38,4 +38,14 @@ return|visszaküld|RITÖRN|A2|↩️|I returned the shoes because they were too 
 pay|fizet|PÉJ|A2|💳|You can pay by card.
 online|online, az interneten|ONLÁJN|A2|🌐|I ordered it online.
 cart|kosár (webshop)|KÁRT|A2|🛒|Your cart is empty.
+wishlist|kívánságlista|VISLISZT|B2|📝|I added the book to my wishlist.
+dispatch|felad, elküld|DISZPECS|B2|📦|Your order will be dispatched today.
+backorder|utánrendelés|BEKORDER|B2|⏳|This item is on backorder.
+retailer|kiskereskedő|RITÉJLER|B2|🏬|Buy from an official retailer.
+marketplace|piactér|MÁRKITPLÉJSZ|B2|🛒|I sold my bike on an online marketplace.
+counterfeit|hamisított|KAUNTERFIT|B2|⚠️|The watch was counterfeit.
+voucher|kupon|VAUCSER|B2|🎟️|Enter your voucher code at checkout.
+subscription|előfizetés|SZÖBSZKRIPSÖN|B2|🔁|I cancelled my subscription.
+unboxing|kicsomagolás|ANBOKSZING|B2|📦|He makes unboxing videos.
+seller|eladó|SZELER|B2|🧑‍💼|The seller has great reviews.
 `;

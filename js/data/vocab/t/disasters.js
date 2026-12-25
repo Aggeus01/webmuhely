@@ -33,4 +33,6 @@ safe|biztonságban|SZÉJF|A2|🛟|Everyone is safe now.
 lightning|villám|LÁJTNING|A2|⚡|Lightning hit the tree.
 danger|veszély|DÉJNDZSER|A2|⚠️|The town is in danger.
 ice|jég|ÁJSZ|A2|🧊|There was ice on the roads.
+famine|éhínség|FEMIN|B2|🌾|Millions died in the famine.
+epidemic|járvány|EPIDEMIK|B2|🦠|The epidemic spread quickly.
 `;

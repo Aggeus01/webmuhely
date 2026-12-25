@@ -32,4 +32,13 @@ avoid|elkerül|ÖVOJD|B1|🚧|Try to avoid sugary drinks.
 suggest|javasol|SZÖDZSESZT|B1|💬|I suggest we take a taxi.
 require|igényel, megkövetel|RIKVÁJER|B1|📝|This job requires good English.
 prevent|megelőz, megakadályoz|PRIVENT|B1|🛑|Washing your hands helps prevent illness.
+determine|meghatároz|DITÖRMIN|B2|🎯|Your results will determine your future.
+assess|felmér, értékel|ÖSZESZ|B2|📋|The teacher will assess your work.
+justify|igazol, megindokol|DZSASZTIFÁJ|B2|⚖️|How can you justify this price?
+emphasise|hangsúlyoz|EMFÖSZÁJZ|B2|❗|She emphasised the importance of sleep.
+maintain|fenntart, állít|MÉJNTÉJN|B2|🔧|It's hard to maintain a big house.
+contribute|hozzájárul|KÖNTRIBJÚT|B2|🤝|Everyone contributed to the project.
+obtain|megszerez|ÖBTÉJN|B2|📜|You need to obtain a visa.
+pursue|űz, folytat|PÖRSZJÚ|B2|🏃|She wants to pursue a career in law.
+resolve|megold, elhatároz|RIZOLV|B2|✅|We need to resolve this problem.
 `;

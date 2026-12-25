@@ -35,4 +35,11 @@ bill|számla|BIL|A2|🧾|Can we have the bill, please?
 expensive|drága|IKSZPENSZIV|A2|💸|This restaurant is expensive.
 cost|kerül valamibe|KOSZT|A2|💰|How much does it cost?
 wallet|pénztárca|VOLIT|A2|👛|I left my wallet at home.
+overcharge|túlszámláz|ÓVERCSÁRDZS|B2|💸|The taxi driver overcharged us.
+installment|részlet (US)|INSZTÓLMÖNT|B2|📆|We pay in monthly installments.
+direct debit|csoportos beszedés|DIREKT DEBIT|B2|🔁|I pay my bills by direct-debit.
+refundable|visszatérítendő|RIFANDÖBL|B2|↩️|The deposit is refundable.
+surcharge|felár|SZÖRCSÁRDZS|B2|➕|There's a surcharge for card payments.
+cashback|pénzvisszatérítés|KESBEK|B2|💵|This card gives 1% cashback.
+chargeback|visszaterhelés|CSÁRDZSBEK|B2|↩️|I asked my bank for a chargeback.
 `;

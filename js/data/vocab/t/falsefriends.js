@@ -40,4 +40,6 @@ blanket|takaró (NEM blanketta)|BLENKIT|A2|🪤|A warm blanket.
 form|űrlap, nyomtatvány|FORM|A2|📝|Fill in the form.
 sensible|értelmes, józan (nem: szenzibilis)|SZENSZIBL|B2|🧠|That's a sensible decision.
 brand|márka|BREND|B1|🏷️|What brand is your phone?
+sensitive|érzékeny|SZENSZITIV|B2|🥺|She's very sensitive. (érzékeny)
+eventual|végső (nem: esetleges)|IVENCSUÖL|B2|🏁|The eventual winner was a young Swede.
 `;

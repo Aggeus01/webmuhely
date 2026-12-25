@@ -138,4 +138,5 @@ daydream|álmodozik|DÉJDRÍM|B2|💭|Stop daydreaming!
 to-do list|teendőlista|TU DÚ LISZT|B1|📝|I make a to-do list every day.
 breakfast|reggeli|BREKFESZT|A2|🍳|I have breakfast at seven.
 shower|zuhany|SAUER|A2|🚿|I have a shower every morning.
+snooze|szundi gomb, szundít|SZNÚZ|B2|⏰|I pressed snooze three times.
 `;

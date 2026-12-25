@@ -22,4 +22,13 @@ Serve hot.|Forrón tálald.|SZÖRV HOT|A2|🍽️|Serve hot with bread.
 Cover with a lid.|Fedd le fedővel.|KAVÖ VIDZS E LID|B1|🍲|Cover with a lid and wait.
 tablespoon|evőkanál|TÉJBLSZPÚN|A2|🥄|Two tablespoons of oil.
 teaspoon|teáskanál|TÍSZPÚN|A2|🥄|A teaspoon of sugar.
+simmer|lassú tűzön főz|SZIMER|B2|🍲|Let the soup simmer for twenty minutes.
+sauté|hirtelen kisüt|SZÓTÉJ|B2|🍳|Sauté the onions in butter.
+marinate|pácol|MERINÉJT|B2|🥩|Marinate the chicken overnight.
+whisk|habverő, felver|VISZK|B2|🥚|Whisk the eggs and sugar.
+knead|gyúr|NÍD|B2|🍞|Knead the dough for ten minutes.
+drizzle|meglocsol|DRIZL|B2|🫒|Drizzle with olive oil.
+garnish|díszít (ételt)|GÁRNIS|B2|🌿|Garnish with fresh parsley.
+grate|reszel|GRÉJT|B2|🧀|Grate the cheese.
+preheat|előmelegít|PRÍHÍT|B2|🔥|Preheat the oven to 180 degrees.
 `;

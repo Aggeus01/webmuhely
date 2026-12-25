@@ -28,4 +28,12 @@ lantern|lámpás|LENTERN|B1|🏮|We hung a lantern in the tent.
 matches|gyufa|MECSIZ|A2|🔥|Did you bring the matches?
 picnic|piknik|PIKNIK|A2|🧺|We had a picnic by the river.
 forest|erdő|FORISZT|A2|🌲|We camped in the forest.
+groundsheet|sátoralj|GRAUNDSÍT|B2|⛺|Put the groundsheet down first.
+peg|cövek|PEG|B2|📌|We lost two tent pegs.
+canteen|kulacs|KENTÍN|B2|🥤|Fill your canteen at the river.
+campervan|lakóbusz|KEMPERVEN|B2|🚐|We travelled around Scotland in a campervan.
+hammock|függőágy|HEMÖK|B2|🛏️|I slept in a hammock between two trees.
+stove|főzőkészülék|SZTÓV|B2|🔥|We cooked on a small gas stove.
+kindling|gyújtós|KINDLING|B2|🪵|Collect some kindling for the fire.
+bonfire|máglya, tábortűz|BONFÁJER|B2|🔥|We had a bonfire on the beach.
 `;

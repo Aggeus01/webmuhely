@@ -57,4 +57,6 @@ mother|anya|MADZER|A2|👩|My mother is kind.
 father|apa|FÁDZER|A2|👨|My father works a lot.
 brother|fiútestvér|BRADZER|A2|👦|I have one brother.
 cousin|unokatestvér|KAZÖN|A2|🧑|My cousin lives in Debrecen.
+estranged|elhidegült|ISZTRÉJNDZSD|B2|💔|She is estranged from her father.
+rapport|jó viszony|REPÓR|B2|🤝|She has a good rapport with her students.
 `;

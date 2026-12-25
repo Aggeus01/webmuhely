@@ -32,4 +32,13 @@ It's almost midnight.|Mindjárt éjfél.|ITSZ ÓLMÓSZT MIDNÁJT|B1|🌙|It's al
 It's late.|Késő van.|ITSZ LÉJT|A2|🌙|It's late, I have to go home.
 It's early.|Korán van.|ITSZ ÖRLI|A2|🌅|It's early, let's have breakfast.
 What time is it?|Hány óra van?|VOT TÁJM IZ IT|A2|🕐|Excuse me, what time is it?
+It's high time ...|Itt az ideje, hogy ...|ITSZ HÁJ TÁJM|B2|⏰|It's high time we left.
+in the small hours|a hajnali órákban|IN DZÖ SZMÓL AUERZ|B2|🌌|We talked until the small hours.
+around the clock|éjjel-nappal|ÖRAUND DZÖ KLOK|B2|🔄|Nurses work around the clock.
+against the clock|versenyt futva az idővel|ÖGENSZT DZÖ KLOK|B2|⏱️|We were working against the clock.
+turn back the clock|visszaforgatja az idő kerekét|TÖRN BEK DZÖ KLOK|B2|⏪|I wish I could turn back the clock.
+I lost track of time.|Elfelejtettem az időt.|ÁJ LOSZT TREK OV TÁJM|B2|🌀|Sorry I'm late, I lost track of time.
+in the nick of time|az utolsó pillanatban|IN DZÖ NIK OV TÁJM|B2|⌛|We arrived in the nick of time.
+a quarter of an hour|negyed óra|Ö KVÓRTER OV ÖN AUER|B2|🕒|I'll be there in a quarter of an hour.
+time is running out|fogy az idő|TÁJM IZ RANING AUT|B2|⏳|Hurry, time is running out.
 `;

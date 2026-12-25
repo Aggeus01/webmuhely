@@ -33,4 +33,14 @@ milk|tej|MILK|A2|🥛|We need milk.
 bag|szatyor|BEG|A2|🛍️|Do you need a bag?
 till|kassza|TIL|A2|🧾|Pay at the till.
 cheap|olcsó|CSÍP|A2|💲|This shop is cheap.
+loyalty card|törzsvásárlói kártya|LOJÖLTI KÁRD|B2|💳|Do you have a loyalty-card?
+own-brand|saját márkás|ÓN BREND|B2|🏷️|Own-brand products are cheaper.
+best-before|minőségét megőrzi|BESZT BIFÓR|B2|📅|Check the best-before date.
+deli|csemegepult|DELI|B2|🧀|Ask for ham at the deli counter.
+multipack|gyűjtőcsomag|MALTIPEK|B2|📦|a multipack of crisps
+bulk|nagy tétel|BALK|B2|📦|Buying in bulk is cheaper.
+groceries|élelmiszer, bevásárolnivaló|GRÓSZERIZ|B2|🛒|I get my groceries delivered.
+markdown|leárazás|MÁRKDAUN|B2|🏷️|Look for markdowns at the end of the day.
+greengrocery|zöldségrészleg|GRÍNGRÓSZÖRI|B2|🥬|The greengrocery section is on the left.
+barcode|vonalkód|BÁRKÓD|B2|📊|Scan the barcode.
 `;

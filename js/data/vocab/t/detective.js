@@ -30,4 +30,8 @@ answer|megoldás|ÁNSZER|A2|💡|She knew the answer.
 question|kikérdez|KVESCSÖN|A2|❓|The police questioned the man.
 missing|eltűnt|MISZING|A2|❓|A girl is missing.
 torch|zseblámpa|TORCS|A2|🔦|The detective took out his torch.
+forensics|törvényszéki szakértés|FÖRENZIKSZ|B2|🧪|Forensics found DNA on the glass.
+autopsy|boncolás|ÓTOPSZI|B2|🩻|The autopsy showed he was poisoned.
+hunch|megérzés|HANCS|B2|💭|I have a hunch she's lying.
+sleuth|nyomozó (irodalmi)|SZLÚTH|B2|🕵️|The old lady was an amateur sleuth.
 `;

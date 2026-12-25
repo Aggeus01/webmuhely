@@ -41,4 +41,11 @@ Lovely to see you.|Örülök, hogy látlak.|LAVLI TU SZÍ JÚ|A2|😊|Lovely to 
 It's so hot today, isn't it?|Nagyon meleg van ma, nem?|ITSZ SZÓ HOT TUDÉJ IZNT IT|A2|🥵|It's so hot today, isn't it?
 Take care!|Vigyázz magadra!|TÉJK KER|A2|💛|Bye, take care!
 Keep in touch!|Tartsuk a kapcsolatot!|KÍP IN TACS|B1|📱|It was great to see you. Keep in touch!
+Small world, isn't it?|Kicsi a világ, ugye?|SZMÓL VÖRLD IZNT IT|B2|🌍|You know Peter too? Small world, isn't it?
+Have you been keeping busy?|Sok dolgod van mostanában?|HEV JU BÍN KÍPING BIZI|B2|🏃|Long time no see! Have you been keeping busy?
+I can't complain.|Nem panaszkodhatok.|ÁJ KÁNT KÖMPLÉJN|B2|🙂|How are things? – I can't complain.
+Are you a local?|Idevalósi vagy?|ÁR JU Ö LÓKL|B2|📍|Are you a local or just visiting?
+Lovely weather we're having.|Kellemes időnk van.|LAVLI VEDZER VÍR HEVING|B2|☀️|Lovely weather we're having, isn't it?
+How's work treating you?|Hogy megy a munka?|HAUZ VÖRK TRÍTING JU|B2|💼|Hi! How's work treating you?
+Did you have a good weekend?|Jó volt a hétvégéd?|DID JU HEV Ö GUD VÍKEND|B2|🌤️|Morning! Did you have a good weekend?
 `;

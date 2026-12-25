@@ -25,4 +25,9 @@ Let me introduce myself.|Hadd mutatkozzam be.|LET MÍ INTRÖDJÚSZ MÁJSZELF|A2|
 Good morning, everyone.|Jó reggelt mindenkinek.|GUD MORNING EVRIVAN|A2|👋|Good morning, everyone. My name is Kata.
 Thank you for listening.|Köszönöm a figyelmet.|TENK JU FOR LISZNING|A2|🙏|That's all. Thank you for listening.
 This is my first slide.|Ez az első diám.|DZISZ IZ MÁJ FÖRSZT SZLÁJD|A2|🖥️|OK, this is my first slide.
+I'd like to draw your attention to ...|Szeretném felhívni a figyelmüket ...ra|ÁJD LÁJK TU DRÓ JOR ÖTENSÖN TU|B2|👉|I'd like to draw your attention to this chart.
+Moving on to ...|Áttérve ...ra|MÚVING ON TU|B2|➡️|Moving on to my next point.
+As you can see from this slide, ...|Ahogy ezen a dián látható ...|EZ JU KEN SZÍ FROM DZISZ SZLÁJD|B2|📊|As you can see from this slide, sales went up.
+That brings me to the end of my talk.|Ezzel előadásom végére értem.|DZET BRINGZ MÍ TU DZI END OV MÁJ TÓK|B2|🏁|That brings me to the end of my talk.
+I'll be happy to take questions.|Szívesen válaszolok a kérdésekre.|ÁJL BÍ HEPI TU TÉJK KVESCSÖNZ|B2|🙋|I'll be happy to take questions now.
 `;

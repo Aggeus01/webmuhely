@@ -35,4 +35,11 @@ light|fény, lámpa|LÁJT|A2|💡|Turn off the light, please.
 lamp|lámpa|LEMP|A2|🛋️|There's a lamp next to the bed.
 sun|nap|SZAN|A2|☀️|We can get energy from the sun.
 hot|meleg, forró|HOT|A2|🔥|The water is hot.
+grid|elektromos hálózat|GRID|B2|⚡|The house isn't connected to the grid.
+emissions|kibocsátás|IMISÖNZ|B2|🏭|We must cut carbon emissions.
+generator|generátor|DZSENÖRÉJTER|B2|🔌|We used a generator during the power cut.
+hydropower|vízenergia|HÁJDRÓPAUER|B2|💧|Norway uses a lot of hydropower.
+insulate|szigetel|INSZJULÉJT|B2|🏠|Insulate your home to save energy.
+tariff|díjszabás|TERIF|B2|📄|We changed to a cheaper tariff.
+outage|áramszünet|AUTIDZS|B2|🔌|There was a power outage last night.
 `;

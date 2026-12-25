@@ -56,4 +56,6 @@ music video|videoklip|MJÚZIK VIDIÓ|A2|📹|Their new music video.
 sing along|együtt énekel|SZING ELONG|B1|🎤|Everyone sang along.
 catchy|fülbemászó|KECSI|B2|🎶|A catchy song.
 cover version|feldolgozás|KAVER VÖRZSÖN|B2|🔁|A cover version of a Beatles song.
+crescendo|crescendo, fokozás|KRESENDÓ|B2|📈|The song ends in a crescendo.
+ensemble|együttes|ONSZOMBL|B2|🎻|She plays in a jazz ensemble.
 `;

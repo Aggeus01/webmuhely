@@ -25,4 +25,11 @@ No way!|Szó sem lehet róla!|NÓ VÉJ|A2|🙅|"Can I borrow your car?" "No way!
 Can I ...?|...hatok?|KEN ÁJ|A2|🙋|Can I sit here?
 Sorry, you can't.|Sajnálom, nem lehet.|SZORI JU KÁNT|A2|🙅|Sorry, you can't take photos here.
 Is it OK if ...?|Rendben van, ha ...?|IZ IT ÓKÉJ IF|A2|🙋|Is it OK if I open the window?
+Would you mind if I ...?|Nem bánja, ha ...?|VUD JU MÁJND IF ÁJ|B2|🙋|Would you mind if I left early?
+I was wondering if I could ...|Azon gondolkodtam, hogy ... esetleg|ÁJ VOZ VANDERING IF ÁJ KUD|B2|💭|I was wondering if I could borrow your car.
+Is it all right if ...?|Rendben van, ha ...?|IZ IT ÓL RÁJT IF|B2|👌|Is it all right if I bring a friend?
+By all means.|Hogyne, természetesen.|BÁJ ÓL MÍNZ|B2|✅|Can I sit here? – By all means.
+Do I have your permission to ...?|Engedélyezi, hogy ...?|DU ÁJ HEV JOR PÖRMISÖN TU|B2|📝|Do I have your permission to record this?
+Feel free.|Nyugodtan.|FÍL FRÍ|B2|🙂|Can I use your phone? – Feel free.
+Is it permitted to ...?|Megengedett ...?|IZ IT PÖRMITID TU|B2|📜|Is it permitted to take photos inside?
 `;

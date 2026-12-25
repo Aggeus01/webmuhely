@@ -49,4 +49,7 @@ multiplication table|szorzótábla|MALTIPLIKÉJSN TÉJBL|A2|✖️|The kids are 
 volume|térfogat|VOLJÚM|B1|🧊|What's the volume of the box?
 graph|grafikon|GREF|B1|📊|The graph shows sales over five years.
 estimate|becsül|ESZTIMÉJT|B2|🤔|Can you estimate how many people came?
+decimal|tizedes|DESZIMÖL|B2|🔢|Write the answer as a decimal.
+quotient|hányados|KVÓSÖNT|B2|➗|The quotient of 10 and 2 is 5.
+integer|egész szám|INTIDZSER|B2|🔢|Seven is an integer.
 `;

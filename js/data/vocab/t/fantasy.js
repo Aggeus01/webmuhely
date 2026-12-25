@@ -26,4 +26,10 @@ magic|varázslat|MEDZSIK|B1|✨|In the story, the girl can do magic.
 castle|kastély, vár|KÁSZL|B1|🏰|The king lived in a huge castle.
 knight|lovag|NÁJT|B1|🛡️|The brave knight fought the dragon.
 cast a spell|varázsol, megbabonáz|KÁSZT Ö SZPEL|B1|🪄|The witch cast a spell on the prince.
+sorcerer|varázsló|SZORSZERER|B2|🧙|The sorcerer lived in a tower.
+realm|birodalom|RELM|B2|🏰|He ruled the northern realm.
+prophecy|jóslat|PROFÖSZI|B2|📜|The prophecy came true.
+amulet|amulett|EMJULIT|B2|🧿|She wore an amulet for protection.
+goblin|kobold, manó|GOBLIN|B2|👺|A goblin stole the gold.
+sorceress|varázslónő|SZORSZERESZ|B2|🧙‍♀️|The sorceress cast a dark spell.
 `;

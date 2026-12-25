@@ -29,4 +29,11 @@ cardboard|karton|KÁRDBORD|B1|📦|Cardboard can be recycled.
 paper|papír|PÉJPER|A2|📄|Wrap it in paper.
 plastic|műanyag|PLESZTIK|A2|🛍️|Don't use plastic bags.
 glass|üveg|GLÁSZ|A2|🫙|Glass jars can be recycled.
+shrink-wrap|zsugorfólia|SRINK REP|B2|📦|The books came in shrink-wrap.
+biodegradable|lebomló|BÁJÓDIGRÉJDÖBL|B2|♻️|The bags are biodegradable.
+polystyrene|hungarocell|POLISZTÁJRÍN|B2|📦|The TV was packed in polystyrene.
+tamper-proof|felbontásbiztos|TEMPER PRÚF|B2|🔒|Medicine comes in tamper-proof bottles.
+pallet|raklap|PELIT|B2|🪵|The boxes are on a pallet.
+blister|buborékcsomagolás|BLISZTER|B2|💊|Push the tablet out of the blister.
+sachet|tasak|SESÉJ|B2|🧂|a sachet of sugar
 `;

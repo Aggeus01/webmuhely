@@ -41,4 +41,6 @@ school|iskola|SZKÚL|A2|🏫|Every child can go to school.
 work|dolgozik|VÖRK|A2|💼|Everyone has the right to work.
 safe|biztonságos|SZÉJF|A2|🛡️|Everyone should feel safe.
 equal|egyenlő|ÍKVÖL|A2|🟰|All people are equal.
+suffrage|választójog|SZAFRIDZS|B2|🗳️|Women fought for suffrage.
+discrimination|megkülönböztetés|DISZKRIMINÉJSÖN|B2|🚫|Discrimination at work is illegal.
 `;

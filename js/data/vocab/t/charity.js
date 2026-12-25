@@ -33,4 +33,10 @@ collect|gyűjt|KÖLEKT|A2|🫙|We collected money at school.
 kind|kedves|KÁJND|A2|💗|That's very kind of you.
 toys|játékok|TOJZ|A2|🧸|The children got new toys.
 hospital|kórház|HOSZPITL|A2|🏥|The money will go to the children's hospital.
+philanthropist|emberbarát, mecénás|FILENTRÖPISZT|B2|💝|The museum was funded by a philanthropist.
+appeal|felhívás, adománygyűjtés|ÖPÍL|B2|📣|The charity launched an appeal for flood victims.
+beneficiary|kedvezményezett|BENIFISÖRI|B2|🎁|Children are the main beneficiaries.
+grant|támogatás|GRÁNT|B2|💶|The charity received a grant from the government.
+trustee|kurátor|TRASZTÍ|B2|🧑‍💼|She is a trustee of the charity.
+endowment|alapítványi tőke|INDAUMÖNT|B2|🏦|The university has a large endowment.
 `;

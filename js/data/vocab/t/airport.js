@@ -42,4 +42,9 @@ weight limit|súlyhatár|VÉJT LIMIT|B1|⚖️|The weight limit is 23 kilos.
 lost property|talált tárgyak|LOSZT PROPÖTI|B1|🔎|Ask at lost property about your bag.
 Put your bag on the scales.|Tegye a táskát a mérlegre.|PUT JÓR BEG ON DZSE SZKÉJLZ|A2|🧳|Put your bag on the scales, please.
 customs|vám|KASZTÖMZ|B1|🛃|We went through customs quickly.
+layover|átszállás, várakozás|LÉJÓVER|B2|⏱️|We had a six-hour layover in Doha.
+stopover|megszakítás, átszállás|SZTOPÓVER|B2|🛬|We had a stopover in Dubai.
+runway|kifutópálya|RANVÉJ|B2|🛫|The plane is on the runway.
+hangar|hangár|HENGER|B2|✈️|The plane was in the hangar for repairs.
+jetlag|időeltolódás okozta fáradtság|DZSETLEG|B2|😵|I had terrible jetlag after the flight.
 `;

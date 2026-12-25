@@ -27,4 +27,13 @@ No through road|Zsákutca|NÓ TRÚ RÓD|B1|🚫|We can't go this way, it's no th
 Open|Nyitva|ÓPEN|A2|🟢|The sign says "Open".
 Closed|Zárva|KLÓZD|A2|🔴|Sorry, the shop is closed.
 Toilets|Mosdók|TOJLETSZ|A2|🚻|The toilets are on the left.
+No loitering|Tilos ácsorogni|NÓ LOJTERING|B2|🚫|The sign said "No loitering".
+Trespassers will be prosecuted|Belépni tilos, feljelentjük|TRESZPESZERZ VIL BÍ PROSZIKJÚTID|B2|⚠️|The sign on the gate said "Trespassers will be prosecuted".
+CCTV in operation|Kamerával megfigyelt terület|SZÍ SZÍ TÍ VÍ IN OPÖRÉJSÖN|B2|📹|There's a sign saying "CCTV in operation".
+Give way|Elsőbbségadás kötelező|GIV VÉJ|B2|🔻|You must stop at the "Give way" sign.
+No vacancies|Nincs szabad szoba|NÓ VÉJKÖNSZIZ|B2|🏨|The hotel sign said "No vacancies".
+Pay and display|Parkolójegyet a szélvédő mögé|PÉJ END DISZPLÉJ|B2|🅿️|This is a pay and display car park.
+Out of bounds|Belépni tilos (terület)|AUT OV BAUNDZ|B2|🚷|The beach is out of bounds today.
+Slow down|Lassíts|SZLÓ DAUN|B2|🐢|"Slow down – school ahead"
+Handle with care|Óvatosan kezelendő|HENDL VIDZ KER|B2|📦|The box said "Handle with care".
 `;

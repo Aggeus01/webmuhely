@@ -33,4 +33,12 @@ ticket|jegy|TIKIT|A2|🎫|Have you got your ticket?
 dance|táncol|DÁNSZ|A2|💃|We danced all night.
 singer|énekes|SZINGER|A2|🎤|The singer was great.
 tent|sátor|TENT|A2|⛺|We slept in a tent at the festival.
+mosh|pogózik|MOS|B2|🤘|The crowd moshed at the front.
+lineup|fellépők listája|LÁJNAP|B2|📋|The lineup this year is amazing.
+backstage|színfalak mögött|BEKSZTÉJDZS|B2|🎭|We got backstage passes.
+merchandise|ajándéktárgyak|MÖRCSÖNDÁJZ|B2|👕|They sell band merchandise at the stalls.
+glamping|luxuskemping|GLEMPING|B2|⛺|We went glamping at the festival.
+pyrotechnics|pirotechnika|PÁJRÓTEKNIKSZ|B2|🎆|The show ended with pyrotechnics.
+headline|főszereplőként fellép|HEDLÁJN|B2|🎤|Who's headlining on Saturday?
+reveller|mulatozó|REVÖLER|B2|🥳|Thousands of revellers filled the streets.
 `;

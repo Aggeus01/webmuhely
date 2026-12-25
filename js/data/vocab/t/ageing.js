@@ -33,4 +33,12 @@ age|kor, életkor|ÉJDZS|A2|🎂|What age is your grandfather?
 birthday|születésnap|BÖRTDÉJ|A2|🎉|It's his 90th birthday today.
 glasses|szemüveg|GLÁSZIZ|A2|👓|Grandma can't read without her glasses.
 walk|sétál, séta|VÓK|A2|🚶|My grandparents walk every day.
+senior|idős, nyugdíjas|SZÍNIER|B2|👴|There's a discount for seniors.
+frail|törékeny|FRÉJL|B2|🦯|My grandmother is very frail now.
+dementia|demencia|DIMENSÖ|B2|🧠|Her grandfather has dementia.
+longevity|hosszú élet|LONDZSEVITI|B2|⏳|The secret of longevity is a healthy diet.
+pensioners|nyugdíjasok|PENSÖNERZ|B2|👵|Pensioners travel free on buses.
+retiree|nyugdíjas|RITÁJERÍ|B2|🧓|Many retirees move to Spain.
+mobility|mozgásképesség|MÓBILITI|B2|🦽|Exercise helps older people keep their mobility.
+caregiver|gondozó|KERGIVER|B2|🤲|She's a full-time caregiver for her mother.
 `;

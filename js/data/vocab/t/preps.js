@@ -42,4 +42,12 @@ along|mentén|ÖLONG|A2|🛤️|We walked along the river.
 past|mellett el|PÁSZT|A2|➡️|Go past the church.
 through|át, keresztül|TRÚ|A2|🚇|The train goes through a tunnel.
 around|körül|ÖRAUND|A2|🔄|We walked around the lake.
+alongside|mellett, együtt|ÖLONGSZÁJD|B2|👫|She worked alongside her father.
+amid|közepette|ÖMID|B2|🌪️|Amid the chaos, he stayed calm.
+regarding|illetően|RIGÁRDING|B2|📨|I'm writing regarding your letter.
+concerning|vonatkozóan|KÖNSZÖRNING|B2|📄|questions concerning the contract
+versus|kontra|VÖRSZÖSZ|B2|⚔️|Hungary versus England
+via|keresztül, át|VÁJÖ|B2|✈️|We flew to Tokyo via Doha.
+upon|-ra, -re (formális)|ÖPON|B2|📍|Upon arrival, call me.
+excluding|kivéve|IKSZKLÚDING|B2|➖|The price is 100 euros excluding tax.
 `;

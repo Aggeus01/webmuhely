@@ -51,4 +51,8 @@ birth certificate|születési anyakönyvi kivonat|BÖRT SZERTIFIKIT|B2|📜|Brin
 marriage certificate|házassági anyakönyvi kivonat|MERIDZS SZERTIFIKIT|B2|💍|A copy of your marriage certificate.
 permit|engedély|PÖRMIT|B2|📄|A work permit.
 counter|ablak, pult (hivatalban)|KAUNTER|B1|🪟|Go to counter 3.
+paperwork|papírmunka|PÉJPERVÖRK|B2|📑|I hate all this paperwork.
+affidavit|eskü alatt tett nyilatkozat|EFIDÉJVIT|B2|📜|You need to sign an affidavit.
+notarise|közjegyzővel hitelesít|NÓTÖRÁJZ|B2|🖋️|The document must be notarised.
+amendment|módosítás|ÖMENDMÖNT|B2|✏️|We made an amendment to the form.
 `;

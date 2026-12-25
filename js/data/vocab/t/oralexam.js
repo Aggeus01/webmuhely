@@ -42,4 +42,7 @@ Let's discuss ...|Beszéljük meg ...|LETSZ DISZKASZ|B1|💬|Let's discuss which
 What do you think about ...?|Mit gondolsz ...-ról?|VOT DU JÚ TINK EBAUT|A2|🤔|What do you think about this idea?
 Shall we decide?|Döntsünk?|SEL VÍ DISZÁJD|B1|✅|We've talked about all of them. Shall we decide?
 So we agree on ...|Tehát ...-ban egyetértünk.|SZÓ VÍ EGRÍ ON|B1|🤝|So we agree on the cinema.
+That's an interesting question.|Ez érdekes kérdés.|DZETSZ ÖN INTRESZTING KVESCSÖN|B2|🤔|That's an interesting question. Let me think.
+Could you rephrase the question?|Át tudná fogalmazni a kérdést?|KUD JU RÍFRÉJZ DZÖ KVESCSÖN|B2|🔁|Sorry, could you rephrase the question?
+I'd like to add that ...|Hozzátenném, hogy ...|ÁJD LÁJK TU ED DZET|B2|➕|I'd like to add that it's also cheaper.
 `;

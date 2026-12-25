@@ -41,4 +41,5 @@ as sweet as honey|édes, mint a méz|EZ SZVÍT EZ HANI|A2|🍯|Her little girl i
 apple of my eye|a szemem fénye|EPL OV MÁJ ÁJ|A2|🍎|My grandson is the apple of my eye.
 as easy as ABC|pofonegyszerű|EZ ÍZI EZ É BÍ SZÍ|A2|🔤|This game is as easy as ABC.
 cheesy smile|erőltetett mosoly|CSÍZI SZMÁJL|A2|😁|Give me a big cheesy smile for the photo!
+bite off more than you can chew|túl nagy fába vágja a fejszéjét|BÁJT OF MÓR DZEN JU KEN CSÚ|B2|😵|I bit off more than I could chew with this project.
 `;

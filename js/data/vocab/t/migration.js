@@ -43,4 +43,9 @@ job|munka|DZSOB|A2|💼|He found a job in Germany.
 new|új|NJÚ|A2|🆕|Everything was new to them.
 friends|barátok|FRENDZ|A2|👫|She made new friends quickly.
 stranger|idegen|SZTRÉJNDZSER|A2|👤|At first I felt like a stranger.
+assimilate|beilleszkedik, asszimilálódik|ÖSZIMILÉJT|B2|🧩|It took years to assimilate.
+diaspora|diaszpóra|DÁJESZPÖRÖ|B2|🌍|The Hungarian diaspora in Canada is large.
+deportation|kitoloncolás|DÍPORTÉJSÖN|B2|🛫|He faced deportation.
+xenophobia|idegengyűlölet|ZENÖFÓBIÖ|B2|🚫|Xenophobia is rising in some countries.
+naturalisation|honosítás|NECSÖRÖLÁJZÉJSÖN|B2|🛂|She applied for naturalisation.
 `;

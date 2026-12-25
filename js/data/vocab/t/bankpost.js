@@ -36,4 +36,11 @@ note|bankjegy|NÓT|A2|💵|Have you got a ten-pound note?
 postman|postás|PÓSZTMEN|A2|📬|The postman comes at ten.
 cashpoint|bankautomata|KESPOJNT|A2|🏧|Is there a cashpoint near here?
 cheque|csekk|CSEK|A2|🧾|Can I pay by cheque?
+mortgage|jelzáloghitel|MORGIDZS|B2|🏠|We took out a mortgage to buy the house.
+savings|megtakarítások|SZÉJVINGZ|B2|🐖|She spent all her savings on a car.
+statement|kivonat|SZTÉJTMÖNT|B2|📄|Check your bank statement every month.
+courier|futár|KURIER|B2|🚚|The documents were sent by courier.
+debit|terhelés|DEBIT|B2|➖|The debit appeared on my account.
+fee|díj|FÍ|B2|💷|The bank charges a monthly fee.
+remittance|átutalás (hazautalt pénz)|RIMITÖNSZ|B2|💸|He sends a monthly remittance to his family.
 `;

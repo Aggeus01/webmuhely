@@ -33,4 +33,13 @@ moisturiser|hidratáló krém|MOJSZCSÖRÁJZER|B1|🧴|Use a moisturiser after w
 mirror|tükör|MIRER|A2|🪞|Look in the mirror.
 cream|krém|KRÍM|A2|🧴|Put some cream on your hands.
 brush|kefe|BRAS|A2|🪥|Where's my brush?
+exfoliator|bőrradír|IKSZFÓLIÉJTER|B2|🧴|Use an exfoliator once a week.
+cleanser|arctisztító|KLENZER|B2|🧼|Wash your face with a gentle cleanser.
+toner|arctonik|TÓNER|B2|💧|Apply toner after cleansing.
+antiperspirant|izzadásgátló|ENTIPÖRSZPÖRÖNT|B2|🧴|This antiperspirant lasts 48 hours.
+mascara|szempillaspirál|MESZKÁRÖ|B2|👁️|She put on some mascara.
+foundation|alapozó|FAUNDÉJSÖN|B2|💄|This foundation is too dark.
+eyeliner|szemceruza|ÁJLÁJNER|B2|✏️|She wears black eyeliner.
+cotton wool|vatta|KOTÖN VUL|B2|☁️|Use cotton-wool to remove make-up.
+nail varnish|körömlakk|NÉJL VÁRNIS|B2|💅|She wore red nail-varnish.
 `;

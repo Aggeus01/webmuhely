@@ -29,4 +29,10 @@ dress|ruha|DRESZ|A2|👗|She wore a white dress.
 party|buli|PÁRTI|A2|🎉|The wedding party lasted all night.
 married|házas|MERID|A2|💑|They got married in June.
 guests|vendégek|GESZTSZ|A2|👥|There were 100 guests.
+engagement|eljegyzés|INGÉJDZSMÖNT|B2|💍|They announced their engagement.
+prenup|házassági szerződés|PRÍNAP|B2|📄|They signed a prenup.
+elopement|szöktetéses házasság|ILÓPMÖNT|B2|💒|Their elopement shocked the family.
+officiate|esketést vezet|ÖFISIÉJT|B2|📜|The mayor officiated at the wedding.
+dowry|hozomány|DAURI|B2|💰|In the past, brides brought a dowry.
+bouquet|menyasszonyi csokor|BUKÉJ|B2|💐|She threw the bouquet.
 `;

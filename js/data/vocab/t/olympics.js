@@ -32,4 +32,8 @@ runner|futó|RANER|A2|🏃|The runners started the race.
 champion|bajnok|CSEMPIÖN|A2|🥇|She's the world champion.
 gold|arany|GÓLD|A2|🥇|Hungary won three gold medals.
 team|csapat|TÍM|A2|👥|Our team won!
+relay|váltó|RÍLÉJ|B2|🏃|Our team won the relay.
+decathlon|tízpróba|DIKETLON|B2|🏅|He's a decathlon champion.
+torch|fáklya|TORCS|B2|🔥|The Olympic torch arrived in the city.
+marathon|maraton|MERÖTÖN|B2|🏃|She ran the marathon in three hours.
 `;

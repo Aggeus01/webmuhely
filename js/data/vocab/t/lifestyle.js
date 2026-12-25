@@ -41,4 +41,12 @@ vegetables|zöldségek|VEDZSTÖBLZ|A2|🥕|Vegetables are good for you.
 smoke|dohányzik|SZMÓK|A2|🚬|My dad doesn't smoke now.
 relax|pihen, lazít|RILEKSZ|A2|🛋️|I relax in the evenings.
 sweets|édesség|SZVÍTSZ|A2|🍬|I don't eat many sweets.
+sedentary|ülő, mozgásszegény|SZEDÖNTERI|B2|🪑|Office workers often have a sedentary lifestyle.
+mindfulness|tudatos jelenlét|MÁJNDFULNESZ|B2|🧘|Mindfulness helps reduce stress.
+indulge|kényezteti magát|INDALDZS|B2|🍫|I sometimes indulge in chocolate.
+moderation|mértékletesség|MODÖRÉJSÖN|B2|⚖️|Eat everything in moderation.
+vegan|vegán|VÍGÖN|B2|🌱|She became vegan last year.
+hydrated|hidratált|HÁJDRÉJTID|B2|💧|Stay hydrated in hot weather.
+nutrition|táplálkozás|NJUTRISÖN|B2|🥗|Good nutrition is important for children.
+detox|méregtelenítés|DÍTOKSZ|B2|🍵|She's doing a juice detox.
 `;

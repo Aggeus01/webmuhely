@@ -41,4 +41,11 @@ garden|kert|GÁRDÖN|A2|🌷|Our gardens are next to each other.
 party|buli|PÁRTI|A2|🎉|The neighbours had a party.
 music|zene|MJÚZIK|A2|🎵|Their music is too loud.
 key|kulcs|KÍ|A2|🔑|The neighbour has our spare key.
+eavesdrop|hallgatózik|ÍVZDROP|B2|👂|I think our neighbour eavesdrops on us.
+boundary|telekhatár|BAUNDÖRI|B2|🚧|We argued about the boundary.
+dispute|vita|DISZPJÚT|B2|⚖️|There's a dispute about the parking space.
+courtyard|udvar|KORTJÁRD|B2|🏛️|The children play in the courtyard.
+landlady|háziasszony, főbérlő (nő)|LENDLÉJDI|B2|👩|Our landlady lives downstairs.
+intercom|kaputelefon|INTERKOM|B2|🔔|Press the intercom to call us.
+tenement|bérház|TENÖMÖNT|B2|🏚️|They grew up in an old tenement.
 `;

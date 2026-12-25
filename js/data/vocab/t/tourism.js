@@ -37,4 +37,10 @@ trip|utazás|TRIP|A2|🧳|We had a great trip.
 guide|idegenvezető|GÁJD|A2|🧑‍🏫|Our guide spoke good English.
 photo|fénykép|FÓTÓ|A2|📸|We took lots of photos.
 hotel|szálloda|HÓTEL|A2|🏨|Our hotel was near the beach.
+overtourism|túlturizmus|ÓVERTURIZM|B2|👥|Venice suffers from overtourism.
+heritage|örökség|HERITIDZS|B2|🏛️|It's a UNESCO World Heritage site.
+hospitality|vendéglátás|HOSZPITELITI|B2|🛎️|He works in hospitality.
+off-season|holtszezon|OF SZÍZÖN|B2|📉|Prices are lower in the off-season.
+sightseer|városnéző|SZÁJTSZÍER|B2|📷|The square was full of sightseers.
+ecotourism|ökoturizmus|ÍKÓTURIZM|B2|🌿|Costa Rica is famous for ecotourism.
 `;
