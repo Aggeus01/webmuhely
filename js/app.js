@@ -55,6 +55,7 @@ import { viewPhrases, viewPhrasal, viewBase } from './views/phrases.js';
 import { viewTravel } from './views/travel.js';
 import { viewLetters } from './views/letters.js';
 import { viewBlocks } from './views/blocks.js';
+import { viewRunner } from './views/runner.js';
 import { viewAiJobs, initJobChip } from './aijobs.js';
 import { viewEssay } from './views/essay.js';
 import { viewCup } from './views/cup.js';
@@ -112,6 +113,7 @@ const ROUTES = [
     { re: /^\/travel(?:\/(\w+))?(?:\/(quiz))?$/, view: viewTravel, open: true },
     { re: /^\/letters$/, view: viewLetters },
     { re: /^\/blocks$/, view: viewBlocks },
+    { re: /^\/runner$/, view: viewRunner },
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },

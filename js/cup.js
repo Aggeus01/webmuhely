@@ -8,9 +8,9 @@ import * as store from './store.js';
 import { esc, toast } from './ui.js';
 import { fairStart, fairEnd } from './fairplay.js';
 
-// a Haztomb a Szokirako szabalyaval pontozodik (max. 15 pont, legalabb 20 mp), igy a szerveren nem kell uj sor
-const RULE_OF = { blocks: 'wordbuild' };
-const LOCK_MIN = { escape: 60, blocks: 45 };    // ennyi perc mulva magatol lejar a segitok zarja
+// a Haztomb es a Szofutar a Szokirako szabalyaval pontozodik (max. 15 pont, legalabb 20 mp), igy a szerveren nem kell uj sor
+const RULE_OF = { blocks: 'wordbuild', runner: 'wordbuild' };
+const LOCK_MIN = { escape: 60, blocks: 45, runner: 45 };    // ennyi perc mulva magatol lejar a segitok zarja
 
 export const gameEvent = (game, phase, pct) => document.dispatchEvent(new CustomEvent('lp:game', { detail: { game, phase, pct } }));
 
