@@ -794,6 +794,18 @@ export const VOCAB_GROUPS = [
         { id: 'phrasalwork', name: 'work + elöljáró', emoji: '💪' },
         { id: 'phrasalpass', name: 'pass + elöljáró', emoji: '🏈' },
     ] },
+    { group: 'Idiómák témák szerint II', items: [
+        { id: 'idiomsweather', name: 'Időjárás-idiómák', emoji: '⛈️' },
+        { id: 'idiomsclothes', name: 'Ruha-idiómák', emoji: '🧥' },
+        { id: 'idiomstravel', name: 'Utazás-idiómák', emoji: '🧳' },
+        { id: 'idiomshealth', name: 'Egészség-idiómák', emoji: '🩺' },
+        { id: 'idiomsanger', name: 'Düh és veszekedés', emoji: '😡' },
+        { id: 'idiomsfriends', name: 'Barátság-idiómák', emoji: '🤝' },
+        { id: 'idiomsschool', name: 'Tanulás-idiómák', emoji: '🎓' },
+        { id: 'idiomstalk', name: 'Beszéd-idiómák', emoji: '💬' },
+        { id: 'idiomsdecide', name: 'Döntés-idiómák', emoji: '🤔' },
+        { id: 'idiomsdanger', name: 'Veszély és kockázat', emoji: '⚠️' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
