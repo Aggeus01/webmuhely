@@ -226,4 +226,16 @@ kennel|kutyaház|KENL|B1|🐕|The dog sleeps in a kennel.
 dog flap|kutyaajtó|DOG FLEP|B1|🐶|a dog flap in the back door
 polytunnel|fóliasátor|POLITANL|C1|🌱|tomatoes in the polytunnel
 vegetable plot|zöldségágyás|VEDZSTÖBL PLOT|B1|🥬|a small vegetable plot
+Make yourself at home.|Érezd magad otthon.|MÉJK JORSZELF ET HÓM|A2|🏠|Come in, make yourself at home.
+Could you take your shoes off, please?|Levennéd a cipődet?|KUD JÚ TÉJK JOR SÚZ OF PLÍZ|A2|👟|Could you take your shoes off, please?
+The heating isn't working.|Nem működik a fűtés.|DZSÖ HÍTING IZNT VÖRKING|B1|🔥|It's cold, the heating isn't working.
+The sink is blocked.|Eldugult a mosogató.|DZSÖ SZINK IZ BLOKT|B1|🚰|The sink is blocked again.
+We're having the kitchen redone.|Felújíttatjuk a konyhát.|VÍR HEVING DZSÖ KICSÖN RÍDAN|B2|🔨|We're having the kitchen redone.
+It's a bit cramped but cosy.|Kicsit szűkös, de otthonos.|ITSZ Ö BIT KREMPT BAT KÓZI|B2|🛋️|Our flat is a bit cramped but cosy.
+Whose turn is it to do the dishes?|Ki mosogat ma?|HÚZ TÖRN IZ IT TU DÚ DZSÖ DISIZ|A2|🍽️|Whose turn is it to do the dishes?
+The house needs a lot of work.|A ház sok munkát igényel.|DZSÖ HAUSZ NÍDZ Ö LOT OV VÖRK|B1|🏚️|It's cheap, but the house needs a lot of work.
+I'm moving out next month.|Jövő hónapban kiköltözöm.|ÁJM MÚVING AUT NEKSZT MANTH|B1|📦|I'm moving out next month.
+There's a leak in the roof.|Beázik a tető.|DZSERZ Ö LÍK IN DZSÖ RÚF|B1|💧|There's a leak in the roof.
+The landlord won't fix it.|A főbérlő nem hajlandó megjavítani.|DZSÖ LENDLORD VÓNT FIKSZ IT|B1|🔑|The landlord won't fix the boiler.
+It gets a lot of natural light.|Sok természetes fény jut be.|IT GETSZ Ö LOT OV NECSERÖL LÁJT|B2|☀️|The flat gets a lot of natural light.
 `;

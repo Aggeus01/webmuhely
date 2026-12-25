@@ -169,4 +169,15 @@ seasonal produce|szezonális termék|SZÍZÖNL PRODJÚSZ|C1|🍓|buy seasonal pr
 tree planting|faültetés|TRÍ PLÁNTING|A2|🌳|a tree planting day
 litter picking|szemétszedés|LITER PIKING|B1|🗑️|litter picking in the park
 beach clean-up|strandtakarítás|BÍCS KLÍN AP|B1|🏖️|a beach clean-up
+We should cut down on plastic.|Csökkentenünk kellene a műanyagot.|VÍ SUD KAT DAUN ON PLESZTIK|B1|♻️|We should cut down on plastic.
+Climate change affects us all.|A klímaváltozás mindannyiunkat érint.|KLÁJMÖT CSÉJNDZS ÖFEKTSZ ASZ ÓL|B1|🌍|Climate change affects us all.
+Don't forget to recycle the bottles.|Ne felejtsd el szelektíven kidobni az üvegeket.|DÓNT FÖRGET TU RÍSZÁJKL DZSÖ BOTLZ|A2|🍾|Don't forget to recycle the bottles.
+The air pollution here is awful.|Szörnyű itt a légszennyezés.|DZSI ER PÖLÚSÖN HÍR IZ ÓFUL|B1|🏭|The air pollution here is awful.
+We need to reduce our carbon footprint.|Csökkentenünk kell a szénlábnyomunkat.|VÍ NÍD TU RIDJÚSZ ÁUER KÁRBÖN FUTPRINT|B2|👣|We need to reduce our carbon footprint.
+Many species are on the brink of extinction.|Sok faj a kihalás szélén áll.|MENI SZPÍSÍZ ÁR ON DZSÖ BRINK OV IKSZTINKSÖN|C1|🐼|Many species are on the brink of extinction.
+Renewable energy is getting cheaper.|A megújuló energia egyre olcsóbb.|RINJÚÖBL ENÖRDZSI IZ GETING CSÍPER|B2|☀️|Renewable energy is getting cheaper.
+I try to buy local produce.|Próbálok helyi terméket venni.|ÁJ TRÁJ TU BÁJ LÓKL PRODJÚSZ|B2|🥕|I try to buy local produce.
+The river has been polluted for years.|A folyó évek óta szennyezett.|DZSÖ RIVER HEZ BÍN PÖLÚTID FOR JÍRZ|B1|🏞️|The river has been polluted for years.
+It's a drop in the ocean.|Ez csepp a tengerben.|ITSZ Ö DROP IN DZSI ÓSÖN|C1|💧|Recycling one bottle is a drop in the ocean.
+We're running out of natural resources.|Kifogyunk a természeti erőforrásokból.|VÍR RANING AUT OV NECSERÖL RIZORSZIZ|B2|⛏️|We're running out of natural resources.
 `;

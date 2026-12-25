@@ -202,4 +202,15 @@ content creator|tartalomgyártó|KONTENT KRIÉJTER|B1|🎥|a YouTube content cre
 subscriber|feliratkozó|SZÖBSZKRÁJBER|B1|🔔|a million subscribers
 unsubscribe|leiratkozik|ANSZÖBSZKRÁJB|B1|🔕|Unsubscribe from the newsletter.
 viral video|virális videó|VÁJRÖL VIDIÓ|B1|🔥|a viral video
+My phone keeps freezing.|Folyton lefagy a telefonom.|MÁJ FÓN KÍPSZ FRÍZING|B1|📱|My phone keeps freezing.
+Have you tried turning it off and on again?|Próbáltad ki- és bekapcsolni?|HEV JÚ TRÁJD TÖRNING IT OF END ON ÖGEN|B1|🔁|Have you tried turning it off and on again?
+The battery is about to die.|Mindjárt lemerül az akkumulátor.|DZSÖ BETÖRI IZ ÖBAUT TU DÁJ|B1|🪫|The battery is about to die.
+I need to update the software.|Frissítenem kell a szoftvert.|ÁJ NÍD TU APDÉJT DZSÖ SZOFTVER|B1|⬆️|I need to update the software.
+The Wi-Fi signal is really weak here.|Itt nagyon gyenge a wifijel.|DZSÖ VÁJFÁJ SZIGNÖL IZ RIÖLI VÍK HÍR|B1|📶|The Wi-Fi signal is really weak here.
+I've forgotten my password.|Elfelejtettem a jelszavam.|ÁJV FÖRGOTN MÁJ PÁSZVÖRD|A2|🔑|I've forgotten my password.
+Can you send me the link?|El tudod küldeni a linket?|KEN JÚ SZEND MÍ DZSÖ LINK|A2|🔗|Can you send me the link?
+It's not compatible with my laptop.|Nem kompatibilis a laptopommal.|ITSZ NOT KÖMPETIBL VIDZS MÁJ LEPTOP|B2|💻|It's not compatible with my laptop.
+Back up your files regularly.|Rendszeresen ments biztonsági másolatot.|BEK AP JOR FÁJLZ REGJULERLI|B1|💾|Back up your files regularly.
+The app crashed again.|Megint összeomlott az alkalmazás.|DZSI EP KREST ÖGEN|B1|💥|The app crashed again.
+I'm not very tech-savvy.|Nem vagyok túl jártas a technikában.|ÁJM NOT VERI TEK SZEVI|C1|🤷|I'm not very tech-savvy.
 `;

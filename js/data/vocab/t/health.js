@@ -230,4 +230,16 @@ contagion|fertőzés (terjedése)|KÖNTÉJDZSÖN|C2|🦠|fear of contagion
 haemorrhage|vérzés (súlyos)|HEMÖRIDZS|C2|🩸|a brain haemorrhage
 lethargy|levertség|LETHÖRDZSI|C2|😴|tiredness and lethargy
 malady|betegség (régies)|MELÖDI|C2|🤒|a mysterious malady
+I don't feel very well.|Nem érzem túl jól magam.|ÁJ DÓNT FÍL VERI VEL|A1|🤒|I don't feel very well.
+I've got a splitting headache.|Hasogat a fejem.|ÁJV GOT Ö SZPLITING HEDÉJK|B2|🤕|I've got a splitting headache.
+I think I'm coming down with something.|Azt hiszem, betegség kerülget.|ÁJ THINK ÁJM KAMING DAUN VIDZS SZAMTHING|B2|🤧|I think I'm coming down with something.
+You should see a doctor.|Orvoshoz kellene menned.|JÚ SUD SZÍ Ö DOKTER|A2|🩺|You should see a doctor.
+I'm on antibiotics.|Antibiotikumot szedek.|ÁJM ON ENTIBÁJOTIKSZ|B1|💊|I can't drink, I'm on antibiotics.
+I've been feeling run-down lately.|Mostanában le vagyok gyengülve.|ÁJV BÍN FÍLING RAN DAUN LÉJTLI|B2|🔋|I've been feeling run-down lately.
+Get well soon!|Jobbulást!|GET VEL SZÚN|A1|💐|Get well soon!
+I need to cut down on sugar.|Kevesebb cukrot kell ennem.|ÁJ NÍD TU KAT DAUN ON SUGER|B1|🍬|I need to cut down on sugar.
+She's making a good recovery.|Szépen gyógyul.|SÍZ MÉJKING Ö GUD RIKAVÖRI|B2|📈|After the operation she's making a good recovery.
+I've sprained my ankle.|Kificamodott a bokám.|ÁJV SZPRÉJND MÁJ ENKL|B1|🦶|I've sprained my ankle.
+He's as fit as a fiddle.|Makkegészséges.|HÍZ EZ FIT EZ Ö FIDL|C1|💪|At 80, he's as fit as a fiddle.
+Prevention is better than cure.|Jobb megelőzni, mint gyógyítani.|PRIVENSÖN IZ BETER DZSEN KJÚR|B2|🛡️|Prevention is better than cure.
 `;

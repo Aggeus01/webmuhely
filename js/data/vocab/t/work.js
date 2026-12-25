@@ -242,4 +242,45 @@ side hustle|mellékállás|SZÁJD HASZL|C1|💡|Her side hustle is selling cakes
 freelancing|szabadúszás|FRÍLÁNSZING|B2|💻|I've been freelancing for years.
 jobcentre|munkaügyi központ|DZSOBSZENTER|B2|🏢|He went to the jobcentre.
 unemployment benefit|munkanélküli-segély|ANIMPLOJMÖNT BENIFIT|B2|💶|She gets unemployment benefit.
+actuary|biztosításmatematikus|EKCSUÖRI|C2|📊|an actuary at an insurance company
+beautician|kozmetikus|BJÚTISÖN|B2|💅|She's a beautician.
+blacksmith|kovács|BLEKSZMITH|B2|⚒️|the village blacksmith
+caretaker|gondnok|KERTÉJKER|B2|🧹|the school caretaker
+childminder|gyermekfelügyelő|CSÁJLDMÁJNDER|B2|🧸|a registered childminder
+chiropractor|csontkovács|KÁJRÖPREKTER|C1|🦴|see a chiropractor
+coach|edző|KÓCS|B1|📣|a football coach
+curator|kurátor|KJURÉJTER|C1|🖼️|a museum curator
+decorator|szobafestő|DEKÖRÉJTER|B2|🖌️|a painter and decorator
+dietitian|dietetikus|DÁJÖTISÖN|C1|🥗|advice from a dietitian
+diplomat|diplomata|DIPLÖMET|B2|🤝|a foreign diplomat
+dustman|kukás|DASZTMÖN|B1|🗑️|The dustmen come on Monday.
+economist|közgazdász|IKONÖMISZT|B2|📈|a leading economist
+geologist|geológus|DZSIOLÖDZSISZT|B2|🪨|a geologist studying rocks
+interpreter|tolmács|INTÖRPRITER|B2|🗣️|a sign language interpreter
+janitor|házmester|DZSENITER|B2|🧹|the school janitor
+jeweller|ékszerész|DZSÚÖLER|B2|💍|a jeweller's shop
+labourer|segédmunkás|LÉJBÖRER|B2|🧱|a building labourer
+lifeguard|vízimentő|LÁJFGÁRD|B1|🛟|a lifeguard at the pool
+nanny|dada|NENI|B1|👶|a nanny for the kids
+porter|portás, hordár|PORTER|B2|🧳|a hotel porter
+surveyor|földmérő|SZÖRVÉJER|C1|📏|a land surveyor
+undertaker|temetkezési vállalkozó|ANDERTÉJKER|C1|⚰️|the local undertaker
+zookeeper|állatgondozó|ZÚKÍPER|B1|🦁|a zookeeper feeding lions
+sommelier|borszakértő|SZOMÖLIÉJ|C2|🍷|ask the sommelier
+choreographer|koreográfus|KORIOGRÖFER|C1|💃|a famous choreographer
+cartographer|térképész|KÁRTOGRÖFER|C2|🗺️|a cartographer drawing maps
+archaeologist|régész|ÁRKIOLÖDZSISZT|B2|🏺|an archaeologist in Egypt
+anthropologist|antropológus|ENTHRÖPOLÖDZSISZT|C1|🧍|an anthropologist in Africa
+astronomer|csillagász|ÖSZTRONÖMER|B2|🔭|an astronomer
+meteorologist|meteorológus|MÍTIÖROLÖDZSISZT|C1|🌦️|a TV meteorologist
+botanist|botanikus|BOTÖNISZT|C1|🌿|a botanist studying plants
+zoologist|zoológus|ZUOLÖDZSISZT|C1|🦓|a zoologist
+biochemist|biokémikus|BÁJÓKEMISZT|C1|🧪|a biochemist in a lab
+statistician|statisztikus|SZTETISZTISÖN|C1|📊|a government statistician
+lexicographer|szótáríró|LEKSZIKOGRÖFER|C2|📖|a lexicographer at Oxford
+bailiff|végrehajtó|BÉJLIF|C2|📦|The bailiffs took his car.
+coroner|halottkém|KORÖNER|C2|⚰️|the coroner's report
+magistrate|békebíró|MEDZSISZTRÉJT|C2|⚖️|a local magistrate
+ombudsman|ombudsman|OMBUDZMÖN|C2|🛡️|complain to the ombudsman
+chaplain|lelkész (intézményi)|CSEPLIN|C2|✝️|the hospital chaplain
 `;

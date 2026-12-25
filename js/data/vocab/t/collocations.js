@@ -182,4 +182,49 @@ ridiculously expensive|nevetségesen drága|RIDIKJULÖSZLI IKSZPENSZIV|C1|💸|r
 blissfully unaware|boldog tudatlanságban|BLISZFULI ANÖVER|C1|😇|He was blissfully unaware.
 seriously ill|súlyos beteg|SZÍRIÖSZLI IL|B2|🏥|She's seriously ill.
 happily married|boldog házasságban él|HEPILI MERID|B1|💑|They're happily married.
+take the initiative|kezdeményez|TÉJK DZSI INISÖTIV|C1|🚀|She took the initiative.
+take a stand|állást foglal|TÉJK Ö SZTEND|C1|✊|take a stand against racism
+take for granted|természetesnek vesz|TÉJK FOR GRÁNTID|B2|🤷|Don't take your parents for granted.
+take its toll|megviseli|TÉJK ITSZ TÓL|C2|😩|The stress took its toll.
+pay off a debt|tartozást kifizet|PÉJ OF Ö DET|B2|💳|We paid off our debts.
+keep an eye on|szemmel tart|KÍP ÖN ÁJ ON|B1|👁️|Keep an eye on my bag.
+keep a straight face|komoly arcot vág|KÍP Ö SZTRÉJT FÉJSZ|C1|😐|I couldn't keep a straight face.
+keep pace with|lépést tart|KÍP PÉJSZ VIDZS|C1|🏃|keep pace with technology
+catch sight of|megpillant|KECS SZÁJT OV|C1|👀|I caught sight of her.
+break the ice|megtöri a jeget|BRÉJK DZSI ÁJSZ|B2|🧊|a game to break the ice
+break a habit|leszokik|BRÉJK Ö HEBIT|B2|🚭|It's hard to break a habit.
+break even|nullszaldós|BRÉJK ÍVÖN|C1|⚖️|The shop broke even.
+hold your breath|visszatartja a lélegzetét|HÓLD JOR BRETH|B1|😶|Hold your breath underwater.
+hold an election|választást tart|HÓLD ÖN ILEKSÖN|B2|🗳️|They held an election.
+hold the line|tartja a vonalat|HÓLD DZSÖ LÁJN|B2|📞|Please hold the line.
+hold a grudge|haragot tart|HÓLD Ö GRADZS|C1|😠|She never holds a grudge.
+raise money|pénzt gyűjt|RÉJZ MANI|B1|💰|raise money for charity
+raise a question|kérdést felvet|RÉJZ Ö KVESZCSÖN|B2|❓|This raises a question.
+raise children|gyerekeket nevel|RÉJZ CSILDRÖN|B1|👨‍👩‍👧|raise three children
+raise your voice|felemeli a hangját|RÉJZ JOR VOJSZ|B2|🔊|Don't raise your voice.
+reach a conclusion|következtetésre jut|RÍCS Ö KÖNKLÚZSÖN|B2|🧠|reach the same conclusion
+reach your potential|kibontakoztatja tehetségét|RÍCS JOR PÖTENSÖL|C1|🌟|help children reach their potential
+meet the needs|kielégíti az igényeket|MÍT DZSÖ NÍDZ|B2|✔️|meet the needs of customers
+meet expectations|megfelel az elvárásoknak|MÍT EKSZPEKTÉJSÖNZ|B2|🎯|It didn't meet my expectations.
+meet the requirements|megfelel a követelményeknek|MÍT DZSÖ RIKVÁJÖRMÖNTSZ|C1|📋|meet the requirements
+draw attention to|felhívja a figyelmet|DRÓ ÖTENSÖN TU|B2|👉|draw attention to the problem
+draw the line|meghúzza a határt|DRÓ DZSÖ LÁJN|C1|🛑|I draw the line at lying.
+draw a distinction|különbséget tesz|DRÓ Ö DISZTINKSÖN|C1|↔️|draw a distinction between them
+set a goal|célt tűz ki|SZET Ö GÓL|B1|🎯|Set yourself a goal.
+set the table|megteríti az asztalt|SZET DZSÖ TÉJBL|A2|🍽️|Can you set the table?
+set an alarm|ébresztőt beállít|SZET ÖN ÖLÁRM|A2|⏰|Set an alarm for 7.
+set a record|rekordot állít fel|SZET Ö REKORD|B2|🏅|set a new record
+set fire to|felgyújt|SZET FÁJER TU|B2|🔥|They set fire to the car.
+run out of time|kifut az időből|RAN AUT OV TÁJM|B1|⌛|We ran out of time.
+run late|késésben van|RAN LÉJT|B1|🏃|Sorry, I'm running late.
+run in the family|a családban van|RAN IN DZSÖ FEMILI|B2|👪|Red hair runs in the family.
+give advice|tanácsot ad|GIV ÖDVÁJSZ|A2|💬|Can you give me some advice?
+give way|elsőbbséget ad|GIV VÉJ|B2|⚠️|Give way to the right.
+give someone a hand|segít valakinek|GIV SZAMVAN Ö HEND|B1|🤝|Can you give me a hand?
+give it a try|kipróbálja|GIV IT Ö TRÁJ|A2|🙂|Why not give it a try?
+give rise to|előidéz|GIV RÁJZ TU|C1|⬆️|This gave rise to protests.
+come into force|hatályba lép|KAM INTU FORSZ|C1|📜|The law comes into force in May.
+come under fire|kereszttűzbe kerül|KAM ANDER FÁJER|C1|🔥|The minister came under fire.
+come up with an idea|ötlettel áll elő|KAM AP VIDZS ÖN ÁJDIÖ|B1|💡|She came up with a great idea.
+do a favour|szívességet tesz|DÚ Ö FÉJVER|B1|🙏|Can you do me a favour?
 `;
