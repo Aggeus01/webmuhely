@@ -482,6 +482,18 @@ export const VOCAB_GROUPS = [
         { id: 'trams', name: 'Villamos, metró, busz', emoji: '🚋' },
         { id: 'taxi', name: 'Taxi, telekocsi', emoji: '🚕' },
     ] },
+    { group: 'Iskola részletesen', items: [
+        { id: 'subjects', name: 'Tantárgyak', emoji: '📚' },
+        { id: 'homework', name: 'Házi feladat', emoji: '📝' },
+        { id: 'exams', name: 'Dolgozat, vizsga', emoji: '✍️' },
+        { id: 'grades', name: 'Jegyek, bizonyítvány', emoji: '📊' },
+        { id: 'teachers', name: 'Tanárok, órák', emoji: '🧑‍🏫' },
+        { id: 'playground', name: 'Szünet, udvar', emoji: '🛝' },
+        { id: 'schooltrip', name: 'Osztálykirándulás', emoji: '🚌' },
+        { id: 'kindergarten', name: 'Óvoda, bölcsőde', emoji: '🧸' },
+        { id: 'studytips', name: 'Tanulási módszerek', emoji: '💡' },
+        { id: 'unilife', name: 'Egyetemi élet', emoji: '🎓' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
