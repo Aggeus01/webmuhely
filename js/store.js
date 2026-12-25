@@ -145,6 +145,21 @@ export async function signOut() {
     me = null;
 }
 
+// a belepes torlese errol a keszulekrol, szerver nelkul (offline is). Igaz, ha volt mit torolni.
+export function dropSession() {
+    if (DEMO_MODE) { const db = DemoDb(), had = !!db.current; db.current = null; DemoSave(db); return had; }
+    const key = `sb-${new URL(CONFIG.SUPABASE_URL).hostname.split('.')[0]}-auth-token`;
+    const had = !!localStorage.getItem(key);
+    localStorage.removeItem(key);
+    return had;
+}
+// automatikus kileptetes (js/idle.js): csak ez a keszulek lep ki, a tobbi nem; a profil megmarad, hogy a nyitott lap folytathato legyen
+export async function idleSignOut() {
+    await logEvent('belepes', 'Automatikus kiléptetés (tétlenség)', me?.email || '');
+    try { if (!DEMO_MODE) await sb.auth.signOut({ scope: 'local' }); } catch (e) { /* offline */ }
+    dropSession();
+}
+
 // Fiok vegleges torlese minden adattal (a Google Play eloirja).
 export async function deleteMyAccount() {
     if (DEMO_MODE) {
@@ -386,6 +401,7 @@ export async function aiCall(mode, payload, opts = {}) {
     if (aiLocked() && !FAIR_OK.test(mode)) { const err = new Error(FAIR_MSG); err.code = 'limit'; throw err; }
     const wkey = mode === 'word' ? String(payload?.word || '').trim().toLowerCase() : '';
     if (wkey) { const c = WordCache()[wkey]; if (c) return c; }
+    document.dispatchEvent(new CustomEvent('lp:alive'));
     const job = !NO_LOG.has(mode) && opts.log !== false ? await jobOpen(mode, opts.title) : null;
     let res;
     try {
@@ -841,7 +857,7 @@ export async function examResults(userId) {
 // ---------- tevekenysegnaplo (activity_log tabla, supabase/naplo.sql; Admin > Tevekenysegnaplo, #/log) ----------
 // A beallitasok, szerepkorok es tartalmak valtozasat az adatbazis triggerei irjak be; a bongeszo a belepest,
 // kilepest, a mentesi hibakat es a felbehagyott modositasokat jelenti. A naplozas hibaja soha nem akasztja meg a munkat.
-const SET_HU = { ai: 'AI-keretek', modules: 'menüpontok láthatósága', plans: 'előfizetési csomagok', default_plan: 'alapértelmezett csomag', autogen: 'automatikus tartalomgyártás', content: 'tanári anyagok jóváhagyása' };
+const SET_HU = { ai: 'AI-keretek', modules: 'menüpontok láthatósága', plans: 'előfizetési csomagok', default_plan: 'alapértelmezett csomag', autogen: 'automatikus tartalomgyártás', content: 'tanári anyagok jóváhagyása', idle: 'automatikus kiléptetés' };
 let logTable = null; // false = a naplo.sql meg nincs lefuttatva
 export async function logEvent(area, action, target = '', { ok = true, error = null, details = {} } = {}) {
     try {
