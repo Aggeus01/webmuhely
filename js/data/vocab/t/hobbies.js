@@ -134,4 +134,53 @@ picnic|piknik|PIKNIK|A2|🧺|We had a picnic in the park.
 barbecue|grillezés|BÁRBIKJÚ|A2|🍖|A barbecue in the garden.
 blog|blog|BLOG|A2|💻|She writes a travel blog.
 volunteering|önkéntes munka|VOLÖNTÍRING|B1|🤲|I do volunteering at weekends.
+knitting|kötés|NITING|A2|🧶|My grandma loves knitting.
+crochet|horgolás|KRÓSÉJ|B1|🧶|a crochet blanket
+quilting|foltvarrás|KVILTING|B2|🧵|a quilting class
+calligraphy|kalligráfia|KÖLIGRÖFI|B2|🖋️|Japanese calligraphy
+woodwork|fafaragás, asztalosság|VUDVÖRK|B1|🪵|a woodwork club
+carving|faragás|KÁRVING|B2|🪓|wood carving
+painting|festés|PÉJNTING|A2|🎨|oil painting
+sketching|vázlatrajzolás|SZKECSING|B1|✏️|sketching in the park
+angling|horgászat|ENGLING|B2|🎣|Angling is popular in Britain.
+rambling|természetjárás|REMBLING|B2|🥾|a rambling club
+orienteering|tájfutás|ORIENTÍRING|B2|🧭|an orienteering race
+geocaching|geocaching (kincskeresés)|DZSÍÓKESING|B2|📍|We tried geocaching.
+beekeeping|méhészkedés|BÍKÍPING|B2|🐝|He took up beekeeping.
+baking|sütés|BÉJKING|A2|🧁|I love baking cakes.
+brewing|sörfőzés|BRÚING|B2|🍺|home brewing
+wine tasting|borkóstolás|VÁJN TÉJSZTING|B1|🍷|a wine tasting in Tokaj
+stamp collecting|bélyeggyűjtés|SZTEMP KÖLEKTING|A2|📮|Stamp collecting is his hobby.
+coin collecting|érmegyűjtés|KOJN KÖLEKTING|B1|🪙|coin collecting
+scrapbooking|emlékalbum-készítés|SZKREPBUKING|B2|📒|scrapbooking with photos
+jigsaw puzzles|kirakós játékok|DZSIGSZÓ PAZLZ|A2|🧩|We do jigsaw puzzles at Christmas.
+crosswords|keresztrejtvények|KROSZVÖRDZ|A2|📰|I do crosswords on the train.
+board games|társasjátékok|BORD GÉJMZ|A2|🎲|We play board games.
+card games|kártyajátékok|KÁRD GÉJMZ|A2|🃏|card games with friends
+role-playing games|szerepjátékok|RÓL PLÉJING GÉJMZ|B1|🐉|fantasy role-playing games
+model railway|terepasztal (vasút)|MODL RÉJLVÉJ|B1|🚂|a model railway in the attic
+kite flying|sárkányeregetés|KÁJT FLÁJING|A2|🪁|kite flying on the beach
+pilates|pilates|PILÁTÍZ|B1|🧘|a pilates class
+tai chi|tajcsi|TÁJ CSÍ|B1|🥋|tai chi in the park
+meditation|meditáció|MEDITÉJSÖN|B1|🧘|daily meditation
+salsa|salsa (tánc)|SZELSZÖ|A2|💃|salsa lessons
+ballet|balett|BELÉJ|A2|🩰|She does ballet.
+blogging|blogírás|BLOGING|B1|💻|travel blogging
+vlogging|videóblogolás|VLOGING|B1|📹|vlogging on YouTube
+book club|olvasókör|BUK KLAB|A2|📚|I'm in a book club.
+creative writing|kreatív írás|KRIÉJTIV RÁJTING|B1|✍️|a creative writing course
+amateur dramatics|amatőr színjátszás|EMÖTÖR DRÖMETIKSZ|C1|🎭|She's into amateur dramatics.
+magic tricks|bűvésztrükkök|MEDZSIK TRIKSZ|A2|🎩|He does magic tricks.
+juggling|zsonglőrködés|DZSAGLING|B1|🤹|juggling with three balls
+rock climbing|sziklamászás|ROK KLÁJMING|B1|🧗|rock climbing in the mountains
+bouldering|bouldering (falmászás)|BÓLDERING|B2|🧗|bouldering at the gym
+scuba diving|búvárkodás|SZKÚBÖ DÁJVING|B1|🤿|scuba diving in Egypt
+snorkelling|sznorkelezés|SZNORKÖLING|B1|🤿|snorkelling on holiday
+horse riding|lovaglás|HORSZ RÁJDING|A2|🏇|horse riding lessons
+ice skating|korcsolyázás|ÁJSZ SZKÉJTING|A2|⛸️|ice skating in the City Park
+rollerblading|görkorizás|RÓLERBLÉJDING|A2|🛼|rollerblading by the river
+snooker|snooker|SZNÚKER|B1|🎱|watch snooker on TV
+metal detecting|fémkeresés|METL DITEKTING|B2|🔍|metal detecting on the beach
+upcycling|újrahasznosítás (kreatív)|APSZÁJKLING|C1|♻️|upcycling old furniture
+cosplay|cosplay (jelmezes)|KOSZPLÉJ|B2|🦸|cosplay at a comic convention
 `;

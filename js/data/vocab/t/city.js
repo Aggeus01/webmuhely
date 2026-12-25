@@ -116,4 +116,37 @@ zoo|állatkert|ZÚ|A1|🦁|We went to the zoo.
 playground|játszótér|PLÉJGRAUND|A2|🛝|The children are in the playground.
 chemist's|gyógyszertár|KEMISZTSZ|A2|💊|I need to go to the chemist's.
 underpass|aluljáró|ANDERPÁSZ|B2|🚇|Use the underpass to cross the road.
+tower block|toronyház|TAUER BLOK|B1|🏢|a 20-storey tower block
+downtown|belváros|DAUNTAUN|B1|🏙️|downtown Chicago
+old town|óváros|ÓLD TAUN|A2|🏘️|the old town of Prague
+avenue|sugárút|EVENJÚ|B1|🛣️|Andrássy Avenue
+cul-de-sac|zsákutca|KAL DÖ SZEK|C1|🏘️|a quiet cul-de-sac
+kerb|járdaszegély|KÖRB|B2|🛣️|Stop at the kerb.
+lamppost|lámpaoszlop|LEMPÓSZT|B1|🏮|The dog sniffed the lamppost.
+mosque|mecset|MOSZK|B1|🕌|a beautiful mosque
+synagogue|zsinagóga|SZINÖGOG|B1|🕍|the Dohány Street Synagogue
+chapel|kápolna|CSEPL|B1|⛪|a small chapel
+cemetery|temető|SZEMÖTRI|B1|🪦|an old cemetery
+aquarium|akvárium|ÖKVERIÖM|A2|🐠|the city aquarium
+botanical garden|botanikus kert|BÖTENIKL GÁRDN|B1|🌺|the botanical garden
+market hall|vásárcsarnok|MÁRKIT HÓL|A2|🏛️|the Great Market Hall
+shopping centre|bevásárlóközpont|SOPING SZENTER|A2|🛍️|a new shopping centre
+department store|áruház|DIPÁRTMÖNT SZTOR|A2|🏬|a big department store
+greengrocer's|zöldséges|GRÍNGRÓSZERZ|B1|🥦|Buy apples at the greengrocer's.
+newsagent's|újságos|NJÚZÉJDZSÖNTSZ|B1|📰|a newsagent's on the corner
+hardware store|vasbolt|HÁRDVER SZTOR|B1|🔨|Buy nails at the hardware store.
+launderette|önkiszolgáló mosoda|LÓNDÖRET|B2|🧺|I wash my clothes at the launderette.
+dry cleaner's|vegytisztító|DRÁJ KLÍNERZ|B1|👔|Take the suit to the dry cleaner's.
+courthouse|bíróság épülete|KORTHAUSZ|B2|⚖️|outside the courthouse
+embassy|nagykövetség|EMBÖSZI|B1|🏛️|the British Embassy
+consulate|konzulátus|KONSZJULÖT|B2|🏛️|the Hungarian consulate
+parliament|parlament|PÁRLÖMÖNT|B1|🏛️|the Parliament building
+harbour|kikötő|HÁRBER|B1|⚓|boats in the harbour
+docks|dokkok|DOKSZ|B2|🚢|He works at the docks.
+quay|rakpart|KÍ|C1|⚓|the boat at the quay
+embankment|rakpart (folyó)|IMBENKMÖNT|C1|🌉|a walk along the embankment
+canal|csatorna|KÖNEL|B1|🛶|Venice canals
+ring road|körgyűrű|RING RÓD|B1|🛣️|the M0 ring road
+bypass|elkerülő út|BÁJPÁSZ|B2|🛣️|a new bypass
+urban sprawl|városi terjeszkedés|ÖRBÖN SZPRÓL|C1|🏙️|the problem of urban sprawl
 `;

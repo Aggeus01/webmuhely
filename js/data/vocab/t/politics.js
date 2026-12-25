@@ -96,4 +96,28 @@ no|nem|NÓ|A1|❌|Vote no!
 voter|szavazó|VÓTER|A1|🗳️|a young voter
 peace|béke|PÍSZ|A1|🕊️|We want peace.
 town|város|TAUN|A1|🏘️|my town
+dictatorship|diktatúra|DIKTÉJTÖRSIP|B2|🚫|a military dictatorship
+monarchy|monarchia|MONÖRKI|B2|👑|a constitutional monarchy
+republic|köztársaság|RIPABLIK|B1|🏛️|the Republic of Hungary
+MP|parlamenti képviselő|EM PÍ|B2|🧑‍💼|She's an MP.
+senator|szenátor|SZENÖTER|B2|🏛️|a US senator
+councillor|önkormányzati képviselő|KAUNSZILER|C1|🏘️|a local councillor
+constituency|választókerület|KÖNSZTICSUÖNSZI|C1|🗺️|my constituency
+liberal|liberális|LIBÖRÖL|B2|🕊️|a liberal party
+conservative|konzervatív|KÖNSZÖRVÖTIV|B2|🏛️|conservative views
+socialist|szocialista|SZÓSÖLISZT|B2|🌹|a socialist party
+populist|populista|POPJULISZT|C1|📢|a populist leader
+bill|törvényjavaslat|BIL|B2|📜|The bill was passed.
+cabinet|kormány (miniszterek)|KEBINIT|B2|👥|a cabinet meeting
+ministry|minisztérium|MINISZTRI|B2|🏛️|the Ministry of Education
+bureaucracy|bürokrácia|BJURÓKRÖSZI|C1|📑|too much bureaucracy
+scandal|botrány|SZKENDL|B2|📰|a political scandal
+impeach|alkotmányos vádat emel|IMPÍCS|C1|⚖️|to impeach the president
+alliance|szövetség|ÖLÁJÖNSZ|B2|🤝|a military alliance
+foreign policy|külpolitika|FORIN POLISZI|B2|🌍|foreign policy
+freedom of speech|szólásszabadság|FRÍDÖM OV SZPÍCS|B2|🗣️|the right to freedom of speech
+censorship|cenzúra|SZENSZÖRSIP|B2|🚫|internet censorship
+propaganda|propaganda|PROPÖGENDÖ|B2|📢|war propaganda
+demonstration|tüntetés|DEMÖNSZTRÉJSÖN|B1|🪧|a peaceful demonstration
+petition|petíció|PÖTISÖN|B2|📝|Sign the petition.
 `;

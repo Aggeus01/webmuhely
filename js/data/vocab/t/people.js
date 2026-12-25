@@ -147,4 +147,48 @@ descendant|leszármazott|DISZENDENT|C1|🌱|He is a descendant of a famous poet.
 godmother|keresztanya|GODMADZER|B2|👩|My godmother sent me a present.
 bride|menyasszony|BRÁJD|B1|👰|The bride wore a white dress.|groom
 groom|vőlegény (esküvőn)|GRÚM|B1|🤵|The groom was nervous.|bride
+infant|csecsemő|INFÖNT|B2|👶|a newborn infant
+newborn|újszülött|NJÚBORN|B1|👶|a newborn baby
+widower|özvegyember|VIDÓER|B2|🧓|He's a widower.
+fiancée|menyasszony (jegyes)|FIONSZÉJ|B2|💍|his fiancée
+stepfather|mostohaapa|SZTEPFÁDZER|B1|👨|my stepfather
+stepson|mostohafiú|SZTEPSZAN|B1|👦|her stepson
+stepdaughter|mostohalány|SZTEPDÓTER|B1|👧|his stepdaughter
+half-brother|féltestvér (fiú)|HÁF BRADZER|B1|👦|my half-brother
+half-sister|féltestvér (lány)|HÁF SZISZTER|B1|👧|my half-sister
+father-in-law|após|FÁDZER IN LÓ|B1|👴|my father-in-law
+son-in-law|vő|SZAN IN LÓ|B1|🤵|their son-in-law
+daughter-in-law|meny|DÓTER IN LÓ|B1|👰|her daughter-in-law
+brother-in-law|sógor|BRADZER IN LÓ|B1|👨|my brother-in-law
+sister-in-law|sógornő|SZISZTER IN LÓ|B1|👩|my sister-in-law
+godfather|keresztapa|GODFÁDZER|B1|👨|my godfather
+godchild|keresztgyerek|GODCSÁJLD|B2|👶|my godchild
+triplets|hármasikrek|TRIPLITSZ|B2|👶|She had triplets.
+great-grandmother|dédnagymama|GRÉJT GRENMADZER|B1|👵|my great-grandmother
+only child|egyke|ÓNLI CSÁJLD|B1|🧒|I'm an only child.
+roommate|szobatárs|RÚMMÉJT|B1|🛏️|my college roommate
+classmate|osztálytárs|KLÁSZMÉJT|A2|🧑‍🎓|my classmate
+bachelor|agglegény|BECSÖLER|B2|🕺|a confirmed bachelor
+newlyweds|ifjú házasok|NJÚLIVEDZ|B2|💑|The newlyweds went to Paris.
+ex|volt (partner)|EKSZ|B1|💔|my ex
+best man|vőfély (tanú)|BESZT MEN|B2|🤵|the best man's speech
+bridesmaid|koszorúslány|BRÁJDZMÉJD|B1|👗|She was my bridesmaid.
+citizen|állampolgár|SZITIZN|B1|🪪|a Hungarian citizen
+immigrant|bevándorló|IMIGRÖNT|B2|🧳|an immigrant from Ukraine
+refugee|menekült|REFJUDZSÍ|B2|⛺|war refugees
+expat|külföldön élő|EKSZPET|B2|🌍|expats in Budapest
+villain|gonosz (szereplő)|VILÖN|B2|🦹|the villain of the film
+genius|zseni|DZSÍNIÖSZ|B1|🧠|He's a genius!
+rebel|lázadó|REBL|B2|✊|a teenage rebel
+coward|gyáva|KAUÖRD|B2|🐔|Don't be a coward.
+bully|zaklató, kötekedő|BULI|B1|😠|a school bully
+liar|hazug|LÁJER|B1|🤥|You're a liar!
+show-off|nagyzoló|SÓ OF|B2|😎|He's such a show-off.
+know-it-all|mindentudó (okoskodó)|NÓ IT ÓL|B2|🤓|Don't be a know-it-all.
+early bird|korán kelő|ÖRLI BÖRD|B1|🐦|I'm an early bird.
+night owl|éjszakai bagoly|NÁJT AUL|B1|🦉|I'm a night owl.
+workaholic|munkamániás|VÖRKÖHOLIK|B2|💼|My dad is a workaholic.
+chatterbox|csacsogó|CSETERBOKSZ|B2|🗣️|She's a real chatterbox.
+busybody|kotnyeles|BIZIBODI|C1|👀|a nosy busybody
+troublemaker|bajkeverő|TRABLMÉJKER|B2|😈|the class troublemaker
 `;

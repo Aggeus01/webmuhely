@@ -124,4 +124,19 @@ brand|márka|BREND|B1|🏷️|What's your favourite brand?
 second-hand|használt|SZEKEND HEND|B1|♻️|I bought a second-hand bike.|brand-new
 window-shopping|nézelődés (kirakatok)|VINDÓ SOPING|B2|🪟|We went window-shopping.
 out of stock|elfogyott|AUT OV SZTOK|B1|❌|Sorry, it's out of stock.|in stock
+special offer|akciós ajánlat|SZPESL OFER|A2|🏷️|Is this a special offer?
+buy one get one free|kettőt egy áráért|BÁJ VAN GET VAN FRÍ|B1|🛒|It's buy one get one free.
+coupon|kupon|KÚPON|A2|🎟️|a discount coupon
+price tag|árcédula|PRÁJSZ TEG|A2|🏷️|Take off the price tag.
+till|kassza|TIL|B1|💷|Pay at the till.
+self-checkout|önkiszolgáló kassza|SZELF CSEKAUT|B1|🛒|Use the self-checkout.
+carrier bag|szatyor|KERIER BEG|B1|🛍️|Do you need a carrier bag?
+fitting room|próbafülke|FITING RÚM|A2|🚪|The fitting rooms are upstairs.
+bargain hunter|akcióvadász|BÁRGIN HANTER|B2|🔎|a real bargain hunter
+thrift shop|használtruha-bolt|THRIFT SOP|B1|👕|a thrift shop in town
+boutique|butik|BÚTÍK|B1|👗|a small boutique
+outlet|outlet|AUTLET|B1|🏬|a designer outlet
+click and collect|online rendelés, bolti átvétel|KLIK END KÖLEKT|B2|📦|I used click and collect.
+wish list|kívánságlista|VIS LISZT|A2|📝|my Christmas wish list
+promo code|kuponkód|PRÓMÓ KÓD|B1|🔤|Enter your promo code.
 `;
