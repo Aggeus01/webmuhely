@@ -422,6 +422,18 @@ export const VOCAB_GROUPS = [
         { id: 'gymnastics', name: 'Torna', emoji: '🤸' },
         { id: 'cricketrugby', name: 'Krikett, rögbi', emoji: '🏉' },
     ] },
+    { group: 'Konyha részletesen', items: [
+        { id: 'spices', name: 'Fűszerek, fűszernövények', emoji: '🌿' },
+        { id: 'breakfast', name: 'Reggeli', emoji: '🍳' },
+        { id: 'desserts', name: 'Desszertek, sütemények', emoji: '🍰' },
+        { id: 'cocktails', name: 'Italok, koktélok', emoji: '🍹' },
+        { id: 'dairy', name: 'Tejtermékek, sajtok', emoji: '🧀' },
+        { id: 'bread', name: 'Pékáru', emoji: '🥖' },
+        { id: 'meat', name: 'Hús, hentes', emoji: '🥩' },
+        { id: 'seafood', name: 'Hal, tenger gyümölcsei', emoji: '🦐' },
+        { id: 'hungarianfood', name: 'Magyar ételek angolul', emoji: '🥘' },
+        { id: 'streetfood', name: 'Utcai étel, gyorsétterem', emoji: '🌭' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
