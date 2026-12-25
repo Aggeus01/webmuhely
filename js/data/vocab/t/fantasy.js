@@ -32,4 +32,14 @@ prophecy|jóslat|PROFÖSZI|B2|📜|The prophecy came true.
 amulet|amulett|EMJULIT|B2|🧿|She wore an amulet for protection.
 goblin|kobold, manó|GOBLIN|B2|👺|A goblin stole the gold.
 sorceress|varázslónő|SZORSZERESZ|B2|🧙‍♀️|The sorceress cast a dark spell.
+necromancer|halottidéző|NEKRÖMENSZER|C1|💀|The necromancer raised an army of the dead.
+sorcery|varázslat, mágia|SZORSZERI|C1|🔮|He was accused of sorcery.
+enchantress|varázslónő|INCSÁNTRESZ|C1|🧚|The enchantress turned him into a swan.
+banshee|halált jósoló szellem|BENSÍ|C1|👻|They heard the banshee wail.
+talisman|talizmán|TELIZMÖN|C1|🧿|He carried a talisman for luck.
+incantation|varázsige|INKENTÉJSÖN|C1|📜|She whispered an incantation.
+fiefdom|hűbérbirtok|FÍFDÖM|C1|🏰|The lord ruled his fiefdom harshly.
+usurper|bitorló|JUZÖRPER|C1|👑|The usurper took the throne.
+lore|hagyomány, legendárium|LÓR|C1|📚|According to elvish lore, ...
+mythical|mitikus|MITIKÖL|C1|🐉|a mythical creature
 `;

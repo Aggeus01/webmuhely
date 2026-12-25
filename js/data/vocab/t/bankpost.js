@@ -43,4 +43,13 @@ courier|futár|KURIER|B2|🚚|The documents were sent by courier.
 debit|terhelés|DEBIT|B2|➖|The debit appeared on my account.
 fee|díj|FÍ|B2|💷|The bank charges a monthly fee.
 remittance|átutalás (hazautalt pénz)|RIMITÖNSZ|B2|💸|He sends a monthly remittance to his family.
+collateral|fedezet|KÖLETERÖL|C1|🏠|They used their house as collateral.
+liquidity|likviditás|LIKVIDITI|C1|💧|The bank had liquidity problems.
+default|nem fizetés, mulasztás|DIFÓLT|C1|❌|He defaulted on his loan.
+arrears|hátralék|ÖRÍRZ|C1|📉|They are in arrears with their rent.
+franking machine|bérmentesítő gép|FRENKING MÖSÍN|C1|📮|The office uses a franking machine.
+remit|átutal|RIMIT|C1|💸|Please remit payment within 30 days.
+solvent|fizetőképes|SZOLVÖNT|C1|💰|The company is still solvent.
+escrow|letét|ESZKRÓ|C1|🔒|The money is held in escrow.
+underwrite|garanciát vállal|ANDERRÁJT|C1|✍️|The bank agreed to underwrite the loan.
 `;

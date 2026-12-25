@@ -44,4 +44,13 @@ We're stranded.|Itt ragadtunk.|VÍR SZTRENDID|B2|🧍|The roads are closed. We'r
 Our hotel has no record of our booking.|A szálloda nem találja a foglalásunkat.|ÁVER HÓTEL HEZ NÓ REKORD OV ÁVER BUKING|B2|🏨|Our hotel has no record of our booking!
 The car broke down on the motorway.|Lerobbant az autó az autópályán.|DZÖ KÁR BRÓK DAUN ON DZÖ MÓTÖRVÉJ|B2|🚗|The car broke down on the motorway.
 Someone has stolen my wallet.|Valaki ellopta a pénztárcámat.|SZAMVAN HEZ SZTÓLÖN MÁJ VOLIT|B2|👛|Help, someone has stolen my wallet!
+I've been stranded at the airport overnight.|Az éjszakát a reptéren kellett töltenem.|ÁJV BÍN SZTRENDID ET DZI ERPORT ÓVERNÁJT|C1|🛫|I've been stranded at the airport overnight.
+Our connecting flight has been cancelled.|Törölték a csatlakozó járatunkat.|AUER KÖNEKTING FLÁJT HEZ BÍN KENSZÖLD|C1|✈️|Our connecting flight has been cancelled.
+We've been double-booked.|Kétszer adták ki a szobánkat.|VÍV BÍN DABL BUKT|C1|🏨|I'm afraid we've been double-booked.
+My luggage has gone astray.|Elkeveredett a csomagom.|MÁJ LAGIDZS HEZ GON ÖSZTRÉJ|C1|🧳|My luggage has gone astray.
+I've been overcharged for the taxi.|Túlszámlázott a taxi.|ÁJV BÍN ÓVERCSÁRDZSD FOR DZÖ TEKSZI|C1|🚕|I think I've been overcharged for the taxi.
+We missed our connection.|Lekéstük a csatlakozást.|VÍ MISZT AUER KÖNEKSÖN|C1|⏱️|We missed our connection in Frankfurt.
+I'd like to file a complaint.|Panaszt szeretnék tenni.|ÁJD LÁJK TU FÁJL Ö KÖMPLÉJNT|C1|📝|I'd like to file a complaint about the hotel.
+Our booking seems to have been lost.|Úgy tűnik, elveszett a foglalásunk.|AUER BUKING SZÍMZ TU HEV BÍN LOSZT|C1|❓|Our booking seems to have been lost.
+I'm entitled to compensation.|Kártérítés jár nekem.|ÁJM INTÁJTLD TU KOMPÖNSZÉJSÖN|C1|💶|Under EU rules, I'm entitled to compensation.
 `;

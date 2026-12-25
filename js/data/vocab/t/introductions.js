@@ -44,4 +44,14 @@ I'm passionate about ...|Szenvedélyesen szeretem ...|ÁJM PESÖNÖT ÖBAUT|B2|�
 I've recently moved here from ...|Nemrég költöztem ide ...ból|ÁJV RÍSZÖNTLI MÚVD HÍR FROM|B2|🧳|I've recently moved here from Debrecen.
 I'm in my final year of ...|...utolsó évét járom|ÁJM IN MÁJ FÁJNL JÍR OV|B2|🎓|I'm in my final year of medical school.
 Please, call me Anna.|Kérlek, szólíts Annának.|PLÍZ KÓL MÍ ENÖ|B2|🙂|Please, call me Anna. No need to be formal.
+I'm by trade a ...|Szakmám szerint ... vagyok|ÁJM BÁJ TRÉJD Ö|C1|🛠️|I'm a carpenter by trade.
+I hail from ...|...ból származom|ÁJ HÉJL FROM|C1|🌍|I hail from a small village near Pécs.
+I've spent the bulk of my career in ...|Pályafutásom nagy részét ...ban töltöttem|ÁJV SZPENT DZÖ BALK OV MÁJ KÖRÍR IN|C1|💼|I've spent the bulk of my career in banking.
+I'm something of a ...|Afféle ... vagyok|ÁJM SZAMTING OV Ö|C1|🎨|I'm something of a film buff.
+I dabble in ...|Belekóstolok ...ba|ÁJ DEBL IN|C1|🖌️|I dabble in photography.
+I'm a ... at heart.|Szívem szerint ... vagyok.|ÁJM Ö ... ET HÁRT|C1|❤️|I'm a country girl at heart.
+I've been fortunate enough to ...|Szerencsém volt ...|ÁJV BÍN FORCSÖNÖT INAF TU|C1|🍀|I've been fortunate enough to travel a lot.
+I wear many hats.|Sok szerepet töltök be.|ÁJ VER MENI HETSZ|C1|🎩|In a small company, I wear many hats.
+I'm a ... through and through.|Ízig-vérig ... vagyok.|ÁJM Ö ... TRÚ END TRÚ|C1|💯|I'm a Budapester through and through.
+I'll spare you my life story.|Megkímélem az élettörténetemtől.|ÁJL SZPER JU MÁJ LÁJF SZTÓRI|C1|😄|I'll spare you my life story, but in short...
 `;

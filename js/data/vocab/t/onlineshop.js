@@ -48,4 +48,19 @@ voucher|kupon|VAUCSER|B2|🎟️|Enter your voucher code at checkout.
 subscription|előfizetés|SZÖBSZKRIPSÖN|B2|🔁|I cancelled my subscription.
 unboxing|kicsomagolás|ANBOKSZING|B2|📦|He makes unboxing videos.
 seller|eladó|SZELER|B2|🧑‍💼|The seller has great reviews.
+drop-shipping|közvetlen szállítás|DROP SIPING|C1|📦|He runs a drop-shipping business.
+dark pattern|megtévesztő dizájn|DÁRK PETERN|C1|🕳️|Hidden fees are a dark pattern.
+abandoned cart|elhagyott kosár|ÖBENDÖND KÁRT|C1|🛒|Shops email you about abandoned carts.
+fulfilment|teljesítés (rendelésé)|FULFILMÖNT|C1|🏭|Order fulfilment takes two days.
+chargeback|visszaterhelés|CSÁRDZSBEK|C1|💳|I requested a chargeback.
+restock|újratölt (készletet)|RÍSZTOK|C1|🔄|They'll restock next week.
+checkout page|fizetési oldal|CSEKAUT PÉJDZS|C1|💳|The checkout page crashed.
+impulse buy|impulzusvásárlás|IMPALSZ BÁJ|C1|🛍️|It was an impulse buy.
+two-factor authentication|kétlépcsős azonosítás|TÚ FEKTER ÓTENTIKÉJSÖN|C1|🔐|Turn on two-factor authentication.
+consumer rights|fogyasztói jogok|KÖNSZJÚMER RÁJTSZ|C1|⚖️|Know your consumer rights.
+e-commerce|e-kereskedelem|Í KOMÖRSZ|C1|🛒|E-commerce is growing fast.
+returns policy|visszaküldési szabályzat|RITÖRNZ POLISZI|C1|📜|Check the returns policy.
+upsell|drágább terméket ajánl|APSZEL|C1|⬆️|The website tried to upsell me.
+reseller|viszonteladó|RÍSZELER|C1|🔄|an authorised reseller
+storefront|webbolt kirakata|SZTORFRANT|C1|🏪|an online storefront
 `;

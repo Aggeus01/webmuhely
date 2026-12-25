@@ -50,4 +50,21 @@ versus|kontra|VÖRSZÖSZ|B2|⚔️|Hungary versus England
 via|keresztül, át|VÁJÖ|B2|✈️|We flew to Tokyo via Doha.
 upon|-ra, -re (formális)|ÖPON|B2|📍|Upon arrival, call me.
 excluding|kivéve|IKSZKLÚDING|B2|➖|The price is 100 euros excluding tax.
+notwithstanding|ellenére|NOTVIDZSZTENDING|C1|🔗|Notwithstanding the rain, the event went ahead.
+vis-à-vis|vonatkozásában|VÍZ Á VÍ|C1|↔️|our position vis-à-vis the competition
+pertaining to|vonatkozó|PÖRTÉJNING TU|C1|📄|documents pertaining to the case
+in lieu of|helyett|IN LÚ OV|C1|🔄|time off in lieu of payment
+in the wake of|nyomán|IN DZÖ VÉJK OV|C1|🌊|in the wake of the scandal
+by dint of|révén|BÁJ DINT OV|C1|💪|by dint of hard work
+with a view to|azzal a céllal, hogy|VIDZ Ö VJÚ TU|C1|🎯|with a view to buying a house
+in conjunction with|együttműködve|IN KÖNDZSANKSÖN VIDZ|C1|🤝|in conjunction with the police
+save for|kivéve|SZÉJV FOR|C1|➖|The room was empty save for a chair.
+barring|kivéve, ha nincs|BÁRING|C1|🚧|Barring accidents, we'll arrive at six.
+in the light of|fényében|IN DZÖ LÁJT OV|C1|💡|in the light of recent events
+pending|-ig, függőben|PENDING|C1|⏳|pending further investigation
+apropos|-val kapcsolatban|EPRÖPÓ|C1|💬|apropos of nothing
+unbeknown|tudta nélkül|ANBINÓN|C1|🤫|unbeknown to her parents
+whence|ahonnan|VENSZ|C1|↩️|He returned whence he came.
+thereof|annak|DZERÓV|C1|📄|or the lack thereof
+underpinning|alátámasztás|ANDERPINING|C1|🧱|the underpinning of the theory
 `;

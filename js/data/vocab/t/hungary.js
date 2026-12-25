@@ -33,4 +33,14 @@ Hungarian|magyar|HANGERIÖN|B2|🇭🇺|Hungarian is a Finno-Ugric language.
 csárdás|csárdás|CSÁRDÁS|B2|💃|They danced the csárdás at the wedding.
 Lángos|lángos|LÁNGOS|B2|🫓|Lángos with sour cream is my favourite.
 paprikás|paprikás|PEPRIKÁS|B2|🍗|Chicken paprikás is served with dumplings.
+Trianon|Trianon|TRIENON|C1|📜|The Treaty of Trianon is an important topic in Hungary.
+Hungarikum|hungarikum|HANGERIKUM|C1|🇭🇺|Pálinka is a Hungarikum.
+Habsburg|Habsburg|HEBZBÖRG|C1|👑|Hungary was part of the Habsburg Empire.
+Magyar|magyar (nép)|MEGJÁR|C1|🐎|The Magyars arrived in the Carpathian Basin in 895.
+Carpathian Basin|Kárpát-medence|KÁRPÉJTHIÖN BÉJSZÖN|C1|🏞️|Hungary lies in the Carpathian Basin.
+Puli|puli|PULI|C1|🐕|The Puli is a Hungarian sheepdog.
+Herend|herendi porcelán|HEREND|C1|🫖|Herend porcelain is famous worldwide.
+Unicum|Unicum|JÚNIKUM|C1|🥃|Unicum is a herbal liqueur.
+Finno-Ugric|finnugor|FINÓ JÚGRIK|C1|🗣️|Hungarian is a Finno-Ugric language.
+Kodály method|Kodály-módszer|KODÁJ METÖD|C1|🎶|The Kodály method is used worldwide.
 `;

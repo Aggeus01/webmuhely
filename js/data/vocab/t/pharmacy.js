@@ -39,4 +39,14 @@ inhaler|inhalátor|INHÉJLER|B2|🫁|He always carries his inhaler.
 lozenge|szopogatós tabletta|LOZINDZS|B2|🍬|These lozenges are good for a sore throat.
 over-the-counter|vény nélkül kapható|ÓVER DZÖ KAUNTER|B2|🏪|You can buy it over-the-counter.
 generic|generikus|DZSENERIK|B2|💊|The generic version is cheaper.
+pharmacology|gyógyszertan|FÁRMÖKOLÖDZSI|C1|🔬|She studied pharmacology.
+placebo|placebo|PLÖSZÍBÓ|C1|💊|The patients were given a placebo.
+dispense|kiad (gyógyszert)|DISZPENSZ|C1|🏥|Pharmacists dispense medicine.
+sedative|nyugtató|SZEDÖTIV|C1|😴|The doctor gave her a sedative.
+analgesic|fájdalomcsillapító|ENÖLDZSÍZIK|C1|💊|a mild analgesic
+contraceptive|fogamzásgátló|KONTRÖSZEPTIV|C1|💊|oral contraceptives
+expectorant|köptető|IKSZPEKTÖRÖNT|C1|🍯|a cough expectorant
+efficacy|hatásosság|EFIKÖSZI|C1|📈|The efficacy of the drug was proven.
+dosage form|gyógyszerforma|DÓSZIDZS FORM|C1|💊|Tablets are a common dosage form.
+interaction|kölcsönhatás|INTERÖKSÖN|C1|⚠️|Check for drug interactions.
 `;

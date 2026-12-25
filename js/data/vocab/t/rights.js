@@ -43,4 +43,12 @@ safe|biztonságos|SZÉJF|A2|🛡️|Everyone should feel safe.
 equal|egyenlő|ÍKVÖL|A2|🟰|All people are equal.
 suffrage|választójog|SZAFRIDZS|B2|🗳️|Women fought for suffrage.
 discrimination|megkülönböztetés|DISZKRIMINÉJSÖN|B2|🚫|Discrimination at work is illegal.
+disenfranchise|megfoszt a választójogtól|DISZINFRENCSÁJZ|C1|🗳️|Prisoners are often disenfranchised.
+emancipation|emancipáció|IMENSZIPÉJSÖN|C1|⛓️|the emancipation of slaves
+inalienable|elidegeníthetetlen|INÉJLIÖNÖBL|C1|⚖️|inalienable rights
+habeas corpus|habeas corpus|HÉJBIÖSZ KORPÖSZ|C1|📜|the right of habeas corpus
+asylum seeker|menedékkérő|ÖSZÁJLÖM SZÍKER|C1|🛂|the rights of asylum seekers
+due process|tisztességes eljárás|DJÚ PRÓSZESZ|C1|⚖️|the right to due process
+abolition|eltörlés|EBÖLISÖN|C1|⛓️|the abolition of slavery
+liberty|szabadság|LIBERTI|C1|🗽|civil liberty
 `;

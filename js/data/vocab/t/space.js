@@ -49,4 +49,10 @@ space travel|űrutazás|SZPÉJSZ TREVL|B1|🚀|Space travel is expensive.
 UFO|UFO|JÚ EF Ó|A2|🛸|Did you see a UFO?
 lunar|holdbéli|LÚNER|B1|🌙|They studied lunar rocks.
 eclipse|fogyatkozás|IKLIPSZ|B1|🌑|We watched the solar eclipse.
+exoplanet|exobolygó|EKSZÓPLENIT|C1|🪐|They discovered a new exoplanet.
+nebula|köd (csillagászati)|NEBJULÖ|C1|🌌|a beautiful nebula
+quasar|kvazár|KVÉJZÁR|C1|✨|Quasars are very bright.
+black hole|fekete lyuk|BLEK HÓL|C1|🕳️|Nothing escapes a black hole.
+light-year|fényév|LÁJT JÍR|C1|💫|The star is ten light-years away.
+celestial|égi|SZÖLESZTIÖL|C1|🌠|celestial bodies
 `;

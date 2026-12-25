@@ -53,4 +53,6 @@ drought-resistant|szárazságtűrő|DRAUT RIZISZTENT|C1|☀️|Drought-resistant
 mow the lawn|füvet nyír|MÓ DZE LÓN|B1|🌱|I mow the lawn on Saturdays.
 plant pot|virágcserép|PLÁNT POT|A2|🪴|A plant pot.
 bulb|virághagyma|BALB|B2|🌷|Plant tulip bulbs in autumn.
+pergola|pergola|PÖRGÖLÖ|C1|🌿|Roses grow over the pergola.
+topiary|formára nyírt sövény|TÓPIÖRI|C1|🌳|The garden is famous for its topiary.
 `;

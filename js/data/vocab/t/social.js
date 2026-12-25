@@ -60,4 +60,9 @@ privacy|magánszféra|PRÁJVESZI|B2|🔒|Protect your privacy online.
 influencer|influenszer|INFLUÖNSZER|B2|🤳|She's a fitness influencer.
 viral|virális|VÁJRÖL|B2|📈|The video went viral.
 livestream|élő közvetítés|LÁJVSZTRÍM|B2|📡|She did a livestream from the concert.
+virality|viralitás|VÁJRELITI|C1|📈|the virality of fake news
+clout|befolyás, népszerűség|KLAUT|C1|💪|She has a lot of clout online.
+shadowban|árnyéktiltás|SEDÓBEN|C1|🚫|He claims he was shadowbanned.
+trolling|trollkodás|TRÓLING|C1|🧌|Trolling is a form of harassment.
+astroturf|álcivil kampány|ESZTRÓTÖRF|C1|🌱|The campaign was pure astroturf.
 `;

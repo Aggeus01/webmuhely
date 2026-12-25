@@ -47,4 +47,7 @@ soldiers|katonák|SZÓLDZSERZ|A2|💂|The soldiers marched past.
 fight|harcol|FÁJT|A2|⚔️|They fought for their country.
 flag|zászló|FLEG|A2|🚩|The soldiers carried the flag.
 sailor|tengerész|SZÉJLER|A2|⚓|My grandfather was a sailor.
+insurgency|felkelés|INSZÖRDZSÖNSZI|C1|⚔️|The army fought the insurgency.
+armistice|fegyverszünet|ÁRMISZTISZ|C1|🕊️|The armistice was signed in 1918.
+reconnaissance|felderítés|RIKONISZÖNSZ|C1|🔭|a reconnaissance mission
 `;

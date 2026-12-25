@@ -37,4 +37,13 @@ rocket|rakéta|ROKIT|A2|🚀|The rocket flew to Mars.
 computer|számítógép|KOMPJÚTER|A2|💻|The computer could talk.
 extraterrestrial|földönkívüli|EKSZTRÖTERESZTRIÖL|B2|👽|Are there extraterrestrial beings?
 terraform|bolygót lakhatóvá tesz|TERÖFORM|B2|🪐|They plan to terraform Mars.
+singularity|szingularitás|SZINGJULERITI|C1|🤖|the technological singularity
+cryogenic|krio-, mélyhűtéses|KRÁJÖDZSENIK|C1|🧊|cryogenic sleep
+hyperdrive|hiperhajtómű|HÁJPERDRÁJV|C1|🚀|Engage the hyperdrive!
+sentient|érző, öntudatos|SZENSÖNT|C1|🧠|a sentient machine
+dystopian|disztópikus|DISZTÓPIÖN|C1|🏙️|a dystopian future
+post-apocalyptic|posztapokaliptikus|PÓSZT ÖPOKÖLIPTIK|C1|☢️|a post-apocalyptic world
+xenomorph|idegen lény|ZENÖMORF|C1|👾|The xenomorph attacked the crew.
+cybernetic|kibernetikus|SZÁJBERNETIK|C1|🦾|cybernetic implants
+interstellar|csillagközi|INTERSZTELER|C1|🌌|interstellar travel
 `;

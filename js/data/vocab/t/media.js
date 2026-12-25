@@ -79,4 +79,5 @@ freedom of the press|sajtószabadság|FRÍDÖM OV DZE PRESZ|C1|🗽|Freedom of t
 paywall|fizetőfal|PÉJVÓL|C1|💳|The article is behind a paywall.
 go to print|nyomdába kerül|GÓ TU PRINT|C1|🖨️|The paper goes to print at midnight.
 viewer ratings|nézettség|VJÚER RÉJTINGZ|B2|📊|High viewer ratings.
+op-ed|véleménycikk|OP ED|C1|📰|She wrote an op-ed in the Times.
 `;

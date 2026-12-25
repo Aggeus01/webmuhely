@@ -31,4 +31,13 @@ fantastic|fantasztikus|FENTESZTIK|A2|🎉|The party was fantastic.
 drenched|bőrig ázott|DRENCST|B2|🌧️|We got drenched in the rain.
 petrified|halálra rémült|PETRIFÁJD|B2|😱|I'm petrified of snakes.
 ravenous|farkaséhes|REVÖNÖSZ|B2|🍽️|After the hike I was ravenous.
+exhilarated|felvillanyozott|IGZILÖRÉJTID|C1|🤩|I felt exhilarated after the jump.
+appalled|megdöbbent, elborzadt|ÖPÓLD|C1|😧|We were appalled by the news.
+infuriating|dühítő|INFJÚRIÉJTING|C1|😤|His attitude is infuriating.
+minuscule|parányi|MINISZKJÚL|C1|🔬|The risk is minuscule.
+colossal|kolosszális|KÖLOSZÖL|C1|🗿|It was a colossal mistake.
+stupendous|bámulatos|SZTJUPENDÖSZ|C1|🌟|a stupendous achievement
+dumbfounded|elképedt|DAMFAUNDID|C1|😲|She was dumbfounded.
+abysmal|borzalmas|ÖBIZMÖL|C1|👎|The service was abysmal.
+ludicrous|nevetséges|LÚDIKRÖSZ|C1|🤡|That's a ludicrous idea.
 `;

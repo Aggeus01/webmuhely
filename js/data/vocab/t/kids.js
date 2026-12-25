@@ -48,4 +48,12 @@ pushchair|sportbabakocsi|PUSCSER|B2|👶|She pushed the pushchair up the hill.
 infant|csecsemő|INFÖNT|B2|👶|The infant was sleeping.
 adolescent|serdülő|EDÖLESZÖNT|B2|🧑|Adolescents need a lot of sleep.
 rascal|kis gazember|RÁSZKL|B2|😜|Come here, you little rascal!
+precocious|koraérett|PRIKÓSÖSZ|C1|🧒|a precocious child
+cherubic|angyali|CSERÚBIK|C1|👼|a cherubic face
+mollycoddle|elkényeztet|MOLIKODL|C1|🧸|Don't mollycoddle him.
+boisterous|zajos, harsány|BOJSZTERÖSZ|C1|📢|boisterous children
+wayward|önfejű|VÉJVÖRD|C1|🙃|a wayward teenager
+fledgling|kezdő, zsenge|FLEDZSLING|C1|🐣|a fledgling business
+juvenile|fiatalkorú|DZSÚVÖNÁJL|C1|🧒|juvenile crime
+toddle|totyog|TODL|C1|👶|The baby toddled across the room.
 `;

@@ -58,4 +58,11 @@ shoot a film|filmet forgat|SÚT E FILM|B2|🎥|They shot the film in Budapest.
 seat|ülés, hely|SZÍT|A2|💺|Our seats are in row F.
 screen|vászon|SZKRÍN|A2|🎬|The screen was huge.
 funny|vicces|FANI|A2|😂|It was a really funny film.
+cinematography|operatőri munka|SZINIMÖTOGRÖFI|C1|🎥|The cinematography was stunning.
+auteur|szerzői filmes|ÓTÖR|C1|🎬|He is a true auteur.
+montage|montázs|MONTÁZS|C1|🎞️|The film opens with a montage.
+arthouse|művészfilm|ÁRTHAUSZ|C1|🎨|I prefer arthouse films.
+cameo|cameo, rövid szerep|KEMIÓ|C1|⭐|The director makes a cameo.
+typecast|beskatulyáz (szerepbe)|TÁJPKÁSZT|C1|🎭|He was typecast as a villain.
+flop|bukás|FLOP|C1|📉|The film was a box-office flop.
 `;

@@ -47,4 +47,14 @@ stopover|megszakítás, átszállás|SZTOPÓVER|B2|🛬|We had a stopover in Dub
 runway|kifutópálya|RANVÉJ|B2|🛫|The plane is on the runway.
 hangar|hangár|HENGER|B2|✈️|The plane was in the hangar for repairs.
 jetlag|időeltolódás okozta fáradtság|DZSETLEG|B2|😵|I had terrible jetlag after the flight.
+tarmac|beton leszállópálya|TÁRMEK|C1|🛬|We waited on the tarmac for an hour.
+air traffic control|légiforgalmi irányítás|ER TREFIK KÖNTRÓL|C1|📡|Air traffic control delayed our take-off.
+divert|átirányít|DÁJVÖRT|C1|↪️|The flight was diverted to Vienna.
+jet stream|futóáramlás|DZSET SZTRÍM|C1|💨|The jet stream made the flight shorter.
+cabin pressure|kabinnyomás|KEBIN PRESER|C1|✈️|Changes in cabin pressure can hurt your ears.
+contraband|csempészáru|KONTRÖBEND|C1|📦|Customs found contraband in his bag.
+taxi|gurul (repülő)|TEKSZI|C1|🛫|The plane taxied to the runway.
+fuselage|törzs (repülőgépé)|FJÚZÖLÁZS|C1|✈️|There was a crack in the fuselage.
+holding pattern|várakozó kör|HÓLDING PETERN|C1|🔄|We were in a holding pattern for 20 minutes.
+deplane|kiszáll (repülőből)|DÍPLÉJN|C1|🚶|Passengers may now deplane.
 `;

@@ -39,4 +39,11 @@ jingle|reklámdal|DZSINGL|B2|🎶|I can't get that jingle out of my head.
 endorsement|ajánlás, reklámarc|INDORSZMÖNT|B2|🌟|Celebrity endorsement sells products.
 subliminal|tudatalatti|SZABLIMINÖL|B2|🧠|Some adverts use subliminal messages.
 infomercial|reklámműsor|INFÓMÖRSÖL|B2|📺|I saw an infomercial for a new mop.
+astroturfing|álcivil kampány|ESZTRÓTÖRFING|C1|🌱|The fake reviews were a case of astroturfing.
+clickbait|kattintásvadász|KLIKBÉJT|C1|🖱️|The headline was pure clickbait.
+product placement|termékelhelyezés|PRODAKT PLÉJSZMÖNT|C1|🥤|The film was full of product placement.
+greenwashing|zöldre mosás|GRÍNVOSING|C1|🍃|Critics accused the company of greenwashing.
+ubiquity|mindenütt jelenlét|JUBIKVITI|C1|📺|The ubiquity of adverts is exhausting.
+demographic|célcsoport|DEMÖGREFIK|C1|👥|The ad targets a younger demographic.
+saturation|telítettség|SZECSÖRÉJSÖN|C1|📺|Market saturation makes advertising harder.
 `;

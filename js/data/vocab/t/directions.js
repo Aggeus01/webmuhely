@@ -52,4 +52,14 @@ I think we've gone the wrong way.|Szerintem rossz irányba mentünk.|ÁJ TINK V�
 Head straight on for about a mile.|Menj egyenesen kb. egy mérföldet.|HED SZTRÉJT ON FOR ÖBAUT Ö MÁJL|B2|⬆️|Head straight on for about a mile.
 It's tucked away behind ...|...mögött rejtőzik|ITSZ TAKT ÖVÉJ BIHÁJND|B2|🙈|The café is tucked away behind the church.
 Follow the signs for ...|Kövesd a ... táblákat|FOLÓ DZÖ SZÁJNZ FOR|B2|🪧|Follow the signs for the city centre.
+It's a bit of a trek from here.|Elég hosszú út innen.|ITSZ Ö BIT OV Ö TREK FROM HÍR|C1|🥾|The museum? It's a bit of a trek from here.
+You'll come to a T-junction.|Egy T-elágazáshoz érsz.|JUL KAM TU Ö TÍ DZSANKSÖN|C1|🔀|After the bridge you'll come to a T-junction.
+Double back on yourself.|Fordulj vissza.|DABL BEK ON JORSZELF|C1|🔙|You've gone too far. Double back on yourself.
+It's nestled between ...|... között bújik meg|ITSZ NESZLD BITVÍN|C1|🏡|The hotel is nestled between two hills.
+As the crow flies, ...|Légvonalban ...|EZ DZÖ KRÓ FLÁJZ|C1|🐦‍⬛|It's 5 km as the crow flies.
+You'll be able to see it from a mile off.|Messziről látni fogod.|JUL BÍ ÉJBL TU SZÍ IT FROM Ö MÁJL OF|C1|👀|The tower? You'll see it from a mile off.
+It's on the outskirts of town.|A város szélén van.|ITSZ ON DZI AUTSZKÖRTSZ OV TAUN|C1|🏘️|The stadium is on the outskirts of town.
+Take the slip road.|Hajts fel a felhajtóra.|TÉJK DZÖ SZLIP RÓD|C1|🛣️|Take the slip road onto the motorway.
+It's a bit of a maze.|Elég nagy labirintus.|ITSZ Ö BIT OV Ö MÉJZ|C1|🌀|The old town is a bit of a maze.
+I'm hopeless with directions.|Reménytelen vagyok tájékozódásban.|ÁJM HÓPLESZ VIDZ DIREKSÖNZ|C1|🤷|Sorry, I'm hopeless with directions.
 `;

@@ -36,4 +36,14 @@ Pay and display|Parkolójegyet a szélvédő mögé|PÉJ END DISZPLÉJ|B2|🅿�
 Out of bounds|Belépni tilos (terület)|AUT OV BAUNDZ|B2|🚷|The beach is out of bounds today.
 Slow down|Lassíts|SZLÓ DAUN|B2|🐢|"Slow down – school ahead"
 Handle with care|Óvatosan kezelendő|HENDL VIDZ KER|B2|📦|The box said "Handle with care".
+Authorised personnel only|Csak jogosult személyzet|ÓTÖRÁJZD PÖRSZÖNEL ÓNLI|C1|🚷|The door said: Authorised personnel only.
+Proceed with caution|Óvatosan haladjon|PRÖSZÍD VIDZ KÓSÖN|C1|⚠️|Road works ahead: proceed with caution.
+No liability accepted|Felelősséget nem vállalunk|NÓ LÁJÖBILITI ÖKSZEPTID|C1|🚫|Cars parked here at owner's risk. No liability accepted.
+Refrain from feeding the animals|Kérjük, ne etesse az állatokat|RIFRÉJN FROM FÍDING DZI ENIMÖLZ|C1|🦆|Please refrain from feeding the animals.
+Premises under surveillance|Az épület megfigyelés alatt áll|PREMISZIZ ANDER SZÖRVÉJLÖNSZ|C1|📹|Warning: premises under surveillance.
+Strictly no admittance|Belépni szigorúan tilos|SZTRIKTLI NÓ ÖDMITÖNSZ|C1|⛔|Strictly no admittance beyond this point.
+Penalty for improper use|Indokolatlan használatért bírság|PENÖLTI FOR IMPROPER JÚSZ|C1|🚨|Emergency cord: penalty for improper use.
+Subject to availability|A készlet erejéig|SZABDZSEKT TU ÖVÉJLÖBILITI|C1|📦|All offers are subject to availability.
+Diversion|Terelőút|DÁJVÖRZSÖN|C1|↪️|Diversion: follow the yellow signs.
+Alight here for the museum|Itt szálljon le a múzeumhoz|ÖLÁJT HÍR FOR DZÖ MJÚZIÖM|C1|🚏|Alight here for the museum.
 `;

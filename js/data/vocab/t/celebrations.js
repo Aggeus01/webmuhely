@@ -68,4 +68,10 @@ bonfire|tábortűz, máglya|BONFÁJER|B2|🔥|We had a bonfire in the garden.
 feast|lakoma; ünnep|FÍSZT|B2|🍗|A Christmas feast.
 gathering|összejövetel|GEDZERING|B2|👨‍👩‍👧‍👦|A family gathering.
 pagan|pogány|PÉJGEN|C1|🌕|An old pagan festival.
+festivity|ünnepség|FESZTIVITI|C1|🎉|The town was full of festivity.
+jubilee|jubileum|DZSÚBILÍ|C1|👑|The queen celebrated her jubilee.
+revelry|mulatozás|REVÖLRI|C1|🥳|The revelry went on until dawn.
+merriment|vidámság|MERIMÖNT|C1|😄|There was much merriment.
+pageantry|ünnepélyes pompa|PEDZSÖNTRI|C1|👑|The royal wedding was full of pageantry.
+bacchanal|tivornya|BEKÖNÖL|C1|🍷|The party turned into a bacchanal.
 `;

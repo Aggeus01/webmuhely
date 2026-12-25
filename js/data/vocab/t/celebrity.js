@@ -42,4 +42,11 @@ rockstar|rocksztár|ROKSZTÁR|A2|🎸|He lives like a rockstar.
 tabloid|bulvárlap|TEBLOJD|B2|📰|The tabloids love a scandal.
 publicist|sajtófőnök|PABLISZISZT|B2|📢|Her publicist denied the rumours.
 heartthrob|szívtipró|HÁRTTROB|B2|💘|He was a teen heartthrob in the 90s.
+notoriety|hírhedtség|NÓTÖRÁJÖTI|C1|😈|He gained notoriety after the scandal.
+entourage|kíséret|ONTURÁZS|C1|👥|She arrived with her entourage.
+has-been|letűnt sztár|HEZ BÍN|C1|📉|He's a has-been now.
+limelight|reflektorfény|LÁJMLÁJT|C1|🔦|She loves being in the limelight.
+stardom|sztárság|SZTÁRDÖM|C1|🌟|He rose to stardom quickly.
+socialite|társasági ember|SZÓSÖLÁJT|C1|🥂|She's a famous socialite.
+incognito|inkognitóban|INKOGNÍTÓ|C1|🕶️|He travelled incognito.
 `;

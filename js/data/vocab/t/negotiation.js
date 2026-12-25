@@ -35,4 +35,9 @@ less|kevesebb|LESZ|A2|➖|Can you take less?
 more|több|MÓR|A2|➕|I can't pay more.
 sell|elad|SZEL|A2|🛒|I want to sell my car.
 buyer|vevő|BÁJER|A2|🧑|The buyer wanted a lower price.
+leverage|alkupozíció|LÍVÖRIDZS|C1|💪|We have little leverage in these talks.
+concession|engedmény|KÖNSZESÖN|C1|🤝|Both sides made concessions.
+stalemate|patthelyzet|SZTÉJLMÉJT|C1|♟️|The talks ended in stalemate.
+ultimatum|ultimátum|ALTIMÉJTÖM|C1|⏰|They gave us an ultimatum.
+deal-breaker|alkut meghiúsító tényező|DÍL BRÉJKER|C1|🚫|The price is a deal-breaker.
 `;

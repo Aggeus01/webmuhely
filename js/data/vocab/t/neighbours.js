@@ -48,4 +48,17 @@ courtyard|udvar|KORTJÁRD|B2|🏛️|The children play in the courtyard.
 landlady|háziasszony, főbérlő (nő)|LENDLÉJDI|B2|👩|Our landlady lives downstairs.
 intercom|kaputelefon|INTERKOM|B2|🔔|Press the intercom to call us.
 tenement|bérház|TENÖMÖNT|B2|🏚️|They grew up in an old tenement.
+busybody|kotnyeles ember|BIZIBODI|C1|👀|Our neighbour is a real busybody.
+cul-de-sac|zsákutca|KAL DÖ SZEK|C1|🏘️|They live in a quiet cul-de-sac.
+nuisance|zavaró dolog, kellemetlenség|NJÚSZÖNSZ|C1|😤|The barking dog is a nuisance.
+encroach|beljebb nyomul, átlép|INKRÓCS|C1|🚧|Their fence encroaches on our land.
+communal|közös|KOMJUNÖL|C1|🏢|There's a communal garden.
+neighbourly|szomszédias, segítőkész|NÉJBÖRLI|C1|🤝|That's very neighbourly of you.
+amicable|barátságos|EMIKÖBL|C1|🙂|We reached an amicable solution.
+feud|viszály|FJÚD|C1|⚔️|The two families have a long feud.
+reclusive|visszavonult|RIKLÚSZIV|C1|🏚️|Our reclusive neighbour never goes out.
+boundary dispute|telekhatár-vita|BAUNDÖRI DISZPJÚT|C1|🚧|They had a boundary dispute.
+party wall|közös fal|PÁRTI VÓL|C1|🧱|We share a party wall.
+cordial|szívélyes|KORDIÖL|C1|🤝|We have cordial relations with them.
+intrusive|tolakodó|INTRÚSZIV|C1|👀|an intrusive neighbour
 `;

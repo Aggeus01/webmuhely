@@ -36,4 +36,14 @@ undertow|visszaáramlás|ANDERTÓ|B2|⚠️|Be careful of the undertow.
 lagoon|lagúna|LÖGÚN|B2|💙|We swam in the warm lagoon.
 breakwater|hullámtörő|BRÉJKVÓTER|B2|🧱|We walked along the breakwater.
 dune|homokdűne|DJÚN|B2|🏜️|The children ran down the dune.
+erosion|erózió|IRÓZSÖN|C1|🌊|Coastal erosion is a serious problem.
+riptide|visszaáramlás|RIPTÁJD|C1|⚠️|A swimmer was caught in a riptide.
+shoreline|partvonal|SÓRLÁJN|C1|🏖️|They walked along the shoreline.
+pebbly|kavicsos|PEBLI|C1|🪨|It's a pebbly beach.
+sun-drenched|napsütötte|SZAN DRENCST|C1|☀️|sun-drenched beaches of the Mediterranean
+secluded|félreeső|SZIKLÚDID|C1|🏝️|We found a secluded beach.
+flotsam|uszadék|FLOTSZÖM|C1|🪵|The beach was covered in flotsam.
+bask|sütkérezik|BÁSZK|C1|🦎|The seals were basking in the sun.
+surf|hullámzás, tajték|SZÖRF|C1|🏄|We listened to the sound of the surf.
+estuarine|torkolati|ESZCSUÖRÁJN|C1|🌊|estuarine birds
 `;

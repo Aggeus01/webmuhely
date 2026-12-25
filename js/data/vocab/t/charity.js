@@ -39,4 +39,12 @@ beneficiary|kedvezményezett|BENIFISÖRI|B2|🎁|Children are the main beneficia
 grant|támogatás|GRÁNT|B2|💶|The charity received a grant from the government.
 trustee|kurátor|TRASZTÍ|B2|🧑‍💼|She is a trustee of the charity.
 endowment|alapítványi tőke|INDAUMÖNT|B2|🏦|The university has a large endowment.
+altruism|önzetlenség|ELTRUIZM|C1|💗|Her work was pure altruism.
+benefactor|jótevő|BENIFEKTER|C1|💰|An anonymous benefactor paid for it.
+humanitarian|humanitárius|HJUMENITERIÖN|C1|🌍|They delivered humanitarian aid.
+patron|pártfogó|PÉJTRÖN|C1|🎩|The prince is a patron of the charity.
+bequest|hagyaték|BIKVESZT|C1|📜|She left a bequest to the hospital.
+pro bono|ingyenes (szakmai munka)|PRÓ BÓNÓ|C1|⚖️|The lawyer works pro bono.
+almsgiving|alamizsnaosztás|ÁMZGIVING|C1|🪙|Almsgiving is part of many religions.
+endow|adományoz, alapítványt tesz|INDAU|C1|🏛️|He endowed a scholarship.
 `;

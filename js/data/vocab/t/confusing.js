@@ -39,4 +39,10 @@ it's vs its|az (it is) – annak a ...-ja|ITSZ|A2|✏️|It's a dog. Its name is
 their vs there vs they're|övék – ott – ők (they are)|DZSER|A2|📍|They're over there with their dog.
 your vs you're|tiéd – te vagy (you are)|JÓR|A2|✏️|You're right, it's your turn.
 nervous vs anxious|ideges (izgul) – aggódó|NÖRVÖSZ / ENKSÖSZ|B2|😰|I'm nervous before exams. She's anxious about her son.
+imply vs infer|sugall vs következtet|IMPLÁJ VÖRSZÖSZ INFÖR|C1|💭|The speaker implies; the listener infers.
+complement vs compliment|kiegészít vs bók|KOMPLIMÖNT VÖRSZÖSZ KOMPLIMÖNT|C1|🎁|The wine complements the meal. He paid her a compliment.
+principal vs principle|igazgató/fő vs elv|PRINSZIPÖL VÖRSZÖSZ PRINSZIPL|C1|🏫|The principal has strong principles.
+stationary vs stationery|álló vs írószer|SZTÉJSÖNERI VÖRSZÖSZ SZTÉJSÖNERI|C1|🚗|The car was stationary. Buy some stationery.
+discreet vs discrete|tapintatos vs különálló|DISZKRÍT VÖRSZÖSZ DISZKRÍT|C1|🤫|Be discreet. These are discrete categories.
+elicit vs illicit|kicsal vs tiltott|ILISZIT VÖRSZÖSZ ILISZIT|C1|🔍|The question elicited a reply. Illicit drugs were found.
 `;

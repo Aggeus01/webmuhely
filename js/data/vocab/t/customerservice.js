@@ -36,4 +36,13 @@ I'm afraid that's not our policy.|Sajnos ez nem a szabályzatunk.|ÁJM ÖFRÉJD 
 Could you bear with me for a moment?|Türelmét kérem egy pillanatra.|KUD JU BER VIDZ MÍ FOR Ö MÓMÖNT|B2|⏳|Could you bear with me for a moment?
 voucher|utalvány|VAUCSER|B2|🎟️|We'll send you a voucher for 20 euros.
 warranty|jótállás|VORÖNTI|B2|📃|The TV is still under warranty.
+I'll personally see to it that ...|Személyesen gondoskodom róla, hogy ...|ÁJL PÖRSZÖNÖLI SZÍ TU IT DZET|C1|🤝|I'll personally see to it that this is fixed.
+We value your custom.|Nagyra értékeljük, hogy nálunk vásárol.|VÍ VELJÚ JOR KASZTÖM|C1|💎|Thank you, we value your custom.
+I appreciate your frustration.|Megértem a bosszúságát.|ÁJ ÖPRÍSIÉJT JOR FRASZTRÉJSÖN|C1|😤|I appreciate your frustration, sir.
+Please accept this as a token of our apology.|Fogadja ezt bocsánatkérésünk jeléül.|PLÍZ ÖKSZEPT DZISZ EZ Ö TÓKÖN OV ÁVER ÖPOLÖDZSI|C1|🎁|Please accept this voucher as a token of our apology.
+We'll waive the fee.|Elengedjük a díjat.|VÍL VÉJV DZÖ FÍ|C1|💶|Given the circumstances, we'll waive the fee.
+Let me run that past my supervisor.|Hadd egyeztessem a felettesemmel.|LET MÍ RAN DZET PÁSZT MÁJ SZÚPERVÁJZER|C1|👔|Let me run that past my supervisor.
+retention|ügyfélmegtartás|RITENSÖN|C1|🔒|She works in customer retention.
+resolution|megoldás|REZÖLÚSÖN|C1|✅|We're working towards a resolution.
+goodwill|jóindulat|GUDVIL|C1|🤲|We offered a refund as a gesture of goodwill.
 `;

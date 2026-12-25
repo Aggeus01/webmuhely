@@ -41,4 +41,11 @@ glamping|luxuskemping|GLEMPING|B2|⛺|We went glamping at the festival.
 pyrotechnics|pirotechnika|PÁJRÓTEKNIKSZ|B2|🎆|The show ended with pyrotechnics.
 headline|főszereplőként fellép|HEDLÁJN|B2|🎤|Who's headlining on Saturday?
 reveller|mulatozó|REVÖLER|B2|🥳|Thousands of revellers filled the streets.
+crowd-surf|tömeg feletti szörfözés|KRAUD SZÖRF|C1|🙌|The singer crowd-surfed to the back.
+carnival|karnevál|KÁRNIVÖL|C1|🎭|The carnival in Rio is famous.
+jamboree|nagy ünnepség, mulatság|DZSEMBÖRÍ|C1|🎉|a three-day music jamboree
+busker|utcazenész|BASZKER|C1|🎻|A busker was playing outside the gates.
+euphoric|eufórikus|JUFORIK|C1|🤩|The crowd was euphoric.
+throng|tömeg, tolong|TRONG|C1|👥|Thousands thronged the streets.
+merriment|vidámság|MERIMÖNT|C1|🎉|The streets were full of merriment.
 `;

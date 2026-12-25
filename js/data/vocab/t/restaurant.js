@@ -51,4 +51,14 @@ sommelier|borpincér|SZOMELIÉJ|B2|🍷|Ask the sommelier for advice.
 Could we have the bill, please?|Kérhetnénk a számlát?|KUD VÍ HEV DZÖ BIL PLÍZ|B2|🧾|That was lovely. Could we have the bill, please?
 I'll have the same.|Én is ugyanazt kérem.|ÁJL HEV DZÖ SZÉJM|B2|👍|I'll have the same, please.
 Is it suitable for vegetarians?|Alkalmas vegetáriánusoknak?|IZ IT SZÚTÖBL FOR VEDZSITERIÖNZ|B2|🥗|Is the soup suitable for vegetarians?
+amuse-bouche|ínyencfalat|ÖMJÚZ BÚS|C1|🥄|The chef sent an amuse-bouche.
+degustation|kóstolómenü|DÍGASZTÉJSÖN|C1|🍽️|We had the degustation menu.
+corkage|dugópénz|KORKIDZS|C1|🍾|There's a corkage fee if you bring wine.
+à la carte|étlap szerint|Á LÁ KÁRT|C1|📜|We ordered à la carte.
+palate cleanser|ízsemlegesítő|PELÖT KLENZER|C1|🍧|a lemon sorbet as a palate cleanser
+Could we have the table by the window?|Kaphatnánk az ablak melletti asztalt?|KUD VÍ HEV DZÖ TÉJBL BÁJ DZÖ VINDÓ|C1|🪟|Could we have the table by the window?
+I'm afraid this is overcooked.|Sajnos ez túl van sütve.|ÁJM ÖFRÉJD DZISZ IZ ÓVERKUKT|C1|🔥|I'm afraid this steak is overcooked.
+We'd like to see the dessert menu.|Megnéznénk a desszertlapot.|VÍD LÁJK TU SZÍ DZÖ DIZÖRT MENJÚ|C1|🍰|We'd like to see the dessert menu, please.
+Is there a service charge?|Van szervizdíj?|IZ DZER Ö SZÖRVISZ CSÁRDZS|C1|🧾|Is there a service charge included?
+Compliments to the chef!|Gratulálok a séfnek!|KOMPLIMÖNTSZ TU DZÖ SEF|C1|👨‍🍳|Delicious! Compliments to the chef!
 `;

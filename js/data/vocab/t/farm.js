@@ -33,4 +33,14 @@ irrigation|öntözés|IRIGÉJSÖN|B2|💧|Irrigation is essential in dry areas.
 pasture|legelő|PÁSZCSER|B2|🌾|The cows are in the pasture.
 graze|legel|GRÉJZ|B2|🐑|The sheep were grazing on the hill.
 silo|siló|SZÁJLÓ|B2|🏗️|The grain is stored in a silo.
+agribusiness|agrárgazdaság|EGRIBIZNISZ|C1|🏭|Agribusiness dominates the region.
+smallholding|kisbirtok|SZMÓLHÓLDING|C1|🐓|They run a smallholding with goats.
+husbandry|állattenyésztés|HAZBÖNDRI|C1|🐄|animal husbandry
+fallow|parlag|FELÓ|C1|🟫|The field was left fallow for a year.
+yield|termés, hozam|JÍLD|C1|🌾|This year's yield was poor.
+arable|szántó-, megművelhető|ERÖBL|C1|🚜|arable land
+abattoir|vágóhíd|EBÖTVÁR|C1|🏭|The cattle were sent to the abattoir.
+threshing|cséplés|TRESING|C1|🌾|Threshing used to be done by hand.
+monoculture|monokultúra|MONÓKALCSER|C1|🌽|Monoculture harms the soil.
+agronomist|agronómus|ÖGRONÖMISZT|C1|👩‍🌾|An agronomist advised the farmers.
 `;

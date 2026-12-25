@@ -33,4 +33,13 @@ voucher|utalvány|VAUCSER|B2|🎟️|I paid with a gift voucher.
 scalper|jegyüzér|SZKELPER|B2|💸|We bought tickets from a scalper.
 stub|jegycsonk|SZTAB|B2|🎫|Keep your ticket stub.
 admission|belépés|ÖDMISÖN|B2|🚪|Admission is free for children.
+complimentary ticket|tiszteletjegy|KOMPLIMENTÖRI TIKIT|C1|🎟️|We got complimentary tickets.
+resale|viszonteladás|RÍSZÉJL|C1|🔄|Ticket resale is banned.
+Is there a waiting list?|Van várólista?|IZ DZER Ö VÉJTING LISZT|C1|📋|It's sold out. Is there a waiting list?
+Could I exchange this ticket?|Becserélhetném ezt a jegyet?|KUD ÁJ IKSZCSÉJNDZS DZISZ TIKIT|C1|🔄|Could I exchange this ticket for Friday?
+Are there any restricted-view seats?|Vannak korlátozott kilátású helyek?|ÁR DZER ENI RISZTRIKTID VJÚ SZÍTSZ|C1|🎭|Are there any restricted-view seats left?
+Could I get a refund instead?|Kaphatnék inkább visszatérítést?|KUD ÁJ GET Ö RÍFAND INSZTED|C1|💸|The show is cancelled. Could I get a refund instead?
+Is there a dress code?|Van öltözködési előírás?|IZ DZER Ö DRESZ KÓD|C1|👔|Is there a dress code for the opera?
+Are concessions available?|Van kedvezményes jegy?|ÁR KÖNSZESÖNZ ÖVÉJLÖBL|C1|🎟️|Are concessions available for students?
+Can I print it at home?|Kinyomtathatom otthon?|KEN ÁJ PRINT IT ET HÓM|C1|🖨️|Can I print my ticket at home?
 `;

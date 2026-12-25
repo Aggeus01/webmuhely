@@ -31,4 +31,14 @@ Little did I know that ...|Nem is sejtettem, hogy ...|LITL DID ÁJ NÓ DZET|B2|�
 No sooner had ... than ...|Alig ..., máris ...|NÓ SZÚNER HED ... DZEN|B2|⚡|No sooner had I arrived than it started raining.
 As luck would have it, ...|Szerencsére ...|EZ LAK VUD HEV IT|B2|🍀|As luck would have it, a taxi came by.
 To cut a long story short, ...|Hogy rövid legyek ...|TU KAT Ö LONG SZTÓRI SÓRT|B2|✂️|To cut a long story short, we missed the plane.
+Little did they know ...|Nem is sejtették ...|LITL DID DZÉJ NÓ|C1|🤫|Little did they know, the house was haunted.
+Out of the blue, ...|Derült égből ...|AUT OV DZÖ BLÚ|C1|🌩️|Out of the blue, he called me.
+Lo and behold, ...|Lám csak ...|LÓ END BIHÓLD|C1|👀|Lo and behold, my keys were in my pocket!
+It dawned on me that ...|Rájöttem, hogy ...|IT DÓND ON MÍ DZET|C1|🌅|It dawned on me that I'd left the oven on.
+Not until later did I realise ...|Csak később jöttem rá ...|NOT ANTIL LÉJTER DID ÁJ RIÖLÁJZ|C1|🕰️|Not until later did I realise my mistake.
+In the blink of an eye, ...|Egy szempillantás alatt ...|IN DZÖ BLINK OV ÖN ÁJ|C1|😉|In the blink of an eye, he was gone.
+And that was the last we saw of him.|És többé nem láttuk.|END DZET VOZ DZÖ LÁSZT VÍ SZÓ OV HIM|C1|👋|And that was the last we saw of him.
+Come to think of it, ...|Ha jobban belegondolok ...|KAM TU THINK OV IT|C1|💭|Come to think of it, he did look nervous.
+Much to my surprise, ...|Nagy meglepetésemre ...|MACS TU MÁJ SZÖRPRÁJZ|C1|😲|Much to my surprise, she said yes.
+Before I knew it, ...|Mire észbe kaptam ...|BIFOR ÁJ NJÚ IT|C1|⏩|Before I knew it, it was midnight.
 `;

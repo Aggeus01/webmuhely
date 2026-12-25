@@ -32,4 +32,14 @@ By all means.|Hogyne, természetesen.|BÁJ ÓL MÍNZ|B2|✅|Can I sit here? – 
 Do I have your permission to ...?|Engedélyezi, hogy ...?|DU ÁJ HEV JOR PÖRMISÖN TU|B2|📝|Do I have your permission to record this?
 Feel free.|Nyugodtan.|FÍL FRÍ|B2|🙂|Can I use your phone? – Feel free.
 Is it permitted to ...?|Megengedett ...?|IZ IT PÖRMITID TU|B2|📜|Is it permitted to take photos inside?
+Would it be acceptable to ...?|Elfogadható lenne ...?|VUD IT BÍ ÖKSZEPTÖBL TU|C1|✅|Would it be acceptable to submit it on Monday?
+I'd like to seek your approval for ...|Szeretném a jóváhagyását kérni ...hoz|ÁJD LÁJK TU SZÍK JOR ÖPRÚVÖL FOR|C1|📝|I'd like to seek your approval for the budget.
+You have my blessing.|Megvan rá az áldásom.|JU HEV MÁJ BLESZING|C1|🙏|Go ahead, you have my blessing.
+I'm not at liberty to ...|Nem áll módomban ...|ÁJM NOT ET LIBERTI TU|C1|🤐|I'm not at liberty to discuss that.
+That's out of the question.|Szó sem lehet róla.|DZETSZ AUT OV DZÖ KVESCSÖN|C1|🚫|A pay rise? That's out of the question.
+Permission granted.|Engedély megadva.|PÖRMISÖN GRÁNTID|C1|✅|Can I leave early? – Permission granted.
+I'll turn a blind eye this time.|Ezúttal szemet hunyok felette.|ÁJL TÖRN Ö BLÁJND ÁJ DZISZ TÁJM|C1|🙈|I'll turn a blind eye this time.
+Strictly prohibited.|Szigorúan tilos.|SZTRIKTLI PRÖHIBITID|C1|⛔|Smoking is strictly prohibited.
+Subject to approval.|Jóváhagyás függvényében.|SZABDZSEKT TU ÖPRÚVÖL|C1|📋|All changes are subject to approval.
+I'd sooner you didn't.|Jobb szeretném, ha nem tennéd.|ÁJD SZÚNER JU DIDNT|C1|🙅|Can I borrow your car? – I'd sooner you didn't.
 `;

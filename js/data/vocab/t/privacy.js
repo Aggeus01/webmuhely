@@ -47,4 +47,9 @@ spyware|kémprogram|SZPÁJVER|B2|🕵️|Someone installed spyware on his phone.
 breach|adatszivárgás, megsértés|BRÍCS|B2|🔓|The company reported a data breach.
 opt-out|kimaradás, leiratkozás|OPT AUT|B2|🚪|There's an opt-out at the bottom of the email.
 watchdog|felügyeleti szerv|VOCSDOG|B2|🐕|The privacy watchdog fined the company.
+GDPR|GDPR (adatvédelmi rendelet)|DZSÍ DÍ PÍ ÁR|C1|🇪🇺|The company broke GDPR rules.
+anonymise|anonimizál|ÖNONIMÁJZ|C1|🎭|The data was anonymised.
+doxxing|személyes adatok kiteregetése|DOKSZING|C1|📢|She was the victim of doxxing.
+dataveillance|adatalapú megfigyelés|DÉJTÖVÉJLÖNSZ|C1|📡|the rise of dataveillance
+eavesdrop|hallgatózik|ÍVZDROP|C1|👂|Someone was eavesdropping on us.
 `;

@@ -55,4 +55,14 @@ flat → apartment|lakás|FLET → ÖPÁRTMÖNT|B2|🏢|They rent a flat (UK) / 
 torch → flashlight|zseblámpa|TORCS → FLESLÁJT|B2|🔦|Where's the torch (UK) / flashlight (US)?
 mobile → cell phone|mobiltelefon|MÓBÁJL → SZEL FÓN|B2|📱|My mobile (UK) / cell phone (US) is dead.
 autumn → fall|ősz|ÓTÖM → FÓL|B2|🍂|I love autumn (UK) / fall (US).
+fortnight → two weeks|két hét|FORTNÁJT → TÚ VÍKSZ|C1|📅|See you in a fortnight (UK) / two weeks (US).
+dual carriageway → divided highway|osztott pályás út|DJÚÖL KERIDZSVÉJ → DIVÁJDID HÁJVÉJ|C1|🛣️|We drove on the dual carriageway (UK) / divided highway (US).
+current account → checking account|folyószámla|KARENT ÖKAUNT → CSEKING ÖKAUNT|C1|🏦|Open a current account (UK) / checking account (US).
+estate agent → realtor|ingatlanügynök|ISZTÉJT ÉJDZSÖNT → RÍLTER|C1|🏠|Call the estate agent (UK) / realtor (US).
+solicitor → attorney|ügyvéd|SZÖLISZITER → ÖTÖRNI|C1|⚖️|Speak to a solicitor (UK) / attorney (US).
+lay-by → rest area|pihenőhely|LÉJ BÁJ → RESZT ERIÖ|C1|🅿️|Pull into a lay-by (UK) / rest area (US).
+nappy → diaper|pelenka|NEPI → DÁJPER|C1|👶|Change the nappy (UK) / diaper (US).
+plaster → Band-Aid|ragtapasz|PLÁSZTER → BEND ÉJD|C1|🩹|Put a plaster (UK) / Band-Aid (US) on it.
+fringe → bangs|frufru|FRINDZS → BENGZ|C1|💇|She cut her fringe (UK) / bangs (US).
+jumper → sweater|pulóver|DZSAMPER → SZVETER|C1|🧶|Put on a jumper (UK) / sweater (US).
 `;

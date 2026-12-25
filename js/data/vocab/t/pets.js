@@ -49,4 +49,10 @@ stray|kóbor|SZTRÉJ|B2|🐈|We adopted a stray cat.
 shed|vedlik, hullatja a szőrét|SED|B2|🐶|Our dog sheds everywhere.
 muzzle|szájkosár|MAZL|B2|🐕|Big dogs must wear a muzzle on the bus.
 grooming|kutyakozmetika, ápolás|GRÚMING|B2|✂️|Long-haired dogs need regular grooming.
+pedigree chum|fajtatiszta kutya|PEDIGRÍ CSAM|C1|🐕|He's a real pedigree chum.
+spay|ivartalanít (nőstényt)|SZPÉJ|C1|🐈|We had our cat spayed.
+docile|szelíd|DÓSZÁJL|C1|🐑|The dog is very docile.
+feral|elvadult|FERÖL|C1|🐈‍⬛|feral cats
+menagerie|állatsereglet|MÖNEDZSÖRI|C1|🦜|They have a menagerie of pets.
+breeder|tenyésztő|BRÍDER|C1|🐕|We bought the puppy from a breeder.
 `;

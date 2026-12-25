@@ -38,4 +38,12 @@ memoir|memoár|MEMVÁR|B2|📖|She wrote a memoir about her childhood.
 genre|műfaj|ZSONRÖ|B2|🏷️|What's your favourite genre?
 manuscript|kézirat|MENJUSZKRIPT|B2|📜|The manuscript was lost for years.
 footnote|lábjegyzet|FUTNÓT|B2|📝|The source is in the footnote.
+denouement|végkifejlet|DÉJNÚMON|C1|🏁|The denouement was surprising.
+allegory|allegória|ELIGÖRI|C1|🦁|The novel is an allegory of power.
+prose|próza|PRÓZ|C1|📄|Her prose is beautiful.
+foreword|előszó|FORVÖRD|C1|📖|The foreword was written by a famous author.
+ghostwriter|szellemíró|GÓSZTRÁJTER|C1|👻|The memoir was written by a ghostwriter.
+satire|szatíra|SZETÁJER|C1|🎭|It's a satire on modern politics.
+eponymous|névadó|IPONIMÖSZ|C1|📛|the eponymous hero of the novel
+anthologist|antológia-szerkesztő|ENTOLÖDZSISZT|C1|📚|The anthologist chose 50 poems.
 `;

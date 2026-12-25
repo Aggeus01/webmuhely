@@ -52,4 +52,10 @@ laminator|laminálógép|LEMINÉJTER|B2|📄|Put the sign through the laminator.
 pigeonhole|levélrekesz|PIDZSÖNHÓL|B2|📬|I left the report in your pigeonhole.
 intranet|belső hálózat|INTRÖNET|B2|🌐|The forms are on the intranet.
 stationer|papírbolt|SZTÉJSÖNER|B2|🏪|Buy more folders from the stationer.
+hot-desking|kötetlen asztalhasználat|HOT DESZKING|C1|💺|Our office has hot-desking.
+open-plan|nyitott terű|ÓPEN PLEN|C1|🏢|an open-plan office
+watercooler|vízadagoló (pletykahely)|VÓTERKÚLER|C1|🚰|watercooler gossip
+franking|bérmentesítés|FRENKING|C1|📮|the franking machine
+dictaphone|diktafon|DIKTÖFÓN|C1|🎙️|He recorded the meeting on a dictaphone.
+paperwork|papírmunka|PÉJPERVÖRK|C1|🗂️|I hate paperwork.
 `;

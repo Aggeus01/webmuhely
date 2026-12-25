@@ -55,4 +55,13 @@ paperwork|papírmunka|PÉJPERVÖRK|B2|📑|I hate all this paperwork.
 affidavit|eskü alatt tett nyilatkozat|EFIDÉJVIT|B2|📜|You need to sign an affidavit.
 notarise|közjegyzővel hitelesít|NÓTÖRÁJZ|B2|🖋️|The document must be notarised.
 amendment|módosítás|ÖMENDMÖNT|B2|✏️|We made an amendment to the form.
+apostille|apostille (hitelesítés)|ÖPOSZTIL|C1|📜|The certificate needs an apostille.
+in triplicate|három példányban|IN TRIPLIKÖT|C1|📄|Fill in the form in triplicate.
+bureaucrat|bürokrata|BJÚRÖKRET|C1|🧑‍💼|a faceless bureaucrat
+authenticate|hitelesít|ÓTENTIKÉJT|C1|✅|The document must be authenticated.
+expedite|meggyorsít|EKSZPIDÁJT|C1|⚡|Can you expedite my application?
+backlog|hátralék, elmaradás|BEKLOG|C1|📚|There's a huge backlog of applications.
+jurisdiction|illetékesség|DZSURISZDIKSÖN|C1|⚖️|That's outside our jurisdiction.
+paper trail|írásos nyom|PÉJPER TRÉJL|C1|📄|Keep a paper trail of everything.
+rubber-stamp|jóváhagy (gépiesen)|RABER SZTEMP|C1|🔖|The board just rubber-stamped it.
 `;

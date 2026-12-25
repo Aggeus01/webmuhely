@@ -36,4 +36,14 @@ hammock|függőágy|HEMÖK|B2|🛏️|I slept in a hammock between two trees.
 stove|főzőkészülék|SZTÓV|B2|🔥|We cooked on a small gas stove.
 kindling|gyújtós|KINDLING|B2|🪵|Collect some kindling for the fire.
 bonfire|máglya, tábortűz|BONFÁJER|B2|🔥|We had a bonfire on the beach.
+bivouac|ideiglenes tábor|BIVUEK|C1|⛺|They made a bivouac under the rocks.
+forage|élelmet gyűjt|FORIDZS|C1|🍄|We foraged for mushrooms.
+rugged|zord, vad|RAGID|C1|🏔️|The rugged landscape was beautiful.
+wild camping|vadkempingezés|VÁJLD KEMPING|C1|🌲|Wild camping is illegal here.
+tinder|tapló|TINDER|C1|🔥|Dry grass makes good tinder.
+waterproofing|vízszigetelés|VÓTERPRÚFING|C1|💧|Check the waterproofing on your tent.
+encampment|tábor|INKEMPMÖNT|C1|🏕️|The soldiers set up an encampment.
+backcountry|vadon, eldugott vidék|BEKKANTRI|C1|🌄|We spent a week in the backcountry.
+dehydrated|szárított, kiszáradt|DÍHÁJDRÉJTID|C1|🥫|We ate dehydrated food.
+tarpaulin|ponyva|TÁRPÓLIN|C1|⛺|We covered the wood with a tarpaulin.
 `;

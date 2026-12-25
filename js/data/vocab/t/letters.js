@@ -67,4 +67,7 @@ I have experience in...|Tapasztalatom van ...-ban|ÁJ HEV IKSZPÍRIENSZ IN|B1|�
 I am confident that...|Biztos vagyok benne, hogy...|ÁJ EM KONFIDENT DZET|B2|😎|I am confident that I would be a good fit.
 On balance,...|Mindent egybevetve, ...|ON BELENSZ|C1|⚖️|On balance, the advantages outweigh the disadvantages.
 I firmly believe that...|Szilárdan hiszem, hogy...|ÁJ FÖRMLI BILÍV DZET|B2|💪|I firmly believe that school uniforms are useful.
+I am writing in connection with ...|...kapcsán írok|ÁJ EM RÁJTING IN KÖNEKSÖN VIDZ|C1|✉️|I am writing in connection with your advertisement.
+I trust this finds you well.|Remélem, jól van.|ÁJ TRASZT DZISZ FÁJNDZ JU VEL|C1|🙂|Dear Mr Smith, I trust this finds you well.
+I remain, yours sincerely,|Maradok tisztelettel|ÁJ RIMÉJN JORZ SZINSZÍRLI|C1|✒️|I remain, yours sincerely, Anna Kovács
 `;

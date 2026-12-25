@@ -85,4 +85,13 @@ pronoun|névmás|PRÓNAUN|B2|👤|"She" is a pronoun.
 preposition|elöljárószó|PREPÖZISÖN|B2|📍|"In", "on" and "at" are prepositions.
 conjunction|kötőszó|KÖNDZSANKSÖN|B2|🔗|"But" is a conjunction.
 passive|szenvedő szerkezet|PESZIV|B2|🔄|Put the sentence into the passive.
+subjunctive|kötőmód|SZÖBDZSANKTIV|C1|📝|"If I were you" uses the subjunctive.
+inversion|inverzió, szórendcsere|INVÖRZSÖN|C1|🔄|"Never have I seen..." is an example of inversion.
+ellipsis|kihagyás (ellipszis)|ILIPSZISZ|C1|…|Ellipsis means leaving words out.
+modal|módbeli segédige|MÓDÖL|C1|🔑|"Must" and "might" are modals.
+determiner|determináns|DITÖRMINER|C1|🔤|"This" and "some" are determiners.
+auxiliary|segédige|ÓGZILIÖRI|C1|🤝|"Do" is an auxiliary verb.
+collocation|szókapcsolat|KOLÖKÉJSÖN|C1|🔗|"Heavy rain" is a collocation.
+idiom|szólás|IDIÖM|C1|💬|"Break a leg" is an idiom.
+cleft|kiemelő szerkezet|KLEFT|C1|☝️|"It was John who called" is a cleft sentence.
 `;

@@ -46,4 +46,7 @@ leave|elhagy|LÍV|A2|🚪|He left his wife.
 husband|férj|HAZBÖND|A2|🤵|Her husband had a secret.
 wife|feleség|VÁJF|A2|👰|His wife found out.
 sister|lánytestvér|SZISZTER|A2|👭|She hated her sister.
+vendetta|vérbosszú|VENDETÖ|C1|🗡️|The two families had a long vendetta.
+machinations|mesterkedések|MEKINÉJSÖNZ|C1|♟️|Her machinations ruined his career.
+duplicitous|kétszínű|DJUPLISZITÖSZ|C1|🎭|He was duplicitous and cruel.
 `;

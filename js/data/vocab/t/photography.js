@@ -34,4 +34,16 @@ panorama|panoráma|PENÖRÁMÖ|B2|🏞️|I took a panorama of the valley.
 megapixel|megapixel|MEGÖPIKSZÖL|B2|🔢|The camera has 50 megapixels.
 overexposed|túlexponált|ÓVERIKSZPÓZD|B2|☀️|The photo is overexposed.
 retouch|retusál|RÍTACS|B2|🖌️|They retouched the model's skin.
+bokeh|bokeh (elmosott háttér)|BÓKÉJ|C1|✨|The portrait has lovely bokeh.
+composition|kompozíció|KOMPÖZISÖN|C1|🖼️|The composition of this photo is perfect.
+monochrome|fekete-fehér|MONÖKRÓM|C1|⬛|a monochrome portrait
+golden hour|aranyóra|GÓLDÖN AUER|C1|🌅|We shot the photos at golden hour.
+long exposure|hosszú záridő|LONG IKSZPÓZSER|C1|🌌|a long exposure shot of the stars
+depth of field|mélységélesség|DEPTH OV FÍLD|C1|🔭|a shallow depth of field
+photojournalism|fotóriport|FÓTÓDZSÖRNÖLIZM|C1|📰|She works in photojournalism.
+candid|spontán (fotó)|KENDID|C1|📸|I prefer candid shots.
+backlit|háttérvilágítású|BEKLIT|C1|💡|a backlit portrait
+time-lapse|gyorsított felvétel|TÁJM LEPSZ|C1|⏱️|a time-lapse of the sunset
+grainy|szemcsés|GRÉJNI|C1|🌫️|a grainy old photo
+vignette|vinyetta|VINJET|C1|🖼️|Add a soft vignette.
 `;

@@ -49,4 +49,11 @@ vegan|vegán|VÍGÖN|B2|🌱|She became vegan last year.
 hydrated|hidratált|HÁJDRÉJTID|B2|💧|Stay hydrated in hot weather.
 nutrition|táplálkozás|NJUTRISÖN|B2|🥗|Good nutrition is important for children.
 detox|méregtelenítés|DÍTOKSZ|B2|🍵|She's doing a juice detox.
+holistic|holisztikus|HOLISZTIK|C1|🌿|a holistic approach to health
+hedonistic|élvhajhász|HÍDÖNISZTIK|C1|🍾|a hedonistic lifestyle
+frugal|takarékos|FRÚGÖL|C1|🪙|They live a frugal life.
+ascetic|aszketikus|ÖSZETIK|C1|🧘|He lived an ascetic life.
+abstinence|absztinencia|EBSZTINÖNSZ|C1|🚫|total abstinence from alcohol
+minimalism|minimalizmus|MINIMÖLIZM|C1|⬜|She embraced minimalism.
+nomadic|nomád|NÓMEDIK|C1|🏕️|a nomadic lifestyle
 `;

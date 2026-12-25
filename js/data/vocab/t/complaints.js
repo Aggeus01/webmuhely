@@ -37,4 +37,14 @@ I'm writing to complain about ...|Azért írok, hogy panaszt tegyek ... miatt.|�
 I look forward to hearing from you.|Várom válaszát.|ÁJ LUK FÓRVÖD TU HÍRING FROM JÚ|B1|📬|I look forward to hearing from you soon.
 compensation|kártérítés|KOMPENSZÉJSN|B2|💶|We asked for compensation for the delay.
 It's too expensive.|Túl drága.|ITSZ TÚ IKSZPENSZIV|A2|💸|It's too expensive for me.
+I wish to lodge a formal complaint.|Hivatalos panaszt kívánok tenni.|ÁJ VIS TU LODZS Ö FORMÖL KÖMPLÉJNT|C1|📝|I wish to lodge a formal complaint about the service.
+This falls well short of expectations.|Ez messze elmarad a várakozásoktól.|DZISZ FÓLZ VEL SÓRT OV EKSZPEKTÉJSÖNZ|C1|📉|The hotel falls well short of expectations.
+I must insist on a full refund.|Ragaszkodom a teljes visszatérítéshez.|ÁJ MASZT INSZISZT ON Ö FUL RÍFAND|C1|💶|I must insist on a full refund.
+I'm appalled by the way I was treated.|Felháborít, ahogy velem bántak.|ÁJM ÖPÓLD BÁJ DZÖ VÉJ ÁJ VOZ TRÍTID|C1|😡|I'm appalled by the way I was treated.
+I trust this matter will be resolved promptly.|Bízom benne, hogy az ügyet gyorsan rendezik.|ÁJ TRASZT DZISZ METER VIL BÍ RIZOLVD PROMPTLI|C1|⏱️|I trust this matter will be resolved promptly.
+Failing that, I'll take legal action.|Ellenkező esetben jogi lépéseket teszek.|FÉJLING DZET ÁJL TÉJK LÍGL EKSÖN|C1|⚖️|Failing that, I'll take legal action.
+This is completely unacceptable.|Ez teljességgel elfogadhatatlan.|DZISZ IZ KÖMPLÍTLI ANÖKSZEPTÖBL|C1|🚫|Waiting three weeks is completely unacceptable.
+I'd like this escalated.|Szeretném, ha feljebb vinnék az ügyet.|ÁJD LÁJK DZISZ ESZKÖLÉJTID|C1|⬆️|I'd like this escalated to a manager.
+I've been fobbed off.|Lerázták.|ÁJV BÍN FOBD OF|C1|🙄|Every time I call, I've been fobbed off.
+redress|jóvátétel|RIDRESZ|C1|⚖️|We are seeking redress for the damage.
 `;

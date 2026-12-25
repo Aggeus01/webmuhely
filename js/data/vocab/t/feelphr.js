@@ -33,4 +33,11 @@ I'm at my wits' end.|A végemet járom.|ÁJM ET MÁJ VITSZ END|B2|😩|I'm at my
 I'm on edge.|Ideges vagyok, feszült vagyok.|ÁJM ON EDZS|B2|😬|I'm a bit on edge before the interview.
 I'm over it.|Túl vagyok rajta.|ÁJM ÓVER IT|B2|👌|It was hard, but I'm over it now.
 It's a weight off my mind.|Kő esett le a szívemről.|ITSZ Ö VÉJT OF MÁJ MÁJND|B2|😮‍💨|The exam is over. It's a weight off my mind.
+I'm beside myself with worry.|Magamon kívül vagyok az aggodalomtól.|ÁJM BISZÁJD MÁJSZELF VIDZ VARI|C1|😰|She hasn't called. I'm beside myself with worry.
+It's been weighing on my mind.|Nyomja a lelkemet.|ITSZ BÍN VÉJING ON MÁJ MÁJND|C1|🪨|It's been weighing on my mind for weeks.
+I'm in two minds.|Kétségeim vannak.|ÁJM IN TÚ MÁJNDZ|C1|⚖️|I'm in two minds about the job offer.
+I'm walking on air.|A fellegekben járok.|ÁJM VÓKING ON ER|C1|☁️|I got the job! I'm walking on air.
+I'm at the end of my tether.|Már a végét járom.|ÁJM ET DZI END OV MÁJ TEDZER|C1|😫|The kids are screaming. I'm at the end of my tether.
+It makes my blood boil.|Felforr tőle a vérem.|IT MÉJKSZ MÁJ BLAD BOJL|C1|🌋|His arrogance makes my blood boil.
+I'm on tenterhooks.|Tűkön ülök.|ÁJM ON TENTERHUKSZ|C1|😬|I'm on tenterhooks waiting for the results.
 `;

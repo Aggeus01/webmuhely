@@ -46,4 +46,18 @@ beforehand|előre, előzőleg|BIFÓRHEND|B2|📅|Let me know beforehand.
 simultaneously|egyidejűleg|SZIMÖLTÉJNIÖSZLI|B2|🔀|Two things happened simultaneously.
 belatedly|megkésve|BILÉJTIDLI|B2|⏰|He belatedly apologised.
 thereafter|azt követően|DZERÁFTER|B2|➡️|He moved to London and thereafter to Paris.
+in due course|kellő időben|IN DJÚ KORSZ|C1|⏳|You will be informed in due course.
+at the eleventh hour|az utolsó pillanatban|ET DZI ILEVÖNTH AUER|C1|🕚|They cancelled at the eleventh hour.
+for the foreseeable future|belátható ideig|FOR DZÖ FORSZÍÖBL FJÚCSER|C1|🔮|The office is closed for the foreseeable future.
+in the interim|időközben|IN DZI INTERIM|C1|⏸️|In the interim, use the old system.
+erstwhile|egykori|ÖRSZTVÁJL|C1|🕰️|his erstwhile friend
+imminent|küszöbön álló|IMINÖNT|C1|⚠️|The storm is imminent.
+perpetually|örökösen|PÖRPECSUÖLI|C1|♾️|He's perpetually late.
+intermittently|időnként, szakaszosan|INTERMITÖNTLI|C1|🔁|It rained intermittently.
+henceforward|ezentúl|HENSZFORVÖRD|C1|➡️|Henceforward, all staff must wear badges.
+heretofore|eddig|HÍRTUFOR|C1|📜|a heretofore unknown fact
+ere long|hamarosan|ER LONG|C1|⏳|Ere long, the war was over.
+bygone|letűnt|BÁJGON|C1|🕰️|a bygone era
+latterly|újabban|LETERLI|C1|📅|Latterly, he worked from home.
+anon|nemsokára|ÖNON|C1|⏳|See you anon.
 `;

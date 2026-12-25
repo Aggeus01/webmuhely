@@ -36,4 +36,16 @@ tamper-proof|felbontásbiztos|TEMPER PRÚF|B2|🔒|Medicine comes in tamper-proo
 pallet|raklap|PELIT|B2|🪵|The boxes are on a pallet.
 blister|buborékcsomagolás|BLISZTER|B2|💊|Push the tablet out of the blister.
 sachet|tasak|SESÉJ|B2|🧂|a sachet of sugar
+blister pack|buborékcsomagolás|BLISZTER PEK|C1|💊|The pills come in a blister pack.
+hermetically sealed|légmentesen lezárt|HÖRMETIKLI SZÍLD|C1|🫙|The jar is hermetically sealed.
+compostable|komposztálható|KOMPOSZTÖBL|C1|🌱|compostable coffee cups
+excessive packaging|túlzott csomagolás|IKSZESZIV PEKIDZSING|C1|📦|Excessive packaging is wasteful.
+vacuum-packed|vákuumcsomagolt|VEKJUM PEKT|C1|🥩|vacuum-packed meat
+tamper-evident|felbontást jelző|TEMPER EVIDÖNT|C1|🔒|a tamper-evident seal
+recyclability|újrahasznosíthatóság|RÍSZÁJKLÖBILITI|C1|♻️|We improved the recyclability of our bottles.
+eco-packaging|környezetbarát csomagolás|ÍKÓ PEKIDZSING|C1|🍃|The brand switched to eco-packaging.
+upcycle|újrahasznosít (értékesebbé)|APSZÁJKL|C1|🔄|She upcycled the boxes into shelves.
+single-use|egyszer használatos|SZINGL JÚSZ|C1|🚯|single-use plastics
+cushioning|párnázás|KUSÖNING|C1|📦|Add some cushioning to protect it.
+cellophane|celofán|SZELÖFÉJN|C1|🎁|flowers wrapped in cellophane
 `;

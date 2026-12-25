@@ -44,4 +44,13 @@ I'd be delighted to come.|Nagy örömmel jövök.|ÁJD BÍ DILÁJTID TU KAM|B2|�
 I'm afraid I have a prior engagement.|Sajnos már van programom.|ÁJM ÖFRÉJD ÁJ HEV Ö PRÁJER INGÉJDZSMÖNT|B2|📅|I'm afraid I have a prior engagement that evening.
 Can I take a rain check?|Halaszthatjuk máskorra?|KEN ÁJ TÉJK Ö RÉJN CSEK|B2|🌧️|I'm busy tonight. Can I take a rain check?
 plus-one|kísérő (meghívón)|PLASZ VAN|B2|➕|Can I bring a plus-one?
+We request the pleasure of your company.|Szeretettel várjuk.|VÍ RIKVESZT DZÖ PLEZSER OV JOR KAMPÖNI|C1|💌|We request the pleasure of your company at our wedding.
+I'm afraid I'll have to decline.|Sajnos le kell mondanom.|ÁJM ÖFRÉJD ÁJL HEV TU DIKLÁJN|C1|🙅|Thank you, but I'm afraid I'll have to decline.
+I wouldn't miss it for the world.|A világért sem hagynám ki.|ÁJ VUDNT MISZ IT FOR DZÖ VÖRLD|C1|🌍|Your birthday? I wouldn't miss it for the world.
+Dress code: black tie.|Öltözet: szmoking.|DRESZ KÓD BLEK TÁJ|C1|🤵|The invitation says "Dress code: black tie".
+Regrets only.|Csak lemondás esetén jelezzen.|RIGRETSZ ÓNLI|C1|📩|The invitation says "Regrets only".
+Do drop by if you're in the area.|Ugorj be, ha a környéken jársz.|DU DROP BÁJ IF JUR IN DZI ERIÖ|C1|🏠|Do drop by if you're in the area.
+It's a bit of a do.|Elég nagyszabású esemény.|ITSZ Ö BIT OV Ö DÚ|C1|🎉|Wear something nice, it's a bit of a do.
+I'd be honoured to attend.|Megtisztelő lenne részt vennem.|ÁJD BÍ ONERD TU ÖTEND|C1|🎖️|Thank you, I'd be honoured to attend.
+I regret that I'm unable to attend.|Sajnálom, de nem tudok részt venni.|ÁJ RIGRET DZET ÁJM ANÉJBL TU ÖTEND|C1|😔|I regret that I'm unable to attend.
 `;

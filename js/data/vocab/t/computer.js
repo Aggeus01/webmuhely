@@ -38,4 +38,14 @@ cursor|kurzor|KÖRSZER|B2|🖱️|Move the cursor to the top.
 interface|felület|INTERFÉJSZ|B2|🖥️|The new interface is easy to use.
 hardware|hardver|HÁRDVER|B2|🔩|The hardware is old.
 software|szoftver|SZOFTVER|B2|💾|Install the latest software.
+encryption|titkosítás|INKRIPSÖN|C1|🔐|The files are protected by encryption.
+latency|késleltetés|LÉJTÖNSZI|C1|⏱️|High latency makes gaming difficult.
+debug|hibát keres|DÍBAG|C1|🐞|It took hours to debug the code.
+open source|nyílt forráskódú|ÓPEN SZORSZ|C1|🔓|Linux is open-source software.
+virtualisation|virtualizáció|VÖRCSUÖLÁJZÉJSÖN|C1|🖥️|Virtualisation saves hardware costs.
+backend|háttérrendszer|BEKEND|C1|⚙️|The backend runs on a cloud server.
+glitchy|hibás, akadozó|GLICSI|C1|👾|The new app is a bit glitchy.
+obsolete|elavult|OBSZÖLÍT|C1|📼|This software is obsolete.
+cloud computing|felhőalapú számítástechnika|KLAUD KÖMPJÚTING|C1|☁️|Cloud computing is cheaper for small firms.
+compatibility|kompatibilitás|KÖMPETIBILITI|C1|🔌|Check the compatibility before you buy.
 `;

@@ -41,4 +41,10 @@ scream|sikít|SZKRÍM|A2|😱|The children screamed with joy.
 flinch|összerezzen|FLINCS|B2|😬|She didn't even flinch.
 wince|összerándul (fájdalomtól)|VINSZ|B2|😣|He winced with pain.
 sob|zokog|SZOB|B2|😭|She sobbed quietly in her room.
+recoil|visszahőköl|RIKOJL|C1|😨|She recoiled in horror.
+quiver|remeg|KVIVER|C1|🫨|Her lip quivered.
+grimace|grimaszol|GRIMÖSZ|C1|😖|He grimaced as he drank the medicine.
+cringe|feszeng, szégyenkezik|KRINDZS|C1|😬|I cringe when I see my old photos.
+squint|hunyorít|SZKVINT|C1|🤨|She squinted in the bright sun.
+shudder|borzong|SADER|C1|😖|I shudder to think what might happen.
 `;

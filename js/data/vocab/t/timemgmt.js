@@ -45,4 +45,12 @@ milestone|mérföldkő|MÁJLSZTÓN|B2|🏁|We've reached an important milestone.
 timeframe|időkeret|TÁJMFRÉJM|B2|📆|What's the timeframe for this project?
 overdue|késedelmes|ÓVERDJÚ|B2|⏰|The report is three days overdue.
 streamline|egyszerűsít|SZTRÍMLÁJN|B2|⚙️|We need to streamline the process.
+time-blocking|időblokkolás|TÁJM BLOKING|C1|🧱|I use time-blocking to plan my day.
+Pareto principle|Pareto-elv|PÖRÉTÓ PRINSZIPL|C1|📊|The Pareto principle says 20% of effort brings 80% of results.
+timebox|időkeretet szab|TÁJMBOKSZ|C1|📦|Let's timebox the meeting to 30 minutes.
+deprioritise|hátrébb sorol|DÍPRÁJORITÁJZ|C1|⬇️|We had to deprioritise that project.
+backlog|elmaradás|BEKLOG|C1|📚|We have a backlog of work.
+punctuality|pontosság|PANKCSUELITI|C1|⏰|Punctuality is important here.
+dawdle|lődörög, húzza az időt|DÓDL|C1|🐌|Stop dawdling!
+expedite|felgyorsít|EKSZPÖDÁJT|C1|⚡|We need to expedite the process.
 `;

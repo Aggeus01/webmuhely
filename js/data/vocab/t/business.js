@@ -55,4 +55,10 @@ manager|vezető, menedzser|MENIDZSER|A2|💼|I'd like to speak to the manager.
 job|munka, állás|DZSOB|A2|💼|She has a new job in a bank.
 staff|személyzet|SZTÁF|A2|👥|The staff are very friendly.
 sell|elad|SZEL|A2|🛒|They sell computers.
+conglomerate|konglomerátum|KÖNGLOMERÖT|C1|🏢|The company is part of a huge conglomerate.
+synergy|szinergia|SZINERDZSI|C1|🔗|The merger will create synergy.
+leverage|kihasznál, tőkeáttétel|LÍVÖRIDZS|C1|📈|We can leverage our experience.
+liquidation|felszámolás|LIKVIDÉJSÖN|C1|📉|The firm went into liquidation.
+benchmark|viszonyítási alap|BENCSMÁRK|C1|📏|Use last year's results as a benchmark.
+scalable|bővíthető, skálázható|SZKÉJLÖBL|C1|📶|We need a scalable business model.
 `;

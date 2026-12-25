@@ -30,4 +30,14 @@ love doing|imád csinálni|LAV DÚING|A2|❤️|She loves dancing.
 hate doing|utál csinálni|HÉJT DÚING|A2|👎|I hate getting up early.
 regret doing|bánja, hogy megtette|RIGRET DÚING|B2|😔|I regret saying that.
 be used to doing|hozzászokott|BÍ JÚZD TU DÚING|B2|🔁|I'm used to getting up early.
+resent doing|neheztel, hogy csinálnia kell|RIZENT DÚING|C1|😒|I resent having to work weekends.
+be on the verge of doing|azon van, hogy|BÍ ON DZÖ VÖRDZS OV DÚING|C1|⏳|She was on the verge of crying.
+contemplate doing|fontolgat|KONTÖMPLÉJT DÚING|C1|🤔|I'm contemplating moving abroad.
+dread doing|retteg attól, hogy|DRED DÚING|C1|😨|I dread going to the dentist.
+envisage doing|elképzel|INVIZIDZS DÚING|C1|🔮|I don't envisage working here forever.
+endeavour to do|igyekszik megtenni|INDEVER TU DU|C1|💪|We endeavour to reply within a day.
+purport to do|állítja magáról|PÖRPORT TU DU|C1|🎭|He purports to be an expert.
+deign to do|kegyeskedik|DÉJN TU DU|C1|👑|She didn't even deign to reply.
+venture to do|megkockáztat|VENCSER TU DU|C1|🎲|I'd venture to say it's wrong.
+refrain from doing|tartózkodik vmitől|RIFRÉJN FROM DÚING|C1|🚭|Please refrain from smoking.
 `;

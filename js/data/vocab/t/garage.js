@@ -43,4 +43,14 @@ suspension|felfüggesztés|SZÖSZPENSÖN|B2|🚗|The suspension is making a nois
 radiator|hűtő|RÉJDIÉJTER|B2|🌡️|The radiator is leaking.
 gearbox|sebességváltó|GÍRBOKSZ|B2|⚙️|There's a problem with the gearbox.
 spark|szikra|SZPÁRK|B2|✨|The spark plugs need changing.
+diagnostics|hibakeresés|DÁJÖGNOSZTIKSZ|C1|💻|They ran diagnostics on the engine.
+camshaft|vezérműtengely|KEMSÁFT|C1|⚙️|The camshaft needs replacing.
+catalytic converter|katalizátor|KETÖLITIK KÖNVÖRTER|C1|🔩|Someone stole the catalytic converter.
+timing belt|vezérműszíj|TÁJMING BELT|C1|➰|Change the timing belt every 100,000 km.
+bodywork|karosszéria|BODIVÖRK|C1|🚗|The bodywork is badly damaged.
+respray|újrafényezés|RÍSZPRÉJ|C1|🎨|The car needs a respray.
+overhaul|nagyjavítás|ÓVERHÓL|C1|🔧|The engine needs a complete overhaul.
+axle|tengely|EKSZL|C1|🛞|The rear axle is broken.
+bearing|csapágy|BERING|C1|⚙️|A wheel bearing is worn.
+torque|forgatónyomaték|TORK|C1|⚙️|The engine has a lot of torque.
 `;

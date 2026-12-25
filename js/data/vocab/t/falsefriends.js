@@ -42,4 +42,12 @@ sensible|értelmes, józan (nem: szenzibilis)|SZENSZIBL|B2|🧠|That's a sensibl
 brand|márka|BREND|B1|🏷️|What brand is your phone?
 sensitive|érzékeny|SZENSZITIV|B2|🥺|She's very sensitive. (érzékeny)
 eventual|végső (nem: esetleges)|IVENCSUÖL|B2|🏁|The eventual winner was a young Swede.
+eventuality|eshetőség|IVENCSUELITI|C1|🔮|We are prepared for every eventuality.
+genial|barátságos (nem zseniális)|DZSÍNIÖL|C1|😊|Our host was very genial.
+sensation|szenzáció, érzés|SZENSZÉJSÖN|C1|✨|I had a strange sensation in my arm.
+pathetic|szánalmas (nem patetikus)|PÖTETIK|C1|😒|What a pathetic excuse!
+camera|fényképezőgép (nem kamra)|KEMÖRÖ|C1|📷|I left my camera at home.
+eventful|eseménydús (nem esetleges)|IVENTFUL|C1|🎢|It was an eventful day.
+fantasy|képzelet (fantázia)|FENTÖZI|C1|🦄|It's just a fantasy.
+confident|magabiztos (nem bizalmas)|KONFIDÖNT|C1|💪|She's a confident speaker.
 `;

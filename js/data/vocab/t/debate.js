@@ -39,4 +39,5 @@ because|mert|BIKOZ|A2|🔗|I like it because it's fun.
 reason|ok|RÍZÖN|A2|❓|Give me one reason.
 idea|ötlet|ÁJDÍÖ|A2|💡|That's a great idea.
 better|jobb|BETER|A2|⬆️|I think the city is better.
+rebuttal|cáfolat|RIBATÖL|C1|🛡️|Her rebuttal was very convincing.
 `;

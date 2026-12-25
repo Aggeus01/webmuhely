@@ -30,4 +30,14 @@ Moving on to ...|Áttérve ...ra|MÚVING ON TU|B2|➡️|Moving on to my next po
 As you can see from this slide, ...|Ahogy ezen a dián látható ...|EZ JU KEN SZÍ FROM DZISZ SZLÁJD|B2|📊|As you can see from this slide, sales went up.
 That brings me to the end of my talk.|Ezzel előadásom végére értem.|DZET BRINGZ MÍ TU DZI END OV MÁJ TÓK|B2|🏁|That brings me to the end of my talk.
 I'll be happy to take questions.|Szívesen válaszolok a kérdésekre.|ÁJL BÍ HEPI TU TÉJK KVESCSÖNZ|B2|🙋|I'll be happy to take questions now.
+I'd like to touch briefly on ...|Röviden szeretném érinteni ...|ÁJD LÁJK TU TACS BRÍFLI ON|C1|👆|I'd like to touch briefly on the costs.
+This begs the question ...|Ez felveti a kérdést ...|DZISZ BEGZ DZÖ KVESCSÖN|C1|❓|This begs the question: why now?
+To put this into perspective, ...|Hogy érzékeltessem ...|TU PUT DZISZ INTU PÖRSZPEKTIV|C1|🔭|To put this into perspective, it's twice the size of Hungary.
+I'll elaborate on this shortly.|Erre hamarosan bővebben kitérek.|ÁJL ILEBÖRÉJT ON DZISZ SÓRTLI|C1|⏩|I'll elaborate on this shortly.
+Let me digress for a moment.|Hadd térjek ki egy pillanatra.|LET MÍ DÁJGRESZ FOR Ö MÓMÖNT|C1|↪️|Let me digress for a moment.
+The key takeaway is ...|A legfontosabb tanulság ...|DZÖ KÍ TÉJKÖVÉJ IZ|C1|🔑|The key takeaway is: start early.
+I'll hand over to my colleague.|Átadom a szót a kollégámnak.|ÁJL HEND ÓVER TU MÁJ KOLÍG|C1|🎤|Now I'll hand over to my colleague, Peter.
+Bear with me.|Kérem, legyenek türelemmel.|BER VIDZ MÍ|C1|⏳|Bear with me, the video is loading.
+I'll keep this brief.|Röviden fogalmazok.|ÁJL KÍP DZISZ BRÍF|C1|⏱️|I know it's late, so I'll keep this brief.
+Without further ado, ...|Minden további nélkül ...|VIDZAUT FÖRDZER ÖDÚ|C1|🎬|Without further ado, let's begin.
 `;

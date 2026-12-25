@@ -35,4 +35,10 @@ poltergeist|kopogó szellem|POLTERGÁJSZT|B2|🪑|They thought a poltergeist was
 exorcism|ördögűzés|EKSZORSZIZM|B2|✝️|The priest performed an exorcism.
 macabre|hátborzongató|MÖKÁBR|B2|💀|He has a macabre sense of humour.
 morgue|hullaház|MORG|B2|🧊|The body was taken to the morgue.
+eldritch|hátborzongató, földöntúli|ELDRICS|C1|🐙|an eldritch horror from the deep
+harrowing|megrázó|HERÓING|C1|😨|a harrowing experience
+wraith|kísértet|RÉJTH|C1|👻|A wraith appeared in the mist.
+ghoulish|morbid|GÚLIS|C1|💀|a ghoulish sense of humour
+uncanny|különös, hátborzongató|ANKENI|C1|🎭|She bears an uncanny resemblance to my mother.
+disembodied|testetlen|DISZIMBODID|C1|🗣️|We heard a disembodied voice.
 `;

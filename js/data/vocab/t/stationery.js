@@ -43,4 +43,14 @@ ink|tinta|INK|B2|🖋️|The printer is out of ink.
 marker|filctoll|MÁRKER|B2|🖍️|Write it with a marker.
 protractor|szögmérő|PRÖTREKTER|B2|📐|Measure the angle with a protractor.
 eraser|radír|IRÉJZER|B2|🧽|Use an eraser to fix it.
+embossed|dombornyomott|IMBOSZT|C1|✉️|embossed writing paper
+ledger|főkönyv|LEDZSER|C1|📒|an old ledger
+quill|lúdtoll|KVIL|C1|🪶|He wrote with a quill.
+inkwell|tintatartó|INKVEL|C1|🖋️|an antique inkwell
+guillotine|papírvágó|GILÖTÍN|C1|✂️|Cut the paper with a guillotine.
+laminator|laminálógép|LEMINÉJTER|C1|📄|Use the laminator for the signs.
+parchment|pergamen|PÁRCSMÖNT|C1|📜|a scroll of parchment
+stencil|sablon|SZTENSZL|C1|🎨|Paint the letters with a stencil.
+blotting paper|itatós|BLOTING PÉJPER|C1|🧻|Dry the ink with blotting paper.
+dossier|dosszié|DOSZIÉJ|C1|📁|a thick dossier
 `;

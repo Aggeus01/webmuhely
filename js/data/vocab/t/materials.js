@@ -33,4 +33,14 @@ linen|lenvászon|LININ|B2|👔|Linen is cool in summer.
 velvet|bársony|VELVIT|B2|🛋️|She bought a velvet sofa.
 fibre|rost, szál|FÁJBER|B2|🧵|Cotton is a natural fibre.
 timber|faanyag|TIMBER|B2|🪵|The house is built from timber.
+alloy|ötvözet|ELOJ|C1|🔩|Bronze is an alloy of copper and tin.
+composite|kompozit|KOMPÖZIT|C1|🧱|The bike frame is made of composite materials.
+malleable|alakítható|MELIÖBL|C1|🔨|Gold is very malleable.
+brittle|törékeny, rideg|BRITL|C1|💔|Glass is brittle.
+ductile|nyújtható|DAKTÁJL|C1|〰️|Copper is ductile.
+corrugated|hullámos|KORÖGÉJTID|C1|〰️|a corrugated iron roof
+laminate|laminált|LEMINÖT|C1|🪵|laminate flooring
+veneer|furnér|VÖNÍR|C1|🪵|oak veneer
+filament|izzószál, szál|FILÖMÖNT|C1|💡|The filament in the bulb broke.
+tensile|szakító-|TENSZÁJL|C1|🧵|high tensile strength
 `;

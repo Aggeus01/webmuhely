@@ -50,4 +50,14 @@ The line is engaged.|Foglalt a vonal.|DZÖ LÁJN IZ INGÉJDZSD|B2|📵|I tried t
 My battery is about to die.|Mindjárt lemerül a telefonom.|MÁJ BETÖRI IZ ÖBAUT TU DÁJ|B2|🪫|Quick, my battery is about to die!
 I've got no signal here.|Nincs térerőm itt.|ÁJV GOT NÓ SZIGNÖL HÍR|B2|📶|I've got no signal here, I'll call you later.
 Sorry, I must have dialled the wrong number.|Elnézést, rossz számot tárcsáztam.|SZORI ÁJ MASZT HEV DÁJÖLD DZÖ RONG NAMBER|B2|☎️|Sorry, I must have dialled the wrong number.
+I'm afraid you've caught me at a bad time.|Sajnos rosszkor hívsz.|ÁJM ÖFRÉJD JUV KÓT MÍ ET Ö BED TÁJM|C1|⏰|I'm afraid you've caught me at a bad time.
+I'll text you the details.|Átküldöm SMS-ben a részleteket.|ÁJL TEKSZT JU DZÖ DÍTÉJLZ|C1|💬|I'll text you the details later.
+Let's touch base next week.|Jövő héten beszéljünk.|LETSZ TACS BÉJSZ NEKSZT VÍK|C1|📞|Let's touch base next week.
+I'm being cut off.|Megszakad a vonal.|ÁJM BÍING KAT OF|C1|📵|Sorry, I'm being cut off.
+I'll be brief.|Rövid leszek.|ÁJL BÍ BRÍF|C1|⏱️|I'll be brief, I know you're busy.
+Could you hold the line?|Tartaná a vonalat?|KUD JU HÓLD DZÖ LÁJN|C1|⏸️|Could you hold the line, please?
+I'm returning your call.|Visszahívom.|ÁJM RITÖRNING JOR KÓL|C1|📞|Hello, I'm returning your call from this morning.
+It went straight to voicemail.|Rögtön a hangposta jelentkezett.|IT VENT SZTRÉJT TU VOJSZMÉJL|C1|📭|I called, but it went straight to voicemail.
+screen calls|szűri a hívásokat|SZKRÍN KÓLZ|C1|📱|I always screen calls from unknown numbers.
+butt-dial|véletlen hívás (zsebből)|BAT DÁJÖL|C1|🤦|Sorry, that was a butt-dial.
 `;

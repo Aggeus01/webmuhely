@@ -41,4 +41,7 @@ admittedly|kétségtelenül, el kell ismerni|ÖDMITIDLI|B2|🤷|Admittedly, it w
 overall|összességében|ÓVERÓL|B2|🧾|Overall, it was a success.
 conversely|fordítva, ezzel szemben|KONVÖRSZLI|B2|🔁|Conversely, some people prefer the city.
 thereby|ezáltal|DZERBÁJ|B2|🔗|He trained daily, thereby improving his time.
+inasmuch as|amennyiben|INÖZMACS EZ|C1|🔗|He is guilty inasmuch as he knew about it.
+insofar as|amennyiben|INSZÓFÁR EZ|C1|🔗|I'll help insofar as I can.
+whilst|míg, miközben|VÁJLSZT|C1|⏳|Whilst I understand, I cannot agree.
 `;
