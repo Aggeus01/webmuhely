@@ -263,4 +263,196 @@ wipe|töröl|VÁJP|A2|🧽|Wipe the table.
 wrap|becsomagol|REP|A2|🎁|Wrap the present.
 yawn|ásít|JÓN|B1|🥱|Stop yawning!
 yell|kiabál|JEL|B1|📢|Don't yell at me!
+accelerate|gyorsít|ÖKSZELÖRÉJT|B2|🏎️|The car accelerated.
+accommodate|elszállásol; befogad|ÖKOMÖDÉJT|C1|🏨|The hotel can accommodate 200 guests.
+accomplish|véghez visz|ÖKOMPLIS|B2|🏆|We accomplished a lot.
+acquire|megszerez|ÖKVÁJER|C1|🛒|to acquire new skills
+activate|aktivál|EKTIVÉJT|B2|🔛|Activate your card.
+adjust|beállít|ÖDZSASZT|B2|🔧|Adjust the mirror.
+administer|beadagol; igazgat|ÖDMINISZTER|C1|💉|to administer a drug
+advocate|szorgalmaz|EDVÖKÉJT|C1|📢|They advocate change.
+alter|megváltoztat|ÓLTER|B2|✂️|to alter a dress
+amend|módosít|ÖMEND|C1|📝|to amend the law
+analyse|elemez|ENÖLÁJZ|B2|🔬|Analyse the data.
+appoint|kinevez|ÖPOJNT|B2|🧑‍💼|She was appointed director.
+appreciate|értékel, méltányol|ÖPRÍSIÉJT|B1|🙏|I appreciate your help.
+assemble|összeszerel|ÖSZEMBL|B2|🪛|Assemble the furniture.
+assign|kioszt, kijelöl|ÖSZÁJN|B2|📋|The teacher assigned homework.
+assist|segédkezik|ÖSZISZT|B1|🤝|Can I assist you?
+assure|biztosít vkit|ÖSÚR|B2|🫡|I assure you it's safe.
+authorise|engedélyez|ÓTHÖRÁJZ|C1|✅|to authorise a payment
+broadcast|sugároz|BRÓDKÁSZT|B2|📡|The match was broadcast live.
+cancel|lemond, töröl|KENSZL|A2|❌|The flight was cancelled.
+capture|elfog; megörökít|KEPCSER|B2|📸|to capture the moment
+categorise|kategorizál|KETÖGÖRÁJZ|C1|🗂️|Categorise the words.
+cease|megszűnik|SZÍSZ|C1|⏹️|The rain ceased.
+challenge|kihív|CSELINDZS|B1|🥊|I challenge you to a race.
+circulate|kering; terjeszt|SZÖRKJULÉJT|C1|🔄|Rumours circulated.
+clarify|tisztáz|KLERIFÁJ|B2|💡|Could you clarify that?
+collaborate|együttműködik|KÖLEBÖRÉJT|B2|🤝|We collaborate with schools.
+combine|egyesít|KÖMBÁJN|B1|🔗|Combine the ingredients.
+commence|megkezd|KÖMENSZ|C1|▶️|The ceremony will commence at noon.
+commit|elkövet|KÖMIT|B2|🦹|to commit a crime
+communicate|kommunikál|KÖMJÚNIKÉJT|B1|💬|We communicate by email.
+compensate|kártalanít|KOMPÖNSZÉJT|C1|💶|They compensated us.
+compile|összeállít|KÖMPÁJL|C1|📚|to compile a report
+complement|kiegészít|KOMPLIMENT|C1|🧩|The wine complements the meal.
+comply|eleget tesz (szabálynak)|KÖMPLÁJ|C1|📜|You must comply with the rules.
+compose|komponál|KÖMPÓZ|B2|🎼|to compose music
+comprise|magában foglal|KÖMPRÁJZ|C1|📦|The team comprises five people.
+conceal|elrejt|KÖNSZÍL|C1|🙈|He concealed the truth.
+concentrate|koncentrál|KONSZÖNTRÉJT|B1|🎯|I can't concentrate.
+conclude|lezár; következtet|KÖNKLÚD|B2|🏁|We concluded that he was right.
+conduct|végez; vezényel|KÖNDAKT|B2|🎼|to conduct research
+confirm|megerősít|KÖNFÖRM|B1|✅|Please confirm your booking.
+confront|szembesít|KÖNFRANT|B2|😤|She confronted him.
+consent|beleegyezik|KÖNSZENT|C1|👍|They consented to the plan.
+conserve|megóv, takarékoskodik|KÖNSZÖRV|B2|💧|Conserve water.
+consolidate|megszilárdít|KÖNSZOLIDÉJT|C1|🧱|to consolidate your knowledge
+consult|konzultál|KÖNSZALT|B2|🧑‍⚕️|Consult your doctor.
+consume|fogyaszt|KÖNSZJÚM|B2|🍔|We consume too much sugar.
+contaminate|beszennyez|KÖNTEMINÉJT|C1|☣️|contaminated water
+contemplate|fontolgat|KONTÖMPLÉJT|C1|🤔|I'm contemplating moving abroad.
+contradict|ellentmond|KONTRÖDIKT|C1|↔️|Don't contradict me.
+convert|átalakít|KÖNVÖRT|B2|🔄|Convert euros to forints.
+convey|közvetít, kifejez|KÖNVÉJ|C1|📨|to convey a message
+cooperate|együttműködik|KÓOPERÉJT|B2|🤝|Please cooperate with the police.
+coordinate|összehangol|KÓORDINÉJT|C1|🧭|She coordinates the project.
+correspond|levelez; megfelel|KORISZPOND|C1|✉️|We corresponded for years.
+criticise|kritizál|KRITISZÁJZ|B2|👎|Don't criticise him.
+cultivate|termeszt; ápol|KALTIVÉJT|C1|🌱|to cultivate rice
+declare|kijelent; bevall (vámnál)|DIKLER|B2|📢|Anything to declare?
+decline|csökken; elutasít|DIKLÁJN|B2|📉|Sales declined.
+dedicate|szentel|DEDIKÉJT|B2|📖|She dedicated the book to her mother.
+define|meghatároz|DIFÁJN|B2|📖|Define the word.
+delegate|delegál|DELIGÉJT|C1|👥|Learn to delegate tasks.
+demonstrate|bemutat; tüntet|DEMÖNSZTRÉJT|B2|🪧|Let me demonstrate.
+depict|ábrázol|DIPIKT|C1|🖼️|The painting depicts a storm.
+derive|származtat|DIRÁJV|C1|🌳|The word derives from Latin.
+detect|észlel|DITEKT|B2|📡|The alarm detects smoke.
+devote|szentel (időt)|DIVÓT|B2|⏳|He devoted his life to music.
+diagnose|diagnosztizál|DÁJÖGNÓZ|B2|🩺|She was diagnosed with flu.
+dictate|diktál|DIKTÉJT|B2|🗣️|to dictate a letter
+diminish|csökken|DIMINIS|C1|📉|The pain diminished.
+disclose|nyilvánosságra hoz|DISZKLÓZ|C1|📰|to disclose information
+discourage|eltántorít|DISZKARIDZS|B2|🚫|Don't discourage him.
+dismiss|elbocsát; elvet|DISZMISZ|C1|🚪|He was dismissed.
+display|kiállít, megjelenít|DISZPLÉJ|B2|🖥️|Prices are displayed here.
+dispose of|megszabadul vmitől|DISZPÓZ OV|C1|🗑️|Dispose of your rubbish.
+disrupt|megzavar|DISZRAPT|C1|🚧|The strike disrupted traffic.
+distinguish|megkülönböztet|DISZTINGVIS|C1|🔍|distinguish between right and wrong
+distort|eltorzít|DISZTORT|C1|🌀|to distort the truth
+distribute|szétoszt|DISZTRIBJÚT|B2|📦|Distribute the leaflets.
+dominate|uralkodik, dominál|DOMINÉJT|B2|👑|They dominated the game.
+donate|adományoz|DÓNÉJT|B2|🎁|Donate blood.
+draft|megfogalmaz (vázlatot)|DRÁFT|C1|📝|to draft a letter
+duplicate|megkettőz|DJÚPLIKÉJT|C1|📄|to duplicate a key
+eliminate|kiküszöböl|ILIMINÉJT|B2|❌|to eliminate errors
+embrace|átölel; elfogad|IMBRÉJSZ|C1|🤗|to embrace change
+enable|lehetővé tesz|INÉJBL|B2|🔓|The app enables you to pay.
+enforce|érvényre juttat|INFORSZ|C1|👮|to enforce the law
+engage|bevon; leköt|INGÉJDZS|C1|🎯|to engage students
+enlarge|nagyít|INLÁRDZS|B2|🔍|to enlarge a photo
+establish|alapít, létrehoz|ISZTEBLIS|B2|🏛️|The company was established in 1990.
+evaluate|értékel|IVELJUÉJT|C1|📊|to evaluate the results
+exaggerate|túloz|IGZEDZSÖRÉJT|B2|🎈|Don't exaggerate!
+exceed|meghalad|IKSZÍD|C1|📈|Don't exceed the speed limit.
+exclude|kizár|IKSZKLÚD|B2|🚫|Prices exclude VAT.
+execute|végrehajt; kivégez|EKSZIKJÚT|C1|⚙️|to execute a plan
+exhibit|kiállít|IGZIBIT|C1|🖼️|to exhibit paintings
+expose|leleplez; kitesz|IKSZPÓZ|C1|📸|to expose the truth
+extend|meghosszabbít|IKSZTEND|B2|↔️|Extend your visa.
+extract|kivon, kihúz|IKSZTREKT|C1|🦷|to extract a tooth
+fluctuate|ingadozik|FLAKCSUÉJT|C1|📉|Prices fluctuate.
+formulate|megfogalmaz|FORMJULÉJT|C1|📝|to formulate a plan
+foster|elősegít; nevel|FOSZTER|C1|🌱|to foster creativity
+generate|termel, előállít|DZSENÖRÉJT|B2|⚡|to generate electricity
+grant|megad, engedélyez|GRÁNT|C1|📜|to grant permission
+guarantee|garantál|GERÖNTÍ|B2|✅|We guarantee quality.
+illustrate|illusztrál|ILÖSZTRÉJT|B2|🖍️|to illustrate a book
+imply|sugall|IMPLÁJ|C1|🤨|What are you implying?
+impose|kiró, rákényszerít|IMPÓZ|C1|⚖️|to impose a tax
+incorporate|beépít|INKORPÖRÉJT|C1|🧩|to incorporate ideas
+indicate|jelez|INDIKÉJT|B2|👉|Indicate before you turn.
+inherit|örököl|INHERIT|B2|💰|She inherited a house.
+initiate|kezdeményez|INISIÉJT|C1|▶️|to initiate talks
+insert|behelyez|INSZÖRT|B2|💳|Insert your card.
+inspect|ellenőriz|INSZPEKT|B2|🔍|to inspect the building
+install|telepít|INSZTÓL|B1|💿|Install the app.
+integrate|beilleszt|INTIGRÉJT|C1|🧩|to integrate into society
+intervene|közbelép|INTERVÍN|C1|✋|The police intervened.
+investigate|kivizsgál|INVESZTIGÉJT|B2|🕵️|Police are investigating.
+isolate|elszigetel|ÁJSZÖLÉJT|C1|🏝️|to isolate the patient
+manipulate|manipulál|MÖNIPJULÉJT|C1|🎎|to manipulate people
+maximise|maximalizál|MEKSZIMÁJZ|C1|📈|to maximise profits
+minimise|minimalizál|MINIMÁJZ|C1|📉|to minimise risks
+modify|módosít|MODIFÁJ|B2|🔧|to modify a design
+monitor|figyel, ellenőriz|MONITER|B2|🖥️|to monitor progress
+motivate|motivál|MÓTIVÉJT|B2|💪|to motivate students
+negotiate|tárgyal|NIGÓSIÉJT|B2|🤝|to negotiate a deal
+neglect|elhanyagol|NIGLEKT|C1|🥀|to neglect a garden
+nominate|jelöl|NOMINÉJT|C1|🏅|She was nominated for an award.
+notify|értesít|NÓTIFÁJ|C1|🔔|Notify us of any changes.
+occupy|elfoglal|OKJUPÁJ|B2|🪑|Is this seat occupied?
+oppose|ellenez|ÖPÓZ|B2|🙅|Many people oppose the plan.
+overlook|figyelmen kívül hagy; néz vmire|ÓVERLUK|C1|🏞️|The hotel overlooks the sea.
+participate|részt vesz|PÁRTISZIPÉJT|B2|🙋|Everyone can participate.
+perceive|érzékel|PÖRSZÍV|C1|👁️|How do you perceive it?
+persist|kitart, folytatódik|PÖRSZISZT|C1|🔁|If the pain persists, see a doctor.
+portray|ábrázol|PORTRÉJ|C1|🎭|He portrays a detective.
+possess|birtokol|PÖZESZ|C1|💼|He possesses great talent.
+postpone|elhalaszt|PÓSZTPÓN|B2|⏩|The match was postponed.
+precede|megelőz|PRISZÍD|C1|⏮️|the day that preceded the storm
+presume|feltételez|PRIZJÚM|C1|🤔|I presume you're right.
+prohibit|megtilt|PRÖHIBIT|C1|🚫|Smoking is prohibited.
+promote|előléptet; reklámoz|PRÖMÓT|B2|📢|She was promoted to manager.
+propose|javasol; megkéri a kezét|PRÖPÓZ|B2|💍|He proposed to her.
+prosecute|vádat emel|PROSZIKJÚT|C1|⚖️|Trespassers will be prosecuted.
+provoke|provokál|PRÖVÓK|C1|😠|Don't provoke him.
+publish|kiad, publikál|PABLIS|B1|📚|The book was published in 2020.
+qualify|kvalifikálja magát|KVOLIFÁJ|B2|🎓|She qualified as a doctor.
+quote|idéz|KVÓT|B2|💬|to quote Shakespeare
+recall|felidéz|RIKÓL|C1|🧠|I can't recall his name.
+reckon|úgy gondol|REKÖN|B2|🤔|I reckon it'll rain.
+recommend|ajánl|REKÖMEND|B1|👍|I recommend this book.
+reconcile|kibékít; összeegyeztet|REKÖNSZÁJL|C1|🕊️|to reconcile work and family
+recover|felépül|RIKAVER|B1|💪|She recovered quickly.
+recruit|toboroz|RIKRÚT|B2|📣|to recruit new staff
+regulate|szabályoz|REGJULÉJT|C1|⚖️|to regulate prices
+reinforce|megerősít|RÍINFORSZ|C1|🧱|to reinforce a wall
+reject|elutasít|RIDZSEKT|B2|🙅|They rejected my application.
+release|kiad; elenged|RILÍSZ|B2|🎬|The film was released last year.
+rely on|támaszkodik vkire|RILÁJ ON|B2|🤝|You can rely on me.
+remedy|orvosol|REMÖDI|C1|💊|to remedy the situation
+render|tesz vmivé|RENDER|C1|🎨|It rendered the machine useless.
+renew|megújít|RINJÚ|B2|🔄|Renew your passport.
+represent|képvisel|REPRIZENT|B2|🏛️|She represents Hungary.
+reproduce|reprodukál; szaporodik|RÍPRÖDJÚSZ|C1|🐇|Rabbits reproduce quickly.
+resign|lemond (állásról)|RIZÁJN|B2|✉️|The minister resigned.
+resolve|megold|RIZOLV|C1|🧩|to resolve a problem
+restore|helyreállít|RISZTOR|C1|🏛️|to restore an old building
+restrict|korlátoz|RISZTRIKT|C1|🚧|to restrict access
+retain|megtart|RITÉJN|C1|💾|to retain information
+retrieve|visszakeres, visszaszerez|RITRÍV|C1|🐕|to retrieve data
+reveal|felfed|RIVÍL|B2|🎁|She revealed the secret.
+revise|átnéz, ismétel|RIVÁJZ|B1|📚|I'm revising for my exams.
+sacrifice|feláldoz|SZEKRIFÁJSZ|B2|🕯️|She sacrificed everything.
+secure|biztosít, megszerez|SZIKJÚR|C1|🔐|to secure a job
+simulate|szimulál|SZIMJULÉJT|C1|🎮|to simulate a flight
+specify|pontosan megad|SZPESZIFÁJ|C1|📏|Please specify the size.
+speculate|találgat|SZPEKJULÉJT|C1|🔮|Don't speculate.
+stimulate|ösztönöz|SZTIMJULÉJT|C1|⚡|to stimulate growth
+submit|benyújt|SZÖBMIT|B2|📤|Submit your essay by Friday.
+substitute|helyettesít|SZABSZTITJÚT|C1|🔄|Substitute honey for sugar.
+sustain|fenntart|SZÖSZTÉJN|C1|🌱|to sustain growth
+symbolise|jelképez|SZIMBÖLÁJZ|C1|🕊️|The dove symbolises peace.
+terminate|megszüntet|TÖRMINÉJT|C1|⛔|to terminate a contract
+transform|átalakít|TRENSZFORM|B2|🦋|It transformed my life.
+transmit|továbbít|TRENZMIT|C1|📡|to transmit a signal
+undertake|elvállal|ANDERTÉJK|C1|🛠️|to undertake a project
+utilise|hasznosít|JÚTILÁJZ|C1|🔧|to utilise resources
+verify|igazol, ellenőriz|VERIFÁJ|C1|✅|Verify your email address.
+violate|megsért (szabályt)|VÁJÖLÉJT|C1|🚫|to violate the law
+withdraw|kivesz (pénzt); visszavon|VIDZDRÓ|B2|🏧|to withdraw money
+withstand|ellenáll|VIDZSZTEND|C1|🛡️|to withstand high temperatures
 `;
