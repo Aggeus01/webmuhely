@@ -722,6 +722,18 @@ export const VOCAB_GROUPS = [
         { id: 'suffixment', name: '-ment és -tion (főnév)', emoji: '📄' },
         { id: 'suffixable', name: '-able és -ible (-ható)', emoji: '✅' },
     ] },
+    { group: 'Szókapcsolatok (kollokációk)', items: [
+        { id: 'collmake', name: 'make + főnév', emoji: '🛠️' },
+        { id: 'colldo', name: 'do + főnév', emoji: '✅' },
+        { id: 'collhave', name: 'have + főnév', emoji: '🫴' },
+        { id: 'collpay', name: 'pay + főnév', emoji: '💳' },
+        { id: 'collcatch', name: 'catch + főnév', emoji: '🎣' },
+        { id: 'collsave', name: 'save és spend + főnév', emoji: '🐷' },
+        { id: 'collheavy', name: 'heavy + főnév', emoji: '🏋️' },
+        { id: 'collstrong', name: 'strong + főnév', emoji: '💪' },
+        { id: 'collhigh', name: 'high és low + főnév', emoji: '📊' },
+        { id: 'colldeep', name: 'deep + főnév', emoji: '🌊' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
