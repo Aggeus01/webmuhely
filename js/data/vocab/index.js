@@ -434,6 +434,18 @@ export const VOCAB_GROUPS = [
         { id: 'hungarianfood', name: 'Magyar ételek angolul', emoji: '🥘' },
         { id: 'streetfood', name: 'Utcai étel, gyorsétterem', emoji: '🌭' },
     ] },
+    { group: 'Digitális élet', items: [
+        { id: 'smartphone', name: 'Okostelefon', emoji: '📱' },
+        { id: 'apps', name: 'Alkalmazások, letöltés', emoji: '📲' },
+        { id: 'streaming', name: 'Streaming, sorozatok', emoji: '📺' },
+        { id: 'smarthome', name: 'Okosotthon', emoji: '🏠' },
+        { id: 'scams', name: 'Netes csalások', emoji: '🎣' },
+        { id: 'passwords', name: 'Fiókok, jelszavak', emoji: '🔑' },
+        { id: 'videocalls', name: 'Videóhívás, online meeting', emoji: '🎥' },
+        { id: 'gadgets', name: 'Kütyük, elektronika', emoji: '🎧' },
+        { id: 'influencers', name: 'Tartalomgyártás, influenszerek', emoji: '🤳' },
+        { id: 'onlinelearning', name: 'Online tanulás', emoji: '💻' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
