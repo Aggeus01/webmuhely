@@ -133,4 +133,27 @@ proofread|korrektúráz|PRÚFRÍD|C1|🔍|Proofread your essay.
 cite|idéz, hivatkozik|SZÁJT|C1|📑|Cite your sources.
 summarise|összefoglal|SZAMÖRÁJZ|B2|📝|Summarise the article.
 justify|megindokol|DZSASZTIFÁJ|B2|⚖️|Justify your answer.
+axiom|axióma|EKSZIÖM|C2|📐|a basic axiom
+caveat|kikötés, figyelmeztetés|KEVIET|C2|⚠️|with one caveat
+cogent|meggyőző|KÓDZSÖNT|C2|💡|a cogent argument
+conjecture|feltevés|KÖNDZSEKCSER|C2|🤔|pure conjecture
+corollary|következmény|KÖROLÖRI|C2|➡️|a natural corollary
+dichotomy|kettősség|DÁJKOTÖMI|C2|☯️|a false dichotomy
+efficacy|hatásosság|EFIKÖSZI|C2|💊|the efficacy of the drug
+epistemology|ismeretelmélet|IPISZTIMOLÖDZSI|C2|📚|a course in epistemology
+erroneous|téves|IRÓNIÖSZ|C2|❌|an erroneous conclusion
+exegesis|szövegmagyarázat|EKSZIDZSÍSZISZ|C2|📜|biblical exegesis
+heuristic|heurisztikus|HJURISZTIK|C2|🧭|a heuristic approach
+juxtaposition|egymás mellé helyezés|DZSAKSZTÖPÖZISÖN|C2|↔️|the juxtaposition of old and new
+nuance|árnyalat|NJÚÁNSZ|C2|🎨|subtle nuances
+ontology|ontológia|ONTOLÖDZSI|C2|🧠|ontology and metaphysics
+paradigm shift|paradigmaváltás|PERÖDÁJM SIFT|C2|🔄|a paradigm shift in science
+postulate|feltételez|POSZTJULÉJT|C2|📐|Scientists postulate that...
+salient|szembeötlő, lényeges|SZÉJLIÖNT|C2|📌|the salient points
+semantics|jelentéstan|SZIMENTIKSZ|C2|💬|a question of semantics
+spurious|hamis, álságos|SZPJÚRIÖSZ|C2|🚫|a spurious argument
+tautology|tautológia|TÓTOLÖDZSI|C2|🔁|That's a tautology.
+tenet|tétel, alapelv|TENIT|C2|📜|a basic tenet of Buddhism
+tenuous|gyenge, vékony|TENJUÖSZ|C2|🧵|a tenuous link
+unequivocal|egyértelmű|ANIKVIVÖKL|C2|✅|an unequivocal answer
 `;

@@ -125,4 +125,54 @@ tactless|tapintatlan|TEKTLESZ|C1|🙊|a tactless remark
 temperamental|szeszélyes|TEMPRÖMENTL|C1|🌦️|a temperamental artist
 quirky|különc|KVÖRKI|B2|🦄|a quirky sense of humour
 down-to-earth|földhözragadt, józan|DAUN TU ÖRTH|B2|🌍|She's very down-to-earth.
+affable|nyájas|EFÖBL|C2|😊|an affable host
+aloof|tartózkodó, rideg|ÖLÚF|C2|🧊|He seemed aloof.
+amiable|kedves, barátságos|ÉJMIÖBL|C2|🙂|an amiable man
+astute|éleslátású|ÖSZTJÚT|C2|🦉|an astute observer
+belligerent|harcias|BÖLIDZSÖRÖNT|C2|🥊|a belligerent drunk
+brash|nagyhangú|BRES|C2|📢|a brash young man
+cantankerous|zsémbes|KENTENKÖRÖSZ|C2|👴|a cantankerous old man
+capricious|szeszélyes|KÖPRISÖSZ|C2|🌦️|a capricious boss
+churlish|faragatlan|CSÖRLIS|C2|😒|It would be churlish to refuse.
+complacent|elbizakodott|KÖMPLÉJSZÖNT|C2|😌|We can't afford to be complacent.
+conceited|beképzelt|KÖNSZÍTID|C2|🦚|a conceited actor
+contemptuous|lenéző|KÖNTEMPCSUÖSZ|C2|🙄|a contemptuous look
+deferential|tisztelettudó|DEFÖRENSÖL|C2|🙇|deferential to authority
+devious|alattomos|DÍVIÖSZ|C2|🐍|a devious plan
+dogmatic|dogmatikus|DOGMETIK|C2|📏|a dogmatic teacher
+duplicitous|kétszínű|DJÚPLISZITÖSZ|C2|🎭|a duplicitous politician
+effusive|áradozó|IFJÚSZIV|C2|💐|effusive praise
+egotistical|önimádó|ÍGÖTISZTIKL|C2|🪞|an egotistical star
+erudite|művelt, tudós|ERUDÁJT|C2|📚|an erudite professor
+fastidious|kényes, igényes|FESZTIDIÖSZ|C2|🧼|fastidious about cleanliness
+feckless|semmirekellő|FEKLESZ|C2|🙃|a feckless son
+fickle|állhatatlan|FIKL|C2|🌀|fickle fans
+garrulous|fecsegő|GERÖLÖSZ|C2|🗣️|a garrulous neighbour
+gregarious|társaságkedvelő|GRIGERIÖSZ|C2|🎉|a gregarious person
+headstrong|önfejű|HEDSZTRONG|C2|🐂|a headstrong girl
+imperious|parancsoló|IMPÍRIÖSZ|C2|👑|an imperious tone
+impetuous|forrófejű|IMPECSUÖSZ|C2|⚡|an impetuous decision
+indolent|tunya|INDÖLÖNT|C2|🛋️|an indolent student
+insolent|pimasz|INSZÖLÖNT|C2|😛|an insolent reply
+intransigent|hajthatatlan|INTRENZIDZSÖNT|C2|🧱|an intransigent attitude
+irascible|ingerlékeny|IRESZIBL|C2|😠|an irascible old man
+magnanimous|nagylelkű|MEGNENIMÖSZ|C2|🤝|magnanimous in victory
+mercurial|változékony|MÖRKJÚRIÖL|C2|🌪️|a mercurial genius
+obsequious|szolgalelkű|ÖBSZÍKVIÖSZ|C2|🙇|an obsequious waiter
+officious|fontoskodó|ÖFISÖSZ|C2|📋|an officious clerk
+pedantic|szőrszálhasogató|PIDENTIK|C2|🔍|a pedantic teacher
+perfunctory|felületes|PÖRFANKTÖRI|C2|🙄|a perfunctory nod
+pertinacious|kitartó (makacsul)|PÖRTINÉJSÖSZ|C2|🐢|a pertinacious researcher
+phlegmatic|flegmatikus|FLEGMETIK|C2|😐|a phlegmatic character
+pugnacious|kötekedő|PAGNÉJSÖSZ|C2|🥊|a pugnacious reporter
+reticent|hallgatag|RETISZÖNT|C2|🤐|reticent about his past
+sanctimonious|szenteskedő|SZENKTIMÓNIÖSZ|C2|😇|a sanctimonious speech
+sardonic|kaján|SZÁRDONIK|C2|😏|a sardonic smile
+scrupulous|lelkiismeretes|SZKRÚPJULÖSZ|C2|⚖️|scrupulous honesty
+supercilious|fölényes|SZÚPERSZILIÖSZ|C2|🤨|a supercilious look
+taciturn|szűkszavú|TESZITÖRN|C2|🤐|a taciturn farmer
+truculent|harcias, durva|TRAKJULÖNT|C2|😤|a truculent teenager
+unflappable|rendíthetetlen|ANFLEPÖBL|C2|🧘|an unflappable pilot
+vivacious|életvidám|VIVÉJSÖSZ|C2|💃|a vivacious woman
+zealous|buzgó|ZELÖSZ|C2|🔥|a zealous supporter
 `;

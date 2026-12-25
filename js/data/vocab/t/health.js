@@ -224,4 +224,10 @@ rehab|elvonókúra|RÍHEB|B2|🏥|He's in rehab.
 booster jab|emlékeztető oltás|BÚSZTER DZSEB|B2|💉|Get your booster jab.
 overdose|túladagolás|ÓVERDÓSZ|B2|💊|a drug overdose
 placebo|placebo|PLÖSZÍBÓ|C1|💊|the placebo effect
+palliative|tüneti (fájdalomcsillapító)|PELIÖTIV|C2|🕊️|palliative care
+congenital|veleszületett|KÖNDZSENITL|C2|👶|a congenital heart defect
+contagion|fertőzés (terjedése)|KÖNTÉJDZSÖN|C2|🦠|fear of contagion
+haemorrhage|vérzés (súlyos)|HEMÖRIDZS|C2|🩸|a brain haemorrhage
+lethargy|levertség|LETHÖRDZSI|C2|😴|tiredness and lethargy
+malady|betegség (régies)|MELÖDI|C2|🤒|a mysterious malady
 `;
