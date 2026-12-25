@@ -67,4 +67,16 @@ flight|járat|FLÁJT|A1|🛩️|My flight is at six.
 pilot|pilóta|PÁJLÖT|A1|👨‍✈️|The pilot is friendly.
 seat|ülés|SZÍT|A1|💺|This is your seat.
 late|késik|LÉJT|A1|⏰|The flight is late.
+airline|légitársaság|ERLÁJN|A2|✈️|Which airline are you flying with?
+airsick|légibeteg|ERSZIK|B2|🤢|I get airsick.
+boarding gate|beszállókapu|BORDING GÉJT|A2|🚪|Go to boarding gate 12.
+cabin crew|légiutas-kísérők|KEBIN KRÚ|B1|👩‍✈️|The cabin crew were friendly.
+carousel|poggyászszalag|KERÖSZEL|B1|🧳|Wait at carousel 3.
+check in|bejelentkezik|CSEK IN|A2|🧾|We check in two hours before.
+co-pilot|másodpilóta|KÓ PÁJLÖT|B1|👨‍✈️|The co-pilot spoke to us.
+duty-free|vámmentes|DJÚTI FRÍ|B1|🛍️|duty-free perfume
+emergency landing|kényszerleszállás|IMÖRDZSÖNSZI LENDING|B2|🛬|The plane made an emergency landing.
+overhead locker|felső csomagtartó|ÓVERHED LOKER|B1|🧳|Put your bag in the overhead locker.
+red-eye flight|éjszakai járat|RED ÁJ FLÁJT|C1|😴|I took the red-eye flight.
+terminal|terminál|TÖRMINÖL|A2|🏢|Terminal 2B
 `;

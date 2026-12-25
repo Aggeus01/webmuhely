@@ -50,4 +50,24 @@ let's go|menjünk|LETSZ GÓ|A1|🚶|Let's go to the park.
 start doing|kezd csinálni|SZTÁRT DÚING|A1|▶️|I start working at nine.
 try to|próbál|TRÁJ TU|A1|🙂|Try to sleep.
 have to|muszáj|HEV TU|A1|❗|I have to go now.
+spend time doing|időt tölt vmivel|SZPEND TÁJM DÚING|B1|⏳|I spend time reading.
+look forward to doing|alig várja, hogy|LUK FORVÖRD TU DÚING|B1|😊|I look forward to seeing you.
+be good at doing|jó vmiben|BÍ GUD ET DÚING|A2|🏆|She's good at drawing.
+it's worth doing|érdemes|ITSZ VÖRTH DÚING|B2|💎|It's worth visiting the castle.
+there's no point doing|nincs értelme|DZERZ NÓ POJNT DÚING|B2|🚫|There's no point waiting.
+make someone do|rávesz, kényszerít|MÉJK SZAMVAN DU|B1|👉|She made me clean my room.
+help someone do|segít vkinek|HELP SZAMVAN DU|A2|🤝|Help me carry this.
+ask someone to do|megkér vkit|ÁSZK SZAMVAN TU DU|A2|🙋|I asked him to wait.
+tell someone to do|megmond vkinek, hogy|TEL SZAMVAN TU DU|A2|🗣️|She told me to sit down.
+allow someone to do|megenged|ÖLAU SZAMVAN TU DU|B1|✅|They allow us to use phones.
+advise someone to do|tanácsol|ÖDVÁJZ SZAMVAN TU DU|B2|💡|The doctor advised me to rest.
+expect to do|számít rá, hogy|IKSZPEKT TU DU|B1|🔮|I expect to finish today.
+plan to do|tervez|PLEN TU DU|A2|🗓️|We plan to travel in May.
+learn to do|megtanul|LÖRN TU DU|A2|📚|I'm learning to drive.
+forget to do|elfelejt|FÖRGET TU DU|A2|🤦|I forgot to call you.
+seem to do|úgy tűnik|SZÍM TU DU|B1|🤔|He seems to be tired.
+fail to do|nem sikerül|FÉJL TU DU|B2|❌|He failed to arrive on time.
+be about to do|épp készül|BÍ ÖBAUT TU DU|B1|⏳|I was about to leave.
+be keen on doing|lelkes vmiért|BÍ KÍN ON DÚING|B1|😃|I'm keen on cooking.
+insist on doing|ragaszkodik|INSZISZT ON DÚING|B2|☝️|He insisted on paying.
 `;

@@ -36,4 +36,22 @@ thorough|alapos|TARÖ|B2|🔍|The police did a thorough search.
 rigid|merev|RIDZSID|B2|📏|The rules are too rigid.
 widespread|széles körben elterjedt|VÁJDSZPRED|B2|🌍|There is widespread concern.
 straightforward|egyszerű, egyenes|SZTRÉJTFORVÖRD|B2|➡️|The instructions are straightforward.
+arbitrary|önkényes|ÁRBITRÖRI|C1|🎲|an arbitrary decision
+coherent|következetes|KÓHÍRÖNT|C1|🔗|a coherent plan
+compelling|meggyőző|KÖMPELING|C1|💪|compelling evidence
+conspicuous|feltűnő|KÖNSZPIKJUÖSZ|C1|👀|a conspicuous red hat
+daunting|ijesztő (feladat)|DÓNTING|C1|😰|a daunting task
+elusive|nehezen elérhető|ILÚSZIV|C1|🦊|an elusive answer
+exhaustive|kimerítő (alapos)|IGZÓSZTIV|C1|📚|an exhaustive list
+imminent|közelgő|IMINÖNT|C1|⏳|imminent danger
+indispensable|nélkülözhetetlen|INDISZPENSZÖBL|C1|🔑|an indispensable tool
+intricate|bonyolult|INTRIKÖT|C1|🧩|an intricate design
+lucrative|jövedelmező|LÚKRÖTIV|C1|💰|a lucrative business
+negligible|elhanyagolható|NEGLIDZSÖBL|C1|🤏|a negligible difference
+obsolete|elavult|OBSZÖLÍT|C1|📼|obsolete technology
+pragmatic|gyakorlatias|PREGMETIK|C1|🛠️|a pragmatic approach
+prevalent|elterjedt|PREVÖLÖNT|C1|📈|a prevalent belief
+robust|erős, szilárd|RÓBASZT|C1|🏋️|a robust system
+scarce|ritka, szűkös|SZKERSZ|C1|🏜️|Water is scarce here.
+tentative|óvatos, előzetes|TENTÖTIV|C1|🤏|a tentative agreement
 `;

@@ -74,4 +74,16 @@ revelry|mulatozás|REVÖLRI|C1|🥳|The revelry went on until dawn.
 merriment|vidámság|MERIMÖNT|C1|😄|There was much merriment.
 pageantry|ünnepélyes pompa|PEDZSÖNTRI|C1|👑|The royal wedding was full of pageantry.
 bacchanal|tivornya|BEKÖNÖL|C1|🍷|The party turned into a bacchanal.
+bunting|zászlófüzér|BANTING|B2|🎏|bunting for the street party
+confetti|konfetti|KÖNFETI|A2|🎊|They threw confetti.
+countdown|visszaszámlálás|KAUNTDAUN|B1|⏳|the New Year countdown
+Diwali|Diwali (fényünnep)|DIVÁLI|B1|🪔|Diwali is the festival of lights.
+gingerbread|mézeskalács|DZSINDZSERBRED|A2|🍪|a gingerbread house
+Hanukkah|hanuka|HÁNUKÖ|B1|🕎|We light candles at Hanukkah.
+housewarming|házavató|HAUSZVORMING|B1|🏠|a housewarming party
+Mother's Day|anyák napja|MADZERZ DÉJ|A2|💐|flowers for Mother's Day
+New Year's resolution|újévi fogadalom|NJÚ JÍRZ REZÖLÚSÖN|B1|📝|My New Year's resolution is to run.
+Ramadan|ramadán|REMÖDEN|B1|🌙|They fast during Ramadan.
+streamers|szerpentinek|SZTRÍMERZ|B1|🎉|colourful streamers
+Thanksgiving|hálaadás|THENKSZGIVING|B1|🦃|turkey at Thanksgiving
 `;

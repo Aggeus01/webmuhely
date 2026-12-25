@@ -51,4 +51,19 @@ I'm hot.|Melegem van.|ÁJM HOT|A1|🥵|I'm hot. Open the window.
 I'm sleepy.|Álmos vagyok.|ÁJM SZLÍPI|A1|😴|I'm sleepy. Good night.
 I'm sick.|Beteg vagyok.|ÁJM SZIK|A1|🤒|I'm sick today.
 I'm great!|Remekül vagyok!|ÁJM GRÉJT|A1|🌟|How are you? – I'm great!
+I'm a bit nervous.|Egy kicsit ideges vagyok.|ÁJM Ö BIT NÖRVÖSZ|A2|😬|I'm a bit nervous about tomorrow.
+I'm really proud of myself.|Nagyon büszke vagyok magamra.|ÁJM RÍLI PRAUD OV MÁJSZELF|B1|🏆|I passed! I'm really proud of myself.
+I feel much better now.|Most sokkal jobban vagyok.|ÁJ FÍL MACS BETER NAU|A2|😌|Thanks. I feel much better now.
+I'm totally exhausted.|Teljesen ki vagyok merülve.|ÁJM TÓTÖLI IGZÓSZTID|B1|😩|I'm totally exhausted after work.
+I'm so embarrassed.|Annyira kínos.|ÁJM SZÓ IMBERÖSZT|B1|😳|I'm so embarrassed. I forgot her name.
+I feel lonely.|Magányos vagyok.|ÁJ FÍL LÓNLI|A2|😔|I feel lonely in this city.
+I'm in a hurry.|Sietek.|ÁJM IN Ö HARI|A2|🏃|Sorry, I'm in a hurry.
+I'm really homesick.|Nagyon honvágyam van.|ÁJM RÍLI HÓMSZIK|B1|🏠|I'm really homesick.
+I'm shaking like a leaf.|Remegek, mint a nyárfalevél.|ÁJM SÉJKING LÁJK Ö LÍF|B2|🍃|I'm shaking like a leaf.
+I'm on cloud nine.|A hetedik mennyországban vagyok.|ÁJM ON KLAUD NÁJN|B2|☁️|She said yes! I'm on cloud nine.
+I've had enough!|Elegem van!|ÁJV HED INAF|B1|😤|I've had enough of this noise!
+I can't wait!|Alig várom!|ÁJ KÁNT VÉJT|A2|🤩|Holiday tomorrow? I can't wait!
+I feel guilty.|Bűntudatom van.|ÁJ FÍL GILTI|B1|😞|I feel guilty about yesterday.
+It breaks my heart.|Megszakad a szívem.|IT BRÉJKSZ MÁJ HÁRT|B2|💔|It breaks my heart to see her cry.
+I'm calm now.|Most már nyugodt vagyok.|ÁJM KÁM NAU|A2|😌|Don't worry. I'm calm now.
 `;

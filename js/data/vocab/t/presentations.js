@@ -50,4 +50,21 @@ I like ... because ...|Szeretem ..., mert ...|ÁJ LÁJK ... BIKOZ|A1|❤️|I li
 My favourite ... is ...|A kedvenc ...m ...|MÁJ FÉJVÖRIT ... IZ|A1|⭐|My favourite food is pizza.
 First, ...|Először ...|FÖRSZT|A1|1️⃣|First, I get up at seven.
 Finally, ...|Végül ...|FÁJNÖLI|A1|🏁|Finally, I go to bed.
+Let me start with a question.|Kezdjük egy kérdéssel.|LET MÍ SZTÁRT VIDZ Ö KVESCSÖN|B1|❓|Let me start with a question.
+I'll be talking about ...|... -ról fogok beszélni.|ÁJL BÍ TÓKING ÖBAUT|B1|🎤|I'll be talking about climate change.
+Please feel free to interrupt.|Nyugodtan szóljanak közbe.|PLÍZ FÍL FRÍ TU INTERAPT|B2|✋|Please feel free to interrupt.
+Let's look at the figures.|Nézzük a számokat.|LETSZ LUK ET DZÖ FIGERZ|B1|📊|Now let's look at the figures.
+As I mentioned earlier, ...|Ahogy korábban említettem ...|EZ ÁJ MENSÖND ÖRLIER|B1|🔙|As I mentioned earlier, costs are rising.
+Can you all see this?|Mindenki látja?|KEN JU ÓL SZÍ DZISZ|A2|👀|Can you all see this?
+I'm going to show you ...|Meg fogom mutatni ...|ÁJM GÓING TU SÓ JU|A2|🖼️|I'm going to show you a short video.
+This is very important.|Ez nagyon fontos.|DZISZ IZ VERI IMPORTÖNT|A2|❗|This is very important.
+Let me give you a quick overview.|Hadd adjak egy rövid áttekintést.|LET MÍ GIV JU Ö KVIK ÓVERVJÚ|B2|🗺️|Let me give you a quick overview.
+Here's a real example.|Íme egy valódi példa.|HÍRZ Ö RÍL IGZÁMPL|B1|💡|Here's a real example.
+On the left you can see ...|Bal oldalon láthatják ...|ON DZÖ LEFT JU KEN SZÍ|B1|⬅️|On the left you can see last year's sales.
+I'll keep this short.|Rövid leszek.|ÁJL KÍP DZISZ SÓRT|A2|⏱️|I'll keep this short.
+In conclusion, ...|Összefoglalva ...|IN KÖNKLÚZSÖN|B1|🏁|In conclusion, we need more staff.
+Let's recap.|Ismételjük át.|LETSZ RÍKEP|B2|🔁|Let's recap the main points.
+pie chart|kördiagram|PÁJ CSÁRT|B1|🥧|This pie chart shows ...
+bar chart|oszlopdiagram|BÁR CSÁRT|B1|📊|Look at the bar chart.
+pointer|mutatópálca, lézer|POJNTER|B1|🔴|a laser pointer
 `;

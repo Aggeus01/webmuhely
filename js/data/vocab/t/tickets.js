@@ -51,4 +51,15 @@ Two adults, please.|Két felnőtt jegyet kérek.|TÚ EDALTSZ PLÍZ|A1|👫|Two a
 One adult and one child.|Egy felnőtt és egy gyerek.|VAN EDALT END VAN CSÁJLD|A1|👨‍👧|One adult and one child, please.
 Where is my seat?|Hol a helyem?|VER IZ MÁJ SZÍT|A1|💺|Excuse me, where is my seat?
 Where is the box office?|Hol a jegypénztár?|VER IZ DZÖ BOKSZ OFISZ|A1|🎫|Excuse me, where is the box office?
+Are there any discounts?|Vannak kedvezmények?|ÁR DZER ENI DISZKAUNTSZ|A2|🏷️|Are there any discounts for students?
+I booked online.|Online foglaltam.|ÁJ BUKT ONLÁJN|A2|💻|I booked online. Here's my code.
+Can I see your ID?|Megnézhetem az igazolványát?|KEN ÁJ SZÍ JOR ÁJ DÍ|B1|🪪|Student ticket? Can I see your ID?
+Is it valid for today?|Ma érvényes?|IZ IT VELID FOR TUDÉJ|B1|📅|Is this ticket valid for today?
+I've lost my ticket.|Elvesztettem a jegyem.|ÁJV LOSZT MÁJ TIKIT|A2|😟|Sorry, I've lost my ticket.
+Can I change the date?|Megváltoztathatom a dátumot?|KEN ÁJ CSÉJNDZS DZÖ DÉJT|B1|🔄|Can I change the date of my ticket?
+family ticket|családi jegy|FEMILI TIKIT|A2|👪|a family ticket for the zoo
+group ticket|csoportos jegy|GRÚP TIKIT|B1|👥|a group ticket for ten people
+day pass|napijegy|DÉJ PÁSZ|A2|🎫|a day pass for the bus
+ticket machine|jegyautomata|TIKIT MÖSÍN|A2|🏧|Use the ticket machine.
+QR code|QR-kód|KJÚ ÁR KÓD|A2|📱|Show the QR code at the door.
 `;

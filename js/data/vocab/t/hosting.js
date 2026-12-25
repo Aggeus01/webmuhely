@@ -50,4 +50,13 @@ Help yourself.|Szolgáld ki magad.|HELP JORSZELF|A1|🍪|Help yourself to cake.
 Thanks for coming!|Köszi, hogy eljöttél!|THENKSZ FOR KAMING|A1|🙏|Thanks for coming!
 Good night!|Jó éjszakát!|GUD NÁJT|A1|🌙|Good night! Thanks for coming!
 See you!|Viszlát!|SZÍ JU|A1|👋|Bye! See you!
+Please, help yourselves.|Szolgáljátok ki magatokat.|PLÍZ HELP JORSZELVZ|B1|🍪|Please, help yourselves.
+I hope you like it.|Remélem, ízlik.|ÁJ HÓP JU LÁJK IT|A2|😊|I made a cake. I hope you like it.
+Did you find us OK?|Könnyen ideértetek?|DID JU FÁJND ASZ ÓKÉJ|B1|🗺️|Hi! Did you find us OK?
+Thanks for having us.|Köszönjük a vendéglátást.|THENKSZ FOR HEVING ASZ|B1|🙏|Thanks for having us. It was lovely.
+You must come again.|Gyertek el máskor is.|JU MASZT KAM ÖGEN|A2|👋|You must come again soon.
+Shall I put the kettle on?|Feltegyem a vizet (teához)?|SEL ÁJ PUT DZÖ KETL ON|B1|🫖|Shall I put the kettle on?
+Is there anything you don't eat?|Van, amit nem eszel?|IZ DZER ENITHING JU DÓNT ÍT|B1|🥗|Is there anything you don't eat?
+Mind the step.|Vigyázz, lépcső.|MÁJND DZÖ SZTEP|B1|⚠️|Come in. Mind the step.
+Have a safe trip home.|Jó hazautat!|HEV Ö SZÉJF TRIP HÓM|A2|🚗|Bye! Have a safe trip home.
 `;

@@ -41,4 +41,16 @@ put your foot in it|baklövést követ el|PUT JOR FUT IN IT|C1|🦶|I really put
 bite your tongue|visszafogja magát|BÁJT JOR TANG|C1|👅|I had to bite my tongue.
 have a chip on your shoulder|sértett, frusztrált|HEV Ö CSIP ON JOR SÓLDER|C1|🤨|He has a chip on his shoulder about not going to university.
 twist someone's arm|rábeszél valakit|TVISZT SZAMVANZ ÁRM|C1|💪|OK, you've twisted my arm, I'll come.
+put your feet up|pihen|PUT JOR FÍT AP|B2|🛋️|Sit down and put your feet up.
+foot the bill|állja a számlát|FUT DZÖ BIL|C1|💳|The company will foot the bill.
+get cold feet|meginog, berezel|GET KÓLD FÍT|B2|🥶|He got cold feet before the wedding.
+lose your head|elveszti a fejét|LÚZ JOR HED|B2|🤯|Don't lose your head.
+a slap on the wrist|enyhe büntetés|Ö SZLEP ON DZÖ RISZT|C1|✋|He got a slap on the wrist.
+stick your neck out|kockáztat|SZTIK JOR NEK AUT|C1|🦒|I stuck my neck out for you.
+tongue-in-cheek|tréfás, ironikus|TANG IN CSÍK|C1|😏|a tongue-in-cheek remark
+up to your eyes in work|nyakig a munkában|AP TU JOR ÁJZ IN VÖRK|B2|📚|I'm up to my eyes in work.
+keep your head above water|a felszínen marad|KÍP JOR HED ÖBAV VÓTER|C1|🏊|We're just keeping our heads above water.
+have a heart|légy könyörületes|HEV Ö HÁRT|B2|❤️|Have a heart! It's Christmas.
+turn your nose up at|fitymál|TÖRN JOR NÓZ AP ET|C1|👃|She turned her nose up at my cooking.
+by word of mouth|szájhagyomány útján|BÁJ VÖRD OV MAUTH|B2|🗣️|I heard about it by word of mouth.
 `;

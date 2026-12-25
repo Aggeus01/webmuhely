@@ -51,4 +51,23 @@ star|csillag|SZTÁR|A1|⭐|a magic star
 bird|madár|BÖRD|A1|🐦|a talking bird
 gold|arany|GÓLD|A1|🪙|a gold crown
 moon|hold|MÚN|A1|🌙|a full moon
+cauldron|üst|KÓLDRÖN|B2|🫕|a witch's cauldron
+centaur|kentaur|SZENTOR|B2|🐎|a centaur in the forest
+crystal ball|kristálygömb|KRISZTÖL BÓL|B1|🔮|She looked into the crystal ball.
+dungeon|tömlöc|DANDZSÖN|B2|⛓️|They threw him in the dungeon.
+enchant|elvarázsol|INCSÁNT|B2|✨|The music enchanted everyone.
+fairy godmother|tündérkeresztanya|FERI GODMADZER|B1|🧚|Her fairy godmother appeared.
+gnome|törpe (kerti)|NÓM|B2|🧙|a garden gnome
+griffin|griff|GRIFIN|C1|🦅|a griffin with golden wings
+hobbit|hobbit|HOBIT|B1|🧑|a small hobbit
+invisible|láthatatlan|INVIZIBL|B1|👻|an invisible cloak
+mermaid|sellő|MÖRMÉJD|A2|🧜|a beautiful mermaid
+ogre|emberevő óriás|ÓGER|B2|👹|a big green ogre
+phoenix|főnix|FÍNIKSZ|B2|🔥|The phoenix rose from the ashes.
+scroll|tekercs|SZKRÓL|B2|📜|an ancient scroll
+shapeshifter|alakváltó|SÉJPSIFTER|C1|🦊|a shapeshifter who becomes a wolf
+spellbook|varázskönyv|SZPELBUK|B1|📖|an old spellbook
+throne|trón|THRÓN|B1|👑|the king's throne
+troll|troll|TROL|B1|🧌|a troll under the bridge
+werewolf|vérfarkas|VERVULF|B2|🐺|a werewolf at full moon
 `;

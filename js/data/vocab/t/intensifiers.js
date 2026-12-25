@@ -50,4 +50,19 @@ a little|egy kicsit|Ö LITL|A1|🤏|I'm a little tired.
 super|szuper|SZÚPER|A1|🦸|super nice
 so good|olyan jó|SZÓ GUD|A1|😋|It's so good!
 very big|nagyon nagy|VERI BIG|A1|🐘|It's very big.
+dead easy|pofonegyszerű|DED ÍZI|B2|😎|The test was dead easy.
+dirt cheap|potom olcsó|DÖRT CSÍP|B2|💲|The flat was dirt cheap.
+brand new|vadonatúj|BREND NJÚ|B1|✨|a brand new car
+crystal clear|kristálytiszta|KRISZTÖL KLÍR|B2|💎|The instructions were crystal clear.
+bone dry|csontszáraz|BÓN DRÁJ|B2|🏜️|The ground is bone dry.
+pitch black|koromsötét|PICS BLEK|B2|🌑|It was pitch black outside.
+stone cold|jéghideg|SZTÓN KÓLD|B2|🧊|The tea was stone cold.
+wide open|tárva-nyitva|VÁJD ÓPÖN|B1|🚪|The door was wide open.
+sound asleep|mélyen alszik|SZAUND ÖSZLÍP|B2|😴|The baby was sound asleep.
+ridiculously expensive|nevetségesen drága|RIDIKJULÖSZLI IKSZPENSZIV|B2|💸|The hotel was ridiculously expensive.
+terribly sorry|borzasztóan sajnálom|TERIBLI SZORI|B1|😔|I'm terribly sorry.
+awfully kind|rendkívül kedves|ÓFLI KÁJND|B2|💛|That's awfully kind of you.
+entirely different|teljesen más|INTÁJERLI DIFRÖNT|B2|🔄|It's an entirely different situation.
+hugely popular|rendkívül népszerű|HJÚDZSLI POPJULER|B2|🌟|a hugely popular singer
+remarkably well|figyelemreméltóan jól|RIMÁRKÖBLI VEL|C1|👏|She recovered remarkably well.
 `;

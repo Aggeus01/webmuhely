@@ -50,4 +50,15 @@ Wear a coat.|Vegyél kabátot.|VER Ö KÓT|A1|🧥|It's cold. Wear a coat.
 Eat more fruit.|Egyél több gyümölcsöt.|ÍT MÓR FRÚT|A1|🍎|Eat more fruit and vegetables.
 Call the doctor.|Hívd az orvost.|KÓL DZÖ DOKTER|A1|📞|You're ill. Call the doctor.
 Try again.|Próbáld újra.|TRÁJ ÖGEN|A1|🔁|Don't stop. Try again.
+Why not ...?|Miért ne ...?|VÁJ NOT|A2|🤷|Why not try again?
+How about ...?|Mi lenne, ha ...?|HAU ÖBAUT|A2|💡|How about a walk?
+Listen to your heart.|Hallgass a szívedre.|LISZN TU JOR HÁRT|B1|❤️|Listen to your heart.
+Don't give up.|Ne add fel.|DÓNT GIV AP|A2|💪|Don't give up. You can do it.
+Take it easy.|Vedd lazán.|TÉJK IT ÍZI|A2|😌|Take it easy today.
+Go for it!|Vágj bele!|GÓ FOR IT|B1|🚀|A new job? Go for it!
+Be yourself.|Légy önmagad.|BÍ JORSZELF|A2|🙂|Just be yourself.
+Think twice before ...|Gondold meg kétszer, mielőtt ...|THINK TVÁJSZ BIFOR|B2|🤔|Think twice before you sign.
+Look before you leap.|Előbb nézz, aztán ugorj.|LUK BIFOR JU LÍP|C1|👀|Look before you leap.
+Better safe than sorry.|Jobb félni, mint megijedni.|BETER SZÉJF DZEN SZORI|B2|🦺|Take a coat. Better safe than sorry.
+Keep calm.|Maradj nyugodt.|KÍP KÁM|A2|😌|Keep calm and breathe.
 `;

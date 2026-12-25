@@ -57,4 +57,11 @@ thirsty|szomjas|THÖRSZTI|A1|🥤|I'm thirsty.
 tired|fáradt|TÁJERD|A1|😩|I'm tired.
 ill|beteg|IL|A1|🤒|I feel ill.
 happy|boldog|HEPI|A1|😀|I'm happy today.
+goosebumps|libabőr|GÚSZBAMPSZ|B1|🥶|The song gave me goosebumps.
+drool|nyáladzik|DRÚL|B2|🤤|The dog drooled over the food.
+flush|elpirul|FLAS|B2|😳|Her face flushed.
+gulp|nagyot nyel|GALP|B2|😧|He gulped nervously.
+pant|liheg|PENT|B2|😮‍💨|The dog was panting.
+sniffle|szipog|SZNIFL|B2|🤧|The child was sniffling.
+snort|horkant|SZNORT|B2|🐷|She snorted with laughter.
 `;

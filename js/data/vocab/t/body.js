@@ -124,4 +124,23 @@ glance|rápillant|GLÁNSZ|C1|👁️|She glanced at her watch.
 stagger|tántorog|SZTEGER|C1|🥴|He staggered home after the party.
 limp|biceg|LIMP|C1|🦯|He walked with a limp after the accident.
 bruise|zúzódás, kék folt|BRÚZ|B2|🟣|I have a bruise on my leg.
+appendix|vakbél|ÖPENDIKSZ|B2|🫃|He had his appendix out.
+belly button|köldök|BELI BATN|A2|⭕|a belly button piercing
+bladder|hólyag|BLEDER|B2|💧|a full bladder
+bottom|fenék|BOTÖM|A2|🍑|I fell on my bottom.
+collarbone|kulcscsont|KOLÖRBÓN|B2|🦴|a broken collarbone
+eardrum|dobhártya|ÍRDRAM|B2|👂|a damaged eardrum
+earlobe|fülcimpa|ÍRLÓB|B2|👂|a pierced earlobe
+fingertip|ujjhegy|FINGERTIP|B1|☝️|at your fingertips
+forearm|alkar|FORÁRM|B2|💪|a tattoo on his forearm
+gums|íny|GAMZ|B1|🦷|My gums are bleeding.
+hamstring|combhajlító ín|HEMSZTRING|C1|🦵|He pulled a hamstring.
+kneecap|térdkalács|NÍKEP|B2|🦵|a broken kneecap
+nostril|orrlyuk|NOSZTRÖL|B2|👃|Breathe through your nostrils.
+pupil|pupilla|PJÚPL|B2|👁️|Her pupils were large.
+scalp|fejbőr|SZKELP|B2|💆|an itchy scalp
+shin|sípcsont|SIN|B2|🦵|He kicked me in the shin.
+sole|talp|SZÓL|B1|🦶|the sole of your foot
+temple|halánték|TEMPL|B2|🤕|a pain in my temple
+womb|méh (anyaméh)|VÚM|C1|🤰|the baby in the womb
 `;

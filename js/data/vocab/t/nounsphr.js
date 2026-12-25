@@ -50,4 +50,23 @@ bedtime|lefekvés ideje|BEDTÁJM|A1|🌙|It's bedtime.
 raincoat|esőkabát|RÉJNKÓT|A1|🧥|Wear a raincoat.
 snowman|hóember|SZNÓMEN|A1|⛄|Let's make a snowman.
 sunflower|napraforgó|SZANFLAUER|A1|🌻|a big sunflower
+backup|biztonsági mentés|BEKAP|B1|💾|Make a backup of your files.
+comeback|visszatérés|KAMBEK|B2|🎸|The band made a comeback.
+drop-off|leadás|DROP OF|B1|📍|school drop-off
+follow-up|utókövetés|FOLÓ AP|B2|📧|a follow-up email
+grown-up|felnőtt|GRÓN AP|A2|🧑|Ask a grown-up.
+hand-out|kiosztott anyag|HENDAUT|B1|📄|Read the hand-out.
+kick-off|kezdőrúgás|KIK OF|B1|⚽|Kick-off is at eight.
+let-down|csalódás|LET DAUN|B2|😞|The film was a let-down.
+log-in|bejelentkezés|LOG IN|A2|🔐|your log-in details
+make-up|smink|MÉJK AP|A2|💄|She doesn't wear make-up.
+outburst|kitörés (érzelmi)|AUTBÖRSZT|C1|💥|an angry outburst
+printout|nyomtatvány|PRINTAUT|B1|🖨️|a printout of the email
+runway|kifutópálya|RANVÉJ|B1|🛫|The plane is on the runway.
+sell-out|teltházas|SZEL AUT|B2|🎟️|The concert was a sell-out.
+show-off|felvágós|SÓ OF|B1|😎|He's such a show-off.
+stopover|átszállás, megszakítás|SZTOPÓVER|B1|✈️|a stopover in Dubai
+tip-off|füles, tipp|TIP OF|C1|🕵️|Police got a tip-off.
+upturn|fellendülés|APTÖRN|C1|📈|an upturn in sales
+write-off|totálkár|RÁJT OF|C1|🚗|The car was a write-off.
 `;

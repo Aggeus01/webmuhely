@@ -61,4 +61,8 @@ My mistake.|Az én hibám.|MÁJ MISZTÉJK|A1|🤦|Oh, my mistake.
 It's OK.|Semmi baj.|ITSZ ÓKÉJ|A1|👌|Sorry! – It's OK.
 No problem.|Nem probléma.|NÓ PROBLÖM|A1|👍|Sorry! – No problem.
 Sorry, I forgot.|Bocs, elfelejtettem.|SZORI ÁJ FÖRGOT|A1|🤔|Sorry, I forgot your book.
+I beg your pardon.|Elnézést kérek.|ÁJ BEG JOR PÁRDN|B1|🎩|I beg your pardon, I didn't hear you.
+I'm sorry to bother you.|Elnézést a zavarásért.|ÁJM SZORI TU BODZER JU|B1|🙋|I'm sorry to bother you, but ...
+That was thoughtless of me.|Ez meggondolatlan volt tőlem.|DZET VOZ THÓTLESZ OV MÍ|B2|😔|That was thoughtless of me. Sorry.
+Let me make it up to you.|Hadd hozzam helyre.|LET MÍ MÉJK IT AP TU JU|B2|🎁|Let me make it up to you. Dinner's on me.
 `;

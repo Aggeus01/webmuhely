@@ -51,4 +51,18 @@ in the dead of night|az éjszaka közepén|IN DZÖ DED OV NÁJT|C1|🌑|They lef
 for the time being|egyelőre|FOR DZÖ TÁJM BÍING|C1|⏸️|Let's leave it for the time being.
 round the clock|éjjel-nappali|RAUND DZÖ KLOK|C1|🕐|round-the-clock care
 the witching hour|éjfél, kísértetjárás ideje|DZÖ VICSING AUER|C1|🧙|The house was silent at the witching hour.
+It's half past seven.|Fél nyolc van.|ITSZ HÁF PÁSZT SZEVN|A2|🕢|It's half past seven. Time for school.
+It's five to six.|Öt perc múlva hat.|ITSZ FÁJV TU SZIKSZ|A2|🕠|It's five to six.
+The clock is ten minutes fast.|Az óra tíz percet siet.|DZÖ KLOK IZ TEN MINITSZ FÁSZT|B1|⏩|The clock is ten minutes fast.
+I'm running late.|Késésben vagyok.|ÁJM RANING LÉJT|B1|🏃|Sorry, I'm running late.
+in an hour's time|egy óra múlva|IN ÖN AUERZ TÁJM|B1|⏳|I'll be there in an hour's time.
+at about nine|kilenc körül|ET ÖBAUT NÁJN|A2|🕘|Let's meet at about nine.
+time zone|időzóna|TÁJM ZÓN|B1|🌍|a different time zone
+clockwise|az óramutató járásával egyezően|KLOKVÁJZ|B2|🔃|Turn it clockwise.
+anticlockwise|az óramutató járásával ellentétesen|ENTIKLOKVÁJZ|B2|🔄|Turn it anticlockwise.
+hourly|óránként|AUERLI|B1|⏰|Buses run hourly.
+stopwatch|stopperóra|SZTOPVOCS|A2|⏱️|Use a stopwatch.
+hourglass|homokóra|AUERGLÁSZ|B1|⌛|an old hourglass
+sundial|napóra|SZANDÁJÖL|B2|☀️|a sundial in the garden
+time flies|repül az idő|TÁJM FLÁJZ|B1|🕊️|Time flies when you're having fun.
 `;

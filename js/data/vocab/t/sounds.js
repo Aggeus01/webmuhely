@@ -50,4 +50,27 @@ cry|sír|KRÁJ|A1|😢|The baby cries.
 laugh|nevet|LÁF|A1|😂|We laugh a lot.
 listen|hallgat|LISZN|A1|👂|Listen!
 hear|hall|HÍR|A1|👂|I can hear you.
+bleep|sípol|BLÍP|B2|📟|The machine bleeps.
+boom|dörög, durran|BÚM|B1|💥|The thunder boomed.
+chirp|csiripel|CSÖRP|B1|🐦|The birds chirped.
+clink|csendül (pohár)|KLINK|B2|🥂|Glasses clinked.
+croak|brekeg|KRÓK|B2|🐸|The frogs croaked.
+growl|morog|GRAUL|B1|🐕|The dog growled.
+hoot|huhog; dudál|HÚT|B2|🦉|An owl hooted.
+howl|üvölt (farkas)|HAUL|B1|🐺|The wolves howled.
+jingle|csilingel|DZSINGL|B2|🔔|Keys jingled in his pocket.
+meow|nyávog|MIAU|A2|🐱|The cat meowed.
+moo|bőg (tehén)|MÚ|A2|🐄|The cow mooed.
+patter|kopog (eső)|PETER|C1|🌧️|the patter of rain
+purr|dorombol|PÖR|B1|🐈|The cat purred.
+quack|hápog|KVEK|A2|🦆|The duck quacked.
+rattle|zörög|RETL|B2|🪇|The window rattled.
+slam|becsapódik|SZLEM|B1|🚪|The door slammed.
+swish|suhog|SZVIS|C1|💨|the swish of her dress
+thunder|mennydörgés|THANDER|A2|⛈️|loud thunder
+tinkle|csilingel|TINKL|C1|🔔|the tinkle of a bell
+twang|pendül|TVENG|C1|🎸|the twang of a guitar
+wail|jajgat|VÉJL|C1|😭|a siren wailed
+whimper|nyöszörög|VIMPER|C1|🐶|The puppy whimpered.
+yelp|vonyít, felsikolt|JELP|C1|🐕|The dog yelped.
 `;

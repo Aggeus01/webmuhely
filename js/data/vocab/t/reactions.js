@@ -51,4 +51,16 @@ No!|Ne!|NÓ|A1|😱|No! My phone!
 Oh dear!|Jaj!|Ó DÍR|A1|😟|Oh dear! Are you OK?
 Nice!|Szuper!|NÁJSZ|A1|😊|A new bike? Nice!
 Thank you!|Köszönöm!|THENK JU|A1|🙏|For me? Thank you!
+Oh, that's nice!|Ó, ez kedves!|Ó DZETSZ NÁJSZ|A2|😊|A gift? Oh, that's nice!
+That's brilliant!|Ez nagyszerű!|DZETSZ BRILJÖNT|A2|🌟|You got the job? That's brilliant!
+How exciting!|De izgalmas!|HAU IKSZÁJTING|A2|🤩|You're going to Japan? How exciting!
+What a surprise!|Micsoda meglepetés!|VOT Ö SZÖRPRÁJZ|A2|🎁|What a surprise! Thank you!
+That's terrible!|Ez borzasztó!|DZETSZ TERIBL|A2|😱|Your bag was stolen? That's terrible!
+Are you serious?|Komolyan?|ÁR JU SZÍRIÖSZ|A2|😳|You're leaving? Are you serious?
+I'm so happy for you!|Nagyon örülök neked!|ÁJM SZÓ HEPI FOR JU|A2|🥳|You're getting married? I'm so happy for you!
+No way!|Az nem lehet!|NÓ VÉJ|A2|😲|She won the lottery? No way!
+Bless you!|Egészségedre! (tüsszentés)|BLESZ JU|A2|🤧|Achoo! – Bless you!
+Never mind.|Nem baj.|NEVER MÁJND|A2|🤷|I lost the game. – Never mind.
+That's weird.|Ez fura.|DZETSZ VÍRD|B1|🤨|The door opened by itself? That's weird.
+Typical!|Tipikus!|TIPIKÖL|B1|🙄|It's raining again. Typical!
 `;

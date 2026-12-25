@@ -67,4 +67,28 @@ ostensibly|látszólag|OSZTENSZIBLI|C1|🎭|He came, ostensibly to help.
 arguably|vitathatóan, talán|ÁRGJUÖBLI|C1|🤔|She is arguably the best player in the world.
 unwittingly|tudtán kívül|ANVITINGLI|C1|😶|He unwittingly helped the thieves.
 profusely|bőségesen|PRÖFJÚSZLI|C1|🙏|He apologised profusely.
+anyway|egyébként, mindegy|ENIVÉJ|A2|🤷|Anyway, let's go.
+briefly|röviden|BRÍFLI|B1|⏱️|He spoke briefly.
+clearly|világosan|KLÍRLI|A2|🔍|Speak clearly, please.
+completely|teljesen|KÖMPLÍTLI|B1|💯|I completely forgot.
+directly|közvetlenül|DÁJREKTLI|B1|➡️|Go directly to the gate.
+easily|könnyen|ÍZILI|A2|✅|You can do it easily.
+especially|különösen|ISZPESÖLI|B1|⭐|I love fruit, especially apples.
+exactly|pontosan|IGZEKTLI|A2|🎯|That's exactly right.
+finally|végül|FÁJNÖLI|A2|🏁|Finally, we arrived.
+honestly|őszintén|ONISZTLI|B1|🙏|Honestly, I don't know.
+immediately|azonnal|IMÍDIÖTLI|B1|⚡|Call me immediately.
+luckily|szerencsére|LAKILI|A2|🍀|Luckily, nobody was hurt.
+mainly|főleg|MÉJNLI|B1|🔝|I mainly eat vegetables.
+nevertheless|mindazonáltal|NEVERDZELESZ|C1|↔️|It was hard; nevertheless, we finished.
+occasionally|alkalmanként|ÖKÉJZSÖNÖLI|B1|🔁|I occasionally eat meat.
+perfectly|tökéletesen|PÖRFIKTLI|B1|💯|It works perfectly.
+possibly|esetleg|POSZIBLI|B1|🤔|Could you possibly help me?
+quietly|csendben|KVÁJÖTLI|A2|🤫|She left quietly.
+seriously|komolyan|SZÍRIÖSZLI|B1|😐|Seriously? You won?
+simply|egyszerűen|SZIMPLI|B1|✨|It's simply beautiful.
+straight away|azonnal|SZTRÉJT ÖVÉJ|B1|⚡|I'll do it straight away.
+thoroughly|alaposan|THARÖLI|B2|🔍|Check it thoroughly.
+virtually|gyakorlatilag|VÖRCSUÖLI|C1|💻|It's virtually impossible.
+wholeheartedly|teljes szívből|HÓLHÁRTIDLI|C1|❤️|I wholeheartedly agree.
 `;

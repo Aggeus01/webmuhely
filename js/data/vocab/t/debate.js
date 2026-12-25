@@ -50,4 +50,19 @@ true|igaz|TRÚ|A1|✅|That's true.
 talk|beszél|TÓK|A1|💬|Let's talk about it.
 why|miért|VÁJ|A1|❓|Why do you think that?
 answer|válasz|ÁNSZER|A1|💬|a good answer
+I'm against it.|Ellenzem.|ÁJM ÖGENSZT IT|A2|👎|Homework at weekends? I'm against it.
+I'm in favour of ...|Támogatom ...|ÁJM IN FÉJVER OV|B1|👍|I'm in favour of the new law.
+The main argument is ...|A fő érv ...|DZÖ MÉJN ÁRGJUMÖNT IZ|B1|🗣️|The main argument is cost.
+Let me finish.|Hadd fejezzem be.|LET MÍ FINIS|B1|✋|Please, let me finish.
+That's not the point.|Nem erről van szó.|DZETSZ NOT DZÖ POJNT|B2|☝️|That's not the point.
+That's beside the point.|Ez nem tartozik ide.|DZETSZ BISZÁJD DZÖ POJNT|C1|↪️|Whether he's rich is beside the point.
+What evidence do you have?|Milyen bizonyítékod van?|VOT EVIDÖNSZ DU JU HEV|B2|🔎|What evidence do you have for that?
+Let's agree to disagree.|Fogadjuk el, hogy máshogy látjuk.|LETSZ ÖGRÍ TU DISZÖGRÍ|B2|🤝|We'll never agree. Let's agree to disagree.
+That's a fair point.|Ez jogos.|DZETSZ Ö FER POJNT|B2|👍|That's a fair point.
+I couldn't disagree more.|Egyáltalán nem értek egyet.|ÁJ KUDNT DISZÖGRÍ MÓR|C1|👎|I couldn't disagree more.
+Statistics show that ...|A statisztikák szerint ...|SZTÖTISZTIKSZ SÓ DZET|B2|📊|Statistics show that crime is falling.
+argument|érv; vita|ÁRGJUMÖNT|A2|🗣️|That's a good argument.
+debater|vitázó|DIBÉJTER|B2|🎤|She's an excellent debater.
+motion|indítvány (vitatéma)|MÓSÖN|C1|📜|The motion is: Homework should be banned.
+viewpoint|nézőpont|VJÚPOJNT|B2|👁️|from my viewpoint
 `;

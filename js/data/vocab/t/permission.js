@@ -50,4 +50,16 @@ Can I open the window?|Kinyithatom az ablakot?|KEN ÁJ ÓPÖN DZÖ VINDÓ|A1|�
 Sure!|Persze!|SÚR|A1|😊|Can I have one? – Sure!
 Can I have one?|Kaphatok egyet?|KEN ÁJ HEV VAN|A1|🍪|Can I have one, please?
 Can I help?|Segíthetek?|KEN ÁJ HELP|A1|🙋|Can I help?
+Could I use your phone?|Használhatnám a telefonod?|KUD ÁJ JÚZ JOR FÓN|A2|📱|Could I use your phone?
+Is it OK to park here?|Lehet itt parkolni?|IZ IT ÓKÉJ TU PÁRK HÍR|A2|🅿️|Is it OK to park here?
+Am I allowed to take photos?|Szabad fényképezni?|EM ÁJ ÖLAUD TU TÉJK FÓTÓZ|B1|📷|Am I allowed to take photos?
+You're welcome to ...|Nyugodtan ...|JUR VELKÖM TU|B1|😊|You're welcome to stay for dinner.
+I don't see why not.|Miért ne?|ÁJ DÓNT SZÍ VÁJ NOT|B1|🤷|Can I go? – I don't see why not.
+Only if you're careful.|Csak ha vigyázol.|ÓNLI IF JUR KERFUL|A2|⚠️|Can I use your bike? – Only if you're careful.
+Not right now.|Most nem.|NOT RÁJT NAU|A2|⏳|Can I play? – Not right now.
+You'll need to ask the manager.|A vezetőt kell megkérdezned.|JUL NÍD TU ÁSZK DZÖ MENIDZSER|B1|🧑‍💼|You'll need to ask the manager.
+That's fine by me.|Nekem rendben van.|DZETSZ FÁJN BÁJ MÍ|B1|👌|Can I leave early? – That's fine by me.
+No photos, please.|Fényképezni tilos.|NÓ FÓTÓZ PLÍZ|A2|🚫|Sorry, no photos, please.
+Can I take this chair?|Elvihetem ezt a széket?|KEN ÁJ TÉJK DZISZ CSER|A2|🪑|Excuse me, can I take this chair?
+Please do.|Kérem, tegye.|PLÍZ DÚ|B1|🙂|May I sit? – Please do.
 `;

@@ -70,4 +70,19 @@ short|rövid|SÓRT|A1|✂️|He has short hair.
 pretty|csinos|PRITI|A1|🌸|She is very pretty.
 nice|szép, kedves|NÁJSZ|A1|😊|You look nice.
 eyes|szemek|ÁJZ|A1|👀|She has blue eyes.
+blusher|pirosító|BLASER|B1|💄|a little blusher
+concealer|korrektor|KÖNSZÍLER|B2|🧴|concealer for dark circles
+eyeshadow|szemhéjfesték|ÁJSEDÓ|B1|👁️|blue eyeshadow
+facial|arckezelés|FÉJSÖL|B2|💆|I had a facial at the spa.
+freckles|szeplők|FREKLZ|B1|🌞|She has freckles.
+glossy|fényes|GLOSZI|B2|✨|glossy hair
+hair straightener|hajvasaló|HER SZTRÉJTNER|B1|💇|my hair straightener
+makeover|átalakítás (külső)|MÉJKÓVER|B2|💅|She had a complete makeover.
+nail file|körömreszelő|NÉJL FÁJL|A2|💅|a nail file
+pale|sápadt|PÉJL|B1|😶|You look pale.
+skincare routine|bőrápolási rutin|SZKINKER RÚTÍN|B2|🧴|my skincare routine
+suntan lotion|naptej|SZANTEN LÓSÖN|A2|🧴|Put on some suntan lotion.
+tweezers|csipesz|TVÍZERZ|B1|🪮|I need tweezers.
+waxing|gyantázás|VEKSZING|B2|🕯️|Waxing hurts!
+well-groomed|ápolt|VEL GRÚMD|B2|👔|He's always well-groomed.
 `;

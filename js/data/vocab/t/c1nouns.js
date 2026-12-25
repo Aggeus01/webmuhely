@@ -41,4 +41,19 @@ assumption|feltételezés|ÖSZAMPSÖN|B2|🤔|That's a dangerous assumption.
 paradox|ellentmondás|PERÖDOKSZ|B2|🔄|It's a paradox that we have more time but feel busier.
 nuance|árnyalat|NJÚÁNSZ|B2|🎨|He missed the nuance of her words.
 rationale|indoklás|RESÖNÁL|B2|💭|What's the rationale behind this decision?
+accountability|elszámoltathatóság|ÖKAUNTÖBILITI|C1|⚖️|There's no accountability.
+adversity|viszontagság|ÖDVÖRSZITI|C1|⛈️|courage in the face of adversity
+autonomy|önállóság|Ó TONÖMI|C1|🦅|students' autonomy
+catalyst|katalizátor|KETÖLISZT|C1|⚗️|a catalyst for change
+compromise|kompromisszum|KOMPRÖMÁJZ|B2|🤝|We reached a compromise.
+contingency|vészhelyzeti terv|KÖNTINDZSÖNSZI|C1|🛟|a contingency plan
+dichotomy|kettősség|DÁJKOTÖMI|C1|☯️|the dichotomy between work and life
+empathy|empátia|EMPÖTHI|C1|🫂|She shows great empathy.
+facet|oldal, aspektus|FESZIT|C1|💎|every facet of life
+impetus|lendület|IMPITÖSZ|C1|🚀|a new impetus for growth
+leeway|mozgástér|LÍVÉJ|C1|↔️|We have some leeway.
+milestone|mérföldkő|MÁJLSZTÓN|B2|🏁|an important milestone
+proximity|közelség|PROKSZIMITI|C1|📍|proximity to the sea
+repercussion|következmény|RÍPÖRKASÖN|C1|💥|serious repercussions
+resilience|rugalmasság, ellenálló képesség|RIZILIÖNSZ|C1|🌱|emotional resilience
 `;

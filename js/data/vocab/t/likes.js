@@ -51,4 +51,15 @@ I don't like it.|Nem tetszik.|ÁJ DÓNT LÁJK IT|A1|👎|I don't like it.
 I hate it.|Utálom.|ÁJ HÉJT IT|A1|😖|Rain? I hate it.
 It's OK.|Elmegy.|ITSZ ÓKÉJ|A1|🤷|Do you like it? – It's OK.
 Me too!|Én is!|MÍ TÚ|A1|🙋|I like dogs. – Me too!
+I'm not really into ...|Nem igazán vagyok oda ...ért|ÁJM NOT RÍLI INTU|B1|😐|I'm not really into sport.
+I quite like ...|Elég szeretem ...|ÁJ KVÁJT LÁJK|A2|🙂|I quite like jazz.
+I'm mad about ...|Megőrülök ...ért|ÁJM MED ÖBAUT|B1|😍|I'm mad about horses.
+It's my favourite.|Ez a kedvencem.|ITSZ MÁJ FÉJVÖRIT|A2|⭐|Chocolate cake? It's my favourite.
+I can't get enough of ...|Nem tudok betelni ...vel|ÁJ KÁNT GET INAF OV|B2|🤤|I can't get enough of this song.
+It does nothing for me.|Hidegen hagy.|IT DAZ NATHING FOR MÍ|B2|😶|Modern art does nothing for me.
+I've always loved ...|Mindig is szerettem ...|ÁJV ÓLVÉJZ LAVD|A2|❤️|I've always loved cats.
+It's not bad.|Nem rossz.|ITSZ NOT BED|A2|👌|The food? It's not bad.
+What do you like doing?|Mit szeretsz csinálni?|VOT DU JU LÁJK DÚING|A2|❓|What do you like doing at weekends?
+I really enjoy it.|Nagyon élvezem.|ÁJ RÍLI INDZSOJ IT|A2|😊|Swimming? I really enjoy it.
+I'm not a fan.|Nem vagyok rajongója.|ÁJM NOT Ö FEN|B1|🙅|Horror films? I'm not a fan.
 `;

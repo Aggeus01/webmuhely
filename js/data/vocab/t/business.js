@@ -72,4 +72,19 @@ desk|íróasztal|DESZK|A1|🗄️|My desk is small.
 team|csapat|TÍM|A1|👥|our team
 desk job|irodai munka|DESZK DZSOB|A1|💼|I have a desk job.
 worker|dolgozó|VÖRKER|A1|👷|a good worker
+accountant|könyvelő|ÖKAUNTÖNT|B1|🧮|Our accountant does the taxes.
+acquisition|felvásárlás|EKVIZISÖN|C1|🏢|the acquisition of a rival
+board meeting|igazgatósági ülés|BORD MÍTING|B2|🪑|There's a board meeting at ten.
+brand|márka|BREND|B1|🏷️|a famous brand
+cold call|hideghívás|KÓLD KÓL|B2|📞|I hate cold calls.
+entrepreneur|vállalkozó|ONTRÖPRÖNÖR|B2|💡|a young entrepreneur
+franchise|franchise|FRENCSÁJZ|C1|🍔|a fast-food franchise
+freelancer|szabadúszó|FRÍLÁNSZER|B2|💻|She works as a freelancer.
+merger|összeolvadás|MÖRDZSER|C1|🤝|the merger of two banks
+networking|kapcsolatépítés|NETVÖRKING|B2|🕸️|Networking is important.
+partnership|partnerség|PÁRTNERSIP|B2|🤝|a business partnership
+pitch|ajánlat (bemutató)|PICS|B2|🎤|a sales pitch
+shareholder|részvényes|SERHÓLDER|B2|📈|The shareholders are happy.
+small business|kisvállalkozás|SZMÓL BIZNISZ|B1|🏪|She runs a small business.
+turnover|forgalom|TÖRNÓVER|B2|💹|an annual turnover of £2 million
 `;

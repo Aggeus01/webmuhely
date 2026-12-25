@@ -62,4 +62,7 @@ pay|fizet|PÉJ|A1|💳|Can I pay by card?
 name|név|NÉJM|A1|🏷️|What's your name?
 blue|kék|BLÚ|A1|🔵|a blue car
 seat|ülés|SZÍT|A1|💺|a baby seat
+drop-off|leadás|DROP OF|B1|📍|drop-off at the airport
+GPS|navigáció|DZSÍ PÍ ESZ|A2|🛰️|Does the car have GPS?
+pick-up|átvétel|PIK AP|B1|🔑|pick-up at nine
 `;

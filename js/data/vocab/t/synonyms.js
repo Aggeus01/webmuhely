@@ -51,4 +51,12 @@ end – finish|befejez|END – FINIS|A1|🏁|the end = the finish
 shut – close|becsuk|SAT – KLÓZ|A1|🚪|Shut the door = Close the door
 pretty – beautiful|szép|PRITI – BJÚTIFUL|A1|🌸|a pretty girl = a beautiful girl
 sick – ill|beteg|SZIK – IL|A1|🤒|I'm sick = I'm ill
+choose – pick – select|választ|CSÚZ – PIK – SZILEKT|B1|☑️|Choose = pick = select one answer.
+help – assist – aid|segít|HELP – ÖSZISZT – ÉJD|B2|🤝|Help = assist the customer.
+rich – wealthy – affluent|gazdag|RICS – VELTHI – EFLUÖNT|B2|💰|a rich = wealthy = affluent family
+old – ancient – elderly|öreg, régi|ÓLD – ÉJNSÖNT – ELDERLI|B1|🏛️|an elderly man; an ancient city
+funny – amusing – hilarious|vicces|FANI – ÖMJÚZING – HILERIÖSZ|B2|😂|funny → amusing → hilarious
+scared – afraid – terrified|fél|SZKERD – ÖFRÉJD – TERIFÁJD|B1|😱|scared → terrified
+eat – consume – devour|eszik|ÍT – KÖNSZJÚM – DIVAUER|C1|🍽️|He devoured the pizza.
+ask – enquire – query|kérdez|ÁSZK – INKVÁJER – KVÍRI|C1|❓|I'm writing to enquire about ...
 `;

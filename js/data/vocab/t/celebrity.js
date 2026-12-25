@@ -58,4 +58,12 @@ beautiful|gyönyörű|BJÚTIFUL|A1|✨|a beautiful actress
 camera|kamera|KEMÖRÖ|A1|📷|Smile for the camera!
 dance|táncol|DÁNSZ|A1|💃|She can dance.
 pretty|csinos|PRITI|A1|🌸|a pretty singer
+award-winning|díjnyertes|ÖVORD VINING|B2|🏆|an award-winning actor
+blockbuster|kasszasiker|BLOKBASZTER|B1|🎬|a summer blockbuster
+fanbase|rajongótábor|FENBÉJSZ|B2|💖|a huge fanbase
+influencer|influenszer|INFLUÖNSZER|B1|📱|a famous influencer
+red-carpet|vörös szőnyeges|RED KÁRPIT|B2|🌟|a red-carpet event
+royalty|jogdíj; királyi család|ROJÖLTI|C1|👑|He earns royalties from his songs.
+selfie|szelfi|SZELFI|A2|🤳|a selfie with a star
+starstruck|elbűvölt (sztártól)|SZTÁRSZTRAK|C1|🤩|I was completely starstruck.
 `;

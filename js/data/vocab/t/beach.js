@@ -56,4 +56,16 @@ ball|labda|BÓL|A1|⚽|Let's play with a ball.
 ice cream|fagyi|ÁJSZ KRÍM|A1|🍦|I want an ice cream.
 water|víz|VÓTER|A1|💧|The water is cold.
 towel|törölköző|TAUÖL|A1|🏖️|Where's my towel?
+beach volleyball|strandröplabda|BÍCS VOLIBÓL|A2|🏐|We played beach volleyball.
+bucket and spade|vödör és lapát|BAKIT END SZPÉJD|A2|🪣|The kids took a bucket and spade.
+deckchair|nyugágy|DEKCSER|A2|🪑|Two deckchairs, please.
+lilo|gumimatrac|LÁJLÓ|B1|🛟|floating on a lilo
+nudist beach|nudista strand|NJÚDISZT BÍCS|B2|🏝️|a nudist beach
+pebble|kavics|PEBL|B1|🪨|a beach of pebbles
+rock pool|sziklamedence|ROK PÚL|B1|🦀|The kids looked in the rock pools.
+sun hat|napkalap|SZAN HET|A2|👒|Wear a sun hat.
+sunglasses|napszemüveg|SZANGLÁSZIZ|A2|🕶️|Don't forget your sunglasses.
+surfboard|szörfdeszka|SZÖRFBORD|A2|🏄|a new surfboard
+wetsuit|búvárruha|VETSZÚT|B1|🤿|I need a wetsuit.
+windbreak|szélfogó|VINDBRÉJK|B2|🏖️|Put up the windbreak.
 `;

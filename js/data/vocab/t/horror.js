@@ -51,4 +51,22 @@ run|fut|RAN|A1|🏃|Run!
 bat|denevér|BET|A1|🦇|a black bat
 scared|megijedt|SZKERD|A1|😱|I'm scared!
 moon|hold|MÚN|A1|🌕|a full moon
+basement|pince|BÉJSZMÖNT|A2|🏚️|Don't go into the basement!
+bloodcurdling|hátborzongató|BLADKÖRDLING|C1|😱|a bloodcurdling scream
+candlelight|gyertyafény|KENDLLÁJT|A2|🕯️|They read by candlelight.
+chainsaw|láncfűrész|CSÉJNSZÓ|B1|🪚|a man with a chainsaw
+cobweb|pókháló|KOBVEB|B1|🕸️|cobwebs everywhere
+crypt|kripta|KRIPT|B2|⚰️|the crypt under the church
+curse|átok|KÖRSZ|B1|🧿|The house is under a curse.
+demon|démon|DÍMÖN|B2|😈|a demon in the mirror
+fog|köd|FOG|A2|🌫️|Fog covered the graveyard.
+haunt|kísért|HÓNT|B1|👻|Ghosts haunt the castle.
+hideous|undorító|HIDIÖSZ|B2|👹|a hideous creature
+lurk|ólálkodik|LÖRK|C1|👀|Something lurked in the shadows.
+mask|maszk|MÁSZK|A2|🎭|a man in a mask
+nightmarish|rémálomszerű|NÁJTMERIS|B2|😨|a nightmarish scene
+scarecrow|madárijesztő|SZKERKRÓ|A2|🎃|a scary scarecrow
+séance|szeánsz|SZÉJÁNSZ|C1|🕯️|They held a séance.
+shriek|sikolt|SRÍK|B2|😱|She shrieked in terror.
+torture|kínzás|TORCSER|B2|⛓️|a torture chamber
 `;

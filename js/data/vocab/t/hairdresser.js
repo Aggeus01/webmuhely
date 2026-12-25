@@ -50,4 +50,19 @@ blonde|szőke|BLOND|A1|👱|blonde hair
 comb|fésű|KÓM|A1|🪮|a small comb
 mirror|tükör|MIRER|A1|🪞|Look in the mirror.
 black|fekete|BLEK|A1|⚫|black hair
+Can you make it a bit shorter?|Lehetne egy kicsit rövidebb?|KEN JU MÉJK IT Ö BIT SÓRTER|A2|✂️|Can you make it a bit shorter?
+I'd like to keep the length.|Szeretném megtartani a hosszát.|ÁJD LÁJK TU KÍP DZÖ LENGTH|B1|📏|I'd like to keep the length.
+Could you take a little off the top?|Levágnál egy kicsit felül?|KUD JU TÉJK Ö LITL OF DZÖ TOP|B1|💇|Could you take a little off the top?
+I want a new look.|Új külsőt szeretnék.|ÁJ VONT Ö NJÚ LUK|A2|✨|I want a new look.
+Do you have time today?|Van ma időpontja?|DU JU HEV TÁJM TUDÉJ|A2|📅|Do you have time today?
+How much is a haircut?|Mennyibe kerül egy hajvágás?|HAU MACS IZ Ö HERKAT|A2|💲|How much is a haircut?
+I'd like it layered.|Lépcsőzetesen szeretném.|ÁJD LÁJK IT LÉJERD|B2|💁|I'd like it layered at the front.
+Just tidy it up, please.|Csak igazítsa meg, kérem.|DZSASZT TÁJDI IT AP PLÍZ|B1|🪮|Just tidy it up, please.
+Can you thin it out?|Ritkítaná?|KEN JU THIN IT AUT|B2|✂️|My hair is so thick. Can you thin it out?
+Please don't use any product.|Kérem, ne tegyen rá semmit.|PLÍZ DÓNT JÚZ ENI PRODAKT|B1|🚫|Please don't use any product.
+roots|hajtő|RÚTSZ|B2|🌱|My roots are showing.
+side parting|oldalválaszték|SZÁJD PÁRTING|B2|↔️|a side parting
+quiff|bóbita (frizura)|KVIF|C1|💈|He has a quiff.
+crew cut|katonásan rövid haj|KRÚ KAT|B2|🪖|a crew cut
+clippers|hajvágógép|KLIPERZ|B1|💈|Use the clippers at the sides.
 `;

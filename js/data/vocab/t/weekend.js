@@ -51,4 +51,15 @@ I watch TV.|Tévét nézek.|ÁJ VOCS TÍ VÍ|A1|📺|On Sunday, I watch TV.
 I play football.|Focizom.|ÁJ PLÉJ FUTBÓL|A1|⚽|I play football at the weekend.
 I sleep late.|Sokáig alszom.|ÁJ SZLÍP LÉJT|A1|😴|On Sunday, I sleep late.
 I visit my grandma.|Meglátogatom a nagymamámat.|ÁJ VIZIT MÁJ GRENMÁ|A1|👵|I visit my grandma on Sundays.
+Let's go for a coffee.|Igyunk egy kávét.|LETSZ GÓ FOR Ö KOFI|A2|☕|Let's go for a coffee on Saturday.
+I'm staying in tonight.|Ma este itthon maradok.|ÁJM SZTÉJING IN TUNÁJT|B1|🏠|I'm tired. I'm staying in tonight.
+Are you free on Saturday?|Ráérsz szombaton?|ÁR JU FRÍ ON SZETERDÉJ|A2|📅|Are you free on Saturday?
+We went to the countryside.|Vidékre mentünk.|VÍ VENT TU DZÖ KANTRISZÁJD|A2|🌄|We went to the countryside.
+I did some baking.|Sütöttem egy kicsit.|ÁJ DID SZAM BÉJKING|B1|🧁|I did some baking on Sunday.
+I tidied my room.|Kitakarítottam a szobám.|ÁJ TÁJDID MÁJ RÚM|A2|🧹|I tidied my room on Saturday.
+I went to a concert.|Koncerten voltam.|ÁJ VENT TU Ö KONSZERT|A2|🎵|I went to a concert on Friday.
+I caught up with friends.|Utolértem magam a barátaimmal.|ÁJ KÓT AP VIDZ FRENDZ|B2|👫|I caught up with old friends.
+We had a lazy Sunday.|Lusta vasárnapunk volt.|VÍ HED Ö LÉJZI SZANDÉJ|B1|🛋️|We had a lazy Sunday at home.
+I went for a run.|Elmentem futni.|ÁJ VENT FOR Ö RAN|A2|🏃|I went for a run in the park.
+Weekends go so fast.|A hétvégék olyan gyorsan elmúlnak.|VÍKENDZ GÓ SZÓ FÁSZT|A2|💨|Weekends go so fast!
 `;

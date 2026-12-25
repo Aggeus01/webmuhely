@@ -62,4 +62,19 @@ Sunday|vasárnap|SZANDÉJ|A1|📅|We go to church on Sunday.
 light|fény|LÁJT|A1|🕯️|the light of a candle
 love|szeretet|LAV|A1|❤️|God is love.
 star|csillag|SZTÁR|A1|⭐|a star in the sky
+astrology|asztrológia|ÖSZTROLÖDZSI|B2|♈|Do you believe in astrology?
+charm|amulett, talizmán|CSÁRM|B1|🍀|a lucky charm
+convert|áttér (vallásra)|KÖNVÖRT|B2|🔄|He converted to Islam.
+creed|hitvallás|KRÍD|C1|📜|people of every creed
+faith healer|csodadoktor|FÉJTH HÍLER|C1|🙌|a faith healer
+fortune teller|jós|FORCSÚN TELER|B1|🔮|The fortune teller read my palm.
+Hindu|hindu|HINDÚ|B1|🕉️|a Hindu temple
+horoscope|horoszkóp|HOROSZKÓP|A2|♉|I read my horoscope.
+lucky number|szerencseszám|LAKI NAMBER|A2|7️⃣|My lucky number is seven.
+pilgrimage|zarándoklat|PILGRIMIDZS|B2|🚶|a pilgrimage to Rome
+preach|prédikál|PRÍCS|B2|📢|The priest preached about love.
+reincarnation|reinkarnáció|RÍINKÁRNÉJSÖN|B2|♻️|Do you believe in reincarnation?
+sacred|szent|SZÉJKRID|B2|🕊️|a sacred place
+sermon|prédikáció|SZÖRMÖN|B2|⛪|a long sermon
+Sikh|szikh|SZÍK|B2|🙏|a Sikh temple
 `;

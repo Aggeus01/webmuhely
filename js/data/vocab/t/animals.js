@@ -192,4 +192,16 @@ vulture|keselyű|VALCSER|C1|🦅|Vultures eat dead animals.
 peacock|páva|PÍKOK|B2|🦚|A beautiful peacock.
 hen|tyúk|HEN|A2|🐔|The hen laid an egg.
 rooster|kakas|RÚSZTER|B1|🐓|The rooster crows at dawn.
+cub|kölyök (ragadozóé)|KAB|B1|🐻|a lion cub
+duckling|kiskacsa|DAKLING|A2|🐥|five little ducklings
+flamingo|flamingó|FLÖMINGÓ|A2|🦩|a pink flamingo
+hare|mezei nyúl|HER|B1|🐇|a hare in the field
+mule|öszvér|MJÚL|B2|🫏|as stubborn as a mule
+ostrich|strucc|OSZTRICS|A2|🪶|An ostrich can't fly.
+raccoon|mosómedve|RÖKÚN|B1|🦝|a raccoon in the bins
+salmon|lazac|SZEMÖN|A2|🐟|Salmon swim upriver.
+slug|meztelen csiga|SZLAG|B1|🐌|slugs in the garden
+toad|varangy|TÓD|B1|🐸|a fat toad
+walrus|rozmár|VÓLRÖSZ|B1|🦭|A walrus has long tusks.
+woodpecker|harkály|VUDPEKER|B1|🐦|a woodpecker on a tree
 `;

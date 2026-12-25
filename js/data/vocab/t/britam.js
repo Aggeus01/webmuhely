@@ -72,4 +72,10 @@ taxi / cab|taxi|TEKSZI / KEB|A1|🚕|Let's take a taxi.
 bus / coach|busz / távolsági busz|BASZ / KÓCS|A1|🚌|We go by coach.
 mobile / cell|mobil|MÓBÁJL / SZEL|A1|📱|Call my mobile.
 ill / sick|beteg|IL / SZIK|A1|🤒|I'm ill today.
+aubergine / eggplant|padlizsán|ÓBÖRZSÍN / EGPLENT|B1|🍆|aubergine curry
+courgette / zucchini|cukkini|KURZSET / ZUKÍNI|B1|🥒|grilled courgette
+handbag / purse|kézitáska|HENDBEG / PÖRSZ|B1|👜|Where's my handbag?
+holiday home / vacation home|nyaraló|HOLIDÉJ HÓM / VÖKÉJSÖN HÓM|B2|🏡|a holiday home in Spain
+note / bill|bankjegy|NÓT / BIL|B1|💵|a ten-pound note
+zip / zipper|cipzár|ZIP / ZIPER|B1|🤐|My zip is broken.
 `;

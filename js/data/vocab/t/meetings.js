@@ -50,4 +50,16 @@ That's all for today.|Mára ennyi.|DZETSZ ÓL FOR TUDÉJ|A1|✅|That's all for t
 Good morning.|Jó reggelt.|GUD MORNING|A1|🌅|Good morning, everyone.
 Sorry I'm late.|Bocs a késésért.|SZORI ÁJM LÉJT|A1|⏰|Sorry I'm late.
 Please sit down.|Kérem, üljenek le.|PLÍZ SZIT DAUN|A1|🪑|Please sit down.
+Can everyone hear me?|Mindenki hall engem?|KEN EVRIVAN HÍR MÍ|A2|🎧|Can everyone hear me?
+Your camera is off.|Ki van kapcsolva a kamerád.|JOR KEMÖRÖ IZ OF|A2|📷|Peter, your camera is off.
+Let's go round the table.|Menjünk körbe.|LETSZ GÓ RAUND DZÖ TÉJBL|B1|🔄|Let's go round the table.
+I'll share my screen.|Megosztom a képernyőmet.|ÁJL SER MÁJ SZKRÍN|A2|🖥️|I'll share my screen.
+Let's wrap up.|Zárjuk le.|LETSZ REP AP|B2|🎁|It's five o'clock. Let's wrap up.
+Who's next?|Ki következik?|HÚZ NEKSZT|A2|➡️|Thank you. Who's next?
+Can we reschedule?|Áttehetjük máskorra?|KEN VÍ RÍSEDZSÚL|B1|📅|I'm busy on Friday. Can we reschedule?
+Let me check my diary.|Megnézem a naptáram.|LET MÍ CSEK MÁJ DÁJÖRI|B1|📒|Let me check my diary.
+I'll send round the notes.|Körbeküldöm a jegyzeteket.|ÁJL SZEND RAUND DZÖ NÓTSZ|B2|📧|I'll send round the notes after the meeting.
+Let's stick to the agenda.|Maradjunk a napirendnél.|LETSZ SZTIK TU DZI ÖDZSENDÖ|B2|📋|Let's stick to the agenda.
+Shall we vote on it?|Szavazzunk róla?|SEL VÍ VÓT ON IT|B1|🗳️|Shall we vote on it?
+I'll keep it brief.|Rövid leszek.|ÁJL KÍP IT BRÍF|B1|⏱️|I'll keep it brief.
 `;
