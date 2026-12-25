@@ -854,6 +854,18 @@ export const VOCAB_GROUPS = [
         { id: 'encouraging', name: 'Biztatás, szurkolás', emoji: '📣' },
         { id: 'youthtalk', name: 'Fiatalos szavak', emoji: '🛹' },
     ] },
+    { group: 'Elöljárós igék igénként IV', items: [
+        { id: 'phrasalback', name: 'back + elöljáró', emoji: '🔙' },
+        { id: 'phrasalblow', name: 'blow + elöljáró', emoji: '💨' },
+        { id: 'phrasalclear', name: 'clear + elöljáró', emoji: '🧹' },
+        { id: 'phrasalfill', name: 'fill + elöljáró', emoji: '🫗' },
+        { id: 'phrasalhand', name: 'hand + elöljáró', emoji: '🤲' },
+        { id: 'phrasallet', name: 'let + elöljáró', emoji: '🚪' },
+        { id: 'phrasalmove', name: 'move + elöljáró', emoji: '📦' },
+        { id: 'phrasalsit', name: 'sit + elöljáró', emoji: '🪑' },
+        { id: 'phrasalstep', name: 'step + elöljáró', emoji: '👣' },
+        { id: 'phrasalwear', name: 'wear + elöljáró', emoji: '👕' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
