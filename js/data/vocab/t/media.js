@@ -90,4 +90,12 @@ TV show|tévéműsor|TÍ VÍ SÓ|A1|📺|my favourite TV show
 programme|műsor|PRÓGREM|A1|📺|a TV programme
 website|weboldal|VEBSZÁJT|A1|🌐|a news website
 video|videó|VIDIÓ|A1|🎥|a news video
+columnist|rovatvezető|KOLÖMNISZT|B2|🖊️|a newspaper columnist
+newsreader|hírolvasó|NJÚZRÍDER|B1|📺|a BBC newsreader
+live coverage|élő tudósítás|LÁJV KAVÖRIDZS|B2|📡|live coverage of the match
+sitcom|szituációs komédia|SZITKOM|B1|😂|a popular sitcom
+talk show|beszélgetős műsor|TÓK SÓ|A2|🎙️|a late-night talk show
+quiz show|kvízműsor|KVIZ SÓ|A2|❓|a TV quiz show
+meme|mém|MÍM|B1|😹|a funny meme
+troll|internetes troll|TRÓL|B2|👹|Don't feed the trolls.
 `;
