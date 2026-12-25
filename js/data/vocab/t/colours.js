@@ -95,4 +95,58 @@ coarse|durva (anyag)|KÓRSZ|C1|🧱|Coarse sand.|fine
 velvet|bársony|VELVIT|C1|🟥|A velvet dress.
 tweed|tweed (gyapjúszövet)|TVÍD|C1|🧥|A tweed jacket.
 alloy|ötvözet|ELOJ|C1|⚙️|Bronze is an alloy of copper and tin.
+maroon|gesztenyebarna-bordó|MÖRÚN|B2|🟥|a maroon jumper
+burgundy|bordó|BÖRGÖNDI|B1|🍷|burgundy shoes
+ruby|rubinvörös|RÚBI|B2|💎|ruby red lips
+cherry red|meggypiros|CSERI RED|B1|🍒|a cherry red car
+coral|korallszín|KORÖL|B2|🪸|a coral dress
+salmon pink|lazacszín|SZEMÖN PINK|B2|🩷|a salmon pink shirt
+peach|barackszín|PÍCS|B1|🍑|peach walls
+apricot|sárgabarackszín|ÉJPRIKOT|B2|🍑|an apricot scarf
+amber|borostyánsárga|EMBER|B2|🟠|an amber traffic light
+mustard|mustársárga|MASZTERD|B2|🟡|a mustard jumper
+lemon|citromsárga|LEMÖN|B1|🍋|a lemon T-shirt
+golden|aranyszínű|GÓLDÖN|A2|🌟|golden hair
+khaki|khaki|KÁKI|B1|🪖|khaki trousers
+olive|olívazöld|OLIV|B1|🫒|an olive jacket
+lime green|almazöld|LÁJM GRÍN|B1|🟩|a lime green bike
+emerald|smaragdzöld|EMÖRÖLD|B2|💚|emerald eyes
+jade|jádezöld|DZSÉJD|C1|🟢|a jade necklace
+mint green|mentazöld|MINT GRÍN|B1|🌿|a mint green kitchen
+sage|zsályazöld|SZÉJDZS|C1|🌿|sage green curtains
+forest green|sötétzöld|FORISZT GRÍN|B1|🌲|a forest green coat
+teal|kékeszöld|TÍL|B2|🦚|a teal sofa
+aqua|vízkék|EKVÖ|B2|💧|aqua swimwear
+cyan|ciánkék|SZÁJEN|C1|🩵|cyan ink
+sky blue|égkék|SZKÁJ BLÚ|A2|🩵|a sky blue shirt
+royal blue|királykék|ROJÖL BLÚ|B1|💙|a royal blue dress
+cobalt|kobaltkék|KÓBOLT|C1|🔵|cobalt blue glass
+indigo|indigókék|INDIGÓ|B2|🟦|indigo jeans
+lilac|orgonalila|LÁJLÖK|B1|💜|a lilac blouse
+mauve|mályvaszín|MÓV|C1|🟣|mauve walls
+magenta|bíbor|MÖDZSENTÖ|B2|🩷|magenta ink
+fuchsia|fukszia|FJÚSÖ|C1|🌸|a fuchsia skirt
+plum|szilvalila|PLAM|B2|🟣|plum lipstick
+charcoal|faszénszürke|CSÁRKÓL|B2|⬛|a charcoal suit
+slate grey|palaszürke|SZLÉJT GRÉJ|C1|🩶|slate grey tiles
+bronze|bronzszínű|BRONZ|B1|🥉|a bronze medal
+rust|rozsdabarna|RASZT|B2|🟠|a rust-coloured coat
+chocolate brown|csokoládébarna|CSOKLÖT BRAUN|A2|🍫|chocolate brown boots
+tan|drapp, napbarnított|TEN|B2|🟫|tan leather
+taupe|szürkésbarna|TÓP|C1|🟫|a taupe sofa
+off-white|törtfehér|OF VÁJT|B2|🤍|off-white walls
+jet black|koromfekete|DZSET BLEK|B2|⚫|jet black hair
+pitch black|vaksötét|PICS BLEK|B2|🌑|It was pitch black outside.
+neon|neon|NÍON|B1|💡|neon green
+metallic|metálfényű|MÖTELIK|B2|🪩|a metallic silver car
+matt|matt|MET|B2|🎨|matt paint
+multicoloured|tarka|MALTIKALÖRD|B1|🌈|a multicoloured umbrella
+striped|csíkos|SZTRÁJPT|A2|🦓|a striped shirt
+spotted|pöttyös|SZPOTID|A2|🐞|a spotted dress
+checked|kockás|CSEKT|A2|🏁|a checked shirt
+tartan|skótkockás|TÁRTN|B2|🏴|a tartan skirt
+floral|virágmintás|FLORÖL|B1|🌸|a floral dress
+polka dot|pöttyös (minta)|POLKÖ DOT|B1|⚪|a polka dot tie
+two-tone|kéttónusú|TÚ TÓN|C1|🎨|two-tone shoes
+colour-blind|színvak|KALER BLÁJND|B2|👁️|He's colour-blind.
 `;

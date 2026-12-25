@@ -135,4 +135,51 @@ utterly ridiculous|teljesen nevetséges|ATÖLI RIDIKJULÖSZ|C1|🤡|That's utter
 fall asleep|elalszik|FÓL ESZLÍP|A2|😴|I fell asleep on the sofa.
 burst into tears|sírva fakad|BÖRSZT INTU TÍRZ|B2|😭|She burst into tears when she heard the news.
 come to a conclusion|következtetésre jut|KAM TU E KÖNKLÚZSN|B2|🏁|We came to the conclusion that it was too expensive.
+make a mess|rendetlenséget csinál|MÉJK Ö MESZ|A2|🧸|The kids made a mess.
+make an excuse|kifogást keres|MÉJK ÖN IKSZKJÚSZ|B1|🙄|Stop making excuses!
+make a fortune|vagyont keres|MÉJK Ö FORCSÚN|B2|💰|He made a fortune in IT.
+make sense|értelme van|MÉJK SZENSZ|B1|💡|That makes sense.
+make an exception|kivételt tesz|MÉJK ÖN IKSZEPSÖN|B2|☝️|I'll make an exception this time.
+do a course|tanfolyamot végez|DU Ö KORSZ|B1|📚|I'm doing a cooking course.
+have a break|szünetet tart|HEV Ö BRÉJK|A2|☕|Let's have a break.
+have a word|beszél vkivel (röviden)|HEV Ö VÖRD|B2|🗣️|Can I have a word with you?
+have a baby|gyereke születik|HEV Ö BÉJBI|A2|👶|She's going to have a baby.
+have second thoughts|meggondolja magát|HEV SZEKÖND THÓTSZ|B2|🤔|I'm having second thoughts.
+take part|részt vesz|TÉJK PÁRT|B1|🙋|Take part in the race.
+take care|vigyáz|TÉJK KER|A2|❤️|Take care of yourself.
+take the blame|vállalja a felelősséget|TÉJK DZÖ BLÉJM|B2|🙋|I'll take the blame.
+pay your respects|lerója tiszteletét|PÉJ JOR RISZPEKTSZ|C1|🕯️|We paid our respects at the funeral.
+catch your breath|kifújja magát|KECS JOR BRETH|B2|😮‍💨|Let me catch my breath.
+keep quiet|csendben marad|KÍP KVÁJÖT|A2|🤫|Keep quiet, please.
+keep track of|nyomon követ|KÍP TREK OV|B2|📋|Keep track of your spending.
+keep your word|állja a szavát|KÍP JOR VÖRD|B2|🤝|He always keeps his word.
+break the news|közli a hírt|BRÉJK DZÖ NJÚZ|B2|📰|Who will break the news to her?
+break the rules|megszegi a szabályokat|BRÉJK DZÖ RÚLZ|B1|🚫|Don't break the rules.
+break the silence|megtöri a csendet|BRÉJK DZÖ SZÁJLÖNSZ|B2|🔇|She finally broke the silence.
+save energy|energiát spórol|SZÉJV ENERDZSI|A2|💡|Turn off the lights to save energy.
+save someone's life|megmenti vki életét|SZÉJV SZAMVANZ LÁJF|B1|🛟|The doctor saved his life.
+save space|helyet spórol|SZÉJV SZPÉJSZ|B1|📦|Fold it to save space.
+come to a decision|döntésre jut|KAM TU Ö DISZIZSÖN|B2|✅|We came to a decision.
+come to an end|véget ér|KAM TU ÖN END|B1|🏁|The holiday came to an end.
+come first|első lesz|KAM FÖRSZT|A2|🥇|She came first in the race.
+go bald|megkopaszodik|GÓ BÓLD|B1|👨‍🦲|He's going bald.
+go missing|eltűnik|GÓ MISZING|B1|🔍|My keys have gone missing.
+go bankrupt|csődbe megy|GÓ BENKRAPT|B2|📉|The firm went bankrupt.
+go crazy|megőrül|GÓ KRÉJZI|A2|🤪|The fans went crazy.
+go deaf|megsüketül|GÓ DEF|B2|🦻|He's going deaf.
+go grey|megőszül|GÓ GRÉJ|B1|👴|My dad went grey early.
+go bad|megromlik|GÓ BED|B1|🥛|The milk has gone bad.
+heavy smoker|erős dohányos|HEVI SZMÓKER|B1|🚬|He's a heavy smoker.
+strong wind|erős szél|SZTRONG VIND|A2|🌬️|a strong wind
+deep sleep|mély alvás|DÍP SZLÍP|B1|😴|in a deep sleep
+fast asleep|mélyen alszik|FÁSZT ÖSZLÍP|B1|💤|The baby is fast asleep.
+wide awake|teljesen éber|VÁJD ÖVÉJK|B1|👀|I'm wide awake.
+badly hurt|súlyosan megsérült|BEDLI HÖRT|B1|🤕|He was badly hurt.
+perfectly clear|teljesen világos|PÖRFIKTLI KLÍR|B2|💎|Is that perfectly clear?
+painfully slow|kínosan lassú|PÉJNFULI SZLÓ|C1|🐌|The internet is painfully slow.
+absolutely delighted|nagyon boldog|EBSZÖLÚTLI DILÁJTID|B2|🤩|I'm absolutely delighted.
+ridiculously expensive|nevetségesen drága|RIDIKJULÖSZLI IKSZPENSZIV|C1|💸|ridiculously expensive tickets
+blissfully unaware|boldog tudatlanságban|BLISZFULI ANÖVER|C1|😇|He was blissfully unaware.
+seriously ill|súlyos beteg|SZÍRIÖSZLI IL|B2|🏥|She's seriously ill.
+happily married|boldog házasságban él|HEPILI MERID|B1|💑|They're happily married.
 `;

@@ -156,4 +156,49 @@ molar|őrlőfog|MÓLER|C1|🦷|a back molar
 wisdom tooth|bölcsességfog|VIZDÖM TÚTH|B2|🦷|My wisdom tooth hurts.
 freckle|szeplő|FREKL|B1|🧑|She has freckles.
 wrinkle|ránc|RINKL|B1|👵|wrinkles around the eyes
+Adam's apple|ádámcsutka|EDÖMZ EPL|B2|🗣️|His Adam's apple moved.
+backbone|gerinc|BEKBÓN|B2|🦴|a strong backbone
+biceps|bicepsz|BÁJSZEPSZ|B1|💪|big biceps
+triceps|tricepsz|TRÁJSZEPSZ|B2|💪|triceps exercises
+bloodstream|véráram|BLADSZTRÍM|C1|🩸|in the bloodstream
+bone marrow|csontvelő|BÓN MERÓ|C1|🦴|a bone marrow transplant
+bowel|bél|BAUÖL|C1|🫃|bowel cancer
+breastbone|szegycsont|BRESZTBÓN|C1|🦴|pain in the breastbone
+buttocks|fenék|BATÖKSZ|B2|🍑|an injection in the buttocks
+calf muscle|vádliizom|KÁF MASZL|B2|🦵|a pulled calf muscle
+digestive system|emésztőrendszer|DÁJDZSESZTIV SZISZTÖM|B2|🫃|the digestive system
+eyeball|szemgolyó|ÁJBÓL|B2|👁️|a bloodshot eyeball
+eye socket|szemüreg|ÁJ SZOKIT|C1|💀|a bruised eye socket
+groin|ágyék|GROJN|C1|🩳|a groin injury
+gullet|nyelőcső|GALIT|C1|👄|It stuck in my gullet.
+hip bone|csípőcsont|HIP BÓN|B2|🦴|a broken hip bone
+jawbone|állkapocscsont|DZSÓBÓN|B2|💀|a broken jawbone
+larynx|gége|LERINKSZ|C1|🗣️|inflammation of the larynx
+little finger|kisujj|LITL FINGER|A2|🤙|my little finger
+index finger|mutatóujj|INDEKSZ FINGER|B1|☝️|point with your index finger
+middle finger|középső ujj|MIDL FINGER|A2|🖕|my middle finger
+ring finger|gyűrűsujj|RING FINGER|A2|💍|a ring on her ring finger
+nape|tarkó|NÉJP|C1|💇|the nape of the neck
+nervous system|idegrendszer|NÖRVÖSZ SZISZTÖM|B2|🧠|the central nervous system
+pelvis|medence (csont)|PELVISZ|C1|🦴|a fractured pelvis
+ribcage|bordakosár|RIBKÉJDZS|C1|🩻|the ribcage protects the lungs
+shin bone|sípcsont|SIN BÓN|B2|🦵|I hit my shin bone.
+skeleton|csontváz|SZKELITÖN|B1|💀|the human skeleton
+taste buds|ízlelőbimbók|TÉJSZT BADZ|B2|👅|Your taste buds change.
+thumbnail|hüvelykujjköröm|THAMNÉJL|B2|👍|a broken thumbnail
+vocal cords|hangszalagok|VÓKL KORDZ|B2|🎤|She damaged her vocal cords.
+windpipe|légcső|VINDPÁJP|C1|🫁|food in the windpipe
+tears|könnyek|TÍRZ|A2|😢|tears in her eyes
+blood type|vércsoport|BLAD TÁJP|B1|🩸|What's your blood type?
+heartbeat|szívverés|HÁRTBÍT|B1|💓|a fast heartbeat
+goosebumps|libabőr|GÚSZBAMPSZ|B1|🥶|I've got goosebumps.
+birthmark|anyajegy|BÖRTHMÁRK|B2|🟤|a birthmark on his arm
+blister|vízhólyag|BLISZTER|B1|🦶|new shoes gave me blisters
+callus|bőrkeményedés|KELÖSZ|C1|🦶|calluses on my feet
+dandruff|korpa (fejbőr)|DENDRÖF|B2|💇|anti-dandruff shampoo
+eyesight|látás|ÁJSZÁJT|B1|👓|poor eyesight
+hearing|hallás|HÍRING|B1|👂|good hearing
+sense of smell|szaglás|SZENSZ OV SZMEL|B1|👃|a dog's sense of smell
+immune system|immunrendszer|IMJÚN SZISZTÖM|B2|🛡️|a weak immune system
+circulation|vérkeringés|SZÖRKJULÉJSÖN|B2|🩸|poor circulation
 `;

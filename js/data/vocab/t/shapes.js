@@ -65,4 +65,23 @@ semicircle|félkör|SZEMISZÖRKL|B2|◗|a semicircle of chairs
 slope|lejtő|SZLÓP|B1|⛷️|a steep slope
 smooth|sima|SZMÚDZ|A2|🫧|smooth skin
 spiky|tüskés|SZPÁJKI|B1|🌵|spiky hair
+triangle|háromszög|TRÁJENGL|A2|🔺|Draw a triangle.
+diamond|rombusz (forma)|DÁJMÖND|A2|🔷|a diamond shape
+prism|prizma|PRIZM|B2|🔺|a glass prism
+zigzag|cikcakk|ZIGZEG|B1|〰️|a zigzag line
+parallelogram|paralelogramma|PERÖLELÖGREM|B2|▱|Draw a parallelogram.
+rhombus|rombusz|ROMBÖSZ|B2|🔶|A rhombus has four equal sides.
+ellipse|ellipszis|ILIPSZ|C1|⬭|an ellipse
+curve|görbe|KÖRV|B1|〰️|a smooth curve
+straight line|egyenes vonal|SZTRÉJT LÁJN|A2|📏|Draw a straight line.
+corner|sarok|KORNER|A2|📐|the corner of the square
+angle|szög|ENGL|B1|📐|a 90-degree angle
+right angle|derékszög|RÁJT ENGL|B1|📐|A square has four right angles.
+circular|kör alakú|SZÖRKJULER|B2|⭕|a circular table
+rectangular|téglalap alakú|REKTENGJULER|B2|▭|a rectangular box
+solid|tömör|SZOLID|B1|🧊|solid gold
+crooked|görbe, ferde|KRUKID|B2|〽️|a crooked picture
+L-shaped|L alakú|EL SÉJPT|B2|🛋️|an L-shaped sofa
+U-shaped|U alakú|JÚ SÉJPT|B2|🧲|a U-shaped magnet
+V-shaped|V alakú|VÍ SÉJPT|B2|✌️|a V-shaped neck
 `;
