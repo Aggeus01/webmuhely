@@ -806,6 +806,18 @@ export const VOCAB_GROUPS = [
         { id: 'idiomsdecide', name: 'Döntés-idiómák', emoji: '🤔' },
         { id: 'idiomsdanger', name: 'Veszély és kockázat', emoji: '⚠️' },
     ] },
+    { group: 'Szókapcsolatok II', items: [
+        { id: 'collbreak', name: 'break + főnév', emoji: '💔' },
+        { id: 'collget', name: 'get + főnév/melléknév', emoji: '📥' },
+        { id: 'colltake', name: 'take + főnév', emoji: '🫴' },
+        { id: 'collkeep', name: 'keep + főnév', emoji: '🔐' },
+        { id: 'collgive', name: 'give + főnév', emoji: '🎁' },
+        { id: 'collhard', name: 'hard + főnév', emoji: '🪨' },
+        { id: 'collbig', name: 'big + főnév', emoji: '🐘' },
+        { id: 'colllong', name: 'long + főnév', emoji: '📏' },
+        { id: 'collraise', name: 'raise + főnév', emoji: '⬆️' },
+        { id: 'collrun', name: 'run + főnév', emoji: '🏃' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
