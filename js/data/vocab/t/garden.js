@@ -69,4 +69,46 @@ pond|tó (kerti)|POND|A2|🐸|a pond with fish
 fence|kerítés|FENSZ|A2|🚧|a wooden fence
 gnome|kerti törpe|NÓM|B1|🧙|a garden gnome
 sprinkler|locsoló|SZPRINKLER|B1|💦|Turn on the sprinkler.
+border|virágszegély|BORDER|B2|🌺|a flower border
+rockery|sziklakert|ROKERI|C1|🪨|plants in the rockery
+fountain|szökőkút|FAUNTIN|A2|⛲|a fountain in the garden
+bird bath|madáritató|BÖRD BÁTH|B1|🐦|a stone bird bath
+sundial|napóra|SZANDÁJÖL|B2|☀️|an old sundial
+trellis|lugasrács|TRELISZ|C1|🌿|roses on a trellis
+arch|boltív (kerti)|ÁRCS|B1|🌹|a rose arch
+gazebo|kerti pavilon|GÖZÍBÓ|B2|⛱️|tea in the gazebo
+summer house|nyári lak (kerti ház)|SZAMER HAUSZ|B1|🏡|a summer house at the end of the garden
+decking|fapadló (terasz)|DEKING|B2|🪵|wooden decking
+paving stones|térkő|PÉJVING SZTÓNZ|B2|🧱|new paving stones
+gravel path|kavicsos ösvény|GREVL PÁTH|B1|🛤️|a gravel path
+stepping stones|lépőkövek|SZTEPING SZTÓNZ|B2|🪨|stepping stones across the lawn
+raised bed|magaságyás|RÉJZD BED|B2|🥬|vegetables in raised beds
+seed tray|palántázó tálca|SZÍD TRÉJ|B2|🌱|a seed tray on the windowsill
+seedling|palánta|SZÍDLING|B2|🌱|tomato seedlings
+cutting|dugvány|KATING|B2|✂️|Take a cutting from the plant.
+perennial|évelő|PÖRENIÖL|C1|🌸|perennial flowers
+shrub|cserje|SRAB|B2|🌳|a flowering shrub
+climber|kúszónövény|KLÁJMER|B2|🌿|a climber on the wall
+weeds|gyomok|VÍDZ|A2|🌿|Pull up the weeds.
+slugs|meztelen csigák|SZLAGZ|B1|🐌|Slugs ate my lettuce.
+snails|csigák|SZNÉJLZ|A2|🐌|snails after the rain
+mole hills|vakondtúrások|MÓL HILZ|B2|🟫|mole hills on the lawn
+mulch|talajtakaró|MALCS|C1|🍂|Put mulch around the roses.
+potting compost|virágföld|POTING KOMPOSZT|B2|🪴|a bag of potting compost
+topsoil|termőtalaj|TOPSZOJL|C1|🟫|fresh topsoil
+weeding|gyomlálás|VÍDING|B1|🌿|I spent the morning weeding.
+pruning|metszés|PRÚNING|B2|✂️|pruning the apple trees
+mowing|fűnyírás|MÓING|B1|🚜|mowing the lawn
+digging|ásás|DIGING|A2|⛏️|digging the garden
+planting|ültetés|PLÁNTING|A2|🌱|planting tulips
+sowing|vetés|SZÓING|B2|🌾|sowing seeds
+harvesting|betakarítás|HÁRVISZTING|B2|🧺|harvesting apples
+deadheading|elnyílt virág levágása|DEDHEDING|C1|🥀|deadheading the roses
+hoe|kapa|HÓ|B2|🪓|weed with a hoe
+garden fork|ásóvilla|GÁRDN FORK|B1|🍴|Dig with a garden fork.
+shears|nagy kerti olló|SÍRZ|B2|✂️|Cut the hedge with shears.
+secateurs|metszőolló|SZEKÖTÖRZ|C1|✂️|prune with secateurs
+gardening gloves|kerti kesztyű|GÁRDNING GLAVZ|A2|🧤|Wear gardening gloves.
+garden centre|kertészet (bolt)|GÁRDN SZENTER|A2|🪴|plants from the garden centre
+green fingers|zöld ujjak (kertészkedéshez ért)|GRÍN FINGERZ|B2|🪴|My mum has green fingers.
 `;

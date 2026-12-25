@@ -201,4 +201,12 @@ hearing|hallás|HÍRING|B1|👂|good hearing
 sense of smell|szaglás|SZENSZ OV SZMEL|B1|👃|a dog's sense of smell
 immune system|immunrendszer|IMJÚN SZISZTÖM|B2|🛡️|a weak immune system
 circulation|vérkeringés|SZÖRKJULÉJSÖN|B2|🩸|poor circulation
+sneer|gúnyosan mosolyog|SZNÍR|C1|😏|He sneered at me.
+pout|duzzog, csücsörít|PAUT|C1|😗|She pouted.
+hiccup|csuklik|HIKAP|B1|😮|I've got hiccups.
+burp|böfög|BÖRP|B1|😮‍💨|Don't burp at the table!
+pant|liheg|PENT|B2|🐕|The dog was panting.
+blush|elpirul|BLAS|B1|😊|She blushed.
+flinch|összerezzen|FLINCS|C1|😬|He didn't flinch.
+wince|eltorzul az arca (fájdalomtól)|VINSZ|C1|😣|She winced with pain.
 `;

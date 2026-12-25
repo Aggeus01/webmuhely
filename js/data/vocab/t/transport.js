@@ -176,4 +176,29 @@ bus lane|buszsáv|BASZ LÉJN|B1|🚌|Don't drive in the bus lane.
 car park|parkoló|KÁR PÁRK|A2|🅿️|a multi-storey car park
 parking meter|parkolóautomata|PÁRKING MÍTER|B1|🅿️|Put coins in the parking meter.
 ticket inspector|jegyellenőr|TIKIT INSZPEKTER|B1|🎫|The ticket inspector checked us.
+express train|gyorsvonat|IKSZPRESZ TRÉJN|A2|🚄|Take the express train.
+local train|személyvonat|LÓKL TRÉJN|A2|🚆|The local train stops everywhere.
+night bus|éjszakai busz|NÁJT BASZ|A2|🌙|the night bus home
+bus shelter|buszmegálló (fedett)|BASZ SELTER|B1|🚏|wait in the bus shelter
+bus driver|buszsofőr|BASZ DRÁJVER|A2|🚌|Ask the bus driver.
+bus pass|buszbérlet|BASZ PÁSZ|A2|🎫|a monthly bus pass
+travel card|bérlet|TREVL KÁRD|A2|💳|a weekly travel card
+ticket barrier|beléptető kapu|TIKIT BERIER|B1|🚧|Scan your ticket at the barrier.
+platform number|vágányszám|PLETFORM NAMBER|A2|🔢|What's the platform number?
+ticket office|jegypénztár|TIKIT OFISZ|A2|🎫|Buy a ticket at the ticket office.
+ticket machine|jegyautomata|TIKIT MÖSÍN|A2|🎟️|The ticket machine is broken.
+left luggage|csomagmegőrző|LEFT LAGIDZS|B1|🧳|Leave your bags at left luggage.
+lost property|talált tárgyak|LOSZT PROPÖRTI|B1|🧤|Ask at lost property.
+waiting room|váróterem|VÉJTING RÚM|A2|🪑|the station waiting room
+conductor|kalauz|KÖNDAKTER|B1|🎫|The conductor checked our tickets.
+dining car|étkezőkocsi|DÁJNING KÁR|B1|🍽️|lunch in the dining car
+quiet coach|csendes kocsi|KVÁJÖT KÓCS|B2|🤫|no phone calls in the quiet coach
+reserved seat|helyjegyes ülés|RIZÖRVD SZÍT|B1|💺|This is a reserved seat.
+luggage rack|csomagtartó (vonaton)|LAGIDZS REK|B1|🧳|Put your bag on the luggage rack.
+emergency brake|vészfék|IMÖRDZSÖNSZI BRÉJK|B1|🛑|Pull the emergency brake.
+Mind the gap.|Vigyázat, rés!|MÁJND DZÖ GEP|B1|⚠️|Mind the gap between the train and the platform.
+next stop|következő megálló|NEKSZT SZTOP|A2|🚏|The next stop is Deák tér.
+terminus|végállomás|TÖRMINÖSZ|B2|🏁|the bus terminus
+change trains|átszáll (vonatra)|CSÉJNDZS TRÉJNZ|A2|🔄|Change trains in Győr.
+catch the train|eléri a vonatot|KECS DZÖ TRÉJN|A2|🏃|I caught the 8:15 train.
 `;

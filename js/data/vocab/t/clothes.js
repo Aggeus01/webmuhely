@@ -177,4 +177,39 @@ jumpsuit|overál (női)|DZSAMPSZÚT|B1|👗|a summer jumpsuit
 earmuffs|fülvédő|ÍRMAFSZ|B1|🎧|fluffy earmuffs
 clutch bag|kistáska (alkalmi)|KLACS BEG|B2|👛|a silver clutch bag
 backpack|hátizsák|BEKPEK|A2|🎒|a heavy backpack
+zip up|felhúzza a cipzárt|ZIP AP|A2|🧥|Zip up your coat.
+button up|begombol|BATN AP|A2|👔|Button up your shirt.
+unzip|lehúzza a cipzárt|ANZIP|A2|🤐|Unzip the bag.
+dress down|lazábban öltözik|DRESZ DAUN|B2|👕|We dress down on Fridays.
+roll up your sleeves|feltűri az ingujját|RÓL AP JOR SZLÍVZ|B1|💪|Roll up your sleeves and help.
+tuck in|betűr|TAK IN|B2|👔|Tuck your shirt in.
+hang up|felakaszt|HENG AP|A2|🧥|Hang up your coat.
+dry-clean|vegytisztít|DRÁJ KLÍN|B1|👔|Dry-clean only.
+stretch|kinyúlik|SZTRECS|B1|🧶|My jumper stretched.
+tear|elszakad|TER|B1|👖|My jeans tore.
+mend|megvarr, megjavít|MEND|B1|🧵|Can you mend this sock?
+sew on|felvarr|SZÓ ON|B1|🪡|Sew on a button.
+take in|szűkít (ruhát)|TÉJK IN|B2|✂️|Can you take in the waist?
+let out|kienged (ruhát)|LET AUT|B2|📏|Let out the trousers.
+clash|üti egymást (színek)|KLES|B2|🎨|Those colours clash.
+too tight|túl szűk|TÚ TÁJT|A2|😣|These shoes are too tight.
+too loose|túl bő|TÚ LÚSZ|A2|👖|The trousers are too loose.
+tight-fitting|testhezálló|TÁJT FITING|B2|👗|a tight-fitting dress
+figure-hugging|alakot kiemelő|FIGER HAGING|C1|💃|a figure-hugging dress
+long-sleeved|hosszú ujjú|LONG SZLÍVD|A2|👕|a long-sleeved shirt
+short-sleeved|rövid ujjú|SORT SZLÍVD|A2|👕|a short-sleeved T-shirt
+sleeveless|ujjatlan|SZLÍVLESZ|B1|🎽|a sleeveless top
+V-neck|V-nyakú|VÍ NEK|B1|👚|a V-neck jumper
+round-neck|kereknyakú|RAUND NEK|B1|👕|a round-neck T-shirt
+high-waisted|magas derekú|HÁJ VÉJSZTID|B2|👖|high-waisted jeans
+low-cut|mély kivágású|LÓ KAT|B2|👗|a low-cut dress
+knee-length|térdig érő|NÍ LENGTH|B1|👗|a knee-length skirt
+ankle-length|bokáig érő|ENKL LENGTH|B2|👗|an ankle-length dress
+waterproof|vízálló|VÓTERPRÚF|A2|🌧️|a waterproof jacket
+windproof|szélálló|VINDPRÚF|B2|🌬️|a windproof coat
+breathable|lélegző (anyag)|BRÍDZÖBL|B2|🌬️|breathable fabric
+handmade|kézzel készült|HENDMÉJD|A2|🧶|a handmade scarf
+made-to-measure|méretre készült|MÉJD TU MEZSER|C1|📏|a made-to-measure suit
+brand-new|vadonatúj|BREND NJÚ|A2|✨|brand-new shoes
+creased|gyűrött|KRÍSZT|B2|👔|a creased shirt
 `;

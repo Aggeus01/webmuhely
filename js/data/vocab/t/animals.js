@@ -373,4 +373,25 @@ warthog|varacskos disznó|VORTHOG|B2|🐗|Pumbaa is a warthog.
 wildebeest|gnú|VILDÖBÍSZT|C1|🐃|the wildebeest migration
 wolverine|rozsomák|VULVÖRÍN|C1|🦡|a fierce wolverine
 wombat|vombat|VOMBET|B2|🐻|a wombat in Australia
+hoof|pata|HÚF|B2|🐴|a horse's hoof
+antler|agancs|ENTLER|B2|🦌|a deer's antlers
+fang|méregfog, agyar|FENG|B2|🐍|a snake's fangs
+gills|kopoltyú|GILZ|B2|🐟|Fish breathe through gills.
+mane|sörény|MÉJN|B1|🦁|a lion's mane
+whiskers|bajusz (állaté)|VISZKERZ|B1|🐱|a cat's whiskers
+pouch|erszény|PAUCS|B2|🦘|a kangaroo's pouch
+hump|púp|HAMP|B1|🐫|a camel's hump
+snout|orr (állati)|SZNAUT|B2|🐷|a pig's snout
+talon|karom (ragadozóé)|TELÖN|C1|🦅|an eagle's talons
+lair|odú, rejtek|LER|C1|🐉|the dragon's lair
+hive|kaptár|HÁJV|B1|🐝|a bee hive
+anthill|hangyaboly|ENTHIL|B1|🐜|a big anthill
+cocoon|báb (selyem)|KÖKÚN|B2|🐛|The caterpillar made a cocoon.
+larva|lárva|LÁRVÖ|B2|🐛|insect larvae
+hatchling|frissen kikelt fióka|HECSLING|C1|🐣|turtle hatchlings
+omnivore|mindenevő|OMNIVOR|B2|🍽️|Humans are omnivores.
+amphibian|kétéltű|EMFIBIÖN|B2|🐸|Frogs are amphibians.
+rodent|rágcsáló|RÓDÖNT|B2|🐀|Mice are rodents.
+marsupial|erszényes|MÁRSZÚPIÖL|C1|🦘|Kangaroos are marsupials.
+primate|főemlős|PRÁJMÉJT|B2|🐒|Gorillas are primates.
 `;

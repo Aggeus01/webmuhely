@@ -63,4 +63,30 @@ fly|repül|FLÁJ|A1|🚀|Rockets fly.
 cold|hideg|KÓLD|A1|🥶|Space is cold.
 big|nagy|BIG|A1|🪐|Jupiter is big.
 planet|bolygó|PLENIT|A1|🪐|Earth is a planet.
+Pluto|Plútó|PLÚTÓ|A2|🪐|Pluto is a dwarf planet.
+dwarf planet|törpebolygó|DVORF PLENIT|B2|🪐|Pluto became a dwarf planet in 2006.
+wormhole|féregjárat|VÖRMHÓL|C1|🌀|travel through a wormhole
+solar system|Naprendszer|SZÓLER SZISZTÖM|A2|☀️|the planets of the solar system
+spacecraft|űrjármű|SZPÉJSZKRÁFT|B2|🛸|an unmanned spacecraft
+space shuttle|űrsikló|SZPÉJSZ SATL|B1|🚀|the space shuttle Discovery
+launch pad|kilövőállás|LÓNCS PED|B2|🚀|the rocket on the launch pad
+countdown|visszaszámlálás|KAUNTDAUN|B1|🔟|the countdown to launch
+lift-off|felszállás (rakéta)|LIFT OF|B2|🚀|We have lift-off!
+cosmonaut|űrhajós (orosz)|KOZMÖNÓT|B2|👨‍🚀|Yuri Gagarin was a cosmonaut.
+extraterrestrial|földönkívüli|EKSZTRÖTÖRESZTRIÖL|C1|👽|extraterrestrial life
+probe|űrszonda|PRÓB|B2|🛰️|a space probe to Mars
+observatory|csillagvizsgáló|ÖBZÖRVÖTRI|B2|🔭|a visit to the observatory
+asteroid belt|kisbolygóöv|ESZTÖROJD BELT|C1|☄️|the asteroid belt between Mars and Jupiter
+meteor shower|meteorraj|MÍTIOR SAUER|B2|🌠|the August meteor shower
+Big Bang|ősrobbanás|BIG BENG|B2|💥|the Big Bang theory
+cosmos|kozmosz|KOZMOSZ|C1|🌌|the mysteries of the cosmos
+satellite dish|parabolaantenna|SZETÖLÁJT DIS|B1|📡|a satellite dish on the roof
+space junk|űrszemét|SZPÉJSZ DZSANK|B2|🛰️|space junk in orbit
+rocket booster|gyorsítórakéta|ROKIT BÚSZTER|C1|🚀|The rocket boosters fell away.
+re-entry|visszatérés a légkörbe|RÍ ENTRI|C1|🔥|re-entry into the atmosphere
+splashdown|vízre szállás (űrkapszula)|SZPLESDAUN|C1|🌊|a splashdown in the Pacific
+space tourism|űrturizmus|SZPÉJSZ TURIZM|B2|🎫|the future of space tourism
+space race|űrverseny|SZPÉJSZ RÉJSZ|B2|🏁|the Cold War space race
+lunar module|holdkomp|LÚNER MODJÚL|C1|🌕|the Apollo lunar module
+Milky Way galaxy|Tejútrendszer|MILKI VÉJ GELÖKSZI|B2|🌌|Our sun is in the Milky Way galaxy.
 `;

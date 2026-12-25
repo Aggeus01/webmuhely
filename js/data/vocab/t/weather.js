@@ -128,4 +128,50 @@ damp|nyirkos|DEMP|B1|💧|a damp day
 Celsius|Celsius|SZELSZIÖSZ|A2|🌡️|25 degrees Celsius
 Indian summer|vénasszonyok nyara|INDIÖN SZAMER|C1|🍂|We're having an Indian summer.
 sunny spell|napos időszak|SZANI SZPEL|B2|🌤️|showers and sunny spells
+weather warning|időjárási figyelmeztetés|VEDZER VORNING|B1|⚠️|a weather warning for snow
+yellow warning|sárga figyelmeztetés|JELÓ VORNING|B2|🟡|a yellow warning for wind
+red warning|piros figyelmeztetés|RED VORNING|B2|🔴|a red warning for heat
+storm warning|viharjelzés|SZTORM VORNING|B1|⛈️|a storm warning on the lake
+heat warning|hőségriasztás|HÍT VORNING|B1|🥵|a heat warning for Budapest
+high pressure|magasnyomás|HÁJ PRESER|B2|🌞|an area of high pressure
+low pressure|alacsony nyomás|LÓ PRESER|B2|🌧️|low pressure brings rain
+cold front|hidegfront|KÓLD FRANT|B2|🥶|A cold front is coming.
+warm front|melegfront|VORM FRANT|B2|🌡️|a warm front from the south
+wind chill|hőérzet (szél miatt)|VIND CSIL|C1|🌬️|With the wind chill, it feels like -10.
+UV index|UV-index|JÚ VÍ INDEKSZ|B2|☀️|The UV index is high today.
+pollen count|pollenszám|POLÖN KAUNT|B2|🌼|a high pollen count
+rainfall|csapadék (eső)|RÉJNFÓL|B2|🌧️|heavy rainfall
+snowfall|havazás|SZNÓFÓL|B1|❄️|a heavy snowfall
+sunshine hours|napsütéses órák|SZANSÁJN AUERZ|B2|🌞|ten hours of sunshine
+record temperature|rekordhőmérséklet|REKORD TEMPRÖCSER|B2|🌡️|a new record temperature
+above average|átlag feletti|ÖBAV EVÖRIDZS|B1|📈|above average temperatures
+It's pouring.|Ömlik az eső.|ITSZ PORING|B1|🌧️|Take an umbrella, it's pouring.
+It's drizzling.|Szemerkél.|ITSZ DRIZLING|B1|🌦️|It's only drizzling.
+raining cats and dogs|esik, mintha dézsából öntenék|RÉJNING KETSZ END DOGZ|B2|🐱|It's raining cats and dogs!
+a nip in the air|csípős a levegő|Ö NIP IN DZI ER|C1|🥶|There's a nip in the air.
+clear skies|tiszta égbolt|KLÍR SZKÁJZ|A2|🌌|clear skies tonight
+cloudless sky|felhőtlen ég|KLAUDLESZ SZKÁJ|B1|☀️|a cloudless sky
+grey skies|szürke ég|GRÉJ SZKÁJZ|A2|☁️|grey skies all day
+scattered showers|szórványos zápor|SZKETERD SAUERZ|B2|🌦️|scattered showers in the afternoon
+heavy showers|heves záporok|HEVI SAUERZ|B1|🌧️|heavy showers later
+sunny intervals|napos időszakok|SZANI INTÖRVÖLZ|B2|🌤️|cloud with sunny intervals
+patchy fog|foltokban köd|PECSI FOG|B2|🌫️|patchy fog in the morning
+freezing fog|zúzmarás köd|FRÍZING FOG|B2|🌫️|Freezing fog makes roads icy.
+ground frost|talajmenti fagy|GRAUND FROSZT|C1|❄️|a ground frost overnight
+hard frost|erős fagy|HÁRD FROSZT|B2|🧊|a hard frost
+light breeze|gyenge szellő|LÁJT BRÍZ|A2|🍃|a light breeze
+strong winds|erős szél|SZTRONG VINDZ|A2|💨|strong winds tonight
+gale-force winds|viharos szél|GÉJL FORSZ VINDZ|C1|🌪️|gale-force winds on the coast
+thunder and lightning|mennydörgés és villámlás|THANDER END LÁJTNING|A2|⛈️|thunder and lightning all night
+flash flood|villámárvíz|FLES FLAD|B2|🌊|a flash flood in the valley
+hailstorm|jégeső|HÉJLSZTORM|B1|🧊|a sudden hailstorm
+sandstorm|homokvihar|SZENDSZTORM|B1|🏜️|a sandstorm in the desert
+snowstorm|hóvihar|SZNÓSZTORM|A2|🌨️|a big snowstorm
+ice storm|ónos eső (vihar)|ÁJSZ SZTORM|B2|🧊|an ice storm
+freak weather|szélsőséges időjárás|FRÍK VEDZER|C1|🌀|freak weather in June
+mild winter|enyhe tél|MÁJLD VINTER|B1|🌤️|a mild winter
+harsh winter|kemény tél|HÁRS VINTER|B2|❄️|a harsh winter
+weatherman|meteorológus (tévés)|VEDZERMEN|B1|📺|The weatherman said rain.
+rain gauge|csapadékmérő|RÉJN GÉJDZS|C1|🌧️|Check the rain gauge.
+weathervane|szélkakas|VEDZERVÉJN|C1|🐓|a weathervane on the roof
 `;

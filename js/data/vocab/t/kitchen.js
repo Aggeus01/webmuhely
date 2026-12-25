@@ -175,4 +175,51 @@ cupboard|szekrény (konyhai)|KABÖRD|A2|🗄️|cups in the cupboard
 drawer|fiók|DRÓER|A2|🗃️|knives in the drawer
 worktop|munkalap|VÖRKTOP|B2|🔲|a granite worktop
 extractor fan|páraelszívó|IKSZTREKTER FEN|B2|🌀|Turn on the extractor fan.
+chopsticks|evőpálcika|CSOPSZTIKSZ|A2|🥢|Can you eat with chopsticks?
+soup bowl|levesestál|SZÚP BÓL|A2|🥣|a soup bowl
+salad bowl|salátástál|SZELÖD BÓL|A2|🥗|a wooden salad bowl
+serving dish|tálaló tál|SZÖRVING DIS|B1|🍽️|Put it in a serving dish.
+gravy boat|szószos csésze|GRÉJVI BÓT|C1|🫖|Pass the gravy boat.
+butter dish|vajtartó|BATER DIS|B1|🧈|the butter dish
+sugar bowl|cukortartó|SUGER BÓL|A2|🍬|the sugar bowl
+milk jug|tejkiöntő|MILK DZSAG|B1|🥛|a small milk jug
+egg cup|tojástartó|EG KAP|A2|🥚|a boiled egg in an egg cup
+salt cellar|sótartó|SZÓLT SZELER|B2|🧂|Pass the salt cellar.
+pepper mill|borsőrlő|PEPER MIL|B1|🌶️|a wooden pepper mill
+bread bin|kenyértartó|BRED BIN|B1|🍞|bread in the bread bin
+bread knife|kenyérvágó kés|BRED NÁJF|A2|🔪|Use the bread knife.
+carving knife|szeletelőkés|KÁRVING NÁJF|B2|🔪|a sharp carving knife
+knife block|késtartó|NÁJF BLOK|B1|🔪|knives in the knife block
+kitchen scissors|konyhai olló|KICSIN SZIZERZ|A2|✂️|Cut it with kitchen scissors.
+can opener|konzervnyitó|KEN ÓPÖNER|A2|🥫|Where's the can opener?
+potato masher|krumplitörő|PÖTÉJTÓ MESER|B1|🥔|Use a potato masher.
+lemon squeezer|citromfacsaró|LEMÖN SZKVÍZER|B1|🍋|a lemon squeezer
+salad spinner|salátacentrifuga|SZELÖD SZPINER|B2|🥬|Dry the lettuce in a salad spinner.
+ice cube tray|jégkockatartó|ÁJSZ KJÚB TRÉJ|A2|🧊|Fill the ice cube tray.
+piping bag|habzsák|PÁJPING BEG|B2|🎂|Decorate with a piping bag.
+cake tin|tortaforma|KÉJK TIN|B1|🎂|Grease the cake tin.
+muffin tray|muffinsütő|MAFIN TRÉJ|B1|🧁|a 12-hole muffin tray
+loaf tin|kenyérsütő forma|LÓF TIN|B2|🍞|Bake it in a loaf tin.
+pie dish|pitesütő|PÁJ DIS|B1|🥧|a glass pie dish
+roasting tin|sütőtál|RÓSZTING TIN|B2|🍗|Put the chicken in a roasting tin.
+steamer|pároló|SZTÍMER|B1|♨️|vegetables in the steamer
+pressure cooker|kukta|PRESER KUKER|B1|🍲|cook beans in a pressure cooker
+slow cooker|lassúfőző|SZLÓ KUKER|B1|🥘|a stew in the slow cooker
+air fryer|forrólevegős sütő|ER FRÁJER|A2|🍟|chips in the air fryer
+rice cooker|rizsfőző|RÁJSZ KUKER|A2|🍚|a rice cooker
+deep fryer|olajsütő|DÍP FRÁJER|B1|🍤|a deep fryer
+waffle maker|gofrisütő|VOFL MÉJKER|A2|🧇|a waffle maker
+sandwich toaster|szendvicssütő|SZENVICS TÓSZTER|A2|🥪|a sandwich toaster
+juicer|gyümölcscentrifuga|DZSÚSZER|B1|🧃|fresh juice from the juicer
+kitchen scales|konyhai mérleg|KICSIN SZKÉJLZ|A2|⚖️|digital kitchen scales
+egg timer|tojásidőzítő|EG TÁJMER|B1|⏳|Set the egg timer.
+dish rack|edényszárító|DIS REK|B1|🍽️|Put the plates in the dish rack.
+draining board|csepegtető|DRÉJNING BORD|B2|🚰|cups on the draining board
+scouring pad|súrolószivacs|SZKAURING PED|B2|🧽|a scouring pad for pans
+washing-up bowl|mosogatótál|VOSING AP BÓL|B1|🥣|Fill the washing-up bowl.
+rubber gloves|gumikesztyű|RABER GLAVZ|A2|🧤|Wear rubber gloves.
+cutlery drawer|evőeszközfiók|KATLÖRI DRÓER|B1|🍴|forks in the cutlery drawer
+spice rack|fűszertartó|SZPÁJSZ REK|B1|🌶️|a wooden spice rack
+wine rack|bortartó|VÁJN REK|B1|🍷|a wine rack
+fridge magnet|hűtőmágnes|FRIDZS MEGNIT|A2|🧲|a fridge magnet from Paris
 `;

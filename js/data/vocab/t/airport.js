@@ -79,4 +79,36 @@ emergency landing|kényszerleszállás|IMÖRDZSÖNSZI LENDING|B2|🛬|The plane 
 overhead locker|felső csomagtartó|ÓVERHED LOKER|B1|🧳|Put your bag in the overhead locker.
 red-eye flight|éjszakai járat|RED ÁJ FLÁJT|C1|😴|I took the red-eye flight.
 terminal|terminál|TÖRMINÖL|A2|🏢|Terminal 2B
+departures board|indulási tábla|DIPÁRCSERZ BORD|A2|🛫|Check the departures board.
+arrivals board|érkezési tábla|ÖRÁJVÖLZ BORD|A2|🛬|Check the arrivals board.
+gate number|kapuszám|GÉJT NAMBER|A2|🚪|What's the gate number?
+last call|utolsó hívás|LÁSZT KÓL|B1|📢|This is the last call for flight BA 201.
+boarding time|beszállás ideje|BORDING TÁJM|A2|⏰|Boarding time is 9:30.
+flight number|járatszám|FLÁJT NAMBER|A2|✈️|What's your flight number?
+delayed|késik|DILÉJD|A2|⏳|Our flight is delayed.
+diverted|eltérítették (más reptérre)|DÁJVÖRTID|B2|↪️|The plane was diverted to Vienna.
+bag drop|poggyászleadás|BEG DROP|B1|🧳|Leave your case at bag drop.
+lost luggage|elveszett poggyász|LOSZT LAGIDZS|A2|🧳|Report it at lost luggage.
+baggage tag|poggyászcímke|BEGIDZS TEG|B1|🏷️|Put a baggage tag on your case.
+liquids bag|folyadékos tasak|LIKVIDZ BEG|B1|🧴|Put your liquids bag in the tray.
+body scanner|testszkenner|BODI SZKENER|B1|🧍|Walk through the body scanner.
+metal detector|fémdetektor|METL DITEKTER|B1|🔔|The metal detector beeped.
+sniffer dog|szimatoló kutya|SZNIFER DOG|B2|🐕|a sniffer dog at customs
+customs officer|vámtiszt|KASZTÖMZ OFISZER|B1|🛃|The customs officer checked my bag.
+landing card|érkezési kártya|LENDING KÁRD|B2|📝|Fill in the landing card.
+e-gate|automata útlevélkapu|Í GÉJT|B2|🛂|Use the e-gates.
+moving walkway|mozgójárda|MÚVING VÓKVÉJ|B1|🚶|Stand on the moving walkway.
+shuttle bus|transzferbusz|SATL BASZ|A2|🚌|a free shuttle bus
+airport transfer|reptéri transzfer|ERPORT TRENSZFÖR|B1|🚐|Book an airport transfer.
+lounge|váróterem (VIP)|LAUNDZS|B1|🛋️|the business lounge
+business class|business osztály|BIZNISZ KLÁSZ|A2|💺|We flew business class.
+economy class|turistaosztály|IKONÖMI KLÁSZ|A2|💺|an economy class ticket
+first class|első osztály|FÖRSZT KLÁSZ|A2|🥂|a first class seat
+flight attendant|légiutas-kísérő|FLÁJT ÖTENDÖNT|A2|👩‍✈️|Ask the flight attendant.
+seatbelt sign|biztonsági öv jelzés|SZÍTBELT SZÁJN|B1|💡|The seatbelt sign is on.
+tray table|lehajtható asztalka|TRÉJ TÉJBL|B1|🍽️|Put your tray table up.
+life jacket|mentőmellény|LÁJF DZSEKIT|A2|🦺|Your life jacket is under the seat.
+emergency exit|vészkijárat|IMÖRDZSÖNSZI EKSZIT|A2|🚪|the nearest emergency exit
+touchdown|földet érés|TACSDAUN|B2|🛬|a smooth touchdown
+jet bridge|utashíd|DZSET BRIDZS|C1|🌉|walk down the jet bridge
 `;
