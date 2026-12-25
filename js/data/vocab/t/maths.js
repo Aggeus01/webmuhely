@@ -99,4 +99,7 @@ negative number|negatív szám|NEGÖTIV NAMBER|B1|➖|-5 is a negative number.
 infinity|végtelen|INFINITI|B2|♾️|to infinity
 solve|megold|SZOLV|A2|🧩|Solve the equation.
 theorem|tétel|THÍÖRÖM|C1|📜|Pythagoras' theorem
+Two plus two equals four.|Kettő meg kettő az négy.|TÚ PLASZ TÚ ÍKVÖLZ FOR|A1|➕|Two plus two equals four.
+I'm hopeless at maths.|Reménytelen vagyok matekból.|ÁJM HÓPLESZ ET METSZ|B1|🔢|I'm hopeless at maths.
+Let's work it out.|Számoljuk ki.|LETSZ VÖRK IT AUT|B1|🧮|How much each? Let's work it out.
 `;

@@ -418,4 +418,13 @@ goose|liba (hús)|GÚSZ|B1|🪿|roast goose
 quail|fürj|KVÉJL|C1|🥚|quail eggs
 rabbit|nyúl (hús)|REBIT|B1|🐇|rabbit stew
 game|vadhús|GÉJM|C1|🦌|game in autumn
+I'm starving!|Éhen halok!|ÁJM SZTÁRVING|A2|😋|When's dinner? I'm starving!
+This tastes delicious.|Ez nagyon finom.|DZSISZ TÉJSZTSZ DILISÖSZ|A2|😋|This tastes delicious!
+I'm on a diet.|Diétázom.|ÁJM ON Ö DÁJÖT|A2|🥗|No cake for me, I'm on a diet.
+Help yourself!|Szolgáld ki magad!|HELP JORSZELF|A2|🍽️|There's plenty of food. Help yourself!
+I can't eat another bite.|Egy falatot sem tudok többet enni.|ÁJ KÁNT ÍT ÖNADZSER BÁJT|B1|🤰|I can't eat another bite.
+It's a bit too salty.|Kicsit túl sós.|ITSZ Ö BIT TÚ SZÓLTI|A2|🧂|The soup is a bit too salty.
+My mouth is watering.|Összefut a nyál a számban.|MÁJ MAUTH IZ VÓTERING|B2|🤤|That smells amazing, my mouth is watering.
+I've got a sweet tooth.|Édesszájú vagyok.|ÁJV GOT Ö SZVÍT TÚTH|B2|🍰|I've got a sweet tooth.
+Shall we get a takeaway tonight?|Rendeljünk ma este kaját?|SEL VÍ GET Ö TÉJKÖVÉJ TÖNÁJT|B1|🥡|I'm too tired to cook. Shall we get a takeaway tonight?
 `;

@@ -298,4 +298,10 @@ sapling|facsemete|SZEPLING|C1|🌱|plant a sapling
 stump|tönk, fatönk|SZTAMP|B2|🪵|a tree stump
 sap|nedv (fáé)|SZEP|C1|💧|maple sap
 resin|gyanta|REZIN|C1|🟠|pine resin
+Let's go for a walk in the woods.|Menjünk sétálni az erdőbe.|LETSZ GÓ FOR Ö VÓK IN DZSÖ VUDZ|A2|🌲|Let's go for a walk in the woods.
+The view from the top is breathtaking.|A kilátás a csúcsról lélegzetelállító.|DZSÖ VJÚ FROM DZSÖ TOP IZ BRETHTÉJKING|B2|🏔️|The view from the top is breathtaking.
+The leaves are turning red.|Pirosodnak a levelek.|DZSÖ LÍVZ ÁR TÖRNING RED|B1|🍁|In autumn the leaves are turning red.
+We got lost in the forest.|Eltévedtünk az erdőben.|VÍ GOT LOSZT IN DZSÖ FORISZT|A2|🌳|We got lost in the forest.
+It's off the beaten track.|Isten háta mögött van.|ITSZ OF DZSÖ BÍTN TREK|C1|🗺️|The village is off the beaten track.
+The lake is crystal clear.|A tó kristálytiszta.|DZSÖ LÉJK IZ KRISZTL KLÍR|B1|💎|The lake is crystal clear.
 `;

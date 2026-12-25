@@ -73,4 +73,9 @@ thrill|izgalom|THRIL|B2|🎢|the thrill of adventure
 torchlight|zseblámpafény|TORCSLÁJT|B1|🔦|We walked by torchlight.
 volcano|vulkán|VOLKÉJNÓ|A2|🌋|They climbed the volcano.
 wreck|roncs|REK|B2|⚓|They dived to the wreck.
+It was the adventure of a lifetime.|Életem kalandja volt.|IT VÖZ DZSI ÖDVENCSER OV Ö LÁJFTÁJM|B2|🌋|Climbing Kilimanjaro was the adventure of a lifetime.
+I'm up for a challenge.|Benne vagyok egy kihívásban.|ÁJM AP FOR Ö CSELINDZS|B2|💪|I'm up for a challenge.
+We set off at dawn.|Hajnalban indultunk.|VÍ SZET OF ET DÓN|B2|🌅|We set off at dawn.
+It was a close call.|Egy hajszálon múlt.|IT VÖZ Ö KLÓSZ KÓL|C1|😮‍💨|The car nearly hit us. It was a close call.
+We lived to tell the tale.|Túléltük, hogy elmeséljük.|VÍ LIVD TU TEL DZSÖ TÉJL|C1|📖|The storm was terrible, but we lived to tell the tale.
 `;

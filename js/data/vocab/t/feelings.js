@@ -230,4 +230,14 @@ skittish|ijedős|SZKITIS|C2|🐎|a skittish horse
 smitten|fülig szerelmes|SZMITN|C2|😍|He's completely smitten.
 vexed|bosszús|VEKSZT|C2|😠|a vexed question
 woebegone|bánatos|VÓBIGON|C2|😢|a woebegone expression
+I'm so happy for you!|Nagyon örülök neked!|ÁJM SZÓ HEPI FOR JÚ|A1|😊|You got the job? I'm so happy for you!
+I'm a bit nervous.|Kicsit ideges vagyok.|ÁJM Ö BIT NÖRVÖSZ|A2|😬|I'm a bit nervous about the exam.
+I'm fed up with this.|Elegem van ebből.|ÁJM FED AP VIDZS DZSISZ|B1|😤|I'm fed up with this weather.
+I'm over the moon.|Madarat lehetne velem fogatni.|ÁJM ÓVER DZSÖ MÚN|B2|🌙|I passed! I'm over the moon.
+I feel a bit down today.|Ma kicsit le vagyok törve.|ÁJ FÍL Ö BIT DAUN TUDÉJ|B1|😔|I feel a bit down today.
+That really gets on my nerves.|Ez nagyon az idegeimre megy.|DZSET RIÖLI GETSZ ON MÁJ NÖRVZ|B2|😠|That noise really gets on my nerves.
+I can't wait!|Alig várom!|ÁJ KÁNT VÉJT|A2|🤩|We're going to Paris tomorrow. I can't wait!
+I was scared to death.|Halálra rémültem.|ÁJ VÖZ SZKERD TU DETH|B2|😱|I was scared to death.
+I'm torn between the two.|Őrlődöm a kettő között.|ÁJM TORN BITVÍN DZSÖ TÚ|C1|⚖️|I'm torn between the two jobs.
+It breaks my heart.|Ez összetöri a szívem.|IT BRÉJKSZ MÁJ HÁRT|B2|💔|It breaks my heart to see him like this.
 `;

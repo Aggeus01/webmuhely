@@ -86,4 +86,8 @@ rooftop bar|tetőbár|RÚFTOP BÁR|B1|🍸|drinks at the rooftop bar
 star rating|csillagbesorolás|SZTÁR RÉJTING|B1|⭐|a four-star rating
 overbooking|túlfoglalás|ÓVERBUKING|C1|📕|They had problems with overbooking.
 tourist tax|idegenforgalmi adó|TURISZT TEKSZ|B1|💶|The tourist tax is extra.
+I have a reservation under the name Kovács.|Kovács névre foglaltam.|ÁJ HEV Ö REZERVÉJSÖN ANDER DZSÖ NÉJM KOVÁCS|A2|🏨|I have a reservation under the name Kovács.
+The air conditioning isn't working.|Nem működik a légkondi.|DZSI ER KÖNDISÖNING IZNT VÖRKING|B1|❄️|The air conditioning isn't working.
+Could I have a wake-up call at six?|Kérhetnék ébresztést hatra?|KUD ÁJ HEV Ö VÉJK AP KÓL ET SZIKSZ|B1|⏰|Could I have a wake-up call at six?
+Can you recommend a good restaurant nearby?|Tudna ajánlani egy jó éttermet a közelben?|KEN JÚ REKÖMEND Ö GUD RESZTRONT NÍRBÁJ|B1|🍽️|Can you recommend a good restaurant nearby?
 `;

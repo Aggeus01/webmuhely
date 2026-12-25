@@ -68,4 +68,8 @@ drag and drop|húzd és ejtsd|DREG END DROP|B1|🖱️|Drag and drop the file.
 zoom in|nagyít|ZÚM IN|A2|🔍|Zoom in to see it.
 toolbar|eszköztár|TÚLBÁR|B1|🧰|the toolbar at the top
 plug-in|bővítmény|PLAG IN|B2|🔌|Install the plug-in.
+My computer is really slow.|Nagyon lassú a gépem.|MÁJ KÖMPJÚTER IZ RIÖLI SZLÓ|A2|🐢|My computer is really slow.
+I accidentally deleted the file.|Véletlenül kitöröltem a fájlt.|ÁJ EKSZIDENTLI DILÍTID DZSÖ FÁJL|B1|🗑️|I accidentally deleted the file.
+Save it before you close it.|Mentsd el, mielőtt bezárod.|SZÉJV IT BIFOR JÚ KLÓZ IT|A2|💾|Save it before you close it.
+I think I've got a virus.|Azt hiszem, vírusos a gépem.|ÁJ THINK ÁJV GOT Ö VÁJRÖSZ|B1|🦠|I think I've got a virus.
 `;

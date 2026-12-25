@@ -63,4 +63,6 @@ main stage|nagyszínpad|MÉJN SZTÉJDZS|A2|🎤|the main stage
 moshpit|pogózó tömeg|MOSPIT|B2|🤘|He jumped into the moshpit.
 silent disco|csendes diszkó|SZÁJLÖNT DISZKÓ|B1|🎧|a silent disco
 sound check|hangpróba|SZAUND CSEK|B1|🔊|the sound check
+We camped at the festival.|A fesztiválon sátoroztunk.|VÍ KEMPT ET DZSÖ FESZTIVL|B1|⛺|We camped at the festival for four days.
+The headliner was amazing.|A fő fellépő elképesztő volt.|DZSÖ HEDLÁJNER VÖZ ÖMÉJZING|B2|🎤|The headliner was amazing.
 `;

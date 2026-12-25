@@ -65,4 +65,8 @@ inner tube|belső gumi|INER TJÚB|B1|⭕|a new inner tube
 mudguard|sárvédő|MADGÁRD|B2|🚲|My bike has no mudguards.
 racing bike|versenykerékpár|RÉJSZING BÁJK|A2|🚴|a fast racing bike
 Tour de France|Tour de France|TÚR DÖ FRÁNSZ|B1|🇫🇷|He watches the Tour de France.
+I cycle to work every day.|Minden nap biciklivel járok dolgozni.|ÁJ SZÁJKL TU VÖRK EVRI DÉJ|A2|🚴|I cycle to work every day.
+I've got a puncture.|Defektem van.|ÁJV GOT Ö PANKCSER|B1|🛞|I've got a puncture.
+Always wear a helmet.|Mindig viselj sisakot.|ÓLVÉJZ VER Ö HELMIT|A2|⛑️|Always wear a helmet.
+It's just like riding a bike.|Olyan, mint a biciklizés, nem lehet elfelejteni.|ITSZ DZSASZT LÁJK RÁJDING Ö BÁJK|B2|🚲|Don't worry, it's just like riding a bike.
 `;

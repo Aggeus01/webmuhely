@@ -175,4 +175,10 @@ truculent|harcias, durva|TRAKJULÖNT|C2|😤|a truculent teenager
 unflappable|rendíthetetlen|ANFLEPÖBL|C2|🧘|an unflappable pilot
 vivacious|életvidám|VIVÉJSÖSZ|C2|💃|a vivacious woman
 zealous|buzgó|ZELÖSZ|C2|🔥|a zealous supporter
+He's very easy-going.|Nagyon laza, könnyed ember.|HÍZ VERI ÍZI GÓING|B1|😎|He's very easy-going.
+She's a bit bossy.|Kicsit parancsolgató.|SÍZ Ö BIT BOSZI|B1|👑|She's a bit bossy.
+He's got a good sense of humour.|Jó a humorérzéke.|HÍZ GOT Ö GUD SZENSZ OV HJÚMER|B1|😂|He's got a good sense of humour.
+She wears her heart on her sleeve.|Nem rejti véka alá az érzéseit.|SÍ VERZ HER HÁRT ON HER SZLÍV|C2|❤️|She wears her heart on her sleeve.
+He's as stubborn as a mule.|Csökönyös, mint egy öszvér.|HÍZ EZ SZTABÖRN EZ Ö MJÚL|C1|🫏|He's as stubborn as a mule.
+She doesn't suffer fools gladly.|Nem tűri a butaságot.|SÍ DAZNT SZAFER FÚLZ GLEDLI|C2|🙄|She doesn't suffer fools gladly.
 `;

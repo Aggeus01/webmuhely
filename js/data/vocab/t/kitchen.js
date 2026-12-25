@@ -235,4 +235,12 @@ saucer|csészealj|SZÓSZER|B1|☕|a cup and saucer
 jug|kancsó|DZSAG|A2|🫗|a jug of water
 platter|tál (lapos)|PLETER|C1|🍽️|a cheese platter
 coaster|poháralátét|KÓSZTER|B2|🍺|Use a coaster.
+Can you pass the salt, please?|Ideadnád a sót?|KEN JÚ PÁSZ DZSÖ SZÓLT PLÍZ|A1|🧂|Can you pass the salt, please?
+Preheat the oven to 180 degrees.|Melegítsd elő a sütőt 180 fokra.|PRÍHÍT DZSI AVÖN TU EJTI DIGRÍZ|B1|🔥|Preheat the oven to 180 degrees.
+Something's burning!|Valami ég!|SZAMTHINGZ BÖRNING|A2|🔥|Something's burning! Check the oven.
+Let it simmer for ten minutes.|Főzd lassú tűzön tíz percig.|LET IT SZIMER FOR TEN MINITSZ|B2|🍲|Let it simmer for ten minutes.
+The milk has gone off.|Megromlott a tej.|DZSÖ MILK HEZ GON OF|B1|🥛|Don't drink that, the milk has gone off.
+Could you load the dishwasher?|Bepakolnád a mosogatógépet?|KUD JÚ LÓD DZSÖ DISVOSER|A2|🍽️|Could you load the dishwasher?
+Season to taste.|Ízlés szerint fűszerezd.|SZÍZN TU TÉJSZT|B2|🧂|Add salt and pepper. Season to taste.
+We've run out of eggs.|Elfogyott a tojás.|VÍV RAN AUT OV EGZ|A2|🥚|We've run out of eggs.
 `;

@@ -147,4 +147,9 @@ word of mouth|szájhagyomány (ajánlás)|VÖRD OV MAUTH|B2|🗣️|We grew by w
 cold calling|hideghívás|KÓLD KÓLING|C1|📞|I hate cold calling.
 sales pitch|értékesítési prezentáció|SZÉJLZ PICS|B2|🎤|a great sales pitch
 non-disclosure agreement|titoktartási szerződés|NON DISZKLÓZSER ÖGRÍMÖNT|C1|🤐|Sign a non-disclosure agreement.
+Let's get down to business.|Térjünk a lényegre.|LETSZ GET DAUN TU BIZNISZ|B2|💼|Right, let's get down to business.
+Business is booming.|Virágzik az üzlet.|BIZNISZ IZ BÚMING|B2|📈|Business is booming this year.
+We need to cut costs.|Csökkentenünk kell a költségeket.|VÍ NÍD TU KAT KOSZTSZ|B1|✂️|We need to cut costs.
+It's a win-win situation.|Mindkét félnek előnyös.|ITSZ Ö VIN VIN SZICSUÉJSÖN|B2|🤝|It's a win-win situation.
+They went out of business.|Csődbe mentek.|DZSÉJ VENT AUT OV BIZNISZ|B2|📉|The shop went out of business.
 `;

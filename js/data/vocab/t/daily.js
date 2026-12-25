@@ -164,4 +164,13 @@ load the dishwasher|bepakolja a mosogatógépet|LÓD DZÖ DISVOSER|B1|🍽️|Lo
 unload the dishwasher|kipakolja a mosogatógépet|ANLÓD DZÖ DISVOSER|B1|🍽️|Can you unload the dishwasher?
 get home|hazaér|GET HÓM|A2|🏠|I get home at six.
 scroll through social media|görgeti a közösségi médiát|SZKRÓL THRÚ SZÓSÖL MÍDIÖ|B1|📱|I scroll through social media in bed.
+I usually get up at seven.|Általában hétkor kelek.|ÁJ JÚZSUÖLI GET AP ET SZEVÖN|A1|⏰|I usually get up at seven.
+I'm not a morning person.|Nem vagyok reggeli típus.|ÁJM NOT Ö MORNING PÖRSZN|B1|😴|I'm not a morning person.
+I overslept this morning.|Ma reggel elaludtam.|ÁJ ÓVERSZLEPT DZSISZ MORNING|B1|🛌|I overslept this morning.
+I grab a coffee on the way to work.|Munkába menet veszek egy kávét.|ÁJ GREB Ö KOFI ON DZSÖ VÉJ TU VÖRK|B1|☕|I grab a coffee on the way to work.
+What time do you finish work?|Hánykor végzel a munkában?|VOT TÁJM DÚ JÚ FINIS VÖRK|A1|🕔|What time do you finish work?
+I'm absolutely shattered.|Teljesen ki vagyok merülve.|ÁJM EBSZÖLÚTLI SETERD|B2|😩|I'm absolutely shattered after today.
+I usually go to bed around midnight.|Általában éjfél körül fekszem le.|ÁJ JÚZSUÖLI GÓ TU BED ÖRAUND MIDNÁJT|A2|🌙|I usually go to bed around midnight.
+It's the same old routine.|Mindig ugyanaz a rutin.|ITSZ DZSÖ SZÉJM ÓLD RÚTÍN|B1|🔁|Work, home, sleep. It's the same old routine.
+I'm running a bit behind today.|Ma kicsit csúszásban vagyok.|ÁJM RANING Ö BIT BIHÁJND TUDÉJ|B2|🏃|Sorry, I'm running a bit behind today.
 `;

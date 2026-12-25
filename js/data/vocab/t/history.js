@@ -82,4 +82,7 @@ long|hosszú|LONG|A1|📜|a long history
 pharaoh|fáraó|FERÓ|B1|🏺|an Egyptian pharaoh
 archaeologist|régész|ÁRKIOLÖDZSISZT|B2|🏺|an archaeologist found it
 monarch|uralkodó|MONÖRK|B2|👑|the reigning monarch
+History repeats itself.|A történelem ismétli önmagát.|HISZTÖRI RIPÍTSZ ITSZELF|B2|🔁|History repeats itself.
+It happened centuries ago.|Évszázadokkal ezelőtt történt.|IT HEPÖND SZENCSÖRIZ ÖGÓ|B1|🏰|It happened centuries ago.
+The rest is history.|A többi már történelem.|DZSÖ REZSZT IZ HISZTÖRI|B2|📜|They met in Paris, and the rest is history.
 `;

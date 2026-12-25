@@ -66,4 +66,7 @@ bed|ágy|BED|A1|🛏️|Go to bed at ten.
 tea|tea|TÍ|A1|🍵|green tea
 milk|tej|MILK|A1|🥛|a glass of milk
 salad|saláta|SZELÖD|A1|🥗|I eat salad.
+I'm trying to live a healthier life.|Próbálok egészségesebben élni.|ÁJM TRÁJING TU LIV Ö HELTHIER LÁJF|B1|🥗|I'm trying to live a healthier life.
+Work-life balance is important to me.|Fontos nekem a munka és magánélet egyensúlya.|VÖRK LÁJF BELÖNSZ IZ IMPORTÖNT TU MÍ|B2|⚖️|Work-life balance is important to me.
+I'm a bit of a homebody.|Kicsit otthonülő vagyok.|ÁJM Ö BIT OV Ö HÓMBODI|C1|🏠|I'm a bit of a homebody.
 `;

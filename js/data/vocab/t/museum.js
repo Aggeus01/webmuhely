@@ -64,4 +64,7 @@ temporary exhibition|időszaki kiállítás|TEMPRÖRI EKSZIBISÖN|B2|📅|a temp
 permanent collection|állandó kiállítás|PÖRMÖNÖNT KÖLEKSÖN|B2|🖼️|the permanent collection
 tour group|turistacsoport|TÚR GRÚP|A2|👥|a tour group from Japan
 Do not touch|Ne nyúlj hozzá|DÚ NOT TACS|A2|🚫|Please do not touch the paintings.
+Is there an entrance fee?|Van belépődíj?|IZ DZSER ÖN ENTRÖNSZ FÍ|A2|🎟️|Is there an entrance fee?
+No photography allowed.|Fényképezni tilos.|NÓ FÖTOGRÖFI ÖLAUD|B1|📵|No photography allowed in the gallery.
+Can we have an audio guide?|Kaphatunk audioguide-ot?|KEN VÍ HEV ÖN ÓDIÓ GÁJD|B1|🎧|Can we have an audio guide in English?
 `;

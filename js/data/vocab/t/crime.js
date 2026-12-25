@@ -150,4 +150,13 @@ larceny|lopás (jogi)|LÁRSZÖNI|C2|🦹|petty larceny
 misdemeanour|vétség|MISZDIMÍNER|C2|📋|a minor misdemeanour
 recidivism|visszaesés (bűnözésbe)|RISZIDIVIZM|C2|🔁|high rates of recidivism
 subpoena|idézés (bírósági)|SZÖPÍNÖ|C2|📨|a subpoena to testify
+My wallet has been stolen.|Ellopták a pénztárcámat.|MÁJ VOLIT HEZ BÍN SZTÓLÖN|A2|👛|Help! My wallet has been stolen.
+I'd like to report a crime.|Bűncselekményt szeretnék bejelenteni.|ÁJD LÁJK TU RIPORT Ö KRÁJM|B1|👮|I'd like to report a crime.
+He was arrested for drink-driving.|Ittas vezetés miatt letartóztatták.|HÍ VÖZ ÖRESZTID FOR DRINK DRÁJVING|B2|🚓|He was arrested for drink-driving.
+The suspect denied everything.|A gyanúsított mindent tagadott.|DZSÖ SZASZPEKT DINÁJD EVRITHING|B2|🙅|The suspect denied everything.
+She was sentenced to five years.|Öt évre ítélték.|SÍ VÖZ SZENTÖNSZT TU FÁJV JÍRZ|B2|⚖️|She was sentenced to five years in prison.
+They got away with it.|Megúszták.|DZSÉJ GOT ÖVÉJ VIDZS IT|B2|🏃|The robbers got away with it.
+Crime doesn't pay.|A bűn nem kifizetődő.|KRÁJM DAZNT PÉJ|B2|💸|Remember, crime doesn't pay.
+He was caught red-handed.|Tetten érték.|HÍ VÖZ KÓT RED HENDID|C1|🔴|He was caught red-handed.
+The case is still unsolved.|Az ügy még mindig megoldatlan.|DZSÖ KÉJSZ IZ SZTIL ANSZOLVD|B2|🗂️|The case is still unsolved after ten years.
 `;

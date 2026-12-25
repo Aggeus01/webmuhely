@@ -67,4 +67,7 @@ power-up|bónusz (erősítés)|PAUER AP|B1|⚡|Collect the power-up.
 puzzle game|logikai játék|PAZL GÉJM|A2|🧩|I like puzzle games.
 side quest|mellékküldetés|SZÁJD KVESZT|B2|🗺️|I finished all the side quests.
 skin|külső (karakteré)|SZKIN|B1|👕|a new skin for my character
+I'm stuck on this level.|Elakadtam ezen a pályán.|ÁJM SZTAK ON DZSISZ LEVL|B1|🎮|I'm stuck on this level.
+He plays video games all night.|Egész éjjel videójátékozik.|HÍ PLÉJZ VIDIÓ GÉJMZ ÓL NÁJT|A2|🌙|He plays video games all night.
+Game over!|Vége a játéknak!|GÉJM ÓVER|A2|💀|Game over! Try again?
 `;

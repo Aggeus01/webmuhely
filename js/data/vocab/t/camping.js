@@ -64,4 +64,8 @@ penknife|zsebkés|PENNÁJF|B1|🔪|a penknife
 rucksack|hátizsák|RAKSZEK|A2|🎒|a heavy rucksack
 sleeping mat|polifoam|SZLÍPING MET|B1|🛏️|a sleeping mat
 tent pole|sátorrúd|TENT PÓL|B1|⛺|a broken tent pole
+Let's pitch the tent here.|Verjük fel itt a sátrat.|LETSZ PICS DZSÖ TENT HÍR|B1|⛺|Let's pitch the tent here.
+We sat around the campfire.|A tábortűz körül ültünk.|VÍ SZET ÖRAUND DZSÖ KEMPFÁJER|B1|🔥|We sat around the campfire singing.
+I got bitten by mosquitoes.|Összecsíptek a szúnyogok.|ÁJ GOT BITN BÁJ MÖSZKÍTÓZ|B1|🦟|I got bitten by mosquitoes all night.
+We're roughing it this weekend.|Ezen a hétvégén kényelem nélkül táborozunk.|VÍR RAFING IT DZSISZ VÍKEND|C1|🏕️|No hotel, we're roughing it this weekend.
 `;

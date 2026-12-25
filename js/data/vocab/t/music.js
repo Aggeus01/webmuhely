@@ -183,4 +183,11 @@ anthem|himnusz|ENTHÖM|B2|🎶|the national anthem
 hymn|egyházi ének|HIM|B2|⛪|We sang a hymn.
 venue|helyszín|VENJÚ|B2|🏟️|a concert venue
 bridge|átvezető (dalban)|BRIDZS|C1|🌉|the bridge of the song
+Can you turn the music down?|Le tudnád halkítani a zenét?|KEN JÚ TÖRN DZSÖ MJÚZIK DAUN|A2|🔉|Can you turn the music down? I'm studying.
+This song is so catchy.|Ez a dal nagyon fülbemászó.|DZSISZ SZONG IZ SZÓ KECSI|B1|🎵|This song is so catchy.
+I can't get this song out of my head.|Nem tudom kiverni a fejemből ezt a dalt.|ÁJ KÁNT GET DZSISZ SZONG AUT OV MÁJ HED|B2|🔁|I can't get this song out of my head.
+She has a beautiful voice.|Gyönyörű hangja van.|SÍ HEZ Ö BJÚTIFUL VOJSZ|A2|🎤|She has a beautiful voice.
+He plays by ear.|Hallás után játszik.|HÍ PLÉJZ BÁJ ÍR|C1|👂|He can't read music, he plays by ear.
+The concert was sold out.|A koncert teltházas volt.|DZSÖ KONSZERT VÖZ SZÓLD AUT|B1|🎫|The concert was sold out.
+She's tone-deaf.|Botfülű.|SÍZ TÓN DEF|C1|🙉|Don't ask her to sing, she's tone-deaf.
 `;

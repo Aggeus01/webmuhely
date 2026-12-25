@@ -76,4 +76,8 @@ testimonial|ajánlás (vásárlói)|TESZTIMÓNIÖL|C1|💬|customer testimonials
 viral|virális|VÁJRÖL|B2|📈|The advert went viral.
 unique selling point|egyedi előny|JUNÍK SZELING POJNT|C1|⭐|What's your unique selling point?
 word of mouth|szájreklám|VÖRD OV MAUTH|B2|🗣️|Most customers come by word of mouth.
+Don't be fooled by the adverts.|Ne hagyd, hogy a reklámok átverjenek.|DÓNT BÍ FÚLD BÁJ DZSI EDVÖRTSZ|B1|📺|Don't be fooled by the adverts.
+The ad campaign was a huge success.|A reklámkampány hatalmas siker volt.|DZSI ED KEMPÉJN VÖZ Ö HJÚDZS SZÖKSZESZ|B2|📣|The ad campaign was a huge success.
+They target young people.|Fiatalokat céloznak meg.|DZSÉJ TÁRGIT JANG PÍPL|B2|🎯|These adverts target young people.
+It's just a marketing gimmick.|Ez csak marketingfogás.|ITSZ DZSASZT Ö MÁRKITING GIMIK|C1|🎪|It's just a marketing gimmick.
 `;

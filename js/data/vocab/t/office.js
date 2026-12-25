@@ -63,4 +63,7 @@ phone|telefon|FÓN|A1|☎️|the office phone
 chair|szék|CSER|A1|🪑|an office chair
 table|asztal|TÉJBL|A1|🪑|a big table
 book|könyv|BUK|A1|📒|a notebook
+The printer's jammed again.|Megint papírelakadás van a nyomtatóban.|DZSÖ PRINTERZ DZSEMD ÖGEN|B2|🖨️|The printer's jammed again.
+I'll be in a meeting all afternoon.|Egész délután értekezleten leszek.|ÁJL BÍ IN Ö MÍTING ÓL ÁFTERNÚN|B1|👥|I'll be in a meeting all afternoon.
+Can you cc me on the email?|Tegyél be másolatba az e-mailben.|KEN JÚ SZÍ SZÍ MÍ ON DZSI ÍMÉJL|B2|📧|Can you cc me on the email?
 `;

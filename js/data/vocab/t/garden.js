@@ -147,4 +147,11 @@ thorn|tövis|THORN|B2|🌹|a rose thorn
 pollen|virágpor|POLÖN|B2|🐝|pollen allergy
 nectar|nektár|NEKTER|B2|🍯|Bees drink nectar.
 bud|bimbó|BAD|B2|🌱|buds in spring
+The grass needs cutting.|Le kell nyírni a füvet.|DZSÖ GRÁSZ NÍDZ KATING|B1|🌱|The grass needs cutting again.
+I water the plants every evening.|Minden este meglocsolom a növényeket.|ÁJ VÓTER DZSÖ PLÁNTSZ EVRI ÍVNING|A2|🚿|I water the plants every evening.
+She's got green fingers.|Jó kezű kertész.|SÍZ GOT GRÍN FINGERZ|C1|🌿|Her garden is beautiful, she's got green fingers.
+The roses are in full bloom.|A rózsák teljes pompájukban virágoznak.|DZSÖ RÓZIZ ÁR IN FUL BLÚM|B2|🌹|In June the roses are in full bloom.
+Slugs have eaten all my lettuce.|A csigák megették az összes salátámat.|SZLAGZ HEV ÍTN ÓL MÁJ LETISZ|B2|🐌|Slugs have eaten all my lettuce.
+We grow our own vegetables.|Saját zöldséget termesztünk.|VÍ GRÓ ÁUER ÓN VEDZSTÖBLZ|B1|🥕|We grow our own vegetables.
+I spent the morning weeding.|A délelőttöt gyomlálással töltöttem.|ÁJ SZPENT DZSÖ MORNING VÍDING|B2|🌿|I spent the morning weeding.
 `;

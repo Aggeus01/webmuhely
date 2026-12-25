@@ -68,4 +68,7 @@ sprained ankle|kificamodott boka|SZPRÉJND ENKL|B1|🦶|I have a sprained ankle.
 sunstroke|napszúrás|SZANSZTRÓK|B1|☀️|He got sunstroke.
 wheelchair|kerekesszék|VÍLCSER|A2|♿|He's in a wheelchair.
 X-ray|röntgen|EKSZ RÉJ|A2|🩻|You need an X-ray.
+I think I've broken my wrist.|Azt hiszem, eltört a csuklóm.|ÁJ THINK ÁJV BRÓKÖN MÁJ RISZT|B1|🦴|I fell and I think I've broken my wrist.
+It's just a scratch.|Csak egy karcolás.|ITSZ DZSASZT Ö SZKRECS|A2|🩹|Don't worry, it's just a scratch.
+He's out of action for a month.|Egy hónapig harcképtelen.|HÍZ AUT OV EKSÖN FOR Ö MANTH|C1|🤕|After the accident, he's out of action for a month.
 `;

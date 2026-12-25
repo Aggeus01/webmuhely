@@ -114,4 +114,13 @@ lane|sáv|LÉJN|A2|🛣️|Change lanes carefully.
 fast lane|belső (gyors) sáv|FÁSZT LÉJN|B1|🏎️|Don't stay in the fast lane.
 junction|kereszteződés|DZSANKSÖN|B1|✖️|Turn left at the next junction.
 hairpin bend|hajtűkanyar|HERPIN BEND|C1|〽️|a mountain road with hairpin bends
+Fasten your seatbelt.|Kösd be a biztonsági övet.|FÁSZN JOR SZÍTBELT|A2|🚗|Fasten your seatbelt, please.
+Can you give me a lift?|El tudnál vinni?|KEN JÚ GIV MÍ Ö LIFT|A2|🚙|Can you give me a lift to the station?
+We're stuck in a traffic jam.|Dugóban ragadtunk.|VÍR SZTAK IN Ö TREFIK DZSEM|B1|🚦|We're stuck in a traffic jam.
+I got a parking ticket.|Parkolási bírságot kaptam.|ÁJ GOT Ö PÁRKING TIKIT|B1|🎫|I got a parking ticket.
+Slow down, you're going too fast.|Lassíts, túl gyorsan mész.|SZLÓ DAUN JOR GÓING TÚ FÁSZT|A2|🐢|Slow down, you're going too fast.
+We need to fill up the tank.|Tankolnunk kell.|VÍ NÍD TU FIL AP DZSÖ TENK|B1|⛽|We need to fill up the tank.
+I passed my driving test first time.|Elsőre átmentem a jogsivizsgán.|ÁJ PÁSZT MÁJ DRÁJVING TESZT FÖRSZT TÁJM|B1|🎉|I passed my driving test first time.
+The car broke down on the motorway.|Lerobbant az autó az autópályán.|DZSÖ KÁR BRÓK DAUN ON DZSÖ MÓTERVÉJ|B1|🚧|The car broke down on the motorway.
+He was pulled over for speeding.|Gyorshajtásért megállították.|HÍ VÖZ PULD ÓVER FOR SZPÍDING|B2|🚓|He was pulled over for speeding.
 `;

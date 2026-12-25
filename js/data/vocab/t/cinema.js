@@ -71,4 +71,9 @@ big|nagy|BIG|A1|🎬|a big screen
 night|este|NÁJT|A1|🌙|a film night
 prequel|előzményfilm|PRÍKVÖL|B2|⏮️|a prequel to the series
 usher|jegyszedő|ASER|C1|🔦|The usher showed us to our seats.
+What's on at the cinema?|Mi megy a moziban?|VOTSZ ON ET DZSÖ SZINÖMÖ|A2|🎬|What's on at the cinema tonight?
+No spoilers, please!|Ne lőjétek le a poént!|NÓ SZPOJLERZ PLÍZ|B1|🤐|I haven't seen it yet. No spoilers, please!
+It's based on a true story.|Igaz történeten alapul.|ITSZ BÉJSZT ON Ö TRÚ SZTORI|B1|🎞️|The film is based on a true story.
+The ending was a bit predictable.|A vége kicsit kiszámítható volt.|DZSI ENDING VÖZ Ö BIT PRIDIKTÖBL|B2|🥱|The ending was a bit predictable.
+It had me on the edge of my seat.|Végig izgultam.|IT HED MÍ ON DZSI EDZS OV MÁJ SZÍT|C1|😰|The thriller had me on the edge of my seat.
 `;

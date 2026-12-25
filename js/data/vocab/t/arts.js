@@ -87,4 +87,8 @@ sketch|vázlat|SZKECS|B1|✏️|a quick sketch
 still life|csendélet|SZTIL LÁJF|B2|🍎|a still life of fruit
 watercolour|akvarell|VÓTERKALÖR|B1|💧|a watercolour painting
 exhibit|kiállítási tárgy|IGZIBIT|B2|🖼️|Don't touch the exhibits.
+I'm not really into modern art.|Nem igazán szeretem a modern művészetet.|ÁJM NOT RIÖLI INTU MODERN ÁRT|B1|🖼️|I'm not really into modern art.
+The exhibition opens next week.|Jövő héten nyílik a kiállítás.|DZSI EKSZIBISÖN ÓPÖNZ NEKSZT VÍK|B1|🏛️|The exhibition opens next week.
+It's a matter of taste.|Ízlés kérdése.|ITSZ Ö METER OV TÉJSZT|B2|🎨|I don't like it, but it's a matter of taste.
+Beauty is in the eye of the beholder.|A szépség a szemlélő szemében van.|BJÚTI IZ IN DZSI ÁJ OV DZSÖ BIHÓLDER|C1|👁️|Beauty is in the eye of the beholder.
 `;

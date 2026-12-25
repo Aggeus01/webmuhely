@@ -70,4 +70,8 @@ sandbag|homokzsák|SZENDBEG|B2|🧱|They put sandbags by the door.
 tremor|rengés|TREMER|C1|〰️|We felt a small tremor.
 typhoon|tájfun|TÁJFÚN|B2|🌀|A typhoon hit Japan.
 victim|áldozat|VIKTIM|B1|🙏|the victims of the flood
+The earthquake destroyed the town.|A földrengés elpusztította a várost.|DZSI ÖRTHKVÉJK DISZTROJD DZSÖ TAUN|B1|🏚️|The earthquake destroyed the town.
+Thousands were left homeless.|Ezrek maradtak fedél nélkül.|THAUZÖNDZ VÖR LEFT HÓMLESZ|B2|🏕️|After the flood, thousands were left homeless.
+The area was evacuated.|Kiürítették a területet.|DZSI ERIÖ VÖZ IVEKJUÉJTID|B2|🚨|The area was evacuated before the hurricane.
+Aid is on its way.|Úton van a segély.|ÉJD IZ ON ITSZ VÉJ|B2|📦|Aid is on its way to the victims.
 `;

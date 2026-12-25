@@ -64,4 +64,7 @@ mouse|egér|MAUSZ|A1|🐭|a small mouse
 dog walker|kutyasétáltató|DOG VÓKER|B1|🐕|We pay a dog walker.
 cat flap|macskaajtó|KET FLEP|B1|🐈|The cat uses the cat flap.
 guinea pig cage|tengerimalac-ketrec|GINI PIG KÉJDZS|A2|🐹|Clean the guinea pig cage.
+Who's going to walk the dog?|Ki viszi le a kutyát?|HÚZ GÓING TU VÓK DZSÖ DOG|A2|🐕|Who's going to walk the dog?
+The cat scratched me.|Megkarmolt a macska.|DZSÖ KET SZKRECST MÍ|A2|🐈|The cat scratched me.
+He's house-trained.|Szobatiszta.|HÍZ HAUSZ TRÉJND|C1|🐶|Don't worry, the puppy is house-trained.
 `;

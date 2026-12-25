@@ -64,4 +64,7 @@ on|be (bekapcsolva)|ON|A1|🔛|Turn it on.
 oil|olaj|OJL|A1|🛢️|We use oil.
 car|autó|KÁR|A1|🚗|an electric car
 heater|fűtőtest|HÍTER|A1|♨️|Turn on the heater.
+Turn off the lights when you leave.|Kapcsold le a villanyt, amikor kimész.|TÖRN OF DZSÖ LÁJTSZ VEN JÚ LÍV|A2|💡|Turn off the lights when you leave.
+Our energy bills have doubled.|Megduplázódott az energiaszámlánk.|ÁUER ENÖRDZSI BILZ HEV DABLD|B2|💸|Our energy bills have doubled.
+We've had solar panels installed.|Napelemeket szereltettünk fel.|VÍV HED SZÓLER PENLZ INSZTÓLD|B2|☀️|We've had solar panels installed.
 `;

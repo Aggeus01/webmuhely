@@ -124,4 +124,12 @@ cryptocurrency|kriptovaluta|KRIPTÓKARÖNSZI|B2|🪙|invest in cryptocurrency
 bitcoin|bitcoin|BITKOJN|B1|₿|the price of bitcoin
 tax evasion|adócsalás|TEKSZ IVÉJZSÖN|C1|🚨|jailed for tax evasion
 monetary|monetáris|MANITÖRI|C1|💶|monetary policy
+Prices have gone up a lot.|Nagyon felmentek az árak.|PRÁJSZIZ HEV GON AP Ö LOT|A2|📈|Prices have gone up a lot this year.
+The economy is in recession.|A gazdaság recesszióban van.|DZSI IKONÖMI IZ IN RISZESÖN|B2|📉|The economy is in recession.
+Unemployment is rising.|Nő a munkanélküliség.|ANIMPLOJMÖNT IZ RÁJZING|B1|📈|Unemployment is rising again.
+The cost of living is very high.|Nagyon magasak a megélhetési költségek.|DZSÖ KOSZT OV LIVING IZ VERI HÁJ|B2|💸|The cost of living is very high here.
+The government raised taxes.|A kormány emelte az adókat.|DZSÖ GAVERNMÖNT RÉJZD TEKSZIZ|B1|🏛️|The government raised taxes.
+We're feeling the pinch.|Érezzük a szűkösséget.|VÍR FÍLING DZSÖ PINCS|C1|🤏|With prices rising, we're feeling the pinch.
+The market is booming.|A piac fellendülőben van.|DZSÖ MÁRKIT IZ BÚMING|B2|🚀|The housing market is booming.
+Wages haven't kept up with inflation.|A bérek nem követték az inflációt.|VÉJDZSIZ HEVNT KEPT AP VIDZS INFLÉJSÖN|C1|📊|Wages haven't kept up with inflation.
 `;

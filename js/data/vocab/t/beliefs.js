@@ -77,4 +77,8 @@ reincarnation|reinkarnáció|RÍINKÁRNÉJSÖN|B2|♻️|Do you believe in reinc
 sacred|szent|SZÉJKRID|B2|🕊️|a sacred place
 sermon|prédikáció|SZÖRMÖN|B2|⛪|a long sermon
 Sikh|szikh|SZÍK|B2|🙏|a Sikh temple
+Do you believe in ghosts?|Hiszel a szellemekben?|DÚ JÚ BILÍV IN GÓSZTSZ|A2|👻|Do you believe in ghosts?
+I'm not religious.|Nem vagyok vallásos.|ÁJM NOT RILIDZSÖSZ|B1|🙏|I'm not religious, but I respect it.
+Everyone is entitled to their opinion.|Mindenkinek joga van a saját véleményéhez.|EVRIVAN IZ INTÁJTLD TU DZSER ÖPINJÖN|B2|🗣️|Everyone is entitled to their opinion.
+I'm not superstitious.|Nem vagyok babonás.|ÁJM NOT SZÚPERSZTISÖSZ|B2|🐈‍⬛|I'm not superstitious, but I don't walk under ladders.
 `;

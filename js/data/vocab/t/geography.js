@@ -68,4 +68,7 @@ coastline|partvonal|KÓSZTLÁJN|B1|🏖️|a rocky coastline
 lowland|alföld|LÓLÖND|B2|🌾|lowland areas
 highlands|felföld|HÁJLÖNDZ|B2|⛰️|the Scottish Highlands
 the Equator|az Egyenlítő|DZI IKVÉJTER|B1|🌍|near the Equator
+Hungary is a landlocked country.|Magyarország tengerparttal nem rendelkező ország.|HANGÖRI IZ Ö LENDLOKT KANTRI|B2|🇭🇺|Hungary is a landlocked country.
+The Danube flows through Budapest.|A Duna átfolyik Budapesten.|DZSÖ DENJÚB FLÓZ THRÚ BUDÖPEST|A2|🏞️|The Danube flows through Budapest.
+It's in the north of the country.|Az ország északi részén van.|ITSZ IN DZSÖ NORTH OV DZSÖ KANTRI|A2|🧭|Debrecen is in the east of the country.
 `;
