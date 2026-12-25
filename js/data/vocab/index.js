@@ -256,6 +256,18 @@ export const VOCAB_GROUPS = [
         { id: 'veterinary', name: 'Állatorvoslás', emoji: '🐾' },
         { id: 'diplomacy', name: 'Diplomácia, nemzetközi ügyek', emoji: '🌐' },
     ] },
+    { group: 'Hobbik részletesen', items: [
+        { id: 'sewing', name: 'Varrás, kötés', emoji: '🧵' },
+        { id: 'woodwork', name: 'Fafaragás, asztalosság', emoji: '🪚' },
+        { id: 'fishing', name: 'Horgászat', emoji: '🎣' },
+        { id: 'chess', name: 'Sakk, társasjátékok', emoji: '♟️' },
+        { id: 'baking', name: 'Sütés, cukrászat', emoji: '🧁' },
+        { id: 'wine', name: 'Bor, borkóstolás', emoji: '🍷' },
+        { id: 'coffee', name: 'Kávé, kávézó', emoji: '☕' },
+        { id: 'dance', name: 'Tánc', emoji: '💃' },
+        { id: 'horseriding', name: 'Lovaglás', emoji: '🐎' },
+        { id: 'mountaineering', name: 'Hegymászás, túrázás', emoji: '🧗' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
