@@ -219,4 +219,15 @@ regretful|sajnálkozó|RIGRETFUL|C1|😞|a regretful look
 despondent|csüggedt|DISZPONDÖNT|C1|😞|She grew despondent.
 dejected|levert|DIDZSEKTID|C1|😔|He looked dejected.
 grief-stricken|gyászba borult|GRÍF SZTRIKÖN|C1|🖤|a grief-stricken family
+disgruntled|elégedetlen, morcos|DISZGRANTLD|C2|😒|disgruntled employees
+lugubrious|gyászos, komor|LUGÚBRIÖSZ|C2|😔|a lugubrious face
+morose|mogorva|MÖRÓSZ|C2|😑|a morose teenager
+petulant|duzzogó|PECSULÖNT|C2|😤|a petulant child
+querulous|panaszkodó|KVERULÖSZ|C2|😩|a querulous voice
+rapturous|elragadtatott|REPCSERÖSZ|C2|🤩|rapturous applause
+sanguine|derűlátó|SZENGVIN|C2|🌞|He is sanguine about the future.
+skittish|ijedős|SZKITIS|C2|🐎|a skittish horse
+smitten|fülig szerelmes|SZMITN|C2|😍|He's completely smitten.
+vexed|bosszús|VEKSZT|C2|😠|a vexed question
+woebegone|bánatos|VÓBIGON|C2|😢|a woebegone expression
 `;
