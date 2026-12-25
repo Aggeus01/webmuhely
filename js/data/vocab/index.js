@@ -710,6 +710,18 @@ export const VOCAB_GROUPS = [
         { id: 'phrasalfall', name: 'fall + elöljáró', emoji: '🍂' },
         { id: 'phrasalpull', name: 'pull + elöljáró', emoji: '🪢' },
     ] },
+    { group: 'Szóképzés: előtagok, utótagok', items: [
+        { id: 'prefixun', name: 'un- (nem, ellentét)', emoji: '🚫' },
+        { id: 'prefixre', name: 're- (újra)', emoji: '🔁' },
+        { id: 'prefixdis', name: 'dis- (ellentét)', emoji: '🔀' },
+        { id: 'prefixover', name: 'over- és under- (túl, alul)', emoji: '⚖️' },
+        { id: 'prefixmis', name: 'mis- (rosszul)', emoji: '❌' },
+        { id: 'suffixful', name: '-ful (-teli, -s)', emoji: '🫙' },
+        { id: 'suffixless', name: '-less (-talan, -telen)', emoji: '🕳️' },
+        { id: 'suffixness', name: '-ness és -ity (főnév)', emoji: '🏷️' },
+        { id: 'suffixment', name: '-ment és -tion (főnév)', emoji: '📄' },
+        { id: 'suffixable', name: '-able és -ible (-ható)', emoji: '✅' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
