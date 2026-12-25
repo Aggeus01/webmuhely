@@ -118,4 +118,45 @@ echo chamber|visszhangkamra (véleménybuborék)|EKÓU CSÉJMBER|C1|🔁|Social 
 misinformation|félretájékoztatás|MISZINFORMÉJSÖN|C1|❌|Misinformation spreads quickly online.
 tech-savvy|technikában jártas|TEK SZEVI|C1|🧑‍💻|My grandma is surprisingly tech-savvy.
 battery life|akkumulátor-idő|BETERI LÁJF|B2|🔋|This laptop has great battery life.
+desktop|asztali gép|DESZKTOP|A2|🖥️|a desktop computer
+touchpad|érintőpad|TACSPED|B1|💻|The touchpad doesn't work.
+touchscreen|érintőképernyő|TACSSZKRÍN|A2|📱|a touchscreen
+webcam|webkamera|VEBKEM|A2|📷|Turn on your webcam.
+microphone|mikrofon|MÁJKRÖFÓN|A2|🎤|My microphone is muted.
+earbuds|fülhallgató|ÍRBADZ|A2|🎧|wireless earbuds
+power bank|külső akkumulátor|PAUER BENK|A2|🔋|Charge it with a power bank.
+USB stick|pendrive|JÚ ESZ BÍ SZTIK|A2|💾|Save it on a USB stick.
+hard drive|merevlemez|HÁRD DRÁJV|B1|💽|an external hard drive
+memory card|memóriakártya|MEMÖRI KÁRD|A2|💾|a memory card for the camera
+router|router|RÚTER|B1|📡|Restart the router.
+Bluetooth|Bluetooth|BLÚTÚTH|A2|📶|Turn on Bluetooth.
+hotspot|hotspot|HOTSZPOT|B1|📶|a mobile hotspot
+uninstall|eltávolít (programot)|ANINSZTÓL|B1|🗑️|Uninstall the app.
+reboot|újraindít|RÍBÚT|B2|🔄|Reboot your computer.
+antivirus|vírusirtó|ENTIVÁJRÖSZ|B1|🛡️|antivirus software
+cloud storage|felhőtárhely|KLAUD SZTORIDZS|B1|☁️|photos in cloud storage
+server|szerver|SZÖRVER|B1|🖥️|The server is down.
+spreadsheet|táblázat|SZPREDSÍT|B1|📊|an Excel spreadsheet
+emoji|hangulatjel|IMÓDZSI|A2|😀|Send me an emoji.
+hashtag|hashtag|HESTEG|A2|#️⃣|a trending hashtag
+dark mode|sötét mód|DÁRK MÓD|A2|🌙|I use dark mode.
+pixel|képpont|PIKSZL|B1|🟦|millions of pixels
+processor|processzor|PRÓSZESZER|B2|🧠|a fast processor
+motherboard|alaplap|MADZERBORD|B2|🧩|a new motherboard
+graphics card|videokártya|GREFIKSZ KÁRD|B2|🎮|a gaming graphics card
+cursor|kurzor|KÖRSZER|B1|🖱️|Move the cursor here.
+icon|ikon|ÁJKON|A2|🔲|Click the icon.
+folder|mappa|FÓLDER|A2|📁|Save it in a folder.
+inbox|beérkező levelek|INBOKSZ|A2|📥|Check your inbox.
+login|bejelentkezés|LOGIN|A2|🔑|your login details
+barcode|vonalkód|BÁRKÓD|A2|║|Scan the barcode.
+smartwatch|okosóra|SZMÁRTVOCS|A2|⌚|a smartwatch
+3D printer|3D nyomtató|THRÍ DÍ PRINTER|B1|🖨️|a 3D printer
+chatbot|csevegőrobot|CSETBOT|B1|🤖|a customer service chatbot
+coding|programozás|KÓDING|A2|💻|Kids learn coding.
+programmer|programozó|PRÓGREMER|A2|👩‍💻|a software programmer
+open source|nyílt forráskódú|ÓPÖN SZORSZ|B2|🔓|open source software
+livestream|élő közvetítés|LÁJVSZTRÍM|B1|📡|a livestream on YouTube
+podcast|podcast|PODKÁSZT|A2|🎙️|I listen to a podcast.
+streaming|streamelés|SZTRÍMING|A2|📺|a streaming service
 `;

@@ -101,4 +101,52 @@ earth|Föld|ÖRTH|A1|🌍|the Earth
 light|fény|LÁJT|A1|💡|light and dark
 animal|állat|ENIMÖL|A1|🐾|a small animal
 plant|növény|PLÁNT|A1|🌱|a green plant
+electron|elektron|ILEKTRON|B2|⚛️|An electron has a negative charge.
+proton|proton|PRÓTON|B2|⚛️|a proton in the nucleus
+neutron|neutron|NJÚTRON|B2|⚛️|neutrons and protons
+nucleus|atommag|NJÚKLIÖSZ|B2|⚛️|the nucleus of an atom
+chromosome|kromoszóma|KRÓMÖSZÓM|C1|🧬|46 chromosomes
+friction|súrlódás|FRIKSÖN|B2|🔥|Friction creates heat.
+magnetism|mágnesesség|MEGNÖTIZM|B2|🧲|the power of magnetism
+electricity|elektromosság|ILEKTRISZITI|A2|⚡|Save electricity.
+voltage|feszültség|VÓLTIDZS|B2|⚡|high voltage
+circuit|áramkör|SZÖRKIT|B1|🔌|an electric circuit
+battery|elem, akkumulátor|BETÖRI|A2|🔋|The battery is flat.
+wavelength|hullámhossz|VÉJVLENGTH|B2|〰️|a short wavelength
+frequency|frekvencia|FRÍKVÖNSZI|B2|📻|radio frequency
+laser|lézer|LÉJZER|B1|🔴|a laser beam
+beaker|főzőpohár|BÍKER|B2|🧪|Pour it into a beaker.
+flask|lombik|FLÁSZK|B2|⚗️|a glass flask
+Bunsen burner|Bunsen-égő|BANSZN BÖRNER|B2|🔥|Light the Bunsen burner.
+pipette|pipetta|PIPET|C1|💧|a few drops with a pipette
+petri dish|Petri-csésze|PÍTRI DIS|C1|🧫|bacteria in a petri dish
+goggles|védőszemüveg|GOGLZ|B1|🥽|Wear safety goggles.
+observation|megfigyelés|OBZÖRVÉJSÖN|B2|🔍|careful observation
+element|elem (kémiai)|ELIMÖNT|B1|🧪|a chemical element
+compound|vegyület|KOMPAUND|B2|🧪|a chemical compound
+mixture|keverék|MIKSZCSER|B1|🥣|a mixture of salt and water
+acid|sav|ESZID|B1|🧪|a strong acid
+alkali|lúg|ELKÖLÁJ|C1|🧪|acids and alkalis
+hydrogen|hidrogén|HÁJDRÖDZSÖN|B1|💧|hydrogen and oxygen
+carbon|szén|KÁRBÖN|B1|⚫|carbon emissions
+nitrogen|nitrogén|NÁJTRÖDZSÖN|B1|🌬️|liquid nitrogen
+photosynthesis|fotoszintézis|FÓTÓSZINTHÖSZISZ|B2|🌿|Plants make food by photosynthesis.
+ecosystem|ökoszisztéma|ÍKÓSZISZTÖM|B2|🌍|a fragile ecosystem
+organism|élőlény|ORGÖNIZM|B2|🦠|a living organism
+mineral|ásvány|MINÖRÖL|B1|💎|vitamins and minerals
+crystal|kristály|KRISZTL|B1|💎|salt crystals
+comet|üstökös|KOMIT|B1|☄️|Halley's comet
+asteroid|kisbolygó|ESZTÖROJD|B1|☄️|an asteroid hit the Earth
+light year|fényév|LÁJT JÍR|B2|✨|ten light years away
+enzyme|enzim|ENZÁJM|C1|🧬|digestive enzymes
+metabolism|anyagcsere|MÖTEBÖLIZM|B2|🔥|a fast metabolism
+neuron|idegsejt|NJÚRON|C1|🧠|neurons in the brain
+geology|geológia|DZSIOLÖDZSI|B2|🪨|She studies geology.
+botany|botanika|BOTÖNI|B2|🌱|a botany student
+zoology|zoológia|ZUOLÖDZSI|B2|🦓|a degree in zoology
+genetics|genetika|DZSÖNETIKSZ|B2|🧬|modern genetics
+ecology|ökológia|IKOLÖDZSI|B2|🌳|forest ecology
+researcher|kutató|RISZÖRCSER|B1|🔬|a medical researcher
+invention|találmány|INVENSÖN|B1|💡|a great invention
+patent|szabadalom|PÉJTÖNT|C1|📜|a patent for the design
 `;

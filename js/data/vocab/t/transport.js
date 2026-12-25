@@ -126,4 +126,54 @@ layover|átszállás (hosszabb)|LÉJÓVER|B2|⏳|We had a six-hour layover in Du
 roadside|útszél|RÓDSZÁJD|B2|🛣️|We stopped at a roadside café.
 fuel consumption|üzemanyag-fogyasztás|FJÚL KONSZAMPSÖN|C1|⛽|This car has low fuel consumption.
 public transport card|bérlet, utazókártya|PABLIK TRENSZPORT KÁRD|B1|💳|Top up your public transport card.
+trolleybus|troli|TROLIBASZ|A2|🚎|Take the trolleybus.
+minibus|kisbusz|MINIBASZ|A2|🚐|a hotel minibus
+double-decker|emeletes busz|DABL DEKER|A2|🚌|a red double-decker
+taxi rank|taxiállomás|TEKSZI RENK|B1|🚕|Where's the taxi rank?
+cab|taxi|KEB|B1|🚕|Let's get a cab.
+pickup truck|platós kocsi|PIKAP TRAK|B1|🛻|a red pickup truck
+moped|robogó|MÓPED|B1|🛵|a moped
+sidecar|oldalkocsi|SZÁJDKÁR|B2|🏍️|a motorbike with a sidecar
+tandem|tandem kerékpár|TENDÖM|B2|🚲|a ride on a tandem
+unicycle|egykerekű|JÚNISZÁJKL|B2|🎪|riding a unicycle
+rickshaw|riksa|RIKSÓ|B2|🛺|a rickshaw in Delhi
+cable car|libegő, felvonó|KÉJBL KÁR|B1|🚡|a cable car up the mountain
+chairlift|ülőliftes felvonó|CSERLIFT|B1|🚠|Take the chairlift to the top.
+funicular|sikló|FJUNIKJULER|C1|🚞|the Buda Castle funicular
+monorail|egysínű vasút|MONÖRÉJL|B2|🚝|an airport monorail
+metro|metró|METRÓ|A2|🚇|Take the metro to the centre.
+high-speed train|nagysebességű vonat|HÁJ SZPÍD TRÉJN|B1|🚄|a high-speed train
+sleeper train|hálókocsis vonat|SZLÍPER TRÉJN|B1|🛏️|a sleeper train to Venice
+hovercraft|légpárnás hajó|HOVERKRÁFT|B2|🚤|a hovercraft
+yacht|jacht|JOT|B1|🛥️|a luxury yacht
+canoe|kenu|KÖNÚ|A2|🛶|paddle a canoe
+raft|tutaj|RÁFT|B1|🛟|a wooden raft
+barge|uszály|BÁRDZS|B2|🚢|a barge on the Danube
+tanker|tartályhajó|TENKER|B2|🛢️|an oil tanker
+cargo ship|teherhajó|KÁRGÓ SIP|B1|🚢|a huge cargo ship
+submarine|tengeralattjáró|SZABMÖRÍN|B1|🛳️|a yellow submarine
+glider|vitorlázórepülő|GLÁJDER|B2|🛩️|a glider in the sky
+hot-air balloon|hőlégballon|HOT ER BÖLÚN|B1|🎈|a hot-air balloon ride
+airship|léghajó|ERSIP|B2|🎈|an old airship
+seaplane|hidroplán|SZÍPLÉJN|B2|🛩️|a seaplane on the lake
+runway|kifutópálya|RANVÉJ|B1|🛫|The plane is on the runway.
+terminal|terminál|TÖRMINÖL|B1|🏢|Terminal 2
+hangar|hangár|HENGER|B2|🛩️|planes in the hangar
+cockpit|pilótafülke|KOKPIT|B2|✈️|the pilot in the cockpit
+diesel|dízel|DÍZL|B1|⛽|a diesel car
+charging point|töltőállomás|CSÁRDZSING POJNT|B1|🔌|a charging point for electric cars
+toll road|fizetős út|TÓL RÓD|B1|🛣️|a toll road
+roundabout|körforgalom|RAUNDÖBAUT|B1|🔄|Turn left at the roundabout.
+zebra crossing|zebra|ZEBRÖ KROSZING|A2|🦓|Cross at the zebra crossing.
+speed bump|fekvőrendőr|SZPÍD BAMP|B1|〰️|Slow down for the speed bump.
+lay-by|parkolóöböl|LÉJ BÁJ|C1|🅿️|We stopped in a lay-by.
+slip road|felhajtó|SZLIP RÓD|C1|🛣️|Take the slip road onto the motorway.
+flyover|felüljáró|FLÁJÓVER|B2|🌉|drive over the flyover
+underpass|aluljáró|ANDERPÁSZ|B2|🚇|Use the underpass.
+level crossing|vasúti átjáró|LEVL KROSZING|B2|🚧|Stop at the level crossing.
+cycle lane|kerékpársáv|SZÁJKL LÉJN|A2|🚲|Use the cycle lane.
+bus lane|buszsáv|BASZ LÉJN|B1|🚌|Don't drive in the bus lane.
+car park|parkoló|KÁR PÁRK|A2|🅿️|a multi-storey car park
+parking meter|parkolóautomata|PÁRKING MÍTER|B1|🅿️|Put coins in the parking meter.
+ticket inspector|jegyellenőr|TIKIT INSZPEKTER|B1|🎫|The ticket inspector checked us.
 `;

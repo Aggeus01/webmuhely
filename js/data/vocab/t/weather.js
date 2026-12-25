@@ -115,4 +115,17 @@ it's raining|esik az eső|ITSZ RÉJNING|A1|🌧️|Take an umbrella, it's rainin
 it's snowing|esik a hó|ITSZ SZNÓING|A1|🌨️|Look! It's snowing!
 weather app|időjárás-alkalmazás|VEDZER EP|A2|📱|Check the weather app.
 lightning rod|villámhárító|LÁJTNING ROD|C1|⚡|The church has a lightning rod.
+hailstone|jégeső szem|HÉJLSZTÓN|B2|🧊|hailstones as big as eggs
+snowdrift|hótorlasz|SZNÓDRIFT|B2|❄️|a car stuck in a snowdrift
+slush|latyak|SZLAS|B2|💧|slush on the pavement
+icicle|jégcsap|ÁJSZIKL|B1|🧊|icicles on the roof
+black ice|ónos jég|BLEK ÁJSZ|B2|🧊|Watch out for black ice.
+haze|pára|HÉJZ|B2|🌫️|a heat haze
+flood|árvíz|FLAD|B1|🌊|The flood destroyed the village.
+typhoon|tájfun|TÁJFÚN|B2|🌀|a typhoon in Japan
+muggy|fülledt|MAGI|B2|😓|It's so muggy today.
+damp|nyirkos|DEMP|B1|💧|a damp day
+Celsius|Celsius|SZELSZIÖSZ|A2|🌡️|25 degrees Celsius
+Indian summer|vénasszonyok nyara|INDIÖN SZAMER|C1|🍂|We're having an Indian summer.
+sunny spell|napos időszak|SZANI SZPEL|B2|🌤️|showers and sunny spells
 `;
