@@ -290,6 +290,18 @@ export const VOCAB_GROUPS = [
         { id: 'decorating', name: 'Lakberendezés, festés', emoji: '🖌️' },
         { id: 'plumbing', name: 'Víz, villany, javítás', emoji: '🔧' },
     ] },
+    { group: 'Egészség részletesen', items: [
+        { id: 'nutrition', name: 'Táplálkozás, diéta', emoji: '🥗' },
+        { id: 'mentalhealth', name: 'Lelki egészség', emoji: '💚' },
+        { id: 'skincare', name: 'Bőrápolás', emoji: '🧴' },
+        { id: 'eyecare', name: 'Szem, látás, hallás', emoji: '👓' },
+        { id: 'pregnancy', name: 'Terhesség, baba', emoji: '🤰' },
+        { id: 'firstaid', name: 'Elsősegély', emoji: '⛑️' },
+        { id: 'allergies', name: 'Allergia, intolerancia', emoji: '🤧' },
+        { id: 'hospital', name: 'Kórházban', emoji: '🏥' },
+        { id: 'symptoms', name: 'Tünetek leírása', emoji: '🤒' },
+        { id: 'disability', name: 'Fogyatékosság, akadálymentesség', emoji: '♿' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
