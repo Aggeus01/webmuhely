@@ -1,0 +1,33 @@
+// academicverbs. Sor: angol | magyar | kiejtes | szint | emoji | peldamondat | ellentet
+export const RAW = `
+analyse|elemez|ENÖLÁJZ|B2|🔍|analyse the data
+assess|felmér, értékel|ÖSZESZ|C1|📋|assess the risks
+assume|feltételez|ÖSZJÚM|B2|💭|We assume that prices will rise.
+claim|állít|KLÉJM|B2|🗣️|Scientists claim that it works.
+conclude|arra a következtetésre jut|KÖNKLÚD|B2|✅|We can conclude that…
+conduct|végez (kutatást)|KÖNDAKT|C1|🧪|conduct a survey
+define|meghatároz|DIFÁJN|B2|📖|define the term
+demonstrate|bemutat, igazol|DEMÖNSZTRÉJT|B2|📊|The study demonstrates that…
+derive|származtat|DIRÁJV|C1|🌱|The word is derived from Latin.
+determine|meghatároz, eldönt|DITÖRMIN|C1|🎯|determine the cause
+emphasise|hangsúlyoz|EMFÖSZÁJZ|B2|❗|I'd like to emphasise this point.
+establish|megállapít, létrehoz|ISZTEBLIS|C1|🏛️|establish a link between…
+estimate|becsül|ESZTIMÉJT|B2|🔢|It is estimated that…
+evaluate|értékel|IVELJUÉJT|C1|⚖️|evaluate the results
+examine|megvizsgál|IGZEMIN|B2|🔬|examine the evidence
+highlight|kiemel|HÁJLÁJT|B2|🖍️|The report highlights the problem.
+identify|azonosít|ÁJDENTIFÁJ|B2|🪪|identify the main causes
+illustrate|szemléltet|ILÖSZTRÉJT|B2|🖼️|This example illustrates…
+imply|sugall, burkoltan jelent|IMPLÁJ|C1|🤫|The results imply that…
+indicate|jelez, mutat|INDIKÉJT|B2|👉|Studies indicate that…
+interpret|értelmez|INTÖRPRIT|C1|📖|interpret the results
+investigate|kivizsgál, kutat|INVESZTIGÉJT|B2|🔎|investigate the effects
+justify|megindokol|DZSASZTIFÁJ|C1|⚖️|justify your answer
+outline|felvázol|AUTLÁJN|B2|📝|outline the main ideas
+predict|előre jelez|PRIDIKT|B1|🔮|predict the future
+propose|javasol|PRÖPÓZ|B2|💡|I propose that we…
+reveal|feltár|RIVÍL|B2|🔓|The survey revealed that…
+suggest|felvet, utal rá|SZÖDZSESZT|B1|💬|The data suggests that…
+summarise|összefoglal|SZAMÖRÁJZ|B2|📄|summarise the article
+undermine|aláás|ANDERMÁJN|C2|⛏️|This undermines the argument.
+`;

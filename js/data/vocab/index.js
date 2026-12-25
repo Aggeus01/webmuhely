@@ -746,6 +746,18 @@ export const VOCAB_GROUPS = [
         { id: 'temperatureadj', name: 'Hideg, meleg', emoji: '🌡️' },
         { id: 'sizeadj', name: 'Méretek, formák', emoji: '📏' },
     ] },
+    { group: 'Vizsgára: írás és tudományos nyelv (B2–C2)', items: [
+        { id: 'academicverbs', name: 'Tudományos igék', emoji: '📚' },
+        { id: 'academicnouns', name: 'Tudományos főnevek', emoji: '🎓' },
+        { id: 'academicadj', name: 'Tudományos melléknevek', emoji: '🧠' },
+        { id: 'hedging', name: 'Óvatos fogalmazás', emoji: '🤔' },
+        { id: 'essayphrases', name: 'Esszéíró fordulatok', emoji: '✍️' },
+        { id: 'describinggraphs', name: 'Grafikon leírása', emoji: '📈' },
+        { id: 'causeeffect', name: 'Ok és okozat', emoji: '🔗' },
+        { id: 'comparecontrast', name: 'Összehasonlítás', emoji: '⚖️' },
+        { id: 'formalinformal', name: 'Hivatalos és laza', emoji: '🎩' },
+        { id: 'reportingverbs', name: 'Idéző igék', emoji: '🗣️' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
