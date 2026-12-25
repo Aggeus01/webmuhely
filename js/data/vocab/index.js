@@ -458,6 +458,18 @@ export const VOCAB_GROUPS = [
         { id: 'tipping', name: 'Borravaló, számla rendezése', emoji: '💵' },
         { id: 'consumer', name: 'Fogyasztói jogok', emoji: '⚖️' },
     ] },
+    { group: 'Társadalom részletesen', items: [
+        { id: 'elections', name: 'Választások', emoji: '🗳️' },
+        { id: 'protest', name: 'Tüntetés, aktivizmus', emoji: '📢' },
+        { id: 'volunteering', name: 'Önkéntesség', emoji: '🤲' },
+        { id: 'poverty', name: 'Szegénység, hajléktalanság', emoji: '🏚️' },
+        { id: 'equality', name: 'Egyenlőség, diszkrimináció', emoji: '⚖️' },
+        { id: 'publicservices', name: 'Közszolgáltatások', emoji: '🏛️' },
+        { id: 'warpeace', name: 'Háború és béke', emoji: '🕊️' },
+        { id: 'healthcare', name: 'Egészségügyi rendszer', emoji: '🏥' },
+        { id: 'housing', name: 'Lakhatás', emoji: '🏘️' },
+        { id: 'eu', name: 'Európai Unió', emoji: '🇪🇺' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
