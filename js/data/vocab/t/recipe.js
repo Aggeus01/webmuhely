@@ -65,4 +65,28 @@ Sprinkle with cheese.|Szórd meg sajttal.|SZPRINKL VIDZ CSÍZ|B1|🧀|Sprinkle w
 Serve with rice.|Rizzsel tálald.|SZÖRV VIDZ RÁJSZ|A2|🍚|Serve with rice.
 flour|liszt|FLAUER|A2|🌾|two cups of flour
 mixing bowl|keverőtál|MIKSZING BÓL|B1|🥣|a large mixing bowl
+deep-fry|bő olajban süt|DÍP FRÁJ|B1|🍤|Deep-fry the fish.
+stir-fry|kevergetve pirít|SZTÖR FRÁJ|B1|🥘|Stir-fry the vegetables.
+steam|párol (gőzön)|SZTÍM|B1|♨️|Steam the broccoli.
+dice|kockára vág|DÁJSZ|B1|🎲|Dice the onions.
+crush|zúz|KRAS|B1|🧄|Crush the garlic.
+fold in|beleforgat|FÓLD IN|C1|🥄|Fold in the egg whites.
+roll out|kinyújt|RÓL AUT|B1|🥐|Roll out the dough.
+season|fűszerez|SZÍZÖN|B1|🧂|Season with salt and pepper.
+baste|locsolgat (sült)|BÉJSZT|C1|🍗|Baste the turkey.
+drain|leszűr|DRÉJN|B1|🍝|Drain the pasta.
+strain|leszűr (szitán)|SZTRÉJN|B2|🫖|Strain the soup.
+sift|átszitál|SZIFT|B2|🌾|Sift the flour.
+thaw|kiolvaszt|THÓ|B2|🧊|Thaw the meat overnight.
+defrost|kiolvaszt|DÍFROSZT|B1|❄️|Defrost the chicken.
+a clove of garlic|egy gerezd fokhagyma|Ö KLÓV OV GÁRLIK|B1|🧄|Add a clove of garlic.
+a sprig of parsley|egy ág petrezselyem|Ö SZPRIG OV PÁRSZLI|C1|🌿|Garnish with a sprig of parsley.
+a knob of butter|egy darabka vaj|Ö NOB OV BATER|B2|🧈|Add a knob of butter.
+a handful of|egy marék|Ö HENDFUL OV|B1|✋|a handful of nuts
+bring to the boil|felforral|BRING TU DZÖ BOJL|B1|♨️|Bring the water to the boil.
+reduce the heat|lejjebb veszi a lángot|RIDJÚSZ DZÖ HÍT|B1|🔥|Reduce the heat and simmer.
+set aside|félretesz|SZET ÖSZÁJD|B1|👉|Set aside to cool.
+al dente|al dente (harapósra)|EL DENTÉJ|B2|🍝|Cook the pasta al dente.
+medium rare|közepesen átsütött (véres)|MÍDIÖM RER|B2|🥩|a medium rare steak
+well done|jól átsütött|VEL DAN|B1|🥩|I like my steak well done.
 `;
