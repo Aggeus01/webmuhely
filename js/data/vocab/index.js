@@ -398,6 +398,18 @@ export const VOCAB_GROUPS = [
         { id: 'strongweak', name: 'Erős és gyenge: sturdy, fragile…', emoji: '💪' },
         { id: 'easyhard', name: 'Könnyű és nehéz: effortless, tough…', emoji: '🧗' },
     ] },
+    { group: 'Kultúra részletesen', items: [
+        { id: 'opera', name: 'Opera, balett', emoji: '🎭' },
+        { id: 'classicalmusic', name: 'Komolyzene', emoji: '🎻' },
+        { id: 'poetry', name: 'Költészet', emoji: '🪶' },
+        { id: 'sculpture', name: 'Szobrászat, kézművesség', emoji: '🗿' },
+        { id: 'comics', name: 'Képregény, animáció', emoji: '💥' },
+        { id: 'folkculture', name: 'Néphagyomány', emoji: '🪗' },
+        { id: 'mythology', name: 'Mitológia', emoji: '⚡' },
+        { id: 'fairytales', name: 'Mesék, legendák', emoji: '🧚' },
+        { id: 'circus', name: 'Cirkusz, vásár', emoji: '🎪' },
+        { id: 'magic', name: 'Bűvészet, varázslat', emoji: '🪄' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
