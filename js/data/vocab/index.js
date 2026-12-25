@@ -326,6 +326,18 @@ export const VOCAB_GROUPS = [
         { id: 'careerchange', name: 'Karrier, pályaváltás', emoji: '🪜' },
         { id: 'retirement', name: 'Nyugdíj, nyugdíjas évek', emoji: '🏖️' },
     ] },
+    { group: 'Emberek és kapcsolatok részletesen', items: [
+        { id: 'family', name: 'Tágabb család, rokonok', emoji: '👨‍👩‍👧‍👦' },
+        { id: 'appearance', name: 'Külső, kinézet', emoji: '🧑' },
+        { id: 'friendship', name: 'Barátság', emoji: '🫂' },
+        { id: 'dating', name: 'Randevú, ismerkedés', emoji: '💘' },
+        { id: 'arguments', name: 'Veszekedés, kibékülés', emoji: '😤' },
+        { id: 'manners', name: 'Illem, udvariasság', emoji: '🎩' },
+        { id: 'compliments', name: 'Dicséret, bók', emoji: '🌟' },
+        { id: 'teenagers', name: 'Tinédzserek', emoji: '🧑‍🎤' },
+        { id: 'grief', name: 'Gyász, részvét', emoji: '🕯️' },
+        { id: 'communication', name: 'Kommunikáció, beszélgetés', emoji: '💬' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
