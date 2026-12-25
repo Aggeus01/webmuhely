@@ -2,6 +2,7 @@
 // Minden harom uj forma elott egy szot kell eltalalni a tematikus szotarbol (js/data/vocab). Harom jo valasz egy bomba,
 // rossz valasz pontlevonas, romos haz esik a tablara, es nehezebb forma jon. Ha egyik forma sem fer el es bomba sincs, vege a jateknak.
 // Mindig uj szo jon, az uj jatek is a meg nem latottakkal kezd. Csak az elrontott szo ter vissza, ritkan, amig ketszer el nem talalta.
+// Harom jatekmod: szavak, kifejezesek, mondatok (js/data/sentences.js); a nehezebb tobb pontot er.
 // Ranglista: supabase/haztomb.sql (szintenkent a legjobb pont, csak vegyes szavakkal). A valasz a szotar ismetlesebe is beszamit.
 import * as store from '../store.js';
 import { esc, speak, toast, levelBadge } from '../ui.js';
@@ -10,15 +11,21 @@ import { featureOn } from '../features.js';
 import { logActivity } from '../activity.js';
 import { gameEvent } from '../cup.js';
 import { VOCAB_GROUPS, VOCAB_TOPICS, VOCAB_LEVELS, topicById, loadTopic } from '../data/vocab/index.js';
+import { loadSentences } from '../data/sentences.js';
 import { SrsMark } from './vocab.js';
 
 const NEED = 3;             // ennyi jo valasz egy bomba
-const GOOD_PTS = 10, BAD_PTS = 10;     // jo valasz / levonas a rosszert
+const KINDS = {              // pts: a jo valasz pontja
+    words: { name: 'Szavak', eg: 'bridge', pts: 10, of: 'a szavak' },
+    phrases: { name: 'Kifejezések', eg: 'on purpose', pts: 15, of: 'a kifejezések' },
+    sentences: { name: 'Mondatok', eg: 'It’s up to you.', pts: 20, of: 'a mondatok' },
+};
+const BAD_PTS = 10;         // levonas a rossz valaszert
 const REVERSE = .3;         // ennyi esellyel magyarrol angolra kerdez
 const RETURN_AT = [6, 14];  // az elrontott szo ennyi kerdes mulva jon vissza: hiba utan / az elso jo valasz utan (a masodikkal megtanulta)
 const FULL_ROUND = 12;      // ennyi jo valasz kell a teljes bajnoki ponthoz
 const SOUND_KEY = 'lp_blocks_sound';
-const SET_KEY = 'lp_blocks_set';        // utoljara valasztott { level, topic }
+const SET_KEY = 'lp_blocks_set';        // utoljara valasztott { level, topic, kind }
 
 const EASY = ['X', 'XX', 'X/X', 'XXX', 'XXX', 'X/X/X', 'XX/XX', 'XX/XX', 'XX/X.', 'XX/.X', 'X./XX', '.X/XX'];
 const MID = ['XXX/.X.', '.X./XXX', 'X./XX/X.', '.X/XX/.X', 'XX./.XX', '.XX/XX.', 'X../XXX', 'XXX/X..', 'XX/X./X.', '.X/.X/XX', 'XXXX', 'X/X/X/X', 'XXX/XXX', 'XX/XX/XX'];
@@ -84,7 +91,7 @@ function Deal(b, good) {
 // ---------- szavak ----------
 // a gombokon a rovid jelentes all: zarojel es a pontosvesszo utani resz nelkul
 const ShortHu = (hu) => hu.replace(/\([^)]*\)/g, '').split(/[;/]/)[0].replace(/\s+/g, ' ').replace(/ ,/g, ',').trim();
-const Playable = (w) => /^[A-Za-z][A-Za-z' -]{1,17}$/.test(w.en) && w.hu2.length > 1 && w.hu2.length <= 22 && !/[…?!]|\.\./.test(w.hu2) && !/ vs /.test(w.en)
+const Playable = (w, kind) => (kind === 'phrases' ? /^[A-Za-z][A-Za-z' -]{3,27}$/.test(w.en) && w.en.includes(' ') : /^[A-Za-z][A-Za-z'-]{1,17}$/.test(w.en)) && w.hu2.length > 1 && w.hu2.length <= (kind === 'phrases' ? 34 : 22) && !/[…?!]|\.\./.test(w.hu2) && !/ vs /.test(w.en)
     && !w.hu2.toLowerCase().split(/[ ,]+/).includes(w.en.toLowerCase());
 // rokon ertelmu magyar szavak: ha ketto egy kerdesbe kerulne, mindketto jo valasz lenne
 const ALIKE = ['bicikli kerékpár', 'autó kocsi gépkocsi', 'lakás ház otthon lakóhely lakhely rezidencia', 'ruha öltözet viselet öltözék ruházat', 'kedves barátságos szívélyes', 'okos intelligens értelmes eszes',
@@ -93,30 +100,49 @@ const ALIKE = ['bicikli kerékpár', 'autó kocsi gépkocsi', 'lakás ház ottho
     'ellop lop elrabol', 'befejez abbahagy', 'kezd elkezd', 'fontos lényeges jelentős', 'furcsa különös szokatlan', 'finom ízletes', 'unalmas egyhangú', 'cél célpont', 'vita vitatkozás veszekedés', 'száraz kietlen', 'ijesztő félelmetes rémisztő']
     .map(s => s.split(' '));
 const Tokens = (hu) => hu.toLowerCase().split(/[ ,]+/).filter(t => t.length > 1);
+// ket mondat akkor hasonlit tulsagosan, ha a szavaik (rag nelkul, elso ot betu) harmada kozos
+const Stems = (hu) => new Set(hu.toLowerCase().replace(/[.,?!]/g, '').split(' ').filter(t => t.length > 3).map(t => t.slice(0, 5)));
+function AlikeSentence(a, b) {
+    const x = Stems(a.hu), y = Stems(b.hu), n = [...x].filter(t => y.has(t)).length;
+    return a.hu.toLowerCase() === b.hu.toLowerCase() || n > 0 && n >= Math.min(x.size, y.size) / 3;
+}
 function Alike(a, b) {
-    const x = Tokens(a.hu2), y = Tokens(b.hu2);
+    if (a.whole) return AlikeSentence(a, b);
+    // a teljes jelentest nezzuk: a gombrol lemaradt masodik jelentes is lehet jo valasz (get out = kiszall; kimegy)
+    const x = Tokens(a.hu.replace(/[;()]/g, ' ')), y = Tokens(b.hu.replace(/[;()]/g, ' '));
     return a.en.toLowerCase() === b.en.toLowerCase()
         || x.some(t => y.some(u => t === u || (t.length > 4 && u.length > 4 && t.slice(0, 5) === u.slice(0, 5)) || ALIKE.some(g => g.includes(t) && g.includes(u))));
 }
-// hianyzo szavak behozasa: egy tema, vagy vegyesen hat ujabb veletlen tema; igaz, ha jott uj szo
+const SeenId = (S) => S.level + (S.kind && S.kind !== 'words' ? ':' + S.kind : '');
+const SeenOf = (S) => Read(SeenKey(), {})[SeenId(S)] || [];
+// hianyzo szavak behozasa: egy tema, vagy vegyesen hat ujabb veletlen tema; igaz, ha jott uj szo, vagy van meg betoltetlen tema
 async function MoreWords(S) {
+    if (S.kind === 'sentences') {
+        if (S.used.length) return false;
+        const all = await loadSentences(S.level), seen = new Set(SeenOf(S));
+        if (S.used.length) return false;
+        S.used.push('all');
+        S.late = S.late || [];
+        for (const s of Shuffle(all)) (seen.has(s.en.toLowerCase()) ? S.late : S.deck).push(S.words.push({ ...s, hu2: s.hu, whole: true }) - 1);
+        return all.length > 0;
+    }
     const left = (S.topic ? [topicById(S.topic)] : Shuffle(VOCAB_TOPICS.filter(t => t.counts[S.level]))).filter(t => t && !S.used.includes(t.id));
     const take = left.slice(0, 6);
     let failed = null, added = 0;
     const lists = await Promise.all(take.map(t => loadTopic(t.id).then(l => { S.used.push(t.id); return l; }, e => { failed = e; return []; })));
     const have = new Set(S.words.map(w => w.en.toLowerCase()));
-    const seen = new Set(Read(SeenKey(), {})[S.level] || []);
+    const seen = new Set(SeenOf(S));
     S.late = S.late || [];
     for (const l of lists) for (const x of l) {
         const w = { en: x.en, hu: x.hu, hu2: ShortHu(x.hu), ph: x.ph, ex: x.ex, level: x.level, emoji: x.emoji, opp: x.opp, topic: x.topic };
-        if (w.level !== S.level || have.has(w.en.toLowerCase()) || !Playable(w)) continue;
+        if (w.level !== S.level || have.has(w.en.toLowerCase()) || !Playable(w, S.kind)) continue;
         have.add(w.en.toLowerCase());
         (seen.has(w.en.toLowerCase()) ? S.late : S.deck).push(S.words.push(w) - 1);   // amit korabbi jatekban mar latott, hatrebb kerul
         added++;
     }
     S.deck = Shuffle(S.deck);
     if (!added && failed) throw failed;
-    return added > 0;
+    return added > 0 || left.length > take.length;
 }
 // a kovetkezo szo: eloszor a meg sosem latottak, utana a korabbi jatekokbol ismertek; ugyanaz csak akkor jon ujra, ha minden elfogyott
 function NextWord(S) {
@@ -124,17 +150,25 @@ function NextWord(S) {
     if (!S.deck.length) {
         S.deck = Shuffle(S.late?.length ? S.late : S.words.map((_, j) => j));
         S.late = [];
-        seen[S.level] = [];
+        seen[SeenId(S)] = [];
     }
     const i = S.deck.pop(), en = S.words[i].en.toLowerCase();
-    seen[S.level] = [...(seen[S.level] || []).filter(x => x !== en), en];
+    seen[SeenId(S)] = [...(seen[SeenId(S)] || []).filter(x => x !== en), en];
     Write(SeenKey(), seen);
     return i;
 }
 function Options(S, i) {
-    const w = S.words[i], pool = Shuffle(S.words.filter(x => x !== w && !Alike(x, w)));
+    const w = S.words[i];
+    let pool = Shuffle(S.words.filter(x => x !== w && !Alike(x, w)));
+    if (w.whole) {
+        // mondatnal a legjobban hasonlo kezdetu, hosszu es irasjelu mondatok kozul valasztunk, kulonben a kerdojel elarulna
+        const Start = (x) => x.en.toLowerCase().split(' ').slice(0, 2);
+        const Far = (x) => (x.hu.slice(-1) === w.hu.slice(-1) ? 0 : 40) + Math.abs(x.hu.length - w.hu.length) - Start(x).filter((t, k) => t === Start(w)[k]).length * 8;
+        pool = pool.map(x => [Far(x), x]).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]);
+        pool = Shuffle(pool);
+    }
     const out = [];
-    for (const x of [...pool.filter(x => x.topic === w.topic), ...pool]) if (out.length < 2 && !out.some(o => o === x || Alike(o, x))) out.push(x);
+    for (const x of [...pool.filter(x => !w.whole && x.topic === w.topic), ...pool]) if (out.length < 2 && !out.some(o => o === x || Alike(o, x))) out.push(x);
     return Shuffle([w, ...out]).map(x => S.words.indexOf(x));
 }
 
@@ -201,32 +235,38 @@ export async function viewBlocks(main) {
     const saved = Read(SET_KEY, {});
     const own = (store.currentUser() || {}).level;
     let level = [saved.level, own].find(l => VOCAB_LEVELS.includes(l)) || 'A1';
+    let kind = KINDS[saved.kind] ? saved.kind : 'words';
     let topic = topicById(saved.topic)?.counts[level] ? saved.topic : '';
 
     const Menu = () => {
         AiHelp(true);
         const best = Read(BestKey(), {});
         const old = Read(GameKey(), null);
-        main.innerHTML = `<div class="lp-page lp-lt">
-            <div class="lp-section-title"><i class="fa-solid fa-city"></i>Háztömb</div>
-            ${old ? `<button type="button" class="btn btn-ink btn-lg w-100 mb-3" id="lp_ht_go_on"><i class="fa-solid fa-play me-1"></i>Folytatom a játékot <span class="fw-normal">(${esc(old.level)}, ${old.score} pont)</span></button>` : ''}
-            <div class="lp-box">
-                <ul class="lp-ht-how">
+        // aki mar jatszott, annak a szabalyok lejjebb kerulnek, hogy a Kezdjuk gomb elol legyen
+        const played = Object.keys(best).length > 0, rules = `<ul class="lp-ht-how">
                     <li>${Shape({ s: 'X./XX', k: 1 }, '21px')}<span>Húzd a házakat a táblára, ahová beférnek.</span></li>
                     <li class="lit">${Shape({ s: 'XX', k: 3 }, '21px')}<span>A teli sor vagy oszlop kivilágosodik, és eltűnik.</span></li>
-                    <li>${BOMB}<span>Új házakért válaszolj egy szóra. ${NEED} jó válasz egy bomba.</span></li>
+                    <li>${BOMB}<span>Új házakért válaszolj egy kérdésre. ${NEED} jó válasz egy bomba.</span></li>
                     <li>${Shape({ s: 'X', k: RUIN }, '34px')}<span>Rossz válasz: −${BAD_PTS} pont, és egy romos ház esik a táblára. Teli sorral vagy bombával tünteted el.</span></li>
-                </ul>
-                <div class="fw-bold mb-2">Melyik szinten játszol?</div>
+                </ul>`;
+        main.innerHTML = `<div class="lp-page lp-lt">
+            <div class="lp-section-title"><i class="fa-solid fa-city"></i>Háztömb</div>
+            ${old ? `<button type="button" class="btn btn-ink btn-lg w-100 mb-3" id="lp_ht_go_on"><i class="fa-solid fa-play me-1"></i>Folytatom a játékot <span class="fw-normal">(${esc(old.level)} ${KINDS[old.kind || 'words'].name.toLowerCase()}, ${old.score} pont)</span></button>` : ''}
+            <div class="lp-box">
+                ${played ? '' : rules}
+                <div class="fw-bold mb-2">Mit gyakorolsz?</div>
+                <div class="lp-ht-kinds">${Object.entries(KINDS).map(([id, k]) => `<button type="button" class="lp-lt-level ${id === kind ? 'on' : ''}" data-k="${id}" aria-pressed="${id === kind}"><b>${k.name}</b><small class="lp-en">${k.eg}</small><small>+${k.pts} pont</small></button>`).join('')}</div>
+                <div class="fw-bold mb-2 mt-3">Melyik szinten játszol?</div>
                 <div class="lp-lt-levels">${VOCAB_LEVELS.map(l => `<button type="button" class="lp-lt-level ${l === level ? 'on' : ''}" data-l="${l}" aria-pressed="${l === level}"><b>${l}</b><small>${best[l] ? `${best[l]} pont` : 'új'}</small></button>`).join('')}</div>
-                <label class="fw-bold mt-3 mb-2 d-block" for="lp_ht_topic">Miről legyenek a szavak?</label>
+                ${kind !== 'words' ? '' : `<label class="fw-bold mt-3 mb-2 d-block" for="lp_ht_topic">Miről legyenek a szavak?</label>
                 <select class="form-select" id="lp_ht_topic"><option value="">🌈 Vegyesen, minden témából</option>
                     ${VOCAB_GROUPS.map(g => {
                         const items = g.items.filter(i => topicById(i.id).counts[level] >= 8);
                         return items.length ? `<optgroup label="${esc(g.group)}">${items.map(i => `<option value="${i.id}" ${i.id === topic ? 'selected' : ''}>${i.emoji} ${esc(i.name)}</option>`).join('')}</optgroup>` : '';
-                    }).join('')}</select>
+                    }).join('')}</select>`}
                 <button type="button" class="btn btn-lp btn-lg w-100 mt-3" id="lp_ht_go"><i class="fa-solid fa-play me-1"></i>${old ? 'Új játék' : 'Kezdjük!'}</button>
-                <div class="small text-muted mt-3">Jó válasz +${GOOD_PTS} pont. Amit elrontasz, később visszajön, hogy megtanuld. Ha már egyik forma sem fér el, és bombád sincs, vége a játéknak. Nincs idő, gondolkodhatsz nyugodtan. Ha kilépsz, később folytathatod, de bajnoki pontot csak az egyben végigjátszott játék ér. Játék közben az AI segítő nem elérhető.</div>
+                ${played ? `<div class="mt-4">${rules}</div>` : ''}
+                <div class="small text-muted mt-3">Amit elrontasz, később visszajön, hogy megtanuld. Ha már egyik forma sem fér el, és bombád sincs, vége a játéknak. Nincs idő, gondolkodhatsz nyugodtan. Ha kilépsz, később folytathatod, de bajnoki pontot csak az egyben végigjátszott játék ér. Játék közben az AI segítő nem elérhető.</div>
             </div><div id="lp_ht_top"></div></div>`;
         TopList(main.querySelector('#lp_ht_top'), level);
         const $ = (id) => main.querySelector('#' + id);
@@ -236,20 +276,21 @@ export async function viewBlocks(main) {
             Menu();
             main.querySelector(`[data-l="${level}"]`).focus();
         }));
-        $('lp_ht_topic').addEventListener('change', (e) => { topic = e.target.value; });
+        main.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { kind = b.dataset.k; Menu(); main.querySelector(`[data-k="${kind}"]`).focus(); }));
+        $('lp_ht_topic')?.addEventListener('change', (e) => { topic = e.target.value; });
         $('lp_ht_go').addEventListener('click', () => NewGame());
         $('lp_ht_go_on')?.addEventListener('click', () => Play(main, old, { fresh: false, onMenu: Menu, onNew: NewGame }));
     };
 
     const NewGame = async (lv) => {
         if (VOCAB_LEVELS.includes(lv)) { level = lv; if (topic && !(topicById(topic).counts[level] >= 8)) topic = ''; }
-        Write(SET_KEY, { level, topic });
+        Write(SET_KEY, { level, topic, kind });
         main.innerHTML = '<div class="lp-page lp-lt"><div class="text-muted p-4">Épül a város…</div></div>';
         const page = main.firstElementChild;
-        const S = { level, topic, words: [], deck: [], used: [], b: Array(64).fill(0), tray: [null, null, null], q: null, n: 0, meter: 0, bombs: 0, score: 0, ok: 0, all: 0, logged: 0, run: 0, over: false, missed: [], learned: [], back: [], late: [], server: null };
+        const S = { level, kind, topic: kind === 'words' ? topic : '', words: [], deck: [], used: [], b: Array(64).fill(0), tray: [null, null, null], q: null, n: 0, meter: 0, bombs: 0, score: 0, ok: 0, all: 0, logged: 0, run: 0, over: false, missed: [], learned: [], back: [], late: [], server: null };
         let err = '';
         // a legelejen mar sok temabol legyen szo; ha a legtobbet latta mar, par kor utan a regiek is johetnek
-        try { for (let i = 0; i < 5 && S.deck.length < 80 && await MoreWords(S); i++); } catch (e) { err = 'A szavak most nem tölthetők be. Próbáld újra egy kicsit később.'; }
+        try { for (let i = 0; i < (kind === 'phrases' ? 10 : 5) && S.deck.length < 80 && await MoreWords(S); i++); } catch (e) { err = 'A szavak most nem tölthetők be. Próbáld újra egy kicsit később.'; }
         if (!page.isConnected) return;   // kozben masik oldalra lepett
         if (S.words.length < 6 || Options(S, 0).length < 3) {
             page.innerHTML = `<div class="lp-box"><p>${err || 'Ebben a témában ezen a szinten kevés a játszható szó. Válassz másik témát vagy szintet.'}</p><button type="button" class="btn btn-lp" id="lp_ht_back">Vissza</button></div>`;
@@ -257,7 +298,7 @@ export async function viewBlocks(main) {
             return;
         }
         // a ranglistahoz a szerver is tudja, mikor indult a jatek; ha nem erheto el, ranglista nelkul megy
-        if (!topic && !store.isDemo()) store.cupCall('blocks_start', { p_level: level }).then(id => { S.server = id; }, () => {});
+        if (!S.topic && !store.isDemo()) store.cupCall('blocks_start', { p_level: level }).then(id => { S.server = id; }, () => {});
         Play(main, S, { fresh: true, onMenu: Menu, onNew: NewGame });
     };
 
@@ -267,7 +308,7 @@ export async function viewBlocks(main) {
 function Play(main, S, { fresh, onMenu, onNew }) {
     AiHelp(false);
     if (fresh) gameEvent('blocks', 'start');
-    const best = Read(BestKey(), {});
+    const best = Read(BestKey(), {}), points = KINDS[S.kind || 'words'].pts;
     main.innerHTML = `<div class="lp-ht" data-noai data-noword>${TOWN}<div class="lp-ht-in">
         <div class="lp-ht-head"><button type="button" class="lp-ht-chip" data-a="quit" aria-label="Kilépés"><i class="fa-solid fa-xmark"></i></button>
             <div class="lp-ht-score"><b></b><small></small></div>
@@ -307,12 +348,15 @@ function Play(main, S, { fresh, onMenu, onNew }) {
         if (!q) return;
         const w = S.words[q.i], done = q.pick !== null, good = q.pick === q.i;
         const why = (q.back ? 'Ezt gyakoroljuk még. ' : '') + (q.rev ? 'Hogy van angolul?' : 'Mit jelent?');
+        // hosszu szovegnel a valaszok egymas alatt allnak
+        const label = (j) => (q.rev ? S.words[j].en : S.words[j].hu2), rows = q.opts.some(j => label(j).length > 22);
+        ask.classList.toggle('rows', rows);
         const en = !q.rev || done;      // forditott kerdesnel az angol szo csak a valasz utan latszik
         ask.innerHTML = `<div class="top">${en ? '<button type="button" class="hear" data-a="hear" aria-label="Meghallgatom"><i class="fa-solid fa-volume-high"></i></button>' : ''}
-                <div><div class="word ${(q.rev ? w.hu2 : w.en).length > 13 ? 'long' : ''}">${esc(q.rev ? w.hu2 : w.en)}</div>${en ? `<div class="ph">${q.rev ? esc(w.en) + ' · ' : ''}${esc(w.ph)}</div>` : ''}</div>
-                ${done && !good ? '<button type="button" class="next" data-a="next">Tovább</button>' : `<div class="why">${done ? (q.won ? `+${GOOD_PTS} pont, és bombát kaptál!` : S.learned?.includes(q.i) ? `Megtanultad! +${GOOD_PTS} pont` : `Jó! +${GOOD_PTS} pont`) : why}</div>`}</div>
+                <div><div class="word ${(q.rev ? w.hu2 : w.en).length > 26 ? 'xlong' : (q.rev ? w.hu2 : w.en).length > 13 ? 'long' : ''}">${esc(q.rev ? w.hu2 : w.en)}</div>${en && !w.whole ? `<div class="ph">${q.rev ? esc(w.en) + ' · ' : ''}${esc(w.ph)}</div>` : ''}</div>
+                ${done && !good ? '<button type="button" class="next" data-a="next">Tovább</button>' : `<div class="why">${done ? (q.won ? `+${points} pont, és bombát kaptál!` : S.learned?.includes(q.i) ? `Megtanultad! +${points} pont` : `Jó! +${points} pont`) : why}</div>`}</div>
             ${done && w.ex ? `<div class="ex">${esc(w.ex)}</div>` : ''}
-            <div class="ops">${q.opts.map(j => `<button type="button" data-o="${j}" ${done ? 'disabled' : ''} class="${done ? (j === q.i ? 'good' : j === q.pick ? 'bad' : 'dim') : ''}">${esc(q.rev ? S.words[j].en : S.words[j].hu2)}</button>`).join('')}</div>`;
+            <div class="ops">${q.opts.map(j => `<button type="button" data-o="${j}" ${done ? 'disabled' : ''} class="${done ? (j === q.i ? 'good' : j === q.pick ? 'bad' : 'dim') : ''}">${esc(label(j))}</button>`).join('')}</div>`;
     };
 
     // ---------- kerdes ----------
@@ -338,9 +382,9 @@ function Play(main, S, { fresh, onMenu, onNew }) {
         const w = S.words[q.i], good = j === q.i;
         let ruin = -1;
         S.all++;
-        if (!q.back || !good) SrsMark(w, good);     // a jatekon beluli gyors ismetles nem lepteti elore a napokra szolo ismetlest
+        if ((!w.whole || w.own) && (!q.back || !good)) SrsMark(w, good);     // a jatekon beluli gyors ismetles nem lepteti elore a napokra szolo ismetlest
         if (good) {
-            S.ok++; S.score += GOOD_PTS;
+            S.ok++; S.score += points;
             Beep(660); Beep(880, .14, .08);
             if (q.back?.good) S.learned.push(q.i);
             else if (q.back) S.back.push({ i: q.i, at: S.n + RETURN_AT[1], good: 1 });
@@ -433,9 +477,9 @@ function Play(main, S, { fresh, onMenu, onNew }) {
             <button type="button" class="btn btn-lp btn-lg w-100 mt-3" data-r="new"><i class="fa-solid fa-rotate-right me-1"></i>Újra ezen a szinten</button>
             <div class="text-center small text-muted mt-3 mb-2">vagy játssz másik szinten:</div>
             <div class="lp-ht-lv">${VOCAB_LEVELS.filter(l => l !== S.level).map(l => `<button type="button" class="btn btn-outline-secondary" data-lv="${l}">${l}</button>`).join('')}</div>
-            <button type="button" class="btn btn-link w-100 mt-2" data-r="menu">Téma választása</button>
+            <button type="button" class="btn btn-link w-100 mt-2" data-r="menu">Szavak, kifejezések vagy mondatok választása</button>
             ${bad.length ? `<div class="fw-bold mt-3">Ezeket nézd át:</div><div class="lp-lt-list">${bad.map(w => `<div><span><b class="lp-en">${esc(w.en)}</b> <button type="button" class="btn btn-sm btn-link p-0" data-say="${esc(w.en)}" aria-label="Meghallgatom"><i class="fa-solid fa-volume-high"></i></button><small class="text-muted d-block">${esc(w.hu)}</small></span>${w.learned ? '<small class="text-success fw-bold">megtanultad</small>' : ''}</div>`).join('')}</div>`
-                : '<div class="text-center mt-3">Egyetlen szót sem rontottál el.</div>'}
+                : '<div class="text-center mt-3">Egyet sem rontottál el.</div>'}
             </div><div id="lp_ht_top"></div></div>`;
         window.scrollTo(0, 0);
         main.firstElementChild.addEventListener('click', (e) => {
