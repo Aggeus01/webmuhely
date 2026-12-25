@@ -111,4 +111,40 @@ secateurs|metszőolló|SZEKÖTÖRZ|C1|✂️|prune with secateurs
 gardening gloves|kerti kesztyű|GÁRDNING GLAVZ|A2|🧤|Wear gardening gloves.
 garden centre|kertészet (bolt)|GÁRDN SZENTER|A2|🪴|plants from the garden centre
 green fingers|zöld ujjak (kertészkedéshez ért)|GRÍN FINGERZ|B2|🪴|My mum has green fingers.
+dandelion|pitypang|DENDILÁJÖN|B2|🌼|a dandelion clock
+buttercup|boglárka|BATERKAP|B2|🌼|a field of buttercups
+poppy|pipacs|POPI|B1|🌺|red poppies
+daffodil|nárcisz|DEFÖDIL|B1|🌼|daffodils in spring
+crocus|sáfrány (virág)|KRÓKÖSZ|B2|🌷|purple crocuses
+snowdrop|hóvirág|SZNÓDROP|B2|🤍|the first snowdrops
+bluebell|erdei kékcsillag|BLÚBEL|C1|🔔|a wood full of bluebells
+primrose|kankalin|PRIMRÓZ|C1|🌼|yellow primroses
+violet|ibolya|VÁJÖLÖT|B1|💜|wild violets
+pansy|árvácska|PENZI|B2|🌸|pansies in a pot
+orchid|orchidea|ORKID|B1|🌸|a white orchid
+lavender|levendula|LEVÖNDER|B1|💜|the smell of lavender
+marigold|körömvirág|MERIGÓLD|B2|🌼|orange marigolds
+carnation|szegfű|KÁRNÉJSÖN|B2|🌸|a red carnation
+chrysanthemum|krizantém|KRIZENTHIMÖM|C1|🌼|chrysanthemums in autumn
+dahlia|dália|DÉJLIÖ|C1|🌺|a big dahlia
+geranium|muskátli|DZSERÉJNIÖM|B2|🌺|geraniums on the balcony
+hyacinth|jácint|HÁJÖSZINTH|C1|💐|a blue hyacinth
+iris|nőszirom|ÁJRISZ|B2|💜|a purple iris
+jasmine|jázmin|DZSEZMIN|B2|🤍|jasmine tea
+lilac|orgona (virág)|LÁJLÖK|B2|💜|the smell of lilac
+magnolia|magnólia|MEGNÓLIÖ|B2|🌸|a magnolia tree
+peony|bazsarózsa|PÍÖNI|C1|🌸|pink peonies
+rhododendron|rododendron|RÓDÖDENDRÖN|C1|🌺|a rhododendron bush
+azalea|azálea|ÖZÉJLIÖ|C1|🌸|azaleas in May
+foxglove|gyűszűvirág|FOKSZGLAV|C2|🔔|Foxgloves are poisonous.
+honeysuckle|lonc|HANISZAKL|C2|🌼|sweet honeysuckle
+clover|lóhere|KLÓVER|B2|🍀|a four-leaf clover
+thistle|bogáncs|THISZL|B2|🌵|the Scottish thistle
+nettle|csalán|NETL|B2|🌿|stung by a nettle
+petal|szirom|PETL|B2|🌸|rose petals
+stem|szár|SZTEM|B1|🌱|a long stem
+thorn|tövis|THORN|B2|🌹|a rose thorn
+pollen|virágpor|POLÖN|B2|🐝|pollen allergy
+nectar|nektár|NEKTER|B2|🍯|Bees drink nectar.
+bud|bimbó|BAD|B2|🌱|buds in spring
 `;

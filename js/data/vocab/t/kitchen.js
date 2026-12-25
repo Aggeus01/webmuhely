@@ -222,4 +222,17 @@ cutlery drawer|evőeszközfiók|KATLÖRI DRÓER|B1|🍴|forks in the cutlery dra
 spice rack|fűszertartó|SZPÁJSZ REK|B1|🌶️|a wooden spice rack
 wine rack|bortartó|VÁJN REK|B1|🍷|a wine rack
 fridge magnet|hűtőmágnes|FRIDZS MEGNIT|A2|🧲|a fridge magnet from Paris
+skewer|nyárs|SZKJÚER|B2|🍢|meat on a skewer
+mortar|mozsár|MORTER|C1|🥣|a mortar and pestle
+pestle|mozsártörő|PESZL|C2|🥣|crush it with a pestle
+casserole dish|jénai tál|KESZÖRÓL DIS|B2|🍲|a casserole dish
+mixer|mixer|MIKSZER|B1|🌀|an electric mixer
+timer|időzítő|TÁJMER|B1|⏲️|Set the timer.
+muffin tin|muffinsütő|MAFIN TIN|B2|🧁|a muffin tin
+plug|dugó (lefolyó)|PLAG|B1|🛁|Put the plug in the sink.
+drainer|edényszárító|DRÉJNER|B2|🍽️|plates on the drainer
+saucer|csészealj|SZÓSZER|B1|☕|a cup and saucer
+jug|kancsó|DZSAG|A2|🫗|a jug of water
+platter|tál (lapos)|PLETER|C1|🍽️|a cheese platter
+coaster|poháralátét|KÓSZTER|B2|🍺|Use a coaster.
 `;

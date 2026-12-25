@@ -136,4 +136,51 @@ in tune|tisztán (hangolva)|IN TJÚN|B1|🎶|She sings in tune.
 metronome|metronóm|METRÖNÓM|B2|⏱️|Practise with a metronome.
 amplifier|erősítő|EMPLIFÁJER|B2|🔊|a guitar amplifier
 microphone stand|mikrofonállvány|MÁJKRÖFÓN SZTEND|B1|🎤|Adjust the microphone stand.
+bagpipes|duda|BEGPÁJPSZ|B2|🏴|Scottish bagpipes
+banjo|bendzsó|BENDZSÓ|B2|🪕|He plays the banjo.
+bassoon|fagott|BÖSZÚN|C1|🎶|a bassoon in the orchestra
+cymbals|cintányér|SZIMBLZ|B2|🥁|crash the cymbals
+double bass|nagybőgő|DABL BÉJSZ|B2|🎻|a jazz double bass
+drum kit|dobfelszerelés|DRAM KIT|B1|🥁|a new drum kit
+French horn|kürt|FRENCS HORN|B2|📯|She plays the French horn.
+gong|gong|GONG|B2|🔔|Hit the gong.
+harmonica|szájharmonika|HÁRMONIKÖ|B2|🎵|a blues harmonica
+harpsichord|csembaló|HÁRPSZIKORD|C2|🎹|Bach on the harpsichord
+keyboard|szintetizátor, billentyű|KÍBORD|A2|🎹|I play keyboard in a band.
+lute|lant|LÚT|C1|🪕|a medieval lute
+mandolin|mandolin|MENDÖLIN|B2|🪕|an Italian mandolin
+oboe|oboa|ÓBÓ|B2|🎶|She plays the oboe.
+organ|orgona|ORGÖN|B1|⛪|a church organ
+piccolo|pikoló|PIKÖLÓ|C1|🎶|a tiny piccolo
+sitar|szitár|SZITÁR|C1|🪕|an Indian sitar
+synthesiser|szintetizátor|SZINTHÖSZÁJZER|B2|🎹|an old synthesiser
+triangle|triangulum|TRÁJENGL|B1|🔺|Play the triangle.
+trombone|harsona|TROMBÓN|B2|🎺|a jazz trombone
+tuba|tuba|TJÚBÖ|B2|🎺|a big tuba
+ukulele|ukulele|JÚKÖLÉJLI|B1|🪕|She plays the ukulele.
+viola|brácsa|VIÓLÖ|B2|🎻|a viola player
+maracas|maracas (rumbatök)|MÖREKÖSZ|B2|🪇|shake the maracas
+castanets|kasztanyetta|KESZTÖNETSZ|C1|💃|Spanish castanets
+bongo|bongó|BONGÓ|B2|🥁|bongo drums
+baton|karmesteri pálca|BETON|C1|🪄|the conductor's baton
+alto|alt|ELTÓ|C1|🎤|She sings alto.
+baritone|bariton|BERITÓN|C1|🎤|a baritone voice
+bass|basszus|BÉJSZ|B1|🎸|He plays bass.
+rest|szünet (zenei)|REZSZT|B2|🎼|a two-beat rest
+bar|ütem|BÁR|B2|🎼|the first bar
+stave|kottasor|SZTÉJV|C2|🎼|notes on the stave
+clef|kulcs (zenei)|KLEF|C1|🎼|the treble clef
+sharp|kereszt (zenei)|SÁRP|B2|♯|C sharp
+flat|bé (zenei)|FLET|B2|♭|B flat
+solo|szóló|SZÓLÓ|B1|🎤|a guitar solo
+trio|trió|TRÍÓ|B2|3️⃣|a jazz trio
+quartet|kvartett|KVORTET|B2|4️⃣|a string quartet
+concerto|versenymű|KÖNCSERTÓ|C1|🎻|a piano concerto
+sonata|szonáta|SZÖNÁTÖ|C1|🎹|Beethoven's sonata
+overture|nyitány|ÓVERCSER|C1|🎭|the overture to the opera
+aria|ária|ÁRIÖ|C1|🎤|a famous aria
+anthem|himnusz|ENTHÖM|B2|🎶|the national anthem
+hymn|egyházi ének|HIM|B2|⛪|We sang a hymn.
+venue|helyszín|VENJÚ|B2|🏟️|a concert venue
+bridge|átvezető (dalban)|BRIDZS|C1|🌉|the bridge of the song
 `;

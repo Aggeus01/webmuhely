@@ -339,4 +339,83 @@ yeast|élesztő|JÍSZT|B1|🍞|fresh yeast
 cornflour|kukoricakeményítő|KORNFLAUER|B2|🌽|thicken it with cornflour
 breadcrumbs|zsemlemorzsa|BREDKRAMZ|B1|🍞|egg and breadcrumbs
 stock cube|leveskocka|SZTOK KJÚB|B1|🧊|a chicken stock cube
+cumin|kömény (római)|KJÚMIN|B2|🌿|a pinch of cumin
+turmeric|kurkuma|TÖRMÖRIK|B2|🟡|turmeric in curry
+cardamom|kardamom|KÁRDÖMÖM|C1|🌿|cardamom in coffee
+clove|szegfűszeg|KLÓV|B2|🌰|cloves in mulled wine
+chilli|chili|CSILI|A2|🌶️|a hot chilli
+cayenne|cayenne-bors|KÉJEN|C1|🌶️|a little cayenne pepper
+sage|zsálya|SZÉJDZS|B2|🌿|sage and onion stuffing
+mint|menta|MINT|A2|🌿|mint tea
+bay leaf|babérlevél|BÉJ LÍF|B2|🍃|Add a bay leaf.
+tarragon|tárkony|TERÖGÖN|C1|🌿|tarragon soup
+fennel|édeskömény|FENL|C1|🌿|fennel salad
+star anise|csillagánizs|SZTÁR ENISZ|C1|⭐|star anise in tea
+wasabi|wasabi|VÖSZÁBI|B2|🟢|sushi with wasabi
+soy sauce|szójaszósz|SZOJ SZÓSZ|A2|🍶|a little soy sauce
+tahini|tahini|TÖHÍNI|C1|🥣|hummus with tahini
+bulgur|bulgur|BALGER|C1|🌾|bulgur salad
+kidney beans|vörösbab|KIDNI BÍNZ|B1|🫘|chilli with kidney beans
+tempeh|tempeh|TEMPÉJ|C1|🟫|fried tempeh
+seitan|szejtán (búzahús)|SZÉJTEN|C2|🌾|vegan seitan
+polenta|puliszka|PÖLENTÖ|B2|🌽|creamy polenta
+tagliatelle|tagliatelle|TELJÖTELI|B2|🍝|tagliatelle with mushrooms
+sashimi|szasimi|SZÖSÍMI|B2|🍣|salmon sashimi
+tempura|tempura|TEMPURÖ|B2|🍤|prawn tempura
+korma|korma (curry)|KORMÖ|C1|🍛|a mild chicken korma
+biryani|birjáni|BIRJÁNI|C1|🍛|lamb biryani
+falafel|falafel|FÖLÁFL|B1|🧆|a falafel wrap
+nacho|nacho|NÁCSÓ|B1|🧀|cheesy nachos
+quesadilla|quesadilla|KÉJSZÖDÍJÖ|B2|🫓|a cheese quesadilla
+brioche|briós|BRÍOS|B2|🍞|a soft brioche
+crumpet|crumpet (lyukas palacsinta)|KRAMPIT|C1|🫓|crumpets with butter
+eclair|ekler|IKLER|B2|🍫|a chocolate eclair
+meringue|habcsók|MÖRENG|B2|🤍|lemon meringue pie
+souffle|felfújt|SZÚFLÉJ|C1|🧁|a cheese souffle
+trifle|trifle (rétegezett desszert)|TRÁJFL|C1|🍮|a Christmas trifle
+crumble|morzsás sütemény|KRAMBL|B2|🍏|apple crumble
+gelato|olasz fagylalt|DZSELÁTÓ|B2|🍨|pistachio gelato
+fondue|fondü|FONDÚ|B2|🫕|cheese fondue
+broth|húsleves, alaplé|BROTH|B2|🍲|chicken broth
+haddock|foltos tőkehal|HEDÖK|C1|🐟|smoked haddock
+plaice|lepényhal|PLÉJSZ|C2|🐟|fried plaice
+sole|nyelvhal|SZÓL|C1|🐟|Dover sole
+mackerel|makréla|MEKRÖL|B2|🐟|smoked mackerel
+anchovy|szardella|ENCSÖVI|B2|🐟|pizza with anchovies
+herring|hering|HERING|B2|🐟|pickled herring
+carp|ponty|KÁRP|B2|🐟|fried carp at Christmas
+pike|csuka|PÁJK|B2|🐟|a big pike
+catfish|harcsa|KETFIS|B2|🐟|catfish stew
+perch|sügér|PÖRCS|C1|🐟|Lake Balaton perch
+eel|angolna|ÍL|B2|🐍|smoked eel
+shrimp|garnélarák|SRIMP|B1|🦐|grilled shrimp
+crab|rák (tengeri)|KREB|A2|🦀|crab salad
+lobster|homár|LOBSZTER|B1|🦞|lobster for dinner
+crayfish|folyami rák|KRÉJFIS|C1|🦞|crayfish soup
+clam|kagyló (fésűs)|KLEM|B2|🐚|clam chowder
+scallop|fésűkagyló|SZKOLÖP|C1|🐚|grilled scallops
+squid|tintahal|SZKVID|B1|🦑|fried squid
+octopus|polip|OKTÖPÖSZ|A2|🐙|grilled octopus
+sirloin|bélszín, hátszín|SZÖRLOJN|C1|🥩|sirloin steak
+fillet|filé|FILIT|B2|🥩|a fillet of fish
+rump steak|fartő steak|RAMP SZTÉJK|C1|🥩|a juicy rump steak
+brisket|szegy|BRISZKIT|C2|🥩|slow-cooked brisket
+chop|szelet (bordás)|CSOP|B2|🥩|a pork chop
+cutlet|borda, szelet|KATLIT|C1|🥩|a veal cutlet
+ribs|oldalas|RIBZ|B1|🍖|barbecue ribs
+loin|karaj|LOJN|C1|🥩|pork loin
+shank|csülök|SENK|C2|🍖|lamb shank
+liver|máj|LIVER|B1|🥩|chicken liver
+kidney|vese|KIDNI|B2|🥩|steak and kidney pie
+tripe|pacal|TRÁJP|C2|🍲|tripe stew
+chorizo|chorizo|CSÖRÍZÓ|B2|🌭|spicy chorizo
+pastrami|pastrami|PÖSZTRÁMI|C1|🥪|a pastrami sandwich
+black pudding|véres hurka|BLEK PUDING|C1|🌭|black pudding for breakfast
+veal|borjúhús|VÍL|B2|🥩|Wiener schnitzel is made of veal.
+mutton|birkahús|MATÖN|B2|🐑|mutton stew
+duck|kacsa (hús)|DAK|A2|🦆|roast duck
+goose|liba (hús)|GÚSZ|B1|🪿|roast goose
+quail|fürj|KVÉJL|C1|🥚|quail eggs
+rabbit|nyúl (hús)|REBIT|B1|🐇|rabbit stew
+game|vadhús|GÉJM|C1|🦌|game in autumn
 `;
