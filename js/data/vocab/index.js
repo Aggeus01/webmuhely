@@ -698,6 +698,18 @@ export const VOCAB_GROUPS = [
         { id: 'phrasalgive', name: 'give + elöljáró', emoji: '🎁' },
         { id: 'phrasalbring', name: 'bring + elöljáró', emoji: '📦' },
     ] },
+    { group: 'Elöljárós igék igénként II', items: [
+        { id: 'phrasalmake', name: 'make + elöljáró', emoji: '🛠️' },
+        { id: 'phrasalset', name: 'set + elöljáró', emoji: '⚙️' },
+        { id: 'phrasalrun', name: 'run + elöljáró', emoji: '🏃' },
+        { id: 'phrasalkeep', name: 'keep + elöljáró', emoji: '🔒' },
+        { id: 'phrasalcarry', name: 'carry + elöljáró', emoji: '🧳' },
+        { id: 'phrasalpick', name: 'pick + elöljáró', emoji: '🫴' },
+        { id: 'phrasalhold', name: 'hold + elöljáró', emoji: '✊' },
+        { id: 'phrasalcut', name: 'cut + elöljáró', emoji: '✂️' },
+        { id: 'phrasalfall', name: 'fall + elöljáró', emoji: '🍂' },
+        { id: 'phrasalpull', name: 'pull + elöljáró', emoji: '🪢' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
