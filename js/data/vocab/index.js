@@ -734,6 +734,18 @@ export const VOCAB_GROUPS = [
         { id: 'collhigh', name: 'high és low + főnév', emoji: '📊' },
         { id: 'colldeep', name: 'deep + főnév', emoji: '🌊' },
     ] },
+    { group: 'Érzékek és érzékelés', items: [
+        { id: 'seeing', name: 'Látás', emoji: '👁️' },
+        { id: 'hearing', name: 'Hallás', emoji: '👂' },
+        { id: 'smelling', name: 'Szaglás, illatok', emoji: '👃' },
+        { id: 'tasting', name: 'Ízlelés', emoji: '👅' },
+        { id: 'touching', name: 'Tapintás', emoji: '✋' },
+        { id: 'noises', name: 'Zajok, hangok', emoji: '🔊' },
+        { id: 'lightdark', name: 'Fény és sötétség', emoji: '💡' },
+        { id: 'colourshades', name: 'Színárnyalatok', emoji: '🎨' },
+        { id: 'temperatureadj', name: 'Hideg, meleg', emoji: '🌡️' },
+        { id: 'sizeadj', name: 'Méretek, formák', emoji: '📏' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
