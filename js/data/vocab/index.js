@@ -566,6 +566,18 @@ export const VOCAB_GROUPS = [
         { id: 'villagelife', name: 'Falusi élet', emoji: '🏡' },
         { id: 'budapest', name: 'Budapest angolul', emoji: '🌉' },
     ] },
+    { group: 'Tudomány részletesen', items: [
+        { id: 'genetics', name: 'Genetika, DNS', emoji: '🧬' },
+        { id: 'ecology', name: 'Ökológia', emoji: '🌍' },
+        { id: 'evolution', name: 'Evolúció', emoji: '🦕' },
+        { id: 'inventions', name: 'Találmányok', emoji: '💡' },
+        { id: 'experiments', name: 'Kísérletek', emoji: '🔬' },
+        { id: 'lab', name: 'A laborban', emoji: '🧪' },
+        { id: 'elements', name: 'Kémiai elemek', emoji: '⚗️' },
+        { id: 'geometry', name: 'Geometria, alakzatok', emoji: '📐' },
+        { id: 'fractions', name: 'Törtek, százalék', emoji: '➗' },
+        { id: 'circuits', name: 'Áramkörök', emoji: '🔋' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
