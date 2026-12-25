@@ -256,4 +256,87 @@ coriander|koriander|KORIENDER|B2|🌿|fresh coriander
 kale|fodros kel|KÉJL|B2|🥬|a kale smoothie
 chickpeas|csicseriborsó|CSIKPÍZ|B1|🫘|a tin of chickpeas
 lychee|licsi|LÁJCSÍ|C1|🍒|fresh lychees
+roast beef|marhasült|RÓSZT BÍF|A2|🥩|roast beef and vegetables
+Yorkshire pudding|yorkshire puding (sült tészta)|JORKSER PUDING|B2|🥧|roast beef with Yorkshire pudding
+shepherd's pie|pásztorpite (darált hús, krumpli)|SEPÖRDZ PÁJ|B2|🥧|shepherd's pie for dinner
+fish fingers|halrudacska|FIS FINGERZ|A2|🐟|fish fingers and chips
+bangers and mash|kolbász krumplipürével|BENGERZ END MES|B2|🌭|bangers and mash in a pub
+full English breakfast|angol reggeli|FUL INGLIS BREKFÖSZT|B1|🍳|a full English breakfast
+beans on toast|bab pirítóson|BÍNZ ON TÓSZT|A2|🍞|beans on toast for lunch
+jacket potato|héjában sült krumpli|DZSEKIT PÖTÉJTÓ|B1|🥔|a jacket potato with cheese
+Sunday roast|vasárnapi sült|SZANDÉJ RÓSZT|B1|🍗|a traditional Sunday roast
+curry|curry|KARI|A2|🍛|a hot curry
+kebab|kebab|KIBEB|A2|🥙|a kebab after the party
+burrito|burrito|BÖRÍTÓ|A2|🌯|a chicken burrito
+taco|taco|TÁKÓ|A2|🌮|beef tacos
+nachos|nachos|NÁCSÓZ|A2|🧀|nachos with cheese
+sushi|szusi|SZÚSI|A2|🍣|sushi and green tea
+ramen|ramen|RÁMEN|B1|🍜|a bowl of ramen
+dim sum|dim sum (gombócok)|DIM SZAM|B2|🥟|dim sum in Hong Kong
+spring roll|tavaszi tekercs|SZPRING RÓL|A2|🥢|vegetable spring rolls
+paella|paella|PÁJELÖ|B1|🥘|seafood paella
+tapas|tapas|TEPÖSZ|B1|🍢|tapas in Madrid
+gazpacho|gazpacho (hideg leves)|GÖZPACSÓ|B2|🍅|cold gazpacho
+carbonara|carbonara|KÁRBÖNÁRÖ|A2|🍝|spaghetti carbonara
+bolognese|bolognai|BOLÖNÉJZ|A2|🍝|spaghetti bolognese
+gnocchi|gnocchi (krumpligombóc)|NJOKI|B1|🥔|gnocchi with pesto
+ravioli|ravioli|REVIÓLI|A2|🥟|cheese ravioli
+focaccia|focaccia|FÖKECSÖ|B2|🍞|rosemary focaccia
+bruschetta|bruschetta|BRUSZKETÖ|B2|🍅|tomato bruschetta
+tiramisu|tiramisu|TIRÖMISZÚ|A2|🍰|homemade tiramisu
+mousse|hab (desszert)|MÚSZ|B1|🍫|chocolate mousse
+sorbet|sörbet|SZORBÉJ|B1|🍧|lemon sorbet
+fudge|tejkaramella (puha)|FADZS|B2|🍬|homemade fudge
+toffee|karamella (kemény)|TOFI|B1|🍬|sticky toffee pudding
+marshmallow|pillecukor|MÁRSMELÓ|A2|🍡|toasted marshmallows
+pretzel|perec|PRECL|A2|🥨|a salty pretzel
+cupcake|muffin (díszes)|KAPKÉJK|A2|🧁|a pink cupcake
+macaron|macaron|MEKÖRON|B1|🍪|French macarons
+éclair|ekler|IKLER|B1|🥐|a chocolate éclair
+strudel|rétes|SZTRÚDL|A2|🥧|apple strudel
+crêpe|palacsinta (francia)|KREP|B1|🥞|a crêpe with Nutella
+fritter|beignet, fánk (tésztás)|FRITER|C1|🍩|apple fritters
+stuffed peppers|töltött paprika|SZTAFT PEPERZ|A2|🫑|stuffed peppers with tomato sauce
+cabbage rolls|töltött káposzta|KEBIDZS RÓLZ|B1|🥬|cabbage rolls for Christmas
+fisherman's soup|halászlé|FISERMÖNZ SZÚP|B1|🍲|spicy fisherman's soup
+chicken paprikash|paprikás csirke|CSIKIN PEPRIKES|A2|🍗|chicken paprikash with dumplings
+chimney cake|kürtőskalács|CSIMNI KÉJK|A2|🥐|a warm chimney cake
+poppy seed roll|mákos bejgli|POPI SZÍD RÓL|B1|🥮|poppy seed roll at Christmas
+cottage cheese dumplings|túrógombóc|KOTIDZS CSÍZ DAMPLINGZ|B1|🥟|cottage cheese dumplings
+layered potatoes|rakott krumpli|LÉJERD PÖTÉJTÓZ|B1|🥔|layered potatoes with sausage
+fried chicken|rántott csirke|FRÁJD CSIKIN|A2|🍗|fried chicken and chips
+roast pork|sertéssült|RÓSZT PORK|A2|🐖|roast pork with cabbage
+meatballs|húsgombóc|MÍTBÓLZ|A2|🍝|Swedish meatballs
+schnitzel|rántott hús|SNICL|A2|🥩|schnitzel and potato salad
+coleslaw|káposztasaláta|KÓLSZLÓ|B1|🥗|burgers with coleslaw
+gherkin|csemegeuborka|GÖRKIN|B1|🥒|a pickled gherkin
+pickles|savanyúság|PIKLZ|A2|🥒|a jar of pickles
+sauerkraut|savanyú káposzta|SZAUERKRAUT|B1|🥬|sausages and sauerkraut
+horseradish|torma|HORSZREDIS|B1|🌶️|ham with horseradish
+whipped cream|tejszínhab|VIPT KRÍM|A2|🍦|strawberries and whipped cream
+double cream|habtejszín|DABL KRÍM|B2|🥛|200 ml of double cream
+buttermilk|író|BATERMILK|B2|🥛|buttermilk pancakes
+kefir|kefir|KEFIR|B1|🥛|a glass of kefir
+brie|brie|BRÍ|B1|🧀|creamy brie
+feta|feta sajt|FETÖ|A2|🧀|Greek salad with feta
+parmesan|parmezán|PÁRMIZEN|A2|🧀|grated parmesan
+goat's cheese|kecskesajt|GÓTSZ CSÍZ|B1|🧀|a goat's cheese salad
+blue cheese|kéksajt|BLÚ CSÍZ|B1|🧀|blue cheese dressing
+smoked salmon|füstölt lazac|SZMÓKT SZEMÖN|B1|🐟|bagels with smoked salmon
+caviar|kaviár|KEVIÁR|B2|🥄|black caviar
+foie gras|libamáj|FVÁ GRÁ|C1|🦢|Hungarian foie gras
+truffle|szarvasgomba; trüffel|TRAFL|B2|🍄|truffle pasta
+saffron|sáfrány|SZEFRÖN|B2|🌼|a pinch of saffron
+vanilla|vanília|VÖNILÖ|A2|🍦|vanilla ice cream
+cocoa|kakaó|KÓKÓ|A2|☕|a cup of cocoa
+maple syrup|juharszirup|MÉJPL SZIRÖP|B1|🥞|pancakes with maple syrup
+golden syrup|aranyszirup|GÓLDÖN SZIRÖP|C1|🍯|a spoonful of golden syrup
+treacle|melasz|TRÍKL|C1|🍯|treacle tart
+icing sugar|porcukor|ÁJSZING SUGER|B1|🍰|dust with icing sugar
+brown sugar|barna cukor|BRAUN SUGER|A2|🟫|a spoonful of brown sugar
+baking powder|sütőpor|BÉJKING PAUDER|B1|🧁|a teaspoon of baking powder
+yeast|élesztő|JÍSZT|B1|🍞|fresh yeast
+cornflour|kukoricakeményítő|KORNFLAUER|B2|🌽|thicken it with cornflour
+breadcrumbs|zsemlemorzsa|BREDKRAMZ|B1|🍞|egg and breadcrumbs
+stock cube|leveskocka|SZTOK KJÚB|B1|🧊|a chicken stock cube
 `;

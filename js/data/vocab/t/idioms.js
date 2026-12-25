@@ -107,4 +107,51 @@ in a hurry|sietve, sietségben|IN Ö HARI|A2|🏃|Sorry, I'm in a hurry.
 on time|pontosan, időben|ON TÁJM|A2|⏰|The bus was on time.
 no way|kizárt, szó sem lehet róla|NÓ VÉJ|A2|🙅|No way! I'm not going in there.
 Good luck!|Sok szerencsét!|GUD LAK|A2|🍀|Good luck in your exam!
+bite the bullet|összeszorítja a fogát|BÁJT DZÖ BULIT|B2|🦷|I bit the bullet and went to the dentist.
+easy does it|csak óvatosan|ÍZI DAZ IT|B1|🐢|Easy does it, the box is heavy.
+get something out of your system|kiadja magából|GET SZAMTHING AUT OV JOR SZISZTÖM|C1|🌬️|Cry and get it out of your system.
+give someone the benefit of the doubt|jóhiszeműen hisz neki|GIV SZAMVAN DZÖ BENIFIT OV DZÖ DAUT|C1|🤝|Let's give him the benefit of the doubt.
+go back to the drawing board|elölről kezdi a tervezést|GÓ BEK TU DZÖ DRÓING BORD|B2|📐|It failed, so back to the drawing board.
+hang in there|tarts ki|HENG IN DZER|B1|💪|Hang in there, it'll get better.
+hit the sack|lefekszik aludni|HIT DZÖ SZEK|B2|🛏️|I'm tired, I'm going to hit the sack.
+it's not rocket science|nem nagy ördöngösség|ITSZ NOT ROKIT SZÁJÖNSZ|B2|🚀|Come on, it's not rocket science.
+let someone off the hook|megkegyelmez vkinek|LET SZAMVAN OF DZÖ HUK|B2|🪝|I'll let you off the hook this time.
+to make a long story short|röviden|TU MÉJK Ö LONG SZTORI SORT|B1|✂️|To make a long story short, we got married.
+no pain, no gain|munka nélkül nincs eredmény|NÓ PÉJN NÓ GÉJN|B1|🏋️|Train hard: no pain, no gain.
+on the ball|résen van, éles eszű|ON DZÖ BÓL|B2|⚽|Our new assistant is really on the ball.
+pull yourself together|szedd össze magad|PUL JORSZELF TÖGEDZER|B2|🧩|Stop crying and pull yourself together.
+so far, so good|eddig rendben|SZÓ FÁR SZÓ GUD|A2|👍|So far, so good.
+speak of the devil|ördögöt emleget|SZPÍK OV DZÖ DEVL|B1|😈|Speak of the devil, here he is!
+that's the last straw|ez az utolsó csepp a pohárban|DZETSZ DZÖ LÁSZT SZTRÓ|B2|🥤|That's the last straw! I'm leaving.
+to make matters worse|ráadásul, még rosszabb|TU MÉJK METERZ VÖRSZ|B2|📉|To make matters worse, it started raining.
+we'll cross that bridge when we come to it|majd akkor foglalkozunk vele|VÍL KROSZ DZET BRIDZS VEN VÍ KAM TU IT|C1|🌉|We'll cross that bridge when we come to it.
+wrap your head around|felfog, megért|REP JOR HED ÖRAUND|C1|🧠|I can't wrap my head around it.
+you can say that again|az már biztos|JU KEN SZÉJ DZET ÖGEN|B1|💯|It's cold! – You can say that again.
+your guess is as good as mine|fogalmam sincs|JOR GESZ IZ EZ GUD EZ MÁJN|B2|🤷|Where is he? Your guess is as good as mine.
+at the drop of a hat|habozás nélkül|ET DZÖ DROP OV Ö HET|C1|🎩|He'd help you at the drop of a hat.
+cross your fingers|szorít (drukkol)|KROSZ JOR FINGERZ|A2|🤞|Cross your fingers for me!
+cut to the chase|a lényegre tér|KAT TU DZÖ CSÉJSZ|B2|⏩|Let's cut to the chase.
+play devil's advocate|ördögügyvédet játszik|PLÉJ DEVLZ EDVÖKÖT|C1|😈|Let me play devil's advocate.
+don't count your chickens|ne igyál előre a medve bőrére|DÓNT KAUNT JOR CSIKINZ|B2|🐣|Don't count your chickens before they hatch.
+keep your chin up|fel a fejjel|KÍP JOR CSIN AP|B1|🙂|Keep your chin up!
+out of the woods|túl van a nehezén|AUT OV DZÖ VUDZ|C1|🌲|He's not out of the woods yet.
+rain on someone's parade|elrontja vki örömét|RÉJN ON SZAMVANZ PÖRÉJD|C1|🌧️|I don't want to rain on your parade.
+take it with a grain of salt|fenntartással kezeli|TÉJK IT VIDZ Ö GRÉJN OV SZÓLT|B2|🧂|Take his advice with a grain of salt.
+through thick and thin|jóban-rosszban|THRÚ THIK END THIN|B2|🤝|friends through thick and thin
+burn your bridges|feléget maga mögött minden hidat|BÖRN JOR BRIDZSIZ|C1|🔥|Don't burn your bridges with your old boss.
+a piece of the pie|egy szelet a haszonból|Ö PÍSZ OV DZÖ PÁJ|C1|🥧|Everyone wants a piece of the pie.
+go cold turkey|egyik napról a másikra leszokik|GÓ KÓLD TÖRKI|C1|🚭|He quit smoking cold turkey.
+get your act together|szedd össze magad|GET JOR EKT TÖGEDZER|B2|🎬|Get your act together or you'll fail.
+have a chip on your shoulder|sértődött, kisebbségi érzése van|HEV Ö CSIP ON JOR SÓLDER|C1|😤|He has a chip on his shoulder.
+jump the gun|elsieti|DZSAMP DZÖ GAN|C1|🔫|Don't jump the gun.
+learn the ropes|beletanul|LÖRN DZÖ RÓPSZ|B2|🪢|It takes time to learn the ropes.
+on thin ice|vékony jégen|ON THIN ÁJSZ|B2|🧊|You're on thin ice now.
+pass the buck|áthárítja a felelősséget|PÁSZ DZÖ BAK|C1|👉|Don't pass the buck!
+ring a bell|ismerősen cseng|RING Ö BEL|B1|🔔|His name rings a bell.
+rule of thumb|ökölszabály|RÚL OV THAM|B2|👍|As a rule of thumb, drink 2 litres a day.
+steal someone's thunder|ellopja vki sikerét|SZTÍL SZAMVANZ THANDER|C1|⚡|She stole my thunder.
+take a rain check|máskorra halaszt|TÉJK Ö RÉJN CSEK|B2|🌧️|Can I take a rain check on dinner?
+turn a blind eye|szemet huny|TÖRN Ö BLÁJND ÁJ|B2|🙈|The teacher turned a blind eye.
+up to scratch|megfelelő színvonalú|AP TU SZKRECS|C1|✅|Your work isn't up to scratch.
+wear your heart on your sleeve|kimutatja az érzéseit|VER JOR HÁRT ON JOR SZLÍV|C1|❤️|She wears her heart on her sleeve.
 `;
