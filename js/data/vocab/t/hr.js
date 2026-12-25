@@ -24,4 +24,24 @@ headhunt|elcsábít (fejvadászként)|HEDHANT|C1|🎯|She was headhunted by Goog
 talent pool|tehetségbázis|TELÖNT PÚL|C2|🏊|a large talent pool
 upskill|továbbképez|APSZKIL|C1|📈|upskill your staff
 workforce planning|munkaerő-tervezés|VÖRKFORSZ PLENING|C2|🗓️|workforce planning
+recruiter|toborzó|RIKRÚTER|B2|🔎|a recruiter from LinkedIn
+applicant|jelentkező|EPLIKÖNT|B2|🙋|over 100 applicants
+candidate|jelölt|KENDIDÉJT|B1|👤|the best candidate
+shortlist|szűkített lista|SORTLISZT|B2|📝|You're on the shortlist.
+vacancy|üres állás|VÉJKÖNSZI|B2|📭|a job vacancy
+payroll|bérszámfejtés|PÉJRÓL|C1|💰|on the payroll
+payslip|bérpapír|PÉJSZLIP|B2|🧾|Check your payslip.
+overtime|túlóra|ÓVERTÁJM|B1|⏰|paid overtime
+absenteeism|munkahelyi hiányzás|EBSZÖNTÍIZM|C2|🪑|high absenteeism
+morale|munkamorál|MÖRÁL|C1|🙂|low staff morale
+mentor|mentor|MENTOR|B2|🧑‍🏫|my mentor at work
+mentoring|mentorálás|MENTORING|C1|🤝|a mentoring scheme
+secondment|kiküldetés (más részlegre)|SZIKONDMÖNT|C2|✈️|a secondment to Paris
+sabbatical|alkotói szabadság|SZÖBETIKL|C2|🌴|a year-long sabbatical
+furlough|kényszerszabadság|FÖRLÓ|C2|🏠|staff on furlough
+layoff|elbocsátás|LÉJOF|C1|📦|mass layoffs
+dismissal|elbocsátás (egyéni)|DISZMISZL|C1|🚪|unfair dismissal
+resignation|lemondás, felmondás|REZIGNÉJSÖN|B2|✉️|a letter of resignation
+whistleblower|visszaélés-bejelentő|VISZLBLÓER|C2|📣|a brave whistleblower
+workload|munkateher|VÖRKLÓD|B2|📚|a heavy workload
 `;

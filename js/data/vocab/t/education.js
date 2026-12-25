@@ -30,4 +30,25 @@ homeschooling|otthoni oktatás|HÓMSZKÚLING|B2|🏠|homeschooling during the pa
 e-learning|e-tanulás|Í LÖRNING|B2|💻|an e-learning platform
 lifelong learning|egész életen át tartó tanulás|LÁJFLONG LÖRNING|C1|♾️|lifelong learning
 vocational training|szakképzés|VÓKÉJSÖNÖL TRÉJNING|C1|🔧|vocational training for adults
+semester|félév|SZIMESZTER|B1|📅|the spring semester
+term|félév, harmadév|TÖRM|A2|📅|the summer term
+degree|diploma (egyetemi)|DIGRÍ|B1|🎓|a degree in physics
+diploma|oklevél|DIPLÓMÖ|B1|📜|a high school diploma
+graduate|végzős, diplomás|GREDZSUÖT|B1|🎓|a university graduate
+undergraduate|egyetemi hallgató (BA)|ANDERGREDZSUÖT|B2|📘|an undergraduate course
+postgraduate|posztgraduális|PÓSZTGREDZSUÖT|C1|📗|a postgraduate degree
+thesis|szakdolgozat|THÍSZISZ|B2|📑|a master's thesis
+dissertation|disszertáció|DISZÖRTÉJSÖN|C1|📚|a PhD dissertation
+seminar|szeminárium|SZEMINÁR|B2|🗣️|a weekly seminar
+coursework|beadandó munka|KORSZVÖRK|B2|📝|coursework deadline
+plagiarism|plágium|PLÉJDZSÖRIZM|C1|🚫|plagiarism is cheating
+invigilator|vizsgafelügyelő|INVIDZSILÉJTER|C2|👀|the invigilator collected the papers
+transcript|leckekönyv-kivonat|TRENSZKRIPT|C1|📄|an academic transcript
+alumni|öregdiákok|ÖLAMNÁJ|C1|🎓|alumni of Oxford
+enrolment|beiratkozás|INRÓLMÖNT|C1|🖊️|enrolment for the new year
+kindergarten|óvoda|KINDERGÁRTÖN|A2|🧸|My son goes to kindergarten.
+nursery|bölcsőde|NÖRSZÖRI|B1|🍼|a nursery for toddlers
+boarding school|bentlakásos iskola|BORDING SZKÚL|B2|🏫|She went to boarding school.
+literacy|írni-olvasni tudás|LITÖRÖSZI|C1|📖|adult literacy
+numeracy|számolási készség|NJÚMÖRÖSZI|C2|🔢|literacy and numeracy
 `;

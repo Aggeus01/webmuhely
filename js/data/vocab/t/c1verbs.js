@@ -67,4 +67,75 @@ mandate|elrendel|MENDÉJT|C1|📜|The law mandates seat belts.
 refute|cáfol|RIFJÚT|C1|❌|to refute an argument
 relinquish|lemond vmiről|RILINKVIS|C1|🏳️|to relinquish control
 streamline|egyszerűsít|SZTRÍMLÁJN|C1|〰️|to streamline the process
+obfuscate|elhomályosít|OBFÖSZKÉJT|C2|🌫️|to obfuscate the truth
+ameliorate|javít, enyhít|ÖMÍLIÖRÉJT|C2|📈|to ameliorate conditions
+corroborate|megerősít (bizonyít)|KÖROBÖRÉJT|C2|✅|Witnesses corroborated his story.
+extrapolate|következtet, kivetít|IKSZTREPÖLÉJT|C2|📈|extrapolate from the data
+procrastinate|halogat|PRÖKRESZTINÉJT|C1|⏳|Stop procrastinating!
+vindicate|igazol|VINDIKÉJT|C2|✔️|The results vindicated her.
+exonerate|felment|IGZONÖRÉJT|C2|🕊️|He was exonerated.
+castigate|megfedd, ostoroz|KESZTIGÉJT|C2|🗯️|castigated by the press
+admonish|figyelmeztet, int|ÖDMONIS|C2|☝️|She admonished the boys.
+berate|leteremt|BIRÉJT|C2|😡|He berated his staff.
+cajole|rábeszél, hízeleg|KÖDZSÓL|C2|🍬|She cajoled him into going.
+placate|megbékít|PLÖKÉJT|C2|🕊️|to placate angry fans
+appease|lecsillapít|ÖPÍZ|C2|🤲|to appease the critics
+assuage|enyhít|ÖSZVÉJDZS|C2|💧|to assuage guilt
+abate|csillapodik|ÖBÉJT|C2|🌬️|The storm abated.
+abdicate|lemond (trónról)|EBDIKÉJT|C2|👑|The king abdicated.
+acquiesce|beleegyezik (vonakodva)|EKVIESZ|C2|🙂|She acquiesced to the plan.
+capitulate|megadja magát|KÖPICSULÉJT|C2|🏳️|The army capitulated.
+renege|visszalép (ígérettől)|RINÉG|C2|↩️|He reneged on the deal.
+rescind|visszavon|RISZIND|C2|🗑️|to rescind an order
+repudiate|elutasít, megtagad|RIPJÚDIÉJT|C2|🙅|to repudiate the claims
+recant|visszavonja (szavait)|RIKENT|C2|🔙|He recanted his statement.
+usurp|bitorol|JUZÖRP|C2|👑|to usurp the throne
+subjugate|leigáz|SZABDZSUGÉJT|C2|⛓️|to subjugate a nation
+emancipate|felszabadít|IMENSZIPÉJT|C2|🕊️|to emancipate slaves
+galvanise|felráz, mozgósít|GELVÖNÁJZ|C2|⚡|to galvanise supporters
+enervate|elgyengít|ENÖRVÉJT|C2|🥀|the enervating heat
+mollify|megenyhít|MOLIFÁJ|C2|🕊️|to mollify the customer
+obviate|kiküszöböl|OBVIÉJT|C2|🚫|to obviate the need
+preclude|kizár, megakadályoz|PRIKLÚD|C2|⛔|This precludes any delay.
+forestall|megelőz|FORSZTÓL|C2|🛑|to forestall criticism
+thwart|meghiúsít|THVORT|C2|🧱|to thwart a plan
+stymie|megakaszt|SZTÁJMI|C2|🪤|stymied by red tape
+scupper|meghiúsít|SZKAPER|C2|🚢|The rain scuppered our plans.
+foil|meghiúsít|FOJL|C1|🛑|Police foiled the robbery.
+quell|elfojt, lever|KVEL|C2|🧯|to quell a riot
+quash|megsemmisít, elfojt|KVOS|C2|🔨|to quash a rumour
+stifle|elfojt|SZTÁJFL|C2|🤐|to stifle a yawn
+muzzle|elhallgattat|MAZL|C2|🤐|to muzzle the press
+embellish|kiszínez, díszít|IMBELIS|C2|🎀|He embellished the story.
+aggrandise|felnagyít (magát)|ÖGRENDÁJZ|C2|🦚|to aggrandise himself
+disparage|lebecsül|DISZPERIDZS|C2|👎|to disparage rivals
+denigrate|becsmérel|DENIGRÉJT|C2|👎|to denigrate others
+deride|kigúnyol|DIRÁJD|C2|😏|derided by critics
+lampoon|kifiguráz|LEMPÚN|C2|🎭|to lampoon politicians
+satirise|kigúnyol, szatirizál|SZETIRÁJZ|C2|🎭|to satirise the rich
+epitomise|megtestesít|IPITÖMÁJZ|C2|⭐|She epitomises elegance.
+encapsulate|összefoglal|INKEPSZJULÉJT|C2|💊|It encapsulates the problem.
+elucidate|megvilágít, tisztáz|ILÚSZIDÉJT|C2|💡|Please elucidate.
+expound|kifejt|IKSZPAUND|C2|📢|to expound a theory
+delineate|körvonalaz|DILINIÉJT|C2|✏️|to delineate the plan
+enumerate|felsorol|INJÚMÖRÉJT|C2|🔢|to enumerate the reasons
+juxtapose|egymás mellé állít|DZSAKSZTÖPÓZ|C2|↔️|to juxtapose two images
+conflate|összemos|KÖNFLÉJT|C2|🔀|Don't conflate the two.
+extricate|kiszabadít|EKSZTRIKÉJT|C2|🪢|to extricate yourself
+disentangle|kibogoz|DISZINTENGL|C2|🧶|to disentangle the facts
+surmise|sejt, gyanít|SZÖRMÁJZ|C2|🤔|I surmised that he was lying.
+conjecture|feltételez|KÖNDZSEKCSER|C2|💭|We can only conjecture.
+postulate|feltételez (elméletben)|POSZTJULÉJT|C2|📐|to postulate a theory
+posit|feltételez, állít|POZIT|C2|📌|to posit an idea
+ruminate|tűnődik, rágódik|RÚMINÉJT|C2|🐄|to ruminate on the past
+vacillate|ingadozik|VESZILÉJT|C2|⚖️|to vacillate between options
+dither|habozik|DIDZER|C2|🤷|Stop dithering!
+equivocate|mellébeszél|IKVIVÖKÉJT|C2|🌀|Politicians often equivocate.
+prevaricate|kertel|PRIVERIKÉJT|C2|🙊|Don't prevaricate.
+dissemble|színlel, leplez|DISZEMBL|C2|🎭|to dissemble feelings
+feign|színlel|FÉJN|C2|🎭|to feign illness
+purport|állítja magáról|PÖRPORT|C2|📜|a letter purporting to be from him
+insinuate|célozgat|INSZINJUÉJT|C2|😒|What are you insinuating?
+allude|utal, céloz|ÖLÚD|C2|👉|She alluded to the problem.
+connote|jelent (mellékjelentést)|KÖNÓT|C2|💭|What does it connote?
 `;

@@ -30,4 +30,24 @@ listed building|műemlék épület|LISZTID BILDING|C1|📜|You can't change a li
 restoration|restaurálás|RESZTÖRÉJSÖN|B2|🛠️|the restoration of the castle
 urban planning|várostervezés|ÖRBÖN PLENING|C1|🏙️|urban planning
 sustainable design|fenntartható tervezés|SZÖSZTÉJNÖBL DIZÁJN|C1|🌱|sustainable design
+architect|építész|ÁRKITEKT|B1|📐|a famous architect
+balcony|erkély|BELKÖNI|A2|🌇|a flat with a balcony
+terrace|terasz|TERÖSZ|B1|☀️|a roof terrace
+porch|tornác|PORCS|B2|🏡|sitting on the porch
+staircase|lépcsőház|SZTERKÉJSZ|B2|🪜|a spiral staircase
+banister|korlát (lépcső)|BENISZTER|C1|🪜|Hold the banister.
+corridor|folyosó|KORIDOR|B1|🚪|a long corridor
+alcove|fülke|ELKÓV|C2|🛏️|a bed in an alcove
+turret|kis torony|TÖRIT|C2|🏰|a castle turret
+rotunda|rotunda|RÖTANDÖ|C2|⭕|a Romanesque rotunda
+pillar|pillér|PILER|B2|🏛️|a stone pillar
+beam|gerenda|BÍM|B2|🪵|wooden beams
+rafter|szarufa|RÁFTER|C2|🏠|roof rafters
+lintel|szemöldökfa|LINTL|C2|🚪|a stone lintel
+plaster|vakolat|PLÁSZTER|B2|🧱|old plaster
+masonry|kőműves munka|MÉJSZÖNRI|C2|🧱|old masonry
+mosaic|mozaik|MÓZÉJIK|B2|🧩|a floor mosaic
+fresco|freskó|FRESZKÓ|C1|🎨|a fresco on the ceiling
+skyscraper|felhőkarcoló|SZKÁJSZKRÉJPER|B1|🏙️|a glass skyscraper
+pavilion|pavilon|PÖVILJÖN|B2|⛺|a garden pavilion
 `;
