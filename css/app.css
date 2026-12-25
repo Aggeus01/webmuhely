@@ -709,6 +709,37 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 .lp-more > summary { cursor: pointer; font-weight: 600; padding: 12px 4px; margin-bottom: 8px; }
 @media (max-width: 575px) { .lp-now-btn { gap: 12px; padding: 16px 10px; } .lp-now-ico { width: 48px; height: 48px; font-size: 21px; } .lp-now-title { font-size: 21px; } .lp-now-goal { padding: 4px 10px 8px; } .lp-st-q { font-size: 22px; } }
 
+/* kezdolap belepve: koszones es pontok, jatekok */
+.lp-hero-me .lp-hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 28px; }
+.lp-hero-me .lp-title { margin-bottom: 8px; }
+.lp-pts { display: flex; gap: 10px; color: #fff !important; text-decoration: none !important; }
+.lp-pts > span { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 8px; min-width: 122px; padding: 12px 14px; border-radius: 6px; background: #3f464d; }
+.lp-pts > .main { background: #fff; color: var(--ink); min-width: 160px; }
+.lp-pts i { font-size: 18px; color: #ffa94d; }
+.lp-pts .main i { color: #f08c00; }
+.lp-pts b { font-size: 26px; line-height: 1.1; }
+.lp-pts em { font-size: 15px; font-style: normal; font-weight: 400; }
+.lp-pts small { flex-basis: 100%; text-align: center; font-size: 13px; }
+a.lp-pts:hover > span { box-shadow: 0 0 0 2px var(--red-soft); }
+.lp-games h3 small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.lp-games-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+.lp-games-row a { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 6px; background: #f1f2f4; color: var(--ink); font-weight: 700; text-decoration: none; }
+.lp-games-row a:hover { background: #e3e6ea; }
+.lp-games-row i { width: 26px; text-align: center; font-size: 20px; color: var(--red-dark); }
+.lp-games .lp-banner { margin: 12px 0 0; flex-wrap: nowrap; }
+.lp-games .lp-banner .btn { flex: none; }
+.lp-home-exam { display: block; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink); font-size: 14px; text-decoration: none; }
+.lp-home-exam .progress { margin-top: 6px; }
+@media (max-width: 767px) {
+    .lp-hero-me .lp-hero-inner { padding-top: 18px; padding-bottom: 18px; }
+    .lp-pts { width: 100%; gap: 8px; }
+    .lp-pts > span, .lp-pts > .main { flex: 1; min-width: 0; padding: 10px 4px; column-gap: 5px; }
+    .lp-pts b { font-size: 21px; } .lp-pts em { font-size: 13px; } .lp-pts i { font-size: 15px; } .lp-pts small { font-size: 12px; }
+    .lp-games { padding: 14px; }
+    .lp-games-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lp-games-row a { padding: 12px 10px; font-size: 14px; }
+}
+
 /* nyelvtan oldal: egyenlet + leckek szintenkent */
 .lp-gr { max-width: 860px; }
 .lp-gr h1 { font-size: clamp(28px, 5vw, 38px); font-weight: 700; margin: 0 0 8px; line-height: 1.15; text-wrap: balance; }
