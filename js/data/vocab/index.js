@@ -638,6 +638,18 @@ export const VOCAB_GROUPS = [
         { id: 'honesty', name: 'Őszinteség, hazugság', emoji: '🤥' },
         { id: 'patience', name: 'Türelem, türelmetlenség', emoji: '⏳' },
     ] },
+    { group: 'Gyerekkor és család', items: [
+        { id: 'baby', name: 'Kisbaba', emoji: '👶' },
+        { id: 'toddlers', name: 'Totyogók, kisgyerekek', emoji: '🧒' },
+        { id: 'toys', name: 'Játékok', emoji: '🧸' },
+        { id: 'childgames', name: 'Gyerekjátékok, udvari játék', emoji: '🪀' },
+        { id: 'bedtime', name: 'Lefekvés, esti mese', emoji: '🛏️' },
+        { id: 'siblings', name: 'Testvérek', emoji: '👫' },
+        { id: 'grandparents', name: 'Nagyszülők', emoji: '👵' },
+        { id: 'chores', name: 'Házimunka a családban', emoji: '🧹' },
+        { id: 'familyevents', name: 'Családi események', emoji: '🎂' },
+        { id: 'divorce', name: 'Válás, új család', emoji: '💔' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
