@@ -93,4 +93,35 @@ sell|elad|SZEL|A1|🏷️|They sell cars.
 work|munka|VÖRK|A1|💼|I need work.
 poor|szegény|PÚR|A1|🪙|a poor country
 euro|euró|JÚRÓ|A1|💶|The euro is strong.
+depression|gazdasági válság|DIPRESÖN|B2|📉|the Great Depression
+bust|csőd, összeomlás|BASZT|C1|💥|boom and bust
+GDP|GDP|DZSÍ DÍ PÍ|B2|📊|GDP grew by 2%.
+deflation|defláció|DIFLÉJSÖN|C1|📉|a period of deflation
+interest rate|kamatláb|INTRESZT RÉJT|B1|📈|Interest rates are rising.
+forint|forint|FORINT|A2|🇭🇺|It costs 2,000 forints.
+investor|befektető|INVESZTER|B2|💼|foreign investors
+bond|kötvény|BOND|C1|📜|government bonds
+deficit|hiány (költségvetési)|DEFISZIT|C1|➖|a budget deficit
+surplus|többlet|SZÖRPLÖSZ|C1|➕|a trade surplus
+tax|adó|TEKSZ|A2|💷|We pay tax.
+income tax|jövedelemadó|INKAM TEKSZ|B1|💷|income tax rates
+VAT|áfa|VÍ ÉJ TÍ|B2|🧾|27% VAT in Hungary
+free trade|szabad kereskedelem|FRÍ TRÉJD|B2|🤝|a free trade agreement
+supply and demand|kereslet és kínálat|SZÖPLÁJ END DIMÁND|B2|⚖️|the law of supply and demand
+market economy|piacgazdaság|MÁRKIT IKONÖMI|B2|🏪|a free market economy
+privatisation|privatizáció|PRÁJVÖTÁJZÉJSÖN|C1|🏢|the privatisation of the railways
+nationalisation|államosítás|NESÖNÖLÁJZÉJSÖN|C1|🏛️|nationalisation of the banks
+wages|bér|VÉJDZSIZ|B1|💵|low wages
+poverty line|szegénységi küszöb|POVERTI LÁJN|B2|📏|living below the poverty line
+welfare state|jóléti állam|VELFER SZTÉJT|C1|🏛️|the British welfare state
+central bank|jegybank|SZENTRÖL BENK|B2|🏦|the central bank raised rates
+bailout|mentőcsomag|BÉJLAUT|C1|🛟|a bank bailout
+stimulus|ösztönző csomag|SZTIMJULÖSZ|C1|💉|an economic stimulus
+consumption|fogyasztás|KÖNSZAMPSÖN|B2|🛒|energy consumption
+productivity|termelékenység|PRODAKTIVITI|B2|📈|low productivity
+emerging market|feltörekvő piac|IMÖRDZSING MÁRKIT|C1|🌏|emerging markets in Asia
+cryptocurrency|kriptovaluta|KRIPTÓKARÖNSZI|B2|🪙|invest in cryptocurrency
+bitcoin|bitcoin|BITKOJN|B1|₿|the price of bitcoin
+tax evasion|adócsalás|TEKSZ IVÉJZSÖN|C1|🚨|jailed for tax evasion
+monetary|monetáris|MANITÖRI|C1|💶|monetary policy
 `;

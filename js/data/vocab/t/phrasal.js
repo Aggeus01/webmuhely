@@ -258,4 +258,86 @@ watch out|vigyázz!|VOCS AUT|B1|⚠️|Watch out! The floor is wet.
 sit up|felül|SZIT AP|A1|🛏️|Sit up, please.
 go home|hazamegy|GÓ HÓM|A1|🏠|I go home at five.
 get dressed|felöltözik|GET DRESZT|A1|👕|Get dressed, please.
+act up|rendetlenkedik, rosszul működik|EKT AP|B2|😈|My printer is acting up again.
+add up|összead; logikus|ED AP|B1|➕|His story doesn't add up.
+back down|meghátrál|BEK DAUN|B2|🔙|He refused to back down.
+back off|hátrébb lép, leszáll vkiről|BEK OF|B2|✋|Back off and leave me alone!
+bail out|kisegít (pénzzel)|BÉJL AUT|C1|💰|The government bailed out the bank.
+black out|elájul|BLEK AUT|B2|😵|He blacked out for a few seconds.
+blow over|elcsitul|BLÓ ÓVER|C1|🌬️|The scandal will soon blow over.
+boil over|kifut (forrásban)|BOJL ÓVER|B2|♨️|The milk boiled over.
+bring forward|előrehoz (időpontot)|BRING FORVÖRD|B2|⏩|The meeting was brought forward.
+bring round|magához térít; meggyőz|BRING RAUND|C1|💡|We brought him round to our idea.
+bump into|összefut vkivel|BAMP INTU|B1|🤝|I bumped into Anna at the shop.
+burn out|kiég|BÖRN AUT|B2|🔥|Teachers often burn out.
+butt in|közbevág|BAT IN|C1|🗣️|Sorry to butt in, but...
+catch on|elterjed; megért|KECS ON|B2|📈|The idea caught on quickly.
+catch up|utoléri; behozza a lemaradást|KECS AP|B1|🏃|I need to catch up on my work.
+chip in|beszáll (pénzzel)|CSIP IN|B2|🪙|Everyone chipped in for the present.
+clear out|kitakarít, kiürít|KLÍR AUT|B1|🧹|I cleared out the garage.
+clear up|kitisztul; feltakarít|KLÍR AP|B1|🌤️|The weather cleared up.
+close down|bezár (végleg)|KLÓZ DAUN|B1|🔒|The shop closed down.
+come apart|szétesik|KAM ÖPÁRT|B2|💔|The book came apart.
+come forward|jelentkezik (tanúként)|KAM FORVÖRD|C1|🙋|A witness came forward.
+cross out|kihúz (szöveget)|KROSZ AUT|A2|❌|Cross out the wrong answer.
+cut back|visszafog (kiadást)|KAT BEK|B2|✂️|We need to cut back on spending.
+cut down|csökkent; kivág|KAT DAUN|B1|🪓|I'm cutting down on sugar.
+cut in|közbevág; besorol elé|KAT IN|B2|🚗|A car cut in front of me.
+die down|alábbhagy|DÁJ DAUN|B2|🌬️|The wind died down.
+die out|kihal|DÁJ AUT|B2|🦖|Dinosaurs died out.
+do away with|megszüntet|DU ÖVÉJ VIDZ|C1|🗑️|They did away with the old rules.
+drag on|elhúzódik|DREG ON|B2|🐌|The meeting dragged on.
+draw up|elkészít (tervet)|DRÓ AP|C1|📝|Draw up a contract.
+drift off|elszundít|DRIFT OF|B2|😴|I drifted off during the film.
+drop in|beugrik vkihez|DROP IN|B1|🚪|Drop in any time!
+drop out|kimarad, abbahagyja|DROP AUT|B1|🎓|He dropped out of university.
+face up to|szembenéz vmivel|FÉJSZ AP TU|B2|🧍|Face up to your problems.
+fit in|beilleszkedik|FIT IN|B1|🧩|She fits in well at school.
+get ahead|előrejut|GET ÖHED|B2|📈|work hard to get ahead
+get along|kijön vkivel|GET ÖLONG|B1|🤝|We get along really well.
+get around|közlekedik; terjed|GET ÖRAUND|B1|🚲|It's easy to get around by bike.
+get at|céloz vmire|GET ET|B2|🎯|What are you getting at?
+get down|lehangol|GET DAUN|B2|😞|The rain gets me down.
+grow apart|eltávolodnak|GRÓ ÖPÁRT|B2|↔️|We grew apart over the years.
+grow out of|kinő vmit|GRÓ AUT OV|B1|👕|He grew out of his shoes.
+hand out|kioszt|HEND AUT|A2|📄|Hand out the worksheets.
+hand over|átad|HEND ÓVER|B1|🤲|Hand over the keys.
+hang around|lófrál, ácsorog|HENG ÖRAUND|B1|🧍|Teenagers hang around the park.
+hang on|várj egy kicsit; kapaszkodik|HENG ON|B1|✋|Hang on a minute!
+head off|elindul|HED OF|B2|🚶|We headed off at six.
+hit it off|egyből egymásra hangolódnak|HIT IT OF|B2|💞|We hit it off immediately.
+hold back|visszatart|HÓLD BEK|B2|✋|She held back her tears.
+jot down|lefirkant|DZSOT DAUN|B2|📝|Let me jot down your number.
+keep away|távol tart|KÍP ÖVÉJ|B1|🚫|Keep away from the fire!
+kick off|elkezdődik|KIK OF|B2|⚽|The match kicks off at eight.
+knock down|lebont; elüt|NOK DAUN|B1|🏚️|They knocked down the old house.
+knock out|kiüt|NOK AUT|B1|🥊|He knocked him out.
+let off|elenged (büntetés nélkül)|LET OF|B2|😮‍💨|The police let him off.
+light up|felragyog|LÁJT AP|B2|💡|Her face lit up.
+line up|sorba áll|LÁJN AP|A2|🧍|Line up at the door.
+live on|vmiből él|LIV ON|B1|🍚|They live on rice.
+lock up|bezár (mindent)|LOK AP|B1|🔐|Lock up before you leave.
+look back|visszatekint|LUK BEK|B1|🔙|Looking back, it was fun.
+mess up|elszúr|MESZ AP|B1|🤦|I messed up the exam.
+miss out|kimarad vmiből|MISZ AUT|B1|😢|Don't miss out on the party.
+nod off|elbóbiskol|NOD OF|B2|😴|Grandpa nodded off.
+opt out|kimarad (döntésből)|OPT AUT|C1|🚪|You can opt out of the scheme.
+own up|beismer|ÓN AP|B2|🙋|He owned up to breaking it.
+pass on|továbbad|PÁSZ ON|B1|📨|Pass on the message.
+pick on|piszkál vkit|PIK ON|B2|😠|Stop picking on your sister.
+play down|bagatellizál|PLÉJ DAUN|C1|🔽|He played down the problem.
+pop in|beugrik|POP IN|B1|🚪|I'll pop in later.
+pull through|felépül|PUL THRÚ|B2|💪|He'll pull through.
+sign up|feliratkozik|SZÁJN AP|A2|✍️|Sign up for the course.
+stand by|kitart vki mellett|SZTEND BÁJ|B2|🤝|I'll stand by you.
+stand up for|kiáll vkiért|SZTEND AP FOR|B2|✊|Stand up for your rights.
+talk into|rábeszél|TÓK INTU|B2|🗣️|She talked me into it.
+tie up|megköt|TÁJ AP|B1|🪢|Tie up the boat.
+track down|felkutat|TREK DAUN|B2|🔍|They tracked down the thief.
+turn away|elutasít, elfordul|TÖRN ÖVÉJ|B2|🙅|They turned us away at the door.
+wear out|elhasznál; kifáraszt|VER AUT|B1|👟|My shoes are worn out.
+wind down|lazít|VÁJND DAUN|B2|🛋️|I wind down with a book.
+wind up|végül vhová kerül; felhúz|VÁJND AP|C1|🌀|We wound up in a bar.
+wrap up|befejez|REP AP|B2|🎁|Let's wrap up the meeting.
+zone out|elkalandozik (figyelem)|ZÓN AUT|C1|😶|I zoned out in class.
 `;

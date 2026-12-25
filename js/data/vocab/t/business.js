@@ -87,4 +87,31 @@ pitch|ajánlat (bemutató)|PICS|B2|🎤|a sales pitch
 shareholder|részvényes|SERHÓLDER|B2|📈|The shareholders are happy.
 small business|kisvállalkozás|SZMÓL BIZNISZ|B1|🏪|She runs a small business.
 turnover|forgalom|TÖRNÓVER|B2|💹|an annual turnover of £2 million
+startup|startup cég|SZTÁRTAP|B1|🚀|a tech startup
+founder|alapító|FAUNDER|B1|🧑‍💼|the founder of the company
+CFO|pénzügyi igazgató|SZÍ EF Ó|C1|💼|the company's CFO
+subsidiary|leányvállalat|SZÖBSZIDIÖRI|C1|🏢|a German subsidiary
+takeover|felvásárlás|TÉJKÓVER|B2|🦈|a hostile takeover
+joint venture|vegyes vállalat|DZSOJNT VENCSER|C1|🤝|a joint venture with a Chinese firm
+revenue|bevétel|REVÖNJÚ|B2|💰|annual revenue
+margin|árrés|MÁRDZSIN|C1|📊|a profit margin of 10%
+overheads|rezsiköltség|ÓVERHEDZ|C1|🧾|high overheads
+estimate|becslés|ESZTIMÖT|B1|🔢|a rough estimate
+wholesaler|nagykereskedő|HÓLSZÉJLER|B2|📦|buy from a wholesaler
+retailer|kiskereskedő|RÍTÉJLER|B2|🏪|a big retailer
+distributor|forgalmazó|DISZTRIBJUTER|B2|🚚|the official distributor
+target market|célpiac|TÁRGIT MÁRKIT|B2|🎯|Our target market is students.
+logo|logó|LÓGÓ|A2|🔷|the company logo
+slogan|szlogen|SZLÓGÖN|B1|💬|a catchy slogan
+sales figures|eladási adatok|SZÉJLZ FIGERZ|B2|📈|sales figures for May
+workflow|munkafolyamat|VÖRKFLÓ|B2|🔄|improve the workflow
+logistics|logisztika|LÖDZSISZTIKSZ|B2|🚛|a logistics company
+supply chain|ellátási lánc|SZÖPLÁJ CSÉJN|B2|⛓️|supply chain problems
+inventory|készlet|INVÖNTRI|B2|📋|check the inventory
+warehouse|raktár|VERHAUSZ|B1|🏭|a huge warehouse
+venture capital|kockázati tőke|VENCSER KEPITL|C1|💸|venture capital funding
+crowdfunding|közösségi finanszírozás|KRAUDFANDING|B2|👥|a crowdfunding campaign
+break even|nullszaldóra jön ki|BRÉJK ÍVÖN|C1|⚖️|We broke even in the first year.
+go bust|csődbe megy|GÓ BASZT|B2|📉|The company went bust.
+scale up|felfuttat|SZKÉJL AP|C1|📈|We want to scale up production.
 `;
