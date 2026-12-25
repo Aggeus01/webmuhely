@@ -578,6 +578,18 @@ export const VOCAB_GROUPS = [
         { id: 'fractions', name: 'Törtek, százalék', emoji: '➗' },
         { id: 'circuits', name: 'Áramkörök', emoji: '🔋' },
     ] },
+    { group: 'Beszédhelyzetek', items: [
+        { id: 'greetings', name: 'Köszönés, búcsú', emoji: '👋' },
+        { id: 'thanks', name: 'Köszönet, válasz rá', emoji: '🙏' },
+        { id: 'phonecalls', name: 'Telefonálás', emoji: '📞' },
+        { id: 'askingdirections', name: 'Útbaigazítás', emoji: '🧭' },
+        { id: 'booking', name: 'Foglalás, időpont', emoji: '📅' },
+        { id: 'bankvisit', name: 'A bankban', emoji: '🏦' },
+        { id: 'postoffice', name: 'A postán', emoji: '📮' },
+        { id: 'agreeing', name: 'Egyetértés, vita', emoji: '🤝' },
+        { id: 'interrupting', name: 'Közbeszólás, szóváltás', emoji: '✋' },
+        { id: 'clarifying', name: 'Visszakérdezés', emoji: '❓' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
