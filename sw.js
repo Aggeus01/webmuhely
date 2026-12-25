@@ -1,5 +1,5 @@
 // Service worker: offline is megnyilik (a sajat fajlokat elmenti), es fogadja a napi emlekeztetot.
-const CACHE = 'lp-v127';
+const CACHE = 'lp-v128';
 const OWN = ['./', 'index.html', 'css/app.css', 'css/travel.css', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 // a kulso stiluslapok es betuk (rogzitett verziok): net nelkul is rendesen nezzen ki az oldal

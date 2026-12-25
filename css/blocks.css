@@ -65,6 +65,13 @@
 .lp-ht-ask .top { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .lp-ht-ask .word { font-size: 25px; font-weight: 800; line-height: 1.05; overflow-wrap: anywhere; }
 .lp-ht-ask .word.long { font-size: 19px; }
+.lp-ht-ask .word.xlong { font-size: 17px; line-height: 1.2; }
+/* mondatok: a valaszok egymas alatt, a lap felfele no meg (a bombas sort takarja ki); valasz utan a semleges gomb eltunik */
+.lp-ht-ask.rows { top: auto; min-height: 100%; gap: 7px; }
+.lp-ht-ask.rows .ops { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.lp-ht-ask.rows .ops button { min-height: 44px; padding: 5px 10px; }
+.lp-ht-ask.rows .ops .dim { display: none; }
+.lp-ht-ask.rows .why { max-width: 30%; }
 .lp-ht-ask .ph { font-size: 14px; color: #4c686c; }
 .lp-ht-ask .why { margin-left: auto; max-width: 40%; text-align: right; font-size: 13px; line-height: 1.15; color: #4c686c; }
 .lp-ht-ask .hear { flex: none; width: 44px; padding: 0; border-radius: 50%; background: var(--slot); color: #fff; }
@@ -76,7 +83,11 @@
 .lp-ht-ask .ops .bad { background: #c4262c; box-shadow: 0 3px 0 #7d1519; }
 .lp-ht-ask .ops .dim { opacity: .35; }
 
-/* a kezdolap harom szabalya */
+/* kezdolap: jatekmod es szabalyok */
+.lp-ht-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lp-ht-kinds .lp-lt-level b { font-size: 15px; }
+.lp-ht-kinds small { display: block; }
+.lp-ht-kinds .lp-en { font-size: 11.5px; }
 .lp-ht-how { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
 .lp-ht-how li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; align-items: center; }
 .lp-ht-how svg { width: 42px; height: 42px; }
