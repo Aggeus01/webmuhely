@@ -61,4 +61,8 @@ It's great!|Nagyszerű!|ITSZ GRÉJT|A1|🌟|The film? It's great!
 It's boring.|Unalmas.|ITSZ BORING|A1|🥱|This book is boring.
 I love it!|Imádom!|ÁJ LAV IT|A1|❤️|Pizza? I love it!
 It's OK.|Elmegy.|ITSZ ÓKÉJ|A1|🤷|The food? It's OK.
+In my experience, ...|Tapasztalatom szerint ...|IN MÁJ IKSZPÍRIÖNSZ|B1|💭|In my experience, people are kind.
+I'd say ...|Azt mondanám ...|ÁJD SZÉJ|B1|💬|I'd say it's about ten kilometres.
+I feel strongly that ...|Erősen úgy érzem ...|ÁJ FÍL SZTRONGLI DZET|B2|💪|I feel strongly that it's wrong.
+Personally, I think ...|Én személy szerint úgy gondolom ...|PÖRSZÖNÖLI ÁJ THINK|B1|👤|Personally, I think it's too expensive.
 `;

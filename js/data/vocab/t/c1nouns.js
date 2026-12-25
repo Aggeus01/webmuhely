@@ -56,4 +56,16 @@ milestone|mérföldkő|MÁJLSZTÓN|B2|🏁|an important milestone
 proximity|közelség|PROKSZIMITI|C1|📍|proximity to the sea
 repercussion|következmény|RÍPÖRKASÖN|C1|💥|serious repercussions
 resilience|rugalmasság, ellenálló képesség|RIZILIÖNSZ|C1|🌱|emotional resilience
+complacency|önelégültség|KÖMPLÉJSZÖNSZI|C1|😌|There's no room for complacency.
+detriment|kár|DETRIMÖNT|C1|⚠️|to the detriment of his health
+endeavour|törekvés|INDEVER|C1|💪|a scientific endeavour
+fallacy|tévhit|FELÖSZI|C1|❌|a common fallacy
+hallmark|ismertetőjegy|HÓLMÁRK|C1|🏷️|the hallmark of a good teacher
+inertia|tehetetlenség|INÖRSÖ|C1|🪨|bureaucratic inertia
+plight|nehéz helyzet|PLÁJT|C1|😟|the plight of refugees
+predicament|kellemetlen helyzet|PRIDIKÖMÖNT|C1|🧩|I'm in a difficult predicament.
+prerogative|előjog|PRIROGÖTIV|C1|👑|It's your prerogative.
+rapport|jó viszony|REPOR|C1|🤝|a good rapport with students
+stigma|megbélyegzés|SZTIGMÖ|C1|🏷️|the stigma of mental illness
+upheaval|felfordulás|APHÍVÖL|C1|🌪️|political upheaval
 `;

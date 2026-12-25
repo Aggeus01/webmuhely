@@ -57,4 +57,12 @@ small|kicsi|SZMÓL|A1|🏡|a small flat
 kitchen|konyha|KICSIN|A1|🍳|a new kitchen
 door|ajtó|DOR|A1|🚪|the front door
 chair|szék|CSER|A1|🪑|new chairs
+moving day|költözés napja|MÚVING DÉJ|A2|📦|Moving day is Saturday.
+packing boxes|költözős dobozok|PEKING BOKSZIZ|A2|📦|We need more packing boxes.
+house-hunting|lakáskeresés|HAUSZ HANTING|B2|🔍|We're house-hunting.
+for rent|kiadó|FOR RENT|A2|🏷️|a flat for rent
+for sale|eladó|FOR SZÉJL|A2|🏠|a house for sale
+new neighbours|új szomszédok|NJÚ NÉJBÖRZ|A2|👋|We met our new neighbours.
+studio flat|garzonlakás|SZTJÚDIÓ FLET|B1|🏢|a small studio flat
+tenancy agreement|bérleti szerződés|TENÖNSZI ÖGRÍMÖNT|B2|📝|Sign the tenancy agreement.
 `;

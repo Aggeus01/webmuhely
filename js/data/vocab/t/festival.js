@@ -58,4 +58,9 @@ night|éjszaka|NÁJT|A1|🌙|all night
 loud|hangos|LAUD|A1|🔊|It's very loud.
 party|buli|PÁRTI|A1|🎉|a big party
 happy|boldog|HEPI|A1|😀|happy people
+food truck|ételkocsi|FÚD TRAK|A2|🚚|tacos from a food truck
+main stage|nagyszínpad|MÉJN SZTÉJDZS|A2|🎤|the main stage
+moshpit|pogózó tömeg|MOSPIT|B2|🤘|He jumped into the moshpit.
+silent disco|csendes diszkó|SZÁJLÖNT DISZKÓ|B1|🎧|a silent disco
+sound check|hangpróba|SZAUND CSEK|B1|🔊|the sound check
 `;

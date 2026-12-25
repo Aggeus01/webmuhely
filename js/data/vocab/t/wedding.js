@@ -53,4 +53,17 @@ dance|táncol|DÁNSZ|A1|💃|We dance all night.
 church|templom|CSÖRCS|A1|⛪|in a church
 family|család|FEMILI|A1|👪|all the family
 kiss|csók|KISZ|A1|💋|a kiss
+wedding planner|esküvőszervező|VEDING PLENER|B1|📋|We hired a wedding planner.
+wedding ring|jegygyűrű|VEDING RING|A2|💍|a gold wedding ring
+maid of honour|tanú (menyasszonyé)|MÉJD OV ONER|B2|👗|My sister was maid of honour.
+first dance|első tánc|FÖRSZT DÁNSZ|A2|💃|the first dance of the bride and groom
+wedding cake|esküvői torta|VEDING KÉJK|A2|🎂|a three-tier wedding cake
+hen party|lánybúcsú|HEN PÁRTI|B1|👯|a hen party in Prague
+stag do|legénybúcsú|SZTEG DÚ|B1|🍻|a stag do in Budapest
+registry office|anyakönyvi hivatal|REDZSISZTRI OFISZ|B2|🏛️|They married at the registry office.
+wedding vows|esküvői fogadalom|VEDING VAUZ|B1|💬|They wrote their own wedding vows.
+just married|friss házasok|DZSASZT MERID|A2|🚗|a car with a "Just Married" sign
+tie the knot|összeházasodik|TÁJ DZÖ NOT|B2|🪢|They tied the knot in June.
+walk down the aisle|az oltár elé lép|VÓK DAUN DZI ÁJL|B2|👰|She walked down the aisle with her father.
+wedding anniversary|házassági évforduló|VEDING ENIVÖRSZÖRI|B1|💐|our tenth wedding anniversary
 `;

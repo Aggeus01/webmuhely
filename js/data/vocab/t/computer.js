@@ -53,4 +53,19 @@ game|játék|GÉJM|A1|🎮|a computer game
 email|e-mail|ÍMÉJL|A1|📧|I write an email.
 open|megnyit|ÓPÖN|A1|📂|Open the file.
 password|jelszó|PÁSZVÖRD|A1|🔑|What's your password?
+desktop|asztal (képernyő); asztali gép|DESZKTOP|A2|🖥️|Save it on the desktop.
+icon|ikon|ÁJKON|A2|🔣|Click on the icon.
+tab|fül (böngésző)|TEB|B1|🗂️|Open a new tab.
+touchscreen|érintőképernyő|TACSSZKRÍN|A2|📱|a touchscreen laptop
+webcam|webkamera|VEBKEM|A2|📷|My webcam doesn't work.
+USB stick|pendrive|JÚ ESZ BÍ SZTIK|A2|💾|Copy it to a USB stick.
+hard drive|merevlemez|HÁRD DRÁJV|B1|💽|The hard drive is full.
+operating system|operációs rendszer|OPERÉJTING SZISZTÖM|B2|⚙️|Update the operating system.
+processor|processzor|PRÓSZESZER|B2|🧠|a fast processor
+memory|memória|MEMÖRI|B1|💾|not enough memory
+pop-up|felugró ablak|POP AP|B1|🪟|Close the pop-up.
+drag and drop|húzd és ejtsd|DREG END DROP|B1|🖱️|Drag and drop the file.
+zoom in|nagyít|ZÚM IN|A2|🔍|Zoom in to see it.
+toolbar|eszköztár|TÚLBÁR|B1|🧰|the toolbar at the top
+plug-in|bővítmény|PLAG IN|B2|🔌|Install the plug-in.
 `;

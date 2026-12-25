@@ -54,4 +54,22 @@ lots of → many|sok|LOTSZ OV → MENI|A1|💯|lots of people / many people
 guy → man|srác → férfi|GÁJ → MEN|A1|👨|a nice guy / a nice man
 yep → yes|aha → igen|JEP → JESZ|A1|✅|Yep! / Yes, of course.
 bye-bye → goodbye|pápá → viszontlátásra|BÁJBÁJ → GUDBÁJ|A1|👋|Bye-bye! / Goodbye.
+kids → children|kölykök → gyermekek|KIDZ → CSILDRÖN|B1|🧒|The kids are fine. / The children are well.
+get better → improve|javul|GET BETER → IMPRÚV|B1|📈|Things got better. / The situation improved.
+lots of → a great deal of|sok|LOTSZ OV → Ö GRÉJT DÍL OV|B2|💯|lots of money / a great deal of money
+think about → consider|fontolgat|THINK ÖBAUT → KÖNSZIDER|B1|🤔|Think about it. / Please consider it.
+let → permit|enged|LET → PÖRMIT|B2|✅|They let us in. / We were permitted to enter.
+go on → continue|folytat|GÓ ON → KÖNTINJÚ|B1|➡️|Go on! / Please continue.
+come back → return|visszatér|KAM BEK → RITÖRN|B1|🔙|Come back soon. / We look forward to your return.
+look for → seek|keres|LUK FOR → SZÍK|B2|🔍|I'm looking for a job. / I am seeking employment.
+put up with → tolerate|elvisel|PUT AP VIDZ → TOLÖRÉJT|B2|😤|I can't put up with it. / This cannot be tolerated.
+set up → establish|létrehoz|SZET AP → ISZTEBLIS|B2|🏗️|They set up a company. / The company was established in 2010.
+go down → decrease|csökken|GÓ DAUN → DIKRÍSZ|B1|📉|Prices went down. / Prices decreased.
+deal with → handle|kezel|DÍL VIDZ → HENDL|B2|🛠️|I'll deal with it. / The matter will be handled.
+cut down on → reduce|csökkent|KAT DAUN ON → RIDJÚSZ|B2|✂️|Cut down on sugar. / Reduce your sugar intake.
+talk about → discuss|megbeszél|TÓK ÖBAUT → DISZKASZ|B1|💬|Let's talk about it. / We will discuss this.
+I think → In my view|szerintem|ÁJ THINK → IN MÁJ VJÚ|B2|💭|I think it's wrong. / In my view, it is incorrect.
+but → however|de → azonban|BAT → HAUEVER|B1|↔️|It's cheap, but slow. / It is cheap. However, it is slow.
+so → therefore|így → ezért|SZÓ → DZERFOR|B2|➡️|It rained, so we stayed. / It rained; therefore, we stayed.
+also → furthermore|is → továbbá|ÓLSZÓ → FÖRDZERMOR|B2|➕|It's also cheap. / Furthermore, it is inexpensive.
 `;

@@ -56,4 +56,15 @@ ball|labda|BÓL|A1|🏐|a volleyball
 jump|ugrik|DZSAMP|A1|🦘|a long jump
 play|játszik|PLÉJ|A1|⚽|They play football.
 flag|zászló|FLEG|A1|🏳️|the Hungarian flag
+Olympic village|olimpiai falu|ÖLIMPIK VILIDZS|B1|🏘️|athletes in the Olympic village
+Olympic flame|olimpiai láng|ÖLIMPIK FLÉJM|B1|🔥|the Olympic flame
+hurdles|gátfutás|HÖRDLZ|B1|🏃|the 110 metres hurdles
+javelin|gerelyhajítás|DZSEVLIN|B2|🎯|She won gold in the javelin.
+high jump|magasugrás|HÁJ DZSAMP|A2|🤸|the high jump
+long jump|távolugrás|LONG DZSAMP|A2|🦘|the long jump
+pole vault|rúdugrás|PÓL VÓLT|B2|🏋️|the pole vault
+rowing|evezés|RÓING|B1|🚣|Britain is good at rowing.
+sprint|vágta, sprint|SZPRINT|B1|🏃‍♂️|the 100 metres sprint
+weightlifting|súlyemelés|VÉJTLIFTING|B1|🏋️|weightlifting competition
+wrestling|birkózás|RESZLING|B1|🤼|Hungary won gold in wrestling.
 `;

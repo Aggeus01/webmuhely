@@ -56,4 +56,12 @@ cup of tea|csésze tea|KAP OV TÍ|A1|☕|a nice cup of tea
 milk|tej|MILK|A1|🥛|tea with milk
 Christmas|karácsony|KRISZMÖSZ|A1|🎄|Christmas in England
 king|király|KING|A1|👑|the King
+the NHS|brit egészségügy|DZI EN ÉJCS ESZ|B1|🏥|The NHS is free.
+village fête|falunap|VILIDZS FÉJT|B2|🎪|the summer village fête
+Wimbledon|Wimbledon|VIMBLDÖN|A2|🎾|strawberries at Wimbledon
+crumpet|crumpet (bundás lepény)|KRAMPIT|B1|🥞|crumpets with butter
+mince pie|karácsonyi pite|MINSZ PÁJ|B1|🥧|mince pies at Christmas
+the Beatles|a Beatles|DZÖ BÍTLZ|A2|🎸|The Beatles came from Liverpool.
+Big Ben|Big Ben|BIG BEN|A2|🕰️|Big Ben is in London.
+cream tea|tea pogácsával|KRÍM TÍ|B1|🍵|a cream tea in Devon
 `;

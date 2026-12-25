@@ -59,4 +59,16 @@ doctor|orvos|DOKTER|A1|🩺|They need a doctor.
 cold|hideg|KÓLD|A1|🥶|They are cold.
 house|ház|HAUSZ|A1|🏠|a small house
 bad|rossz|BED|A1|👎|a bad life
+child poverty|gyermekszegénység|CSÁJLD POVERTI|B2|🧒|Child poverty is rising.
+food poverty|élelmiszer-szegénység|FÚD POVERTI|B2|🍞|food poverty in rich countries
+gender pay gap|nemek közti bérszakadék|DZSENDER PÉJ GEP|B2|⚖️|the gender pay gap
+hate crime|gyűlölet-bűncselekmény|HÉJT KRÁJM|B2|🚫|a rise in hate crime
+human trafficking|emberkereskedelem|HJÚMÖN TREFIKING|C1|⛓️|human trafficking
+loneliness|magány|LÓNLINESZ|B1|😔|loneliness among the elderly
+mental health|mentális egészség|MENTÖL HELTH|B1|🧠|mental health problems
+rough sleeper|utcán alvó|RAF SZLÍPER|C1|🛌|rough sleepers in the city
+social worker|szociális munkás|SZÓSÖL VÖRKER|B1|🤝|She's a social worker.
+teenage pregnancy|tinédzserkori terhesség|TÍNÉJDZS PREGNÖNSZI|B2|🤰|teenage pregnancy rates
+underprivileged|hátrányos helyzetű|ANDERPRIVÖLIDZSD|C1|🏚️|underprivileged children
+youth unemployment|ifjúsági munkanélküliség|JÚTH ANIMPLOJMÖNT|B2|📉|high youth unemployment
 `;

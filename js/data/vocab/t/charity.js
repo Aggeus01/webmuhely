@@ -57,4 +57,13 @@ old|idős|ÓLD|A1|👵|We help old people.
 happy|boldog|HEPI|A1|😀|Happy children.
 hat|sapka|HET|A1|🧢|a warm hat
 coat|kabát|KÓT|A1|🧥|an old coat
+charity run|jótékonysági futás|CSERITI RAN|B1|🏃|I did a charity run.
+donor|adományozó|DÓNER|B1|🙏|an anonymous donor
+fundraiser|adománygyűjtő esemény|FANDRÉJZER|B2|🎪|a fundraiser for the hospital
+NGO|civil szervezet|EN DZSÍ Ó|B2|🌍|She works for an NGO.
+outreach|kihelyezett segítség|AUTRÍCS|C1|🤲|community outreach
+raffle|tombola|REFL|B1|🎟️|a charity raffle
+soup kitchen|népkonyha|SZÚP KICSIN|B2|🍲|He volunteers at a soup kitchen.
+sponsored walk|szponzorált séta|SZPONSZERD VÓK|B1|🚶|a sponsored walk for cancer research
+volunteer work|önkéntes munka|VOLÖNTÍR VÖRK|A2|🤝|I do volunteer work.
 `;

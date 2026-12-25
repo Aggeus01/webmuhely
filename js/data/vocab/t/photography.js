@@ -55,4 +55,13 @@ happy face|boldog arc|HEPI FÉJSZ|A1|😀|a happy face
 colour|szín|KALÖR|A1|🌈|a colour photo
 zoom|nagyít|ZÚM|A1|🔍|Zoom in!
 flower|virág|FLAUER|A1|🌸|a photo of a flower
+photo booth|fotófülke|FÓTÓ BÚTH|A2|📸|We took photos in a photo booth.
+wide-angle lens|nagylátószögű objektív|VÁJD ENGL LENZ|B2|📷|a wide-angle lens
+close-up|közeli felvétel|KLÓSZ AP|B1|🔍|a close-up of a flower
+red-eye|vörösszem-hatás|RED ÁJ|B1|👁️|Remove the red-eye.
+selfie stick|szelfibot|SZELFI SZTIK|A2|🤳|a selfie stick
+film camera|filmes fényképezőgép|FILM KEMÖRÖ|B1|🎞️|an old film camera
+darkroom|sötétkamra|DÁRKRÚM|B2|🔴|He develops photos in a darkroom.
+photo shoot|fotózás|FÓTÓ SÚT|B1|📷|a photo shoot for a magazine
+out of focus|életlen|AUT OV FÓKÖSZ|B1|🌫️|The photo is out of focus.
 `;

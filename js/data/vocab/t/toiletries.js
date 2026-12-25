@@ -55,4 +55,15 @@ manicure|manikűr|MENIKJÚR|C1|💅|I had a manicure.
 bath|fürdőkád|BÁTH|A1|🛁|a hot bath
 shower|zuhany|SAUER|A1|🚿|a quick shower
 water|víz|VÓTER|A1|💧|hot water
+bubble bath|habfürdő|BABL BÁTH|A2|🛁|a relaxing bubble bath
+bath salts|fürdősó|BÁTH SZÓLTSZ|B1|🧂|lavender bath salts
+body lotion|testápoló|BODI LÓSÖN|A2|🧴|Use body lotion after a shower.
+cotton pad|vattakorong|KOTN PED|B1|⚪|Use a cotton pad.
+electric toothbrush|elektromos fogkefe|ILEKTRIK TÚTHBRAS|A2|🪥|an electric toothbrush
+hair spray|hajlakk|HER SZPRÉJ|A2|💨|too much hair spray
+make-up remover|sminklemosó|MÉJK AP RIMÚVER|B1|🧴|make-up remover wipes
+nail polish|körömlakk|NÉJL POLIS|A2|💅|red nail polish
+shaving cream|borotvakrém|SÉJVING KRÍM|A2|🪒|shaving cream
+toothpick|fogpiszkáló|TÚTHPIK|A2|🦷|Can I have a toothpick?
+wet wipes|nedves törlőkendő|VET VÁJPSZ|A2|🧻|a pack of wet wipes
 `;

@@ -56,4 +56,12 @@ school|iskola|SZKÚL|A1|🏫|Take them to school.
 bath|fürdetés|BÁTH|A1|🛁|bath time
 bed|ágy|BED|A1|🛏️|Go to bed!
 kids|gyerekek|KIDZ|A1|🧒|my kids
+breastfeed|szoptat|BRESZTFÍD|B2|🍼|She breastfed for a year.
+bottle-feed|cumisüvegből etet|BOTL FÍD|B2|🍼|They bottle-feed the baby.
+change a nappy|pelenkát cserél|CSÉJNDZS Ö NEPI|B1|👶|Can you change a nappy?
+childproof|gyerekbiztos|CSÁJLDPRÚF|B2|🔒|a childproof lock
+lullaby|altatódal|LALÖBÁJ|B1|🎵|She sang a lullaby.
+playgroup|játszócsoport|PLÉJGRÚP|B1|🧸|a playgroup for toddlers
+stay-at-home dad|otthon maradó apa|SZTÉJ ET HÓM DED|B2|👨‍🍼|He's a stay-at-home dad.
+time-out|büntető szünet|TÁJM AUT|B2|⏱️|Go to time-out for five minutes.
 `;

@@ -61,4 +61,12 @@ boots|bakancs|BÚTSZ|A1|🥾|black boots
 brave|bátor|BRÉJV|A1|🦁|a brave soldier
 army boots|katonai bakancs|ÁRMI BÚTSZ|A1|🥾|black army boots
 gun shot|lövés|GAN SOT|A1|💥|a loud gun shot
+air strike|légicsapás|ER SZTRÁJK|B2|✈️|an air strike on the city
+barracks|laktanya|BERÖKSZ|B2|🏢|soldiers in the barracks
+battlefield|csatatér|BETLFÍLD|B1|⚔️|on the battlefield
+commander|parancsnok|KÖMÁNDER|B1|🎖️|the army commander
+drone|drón|DRÓN|B1|🛸|a military drone
+landmine|taposóakna|LENDMÁJN|B2|💥|a landmine in the field
+medal of honour|kitüntetés|MEDL OV ONER|B2|🎖️|He received a medal of honour.
+recruit|újonc|RIKRÚT|B2|🪖|new army recruits
 `;

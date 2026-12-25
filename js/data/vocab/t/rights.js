@@ -61,4 +61,8 @@ good|jó|GUD|A1|👍|a good life
 love|szeretet|LAV|A1|❤️|love and peace
 name|név|NÉJM|A1|🏷️|a right to a name
 happy|boldog|HEPI|A1|😀|a happy life
+right to privacy|magánélethez való jog|RÁJT TU PRIVÖSZI|B2|🔒|the right to privacy
+child labour|gyerekmunka|CSÁJLD LÉJBER|B2|🧒|Child labour is illegal.
+equal pay|egyenlő bérezés|ÍKVÖL PÉJ|B1|⚖️|equal pay for women
+freedom of the press|sajtószabadság|FRÍDÖM OV DZÖ PRESZ|B2|📰|freedom of the press
 `;

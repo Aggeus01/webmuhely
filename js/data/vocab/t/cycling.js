@@ -57,4 +57,12 @@ new|új|NJÚ|A1|✨|a new bike
 ring|csenget|RING|A1|🔔|Ring the bell.
 slow|lassú|SZLÓ|A1|🐢|Slow down.
 stop|megáll|SZTOP|A1|✋|Stop at the red light.
+bike shed|kerékpártároló|BÁJK SED|B1|🚲|Leave your bike in the bike shed.
+cycle helmet|kerékpáros sisak|SZÁJKL HELMIT|A2|⛑️|Always wear a cycle helmet.
+downhill|lejtmenet|DAUNHIL|A2|⬇️|We cycled downhill.
+flat tyre|defekt|FLET TÁJER|A2|🛞|I've got a flat tyre.
+inner tube|belső gumi|INER TJÚB|B1|⭕|a new inner tube
+mudguard|sárvédő|MADGÁRD|B2|🚲|My bike has no mudguards.
+racing bike|versenykerékpár|RÉJSZING BÁJK|A2|🚴|a fast racing bike
+Tour de France|Tour de France|TÚR DÖ FRÁNSZ|B1|🇫🇷|He watches the Tour de France.
 `;

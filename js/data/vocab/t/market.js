@@ -60,4 +60,8 @@ bread|kenyér|BRED|A1|🍞|fresh bread
 milk|tej|MILK|A1|🥛|a litre of milk
 buy|vesz|BÁJ|A1|🛒|I buy fruit.
 banana|banán|BÖNÁNÖ|A1|🍌|two bananas
+street food|utcai étel|SZTRÍT FÚD|A2|🌮|street food at the market
+fishmonger|halárus|FISMANGER|B2|🐟|the fishmonger's stall
+butcher|hentes|BUCSER|A2|🥩|the butcher at the market
+weigh|lemér|VÉJ|A2|⚖️|Can you weigh these apples?
 `;

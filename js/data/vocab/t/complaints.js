@@ -56,4 +56,14 @@ Can I speak to the manager?|Beszélhetnék a vezetővel?|KEN ÁJ SZPÍK TU DZÖ 
 It's too hot.|Túl meleg van.|ITSZ TÚ HOT|A1|🥵|My room is too hot.
 It's too small.|Túl kicsi.|ITSZ TÚ SZMÓL|A1|📏|This room is too small.
 It's very slow.|Nagyon lassú.|ITSZ VERI SZLÓ|A1|🐢|The Wi-Fi is very slow.
+The service was terrible.|Borzasztó volt a kiszolgálás.|DZÖ SZÖRVISZ VOZ TERIBL|A2|😠|The service was terrible.
+I've been waiting for ages.|Ezer éve várok.|ÁJV BÍN VÉJTING FOR ÉJDZSIZ|B1|⏳|I've been waiting for ages.
+This isn't good enough.|Ez nem elég jó.|DZISZ IZNT GUD INAF|B1|👎|I'm sorry, but this isn't good enough.
+The bill is wrong.|A számla rossz.|DZÖ BIL IZ RONG|A2|🧾|Excuse me, the bill is wrong.
+It's too expensive for what it is.|Túl drága ahhoz képest, ami.|ITSZ TÚ IKSZPENSZIV FOR VOT IT IZ|B1|💸|It's too expensive for what it is.
+There's a hair in my soup.|Van egy hajszál a levesemben.|DZERZ Ö HER IN MÁJ SZÚP|A2|🍲|Excuse me, there's a hair in my soup.
+The shower doesn't work.|Nem működik a zuhany.|DZÖ SAUER DAZNT VÖRK|A2|🚿|The shower doesn't work.
+I want my money back.|Vissza akarom kapni a pénzem.|ÁJ VONT MÁJ MANI BEK|A2|💰|I want my money back.
+I'd like to cancel my subscription.|Le szeretném mondani az előfizetésem.|ÁJD LÁJK TU KENSZL MÁJ SZÖBSZKRIPSÖN|B1|❌|I'd like to cancel my subscription.
+I'm extremely disappointed.|Rendkívül csalódott vagyok.|ÁJM IKSZTRÍMLI DISZÖPOJNTID|B2|😞|I'm extremely disappointed with the service.
 `;

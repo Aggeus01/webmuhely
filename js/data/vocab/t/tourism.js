@@ -59,4 +59,13 @@ castle|vár|KÁSZL|A1|🏰|an old castle
 bridge|híd|BRIDZS|A1|🌉|a famous bridge
 church|templom|CSÖRCS|A1|⛪|an old church
 tour|túra|TÚR|A1|🚌|a city tour
+sightseeing tour|városnéző túra|SZÁJTSZÍING TÚR|A2|🚌|a sightseeing tour
+hop-on hop-off bus|városnéző busz|HOP ON HOP OF BASZ|B1|🚌|We took the hop-on hop-off bus.
+tourist information|turisztikai információ|TURISZT INFÖRMÉJSÖN|A2|ℹ️|Ask at tourist information.
+travel guide|útikalauz|TREVL GÁJD|A2|📘|a travel guide to Italy
+local food|helyi étel|LÓKÖL FÚD|A2|🍝|Try the local food.
+holiday resort|üdülőhely|HOLIDÉJ RIZORT|B1|🏖️|a holiday resort
+world heritage site|világörökségi helyszín|VÖRLD HERITIDZS SZÁJT|B2|🏛️|a UNESCO world heritage site
+day trip|egynapos kirándulás|DÉJ TRIP|A2|🚗|a day trip to Vienna
+tourist season|turistaszezon|TURISZT SZÍZÖN|B1|☀️|the tourist season
 `;

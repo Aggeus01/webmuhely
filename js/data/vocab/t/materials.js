@@ -53,4 +53,19 @@ cold|hideg|KÓLD|A1|🧊|Glass is cold.
 gold ring|aranygyűrű|GÓLD RING|A1|💍|a gold ring
 soft toy|plüssjáték|SZOFT TOJ|A1|🧸|a soft toy
 sand|homok|SZEND|A1|🏖️|Glass is made of sand.
+bamboo|bambusz|BEMBÚ|A2|🎋|a bamboo chair
+canvas|vászon|KENVÖSZ|B1|🖼️|a canvas bag
+ceramic|kerámia|SZÖREMIK|B1|🏺|a ceramic bowl
+clay|agyag|KLÉJ|A2|🏺|a clay pot
+crystal|kristály|KRISZTÖL|B1|💎|crystal glasses
+foam|hab|FÓM|B1|🫧|a foam mattress
+lace|csipke|LÉJSZ|B1|🤍|a lace dress
+nylon|nejlon|NÁJLON|B1|🧦|nylon stockings
+plywood|rétegelt lemez|PLÁJVUD|B2|🪵|a plywood box
+polyester|poliészter|POLIESZTER|B1|👕|a polyester shirt
+satin|szatén|SZETIN|B2|✨|satin sheets
+straw|szalma|SZTRÓ|A2|👒|a straw hat
+suede|velúr|SZVÉJD|B2|👞|suede shoes
+tin|ón; bádog|TIN|B1|🥫|a tin roof
+wax|viasz|VEKSZ|B1|🕯️|a wax candle
 `;

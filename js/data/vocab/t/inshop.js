@@ -60,4 +60,9 @@ How much is it?|Mennyibe kerül?|HAU MACS IZ IT|A1|💲|How much is this bag?
 Do you have a bag?|Van zacskója?|DU JU HEV Ö BEG|A1|🛍️|Do you have a bag, please?
 I'm just looking.|Csak nézelődöm.|ÁJM DZSASZT LUKING|A1|👀|No thanks, I'm just looking.
 Where is the milk?|Hol van a tej?|VER IZ DZÖ MILK|A1|🥛|Excuse me, where is the milk?
+Do you have this in a smaller size?|Van ez kisebb méretben?|DU JU HEV DZISZ IN Ö SZMÓLER SZÁJZ|A2|📏|Do you have this in a smaller size?
+Can I pay in cash?|Fizethetek készpénzzel?|KEN ÁJ PÉJ IN KES|A2|💵|Can I pay in cash?
+Can I get a receipt?|Kaphatok blokkot?|KEN ÁJ GET Ö RISZÍT|A2|🧾|Can I get a receipt, please?
+I'm looking for a present.|Ajándékot keresek.|ÁJM LUKING FOR Ö PREZÖNT|A2|🎁|I'm looking for a present for my mum.
+Could you gift wrap it?|Becsomagolná ajándéknak?|KUD JU GIFT REP IT|B1|🎀|Could you gift wrap it, please?
 `;

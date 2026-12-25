@@ -54,4 +54,19 @@ prevalent|elterjedt|PREVÖLÖNT|C1|📈|a prevalent belief
 robust|erős, szilárd|RÓBASZT|C1|🏋️|a robust system
 scarce|ritka, szűkös|SZKERSZ|C1|🏜️|Water is scarce here.
 tentative|óvatos, előzetes|TENTÖTIV|C1|🤏|a tentative agreement
+abundant|bőséges|ÖBANDÖNT|C1|🌾|abundant wildlife
+ambiguous|kétértelmű|EMBIGJUÖSZ|C1|❓|an ambiguous answer
+astute|éles eszű|ÖSZTJÚT|C1|🦊|an astute businessman
+complacent|önelégült|KÖMPLÉJSZÖNT|C1|😌|We can't be complacent.
+contentious|vitatott|KÖNTENSÖSZ|C1|⚔️|a contentious issue
+discreet|diszkrét|DISZKRÍT|C1|🤫|Please be discreet.
+eloquent|ékesszóló|ELÖKVÖNT|C1|🎤|an eloquent speech
+erratic|kiszámíthatatlan|IRETIK|C1|〰️|erratic behaviour
+inherent|velejáró|INHÍRÖNT|C1|🧬|inherent risks
+meagre|szegényes|MÍGER|C1|🥣|a meagre salary
+ominous|baljós|OMINÖSZ|C1|🌩️|an ominous silence
+pervasive|átható|PÖRVÉJSZIV|C1|🌫️|a pervasive smell
+resilient|ellenálló|RIZILIÖNT|C1|🌱|resilient children
+superficial|felszínes|SZÚPERFISÖL|C1|🪞|a superficial wound
+volatile|ingatag|VOLÖTÁJL|C1|📉|a volatile market
 `;

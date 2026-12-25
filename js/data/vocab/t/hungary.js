@@ -52,4 +52,19 @@ lake|tó|LÉJK|A1|🏞️|a big lake
 wine|bor|VÁJN|A1|🍷|Hungarian wine
 cake|sütemény|KÉJK|A1|🍰|a Hungarian cake
 Hungarian food|magyar étel|HANGERIÖN FÚD|A1|🍲|I love Hungarian food.
+Hungarian sausage|kolbász|HANGERIÖN SZOSZIDZS|A2|🌭|spicy Hungarian sausage
+Christmas market|karácsonyi vásár|KRISZMÖSZ MÁRKIT|A2|🎄|the Christmas market in Vörösmarty Square
+Buda Castle|Budavári Palota|BUDA KÁSZL|A2|🏰|We visited Buda Castle.
+Chain Bridge|Lánchíd|CSÉJN BRIDZS|A2|🌉|Walk across the Chain Bridge.
+Hungarian Parliament|Országház|HANGERIÖN PÁRLÖMÖNT|A2|🏛️|the Hungarian Parliament on the Danube
+Lake Hévíz|Hévízi-tó|LÉJK HÉVÍZ|B1|♨️|a thermal lake at Hévíz
+Hortobágy|Hortobágy|HORTOBÁGY|B1|🐎|horses on the Hortobágy
+pálinka|pálinka|PÁLINKA|A2|🥃|a glass of pálinka
+poppy seed roll|mákos bejgli|POPI SZÍD RÓL|B1|🥐|poppy seed roll at Christmas
+somlói galuska|somlói galuska|SOMLÓJI GALUSKA|B1|🍰|Somlói galuska is my favourite dessert.
+Tisza|Tisza|TISZA|A2|🌊|the river Tisza
+Debrecen|Debrecen|DEBRECEN|A2|🏙️|Debrecen is in the east.
+national dish|nemzeti étel|NESÖNÖL DIS|B1|🍲|Goulash is our national dish.
+fishermen's bastion|Halászbástya|FISERMENZ BESZTIÖN|B1|🏰|the view from the Fishermen's Bastion
+Holy Crown|Szent Korona|HÓLI KRAUN|B2|👑|the Hungarian Holy Crown
 `;

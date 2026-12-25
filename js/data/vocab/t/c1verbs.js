@@ -54,4 +54,17 @@ reconcile|összeegyeztet|REKÖNSZÁJL|C1|🤝|to reconcile two views
 substantiate|alátámaszt|SZÖBSZTENSIÉJT|C1|📑|to substantiate a claim
 surpass|felülmúl|SZÖRPÁSZ|C1|🏆|to surpass expectations
 underpin|alátámaszt|ANDERPIN|C1|🧱|Research underpins the theory.
+allocate|kioszt (forrást)|ELÖKÉJT|C1|📊|to allocate funds
+ascertain|megállapít|ESZERTÉJN|C1|🔍|to ascertain the facts
+augment|növel|ÓGMENT|C1|📈|to augment income
+compile|összeállít|KÖMPÁJL|C1|📚|to compile a list
+deem|tart, ítél|DÍM|C1|⚖️|They deemed it necessary.
+deter|elriaszt|DITÖR|C1|🚫|to deter crime
+endorse|támogat, jóváhagy|INDORSZ|C1|👍|to endorse a candidate
+envisage|előre lát, elképzel|INVIZIDZS|C1|🔮|I envisage some problems.
+forge|kovácsol, létrehoz|FORDZS|C1|🔨|to forge a friendship
+mandate|elrendel|MENDÉJT|C1|📜|The law mandates seat belts.
+refute|cáfol|RIFJÚT|C1|❌|to refute an argument
+relinquish|lemond vmiről|RILINKVIS|C1|🏳️|to relinquish control
+streamline|egyszerűsít|SZTRÍMLÁJN|C1|〰️|to streamline the process
 `;

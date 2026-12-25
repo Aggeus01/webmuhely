@@ -54,4 +54,14 @@ big|nagy|BIG|A1|🏛️|a big museum
 gold|arany|GÓLD|A1|🪙|old gold coins
 king|király|KING|A1|👑|a king's crown
 coin|érme|KOJN|A1|🪙|an old coin
+exhibition hall|kiállítóterem|EKSZIBISÖN HÓL|B1|🏛️|the main exhibition hall
+floor plan|alaprajz (múzeum)|FLOR PLEN|B1|🗺️|Take a floor plan at the entrance.
+interactive|interaktív|INTERÖKTIV|B1|🖐️|an interactive exhibition
+mummy|múmia|MAMI|A2|⚱️|an Egyptian mummy
+skeleton|csontváz|SZKELITÖN|A2|💀|a dinosaur skeleton
+sculpture garden|szoborpark|SZKALPCSER GÁRDÖN|B1|🗿|a sculpture garden
+temporary exhibition|időszaki kiállítás|TEMPRÖRI EKSZIBISÖN|B2|📅|a temporary exhibition
+permanent collection|állandó kiállítás|PÖRMÖNÖNT KÖLEKSÖN|B2|🖼️|the permanent collection
+tour group|turistacsoport|TÚR GRÚP|A2|👥|a tour group from Japan
+Do not touch|Ne nyúlj hozzá|DÚ NOT TACS|A2|🚫|Please do not touch the paintings.
 `;

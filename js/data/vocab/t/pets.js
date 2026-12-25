@@ -61,4 +61,7 @@ fish|hal|FIS|A1|🐟|a small fish
 bird|madár|BÖRD|A1|🐦|a blue bird
 rabbit|nyúl|REBIT|A1|🐇|a white rabbit
 mouse|egér|MAUSZ|A1|🐭|a small mouse
+dog walker|kutyasétáltató|DOG VÓKER|B1|🐕|We pay a dog walker.
+cat flap|macskaajtó|KET FLEP|B1|🐈|The cat uses the cat flap.
+guinea pig cage|tengerimalac-ketrec|GINI PIG KÉJDZS|A2|🐹|Clean the guinea pig cage.
 `;
