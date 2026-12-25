@@ -674,6 +674,18 @@ export const VOCAB_GROUPS = [
         { id: 'prison', name: 'Börtön', emoji: '⛓️' },
         { id: 'everydaylaw', name: 'Jog a hétköznapokban', emoji: '📜' },
     ] },
+    { group: 'Idiómák témák szerint', items: [
+        { id: 'idiomsmoney', name: 'Pénzes idiómák', emoji: '💰' },
+        { id: 'idiomstime', name: 'Idős idiómák', emoji: '⏰' },
+        { id: 'idiomswork', name: 'Munkás idiómák', emoji: '💼' },
+        { id: 'idiomslove', name: 'Szerelmes idiómák', emoji: '💘' },
+        { id: 'idiomssuccess', name: 'Siker és kudarc', emoji: '🏆' },
+        { id: 'idiomsfeelings', name: 'Érzelmes idiómák', emoji: '🎭' },
+        { id: 'idiomsnumbers', name: 'Számos idiómák', emoji: '🔢' },
+        { id: 'idiomssports', name: 'Sportos idiómák', emoji: '⚽' },
+        { id: 'idiomshouse', name: 'Házas, tárgyas idiómák', emoji: '🏠' },
+        { id: 'idiomsnature', name: 'Természetes idiómák', emoji: '🌳' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
