@@ -71,4 +71,7 @@ plates|tányérok|PLÉJTSZ|A1|🍽️|Wash the plates.
 help|segít|HELP|A1|🤝|Help me, please.
 table|asztal|TÉJBL|A1|🍽️|Clean the table.
 room|szoba|RÚM|A1|🛏️|Clean your room.
+I hate doing the ironing.|Utálok vasalni.|ÁJ HÉJT DÚING DZSI ÁJÖNING|A2|🧺|I hate doing the ironing.
+Your room is a mess!|Kupi van a szobádban!|JOR RÚM IZ Ö MESZ|A2|🧦|Tidy up! Your room is a mess!
+We take turns doing the cleaning.|Felváltva takarítunk.|VÍ TÉJK TÖRNZ DÚING DZSÖ KLÍNING|B1|🧹|We take turns doing the cleaning.
 `;

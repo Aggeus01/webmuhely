@@ -64,4 +64,9 @@ Where does it hurt?|Hol fáj?|VER DAZ IT HÖRT|A1|👆|Where does it hurt?
 Take this medicine.|Vedd be ezt a gyógyszert.|TÉJK DZISZ MEDSZIN|A1|💊|Take this medicine twice a day.
 Stay in bed.|Maradj ágyban.|SZTÉJ IN BED|A1|🛏️|Stay in bed for two days.
 I have a cough.|Köhögök.|ÁJ HEV Ö KOF|A1|😷|I have a cough.
+How long have you had these symptoms?|Mióta vannak ezek a tünetei?|HAU LONG HEV JÚ HED DZSÍZ SZIMPTÖMZ|B1|🩺|How long have you had these symptoms?
+Take two tablets twice a day.|Naponta kétszer két tablettát vegyen be.|TÉJK TÚ TEBLITSZ TVÁJSZ Ö DÉJ|A2|💊|Take two tablets twice a day.
+It hurts when I breathe.|Fáj, amikor levegőt veszek.|IT HÖRTSZ VEN ÁJ BRÍDZS|A2|🫁|It hurts when I breathe.
+Are you allergic to anything?|Allergiás valamire?|ÁR JÚ ÖLÖRDZSIK TU ENITHING|A2|🤧|Are you allergic to anything?
+I'll refer you to a specialist.|Beutalom egy szakorvoshoz.|ÁJL RIFÖR JÚ TU Ö SZPESÖLISZT|B2|📄|I'll refer you to a specialist.
 `;

@@ -68,4 +68,7 @@ message|üzenet|MESZIDZS|A1|💬|Send me a message.
 Bye!|Szia!|BÁJ|A1|👋|OK, bye!
 mobile|mobil|MÓBÁJL|A1|📱|my mobile
 call me|hívj fel|KÓL MÍ|A1|📞|Call me tonight.
+Sorry, you're breaking up.|Bocs, szakadozik a vonal.|SZORI JOR BRÉJKING AP|B2|📶|Sorry, you're breaking up.
+I'll call you back later.|Később visszahívlak.|ÁJL KÓL JÚ BEK LÉJTER|A2|🔁|I'm busy, I'll call you back later.
+He hung up on me.|Lecsapta a telefont.|HÍ HANG AP ON MÍ|B2|😠|He hung up on me!
 `;

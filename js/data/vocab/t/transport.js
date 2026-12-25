@@ -201,4 +201,10 @@ next stop|következő megálló|NEKSZT SZTOP|A2|🚏|The next stop is Deák tér
 terminus|végállomás|TÖRMINÖSZ|B2|🏁|the bus terminus
 change trains|átszáll (vonatra)|CSÉJNDZS TRÉJNZ|A2|🔄|Change trains in Győr.
 catch the train|eléri a vonatot|KECS DZÖ TRÉJN|A2|🏃|I caught the 8:15 train.
+When's the next train to London?|Mikor indul a következő vonat Londonba?|VENZ DZSÖ NEKSZT TRÉJN TU LANDÖN|A2|🚆|When's the next train to London?
+I missed the last bus.|Lekéstem az utolsó buszt.|ÁJ MISZT DZSÖ LÁSZT BASZ|A2|🚌|I missed the last bus.
+Is this seat taken?|Foglalt ez a hely?|IZ DZSISZ SZÍT TÉJKÖN|A2|💺|Excuse me, is this seat taken?
+The train is delayed.|A vonat késik.|DZSÖ TRÉJN IZ DILÉJD|A2|⏱️|The train is delayed by twenty minutes.
+Where do I change for the airport?|Hol kell átszállnom a reptérre?|VER DÚ ÁJ CSÉJNDZS FOR DZSI ERPORT|B1|🔁|Where do I change for the airport?
+I commute to work by bike.|Biciklivel járok munkába.|ÁJ KÖMJÚT TU VÖRK BÁJ BÁJK|B1|🚲|I commute to work by bike.
 `;

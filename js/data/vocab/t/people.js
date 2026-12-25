@@ -191,4 +191,10 @@ workaholic|munkamániás|VÖRKÖHOLIK|B2|💼|My dad is a workaholic.
 chatterbox|csacsogó|CSETERBOKSZ|B2|🗣️|She's a real chatterbox.
 busybody|kotnyeles|BIZIBODI|C1|👀|a nosy busybody
 troublemaker|bajkeverő|TRABLMÉJKER|B2|😈|the class troublemaker
+What does she look like?|Hogy néz ki?|VOT DAZ SÍ LUK LÁJK|A2|👩|What does she look like? She's tall with dark hair.
+He's in his mid-thirties.|Harmincas évei közepén jár.|HÍZ IN HIZ MID THÖRTIZ|B2|🧔|He's in his mid-thirties.
+She takes after her father.|Az apjára ütött.|SÍ TÉJKSZ ÁFTER HER FÁDZSER|B2|👨‍👧|She takes after her father.
+We get on really well.|Nagyon jól kijövünk.|VÍ GET ON RIÖLI VEL|B1|🤝|My sister and I get on really well.
+He's a bit of a loner.|Kicsit magának való.|HÍZ Ö BIT OV Ö LÓNER|C1|🚶|He's a bit of a loner.
+She's the life and soul of the party.|Ő a társaság lelke.|SÍZ DZSÖ LÁJF END SZÓL OV DZSÖ PÁRTI|C1|🎉|She's the life and soul of the party.
 `;

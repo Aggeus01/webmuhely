@@ -72,4 +72,10 @@ bank card|bankkártya|BENK KÁRD|A1|💳|my bank card
 allowance|zsebpénz|ÖLAUÖNSZ|B1|💶|a weekly allowance
 splurge|szórja a pénzt|SZPLÖRDZS|C1|🛍️|I splurged on a new bag.
 frugal|takarékos|FRÚGÖL|C1|🐜|a frugal lifestyle
+I'm broke.|Le vagyok égve.|ÁJM BRÓK|B1|🪙|I can't come out, I'm broke.
+Can you lend me twenty euros?|Kölcsön tudsz adni húsz eurót?|KEN JÚ LEND MÍ TVENTI JÚRÓZ|A2|💶|Can you lend me twenty euros?
+I'm saving up for a car.|Autóra spórolok.|ÁJM SZÉJVING AP FOR Ö KÁR|B1|🐷|I'm saving up for a car.
+It cost a fortune.|Egy vagyonba került.|IT KOSZT Ö FORCSÚN|B1|💰|That watch cost a fortune.
+We split the bill.|Megfeleztük a számlát.|VÍ SZPLIT DZSÖ BIL|B1|➗|We split the bill.
+Money doesn't grow on trees.|A pénz nem a fán terem.|MANI DAZNT GRÓ ON TRÍZ|B2|🌳|Money doesn't grow on trees.
 `;

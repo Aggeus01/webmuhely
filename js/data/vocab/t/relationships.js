@@ -65,4 +65,10 @@ estrangement|elhidegülés|ISZTRÉJNDZSMÖNT|C1|💔|years of estrangement
 reconciliation|kibékülés|REKÖNSZILIÉJSÖN|C1|🕊️|There's no hope of reconciliation.
 kinship|rokonság|KINSIP|C1|👪|a sense of kinship
 family|család|FEMILI|A1|👪|my family
+We've been together for five years.|Öt éve vagyunk együtt.|VÍV BÍN TÖGEDZSER FOR FÁJV JÍRZ|A2|💑|We've been together for five years.
+They broke up last month.|Múlt hónapban szakítottak.|DZSÉJ BRÓK AP LÁSZT MANTH|B1|💔|They broke up last month.
+He asked her out.|Randira hívta.|HÍ ÁSZKT HER AUT|B1|🌹|He finally asked her out.
+We drifted apart.|Eltávolodtunk egymástól.|VÍ DRIFTID ÖPÁRT|C1|🌊|We were close but we drifted apart.
+She's the love of my life.|Ő életem szerelme.|SÍZ DZSÖ LAV OV MÁJ LÁJF|B1|❤️|She's the love of my life.
+They made up after the argument.|A veszekedés után kibékültek.|DZSÉJ MÉJD AP ÁFTER DZSI ÁRGJUMÖNT|B1|🤝|They made up after the argument.
 `;

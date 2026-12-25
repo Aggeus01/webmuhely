@@ -71,4 +71,8 @@ novella|kisregény|NÖVELÖ|C1|📘|a short novella
 plot twist|fordulat|PLOT TVISZT|B2|🌀|What a plot twist!
 spoiler|spoiler, cselekmény elárulása|SZPOJLER|B1|🤐|No spoilers, please!
 table of contents|tartalomjegyzék|TÉJBL OV KONTENTSZ|B1|📑|Check the table of contents.
+I couldn't put it down.|Nem tudtam letenni.|ÁJ KUDNT PUT IT DAUN|B1|📖|The book was so good, I couldn't put it down.
+Have you read anything good lately?|Olvastál mostanában valami jót?|HEV JÚ RED ENITHING GUD LÉJTLI|B1|📚|Have you read anything good lately?
+The book is better than the film.|A könyv jobb, mint a film.|DZSÖ BUK IZ BETER DZSEN DZSÖ FILM|A2|🎬|As always, the book is better than the film.
+Don't judge a book by its cover.|Ne ítélj a külső alapján.|DÓNT DZSADZS Ö BUK BÁJ ITSZ KAVER|B2|📕|Don't judge a book by its cover.
 `;

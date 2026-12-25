@@ -183,4 +183,12 @@ snooker|snooker|SZNÚKER|B1|🎱|watch snooker on TV
 metal detecting|fémkeresés|METL DITEKTING|B2|🔍|metal detecting on the beach
 upcycling|újrahasznosítás (kreatív)|APSZÁJKLING|C1|♻️|upcycling old furniture
 cosplay|cosplay (jelmezes)|KOSZPLÉJ|B2|🦸|cosplay at a comic convention
+What do you do in your free time?|Mit csinálsz szabadidődben?|VOT DÚ JÚ DÚ IN JOR FRÍ TÁJM|A1|🎨|What do you do in your free time?
+I've just taken up yoga.|Most kezdtem el jógázni.|ÁJV DZSASZT TÉJKÖN AP JÓGÖ|B2|🧘|I've just taken up yoga.
+I'm really into photography.|Nagyon érdekel a fotózás.|ÁJM RIÖLI INTU FÖTOGRÖFI|B1|📷|I'm really into photography.
+I used to play the piano.|Régebben zongoráztam.|ÁJ JÚSZT TU PLÉJ DZSÖ PIENÓ|A2|🎹|I used to play the piano.
+It helps me unwind.|Segít kikapcsolódni.|IT HELPSZ MÍ ANVÁJND|B2|😌|Gardening helps me unwind.
+I'm not much of a reader.|Nem vagyok nagy olvasó.|ÁJM NOT MACS OV Ö RÍDER|B2|📚|I'm not much of a reader.
+I never have time for hobbies.|Soha nincs időm hobbikra.|ÁJ NEVER HEV TÁJM FOR HOBIZ|A2|⏳|I never have time for hobbies.
+It's a great way to meet people.|Remek módja annak, hogy embereket ismerj meg.|ITSZ Ö GRÉJT VÉJ TU MÍT PÍPL|B1|🤝|Joining a club is a great way to meet people.
 `;

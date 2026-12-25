@@ -66,4 +66,8 @@ Let's go somewhere warm.|Menjünk valahova, ahol meleg van.|LETSZ GÓ SZAMVER VO
 What's the best time to go?|Mikor a legjobb menni?|VOTSZ DZÖ BESZT TÁJM TU GÓ|A2|📅|What's the best time to go to Greece?
 We'll need visas.|Vízum kell majd.|VÍL NÍD VÍZÖZ|B1|🛂|We'll need visas for that country.
 itinerary|útiterv|ÁJTINERERI|B2|🗺️|Here's our itinerary.
+Where are you going on holiday?|Hova mész nyaralni?|VER ÁR JÚ GÓING ON HOLIDÉJ|A1|🏖️|Where are you going on holiday this year?
+We're going on a package holiday.|Társasutazásra megyünk.|VÍR GÓING ON Ö PEKIDZS HOLIDÉJ|B1|🧳|We're going on a package holiday to Greece.
+We've booked a cottage by the sea.|Foglaltunk egy kis házat a tengerparton.|VÍV BUKT Ö KOTIDZS BÁJ DZSÖ SZÍ|B1|🏡|We've booked a cottage by the sea.
+I need a holiday.|Rám fér egy szabadság.|ÁJ NÍD Ö HOLIDÉJ|A2|😩|I'm so tired. I need a holiday.
 `;

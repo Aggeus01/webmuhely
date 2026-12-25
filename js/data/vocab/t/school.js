@@ -216,4 +216,10 @@ peer pressure|kortárs nyomás|PÍR PRESER|B2|👥|Teenagers feel peer pressure.
 cheating|csalás, puskázás|CSÍTING|B1|🕵️|Cheating is not allowed.
 attendance|jelenlét|ÖTENDÖNSZ|B2|📋|100% attendance
 sick note|orvosi igazolás|SZIK NÓT|B1|📄|Bring a sick note.
+I'm doing my homework.|Csinálom a házimat.|ÁJM DÚING MÁJ HÓMVÖRK|A1|📝|I can't come, I'm doing my homework.
+Can you repeat that, please?|Megismételné, kérem?|KEN JÚ RIPÍT DZSET PLÍZ|A1|🔁|Sorry, can you repeat that, please?
+I failed my maths test.|Megbuktam a matekdolgozaton.|ÁJ FÉJLD MÁJ METSZ TESZT|A2|❌|I failed my maths test.
+We've got a test tomorrow.|Holnap dolgozatot írunk.|VÍV GOT Ö TESZT TÖMORÓ|A2|📝|We've got a test tomorrow.
+He skipped class again.|Megint ellógta az órát.|HÍ SZKIPT KLÁSZ ÖGEN|B2|🏃|He skipped class again.
+I'm revising for my exams.|Készülök a vizsgáimra.|ÁJM RIVÁJZING FOR MÁJ IGZEMZ|B1|📚|I'm revising for my exams.
 `;

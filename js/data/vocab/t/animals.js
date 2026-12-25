@@ -434,4 +434,14 @@ mite|atka|MÁJT|C1|🕷️|dust mites
 millipede|ezerlábú|MILIPÍD|C1|🐛|a millipede under a stone
 earthworm|földigiliszta|ÖRTHVÖRM|B2|🪱|an earthworm in the soil
 leech|pióca|LÍCS|C1|🩸|a leech on my leg
+Do you have any pets?|Van háziállatod?|DÚ JÚ HEV ENI PETSZ|A1|🐶|Do you have any pets? I have a cat.
+Does your dog bite?|Harap a kutyád?|DAZ JOR DOG BÁJT|A2|🐕|Does your dog bite?
+Lions live in groups called prides.|Az oroszlánok falkákban élnek.|LÁJÖNZ LIV IN GRÚPSZ KÓLD PRÁJDZ|B1|🦁|Lions live in groups called prides.
+Bears hibernate in winter.|A medvék télen téli álmot alszanak.|BERZ HÁJBÖRNÉJT IN VINTER|B2|🐻|Bears hibernate in winter.
+The tiger is an endangered species.|A tigris veszélyeztetett faj.|DZSÖ TÁJGER IZ ÖN INDÉJNDZSERD SZPÍSÍZ|B1|🐯|The tiger is an endangered species.
+Some birds migrate south for the winter.|Egyes madarak délre vándorolnak télen.|SZAM BÖRDZ MÁJGRÉJT SZAUTH FOR DZSÖ VINTER|B2|🐦|Some birds migrate south for the winter.
+Dolphins are highly intelligent.|A delfinek nagyon intelligensek.|DOLFINZ ÁR HÁJLI INTELIDZSÖNT|B1|🐬|Dolphins are highly intelligent.
+Snakes shed their skin.|A kígyók levedlik a bőrüket.|SZNÉJKSZ SED DZSER SZKIN|B2|🐍|Snakes shed their skin several times a year.
+The cat was purring on my lap.|A macska dorombolt az ölemben.|DZSÖ KET VÖZ PÖRING ON MÁJ LEP|B2|🐈|The cat was purring on my lap.
+Don't feed the animals.|Ne etesd az állatokat.|DÓNT FÍD DZSI ENIMÖLZ|A1|🚫|Please don't feed the animals.
 `;

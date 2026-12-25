@@ -65,4 +65,6 @@ introspection|önvizsgálat|INTRÖSZPEKSÖN|C1|🪞|a moment of introspection
 cogitate|elmélkedik|KODZSITÉJT|C1|🤔|He cogitated on the problem.
 happy|boldog|HEPI|A1|😀|a happy mind
 sleep|alszik|SZLÍP|A1|😴|I sleep well.
+I can't make up my mind.|Nem tudok dönteni.|ÁJ KÁNT MÉJK AP MÁJ MÁJND|B1|🤔|I can't make up my mind.
+It's on the tip of my tongue.|A nyelvem hegyén van.|ITSZ ON DZSÖ TIP OV MÁJ TANG|B2|👅|What's his name? It's on the tip of my tongue.
 `;

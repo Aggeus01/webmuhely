@@ -67,4 +67,7 @@ oversized|túlméretezett|ÓVERSZÁJZD|B1|🧥|an oversized jumper
 streetwear|utcai divat|SZTRÍTVER|B1|🧢|streetwear brands
 timeless|időtálló|TÁJMLESZ|B2|⏳|a timeless style
 wardrobe essentials|ruhatár alapdarabjai|VORDRÓB ISZENSÖLZ|B2|👚|wardrobe essentials
+It's back in fashion.|Újra divatos.|ITSZ BEK IN FESÖN|B1|👗|Flared jeans are back in fashion.
+That's so last year.|Az már tavalyi divat.|DZSETSZ SZÓ LÁSZT JÍR|B2|🙄|Skinny jeans? That's so last year.
+She's a real fashionista.|Igazi divatmajom.|SÍZ Ö RIÖL FESÖNISZTÖ|C1|👠|She's a real fashionista.
 `;

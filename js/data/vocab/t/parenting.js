@@ -64,4 +64,7 @@ lullaby|altatódal|LALÖBÁJ|B1|🎵|She sang a lullaby.
 playgroup|játszócsoport|PLÉJGRÚP|B1|🧸|a playgroup for toddlers
 stay-at-home dad|otthon maradó apa|SZTÉJ ET HÓM DED|B2|👨‍🍼|He's a stay-at-home dad.
 time-out|büntető szünet|TÁJM AUT|B2|⏱️|Go to time-out for five minutes.
+They're expecting a baby.|Babát várnak.|DZSER IKSZPEKTING Ö BÉJBI|B1|🤰|They're expecting a baby in May.
+It takes a village to raise a child.|Egy gyerek felneveléséhez egy falu kell.|IT TÉJKSZ Ö VILIDZS TU RÉJZ Ö CSÁJLD|C1|🏘️|It takes a village to raise a child.
+She's very protective of her kids.|Nagyon félti a gyerekeit.|SÍZ VERI PRÖTEKTIV OV HER KIDZ|B2|🛡️|She's very protective of her kids.
 `;

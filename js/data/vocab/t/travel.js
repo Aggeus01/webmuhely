@@ -168,4 +168,10 @@ gap year|szabad év (tanulás előtt)|GEP JÍR|B2|🌍|She took a gap year.
 Interrail pass|Interrail-bérlet|INTERRÉJL PÁSZ|B1|🚆|travel Europe with an Interrail pass
 hitchhike|stoppol|HICSHÁJK|B2|👍|We hitchhiked to Lake Balaton.
 get lost|eltéved|GET LOSZT|A2|🗺️|We got lost in Venice.
+I'm travelling on business.|Üzleti úton vagyok.|ÁJM TREVÖLING ON BIZNISZ|B1|💼|I'm travelling on business.
+We're going backpacking around Asia.|Hátizsákos túrára megyünk Ázsiába.|VÍR GÓING BEKPEKING ÖRAUND ÉJZSÖ|B1|🎒|We're going backpacking around Asia.
+I've got terrible jet lag.|Borzalmas a jetlagem.|ÁJV GOT TERÖBL DZSET LEG|B1|😵|I've got terrible jet lag.
+Have a safe trip!|Jó utat!|HEV Ö SZÉJF TRIP|A1|✈️|Have a safe trip!
+We went off the beaten track.|Letértünk a kitaposott útról.|VÍ VENT OF DZSÖ BÍTN TREK|C1|🗺️|We went off the beaten track and found a hidden beach.
+I've got itchy feet.|Utazhatnékom van.|ÁJV GOT ICSI FÍT|C1|🦶|I've been home for a month and I've got itchy feet.
 `;

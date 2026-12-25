@@ -70,4 +70,8 @@ quick|gyors|KVIK|A1|⚡|Quick! Call 112!
 car|autó|KÁR|A1|🚗|a car accident
 pain|fájdalom|PÉJN|A1|🤕|I have a pain here.
 blood|vér|BLAD|A1|🩸|There's blood!
+Call an ambulance!|Hívjon mentőt!|KÓL ÖN EMBJULÖNSZ|A2|🚑|Call an ambulance! He's not breathing.
+Is anyone hurt?|Megsérült valaki?|IZ ENIVAN HÖRT|A2|🩹|Is anyone hurt?
+Stay calm and wait for help.|Maradj nyugodt, és várj a segítségre.|SZTÉJ KÁM END VÉJT FOR HELP|B1|🧘|Stay calm and wait for help.
+There's been an accident.|Baleset történt.|DZSERZ BÍN ÖN EKSZIDÖNT|A2|🚧|Help! There's been an accident.
 `;

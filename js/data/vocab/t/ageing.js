@@ -74,4 +74,9 @@ retirement age|nyugdíjkorhatár|RITÁJERMÖNT ÉJDZS|B2|🎂|The retirement age
 silver surfer|internetező idős ember|SZILVER SZÖRFER|C1|💻|My grandma is a silver surfer.
 teenager|tinédzser|TÍNÉJDZSER|A2|🧑|a teenager of fifteen
 wise|bölcs|VÁJZ|B1|🦉|a wise old woman
+He's getting on a bit.|Kezd megöregedni.|HÍZ GETING ON Ö BIT|C1|👴|My grandad's getting on a bit.
+You don't look your age.|Nem látszol annyinak.|JÚ DÓNT LUK JOR ÉJDZS|B1|😊|You're fifty? You don't look your age.
+Age is just a number.|A kor csak egy szám.|ÉJDZS IZ DZSASZT Ö NAMBER|B1|🔢|Age is just a number.
+She's in her eighties.|A nyolcvanas éveiben jár.|SÍZ IN HER ÉJTIZ|B1|👵|My grandmother is in her eighties.
+My memory isn't what it used to be.|Már nem olyan jó a memóriám, mint régen.|MÁJ MEMÖRI IZNT VOT IT JÚSZT TU BÍ|B2|🧠|My memory isn't what it used to be.
 `;

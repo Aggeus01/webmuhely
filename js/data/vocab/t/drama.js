@@ -77,4 +77,7 @@ scheming|ármánykodó|SZKÍMING|C1|🐍|a scheming stepmother
 soap opera|szappanopera|SZÓP OPÖRÖ|B1|📺|My grandma watches soap operas.
 tearful|könnyes|TÍRFUL|B1|😢|a tearful goodbye
 unmask|leleplez|ANMÁSZK|C1|🎭|She unmasked the liar.
+Break a leg!|Kéz- és lábtörést!|BRÉJK Ö LEG|B2|🎭|It's your first night. Break a leg!
+She forgot her lines.|Elfelejtette a szövegét.|SÍ FÖRGOT HER LÁJNZ|B1|🤭|She forgot her lines on stage.
+The play got rave reviews.|A darab lelkes kritikákat kapott.|DZSÖ PLÉJ GOT RÉJV RIVJÚZ|C1|⭐|The play got rave reviews.
 `;

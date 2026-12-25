@@ -212,4 +212,13 @@ handmade|kézzel készült|HENDMÉJD|A2|🧶|a handmade scarf
 made-to-measure|méretre készült|MÉJD TU MEZSER|C1|📏|a made-to-measure suit
 brand-new|vadonatúj|BREND NJÚ|A2|✨|brand-new shoes
 creased|gyűrött|KRÍSZT|B2|👔|a creased shirt
+What should I wear?|Mit vegyek fel?|VOT SUD ÁJ VER|A1|👗|What should I wear to the party?
+It doesn't fit me.|Nem jó rám.|IT DAZNT FIT MÍ|A2|👖|These jeans don't fit me.
+That colour really suits you.|Ez a szín nagyon jól áll neked.|DZSET KALER RIÖLI SZÚTSZ JÚ|B1|🎨|That colour really suits you.
+It's too tight around the waist.|Túl szűk derékban.|ITSZ TÚ TÁJT ÖRAUND DZSÖ VÉJSZT|B1|📏|It's too tight around the waist.
+I need to get these trousers taken up.|Fel kell varratnom ezt a nadrágot.|ÁJ NÍD TU GET DZSÍZ TRAUZERZ TÉJKÖN AP|C1|🧵|I need to get these trousers taken up.
+Is it machine washable?|Mosógépben mosható?|IZ IT MÖSÍN VOSÖBL|B1|🧺|Is this sweater machine washable?
+She's always dressed to the nines.|Mindig ki van csípve.|SÍZ ÓLVÉJZ DRESZT TU DZSÖ NÁJNZ|C2|💃|She's always dressed to the nines.
+Your shirt is inside out.|Kifordítva van rajtad az ing.|JOR SÖRT IZ INSZÁJD AUT|B1|👕|Your shirt is inside out!
+The dress code is smart casual.|Az öltözködési szabály: elegáns sportos.|DZSÖ DRESZ KÓD IZ SZMÁRT KEZSUÖL|B2|👔|The dress code is smart casual.
 `;

@@ -85,4 +85,8 @@ suntan lotion|naptej|SZANTEN LÓSÖN|A2|🧴|Put on some suntan lotion.
 tweezers|csipesz|TVÍZERZ|B1|🪮|I need tweezers.
 waxing|gyantázás|VEKSZING|B2|🕯️|Waxing hurts!
 well-groomed|ápolt|VEL GRÚMD|B2|👔|He's always well-groomed.
+I'm having my hair done.|Megcsináltatom a hajam.|ÁJM HEVING MÁJ HER DAN|B1|💇|I'm having my hair done on Friday.
+She never wears make-up.|Soha nem sminkel.|SÍ NEVER VERZ MÉJK AP|A2|💄|She never wears make-up.
+I've got really dry skin.|Nagyon száraz a bőröm.|ÁJV GOT RIÖLI DRÁJ SZKIN|B1|🧴|I've got really dry skin in winter.
+Beauty is only skin deep.|A szépség csak külsőség.|BJÚTI IZ ÓNLI SZKIN DÍP|C1|✨|Remember, beauty is only skin deep.
 `;

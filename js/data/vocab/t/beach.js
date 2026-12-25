@@ -69,4 +69,9 @@ surfboard|szörfdeszka|SZÖRFBORD|A2|🏄|a new surfboard
 wetsuit|búvárruha|VETSZÚT|B1|🤿|I need a wetsuit.
 windbreak|szélfogó|VINDBRÉJK|B2|🏖️|Put up the windbreak.
 paddle|pancsol|PEDL|B1|🦶|The kids paddled in the sea.
+Don't forget the sunscreen.|Ne felejtsd el a naptejet.|DÓNT FÖRGET DZSÖ SZANSZKRÍN|A2|🧴|Don't forget the sunscreen.
+The water's lovely and warm.|Kellemesen meleg a víz.|DZSÖ VÓTERZ LAVLI END VORM|A2|🌊|Come in! The water's lovely and warm.
+I got sunburnt.|Leégtem.|ÁJ GOT SZANBÖRNT|B1|🥵|I fell asleep and got sunburnt.
+Is it safe to swim here?|Biztonságos itt úszni?|IZ IT SZÉJF TU SZVIM HÍR|A2|🏊|Is it safe to swim here?
+Let's go for a dip.|Menjünk egy kicsit csobbanni.|LETSZ GÓ FOR Ö DIP|B2|💦|It's so hot. Let's go for a dip.
 `;

@@ -51,4 +51,7 @@ nursery|bölcsőde|NÖRSZÖRI|B1|🍼|a nursery for toddlers
 boarding school|bentlakásos iskola|BORDING SZKÚL|B2|🏫|She went to boarding school.
 literacy|írni-olvasni tudás|LITÖRÖSZI|C1|📖|adult literacy
 numeracy|számolási készség|NJÚMÖRÖSZI|C2|🔢|literacy and numeracy
+Education is the key to success.|Az oktatás a siker kulcsa.|EDZSUKÉJSÖN IZ DZSÖ KÍ TU SZÖKSZESZ|B1|🔑|Education is the key to success.
+She graduated with honours.|Kitüntetéssel diplomázott.|SÍ GREDZSUÉJTID VIDZS ONERZ|B2|🎓|She graduated with honours.
+He dropped out of university.|Otthagyta az egyetemet.|HÍ DROPT AUT OV JÚNIVÖRSZITI|B2|🚪|He dropped out of university in his second year.
 `;

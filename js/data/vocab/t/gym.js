@@ -67,4 +67,7 @@ personal best|egyéni csúcs|PÖRSZÖNÖL BESZT|B1|🏆|I set a new personal bes
 sets and reps|sorozatok és ismétlések|SZETSZ END REPSZ|B1|🔁|three sets of ten reps
 bench press|fekvenyomás|BENCS PRESZ|B1|🏋️|I can bench press 80 kilos.
 plank|alkartámasz|PLENK|A2|🧍|Hold the plank for a minute.
+I go to the gym three times a week.|Hetente háromszor járok edzőterembe.|ÁJ GÓ TU DZSÖ DZSIM THRÍ TÁJMZ Ö VÍK|A2|🏋️|I go to the gym three times a week.
+No pain, no gain.|Fájdalom nélkül nincs eredmény.|NÓ PÉJN NÓ GÉJN|B2|💪|Keep going! No pain, no gain.
+I'm working out to lose weight.|Edzek, hogy lefogyjak.|ÁJM VÖRKING AUT TU LÚZ VÉJT|B1|⚖️|I'm working out to lose weight.
 `;

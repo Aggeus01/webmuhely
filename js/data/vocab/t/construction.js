@@ -71,4 +71,7 @@ storey|emelet|SZTÓRI|B1|🏢|a three-storey house
 tiler|burkoló|TÁJLER|B2|🔲|The tiler finished the bathroom.
 timber|faanyag|TIMBER|B2|🪵|timber for the roof
 wheelbarrow|talicska|VÍLBERÓ|A2|🛒|a wheelbarrow of sand
+They're building a new bridge.|Új hidat építenek.|DZSER BILDING Ö NJÚ BRIDZS|A2|🌉|They're building a new bridge over the river.
+The road is closed for repairs.|Az út javítás miatt zárva.|DZSÖ RÓD IZ KLÓZD FOR RIPERZ|B1|🚧|The road is closed for repairs.
+The work is behind schedule.|A munka késésben van.|DZSÖ VÖRK IZ BIHÁJND SEDJÚL|B2|📅|The work is behind schedule.
 `;

@@ -247,4 +247,10 @@ billiards|biliárd|BILJÖRDZ|B1|🎱|a game of billiards
 birdie|birdie (golf)|BÖRDI|C2|⛳|a birdie on the 9th hole
 bogey|bogey (golf)|BÓGI|C2|⛳|a bogey on the last hole
 tee|elütőhely (golf)|TÍ|C1|⛳|on the first tee
+Who's winning?|Ki nyer?|HÚZ VINING|A1|🏆|Who's winning? It's 2-1.
+It ended in a draw.|Döntetlen lett.|IT ENDID IN Ö DRÓ|A2|🤝|The match ended in a draw.
+They were knocked out in the first round.|Az első körben kiestek.|DZSÉJ VÖR NOKT AUT IN DZSÖ FÖRSZT RAUND|B2|🥊|They were knocked out in the first round.
+I'm trying to get fit.|Próbálok formába jönni.|ÁJM TRÁJING TU GET FIT|B1|🏃|I'm trying to get fit.
+He pulled a muscle.|Meghúzódott egy izma.|HÍ PULD Ö MASZL|B2|💪|He pulled a muscle in training.
+They're top of the league.|Ők vezetik a bajnokságot.|DZSER TOP OV DZSÖ LÍG|B1|🥇|They're top of the league.
 `;

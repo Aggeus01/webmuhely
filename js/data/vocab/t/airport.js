@@ -111,4 +111,11 @@ life jacket|mentőmellény|LÁJF DZSEKIT|A2|🦺|Your life jacket is under the s
 emergency exit|vészkijárat|IMÖRDZSÖNSZI EKSZIT|A2|🚪|the nearest emergency exit
 touchdown|földet érés|TACSDAUN|B2|🛬|a smooth touchdown
 jet bridge|utashíd|DZSET BRIDZS|C1|🌉|walk down the jet bridge
+Can I check in online?|Be tudok jelentkezni online?|KEN ÁJ CSEK IN ONLÁJN|A2|💻|Can I check in online?
+How many bags can I take?|Hány csomagot vihetek?|HAU MENI BEGZ KEN ÁJ TÉJK|A2|🧳|How many bags can I take?
+My luggage didn't arrive.|Nem érkezett meg a csomagom.|MÁJ LAGIDZS DIDNT ÖRÁJV|B1|🧳|My luggage didn't arrive.
+The flight has been cancelled.|A járatot törölték.|DZSÖ FLÁJT HEZ BÍN KENSZÖLD|B1|❌|The flight has been cancelled.
+I'd like an aisle seat, please.|Folyosó melletti helyet kérek.|ÁJD LÁJK ÖN ÁJL SZÍT PLÍZ|B1|💺|I'd like an aisle seat, please.
+Which gate is it?|Melyik kapu?|VICS GÉJT IZ IT|A2|🚪|Which gate is it for the Rome flight?
+We had a stopover in Dubai.|Dubajban volt egy átszállásunk.|VÍ HED Ö SZTOPÓVER IN DUBÁJ|B2|🛬|We had a stopover in Dubai.
 `;

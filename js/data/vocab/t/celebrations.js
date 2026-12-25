@@ -86,4 +86,9 @@ New Year's resolution|újévi fogadalom|NJÚ JÍRZ REZÖLÚSÖN|B1|📝|My New Y
 Ramadan|ramadán|REMÖDEN|B1|🌙|They fast during Ramadan.
 streamers|szerpentinek|SZTRÍMERZ|B1|🎉|colourful streamers
 Thanksgiving|hálaadás|THENKSZGIVING|B1|🦃|turkey at Thanksgiving
+Happy birthday!|Boldog születésnapot!|HEPI BÖRTHDÉJ|A1|🎂|Happy birthday! Make a wish!
+We're throwing a party.|Bulit rendezünk.|VÍR THRÓING Ö PÁRTI|B1|🎉|We're throwing a party on Saturday.
+Let's raise a glass to the happy couple.|Igyunk az ifjú párra!|LETSZ RÉJZ Ö GLÁSZ TU DZSÖ HEPI KAPL|B2|🥂|Let's raise a glass to the happy couple.
+Merry Christmas and a Happy New Year!|Boldog karácsonyt és boldog új évet!|MERI KRISZMÖSZ END Ö HEPI NJÚ JÍR|A1|🎄|Merry Christmas and a Happy New Year!
+Many happy returns!|Isten éltessen!|MENI HEPI RITÖRNZ|C1|🎈|Many happy returns, Grandma!
 `;

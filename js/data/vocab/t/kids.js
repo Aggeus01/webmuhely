@@ -69,4 +69,7 @@ sleepover|pizsamaparti|SZLÍPÓVER|B1|🛏️|a sleepover at my friend's house
 tickle|csiklandoz|TIKL|A2|🤭|Don't tickle me!
 trampoline|trambulin|TREMPÖLÍN|A2|🤸|Jump on the trampoline.
 treehouse|faház|TRÍHAUSZ|A2|🌳|a treehouse in the garden
+They grow up so fast.|Olyan gyorsan felnőnek.|DZSÉJ GRÓ AP SZÓ FÁSZT|A2|🧒|They grow up so fast.
+It's past your bedtime!|Már rég ágyban kéne lenned!|ITSZ PÁSZT JOR BEDTÁJM|B1|🛏️|It's past your bedtime!
+She's throwing a tantrum.|Hisztizik.|SÍZ THRÓING Ö TENTRÖM|C1|😫|She's throwing a tantrum in the shop.
 `;

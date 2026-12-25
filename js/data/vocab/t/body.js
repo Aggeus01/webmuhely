@@ -209,4 +209,12 @@ pant|liheg|PENT|B2|🐕|The dog was panting.
 blush|elpirul|BLAS|B1|😊|She blushed.
 flinch|összerezzen|FLINCS|C1|😬|He didn't flinch.
 wince|eltorzul az arca (fájdalomtól)|VINSZ|C1|😣|She winced with pain.
+My back is killing me.|Nagyon fáj a hátam.|MÁJ BEK IZ KILING MÍ|B2|😣|My back is killing me.
+I've got a stiff neck.|Merev a nyakam.|ÁJV GOT Ö SZTIF NEK|B1|🙇|I slept badly, I've got a stiff neck.
+She has her mother's eyes.|Az anyja szemét örökölte.|SÍ HEZ HER MADZSERZ ÁJZ|B1|👀|She has her mother's eyes.
+He's left-handed.|Balkezes.|HÍZ LEFT HENDID|A2|✍️|He's left-handed.
+My legs are aching after the run.|Futás után sajog a lábam.|MÁJ LEGZ ÁR ÉJKING ÁFTER DZSÖ RAN|B1|🦵|My legs are aching after the run.
+I bit my tongue.|Megharaptam a nyelvem.|ÁJ BIT MÁJ TANG|B1|👅|Ouch! I bit my tongue.
+He cracked his knuckles.|Megropogtatta az ujjait.|HÍ KREKT HIZ NAKLZ|C1|✊|He cracked his knuckles before playing.
+I've got pins and needles in my foot.|Zsibbad a lábam.|ÁJV GOT PINZ END NÍDLZ IN MÁJ FUT|C1|🦶|I've got pins and needles in my foot.
 `;

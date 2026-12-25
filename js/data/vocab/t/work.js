@@ -283,4 +283,10 @@ coroner|halottkém|KORÖNER|C2|⚰️|the coroner's report
 magistrate|békebíró|MEDZSISZTRÉJT|C2|⚖️|a local magistrate
 ombudsman|ombudsman|OMBUDZMÖN|C2|🛡️|complain to the ombudsman
 chaplain|lelkész (intézményi)|CSEPLIN|C2|✝️|the hospital chaplain
+I work from home on Fridays.|Péntekenként otthonról dolgozom.|ÁJ VÖRK FROM HÓM ON FRÁJDÉJZ|A2|🏠|I work from home on Fridays.
+I'm snowed under at the moment.|Most nyakig vagyok a munkában.|ÁJM SZNÓD ANDER ET DZSÖ MÓMÖNT|C1|❄️|I'm snowed under at the moment.
+She got promoted last month.|Múlt hónapban előléptették.|SÍ GOT PRÖMÓTID LÁSZT MANTH|B1|📈|She got promoted last month.
+I'm on a short-term contract.|Határozott idejű szerződésem van.|ÁJM ON Ö SORT TÖRM KONTREKT|B2|📄|I'm on a short-term contract.
+He was let go.|Elbocsátották.|HÍ VÖZ LET GÓ|B2|📦|He was let go after ten years.
+I'm looking for a new job.|Új munkát keresek.|ÁJM LUKING FOR Ö NJÚ DZSOB|A2|🔎|I'm looking for a new job.
 `;
