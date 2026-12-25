@@ -890,6 +890,18 @@ export const VOCAB_GROUPS = [
         { id: 'syntired', name: 'tired helyett', emoji: '🥱' },
         { id: 'synscared', name: 'scared helyett', emoji: '😨' },
     ] },
+    { group: 'Szakmai szókincs IV (B2–C2)', items: [
+        { id: 'maritime', name: 'Hajózás, tengerészet', emoji: '⚓' },
+        { id: 'printing', name: 'Nyomdaipar, kiadás', emoji: '🖨️' },
+        { id: 'forestry', name: 'Erdészet', emoji: '🌲' },
+        { id: 'oilgas', name: 'Olaj- és gázipar', emoji: '🛢️' },
+        { id: 'textiles', name: 'Textilipar', emoji: '🧵' },
+        { id: 'nuclear', name: 'Atomenergia', emoji: '⚛️' },
+        { id: 'winemaking', name: 'Borászat', emoji: '🍇' },
+        { id: 'beekeeping', name: 'Méhészet', emoji: '🐝' },
+        { id: 'railways', name: 'Vasút szakmai', emoji: '🚂' },
+        { id: 'waterworks', name: 'Vízművek, csatorna', emoji: '🚰' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
