@@ -145,4 +145,122 @@ pursue|folytat, törekszik|PÖRSZJÚ|C1|🏃|Pursue your dreams.
 tackle|kezel, megold|TEKL|B2|🔧|Tackle climate change.
 thrive|virágzik, boldogul|TRÁJV|C1|🌻|Plants thrive in sunlight.
 outweigh|felülmúl|AUTVÉJ|C1|⚖️|The benefits outweigh the costs.
+abandon|elhagy, felad|ÖBENDÖN|B2|🏚️|They abandoned the car.
+absorb|elnyel|ÖBZORB|B2|🧽|A sponge absorbs water.
+accuse|vádol|ÖKJÚZ|B2|👉|She accused him of lying.
+adapt|alkalmazkodik|ÖDEPT|B2|🦎|Animals adapt to the cold.
+admire|csodál|ÖDMÁJER|B1|😍|I admire your courage.
+adore|imád|ÖDOR|B1|💕|I adore chocolate.
+advise|tanácsol|ÖDVÁJZ|B1|💡|I advise you to rest.
+apologise|bocsánatot kér|ÖPOLÖDZSÁJZ|B1|🙏|He apologised for being late.
+applaud|tapsol|ÖPLÓD|B2|👏|The crowd applauded.
+approve|jóváhagy|ÖPRÚV|B1|✅|My boss approved it.
+argue|vitatkozik|ÁRGJÚ|A2|🗣️|They argue all the time.
+arrange|elrendez, megszervez|ÖRÉJNDZS|B1|🗓️|I'll arrange a meeting.
+arrest|letartóztat|ÖRESZT|B1|🚓|The police arrested him.
+attach|csatol|ÖTECS|B1|📎|I've attached the file.
+attack|megtámad|ÖTEK|B1|⚔️|The dog attacked the cat.
+attend|részt vesz|ÖTEND|B1|🎓|I attend classes on Monday.
+bake|süt (sütőben)|BÉJK|A2|🍞|I bake bread at home.
+balance|egyensúlyoz|BELÖNSZ|B1|⚖️|Balance on one leg.
+beg|könyörög|BEG|B1|🙏|I begged him to stay.
+behave|viselkedik|BIHÉJV|A2|😇|Behave yourself!
+belong|tartozik vkihez|BILONG|B1|👜|This bag belongs to me.
+blame|hibáztat|BLÉJM|B1|👉|Don't blame me!
+bless|megáld|BLESZ|B2|🙏|God bless you.
+boast|dicsekszik|BÓSZT|B2|😎|He boasts about his car.
+boil|forral|BOJL|A2|♨️|Boil the water.
+bounce|pattog|BAUNSZ|B1|🏀|The ball bounced.
+breathe|lélegzik|BRÍDZ|B1|🌬️|Breathe in slowly.
+bury|eltemet|BERI|B2|⚰️|The dog buried a bone.
+calculate|kiszámol|KELKJULÉJT|B1|🧮|Calculate the total.
+celebrate|ünnepel|SZELÖBRÉJT|A2|🎉|We celebrated her birthday.
+chase|üldöz|CSÉJSZ|B1|🏃|The dog chased the cat.
+cheat|csal|CSÍT|B1|🃏|He cheated in the exam.
+chew|rág|CSÚ|B1|🦷|Chew your food.
+clap|tapsol|KLEP|A2|👏|Clap your hands.
+collapse|összeomlik|KÖLEPSZ|B2|🏚️|The bridge collapsed.
+collect|gyűjt|KÖLEKT|A2|📬|I collect stamps.
+compare|összehasonlít|KÖMPER|B1|⚖️|Compare the prices.
+compete|versenyez|KÖMPÍT|B1|🏁|We compete in the final.
+confess|bevall|KÖNFESZ|B2|🙊|He confessed to the crime.
+confuse|összezavar|KÖNFJÚZ|B1|😵|You're confusing me.
+crawl|mászik, kúszik|KRÓL|B1|👶|The baby can crawl.
+cure|meggyógyít|KJÚR|B1|💊|Can doctors cure it?
+dare|mer|DER|B2|😬|I don't dare to ask.
+decorate|feldíszít|DEKÖRÉJT|A2|🎄|Let's decorate the tree.
+deliver|kiszállít|DILIVER|B1|📦|They deliver pizza.
+deserve|megérdemel|DIZÖRV|B1|🏅|You deserve a break.
+destroy|elpusztít|DISZTROJ|B1|💥|The fire destroyed the house.
+disappear|eltűnik|DISZÖPÍR|A2|👻|The cat disappeared.
+divide|eloszt|DIVÁJD|B1|➗|Divide it by two.
+doubt|kételkedik|DAUT|B1|🤔|I doubt it.
+drag|vonszol|DREG|B2|🧳|He dragged the bag.
+drown|megfullad|DRAUN|B2|🌊|He nearly drowned.
+earn|keres (pénzt)|ÖRN|A2|💰|She earns a lot.
+escape|megszökik|ISZKÉJP|B1|🏃|The prisoner escaped.
+examine|megvizsgál|IGZEMIN|B1|🔍|The doctor examined me.
+explode|felrobban|IKSZPLÓD|B1|💥|The bomb exploded.
+fasten|bekapcsol (övet)|FÁSZN|B1|🔗|Fasten your seat belt.
+fetch|elhoz|FECS|B1|🐕|Fetch the ball!
+float|lebeg, úszik|FLÓT|B1|🛟|Wood floats on water.
+fold|összehajt|FÓLD|A2|📄|Fold the paper.
+frighten|megijeszt|FRÁJTN|B1|😱|Don't frighten me!
+gather|összegyűjt|GEDZER|B1|🧺|Gather the leaves.
+glow|izzik, ragyog|GLÓ|B2|✨|The stars glow.
+grab|megragad|GREB|B1|✊|Grab my hand!
+greet|üdvözöl|GRÍT|B1|👋|She greeted us warmly.
+grin|vigyorog|GRIN|B2|😁|He grinned at me.
+guard|őriz|GÁRD|B1|💂|Two dogs guard the house.
+hug|megölel|HAG|A2|🤗|Give me a hug!
+hum|dúdol|HAM|B2|🎶|She hummed a tune.
+hunt|vadászik|HANT|B1|🏹|Cats hunt mice.
+hurry|siet|HARI|A2|🏃|Hurry up!
+ignore|figyelmen kívül hagy|IGNOR|B1|🙉|Don't ignore me.
+impress|lenyűgöz|IMPRESZ|B1|🤩|I was impressed.
+interrupt|félbeszakít|INTÖRAPT|B1|✋|Sorry to interrupt.
+invent|feltalál|INVENT|A2|💡|Who invented the phone?
+juggle|zsonglőrködik|DZSAGL|B2|🤹|He can juggle five balls.
+kneel|térdel|NÍL|B2|🧎|She knelt on the floor.
+knit|köt (kötőtűvel)|NIT|B1|🧶|My grandma knits.
+knock|kopog|NOK|A2|🚪|Knock on the door.
+lick|nyal|LIK|B1|🍦|The dog licked my hand.
+limp|sántít|LIMP|B2|🦵|He's limping.
+melt|olvad|MELT|A2|🧊|The ice is melting.
+memorise|megjegyez, bemagol|MEMÖRÁJZ|B1|🧠|Memorise these words.
+mend|megjavít, megfoltoz|MEND|B1|🧵|Mend the hole.
+moan|nyafog|MÓN|B2|😩|Stop moaning!
+nod|bólint|NOD|B1|🙂|He nodded.
+obey|engedelmeskedik|ÖBÉJ|B2|🫡|Obey the rules.
+owe|tartozik (pénzzel)|Ó|B1|💸|I owe you ten euros.
+peel|hámoz|PÍL|A2|🍌|Peel the potatoes.
+pour|önt|POR|A2|🫗|Pour the milk.
+pretend|tettet|PRITEND|B1|🎭|He pretended to sleep.
+punish|megbüntet|PANIS|B1|🚫|They punished him.
+rescue|megment|RESZKJÚ|B1|🛟|They rescued the cat.
+rinse|leöblít|RINSZ|B2|🚿|Rinse the cup.
+scatter|szétszór|SZKETER|B2|🌾|Scatter the seeds.
+scold|megszid|SZKÓLD|B2|😠|Mum scolded me.
+scratch|vakar|SZKRECS|B1|🐈|Don't scratch it.
+scream|sikít|SZKRÍM|B1|😱|She screamed.
+shiver|didereg|SIVER|B1|🥶|I'm shivering.
+sigh|sóhajt|SZÁJ|B2|😮‍💨|He sighed.
+sip|kortyol|SZIP|B1|🍵|Sip your tea.
+slap|pofon üt|SZLEP|B2|✋|She slapped him.
+sneak|lopakodik|SZNÍK|B2|🥷|He sneaked out.
+snore|horkol|SZNOR|B1|😴|My dad snores.
+spill|kilöttyent|SZPIL|B1|☕|I spilled my coffee.
+squeeze|kinyom, szorít|SZKVÍZ|B1|🍋|Squeeze the lemon.
+stare|bámul|SZTER|B1|👀|Don't stare at people.
+stir|kever|SZTÖR|A2|🥄|Stir the soup.
+swallow|lenyel|SZVOLÓ|B1|💊|Swallow the pill.
+tease|ugrat|TÍZ|B2|😜|Don't tease your sister.
+tremble|remeg|TREMBL|B2|😰|His hands trembled.
+vanish|eltűnik|VENIS|B2|💨|He vanished.
+wander|kóborol|VONDER|B1|🚶|We wandered around town.
+wink|kacsint|VINK|B1|😉|He winked at me.
+wipe|töröl|VÁJP|A2|🧽|Wipe the table.
+wrap|becsomagol|REP|A2|🎁|Wrap the present.
+yawn|ásít|JÓN|B1|🥱|Stop yawning!
+yell|kiabál|JEL|B1|📢|Don't yell at me!
 `;

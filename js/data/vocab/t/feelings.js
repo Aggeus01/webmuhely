@@ -136,4 +136,33 @@ cautious|óvatos|KÓSÖSZ|C1|⚠️|Be cautious when you invest money.|reckless
 reckless|vakmerő, felelőtlen|REKLESZ|C1|🏎️|Reckless driving causes accidents.|careful
 vulnerable|sebezhető|VALNERÖBL|C1|🥀|She felt vulnerable and alone.
 miserable|nyomorult, boldogtalan|MIZERÖBL|B2|😢|The weather made me miserable.|cheerful
+amused|jól szórakozó|ÖMJÚZD|B1|😄|She looked amused.
+depressed|lehangolt|DIPRESZT|B1|😞|I feel a bit depressed.
+disgusted|undorodó|DISZGASZTID|B1|🤢|I was disgusted.
+ecstatic|eksztázisban, boldog|IKSZTETIK|C1|🤩|She was ecstatic about the news.
+gloomy|komor|GLÚMI|B2|☁️|a gloomy mood
+heartbroken|összetört szívű|HÁRTBRÓKÖN|B2|💔|She was heartbroken.
+hopeful|reménykedő|HÓPFUL|B1|🤞|I'm hopeful about the future.
+hopeless|reménytelen|HÓPLESZ|B1|😩|I feel hopeless.
+horrified|elborzadt|HORIFÁJD|B2|😱|We were horrified.
+impatient|türelmetlen|IMPÉJSÖNT|B1|⏱️|Don't be so impatient.
+inspired|ihletett|INSZPÁJERD|B2|💡|I felt inspired.
+moved|meghatott|MÚVD|B2|🥹|I was deeply moved.
+puzzled|értetlen|PAZLD|B2|🤔|He looked puzzled.
+restless|nyugtalan|RESZTLESZ|B2|🌀|I feel restless.
+shocked|megdöbbent|SOKT|B1|😲|I was shocked by the news.
+stressed|stresszes|SZTRESZT|A2|😫|I'm so stressed.
+suspicious|gyanakvó|SZÖSZPISÖSZ|B2|🤨|I'm suspicious of him.
+terrified|rémült|TERIFÁJD|B1|😱|I'm terrified of spiders.
+thankful|hálás|THENKFUL|B1|🙏|I'm thankful for my friends.
+touched|meghatódott|TACST|B2|🥹|I was touched by her letter.
+uneasy|nyugtalan, feszeng|ANÍZI|B2|😬|I feel uneasy about it.
+jaded|kiégett, unott|DZSÉJDID|C1|😑|a jaded traveller
+smug|önelégült|SZMAG|C1|😏|a smug smile
+sheepish|szégyenlős (bűnös)|SÍPIS|C1|😅|a sheepish grin
+forlorn|elhagyatott, búskomor|FÖRLORN|C1|🥀|a forlorn figure
+giddy|szédült (örömtől)|GIDI|C1|😵‍💫|giddy with excitement
+flustered|zavart, ideges|FLASZTERD|C1|😳|She got flustered.
+petrified|halálra rémült|PETRIFÁJD|B2|😨|I was petrified.
+crestfallen|lesújtott|KRESZTFÓLÖN|C1|😞|He looked crestfallen.
 `;

@@ -177,4 +177,59 @@ harsh|kemény, zord|HÁRS|B2|❄️|A harsh winter.|mild
 striking|feltűnő|SZTRÁJKING|C1|✨|A striking resemblance.
 notorious|hírhedt|NÓTORIÖSZ|C1|😈|A notorious criminal.
 thorough|alapos|TARÓ|B2|🔍|A thorough check.|superficial
+adorable|imádnivaló|ÖDORÖBL|B1|🥰|an adorable puppy
+bald|kopasz|BÓLD|A2|👨‍🦲|a bald man
+bearded|szakállas|BÍRDID|B1|🧔|a bearded man
+chubby|pufók|CSABI|B1|👶|chubby cheeks
+clumsy|ügyetlen|KLAMZI|B1|🤦|I'm so clumsy.
+cramped|szűkös|KREMPT|B2|📦|a cramped flat
+curly|göndör|KÖRLI|A2|🌀|curly hair
+dainty|finom, kecses|DÉJNTI|C1|🌸|dainty little cups
+dazzling|vakító, lenyűgöző|DEZLING|B2|✨|a dazzling smile
+dull|unalmas, tompa|DAL|B1|😑|a dull colour
+elegant|elegáns|ELIGÖNT|B1|👗|an elegant woman
+filthy|mocskos|FILTHI|B2|🦨|filthy hands
+flawless|hibátlan|FLÓLESZ|B2|💎|flawless skin
+fragile|törékeny|FREDZSÁJL|B2|🥚|Fragile! Handle with care.
+frizzy|kócos (göndör)|FRIZI|C1|🦁|frizzy hair
+gigantic|gigantikus|DZSÁJGENTIK|B2|🦕|a gigantic dinosaur
+glamorous|elbűvölő|GLEMÖRÖSZ|B2|💃|a glamorous star
+glossy|fényes|GLOSZI|B2|✨|glossy hair
+graceful|kecses|GRÉJSZFUL|B2|🦢|a graceful dancer
+greasy|zsíros|GRÍZI|B1|🍟|greasy hair
+hideous|förtelmes|HIDIÖSZ|C1|👹|a hideous jumper
+hollow|üreges|HOLÓ|B2|🕳️|a hollow tree
+immaculate|makulátlan|IMEKJULÖT|C1|🤍|an immaculate suit
+lanky|nyurga|LENKI|C1|🦒|a lanky teenager
+lean|szikár|LÍN|B2|🏃|lean and fit
+massive|hatalmas|MESZIV|B1|🐘|a massive house
+miniature|miniatűr|MINICSER|B2|🔍|a miniature train
+muscular|izmos|MASZKJULER|B1|💪|muscular arms
+plump|gömbölyded|PLAMP|B2|🍑|a plump woman
+rugged|zord, markáns|RAGID|C1|🏔️|rugged good looks
+rusty|rozsdás|RASZTI|B1|🔩|a rusty old bike
+scruffy|ápolatlan|SZKRAFI|B2|👕|scruffy jeans
+shabby|kopott|SEBI|B2|🧥|a shabby coat
+shiny|fényes|SÁJNI|A2|✨|shiny shoes
+skinny|sovány|SZKINI|B1|🦴|skinny jeans
+sleek|sima, áramvonalas|SZLÍK|C1|🚗|a sleek car
+slender|karcsú|SZLENDER|B2|🧍|slender fingers
+spotless|ragyogóan tiszta|SZPOTLESZ|B2|✨|a spotless kitchen
+stocky|zömök|SZTOKI|C1|🧍|a stocky man
+sturdy|strapabíró|SZTÖRDI|B2|🪑|a sturdy table
+tanned|lebarnult|TEND|B1|☀️|tanned skin
+transparent|átlátszó|TRENSZPERÖNT|B2|🪟|transparent plastic
+wavy|hullámos|VÉJVI|B1|〰️|wavy hair
+wrinkled|ráncos|RINKLD|B1|👵|wrinkled hands
+petite|vékony, alacsony (nő)|PÖTÍT|B2|👩|a petite woman
+freckled|szeplős|FREKLD|B2|🧒|a freckled face
+gaunt|beesett arcú|GÓNT|C1|💀|a gaunt face
+burly|termetes|BÖRLI|C1|🧔|a burly guard
+unkempt|ápolatlan|ANKEMPT|C1|🦱|unkempt hair
+dishevelled|zilált|DISEVLD|C1|🌪️|She looked dishevelled.
+chiselled|markáns (vonású)|CSIZLD|C1|🗿|a chiselled jaw
+well-built|jó felépítésű|VEL BILT|B2|💪|a well-built man
+middle-aged|középkorú|MIDL ÉJDZSD|B1|🧑|a middle-aged woman
+youthful|fiatalos|JÚTHFUL|B2|🧒|a youthful face
+shoulder-length|vállig érő|SÓLDER LENGTH|B1|💇|shoulder-length hair
 `;

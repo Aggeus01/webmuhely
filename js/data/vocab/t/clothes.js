@@ -134,4 +134,47 @@ rucksack|hátizsák|RAKSZEK|A2|🎒|Pack your rucksack.
 iron|vasal, vasaló|ÁJEN|A2|🧺|I need to iron my shirt.
 fold|összehajt|FÓLD|B1|👕|Fold your clothes.
 hanger|vállfa|HENGER|B1|🪝|Put the coat on a hanger.
+dungarees|kantáros nadrág|DANGERÍZ|B1|👖|denim dungarees
+tracksuit|melegítő|TREKSZÚT|A2|🏃|a blue tracksuit
+stockings|harisnya (combfix)|SZTOKINGZ|B1|🧦|silk stockings
+loafers|mokaszin|LÓFERZ|B2|👞|brown leather loafers
+ankle boots|bokacsizma|ENKL BÚTSZ|B1|👢|black ankle boots
+anorak|anorák|ENÖREK|B1|🧥|a waterproof anorak
+parka|parka|PÁRKÖ|B1|🧥|a warm parka
+poncho|poncsó|PONCSÓ|B1|🧥|a rain poncho
+cape|köpeny|KÉJP|B1|🦸|a superhero's cape
+shawl|kendő, stóla|SÓL|B1|🧣|a woollen shawl
+mittens|egyujjas kesztyű|MITNZ|A2|🧤|baby mittens
+beret|svájcisapka|BEREJ|B1|🎨|a French beret
+braces|nadrágtartó|BRÉJSZIZ|B2|👔|red braces
+buckle|csat|BAKL|B1|🔗|a belt buckle
+cuff|mandzsetta|KAF|B2|👔|shirt cuffs
+lining|bélés|LÁJNING|B2|🧥|a silk lining
+hood|kapucni|HUD|A2|🧥|a coat with a hood
+nightie|hálóing|NÁJTI|B1|👗|a cotton nightie
+dressing gown|köntös|DRESZING GAUN|A2|🥋|a warm dressing gown
+bra|melltartó|BRÁ|B1|👙|a sports bra
+briefs|alsónadrág|BRÍFSZ|B1|🩲|cotton briefs
+boxers|bokszeralsó|BOKSZERZ|B1|🩳|a pair of boxers
+bikini|bikini|BIKÍNI|A2|👙|a yellow bikini
+trunks|fürdőnadrág|TRANKSZ|B1|🩳|swimming trunks
+kimono|kimonó|KIMÓNÓ|B1|👘|a Japanese kimono
+sari|szári|SZÁRI|B2|🥻|an Indian sari
+kilt|skót szoknya|KILT|B1|🏴|a Scottish kilt
+tuxedo|szmoking|TAKSZÍDÓ|B2|🤵|a black tuxedo
+gown|estélyi ruha|GAUN|B2|👗|a ball gown
+veil|fátyol|VÉJL|B1|👰|a wedding veil
+uniform|egyenruha|JÚNIFORM|A2|👮|a school uniform
+polo shirt|pólóing|PÓLÓ SÖRT|A2|👕|a white polo shirt
+sweatshirt|pulóver (pamut)|SZVETSÖRT|A2|👕|a grey sweatshirt
+turtleneck|garbó|TÖRTLNEK|B1|🧥|a black turtleneck
+crop top|haspóló|KROP TOP|B1|👚|a pink crop top
+tank top|trikó|TENK TOP|A2|🎽|a tank top for the gym
+blazer|zakó|BLÉJZER|B1|🧥|a navy blazer
+chinos|chino nadrág|CSÍNÓZ|B2|👖|beige chinos
+miniskirt|miniszoknya|MINISZKÖRT|A2|👗|a leather miniskirt
+jumpsuit|overál (női)|DZSAMPSZÚT|B1|👗|a summer jumpsuit
+earmuffs|fülvédő|ÍRMAFSZ|B1|🎧|fluffy earmuffs
+clutch bag|kistáska (alkalmi)|KLACS BEG|B2|👛|a silver clutch bag
+backpack|hátizsák|BEKPEK|A2|🎒|a heavy backpack
 `;
