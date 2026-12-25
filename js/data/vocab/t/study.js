@@ -59,4 +59,14 @@ hard|nehéz|HÁRD|A1|😩|It's hard.
 school|iskola|SZKÚL|A1|🏫|at school
 pen|toll|PEN|A1|🖊️|Take your pen.
 home|otthon|HÓM|A1|🏠|I study at home.
+flash card|szókártya|FLES KÁRD|A2|🃏|I learn words with flash cards.
+past paper|régi vizsgafeladat|PÁSZT PÉJPER|B2|📄|Practise with past papers.
+study plan|tanulási terv|SZTADI PLEN|B1|🗓️|Make a study plan.
+library card|olvasójegy|LÁJBRÖRI KÁRD|A2|💳|my library card
+learning style|tanulási stílus|LÖRNING SZTÁJL|B2|🧠|What's your learning style?
+mind map|gondolattérkép|MÁJND MEP|B1|🗺️|Draw a mind map.
+online course|online tanfolyam|ONLÁJN KORSZ|A2|💻|I'm doing an online course.
+quiz|kvíz|KVIZ|A2|❓|a vocabulary quiz
+tutor|magántanár|TJÚTER|B1|👩‍🏫|I have a maths tutor.
+procrastinate|halogat|PRÓKRESZTINÉJT|C1|⏳|Stop procrastinating and study!
 `;

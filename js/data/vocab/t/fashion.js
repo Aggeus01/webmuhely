@@ -57,4 +57,14 @@ bag|táska|BEG|A1|👜|a nice bag
 socks|zokni|SZOKSZ|A1|🧦|red socks
 nice|szép|NÁJSZ|A1|😊|a nice dress
 new|új|NJÚ|A1|✨|new clothes
+catwalk model|manöken|KETVÓK MODL|B1|💃|a famous catwalk model
+dress sense|öltözködési érzék|DRESZ SZENSZ|B2|👗|She has great dress sense.
+fashionista|divatmániás|FESÖNISZTÖ|B2|👠|She's a real fashionista.
+high street|bevásárlóutca, olcsóbb boltok|HÁJ SZTRÍT|B1|🛍️|high street fashion
+must-have|kötelező darab|MASZT HEV|B2|⭐|this season's must-have
+on trend|divatos|ON TREND|B2|📈|Wide trousers are on trend.
+oversized|túlméretezett|ÓVERSZÁJZD|B1|🧥|an oversized jumper
+streetwear|utcai divat|SZTRÍTVER|B1|🧢|streetwear brands
+timeless|időtálló|TÁJMLESZ|B2|⏳|a timeless style
+wardrobe essentials|ruhatár alapdarabjai|VORDRÓB ISZENSÖLZ|B2|👚|wardrobe essentials
 `;

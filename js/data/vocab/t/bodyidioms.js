@@ -53,4 +53,13 @@ keep your head above water|a felszínen marad|KÍP JOR HED ÖBAV VÓTER|C1|🏊|
 have a heart|légy könyörületes|HEV Ö HÁRT|B2|❤️|Have a heart! It's Christmas.
 turn your nose up at|fitymál|TÖRN JOR NÓZ AP ET|C1|👃|She turned her nose up at my cooking.
 by word of mouth|szájhagyomány útján|BÁJ VÖRD OV MAUTH|B2|🗣️|I heard about it by word of mouth.
+heart-to-heart|bizalmas beszélgetés|HÁRT TU HÁRT|B2|💞|We had a heart-to-heart.
+a sight for sore eyes|üdítő látvány|Ö SZÁJT FOR SZOR ÁJZ|C1|👀|You're a sight for sore eyes!
+let your hair down|elengedi magát|LET JOR HER DAUN|B2|💇|Let your hair down at the party.
+keep someone at arm's length|távol tart|KÍP SZAMVAN ET ÁRMZ LENGTH|C1|🤚|She keeps him at arm's length.
+off the top of my head|fejből, hirtelen|OF DZÖ TOP OV MÁJ HED|B2|🧠|Off the top of my head, about fifty.
+my lips are sealed|nem mondom el senkinek|MÁJ LIPSZ ÁR SZÍLD|B2|🤐|Don't worry, my lips are sealed.
+stab someone in the back|hátba szúr|SZTEB SZAMVAN IN DZÖ BEK|C1|🔪|My best friend stabbed me in the back.
+a shoulder to cry on|akinek kisírhatja magát|Ö SÓLDER TU KRÁJ ON|B2|🫂|She needs a shoulder to cry on.
+have the guts|van mersze|HEV DZÖ GATSZ|B2|💪|He didn't have the guts to tell her.
 `;

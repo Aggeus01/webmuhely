@@ -57,4 +57,14 @@ hard|nehéz|HÁRD|A1|💪|This level is hard.
 start|kezd|SZTÁRT|A1|▶️|Press start.
 phone|telefon|FÓN|A1|📱|a game on my phone
 first|első|FÖRSZT|A1|🥇|I'm first!
+cheat code|csalókód|CSÍT KÓD|B1|🔑|Do you know a cheat code?
+co-op|kooperatív|KÓ OP|B2|🤝|a co-op game
+DLC|letölthető tartalom|DÍ EL SZÍ|B2|💾|The DLC adds new levels.
+game console|játékkonzol|GÉJM KONSZÓL|A2|🎮|a new game console
+headset|fejhallgató|HEDSZET|A2|🎧|a gaming headset
+noob|kezdő (játékban)|NÚB|B2|🐣|Don't be a noob!
+power-up|bónusz (erősítés)|PAUER AP|B1|⚡|Collect the power-up.
+puzzle game|logikai játék|PAZL GÉJM|A2|🧩|I like puzzle games.
+side quest|mellékküldetés|SZÁJD KVESZT|B2|🗺️|I finished all the side quests.
+skin|külső (karakteré)|SZKIN|B1|👕|a new skin for my character
 `;

@@ -52,4 +52,17 @@ phone|telefon|FÓN|A1|📱|My phone is lost.
 man|férfi|MEN|A1|👨|a tall man
 night|éjszaka|NÁJT|A1|🌙|last night
 station|állomás, őrs|SZTÉJSÖN|A1|🏢|the police station
+I've been robbed.|Kiraboltak.|ÁJV BÍN ROBD|A2|💰|Help! I've been robbed.
+Where is the nearest police station?|Hol a legközelebbi rendőrőrs?|VER IZ DZÖ NÍRESZT PÖLÍSZ SZTÉJSÖN|A2|🚓|Where is the nearest police station?
+I lost my passport.|Elvesztettem az útlevelem.|ÁJ LOSZT MÁJ PÁSZPORT|A2|🛂|I lost my passport.
+He went that way.|Arra ment.|HÍ VENT DZET VÉJ|A2|👉|He went that way!
+He was wearing a black jacket.|Fekete dzseki volt rajta.|HÍ VOZ VERING Ö BLEK DZSEKIT|A2|🧥|He was wearing a black jacket.
+I'd like to speak to an officer.|Egy rendőrrel szeretnék beszélni.|ÁJD LÁJK TU SZPÍK TU ÖN OFISZER|B1|👮|I'd like to speak to an officer.
+Is this your car, sir?|Ez az ön autója, uram?|IZ DZISZ JOR KÁR SZÖR|B1|🚗|Is this your car, sir?
+Can I see your licence?|Megnézhetném a jogosítványát?|KEN ÁJ SZÍ JOR LÁJSZÖNSZ|B1|🪪|Can I see your licence, please?
+You were speeding.|Gyorshajtott.|JU VÖR SZPÍDING|B1|🚨|You were speeding, madam.
+breathalyser|szonda|BRETHÖLÁJZER|B2|🍺|a breathalyser test
+police officer|rendőr|PÖLÍSZ OFISZER|A2|👮|Ask a police officer.
+handcuffs|bilincs|HENDKAFSZ|B1|⛓️|He was in handcuffs.
+squad car|járőrautó|SZKVOD KÁR|B2|🚓|a squad car outside
 `;

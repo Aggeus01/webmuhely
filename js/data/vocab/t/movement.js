@@ -52,4 +52,19 @@ go up|felmegy|GÓ AP|A1|⬆️|Go up the stairs.
 go down|lemegy|GÓ DAUN|A1|⬇️|Go down the stairs.
 pull|húz|PUL|A1|🫸|Pull the door.
 turn|fordul|TÖRN|A1|🔄|Turn left.
+skip|szökdécsel|SZKIP|A2|🦘|The girl skipped home.
+slide|csúszik|SZLÁJD|A2|🛝|The kids slid down the hill.
+spin|pörög|SZPIN|B1|🌀|She spun around.
+tumble|bukfencezik, elesik|TAMBL|B2|🤸|He tumbled down the stairs.
+creep|lopakodik|KRÍP|B1|🐈|He crept into the room.
+dive|fejest ugrik|DÁJV|A2|🤿|She dived into the pool.
+float|lebeg|FLÓT|B1|🛟|The boat floated away.
+glide|siklik|GLÁJD|B2|🦅|The bird glided over the lake.
+jog|kocog|DZSOG|A2|🏃|I jog every morning.
+leap|ugrik (nagyot)|LÍP|B2|🦌|The deer leapt over the fence.
+roll|gurul|RÓL|A2|⚽|The ball rolled under the car.
+sway|ring, imbolyog|SZVÉJ|B2|🌳|The trees swayed in the wind.
+swing|hintázik|SZVING|A2|🎠|The kids swing in the park.
+waddle|totyog|VODL|C1|🦆|The duck waddled to the pond.
+zigzag|cikcakkban halad|ZIGZEG|B2|〰️|The rabbit zigzagged across the field.
 `;

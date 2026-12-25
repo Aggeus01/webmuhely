@@ -54,4 +54,20 @@ light|fény|LÁJT|A1|💡|a strange light
 sky|ég|SZKÁJ|A1|🌌|a ship in the sky
 fast|gyors|FÁSZT|A1|⚡|very fast
 big|nagy|BIG|A1|🛸|a big spaceship
+anti-gravity|antigravitáció|ENTI GREVITI|B2|🪐|an anti-gravity machine
+asteroid belt|kisbolygóöv|ESZTÖROJD BELT|B2|☄️|a ship in the asteroid belt
+force field|erőtér|FORSZ FÍLD|B2|🛡️|The ship has a force field.
+hologram|hologram|HOLÖGREM|B1|✨|a hologram of the captain
+humanoid|emberszabású|HJÚMÖNOJD|B2|🤖|a humanoid robot
+mothership|anyahajó|MADZERSIP|B2|🛸|the alien mothership
+parallel universe|párhuzamos univerzum|PERÖLEL JÚNIVÖRSZ|B2|🌌|He travelled to a parallel universe.
+ray gun|sugárfegyver|RÉJ GAN|B1|🔫|a ray gun
+space station|űrállomás|SZPÉJSZ SZTÉJSÖN|A2|🛰️|They live on a space station.
+time traveller|időutazó|TÁJM TREVLER|B1|⏳|a time traveller from 2300
+UFO|ufó|JÚ EF Ó|A2|🛸|I saw a UFO!
+warp speed|fénysebesség feletti|VORP SZPÍD|B2|💫|The ship went to warp speed.
+replicant|replikáns|REPLIKÖNT|C1|🤖|a replicant who wants to live
+nanobot|nanorobot|NENÓBOT|C1|🔬|nanobots in the blood
+mind control|elmekontroll|MÁJND KÖNTRÓL|B2|🧠|alien mind control
+virtual reality|virtuális valóság|VÖRCSUÖL RIELITI|B1|🥽|a world of virtual reality
 `;

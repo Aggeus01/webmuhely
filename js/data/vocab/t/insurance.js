@@ -60,4 +60,10 @@ lose|elveszít|LÚZ|A1|😞|I lose my phone.
 pay for|kifizet|PÉJ FOR|A1|💵|They pay for it.
 cost|kerül (pénzbe)|KOSZT|A1|💲|How much does it cost?
 card|kártya|KÁRD|A1|💳|an insurance card
+no-claims bonus|kármentességi kedvezmény|NÓ KLÉJMZ BÓNÖSZ|C1|🏅|I have a five-year no-claims bonus.
+pet insurance|háziállat-biztosítás|PET INSÚRÖNSZ|B1|🐕|pet insurance for my dog
+pay out|kifizet (biztosító)|PÉJ AUT|B2|💷|The insurer paid out £2,000.
+policyholder|kötvénytulajdonos|POLISZIHÓLDER|C1|📜|The policyholder must sign.
+quote|árajánlat|KVÓT|B1|💬|Get an insurance quote online.
+small print|apró betű|SZMÓL PRINT|B2|🔍|Read the small print.
 `;

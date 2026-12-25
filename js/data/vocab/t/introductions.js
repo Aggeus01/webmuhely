@@ -54,4 +54,13 @@ I've been fortunate enough to ...|Szerencsém volt ...|ÁJV BÍN FORCSÖNÖT INA
 I wear many hats.|Sok szerepet töltök be.|ÁJ VER MENI HETSZ|C1|🎩|In a small company, I wear many hats.
 I'm a ... through and through.|Ízig-vérig ... vagyok.|ÁJM Ö ... TRÚ END TRÚ|C1|💯|I'm a Budapester through and through.
 I'll spare you my life story.|Megkímélem az élettörténetemtől.|ÁJL SZPER JU MÁJ LÁJF SZTÓRI|C1|😄|I'll spare you my life story, but in short...
+I'm a teacher.|Tanár vagyok.|ÁJM Ö TÍCSER|A2|👩‍🏫|Hi, I'm Anna. I'm a teacher.
+I have one brother.|Van egy fiútestvérem.|ÁJ HEV VAN BRADZER|A2|👦|I have one brother and no sisters.
+I love cooking.|Imádok főzni.|ÁJ LAV KUKING|A2|🍳|I love cooking and travelling.
+I'm thirty-five.|Harmincöt éves vagyok.|ÁJM THÖRTI FÁJV|A2|🎂|I'm thirty-five.
+I work in a bank.|Bankban dolgozom.|ÁJ VÖRK IN Ö BENK|A2|🏦|I work in a bank in Budapest.
+I'm a big fan of ...|Nagy rajongója vagyok ...|ÁJM Ö BIG FEN OV|B1|⭐|I'm a big fan of jazz.
+I've just moved here.|Most költöztem ide.|ÁJV DZSASZT MÚVD HÍR|B1|📦|I've just moved here from Pécs.
+I'm the youngest in my family.|Én vagyok a legfiatalabb a családban.|ÁJM DZÖ JANGISZT IN MÁJ FEMILI|B1|👶|I'm the youngest in my family.
+I'm an only child.|Egyke vagyok.|ÁJM ÖN ÓNLI CSÁJLD|B1|🧒|I'm an only child.
 `;

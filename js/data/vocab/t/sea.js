@@ -60,4 +60,10 @@ swim|úszik|SZVIM|A1|🏊|I swim in the sea.
 water|víz|VÓTER|A1|💧|salty water
 blue|kék|BLÚ|A1|🔵|The sea is blue.
 cold|hideg|KÓLD|A1|🥶|The water is cold.
+seabed|tengerfenék|SZÍBED|B1|🌊|the seabed
+tidal wave|szökőár|TÁJDL VÉJV|B2|🌊|a huge tidal wave
+open sea|nyílt tenger|ÓPÖN SZÍ|B1|🛳️|on the open sea
+coral|korall|KORÖL|A2|🪸|colourful coral
+ocean liner|óceánjáró|ÓSÖN LÁJNER|B2|🚢|a huge ocean liner
+seaside|tengerpart|SZÍSZÁJD|A2|🏖️|a day at the seaside
 `;

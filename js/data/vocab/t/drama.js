@@ -59,4 +59,22 @@ baby|kisbaba|BÉJBI|A1|👶|a secret baby
 house|ház|HAUSZ|A1|🏠|a big house
 girl|lány|GÖRL|A1|👧|a poor girl
 lies|hazugságok|LÁJZ|A1|🤥|so many lies
+backstab|hátba támad|BEKSZTEB|B2|🔪|She backstabbed her best friend.
+bombshell|bombameglepetés|BOMSEL|B2|💣|He dropped a bombshell: he's leaving.
+catfight|nők közti veszekedés|KETFÁJT|C1|🐈|a catfight at the party
+confrontation|összetűzés|KONFRÖNTÉJSÖN|B2|⚔️|a tense confrontation
+deceive|megtéveszt|DISZÍV|B2|🎭|He deceived his family for years.
+estranged|elhidegült|ISZTRÉJNDZSD|C1|💔|his estranged wife
+family feud|családi viszály|FEMILI FJÚD|B2|⚔️|a long family feud
+gold digger|pénzéhes partner|GÓLD DIGER|B2|💰|Everyone thinks she's a gold digger.
+heartbreak|szívfájdalom|HÁRTBRÉJK|B1|💔|years of heartbreak
+manipulate|manipulál|MÖNIPJULÉJT|B2|🎎|He manipulated everyone.
+melodrama|melodráma|MELÖDRÁMÖ|B2|🎭|It's pure melodrama.
+paternity test|apasági teszt|PÖTÖRNITI TESZT|C1|🧬|The paternity test changed everything.
+plot twist|fordulat|PLOT TVISZT|B1|🌀|a shocking plot twist
+reconcile|kibékül|REKÖNSZÁJL|B2|🕊️|The sisters finally reconciled.
+scheming|ármánykodó|SZKÍMING|C1|🐍|a scheming stepmother
+soap opera|szappanopera|SZÓP OPÖRÖ|B1|📺|My grandma watches soap operas.
+tearful|könnyes|TÍRFUL|B1|😢|a tearful goodbye
+unmask|leleplez|ANMÁSZK|C1|🎭|She unmasked the liar.
 `;

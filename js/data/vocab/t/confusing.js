@@ -55,4 +55,11 @@ borrow / lend|kölcsönkér / kölcsönad|BOROU / LEND|A1|🤝|Can I borrow your
 win / earn|nyer / keres (pénzt)|VIN / ÖRN|A1|🏆|I win the game. I earn money.
 lose / miss|elveszít / lekésik|LÚZ / MISZ|A1|😩|I lose my keys. I miss the bus.
 fun / funny|szórakoztató / vicces|FAN / FANI|A1|😄|The party is fun. The joke is funny.
+cook vs cooker|szakács / tűzhely|KUK / KUKER|B1|🍳|My dad is a good cook. We have a new cooker.
+lay vs lie|lefektet / fekszik|LÉJ / LÁJ|B2|🛏️|Lay the book on the table. Lie down.
+already vs all ready|már / mind kész|ÓLREDI / ÓL REDI|B2|✅|I've already eaten. We're all ready.
+everyday vs every day|mindennapi / minden nap|EVRIDÉJ / EVRI DÉJ|B1|📅|everyday life; I run every day.
+beside vs besides|mellett / ezenkívül|BISZÁJD / BISZÁJDZ|B2|➕|Sit beside me. Besides, it's late.
+there vs their vs they're|ott / övék / ők vannak|DZER / DZER / DZER|A2|📍|They're there with their dog.
+its vs it's|annak a / az van|ITSZ / ITSZ|B1|🐕|It's a dog. Its name is Rex.
 `;

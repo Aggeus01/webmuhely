@@ -54,4 +54,12 @@ ring|gyűrű|RING|A1|💍|a gold ring
 watch|karóra|VOCS|A1|⌚|an expensive watch
 garden|kert|GÁRDÖN|A1|🌳|a big garden
 holiday|nyaralás|HOLIDÉJ|A1|🏝️|a holiday in Dubai
+upper-class|felső osztálybeli|APER KLÁSZ|B2|🎩|an upper-class family
+jet set|felső tízezer|DZSET SZET|C1|✈️|the international jet set
+well-off|jómódú|VEL OF|B1|💷|a well-off family
+loaded|pénzes, tele van pénzzel|LÓDID|B2|💰|He's loaded!
+diamond|gyémánt|DÁJMÖND|A2|💎|a diamond necklace
+limousine|limuzin|LIMÖZÍN|B1|🚘|a black limousine
+penthouse|penthouse|PENTHAUSZ|B2|🏙️|a penthouse in New York
+trust fund|vagyonkezelői alap|TRASZT FAND|C1|🏦|He lives off a trust fund.
 `;

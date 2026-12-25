@@ -52,4 +52,23 @@ red|piros|RED|A1|🧱|red bricks
 stairs|lépcső|SZTERZ|A1|🪜|Go up the stairs.
 garden|kert|GÁRDÖN|A1|🌷|a house with a garden
 stone|kő|SZTÓN|A1|🪨|a stone wall
+bricklayer|kőműves|BRIKLÉJER|B1|🧱|The bricklayer built the wall.
+building permit|építési engedély|BILDING PÖRMIT|B2|📜|We need a building permit.
+chimney|kémény|CSIMNI|A2|🏠|smoke from the chimney
+concrete mixer|betonkeverő|KONKRÍT MIKSZER|B1|🚛|a concrete mixer
+digger|markoló|DIGER|A2|🚜|a big yellow digger
+drainage|vízelvezetés|DRÉJNIDZS|B2|💧|poor drainage
+floor plan|alaprajz|FLOR PLEN|B1|📐|Look at the floor plan.
+glazing|üvegezés|GLÉJZING|B2|🪟|double glazing
+gutter|ereszcsatorna|GATER|B2|🏠|The gutter is blocked.
+hard hat area|védősisak kötelező|HÁRD HET ERIÖ|B1|⛑️|This is a hard hat area.
+plumbing|vízvezeték|PLAMING|B1|🚰|The plumbing is old.
+rafters|szarufák|RÁFTERZ|C1|🪵|the rafters of the roof
+render|vakolat|RENDER|C1|🏠|The house needs new render.
+skyscraper|felhőkarcoló|SZKÁJSZKRÉJPER|A2|🏙️|a new skyscraper
+steel frame|acélváz|SZTÍL FRÉJM|B2|🏗️|a steel frame building
+storey|emelet|SZTÓRI|B1|🏢|a three-storey house
+tiler|burkoló|TÁJLER|B2|🔲|The tiler finished the bathroom.
+timber|faanyag|TIMBER|B2|🪵|timber for the roof
+wheelbarrow|talicska|VÍLBERÓ|A2|🛒|a wheelbarrow of sand
 `;

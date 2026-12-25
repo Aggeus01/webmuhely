@@ -52,4 +52,15 @@ Hospital|Kórház|HOSZPITL|A1|🏥|The sign says Hospital.
 Danger|Veszély|DÉJNDZSER|A1|⚠️|Danger! Keep out!
 Taxi|Taxi|TEKSZI|A1|🚕|Taxi rank this way.
 Information|Információ|INFÖRMÉJSÖN|A1|ℹ️|Ask at Information.
+Please wait here|Kérjük, itt várjon|PLÍZ VÉJT HÍR|A2|✋|Please wait here to be seated.
+No mobile phones|Mobiltelefon használata tilos|NÓ MÓBÁJL FÓNZ|A2|📵|No mobile phones in the library.
+Ring bell for service|Csengessen a kiszolgálásért|RING BEL FOR SZÖRVISZ|B1|🔔|Ring bell for service.
+Lift out of service|A lift nem működik|LIFT AUT OV SZÖRVISZ|B1|🛗|Lift out of service. Use the stairs.
+Mind your head|Vigyázz a fejedre|MÁJND JOR HED|B1|⚠️|Low ceiling. Mind your head.
+Please close the gate|Kérjük, csukja be a kaput|PLÍZ KLÓZ DZÖ GÉJT|A2|🚪|Please close the gate.
+Cyclists dismount|Kerékpárosok szálljanak le|SZÁJKLISZTSZ DISZMAUNT|B2|🚲|Cyclists dismount on the bridge.
+No dogs allowed|Kutyát bevinni tilos|NÓ DOGZ ÖLAUD|A2|🐕|No dogs allowed in the shop.
+Self-service|Önkiszolgáló|SZELF SZÖRVISZ|A2|🛒|Self-service checkout
+Pedestrians only|Csak gyalogosoknak|PÖDESZTRIÖNZ ÓNLI|B1|🚶|Pedestrians only beyond this point.
+Now open|Most nyitottunk|NAU ÓPÖN|A2|🎉|New café – now open!
 `;

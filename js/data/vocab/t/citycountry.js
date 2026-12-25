@@ -58,4 +58,12 @@ park|park|PÁRK|A1|🌳|We go to the park.
 bus|busz|BASZ|A1|🚌|I take the bus.
 tree|fa|TRÍ|A1|🌳|a lot of trees
 bike|bicikli|BÁJK|A1|🚲|I go by bike.
+country lane|vidéki út|KANTRI LÉJN|B1|🛤️|a narrow country lane
+fresh air|friss levegő|FRES ER|A2|🌬️|I love the fresh air.
+market town|mezőváros|MÁRKIT TAUN|B2|🏘️|a small market town
+pace of life|életritmus|PÉJSZ OV LÁJF|B1|⏱️|a slow pace of life
+village life|falusi élet|VILIDZS LÁJF|A2|🏡|I prefer village life.
+wildlife|vadvilág|VÁJLDLÁJF|B1|🦌|There's a lot of wildlife.
+city dweller|városlakó|SZITI DVELER|C1|🏙️|city dwellers
+countryside walk|vidéki séta|KANTRISZÁJD VÓK|A2|🌳|a countryside walk
 `;

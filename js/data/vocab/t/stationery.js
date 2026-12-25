@@ -57,4 +57,13 @@ blue pen|kék toll|BLÚ PEN|A1|🖊️|a blue pen
 red pen|piros toll|RED PEN|A1|🖍️|a red pen
 desk|íróasztal|DESZK|A1|🗄️|my desk
 notepad|jegyzettömb|NÓTPED|A1|🗒️|a small notepad
+A4 paper|A4-es papír|ÉJ FOR PÉJPER|A2|📄|a pack of A4 paper
+coloured pencils|színes ceruzák|KALÖRD PENSZLZ|A2|🖍️|a box of coloured pencils
+exercise book|füzet|EKSZÖRSZÁJZ BUK|A2|📓|Write it in your exercise book.
+file|irattartó|FÁJL|A2|🗂️|Put the papers in a file.
+index cards|kartonlapok|INDEKSZ KÁRDZ|B1|🗃️|index cards for revision
+mechanical pencil|töltőceruza|MIKENIKÖL PENSZL|B1|✏️|a mechanical pencil
+post-it note|cetli|PÓSZT IT NÓT|A2|🟨|a post-it note on the fridge
+rubber band|befőttes gumi|RABER BEND|A2|🔴|a rubber band
+stamp pad|bélyegzőpárna|SZTEMP PED|B2|🟦|a stamp pad
 `;

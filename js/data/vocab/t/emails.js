@@ -60,4 +60,12 @@ Bye for now,|Most ennyi,|BÁJ FOR NAU|A1|👋|Bye for now, Anna
 Here is my photo.|Itt a fényképem.|HÍR IZ MÁJ FÓTÓ|A1|📷|Here is my photo.
 I'm fine.|Jól vagyok.|ÁJM FÁJN|A1|🙂|I'm fine, thanks.
 Hi Tom,|Szia Tom!|HÁJ TOM|A1|👋|Hi Tom, thanks for the photos.
+Please let me know.|Kérlek, jelezz.|PLÍZ LET MÍ NÓ|A2|📩|Please let me know if you can come.
+Here's the link.|Itt a link.|HÍRZ DZÖ LINK|A2|🔗|Here's the link to the meeting.
+Sorry for the delay.|Elnézést a késésért.|SZORI FOR DZÖ DILÉJ|B1|⏳|Sorry for the delay in replying.
+I'll keep you posted.|Folyamatosan tájékoztatlak.|ÁJL KÍP JU PÓSZTID|B2|📬|I'll keep you posted.
+Just checking in.|Csak érdeklődöm.|DZSASZT CSEKING IN|B2|👋|Just checking in about the report.
+Happy to help.|Szívesen segítek.|HEPI TU HELP|B1|😊|Happy to help!
+Have a great weekend!|Szép hétvégét!|HEV Ö GRÉJT VÍKEND|A2|🌞|Have a great weekend!
+Please reply by Friday.|Kérlek, péntekig válaszolj.|PLÍZ RIPLÁJ BÁJ FRÁJDÉJ|B1|📅|Please reply by Friday.
 `;

@@ -53,4 +53,15 @@ It's windy today.|Fúj a szél ma.|ITSZ VINDI TUDÉJ|A1|🌬️|It's windy today
 It's a cold day.|Hideg nap van.|ITSZ Ö KÓLD DÉJ|A1|🥶|It's a cold day.
 It's dark.|Sötét van.|ITSZ DÁRK|A1|🌑|It's dark at six.
 It's very hot today.|Ma nagyon meleg van.|ITSZ VERI HOT TUDÉJ|A1|🥵|It's very hot today.
+It's lovely and warm.|Kellemesen meleg van.|ITSZ LAVLI END VORM|A2|🌞|It's lovely and warm today.
+It's going to snow.|Havazni fog.|ITSZ GÓING TU SZNÓ|A2|❄️|Look at the sky. It's going to snow.
+The wind is picking up.|Feltámad a szél.|DZÖ VIND IZ PIKING AP|B2|🌬️|The wind is picking up.
+We had a lot of rain.|Sok eső esett.|VÍ HED Ö LOT OV RÉJN|A2|🌧️|We had a lot of rain last week.
+It's below zero.|Fagypont alatt van.|ITSZ BILÓ ZÍRÓ|A2|🥶|It's below zero tonight.
+What a miserable day!|Micsoda nyomorult idő!|VOT Ö MIZERÖBL DÉJ|B1|🌧️|What a miserable day!
+It's a bit cloudy.|Kicsit felhős.|ITSZ Ö BIT KLAUDI|A2|⛅|It's a bit cloudy, but warm.
+The forecast says ...|Az előrejelzés szerint ...|DZÖ FORKÁSZT SZEZ|B1|📺|The forecast says rain tomorrow.
+It's raining heavily.|Erősen esik.|ITSZ RÉJNING HEVILI|B1|☔|It's raining heavily.
+There's thunder and lightning.|Mennydörög és villámlik.|DZERZ THANDER END LÁJTNING|B1|⛈️|There's thunder and lightning outside.
+It's thirty degrees.|Harminc fok van.|ITSZ THÖRTI DIGRÍZ|A2|🌡️|It's thirty degrees in the shade.
 `;

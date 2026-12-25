@@ -52,4 +52,15 @@ Oh!|Ó!|Ó|A1|😮|Oh! That's nice.
 Right.|Rendben.|RÁJT|A1|👍|Right. Let's start.
 Hmm ...|Hmm ...|HM|A1|🤨|Hmm ... I'm not sure.
 You know ...|Tudod ...|JU NÓ|A1|🤷|It's, you know, nice.
+Er, how do you say ...?|Öö, hogy mondják ...?|Ö HAU DU JU SZÉJ|A2|🤔|Er, how do you say "szék"?
+Just a moment.|Egy pillanat.|DZSASZT Ö MÓMÖNT|A2|⏳|Just a moment, I'm thinking.
+More or less.|Többé-kevésbé.|MÓR OR LESZ|B1|〰️|Is it finished? – More or less.
+Something like that.|Valami ilyesmi.|SZAMTHING LÁJK DZET|A2|🤷|It was about ten euros, something like that.
+You see, ...|Tudod ...|JU SZÍ|B1|👀|You see, I was very tired.
+Honestly, ...|Őszintén ...|ONISZTLI|B1|🙏|Honestly, I don't remember.
+Let me rephrase that.|Hadd fogalmazzam át.|LET MÍ RÍFRÉJZ DZET|B2|🔁|Let me rephrase that.
+I suppose ...|Azt hiszem ...|ÁJ SZÖPÓZ|B1|🤔|I suppose it's OK.
+Well, the thing is ...|Hát, az a helyzet ...|VEL DZÖ THING IZ|B1|💭|Well, the thing is, I'm busy.
+Sort of, yeah.|Olyasmi, aha.|SZORT OV JE|B1|👌|Did you like it? – Sort of, yeah.
+Where were we?|Hol is tartottunk?|VER VÖR VÍ|B1|🧭|Sorry. Where were we?
 `;

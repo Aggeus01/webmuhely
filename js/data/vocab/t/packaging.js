@@ -55,4 +55,14 @@ big|nagy|BIG|A1|📦|a big bag
 small bag|kis zacskó|SZMÓL BEG|A1|🛍️|a small bag
 can of cola|kóla doboz|KEN OV KÓLÖ|A1|🥤|a can of cola
 cups|poharak|KAPSZ|A1|🥤|paper cups
+egg box|tojástartó|EG BOKSZ|A2|🥚|an egg box
+cardboard box|kartondoboz|KÁRDBORD BOKSZ|A2|📦|a big cardboard box
+gift wrap|csomagolópapír|GIFT REP|B1|🎁|Do you have gift wrap?
+packing tape|csomagolószalag|PEKING TÉJP|B1|📼|Seal it with packing tape.
+padded envelope|párnázott boríték|PEDID ENVÖLÓP|B1|✉️|Send it in a padded envelope.
+refill|utántöltő|RÍFIL|B1|🔄|a refill pack
+screw top|csavaros kupak|SZKRÚ TOP|B1|🍾|a screw top bottle
+seal|lezár; zár|SZÍL|B1|🔒|Don't use if the seal is broken.
+tray|tálca|TRÉJ|A2|🍱|a plastic tray
+use by|fogyasztható (dátum)|JÚZ BÁJ|B1|📅|Use by 12 May.
 `;

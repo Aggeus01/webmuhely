@@ -61,4 +61,8 @@ What time?|Hánykor?|VOT TÁJM|A1|🕗|A party? What time?
 Where is it?|Hol lesz?|VER IZ IT|A1|📍|Where is it?
 See you there!|Ott találkozunk!|SZÍ JU DZER|A1|👋|OK, see you there!
 Can I bring a friend?|Hozhatok egy barátot?|KEN ÁJ BRING Ö FREND|A1|👫|Can I bring a friend?
+You're invited!|Meghívunk!|JUR INVÁJTID|A2|💌|You're invited to my birthday party!
+Save the date!|Jegyezd fel a dátumot!|SZÉJV DZÖ DÉJT|B1|📅|Save the date: 12 June!
+Please RSVP by ...|Kérjük, jelezz vissza ...ig|PLÍZ ÁR ESZ VÍ PÍ BÁJ|B2|✉️|Please RSVP by Friday.
+I'll be there!|Ott leszek!|ÁJL BÍ DZER|A2|👍|Saturday at eight? I'll be there!
 `;

@@ -61,4 +61,8 @@ I'm ill.|Beteg vagyok.|ÁJM IL|A1|🤒|I'm ill. I need a doctor.
 Where is the hotel?|Hol van a szálloda?|VER IZ DZÖ HÓTEL|A1|🏨|Excuse me, where is the hotel?
 I don't understand.|Nem értem.|ÁJ DÓNT ANDERSZTEND|A1|🤷|Sorry, I don't understand.
 Speak slowly, please.|Lassabban, kérem.|SZPÍK SZLÓLI PLÍZ|A1|🐢|Speak slowly, please.
+Our room isn't ready.|Nincs kész a szobánk.|AUER RÚM IZNT REDI|A2|🛏️|Our room isn't ready.
+The air conditioning isn't working.|Nem működik a légkondi.|DZI ER KÖNDISÖNING IZNT VÖRKING|B1|❄️|The air conditioning isn't working.
+I've been stung by a jellyfish.|Megcsípett egy medúza.|ÁJV BÍN SZTANG BÁJ Ö DZSELIFIS|B2|🪼|I've been stung by a jellyfish.
+I ate something bad.|Ettem valami rosszat.|ÁJ ÉJT SZAMTHING BED|A2|🤢|I ate something bad.
 `;

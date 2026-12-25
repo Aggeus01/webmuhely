@@ -52,4 +52,17 @@ have bigger fish to fry|fontosabb dolga van|HEV BIGER FIS TU FRÁJ|C1|🐠|I can
 like water off a duck's back|lepereg róla|LÁJK VÓTER OF Ö DAKSZ BEK|C1|🦆|Criticism is like water off a duck's back for him.
 a sitting duck|könnyű célpont|Ö SZITING DAK|C1|🎯|Without a guard, we're sitting ducks.
 the cat's whiskers|a legjobb dolog|DZÖ KETSZ VISZKERZ|C1|🐱|He thinks he's the cat's whiskers.
+the bee's knees|a legjobb, csúcs|DZÖ BÍZ NÍZ|C1|🐝|This new phone is the bee's knees.
+a can of worms|darázsfészek|Ö KEN OV VÖRMZ|C1|🪱|Don't open that can of worms.
+chicken out|berezel|CSIKIN AUT|B2|🐔|He chickened out at the last minute.
+cry wolf|farkast kiált|KRÁJ VULF|C1|🐺|Don't cry wolf or nobody will believe you.
+dog-tired|hulla fáradt|DOG TÁJERD|B2|🐕|I'm dog-tired.
+fishy|gyanús|FISI|B2|🐟|Something fishy is going on.
+get your goat|felbosszant|GET JOR GÓT|C1|🐐|His attitude really gets my goat.
+horse around|bolondozik|HORSZ ÖRAUND|B2|🐴|Stop horsing around!
+ants in your pants|nem tud nyugton ülni|ENTSZ IN JOR PENTSZ|B2|🐜|You've got ants in your pants today!
+rat race|mókuskerék|RET RÉJSZ|B2|🐀|I want to escape the rat race.
+top dog|vezéregyéniség|TOP DOG|C1|🐶|He's the top dog in the company.
+an eager beaver|buzgómócsing|ÖN ÍGER BÍVER|C1|🦫|She's an eager beaver at work.
+wolf down|befal|VULF DAUN|B2|🍔|He wolfed down his burger.
 `;

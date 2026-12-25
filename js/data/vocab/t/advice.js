@@ -61,4 +61,10 @@ Think twice before ...|Gondold meg kétszer, mielőtt ...|THINK TVÁJSZ BIFOR|B2
 Look before you leap.|Előbb nézz, aztán ugorj.|LUK BIFOR JU LÍP|C1|👀|Look before you leap.
 Better safe than sorry.|Jobb félni, mint megijedni.|BETER SZÉJF DZEN SZORI|B2|🦺|Take a coat. Better safe than sorry.
 Keep calm.|Maradj nyugodt.|KÍP KÁM|A2|😌|Keep calm and breathe.
+If I were you, ...|A helyedben ...|IF ÁJ VÖR JU|B1|💡|If I were you, I'd call her.
+You'd better hurry.|Jobb, ha sietsz.|JUD BETER HARI|B1|⏰|You'd better hurry.
+Don't take it personally.|Ne vedd magadra.|DÓNT TÉJK IT PÖRSZÖNÖLI|B2|🙂|Don't take it personally.
+Ask for help.|Kérj segítséget.|ÁSZK FOR HELP|A2|🙋|If you're stuck, ask for help.
+Trust your instincts.|Bízz az ösztöneidben.|TRASZT JOR INSZTINKTSZ|B2|🧭|Trust your instincts.
+Learn from your mistakes.|Tanulj a hibáidból.|LÖRN FROM JOR MISZTÉJKSZ|B1|📚|Learn from your mistakes.
 `;

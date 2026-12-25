@@ -53,4 +53,19 @@ knee|térd|NÍ|A1|🦵|I fell on my knee.
 foot|lábfej|FUT|A1|🦶|My foot hurts.
 doctor|orvos|DOKTER|A1|🩺|See a doctor.
 eye|szem|ÁJ|A1|👁️|My eye hurts.
+black eye|monokli|BLEK ÁJ|B1|👁️|He got a black eye.
+broken arm|eltört kar|BRÓKÖN ÁRM|A2|💪|She has a broken arm.
+bruised|zúzódott|BRÚZD|B1|🟣|a bruised knee
+bump on the head|púp a fején|BAMP ON DZÖ HED|A2|🤕|a bump on the head
+cast|gipsz|KÁSZT|B1|🦴|His leg is in a cast.
+first aid kit|elsősegélydoboz|FÖRSZT ÉJD KIT|A2|🩹|Get the first aid kit.
+ice pack|jégakku|ÁJSZ PEK|B1|🧊|Put an ice pack on it.
+limp|biceg|LIMP|B1|🦯|He's limping.
+nosebleed|orrvérzés|NÓZBLÍD|B1|🩸|I have a nosebleed.
+pull a muscle|meghúzza az izmát|PUL Ö MASZL|B2|💪|I pulled a muscle at the gym.
+scar|heg|SZKÁR|B1|〰️|a scar on his face
+sprained ankle|kificamodott boka|SZPRÉJND ENKL|B1|🦶|I have a sprained ankle.
+sunstroke|napszúrás|SZANSZTRÓK|B1|☀️|He got sunstroke.
+wheelchair|kerekesszék|VÍLCSER|A2|♿|He's in a wheelchair.
+X-ray|röntgen|EKSZ RÉJ|A2|🩻|You need an X-ray.
 `;

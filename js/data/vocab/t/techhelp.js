@@ -52,4 +52,15 @@ My phone is broken.|Elromlott a telefonom.|MÁJ FÓN IZ BRÓKÖN|A1|📱|My phon
 Can you help me?|Tudsz segíteni?|KEN JU HELP MÍ|A1|🙋|Can you help me with this?
 It's very slow.|Nagyon lassú.|ITSZ VERI SZLÓ|A1|🐢|My computer is very slow.
 Press this button.|Nyomd meg ezt a gombot.|PRESZ DZISZ BATN|A1|🔘|Press this button.
+My screen has frozen.|Lefagyott a képernyőm.|MÁJ SZKRÍN HEZ FRÓZÖN|A2|🧊|My screen has frozen.
+The printer isn't working.|Nem működik a nyomtató.|DZÖ PRINTER IZNT VÖRKING|A2|🖨️|The printer isn't working.
+I can't connect to the Wi-Fi.|Nem tudok csatlakozni a wifihez.|ÁJ KÁNT KÖNEKT TU DZÖ VÁJFÁJ|A2|📶|I can't connect to the Wi-Fi.
+The battery is low.|Lemerülőben az akkumulátor.|DZÖ BETÖRI IZ LÓ|A2|🪫|The battery is low.
+I deleted it by mistake.|Véletlenül kitöröltem.|ÁJ DILÍTID IT BÁJ MISZTÉJK|B1|🗑️|I deleted the file by mistake.
+Have you checked the cable?|Megnézted a kábelt?|HEV JU CSEKT DZÖ KÉJBL|B1|🔌|Have you checked the cable?
+It keeps crashing.|Folyton összeomlik.|IT KÍPSZ KRESING|B1|💥|The app keeps crashing.
+Try a different browser.|Próbálj másik böngészőt.|TRÁJ Ö DIFRÖNT BRAUZER|B1|🌐|Try a different browser.
+The update failed.|A frissítés nem sikerült.|DZI APDÉJT FÉJLD|B1|⚠️|The update failed.
+I've been hacked.|Feltörték a fiókom.|ÁJV BÍN HEKT|B2|🏴‍☠️|I've been hacked!
+Clear your browsing history.|Töröld a böngészési előzményeket.|KLÍR JOR BRAUZING HISZTÖRI|B2|🧹|Clear your browsing history.
 `;

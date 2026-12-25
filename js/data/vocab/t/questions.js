@@ -54,4 +54,15 @@ What are the implications of ...?|Milyen következményei vannak ...?|VOT ÁR DZ
 Where do you stand on ...?|Mi az álláspontod ...?|VER DU JU SZTEND ON|C1|🧍|Where do you stand on nuclear power?
 What's your take on ...?|Mi a véleményed ...ról?|VOTSZ JOR TÉJK ON|C1|💭|What's your take on the election?
 Wouldn't you agree that ...?|Nem értesz egyet azzal, hogy ...?|VUDNT JU ÖGRÍ DZET|C1|🤝|Wouldn't you agree that it's too late?
+What are you doing?|Mit csinálsz?|VOT ÁR JU DÚING|A2|❓|What are you doing right now?
+Where did you go?|Hova mentél?|VER DID JU GÓ|A2|🗺️|Where did you go on holiday?
+What happened?|Mi történt?|VOT HEPÖND|A2|😮|What happened? Are you OK?
+Who's that?|Ki az?|HÚZ DZET|A2|👤|Who's that woman?
+How was it?|Milyen volt?|HAU VOZ IT|A2|💬|How was the film?
+Did you have a good time?|Jól érezted magad?|DID JU HEV Ö GUD TÁJM|A2|🎉|Did you have a good time at the party?
+How do you spell that?|Hogy betűzöd?|HAU DU JU SZPEL DZET|A2|🔤|How do you spell your name?
+Is there a ... near here?|Van itt a közelben ...?|IZ DZER Ö ... NÍR HÍR|A2|📍|Is there a bank near here?
+What kind of ... do you like?|Milyen ...-t szeretsz?|VOT KÁJND OV ... DU JU LÁJK|A2|🎵|What kind of music do you like?
+How come?|Hogyhogy?|HAU KAM|B1|🤔|You're not coming? How come?
+What's it like?|Milyen?|VOTSZ IT LÁJK|A2|🏙️|You live in London? What's it like?
 `;

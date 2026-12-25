@@ -54,4 +54,19 @@ fast|gyors|FÁSZT|A1|💨|a fast car
 man|férfi|MEN|A1|👨|a tall man
 money|pénz|MANI|A1|💰|a lot of money
 help|segítség|HELP|A1|🆘|Help!
+bodyguard|testőr|BODIGÁRD|B1|🕴️|His bodyguard followed him.
+cover-up|eltussolás|KAVER AP|B2|🙈|It was a government cover-up.
+getaway car|menekülőautó|GETÖVÉJ KÁR|B2|🚗|The getaway car was waiting.
+hacker|hekker|HEKER|B1|💻|A hacker stole the files.
+hideout|rejtekhely|HÁJDAUT|B2|🏚️|the gang's secret hideout
+hitman|bérgyilkos|HITMEN|B2|🔫|a professional hitman
+informant|besúgó|INFORMÖNT|C1|🗣️|a police informant
+mole|beépített ember|MÓL|C1|🕵️|There's a mole in the agency.
+safe house|biztonságos ház|SZÉJF HAUSZ|B2|🏠|They took her to a safe house.
+sniper|mesterlövész|SZNÁJPER|B2|🎯|a sniper on the roof
+surveillance|megfigyelés|SZÖRVÉJLÖNSZ|B2|📹|under surveillance
+target|célpont|TÁRGIT|B1|🎯|He was the next target.
+time bomb|időzített bomba|TÁJM BOM|B1|💣|a ticking time bomb
+witness protection|tanúvédelem|VITNESZ PRÖTEKSÖN|C1|🛡️|She's in witness protection.
+plot|összeesküvés; cselekmény|PLOT|B1|🧩|a plot to kill the president
 `;

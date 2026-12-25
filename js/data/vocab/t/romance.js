@@ -57,4 +57,12 @@ happy|boldog|HEPI|A1|😀|We're very happy.
 nice|kedves|NÁJSZ|A1|😊|He's very nice.
 chocolate|csokoládé|CSOKLÖT|A1|🍫|a box of chocolates
 I love you.|Szeretlek.|ÁJ LAV JU|A1|❤️|I love you.
+pick-up line|ismerkedő duma|PIK AP LÁJN|B2|😏|a terrible pick-up line
+love song|szerelmes dal|LAV SZONG|A2|🎶|a beautiful love song
+honeymoon phase|mézeshetek időszaka|HANIMÚN FÉJZ|B2|🍯|They're still in the honeymoon phase.
+make up|kibékül|MÉJK AP|B1|🤝|They argued but made up.
+online dating|online randizás|ONLÁJN DÉJTING|B1|📱|They met through online dating.
+romantic comedy|romantikus vígjáték|RÖMENTIK KOMÖDI|A2|🎬|a romantic comedy
+true love|igaz szerelem|TRÚ LAV|A2|❤️|She found true love.
+whirlwind romance|forgószélszerű szerelem|VÖRLVIND RÓMENSZ|C1|🌪️|a whirlwind romance
 `;

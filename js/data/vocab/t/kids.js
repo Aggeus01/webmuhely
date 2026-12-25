@@ -59,4 +59,14 @@ toddle|totyog|TODL|C1|👶|The baby toddled across the room.
 play|játszik|PLÉJ|A1|🧸|Children love to play.
 baby|kisbaba|BÉJBI|A1|👶|a new baby
 small|kicsi|SZMÓL|A1|🧒|a small child
+hopscotch|ugróiskola|HOPSZKOCS|B1|🔢|They played hopscotch.
+lollipop|nyalóka|LOLIPOP|A2|🍭|a red lollipop
+paddling pool|pancsolómedence|PEDLING PÚL|B1|💦|a paddling pool in the garden
+piggy bank|malacpersely|PIGI BENK|A2|🐷|coins in the piggy bank
+rocking horse|hintaló|ROKING HORSZ|A2|🐴|a wooden rocking horse
+sandcastle|homokvár|SZENDKÁSZL|A2|🏰|They built a sandcastle.
+sleepover|pizsamaparti|SZLÍPÓVER|B1|🛏️|a sleepover at my friend's house
+tickle|csiklandoz|TIKL|A2|🤭|Don't tickle me!
+trampoline|trambulin|TREMPÖLÍN|A2|🤸|Jump on the trampoline.
+treehouse|faház|TRÍHAUSZ|A2|🌳|a treehouse in the garden
 `;

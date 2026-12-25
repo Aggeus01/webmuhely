@@ -59,4 +59,12 @@ child|gyerek|CSÁJLD|A1|🧒|for children
 help|segít|HELP|A1|🤝|Can you help me?
 cream for skin|bőrkrém|KRÍM FOR SZKIN|A1|🧴|cream for dry skin
 sick|beteg|SZIK|A1|🤒|I feel sick.
+cough sweets|köhögés elleni cukorka|KOF SZVÍTSZ|A2|🍬|Do you have cough sweets?
+eye drops|szemcsepp|ÁJ DROPSZ|A2|👁️|eye drops for dry eyes
+nasal spray|orrspray|NÉJZÖL SZPRÉJ|B1|👃|a nasal spray for a cold
+on prescription|vényre|ON PRISZKRIPSÖN|B1|📜|You can only get it on prescription.
+take with food|étkezés közben bevenni|TÉJK VIDZ FÚD|B1|🍽️|Take with food.
+twice a day|naponta kétszer|TVÁJSZ Ö DÉJ|A2|2️⃣|Take it twice a day.
+plasters|sebtapasz|PLÁSZTERZ|A2|🩹|a box of plasters
+sleeping pills|altató|SZLÍPING PILZ|B1|💤|He takes sleeping pills.
 `;

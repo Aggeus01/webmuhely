@@ -58,4 +58,7 @@ jump|ugrik|DZSAMP|A1|🦘|Jump ten times.
 fit|fitt|FIT|A1|🏋️|I want to be fit.
 bag|táska|BEG|A1|🎒|my gym bag
 ten|tíz|TEN|A1|🔟|ten minutes
+rowing machine|evezőgép|RÓING MÖSÍN|A2|🚣|the rowing machine
+yoga mat|jógamatrac|JÓGÖ MET|A2|🧘|a pink yoga mat
+pull-up|húzódzkodás|PUL AP|B1|💪|Do ten pull-ups.
 `;

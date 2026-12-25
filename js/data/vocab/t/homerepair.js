@@ -61,4 +61,10 @@ old|régi|ÓLD|A1|🏚️|an old house
 paint|fest|PÉJNT|A1|🎨|Paint the wall.
 hammer|kalapács|HEMER|A1|🔨|a big hammer
 wall|fal|VÓL|A1|🧱|Paint the wall.
+change a light bulb|villanykörtét cserél|CSÉJNDZS Ö LÁJT BALB|A2|💡|Can you change a light bulb?
+dripping tap|csöpögő csap|DRIPING TEP|B1|🚰|Fix that dripping tap!
+blocked drain|eldugult lefolyó|BLOKT DRÉJN|B1|🚿|We have a blocked drain.
+wallpaper|tapéta|VÓLPÉJPER|A2|🖼️|new wallpaper in the bedroom
+paintbrush|ecset|PÉJNTBRAS|A2|🖌️|Clean the paintbrush.
+toolkit|szerszámkészlet|TÚLKIT|A2|🧰|a small toolkit
 `;

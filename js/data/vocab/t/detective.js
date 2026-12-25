@@ -52,4 +52,18 @@ key|kulcs|KÍ|A1|🔑|a small key
 man|férfi|MEN|A1|🕵️|a tall man
 who|ki|HÚ|A1|❓|Who is it?
 gun|pisztoly|GAN|A1|🔫|a gun in the bag
+accomplice|bűntárs|ÖKOMPLISZ|B2|🤝|He had an accomplice.
+case file|ügyirat|KÉJSZ FÁJL|B1|📂|Read the case file.
+confession|vallomás|KÖNFESÖN|B2|📝|He signed a confession.
+crime novel|krimi|KRÁJM NOVÖL|A2|📕|I love crime novels.
+deduce|kikövetkeztet|DIDJÚSZ|C1|🧠|She deduced who the killer was.
+evidence bag|bizonyítéktasak|EVIDÖNSZ BEG|B1|🛍️|Put it in an evidence bag.
+eyewitness|szemtanú|ÁJVITNESZ|B2|👁️|an eyewitness to the crime
+fingerprint|ujjlenyomat|FINGERPRINT|B1|🖐️|a fingerprint on the glass
+lie detector|hazugságvizsgáló|LÁJ DITEKTER|B2|📈|a lie detector test
+magnifying glass|nagyító|MEGNIFÁJING GLÁSZ|A2|🔍|He looked through a magnifying glass.
+private eye|magánnyomozó|PRÁJVIT ÁJ|B2|🕵️|They hired a private eye.
+search warrant|házkutatási parancs|SZÖRCS VORÖNT|B2|📜|The police had a search warrant.
+stake-out|megfigyelés (rejtett)|SZTÉJK AUT|C1|🚗|a stake-out outside his house
+suspicious|gyanús|SZÖSZPISÖSZ|B1|🤨|a suspicious man
 `;

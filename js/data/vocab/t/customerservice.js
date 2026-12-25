@@ -54,4 +54,16 @@ Can you help me?|Tudna segíteni?|KEN JU HELP MÍ|A1|🙋|Excuse me, can you hel
 Thank you very much.|Nagyon köszönöm.|THENK JU VERI MACS|A1|🙏|Thank you very much!
 Goodbye!|Viszontlátásra!|GUDBÁJ|A1|👋|Goodbye! See you soon.
 Please sit down.|Kérem, foglaljon helyet.|PLÍZ SZIT DAUN|A1|🪑|Please sit down.
+I'd like to speak to someone.|Szeretnék valakivel beszélni.|ÁJD LÁJK TU SZPÍK TU SZAMVAN|A2|🗣️|I'd like to speak to someone about my order.
+Your call is important to us.|Hívása fontos számunkra.|JOR KÓL IZ IMPORTÖNT TU ASZ|B1|📞|Please hold. Your call is important to us.
+Can I take your details?|Felvehetném az adatait?|KEN ÁJ TÉJK JOR DÍTÉJLZ|B1|📝|Can I take your details?
+It's still under warranty.|Még garanciális.|ITSZ SZTIL ANDER VORÖNTI|B1|🛡️|It's still under warranty.
+We'll fix it for free.|Ingyen megjavítjuk.|VÍL FIKSZ IT FOR FRÍ|A2|🔧|Don't worry. We'll fix it for free.
+I'm afraid that's not possible.|Sajnos ez nem lehetséges.|ÁJM ÖFRÉJD DZETSZ NOT POSZIBL|B1|🙅|I'm afraid that's not possible.
+Let me find out for you.|Utánanézek.|LET MÍ FÁJND AUT FOR JU|B1|🔍|I'm not sure. Let me find out for you.
+Is that everything?|Ez minden?|IZ DZET EVRITHING|A2|✅|Is that everything?
+Please take a seat.|Kérem, foglaljon helyet.|PLÍZ TÉJK Ö SZÍT|A2|🪑|Please take a seat. Someone will be with you.
+complaint form|panaszlap|KÖMPLÉJNT FORM|B1|📄|Fill in the complaint form.
+customer satisfaction|ügyfél-elégedettség|KASZTÖMER SZETISZFEKSÖN|B2|😊|customer satisfaction survey
+call centre|ügyfélszolgálati központ|KÓL SZENTER|B1|☎️|She works in a call centre.
 `;

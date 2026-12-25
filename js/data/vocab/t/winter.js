@@ -58,4 +58,8 @@ cold hands|hideg kéz|KÓLD HENDZ|A1|🥶|I have cold hands.
 snowy|havas|SZNÓI|A1|❄️|a snowy day
 ice cold|jéghideg|ÁJSZ KÓLD|A1|🧊|ice cold water
 skiing|síelés|SZKÍING|A1|⛷️|I love skiing.
+snow chains|hólánc|SZNÓ CSÉJNZ|B1|⛓️|Put on snow chains.
+ski pass|síbérlet|SZKÍ PÁSZ|A2|🎿|a weekly ski pass
+ice rink|jégpálya|ÁJSZ RINK|A2|⛸️|Let's go to the ice rink.
+winter coat|téli kabát|VINTER KÓT|A2|🧥|a warm winter coat
 `;

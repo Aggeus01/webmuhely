@@ -60,4 +60,12 @@ old|idős|ÓLD|A1|👴|an old professor
 young|fiatal|JANG|A1|🧑|young students
 English|angol|INGLIS|A1|🇬🇧|I study English.
 room|terem|RÚM|A1|🚪|room 101
+open day|nyílt nap|ÓPÖN DÉJ|B1|🏫|the university open day
+student union|hallgatói önkormányzat|SZTJÚDÖNT JÚNIÖN|B2|👥|the student union bar
+fresher|elsőéves|FRESER|B2|🎒|freshers' week
+graduation|diplomaosztó|GREDZSUÉJSÖN|B1|🎓|my graduation day
+online lecture|online előadás|ONLÁJN LEKCSER|A2|💻|an online lecture
+reading list|kötelező olvasmányok|RÍDING LISZT|B2|📚|the reading list for the course
+resit|pótvizsga|RÍSZIT|B2|🔁|I have to do a resit.
+study abroad|külföldi tanulmányok|SZTADI ÖBROD|B1|✈️|a year of study abroad
 `;

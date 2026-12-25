@@ -58,4 +58,10 @@ nose|orr|NÓZ|A1|👃|I smell with my nose.
 hand|kéz|HEND|A1|✋|I touch with my hand.
 sweet|édes|SZVÍT|A1|🍬|It tastes sweet.
 hot|forró|HOT|A1|🔥|It feels hot.
+blinding|vakító|BLÁJNDING|B2|☀️|a blinding light
+bitter|keserű|BITER|A2|☕|bitter coffee
+sour|savanyú|SZAUER|A2|🍋|a sour lemon
+spicy|csípős|SZPÁJSZI|A2|🌶️|spicy food
+fluffy|bolyhos|FLAFI|B1|🐑|a fluffy blanket
+bumpy|rücskös|BAMPI|B1|🪨|bumpy skin
 `;
