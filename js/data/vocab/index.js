@@ -650,6 +650,18 @@ export const VOCAB_GROUPS = [
         { id: 'familyevents', name: 'Családi események', emoji: '🎂' },
         { id: 'divorce', name: 'Válás, új család', emoji: '💔' },
     ] },
+    { group: 'Média és szórakozás', items: [
+        { id: 'newspapers', name: 'Újságok', emoji: '📰' },
+        { id: 'headlines', name: 'Hírek, főcímek', emoji: '🗞️' },
+        { id: 'tvshows', name: 'Tévéműsorok', emoji: '📺' },
+        { id: 'realitytv', name: 'Valóságshow, vetélkedő', emoji: '🎤' },
+        { id: 'radio', name: 'Rádió', emoji: '📻' },
+        { id: 'podcasts', name: 'Podcastok', emoji: '🎧' },
+        { id: 'filmgenres', name: 'Filmműfajok', emoji: '🎬' },
+        { id: 'celebrities', name: 'Hírességek', emoji: '🌟' },
+        { id: 'reviews', name: 'Kritikák, értékelés', emoji: '⭐' },
+        { id: 'concerts', name: 'Koncertek, fesztiválok', emoji: '🎸' },
+    ] },
     { group: 'Alapok', items: [
         { id: 'numbers', name: 'Számok, idő, dátum', emoji: '⏰' },
         { id: 'clock', name: 'Az óra, időpontok', emoji: '🕒' },
