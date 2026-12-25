@@ -25,4 +25,7 @@ weak|gyenge|VÍK|A2|🥤|This coffee is weak.
 coffee break|kávészünet|KOFI BRÉJK|A2|⏸️|a ten-minute coffee break
 café|kávézó|KEFÉJ|A1|🏠|meet at the café
 caffeine addict|kávéfüggő|KEFÍN EDIKT|B2|😵|I'm a caffeine addict.
+I can't function without coffee.|Kávé nélkül nem tudok működni.|ÁJ KÁNT FANKSÖN VIDZSAUT KOFI|B2|☕|I can't function without coffee in the morning.
+How do you take your coffee?|Hogy iszod a kávét?|HAU DÚ JÚ TÉJK JOR KOFI|A2|☕|How do you take your coffee? Milk, no sugar.
+Let's grab a coffee.|Igyunk meg egy kávét.|LETSZ GREB Ö KOFI|B1|🤝|Let's grab a coffee after work.
 `;

@@ -25,4 +25,7 @@ foal|csikó|FÓL|B2|🐴|a newborn foal
 mare|kanca|MER|C1|🐎|an old mare
 stallion|csődör|SZTELIÖN|C1|🐎|a black stallion
 hay net|szénaháló|HÉJ NET|C2|🌾|fill the hay net
+Hold on tight!|Kapaszkodj!|HÓLD ON TÁJT|A2|✊|The horse is fast. Hold on tight!
+I fell off my horse.|Leestem a lóról.|ÁJ FEL OF MÁJ HORSZ|A2|🐎|I fell off my horse yesterday.
+Hold your horses!|Csak lassan a testtel!|HÓLD JOR HORSZIZ|C1|✋|Hold your horses! We need a plan first.
 `;

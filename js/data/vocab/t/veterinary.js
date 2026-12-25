@@ -29,4 +29,6 @@ symptom|tünet|SZIMPTÖM|B1|🤒|What are the symptoms?
 diagnosis|diagnózis|DÁJÖGNÓSZISZ|B2|🔍|The vet made a diagnosis.
 recovery|felépülés|RIKAVÖRI|B2|📈|a quick recovery
 cone|gallér (állatnak)|KÓN|B2|📢|The dog must wear a cone.
+My dog isn't eating.|Nem eszik a kutyám.|MÁJ DOG IZNT ÍTING|A2|🐕|My dog isn't eating. What's wrong?
+He needs his booster jab.|Esedékes az emlékeztető oltása.|HÍ NÍDZ HIZ BÚSZTER DZSEB|C1|💉|The puppy needs his booster jab.
 `;

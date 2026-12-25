@@ -25,4 +25,7 @@ trout|pisztráng|TRAUT|B1|🐟|a rainbow trout
 pike|csuka|PÁJK|B2|🐟|a huge pike
 fishing boat|halászhajó|FISING BÓT|A2|🚤|a small fishing boat
 the one that got away|ami elúszott (a nagy hal)|DZSÖ VAN DZSET GOT ÖVÉJ|C1|🐋|He's always talking about the one that got away.
+Caught anything?|Fogtál valamit?|KÓT ENITHING|A2|🎣|Hi! Caught anything?
+They're biting today.|Ma harapnak (a halak).|DZSER BÁJTING TUDÉJ|B2|🐟|Great day for fishing, they're biting today.
+It was this big!|Ekkora volt!|IT VÖZ DZSISZ BIG|A1|🙌|You should have seen the fish. It was this big!
 `;

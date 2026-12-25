@@ -30,4 +30,7 @@ DDoS attack|túlterheléses támadás|DÍ DOSZ ÖTEK|C2|🌊|a DDoS attack took 
 cybercrime|kiberbűnözés|SZÁJBERKRÁJM|B2|🚔|the rise of cybercrime
 dark web|sötét web|DÁRK VEB|B2|🌑|sold on the dark web
 deepfake|deepfake (hamis videó)|DÍPFÉJK|C1|🎭|a deepfake video
+Never click on suspicious links.|Soha ne kattints gyanús linkekre.|NEVER KLIK ON SZÖSZPISÖSZ LINKSZ|B1|⚠️|Never click on suspicious links.
+Use a strong password.|Használj erős jelszót.|JÚZ Ö SZTRONG PÁSZVÖRD|A2|🔑|Use a strong password with numbers and symbols.
+Your account has been hacked.|Feltörték a fiókodat.|JOR ÖKAUNT HEZ BÍN HEKT|B1|🚨|Your account has been hacked. Change your password.
 `;

@@ -35,4 +35,8 @@ stress test|terhelési teszt|SZTRESZ TESZT|C1|📊|a bridge stress test
 civil engineer|építőmérnök|SZIVIL ENDZSINÍR|B2|🌉|a civil engineer
 mechanical engineer|gépészmérnök|MIKENIKL ENDZSINÍR|B2|⚙️|a mechanical engineer
 electrical engineer|villamosmérnök|ILEKTRIKL ENDZSINÍR|B2|⚡|an electrical engineer
+It's back to the drawing board.|Kezdhetjük elölről a tervezést.|ITSZ BEK TU DZSÖ DRÓING BORD|C1|📐|The prototype failed. It's back to the drawing board.
+The bridge can carry forty tonnes.|A híd negyven tonnát bír el.|DZSÖ BRIDZS KEN KERI FORTI TANZ|B2|🌉|The bridge can carry forty tonnes.
+We ran a series of tests.|Egy sor tesztet futtattunk.|VÍ REN Ö SZÍRÍZ OV TESZTSZ|B2|🧪|We ran a series of tests on the engine.
+It meets all safety standards.|Minden biztonsági előírásnak megfelel.|IT MÍTSZ ÓL SZÉJFTI SZTENDÖRDZ|C1|✅|The new car meets all safety standards.
 `;

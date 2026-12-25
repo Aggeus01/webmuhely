@@ -30,4 +30,7 @@ mulled wine|forralt bor|MALD VÁJN|B2|♨️|mulled wine at Christmas
 Tokaji|tokaji|TOKÁJI|B1|🇭🇺|sweet Tokaji wine
 hangover|másnaposság|HENGÓVER|B1|🤕|a terrible hangover
 Cheers!|Egészségedre!|CSÍRZ|A1|🥂|Cheers! To your health!
+Would you like red or white?|Vöröset vagy fehéret kér?|VUD JÚ LÁJK RED OR VÁJT|A2|🍷|Would you like red or white?
+This wine goes well with fish.|Ez a bor jól illik a halhoz.|DZSISZ VÁJN GÓZ VEL VIDZS FIS|B1|🐟|This wine goes well with fish.
+It's a bit too dry for me.|Nekem kicsit túl száraz.|ITSZ Ö BIT TÚ DRÁJ FOR MÍ|B1|🍷|It's a bit too dry for me.
 `;

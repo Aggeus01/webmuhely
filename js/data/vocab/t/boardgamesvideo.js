@@ -30,4 +30,6 @@ achievement|teljesítmény (díj)|ÖCSÍVMÖNT|B1|🏅|unlock an achievement
 leaderboard|ranglista|LÍDERBORD|B1|📊|top of the leaderboard
 noob|kezdő (játékos)|NÚB|B2|🐣|Don't be a noob!
 rage quit|dühében kilép|RÉJDZS KVIT|C1|😡|He rage quit after losing.
+Just one more level!|Csak még egy pálya!|DZSASZT VAN MOR LEVL|A2|🎮|Bedtime! Just one more level!
+I'm going to beat your high score.|Megdöntöm a rekordodat.|ÁJM GÓING TU BÍT JOR HÁJ SZKOR|B1|🏆|I'm going to beat your high score.
 `;

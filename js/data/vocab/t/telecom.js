@@ -30,4 +30,7 @@ encryption|titkosítás|INKRIPSÖN|C1|🔐|end-to-end encryption
 transmission|adás, átvitel|TRENZMISÖN|C1|📡|data transmission
 frequency band|frekvenciasáv|FRÍKVÖNSZI BEND|C2|📻|a new frequency band
 telecom engineer|távközlési mérnök|TELIKOM ENDZSINÍR|C1|👷|a telecom engineer
+I've got no signal.|Nincs térerőm.|ÁJV GOT NÓ SZIGNÖL|A2|📵|I've got no signal in the mountains.
+The internet is down again.|Megint nincs internet.|DZSI INTERNET IZ DAUN ÖGEN|B1|🌐|The internet is down again.
+My battery's about to die.|Mindjárt lemerül a telefonom.|MÁJ BETÖRIZ ÖBAUT TU DÁJ|B1|🪫|I'll call you later, my battery's about to die.
 `;

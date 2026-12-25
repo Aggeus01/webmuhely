@@ -30,4 +30,7 @@ agnostic|agnosztikus|EGNOSZTIK|C1|❓|I'm agnostic.
 heaven|mennyország|HEVÖN|B1|☁️|go to heaven
 hell|pokol|HEL|B1|🔥|heaven and hell
 soul|lélek|SZÓL|B1|👻|bless his soul
+Thank God!|Hála Istennek!|THENK GOD|A2|🙏|You're safe. Thank God!
+We go to church on Sundays.|Vasárnaponként templomba járunk.|VÍ GÓ TU CSÖRCS ON SZANDÉJZ|A2|⛪|We go to church on Sundays.
+Do unto others as you would have them do unto you.|Amit nem akarsz, hogy veled tegyenek, ne tedd másnak.|DÚ ANTU ADZSERZ EZ JÚ VUD HEV DZSEM DÚ ANTU JÚ|C2|🤝|Do unto others as you would have them do unto you.
 `;

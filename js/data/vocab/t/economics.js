@@ -30,4 +30,6 @@ minimum wage|minimálbér|MINIMÖM VÉJDZS|B2|💷|raise the minimum wage
 labour market|munkaerőpiac|LÉJBER MÁRKIT|C1|👷|a tight labour market
 productivity|termelékenység|PRODAKTIVITI|C1|⚙️|low productivity
 austerity|megszorítás|OSZTERITI|C2|✂️|years of austerity
+There's no such thing as a free lunch.|Ingyen ebéd nincs.|DZSERZ NÓ SZACS THING EZ Ö FRÍ LANCS|C1|🍽️|There's no such thing as a free lunch.
+The economy is slowing down.|Lassul a gazdaság.|DZSI IKONÖMI IZ SZLÓING DAUN|B2|🐢|The economy is slowing down.
 `;

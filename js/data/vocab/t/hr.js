@@ -44,4 +44,10 @@ dismissal|elbocsátás (egyéni)|DISZMISZL|C1|🚪|unfair dismissal
 resignation|lemondás, felmondás|REZIGNÉJSÖN|B2|✉️|a letter of resignation
 whistleblower|visszaélés-bejelentő|VISZLBLÓER|C2|📣|a brave whistleblower
 workload|munkateher|VÖRKLÓD|B2|📚|a heavy workload
+We'll be in touch.|Majd jelentkezünk.|VÍL BÍ IN TACS|B1|📞|Thank you for coming. We'll be in touch.
+You've got the job!|Megkapta az állást!|JÚV GOT DZSÖ DZSOB|A2|🎉|Congratulations, you've got the job!
+Tell me about yourself.|Meséljen magáról.|TEL MÍ ÖBAUT JORSZELF|A2|🙂|Let's start. Tell me about yourself.
+What are your strengths and weaknesses?|Mik az erősségei és gyengeségei?|VOT ÁR JOR SZTRENGTHSZ END VÍKNESZIZ|B1|💪|What are your strengths and weaknesses?
+Where do you see yourself in five years?|Hol látja magát öt év múlva?|VER DÚ JÚ SZÍ JORSZELF IN FÁJV JÍRZ|B2|🔮|Where do you see yourself in five years?
+I'm handing in my notice.|Beadom a felmondásomat.|ÁJM HENDING IN MÁJ NÓTISZ|B2|✉️|I've found a new job, so I'm handing in my notice.
 `;

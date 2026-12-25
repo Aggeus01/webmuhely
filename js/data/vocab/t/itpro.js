@@ -45,4 +45,10 @@ refactor|átdolgoz (kódot)|RÍFEKTER|C2|🔧|Refactor the function.
 technical debt|technikai adósság|TEKNIKL DET|C2|💸|too much technical debt
 unit test|egységteszt|JÚNIT TESZT|C1|✅|Write a unit test.
 load balancer|terheléselosztó|LÓD BELÖNSZER|C2|⚖️|a load balancer for the servers
+It works on my machine.|Nálam működik.|IT VÖRKSZ ON MÁJ MÖSÍN|B2|💻|"It works on my machine," said the developer.
+Have you pushed your changes?|Feltöltötted a változtatásaidat?|HEV JÚ PUST JOR CSÉJNDZSIZ|C1|⬆️|Have you pushed your changes to GitHub?
+The server is down.|Leállt a szerver.|DZSÖ SZÖRVER IZ DAUN|B1|🔴|Nobody can log in. The server is down.
+We need to fix this bug before the release.|Ezt a hibát a kiadás előtt javítanunk kell.|VÍ NÍD TU FIKSZ DZSISZ BAG BIFOR DZSÖ RILÍSZ|B2|🐛|We need to fix this bug before the release.
+Can you review my code?|Átnéznéd a kódomat?|KEN JÚ RIVJÚ MÁJ KÓD|B2|👀|Can you review my code before I merge it?
+Clear your cache and try again.|Töröld a gyorsítótárat, és próbáld újra.|KLÍR JOR KES END TRÁJ ÖGEN|B2|🧹|Clear your cache and try again.
 `;

@@ -60,4 +60,8 @@ merchandise|reklámtermék|MÖRCSÖNDÁJZ|C1|👕|band merchandise
 rebate|visszatérítés|RÍBÉJT|C2|💸|a cashback rebate
 markup|árrés|MÁRKAP|C2|➕|a 50% markup
 margin|haszonkulcs|MÁRDZSIN|C1|📐|a low profit margin
+We need to reach a wider audience.|Szélesebb közönséget kell elérnünk.|VÍ NÍD TU RÍCS Ö VÁJDER ÓDIÖNSZ|B2|📣|We need to reach a wider audience.
+The campaign went viral.|A kampány futótűzként terjedt.|DZSÖ KEMPÉJN VENT VÁJRÖL|B2|🔥|The campaign went viral in two days.
+Customers love the new design.|A vásárlók imádják az új dizájnt.|KASZTÖMERZ LAV DZSÖ NJÚ DIZÁJN|B1|❤️|Customers love the new design.
+Our sales have doubled.|Megduplázódott az eladásunk.|ÁUER SZÉJLZ HEV DABLD|B2|📈|Since the advert, our sales have doubled.
 `;

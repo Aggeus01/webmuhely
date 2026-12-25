@@ -50,4 +50,7 @@ mosaic|mozaik|MÓZÉJIK|B2|🧩|a floor mosaic
 fresco|freskó|FRESZKÓ|C1|🎨|a fresco on the ceiling
 skyscraper|felhőkarcoló|SZKÁJSZKRÉJPER|B1|🏙️|a glass skyscraper
 pavilion|pavilon|PÖVILJÖN|B2|⛺|a garden pavilion
+The building dates back to the 18th century.|Az épület a 18. századból származik.|DZSÖ BILDING DÉJTSZ BEK TU DZSI ÉJTÍNTH SZENCSÖRI|B2|🏛️|The building dates back to the 18th century.
+It was designed by a famous architect.|Egy híres építész tervezte.|IT VÖZ DIZÁJND BÁJ Ö FÉJMÖSZ ÁRKITEKT|B1|📐|It was designed by a famous architect.
+The house has high ceilings.|A háznak magas a belmagassága.|DZSÖ HAUSZ HEZ HÁJ SZÍLINGZ|B2|🏠|The house has high ceilings.
 `;

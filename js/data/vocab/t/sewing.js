@@ -30,4 +30,7 @@ lining|bélés|LÁJNING|C1|🧥|a silk lining
 sleeve|ujj (ruháé)|SZLÍV|B1|👕|long sleeves
 collar|gallér|KOLER|B1|👔|a shirt collar
 cuff|mandzsetta|KAF|C1|👔|shirt cuffs
+Can you sew this button back on?|Vissza tudnád varrni ezt a gombot?|KEN JÚ SZÓ DZSISZ BATÖN BEK ON|A2|🔘|Can you sew this button back on?
+A stitch in time saves nine.|Időben javítsd, ne várd meg, míg nagyobb a baj.|Ö SZTICS IN TÁJM SZÉJVZ NÁJN|C2|🪡|Fix it now. A stitch in time saves nine.
+My grandmother taught me to knit.|A nagymamám tanított meg kötni.|MÁJ GRENMADZSER TÓT MÍ TU NIT|A2|🧶|My grandmother taught me to knit.
 `;

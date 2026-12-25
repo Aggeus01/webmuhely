@@ -30,4 +30,7 @@ astronaut|űrhajós|ESZTRÖNÓT|A2|👨‍🚀|an astronaut on the ISS
 space station|űrállomás|SZPÉJSZ SZTÉJSÖN|B1|🛰️|the International Space Station
 satellite|műhold|SZETÖLÁJT|B1|🛰️|a weather satellite
 Big Bang|ősrobbanás|BIG BENG|B2|💥|the Big Bang theory
+Look, a shooting star!|Nézd, egy hullócsillag!|LUK Ö SÚTING SZTÁR|A2|🌠|Look, a shooting star! Make a wish.
+The Moon orbits the Earth.|A Hold a Föld körül kering.|DZSÖ MÚN ORBITSZ DZSI ÖRTH|B1|🌙|The Moon orbits the Earth.
+On a clear night you can see Venus.|Tiszta éjszakán látni a Vénuszt.|ON Ö KLÍR NÁJT JÚ KEN SZÍ VÍNÖSZ|B1|✨|On a clear night you can see Venus.
 `;

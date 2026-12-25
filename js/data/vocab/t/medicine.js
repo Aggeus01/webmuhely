@@ -50,4 +50,12 @@ terminal illness|gyógyíthatatlan betegség|TÖRMINL ILNESZ|C1|🕯️|a termin
 life support|életfenntartó gép|LÁJF SZÖPORT|C1|🫁|He's on life support.
 coma|kóma|KÓMÖ|B2|😶|in a coma
 sedative|nyugtató|SZEDÖTIV|C1|💊|a mild sedative
+The operation was a success.|A műtét sikeres volt.|DZSI OPÖRÉJSÖN VÖZ Ö SZÖKSZESZ|B1|✅|Don't worry, the operation was a success.
+She's in intensive care.|Intenzív osztályon van.|SÍZ IN INTENSZIV KER|B2|🏥|After the accident, she's in intensive care.
+The test results came back negative.|A teszt eredménye negatív lett.|DZSÖ TESZT RIZALTSZ KÉJM BEK NEGÖTIV|B2|✔️|Good news, the test results came back negative.
+He needs surgery.|Műteni kell.|HÍ NÍDZ SZÖRDZSÖRI|B1|🔪|His knee is badly damaged, he needs surgery.
+It's nothing serious.|Semmi komoly.|ITSZ NATHING SZÍRIÖSZ|A2|🙂|It's nothing serious, just a cold.
+The doctor prescribed antibiotics.|Az orvos antibiotikumot írt fel.|DZSÖ DOKTER PRISZKRÁJBD ENTIBÁJOTIKSZ|B1|💊|The doctor prescribed antibiotics.
+He's been diagnosed with diabetes.|Cukorbetegséget diagnosztizáltak nála.|HÍZ BÍN DÁJÖGNÓZD VIDZS DÁJÖBÍTÍZ|B2|🩸|He's been diagnosed with diabetes.
+She's recovering well.|Jól gyógyul.|SÍZ RIKAVÖRING VEL|B1|📈|She's recovering well after the operation.
 `;

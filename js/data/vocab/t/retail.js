@@ -30,4 +30,7 @@ mark down|leáraz|MÁRK DAUN|C1|⬇️|mark down old stock
 shopper|vásárló|SOPER|B1|🛍️|Christmas shoppers
 opening hours|nyitvatartás|ÓPNING AUERZ|A2|🕘|What are your opening hours?
 trolley|bevásárlókocsi|TROLI|A2|🛒|push the trolley
+Can I help you find something?|Segíthetek valamit megtalálni?|KEN ÁJ HELP JÚ FÁJND SZAMTHING|A2|🙋|Can I help you find something?
+Would you like a bag?|Kér zacskót?|VUD JÚ LÁJK Ö BEG|A1|🛍️|Would you like a bag?
+The customer is always right.|A vevőnek mindig igaza van.|DZSÖ KASZTÖMER IZ ÓLVÉJZ RÁJT|B1|👑|The customer is always right.
 `;

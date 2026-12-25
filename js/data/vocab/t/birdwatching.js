@@ -30,4 +30,6 @@ camouflage|álcázás|KEMÖFLÁZS|B2|🍂|perfect camouflage
 wingspan|szárnyfesztávolság|VINGSZPEN|C1|🦅|a huge wingspan
 endangered|veszélyeztetett|INDÉJNDZSERD|B2|⚠️|an endangered bird
 nature reserve|természetvédelmi terület|NÉJCSER RIZÖRV|B2|🌳|a nature reserve
+Did you hear that bird?|Hallottad azt a madarat?|DID JÚ HÍR DZSET BÖRD|A2|🐦|Did you hear that bird? It's a nightingale.
+The early bird catches the worm.|Ki korán kel, aranyat lel.|DZSI ÖRLI BÖRD KECSIZ DZSÖ VÖRM|B2|🪱|Get up early! The early bird catches the worm.
 `;

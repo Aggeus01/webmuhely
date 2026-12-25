@@ -25,4 +25,7 @@ deal|oszt (kártyát)|DÍL|B1|🃏|deal the cards
 your turn|te jössz|JOR TÖRN|A1|👉|It's your turn.
 cheat|csal|CSÍT|A2|🙈|Don't cheat!
 jigsaw puzzle|kirakós|DZSIGSZÓ PAZL|A2|🧩|a 1000-piece jigsaw puzzle
+It's your move.|Te lépsz.|ITSZ JOR MÚV|A2|♟️|Come on, it's your move.
+I'll let you win this time.|Most hagylak nyerni.|ÁJL LET JÚ VIN DZSISZ TÁJM|B1|😉|I'll let you win this time.
+Who goes first?|Ki kezd?|HÚ GÓZ FÖRSZT|A1|🎲|Who goes first? Let's roll the dice.
 `;

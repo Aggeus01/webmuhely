@@ -30,4 +30,7 @@ scramble|mászás (kézzel is)|SZKREMBL|C1|🧗|a rocky scramble
 switchback|szerpentin|SZVICSBEK|C2|〰️|a path with switchbacks
 viewpoint|kilátópont|VJÚPOJNT|B1|🔭|a beautiful viewpoint
 breathtaking view|lélegzetelállító kilátás|BRETHTÉJKING VJÚ|B2|😍|a breathtaking view from the top
+We made it to the top!|Felértünk a csúcsra!|VÍ MÉJD IT TU DZSÖ TOP|A2|🏔️|We made it to the top!
+Watch your step.|Vigyázz, hova lépsz.|VOCS JOR SZTEP|A2|⚠️|The path is icy. Watch your step.
+We had to turn back.|Vissza kellett fordulnunk.|VÍ HED TU TÖRN BEK|B1|↩️|The weather got worse, so we had to turn back.
 `;

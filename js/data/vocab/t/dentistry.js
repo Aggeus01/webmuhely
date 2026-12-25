@@ -30,4 +30,7 @@ enamel|fogzománc|INEMÖL|C1|🦷|damage to the enamel
 molar|őrlőfog|MÓLER|C1|🦷|a back molar
 incisor|metszőfog|INSZÁJZER|C2|🦷|front incisors
 drill|fúró (fogorvosi)|DRIL|B1|🔩|the sound of the drill
+Open wide, please.|Nyissa ki szélesre a száját.|ÓPÖN VÁJD PLÍZ|B1|😮|Open wide, please. This won't hurt.
+My gums are bleeding.|Vérzik az ínyem.|MÁJ GAMZ ÁR BLÍDING|B1|🩸|My gums are bleeding when I brush.
+You need to floss more.|Többet kell fogselymeznie.|JÚ NÍD TU FLOSZ MOR|B1|🧵|You need to floss more.
 `;

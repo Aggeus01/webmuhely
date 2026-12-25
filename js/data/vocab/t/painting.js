@@ -30,4 +30,6 @@ frame|keret|FRÉJM|A2|🖼️|a gold frame
 gallery|galéria|GELÖRI|A2|🏛️|an art gallery
 exhibition|kiállítás|EKSZIBISÖN|B1|🖼️|a painting exhibition
 art class|rajzóra|ÁRT KLÁSZ|A2|🎨|I go to an art class.
+It looks like a real photo.|Olyan, mint egy igazi fénykép.|IT LUKSZ LÁJK Ö RIÖL FÓTÓ|A2|🖼️|Wow, it looks like a real photo.
+I'm not very artistic.|Nem vagyok túl művészi alkat.|ÁJM NOT VERI ÁRTISZTIK|B1|🎨|I'm not very artistic.
 `;

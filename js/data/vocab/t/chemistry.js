@@ -30,4 +30,7 @@ electrolysis|elektrolízis|ILEKTROLISZISZ|C2|🔋|the electrolysis of water
 inert gas|nemesgáz|INÖRT GESZ|C2|🎈|Helium is an inert gas.
 toxic|mérgező|TOKSZIK|B2|☠️|toxic fumes
 flammable|gyúlékony|FLEMÖBL|B2|🔥|highly flammable
+Wear safety goggles in the lab.|A laborban viselj védőszemüveget.|VER SZÉJFTI GOGLZ IN DZSÖ LEB|B1|🥽|Always wear safety goggles in the lab.
+Water boils at 100 degrees.|A víz 100 fokon forr.|VÓTER BOJLZ ET VAN HANDRID DIGRÍZ|A2|♨️|Water boils at 100 degrees Celsius.
+Don't mix these two chemicals.|Ne keverd össze ezt a két vegyszert.|DÓNT MIKSZ DZSÍZ TÚ KEMIKLZ|B1|⚠️|Don't mix these two chemicals!
 `;

@@ -30,4 +30,8 @@ VAR|videóbíró|VÍ ÉJ ÁR|B2|📺|VAR checked the goal.
 supporter|szurkoló|SZÖPORTER|B1|📣|Liverpool supporters
 derby|rangadó (helyi)|DÁRBI|C1|🔥|the Manchester derby
 relegated|kiesett (osztályból)|RELIGÉJTID|C1|⬇️|The team was relegated.
+What a goal!|Micsoda gól!|VOT Ö GÓL|A1|⚽|What a goal!
+Who do you support?|Kinek szurkolsz?|HÚ DÚ JÚ SZÖPORT|A2|📣|Who do you support? Ferencváros.
+He should have scored.|Ezt be kellett volna rúgnia.|HÍ SUD HEV SZKORD|B1|😩|He was alone in front of goal. He should have scored.
+It's a game of two halves.|Két félidőből áll a meccs. (Bármi megtörténhet.)|ITSZ Ö GÉJM OV TÚ HÁVZ|C1|⚽|Don't give up yet, it's a game of two halves.
 `;

@@ -30,4 +30,7 @@ cramp|görcs|KREMP|B2|😖|I've got cramp in my leg.
 drown|vízbe fullad|DRAUN|B2|🆘|He nearly drowned.
 splash|fröcsköl|SZPLES|B1|💦|Stop splashing!
 swimming lessons|úszásoktatás|SZVIMING LESZNZ|A2|🏊|The kids have swimming lessons.
+Can you swim?|Tudsz úszni?|KEN JÚ SZVIM|A1|🏊|Can you swim? Let's go to the lake.
+The water is freezing!|Jéghideg a víz!|DZSÖ VÓTER IZ FRÍZING|A2|🥶|The water is freezing!
+I swim twenty lengths every morning.|Minden reggel húsz hosszt úszom.|ÁJ SZVIM TVENTI LENGTHSZ EVRI MORNING|B1|🏊|I swim twenty lengths every morning.
 `;

@@ -30,4 +30,6 @@ splinter|szálka|SZPLINTER|B2|🪵|I've got a splinter.
 measure twice, cut once|kétszer mérj, egyszer vágj|MEZSER TVÁJSZ KAT VANSZ|B2|📏|Always measure twice, cut once.
 DIY|barkácsolás|DÍ ÁJ VÁJ|B1|🔧|a DIY store
 handmade|kézzel készült|HENDMÉJD|B1|✋|handmade furniture
+I made this table myself.|Ezt az asztalt én csináltam.|ÁJ MÉJD DZSISZ TÉJBL MÁJSZELF|A2|🪵|I made this table myself.
+Always work with the grain.|Mindig az erezettel párhuzamosan dolgozz.|ÓLVÉJZ VÖRK VIDZS DZSÖ GRÉJN|C1|🪵|When you sand, always work with the grain.
 `;

@@ -30,4 +30,6 @@ quarry|kőbánya|KVORI|B2|⛏️|an old quarry
 volcanic ash|vulkáni hamu|VOLKENIK ES|B2|🌋|clouds of volcanic ash
 Ice Age|jégkorszak|ÁJSZ ÉJDZS|B1|🧊|during the Ice Age
 geologist|geológus|DZSIOLÖDZSISZT|B2|🔍|a geologist studies rocks
+The Earth is about 4.5 billion years old.|A Föld nagyjából 4,5 milliárd éves.|DZSI ÖRTH IZ ÖBAUT FOR POJNT FÁJV BILIÖN JÍRZ ÓLD|B1|🌍|The Earth is about 4.5 billion years old.
+This rock was formed by volcanic activity.|Ez a kőzet vulkáni tevékenység során keletkezett.|DZSISZ ROK VÖZ FORMD BÁJ VOLKENIK EKTIVITI|C1|🌋|This rock was formed by volcanic activity.
 `;

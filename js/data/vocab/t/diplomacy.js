@@ -30,4 +30,6 @@ ratify|ratifikál|RETIFÁJ|C2|✍️|ratify the treaty
 diplomatic relations|diplomáciai kapcsolatok|DIPLÖMETIK RILÉJSÖNZ|C1|🤝|break off diplomatic relations
 visa|vízum|VÍZÖ|A2|🛂|apply for a visa
 passport|útlevél|PÁSZPORT|A1|🛂|Show your passport.
+Talks broke down.|Megszakadtak a tárgyalások.|TÓKSZ BRÓK DAUN|B2|💔|Talks broke down after three days.
+Both sides reached a compromise.|Mindkét fél kompromisszumra jutott.|BÓTH SZÁJDZ RÍCST Ö KOMPRÖMÁJZ|B2|🤝|Both sides reached a compromise.
 `;
