@@ -51,4 +51,14 @@ grouting|fugázás|GRAUTING|C1|🧱|The grouting is going black.
 plumb|függőleges, vízvezetéket szerel|PLAM|C1|📐|Is the wall plumb?
 joinery|asztalosmunka|DZSOJNÖRI|C1|🪚|The joinery in the house is excellent.
 retrofit|utólag felszerel|RETRÓFIT|C1|🔧|We retrofitted solar panels.
+door|ajtó|DOR|A1|🚪|The door is broken.
+window|ablak|VINDÓ|A1|🪟|Fix the window.
+light|lámpa|LÁJT|A1|💡|The light doesn't work.
+water|víz|VÓTER|A1|💧|There's water on the floor.
+help|segít|HELP|A1|🤝|Can you help me?
+new|új|NJÚ|A1|✨|a new lock
+old|régi|ÓLD|A1|🏚️|an old house
+paint|fest|PÉJNT|A1|🎨|Paint the wall.
+hammer|kalapács|HEMER|A1|🔨|a big hammer
+wall|fal|VÓL|A1|🧱|Paint the wall.
 `;

@@ -55,4 +55,10 @@ docile|szelíd|DÓSZÁJL|C1|🐑|The dog is very docile.
 feral|elvadult|FERÖL|C1|🐈‍⬛|feral cats
 menagerie|állatsereglet|MÖNEDZSÖRI|C1|🦜|They have a menagerie of pets.
 breeder|tenyésztő|BRÍDER|C1|🐕|We bought the puppy from a breeder.
+dog|kutya|DOG|A1|🐕|I have a dog.
+cat|macska|KET|A1|🐈|My cat is black.
+fish|hal|FIS|A1|🐟|a small fish
+bird|madár|BÖRD|A1|🐦|a blue bird
+rabbit|nyúl|REBIT|A1|🐇|a white rabbit
+mouse|egér|MAUSZ|A1|🐭|a small mouse
 `;

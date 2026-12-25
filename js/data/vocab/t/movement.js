@@ -43,4 +43,13 @@ trudge|vánszorog|TRADZS|C1|🥾|We trudged through the snow.
 lope|nagy léptekkel fut|LÓP|C1|🐺|The wolf loped across the field.
 clamber|kapaszkodik, mászik|KLEMBER|C1|🧗|The kids clambered over the rocks.
 hobble|biceg|HOBL|C1|🦯|He hobbled to the door.
+go|megy|GÓ|A1|🚶|I go to school.
+come|jön|KAM|A1|🙋|Come here!
+stop|megáll|SZTOP|A1|✋|Stop here!
+fly|repül|FLÁJ|A1|🕊️|Birds fly.
+push|tol|PUS|A1|👐|Push the door.
+go up|felmegy|GÓ AP|A1|⬆️|Go up the stairs.
+go down|lemegy|GÓ DAUN|A1|⬇️|Go down the stairs.
+pull|húz|PUL|A1|🫸|Pull the door.
+turn|fordul|TÖRN|A1|🔄|Turn left.
 `;

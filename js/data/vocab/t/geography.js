@@ -58,4 +58,8 @@ tundra|tundra|TANDRÖ|C1|❄️|Few trees grow on the tundra.
 topography|domborzat|TÖPOGRÖFI|C1|🗺️|The topography of the region is varied.
 fjord|fjord|FJORD|C1|🏔️|We sailed along a Norwegian fjord.
 watershed|vízválasztó|VÓTERSED|C1|⛰️|The ridge is a watershed.
+country|ország|KANTRI|A1|🗺️|Hungary is a small country.
+city|város|SZITI|A1|🏙️|Budapest is a big city.
+world|világ|VÖRLD|A1|🌍|around the world
+sky|ég|SZKÁJ|A1|☁️|a blue sky
 `;

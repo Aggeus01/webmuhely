@@ -50,4 +50,11 @@ lag|akadás, késés|LEG|C1|🐢|There's terrible lag tonight.
 emulator|emulátor|EMJULÉJTER|C1|🕹️|I play old games on an emulator.
 toxic|mérgező (viselkedés)|TOKSZIK|C1|☣️|The online chat was really toxic.
 immersive|magával ragadó|IMÖRSZIV|C1|🥽|The VR game is incredibly immersive.
+game|játék|GÉJM|A1|🎮|I play a game.
+fun|szórakoztató|FAN|A1|🎉|This game is fun.
+easy|könnyű|ÍZI|A1|✅|This level is easy.
+hard|nehéz|HÁRD|A1|💪|This level is hard.
+start|kezd|SZTÁRT|A1|▶️|Press start.
+phone|telefon|FÓN|A1|📱|a game on my phone
+first|első|FÖRSZT|A1|🥇|I'm first!
 `;

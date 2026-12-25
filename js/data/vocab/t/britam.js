@@ -65,4 +65,11 @@ nappy → diaper|pelenka|NEPI → DÁJPER|C1|👶|Change the nappy (UK) / diaper
 plaster → Band-Aid|ragtapasz|PLÁSZTER → BEND ÉJD|C1|🩹|Put a plaster (UK) / Band-Aid (US) on it.
 fringe → bangs|frufru|FRINDZS → BENGZ|C1|💇|She cut her fringe (UK) / bangs (US).
 jumper → sweater|pulóver|DZSAMPER → SZVETER|C1|🧶|Put on a jumper (UK) / sweater (US).
+mum / mom|anya|MAM / MOM|A1|👩|My mum is a teacher.
+toilet / bathroom|mosdó|TOJLIT / BÁTHRÚM|A1|🚻|Where's the toilet?
+rubbish / garbage|szemét|RABIS / GÁRBIDZS|A1|🗑️|Put the rubbish in the bin.
+taxi / cab|taxi|TEKSZI / KEB|A1|🚕|Let's take a taxi.
+bus / coach|busz / távolsági busz|BASZ / KÓCS|A1|🚌|We go by coach.
+mobile / cell|mobil|MÓBÁJL / SZEL|A1|📱|Call my mobile.
+ill / sick|beteg|IL / SZIK|A1|🤒|I'm ill today.
 `;

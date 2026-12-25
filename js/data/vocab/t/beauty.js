@@ -64,4 +64,10 @@ radiant|ragyogó|RÉJDIÖNT|C1|✨|She looked radiant at her wedding.
 unkempt|ápolatlan|ANKEMPT|C1|🧔|He had long, unkempt hair.
 botox|botox|BÓTOKSZ|C1|💉|She denies having botox.
 dermatologist|bőrgyógyász|DÖRMÖTOLÖDZSISZT|C1|👩‍⚕️|See a dermatologist about that rash.
+face|arc|FÉJSZ|A1|🙂|Wash your face.
+long|hosszú|LONG|A1|📏|She has long hair.
+short|rövid|SÓRT|A1|✂️|He has short hair.
+pretty|csinos|PRITI|A1|🌸|She is very pretty.
+nice|szép, kedves|NÁJSZ|A1|😊|You look nice.
+eyes|szemek|ÁJZ|A1|👀|She has blue eyes.
 `;

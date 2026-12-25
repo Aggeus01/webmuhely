@@ -42,4 +42,14 @@ exonerate|felment|IGZONERÉJT|C1|✅|New DNA evidence exonerated her.
 cold case|lezáratlan régi ügy|KÓLD KÉJSZ|C1|🧊|Detectives reopened the cold case.
 sleuthing|nyomozás|SZLÚTHING|C1|🕵️|After some sleuthing, she found him.
 whodunit|krimi (ki tette?)|HÚDANIT|C1|🕵️|It's a classic whodunit.
+look|néz|LUK|A1|👀|Look! A footprint.
+find|talál|FÁJND|A1|🔍|I find the key.
+door|ajtó|DOR|A1|🚪|The door is open.
+window|ablak|VINDÓ|A1|🪟|The window is broken.
+night|éjszaka|NÁJT|A1|🌙|at night
+dark|sötét|DÁRK|A1|🌑|The room is dark.
+key|kulcs|KÍ|A1|🔑|a small key
+man|férfi|MEN|A1|🕵️|a tall man
+who|ki|HÚ|A1|❓|Who is it?
+gun|pisztoly|GAN|A1|🔫|a gun in the bag
 `;

@@ -44,4 +44,10 @@ I'll leave you to settle in.|Hagylak berendezkedni.|ÁJL LÍV JU TU SZETL IN|C1|
 Shall we retire to the living room?|Átmenjünk a nappaliba?|SEL VÍ RITÁJER TU DZÖ LIVING RÚM|C1|🛋️|Dinner was lovely. Shall we retire to the living room?
 We've laid on a bit of a spread.|Összeütöttünk egy kis lakomát.|VÍV LÉJD ON Ö BIT OV Ö SZPRED|C1|🍽️|Come through, we've laid on a bit of a spread.
 convivial|barátságos, vidám|KÖNVIVIÖL|C1|🥂|It was a convivial evening.
+Sit down, please.|Ülj le, kérlek.|SZIT DAUN PLÍZ|A1|🛋️|Sit down, please.
+Would you like a drink?|Kérsz valamit inni?|VUD JU LÁJK Ö DRINK|A1|🥤|Would you like a drink?
+Help yourself.|Szolgáld ki magad.|HELP JORSZELF|A1|🍪|Help yourself to cake.
+Thanks for coming!|Köszi, hogy eljöttél!|THENKSZ FOR KAMING|A1|🙏|Thanks for coming!
+Good night!|Jó éjszakát!|GUD NÁJT|A1|🌙|Good night! Thanks for coming!
+See you!|Viszlát!|SZÍ JU|A1|👋|Bye! See you!
 `;

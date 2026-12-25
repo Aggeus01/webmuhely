@@ -57,4 +57,13 @@ overbook|túlfoglal|ÓVERBUK|C1|📅|The hotel had overbooked.
 sumptuous|pazar|SZAMPCSUÖSZ|C1|✨|a sumptuous breakfast buffet
 valet|parkolóinas|VELÉJ|C1|🚗|Valet parking is available.
 no-show|meg nem jelenés|NÓ SÓ|C1|🚫|They charge a fee for no-shows.
+room|szoba|RÚM|A1|🛏️|a double room
+key|kulcs|KÍ|A1|🔑|Here is your key.
+bed|ágy|BED|A1|🛏️|a big bed
+breakfast|reggeli|BREKFÖSZT|A1|🍳|Breakfast is at eight.
+night|éjszaka|NÁJT|A1|🌙|for two nights
+shower|zuhany|SAUER|A1|🚿|The shower is hot.
+towel|törölköző|TAUÖL|A1|🏖️|a clean towel
+TV|tévé|TÍ VÍ|A1|📺|The TV doesn't work.
+door|ajtó|DOR|A1|🚪|Close the door.
 `;

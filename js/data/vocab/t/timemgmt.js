@@ -53,4 +53,14 @@ backlog|elmaradás|BEKLOG|C1|📚|We have a backlog of work.
 punctuality|pontosság|PANKCSUELITI|C1|⏰|Punctuality is important here.
 dawdle|lődörög, húzza az időt|DÓDL|C1|🐌|Stop dawdling!
 expedite|felgyorsít|EKSZPÖDÁJT|C1|⚡|We need to expedite the process.
+time|idő|TÁJM|A1|⏰|I have no time.
+clock|óra (fali)|KLOK|A1|🕰️|Look at the clock.
+watch|karóra|VOCS|A1|⌚|my new watch
+early|korán|ÖRLI|A1|🌅|Get up early.
+fast|gyors|FÁSZT|A1|💨|Be fast!
+week|hét|VÍK|A1|📅|this week
+hour|óra (60 perc)|AUER|A1|⏳|one hour
+today|ma|TUDÉJ|A1|☀️|Do it today.
+tomorrow|holnap|TUMORÓ|A1|🌅|Do it tomorrow.
+quick|gyors|KVIK|A1|⚡|a quick lunch
 `;

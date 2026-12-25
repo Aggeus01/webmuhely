@@ -41,4 +41,15 @@ plunder|kifoszt|PLANDER|C1|💰|Pirates plundered the town.
 marooned|lakatlan helyen hagyott|MÖRÚND|C1|🏝️|He was marooned on an island for months.
 hazardous|veszélyes|HEZERDÖSZ|C1|☠️|The route is extremely hazardous.
 feat|bravúr|FÍT|C1|🏅|Climbing it alone was an incredible feat.
+boat|csónak|BÓT|A1|🛶|We go by boat.
+forest|erdő|FORISZT|A1|🌲|They walk in the forest.
+mountain|hegy|MAUNTIN|A1|⛰️|We climb the mountain.
+river|folyó|RIVER|A1|🏞️|The river is long.
+run|fut|RAN|A1|🏃|Run! It's a bear!
+lost|eltévedt|LOSZT|A1|🧭|We are lost.
+gold|arany|GÓLD|A1|🪙|The box is full of gold.
+key|kulcs|KÍ|A1|🔑|Where is the key?
+box|doboz|BOKSZ|A1|📦|Open the box.
+rope|kötél|RÓP|A1|🪢|Hold the rope.
+night|éjszaka|NÁJT|A1|🌙|It's dark at night.
 `;

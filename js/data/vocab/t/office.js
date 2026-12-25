@@ -58,4 +58,9 @@ watercooler|vízadagoló (pletykahely)|VÓTERKÚLER|C1|🚰|watercooler gossip
 franking|bérmentesítés|FRENKING|C1|📮|the franking machine
 dictaphone|diktafon|DIKTÖFÓN|C1|🎙️|He recorded the meeting on a dictaphone.
 paperwork|papírmunka|PÉJPERVÖRK|C1|🗂️|I hate paperwork.
+computer|számítógép|KÖMPJÚTER|A1|💻|my computer
+phone|telefon|FÓN|A1|☎️|the office phone
+chair|szék|CSER|A1|🪑|an office chair
+table|asztal|TÉJBL|A1|🪑|a big table
+book|könyv|BUK|A1|📒|a notebook
 `;

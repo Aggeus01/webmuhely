@@ -50,4 +50,12 @@ camera|fényképezőgép (nem kamra)|KEMÖRÖ|C1|📷|I left my camera at home.
 eventful|eseménydús (nem esetleges)|IVENTFUL|C1|🎢|It was an eventful day.
 fantasy|képzelet (fantázia)|FENTÖZI|C1|🦄|It's just a fantasy.
 confident|magabiztos (nem bizalmas)|KONFIDÖNT|C1|💪|She's a confident speaker.
+gift|ajándék (nem méreg)|GIFT|A1|🎁|a birthday gift
+mist|köd (nem trágya)|MISZT|A1|🌫️|There's mist on the lake.
+fast|gyors (nem böjt)|FÁSZT|A1|💨|a fast car
+bank|bank (nem pad)|BENK|A1|🏦|Go to the bank.
+tag|címke (nem tag)|TEG|A1|🏷️|price tag
+kind|kedves (nem fajta)|KÁJND|A1|💛|She's kind.
+fine|jól (nem finom)|FÁJN|A1|🙂|I'm fine, thanks.
+hall|előszoba (nem hall)|HÓL|A1|🚪|Leave your coat in the hall.
 `;

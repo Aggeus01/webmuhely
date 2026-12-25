@@ -55,4 +55,12 @@ quasar|kvazár|KVÉJZÁR|C1|✨|Quasars are very bright.
 black hole|fekete lyuk|BLEK HÓL|C1|🕳️|Nothing escapes a black hole.
 light-year|fényév|LÁJT JÍR|C1|💫|The star is ten light-years away.
 celestial|égi|SZÖLESZTIÖL|C1|🌠|celestial bodies
+sun|nap|SZAN|A1|☀️|The sun is hot.
+sky|ég|SZKÁJ|A1|🌌|the night sky
+night|éjszaka|NÁJT|A1|🌙|stars at night
+dark|sötét|DÁRK|A1|🌑|Space is dark.
+fly|repül|FLÁJ|A1|🚀|Rockets fly.
+cold|hideg|KÓLD|A1|🥶|Space is cold.
+big|nagy|BIG|A1|🪐|Jupiter is big.
+planet|bolygó|PLENIT|A1|🪐|Earth is a planet.
 `;

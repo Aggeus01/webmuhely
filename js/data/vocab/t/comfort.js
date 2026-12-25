@@ -40,4 +40,14 @@ There's light at the end of the tunnel.|Van fény az alagút végén.|DZERZ LÁJ
 You can lean on me.|Számíthatsz rám.|JU KEN LÍN ON MÍ|C1|🫂|Whatever happens, you can lean on me.
 Time is a great healer.|Az idő mindent begyógyít.|TÁJM IZ Ö GRÉJT HÍLER|C1|⏳|It hurts now, but time is a great healer.
 It's okay not to be okay.|Rendben van, ha nem vagy rendben.|ITSZ ÓKÉJ NOT TU BÍ ÓKÉJ|C1|💛|Remember, it's okay not to be okay.
+Are you OK?|Jól vagy?|ÁR JU ÓKÉJ|A1|🤗|You look sad. Are you OK?
+I'm here.|Itt vagyok.|ÁJM HÍR|A1|🫂|Don't worry, I'm here.
+It's OK.|Semmi baj.|ITSZ ÓKÉJ|A1|👌|It's OK, it's not your fault.
+Poor you!|Szegénykém!|PÚR JU|A1|🥺|You're ill? Poor you!
+Can I help?|Segíthetek?|KEN ÁJ HELP|A1|🙋|You look sad. Can I help?
+Come here.|Gyere ide.|KAM HÍR|A1|🤗|Come here, give me a hug.
+Get well soon!|Jobbulást!|GET VEL SZÚN|A1|💐|Get well soon!
+Don't be sad.|Ne légy szomorú.|DÓNT BÍ SZED|A1|🙂|Don't be sad. I'm here.
+Have a hug.|Ölelj meg.|HEV Ö HAG|A1|🤗|Come here, have a hug.
+I'm sorry.|Sajnálom.|ÁJM SZORI|A1|😔|I'm sorry, Anna.
 `;

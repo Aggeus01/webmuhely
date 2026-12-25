@@ -88,4 +88,12 @@ news|hírek|NJÚZ|A2|📰|I watch the news every evening.
 city hall|városháza|SZITI HÓL|A2|🏛️|The mayor works in the city hall.
 vote for|szavaz valakire|VÓT FOR|A2|🗳️|Who did you vote for?
 army|hadsereg|ÁRMI|A2|🪖|Her brother is in the army.
+country flag|nemzeti zászló|KANTRI FLEG|A1|🏳️|the country flag
+city|város|SZITI|A1|🏙️|the capital city
+people|emberek|PÍPL|A1|👥|the people of Hungary
+yes|igen|JESZ|A1|✅|Vote yes!
+no|nem|NÓ|A1|❌|Vote no!
+voter|szavazó|VÓTER|A1|🗳️|a young voter
+peace|béke|PÍSZ|A1|🕊️|We want peace.
+town|város|TAUN|A1|🏘️|my town
 `;

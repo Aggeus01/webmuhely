@@ -41,4 +41,14 @@ high and dry|cserben hagyva|HÁJ END DRÁJ|C1|🏜️|They left us high and dry.
 cut and dried|eldöntött, egyértelmű|KAT END DRÁJD|C1|✂️|The situation isn't cut and dried.
 spick and span|ragyogóan tiszta|SZPIK END SZPEN|C1|✨|The kitchen was spick and span.
 tooth and nail|foggal-körömmel|TÚTH END NÉJL|C1|🦷|They fought tooth and nail.
+mum and dad|anya és apa|MAM END DED|A1|👪|My mum and dad are at home.
+day and night|éjjel-nappal|DÉJ END NÁJT|A1|🌗|He works day and night.
+cats and dogs|kutyák és macskák|KETSZ END DOGZ|A1|🐱|I like cats and dogs.
+yes or no|igen vagy nem|JESZ OR NÓ|A1|❓|Answer yes or no.
+hot and cold|hideg-meleg|HOT END KÓLD|A1|🌡️|hot and cold water
+in and out|be és ki|IN END AUT|A1|🚪|People go in and out.
+bread and milk|kenyér és tej|BRED END MILK|A1|🥛|I buy bread and milk.
+left and right|balra és jobbra|LEFT END RÁJT|A1|↔️|Look left and right.
+big and small|nagy és kicsi|BIG END SZMÓL|A1|🐘|big and small animals
+tea or coffee|tea vagy kávé|TÍ OR KOFI|A1|☕|Tea or coffee?
 `;

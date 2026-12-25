@@ -41,4 +41,14 @@ caramelise|karamellizál|KERÖMÖLÁJZ|C1|🧅|Caramelise the onions slowly.
 poach|buggyant|PÓCS|C1|🥚|Poach the eggs for three minutes.
 infuse|beáztat, átitat|INFJÚZ|C1|🌿|Infuse the milk with vanilla.
 sear|kérgesre süt|SZÍR|C1|🥩|Sear the steak on both sides.
+egg|tojás|EG|A1|🥚|two eggs
+milk|tej|MILK|A1|🥛|a cup of milk
+sugar|cukor|SUGER|A1|🍬|a little sugar
+salt|só|SZÓLT|A1|🧂|a little salt
+water|víz|VÓTER|A1|💧|hot water
+cook|főz|KUK|A1|🍳|Cook for ten minutes.
+cut|vág|KAT|A1|🔪|Cut the bread.
+cake|torta|KÉJK|A1|🎂|a chocolate cake
+bread|kenyér|BRED|A1|🍞|white bread
+butter|vaj|BATER|A1|🧈|bread and butter
 `;

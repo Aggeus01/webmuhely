@@ -45,4 +45,13 @@ Let me run that past my supervisor.|Hadd egyeztessem a felettesemmel.|LET MÍ RA
 retention|ügyfélmegtartás|RITENSÖN|C1|🔒|She works in customer retention.
 resolution|megoldás|REZÖLÚSÖN|C1|✅|We're working towards a resolution.
 goodwill|jóindulat|GUDVIL|C1|🤲|We offered a refund as a gesture of goodwill.
+One moment, please.|Egy pillanat.|VAN MÓMÖNT PLÍZ|A1|⏳|One moment, please.
+Thank you for waiting.|Köszönöm, hogy várt.|THENK JU FOR VÉJTING|A1|🙏|Thank you for waiting.
+What's your name?|Mi a neve?|VOTSZ JOR NÉJM|A1|🏷️|What's your name, please?
+Is that all?|Ez minden?|IZ DZET ÓL|A1|❓|Anything else? Is that all?
+I can help you.|Tudok segíteni.|ÁJ KEN HELP JU|A1|👍|Don't worry, I can help you.
+Can you help me?|Tudna segíteni?|KEN JU HELP MÍ|A1|🙋|Excuse me, can you help me?
+Thank you very much.|Nagyon köszönöm.|THENK JU VERI MACS|A1|🙏|Thank you very much!
+Goodbye!|Viszontlátásra!|GUDBÁJ|A1|👋|Goodbye! See you soon.
+Please sit down.|Kérem, foglaljon helyet.|PLÍZ SZIT DAUN|A1|🪑|Please sit down.
 `;

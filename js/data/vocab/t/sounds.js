@@ -41,4 +41,13 @@ muffled|tompa|MAFLD|C1|🔇|We heard muffled voices.
 dissonance|disszonancia|DISZÖNÖNSZ|C1|🎵|a moment of dissonance
 clang|csörömpöl|KLENG|C1|🔔|The gate clanged shut.
 shrill|éles, fülsértő|SRIL|C1|📢|a shrill whistle
+music|zene|MJÚZIK|A1|🎶|I hear music.
+voice|hang (emberi)|VOJSZ|A1|🗣️|a nice voice
+dog|kutya|DOG|A1|🐕|The dog barks.
+bell|csengő|BEL|A1|🔔|The bell rings.
+phone|telefon|FÓN|A1|📱|The phone rings.
+cry|sír|KRÁJ|A1|😢|The baby cries.
+laugh|nevet|LÁF|A1|😂|We laugh a lot.
+listen|hallgat|LISZN|A1|👂|Listen!
+hear|hall|HÍR|A1|👂|I can hear you.
 `;

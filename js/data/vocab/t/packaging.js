@@ -48,4 +48,11 @@ upcycle|újrahasznosít (értékesebbé)|APSZÁJKL|C1|🔄|She upcycled the boxe
 single-use|egyszer használatos|SZINGL JÚSZ|C1|🚯|single-use plastics
 cushioning|párnázás|KUSÖNING|C1|📦|Add some cushioning to protect it.
 cellophane|celofán|SZELÖFÉJN|C1|🎁|flowers wrapped in cellophane
+cup|pohár|KAP|A1|🥤|a paper cup
+open|kinyit|ÓPÖN|A1|📦|Open the box.
+small|kicsi|SZMÓL|A1|📦|a small box
+big|nagy|BIG|A1|📦|a big bag
+small bag|kis zacskó|SZMÓL BEG|A1|🛍️|a small bag
+can of cola|kóla doboz|KEN OV KÓLÖ|A1|🥤|a can of cola
+cups|poharak|KAPSZ|A1|🥤|paper cups
 `;

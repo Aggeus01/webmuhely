@@ -41,4 +41,13 @@ And that was the last we saw of him.|És többé nem láttuk.|END DZET VOZ DZÖ 
 Come to think of it, ...|Ha jobban belegondolok ...|KAM TU THINK OV IT|C1|💭|Come to think of it, he did look nervous.
 Much to my surprise, ...|Nagy meglepetésemre ...|MACS TU MÁJ SZÖRPRÁJZ|C1|😲|Much to my surprise, she said yes.
 Before I knew it, ...|Mire észbe kaptam ...|BIFOR ÁJ NJÚ IT|C1|⏩|Before I knew it, it was midnight.
+Once upon a time, ...|Egyszer volt, hol nem volt ...|VANSZ ÖPON Ö TÁJM|A1|📖|Once upon a time, there was a king.
+One day, ...|Egy nap ...|VAN DÉJ|A1|📅|One day, a cat came to my house.
+Next, ...|Utána ...|NEKSZT|A1|➡️|Next, we went to the park.
+The end.|Vége.|DZI END|A1|🏁|And they lived happily. The end.
+Last week, ...|Múlt héten ...|LÁSZT VÍK|A1|📆|Last week, I went to London.
+Yesterday, ...|Tegnap ...|JESZTERDÉJ|A1|🕰️|Yesterday, I saw a big dog.
+And then ...|És aztán ...|END DZEN|A1|🔜|And then we went home.
+They lived happily ever after.|Boldogan éltek, míg meg nem haltak.|DZÉJ LIVD HEPILI EVER ÁFTER|A1|💕|They lived happily ever after.
+At night, ...|Éjszaka ...|ET NÁJT|A1|🌙|At night, I heard a noise.
 `;

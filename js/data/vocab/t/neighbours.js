@@ -61,4 +61,13 @@ boundary dispute|telekhatár-vita|BAUNDÖRI DISZPJÚT|C1|🚧|They had a boundar
 party wall|közös fal|PÁRTI VÓL|C1|🧱|We share a party wall.
 cordial|szívélyes|KORDIÖL|C1|🤝|We have cordial relations with them.
 intrusive|tolakodó|INTRÚSZIV|C1|👀|an intrusive neighbour
+door|ajtó|DOR|A1|🚪|next door
+house|ház|HAUSZ|A1|🏠|the house next door
+nice|kedves|NÁJSZ|A1|😊|My neighbours are nice.
+old|idős|ÓLD|A1|👵|an old lady
+cat|macska|KET|A1|🐈|their cat
+loud|hangos|LAUD|A1|🔊|They are loud.
+children|gyerekek|CSILDRÖN|A1|🧒|They have two children.
+street|utca|SZTRÍT|A1|🛣️|We live in the same street.
+hello|szia|HELÓ|A1|👋|Say hello to the neighbours.
 `;

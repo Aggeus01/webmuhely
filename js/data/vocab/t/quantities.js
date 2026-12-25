@@ -62,4 +62,9 @@ a myriad of|számtalan|Ö MIRIÖD OV|C1|✨|a myriad of stars
 a raft of|egy sor|Ö RÁFT OV|C1|📋|a raft of new measures
 an abundance of|bőség|ÖN ÖBANDÖNSZ OV|C1|🌾|an abundance of food
 a trickle of|csepegés, kevés|Ö TRIKL OV|C1|💧|a trickle of visitors
+a cup of tea|egy csésze tea|Ö KAP OV TÍ|A1|☕|A cup of tea, please.
+a lot|sok|Ö LOT|A1|💯|I eat a lot.
+two kilos|két kiló|TÚ KÍLÓZ|A1|⚖️|two kilos of apples
+some|néhány, egy kis|SZAM|A1|🍪|some biscuits
+any|bármennyi (kérdésben)|ENI|A1|❓|Have you got any milk?
 `;

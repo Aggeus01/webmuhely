@@ -46,4 +46,14 @@ naff|ciki, gagyi|NEF|C1|🙄|That jumper is a bit naff.
 cheeky|szemtelen|CSÍKI|C1|😜|a cheeky grin
 faff|szöszmötöl|FEF|C1|🌀|Stop faffing about!
 quango|félállami szerv|KVENGÓ|C1|🏛️|another government quango
+London|London|LANDÖN|A1|🇬🇧|the capital, London
+red bus|piros busz|RED BASZ|A1|🚌|a red bus in London
+the Queen|a királynő|DZÖ KVÍN|A1|👸|the Queen
+fish and chips|hal sült krumplival|FIS END CSIPSZ|A1|🐟|We eat fish and chips.
+rain|eső|RÉJN|A1|🌧️|It rains a lot.
+umbrella|esernyő|AMBRELÖ|A1|☂️|Take an umbrella.
+cup of tea|csésze tea|KAP OV TÍ|A1|☕|a nice cup of tea
+milk|tej|MILK|A1|🥛|tea with milk
+Christmas|karácsony|KRISZMÖSZ|A1|🎄|Christmas in England
+king|király|KING|A1|👑|the King
 `;

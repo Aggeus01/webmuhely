@@ -43,4 +43,12 @@ abattoir|vágóhíd|EBÖTVÁR|C1|🏭|The cattle were sent to the abattoir.
 threshing|cséplés|TRESING|C1|🌾|Threshing used to be done by hand.
 monoculture|monokultúra|MONÓKALCSER|C1|🌽|Monoculture harms the soil.
 agronomist|agronómus|ÖGRONÖMISZT|C1|👩‍🌾|An agronomist advised the farmers.
+dog|kutya|DOG|A1|🐕|The farm dog is friendly.
+duck|kacsa|DAK|A1|🦆|a white duck
+egg|tojás|EG|A1|🥚|fresh eggs
+milk|tej|MILK|A1|🥛|fresh milk
+apple|alma|EPL|A1|🍎|a red apple
+cat|macska|KET|A1|🐈|a farm cat
+rabbit|nyúl|REBIT|A1|🐇|a small rabbit
+farm|farm, tanya|FÁRM|A1|🚜|I live on a farm.
 `;

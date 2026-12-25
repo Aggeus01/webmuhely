@@ -42,4 +42,13 @@ tapered|elkeskenyedő|TÉJPERD|C1|📐|tapered trousers
 asymmetrical|aszimmetrikus|ÉJSZIMETRIKÖL|C1|⚖️|an asymmetrical haircut
 bulbous|hagymaszerű, gömbölyű|BALBÖSZ|C1|🧅|a bulbous nose
 angular|szögletes|ENGJULER|C1|📐|an angular face
+big|nagy|BIG|A1|🐘|a big circle
+small|kicsi|SZMÓL|A1|🐜|a small square
+long|hosszú|LONG|A1|📏|a long line
+short|rövid|SÓRT|A1|✂️|a short line
+line|vonal|LÁJN|A1|➖|Draw a line.
+star|csillag|SZTÁR|A1|⭐|a yellow star
+heart|szív|HÁRT|A1|❤️|Draw a heart.
+box|doboz|BOKSZ|A1|📦|a square box
+ball|labda|BÓL|A1|⚽|A ball is round.
 `;

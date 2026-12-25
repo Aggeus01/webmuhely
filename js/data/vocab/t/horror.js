@@ -41,4 +41,14 @@ wraith|kísértet|RÉJTH|C1|👻|A wraith appeared in the mist.
 ghoulish|morbid|GÚLIS|C1|💀|a ghoulish sense of humour
 uncanny|különös, hátborzongató|ANKENI|C1|🎭|She bears an uncanny resemblance to my mother.
 disembodied|testetlen|DISZIMBODID|C1|🗣️|We heard a disembodied voice.
+night|éjszaka|NÁJT|A1|🌙|a dark night
+cat|macska|KET|A1|🐈‍⬛|a black cat
+house|ház|HAUSZ|A1|🏚️|an old house
+door|ajtó|DOR|A1|🚪|The door opens.
+afraid|fél|ÖFRÉJD|A1|😨|I'm afraid.
+cold|hideg|KÓLD|A1|🥶|The room is cold.
+run|fut|RAN|A1|🏃|Run!
+bat|denevér|BET|A1|🦇|a black bat
+scared|megijedt|SZKERD|A1|😱|I'm scared!
+moon|hold|MÚN|A1|🌕|a full moon
 `;

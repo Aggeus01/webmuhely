@@ -41,4 +41,13 @@ We apologise for the delay.|Elnézést kérünk a késésért.|VÍ ÖPOLÖDZSÁJ
 This service is running late.|Ez a járat késik.|DZISZ SZÖRVISZ IZ RANING LÉJT|C1|⏰|This service is running fifteen minutes late.
 Passengers are advised to ...|Az utasokat kérjük, hogy ...|PESZINDZSERZ ÁR ÖDVÁJZD TU|C1|📢|Passengers are advised to keep their luggage with them.
 All change, please.|Mindenki szálljon át.|ÓL CSÉJNDZS PLÍZ|C1|🔄|This is the last stop. All change, please.
+train|vonat|TRÉJN|A1|🚆|The train is late.
+station|állomás|SZTÉJSÖN|A1|🚉|at the station
+seat|ülés|SZÍT|A1|💺|Is this your seat?
+late|késik|LÉJT|A1|⏰|The train is late.
+fast|gyors|FÁSZT|A1|💨|a fast train
+train ticket|vonatjegy|TRÉJN TIKIT|A1|🎫|a train ticket
+window seat|ablak melletti hely|VINDÓ SZÍT|A1|🪟|a window seat
+next stop|következő megálló|NEKSZT SZTOP|A1|🚏|Next stop: Vienna.
+slow|lassú|SZLÓ|A1|🐢|a slow train
 `;

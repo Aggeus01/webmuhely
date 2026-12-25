@@ -49,4 +49,12 @@ dalliance|kaland, flört|DELIÖNSZ|C1|💋|a brief dalliance
 betrothed|jegyes|BITRÓDZD|C1|💍|his betrothed
 swoon|elalél|SZVÚN|C1|😵|She swooned when he smiled.
 tryst|titkos randevú|TRISZT|C1|🌙|a secret tryst
+beautiful|gyönyörű|BJÚTIFUL|A1|✨|You're beautiful.
+dance|táncol|DÁNSZ|A1|💃|Dance with me.
+rose|rózsa|RÓZ|A1|🌹|a red rose
+dinner|vacsora|DINER|A1|🍽️|a romantic dinner
+happy|boldog|HEPI|A1|😀|We're very happy.
+nice|kedves|NÁJSZ|A1|😊|He's very nice.
+chocolate|csokoládé|CSOKLÖT|A1|🍫|a box of chocolates
+I love you.|Szeretlek.|ÁJ LAV JU|A1|❤️|I love you.
 `;

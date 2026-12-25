@@ -45,4 +45,14 @@ principal vs principle|igazgató/fő vs elv|PRINSZIPÖL VÖRSZÖSZ PRINSZIPL|C1|
 stationary vs stationery|álló vs írószer|SZTÉJSÖNERI VÖRSZÖSZ SZTÉJSÖNERI|C1|🚗|The car was stationary. Buy some stationery.
 discreet vs discrete|tapintatos vs különálló|DISZKRÍT VÖRSZÖSZ DISZKRÍT|C1|🤫|Be discreet. These are discrete categories.
 elicit vs illicit|kicsal vs tiltott|ILISZIT VÖRSZÖSZ ILISZIT|C1|🔍|The question elicited a reply. Illicit drugs were found.
+look / see|néz / lát|LUK / SZÍ|A1|👀|Look at me! I can see you.
+listen / hear|hallgat / hall|LISZN / HÍR|A1|👂|Listen! Can you hear it?
+say / tell|mond / elmond|SZÉJ / TEL|A1|🗣️|Say hello. Tell me your name.
+come / go|jön / megy|KAM / GÓ|A1|🚶|Come here! Go home!
+bring / take|hoz / visz|BRING / TÉJK|A1|🎁|Bring me a pen. Take this bag.
+do / make|csinál / készít|DÚ / MÉJK|A1|🔨|Do your homework. Make a cake.
+borrow / lend|kölcsönkér / kölcsönad|BOROU / LEND|A1|🤝|Can I borrow your pen? Can you lend me a pen?
+win / earn|nyer / keres (pénzt)|VIN / ÖRN|A1|🏆|I win the game. I earn money.
+lose / miss|elveszít / lekésik|LÚZ / MISZ|A1|😩|I lose my keys. I miss the bus.
+fun / funny|szórakoztató / vicces|FAN / FANI|A1|😄|The party is fun. The joke is funny.
 `;

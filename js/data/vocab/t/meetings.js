@@ -40,4 +40,14 @@ To play devil's advocate here ...|Hogy az ördög ügyvédje legyek ...|TU PLÉJ
 Are we all on the same page?|Mindannyian ugyanazt értjük?|ÁR VÍ ÓL ON DZÖ SZÉJM PÉJDZS|C1|📄|Before we move on, are we all on the same page?
 Let's put it to a vote.|Szavazzunk róla.|LETSZ PUT IT TU Ö VÓT|C1|🗳️|We can't agree. Let's put it to a vote.
 I'll defer to your expertise.|Elfogadom a szakértelmed.|ÁJL DIFÖR TU JOR EKSZPÖRTÍZ|C1|🎓|You know more about this. I'll defer to your expertise.
+Let's start.|Kezdjünk.|LETSZ SZTÁRT|A1|▶️|OK, let's start.
+I agree.|Egyetértek.|ÁJ ÖGRÍ|A1|👍|I agree with Anna.
+I don't agree.|Nem értek egyet.|ÁJ DÓNT ÖGRÍ|A1|👎|Sorry, I don't agree.
+Thank you, everyone.|Köszönöm mindenkinek.|THENK JU EVRIVAN|A1|🙏|Thank you, everyone. See you next week.
+Can you repeat that?|Megismételnéd?|KEN JU RIPÍT DZET|A1|🔁|Sorry, can you repeat that?
+Next, please.|A következőt.|NEKSZT PLÍZ|A1|➡️|Thank you. Next, please.
+That's all for today.|Mára ennyi.|DZETSZ ÓL FOR TUDÉJ|A1|✅|That's all for today. Bye!
+Good morning.|Jó reggelt.|GUD MORNING|A1|🌅|Good morning, everyone.
+Sorry I'm late.|Bocs a késésért.|SZORI ÁJM LÉJT|A1|⏰|Sorry I'm late.
+Please sit down.|Kérem, üljenek le.|PLÍZ SZIT DAUN|A1|🪑|Please sit down.
 `;

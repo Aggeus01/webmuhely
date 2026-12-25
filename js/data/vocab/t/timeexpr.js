@@ -60,4 +60,23 @@ ere long|hamarosan|ER LONG|C1|⏳|Ere long, the war was over.
 bygone|letűnt|BÁJGON|C1|🕰️|a bygone era
 latterly|újabban|LETERLI|C1|📅|Latterly, he worked from home.
 anon|nemsokára|ÖNON|C1|⏳|See you anon.
+now|most|NAU|A1|⏱️|I'm busy now.
+later|később|LÉJTER|A1|🔜|See you later.
+every day|minden nap|EVRI DÉJ|A1|📅|I study every day.
+in the morning|reggel|IN DZÖ MORNING|A1|🌅|I run in the morning.
+in the evening|este|IN DZI ÍVNING|A1|🌆|I read in the evening.
+at night|éjszaka|ET NÁJT|A1|🌙|I sleep at night.
+last week|múlt héten|LÁSZT VÍK|A1|📆|I was in Paris last week.
+next week|jövő héten|NEKSZT VÍK|A1|🗓️|See you next week.
+always|mindig|ÓLVÉJZ|A1|♾️|I always walk to school.
+never|soha|NEVER|A1|🚫|I never eat meat.
+this morning|ma reggel|DZISZ MORNING|A1|🌅|I saw her this morning.
+on Monday|hétfőn|ON MANDÉJ|A1|📅|See you on Monday.
+at five o'clock|ötkor|ET FÁJV ÖKLOK|A1|🕔|The film starts at five o'clock.
+every week|minden héten|EVRI VÍK|A1|🗓️|I swim every week.
+sometimes|néha|SZAMTÁJMZ|A1|🔁|I sometimes walk to work.
+often|gyakran|OFN|A1|🔂|I often read.
+usually|általában|JÚZSUÖLI|A1|📅|I usually get up at seven.
+midnight|éjfél|MIDNÁJT|A1|🕛|at midnight
+noon|dél|NÚN|A1|🕛|at noon
 `;

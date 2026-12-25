@@ -40,4 +40,15 @@ I'm walking on air.|A fellegekben járok.|ÁJM VÓKING ON ER|C1|☁️|I got the
 I'm at the end of my tether.|Már a végét járom.|ÁJM ET DZI END OV MÁJ TEDZER|C1|😫|The kids are screaming. I'm at the end of my tether.
 It makes my blood boil.|Felforr tőle a vérem.|IT MÉJKSZ MÁJ BLAD BOJL|C1|🌋|His arrogance makes my blood boil.
 I'm on tenterhooks.|Tűkön ülök.|ÁJM ON TENTERHUKSZ|C1|😬|I'm on tenterhooks waiting for the results.
+I'm hungry.|Éhes vagyok.|ÁJM HANGRI|A1|🍔|I'm hungry. Let's eat.
+I'm OK.|Jól vagyok.|ÁJM ÓKÉJ|A1|👌|Don't worry, I'm OK.
+I'm cold.|Fázom.|ÁJM KÓLD|A1|🥶|I'm cold. Close the window.
+I feel ill.|Rosszul érzem magam.|ÁJ FÍL IL|A1|🤒|I feel ill today.
+I'm fine.|Jól vagyok.|ÁJM FÁJN|A1|🙂|How are you? – I'm fine.
+I'm nervous.|Ideges vagyok.|ÁJM NÖRVÖSZ|A1|😬|I'm nervous. I have a test.
+I'm thirsty.|Szomjas vagyok.|ÁJM THÖRSZTI|A1|🥤|I'm thirsty. Can I have water?
+I'm hot.|Melegem van.|ÁJM HOT|A1|🥵|I'm hot. Open the window.
+I'm sleepy.|Álmos vagyok.|ÁJM SZLÍPI|A1|😴|I'm sleepy. Good night.
+I'm sick.|Beteg vagyok.|ÁJM SZIK|A1|🤒|I'm sick today.
+I'm great!|Remekül vagyok!|ÁJM GRÉJT|A1|🌟|How are you? – I'm great!
 `;

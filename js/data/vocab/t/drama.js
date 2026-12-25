@@ -49,4 +49,14 @@ sister|lánytestvér|SZISZTER|A2|👭|She hated her sister.
 vendetta|vérbosszú|VENDETÖ|C1|🗡️|The two families had a long vendetta.
 machinations|mesterkedések|MEKINÉJSÖNZ|C1|♟️|Her machinations ruined his career.
 duplicitous|kétszínű|DJUPLISZITÖSZ|C1|🎭|He was duplicitous and cruel.
+mother|anya|MADZER|A1|👩|her mother
+father|apa|FÁDZER|A1|👨|his father
+son|fiú (gyermek)|SZAN|A1|👦|their son
+money|pénz|MANI|A1|💰|He wants the money.
+sad|szomorú|SZED|A1|😢|She is very sad.
+brother|fiútestvér|BRADZER|A1|👦|her brother
+baby|kisbaba|BÉJBI|A1|👶|a secret baby
+house|ház|HAUSZ|A1|🏠|a big house
+girl|lány|GÖRL|A1|👧|a poor girl
+lies|hazugságok|LÁJZ|A1|🤥|so many lies
 `;

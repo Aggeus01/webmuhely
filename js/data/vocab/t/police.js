@@ -42,4 +42,14 @@ forensic|törvényszéki|FÖRENZIK|C1|🧪|forensic evidence
 ombudsman|ombudsman|OMBUDZMÖN|C1|⚖️|She complained to the police ombudsman.
 manhunt|hajtóvadászat|MENHANT|C1|🔦|A manhunt is under way.
 deterrent|elrettentő eszköz|DITERÖNT|C1|🚫|Cameras act as a deterrent.
+police|rendőrség|PÖLÍSZ|A1|👮|Call the police!
+car|autó|KÁR|A1|🚓|a police car
+help|segítség|HELP|A1|🆘|Help!
+stop|megáll|SZTOP|A1|✋|Stop!
+bag|táska|BEG|A1|👜|My bag is gone.
+name|név|NÉJM|A1|🏷️|What's your name?
+phone|telefon|FÓN|A1|📱|My phone is lost.
+man|férfi|MEN|A1|👨|a tall man
+night|éjszaka|NÁJT|A1|🌙|last night
+station|állomás, őrs|SZTÉJSÖN|A1|🏢|the police station
 `;

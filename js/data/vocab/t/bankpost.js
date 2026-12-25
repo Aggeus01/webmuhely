@@ -52,4 +52,13 @@ remit|átutal|RIMIT|C1|💸|Please remit payment within 30 days.
 solvent|fizetőképes|SZOLVÖNT|C1|💰|The company is still solvent.
 escrow|letét|ESZKRÓ|C1|🔒|The money is held in escrow.
 underwrite|garanciát vállal|ANDERRÁJT|C1|✍️|The bank agreed to underwrite the loan.
+money|pénz|MANI|A1|💰|I need money.
+card|kártya|KÁRD|A1|💳|Can I pay by card?
+post office|posta|PÓSZT OFISZ|A1|📮|The post office is open.
+send|küld|SZEND|A1|📤|I send a letter.
+pay|fizet|PÉJ|A1|💵|I pay with cash.
+cash|készpénz|KES|A1|💶|I have no cash.
+address|cím|ÖDRESZ|A1|🏠|What's your address?
+open|nyitva|ÓPÖN|A1|🔓|The bank is open.
+pound|font (pénz)|PAUND|A1|💷|ten pounds
 `;

@@ -46,4 +46,14 @@ flotsam|uszadék|FLOTSZÖM|C1|🪵|The beach was covered in flotsam.
 bask|sütkérezik|BÁSZK|C1|🦎|The seals were basking in the sun.
 surf|hullámzás, tajték|SZÖRF|C1|🏄|We listened to the sound of the surf.
 estuarine|torkolati|ESZCSUÖRÁJN|C1|🌊|estuarine birds
+sea|tenger|SZÍ|A1|🌊|The sea is blue.
+sand|homok|SZEND|A1|🏖️|The sand is hot.
+sun|nap|SZAN|A1|☀️|The sun is hot.
+swim|úszik|SZVIM|A1|🏊|I swim in the sea.
+hot|forró|HOT|A1|🥵|It's very hot today.
+hat|kalap|HET|A1|👒|Wear a hat.
+ball|labda|BÓL|A1|⚽|Let's play with a ball.
+ice cream|fagyi|ÁJSZ KRÍM|A1|🍦|I want an ice cream.
+water|víz|VÓTER|A1|💧|The water is cold.
+towel|törölköző|TAUÖL|A1|🏖️|Where's my towel?
 `;

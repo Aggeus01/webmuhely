@@ -53,4 +53,12 @@ We missed our connection.|Lekéstük a csatlakozást.|VÍ MISZT AUER KÖNEKSÖN|
 I'd like to file a complaint.|Panaszt szeretnék tenni.|ÁJD LÁJK TU FÁJL Ö KÖMPLÉJNT|C1|📝|I'd like to file a complaint about the hotel.
 Our booking seems to have been lost.|Úgy tűnik, elveszett a foglalásunk.|AUER BUKING SZÍMZ TU HEV BÍN LOSZT|C1|❓|Our booking seems to have been lost.
 I'm entitled to compensation.|Kártérítés jár nekem.|ÁJM INTÁJTLD TU KOMPÖNSZÉJSÖN|C1|💶|Under EU rules, I'm entitled to compensation.
+I'm lost.|Eltévedtem.|ÁJM LOSZT|A1|🧭|Excuse me, I'm lost.
+Where is my bag?|Hol a táskám?|VER IZ MÁJ BEG|A1|👜|Where is my bag?
+I need help.|Segítség kell.|ÁJ NÍD HELP|A1|🆘|Please, I need help.
+The bus is late.|Késik a busz.|DZÖ BASZ IZ LÉJT|A1|🚌|The bus is late again.
+I'm ill.|Beteg vagyok.|ÁJM IL|A1|🤒|I'm ill. I need a doctor.
+Where is the hotel?|Hol van a szálloda?|VER IZ DZÖ HÓTEL|A1|🏨|Excuse me, where is the hotel?
+I don't understand.|Nem értem.|ÁJ DÓNT ANDERSZTEND|A1|🤷|Sorry, I don't understand.
+Speak slowly, please.|Lassabban, kérem.|SZPÍK SZLÓLI PLÍZ|A1|🐢|Speak slowly, please.
 `;

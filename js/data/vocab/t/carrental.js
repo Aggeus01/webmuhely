@@ -52,4 +52,14 @@ mileage cap|kilométerkorlát|MÁJLIDZS KEP|C1|🛣️|There's a mileage cap of 
 telematics|telematika|TELIMETIKSZ|C1|📡|The car has telematics to track driving.
 chauffeur-driven|sofőrrel bérelt|SÓFER DRIVÖN|C1|🚘|a chauffeur-driven car
 handover|átadás|HENDÓVER|C1|🔑|The car handover took ten minutes.
+drive|vezet|DRÁJV|A1|🚗|I can drive.
+day|nap|DÉJ|A1|📅|It's 40 euros a day.
+big|nagy|BIG|A1|🚙|We want a big car.
+small|kicsi|SZMÓL|A1|🚗|a small car
+red|piros|RED|A1|🔴|The red car is mine.
+door|ajtó|DOR|A1|🚪|Close the door.
+pay|fizet|PÉJ|A1|💳|Can I pay by card?
+name|név|NÉJM|A1|🏷️|What's your name?
+blue|kék|BLÚ|A1|🔵|a blue car
+seat|ülés|SZÍT|A1|💺|a baby seat
 `;

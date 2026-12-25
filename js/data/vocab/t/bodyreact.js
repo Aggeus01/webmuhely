@@ -47,4 +47,14 @@ grimace|grimaszol|GRIMÖSZ|C1|😖|He grimaced as he drank the medicine.
 cringe|feszeng, szégyenkezik|KRINDZS|C1|😬|I cringe when I see my old photos.
 squint|hunyorít|SZKVINT|C1|🤨|She squinted in the bright sun.
 shudder|borzong|SADER|C1|😖|I shudder to think what might happen.
+sleep|alszik|SZLÍP|A1|😴|I sleep eight hours.
+eat|eszik|ÍT|A1|🍽️|I eat breakfast.
+drink|iszik|DRINK|A1|🥤|I drink water.
+hot|melege van|HOT|A1|🥵|I'm hot.
+cold|fázik|KÓLD|A1|🥶|I'm cold.
+hungry|éhes|HANGRI|A1|🍔|I'm hungry.
+thirsty|szomjas|THÖRSZTI|A1|🥤|I'm thirsty.
+tired|fáradt|TÁJERD|A1|😩|I'm tired.
+ill|beteg|IL|A1|🤒|I feel ill.
+happy|boldog|HEPI|A1|😀|I'm happy today.
 `;

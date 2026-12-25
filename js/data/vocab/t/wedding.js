@@ -44,4 +44,13 @@ nuptial|menyegzői|NAPSÖL|C1|💒|the nuptial ceremony
 newlywed|ifjú házas|NJÚLIVED|C1|💑|a newlywed couple
 bigamy|bigámia|BIGÖMI|C1|⚖️|Bigamy is illegal.
 fiancée|menyasszony (jegyes)|FIÁNSZÉJ|C1|💍|his fiancée
+love|szerelem|LAV|A1|❤️|true love
+happy|boldog|HEPI|A1|😀|a happy day
+flowers|virágok|FLAUERZ|A1|💐|beautiful flowers
+music|zene|MJÚZIK|A1|🎶|wedding music
+white|fehér|VÁJT|A1|⚪|a white dress
+dance|táncol|DÁNSZ|A1|💃|We dance all night.
+church|templom|CSÖRCS|A1|⛪|in a church
+family|család|FEMILI|A1|👪|all the family
+kiss|csók|KISZ|A1|💋|a kiss
 `;

@@ -255,4 +255,7 @@ tell off|leszid|TEL OF|B2|😡|Mum told me off for being late.
 throw up|hány|SZRÓ AP|B1|🤢|The baby threw up on the sofa.
 try out|kipróbál|TRÁJ AUT|B1|🧪|Try out the bike before you buy it.
 watch out|vigyázz!|VOCS AUT|B1|⚠️|Watch out! The floor is wet.
+sit up|felül|SZIT AP|A1|🛏️|Sit up, please.
+go home|hazamegy|GÓ HÓM|A1|🏠|I go home at five.
+get dressed|felöltözik|GET DRESZT|A1|👕|Get dressed, please.
 `;

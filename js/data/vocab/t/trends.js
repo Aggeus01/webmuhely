@@ -54,4 +54,14 @@ burgeoning|virágzó, növekvő|BÖRDZSÖNING|C1|🌱|a burgeoning market
 spike|kiugrás|SZPÁJK|C1|📈|a spike in prices
 nosedive|zuhan|NÓZDÁJV|C1|📉|Sales took a nosedive.
 exponential|exponenciális|EKSZPÖNENSÖL|C1|🚀|exponential growth
+up|fel|AP|A1|⬆️|Prices go up.
+down|le|DAUN|A1|⬇️|Prices go down.
+big|nagy|BIG|A1|📊|a big change
+small|kicsi|SZMÓL|A1|📉|a small change
+many|sok|MENI|A1|👥|many people
+few|kevés|FJÚ|A1|🤏|few people
+new|új|NJÚ|A1|✨|new phones
+year|év|JÍR|A1|📅|every year
+more and more|egyre több|MÓR END MÓR|A1|📈|more and more people
+first|első|FÖRSZT|A1|🥇|first place
 `;

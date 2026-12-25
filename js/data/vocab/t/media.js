@@ -80,4 +80,14 @@ paywall|fizetőfal|PÉJVÓL|C1|💳|The article is behind a paywall.
 go to print|nyomdába kerül|GÓ TU PRINT|C1|🖨️|The paper goes to print at midnight.
 viewer ratings|nézettség|VJÚER RÉJTINGZ|B2|📊|High viewer ratings.
 op-ed|véleménycikk|OP ED|C1|📰|She wrote an op-ed in the Times.
+photo|fénykép|FÓTÓ|A1|📷|a photo in the newspaper
+phone|telefon|FÓN|A1|📱|news on my phone
+read|olvas|RÍD|A1|📖|I read the news.
+watch|néz|VOCS|A1|👀|I watch the news.
+film|film|FILM|A1|🎬|a film on TV
+radio show|rádióműsor|RÉJDIÓ SÓ|A1|📻|a radio show
+TV show|tévéműsor|TÍ VÍ SÓ|A1|📺|my favourite TV show
+programme|műsor|PRÓGREM|A1|📺|a TV programme
+website|weboldal|VEBSZÁJT|A1|🌐|a news website
+video|videó|VIDIÓ|A1|🎥|a news video
 `;

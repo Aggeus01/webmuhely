@@ -56,4 +56,8 @@ Could you order one in for me?|Rendelnének nekem egyet?|KUD JU ORDER VAN IN FOR
 I'm afraid it's faulty.|Sajnos hibás.|ÁJM ÖFRÉJD ITSZ FÓLTI|C1|⚠️|I bought this yesterday. I'm afraid it's faulty.
 I was led to believe ...|Úgy tájékoztattak, hogy ...|ÁJ VOZ LED TU BILÍV|C1|🤨|I was led to believe it was waterproof.
 Do you have a loyalty scheme?|Van hűségprogramjuk?|DU JU HEV Ö LOJÖLTI SZKÍM|C1|💳|Do you have a loyalty scheme?
+How much is it?|Mennyibe kerül?|HAU MACS IZ IT|A1|💲|How much is this bag?
+Do you have a bag?|Van zacskója?|DU JU HEV Ö BEG|A1|🛍️|Do you have a bag, please?
+I'm just looking.|Csak nézelődöm.|ÁJM DZSASZT LUKING|A1|👀|No thanks, I'm just looking.
+Where is the milk?|Hol van a tej?|VER IZ DZÖ MILK|A1|🥛|Excuse me, where is the milk?
 `;

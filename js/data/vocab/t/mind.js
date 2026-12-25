@@ -63,4 +63,6 @@ cognition|megismerés, kogníció|KOGNISÖN|C1|🧠|Sleep improves cognition.
 subconscious|tudatalatti|SZABKONSÖSZ|C1|💭|It's in your subconscious.
 introspection|önvizsgálat|INTRÖSZPEKSÖN|C1|🪞|a moment of introspection
 cogitate|elmélkedik|KODZSITÉJT|C1|🤔|He cogitated on the problem.
+happy|boldog|HEPI|A1|😀|a happy mind
+sleep|alszik|SZLÍP|A1|😴|I sleep well.
 `;

@@ -42,4 +42,12 @@ I'll turn a blind eye this time.|Ezúttal szemet hunyok felette.|ÁJL TÖRN Ö B
 Strictly prohibited.|Szigorúan tilos.|SZTRIKTLI PRÖHIBITID|C1|⛔|Smoking is strictly prohibited.
 Subject to approval.|Jóváhagyás függvényében.|SZABDZSEKT TU ÖPRÚVÖL|C1|📋|All changes are subject to approval.
 I'd sooner you didn't.|Jobb szeretném, ha nem tennéd.|ÁJD SZÚNER JU DIDNT|C1|🙅|Can I borrow your car? – I'd sooner you didn't.
+Can I go?|Mehetek?|KEN ÁJ GÓ|A1|🚪|Can I go to the toilet?
+Can I come in?|Bejöhetek?|KEN ÁJ KAM IN|A1|🙋|Can I come in?
+Yes, of course.|Igen, persze.|JESZ OV KORSZ|A1|👍|Can I sit here? – Yes, of course.
+No, sorry.|Nem, bocs.|NÓ SZORI|A1|👎|Can I use your phone? – No, sorry.
+Can I open the window?|Kinyithatom az ablakot?|KEN ÁJ ÓPÖN DZÖ VINDÓ|A1|🪟|It's hot. Can I open the window?
+Sure!|Persze!|SÚR|A1|😊|Can I have one? – Sure!
+Can I have one?|Kaphatok egyet?|KEN ÁJ HEV VAN|A1|🍪|Can I have one, please?
+Can I help?|Segíthetek?|KEN ÁJ HELP|A1|🙋|Can I help?
 `;

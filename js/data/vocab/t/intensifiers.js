@@ -40,4 +40,14 @@ really bad|nagyon rossz|RÍLI BED|A2|👎|The film was really bad.
 utterly exhausted|teljesen kimerült|ATERLI IGZÓSZTID|B2|😩|After the race I was utterly exhausted.
 deeply moved|mélyen meghatódott|DÍPLI MÚVD|B2|🥹|We were deeply moved by the film.
 abjectly miserable|végtelenül nyomorult|EBDZSEKTLI MIZÖRÖBL|C1|😞|He was abjectly miserable after the break-up.
+very|nagyon|VERI|A1|➕|very nice
+really|igazán|RÍLI|A1|👍|really good
+so|annyira|SZÓ|A1|😍|It's so beautiful!
+too|túl|TÚ|A1|⬆️|It's too hot.
+quite|elég|KVÁJT|A1|🙂|It's quite good.
+very much|nagyon (igével)|VERI MACS|A1|❤️|Thank you very much.
+a little|egy kicsit|Ö LITL|A1|🤏|I'm a little tired.
+super|szuper|SZÚPER|A1|🦸|super nice
+so good|olyan jó|SZÓ GUD|A1|😋|It's so good!
+very big|nagyon nagy|VERI BIG|A1|🐘|It's very big.
 `;

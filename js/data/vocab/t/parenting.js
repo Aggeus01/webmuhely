@@ -46,4 +46,14 @@ permissive|engedékeny|PÖRMISZIV|C1|🙌|permissive parenting
 nurture|nevel, gondoz|NÖRCSER|C1|🌱|nature versus nurture
 mollycoddle|elkényeztet|MOLIKODL|C1|🧸|Don't mollycoddle him.
 rear|felnevel|RÍR|C1|👶|They reared five children.
+mother|anya|MADZER|A1|👩|a good mother
+father|apa|FÁDZER|A1|👨|a good father
+son|fia vkinek|SZAN|A1|👦|my son
+daughter|lánya vkinek|DÓTER|A1|👧|my daughter
+play|játszik|PLÉJ|A1|🧸|We play together.
+love|szeret|LAV|A1|❤️|I love my children.
+school|iskola|SZKÚL|A1|🏫|Take them to school.
+bath|fürdetés|BÁTH|A1|🛁|bath time
+bed|ágy|BED|A1|🛏️|Go to bed!
+kids|gyerekek|KIDZ|A1|🧒|my kids
 `;

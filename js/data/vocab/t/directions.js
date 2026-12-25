@@ -62,4 +62,8 @@ It's on the outskirts of town.|A város szélén van.|ITSZ ON DZI AUTSZKÖRTSZ O
 Take the slip road.|Hajts fel a felhajtóra.|TÉJK DZÖ SZLIP RÓD|C1|🛣️|Take the slip road onto the motorway.
 It's a bit of a maze.|Elég nagy labirintus.|ITSZ Ö BIT OV Ö MÉJZ|C1|🌀|The old town is a bit of a maze.
 I'm hopeless with directions.|Reménytelen vagyok tájékozódásban.|ÁJM HÓPLESZ VIDZ DIREKSÖNZ|C1|🤷|Sorry, I'm hopeless with directions.
+It's near here.|Közel van.|ITSZ NÍR HÍR|A1|📍|The station? It's near here.
+Where is the station?|Hol van az állomás?|VER IZ DZÖ SZTÉJSÖN|A1|🚉|Excuse me, where is the station?
+It's on the left.|Bal oldalon van.|ITSZ ON DZÖ LEFT|A1|👈|The bank? It's on the left.
+next to|mellett|NEKSZT TU|A1|↔️|The shop is next to the bank.
 `;

@@ -45,4 +45,10 @@ Talk about bad timing!|Ez aztán a rossz időzítés!|TÓK ÖBAUT BED TÁJMING|C
 That's music to my ears.|Ez zene füleimnek.|DZETSZ MJÚZIK TU MÁJ ÍRZ|C1|🎶|A pay rise? That's music to my ears.
 Spare me the details.|Kímélj meg a részletektől.|SZPER MÍ DZÖ DÍTÉJLZ|C1|🙉|Your operation? Spare me the details!
 What a turn-up for the books!|Ki gondolta volna!|VOT Ö TÖRN AP FOR DZÖ BUKSZ|C1|📚|Hungary won? What a turn-up for the books!
+OK!|Oké!|ÓKÉJ|A1|👌|OK! Let's go.
+Yes!|Igen!|JESZ|A1|🙌|We won? Yes!
+No!|Ne!|NÓ|A1|😱|No! My phone!
+Oh dear!|Jaj!|Ó DÍR|A1|😟|Oh dear! Are you OK?
+Nice!|Szuper!|NÁJSZ|A1|😊|A new bike? Nice!
+Thank you!|Köszönöm!|THENK JU|A1|🙏|For me? Thank you!
 `;

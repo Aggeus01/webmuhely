@@ -49,4 +49,14 @@ expectorant|köptető|IKSZPEKTÖRÖNT|C1|🍯|a cough expectorant
 efficacy|hatásosság|EFIKÖSZI|C1|📈|The efficacy of the drug was proven.
 dosage form|gyógyszerforma|DÓSZIDZS FORM|C1|💊|Tablets are a common dosage form.
 interaction|kölcsönhatás|INTERÖKSÖN|C1|⚠️|Check for drug interactions.
+pill|tabletta|PIL|A1|💊|Take one pill.
+water|víz|VÓTER|A1|💧|with water
+ill|beteg|IL|A1|🤒|I'm ill.
+cold|nátha|KÓLD|A1|🤧|I have a cold.
+day|nap|DÉJ|A1|📅|three times a day
+open|nyitva|ÓPÖN|A1|🔓|The pharmacy is open.
+child|gyerek|CSÁJLD|A1|🧒|for children
+help|segít|HELP|A1|🤝|Can you help me?
+cream for skin|bőrkrém|KRÍM FOR SZKIN|A1|🧴|cream for dry skin
+sick|beteg|SZIK|A1|🤒|I feel sick.
 `;

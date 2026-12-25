@@ -64,4 +64,12 @@ backlog|hátralék, elmaradás|BEKLOG|C1|📚|There's a huge backlog of applicat
 jurisdiction|illetékesség|DZSURISZDIKSÖN|C1|⚖️|That's outside our jurisdiction.
 paper trail|írásos nyom|PÉJPER TRÉJL|C1|📄|Keep a paper trail of everything.
 rubber-stamp|jóváhagy (gépiesen)|RABER SZTEMP|C1|🔖|The board just rubber-stamped it.
+name|név|NÉJM|A1|🏷️|Write your name.
+date|dátum|DÉJT|A1|📅|Write the date.
+photo|fénykép|FÓTÓ|A1|📷|Bring a photo.
+pen|toll|PEN|A1|🖊️|Use a black pen.
+age|kor|ÉJDZS|A1|🎂|your age
+phone number|telefonszám|FÓN NAMBER|A1|📞|your phone number
+sign here|itt írja alá|SZÁJN HÍR|A1|✍️|Please sign here.
+paper|papír|PÉJPER|A1|📄|Here is the paper.
 `;

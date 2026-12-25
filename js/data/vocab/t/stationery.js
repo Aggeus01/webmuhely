@@ -53,4 +53,8 @@ parchment|pergamen|PÁRCSMÖNT|C1|📜|a scroll of parchment
 stencil|sablon|SZTENSZL|C1|🎨|Paint the letters with a stencil.
 blotting paper|itatós|BLOTING PÉJPER|C1|🧻|Dry the ink with blotting paper.
 dossier|dosszié|DOSZIÉJ|C1|📁|a thick dossier
+blue pen|kék toll|BLÚ PEN|A1|🖊️|a blue pen
+red pen|piros toll|RED PEN|A1|🖍️|a red pen
+desk|íróasztal|DESZK|A1|🗄️|my desk
+notepad|jegyzettömb|NÓTPED|A1|🗒️|a small notepad
 `;

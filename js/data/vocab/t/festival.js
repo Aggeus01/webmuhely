@@ -48,4 +48,14 @@ busker|utcazenész|BASZKER|C1|🎻|A busker was playing outside the gates.
 euphoric|eufórikus|JUFORIK|C1|🤩|The crowd was euphoric.
 throng|tömeg, tolong|TRONG|C1|👥|Thousands thronged the streets.
 merriment|vidámság|MERIMÖNT|C1|🎉|The streets were full of merriment.
+summer|nyár|SZAMER|A1|☀️|a summer festival
+fun|szórakozás|FAN|A1|🎉|It's fun!
+people|emberek|PÍPL|A1|👥|a lot of people
+food|étel|FÚD|A1|🌭|street food
+friends|barátok|FRENDZ|A1|👫|I go with my friends.
+sing|énekel|SZING|A1|🎤|We sing together.
+night|éjszaka|NÁJT|A1|🌙|all night
+loud|hangos|LAUD|A1|🔊|It's very loud.
+party|buli|PÁRTI|A1|🎉|a big party
+happy|boldog|HEPI|A1|😀|happy people
 `;

@@ -53,4 +53,14 @@ overhaul|nagyjavítás|ÓVERHÓL|C1|🔧|The engine needs a complete overhaul.
 axle|tengely|EKSZL|C1|🛞|The rear axle is broken.
 bearing|csapágy|BERING|C1|⚙️|A wheel bearing is worn.
 torque|forgatónyomaték|TORK|C1|⚙️|The engine has a lot of torque.
+red|piros|RED|A1|🔴|a red car
+light|lámpa|LÁJT|A1|💡|The light doesn't work.
+door|ajtó|DOR|A1|🚪|The car door is broken.
+key|kulcs|KÍ|A1|🔑|Here's the car key.
+water|víz|VÓTER|A1|💧|Put water in the car.
+help|segítség|HELP|A1|🆘|I need help with my car.
+old|régi|ÓLD|A1|🚗|an old car
+new|új|NJÚ|A1|✨|new tyres
+tyres|gumik|TÁJERZ|A1|🛞|new tyres
+fast|gyors|FÁSZT|A1|💨|a fast car
 `;

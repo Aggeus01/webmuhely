@@ -46,4 +46,14 @@ greenwashing|zöldre mosás|GRÍNVOSING|C1|🍃|Critics accused the company of g
 ubiquity|mindenütt jelenlét|JUBIKVITI|C1|📺|The ubiquity of adverts is exhausting.
 demographic|célcsoport|DEMÖGREFIK|C1|👥|The ad targets a younger demographic.
 saturation|telítettség|SZECSÖRÉJSÖN|C1|📺|Market saturation makes advertising harder.
+buy|vesz|BÁJ|A1|🛒|Buy one, get one free!
+new|új|NJÚ|A1|✨|Try our new phone!
+best|legjobb|BESZT|A1|🏆|The best pizza in town!
+price|ár|PRÁJSZ|A1|🏷️|Look at the price.
+shop|bolt|SOP|A1|🏪|Come to our shop.
+TV|tévé|TÍ VÍ|A1|📺|I saw it on TV.
+radio|rádió|RÉJDIÓ|A1|📻|an advert on the radio
+picture|kép|PIKCSER|A1|🖼️|a picture of a car
+sign|tábla, felirat|SZÁJN|A1|🪧|a big sign
+happy|boldog|HEPI|A1|😀|Happy customers!
 `;

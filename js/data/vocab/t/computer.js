@@ -48,4 +48,9 @@ glitchy|hibás, akadozó|GLICSI|C1|👾|The new app is a bit glitchy.
 obsolete|elavult|OBSZÖLÍT|C1|📼|This software is obsolete.
 cloud computing|felhőalapú számítástechnika|KLAUD KÖMPJÚTING|C1|☁️|Cloud computing is cheaper for small firms.
 compatibility|kompatibilitás|KÖMPETIBILITI|C1|🔌|Check the compatibility before you buy.
+computer|számítógép|KÖMPJÚTER|A1|💻|I use my computer.
+game|játék|GÉJM|A1|🎮|a computer game
+email|e-mail|ÍMÉJL|A1|📧|I write an email.
+open|megnyit|ÓPÖN|A1|📂|Open the file.
+password|jelszó|PÁSZVÖRD|A1|🔑|What's your password?
 `;

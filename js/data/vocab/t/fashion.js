@@ -47,4 +47,14 @@ garish|rikító|GERIS|C1|🌈|a garish shirt
 sartorial|öltözködési|SZÁRTÓRIÖL|C1|👔|his sartorial elegance
 frumpy|divatjamúlt, slampos|FRAMPI|C1|👗|I feel frumpy in this dress.
 ostentatious|hivalkodó|OSZTENTÉJSÖSZ|C1|💎|an ostentatious gold watch
+shirt|ing|SÖRT|A1|👔|a white shirt
+T-shirt|póló|TÍ SÖRT|A1|👕|a blue T-shirt
+shoes|cipő|SÚZ|A1|👟|new shoes
+hat|kalap|HET|A1|🎩|a black hat
+coat|kabát|KÓT|A1|🧥|a warm coat
+trousers|nadrág|TRAUZERZ|A1|👖|grey trousers
+bag|táska|BEG|A1|👜|a nice bag
+socks|zokni|SZOKSZ|A1|🧦|red socks
+nice|szép|NÁJSZ|A1|😊|a nice dress
+new|új|NJÚ|A1|✨|new clothes
 `;

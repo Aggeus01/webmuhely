@@ -55,4 +55,13 @@ What are the treatment options?|Milyen kezelési lehetőségek vannak?|VOT ÁR D
 Is it hereditary?|Örökletes?|IZ IT HIREDITERI|C1|🧬|Is this condition hereditary?
 contraindication|ellenjavallat|KONTRÖINDIKÉJSÖN|C1|⚠️|Pregnancy is a contraindication for this drug.
 remission|remisszió|RIMISÖN|C1|🌱|Her cancer is in remission.
+I'm ill.|Beteg vagyok.|ÁJM IL|A1|🤒|Doctor, I'm ill.
+I have a headache.|Fáj a fejem.|ÁJ HEV Ö HEDÉJK|A1|🤕|I have a headache.
+I have a cold.|Megfáztam.|ÁJ HEV Ö KÓLD|A1|🤧|I have a cold.
+My stomach hurts.|Fáj a hasam.|MÁJ SZTAMÖK HÖRTSZ|A1|🤢|My stomach hurts.
+I have a temperature.|Lázas vagyok.|ÁJ HEV Ö TEMPRÖCSER|A1|🌡️|I have a temperature.
+Where does it hurt?|Hol fáj?|VER DAZ IT HÖRT|A1|👆|Where does it hurt?
+Take this medicine.|Vedd be ezt a gyógyszert.|TÉJK DZISZ MEDSZIN|A1|💊|Take this medicine twice a day.
+Stay in bed.|Maradj ágyban.|SZTÉJ IN BED|A1|🛏️|Stay in bed for two days.
+I have a cough.|Köhögök.|ÁJ HEV Ö KOF|A1|😷|I have a cough.
 `;

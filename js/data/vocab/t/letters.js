@@ -70,4 +70,11 @@ I firmly believe that...|Szilárdan hiszem, hogy...|ÁJ FÖRMLI BILÍV DZET|B2|�
 I am writing in connection with ...|...kapcsán írok|ÁJ EM RÁJTING IN KÖNEKSÖN VIDZ|C1|✉️|I am writing in connection with your advertisement.
 I trust this finds you well.|Remélem, jól van.|ÁJ TRASZT DZISZ FÁJNDZ JU VEL|C1|🙂|Dear Mr Smith, I trust this finds you well.
 I remain, yours sincerely,|Maradok tisztelettel|ÁJ RIMÉJN JORZ SZINSZÍRLI|C1|✒️|I remain, yours sincerely, Anna Kovács
+Dear ...,|Kedves ...!|DÍR|A1|✉️|Dear Kate,
+Best wishes,|Üdvözlettel,|BESZT VISIZ|A1|💌|Best wishes, Anna
+See you soon,|Hamarosan találkozunk,|SZÍ JU SZÚN|A1|👋|See you soon, Kate
+Write soon!|Írj hamar!|RÁJT SZÚN|A1|✍️|Write soon!
+I'm fine, thanks.|Jól vagyok, köszönöm.|ÁJM FÁJN THENKSZ|A1|🙂|I'm fine, thanks.
+Hi!|Szia!|HÁJ|A1|👋|Hi! How are you?
+Bye!|Szia!|BÁJ|A1|👋|Bye! Write soon.
 `;

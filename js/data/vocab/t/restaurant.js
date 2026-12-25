@@ -61,4 +61,10 @@ I'm afraid this is overcooked.|Sajnos ez túl van sütve.|ÁJM ÖFRÉJD DZISZ IZ
 We'd like to see the dessert menu.|Megnéznénk a desszertlapot.|VÍD LÁJK TU SZÍ DZÖ DIZÖRT MENJÚ|C1|🍰|We'd like to see the dessert menu, please.
 Is there a service charge?|Van szervizdíj?|IZ DZER Ö SZÖRVISZ CSÁRDZS|C1|🧾|Is there a service charge included?
 Compliments to the chef!|Gratulálok a séfnek!|KOMPLIMÖNTSZ TU DZÖ SEF|C1|👨‍🍳|Delicious! Compliments to the chef!
+menu|étlap|MENJÚ|A1|📜|The menu, please.
+water|víz|VÓTER|A1|💧|A glass of water, please.
+soup|leves|SZÚP|A1|🍲|tomato soup
+chicken|csirke|CSIKIN|A1|🍗|chicken and rice
+fish|hal|FIS|A1|🐟|fish and chips
+bill|számla|BIL|A1|🧾|The bill, please.
 `;

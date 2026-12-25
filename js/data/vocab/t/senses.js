@@ -52,4 +52,10 @@ olfactory|szaglási|OLFEKTÖRI|C1|👃|the olfactory nerve
 tactile|tapintási|TEKTÁJL|C1|✋|a tactile experience
 auditory|hallási|ÓDITÖRI|C1|👂|auditory processing
 cacophony|kakofónia|KÖKOFÖNI|C1|📢|a cacophony of car horns
+eye|szem|ÁJ|A1|👁️|I see with my eyes.
+ear|fül|ÍR|A1|👂|I hear with my ears.
+nose|orr|NÓZ|A1|👃|I smell with my nose.
+hand|kéz|HEND|A1|✋|I touch with my hand.
+sweet|édes|SZVÍT|A1|🍬|It tastes sweet.
+hot|forró|HOT|A1|🔥|It feels hot.
 `;

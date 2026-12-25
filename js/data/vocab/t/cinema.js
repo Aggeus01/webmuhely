@@ -65,4 +65,8 @@ arthouse|művészfilm|ÁRTHAUSZ|C1|🎨|I prefer arthouse films.
 cameo|cameo, rövid szerep|KEMIÓ|C1|⭐|The director makes a cameo.
 typecast|beskatulyáz (szerepbe)|TÁJPKÁSZT|C1|🎭|He was typecast as a villain.
 flop|bukás|FLOP|C1|📉|The film was a box-office flop.
+watch|néz|VOCS|A1|👀|We watch a film.
+sad|szomorú|SZED|A1|😢|It's a sad film.
+big|nagy|BIG|A1|🎬|a big screen
+night|este|NÁJT|A1|🌙|a film night
 `;

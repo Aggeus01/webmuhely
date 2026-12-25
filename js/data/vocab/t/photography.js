@@ -46,4 +46,13 @@ backlit|háttérvilágítású|BEKLIT|C1|💡|a backlit portrait
 time-lapse|gyorsított felvétel|TÁJM LEPSZ|C1|⏱️|a time-lapse of the sunset
 grainy|szemcsés|GRÉJNI|C1|🌫️|a grainy old photo
 vignette|vinyetta|VINJET|C1|🖼️|Add a soft vignette.
+look|néz|LUK|A1|👀|Look at the camera.
+nice|szép|NÁJSZ|A1|😊|a nice photo
+happy|boldog|HEPI|A1|😀|a happy photo
+smiling|mosolygó|SZMÁJLING|A1|😁|a smiling face
+family photo|családi fotó|FEMILI FÓTÓ|A1|👪|a family photo
+happy face|boldog arc|HEPI FÉJSZ|A1|😀|a happy face
+colour|szín|KALÖR|A1|🌈|a colour photo
+zoom|nagyít|ZÚM|A1|🔍|Zoom in!
+flower|virág|FLAUER|A1|🌸|a photo of a flower
 `;

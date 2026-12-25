@@ -61,4 +61,11 @@ tutor group|osztályfőnöki csoport|TJÚTER GRÚP|C1|👥|We meet in our tutor 
 ofsted|iskolai felügyelet (UK)|OFSZTED|C1|📋|The school got a good Ofsted report.
 pupillage|tanoncidő|PJÚPILIDZS|C1|📚|She did her pupillage in London.
 headship|igazgatói poszt|HEDSIP|C1|🏫|She applied for the headship.
+class|osztály|KLÁSZ|A1|🏫|my class
+book|könyv|BUK|A1|📚|my English book
+pen|toll|PEN|A1|🖊️|a blue pen
+bag|táska|BEG|A1|🎒|my school bag
+friend|barát|FREND|A1|👫|my school friend
+maths|matek|METSZ|A1|➗|I like maths.
+desk|pad|DESZK|A1|🪑|my desk
 `;

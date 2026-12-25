@@ -48,4 +48,13 @@ freehold|tulajdonjog (teljes)|FRÍHÓLD|C1|🏡|They bought the freehold.
 leasehold|bérleti jog|LÍSZHÓLD|C1|📜|It's a leasehold flat.
 surveyor|felmérő|SZÖRVÉJER|C1|📋|The surveyor found subsidence.
 transient|átmeneti|TRENZIÖNT|C1|🧳|a transient population
+home|otthon|HÓM|A1|🏠|my new home
+bed|ágy|BED|A1|🛏️|a new bed
+box|doboz|BOKSZ|A1|📦|a big box
+new|új|NJÚ|A1|✨|a new flat
+big|nagy|BIG|A1|🏠|a big house
+small|kicsi|SZMÓL|A1|🏡|a small flat
+kitchen|konyha|KICSIN|A1|🍳|a new kitchen
+door|ajtó|DOR|A1|🚪|the front door
+chair|szék|CSER|A1|🪑|new chairs
 `;

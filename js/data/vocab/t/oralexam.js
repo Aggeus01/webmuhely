@@ -55,4 +55,13 @@ Let me put it another way.|Hadd fogalmazzam meg másként.|LET MÍ PUT IT ÖNADZ
 If I could just come in here ...|Ha szabad itt közbeszólnom ...|IF ÁJ KUD DZSASZT KAM IN HÍR|C1|✋|If I could just come in here, I disagree.
 It's a double-edged sword.|Kétélű fegyver.|ITSZ Ö DABL EDZSD SZÓRD|C1|🗡️|Social media is a double-edged sword.
 I'm of the opinion that ...|Az a véleményem, hogy ...|ÁJM OV DZI ÖPINJÖN DZET|C1|💬|I'm of the opinion that school starts too early.
+My name is ...|A nevem ...|MÁJ NÉJM IZ|A1|🏷️|My name is Anna.
+I'm from Hungary.|Magyarországról jöttem.|ÁJM FROM HANGÖRI|A1|🇭🇺|I'm from Hungary.
+I live in ...|... lakom.|ÁJ LIV IN|A1|🏠|I live in Szeged.
+I like ...|Szeretem ...|ÁJ LÁJK|A1|❤️|I like music and sport.
+Can you say that again?|Megismételné?|KEN JU SZÉJ DZET ÖGEN|A1|🔁|Sorry, can you say that again?
+I don't understand.|Nem értem.|ÁJ DÓNT ANDERSZTEND|A1|🤷|Sorry, I don't understand.
+In the picture, I can see ...|A képen látok ...|IN DZÖ PIKCSER ÁJ KEN SZÍ|A1|🖼️|In the picture, I can see a dog.
+I have a brother.|Van egy fiútestvérem.|ÁJ HEV Ö BRADZER|A1|👦|I have a brother and a sister.
+My hobby is ...|A hobbim ...|MÁJ HOBI IZ|A1|🎨|My hobby is reading.
 `;

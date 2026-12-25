@@ -40,4 +40,14 @@ concession|engedmény|KÖNSZESÖN|C1|🤝|Both sides made concessions.
 stalemate|patthelyzet|SZTÉJLMÉJT|C1|♟️|The talks ended in stalemate.
 ultimatum|ultimátum|ALTIMÉJTÖM|C1|⏰|They gave us an ultimatum.
 deal-breaker|alkut meghiúsító tényező|DÍL BRÉJKER|C1|🚫|The price is a deal-breaker.
+buy|vesz|BÁJ|A1|🛒|I want to buy it.
+yes|igen|JESZ|A1|👍|Yes, OK.
+no|nem|NÓ|A1|👎|No, it's too much.
+money|pénz|MANI|A1|💰|I don't have the money.
+cheap|olcsó|CSÍP|A1|💲|It's cheap.
+expensive|drága|IKSZPENSZIV|A1|💸|It's too expensive.
+OK|rendben|ÓKÉJ|A1|👌|OK, it's a deal.
+euros|euró|JÚRÓZ|A1|💶|fifty euros
+want|akar|VONT|A1|🙋|I want this one.
+price tag|árcédula|PRÁJSZ TEG|A1|🏷️|Look at the price tag.
 `;

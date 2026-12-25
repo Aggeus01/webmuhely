@@ -50,4 +50,12 @@ sub-zero|fagypont alatti|SZAB ZÍRÓ|C1|🥶|sub-zero temperatures
 frosty|fagyos|FROSZTI|C1|❄️|a frosty morning
 glacial|jeges|GLÉJSIÖL|C1|🧊|a glacial wind
 hibernal|téli|HÁJBÖRNÖL|C1|⛄|hibernal sleep
+ice|jég|ÁJSZ|A1|🧊|The lake is ice.
+white|fehér|VÁJT|A1|⚪|Everything is white.
+December|december|DISZEMBER|A1|📅|It's cold in December.
+warm|meleg|VORM|A1|🔥|a warm room
+cold hands|hideg kéz|KÓLD HENDZ|A1|🥶|I have cold hands.
+snowy|havas|SZNÓI|A1|❄️|a snowy day
+ice cold|jéghideg|ÁJSZ KÓLD|A1|🧊|ice cold water
+skiing|síelés|SZKÍING|A1|⛷️|I love skiing.
 `;
