@@ -62,4 +62,9 @@ black and blue|kék-zöld (ütéstől)|BLEK END BLÚ|B2|🤕|He was black and bl
 over and over|újra meg újra|ÓVER END ÓVER|B1|🔁|I read it over and over.
 rise and shine|kelj fel|RÁJZ END SÁJN|B1|🌅|Rise and shine! It's eight o'clock.
 peace and love|béke és szeretet|PÍSZ END LAV|A2|☮️|peace and love
+nice and easy|szép lassan|NÁJSZ END ÍZI|B1|🙂|Nice and easy, don't rush.
+rules and regulations|szabályok és előírások|RÚLZ END REGJULÉJSÖNZ|B2|📜|rules and regulations
+pick and choose|válogat|PIK END CSÚZ|B2|🍒|You can't pick and choose.
+sink or swim|vagy boldogul, vagy elbukik|SZINK OR SZVIM|C1|🏊|It's sink or swim.
+wait and see|majd meglátjuk|VÉJT END SZÍ|B1|⏳|We'll have to wait and see.
 `;

@@ -62,4 +62,8 @@ I'll send round the notes.|Körbeküldöm a jegyzeteket.|ÁJL SZEND RAUND DZÖ N
 Let's stick to the agenda.|Maradjunk a napirendnél.|LETSZ SZTIK TU DZI ÖDZSENDÖ|B2|📋|Let's stick to the agenda.
 Shall we vote on it?|Szavazzunk róla?|SEL VÍ VÓT ON IT|B1|🗳️|Shall we vote on it?
 I'll keep it brief.|Rövid leszek.|ÁJL KÍP IT BRÍF|B1|⏱️|I'll keep it brief.
+Let's schedule a follow-up.|Egyeztessünk egy újabb megbeszélést.|LETSZ SEDJÚL Ö FOLÓ AP|B2|📅|Let's schedule a follow-up next week.
+I'll take that on board.|Ezt figyelembe veszem.|ÁJL TÉJK DZET ON BORD|C1|🚢|Good point, I'll take that on board.
+Can you send me the slides?|Elküldenéd a diákat?|KEN JU SZEND MÍ DZÖ SZLÁJDZ|B1|📊|Can you send me the slides after the meeting?
+Let's touch base next week.|Jövő héten beszéljünk.|LETSZ TACS BÉJSZ NEKSZT VÍK|B2|🤝|Let's touch base next week.
 `;

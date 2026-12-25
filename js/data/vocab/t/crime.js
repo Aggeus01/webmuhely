@@ -86,4 +86,5 @@ bike|bicikli|BÁJK|A1|🚲|Someone took my bike.
 key|kulcs|KÍ|A1|🔑|I lost my key.
 man|férfi|MEN|A1|👨|a tall man
 night|éjszaka|NÁJT|A1|🌙|at night
+smuggler|csempész|SZMAGLER|B2|📦|drug smugglers
 `;

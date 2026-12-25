@@ -69,4 +69,7 @@ pound|font|PAUND|A1|💷|five pounds
 pay|fizet|PÉJ|A1|💳|I pay by card.
 poor|szegény|PÚR|A1|🪙|They are poor.
 bank card|bankkártya|BENK KÁRD|A1|💳|my bank card
+allowance|zsebpénz|ÖLAUÖNSZ|B1|💶|a weekly allowance
+splurge|szórja a pénzt|SZPLÖRDZS|C1|🛍️|I splurged on a new bag.
+frugal|takarékos|FRÚGÖL|C1|🐜|a frugal lifestyle
 `;

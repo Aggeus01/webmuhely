@@ -62,4 +62,8 @@ everyday vs every day|mindennapi / minden nap|EVRIDÉJ / EVRI DÉJ|B1|📅|every
 beside vs besides|mellett / ezenkívül|BISZÁJD / BISZÁJDZ|B2|➕|Sit beside me. Besides, it's late.
 there vs their vs they're|ott / övék / ők vannak|DZER / DZER / DZER|A2|📍|They're there with their dog.
 its vs it's|annak a / az van|ITSZ / ITSZ|B1|🐕|It's a dog. Its name is Rex.
+lose – loose|elveszít – laza|LÚZ LÚSZ|B1|🔄|Don't lose your keys. These jeans are loose.
+borrow – lend|kölcsönkér – kölcsönad|BORÓ LEND|A2|🤝|Can I borrow your pen? Can you lend me a pen?
+rise – raise|emelkedik – emel|RÁJZ RÉJZ|B2|⬆️|Prices rise. Raise your hand.
+affect – effect|hat vmire – hatás|ÖFEKT IFEKT|B2|🌀|It affects us. The effect is huge.
 `;

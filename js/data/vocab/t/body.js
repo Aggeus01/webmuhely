@@ -143,4 +143,17 @@ shin|sípcsont|SIN|B2|🦵|He kicked me in the shin.
 sole|talp|SZÓL|B1|🦶|the sole of your foot
 temple|halánték|TEMPL|B2|🤕|a pain in my temple
 womb|méh (anyaméh)|VÚM|C1|🤰|the baby in the womb
+cheekbone|arccsont|CSÍKBÓN|B2|🦴|high cheekbones
+armpit|hónalj|ÁRMPIT|B1|💪|Lift your arms.
+fingernail|köröm (kézen)|FINGERNÉJL|A2|💅|a broken fingernail
+navel|köldök|NÉJVL|B2|🫃|a pierced navel
+toenail|lábköröm|TÓNÉJL|B1|🦶|cut your toenails
+intestine|bél|INTESZTIN|B2|🫁|the small intestine
+ligament|szalag (izom)|LIGÖMÖNT|C1|🦵|a torn ligament
+retina|retina|RETINÖ|C1|👁️|damage to the retina
+tonsils|mandulák|TONSZLZ|B2|👄|He had his tonsils out.
+molar|őrlőfog|MÓLER|C1|🦷|a back molar
+wisdom tooth|bölcsességfog|VIZDÖM TÚTH|B2|🦷|My wisdom tooth hurts.
+freckle|szeplő|FREKL|B1|🧑|She has freckles.
+wrinkle|ránc|RINKL|B1|👵|wrinkles around the eyes
 `;

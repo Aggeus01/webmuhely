@@ -62,4 +62,6 @@ group ticket|csoportos jegy|GRÚP TIKIT|B1|👥|a group ticket for ten people
 day pass|napijegy|DÉJ PÁSZ|A2|🎫|a day pass for the bus
 ticket machine|jegyautomata|TIKIT MÖSÍN|A2|🏧|Use the ticket machine.
 QR code|QR-kód|KJÚ ÁR KÓD|A2|📱|Show the QR code at the door.
+Can I sit anywhere?|Bárhova ülhetek?|KEN ÁJ SZIT ENIVER|A2|💺|Can I sit anywhere?
+Where's the entrance?|Hol a bejárat?|VERZ DZI ENTRÖNSZ|A2|🚪|Where's the entrance to the stadium?
 `;

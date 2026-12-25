@@ -62,4 +62,8 @@ I need to renew my passport.|Meg kell újítanom az útlevelem.|ÁJ NÍD TU RINJ
 Shall we hire a car?|Béreljünk autót?|SEL VÍ HÁJER Ö KÁR|B1|🚗|Shall we hire a car?
 half board|félpanzió|HÁF BORD|B1|🍽️|half board, please
 travel agency|utazási iroda|TREVL ÉJDZSÖNSZI|A2|🧳|We booked at a travel agency.
+Let's go somewhere warm.|Menjünk valahova, ahol meleg van.|LETSZ GÓ SZAMVER VORM|A2|☀️|Let's go somewhere warm this winter.
+What's the best time to go?|Mikor a legjobb menni?|VOTSZ DZÖ BESZT TÁJM TU GÓ|A2|📅|What's the best time to go to Greece?
+We'll need visas.|Vízum kell majd.|VÍL NÍD VÍZÖZ|B1|🛂|We'll need visas for that country.
+itinerary|útiterv|ÁJTINERERI|B2|🗺️|Here's our itinerary.
 `;

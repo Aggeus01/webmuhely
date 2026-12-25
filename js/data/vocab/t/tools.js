@@ -82,4 +82,18 @@ big|nagy|BIG|A1|🔨|a big hammer
 small|kicsi|SZMÓL|A1|🔧|a small key
 help|segít|HELP|A1|🤝|Help me, please.
 pen knife|zsebkés|PEN NÁJF|A1|🔪|a small pen knife
+spirit level|vízmérték|SZPIRIT LEVL|B2|📐|Use a spirit level.
+sandpaper|csiszolópapír|SZENDPÉJPER|B1|🟫|rough sandpaper
+nut|csavaranya|NAT|B1|🔩|nuts and bolts
+washer|alátét|VOSER|B2|⭕|a metal washer
+glue gun|ragasztópisztoly|GLÚ GAN|B1|🔫|a hot glue gun
+staple gun|tűzőgép (kézi)|SZTÉJPL GAN|B2|📌|a staple gun
+crowbar|feszítővas|KRÓBÁR|B2|🔧|open it with a crowbar
+trowel|kőműveskanál|TRAUÖL|C1|🧱|a garden trowel
+roller|festőhenger|RÓLER|B1|🎨|a paint roller
+workbench|munkapad|VÖRKBENCS|B2|🛠️|tools on the workbench
+hacksaw|fémfűrész|HEKSZÓ|C1|🪚|cut the pipe with a hacksaw
+utility knife|tapétavágó|JUTILITI NÁJF|B2|🔪|a sharp utility knife
+hinge|zsanér|HINDZS|B2|🚪|a squeaky hinge
+drill bit|fúrófej|DRIL BIT|B2|🔩|a 6 mm drill bit
 `;

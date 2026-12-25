@@ -68,4 +68,24 @@ shear|nyír (juhot)|SÍR|B2|✂️|They shear the sheep in spring.
 sow|vet|SZÓ|B2|🌱|Sow the seeds in March.
 tractor driver|traktoros|TREKTER DRÁJVER|A2|🚜|He's a tractor driver.
 trough|vályú|TROF|C1|🪣|The pigs ate from the trough.
+donkey|szamár|DONKI|A2|🫏|a grey donkey
+duckling|kiskacsa|DAKLING|B1|🐥|a yellow duckling
+foal|csikó|FÓL|B2|🐴|a newborn foal
+piglet|malac|PIGLIT|B1|🐖|a pink piglet
+milking|fejés|MILKING|B1|🥛|milking time
+shepherd|juhász|SEPÖRD|B1|🧑‍🌾|a shepherd and his dog
+fodder|takarmány|FODER|C1|🌽|animal fodder
+ewe|anyajuh|JÚ|C1|🐑|a ewe and her lamb
+ram|kos|REM|B2|🐏|a ram with big horns
+turkey|pulyka|TÖRKI|A2|🦃|a Christmas turkey
+goose|liba|GÚSZ|A2|🪿|a white goose
+gosling|kisliba|GOZLING|C1|🐣|a fluffy gosling
+bale|bála|BÉJL|B2|🌾|bales of straw
+furrow|barázda|FARÓ|C1|🚜|deep furrows
+free-range|szabadtartású|FRÍ RÉJNDZS|B2|🐔|free-range eggs
+beehive|méhkas|BÍHÁJV|B1|🐝|a beehive on the farm
+sheepdog|juhászkutya|SÍPDOG|B1|🐕|a clever sheepdog
+scythe|kasza|SZÁJDZ|C1|🌾|cut grass with a scythe
+sickle|sarló|SZIKL|C1|🌙|a sickle
+granary|magtár|GRENÖRI|C1|🏚️|an old granary
 `;

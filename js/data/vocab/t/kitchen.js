@@ -139,4 +139,40 @@ tap|csap|TEP|A2|🚿|Turn off the tap.
 bin bag|szemeteszsák|BIN BEG|B1|🗑️|We need more bin bags.
 oven glove|edényfogó kesztyű|AVN GLAV|B2|🧤|Use an oven glove!
 food processor|konyhai robotgép|FÚD PRÓSZESZER|B2|⚙️|Mix it in the food processor.
+ladle|merőkanál|LÉJDL|B1|🥄|a soup ladle
+spatula|spatula|SZPECSULÖ|B1|🍳|a rubber spatula
+colander|szűrőtál|KALÖNDER|B2|🍝|Drain the pasta in a colander.
+sieve|szita|SZIV|B2|🥣|Sift the flour through a sieve.
+grater|reszelő|GRÉJTER|B1|🧀|a cheese grater
+peeler|hámozó|PÍLER|B1|🥔|a potato peeler
+cleaver|bárd|KLÍVER|C1|🔪|a meat cleaver
+tongs|csipesz (konyhai)|TONGZ|B2|🥢|barbecue tongs
+apron|kötény|ÉJPRÖN|A2|🧑‍🍳|Put on an apron.
+blender|turmixgép|BLENDER|A2|🥤|Make a smoothie in the blender.
+freezer|fagyasztó|FRÍZER|A2|🧊|ice cream in the freezer
+hob|főzőlap|HOB|B1|🔥|a gas hob
+wok|wok|VOK|B1|🥘|stir-fry in a wok
+baking tray|tepsi|BÉJKING TRÉJ|A2|🍪|cookies on a baking tray
+mixing bowl|keverőtál|MIKSZING BÓL|A2|🥣|a big mixing bowl
+measuring jug|mérőkancsó|MEZSERING DZSAG|B1|🫗|a measuring jug
+scales|konyhai mérleg|SZKÉJLZ|A2|⚖️|weigh the flour on the scales
+corkscrew|dugóhúzó|KORKSZKRÚ|B1|🍷|Where's the corkscrew?
+bottle opener|sörnyitó|BOTL ÓPÖNER|A2|🍺|a bottle opener
+tin opener|konzervnyitó|TIN ÓPÖNER|A2|🥫|a tin opener
+garlic press|fokhagymaprés|GÁRLIK PRESZ|B1|🧄|a garlic press
+mug|bögre|MAG|A2|☕|a mug of tea
+teapot|teáskanna|TÍPOT|A2|🫖|a china teapot
+teaspoon|teáskanál|TÍSZPÚN|A2|🥄|a teaspoon of sugar
+tablespoon|evőkanál|TÉJBLSZPÚN|A2|🥄|two tablespoons of oil
+tablecloth|abrosz|TÉJBLKLOTH|A2|🍽️|a white tablecloth
+cling film|folpack|KLING FILM|B1|🎞️|Cover it with cling film.
+tin foil|alufólia|TIN FOJL|B1|✨|wrap it in tin foil
+kitchen roll|papírtörlő|KICSIN RÓL|A2|🧻|a roll of kitchen roll
+sponge|szivacs|SZPANDZS|A2|🧽|a kitchen sponge
+tea towel|konyharuha|TÍ TAUÖL|A2|🧺|dry the plates with a tea towel
+pantry|kamra|PENTRI|B1|🥫|food in the pantry
+cupboard|szekrény (konyhai)|KABÖRD|A2|🗄️|cups in the cupboard
+drawer|fiók|DRÓER|A2|🗃️|knives in the drawer
+worktop|munkalap|VÖRKTOP|B2|🔲|a granite worktop
+extractor fan|páraelszívó|IKSZTREKTER FEN|B2|🌀|Turn on the extractor fan.
 `;

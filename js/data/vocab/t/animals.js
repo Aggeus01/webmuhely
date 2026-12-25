@@ -204,4 +204,69 @@ slug|meztelen csiga|SZLAG|B1|🐌|slugs in the garden
 toad|varangy|TÓD|B1|🐸|a fat toad
 walrus|rozmár|VÓLRÖSZ|B1|🦭|A walrus has long tusks.
 woodpecker|harkály|VUDPEKER|B1|🐦|a woodpecker on a tree
+aardvark|földimalac|ÁRDVÁRK|C1|🐾|An aardvark eats ants.
+armadillo|tatu|ÁRMÖDILÓ|B2|🦔|An armadillo has a hard shell.
+baboon|pávián|BÖBÚN|B2|🐒|a baboon in the zoo
+bison|bölény|BÁJSZN|B2|🦬|a herd of bison
+buffalo|bivaly|BAFÖLÓ|B1|🐃|a water buffalo
+chameleon|kaméleon|KÖMÍLIÖN|B1|🦎|A chameleon changes colour.
+chimpanzee|csimpánz|CSIMPENZÍ|B1|🐒|Chimpanzees are clever.
+chinchilla|csincsilla|CSINCSILÖ|B2|🐭|a soft chinchilla
+cobra|kobra|KÓBRÖ|B1|🐍|a dangerous cobra
+coyote|prérifarkas|KÁJÓTI|B2|🐺|a coyote in the desert
+crane|daru (madár)|KRÉJN|B2|🦩|a crane in the marsh
+cricket|tücsök|KRIKIT|B1|🦗|I can hear a cricket.
+dingo|dingó|DINGÓ|B2|🐕|an Australian dingo
+dragonfly|szitakötő|DREGÖNFLÁJ|B1|🪰|a blue dragonfly
+eel|angolna|ÍL|B2|🐍|an eel in the river
+emu|emu|ÍMJÚ|B1|🐦|An emu can't fly.
+falcon|sólyom|FÓLKÖN|B2|🦅|a fast falcon
+ferret|vadászgörény|FERIT|B2|🦦|a pet ferret
+gazelle|gazella|GÖZEL|B1|🦌|a fast gazelle
+gecko|gekkó|GEKÓ|B2|🦎|a gecko on the wall
+heron|gém|HERÖN|B2|🪶|a grey heron
+hornet|lódarázs|HORNIT|B2|🐝|a hornet's nest
+hyena|hiéna|HÁJÍNÖ|B1|🐕|a laughing hyena
+iguana|leguán|IGVÁNÖ|B1|🦎|a green iguana
+jackal|sakál|DZSEKÖL|B2|🐺|a golden jackal
+jaguar|jaguár|DZSEGJUÖR|B1|🐆|a jaguar in the jungle
+kingfisher|jégmadár|KINGFISER|B2|🐦|a bright kingfisher
+lemur|maki|LÍMER|B2|🐒|a lemur from Madagascar
+llama|láma|LÁMÖ|A2|🦙|a white llama
+lynx|hiúz|LINKSZ|B2|🐈|a wild lynx
+magpie|szarka|MEGPÁJ|B2|🐦|a magpie on the roof
+meerkat|szurikáta|MÍRKET|B1|🦦|a meerkat standing up
+mongoose|mongúz|MONGÚSZ|C1|🦡|a mongoose and a snake
+moose|jávorszarvas|MÚSZ|B1|🫎|a moose in Canada
+newt|gőte|NJÚT|C1|🦎|a newt in the pond
+orangutan|orangután|ORENGUTEN|B1|🦧|an orangutan in Borneo
+panther|párduc|PENTHER|B1|🐆|a black panther
+pelican|pelikán|PELIKÖN|B1|🐦|a pelican with a fish
+platypus|kacsacsőrű emlős|PLETIPÖSZ|C1|🦆|The platypus lays eggs.
+porcupine|tarajos sül|PORKJUPÁJN|B2|🦔|a porcupine's quills
+puma|puma|PJÚMÖ|B1|🐆|a puma in the mountains
+raven|holló|RÉJVN|B2|🐦‍⬛|a black raven
+reindeer|rénszarvas|RÉJNDÍR|A2|🦌|Santa's reindeer
+salamander|szalamandra|SZELÖMENDER|B2|🦎|a fire salamander
+scorpion|skorpió|SZKORPIÖN|B1|🦂|a scorpion in the sand
+shrimp|garnélarák|SRIMP|B1|🦐|a tiny shrimp
+skunk|bűzös borz|SZKANK|B2|🦨|A skunk smells bad.
+sloth|lajhár|SZLÓTH|B1|🦥|a slow sloth
+stag|szarvasbika|SZTEG|B2|🦌|a stag with antlers
+stingray|rája|SZTINGRÉJ|B2|🐟|a stingray in the sea
+tadpole|ebihal|TEDPÓL|B1|🐸|tadpoles in the pond
+tapir|tapír|TÉJPER|C1|🐗|a tapir in the rainforest
+termite|termesz|TÖRMÁJT|B2|🐜|a termite mound
+tortoise|teknős (szárazföldi)|TORTÖSZ|A2|🐢|an old tortoise
+toucan|tukán|TÚKEN|B1|🐦|a colourful toucan
+weasel|menyét|VÍZL|B2|🦦|a small weasel
+yak|jak|JEK|B2|🐂|a yak in Tibet
+starling|seregély|SZTÁRLING|B2|🐦|a flock of starlings
+robin|vörösbegy|ROBIN|B1|🐦|a robin in winter
+wren|ökörszem|REN|C1|🐦|a tiny wren
+hawk|héja|HÓK|B2|🦅|a hawk in the sky
+kestrel|vércse|KESZTRÖL|C1|🦅|a kestrel hovering
+buzzard|ölyv|BAZERD|C1|🦅|a buzzard on a post
+boar|vaddisznó|BOR|B2|🐗|a wild boar
+mink|nyérc|MINK|C1|🦦|a mink coat
 `;

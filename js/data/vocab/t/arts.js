@@ -86,4 +86,5 @@ pottery|fazekasság|POTÖRI|B1|🏺|I'm learning pottery.
 sketch|vázlat|SZKECS|B1|✏️|a quick sketch
 still life|csendélet|SZTIL LÁJF|B2|🍎|a still life of fruit
 watercolour|akvarell|VÓTERKALÖR|B1|💧|a watercolour painting
+exhibit|kiállítási tárgy|IGZIBIT|B2|🖼️|Don't touch the exhibits.
 `;

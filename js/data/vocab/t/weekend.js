@@ -62,4 +62,7 @@ I caught up with friends.|Utolértem magam a barátaimmal.|ÁJ KÓT AP VIDZ FREN
 We had a lazy Sunday.|Lusta vasárnapunk volt.|VÍ HED Ö LÉJZI SZANDÉJ|B1|🛋️|We had a lazy Sunday at home.
 I went for a run.|Elmentem futni.|ÁJ VENT FOR Ö RAN|A2|🏃|I went for a run in the park.
 Weekends go so fast.|A hétvégék olyan gyorsan elmúlnak.|VÍKENDZ GÓ SZÓ FÁSZT|A2|💨|Weekends go so fast!
+have a pyjama day|pizsamanapot tart|HEV Ö PÖDZSÁMÖ DÉJ|B1|🛌|Sunday is a pyjama day.
+go to the market|piacra megy|GÓ TU DZÖ MÁRKIT|A2|🧺|We go to the market on Saturday.
+bake a cake|tortát süt|BÉJK Ö KÉJK|A2|🎂|Let's bake a cake.
 `;

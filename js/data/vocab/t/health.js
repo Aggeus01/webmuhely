@@ -155,4 +155,33 @@ acute|akut, heveny|EKJÚT|C1|⚡|Acute pain.|chronic
 outpatient|járóbeteg|AUTPÉJSÖNT|C1|🚶|An outpatient clinic.
 obesity|elhízás|ÓBÍSZITI|B2|⚖️|Childhood obesity.
 life expectancy|várható élettartam|LÁJF IKSZPEKTENSZI|C1|📈|Life expectancy is rising.
+allergy|allergia|ELÖRDZSI|A2|🤧|I have a nut allergy.
+fracture|csonttörés|FREKCSER|B2|🦴|a fracture of the wrist
+migraine|migrén|MÍGRÉJN|B1|🤕|I've got a migraine.
+arthritis|ízületi gyulladás|ÁRTHRÁJTISZ|B2|🦴|My grandma has arthritis.
+bronchitis|hörghurut|BRONKÁJTISZ|B2|🫁|a bad case of bronchitis
+pneumonia|tüdőgyulladás|NJÚMÓNIÖ|B2|🫁|He's in hospital with pneumonia.
+tonsillitis|mandulagyulladás|TONSZILÁJTISZ|B2|👄|I've got tonsillitis.
+mumps|mumpsz|MAMPSZ|B2|😷|a mumps vaccine
+indigestion|emésztési zavar|INDÁJDZSESZCSÖN|B2|🍽️|Spicy food gives me indigestion.
+heartburn|gyomorégés|HÁRTBÖRN|B2|🔥|I get heartburn at night.
+constipation|székrekedés|KONSZTIPÉJSÖN|B2|🚽|a remedy for constipation
+diarrhoea|hasmenés|DÁJÖRÍÖ|B2|🚽|I've got diarrhoea.
+nausea|hányinger|NÓZIÖ|B2|🤢|a feeling of nausea
+dizziness|szédülés|DIZINESZ|B2|💫|dizziness and headaches
+chills|hidegrázás|CSILZ|B1|🥶|fever and chills
+sneeze|tüsszent|SZNÍZ|A2|🤧|Bless you! You sneezed.
+stomach ache|hasfájás|SZTAMÖK ÉJK|A2|🤢|I've got a stomach ache.
+concussion|agyrázkódás|KÖNKASÖN|B2|🤕|He has concussion.
+cholesterol|koleszterin|KÖLESZTÖROL|B2|🩸|high cholesterol
+antibiotic|antibiotikum|ENTIBÁJOTIK|B1|💊|a course of antibiotics
+ointment|kenőcs|OJNTMÖNT|B2|🧴|Put ointment on the burn.
+plaster cast|gipsz|PLÁSZTER KÁSZT|B1|🦴|His leg is in a plaster cast.
+stethoscope|sztetoszkóp|SZTETHÖSZKÓP|B2|🩺|The doctor used a stethoscope.
+scan|vizsgálat (képalkotó)|SZKEN|B1|🖥️|a brain scan
+scar|heg|SZKÁR|B1|🩹|a scar on his face
+bacteria|baktériumok|BEKTÍRIÖ|B1|🦠|harmful bacteria
+inflamed|gyulladt|INFLÉJMD|B2|🔴|an inflamed knee
+itchy|viszkető|ICSI|B1|🦟|itchy skin
+numb|zsibbadt|NAM|B2|🥶|My fingers are numb.
 `;

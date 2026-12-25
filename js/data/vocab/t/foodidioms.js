@@ -60,4 +60,9 @@ walk on eggshells|tojáshéjakon jár|VÓK ON EGSELZ|C1|🥚|I have to walk on e
 a tough cookie|kemény ember|Ö TAF KUKI|B2|🍪|She's a tough cookie.
 take the cake|mindennek a teteje|TÉJK DZÖ KÉJK|C1|🎂|That really takes the cake!
 go pear-shaped|félresikerül|GÓ PER SÉJPT|C1|🍐|The plan went pear-shaped.
+a lemon|vacak, hibás termék|Ö LEMÖN|B2|🍋|This car is a lemon.
+cheesed off|bosszús|CSÍZD OF|C1|🧀|I'm really cheesed off.
+a bun in the oven|kisbabát vár|Ö BAN IN DZI AVN|C1|🤰|She's got a bun in the oven.
+cut the mustard|megüti a mércét|KAT DZÖ MASZTÖRD|C1|🌭|He doesn't cut the mustard.
+not my bag|nem az én asztalom|NOT MÁJ BEG|C1|👜|Jazz is not my bag.
 `;

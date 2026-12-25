@@ -59,4 +59,10 @@ funny – amusing – hilarious|vicces|FANI – ÖMJÚZING – HILERIÖSZ|B2|�
 scared – afraid – terrified|fél|SZKERD – ÖFRÉJD – TERIFÁJD|B1|😱|scared → terrified
 eat – consume – devour|eszik|ÍT – KÖNSZJÚM – DIVAUER|C1|🍽️|He devoured the pizza.
 ask – enquire – query|kérdez|ÁSZK – INKVÁJER – KVÍRI|C1|❓|I'm writing to enquire about ...
+buy – purchase – acquire|vesz – vásárol – beszerez|BÁJ PÖRCSÖSZ ÖKVÁJÖR|B2|🛒|buy – purchase – acquire
+hard – difficult – tough|nehéz|HÁRD DIFIKÖLT TAF|B1|🧗|hard – difficult – tough
+house – home – residence|ház – otthon – lakhely|HAUSZ HÓM REZIDÖNSZ|B2|🏠|house – home – residence
+mistake – error – blunder|hiba – tévedés – baki|MISZTÉJK EROR BLANDER|B2|❌|mistake – error – blunder
+quiet – silent – hushed|csendes – néma – halk|KVÁJÖT SZÁJLÖNT HAST|B2|🤫|quiet – silent – hushed
+dirty – filthy – grimy|piszkos – mocskos – kormos|DÖRTI FILTHI GRÁJMI|B2|🧽|dirty – filthy – grimy
 `;

@@ -134,4 +134,26 @@ striker|csatár|SZTRÁJKER|B1|⚽|He's the team's best striker.
 defender|védő|DIFENDER|B1|🛡️|A strong defender.
 red card|piros lap|RED KÁRD|B1|🟥|He got a red card.
 yellow card|sárga lap|JELÓU KÁRD|B1|🟨|The referee showed him a yellow card.
+archery|íjászat|ÁRCSERI|B1|🏹|an archery club
+climbing|mászás|KLÁJMING|A2|🧗|indoor climbing
+curling|curling|KÖRLING|B2|🥌|curling at the Olympics
+hockey|hoki|HOKI|A2|🏒|ice hockey
+kayaking|kajakozás|KÁJEKING|B1|🛶|kayaking on the river
+skateboarding|gördeszkázás|SZKÉJTBORDING|A2|🛹|skateboarding in the park
+squash|fallabda|SZKVOS|B1|🎾|a game of squash
+triathlon|triatlon|TRÁJETHLON|B2|🏊|She did a triathlon.
+weightlifting|súlyemelés|VÉJTLIFTING|B1|🏋️|Olympic weightlifting
+wrestling|birkózás|RESZLING|B1|🤼|Hungarian wrestling
+umpire|bíró (tenisz)|AMPÁJER|B2|🎾|The umpire said out.
+midfielder|középpályás|MIDFÍLDER|B2|⚽|a creative midfielder
+scoreboard|eredményjelző|SZKORBORD|B1|📟|Look at the scoreboard.
+puck|korong|PAK|B2|🏒|a hockey puck
+jersey|mez|DZSÖRZI|B1|👕|a football jersey
+relay|váltó|RÍLÉJ|B1|🏃|the 4x100 relay
+hurdles|gátfutás|HÖRDLZ|B2|🏃|the 110 m hurdles
+high jump|magasugrás|HÁJ DZSAMP|A2|🏃|the high jump
+long jump|távolugrás|LONG DZSAMP|A2|🏃|the long jump
+pole vault|rúdugrás|PÓL VÓLT|B2|🏃|a pole vault champion
+javelin|gerelyhajítás|DZSEVLIN|B2|🎯|throw the javelin
+discus|diszkoszvetés|DISZKÖSZ|B2|🥏|the discus final
 `;

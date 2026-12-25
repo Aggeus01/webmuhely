@@ -62,4 +62,11 @@ garden|kert|GÁRDÖN|A1|🏡|a big garden
 bee|méh|BÍ|A1|🐝|a bee on a flower
 dog|kutya|DOG|A1|🐕|The dog is in the garden.
 bird|madár|BÖRD|A1|🐦|a bird in the tree
+garden shed|kerti fészer|GÁRDN SED|A2|🛖|Tools are in the garden shed.
+flower bed|virágágyás|FLAUER BED|A2|🌷|a flower bed full of roses
+vegetable patch|zöldségágyás|VEDZSTÖBL PECS|B1|🥕|We have a small vegetable patch.
+pond|tó (kerti)|POND|A2|🐸|a pond with fish
+fence|kerítés|FENSZ|A2|🚧|a wooden fence
+gnome|kerti törpe|NÓM|B1|🧙|a garden gnome
+sprinkler|locsoló|SZPRINKLER|B1|💦|Turn on the sprinkler.
 `;

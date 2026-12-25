@@ -188,4 +188,72 @@ muffin|muffin|MAFIN|A2|🧁|A chocolate muffin.
 doughnut|fánk|DÓUNAT|A2|🍩|A jam doughnut.
 lemonade|limonádé|LEMÖNÉJD|A2|🍋|Homemade lemonade.
 smoothie|turmix|SZMÚDZSI|B1|🥤|A banana smoothie.
+asparagus|spárga|ÖSZPERÖGÖSZ|B1|🥬|green asparagus
+artichoke|articsóka|ÁRTICSÓK|B2|🥬|grilled artichoke
+beetroot|cékla|BÍTRÚT|B1|🟣|beetroot salad
+leek|póréhagyma|LÍK|B1|🥬|leek soup
+parsnip|paszternák|PÁRSZNIP|B2|🥕|roasted parsnips
+turnip|tarlórépa|TÖRNIP|B2|🥔|a turnip
+blackberry|szeder|BLEKBERI|A2|🫐|blackberry jam
+blueberry|áfonya|BLÚBERI|A2|🫐|blueberry muffins
+cranberry|vörös áfonya|KRENBERI|B1|🔴|cranberry juice
+fig|füge|FIG|B1|🟣|fresh figs
+gooseberry|egres|GÚZBERI|B2|🟢|gooseberry pie
+grapefruit|grapefruit|GRÉJPFRÚT|A2|🍊|half a grapefruit
+lime|lime|LÁJM|A2|🍋|a slice of lime
+mango|mangó|MENGÓ|A2|🥭|a ripe mango
+nectarine|nektarin|NEKTÖRÍN|B1|🍑|a juicy nectarine
+papaya|papaja|PÖPÁJÖ|B1|🍈|papaya for breakfast
+pomegranate|gránátalma|POMIGRENIT|B2|🔴|pomegranate seeds
+rhubarb|rebarbara|RÚBÁRB|B2|🌿|rhubarb crumble
+tangerine|mandarin|TENDZSÖRÍN|A2|🍊|a sweet tangerine
+cashew|kesudió|KESÚ|B1|🥜|salted cashews
+hazelnut|mogyoró|HÉJZLNAT|A2|🌰|hazelnut chocolate
+pistachio|pisztácia|PISZTÁSIÓ|B1|🟢|pistachio ice cream
+oats|zabpehely|ÓTSZ|A2|🥣|a bowl of oats
+barley|árpa|BÁRLI|B2|🌾|barley soup
+rye|rozs|RÁJ|B2|🍞|rye bread
+quinoa|quinoa|KÍNVÁ|B2|🥗|quinoa salad
+couscous|kuszkusz|KÚSZKÚSZ|B1|🍲|couscous with vegetables
+waffle|gofri|VOFL|A2|🧇|a waffle with cream
+bagel|bagel|BÉJGL|A2|🥯|a bagel with cream cheese
+baguette|bagett|BEGET|A2|🥖|a fresh baguette
+scone|pogácsa (angol)|SZKON|B1|🧁|scones with jam
+brownie|brownie|BRAUNI|A2|🍫|a chocolate brownie
+cheesecake|sajttorta|CSÍZKÉJK|A2|🍰|a slice of cheesecake
+custard|vaníliasodó|KASZTERD|B1|🍮|apple pie and custard
+marmalade|narancslekvár|MÁRMÖLÉJD|B1|🍊|toast and marmalade
+gravy|szaft|GRÉJVI|B1|🍖|meat and gravy
+risotto|rizottó|RIZOTÓ|B1|🍚|mushroom risotto
+lasagne|lasagne|LÖZENJÖ|A2|🍝|a big lasagne
+omelette|omlett|OMLÖT|A2|🍳|a cheese omelette
+porridge|zabkása|PORIDZS|A2|🥣|hot porridge
+granola|granola|GRÖNÓLÖ|B1|🥣|granola with yoghurt
+mozzarella|mozzarella|MOCÖRELÖ|A2|🧀|tomato and mozzarella
+salami|szalámi|SZÖLÁMI|A2|🍕|salami pizza
+bacon|bacon|BÉJKÖN|A2|🥓|bacon and eggs
+mince|darált hús|MINSZ|B1|🥩|500g of mince
+venison|szarvashús|VENISZN|C1|🦌|venison stew
+trout|pisztráng|TRAUT|B1|🐟|grilled trout
+cod|tőkehal|KOD|B1|🐟|cod and chips
+sardine|szardínia|SZÁRDÍN|B1|🐟|a tin of sardines
+prawn|garnéla|PRÓN|B1|🦐|prawn cocktail
+mussel|kékkagyló|MASZL|B2|🦪|mussels in wine
+oyster|osztriga|OJSZTER|B2|🦪|fresh oysters
+tofu|tofu|TÓFU|B1|🧈|fried tofu
+hummus|humusz|HUMUSZ|B1|🥙|hummus and pitta
+pesto|pesztó|PESZTÓ|B1|🌿|pasta with pesto
+ginger|gyömbér|DZSINDZSER|B1|🫚|ginger tea
+nutmeg|szerecsendió|NATMEG|B2|🌰|a pinch of nutmeg
+oregano|oregánó|ORIGÁNÓ|B1|🌿|oregano on pizza
+basil|bazsalikom|BEZL|B1|🌿|fresh basil
+parsley|petrezselyem|PÁRSZLI|A2|🌿|chopped parsley
+dill|kapor|DIL|B1|🌿|dill sauce
+thyme|kakukkfű|TÁJM|B2|🌿|a sprig of thyme
+rosemary|rozmaring|RÓZMERI|B2|🌿|lamb with rosemary
+chives|metélőhagyma|CSÁJVZ|B2|🌿|cottage cheese with chives
+coriander|koriander|KORIENDER|B2|🌿|fresh coriander
+kale|fodros kel|KÉJL|B2|🥬|a kale smoothie
+chickpeas|csicseriborsó|CSIKPÍZ|B1|🫘|a tin of chickpeas
+lychee|licsi|LÁJCSÍ|C1|🍒|fresh lychees
 `;
