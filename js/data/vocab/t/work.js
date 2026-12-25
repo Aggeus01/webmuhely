@@ -201,4 +201,45 @@ resignation|felmondás|REZIGNÉJSÖN|B2|✉️|She handed in her resignation.
 paternity leave|apasági szabadság|PÖTÖRNITI LÍV|B2|👨‍🍼|two weeks' paternity leave
 workplace|munkahely|VÖRKPLÉJSZ|B1|🏢|a safe workplace
 commute|ingázás|KÖMJÚT|B1|🚆|a long commute
+job seeker|álláskereső|DZSOB SZÍKER|B1|🔎|help for job seekers
+job hunting|állásvadászat|DZSOB HANTING|B1|🔍|I'm job hunting.
+job vacancy|megüresedett állás|DZSOB VÉJKÖNSZI|B1|📢|a job vacancy in Budapest
+job advert|álláshirdetés|DZSOB EDVÖRT|A2|📰|I saw a job advert online.
+application form|jelentkezési lap|EPLIKÉJSÖN FORM|A2|📝|Fill in the application form.
+cover letter|motivációs levél|KAVER LETER|B1|✉️|Write a cover letter.
+reference|ajánlólevél|REFRÖNSZ|B1|📄|My old boss gave me a reference.
+interview panel|felvételi bizottság|INTERVJÚ PENL|B2|👥|There were three people on the interview panel.
+permanent contract|határozatlan idejű szerződés|PÖRMÖNÖNT KONTREKT|B2|📜|I got a permanent contract.
+fixed-term contract|határozott idejű szerződés|FIKSZT TÖRM KONTREKT|B2|📃|a one-year fixed-term contract
+zero-hours contract|garantált óraszám nélküli szerződés|ZÍRÓ AUERZ KONTREKT|C1|⏳|He's on a zero-hours contract.
+job share|munkamegosztás (két fő)|DZSOB SER|C1|👯|We do a job share.
+annual leave|éves szabadság|ENJUÖL LÍV|B1|🏖️|25 days' annual leave
+bank holiday|munkaszüneti nap|BENK HOLIDÉJ|A2|📅|Monday is a bank holiday.
+day off|szabadnap|DÉJ OF|A2|😎|I've got a day off tomorrow.
+pay slip|bérjegyzék|PÉJ SZLIP|B1|🧾|Check your pay slip.
+bonus|prémium|BÓNÖSZ|B1|💰|a Christmas bonus
+commission|jutalék|KÖMISÖN|B2|💷|She earns commission on sales.
+company car|céges autó|KAMPÖNI KÁR|B1|🚗|I've got a company car.
+pension scheme|nyugdíjrendszer|PENSÖN SZKÍM|B2|🏦|a company pension scheme
+walkout|munkabeszüntetés|VÓKAUT|C1|🚶|a staff walkout
+dismissal|elbocsátás|DISZMISZL|C1|🚪|unfair dismissal
+get the sack|kirúgják|GET DZÖ SZEK|B2|📦|He got the sack.
+early retirement|korengedményes nyugdíj|ÖRLI RITÁJERMÖNT|B2|🏖️|She took early retirement.
+career ladder|ranglétra|KÖRÍR LEDER|B2|🪜|climb the career ladder
+career break|karrierszünet|KÖRÍR BRÉJK|B2|⏸️|a career break to travel
+line manager|közvetlen felettes|LÁJN MENIDZSER|B2|👔|Talk to your line manager.
+team leader|csoportvezető|TÍM LÍDER|B1|🧑‍💼|our team leader
+HR department|HR-osztály|ÉJCS ÁR DIPÁRTMÖNT|B1|🗂️|Ask the HR department.
+open-plan office|egyterű iroda|ÓPÖN PLEN OFISZ|B2|🏢|a noisy open-plan office
+cubicle|irodai fülke|KJÚBIKL|B2|🔲|He works in a cubicle.
+office politics|irodai intrikák|OFISZ POLITIKSZ|C1|🎭|I hate office politics.
+teamwork|csapatmunka|TÍMVÖRK|A2|🤝|Good teamwork is important.
+multitasking|több feladat egyidejű végzése|MALTITÁSZKING|B2|🤹|I'm good at multitasking.
+work-life balance|munka és magánélet egyensúlya|VÖRK LÁJF BELÖNSZ|B2|⚖️|a healthy work-life balance
+overtime pay|túlórapénz|ÓVERTÁJM PÉJ|B2|💷|We get overtime pay.
+networking|kapcsolatépítés|NETVÖRKING|B2|🕸️|Networking helps you find jobs.
+side hustle|mellékállás|SZÁJD HASZL|C1|💡|Her side hustle is selling cakes.
+freelancing|szabadúszás|FRÍLÁNSZING|B2|💻|I've been freelancing for years.
+jobcentre|munkaügyi központ|DZSOBSZENTER|B2|🏢|He went to the jobcentre.
+unemployment benefit|munkanélküli-segély|ANIMPLOJMÖNT BENIFIT|B2|💶|She gets unemployment benefit.
 `;

@@ -66,4 +66,24 @@ shower|zuhany|SAUER|A1|🚿|The shower is hot.
 towel|törölköző|TAUÖL|A1|🏖️|a clean towel
 TV|tévé|TÍ VÍ|A1|📺|The TV doesn't work.
 door|ajtó|DOR|A1|🚪|Close the door.
+receptionist|recepciós|RISZEPSÖNISZT|A2|🛎️|Ask the receptionist.
+bellboy|londiner|BELBOJ|B2|🧳|The bellboy took our bags.
+chambermaid|szobalány|CSÉJMBERMÉJD|B2|🧹|The chambermaid cleaned the room.
+safe|széf|SZÉJF|A2|🔒|Put your passport in the safe.
+wake-up call|ébresztés|VÉJK AP KÓL|B1|⏰|a wake-up call at six
+check in|bejelentkezik|CSEK IN|A2|🏨|We checked in at three.
+check out|kijelentkezik|CSEK AUT|A2|🚪|Check out is at eleven.
+family room|családi szoba|FEMILI RÚM|A2|👨‍👩‍👧|a family room for four
+lobby|előcsarnok|LOBI|B1|🏨|Meet me in the lobby.
+buffet breakfast|svédasztalos reggeli|BUFÉJ BREKFÖSZT|A2|🥐|a buffet breakfast
+vacancy|szabad szoba|VÉJKÖNSZI|B2|🛏️|Do you have any vacancies?
+no vacancies|nincs szabad szoba|NÓ VÉJKÖNSZIZ|B2|🚫|The sign said no vacancies.
+cancellation policy|lemondási feltételek|KENSZÖLÉJSÖN POLISZI|B2|📜|What's the cancellation policy?
+bathrobe|fürdőköpeny|BÁTHRÓB|A2|🥋|a white bathrobe
+hairdryer|hajszárító|HERDRÁJER|A2|💨|Is there a hairdryer?
+luggage storage|csomagmegőrző|LAGIDZS SZTORIDZS|B1|🧳|Is there luggage storage?
+rooftop bar|tetőbár|RÚFTOP BÁR|B1|🍸|drinks at the rooftop bar
+star rating|csillagbesorolás|SZTÁR RÉJTING|B1|⭐|a four-star rating
+overbooking|túlfoglalás|ÓVERBUKING|C1|📕|They had problems with overbooking.
+tourist tax|idegenforgalmi adó|TURISZT TEKSZ|B1|💶|The tourist tax is extra.
 `;

@@ -188,4 +188,32 @@ sixth form|érettségi előtti 2 év|SZIKSZTH FORM|B2|🎓|She's in the sixth fo
 play truant|lóg az iskolából|PLÉJ TRÚÖNT|B2|🏃|He played truant.
 expel|kicsap (iskolából)|IKSZPEL|B2|🚪|He was expelled.
 diploma|oklevél|DIPLÓMÖ|B1|📜|a high school diploma
+geometry set|körzőkészlet|DZSIOMÖTRI SZET|B1|📐|a geometry set for maths
+set square|derékszögű vonalzó|SZET SZKVER|B2|📐|Use a set square.
+pencil sharpener|hegyező|PENSZL SÁRPNER|A2|✏️|Can I borrow your pencil sharpener?
+highlighter|szövegkiemelő|HÁJLÁJTER|A2|🖍️|a yellow highlighter
+scissors|olló|SZIZERZ|A2|✂️|a pair of scissors
+stapler|tűzőgép|SZTÉJPLER|A2|📎|Where's the stapler?
+hole punch|lyukasztó|HÓL PANCS|B1|🕳️|a hole punch
+paper clip|gemkapocs|PÉJPER KLIP|A2|📎|a paper clip
+drawing pin|rajzszög|DRÓING PIN|B1|📌|Pin it with a drawing pin.
+notepad|jegyzettömb|NÓTPED|A2|🗒️|a small notepad
+ring binder|gyűrűs mappa|RING BÁJNDER|B1|📒|Put the sheets in a ring binder.
+flashcards|szókártyák|FLESKÁRDZ|A2|🃏|vocabulary flashcards
+school trip|osztálykirándulás|SZKÚL TRIP|A2|🚌|a school trip to Vienna
+field trip|terepgyakorlat|FÍLD TRIP|B1|🌳|a biology field trip
+sports day|sportnap|SZPORTSZ DÉJ|A2|🏃|Sports day is in June.
+parents' evening|szülői értekezlet|PERÖNTSZ ÍVNING|B1|👪|Parents' evening is on Thursday.
+final exam|záróvizsga|FÁJNL IGZEM|A2|📝|the final exam
+oral exam|szóbeli vizsga|ORÖL IGZEM|A2|🗣️|an English oral exam
+written exam|írásbeli vizsga|RITN IGZEM|A2|✍️|a two-hour written exam
+school nurse|iskolai védőnő|SZKÚL NÖRSZ|A2|🩺|Go to the school nurse.
+school counsellor|iskolapszichológus|SZKÚL KAUNSZLER|B2|🧑‍⚕️|Talk to the school counsellor.
+school bus|iskolabusz|SZKÚL BASZ|A2|🚌|the yellow school bus
+after-school club|délutáni foglalkozás|ÁFTER SZKÚL KLAB|B1|⚽|an after-school football club
+study group|tanulócsoport|SZTADI GRÚP|B1|👥|I'm in a study group.
+peer pressure|kortárs nyomás|PÍR PRESER|B2|👥|Teenagers feel peer pressure.
+cheating|csalás, puskázás|CSÍTING|B1|🕵️|Cheating is not allowed.
+attendance|jelenlét|ÖTENDÖNSZ|B2|📋|100% attendance
+sick note|orvosi igazolás|SZIK NÓT|B1|📄|Bring a sick note.
 `;

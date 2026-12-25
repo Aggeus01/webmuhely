@@ -65,4 +65,64 @@ happy|vidám|HEPI|A1|😀|She is always happy.
 sad|szomorú|SZED|A1|😢|He is often sad.
 bad|rossz|BED|A1|👎|a bad boy
 nice person|kedves ember|NÁJSZ PÖRSZÖN|A1|😊|She's a nice person.
+charming|elbűvölő|CSÁRMING|B1|😊|a charming young man
+competitive|versengő|KÖMPETITIV|B1|🏆|He's very competitive.
+considerate|figyelmes|KÖNSZIDÖRÖT|B2|🤲|a considerate neighbour
+cruel|kegyetlen|KRÚÖL|B1|😈|Don't be cruel.
+dependable|megbízható|DIPENDÖBL|B2|🪨|a dependable friend
+determined|elszánt|DITÖRMIND|B1|💪|She's determined to win.
+diligent|szorgalmas|DILIDZSÖNT|C1|📚|a diligent student
+energetic|energikus|ENERDZSETIK|B1|⚡|an energetic teacher
+enthusiastic|lelkes|INTHJÚZIESZTIK|B1|🤩|an enthusiastic fan
+gentle|szelíd|DZSENTL|B1|🕊️|a gentle giant
+greedy|kapzsi|GRÍDI|B1|🤑|Don't be greedy!
+helpful|segítőkész|HELPFUL|A2|🤝|a helpful assistant
+imaginative|fantáziadús|IMEDZSINÖTIV|B2|🎨|an imaginative child
+impatient|türelmetlen|IMPÉJSÖNT|B1|⏰|He's so impatient.
+impulsive|meggondolatlan|IMPALSZIV|B2|⚡|an impulsive decision
+independent|önálló|INDIPENDÖNT|B1|🦅|She's very independent.
+intelligent|intelligens|INTELIDZSÖNT|A2|🧠|an intelligent girl
+jealous|féltékeny|DZSELÖSZ|B1|😒|He's jealous of his brother.
+naive|naiv|NÁJÍV|B2|🐣|Don't be so naive.
+nosy|kíváncsi (kotnyeles)|NÓZI|B2|👃|nosy neighbours
+optimistic|optimista|OPTIMISZTIK|B1|🌞|I'm optimistic about it.
+organised|szervezett|ORGÖNÁJZD|B1|🗂️|She's very organised.
+passionate|szenvedélyes|PESÖNÖT|B2|🔥|passionate about music
+pessimistic|pesszimista|PESZIMISZTIK|B1|🌧️|Don't be so pessimistic.
+practical|gyakorlatias|PREKTIKL|B1|🔧|a practical person
+punctual|pontos (időben)|PANKCSUÖL|B1|⏱️|Please be punctual.
+rebellious|lázadó|RIBELIÖSZ|B2|✊|a rebellious teenager
+reserved|tartózkodó|RIZÖRVD|B2|🤐|He's quite reserved.
+responsible|felelősségteljes|RISZPONSZIBL|B1|🧑‍💼|a responsible adult
+sincere|őszinte|SZINSZÍR|B2|💗|a sincere apology
+sociable|társaságkedvelő|SZÓSÖBL|B1|🎉|She's very sociable.
+spoilt|elkényeztetett|SZPOJLT|B1|👑|a spoilt child
+tolerant|toleráns|TOLÖRÖNT|B2|🤝|a tolerant society
+trustworthy|megbízható|TRASZTVÖRDZI|B2|🔐|a trustworthy friend
+two-faced|kétszínű|TÚ FÉJSZT|B2|🎭|a two-faced liar
+unreliable|megbízhatatlan|ANRILÁJÖBL|B1|🙄|He's so unreliable.
+vain|hiú|VÉJN|B2|🪞|a vain man
+warm-hearted|melegszívű|VORM HÁRTID|B2|❤️|a warm-hearted woman
+absent-minded|szórakozott|EBSZÖNT MÁJNDID|B2|🤔|an absent-minded professor
+big-headed|beképzelt|BIG HEDID|B2|😤|Don't get big-headed.
+bad-tempered|rosszkedvű, ingerlékeny|BED TEMPERD|B1|😠|a bad-tempered old man
+quick-tempered|lobbanékony|KVIK TEMPERD|B2|🔥|He's quick-tempered.
+laid-back|laza|LÉJD BEK|B2|😎|He's very laid-back.
+level-headed|higgadt|LEVL HEDID|C1|⚖️|a level-headed leader
+self-centred|önző|SZELF SZENTERD|B2|🪞|a self-centred person
+self-confident|magabiztos|SZELF KONFIDÖNT|B1|💪|She's very self-confident.
+strong-willed|erős akaratú|SZTRONG VILD|B2|🦾|a strong-willed girl
+tight-fisted|fösvény|TÁJT FISZTID|C1|🤑|He's so tight-fisted.
+meticulous|aprólékos|MITIKJULÖSZ|C1|🔍|meticulous work
+obstinate|makacs|OBSZTINÖT|C1|🐐|an obstinate child
+pompous|nagyképű|POMPÖSZ|C1|🎩|a pompous man
+resourceful|leleményes|RISZORSZFUL|C1|🧰|a resourceful student
+scatterbrained|kelekótya|SZKETERBRÉJND|C1|🌪️|She's a bit scatterbrained.
+sly|ravasz|SZLÁJ|B2|🦊|a sly fox
+spontaneous|spontán|SZPONTÉJNIÖSZ|B2|🎲|a spontaneous person
+tactful|tapintatos|TEKTFUL|C1|🤫|a tactful reply
+tactless|tapintatlan|TEKTLESZ|C1|🙊|a tactless remark
+temperamental|szeszélyes|TEMPRÖMENTL|C1|🌦️|a temperamental artist
+quirky|különc|KVÖRKI|B2|🦄|a quirky sense of humour
+down-to-earth|földhözragadt, józan|DAUN TU ÖRTH|B2|🌍|She's very down-to-earth.
 `;

@@ -133,4 +133,39 @@ backpacking|hátizsákos utazás|BEKPEKING|B1|🎒|Backpacking in Asia.
 landmark|nevezetesség|LENDMÁRK|B1|🗼|The Eiffel Tower is a famous landmark.
 viewpoint|kilátópont|VJÚPOJNT|B1|🔭|The viewpoint at the top of the hill.
 travel light|kevés csomaggal utazik|TREVL LÁJT|B2|🎒|I always travel light.
+guesthouse|panzió|GESZTHAUSZ|A2|🏡|a small guesthouse
+B&B|panzió (reggelivel)|BÍ ÖND BÍ|B1|🛏️|We stayed at a B&B.
+caravan|lakókocsi|KERÖVEN|A2|🚐|a caravan holiday
+motorhome|lakóautó|MÓTÖRHÓM|B1|🚐|travel around Europe in a motorhome
+Airbnb|Airbnb szállás|ER BÍ ÖN BÍ|A2|🏠|We booked an Airbnb.
+ferry crossing|kompátkelés|FERI KROSZING|B1|⛴️|a rough ferry crossing
+guided tour|idegenvezetéses túra|GÁJDID TÚR|A2|🧑‍🏫|a guided tour of the castle
+day trip|egynapos kirándulás|DÉJ TRIP|A2|🚗|a day trip to Eger
+round trip|oda-vissza út|RAUND TRIP|B1|🔄|a round trip to Rome
+one-way ticket|egyirányú jegy|VAN VÉJ TIKIT|A2|➡️|a one-way ticket to London
+open return|nyitott visszaútas jegy|ÓPÖN RITÖRN|C1|🎫|an open return ticket
+departure lounge|indulási váró|DIPÁRCSER LAUNDZS|B1|🛫|Wait in the departure lounge.
+arrivals hall|érkezési csarnok|ÖRÁJVÖLZ HÓL|B1|🛬|Meet me in the arrivals hall.
+carousel|poggyászszalag|KERÖSZEL|B2|🧳|Our bags are on carousel 5.
+hold luggage|feladott poggyász|HÓLD LAGIDZS|B2|🧳|23 kg of hold luggage
+luggage allowance|poggyászkeret|LAGIDZS ÖLAUÖNSZ|B2|⚖️|What's the luggage allowance?
+security check|biztonsági ellenőrzés|SZIKJURITI CSEK|A2|🛂|Go through the security check.
+passport control|útlevél-ellenőrzés|PÁSZPORT KÖNTRÓL|A2|🛂|a long queue at passport control
+connecting flight|csatlakozó járat|KÖNEKTING FLÁJT|B1|✈️|I missed my connecting flight.
+direct flight|közvetlen járat|DIREKT FLÁJT|A2|✈️|a direct flight to New York
+long-haul flight|hosszú távú járat|LONG HÓL FLÁJT|B2|🌏|a long-haul flight to Australia
+budget airline|fapados légitársaság|BADZSIT ERLÁJN|B1|💸|cheap tickets with a budget airline
+frequent flyer|törzsutas|FRÍKVÖNT FLÁJER|B2|✈️|a frequent flyer card
+seasickness|tengeribetegség|SZÍSZIKNESZ|B1|🤢|tablets for seasickness
+phrasebook|kifejezésgyűjtemény (útiszótár)|FRÉJZBUK|A2|📗|an Italian phrasebook
+local cuisine|helyi konyha|LÓKL KVIZÍN|B1|🍝|Try the local cuisine.
+currency exchange|pénzváltó|KARÖNSZI IKSZCSÉJNDZS|B1|💱|a currency exchange office
+travel adapter|úti adapter|TREVL ÖDEPTER|A2|🔌|Bring a travel adapter.
+money belt|pénzöv|MANI BELT|B1|👝|Keep your passport in a money belt.
+sleeping bag|hálózsák|SZLÍPING BEG|A2|🛌|a warm sleeping bag
+travel blogger|utazási blogger|TREVL BLOGER|B1|✍️|a famous travel blogger
+gap year|szabad év (tanulás előtt)|GEP JÍR|B2|🌍|She took a gap year.
+Interrail pass|Interrail-bérlet|INTERRÉJL PÁSZ|B1|🚆|travel Europe with an Interrail pass
+hitchhike|stoppol|HICSHÁJK|B2|👍|We hitchhiked to Lake Balaton.
+get lost|eltéved|GET LOSZT|A2|🗺️|We got lost in Venice.
 `;
