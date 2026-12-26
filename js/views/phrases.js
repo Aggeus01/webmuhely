@@ -6,7 +6,7 @@ import { setAiContext } from '../ai.js';
 import { logActivity } from '../activity.js';
 import { phoneticHu } from '../phonetic.js';
 import { SrsMark } from './vocab.js';
-import { PHRASE_KINDS, phraseKey, loadPhrases, loadAllPhrases } from '../data/phrases/index.js';
+import { PHRASE_KINDS, COMBO_GROUPS, phraseKey, loadPhrases, loadAllPhrases } from '../data/phrases/index.js';
 import { FREQ_NAMES } from '../data/phrases/freq.js';
 import { BASE_VERBS, PARTICLES } from '../data/phrases/base.js';
 import { Rich, SayBtn, SaveBtn, SavedKeys, Wire } from './phrasekit.js';
@@ -74,6 +74,18 @@ export async function viewPhrases(main, arg, tab, key) {
     Loading(main);
     const [all, saved] = await Promise.all([loadAllPhrases(['talk', 'idioms', 'combos']), SavedKeys()]);
     const items = all.map(p => Item(p));
+    if (kind.id === 'combos') {
+        const own = items.filter(x => x.p.kind === 'combos'), verb = own.filter(x => x.p.group === 'v'), First = (x) => x.en.split(' ')[0];
+        const count = (v) => verb.filter(x => First(x) === v).length;
+        // egy ful egy ige; ahol csak par kapcsolat van, azok kozosek
+        const heads = [...new Set(verb.map(First))].filter(v => count(v) > 4).sort((a, b) => count(b) - count(a));
+        const Tab = (id, label, list, quiz, lang) => ({ id, label, lang, quiz, groups: byFreq(list) });
+        Board(main, { title: 'Kifejezések', lead: 'Rövid szókapcsolatok, amiket minden nap használsz. Tanuld őket egyben!', nav: Tabs(kind.id),
+            rows: [{ name: 'Ige', show: true, tabs: [...heads.map(v => Tab(v, v, verb.filter(x => First(x) === v), v, 'en')), Tab('more', 'többi ige', verb.filter(x => !heads.includes(First(x))), 'g-v')] },
+                { name: 'Más', show: true, tabs: ['p', 'd', 'n'].map(g => Tab('g-' + g, COMBO_GROUPS[g], own.filter(x => x.p.group === g), 'g-' + g)) }],
+            base: '#/phrases/combos', tab, key, saved, search: items, onMissing: AddOwn });
+        return ShowTab(main);
+    }
     const tabs = Object.entries(FREQ_NAMES).map(([b, label]) => ({ id: b, label, quiz: kind.id, groups: [{ name: `${label}: ${kind.name.toLowerCase()}`, items: items.filter(x => x.p.kind === kind.id && x.freq === +b) }] }))
         .filter(t => t.groups[0].items.length);
     Board(main, { title: 'Kifejezések', lead: 'Koppints egyre, és látod, mikor mondjuk. Elöl a leggyakoribbak.', nav: Tabs(kind.id),
@@ -188,18 +200,19 @@ async function Mine(main) {
 }
 
 // ---------- gyakorlas: 10 kerdes, valasz utan magyarazattal ----------
-// word: egy ige vagy kis szo (get, up), vagy egy csoport neve; ures = minden
+// word: egy ige vagy kis szo (get, up), egy szokapcsolat-csoport (g-d), vagy egy csoport neve; ures = minden
 async function QuizPage(main, word = '') {
     setAiContext('Kifejezések gyakorlása');
     Loading(main);
     const [all, saved] = await Promise.all([loadAllPhrases(), SavedKeys()]);
     let kind = PHRASE_KINDS.some(k => k.id === word) ? word : '';
     if (kind) word = '';
-    const About = (p) => p.en.split(' ')[0] === word || (p.kind === 'verbs' && p.en.split(' ').includes(word));
+    const grp = COMBO_GROUPS[word.slice(2)] && word.startsWith('g-') ? word.slice(2) : '';
+    const About = (p) => grp ? p.group === grp : p.en.split(' ')[0] === word || (p.kind === 'verbs' && p.en.split(' ').includes(word));
     if (!all.some(About)) word = '';
     const own = word;
     main.innerHTML = `<div class="lp-page ph"><h1>Kifejezések</h1>${Tabs('quiz')}
-        <div class="ph-tools"><select class="form-select" id="ph_kind" aria-label="Miből kérdezzek?">${word ? `<option value="word">Csak ebből: ${esc(word)}</option>` : ''}<option value="" ${word ? '' : 'selected'}>Minden kifejezésből</option>${PHRASE_KINDS.map(k => `<option value="${k.id}" ${k.id === kind ? 'selected' : ''}>${k.name}</option>`).join('')}</select></div><div id="ph_filt">${Filters()}</div>
+        <div class="ph-tools"><select class="form-select" id="ph_kind" aria-label="Miből kérdezzek?">${word ? `<option value="word">Csak ebből: ${esc(COMBO_GROUPS[grp] || word)}</option>` : ''}<option value="" ${word ? '' : 'selected'}>Minden kifejezésből</option>${PHRASE_KINDS.map(k => `<option value="${k.id}" ${k.id === kind ? 'selected' : ''}>${k.name}</option>`).join('')}</select></div><div id="ph_filt">${Filters()}</div>
         <div id="ph_quiz" data-noai></div></div>`;
     Wire(main.querySelector('.ph'), (en) => all.find(p => p.en === en), saved);
     ShowTab(main);

@@ -983,7 +983,7 @@ body.lp-ls-open { overflow: hidden; }
 /* ===== Attekinto tabla: phrasal verbs, sokjelentesu igek, kifejezesek ===== */
 .pb { max-width: 1180px; }
 .pb-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 24px; margin-bottom: 12px; } .pb-head .ph-lead { margin: 0; } .pb-head input { flex: 0 1 290px; min-height: 44px; }
-.pb-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; } .pb-tabs span { width: 62px; font-size: 14px; font-weight: 600; } .pb .ph-tabs + .pb-tabs span { width: auto; margin-right: 6px; }
+.pb-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; } .pb-tabs span { min-width: 62px; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .pb-tabs button { min-height: 38px; padding: 2px 11px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 700; white-space: nowrap; }
 .pb-tabs button:hover, .pb-cells button:hover { border-color: var(--ink-2); }
 .pb-tabs [aria-pressed=true], .pb-cells [aria-pressed=true] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }

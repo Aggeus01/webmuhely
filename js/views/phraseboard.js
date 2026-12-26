@@ -15,9 +15,10 @@ const Box = (x, cap = '', on = false) => ({ x, cap, on });
 export function Item(p, on = 'small') {
     const [v, ...rest] = p.en.split(' ');
     const boxes = p.kind === 'verbs' ? [Box(v, VERB_HU[v], on === 'verb'), ...rest.map(w => Box(w, SMALL_HU[w], on === 'small'))]
-        : p.kind === 'combos' && VERB_HU[v] ? [Box(v, VERB_HU[v]), Box(rest.join(' '), '', true)] : null;
+        : p.group === 'v' && VERB_HU[v] ? [Box(v, VERB_HU[v]), Box(rest.join(' '), '', true)]
+        : p.group === 'd' ? [Box([v, ...rest.slice(0, -1)].join(' ')), Box(rest.at(-1), '', true)] : null;
     return { key: Slug(p.en), en: p.en, hu: p.hu, boxes, why: p.why, lit: p.lit, ex: p.ex, exHu: p.exHu, level: p.level, ph: p.ph, freq: p.freq, p,
-        use: p.kind === 'verbs' ? useOf.get(p.en) : null, pair: p.kind === 'verbs' ? pairOf(p.en) : null };
+        use: p.kind === 'verbs' ? useOf.get(p.en) : p.where ? p : null, pair: p.kind === 'verbs' ? pairOf(p.en) : null };
 }
 // az ige onallo jelentese
 export const Sense = (v, s, i) => ({ key: `${v}-${i + 1}`, en: v, hu: s.hu, own: true, boxes: [Box(v, '', true)], why: s.why, ex: s.ex, exHu: s.exHu, level: s.level });
@@ -37,7 +38,7 @@ export function Board(main, { title, lead, nav = '', rows, base, tab, key, saved
     // a hasonlok egymas mellett, alatta a tipikus hiba
     const Pair = ({ pair: q, en }) => (q ? `<h3>Ne keverd össze!</h3><dl class="pb-pair">${q.rows.map(([a, hu]) => `<div${a.startsWith(en) ? ' class="on"' : ''}><dt lang="en">${esc(a)}</dt><dd>${esc(hu)}</dd></div>`).join('')}</dl>${q.tip ? `<p>${esc(q.tip)}</p>` : ''}${q.bad ? `<p class="pb-bad"><span><i class="fa-solid fa-xmark" aria-label="Hibás"></i> <s lang="en">${esc(q.bad[0])}</s></span><span><i class="fa-solid fa-check" aria-label="Helyes"></i> <b lang="en">${esc(q.bad[1])}</b></span>${esc(q.bad[2])}</p>` : ''}` : '');
     const Center = (n, a) => { n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; };
-    const Short = (x) => (x.boxes && !x.own ? x.boxes.filter(b => b.on).map(b => b.x).join(' ') : x.own ? x.hu : x.en);
+    const Short = (x) => (x.boxes && !x.own && x.p?.group !== 'd' ? x.boxes.filter(b => b.on).map(b => b.x).join(' ') : x.own ? x.hu : x.en);
     const Table = () => {
         const groups = found ? [{ name: `${found.length} találat`, items: found }] : now.groups;
         root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', !found && b.dataset.tab === now.id));

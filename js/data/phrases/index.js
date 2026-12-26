@@ -5,6 +5,9 @@
 import { loadTopic } from '../vocab/index.js';
 import { freqOf } from './freq.js';
 
+// szokapcsolatok csoportjai (combos.js, "@" sorok)
+export const COMBO_GROUPS = { v: 'ige + szó', n: 'jelző + szó', p: 'on time, at least…', d: 'good at, wait for…' };
+
 export const PHRASE_KINDS = [
     { id: 'talk', name: 'Beszélgetés' },
     { id: 'idioms', name: 'Szólások' },
@@ -31,17 +34,20 @@ export function loadPhrases(kind) {
 async function Load(kind) {
     const { RAW } = await import(`./${kind}.js`);
     const rows = [];
-    let topic = '';
+    let topic = '', group = '';
     for (const line of RAW.split('\n')) {
         const s = line.trim();
         if (!s) continue;
+        if (s.startsWith('@')) { group = s.slice(1).trim(); continue; }
         if (s.startsWith('#')) { topic = s.slice(1).trim(); continue; }
-        const [en, lit, why, exHu] = s.split('|').map(x => x.trim());
-        rows.push({ en, lit, why, exHu, topic });
+        const [en, lit, why, exHu, ex, where] = s.split('|').map(x => x.trim());
+        rows.push({ en, lit, why, exHu, topic, group, ...(ex && { ex, where }) });
     }
     const topics = [...new Set(rows.map(r => r.topic))];
     const base = Object.fromEntries(await Promise.all(topics.map(async t => [t, new Map((await loadTopic(t)).map(w => [w.en, w]))])));
-    return rows.filter(r => base[r.topic].has(r.en)).map(r => ({ ...base[r.topic].get(r.en), ...r, kind, ...freqOf(phraseKey(r.en)) })).sort(ByFreq);
+    // a szotar roviditeseit kiirjuk: vkivel, vmit = valakivel, valamit
+    const Full = (w) => ({ ...w, hu: w.hu.replace(/(^|[^\p{L}])v(?=(ki|mi)\p{L}*)/gu, '$1vala') });
+    return rows.filter(r => base[r.topic].has(r.en)).map(r => ({ ...Full(base[r.topic].get(r.en)), ...r, kind, ...freqOf(phraseKey(r.en)) })).sort(ByFreq);
 }
 
 export async function loadAllPhrases(kinds = PHRASE_KINDS.map(k => k.id)) {
