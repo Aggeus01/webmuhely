@@ -1,6 +1,7 @@
 // Kifejezesek magyarazata: beszelgetes, reakciok, erzesek. A jelentes, a kiejtes es az angol pelda a szokincsbol jon
 // (js/data/vocab/t/<tema>.js), itt csak a magyarazat all. "# tema" utan soronkent:
 // angol (beture ugyanugy, mint a temafajlban) | szo szerint (elhagyhato) | mikor mondjuk | a pelda magyarul
+// Eletszeru mondattal: ... | a mondat magyarul | a mondat angolul (a szokincs peldaja helyett) | hol, kinek mondod
 export const RAW = `
 # talk
 you're welcome||Válasz a köszönetre. Nem azt jelenti, hogy „üdvözöllek”, bár a *welcome* szó önmagában azt is jelenti.|„Köszönöm.” „Szívesen.”
@@ -89,4 +90,72 @@ Look on the bright side.|nézz a fényes oldalra|Vigasztalás: van a dologban va
 Hang in there.|lógj ott|Bátorítás annak, aki nehéz időszakot él át: ne add fel, tarts ki.|Tarts ki, már majdnem vége.
 I've got your back.|megvan a hátad|Számíthat rád, megvéded, kiállsz mellette. Barátok, kollégák között mondják.|Ne aggódj, rám számíthatsz.
 Let it out.|engedd ki|Annak mondod, aki visszatartja a sírást vagy a dühét: nyugodtan adja ki magából.|Sírj csak nyugodtan. Engedd ki magadból.
+# agreeing
+I agree.||Egyetértesz. Nem *I'm agree*!|Túl drága. – Egyetértek.|It's too expensive. – I agree.|Barátod szerint drága
+You've got a point there.||Ebben igaza van.|Vonattal olcsóbb. – Ebben van valami.|It's cheaper by train. – You've got a point there.|Vitában
+Not necessarily.||Nem feltétlenül.|Ami drága, az jó. – Nem feltétlenül.|Expensive means good. – Not necessarily.|Vitában
+That's not the point.||Nem ez a lényeg.|Csak vicc volt. – Nem ez a lényeg.|It was only a joke. – That's not the point.|Félreértenek
+I suppose so.||Gondolom, igen. Nem túl lelkes igen.|Kölcsönkérhetem? – Hát, végül is igen.|Can I borrow it? – I suppose so.|Kérlelnek
+# permission
+Of course.||Persze, hogyne. Kérésre kedves igen.|Leülhetek ide? – Persze.|Can I sit here? – Of course.|Kérnek tőled valamit
+# thanks
+No problem.||Semmi gond. Köszönésre és bocsánatkérésre is jó.|Köszi a segítséget. – Nincs mit.|Thanks for your help. – No problem.|Megköszönnek valamit
+My pleasure.||Örömmel. Udvarias válasz a köszönetre.|Nagyon köszönöm. – Örömmel.|Thank you so much. – My pleasure.|Megköszönik a segítséged
+I really appreciate it.||Nagyon hálás vagy. Több, mint a *thank you*.|Köszönöm, hogy maradtál. Nagyon hálás vagyok.|Thanks for staying late. I really appreciate it.|Sokat segítettek
+I owe you one.||Jössz neki eggyel.|Köszi a fuvart. Jövök eggyel!|Thanks for the lift. I owe you one!|Kisegítettek
+Not at all.||Igazán nincs mit, vagy: egyáltalán nem.|Köszönöm, hogy várt. – Igazán nincs mit.|Thank you for waiting. – Not at all.|Megköszönik
+You shouldn't have!||„Nem kellett volna!” Ajándéknál mondod, örömmel.|Virág? Igazán nem kellett volna!|Flowers? You shouldn't have!|Ajándékot kapsz
+# questions
+Why not?||Miért ne? Laza igen.|Fagyi? – Miért ne?|Ice cream? – Why not?|Fagyizni hívnak
+# opinions
+I'm not sure.||Nem vagy biztos benne.|Nyitva van ma? – Nem vagyok biztos benne.|Is it open today? – I'm not sure.|Kérdeznek valamit
+# advice
+It's not worth it.||Nem éri meg a pénzt, a fáradságot.|Ne állj sorba két órát, nem éri meg!|Don't queue for two hours, it's not worth it.|Drága jegy
+Go for it!||Vágj bele!|Vállalkozást indítanék. – Vágj bele!|I want to start a business. – Go for it!|Barátod habozik
+# softeners
+Not really.||Nem igazán. Udvarias nem.|Éhes vagy? – Nem igazán.|Are you hungry? – Not really.|Megkérdezik, éhes vagy-e
+I'd rather not.||Inkább nem. Udvarias visszautasítás.|Énekelsz? – Inkább nem.|Do you want to sing? – I'd rather not.|Énekelni hívnak
+Would you mind…?||Nagyon udvarias kérés. Utána *-ing*. A „nem” válasz jelenti az igent!|Kinyitná az ablakot?|Would you mind opening the window?|Vonaton
+I was wondering if…||A legudvariasabb kérés kezdete.|Azt szeretném kérdezni, elmehetnék-e korábban.|I was wondering if I could leave early.|Főnöködtől kérsz valamit
+if possible||Ha lehetséges. Kérés végére.|Egy csendes szobát, ha lehetséges.|A quiet room, if possible.|Szállodában
+Could be better.||Lehetne jobb is.|Hogy mennek a dolgok? – Lehetne jobb is.|How are things? – Could be better.|Hogy vagy?
+# phrasalcome
+How come?||Hogyhogy? Lazább, mint a *why*, és utána egyenes szórend jön.|Nem megyek. – Hogyhogy?|I'm not coming. – How come?|Barátod nem jön
+# showsurprise
+No wonder!||Nem csoda!|Három órát aludtam. – Nem csoda, hogy fáradt vagy!|I slept three hours. – No wonder you're tired!|Három órát aludt
+I had no idea!||Fogalmad sem volt róla.|Házasok? Fogalmam sem volt!|They're married? I had no idea!|Meglepő hír
+I can't believe it!||Nem hiszed el, jó és rossz hírre is.|Nyertünk! Nem hiszem el!|We won! I can't believe it!|Nyertél
+I didn't see that coming.||Erre nem számítottál.|Ő volt a gyilkos? Erre nem számítottam.|He was the killer? I didn't see that coming.|Film vége után
+# collcatch
+I didn't catch that.||Nem hallottad, nem értetted. Jobb, mint a *What?*|Bocsánat, ezt nem értettem.|Sorry, I didn't catch that.|Hangos helyen
+# clarifying
+Could you say that again?||Megkéred, hogy ismételje meg.|Elmondaná még egyszer, kérem?|Could you say that again, please?|Telefonban
+Does that make sense?||Megkérdezed, érthető volt-e.|Balra, aztán jobbra. Érthető?|Turn left, then right. Does that make sense?|Elmagyaráztál valamit
+Let me get this straight.||Hadd tisztázzam, jól értem-e. Kicsit hitetlenkedő.|Várj, jól értem: otthagytad a munkád?|Let me get this straight: you left your job?|Furcsa történet
+# interrupting
+That reminds me…||Erről jut eszedbe valami.|Erről jut eszembe, fel kell hívnom anyát.|That reminds me, I have to call my mum.|Beszélgetés közben
+Before I forget…||Mielőtt elfelejted, gyorsan elmondod.|Mielőtt elfelejtem, itt a kulcsod.|Before I forget, here are your keys.|Búcsúzáskor
+Sorry to interrupt, but…||Udvariasan közbeszólsz.|Elnézést, hogy közbeszólok, de mennünk kell.|Sorry to interrupt, but we have to go.|Megbeszélésen
+# customerservice
+I'll get back to you.||Később válaszolsz, visszajelzel.|Utánanézek, és holnap visszajelzek.|I'll check and get back to you tomorrow.|Nem tudod a választ
+# fillers
+The thing is, ...||„Az a helyzet, hogy…” Magyarázkodás előtt.|Az a helyzet, hogy nincs elég pénzem.|The thing is, I don't have enough money.|Lemondasz valamit
+Something like that.||Valami olyasmi.|Tervező vagy? – Valami olyasmi.|Are you a designer? – Something like that.|Pontatlan válasz
+Just a moment.||Egy pillanat.|Egy pillanat, kérem. Megnézem.|Just a moment, please. I'll check.|Pultnál
+# reactions
+What a coincidence!||Micsoda véletlen!|Te is pécsi vagy? Micsoda véletlen!|You're from Pécs too? What a coincidence!|Ugyanott nyaraltatok
+# smalltalk
+I won't keep you.||Nem tartod fel. Udvariasan zárod a beszélgetést.|Látom, dolgod van, nem tartalak fel.|I can see you're busy, I won't keep you.|Utcán találkoztok
+Not bad, thanks.||Nem rossz. Az angoloknál ez egész jót jelent.|Hogy vagy? – Megvagyok, köszi.|How are you? – Not bad, thanks.|Hogy vagy?
+# exclamations
+What a relief!||Micsoda megkönnyebbülés!|Megvan a tárcám. Micsoda megkönnyebbülés!|I found my wallet. What a relief!|Megvan a pénztárcád
+# feelings
+I can't wait!||Alig várod.|Holnap indulunk. Alig várom!|We're leaving tomorrow. I can't wait!|Nyaralás előtt
+# sympathy
+Get well soon!||Jobbulást!|Hallom, beteg vagy. Jobbulást!|I heard you're ill. Get well soon!|Beteg kollégának
+These things happen.||Megesik az ilyen.|Ne bánkódj, megesik az ilyen!|Don't be upset, these things happen.|Eltört egy pohár
+# apologies
+Don't worry about it.||Ne aggódj miatta, nem baj.|Otthon hagytam a könyved. – Semmi baj.|I forgot your book. – Don't worry about it.|Bocsánatot kérnek
+# encouraging
+That's the spirit!||Ez a beszéd!|Megpróbálom újra. – Ez a beszéd!|I'll try again. – That's the spirit!|Barátod nem adja fel
 `;
