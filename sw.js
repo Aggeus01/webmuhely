@@ -1,5 +1,5 @@
 // Service worker: offline is megnyilik (a sajat fajlokat elmenti), es fogadja a napi emlekeztetot.
-const CACHE = 'lp-v133';
+const CACHE = 'lp-v134';
 const OWN = ['./', 'index.html', 'css/app.css', 'css/travel.css', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/logo-96.png'];
 
 // a kulso stiluslapok es betuk (rogzitett verziok): net nelkul is rendesen nezzen ki az oldal
@@ -48,7 +48,8 @@ self.addEventListener('fetch', (e) => {
         })));
         return;
     }
-    if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+    // a hangfajlt a bongeszo reszletekben keri: ahhoz nem nyulunk
+    if (e.request.method !== 'GET' || url.origin !== location.origin || e.request.headers.has('range')) return;
     e.respondWith(fetchRetry(e.request).then(async r => {
         if (r.ok) {
             const copy = r.clone();

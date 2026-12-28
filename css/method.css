@@ -1,0 +1,54 @@
+/* nyitooldal belepes elott: bemutatkozas es a modszer bemutatojanak kepe */
+.lp-intro .lp-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 20px 48px; align-items: center; padding-top: 44px; padding-bottom: 48px; }
+.lp-intro .lp-title { font-size: 42px; text-wrap: balance; }
+.lp-intro .lp-lead { margin-bottom: 14px; }
+.lp-intro-list { list-style: none; margin: 0 0 22px; padding: 0; font-size: 16px; color: rgba(255,255,255,.88); }
+.lp-intro-list li { padding: 5px 0 5px 28px; position: relative; }
+.lp-intro-list i { position: absolute; left: 0; top: 10px; color: var(--red-soft); }
+.lp-intro-go { display: flex; flex-wrap: wrap; gap: 10px; }
+.lp-intro-go .btn { padding: 12px 20px; font-size: 17px; }
+.lp-intro-pic { display: block; position: relative; aspect-ratio: 700 / 392; border-radius: 8px; overflow: hidden; background: #1b2026; box-shadow: 0 14px 40px rgba(0,0,0,.4); }
+.lp-intro-pic > div, .lp-intro-pic .lp-tch, .lp-intro-pic svg { width: 100%; height: 100%; border-radius: 0; background: none; }
+.lp-intro-play { position: absolute; left: 38.6%; top: 45%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--red); color: #fff; font-size: 28px; display: grid; place-items: center; padding-left: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.45); transition: transform .15s, background .15s; }
+.lp-intro-pic:hover .lp-intro-play { transform: scale(1.08); background: var(--red-dark); }
+.lp-intro-slogan { text-align: center; font-size: 24px; font-weight: 700; margin: 34px auto 8px; max-width: 760px; padding: 0 20px; text-wrap: balance; }
+@media (max-width: 991px) {
+    .lp-intro .lp-hero-inner { grid-template-columns: minmax(0, 1fr); padding-top: 24px; padding-bottom: 28px; }
+    .lp-intro .lp-title { font-size: 30px; }
+    .lp-intro-go .btn { width: 100%; }
+    .lp-intro-txt { display: contents; } .lp-intro-go { order: 1; } .lp-intro-pic { order: 2; } .lp-intro-list { order: 3; margin: 0; }
+    .lp-intro .lp-hero-inner { gap: 16px; } .lp-intro .lp-lead { margin-bottom: 0; font-size: 16px; }
+    .lp-intro-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; font-size: 21px; padding-left: 4px; }
+    .lp-intro-slogan { font-size: 20px; margin-top: 24px; }
+}
+
+/* a modszer bemutatoja: teljes kepernyo */
+body.mt-on { overflow: hidden; }
+.mt { position: fixed; inset: 0; z-index: 1060; display: flex; flex-direction: column; background: #14181c; color: #fff; user-select: none; }
+.mt [hidden] { display: none !important; }
+.mt-top { display: flex; align-items: center; gap: 12px; padding: max(8px, env(safe-area-inset-top)) 8px 8px 18px; font-size: 15px; }
+.mt-ch { color: #b9c1c8; }
+.mt-x { margin-left: auto; width: 44px; height: 44px; display: grid; place-items: center; color: #fff; font-size: 22px; border-radius: 6px; text-decoration: none; }
+.mt-x:hover, .mt-ctl > button:hover { background: rgba(255,255,255,.12); color: #fff; }
+.mt-stage { flex: 1; min-height: 0; position: relative; }
+.mt-svg, .mt-svg .lp-tch, .mt-svg svg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; background: none; }
+.mt-svg { cursor: pointer; }
+.mt-big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 0; border-radius: 40px; background: var(--red); color: #fff; font-size: 20px; font-weight: 700; padding: 15px 30px; display: flex; gap: 12px; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+.mt-big:hover { background: var(--red-dark); }
+.mt-end { position: absolute; inset: 0; background: rgba(15,18,21,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px; }
+.mt-end h2 { font-weight: 700; margin: 0; } .mt-end small { color: #b9c1c8; font-size: 13px; margin-top: 8px; } .mt-end p { color: #ced4da; margin: 0 0 8px; max-width: 420px; }
+.mt-cap { min-height: 62px; padding: 8px 18px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 21px; line-height: 1.3; font-weight: 600; text-wrap: balance; }
+.mt-cap .en { color: #ffd166; }
+.mt.cap-off .mt-cap { display: none; }
+.mt-ctl { display: flex; align-items: center; gap: 6px; padding: 4px 12px max(8px, env(safe-area-inset-bottom)); }
+.mt-ctl > button { width: 44px; height: 44px; flex: none; border: 0; background: none; color: #fff; font-size: 19px; border-radius: 6px; }
+.mt-ctl > [data-a=cap] { opacity: .5; } .mt-ctl > [data-a=cap].on { opacity: 1; }
+.mt-bar { flex: 1; display: flex; gap: 4px; min-width: 0; }
+.mt-bar button { min-width: 0; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; position: relative; }
+.mt-bar button::before { content: ''; position: absolute; left: 0; right: 0; height: 6px; border-radius: 3px; background: rgba(255,255,255,.26); }
+.mt-bar button i { position: relative; width: 100%; height: 6px; border-radius: 3px; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; }
+.mt-bar button:hover::before, .mt-bar button.on::before { background: rgba(255,255,255,.42); }
+.mt-time { font-size: 13px; color: #b9c1c8; font-variant-numeric: tabular-nums; padding: 0 4px; white-space: nowrap; }
+.mt :focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+@media (max-width: 600px) { .mt-cap { font-size: 18px; min-height: 66px; } .mt-ctl { padding-left: 6px; padding-right: 6px; gap: 2px; } }
+@media (max-height: 460px) { .mt-cap { min-height: 34px; font-size: 16px; padding: 2px 14px; } .mt-top { padding-top: 0; padding-bottom: 0; } .mt-ctl { padding-bottom: 0; } }

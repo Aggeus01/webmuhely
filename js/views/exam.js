@@ -33,7 +33,6 @@ export async function viewExams(main) {
         <div class="lp-section-title"><i class="fa-solid fa-award"></i>Próbavizsgák</div>
         <a class="lp-box d-flex align-items-center gap-2 text-reset" href="#/stress" style="text-decoration:none"><i class="fa-solid fa-heart-pulse text-danger fa-lg"></i><span><b>Vizsgastressz-tréner:</b> gyakorold a gyors döntést időnyomás és háttérzaj mellett.</span></a>
         <p class="text-muted">${EXAMS.some(x => x.full) ? 'A számozott próbavizsgák teljes hosszúságúak: annyi szöveg, kérdés és idő, mint az igazi vizsgán. A rövid próba ismerkedésre jó.' : 'A rövid próbák az igazi vizsgánál rövidebbek, ismerkedésre jók.'} A szövegek saját, eredeti anyagok. A hivatalos mintafeladatokat a vizsgaközpontok oldalán találod (linkek lent). A pontos, aktuális szabályokat (időtartam, pontozás, díjak) mindig ott nézd meg.</p>
-        ${!user ? '<div class="lp-tip"><i class="fa-solid fa-circle-info me-1"></i>Kitölteni belépés nélkül is lehet, de az eredményed és az AI-értékelés csak belépve működik. <a href="#/login">Belépés</a></div>' : ''}
         ${EXAM_ORDER.map(name => `<div class="lp-box">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-1"><h3 class="mb-0 me-auto"><i class="fa-solid fa-award text-danger me-2"></i>${esc(name)}</h3>
                 ${EXAM_LINKS[name] ? `<a class="small" href="${EXAM_LINKS[name]}" target="_blank" rel="noopener">Hivatalos mintafeladatok <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}</div>

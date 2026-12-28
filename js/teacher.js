@@ -61,18 +61,21 @@ function Eye(id, cx) {
       <path class="lash" d="M${cx + 3.8 * s} 93 Q${cx} 88.9 ${cx - 3.8 * s} 91.6 " stroke="#2a1a12" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>`;
 }
 
-function Scene(id) {
-    return `<svg viewBox="0 0 ${W} ${H}" class="lp-tch-svg" aria-hidden="true">
+// stage: sajat, nagy szinpad (js/methodstage.js): { W, H, back, x0 }; ilyenkor a hatteret es a tablat a hivo rajzolja
+function Scene(id, stage) {
+    const room = stage ? `${stage.back}<g class="lp-tch-ext"></g>` : `
+      <rect width="${W}" height="${H}" fill="url(#${id}wall)"/>
+      <rect y="262" width="${W}" height="38" fill="#c9a77c"/><rect y="262" width="${W}" height="3" fill="#b08d62"/>
+      <rect x="${BOARD.x - 7}" y="${BOARD.y - 7}" width="${BOARD.w + 14}" height="${BOARD.h + 14}" rx="4" fill="#8a6a45"/>
+      <rect x="${BOARD.x}" y="${BOARD.y}" width="${BOARD.w}" height="${BOARD.h}" fill="url(#${id}brd)"/>
+      <rect x="${BOARD.x + 30}" y="${BOARD.y + BOARD.h + 4}" width="60" height="5" rx="2" fill="#efe9dd"/>`;
+    return `<svg viewBox="0 0 ${stage ? stage.W : W} ${stage ? stage.H : H}" class="lp-tch-svg" aria-hidden="true">
       <defs>
         <linearGradient id="${id}wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#e9e1d3"/></linearGradient>
         <linearGradient id="${id}brd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5a46"/><stop offset="1" stop-color="#244a39"/></linearGradient>
         <clipPath id="${id}mc"><path class="lp-tch-mclip" d=""/></clipPath>
       </defs>
-      <rect width="${W}" height="${H}" fill="url(#${id}wall)"/>
-      <rect y="262" width="${W}" height="38" fill="#c9a77c"/><rect y="262" width="${W}" height="3" fill="#b08d62"/>
-      <rect x="${BOARD.x - 7}" y="${BOARD.y - 7}" width="${BOARD.w + 14}" height="${BOARD.h + 14}" rx="4" fill="#8a6a45"/>
-      <rect x="${BOARD.x}" y="${BOARD.y}" width="${BOARD.w}" height="${BOARD.h}" fill="url(#${id}brd)"/>
-      <rect x="${BOARD.x + 30}" y="${BOARD.y + BOARD.h + 4}" width="60" height="5" rx="2" fill="#efe9dd"/>
+      ${room}
       <g class="lp-tch-board" font-family='${FONT}' font-weight="600" fill="#f5f2ea"></g>
       <g class="lp-tch-man" transform="translate(${W + 80} 0)">
         <ellipse cx="0" cy="262" rx="27" ry="4" fill="rgba(0,0,0,.16)"/>
@@ -114,17 +117,22 @@ function Scene(id) {
           </g>
           <g class="lp-tch-book"><g transform="rotate(-6)"><rect x="-3" y="-19" width="18" height="25" rx="1.5" fill="#e9a23b"/><rect x="13" y="-18" width="2.6" height="23" fill="#fbf3df"/><rect x="0" y="-14" width="10" height="2" rx="1" fill="#fff3d6" opacity=".8"/></g></g>
           <g class="lp-tch-arm2"><path class="upo" d="" stroke="${JK3}" stroke-width="12" stroke-linecap="round" fill="none"/><path class="loo" d="" stroke="${JK3}" stroke-width="11" stroke-linecap="round" fill="none"/><path class="up" d="" stroke="${JK2}" stroke-width="10" stroke-linecap="round" fill="none"/><path class="lo" d="" stroke="${JK2}" stroke-width="9" stroke-linecap="round" fill="none"/><g class="hd"><g transform="scale(-1 1)">${HANDS}</g></g></g>
+          <path class="lp-tch-stick" d="" stroke="#e8c78f" stroke-width="2" stroke-linecap="round" fill="none"/>
           <g class="lp-tch-arm"><path class="upo" d="" stroke="${JK3}" stroke-width="12" stroke-linecap="round" fill="none"/><path class="loo" d="" stroke="${JK3}" stroke-width="11" stroke-linecap="round" fill="none"/><path class="up" d="" stroke="${JK}" stroke-width="10" stroke-linecap="round" fill="none"/><path class="lo" d="" stroke="${JK}" stroke-width="9" stroke-linecap="round" fill="none"/><g class="hd">${HANDS}</g></g>
         </g>
       </g>
     </svg>`;
 }
 
-export function createTeacher(el, { title = '' } = {}) {
+export function createTeacher(el, { title = '', stage = null } = {}) {
     LoadFont();
     const id = 'tc' + Math.random().toString(36).slice(2, 7);
-    el.innerHTML = `<div class="lp-tch">${Scene(id)}</div>`;
+    el.innerHTML = `<div class="lp-tch">${Scene(id, stage)}</div>`;
     const svg = el.querySelector('svg'), q = s => svg.querySelector(s), qa = s => [...svg.querySelectorAll(s)];
+    // nagy szinpadon a tanar meretezheto: sc = nagyitas, oy = ennyivel lejjebb all, restX = az alaphelye
+    const sc = stage ? stage.scale : 1, oy = stage ? stage.ground - 260 * sc : 0, restX = stage ? stage.rest : REST_X, off = stage ? stage.W : W;
+    const stick = q('.lp-tch-stick');
+    let aim = null; // { x, y, mode: 'chalk' | 'point' | 'stick', at }: a szinpad mondja meg, hova nyuljon es hol alljon
     const man = q('.lp-tch-man'), arm = q('.lp-tch-arm'), arm2 = q('.lp-tch-arm2'), head = q('.lp-tch-head'), face = q('.lp-tch-face');
     const leg1 = q('.lp-tch-leg1'), leg2 = q('.lp-tch-leg2'), shin1 = leg1.querySelector('.shin'), shin2 = leg2.querySelector('.shin');
     const board = q('.lp-tch-board'), bubble = q('.lp-tch-bubble'), book = q('.lp-tch-book'), fringe = q('.lp-tch-fringe');
@@ -160,8 +168,8 @@ export function createTeacher(el, { title = '' } = {}) {
     // arc allapot, puhan kozelit a celhoz
     const ex = { smile: 0.8, browL: 0, browR: 0, lookX: 0, lookY: 0, turn: 0, tilt: 0, squint: 0 };
 
-    let x = W + 80, targetX = W + 80, walkPhase = 0, alive = true, frozen = true;
-    let amp = null, open = 0, wide = 1, talk = null, think = false, walkAmt = 0;
+    let x = off + 80 * sc, targetX = x, walkPhase = 0, alive = true, frozen = true;
+    let amp = null, ampW = 0, open = 0, wide = 1, talk = null, think = false, walkAmt = 0;
     let lines = [], writing = null, queue = Promise.resolve(), pointing = null, gen = 0;
     let nextBlink = performance.now() + 2000, blinkT = -1, last = performance.now();
 
@@ -277,15 +285,17 @@ export function createTeacher(el, { title = '' } = {}) {
                 const ln = lines[pointing.i];
                 reach = [BOARD.x + 22 + Width(ln) + 6, LINE_Y[pointing.i] - 8];
             } else pointing = null;
+            if (aim && aim.mode) reach = [aim.x, aim.y];
         }
         // hova alljon: a celpont jobb oldalara, hogy a karja elerje
-        if (reach) {
+        if (stage) { if (!frozen) targetX = aim && aim.at ? aim.at : restX; }
+        else if (reach) {
             const dy = reach[1] - SHOULDER_Y;
             const dx = Math.sqrt(Math.max(0, ARM * ARM * 0.9 - dy * dy)) || 20;
             targetX = reach[0] + dx - SHOULDER_DX;
         } else if (targetX < W) targetX = REST_X;
-        if (!frozen || targetX > W) {
-            const d = targetX - x, sp = (writing ? 300 : 200) * dt;
+        if (!frozen || targetX > off) {
+            const d = targetX - x, sp = (writing ? 300 : 200) * sc * dt;
             if (Math.abs(d) > 0.5) { x += Math.sign(d) * Math.min(Math.abs(d), sp); walkPhase += dt * 8.5; }
         }
         const moving = Math.abs(targetX - x) > 1.5;
@@ -300,15 +310,16 @@ export function createTeacher(el, { title = '' } = {}) {
         shin2.setAttribute('transform', `rotate(${k2.toFixed(1)} 8 227)`);
         const bob = -Math.abs(Math.sin(walkPhase)) * 3 * walkAmt + Math.sin(now / 900) * 0.6;
         const lean = Math.sign(targetX - x) * -2 * walkAmt;
-        man.setAttribute('transform', `translate(${x.toFixed(1)} ${bob.toFixed(1)}) rotate(${lean.toFixed(2)} 0 260)`);
+        man.setAttribute('transform', `translate(${x.toFixed(1)} ${(oy + bob).toFixed(1)}) ${sc === 1 ? '' : `scale(${sc}) `}rotate(${lean.toFixed(2)} 0 260)`);
 
         // jobb kar: ir, mutat, gesztikulal, gondolkodik (kez az allan), vagy lazan lelog
         const talking = talk && !frozen;
         let hT, pose = 'open', elbow = 0, spd = 7;
         if (reach) {
-            const dx = reach[0] - x - S1[0], dy = reach[1] - bob - S1[1], d = Math.hypot(dx, dy) || 1, tip = writing ? 14 : 16;
-            hT = [reach[0] - x - dx / d * tip, reach[1] - bob - dy / d * tip];
-            pose = writing ? 'chalk' : 'point'; elbow = 1; spd = 14;
+            const lx = (reach[0] - x) / sc, ly = (reach[1] - oy - bob) / sc, mode = aim && aim.mode;
+            const dx = lx - S1[0], dy = ly - S1[1], d = Math.hypot(dx, dy) || 1, tip = mode === 'stick' ? Math.max(62, d - 58) : writing || mode === 'chalk' ? 14 : 16;
+            hT = [lx - dx / d * tip, ly - dy / d * tip];
+            pose = mode === 'stick' ? 'fist' : writing || mode === 'chalk' ? 'chalk' : 'point'; elbow = 1; spd = 14;
         } else if (think && !frozen) {
             hT = [-4, 131]; pose = 'fist'; elbow = 1;
         } else if (talking) {
@@ -321,6 +332,12 @@ export function createTeacher(el, { title = '' } = {}) {
         hand[0] = Ease(hand[0], hT[0], kk); hand[1] = Ease(hand[1], hT[1], kk);
         Arm(arm, S1[0], S1[1], hand[0], hand[1], elbow);
         Pose(arm, pose);
+        // mutatopalca: a keztol a celpontig, csak amikor a kar mar arra nyul
+        if (stage) {
+            const on = reach && aim && aim.mode === 'stick';
+            const lx = on ? (reach[0] - x) / sc - hand[0] : 0, ly = on ? (reach[1] - oy - bob) / sc - hand[1] : 0, l = Math.hypot(lx, ly) || 1, len = Math.min(l, 190);
+            stick.setAttribute('d', on ? `M${(hand[0] - lx / l * 9).toFixed(1)} ${(hand[1] - ly / l * 9).toFixed(1)} L${(hand[0] + lx / l * len).toFixed(1)} ${(hand[1] + ly / l * len).toFixed(1)}` : '');
+        }
         // bal kar: konyvet tart, beszed kozben neha megemeli
         const b2 = talking ? Math.sin(now / 900) : 0;
         const h2t = [BOOK[0] + b2 * 2, BOOK[1] - Math.max(0, b2) * 5 - Math.abs(Math.sin(walkPhase)) * 2 * walkAmt];
@@ -332,7 +349,7 @@ export function createTeacher(el, { title = '' } = {}) {
         // szaj
         let to = [0.03, 1];
         if (amp !== null && !frozen) {
-            to = amp > 0.02 ? [Math.min(1, amp * 5), 0.95 + 0.15 * Math.sin(now / 90)] : [0.03, 1];
+            to = amp > 0.02 ? [Math.min(1, amp * 5), ampW || 0.95 + 0.15 * Math.sin(now / 90)] : [0.03, 1];
         } else if (talking) {
             const pos = talk.pos + (now - talk.t) / 1000 * 13 * talk.rate;
             to = pos >= talk.text.length ? [0.03, 1] : Shape(talk.text[Math.floor(pos)]);
@@ -372,13 +389,17 @@ export function createTeacher(el, { title = '' } = {}) {
     Clear();
 
     return {
-        enter() { frozen = false; if (x > W) targetX = REST_X; },
+        enter() { frozen = false; if (x > off) targetX = restX; },
+        // nagy szinpad: a rajzolo reteg, a celpont, es azonnali beallas (ugraskor)
+        ext: () => q('.lp-tch-ext'),
+        aim(a) { aim = a; },
+        stand(at = restX) { x = targetX = at; walkAmt = 0; },
         freeze(on) { frozen = on; if (on) { talk = null; think = false; } },
         speak(text, rate = 1) { talk = { text, pos: 0, t: performance.now(), rate }; },
         word(i) { if (talk) { talk.pos = i; talk.t = performance.now(); } },
         quiet() { talk = null; amp = null; },
         // sajat hangfelvetelnel a hangero mozgatja a szajat
-        level(v) { amp = v; talk = talk || { text: ' ', pos: 0, t: performance.now(), rate: 1 }; },
+        level(v, w = 0) { amp = v; ampW = w; talk = talk || { text: ' ', pos: 0, t: performance.now(), rate: 1 }; },
         think(on) { think = on; },
         write: Write,
         cup: Cup,

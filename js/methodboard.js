@@ -1,0 +1,347 @@
+// A Londinium modszer bemutatojanak tablarajzai. Minden fejezet egy fuggveny: felepiti a rajzot, es visszaad egy
+// rajzolo fuggvenyt, ami a hang idejebol (t, masodperc) szamolja ki, mi hol tart. Ezert barhova lehet ugrani benne.
+// A tabla sajat koordinatai: 440 x 290. T(sor, mondat) = mikor kezdodik a sor adott mondata, Z(sor, mondat) = mikor er veget.
+const NS = 'http://www.w3.org/2000/svg';
+export const BW = 440, BH = 290;
+const SANS = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif', HAND = '"Caveat", "Segoe Print", "Comic Sans MS", cursive';
+const CHALK = '#f5f2ea', SOFT = '#aebbb5', RED = '#e2343a', GOLD = '#ffd166', MINT = '#8fe3b4';
+// szinek a szerepekhez: ki, segedige, ige, tobbi
+const ROLE = { who: ['#2f6fb7', '#fff'], aux: [RED, '#fff'], verb: ['#f2b632', '#23272b'], rest: ['#2f8f63', '#fff'], plain: ['#46525a', '#fff'], paper: ['#f7f1e1', '#23272b'] };
+
+let uid = 0;
+const clamp = v => Math.max(0, Math.min(1, v));
+const P = (t, at, d = 0.5) => clamp((t - at) / d);
+const io = k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const out = k => 1 - Math.pow(1 - k, 3);
+const pop = k => (k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2));
+const mix = (a, b, k) => a + (b - a) * k;
+// egymas utani ertekek: [[ido, ertek], ...], az atmenet d masodperc
+const steps = (t, list, d = 0.7) => { let v = list[0][1]; for (let i = 1; i < list.length; i++) v = mix(v, list[i][1], io(P(t, list[i][0], d))); return v; };
+
+function El(parent, tag, attrs = {}, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    parent.appendChild(e);
+    return e;
+}
+const Set = (e, k, v) => { if (e['_' + k] !== v) { e['_' + k] = v; e.setAttribute(k, v); } };
+
+let ctx = null;
+function Measure(text, size, font = SANS, weight = 700) {
+    ctx = ctx || document.createElement('canvas').getContext('2d');
+    ctx.font = `${weight} ${size}px ${font}`;
+    return ctx.measureText(text).width;
+}
+
+// magneses szokartya; x, y a kozepe
+function Tile(g, text, role = 'plain', size = 23, { tail = '' } = {}) {
+    const [bg, fg] = ROLE[role];
+    const w = Measure(text + tail, size) + size * 1.05, h = size * 1.72;
+    const n = El(g, 'g', { opacity: 0 });
+    El(n, 'rect', { x: -w / 2 + 1.5, y: -h / 2 + 3, width: w, height: h, rx: 7, fill: '#000', opacity: 0.32 });
+    const face = El(n, 'rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 7, fill: bg });
+    El(n, 'rect', { x: -w / 2 + 1, y: -h / 2 + 1, width: w - 2, height: h * 0.42, rx: 6, fill: '#fff', opacity: 0.1 });
+    const tx = El(n, 'text', { x: 0, y: size * 0.35, 'text-anchor': 'middle', 'font-family': SANS, 'font-weight': 700, 'font-size': size, fill: fg });
+    const main = El(tx, 'tspan', {}, text);
+    const tl = tail ? El(tx, 'tspan', {}, tail) : null;
+    return {
+        w, h, face, tail: tl,
+        set({ x = 0, y = 0, s = 1, o = 1, r = 0 }) {
+            Set(n, 'opacity', o.toFixed(2));
+            Set(n, 'transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${Math.max(0.001, s).toFixed(3)})`);
+        },
+        // mondat elejen nagybetu, maskor kicsi
+        cap(on) { const s = (on ? text[0].toUpperCase() : text[0].toLowerCase()) + text.slice(1); if (main.textContent !== s) main.textContent = s; },
+        tailColor(c) { if (tl) Set(tl, 'fill', c); },
+    };
+}
+// egy sorba rakja a kartyakat kozepre igazitva: visszaadja a kozeppontokat
+const Row = (tiles, cx = BW / 2, gap = 8) => { const sum = tiles.reduce((a, t) => a + t.w, 0) + gap * (tiles.length - 1); let x = cx - sum / 2; return tiles.map(t => { const c = x + t.w / 2; x += t.w + gap; return c; }); };
+
+// kretaval irt szoveg, balrol jobbra irodik; x a horgonypont
+function Write(g, text, x, y, size = 26, { color = CHALK, anchor = 'middle' } = {}) {
+    const id = 'mb' + (++uid), n = El(g, 'g');
+    const r = El(El(n, 'clipPath', { id }), 'rect', { y: y - size, height: size * 1.5, width: 0, x: 0 });
+    const tx = El(n, 'text', { x, y, 'text-anchor': anchor, 'font-family': HAND, 'font-weight': 600, 'font-size': size, fill: color, 'clip-path': `url(#${id})` }, text);
+    let len = 0, x0 = 0;
+    const api = {
+        x: x, y: y - size * 0.3,
+        set(k, o = 1) {
+            if (k > 0) { len = tx.getComputedTextLength() || Measure(text, size, HAND, 600); x0 = anchor === 'middle' ? x - len / 2 : x; }
+            Set(r, 'x', (x0 - 4).toFixed(1)); Set(r, 'width', (k <= 0 ? 0 : (len + 10) * k).toFixed(1)); Set(n, 'opacity', o.toFixed(2));
+            api.tip = [x0 + len * k, y - size * 0.25];
+        },
+        tip: [x, y],
+    };
+    return api;
+}
+// kretarajz: vonalak, amelyek megrajzolodnak
+function Draw(g, d, { color = CHALK, w = 2.6 } = {}) {
+    const p = El(g, 'path', { d, pathLength: 1, 'stroke-dasharray': '1 1.2', 'stroke-dashoffset': 1.05, fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    return { set(k, o = 1) { Set(p, 'stroke-dashoffset', (1.05 * (1 - k)).toFixed(3)); Set(p, 'opacity', o.toFixed(2)); } };
+}
+const Move = (g, x, y, s = 1, r = 0, sx = 1) => Set(g, 'transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${(s * sx).toFixed(3)} ${s.toFixed(3)})`);
+
+const DOG = 'M12 32 Q14 25 26 25 L50 25 Q55 23 56 14 Q58 6 68 7 L74 11 L86 14 Q90 18 85 22 L74 23 Q70 25 69 32 Q68 42 62 43 L62 60 L56 60 M54 44 L52 60 L47 60 M24 43 L22 60 L16 60 M32 43 L32 60 L27 60 M13 31 Q9 42 24 43 Q42 46 62 43 M13 30 Q3 26 6 13 M59 9 Q50 10 53 24 Q58 25 61 17';
+const POST = 'M30 20 A9 9 0 1 1 48 20 A9 9 0 1 1 30 20 M27 15 L51 15 M30 14 Q30 5 39 5 Q48 5 48 14 M39 30 L39 32 M29 33 Q39 28 49 33 L50 62 L28 62 Z M29 35 L18 48 L24 55 M49 35 L60 46 L56 54 M33 62 L32 88 L26 88 M45 62 L46 88 L52 88 M46 32 L29 52 M20 50 L36 50 L36 64 L20 64 Z M20 50 L28 57 L36 50';
+
+// ---------- 1. Miert nehez? ----------
+function Hard(g, T) {
+    const NAMES = ['Present Perfect', 'do / does', 'was / were', 'have been', 'the / a', '-ing', 'used to', 'Past Simple', 'would', 'if', 'will', 'some / any'];
+    const ROLES = ['aux', 'who', 'aux', 'verb', 'rest', 'verb', 'who', 'aux', 'rest', 'who', 'verb', 'rest'];
+    const MESS = [[118, 74, -9], [318, 58, 7], [216, 118, -4], [86, 150, 11], [366, 128, -13], [276, 176, 9], [150, 202, -7], [340, 212, 6], [62, 226, -12], [226, 60, 14], [392, 182, 16], [232, 240, -5]];
+    const tiles = NAMES.map((n, i) => Tile(g, n, ROLES[i], 19));
+    const q = Write(g, '?!', 220, 168, 120, { color: RED });
+    const title = Write(g, 'egy rendszer', 220, 44, 38, { color: GOLD });
+    const lines = [Draw(g, 'M30 62 L410 62', { color: SOFT, w: 1.6 })];
+    const t0 = T('a1', 1), tSnap = T('a3', 0) + 0.3, tQ = T('a2', 2);
+    const cols = [82, 228, 362];
+    return {
+        update(t) {
+            tiles.forEach((tl, i) => {
+                const k = pop(P(t, t0 + i * 0.24, 0.45)), s = io(P(t, tSnap + i * 0.07, 0.9));
+                const j = (1 - s) * k, wob = Math.sin(t * 1.7 + i * 2) * 2.4 * j, [mx, my, mr] = MESS[i];
+                tl.set({ x: mix(mx + Math.cos(t * 1.1 + i) * 3 * j, cols[i % 3], s), y: mix(my + wob - 30 * (1 - k), 100 + Math.floor(i / 3) * 50, s), r: mix(mr + wob, 0, s), s: mix(0.6 + 0.4 * k, 1, s), o: k * mix(1, 0.42, P(t, tQ, 0.5) * (1 - s)) });
+            });
+            q.set(io(P(t, tQ + 0.2, 0.6)), 1 - P(t, tSnap, 0.4));
+            title.set(io(P(t, tSnap + 1.1, 1))); lines[0].set(io(P(t, tSnap + 1.9, 0.6)));
+        },
+        acts: [[t0, T('a2', 1), 330, 150, 'stick'], [tSnap + 1, tSnap + 2.2, 320, 46, 'stick'], [T('a3', 2), T('a3', 2) + 1.6, 360, 150, 'stick']],
+    };
+}
+
+// ---------- 2. A helyek ----------
+function Places(g, T, Z) {
+    const hu = El(g, 'g'), en = El(g, 'g'), pic = El(g, 'g');
+    const h = [Tile(hu, 'A kutya', 'who', 22), Tile(hu, 'megharapta', 'verb', 22), Tile(hu, 'a postás', 'rest', 22, { tail: 't' })];
+    const e = [Tile(en, 'The dog', 'who', 22), Tile(en, 'bit', 'verb', 22), Tile(en, 'the postman', 'rest', 22)];
+    const hx = Row(h), hx2 = Row([h[2], h[1], h[0]]), ex = Row(e), ex2 = Row([e[2], e[1], e[0]]);
+    const HY = 40, EY = 214, SX = [76, 205, 351], SW = [62, 57, 79];
+    const dog = El(pic, 'g'), man = El(pic, 'g'), dd = Draw(dog, DOG), md = Draw(man, POST);
+    const hit = El(pic, 'g'), star = Draw(hit, 'M0 -13 L4 -4 L13 -6 L6 2 L11 11 L1 7 L-6 13 L-6 4 L-14 1 L-6 -4 Z', { color: RED, w: 3 });
+    const same = Write(g, 'ugyanaz történt', 356, 126, 25, { color: GOLD });
+    const hop = Write(g, 'hoppá!', 372, 120, 34, { color: '#ff8a8e' });
+    const tagN = Write(g, '↑ rag', 398, 84, 27, { color: '#ff8a8e' });
+    const slots = [['ki?', 0], ['mit csinál?', 1], ['kit? mit?', 2]].map(([s, i]) => ({ i, w: Write(g, s, SX[i], 270, 30, { color: ['#8fc1ff', GOLD, MINT][i] }), b: Draw(g, `M${SX[i] - SW[i]} 190 L${SX[i] + SW[i]} 190 L${SX[i] + SW[i]} 238 L${SX[i] - SW[i]} 238 Z`, { color: ['#8fc1ff', GOLD, MINT][i], w: 2 }) }));
+    const t1 = T('b1', 1), sw = T('b2', 0) + 0.3, t3 = T('b3', 2), sw2 = T('b4', 0) + 0.7, t5 = T('b5', 0), eng2 = T('b4', 1), end5 = Z('b5', 0);
+    const bite1 = t1 + 1.4, bite2 = eng2 + 0.6;
+    return {
+        update(t) {
+            const s = io(P(t, sw, 1)), arc = Math.sin(s * Math.PI) * 26, dimH = 1 - 0.65 * P(t, T('b3', 1), 0.6);
+            const gone = P(t, t5, 0.5);
+            h.forEach((tl, i) => { const k = pop(P(t, t1 - 0.5 + i * 0.3, 0.45)); tl.set({ x: mix(hx[i], [hx2[2], hx2[1], hx2[0]][i], s), y: HY + (i === 0 ? -arc : i === 2 ? arc : 0), s: 0.7 + 0.3 * k, o: k * dimH * (1 - gone) }); });
+            const glow = P(t, T('b1', 0), 0.1) && (P(t, t1 + 1.6, 0.3) || 0);
+            h[2].tailColor(glow > 0.5 ? (Math.sin(t * 6) > -0.2 || t > T('b3', 0) ? '#ffe08a' : '#fff') : '#fff');
+            tagN.set(io(P(t, t1 + 1.7, 0.5)), 1 - P(t, sw - 0.2, 0.3));
+            h[0].cap(s < 0.5); h[2].cap(s >= 0.5);
+            const s2 = io(P(t, sw2, 1)), arc2 = Math.sin(s2 * Math.PI) * 26, slot = io(P(t, t5 + 0.1, 0.8));
+            e.forEach((tl, i) => {
+                const k = pop(P(t, t3 - 0.4 + i * 0.3, 0.45)), x1 = mix(ex[i], [ex2[2], ex2[1], ex2[0]][i], s2), back = SX[i];
+                tl.set({ x: mix(x1, back, slot), y: EY + (i === 0 ? -arc2 : i === 2 ? arc2 : 0) - Math.sin(slot * Math.PI) * (i === 0 ? 24 : i === 2 ? -24 : 0), s: (0.7 + 0.3 * k) * mix(1, 0.86, slot), o: k });
+            });
+            e[0].cap(s2 < 0.5 || slot > 0.5); e[2].cap(s2 >= 0.5 && slot <= 0.5);
+            // rajz: elobb a kutya harap, a csere utan a postas
+            const dk = io(P(t, t1 - 0.3, 1.2)), rev = io(P(t, eng2 - 0.2, 0.6));
+            const l1 = Math.sin(P(t, bite1, 0.7) * Math.PI) * 16, l2 = Math.sin(P(t, bite2, 0.7) * Math.PI) * 18;
+            const l3 = Math.sin(P(t, T('b2', 1) + 0.9, 0.7) * Math.PI) * 16, l4 = Math.sin(P(t, t3 + 0.6, 0.7) * Math.PI) * 16;
+            dd.set(dk, 1 - gone * 0); md.set(io(P(t, t1 + 0.3, 1.2)));
+            Move(dog, 128 + l1 + l3 + l4 + Math.sin(l2) * 3, 98 - (l1 + l3 + l4) * 0.4, 0.95, -(l1 + l3 + l4) * 0.5);
+            Move(man, 214 - l2 * 1.5, 72 + l2 * 0.5, 0.95, -l2 * 1.6 - (l1 + l3 + l4) * -0.35);
+            const st = Math.max(Math.sin(P(t, bite1 + 0.25, 1.1) * Math.PI), Math.sin(P(t, T('b2', 1) + 1.15, 1.1) * Math.PI), Math.sin(P(t, t3 + 0.85, 1.1) * Math.PI), Math.sin(P(t, bite2 + 0.25, 1.3) * Math.PI));
+            star.set(1, clamp(st * 1.6)); Move(hit, rev > 0.5 ? 170 : 226, rev > 0.5 ? 96 : 118, 0.6 + st * 0.6, 12);
+            same.set(io(P(t, T('b2', 2) + 0.1, 0.8)), 1 - P(t, T('b3', 0), 0.4));
+            hop.set(io(P(t, T('b4', 2), 0.45)), 1 - gone);
+            slots.forEach(({ i, w, b }) => { const a = t5 + 1.7 + i * (Math.max(1.6, end5 - t5 - 2) / 3.1); b.set(io(P(t, a, 0.6))); w.set(io(P(t, a + 0.1, 0.6))); });
+        },
+        acts: [[t1, t1 + 1.4, hx[1], HY + 20, 'stick'], [T('b2', 2) + 1, T('b2', 2) + 3, hx2[0] + h[2].w / 2 - 12, HY + 18, 'stick'], [t3 - 0.6, Z('b3', 2), ex[1], EY - 16, 'stick'], [sw2 + 0.9, Z('b4', 1), ex2[1], EY - 16, 'stick'], [t5 + 1.6, end5, 351, 240, 'stick']],
+    };
+}
+
+// ---------- 3. Az egyenlet ----------
+function Equation(g, T, Z) {
+    const SP = [82, 220, 358], AY = 206, Y = 66;
+    const axis = Draw(g, 'M24 246 L414 246 M404 239 L416 246 L404 253', { color: SOFT, w: 2.2 });
+    const marks = SP.map((x, i) => ({ d: Draw(g, `M${x} 239 L${x} 253`, { color: SOFT, w: 2.2 }), w: Write(g, ['mögöttem', 'nálam', 'előttem'][i], x, 278, 27, { color: SOFT }) }));
+    const now = El(g, 'circle', { r: 7, cy: 246, fill: RED, opacity: 0 });
+    const I = Tile(g, 'I', 'who', 28), A = Tile(g, 'a teacher', 'rest', 28);
+    const op = ['was', 'am', 'will be'].map(w => Tile(g, w, 'aux', 28));
+    const plus = [0, 1].map(() => El(g, 'text', { 'text-anchor': 'middle', 'font-family': SANS, 'font-size': 24, 'font-weight': 700, fill: SOFT, opacity: 0 }, '+'));
+    const hu = ['Tanár vagyok.', 'Tanár voltam.', 'Tanár leszek.'].map(s => Write(g, s, 220, 130, 34, { color: CHALK }));
+    const c1 = T('c1', 1), sA = T('c2', 0) + 0.7, sB = T('c3', 0) + 0.1, c4 = T('c4', 0);
+    const pos = op.map(o => Row([I, o, A], 220, 26));
+    const rack = c1 + 1.6, fin = T('c4', 1);
+    return {
+        update(t) {
+            const a = io(P(t, sA, 0.9)), b = io(P(t, sB, 0.9));
+            // melyik ido van most a mondatban: 1 = am, 0 = was, 2 = will be; a vegen meg egyszer korbemegy
+            const loop = [[fin - 0.1, 1], [fin + 1.1, 0], [fin + 2.3, 2]];
+            const in_ = (i) => {
+                let v = i === 1 ? 1 - a : i === 0 ? a * (1 - b) : b;
+                loop.forEach(([at, w]) => { v = mix(v, w === i ? 1 : 0, io(P(t, at, 0.7))); });
+                return v;
+            };
+            const w = op.map((_, i) => in_(i)), sum = w[0] + w[1] + w[2] || 1;
+            const xs = [0, 1, 2].map(j => w.reduce((s, wi, i) => s + wi * pos[i][j], 0) / sum);
+            const kI = pop(P(t, c1 - 0.3, 0.4)), kA = pop(P(t, c1 + 0.3, 0.4)), kO = pop(P(t, c1, 0.4));
+            const keep = P(t, c4, 0.3) * (1 - P(t, Z('c4', 0) + 0.2, 0.4)), pul = 1 + 0.07 * Math.sin(t * 7) * keep;
+            I.set({ x: xs[0], y: Y, s: (0.7 + 0.3 * kI) * pul, o: kI }); A.set({ x: xs[2], y: Y, s: (0.7 + 0.3 * kA) * pul, o: kA });
+            op.forEach((o, i) => {
+                const k = i === 1 ? kO : pop(P(t, sA - 1.2 + (i ? 0.25 : 0), 0.4));
+                const lift = Math.sin(w[i] * Math.PI) * 24 * (i === 2 ? 1 : -1);
+                o.set({ x: mix(SP[i], xs[1], w[i]) + lift, y: mix(AY, Y, w[i]), s: (0.6 + 0.4 * k) * mix(0.8, 1, w[i]), o: k * mix(0.75, 1, w[i]) });
+            });
+            const pk = P(t, c1 + 0.8, 0.4);
+            plus.forEach((p, i) => { const l = i ? op : [I, I, I], ow = w.reduce((s, wi, k) => s + wi * op[k].w, 0) / sum; Set(p, 'x', (i ? xs[1] + ow / 2 + 13 : xs[1] - ow / 2 - 13).toFixed(1)); Set(p, 'y', Y + 8); Set(p, 'opacity', (pk * 0.9 * (l ? 1 : 0)).toFixed(2)); });
+            hu[0].set(io(P(t, T('c1', 2), 0.6)), 1 - P(t, sA, 0.3)); hu[1].set(io(P(t, T('c2', 2), 0.6)), 1 - P(t, sB, 0.3)); hu[2].set(io(P(t, T('c3', 2), 0.6)), 1 - P(t, c4, 0.4));
+            axis.set(io(P(t, rack - 0.6, 0.9)));
+            marks.forEach((m, i) => { const at = [T('c2', 3), rack, T('c3', 3)][i]; m.d.set(P(t, rack + 0.2, 0.3)); m.w.set(io(P(t, i === 1 ? rack : at - 0.1, 0.6))); });
+            Set(now, 'cx', (w.reduce((s, wi, i) => s + wi * SP[i], 0) / sum).toFixed(1)); Set(now, 'opacity', P(t, rack + 0.3, 0.4).toFixed(2));
+            Set(now, 'r', (6.5 + Math.sin(t * 5)).toFixed(1));
+        },
+        acts: [[c1 - 0.2, Z('c1', 1), pos[1][1], Y + 24, 'stick'], [sA - 0.4, sA + 0.8, 82, AY, 'stick'], [T('c2', 3), Z('c2', 3), 82, 244, 'stick'], [sB - 0.2, sB + 0.8, 358, AY, 'stick'], [T('c3', 3), Z('c3', 3), 358, 244, 'stick'], [fin, Z('c4', 1), 220, Y + 26, 'stick']],
+    };
+}
+
+// ---------- 4. A segedigek ----------
+function Helpers(g, T, Z) {
+    const Y = 56, S = 27;
+    const I = Tile(g, 'I', 'who', S), You = Tile(g, 'You', 'who', S), am = Tile(g, 'am', 'aux', S), have = Tile(g, 'have', 'aux', S), ing = Tile(g, 'cooking', 'verb', S), ed = Tile(g, 'cooked', 'verb', S), not = Tile(g, 'not', 'paper', S);
+    const q = Write(g, '?', 0, 0, 54, { color: GOLD, anchor: 'start' });
+    const qg = q && g.lastChild;
+    const L = { a: Row([I, am, ing], 220, 10), b: Row([I, have, ed], 220, 10), q: Row([have, You, ed], 206, 10), y: Row([You, have, ed], 220, 10), n: Row([I, have, not, ed], 220, 10) };
+    const hu = ['Főzök, éppen a közepén.', 'Megfőztem.', 'Megfőzted?', 'Nem főztem.'].map(s => Write(g, s, 220, 118, 33));
+    const l1 = Write(g, 'nálam van', L.b[1] - 6, 22, 24, { color: '#ff9a9d' }), l2 = Write(g, 'kész', L.b[2] + 4, 22, 24, { color: GOLD });
+    // fazek es a „hol tart” csik
+    const pot = El(g, 'g', { transform: 'translate(52 154)' });
+    const pd = Draw(pot, 'M10 34 L14 74 Q15 82 24 82 L76 82 Q85 82 86 74 L90 34 Z M10 44 Q-4 42 -2 54 Q0 60 12 56 M90 44 Q104 42 102 54 Q100 60 88 56', { w: 2.8 });
+    const lid = El(pot, 'g'), ld = Draw(lid, 'M8 32 Q50 14 92 32 M44 21 Q44 12 50 12 Q56 12 56 21', { w: 2.8 });
+    const steam = [30, 50, 70].map(x => El(pot, 'path', { d: `M${x} 8 q-6 -8 0 -15 q6 -7 0 -14`, fill: 'none', stroke: SOFT, 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0 }));
+    const fire = El(pot, 'path', { d: 'M26 98 q4 -8 8 0 M42 98 q4 -9 8 0 M58 98 q4 -8 8 0', fill: 'none', stroke: '#ff9a5c', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0 });
+    const bar = Draw(g, 'M196 196 L396 196 Q406 196 406 206 L406 214 Q406 224 396 224 L196 224 Q186 224 186 214 L186 206 Q186 196 196 196 Z', { w: 2.4 });
+    const fill = El(g, 'rect', { x: 191, y: 201, height: 18, rx: 6, width: 0, fill: GOLD });
+    const tart = Write(g, 'hol tart?', 296, 186, 27, { color: SOFT }), half = Write(g, 'félig', 296, 252, 28, { color: GOLD }), done = Write(g, 'kész, és nálam van', 296, 252, 28, { color: MINT }), none = Write(g, 'nincs kész', 296, 252, 28, { color: '#ff9a9d' });
+    const tick = Draw(g, 'M366 206 L376 216 L396 188', { color: MINT, w: 5 });
+    const d1 = T('d1', 2), sw = T('d2', 0) + 0.7, d3 = T('d3', 1), ask = T('d3', 1) + 0.9, d4 = T('d4', 0), ins = T('d4', 1) + 1;
+    return {
+        update(t) {
+            const s = io(P(t, sw, 0.8)), y = io(P(t, T('d3', 0) + 0.2, 0.7)), qk = io(P(t, ask, 0.9)), bk = io(P(t, d4, 0.7)), n = io(P(t, ins, 0.7));
+            const k = i => pop(P(t, d1 - 0.4 + i * 0.25, 0.4)), arc = Math.sin(qk * Math.PI) * (1 - bk) * 26, base = 206 - 18;
+            const youIn = y * (1 - bk);
+            I.set({ x: mix(mix(L.a[0], L.b[0], s), L.n[0], n), y: Y - 26 * youIn, s: 0.7 + 0.3 * k(0), o: k(0) * (1 - youIn) });
+            You.set({ x: mix(mix(L.y[0], L.q[1], qk), L.b[0], bk), y: Y + 26 * (1 - y) - arc, o: youIn });
+            am.set({ x: mix(L.a[1], L.a[1], s), y: Y + 46 * s, s: 0.7 + 0.3 * k(1), o: k(1) * (1 - s) });
+            have.set({ x: mix(mix(mix(mix(L.a[1], L.b[1], s), L.y[1], y), L.q[0], qk * (1 - bk)), mix(L.b[1], L.n[1], n), bk), y: Y - 46 * (1 - s) + arc, o: s });
+            ing.set({ x: L.a[2], y: Y + 46 * s, s: 0.7 + 0.3 * k(2), o: k(2) * (1 - s) });
+            ed.set({ x: mix(mix(mix(L.b[2], L.y[2], y), L.q[2], qk), mix(L.b[2], L.n[3], n), bk), y: Y - 46 * (1 - s), o: s });
+            not.set({ x: L.n[2], y: Y - 44 * (1 - n), s: 0.6 + 0.4 * n, o: n });
+            have.cap(qk * (1 - bk) > 0.5); You.cap(qk < 0.5);
+            Set(qg, 'transform', `translate(${(L.q[2] + ed.w / 2 + 8).toFixed(1)} ${Y + 17})`); q.set(io(P(t, ask + 0.7, 0.4)), 1 - bk);
+            hu[0].set(io(P(t, T('d1', 3), 0.9)), 1 - P(t, sw, 0.3)); hu[1].set(io(P(t, T('d2', 2), 0.6)), 1 - P(t, T('d3', 0), 0.3));
+            hu[2].set(io(P(t, T('d3', 2) + 0.4, 0.6)), 1 - P(t, d4, 0.3)); hu[3].set(io(P(t, T('d4', 2) + 0.5, 0.6)));
+            const lab = 1 - P(t, T('d3', 0), 0.3); l1.set(io(P(t, T('d2', 3) + 1.1, 0.6)), lab); l2.set(io(P(t, T('d2', 3), 0.5)), lab);
+            const pk = io(P(t, d1 - 0.6, 1.1)); pd.set(pk); ld.set(pk);
+            const cooking = P(t, d1 + 0.4, 0.5) * (1 - s);
+            Set(lid, 'transform', `translate(${(24 * s * (1 - n)).toFixed(1)} ${(Math.abs(Math.sin(t * 9)) * -4 * cooking - 14 * s * (1 - n)).toFixed(1)}) rotate(${(Math.sin(t * 11) * 2 * cooking + 24 * s * (1 - n)).toFixed(1)} 50 30)`);
+            steam.forEach((p, i) => { const f = (t * 0.7 + i / 3) % 1; Set(p, 'opacity', (cooking * Math.sin(f * Math.PI) * 0.9).toFixed(2)); Set(p, 'transform', `translate(0 ${(4 - f * 14).toFixed(1)})`); });
+            Set(fire, 'opacity', (cooking * (0.7 + 0.3 * Math.sin(t * 13))).toFixed(2));
+            bar.set(io(P(t, d1, 0.8))); tart.set(io(P(t, T('d1', 1) + 0.9, 0.7)));
+            Set(fill, 'width', (base * 1.106 * mix(0.5 * io(P(t, d1 + 0.5, 1.2)), 1, s) * (1 - n)).toFixed(1)); Set(fill, 'fill', s > 0.6 ? MINT : GOLD);
+            half.set(io(P(t, T('d1', 3) + 0.6, 0.5)), 1 - s); done.set(io(P(t, T('d2', 3), 1.2)), 1 - P(t, ins, 0.3)); tick.set(io(P(t, sw + 0.8, 0.4)), 1 - P(t, ins, 0.3)); none.set(io(P(t, ins + 0.7, 0.6)));
+        },
+        acts: [[T('d1', 1) + 0.6, T('d1', 1) + 1.8, 330, 196, 'stick'], [T('d1', 3), Z('d1', 3), 296, 212, 'stick'], [sw - 0.3, sw + 0.9, L.b[2], Y + 24, 'stick'], [T('d2', 3), Z('d2', 3), 380, 210, 'stick'], [ask - 0.2, Z('d3', 2), L.q[1], Y + 26, 'stick'], [ins - 0.2, Z('d4', 2), L.n[2], Y + 26, 'stick']],
+    };
+}
+
+// ---------- 5. A nevek ----------
+function Names(g, T, Z) {
+    const pre = Tile(g, 'Present', 'aux', 34), per = Tile(g, 'Perfect', 'verb', 34);
+    const X = [118, 322];
+    const ar = X.map(x => Draw(g, `M${x} 82 L${x} 110 M${x - 7} 102 L${x} 111 L${x + 7} 102`, { color: SOFT }));
+    const m = [Write(g, 'jelen', X[0], 142, 40, { color: '#ff9a9d' }), Write(g, 'befejezett', X[1], 142, 40, { color: GOLD })];
+    const w = [Write(g, 'itt van nálam', X[0], 182, 30), Write(g, 'kész van', X[1], 182, 30)];
+    const I = Tile(g, 'I', 'who', 27), have = Tile(g, 'have', 'aux', 27), ed = Tile(g, 'cooked', 'verb', 27), r = Row([I, have, ed], 220, 14), Y = 254;
+    const ln = [Draw(g, `M${X[0]} 194 Q${X[0]} 214 ${r[1] - 6} 230`, { color: '#ff9a9d' }), Draw(g, `M${X[1]} 194 Q${X[1]} 214 ${r[2] + 6} 230`, { color: GOLD })];
+    const e0 = T('e1', 1), e1 = T('e1', 2), f = T('e2', 0), j = T('e2', 1), last = T('e2', 2);
+    return {
+        update(t) {
+            const calm = P(t, e1, 0.5), sh = (1 - calm) * P(t, e0, 0.2), k = pop(P(t, e0 - 0.3, 0.4)), k2 = pop(P(t, e0, 0.4));
+            const nz = i => Math.sin(t * 34 + i * 2) * 2.6 * sh;
+            pre.set({ x: X[0] + nz(0), y: 52 + nz(1), r: nz(2) * 0.8, s: k * (1.12 - 0.12 * calm), o: Math.min(1, k) });
+            per.set({ x: X[1] + nz(3), y: 52 + nz(4), r: nz(5) * 0.8, s: k2 * (1.12 - 0.12 * calm), o: Math.min(1, k2) });
+            ar.forEach((a, i) => a.set(io(P(t, e1 + 0.3 + (1 - i) * 0.5, 0.4))));
+            m[1].set(io(P(t, e1 + 0.7, 0.7))); m[0].set(io(P(t, e1 + 1.4, 0.5)));
+            w[1].set(io(P(t, f + 0.9, 0.6))); w[0].set(io(P(t, j + 1, 0.8)));
+            [I, have, ed].forEach((tl, i) => { const q = pop(P(t, f - 0.2 + i * 0.12, 0.4)); const hot = i === 2 ? P(t, f, 0.3) * (1 - P(t, j, 0.3)) : i === 1 ? P(t, j, 0.3) * (1 - P(t, last, 0.3)) : 0; tl.set({ x: r[i], y: Y, s: (0.7 + 0.3 * q) * (1 + 0.08 * hot * Math.abs(Math.sin(t * 4))), o: q }); });
+            ln[1].set(io(P(t, f + 0.6, 0.7))); ln[0].set(io(P(t, j + 0.6, 0.7)));
+        },
+        acts: [[e0, Z('e1', 1), X[1], 78, 'stick'], [e1 + 0.5, Z('e1', 2), X[1], 146, 'stick'], [f + 0.4, Z('e2', 0), r[2], Y - 22, 'stick'], [j + 0.6, Z('e2', 1), r[1], Y - 22, 'stick']],
+    };
+}
+
+// ---------- 6. A rendszer: a 12 igeido egy tablan ----------
+function System(g, T, Z) {
+    const X = [146, 258, 370], Y0 = 34, RH = 60, HEAD = ['mögöttem', 'nálam', 'előttem'];
+    const ROWS = [['meg-', 'történik'], ['éppen', 'folyik'], ['már', 'kész'], ['egy ideje', 'tart']];
+    const CELL = [['cooked', 'cook', 'will cook'], ['was|cooking', 'am|cooking', 'will be|cooking'], ['had|cooked', 'have|cooked', 'will have|cooked'], ['had been|cooking', 'have been|cooking', 'will have been|cooking']];
+    const head = HEAD.map((h, i) => Write(g, h, X[i], 24, 27, { color: GOLD }));
+    const rows = ROWS.map((r, i) => r.map((s, j) => Write(g, s, 6, Y0 + i * RH + 27 + j * 21, 23, { color: MINT, anchor: 'start' })));
+    const grid = Draw(g, `M88 ${Y0} L434 ${Y0} M88 ${Y0 + RH} L434 ${Y0 + RH} M88 ${Y0 + 2 * RH} L434 ${Y0 + 2 * RH} M88 ${Y0 + 3 * RH} L434 ${Y0 + 3 * RH} M88 4 L88 ${Y0 + 4 * RH} M202 4 L202 ${Y0 + 4 * RH} M314 4 L314 ${Y0 + 4 * RH}`, { color: 'rgba(245,242,234,.35)', w: 1.6 });
+    const cells = CELL.flatMap((r, i) => r.map((c, j) => {
+        const n = El(g, 'g', { opacity: 0 }), p = c.split('|'), cy = Y0 + i * RH + RH / 2;
+        const bg = El(n, 'rect', { x: X[j] - 52, y: cy - 25, width: 104, height: 50, rx: 7, fill: j === 1 ? '#5b2a30' : '#2b3a37' });
+        p.forEach((s, k) => {
+            const verb = k === p.length - 1, split = i === 0 && j === 2;
+            const tx = El(n, 'text', { x: X[j], y: cy + (p.length === 1 ? 6 : k ? 17 : -3), 'text-anchor': 'middle', 'font-family': SANS, 'font-weight': 700, 'font-size': s.length > 12 ? 14.5 : 16, fill: verb && !split ? '#ffd166' : '#ff9a9d' }, split ? '' : s);
+            if (split) { El(tx, 'tspan', { fill: '#ff9a9d' }, 'will '); El(tx, 'tspan', { fill: '#ffd166' }, 'cook'); }
+        });
+        return { n, bg, i, j, cy, at: 0 };
+    }));
+    const fly = [['Past Simple', 0], ['Present Perfect', 7], ['-ing', 4], ['will', 2]].map(([s, c], i) => ({ tl: Tile(g, s, 'paper', 20), c: cells[c], i, from: [[-60, 60], [500, 250], [220, 340], [500, -40]][i] }));
+    const f1 = T('f1', 0), f2 = T('f2', 0), f2e = Z('f2', 0), f3 = T('f3', 0), f31 = T('f3', 1), f4 = T('f4', 1);
+    const rAt = i => f2 + (f2e - f2) * [0.42, 0.56, 0.7, 0.84][i];
+    return {
+        update(t) {
+            const d1 = Z('f1', 0) - f1;
+            head.forEach((h, i) => h.set(io(P(t, f1 + i * d1 * 0.3, 0.6))));
+            grid.set(io(P(t, Z('f1', 0), 1.6)));
+            rows.forEach((r, i) => r.forEach((w, j) => w.set(io(P(t, rAt(i) + j * 0.25, 0.4)))));
+            cells.forEach((c, k) => {
+                const o = pop(P(t, f3 + 0.2 + k * 0.17, 0.35)), wave = P(t, f31, 0.1) * Math.max(0, Math.sin((t - f31) * 3 - (c.i + c.j) * 0.6)) * (1 - P(t, f4 - 0.4, 0.4));
+                const mine = fly.find(f => f.c === c), land = mine ? P(t, f4 + 0.5 + mine.i * 0.45, 0.3) : 0;
+                const s = 0.6 + 0.4 * o + 0.05 * wave;
+                Set(c.n, 'opacity', Math.min(1, o).toFixed(2)); Set(c.n, 'transform', `translate(${(X[c.j] * (1 - s)).toFixed(2)} ${(c.cy * (1 - s)).toFixed(2)}) scale(${s.toFixed(3)})`);
+                Set(c.bg, 'stroke', land ? GOLD : 'none'); Set(c.bg, 'stroke-width', (land * 3).toFixed(1));
+            });
+            fly.forEach(({ tl, c, i, from }) => { const a = T('f4', 0) + 0.2 + i * 0.25, k = out(P(t, a, 0.9)), l = io(P(t, f4 + i * 0.45, 0.6)); const hx = [110, 330, 200, 300][i], hy = [80, 130, 190, 230][i]; tl.set({ x: mix(mix(from[0], hx, k), X[c.j], l), y: mix(mix(from[1], hy, k), c.cy, l), r: [-8, 6, 10, -9][i] * (1 - l), s: mix(1.1, 0.35, l), o: k * (1 - P(t, f4 + 0.35 + i * 0.45, 0.25)) }); });
+        },
+        acts: [[f1, Z('f1', 0), 370, 20, 'stick'], [f31, Z('f3', 1), 340, 120, 'stick'], [f4, Z('f4', 1), 330, 190, 'stick']],
+    };
+}
+
+// ---------- 7. Londinium ----------
+function Finale(g, T, Z, opt) {
+    const card = El(g, 'g');
+    El(card, 'rect', { x: -112, y: -92, width: 224, height: 188, rx: 4, fill: '#000', opacity: 0.35, transform: 'translate(3 5)' });
+    El(card, 'rect', { x: -112, y: -92, width: 224, height: 188, rx: 4, fill: '#fff' });
+    const word = El(card, 'text', { x: 0, y: 12, 'text-anchor': 'middle', 'font-family': SANS, 'font-weight': 800, 'font-size': 32, 'letter-spacing': 1, fill: '#a3181d' }, opt.name.toUpperCase());
+    const img = El(card, 'image', { x: -104, y: -86, width: 208, height: 176, href: opt.logo, preserveAspectRatio: 'xMidYMid meet', opacity: 0 });
+    img.addEventListener('load', () => { img.setAttribute('opacity', 1); word.setAttribute('opacity', 0); });
+    El(card, 'circle', { cx: 0, cy: -84, r: 5, fill: RED });
+    const f = [Write(g, '20+ év', 52, 92, 36, { color: GOLD }), Write(g, 'magyar', 388, 92, 36, { color: MINT })];
+    const f2 = [Write(g, 'tanítás', 52, 122, 30, { color: GOLD }), Write(g, 'fejjel', 388, 122, 30, { color: MINT })];
+    const u = [Draw(g, 'M14 132 Q52 127 90 133', { color: GOLD, w: 2 }), Draw(g, 'M350 132 Q388 127 426 133', { color: MINT, w: 2 })];
+    const s1 = Write(g, 'Értsd meg a rendszert, és váljon', 220, 240, 32), s2 = Write(g, 'magabiztossá az angol nyelvhasználatod!', 220, 274, 32, { color: GOLD });
+    const g1 = T('g1', 0), g11 = T('g1', 1), g2 = T('g2', 0), d2 = Z('g2', 0) - g2;
+    return {
+        update(t) {
+            const k = pop(P(t, g1, 0.7));
+            Move(card, 220, 108 - 60 * (1 - out(P(t, g1, 0.7))), 0.6 + 0.4 * k, -6 * (1 - k) + Math.sin(t * 1.3) * 0.6); Set(card, 'opacity', Math.min(1, k * 1.2).toFixed(2));
+            [g11 + 0.4, mix(g11, Z('g1', 1), 0.66)].forEach((at, i) => { f[i].set(io(P(t, at, 0.5))); f2[i].set(io(P(t, at + 0.45, 0.5))); u[i].set(io(P(t, at + 0.9, 0.4))); });
+            s1.set(io(P(t, g2, d2 * 0.42))); s2.set(io(P(t, g2 + d2 * 0.42, d2 * 0.5)));
+        },
+        acts: [[g1 + 0.4, g11 + 0.2, 320, 130, 'stick'], [mix(g11, Z('g1', 1), 0.66), Z('g1', 1), 388, 134, 'stick']],
+    };
+}
+
+export const SCENES = [Hard, Places, Equation, Helpers, Names, System, Finale];
