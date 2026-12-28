@@ -116,7 +116,7 @@ export async function viewLog(main) {
             ...Shown().map(r => [Time(r.at), r.user_name || nameOf(r.user_id), (AREAS[r.area] || AREAS.egyeb)[0], r.action, r.target, r.page, r.status, r.error].map(Q).join(';'))];
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
-        a.download = `linguaport-naplo-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.download = `londinium-naplo-${new Date().toISOString().slice(0, 10)}.csv`;
         a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     });
 }

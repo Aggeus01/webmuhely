@@ -1,4 +1,4 @@
--- LinguaPort: heti bajnoksag. Az SQL Editorban egyben lefuttatni (ujrafuttathato).
+-- Londinium: heti bajnoksag. Az SQL Editorban egyben lefuttatni (ujrafuttathato).
 -- A kerdesbankot kulon fajl tolti fel (tools/bajnoksag-bank.mjs kesziti, nem kerul a repoba).
 --
 -- Hogyan vedett a pontszam:

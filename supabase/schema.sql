@@ -1,4 +1,4 @@
--- LinguaPort adatbazis. A Supabase SQL Editorban egyben lefuttatni (ujra futtathato).
+-- Londinium adatbazis. A Supabase SQL Editorban egyben lefuttatni (ujra futtathato).
 -- Jogok: mindenki a sajat adatait latja; a tanar a sajat diakjaiet; az admin mindent.
 
 create extension if not exists pgcrypto;
@@ -416,7 +416,7 @@ create policy assignments_update on public.assignments for update
     using (public.my_role() in ('teacher', 'admin') and public.can_see(student_id));
 grant select, insert, update, delete on public.assignments to authenticated;
 
--- LinguaPort: AI-koltseg vedelem. Az SQL Editorban egyben lefuttatni (ujrafuttathato). A schema.sql is tartalmazza.
+-- Londinium: AI-koltseg vedelem. Az SQL Editorban egyben lefuttatni (ujrafuttathato). A schema.sql is tartalmazza.
 -- ai_usage: naponta es felhasznalonkent a hivasok, tokenek, becsult koltseg (USD) es tipusonkenti darabszam.
 alter table public.ai_usage add column if not exists in_tok bigint not null default 0;
 alter table public.ai_usage add column if not exists out_tok bigint not null default 0;
@@ -879,7 +879,7 @@ grant execute on function public.lock_release(text, text, text) to authenticated
 -- régi naplósorok takarítása (opcionális, kézzel futtatható): delete from public.activity_log where at < now() - interval '1 year';
 
 -- ---------- heti bajnoksag (supabase/bajnoksag.sql) ----------
--- LinguaPort: heti bajnoksag. Az SQL Editorban egyben lefuttatni (ujrafuttathato).
+-- Londinium: heti bajnoksag. Az SQL Editorban egyben lefuttatni (ujrafuttathato).
 -- A kerdesbankot kulon fajl tolti fel (tools/bajnoksag-bank.mjs kesziti, nem kerul a repoba).
 --
 -- Hogyan vedett a pontszam:
@@ -1182,7 +1182,7 @@ grant execute on function public.cup_join(text, text), public.cup_leave(), publi
     public.cup_next(), public.cup_answer(int, int), public.cup_round_start(text), public.cup_round_finish(uuid, int) to authenticated;
 
 -- ---------- a Haztomb ranglistaja (supabase/haztomb.sql) ----------
--- LinguaPort: a Haztomb jatek ranglistaja. Az SQL Editorban egyben lefuttatni (ujrafuttathato).
+-- Londinium: a Haztomb jatek ranglistaja. Az SQL Editorban egyben lefuttatni (ujrafuttathato).
 -- Elotte kell: bajnoksag.sql (a becenev es a figura onnan jon, igy egy tanulonak mindenhol ugyanaz a beceneve).
 --
 -- A pontszamot a bongeszo kuldi, ezert a szerver ezt ellenorzi: a jatekot a szerveren kellett elkezdeni, egy jatek

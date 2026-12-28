@@ -1,4 +1,4 @@
--- LinguaPort: saját hangfelvételek a nyelvtanleckék hangos magyarázatához.
+-- Londinium: saját hangfelvételek a nyelvtanleckék hangos magyarázatához.
 -- Egy nyilvános „hang” tároló: a hangfájlokat mindenki lejátszhatja, feltölteni, cserélni és törölni csak az admin tud.
 -- Az SQL Editorban egyben lefuttatni (újrafuttatható). Előfeltétel: schema.sql (is_admin).
 

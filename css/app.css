@@ -1,4 +1,4 @@
-/* LinguaPort - kozos stilus (PLM portal kinezetet koveti: sotet fejlec, piros kiemeles, csempek) */
+/* Londinium - kozos stilus (PLM portal kinezetet koveti: sotet fejlec, piros kiemeles, csempek) */
 
 :root {
     --red: #e2343a;
@@ -21,7 +21,8 @@ a { color: #1a73e8; }
 /* felso menu */
 .lp-nav { background: var(--ink-2); border-bottom: 3px solid var(--red); }
 .lp-nav .navbar-brand { font-weight: 700; letter-spacing: .02em; color: #fff; }
-.lp-nav .navbar-brand .dot { color: var(--red); }
+.lp-nav .navbar-brand { display: inline-flex; align-items: center; gap: 8px; padding-top: 2px; padding-bottom: 2px; }
+.lp-nav .navbar-brand img { flex: none; }
 .lp-nav .nav-link { color: #b4b4b4 !important; font-weight: 600; font-size: 14px; }
 .lp-nav .nav-link.active, .lp-nav .nav-link:hover { color: #fff !important; }
 .lp-nav .dropdown-menu { background: var(--ink-2); border: 0; }

@@ -250,7 +250,7 @@ async function Start() {
     if (!navigator.onLine && !store.currentUser() && /^#?\/?$/.test(location.hash)) location.hash = '#/travel';
     if (!store.isDemo() && store.currentUser()) {
         const n = store.takeAuthNotice();
-        if (n === 'confirmed') { toast('Sikeres megerősítés, üdv a LinguaPortban!', 4000); if (location.hash === '#/' || !location.hash) location.hash = '#/start'; }
+        if (n === 'confirmed') { toast('Sikeres megerősítés, üdv a Londiniumban!', 4000); if (location.hash === '#/' || !location.hash) location.hash = '#/start'; }
     }
     initBack();
     window.addEventListener('hashchange', Route);

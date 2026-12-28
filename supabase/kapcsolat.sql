@@ -1,4 +1,4 @@
--- LinguaPort: kapcsolat, hibabejelentes. Az SQL Editorban egyben lefuttatni (ujra futtathato).
+-- Londinium: kapcsolat, hibabejelentes. Az SQL Editorban egyben lefuttatni (ujra futtathato).
 -- A schema.sql is tartalmazza, uj projektnel eleg azt futtatni.
 create table if not exists public.feedback (
     id uuid primary key default gen_random_uuid(),

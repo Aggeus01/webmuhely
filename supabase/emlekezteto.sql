@@ -1,4 +1,4 @@
--- LinguaPort: napi emlekezteto a telefonra (web push). Az SQL Editorban egyben lefuttatni (ujra futtathato).
+-- Londinium: napi emlekezteto a telefonra (web push). Az SQL Editorban egyben lefuttatni (ujra futtathato).
 -- A tanulo keszulekenkent kapcsolja be, o valaszt idopontot. A kuldest az "emlekezteto" edge fuggveny vegzi,
 -- amelyet a lenti idozito hiv 5 percenkent. Kezzel felveendo titok nincs: az idozito jelszava itt, az ertesitesek
 -- alairo kulcsa a fuggveny elso futasakor keletkezik, es csak a szerver (service_role) olvashatja.

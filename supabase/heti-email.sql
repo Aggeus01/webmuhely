@@ -1,4 +1,4 @@
--- LinguaPort: heti haladas e-mailben szulonek / tanarnak. Az SQL Editorban egyben lefuttatni (ujra futtathato).
+-- Londinium: heti haladas e-mailben szulonek / tanarnak. Az SQL Editorban egyben lefuttatni (ujra futtathato).
 -- A diak (vagy a tanara, az admin) felvehet e-mail cimeket, ahova a heti osszefoglalo megy.
 -- A kuldest a "weekly-report" edge fuggveny vegzi (Brevo ingyenes e-mail API-val).
 

@@ -33,7 +33,7 @@ const Card = (b) => {
     return `<a class="lp-shop-card" href="#/book/${b.id}">
         <div class="lp-cover-sm">${Cover(b)}</div>
         <div class="lp-shop-title">${esc(b.title)}</div>
-        <div class="lp-shop-author">${b.series ? `<i class="fa-solid fa-layer-group me-1"></i>${esc(b.series.name)}` : b.ai ? 'AI-val írt · LinguaPort' : 'LinguaPort Originals'}</div>
+        <div class="lp-shop-author">${b.series ? `<i class="fa-solid fa-layer-group me-1"></i>${esc(b.series.name)}` : b.ai ? 'AI-val írt · Londinium' : 'Londinium Originals'}</div>
         <div class="d-flex flex-wrap justify-content-center gap-1 mb-1">${levelBadge(b.level)}<span class="badge text-bg-light border">${esc(Genre(b.genre))}</span>${SeriesBadge(b)}${b.unfinished ? '<span class="badge text-bg-warning">félkész</span>' : ''}${b.status === 'pending' ? '<span class="badge text-bg-secondary">jóváhagyásra vár</span>' : ''}</div>
         <div class="small text-muted mb-2">kb. ${Words(b.words)} szó${b.pages ? ` · ${b.pages.length} oldal` : ''}</div>
         ${st.page > 0 && b.pages ? `<div class="progress mb-1" style="height:5px"><div class="progress-bar bg-danger" style="width:${pct}%"></div></div>` : ''}
@@ -189,7 +189,7 @@ export async function viewBook(main, id) {
         main.innerHTML = Shell(`<div class="lp-book-title">
             <div class="text-uppercase small text-muted" style="letter-spacing:3px">${esc(Genre(b.genre))} · ${esc(b.level)}</div>
             <h1>${esc(b.title)}</h1>
-            <div class="lp-book-imprint">${b.teacher ? 'Tanári könyv · LinguaPort' : b.ai ? 'AI-val írt könyv · LinguaPort' : 'LinguaPort Originals'}</div>
+            <div class="lp-book-imprint">${b.teacher ? 'Tanári könyv · Londinium' : b.ai ? 'AI-val írt könyv · Londinium' : 'Londinium Originals'}</div>
             <div class="lp-book-art">${ArtOf(b).img ? imageSvg(ArtOf(b).img, 800, 450, b.title) : scene(ArtOf(b).cover || GENRE_SCENE[b.genre] || 'day hills', { seed: b.id + 'title', label: b.title })}</div>
             <h3 class="lp-toc-h">Tartalom</h3>
             <ol class="lp-toc">${b.chapters.map(c => `<li data-go="${chStart[c] ?? 0}" role="button"><span>${esc(c)}</span><span class="lp-toc-dots"></span><span>${(chStart[c] ?? 0) + 1}</span></li>`).join('')}</ol>
@@ -261,7 +261,7 @@ export async function viewBook(main, id) {
                 ${nextVol ? `<a class="btn btn-lp" href="#/book/${nextVol.id}"><i class="fa-solid fa-forward me-1"></i>Következő kötet: ${esc(nextVol.title)}</a>` : ''}
                 <a class="btn ${nextVol ? 'btn-outline-light' : 'btn-lp'}" href="#/books"><i class="fa-solid fa-book me-1"></i>Vissza a könyvtárba</a></div>
             ${b.series && !nextVol ? `<p class="small mt-3" style="opacity:.85"><i class="fa-solid fa-hourglass-half me-1"></i>A(z) ${esc(b.series.name)} következő kötete hamarosan érkezik.</p>` : ''}
-            <div class="small mt-4" style="opacity:.6">LinguaPort Originals · ${esc(b.level)} · ${esc(Genre(b.genre))}</div></div>`, 'back');
+            <div class="small mt-4" style="opacity:.6">Londinium Originals · ${esc(b.level)} · ${esc(Genre(b.genre))}</div></div>`, 'back');
         Bind();
         main.querySelector('#lp_bk_again').addEventListener('click', () => { st.page = -1; st.ans = {}; st.done = false; Store(id, st); dir = 1; Draw(); });
     };

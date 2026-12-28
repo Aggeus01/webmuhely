@@ -1,4 +1,4 @@
--- LinguaPort: a probavizsgak helyes valaszai a szerveren (nem a bongeszoben).
+-- Londinium: a probavizsgak helyes valaszai a szerveren (nem a bongeszoben).
 -- Az SQL Editorban egyben lefuttatni (ujrafuttathato). A schema.sql is tartalmazza.
 -- Utana a kulcsokat a projekt privat mappajaban levo valaszkulcsok-TITKOS.sql tolti fel (azt ne tedd a repoba!).
 --

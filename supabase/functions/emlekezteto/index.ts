@@ -1,4 +1,4 @@
-// LinguaPort: napi emlékeztető értesítés a tanulók telefonjára (Web Push).
+// Londinium: napi emlékeztető értesítés a tanulók telefonjára (Web Push).
 // Két hívási mód:
 //  1. POST "x-cron-secret" fejléccel (a supabase/emlekezteto.sql időzítője hívja 5 percenként): akinek eljött az ideje, annak szól.
 //  2. POST bejelentkezett felhasználóval, { endpoint }: próbaértesítés a saját készülékére.

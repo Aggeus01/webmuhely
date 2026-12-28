@@ -1,4 +1,4 @@
-# LinguaPort – angol nyelvvizsga-felkészítő
+# Londinium – angol nyelvvizsga-felkészítő
 
 Mobilbarát angoltanuló oldal A1-től C1-ig, magyar tanulóknak, a nulláról a nyelvvizsgáig.
 
