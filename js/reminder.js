@@ -35,7 +35,7 @@ const Within = (promise, sec, msg) => {
 const inApp = () => matchMedia('(display-mode: standalone)').matches;
 // Az 1.1.1 elotti Android app nem tud ertesitest kuldeni: ott a Chrome kerdes nelkul elutasitja az engedelyt.
 // Ha az app fent van a telefonon, a Chrome-ban megnyitott oldal engedelye is az appon mulik.
-const APP_HELP = 'A LinguaPort app most nem küldhet értesítést. 1. Frissítsd a Play Áruházban, aztán zárd be teljesen, és nyisd meg újra. 2. Ha már a legújabb: tartsd nyomva a LinguaPort ikonját, majd Alkalmazásinfó → Értesítések → engedélyezd.';
+const APP_HELP = 'A Londinium app most nem küldhet értesítést. 1. Frissítsd a Play Áruházban, aztán zárd be teljesen, és nyisd meg újra. 2. Ha már a legújabb: tartsd nyomva a Londinium ikonját, majd Alkalmazásinfó → Értesítések → engedélyezd.';
 const isAndroid = () => /Android/.test(navigator.userAgent);
 const androidApp = () => inApp() && isAndroid();
 // a bongeszo neha csendben osszecsukja a kerdest
@@ -62,7 +62,7 @@ async function TurnOn(at, status = () => {}) {
         if (p === 'default') throw new Error(noAnswer());
     }
     if (p !== 'granted') throw new Error(androidApp() ? APP_HELP
-        : 'Az értesítés le van tiltva. Engedélyezd a LinguaPort értesítéseit a beállításokban, aztán próbáld újra.' + (isAndroid() ? ' Ha a LinguaPort app is fent van a telefonodon, frissítsd a Play Áruházban.' : ''));
+        : 'Az értesítés le van tiltva. Engedélyezd a Londinium értesítéseit a beállításokban, aztán próbáld újra.' + (isAndroid() ? ' Ha a Londinium app is fent van a telefonodon, frissítsd a Play Áruházban.' : ''));
     status('Bekapcsolás…');
     await Within(Register(at), 30, 'Nem jött válasz. Nézd meg, van-e internet, és próbáld újra.');
 }

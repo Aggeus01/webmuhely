@@ -1,4 +1,4 @@
--- LinguaPort: orafoglalas es tanari oradij. Az SQL Editorban egyben lefuttatni (ujra futtathato).
+-- Londinium: orafoglalas es tanari oradij. Az SQL Editorban egyben lefuttatni (ujra futtathato).
 -- A schema.sql is tartalmazza, uj projektnel eleg azt futtatni.
 
 -- tanari oradij (Ft / 60 perc) es rovid bemutatkozas

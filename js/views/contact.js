@@ -17,7 +17,7 @@ export async function viewContact(main) {
         <div class="lp-section-title"><i class="fa-solid fa-envelope"></i>Kapcsolat</div>
         <div class="lp-box">
             <p class="mb-2">Ha valami nem működik, kérdésed van, vagy ötleted, kérésed az oldallal kapcsolatban, írj nyugodtan!</p>
-            ${mail ? `<a class="btn btn-ink" href="mailto:${esc(mail)}?subject=${encodeURIComponent('LinguaPort')}"><i class="fa-solid fa-paper-plane me-1"></i>${esc(mail)}</a>` : ''}
+            ${mail ? `<a class="btn btn-ink" href="mailto:${esc(mail)}?subject=${encodeURIComponent('Londinium')}"><i class="fa-solid fa-paper-plane me-1"></i>${esc(mail)}</a>` : ''}
         </div>
         ${user ? `<div class="lp-box">
             <b><i class="fa-solid fa-pen me-1"></i>Írj nekünk itt az oldalon</b>

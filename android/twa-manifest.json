@@ -1,8 +1,8 @@
 {
   "packageId": "io.github.aggeus01.linguaport",
   "host": "aggeus01.github.io",
-  "name": "LinguaPort – angol nyelvvizsga-felkészítő",
-  "launcherName": "LinguaPort",
+  "name": "Londinium – angol nyelvvizsga-felkészítő",
+  "launcherName": "Londinium",
   "display": "standalone",
   "themeColor": "#343A40",
   "themeColorDark": "#343A40",
@@ -17,8 +17,8 @@
   "maskableIconUrl": "https://aggeus01.github.io/webmuhely/icons/maskable-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": { "path": "./linguaport-upload.keystore", "alias": "linguaport" },
-  "appVersionName": "1.1.1",
-  "appVersionCode": 3,
+  "appVersionName": "1.2.0",
+  "appVersionCode": 4,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://aggeus01.github.io/webmuhely/manifest.webmanifest",
@@ -38,5 +38,5 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "1.1.1"
+  "appVersion": "1.2.0"
 }

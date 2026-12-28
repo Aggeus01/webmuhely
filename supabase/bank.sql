@@ -1,4 +1,4 @@
--- LinguaPort: AI-val generalt, kozos feladatbank (olvasmanyok, levelfeladatok, vizsgafeladatok).
+-- Londinium: AI-val generalt, kozos feladatbank (olvasmanyok, levelfeladatok, vizsgafeladatok).
 -- Az SQL Editorban egyben lefuttatni (ujra futtathato). A schema.sql is tartalmazza.
 create table if not exists public.content_items (
     id uuid primary key default gen_random_uuid(),

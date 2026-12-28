@@ -1,4 +1,4 @@
-// LinguaPort: heti haladás e-mail szülőnek / tanárnak (Brevo ingyenes e-mail API, napi 300 levél).
+// Londinium: heti haladás e-mail szülőnek / tanárnak (Brevo ingyenes e-mail API, napi 300 levél).
 // Három hívási mód:
 //  1. POST bejelentkezett felhasználóval, { student_id }: azonnali küldés ennek a diáknak a címzettjeinek
 //     (csak ha a hívó láthatja a diákot: maga a diák, a tanára vagy admin).
@@ -81,8 +81,8 @@ function Mail(s: Awaited<ReturnType<typeof Summary>>, c: { name: string; relatio
 ${kinds ? `<p style="margin-bottom:4px"><b>Amit csinált:</b></p><ul style="margin-top:0">${kinds}</ul>` : ""}
 <p><b>Szókincs:</b> ${s.learned} megtanult szó (összesen ${s.total} a szószedetében).${s.newWords.length ? `<br><span style="color:#6c757d;font-size:13px">Új szavak: ${esc(s.newWords.slice(0, 20).join(", "))}${s.newWords.length > 20 ? "…" : ""}</span>` : ""}</p>
 <p><b>Hibák:</b> ${s.mis} ezen a héten (előző hét: ${s.misP}).${s.cats.length ? ` Leggyakoribb: ${s.cats.map(([k, n]) => `${esc(k)} (${n}×)`).join(", ")}.` : ""}</p>
-${SITE ? `<p><a href="${esc(SITE)}" style="color:#e2343a">LinguaPort megnyitása</a></p>` : ""}
-<p style="font-size:12px;color:#6c757d;border-top:1px solid #e3e6ea;padding-top:8px">Ez egy automatikus heti levél a LinguaPort angoltanuló oldalról, mert ${esc(s.name)} vagy a tanára megadta ezt a címet. Válaszolni rá nem kell.
+${SITE ? `<p><a href="${esc(SITE)}" style="color:#e2343a">Londinium megnyitása</a></p>` : ""}
+<p style="font-size:12px;color:#6c757d;border-top:1px solid #e3e6ea;padding-top:8px">Ez egy automatikus heti levél a Londinium angoltanuló oldalról, mert ${esc(s.name)} vagy a tanára megadta ezt a címet. Válaszolni rá nem kell.
 <a href="${unsub}" style="color:#6c757d">Leiratkozás</a></p></div></div>`;
     return { subject: `${s.name} heti angol jelentése: ${s.active}/7 aktív nap`, html };
 }
@@ -93,7 +93,7 @@ async function Send(to: string, subject: string, html: string) {
     const r = await fetch("https://api.brevo.com/v3/smtp/email", {
         method: "POST",
         headers: { "api-key": key, "Content-Type": "application/json", accept: "application/json" },
-        body: JSON.stringify({ sender: { name: "LinguaPort", email: from }, to: [{ email: to }], subject, htmlContent: html }),
+        body: JSON.stringify({ sender: { name: "Londinium", email: from }, to: [{ email: to }], subject, htmlContent: html }),
     });
     if (!r.ok) throw new Error(`Brevo hiba (${r.status}): ${(await r.text()).slice(0, 200)}`);
 }
@@ -122,7 +122,7 @@ Deno.serve(async (req) => {
         const t = url.searchParams.get("unsub") || "";
         if (!/^[0-9a-f-]{36}$/i.test(t)) return Html("<h2>Hibás link.</h2>", 400);
         const { data } = await admin.from("report_contacts").update({ active: false }).eq("unsub_token", t).select("email").maybeSingle();
-        return Html(data ? "<h2>Leiratkoztál.</h2><p>Erre a címre többé nem küldünk heti jelentést a LinguaPortról.</p>" : "<h2>Ezt a címet nem találtuk.</h2><p>Lehet, hogy már leiratkoztál.</p>");
+        return Html(data ? "<h2>Leiratkoztál.</h2><p>Erre a címre többé nem küldünk heti jelentést a Londiniumról.</p>" : "<h2>Ezt a címet nem találtuk.</h2><p>Lehet, hogy már leiratkoztál.</p>");
     }
     if (req.method !== "POST") return Json({ error: "Csak POST." }, 405);
 

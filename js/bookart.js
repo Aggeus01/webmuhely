@@ -275,7 +275,7 @@ export function cover(b, art = {}) {
         <text x="200" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="${ac}">${esc((GENRE_SCENE[b.genre] ? ({ horror: 'HORROR', fantasy: 'FANTASY', crime: 'KRIMI', scifi: 'SCI-FI', adventure: 'KALAND', romance: 'ROMANTIKUS', thriller: 'THRILLER', mystery: 'REJTÉLY', drama: 'DRÁMA' })[b.genre] : ''))}</text>
         ${lines.map((l, i) => `<text x="200" y="${(lines.length > 2 ? 86 : 100) + i * (fs + 4)}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${fs}" fill="#fff">${esc(l)}</text>`).join('')}
         <rect x="0" y="520" width="400" height="80" fill="${bg}"/>
-        <text x="200" y="556" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="${ac}">LINGUAPORT ORIGINALS</text>
+        <text x="200" y="556" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="${ac}">LONDINIUM ORIGINALS</text>
         <rect x="155" y="564" width="90" height="30" rx="15" fill="${ac}"/><text x="200" y="586" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="21" letter-spacing="1" fill="${bg}">${esc(b.level || '')}</text>
         <rect width="14" height="600" fill="#000" opacity=".22"/><rect x="14" width="2" height="600" fill="#fff" opacity=".12"/>
         <rect width="400" height="600" fill="url(#cv${hash(b.id) % 1e6})"/></svg>`;

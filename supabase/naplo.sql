@@ -1,4 +1,4 @@
--- LinguaPort: tevékenységnapló (ki mit csinált, mikor, mi akadt el; Admin › Tevékenységnapló, #/log)
+-- Londinium: tevékenységnapló (ki mit csinált, mikor, mi akadt el; Admin › Tevékenységnapló, #/log)
 -- és szerkesztési zár a Módosítás gombhoz (egyszerre csak egy ember szerkeszthet egy űrlapot, 10 perces visszaszámlálással).
 -- Az SQL Editorban egyben lefuttatni (újrafuttatható). A schema.sql végén is benne van.
 -- Előfeltétel: schema.sql (profiles, is_admin), ai-koltseg.sql (app_settings, user_settings), bank.sql (content_items).

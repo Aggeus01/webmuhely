@@ -1,4 +1,4 @@
--- LinguaPort: hazi feladat (hatarido, tanari utasitas). Az SQL Editorban egyben lefuttatni (ujra futtathato).
+-- Londinium: hazi feladat (hatarido, tanari utasitas). Az SQL Editorban egyben lefuttatni (ujra futtathato).
 -- A schema.sql is tartalmazza, uj projektnel eleg azt futtatni.
 alter table public.assignments add column if not exists due_at timestamptz;
 alter table public.assignments add column if not exists note text not null default '';

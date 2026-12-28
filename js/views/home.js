@@ -62,7 +62,7 @@ export async function viewHome(main) {
     if (!user) {
         main.innerHTML = Hero() + `<div class="lp-page"><div class="lp-tiles">${FEATURES.map(f =>
             `<div class="lp-tile"><div class="lp-tile-icon"><i class="fa-solid ${f[0]}"></i></div><div class="lp-tile-title">${f[1]}</div><p class="lp-tile-text">${f[2]}</p></div>`).join('')}</div>
-            <div class="footer-note">LinguaPort · nyílt forráskódú tanulóoldal</div></div>`;
+            <div class="footer-note">Londinium · nyílt forráskódú tanulóoldal</div></div>`;
         return;
     }
     const [ctx, days] = await Promise.all([loadPlanCtx(), store.dayList().catch(() => [])]);

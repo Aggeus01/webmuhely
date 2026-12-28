@@ -1,4 +1,4 @@
--- LinguaPort: AI-kérések naplója és szerveren futó könyvírás.
+-- Londinium: AI-kérések naplója és szerveren futó könyvírás.
 -- Az SQL Editorban egyben lefuttatni (újrafuttatható). A schema.sql is tartalmazza.
 -- Minden AI-kérés (könyvírás, levél- és esszépontozás, AI tanár, olvasmány stb.) egy sor:
 -- látszik, hogy fut, kész, vagy elakadt, és ha elakadt, miért. A diák a sajátját, az admin mindenkiét látja.

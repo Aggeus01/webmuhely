@@ -1,4 +1,4 @@
--- LinguaPort: elo parbaj ranglistaja. Az SQL Editorban egyben lefuttatni (ujra futtathato).
+-- Londinium: elo parbaj ranglistaja. Az SQL Editorban egyben lefuttatni (ujra futtathato).
 -- A parbaj maga a Supabase Realtime broadcast csatornan megy, ahhoz nem kell tabla; ez csak az eredmenyeket tarolja.
 create table if not exists public.duel_results (
     id uuid primary key default gen_random_uuid(),

@@ -1,4 +1,4 @@
--- LinguaPort: a Haztomb jatek ranglistaja. Az SQL Editorban egyben lefuttatni (ujrafuttathato).
+-- Londinium: a Haztomb jatek ranglistaja. Az SQL Editorban egyben lefuttatni (ujrafuttathato).
 -- Elotte kell: bajnoksag.sql (a becenev es a figura onnan jon, igy egy tanulonak mindenhol ugyanaz a beceneve).
 --
 -- A pontszamot a bongeszo kuldi, ezert a szerver ezt ellenorzi: a jatekot a szerveren kellett elkezdeni, egy jatek

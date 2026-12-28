@@ -1,4 +1,4 @@
-// LinguaPort AI segito - Supabase Edge Function (Deno).
+// Londinium AI segito - Supabase Edge Function (Deno).
 // A bongeszo ezt hivja (supabase.functions.invoke('ai')), ez hivja az AI-t.
 // Ket szolgaltato kozul valaszt: ha van GEMINI_API_KEY titok, a Google Gemini-t hasznalja,
 // kulonben az Anthropic Claude-ot (ANTHROPIC_API_KEY). A kulcs itt marad titokban, soha nem kerul a bongeszobe.
@@ -51,7 +51,7 @@ const CORS = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const BASE_SYSTEM = `Te a LinguaPort angoltanuló oldal tanára vagy. Magyar anyanyelvű tanulóknak segítesz, A1-től C1-ig, a nulláról a nyelvvizsgáig.
+const BASE_SYSTEM = `Te a Londinium angoltanuló oldal tanára vagy. Magyar anyanyelvű tanulóknak segítesz, A1-től C1-ig, a nulláról a nyelvvizsgáig.
 - Magyarázatot mindig magyarul adsz, röviden, egyszerűen, példákkal. Az angol példákat angolul írod.
 - Ha egy angol szó kiejtését írod le, magyaros átírással add meg nagybetűvel (pl. you = JÚ, the = DZSÖ, thank you = SZENK JÚ, water = VÓTER).
 - Kedves, bátorító és türelmes vagy, de a hibát mindig megmondod és megmagyarázod.

@@ -69,7 +69,7 @@ for (const lv of LEVELS) {
     console.log(lv, 'szó:', list.length, 'nyelvtan:', extra.length);
 }
 const J = JSON.stringify(rows).replace(/\},\{"k"/g, '},\n{"k"');
-writeFileSync(process.argv[2], `-- LinguaPort: a heti bajnoksag kerdesbankja (${rows.length} kerdes). NE tedd a repoba!
+writeFileSync(process.argv[2], `-- Londinium: a heti bajnoksag kerdesbankja (${rows.length} kerdes). NE tedd a repoba!
 insert into public.cup_bank (key, level, q, hint, opts, why)
 select x ->> 'k', x ->> 'l', x ->> 'q', x ->> 'h', x -> 'o', x ->> 'w' from jsonb_array_elements($bank$${J}$bank$::jsonb) x
 on conflict (key) do update set q = excluded.q, hint = excluded.hint, opts = excluded.opts, why = excluded.why;

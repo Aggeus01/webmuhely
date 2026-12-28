@@ -1,4 +1,4 @@
--- LinguaPort: tanári tartalomszerkesztő. Az SQL Editorban egyben lefuttatni (újrafuttatható).
+-- Londinium: tanári tartalomszerkesztő. Az SQL Editorban egyben lefuttatni (újrafuttatható).
 -- A bank.sql után kell (a content_items táblát az hozza létre). A schema.sql végén is benne van.
 -- Új típusok a közös bankban: 'words' (szólista), 'grammar' (nyelvtani feladatsor), 'reel' (rövid videó).
 alter table public.content_items drop constraint if exists content_items_kind_check;

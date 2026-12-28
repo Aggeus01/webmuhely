@@ -12,7 +12,7 @@ export const CONFIG = {
     REMINDER_FUNCTION: 'emlekezteto',
     // a Kapcsolat oldalon megjeleno e-mail cim (a tulajdonos kerte, hogy nyilvanos legyen)
     CONTACT_EMAIL: 'bajzathdenes3@gmail.com',
-    APP_NAME: 'LinguaPort',
+    APP_NAME: 'Londinium',
 };
 
 export const DEMO_MODE = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY;

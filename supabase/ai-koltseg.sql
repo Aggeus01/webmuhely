@@ -1,4 +1,4 @@
--- LinguaPort: AI-koltseg vedelem. Az SQL Editorban egyben lefuttatni (ujrafuttathato). A schema.sql is tartalmazza.
+-- Londinium: AI-koltseg vedelem. Az SQL Editorban egyben lefuttatni (ujrafuttathato). A schema.sql is tartalmazza.
 -- ai_usage: naponta es felhasznalonkent a hivasok, tokenek, becsult koltseg (USD) es tipusonkenti darabszam.
 alter table public.ai_usage add column if not exists in_tok bigint not null default 0;
 alter table public.ai_usage add column if not exists out_tok bigint not null default 0;

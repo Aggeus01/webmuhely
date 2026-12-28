@@ -77,7 +77,7 @@ fs.writeFileSync(path.join(out, 'writing.js'), HEAD + 'export const WRITING = ' 
 const q = s => "'" + String(s).replace(/'/g, "''") + "'";
 const rows = Object.entries(keys).map(([id, k]) => `(${q(id)}, ${q(JSON.stringify(k))}::jsonb)`);
 fs.writeFileSync(outSql,
-    '-- LinguaPort: probavizsgak valaszkulcsai. TITKOS, ne keruljon a nyilvanos repoba!\n'
+    '-- Londinium: probavizsgak valaszkulcsai. TITKOS, ne keruljon a nyilvanos repoba!\n'
     + '-- Elobb a supabase/valaszkulcs.sql fusson le. Ez ujra futtathato (a meglevo kulcsokat frissiti).\n'
     + 'insert into public.exam_keys (exam_id, keys) values\n' + rows.join(',\n')
     + '\non conflict (exam_id) do update set keys = excluded.keys, updated_at = now();\n'
