@@ -38,7 +38,7 @@ export async function viewNow() {
 }
 
 // "Ma ezt csináld": egyetlen nagy gomb, mindig a mai terv kovetkezo feladatara visz
-export function nowCardHtml(ctx, { goalLine = true, extra = '' } = {}) {
+export function nowCardHtml(ctx, { goalLine = true } = {}) {
     const goal = activeGoal(store.currentUser());
     const { plan, doneN, next } = NowTask(ctx);
     const over = goal && goal.plans && daysLeft(goal) != null && daysLeft(goal) < 0;
@@ -48,7 +48,7 @@ export function nowCardHtml(ctx, { goalLine = true, extra = '' } = {}) {
     if (!next) return `<section class="lp-now done">
         <div class="lp-now-over">Mára kész vagy</div>
         <div class="lp-now-title"><i class="fa-solid fa-trophy me-2"></i>Szuper, mindent megcsináltál!</div>
-        <a class="btn btn-outline-light mt-3" href="#/drill">Van még kedvem: mondatgyakorló</a>${line}${extra}</section>`;
+        <a class="btn btn-outline-light mt-3" href="#/drill">Van még kedvem: mondatgyakorló</a>${line}</section>`;
     return `<section class="lp-now">
         <a class="lp-now-btn" href="${next.href}">
             <span class="lp-now-ico"><i class="fa-solid ${next.icon}"></i></span>
@@ -56,7 +56,7 @@ export function nowCardHtml(ctx, { goalLine = true, extra = '' } = {}) {
                 <span class="lp-now-title">${esc(next.title)}</span>
                 <span class="lp-now-sub">${esc(next.sub || '')} · kb. ${next.min} perc</span></span>
             <i class="fa-solid fa-arrow-right lp-now-go"></i></a>
-        ${doneN ? `<div class="lp-now-goal"><i class="fa-solid fa-check me-1"></i>Mai feladatok: ${doneN}/${plan.length} kész</div>` : ''}${line}${extra}</section>`;
+        ${doneN ? `<div class="lp-now-goal"><i class="fa-solid fa-check me-1"></i>Mai feladatok: ${doneN}/${plan.length} kész</div>` : ''}${line}</section>`;
 }
 
 // a nagy gomb alatt: a mai terv tobbi resze, es a het egy pillantasra
