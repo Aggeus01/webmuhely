@@ -13,13 +13,14 @@ import { scoreChart } from '../scorechart.js';
 import { PRACTICE } from '../data/exams.js';
 import { LETTER_TASKS } from '../data/library/letters.js';
 import { WRUBRIC, WRITING_EXAMS, WRITING_LEVELS, TEXT_TYPES, EXAM_TYPES, WORD_RANGE, rubricOf, rubricMax } from '../data/rubrics.js';
+import { readJson } from '../util.js';
 import '../pagebuttons.js';
 
 const STATE_KEY = 'lp_essay_state';      // a valasztott vizsga, szint, feladat, piszkozat
 const PREFILL_KEY = 'lp_essay_prefill';  // a levelíró műhelyből átadott feladat és szöveg
 const PREFIX = 'essay:';
 
-const Load = () => { try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}'); } catch { return {}; } };
+const Load = () => readJson(STATE_KEY) || {};
 const Save = (st) => localStorage.setItem(STATE_KEY, JSON.stringify(st));
 const Pct = (r) => Math.round(Number(r?.total_pct) || 0);
 const DateFmt = (d) => new Date(d).toLocaleDateString('hu-HU', { year: 'numeric', month: 'short', day: 'numeric' });

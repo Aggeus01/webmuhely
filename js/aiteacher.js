@@ -9,6 +9,7 @@ import { HM_TOPICS } from './data/hunmistakes.js';
 import { oralId } from './data/oral.js';
 import { activeGoal } from './goal.js';
 import { LG_PER_LEVEL } from './data/listengen.js';
+import { readJson, writeJson } from './util.js';
 
 const LVS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 // szintenkent a mondatgyakorlo temai
@@ -17,12 +18,12 @@ const DRILL_BY_LEVEL = { A1: ['present-simple', 'to-be', 'can'], A2: ['past-simp
 const Pick = (a, seed) => a.length ? a[Math.abs(seed) % a.length] : null;
 const Hash = (s) => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
 
-export function hasTeacher(user) { return !!user?.teacher_id; }
+function hasTeacher(user) { return !!user?.teacher_id; }
 // az AI tanar csak diaknak jar, akinek nincs tanara
 export function aiTeacherFor(user) { return !!user && user.role === 'student' && !hasTeacher(user); }
 
 // a het hetfoje (helyi ido), ISO nap
-export function weekStart(d = new Date()) {
+function weekStart(d = new Date()) {
     const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
     x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
     return store.localDay(x);
@@ -32,7 +33,8 @@ const Key = (user, ws) => `lp_aiteacher_${user.id}_${ws}`;
 // a heti feladatcsomag (elso megnyitaskor osszerakja, utana ugyanaz marad a het vegeig)
 export function aiWeek(user, progress, course) {
     const ws = weekStart();
-    try { const old = JSON.parse(localStorage.getItem(Key(user, ws))); if (old?.items?.length) return old; } catch (e) { /* */ }
+    const old = readJson(Key(user, ws));
+    if (old?.items?.length) return old;
     const lv = LVS.includes(user.level) ? user.level : 'A1', li = LVS.indexOf(lv);
     const done = new Set(progress.map(p => p.module_id));
     const seed = Hash(user.id + ws);
@@ -66,7 +68,7 @@ export function aiWeek(user, progress, course) {
     const goal = activeGoal(user);
     if (goal?.plans) { const fam = goal.family || 'ECL'; items.push({ kind: 'mod', id: oralId(fam, goal.level), icon: 'fa-user-tie', title: `Szóbeli: ${fam} ${goal.level}`, href: '#/oral', why: 'Csinálj végig egy teljes szóbelit az AI vizsgáztatóval, és nézd át, mit javasol.' }); }
     const week = { ws, due: due.toISOString(), level: lv, items };
-    try { localStorage.setItem(Key(user, ws), JSON.stringify(week)); } catch (e) { /* */ }
+    writeJson(Key(user, ws), week);
     return week;
 }
 
@@ -97,7 +99,7 @@ export function aiFeedbackPrompt(user, week, progress, course, mistakes) {
 // a napi tervbe: az AI tanar kovetkezo, meg nem kesz feladata (a nyelvtant a terv maga is ajanlja)
 registerPlanSource(({ user, progress }) => {
     if (!aiTeacherFor(user)) return null;
-    let week; try { week = JSON.parse(localStorage.getItem(Key(user, weekStart()))); } catch (e) { return null; }
+    const week = readJson(Key(user, weekStart()));
     const it = week?.items?.find(x => x.kind === 'mod' && !aiItemDone(x, progress, {}, week.ws));
     return it ? { id: 'aiteacher', icon: 'fa-robot', title: 'Házi az AI tanártól', sub: it.title, href: it.href, min: 15, done: false } : null;
 });

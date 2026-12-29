@@ -10,6 +10,7 @@ import { phoneticHu } from '../phonetic.js';
 import { logActivity } from '../activity.js';
 import { mountHear } from '../hear.js';
 import { QUICK_QUESTIONS } from '../data/speaking.js';
+import { readJson } from '../util.js';
 
 const STATS_KEY = 'lp_pron_stats';
 const VOICED_TH = new Set(['the', 'this', 'that', 'these', 'those', 'they', 'them', 'their', 'there', 'then', 'than', 'though', 'with', 'mother', 'father', 'brother', 'other', 'weather', 'together', 'without', 'clothes', 'breathe', 'smooth', 'rather', 'either', 'neither', 'whether']);
@@ -60,7 +61,7 @@ export const SOUNDS = [
       sub: {} },
 ];
 
-function Stats() { try { return JSON.parse(localStorage.getItem(STATS_KEY)) || {}; } catch (e) { return {}; } }
+const Stats = () => readJson(STATS_KEY) || {};
 
 export async function viewPron(main, sid) {
     setAiContext('Kiejtésjavító mikrofonnal');
