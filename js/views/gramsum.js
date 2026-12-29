@@ -8,7 +8,7 @@ import { setAiContext } from '../ai.js';
 import { featureOn } from '../features.js';
 import { createTeacher } from '../teacher.js';
 import { createTenseBoard } from '../tenseboard.js';
-import { createSpeaker } from '../talk.js';
+import { createSpeaker, aiSentence } from '../talk.js';
 import { stepById } from '../data/course.js';
 import { eqById, AXES } from '../data/equation.js';
 import { TOPIC_NAME } from '../data/gramgen.js';
@@ -173,7 +173,7 @@ export function viewGramsum(main, key) {
         const b = e.target.closest('button');
         if (!b) return;
         const act = b.dataset.act;
-        if (b.classList.contains('eq-say')) { Halt(); say(sentence(walk[i].cell)); }
+        if (b.classList.contains('eq-say')) { Halt(); const en = sentence(walk[i].cell); aiSentence('sum-' + tb.id, en).then(url => { if (url) new Audio(url).play().catch(() => say(en)); else say(en); }); }
         else if (b.dataset.tab) { Open(TABLES.find(t => t.id === b.dataset.tab)); Go(0); Url(); Focus(`[data-tab="${tb.id}"]`); }
         else if (b.dataset.test) judge(b);
         else if (b.dataset.key) {
