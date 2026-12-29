@@ -405,7 +405,7 @@ const NO_LOG = new Set(['word', 'book_start', 'job_kick']);
 // verseny kozben a tanulast segito AI-keresek nem mennek (a hatterben keszulo konyv igen)
 const FAIR_OK = /^(gen_|book_|job_)/;
 export async function aiCall(mode, payload, opts = {}) {
-    if (aiLocked() && !FAIR_OK.test(mode)) { const err = new Error(FAIR_MSG); err.code = 'limit'; throw err; }
+    if (aiLocked(opts.examHelp) && !FAIR_OK.test(mode)) { const err = new Error(FAIR_MSG); err.code = 'limit'; throw err; }
     const wkey = mode === 'word' ? String(payload?.word || '').trim().toLowerCase() : '';
     if (wkey) { const c = WordCache()[wkey]; if (c) return c; }
     document.dispatchEvent(new CustomEvent('lp:alive'));

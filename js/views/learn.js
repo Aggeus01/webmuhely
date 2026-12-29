@@ -8,6 +8,7 @@ import { LEVELS, LEVEL_NAMES } from '../data/content.js';
 import { Tile } from './home.js';
 import { clickableText, showWordPop, SentenceOf } from '../wordpop.js';
 import { setAiContext, openAi } from '../ai.js';
+import { ownWords } from '../ownwords.js';
 import { phoneticHu } from '../phonetic.js';
 import { makeSentence } from '../data/sentgen.js';
 import { makeExercises, TOPIC_NAME } from '../data/gramgen.js';
@@ -377,6 +378,7 @@ function Writing(main, m, head) {
         localStorage.setItem(key, ta.value);
     };
     ta.addEventListener('input', Wc);
+    ownWords(ta);
     Wc();
     const Insert = (txt) => {
         const s = ta.selectionStart ?? ta.value.length;
