@@ -205,3 +205,13 @@ body { padding-bottom: 0; }
 .lp-st .progress-bar { background: var(--red) !important; }
 body.mt-on #ai_btn { display: none; }
 .lp-banner:not(.demo) { background: var(--tint); border-color: #e6cdd3; color: var(--ink-2); }
+
+/* halvany londoni hatter a belepes utani oldalakon: utca emeletes busszal vagy metroalagut (js/app.js Backdrop) */
+body[data-bg] { background: transparent; }
+body.lp-fair[data-bg]::before { display: none; }
+body[data-bg]::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(../img/hatter-utca.svg) 50% 100% / cover no-repeat; opacity: .5;
+    -webkit-mask: linear-gradient(90deg, #000, rgba(0, 0, 0, .22) calc(50% - 640px), rgba(0, 0, 0, .22) calc(50% + 640px), #000); mask: linear-gradient(90deg, #000, rgba(0, 0, 0, .22) calc(50% - 640px), rgba(0, 0, 0, .22) calc(50% + 640px), #000); }
+body[data-bg="metro"]::before { background-image: url(../img/hatter-metro.svg); background-position: 50% 50%; }
+@media (max-width: 1280px) { body[data-bg]::before { opacity: .11; -webkit-mask: none; mask: none; } }
+@media (max-width: 767px) { body[data-bg]::before { background-size: auto 78%; background-position: 0 100%; } body[data-bg="metro"]::before { background-size: cover; background-position: 42% 50%; } }
+@media print { body[data-bg]::before { display: none; } }
