@@ -9,8 +9,8 @@ import { MISTAKES } from '../data/gramsum_mistakes.js';
 // entries: a resz cellai; results: kulcs -> jol ment-e (a hivo orzi, megallokon at); last: ez volt az utolso resz; following: a kovetkezo ful neve, ha van; only: csak ezt az egy reszt kerte a diak;
 // next(): johet a kovetkezo resz; done(): eleg ennyi; explain(hiba): a tanar mondja el, mi volt a baj (data/gramsum_mistakes.js); review(kulcs): ezt a cellat nezzuk meg ujra; replay(): az egesz reszt elolrol;
 // retry(kulcsok, hol tartunk): csak keresre! A tanar ujra elmondja, ami nem ment, aztan ugyanott folytatjuk, vagy (a vegen) masfajta feladatok jonnek
-// again: ez mar az a kor; resume: { tasks, n, weak }, ha egy magyarazatbol jovunk vissza a feladatok kozepere
-export function mountPractice(box, { tb, entries, results, nameOf, last, only, following, again, rich, done, next, review, explain, hush, replay, retry, resume }) {
+// tip: { html, say() }: az eredmeny alatt emlekeztet a szavakra; again: ez mar az a kor; resume: { tasks, n, weak }, ha egy magyarazatbol jovunk vissza a feladatok kozepere
+export function mountPractice(box, { tb, entries, results, nameOf, last, only, following, tip, again, rich, done, next, review, explain, hush, replay, retry, resume }) {
     let tasks, n, weak, own = [];     // weak: amit ketszer egymas utan elrontott
     const Onward = only || (last && !following) ? done : next;
     const Start = () => { tasks = tasksOf(tb, entries, again); n = 0; weak = new Set(); tasks.forEach(t => results.delete(t.key)); Ask(); };
@@ -58,14 +58,17 @@ export function mountPractice(box, { tb, entries, results, nameOf, last, only, f
         Frame(`<p class="eq-ask"><b>${poor.length ? 'Majdnem megvan, ezt még gyakoroljuk egy kicsit!' : 'Ez szépen megy, mehetünk tovább!'}</b></p>
             ${good.length ? `<div class="gs-pl"><b>Ez már megy</b><ul>${good.map(k => `<li><i class="fa-solid fa-check"></i>${esc(nameOf(k))}</li>`).join('')}</ul></div>` : ''}
             ${poor.length ? `<div class="gs-pl"><b>Ez még nem megy szépen</b><div>${poor.map(k => `<button type="button" class="btn btn-outline-secondary" data-again="${k}">${esc(nameOf(k))}</button>`).join('')}</div></div>` : ''}
+            ${tip ? `<div class="gs-tip">${tip.html}</div>` : ''}
             <div class="gs-go gs-even">${own.length ? '<button type="button" class="btn gs-on" data-p="more">Más mondatokat kérek ebből</button><button type="button" class="btn btn-outline-secondary" data-p="retry">Magyarázd el újra</button>' : ''}<button type="button" class="btn ${own.length ? 'btn-outline-secondary' : 'gs-on'}" data-p="onward">${Onward === done ? 'Kész vagyok' : following ? `Jöhet: ${esc(following)}` : 'Folytassuk'}</button><button type="button" class="btn btn-outline-secondary" data-p="replay">${AGAIN}</button>${own.length ? '' : '<button type="button" class="btn btn-outline-secondary" data-p="start">Más feladatokat kérek</button>'}${only && (!last || following) ? `<button type="button" class="btn btn-outline-secondary" data-p="next-part">Jöhet${following ? `: ${esc(following)}` : ' a következő rész'}</button>` : ''}</div>`);
         box.querySelector('.gs-go button').focus({ preventScroll: true });
+        tip?.say();
     }
     box.onclick = (ev) => {
         const b = ev.target.closest('button');
         if (!b) return;
         ev.stopPropagation();
         const t = tasks[n], d = b.dataset;
+        if (d.p === 'start' || d.p === 'more') hush();
         if (d.p === 'onward') return Onward();
         if (d.p === 'next-part') return next();
         if (d.p === 'replay') return replay();

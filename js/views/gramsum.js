@@ -16,6 +16,7 @@ import { TABLES, VERBS_PAGE, walkOf, talkLine, sentence } from '../data/gramsum.
 import { COACH_LINES, anotherPick, partsOf } from '../data/gramsum_practice.js';
 import { SIGNS } from '../data/gramsum_signs.js';
 import { RETRY_LINES, STOP_LINES, stopNo } from '../data/gramsum_stops.js';
+import { WORD_LINES, WORD_TIPS, wordTipNo } from '../data/gramsum_words.js';
 import { englishLabel } from '../data/gramsum_names.js';
 import { MISTAKES, mistakeNo } from '../data/gramsum_mistakes.js';
 import { kindMistake, kindName } from '../data/gramsum_ten.js';
@@ -24,6 +25,7 @@ import { mountTen } from './gramsum_ten.js';
 import { DERIVE } from '../data/gramsum_be.js';
 import { dialsHtml, choiceHtml, firstQuiz, testHtml, judge } from './gramsum_tense.js';
 import { partsHtml, timeline } from './equation.js';
+import { wordLevels } from '../goal.js';
 import { unlockStep } from '../courseprogress.js';
 import { capitalize } from '../util.js';
 
@@ -40,7 +42,8 @@ export function viewGramsum(main, key) {
     // a tanar csak keresre szolal meg: talk = '' (csend) | 'one' (ezt az egyet) | 'part' (csak ezt a reszt, gyakorlassal) | 'all' (innen vegig)
     const admin = user?.role === 'admin';
     let rec = null, recOn = false; // sajat hang felvevoje: csak adminnak
-    let tb, walk, speaker, coach, teacher, parts, results, big = false, queue = [], quiz, i = 0, prev = null, run = 0, talk = '', after = null;
+    let tb, walk, speaker, coach, teacher, parts, results, big = false, queue = [], quiz, wordsTold = false, i = 0, prev = null, run = 0, talk = '', after = null;
+    const wordLinks = on('vocab') ? wordLevels(user).map((l, k) => `<a href="#/vocab/${l.toLowerCase()}">${l} szavak${k ? ' a célodhoz' : ''}</a>`) : [];
     main.innerHTML = `<div class="lp-page lp-gr gs">
         <h1>Nyelvtan röviden</h1>
         <p class="lp-gr-lead mb-0">Egyetlen mondat, egy-két csere. Koppints arra, amelyikben nem vagy biztos.</p>
@@ -104,7 +107,7 @@ export function viewGramsum(main, key) {
         $('.gs-now').innerHTML = `${c.from ? `<p class="gs-from">Ebből: <b lang="en">${esc(c.from)}</b></p>` : ''}<div class="eq-line">${partsHtml(c.parts, tb.groups ? c.parts.map(p => (p.on ? { ...p, x: '' } : p)) : prev)}</div>
             <p class="eq-hu"><b>${esc(c.hu)}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button></p>${c.tl ? timeline(c.tl) : ''}`;
         $('.gs-t').innerHTML = `<h3>${esc(capitalize(c.name[0]))}</h3><p class="en" lang="en">${esc(englishLabel(walk[i]))}</p>
-            ${choiceHtml(walk[i], Rich, tb.id === 'ido' ? dialsHtml(tb, walk[i].key) : '', SIGNS[walk[i].key], DERIVE[walk[i].key])}`;
+            ${choiceHtml(walk[i], Rich, tb.id === 'ido' ? dialsHtml(tb, walk[i].key) : '', SIGNS[walk[i].key], DERIVE[walk[i].key])}${i || tb !== TABLES[0] || !wordLinks.length ? '' : `<p class="gs-words">A szavakat közben is tanuld: ${wordLinks.join(', ')}</p>`}`;
         $('.gs-x').innerHTML = testHtml(quiz = firstQuiz(walk[i], i)) + Links(c);
         Table(); Controls();
         const pressed = $('.gs-tb [data-key][aria-pressed="true"]'), column = $('.gs-tb');
@@ -124,7 +127,20 @@ export function viewGramsum(main, key) {
     const Review = (key) => { if (!walk.some(w => w.key === key)) Open(tableOf(key)); Leave(walk.findIndex(w => w.key === key), 'one'); };
     const Coach = (line) => coach.play(line, line, true);
     const Explain = (mistake) => Coach(STOP_LINES.length + RETRY_LINES.length + mistakeNo(mistake));   // a tanar elmondja, mi volt a baj
+    const WordTip = (k) => Coach(COACH_LINES.length - WORD_LINES.length + k);
+    // az elejen a tanar eloszor a szavakrol beszel, es csak utana jon az elso igeido; egy latogatas alatt egyszer
+    const FromStart = async () => {
+        if (tb !== TABLES[0] || wordsTold) { Go(0, 'all'); return; }
+        wordsTold = true;
+        Go(0);
+        const my = ++run;
+        talk = 'all'; Controls();
+        await WordTip(0);
+        if (my === run && document.contains(stage)) Go(0, 'all');
+    };
     const ToPractice = () => { if (big) ToStage(); else $('.gs-pr').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+    // nehany resz vegen a szavakra is emlekeztet, es oda is visz
+    const TipOf = (key) => WORD_TIPS[key] && { html: `<p>${Rich(WORD_TIPS[key])}${wordLinks.length ? ` <span>${wordLinks.join(', ')}</span>` : ''}</p>`, say: () => WordTip(wordTipNo(key)) };
     // only: a diak csak ezt a reszt kerte, ezert a vegen nem megyunk magunktol tovabb
     const Stop = (part, only, weak = null, resume = null) => {
         run++; talk = '';
@@ -133,6 +149,7 @@ export function viewGramsum(main, key) {
         mountPractice($('.gs-pr'), { tb, entries: walk.slice(part.from, part.to + 1).filter(w => !weak || weak.includes(w.key)), again: !!weak, resume, results, last, only, following: tb.id === 'keveres' && last ? 'tíz mondat' : following?.label, rich: Rich, nameOf: (key) => capitalize(walk.find(w => w.key === key)?.cell.name[0] || kindName(key)),
             next: () => { if (tb.id === 'keveres' && last) return Ten(); if (following) Open(following); Leave(following ? 0 : part.to + 1, 'all'); },
             done: () => Leave(part.to),
+            tip: only || weak ? null : TipOf(walk[part.from].key),
             explain: Explain, hush: () => coach.stop(),
             retry: (keys, resume) => Retry(part, only, keys, weak, resume),
             replay: () => Leave(part.from, only ? 'part' : 'all'),
@@ -202,7 +219,7 @@ export function viewGramsum(main, key) {
             Show(b.dataset.key, `${box} [data-key="${b.dataset.key}"]`);
             if (box === '.gs-tb') Up();
         }
-        else if (act === 'start') { Go(0, 'all'); Url(); if (big) ToStage(); else Up(); Focus('[data-act="all"]'); }
+        else if (act === 'start') { FromStart(); Url(); if (big) ToStage(); else Up(); Focus('[data-act="all"]'); }
         else if (act === 'again' || b.dataset.only) {
             const mode = act && talk === 'all' ? 'all' : 'part';
             Go((act ? PartOf(i) : parts[b.dataset.only]).from, mode); Url(); ToStage(); Focus(`[data-act="${mode}"]`);
