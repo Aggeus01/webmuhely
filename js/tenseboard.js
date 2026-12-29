@@ -3,6 +3,7 @@
 // A 12 igeido egyszerre latszik, a tobbi fulon mindig az eppen tanult resz. A padlon egy pont mutatja, hol tartunk az idoben.
 // Ugyanazt tudja, mint a kis tabla (js/teacher.js), ezert a hang lejatszoja (js/talk.js) ugyanugy vezerli.
 import { createTeacher } from './teacher.js';
+import { threeFrame, threeRow } from './threeart.js';
 
 const W = 1600, H = 830, FLOOR = 726;
 const BOARD = { x: 24, y: 24, w: 1262, h: 670 };
@@ -103,14 +104,30 @@ export function createTenseBoard(el, { walk, parts, tenses }) {
         band.setAttribute('opacity', 0);
         teacher.aim(null);
     }
+    // a szerkezet angol neve kis tablan a tanar feje folott, legfeljebb negy sorban
+    function Poster(name) {
+        const size = 40, width = 268, rows = [''];
+        for (const word of name.split(' ')) { const next = `${rows.at(-1)} ${word}`.trim(); if (rows.at(-1) && widthOf(next, size) > width - 30) rows.push(word); else rows[rows.length - 1] = next; }
+        const x = 1312, height = 66 + rows.length * 42;
+        extra.insertAdjacentHTML('beforeend', `<g text-anchor="middle"><rect x="${x}" y="26" width="${width}" height="${height}" rx="8" fill="#fff" stroke="#610313" stroke-width="7"/>
+            <text x="${x + width / 2}" y="62" font-size="27" fill="${SOFT}">angolul</text>${rows.map((row, n) => `<text x="${x + width / 2}" y="${100 + n * 42}" font-size="${Math.min(size, size * (width - 24) / widthOf(row, size))}" fill="${NEW}">${row}</text>`).join('')}</g>`);
+    }
+    // visszatekintes a tabla ures, jobb also reszen: "=" a kerdes es Anna vonala, "=0", "=1", "=2" egy-egy sor
+    function Three(row) {
+        if (!row) { extra.insertAdjacentHTML('beforeend', `<g class="three" transform="translate(676 236)">${threeFrame()}</g>`); return; }
+        extra.querySelector('.three').insertAdjacentHTML('beforeend', threeRow(Number(row)));
+        teacher.aim({ x: 1230, y: 236 + 150 + row * 112, mode: 'stick' });
+    }
     function clear() { extra.innerHTML = ''; }
-    // text: "#" a sor mondata, "?" a kerdes, "+" es "-" a ket ag; barmi mas megjegyzes (→) vagy gyakorlaskor a hiba kepletben
+    // text: "#" a sor mondata, "?" a kerdes, "+" es "-" a ket ag, "!" az angol nev, "=" a visszatekintes; barmi mas megjegyzes (→) vagy gyakorlaskor a hiba kepletben
     function write(text, ms) {
         const { cell } = walk[current], left = BOARD.x + 50;
         if (text.startsWith('Most te')) return;
         if (text === '?') { clear(); Text(cell.ask.replace(/[{}]/g, ''), left, ASK_Y, 42, NEW); teacher.aim({ x: 900, y: ASK_Y, mode: 'point' }); return; }
         if (text === '+') { Text(`igen: ${cell.yes[0]}`, left, ANSWERS_Y[0], 38, INK); return; }
         if (text === '-') { Text(`nem: ${cell.no[2]}`, left, ANSWERS_Y[1], 38, SOFT); teacher.aim(null); return; }
+        if (text[0] === '!') { Poster(text.slice(1)); return; }
+        if (text[0] === '=') { Three(text.slice(1)); return; }
         if (text.includes('→')) { Text(text.replace(/\*/g, ''), left, ASK_Y, 40, SOFT); return; }
         if (text !== '#') { clear(); Text(text.replace(/\*/g, ''), left, 612, 54, NEW); return; }
         const row = rows[current], first = row.pieces[0], last = row.pieces.at(-1);

@@ -1,6 +1,7 @@
 // Nyelvtan roviden, a 12 igeido: melyik mikor kell. Minden igeidonel egyetlen magyar kerdes dont ket alak kozott; a felepites a gramsum.js-ben van.
 // use: mire valo; ask: a kerdes; yes: [angol, magyar], ha a valasz igen; no: [a masik alak kulcsa, "nem, …", angol, magyar];
 // why: miert van ra szukseg; wrong: a why-ban szereplo hibas mondat, athuzva latszik; test: [magyar mondat, jo angol, rossz angol], amit a diak dont el.
+// three: utana visszatekintes, was cooking, had cooked vagy cooked (gramsum_three.js).
 // A {…} resz angol, magyar toldalek ne tapadjon hozza: ebbol a szovegbol keszul a tanar hangja is.
 export const WHEN = {
     'simple-pres': { use: 'Ezzel mondom el a szokásaimat, és azt, ami mindig igaz.',
@@ -32,7 +33,7 @@ export const WHEN = {
         ask: 'Már kész volt, mire valami más történt?',
         yes: ['When Anna came home, I had cooked.', 'Mire Anna hazaért, már megfőztem.'],
         no: ['simple-past', 'nem, csak utána csináltam', 'When Anna came home, I cooked.', 'Anna hazaért, és utána főztem.'],
-        why: 'Nézd az órát! Ötkor megfőztem, hatkor hazaért Anna. Ami előbb volt, az kapja a {had} szót. {I have cooked.} Most van kész. {I had cooked.} Akkor már kész volt.',
+        why: 'Nézd az órát! Ötkor megfőztem, hatkor hazaért Anna. Ami előbb volt, az kapja a {had} szót. {I have cooked.} Most van kész. {I had cooked.} Akkor már kész volt.', three: true,
         test: ['Mire kiértem, a busz már elment.', 'When I got there, the bus had left.', 'When I got there, the bus left.'] },
     'cont-past': { use: 'Ezzel mondom el, mi volt folyamatban, amikor közbejött valami.',
         ask: 'Éppen csináltam, amikor történt valami?',
