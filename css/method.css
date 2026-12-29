@@ -1,26 +1,9 @@
 /* nyitooldal belepes elott: bemutatkozas es a modszer bemutatojanak kepe */
-.lp-intro .lp-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 20px 48px; align-items: center; padding-top: 44px; padding-bottom: 48px; }
-.lp-intro .lp-title { font-size: 42px; text-wrap: balance; }
-.lp-intro .lp-lead { margin-bottom: 14px; }
-.lp-intro-list { list-style: none; margin: 0 0 22px; padding: 0; font-size: 16px; color: rgba(255,255,255,.88); }
-.lp-intro-list li { padding: 5px 0 5px 28px; position: relative; }
-.lp-intro-list i { position: absolute; left: 0; top: 10px; color: var(--red-soft); }
-.lp-intro-go { display: flex; flex-wrap: wrap; gap: 10px; }
-.lp-intro-go .btn { padding: 12px 20px; font-size: 17px; }
 .lp-intro-pic { display: block; position: relative; aspect-ratio: 700 / 392; border-radius: 8px; overflow: hidden; background: #1b2026; box-shadow: 0 14px 40px rgba(0,0,0,.4); }
 .lp-intro-pic > div, .lp-intro-pic .lp-tch, .lp-intro-pic svg { width: 100%; height: 100%; border-radius: 0; background: none; }
 .lp-intro-play { position: absolute; left: 38.6%; top: 45%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--red); color: #fff; font-size: 28px; display: grid; place-items: center; padding-left: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.45); transition: transform .15s, background .15s; }
 .lp-intro-pic:hover .lp-intro-play { transform: scale(1.08); background: var(--red-dark); }
-.lp-intro-slogan { text-align: center; font-size: 24px; font-weight: 700; margin: 34px auto 8px; max-width: 760px; padding: 0 20px; text-wrap: balance; }
-@media (max-width: 991px) {
-    .lp-intro .lp-hero-inner { grid-template-columns: minmax(0, 1fr); padding-top: 24px; padding-bottom: 28px; }
-    .lp-intro .lp-title { font-size: 30px; }
-    .lp-intro-go .btn { width: 100%; }
-    .lp-intro-txt { display: contents; } .lp-intro-go { order: 1; } .lp-intro-pic { order: 2; } .lp-intro-list { order: 3; margin: 0; }
-    .lp-intro .lp-hero-inner { gap: 16px; } .lp-intro .lp-lead { margin-bottom: 0; font-size: 16px; }
-    .lp-intro-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; font-size: 21px; padding-left: 4px; }
-    .lp-intro-slogan { font-size: 20px; margin-top: 24px; }
-}
+@media (max-width: 991px) { .lp-intro-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; font-size: 21px; padding-left: 4px; } }
 
 /* a modszer bemutatoja: teljes kepernyo */
 body.mt-on { overflow: hidden; }
