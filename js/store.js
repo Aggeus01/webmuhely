@@ -705,6 +705,15 @@ export async function cupCall(fn, args = {}) {
     if (error) throw new Error(error.message);
     return data;
 }
+// ---------- forum (supabase/forum.sql): minden a szerver fuggvenyein at megy ----------
+export async function forumCall(fn, args = {}) {
+    if (DEMO_MODE || !sb) throw new Error('Bemutató módban nincs fórum.');
+    const { data, error } = await sb.rpc(fn, args);
+    if (!error) return data ?? (fn === 'forum_topic' ? null : true);
+    if (error.code === 'PGRST202') throw Object.assign(new Error('A fórum még nincs beállítva.'), { code: 'not_deployed' });
+    if (error.code === 'P0001') throw new Error(error.message);
+    throw new Error('Nem sikerült elérni a fórumot. Nézd meg, van-e internet, és próbáld újra.');
+}
 export async function duelSave(row) {
     if (DEMO_MODE) { const db = DemoDb(); (db.duels = db.duels || []).push({ id: Uid(), user_id: me.id, created_at: Now(), ...row }); DemoSave(db); return; }
     const { error } = await sb.from('duel_results').insert({ user_id: me.id, ...row });

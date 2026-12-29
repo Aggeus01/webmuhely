@@ -144,6 +144,12 @@ A Szófutár (`#/runner`) külön lap a `szofutar/` mappában. Szólistája a sz
 
 Új játék bekötése: két `lp:game` esemény (leírás: `js/cup.js`) és egy sor a `cup_game_rule` függvényben.
 
+## Fórum
+
+`#/forum`: a belépett tanulók témát nyithatnak (hiba, ötlet, kérdés, egyéb), és egymásnak válaszolhatnak. Becenévvel írnak, ugyanazzal, mint a bajnokságban; a teljes nevet csak az admin látja. Az admin bármit törölhet, állapotot állíthat (nyitott, dolgozunk rajta, kész), és a „Jelentett” fülön látja, mit jelentettek. Kitiltás: Admin → Beállítások → egyéni beállítás, *Fórum* kikapcsolva (a szerver is ellenőrzi).
+
+Egyszeri beállítás, SQL Editor: `supabase/forum.sql` (a `bajnoksag.sql` után). A weboldal és az app ugyanazokat a `forum_*` függvényeket hívja.
+
 ## Próbavizsgák: a helyes válaszok a szerveren
 
 A próbavizsgák (#/exam/…, vizsganap-szimulátor) helyes válaszai **nincsenek** a weboldal kódjában, így a böngésző fejlesztői eszközével (Inspector) sem lehet megnézni őket. Beadáskor a Supabase `grade_exam` függvénye pontoz, rögzíti az eredményt (`exam_results`), és csak ekkor küldi vissza a megoldást. A tanár a házi feladatoknál ezt a szerveren rögzített pontszámot is látja (első beadás, beadások száma).

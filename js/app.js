@@ -22,6 +22,7 @@ import { viewAdmin } from './views/admin.js';
 import { viewVerbs } from './views/verbs.js';
 import { viewBooking } from './views/booking.js';
 import { viewContact } from './views/contact.js';
+import { viewForum } from './views/forum.js';
 import { viewDrill } from './views/drill.js';
 import { viewGram } from './views/gram.js';
 import { initBack } from './back.js';
@@ -87,6 +88,7 @@ const ROUTES = [
     { re: /^\/verbs$/, view: viewVerbs },
     { re: /^\/booking$/, view: viewBooking },
     { re: /^\/contact$/, view: viewContact, open: true },
+    { re: /^\/forum(?:\/([\w-]+))?$/, view: viewForum },
     { re: /^\/drill(?:\/([\w-]+))?$/, view: viewDrill },
     { re: /^\/gram(?:\/([\w-]+))?$/, view: viewGram },
     { re: /^\/summary(?:\/([\w-]+))?$/, view: viewGramsum },
