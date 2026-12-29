@@ -71,12 +71,14 @@ const MENU_GROUPS = [
         { name: 'Gyakorlás', items: ['course', 'gram', 'drill', 'verbs'] },
         { name: 'Hibák javítása', items: ['hm', 'mistakes', 'errors', 'mirror'] },
     ] },
-    { id: 'skills', label: 'Beszéd, írás', icon: 'fa-comments', hub: true, sections: [
+    { id: 'speech', label: 'Hallás, beszéd', icon: 'fa-comments', hub: true, sections: [
+        { items: ['listening', 'speak', 'pron'] },
+    ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden lecke egy oldalon', feat: 'learn' } },
+    { id: 'writing', label: 'Írás', icon: 'fa-pen', hub: true, sections: [
         { items: [
-            'listening', 'speak', 'pron',
             { href: '#/learn/writing', icon: 'fa-envelope-open-text', label: 'Levélírás', feat: 'learn', desc: 'panasz, foglalás, állás: mintalevelek, AI-javítás' },
             'journal'] },
-    ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden lecke egy oldalon', feat: 'learn' } },
+    ] },
     { id: 'words', label: 'Szavak', icon: 'fa-shapes', hub: true, sections: [
         { items: ['quick', 'vocab', 'review', 'glossary', 'photo'] },
     ] },
