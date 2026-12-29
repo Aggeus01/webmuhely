@@ -25,6 +25,17 @@ create table if not exists public.exam_results (
     created_at timestamptz not null default now()
 );
 create index if not exists exam_results_user_idx on public.exam_results(user_id, exam_id, created_at);
+-- counted: ez a beadas szamit-e (vizsgankent csak az elso). seen: nem beadas volt, a diak csak a megoldast kerte le;
+-- aki egyszer mar latta a megoldast, annak a kesobbi beadasa gyakorlas.
+do $$
+begin
+    if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'exam_results' and column_name = 'counted') then
+        alter table public.exam_results add column counted boolean not null default false, add column seen boolean not null default false;
+        update public.exam_results r set counted = true
+         where r.id = (select x.id from public.exam_results x where x.user_id = r.user_id and x.exam_id = r.exam_id order by x.created_at, x.id limit 1);
+    end if;
+end $$;
+create unique index if not exists exam_results_first on public.exam_results(user_id, exam_id) where counted;
 alter table public.exam_results enable row level security;
 drop policy if exists exam_results_select on public.exam_results;
 create policy exam_results_select on public.exam_results for select using (public.can_see(user_id));
@@ -38,7 +49,8 @@ language sql immutable as $$
 $$;
 
 -- beadas: a szerver pontoz, rogziti az eredmenyt (belepett felhasznalonal), es CSAK EKKOR adja vissza a helyes valaszokat.
--- p_record = false: korabbi, mar beadott vizsga megoldasainak ujboli lekerese (nem rogzit uj probalkozast).
+-- p_record = false: csak a megoldas kell (korabban beadott vagy segitseggel irt vizsga). Az elso ilyen lekeres is nyomot hagy (seen),
+-- igy a megoldast nem lehet elore megnezni, es utana szamito eredmenyt beadni.
 create or replace function public.grade_exam(p_exam text, p_answers jsonb, p_record boolean default true) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
@@ -53,7 +65,10 @@ declare
     n int := 0;
     overall int := 0;
     tries int := 0;
+    u uuid := auth.uid();
+    before boolean := false;
 begin
+    if u is null then raise exception 'Jelentkezz be.'; end if;
     if p_answers is null or jsonb_typeof(p_answers) <> 'object' then p_answers := '{}'::jsonb; end if;
     if pg_column_size(p_answers) > 200000 then raise exception 'too_large'; end if;
     select keys into k from public.exam_keys where exam_id = p_exam;
@@ -84,16 +99,18 @@ begin
     end loop;
     if n > 0 then overall := round(total / n); end if;
 
-    if p_record and auth.uid() is not null then
-        insert into public.exam_results (user_id, exam_id, score, parts, answers) values (auth.uid(), p_exam, overall, parts, p_answers);
+    -- ket egyszerre erkezo beadasbol is csak az egyik lehet az elso
+    perform pg_advisory_xact_lock(hashtext(u::text || p_exam));
+    before := exists (select 1 from public.exam_results where user_id = u and exam_id = p_exam);
+    if p_record or not before then
+        insert into public.exam_results (user_id, exam_id, score, parts, answers, counted, seen)
+        values (u, p_exam, overall, parts, p_answers, p_record and not before, not p_record);
     end if;
-    if auth.uid() is not null then
-        select count(*) into tries from public.exam_results where user_id = auth.uid() and exam_id = p_exam;
-    end if;
+    select count(*) into tries from public.exam_results where user_id = u and exam_id = p_exam and not seen;
 
     return jsonb_build_object(
         'keys', (select jsonb_object_agg(key, value - 't' - 's') from jsonb_each(k)),
-        'parts', parts, 'score', overall, 'attempts', tries, 'recorded', p_record and auth.uid() is not null);
+        'parts', parts, 'score', overall, 'attempts', tries, 'recorded', p_record, 'counted', p_record and not before);
 end $$;
-revoke all on function public.grade_exam(text, jsonb, boolean) from public;
-grant execute on function public.grade_exam(text, jsonb, boolean) to anon, authenticated;
+revoke all on function public.grade_exam(text, jsonb, boolean) from public, anon;
+grant execute on function public.grade_exam(text, jsonb, boolean) to authenticated;

@@ -6,7 +6,7 @@ import { setAiContext } from '../ai.js';
 import { logActivity } from '../activity.js';
 import { FEATURES, featureOn } from '../features.js';
 import { fairStart, fairEnd } from '../fairplay.js';
-import { chase, timeLeft } from '../cup.js';
+import { chase, timeLeft, levelBoard } from '../cup.js';
 
 const AVATARS = ['🦊', '🐻', '🐼', '🦁', '🐯', '🐸', '🐙', '🦉', '🐧', '🐺', '🦄', '🐲', '🐝', '🦖', '🐬', '🦜'];
 const NICK_A = ['Fürge', 'Bátor', 'Vidám', 'Ravasz', 'Szuper', 'Villám', 'Bölcs', 'Merész', 'Kócos', 'Éber'];
@@ -39,14 +39,15 @@ export async function viewCup(main, arg) {
 // ---------- fooldal ----------
 function Home(main, st) {
     const last = st.hall[0];
+    const champ = last && (last.top.find(t => t.level === st.level) || last.top[0]);
     Shell(main, `
         <section class="lp-cup-hero"><div class="cup">🏆</div><div class="flex-grow-1">
             <h1>Heti bajnokság</h1><div>Hátravan: <b>${timeLeft(st.ends_at)}</b> · hétfőn mindenki nulláról indul</div>
-            ${last ? `<div class="champ">Múlt heti bajnok: ${esc(last.top[0].avatar)} <b>${esc(last.top[0].nick)}</b>, ${last.top[0].pts} pont${last.top[0].me ? ' – ez te vagy! 👑' : ''}</div>` : ''}</div></section>
+            ${last ? `<div class="champ">Múlt heti ${st.by_level ? esc(champ.level) + '-es ' : ''}bajnok: ${esc(champ.avatar)} <b>${esc(champ.nick)}</b>, ${champ.pts} pont${champ.me ? ' – ez te vagy! 👑' : ''}</div>` : ''}</div></section>
         <div class="row g-3">
             <div class="col-lg-6">${st.joined ? MyCard(st) : ''}<div id="lp_cup_join">${st.joined ? '' : JoinHtml(st)}</div>${st.joined ? GamesCard(st) : ''}</div>
-            <div class="col-lg-6">${BoardHtml(st)}${HallHtml(st)}</div>
-        </div>${RulesHtml(st.joined)}`);
+            <div class="col-lg-6"><div id="lp_cup_board">${BoardHtml(st)}</div>${HallHtml(st)}</div>
+        </div>${RulesHtml(st)}`);
     if (!st.joined) BindJoin(main, st);
     const edit = document.getElementById('lp_cup_edit');
     if (edit) edit.addEventListener('click', () => { document.getElementById('lp_cup_join').innerHTML = JoinHtml(st); BindJoin(main, st); });
@@ -56,7 +57,13 @@ function Home(main, st) {
         if (!leave.dataset.sure) { leave.dataset.sure = '1'; leave.textContent = 'Biztosan? Nyomd meg még egyszer'; return; }
         try { await store.cupCall('cup_leave'); toast('Kiszálltál, már nem látszol a ranglistán. Bármikor visszajöhetsz, a pontjaid megmaradnak.', 4500); viewCup(main); } catch (e) { toast(e.message, 4000); }
     });
-    main.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', async () => {
+    BindBoard(main, st);
+}
+
+function BindBoard(main, st) {
+    const box = document.getElementById('lp_cup_board');
+    box.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { box.innerHTML = BoardHtml(st, b.dataset.lv); BindBoard(main, st); }));
+    box.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', async () => {
         if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Biztos?'; return; }
         try { await store.cupCall('cup_admin_reset_nick', { p_nick: b.dataset.reset }); toast('A becenév lecserélve.'); viewCup(main); } catch (e) { toast(e.message, 4000); }
     }));
@@ -98,32 +105,34 @@ function GamesCard(st) {
         ${list.map(x => `<a class="lp-cup-game" href="${x.f.href}"><i class="fa-solid ${x.f.icon} fa-fw"></i><span class="flex-grow-1">${esc(x.label || x.f.label)}</span><small>max. +${x.max}</small></a>`).join('')}</div>`;
 }
 
-function BoardHtml(st) {
-    const rows = [...st.board, ...st.bots].sort((a, b) => b.pts - a.pts || (a.bot ? 1 : 0) - (b.bot ? 1 : 0));
-    return `<div class="lp-box"><h3><i class="fa-solid fa-ranking-star me-2 text-warning"></i>E heti állás</h3>
-        ${st.board.length ? '' : '<p class="small text-muted mb-2">Ezen a héten még senki sem játszott. Legyél te az első!</p>'}
+function BoardHtml(st, level = st.level) {
+    const { board, bots } = levelBoard(st, level);
+    const rows = [...board, ...bots].sort((a, b) => b.pts - a.pts || (a.bot ? 1 : 0) - (b.bot ? 1 : 0));
+    return `<div class="lp-box"><h3><i class="fa-solid fa-ranking-star me-2 text-warning"></i>E heti állás${st.by_level ? `: ${esc(level)}` : ''}</h3>
+        ${st.by_level ? `<div class="d-flex flex-wrap gap-1 mb-2" role="group" aria-label="Szint">${['A1', 'A2', 'B1', 'B2', 'C1'].map(l => `<button class="btn btn-sm ${l === level ? 'btn-ink' : 'btn-outline-secondary'}" data-lv="${l}" aria-pressed="${l === level}">${l}${st.joined && l === st.level ? ' (te)' : ''}</button>`).join('')}</div>` : ''}
+        ${board.length ? '' : `<p class="small text-muted mb-2">${level !== st.level ? 'Ezen a szinten a héten még senki sem játszott.' : 'Ezen a héten még senki sem játszott. Legyél te az első!'}</p>`}
         <ol class="lp-cup-board">${rows.map(x => `<li class="${x.me ? 'me' : ''} ${x.bot ? 'bot' : ''}"><span class="pl">${x.bot ? '·' : MEDAL[x.place - 1] || x.place + '.'}</span><span class="av">${esc(x.avatar)}</span>
             <span class="nm">${esc(x.nick)}${x.me ? ' <em>(te)</em>' : ''} ${x.bot ? '<small class="tag">gép</small>' : levelBadge(x.level)}</span>
             ${st.admin && !x.me && !x.bot ? `<button class="btn btn-link btn-sm p-0 text-muted" data-reset="${esc(x.nick)}" title="Sértő becenév cseréje semlegesre">név csere</button>` : ''}<b>${x.pts}</b></li>`).join('')}</ol>
-        ${st.bots.length ? '<div class="small text-muted mt-2">Amíg kevesen vagyunk, három gépi játékos diktálja a tempót. Helyezést és bajnoki címet nem kaphatnak.</div>' : ''}</div>`;
+        ${bots.length ? '<div class="small text-muted mt-2">Amíg kevesen vagyunk, három gépi játékos diktálja a tempót. Helyezést és bajnoki címet nem kaphatnak.</div>' : ''}</div>`;
 }
 
 function HallHtml(st) {
     if (!st.hall.length) return '';
     const f = (d) => new Date(d + 'T12:00:00').toLocaleDateString('hu-HU', { month: 'short', day: 'numeric' });
     return `<div class="lp-box"><h3><i class="fa-solid fa-crown me-2 text-warning"></i>Bajnokok csarnoka</h3>
-        ${st.hall.map(h => `<div class="lp-cup-hall"><small>${f(h.week)} hete</small><div>${h.top.map((t, i) => `<span class="${t.me ? 'me' : ''}">${MEDAL[i]} ${esc(t.avatar)} ${esc(t.nick)} <small>${t.pts}</small></span>`).join('')}</div></div>`).join('')}</div>`;
+        ${st.hall.map(h => `<div class="lp-cup-hall"><small>${f(h.week)} hete</small><div>${h.top.map((t, i) => `<span class="${t.me ? 'me' : ''}">${st.by_level ? levelBadge(t.level) : MEDAL[i]} ${esc(t.avatar)} ${esc(t.nick)} <small>${t.pts}</small></span>`).join('')}</div></div>`).join('')}</div>`;
 }
 
-function RulesHtml(joined) {
+function RulesHtml(st) {
     return `<details class="lp-box lp-cup-rules"><summary>Hogyan működik?</summary><ul class="mb-2 mt-2">
         <li><b>Napi kihívás:</b> naponta egyszer 10 kérdés a saját szinteden, kérdésenként 20 másodperc. A jó válasz 10 pont, a gyorsaságért még legfeljebb 5 jár.</li>
-        <li><b>Mindenki a saját szintjén játszik,</b> ugyanannyi pontért, így kezdő és haladó is nyerhet. A szinted a heti első kihívásnál rögzül.</li>
+        <li><b>Mindenki a saját szintjén játszik,</b> ${st.by_level ? 'és minden szintnek külön ranglistája és bajnoka van. A szinted a heti első játékodnál rögzül. Magasabb szintre a következő héttől léphetsz, alacsonyabbra csak négy hét után.' : 'ugyanannyi pontért, így kezdő és haladó is nyerhet. A szinted a heti első kihívásnál rögzül.'}</li>
         <li><b>Játékok:</b> naponta még legfeljebb 60 pontot gyűjthetsz velük.</li>
         <li><b>A hét 5 legjobb napja számít.</b> Vasárnap éjfélkor zárul a hét, ekkor dől el, ki a bajnok.</li>
         <li><b>Tiszta játék:</b> amíg pontért játszol, az AI segítő és a szókártya nem használható.</li>
         <li><b>A többiek csak ezt látják:</b> beceneved, figurád, szinted és pontjaid.</li></ul>
-        ${joined ? '<button class="btn btn-sm btn-light" id="lp_cup_leave">Kiszállok a bajnokságból</button>' : ''}</details>`;
+        ${st.joined ? '<button class="btn btn-sm btn-light" id="lp_cup_leave">Kiszállok a bajnokságból</button>' : ''}</details>`;
 }
 
 // ---------- beszallas, becenev ----------

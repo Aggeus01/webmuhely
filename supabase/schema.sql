@@ -595,6 +595,17 @@ create table if not exists public.exam_results (
     created_at timestamptz not null default now()
 );
 create index if not exists exam_results_user_idx on public.exam_results(user_id, exam_id, created_at);
+-- counted: ez a beadas szamit-e (vizsgankent csak az elso). seen: nem beadas volt, a diak csak a megoldast kerte le;
+-- aki egyszer mar latta a megoldast, annak a kesobbi beadasa gyakorlas.
+do $$
+begin
+    if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'exam_results' and column_name = 'counted') then
+        alter table public.exam_results add column counted boolean not null default false, add column seen boolean not null default false;
+        update public.exam_results r set counted = true
+         where r.id = (select x.id from public.exam_results x where x.user_id = r.user_id and x.exam_id = r.exam_id order by x.created_at, x.id limit 1);
+    end if;
+end $$;
+create unique index if not exists exam_results_first on public.exam_results(user_id, exam_id) where counted;
 alter table public.exam_results enable row level security;
 drop policy if exists exam_results_select on public.exam_results;
 create policy exam_results_select on public.exam_results for select using (public.can_see(user_id));
@@ -608,7 +619,8 @@ language sql immutable as $$
 $$;
 
 -- beadas: a szerver pontoz, rogziti az eredmenyt (belepett felhasznalonal), es CSAK EKKOR adja vissza a helyes valaszokat.
--- p_record = false: korabbi, mar beadott vizsga megoldasainak ujboli lekerese (nem rogzit uj probalkozast).
+-- p_record = false: csak a megoldas kell (korabban beadott vagy segitseggel irt vizsga). Az elso ilyen lekeres is nyomot hagy (seen),
+-- igy a megoldast nem lehet elore megnezni, es utana szamito eredmenyt beadni.
 create or replace function public.grade_exam(p_exam text, p_answers jsonb, p_record boolean default true) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
@@ -623,7 +635,10 @@ declare
     n int := 0;
     overall int := 0;
     tries int := 0;
+    u uuid := auth.uid();
+    before boolean := false;
 begin
+    if u is null then raise exception 'Jelentkezz be.'; end if;
     if p_answers is null or jsonb_typeof(p_answers) <> 'object' then p_answers := '{}'::jsonb; end if;
     if pg_column_size(p_answers) > 200000 then raise exception 'too_large'; end if;
     select keys into k from public.exam_keys where exam_id = p_exam;
@@ -654,19 +669,21 @@ begin
     end loop;
     if n > 0 then overall := round(total / n); end if;
 
-    if p_record and auth.uid() is not null then
-        insert into public.exam_results (user_id, exam_id, score, parts, answers) values (auth.uid(), p_exam, overall, parts, p_answers);
+    -- ket egyszerre erkezo beadasbol is csak az egyik lehet az elso
+    perform pg_advisory_xact_lock(hashtext(u::text || p_exam));
+    before := exists (select 1 from public.exam_results where user_id = u and exam_id = p_exam);
+    if p_record or not before then
+        insert into public.exam_results (user_id, exam_id, score, parts, answers, counted, seen)
+        values (u, p_exam, overall, parts, p_answers, p_record and not before, not p_record);
     end if;
-    if auth.uid() is not null then
-        select count(*) into tries from public.exam_results where user_id = auth.uid() and exam_id = p_exam;
-    end if;
+    select count(*) into tries from public.exam_results where user_id = u and exam_id = p_exam and not seen;
 
     return jsonb_build_object(
         'keys', (select jsonb_object_agg(key, value - 't' - 's') from jsonb_each(k)),
-        'parts', parts, 'score', overall, 'attempts', tries, 'recorded', p_record and auth.uid() is not null);
+        'parts', parts, 'score', overall, 'attempts', tries, 'recorded', p_record, 'counted', p_record and not before);
 end $$;
-revoke all on function public.grade_exam(text, jsonb, boolean) from public;
-grant execute on function public.grade_exam(text, jsonb, boolean) to anon, authenticated;
+revoke all on function public.grade_exam(text, jsonb, boolean) from public, anon;
+grant execute on function public.grade_exam(text, jsonb, boolean) to authenticated;
 
 -- ---------- tevékenységnapló és szerkesztési zár (supabase/naplo.sql) ----------
 
@@ -936,6 +953,7 @@ create table if not exists public.cup_rounds (
     pts int not null default 0
 );
 create index if not exists cup_rounds_day on public.cup_rounds (day, user_id);
+alter table public.cup_rounds add column if not exists level text;   -- a jatekos bajnoki szintje a kor indulasakor
 
 alter table public.cup_players enable row level security;
 alter table public.cup_bank enable row level security;
@@ -984,19 +1002,33 @@ language sql stable security definer set search_path = public as $$
     ) x group by x.user_id, x.day
 $$;
 
--- heti allas: az 5 legjobb nap; azonos pontnal az all elorebb, aki elobb erte el
+-- a jatekos bajnoki szintje egy heten: az elso kor rogziti, het kozben nem valtozik. Feljebb a kovetkezo hettol lehet lepni,
+-- lejjebb csak negy het utan, hogy senki ne menjen konnyebb kerdesekert a kezdok koze.
+create or replace function public.cup_level(p_user uuid, p_week date) returns text
+language sql stable security definer set search_path = public as $$
+    with played as (
+        select r.day, r.level from public.cup_runs r where r.user_id = p_user
+        union all
+        select r.day, r.level from public.cup_rounds r where r.user_id = p_user and r.level is not null
+    )
+    select coalesce(
+        (select x.level from played x where x.day >= p_week and x.day < p_week + 7 order by x.day limit 1),
+        greatest((select p.level from public.profiles p where p.id = p_user),
+                 (select max(x.level) from played x where x.day >= p_week - 28 and x.day < p_week)))
+$$;
+
+-- heti allas szintenkent: az 5 legjobb nap; azonos pontnal az all elorebb, aki elobb erte el
 create or replace function public.cup_standings(p_week date)
 returns table (user_id uuid, nick text, avatar text, level text, pts int, days int, place int)
 language sql stable security definer set search_path = public as $$
-    select s.user_id, p.nick, p.avatar,
-           coalesce((select r.level from public.cup_runs r where r.user_id = s.user_id and r.day >= p_week and r.day < p_week + 7 order by r.day limit 1), pr.level),
-           s.pts, s.days, (row_number() over (order by s.pts desc, s.last_at, s.user_id))::int
+    select s.user_id, p.nick, p.avatar, l.level,
+           s.pts, s.days, (row_number() over (partition by l.level order by s.pts desc, s.last_at, s.user_id))::int
     from (select d.user_id, sum(d.t) filter (where d.rn <= 5)::int pts, count(*)::int days, max(d.last_at) last_at
           from (select x.user_id, x.daily + x.games t, x.last_at, row_number() over (partition by x.user_id order by x.daily + x.games desc) rn
                 from public.cup_daily_points(p_week) x where x.daily + x.games > 0) d
           group by d.user_id) s
     join public.cup_players p on p.user_id = s.user_id and p.active
-    join public.profiles pr on pr.id = s.user_id
+    cross join lateral (select public.cup_level(s.user_id, p_week) as level) l
 $$;
 
 -- ---------- amit az oldal hiv ----------
@@ -1046,29 +1078,32 @@ declare
     run public.cup_runs;
     frac numeric := extract(epoch from (now() - (w::timestamp at time zone 'Europe/Budapest'))) / 604800.0;
     board jsonb;
-    humans int;
+    counts jsonb;   -- szintenkent hanyan jatszanak a heten
 begin
     select * into pl from public.cup_players where user_id = u and active;
     select * into run from public.cup_runs where user_id = u and day = d;
-    select coalesce(jsonb_agg(jsonb_build_object('nick', s.nick, 'avatar', s.avatar, 'level', s.level, 'pts', s.pts, 'days', s.days, 'me', s.user_id = u, 'place', s.place) order by s.place), '[]'::jsonb), count(*)
-      into board, humans from public.cup_standings(w) s where s.place <= 50 or s.user_id = u;
+    select coalesce(jsonb_agg(jsonb_build_object('nick', s.nick, 'avatar', s.avatar, 'level', s.level, 'pts', s.pts, 'days', s.days, 'me', s.user_id = u, 'place', s.place) order by s.level, s.place) filter (where s.place <= 50 or s.user_id = u), '[]'::jsonb)
+      into board from public.cup_standings(w) s;
+    select coalesce(jsonb_object_agg(c.level, c.n), '{}'::jsonb) into counts from (select s.level, count(*) n from public.cup_standings(w) s group by s.level) c;
     return jsonb_build_object(
         'today', d, 'week', w,
         'ends_at', ((w + 7)::timestamp at time zone 'Europe/Budapest'),
         'joined', pl.user_id is not null, 'nick', pl.nick, 'avatar', pl.avatar,
         'admin', public.is_admin(),
+        'by_level', true, 'level', public.cup_level(u, w), 'counts', counts,
         'daily', jsonb_build_object('answered', coalesce(jsonb_array_length(run.answers), 0), 'total', coalesce(jsonb_array_length(run.items), 10), 'pts', coalesce(run.pts, 0)),
         'days', (select coalesce(jsonb_object_agg(x.day, jsonb_build_object('daily', x.daily, 'games', x.games)), '{}'::jsonb) from public.cup_daily_points(w) x where x.user_id = u),
         'board', board,
-        -- kevesen vagyunk: jelolt gepi iramdiktalok, akik egyenletesen gyujtenek. Ermet es bajnoki cimet nem kaphatnak.
-        'bots', case when humans < 8 then (
+        -- jelolt gepi iramdiktalok, akik egyenletesen gyujtenek; az oldal azon a szinten mutatja oket, ahol 8-nal kevesebben vannak.
+        -- Ermet es bajnoki cimet nem kaphatnak.
+        'bots', (
             select jsonb_agg(jsonb_build_object('nick', b.n, 'avatar', b.a, 'pts', floor(frac * (b.t + (hashtext(b.n || w::text) & 63)))::int, 'bot', true))
-            from (values ('Lusta Leó', '🦥', 130), ('Szorgos Sári', '🐝', 330), ('Profi Pali', '🤖', 560)) b(n, a, t)) else '[]'::jsonb end,
+            from (values ('Lusta Leó', '🦥', 130), ('Szorgos Sári', '🐝', 330), ('Profi Pali', '🤖', 560)) b(n, a, t)),
         'prev_pts', (select s.pts from public.cup_standings(w - 7) s where s.user_id = u),
         'hall', (select coalesce(jsonb_agg(h.x order by h.wk desc), '[]'::jsonb) from (
-            select g.wk, jsonb_build_object('week', g.wk, 'top', jsonb_agg(jsonb_build_object('nick', s.nick, 'avatar', s.avatar, 'level', s.level, 'pts', s.pts, 'place', s.place, 'me', s.user_id = u) order by s.place)) x
+            select g.wk, jsonb_build_object('week', g.wk, 'top', jsonb_agg(jsonb_build_object('nick', s.nick, 'avatar', s.avatar, 'level', s.level, 'pts', s.pts, 'place', s.place, 'me', s.user_id = u) order by s.level)) x
             from (select w - 7 * i as wk from generate_series(1, 8) i) g
-            cross join lateral (select * from public.cup_standings(g.wk) z where z.place <= 3) s
+            cross join lateral (select * from public.cup_standings(g.wk) z where z.place = 1) s   -- szintenkent egy bajnok
             group by g.wk) h)
     );
 end $$;
@@ -1088,9 +1123,7 @@ declare
 begin
     select * into r from public.cup_runs where user_id = u and day = d for update;
     if r.id is null then
-        -- a het elso futama rogziti a szintet, het kozben nem lehet konnyebbre valtani
-        select x.level into lv from public.cup_runs x where x.user_id = u and x.day >= public.cup_week(d) and x.day < d order by x.day limit 1;
-        if lv is null then select p.level into lv from public.profiles p where p.id = u; end if;
+        lv := public.cup_level(u, public.cup_week(d));
         insert into public.cup_runs (user_id, day, level, items)
         select u, d, lv, jsonb_agg(jsonb_build_object('b', q.id, 'o', (select jsonb_agg(k order by random()) from generate_series(0, jsonb_array_length(q.opts) - 1) k)))
         from (select c.id, c.opts from public.cup_bank c where c.level = lv
@@ -1145,7 +1178,7 @@ declare u uuid := public.cup_uid(); k uuid;
 begin
     if not exists (select 1 from public.cup_players where user_id = u and active) or (select max_pts from public.cup_game_rule(p_game)) is null then return null; end if;
     delete from public.cup_rounds where user_id = u and game = p_game and finished_at is null;
-    insert into public.cup_rounds (user_id, game, day) values (u, p_game, public.cup_today()) returning id into k;
+    insert into public.cup_rounds (user_id, game, day, level) values (u, p_game, public.cup_today(), public.cup_level(u, public.cup_week(public.cup_today()))) returning id into k;
     return k;
 end $$;
 
@@ -1175,7 +1208,7 @@ begin
 end $$;
 
 revoke all on function public.cup_today(), public.cup_week(date), public.cup_game_rule(text), public.cup_uid(), public.cup_need_player(),
-    public.cup_daily_points(date), public.cup_standings(date), public.cup_join(text, text), public.cup_leave(), public.cup_admin_reset_nick(text),
+    public.cup_daily_points(date), public.cup_level(uuid, date), public.cup_standings(date), public.cup_join(text, text), public.cup_leave(), public.cup_admin_reset_nick(text),
     public.cup_state(), public.cup_next(), public.cup_answer(int, int), public.cup_round_start(text), public.cup_round_finish(uuid, int)
     from public, anon, authenticated;
 grant execute on function public.cup_join(text, text), public.cup_leave(), public.cup_admin_reset_nick(text), public.cup_state(),
