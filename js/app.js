@@ -4,7 +4,7 @@ import { viewLog } from './views/log.js';
 import { FEATURES, featureOn, featureOfPath, menuModel } from './features.js';
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
-import { initWordPop, hideWordPop } from './wordpop.js';
+import { initWordPop, hideWordPop, setWordBtn } from './wordpop.js';
 import { initAi, setAiContext, setAiVisible } from './ai.js';
 import { initActivity } from './activity.js';
 import { dueCount } from './srs.js';
@@ -161,7 +161,8 @@ async function DrawNav() {
             return `<li class="nav-item dropdown lp-mega"><a class="nav-link dropdown-toggle ${on ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">${g.label}${due1}</a>
                 <div class="dropdown-menu"><div class="lp-mega-in"><div><div class="lp-mega-name">${g.label}</div>${g.foot ? `<a class="lp-mega-foot" href="${g.foot.href}">${g.foot.label}</a>` : ''}</div><div class="lp-mega-secs">${secs}</div></div></div></li>`;
         };
-        html += groups.map(dd).join('') + top.map(it => link(it.href, it.label, it.badge)).join('');
+        // a modszer bemutatoja sajat helyet kap a temak elott, hogy senki ne menjen el mellette
+        html += link('#/method', 'A módszer') + groups.map(dd).join('') + top.map(it => link(it.href, it.label, it.badge)).join('');
         if (user.role === 'admin') html += `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle ${/^\/(admin|settings|log)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
             <div class="dropdown-menu"><ul class="list-unstyled mb-0">
               <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin">Felhasználók, üzenetek</a></li>
@@ -206,6 +207,7 @@ export async function Route() {
     if (user) { try { await store.loadSettings(); } catch (e) { /* a beallitas-tabla meg nincs letrehozva */ } }
     const { app, mine } = store.settingsNow();
     setAiVisible(!!user && featureOn('ai', user, app, mine));
+    setWordBtn(!!user && !/^\/placement/.test(path));
     setAiContext('Kezdőlap');
     await DrawNav();
     if (!r) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen oldal. <a href="#/">Vissza a kezdőlapra</a></div></div>'; return; }

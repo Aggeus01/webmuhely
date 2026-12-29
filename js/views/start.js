@@ -1,5 +1,6 @@
 // Elso lepesek (#/start): 3 rovid kerdes az uj diaknak (szint, melyik vizsga, mikor), a vegen egyetlen nagy gomb.
 // Kesobb is megnyithato a Kezdolaprol es a Beallitasokbol, ha valtozik a cel.
+import { methodOfferHtml, methodOfferStart } from '../methodoffer.js';
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
@@ -100,9 +101,9 @@ export async function viewStart(main) {
             <div class="text-center mb-3"><h1 class="lp-st-q mb-1">Kész is vagyunk!</h1>
                 <p class="text-muted mb-0">A célod: <b>${esc(goalText(goal))}</b>${left ? ` · ${left}` : ''}</p></div>
             ${note ? `<div class="lp-tip">${esc(note)}</div>` : ''}
-            ${nowCardHtml(ctx, { goalLine: false })}
-            <p class="text-center small text-muted">Ezt a gombot minden nap megtalálod a <a href="#/">Kezdőlapon</a>. Mindig a következő feladatodhoz visz.</p>
-            <p class="text-center"><a href="#/method"><i class="fa-solid fa-circle-play me-1"></i>Nézd meg a módszer bemutatóját is (2 és fél perc)</a></p></div>`;
+            ${nowCardHtml(ctx, { goalLine: false, extra: methodOfferHtml() })}
+            <p class="text-center small text-muted">Ezt a gombot minden nap megtalálod a <a href="#/">Kezdőlapon</a>. Mindig a következő feladatodhoz visz.</p></div>`;
+        methodOfferStart();
         window.scrollTo(0, 0);
     }
 

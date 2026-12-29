@@ -141,6 +141,24 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
 /* gepen a plakat az egesz kepernyo: nincs alatta lablec (a Kapcsolat a fejlecben van) */
 @media (min-width: 992px) { body:has(.lp-poster) .lp-footer { display: none; } body:has(.lp-poster) .lp-nav > .container-fluid { max-width: none; } }
 
+/* belepve: a modszer bemutatoja kicsiben a „Ma ezt csináld” savban; gepen a sav kozepen, keskenyebb kijelzon az aljan */
+.lp-mo { display: flex; align-items: center; gap: 14px; margin: 6px 8px 8px; padding: 8px; border-radius: 10px; background: var(--ink-2); color: #fff; text-align: left; text-decoration: none; }
+.lp-mo:hover { background: #4a020e; color: #fff; }
+.lp-mo:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+.lp-mo b { display: block; font-size: 17px; line-height: 1.25; }
+.lp-mo-txt > span { font-size: 14px; }
+.lp-mo .lp-intro-pic { flex: none; width: 118px; box-shadow: none; }
+.lp-mo .lp-intro-play { left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; font-size: 14px; padding-left: 3px; }
+.lp-now.done .lp-mo { max-width: 460px; margin: 16px auto 0; }
+@media (min-width: 992px) {
+    .lp-page:not(.lp-st) > .lp-now:not(.done) { position: relative; }
+    .lp-page:not(.lp-st) > .lp-now:not(.done) .lp-mo { position: absolute; left: 41%; top: 50%; transform: translateY(-50%); width: 440px; margin: 0; }
+    .lp-page:not(.lp-st) > .lp-now:not(.done) .lp-now-btn > .flex-grow-1 { flex: 0 1 auto; max-width: calc(41% - 105px); margin-right: auto; }
+    .lp-page:not(.lp-st) > .lp-now:not(.done) .lp-now-goal { max-width: 40%; }
+    .lp-mo { gap: 18px; } .lp-mo b { font-size: 18px; } .lp-mo .lp-intro-pic { width: 170px; }
+    .lp-mo .lp-intro-play { width: 44px; height: 44px; margin: -22px 0 0 -22px; font-size: 17px; }
+}
+
 /* belepve: koszones a varossal a hatterben */
 .lp-hero-me { border-bottom: 5px solid var(--ink-2); }
 .lp-hero-me::before { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 393px; background: url(../img/london.webp) 0 -62px / 393px auto no-repeat; opacity: .28; -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); }

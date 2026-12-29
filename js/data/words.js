@@ -279,15 +279,39 @@ export function lookupWord(raw) {
     if (!w) return null;
     if (LOCAL.has(w)) return LOCAL.get(w);
     if (MAP.has(w)) return MAP.get(w);
-    const tries = [
-        w.replace(/ies$/, 'y'), w.replace(/es$/, ''), w.replace(/s$/, ''),
-        w.replace(/ied$/, 'y'), w.replace(/ed$/, ''), w.replace(/ed$/, 'e'), w.replace(/d$/, ''),
-        w.replace(/ing$/, ''), w.replace(/ing$/, 'e'), w.replace(/([a-z])\1ing$/, '$1'), w.replace(/([a-z])\1ed$/, '$1'),
-    ];
-    for (const t of tries) {
-        const x = t !== w && (LOCAL.get(t) || MAP.get(t));
+    for (const t of baseForms(w)) {
+        const x = LOCAL.get(t) || MAP.get(t);
         if (x) return { ...x, base: x.en };
     }
+    return null;
+}
+
+// a ragozott alak lehetseges alapalakjai; az e-re vegzodo alak elobb (uses -> use, nem us; hoping -> hope, nem hop)
+function baseForms(w) {
+    return [...new Set([
+        w.replace(/'s$/, ''), w.replace(/ies$/, 'y'), w.replace(/s$/, ''), w.replace(/es$/, ''),
+        w.replace(/ied$/, 'y'), w.replace(/d$/, ''), w.replace(/ed$/, ''), w.replace(/([a-z])\1ed$/, '$1'),
+        ...(/^(be|do|go|see)ing$/.test(w) ? [] : [w.replace(/ing$/, 'e')]), w.replace(/ing$/, ''), w.replace(/([a-z])\1ing$/, '$1'),
+        w.replace(/ves$/, 'f'), w.replace(/ie(r|st)$/, 'y'), w.replace(/([a-z])\1e(r|st)$/, '$1'),
+    ])].filter(t => t.length > 1 && t !== w);
+}
+
+// a tematikus szotar szavai is (kb. 20 ezer), kezdobetunkent toltve: az elso ilyen betus szonal jon le egy kis fajl
+const SHARDS = new Map();
+function Shard(c) {
+    if (!SHARDS.has(c)) SHARDS.set(c, import(`./vocab/dict/${c}.js`).then(m => new Map(m.RAW.split('\n').map(l => { const [en, hu, ph] = l.split('|'); return [en, { en, hu, ph, level: '' }]; })))
+        .catch(() => { SHARDS.delete(c); return new Map(); }));
+    return SHARDS.get(c);
+}
+export async function lookupWordFull(raw) {
+    const near = lookupWord(raw);
+    if (near && !near.base) return near;
+    const w = String(raw || '').toLowerCase().replace(/’/g, "'").replace(/[^a-z' -]/g, '').replace(/\s+/g, ' ').trim();
+    if (!/^[a-z]/.test(w)) return near;
+    const map = await Shard(w[0]);
+    if (map.has(w)) return map.get(w);
+    if (near) return near;
+    for (const t of baseForms(w)) if (map.has(t)) return { ...map.get(t), base: t };
     return null;
 }
 
