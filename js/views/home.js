@@ -27,7 +27,7 @@ const BRUSH = 'M12 13L21 13L31 15L40 15L50 15L59 17L68 20L78 20L87 20L97 18L106 
 // amiben mas, mint a tobbi oldal
 const PROMISES = [
     ['Elmagyarázzuk a nyelvtant', 'Nem csak gyakoroltatjuk.', 'fa-person-chalkboard'],
-    ['Az AI bármikor segít', 'Éjjel-nappal megmutatja, miért nem ment.', 'fa-lightbulb'],
+    ['Szóbeli és levél <span class="text-nowrap">AI-val</span>, bármikor', 'Tanár nélkül is: kérdez, javít, pontoz.', 'fa-microphone'],
     ['Kérj személyes konzultációt!', 'Élő tanár segít, ha több kell.', 'fa-comments', '#/contact'],
 ];
 
