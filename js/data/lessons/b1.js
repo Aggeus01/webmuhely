@@ -33,7 +33,7 @@ export const B1 = {
     pastp: {
         screens: [
             S(1, 2, 'A vonat már elment. Mi volt előbb?', 'Két múltbeli esemény. A magyar a „mire” és a „már” szóval mutatja a sorrendet.', ['1. a vonat elment', '2. odaértem']),
-            S(3, 4, 'Egy lépéssel hátrébb: had + 3. alak', 'Ami előbb volt: had left. Ami később: arrived.'),
+            S(3, 4, 'Egyetlen csere: have helyett had', 'Has left: most kész. Had left: akkor már kész volt.'),
             Q('Mi történt előbb?', 'When I arrived, the film had started.', ['elkezdődött a film', 'megérkeztem'], 'Igen: a had mutatja, mi volt korábban.', 'A had started a korábbi: a film már ment, mire odaértél.'),
             S(5, 7, 'Egy szó, egészen más történet', 'The train left: az orrod előtt ment el. The train had left: már rég nem volt ott.'),
             M('pastp', 'Mondatgép: elérted a vonatot?'),
