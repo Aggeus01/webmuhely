@@ -134,6 +134,8 @@ for (const r of utvonalak()) hibak.push(`Az oldalon van, az appban nincs: ${r} (
 if (hibak.length) { console.error('HIBA:\n' + hibak.join('\n')); process.exit(1); }
 
 masol(i('www/index.html'), 'index.html');
+fs.mkdirSync(path.join(KI, 'img'), { recursive: true });
+masol(o('img/london.webp'), 'img/london.webp');     // a módszer színpadának háttere
 masol(i('www/logo.webp'), 'logo.webp');
 masol(i('www/foto'), 'foto');
 masol(i('www/font'), 'font');
