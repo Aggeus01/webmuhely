@@ -91,7 +91,7 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
 .lp-tabbar a.active { color: var(--red); }
 
 /* a plakat: minden merete --u-ban van, ami a kepernyo szelessegehez es magassagahoz is igazodik, igy gorgetes nelkul kifer */
-.lp-poster { --bar: max(40px, 3 * var(--u)); display: flex; flex-direction: column; min-height: calc(100dvh - var(--nav-h)); --u: max(9.5px, min(1vw, (100dvh - var(--nav-h)) / 56)); position: relative; overflow: hidden; background: radial-gradient(ellipse 34% 60% at 0 38%, rgba(163, 15, 45, .16), transparent), #fff; color: var(--ink-2); }
+.lp-poster { --bar: max(40px, 3 * var(--u)); display: flex; flex-direction: column; min-height: calc(100dvh - var(--nav-h)); --u: max(9.5px, min(1vw, (100dvh - var(--nav-h)) / 55)); position: relative; overflow: hidden; background: radial-gradient(ellipse 34% 60% at 0 38%, rgba(163, 15, 45, .16), transparent), #fff; color: var(--ink-2); }
 .lp-poster-top { position: relative; padding: calc(1.8 * var(--u)) calc(3 * var(--u)) calc(3.6 * var(--u)) calc(37 * var(--u)); }
 .lp-poster-logo { position: absolute; left: calc(5 * var(--u)); top: calc(1.4 * var(--u)); width: calc(21 * var(--u)); height: auto; }
 .lp-poster-city { position: absolute; left: 0; bottom: 0; width: calc(37 * var(--u)); height: auto; }
@@ -116,8 +116,7 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
 .lp-poster-enter { background: #fff; color: var(--ink-2); font-weight: 700; font-size: max(16px, 1.3 * var(--u)); padding: .6em 1.5em; }
 .lp-poster-enter:hover, .lp-poster-enter:active { background: var(--tint) !important; color: var(--ink-2) !important; }
 .lp-poster-end { flex: 1 0 auto; position: relative; background: var(--ink-2); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: calc(.5 * var(--u)) calc(3 * var(--u)) calc(.8 * var(--u)); }
-.lp-poster-end p { margin: 0; font-size: calc(1.5 * var(--u)); font-style: italic; font-stretch: 88%; line-height: 1.35; }
-.lp-poster-end .lp-poster-enter { white-space: nowrap; padding: .6em 1.1em; }
+.lp-poster-end p { margin: 0; font-size: calc(1.75 * var(--u)); font-style: italic; font-stretch: 88%; line-height: 1.35; }
 .lp-poster-brush { flex: none; width: calc(16 * var(--u)); }
 .lp-poster-brush svg { display: block; width: 100%; height: auto; }
 /* telefonon es allo tableten is egy kepernyo: cim, bemutato, belepes, a negy pont ikonnal; a varos halvanyan alul */

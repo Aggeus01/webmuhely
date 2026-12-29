@@ -37,7 +37,7 @@ function Intro() {
                 <h1>${n.toUpperCase()}</h1>
                 <p class="lp-poster-sub">Az angol nyelvtanulás új rendszere</p>
                 <svg class="lp-poster-line" viewBox="0 0 900 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23C240 2 560 -2 860 8C560 5 260 9 0 23Z" fill="#610313"/></svg>
-                <p class="lp-poster-box">Egy több mint <b>20 évnyi</b> oktatási tapasztalatra épülő, kifejezetten <b>magyar anyanyelvű tanulók</b> számára kifejlesztett angol oktatási rendszer. <b>Szóbelire</b> és <b>levélírásra</b> tanár nélkül is készülhetsz, AI-val.</p>
+                <p class="lp-poster-box">Egy több mint <b>20 évnyi</b> oktatási tapasztalatra épülő, kifejezetten <b>magyar anyanyelvű tanulók</b> számára kifejlesztett angol oktatási rendszer.</p>
                 <ul class="lp-poster-list">${POINTS.map(([t, d, ic]) => `<li>${ic}<div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul>
                 <div class="lp-poster-film" id="lp_film"></div>
                 ${enter}
