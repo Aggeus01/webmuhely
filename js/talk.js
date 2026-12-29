@@ -4,6 +4,8 @@
 import { esc } from './ui.js';
 import { createTeacher } from './teacher.js';
 import * as store from './store.js';
+import { Parse, Plain, segKey } from './talkparse.js';
+export { segKey };
 
 const NICE = /natural|neural|online|premium|enhanced|google/i;
 function pickVoice(langRe, prefer) {
@@ -23,55 +25,7 @@ function voicesReady() {
     });
 }
 
-// egy sor -> mondatok -> [{lang, text}] darabok
-function Parse(lines) {
-    const out = [];
-    lines.forEach((line, li) => {
-        // mondatokra vagas, de a {…} angol reszen belul nem
-        const joined = [];
-        let buf = '', depth = 0;
-        for (let k = 0; k < line.length; k++) {
-            const c = line[k], nx = line[k + 1];
-            buf += c;
-            if (c === '{' || c === '[') depth++;
-            if (c === '}' || c === ']') depth--;
-            const endHere = (nx === undefined || nx === ' ') && ((depth === 0 && /[.!?]/.test(c)) || (c === '}' && /[.!?]/.test(line[k - 1])));
-            if (endHere) { joined.push(buf.trim()); buf = ''; }
-        }
-        if (buf.trim()) joined.push(buf.trim());
-        joined.filter(Boolean).forEach(s => {
-            const parts = [];
-            s.split(/(\{[^}]*\}|\[\[[^\]]*\]\])/).forEach(p => {
-                if (/^\[\[\d+\]\]$/.test(p)) { parts.push({ lang: 'pause', ms: Number(p.slice(2, -2)) * 1000 }); return; }
-                // tabla: [[b:szoveg]] felir, [[p:2]] ramutat a 2. sorra, [[clr]] letorli
-                let m;
-                if ((m = p.match(/^\[\[b:(.*)\]\]$/))) { parts.push({ lang: 'board', text: m[1].trim() }); return; }
-                if ((m = p.match(/^\[\[p:(\d+)\]\]$/))) { parts.push({ lang: 'point', n: Number(m[1]) }); return; }
-                if (p === '[[clr]]') { parts.push({ lang: 'clr' }); return; }
-                // [[c:full:I do]] bogre rajz (full / half / empty) felirattal
-                if ((m = p.match(/^\[\[c:(full|half|empty):(.*)\]\]$/))) { parts.push({ lang: 'cup', level: m[1], text: m[2].trim() }); return; }
-                if (!/[\p{L}\d]/u.test(p)) return;
-                if (p.startsWith('{')) parts.push({ lang: 'en', text: p.slice(1, -1).trim() });
-                else parts.push({ lang: 'hu', text: p.trim() });
-            });
-            // a gondolkodasi szunet a kerdes vegere tartozik, ne a valasz elejere
-            const prev = out[out.length - 1];
-            while (parts[0] && parts[0].lang === 'pause' && prev && prev.line === li) { prev.parts.push(parts.shift()); const m = s.match(/^\s*\[\[\d+\]\]\s*/); if (m) { prev.text += ' ' + m[0].trim(); s = s.slice(m[0].length); } }
-            if (parts.length) out.push({ line: li, text: s, parts });
-        });
-    });
-    return out;
-}
-const Plain = s => s.replace(/\[\[[^\]]*\]\]/g, '').replace(/[{}]/g, '');
 const Html = s => esc(s).replace(/\{([^}]*)\}/g, '<b class="lp-talk-en">$1</b>').replace(/\[\[\d+\]\]/g, '<span class="lp-talk-think">gondolkodj…</span>').replace(/\[\[[^\]]*\]\]/g, '');
-
-// mondat-azonosito a felvetelekhez: a kimondott szovegbol (jelolesek nelkul)
-export function segKey(seg) {
-    const t = Plain(seg.text).replace(/\s+/g, ' ').trim();
-    let h = 0x811c9dc5;
-    for (let k = 0; k < t.length; k++) { h ^= t.charCodeAt(k); h = Math.imul(h, 0x01000193) >>> 0; }
-    return h.toString(16).padStart(8, '0');
-}
 
 // kozos hangmotor: egy mondatot mond ki (felvett vagy gepi hang), kozben mozgatja a tanar szajat es ir a tablara.
 // tch: a rajzolt tanar vagy null; rate(): sebesseg; token(): ha megvaltozik, a futo mondat abbamarad; note: a gondolkodasi szunet helye
@@ -185,6 +139,15 @@ function BoardOf(segs, k) {
     return list;
 }
 
+// gepi hang (tools/lecke-hang.py gyartja, audio/lecke/<lepes>/<kulcs>.mp3); a sajat felvetel mindig elobbre valo
+const aiCache = {};
+function AiRecs(stepId) {
+    if (!stepId) return Promise.resolve(new Map());
+    return aiCache[stepId] || (aiCache[stepId] = import('./data/talk_ai.js')
+        .then(m => new Map((m.TALK_AI[stepId] || '').split(',').filter(Boolean).map(k => [k, { url: `audio/lecke/${stepId}/${k}.mp3`, ai: true }])))
+        .catch(() => new Map()));
+}
+
 let active = null; // egyszerre csak egy lejatszo szol
 export function stopTalk() { if (active) active.stop(); }
 window.addEventListener('hashchange', () => stopTalk());
@@ -225,10 +188,16 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
     </div>`;
     const $ = s => box.querySelector(s);
     const tch = stage ? createTeacher(stage, { title: board }) : null;
-    let recs = new Map(), rec = null;
-    const eng = Engine({ tch, rate: () => rate, token: () => token, note: $('.lp-talk-note'), warn: () => { $('.lp-talk-warn').textContent = 'A készülékeden nincs magyar felolvasó hang, ezért furcsán szólhat. Edge böngészőben vagy Androidon a legszebb.'; } });
+    let recs = new Map(), rec = null, ai = new Map();
+    const Voice = (sg) => recs.get(segKey(sg)) || ai.get(segKey(sg));
+    const eng = Engine({ tch, rate: () => rate, token: () => token, note: $('.lp-talk-note'), warn: () => { if (segs.every(Voice)) return; $('.lp-talk-warn').textContent = 'A készülékeden nincs magyar felolvasó hang, ezért furcsán szólhat. Edge böngészőben vagy Androidon a legszebb.'; } });
     const audio = eng.audio;
     const LoadRecs = () => stepId ? store.voiceList(stepId).then(m => { recs = m; RecInfo(); }).catch(() => {}) : Promise.resolve();
+    AiRecs(stepId).then(m => {
+        ai = m;
+        if (!ai.size) return;
+        $('.lp-talk-warn').textContent = 'A magyarázat hangja mesterséges intelligenciával készült.';
+    });
     const BoardUpTo = (k) => BoardOf(segs, k);
     const playBtn = $('.lp-talk-play'), bar = $('.lp-talk-bar'), pos = $('.lp-talk-pos');
     if (!can) { box.querySelector('.lp-talk-warn').textContent = 'Ez a böngésző nem tud felolvasni. A szöveget alább elolvashatod.'; }
@@ -241,13 +210,13 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
     };
     const Run = async () => {
         const my = ++token;
-        if (!can && !recs.size) return;
+        if (!can && !recs.size && !ai.size) return;
         await eng.Voices();
         while (playing && my === token && i < segs.length) {
             Show();
             const el = box.querySelector(`.lp-talk-s[data-k="${i}"]`);
             if (el && box.querySelector('details').open) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-            await eng.Say(segs[i], recs.get(segKey(segs[i])), my);
+            await eng.Say(segs[i], Voice(segs[i]), my);
             if (my !== token) return;
             await new Promise(r => setTimeout(r, segs[i + 1] && segs[i + 1].line !== segs[i].line ? 550 : 200));
             if (my !== token) return;
@@ -385,11 +354,11 @@ export function createRecorder(panel, segs, { stepId, recs, reload, changed, pau
 // caption(szoveg): a most mondott mondat (ures, ha vege)
 export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, note = null } = {}) {
     const segs = Parse(lines);
-    let token = 0, recs = new Map();
+    let token = 0, recs = new Map(), ai = new Map();
     const rate = () => Number(localStorage.getItem('lp_talk_rate')) || 1;
     const eng = Engine({ tch, rate, token: () => token, note: note || document.createElement('span') });
     const Load = () => store.voiceList(stepId).then(m => { recs = m; }).catch(() => {});
-    const ready = stepId ? Load() : Promise.resolve();
+    const ready = Promise.all([stepId ? Load() : null, AiRecs(stepId).then(m => { ai = m; })]);
     const Stop = () => { token++; eng.Halt(); tch.quiet(); tch.think(false); caption(''); };
     const ctl = { stop: Stop };
     return {
@@ -414,7 +383,7 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
             for (const s of part) {
                 if (my !== token) return;
                 caption(Plain(s.text));
-                await eng.Say(s, recs.get(segKey(s)), my);
+                await eng.Say(s, recs.get(segKey(s)) || ai.get(segKey(s)), my);
                 await new Promise(r => setTimeout(r, 250));
             }
             if (my === token) { caption(''); tch.quiet(); }
