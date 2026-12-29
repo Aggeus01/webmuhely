@@ -3,6 +3,7 @@
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
+import { linkButton, waitFor } from '../supportui.js';
 
 const KINDS = [
     ['hiba', 'Hiba', 'Hibát találtam', 'Mi történt, és melyik oldalon? Mit csináltál előtte?'],
@@ -117,7 +118,7 @@ async function New(main) {
 // ---------- egy tema ----------
 function Tools(what, x, admin, own) {
     const b = (act, label) => `<button type="button" class="btn btn-link btn-sm" data-act="${act}" data-what="${what}" data-id="${esc(x.id)}">${label}</button>`;
-    return `<div class="lp-forum-tools">${x.reports ? `<span class="lp-forum-rep">${x.reports} jelentés</span>${b('clear', 'Rendben van')}` : ''}${own || admin ? b('delete', 'Törlés') : ''}${own || admin ? '' : b('report', 'Jelentem')}${own || x.author.role === 'admin' ? '' : b('hide', 'Elrejtem az írásait')}</div>`;
+    return `<div class="lp-forum-tools">${x.reports ? `<span class="lp-forum-rep">${x.reports} jelentés</span>${b('clear', 'Rendben van')}` : ''}${own || admin ? b('delete', 'Törlés') : ''}${own || admin ? '' : b('report', 'Jelentem')}${own || ['admin', 'ai'].includes(x.author.role) ? '' : b('hide', 'Elrejtem az írásait')}</div>`;
 }
 
 async function Topic(main, id) {
@@ -132,11 +133,13 @@ async function Topic(main, id) {
             ${t.admin ? `<label class="small d-flex align-items-center gap-2 mt-3">Állapot <select class="form-select form-select-sm w-auto" id="lp_f_status">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}" ${t.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>` : ''}
             ${t.author.me && locked && !t.admin ? '' : Tools('topic', t, t.admin, t.author.me)}</article>
         <h2 class="lp-forum-h2">${t.replies.length ? `${t.replies.length} válasz` : 'Még nincs válasz'}</h2>
-        ${t.replies.map(r => `<article class="lp-box lp-forum-r"><div class="lp-forum-m">${Who(r.author)} · ${Ago(r.created_at)}</div><div class="lp-forum-body">${esc(r.body)}</div>${Tools('reply', r, t.admin, r.author.me)}</article>`).join('')}
+        <div class="lp-box lp-sup-wait" id="lp_f_ai" role="status" hidden><span class="spinner-border spinner-border-sm"></span> Az AI segítő most nézi, van-e rá kész válasz.</div>
+        ${t.replies.map(r => `<article class="lp-box lp-forum-r"><div class="lp-forum-m">${Who(r.author)} · ${Ago(r.created_at)}</div><div class="lp-forum-body">${esc(r.body)}</div>${linkButton(r.link)}${Tools('reply', r, t.admin, r.author.me)}</article>`).join('')}
         <form class="lp-box" id="lp_f_reply"><label class="form-label" for="lp_f_body">Válaszod</label>
             <textarea class="form-control mb-3" id="lp_f_body" rows="3" maxlength="4000" required></textarea>${t.nick ? '' : NickField()}
             <button type="submit" class="btn btn-lp">Válaszolok</button></form>`);
     const f = document.getElementById('lp_f_reply');
+    if (t.author.me && !t.replies.length && Date.now() - Date.parse(t.created_at) < 60e3) WaitAi(main, id);
     f.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (await Submit(f, () => store.forumCall('forum_reply', { p_topic: id, p_body: document.getElementById('lp_f_body').value }))) { await viewForum(main, id); toast('A válaszod kint van.'); }
@@ -159,4 +162,17 @@ async function Topic(main, id) {
             if (topic && act !== 'clear') location.replace('#/forum'); else viewForum(main, id);
         } catch (ex) { toast(ex.message, 5000); b.disabled = false; }
     }));
+}
+
+// friss sajat tema: ha az AI tud ra valaszt, par masodperc mulva magatol megjelenik (a kozben beirt szoveget nem toroljuk)
+async function WaitAi(main, id) {
+    const box = document.getElementById('lp_f_ai');
+    if (!(await store.supportState().catch(() => null))?.ai) return;
+    box.hidden = false;
+    waitFor(box, async (last) => {
+        const t = await store.forumCall('forum_topic', { p_id: id });
+        if (!last && !t?.replies.length) return false;
+        if (t?.replies.length && !document.getElementById('lp_f_body').value) await Topic(main, id); else box.hidden = true;
+        return true;
+    }, 45);
 }
