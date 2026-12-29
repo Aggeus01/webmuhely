@@ -5,7 +5,7 @@
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
-import { examLock, examUnlock, HELP_HTML } from '../fairplay.js';
+import { examLock, HELP_HTML } from '../fairplay.js';
 import { ownWords } from '../ownwords.js';
 import { say, stopVoice, voicesReady, castVoices } from '../voice.js';
 import { createAvatar, looksGender } from '../avatar.js';
@@ -17,11 +17,10 @@ import { mountHear } from '../hear.js';
 import { scoreChart } from '../scorechart.js';
 import { ORAL_FORMATS, EXAMINER_NAMES, oralId, COLLAB, COMPARE } from '../data/oral.js';
 import { TALK_TOPICS, SCENES, ROLEPLAYS, QUICK_QUESTIONS } from '../data/speaking.js';
+import { randomItem, shuffle, readJson, writeJson } from '../util.js';
 
 const FAMILIES = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
-const R = a => a[Math.floor(Math.random() * a.length)];
-const Shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 export const ORAL_KEY = 'lp_oral_results';
 // a vizsgaztato szemelyisege: a hangja sebessege es a stilusa (az AI promptban)
 export const PERSONAS = {
@@ -30,7 +29,7 @@ export const PERSONAS = {
     fast: { name: 'Siető vizsgáztató', icon: '⏱️', rate: 1.08, desc: 'gyorsan beszél, tempósan halad' },
 };
 
-export function oralResults() { try { return JSON.parse(localStorage.getItem(ORAL_KEY)) || {}; } catch (e) { return {}; } }
+export const oralResults = () => readJson(ORAL_KEY) || {};
 
 // ---------- a vizsga anyaganak osszeallitasa ----------
 function BuildStage(st, lv, used) {
@@ -38,36 +37,36 @@ function BuildStage(st, lv, used) {
     const s = { ...st, material: '', questions: [], role: '', task: '' };
     if (st.kind === 'interview') {
         const me = topics[0].slice(2);
-        s.questions = [...me.slice(0, 2), ...Shuffle([...me.slice(2), ...(QUICK_QUESTIONS[lv] || [])])].slice(0, st.turns);
+        s.questions = [...me.slice(0, 2), ...shuffle([...me.slice(2), ...(QUICK_QUESTIONS[lv] || [])])].slice(0, st.turns);
         s.task = 'Personal questions about the candidate (name, home, work or studies, free time).';
     } else if (st.kind === 'topic' || st.kind === 'discuss') {
         const pool = topics.filter((t, i) => i > 0 && !used.has(t[0]));
-        const t = R(pool.length ? pool : topics); used.add(t[0]);
+        const t = randomItem(pool.length ? pool : topics); used.add(t[0]);
         s.questions = t.slice(2, 2 + st.turns);
         s.task = `Topic: ${t[0]}. ${st.kind === 'discuss' ? 'Ask for opinions, reasons and examples; challenge the candidate a little.' : 'Ask the questions one by one, with short follow-ups.'}`;
         s.material = `<div class="lp-oral-card"><b>Téma:</b> ${esc(t[0])} <span class="text-muted">(${esc(t[1])})</span></div>`;
     } else if (st.kind === 'long') {
-        const sc = R(SCENES);
-        const t = R(topics.slice(1));
+        const sc = randomItem(SCENES);
+        const t = randomItem(topics.slice(1));
         s.questions = [`Please look at the picture. Tell me what you can see, and what the people might be doing or feeling.`, t[2 + Math.floor(Math.random() * 3)]];
         s.task = `Picture: ${sc[1]} (${sc[2]}). The candidate should describe it for about a minute, then answer a related question.`;
         s.material = `<div class="lp-oral-card text-center"><div class="lp-oral-pic">${sc[0]}</div><div class="small text-muted">${esc(sc[1])} · segítő szavak: <i>${esc(sc[2])}</i></div></div>`;
     } else if (st.kind === 'compare') {
-        const c = R(COMPARE[lv] || COMPARE.B1);
+        const c = randomItem(COMPARE[lv] || COMPARE.B1);
         s.questions = [`Here are your two photographs. Please compare them, and say: ${c[2]}`, 'Which of these would you prefer, and why?'];
         s.task = `Two photographs (${c[0]} / ${c[1]}). Question: ${c[2]}`;
         s.material = `<div class="lp-oral-card"><div class="d-flex justify-content-around gap-2 text-center"><div class="lp-oral-pic">${c[0]}</div><div class="lp-oral-pic">${c[1]}</div></div><div class="small text-center"><b>${esc(c[2])}</b></div></div>`;
     } else if (st.kind === 'role') {
         const pool = ROLEPLAYS.filter(r => levelIndex(r[2]) <= levelIndex(lv) && r[0] !== 'exam-partner');
         const near = pool.filter(r => levelIndex(lv) - levelIndex(r[2]) <= 1);
-        const r = R(near.length ? near : pool.length ? pool : ROLEPLAYS);
+        const r = randomItem(near.length ? near : pool.length ? pool : ROLEPLAYS);
         s.questions = [r[5]];
         s.role = r[3];
         s.task = `Role-play. Examiner plays: ${r[3]}. Candidate's goal: ${r[4]}`;
         s.material = `<div class="lp-oral-card"><b>Szituáció:</b> ${esc(r[1])}<div class="mt-1">${esc(r[4])}</div><div class="small text-muted mt-1">A vizsgáztató szerepe: <i>${esc(r[3])}</i></div>
             <details class="small mt-1"><summary>Segítség (a vizsgán nincs)</summary>${r[6].map(esc).join(' · ')}</details></div>`;
     } else if (st.kind === 'collab') {
-        const task = R(COLLAB[lv] || COLLAB.B1);
+        const task = randomItem(COLLAB[lv] || COLLAB.B1);
         s.questions = ['So, shall we start? Which idea do you like best?'];
         s.role = 'the candidate\'s exam partner (another student, friendly, gives own opinions, sometimes disagrees, asks the candidate questions, and helps reach a decision)';
         s.task = `Collaborative task: ${task}`;
@@ -82,7 +81,7 @@ function BuildExam(family, lv, part) {
     const used = new Set();
     const stages = ORAL_FORMATS[family].stages.filter(s => !part || s.id === part);
     return {
-        family, level: lv, examiner: R(EXAMINER_NAMES), part: part ? stages[0].name : '',
+        family, level: lv, examiner: randomItem(EXAMINER_NAMES), part: part ? stages[0].name : '',
         stages: stages.map(st => BuildStage(st, lv, used)),
     };
 }
@@ -159,7 +158,7 @@ function Run(main, exam, opts) {
     const persona = PERSONAS[opts.persona] ? opts.persona : 'kind';
     const rate = PERSONAS[persona].rate;
     const gender = looksGender(persona);
-    exam.examiner = R(NAMES_BY[gender]);
+    exam.examiner = randomItem(NAMES_BY[gender]);
     const cast = castVoices({ e: gender }, accent).e || {};
     let av = null;
     // a vizsgaztato hangja + a szajmozgas egyutt
@@ -313,7 +312,7 @@ export function CriteriaHtml(criteria) {
 // ---------- pontozas ----------
 // A befejezett szobeli addig megmarad ezen a keszuleken, amig az AI nem ertekelte: ha megszakad a net vagy elfogy a napi keret, nem vesz el.
 const PEND_KEY = () => 'lp_oral_pending_' + (store.currentUser() || {}).id;
-function Pending() { try { return JSON.parse(localStorage.getItem(PEND_KEY())); } catch (e) { return null; } }
+const Pending = () => readJson(PEND_KEY());
 
 // A kiejtest az atiratbol nem lehet pontozni, ezert kimarad, es az osszeg mindig a latott szempontokbol jon.
 export function fairOral(r) {
@@ -335,7 +334,7 @@ function RestartLink(box) {
 
 async function Grade(box, job, onDone) {
     RestartLink(box);
-    try { localStorage.setItem(PEND_KEY(), JSON.stringify(job)); } catch (e) { /* tele a tarhely */ }
+    writeJson(PEND_KEY(), job);
     box.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>A vizsgáztató értékel a vizsga szempontjai szerint… (kb. fél perc)';
     let r;
     try { r = fairOral(await store.aiCall('oral_score', { exam: job.family, level: job.level, part: job.part, transcript: job.transcript })); }

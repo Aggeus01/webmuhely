@@ -12,7 +12,7 @@ import { say, stopVoice, voicesReady } from '../voice.js';
 import { logActivity } from '../activity.js';
 import { gameEvent } from '../cup.js';
 import { levelIndex } from '../modules.js';
-import { shuffle } from '../util.js';
+import { shuffle, readJson } from '../util.js';
 
 const NOISES = {
     none: { name: 'Csend', icon: 'fa-volume-xmark' },
@@ -97,7 +97,7 @@ function NoiseEngine(kind) {
 export async function viewStress(main) {
     setAiContext('Vizsgastressz-tréner');
     const user = store.currentUser();
-    const best = JSON.parse(localStorage.getItem(BEST) || '{}');
+    const best = readJson(BEST) || {};
     let level = sessionStorage.getItem('lp_stress_lv') || (LEVELS.includes(user.level) ? user.level : 'A2');
     let noise = localStorage.getItem('lp_stress_noise') || 'room';
     let pace = localStorage.getItem('lp_stress_pace') || 'exam';

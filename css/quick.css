@@ -1,4 +1,4 @@
-/* 5 perces kor (js/views/quick.js) es a kezdolapi kartyaja. A teljes kepernyos keret a leckeke (.lp-ls, app.css). */
+/* 5 perces kor (js/views/quick.js) es a kezdolapi kartyaja. A teljes kepernyos keret a leckeke (.lp-ls, grammar.css). */
 .lp-qk-home { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; }
 .lp-qk-home > i { font-size: 24px; color: var(--red); }
 .lp-qk-home > span { flex: 1 1 200px; }
