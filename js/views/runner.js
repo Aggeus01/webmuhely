@@ -57,7 +57,7 @@ export function viewRunner(main) {
         why(e) {
             if (store.isDemo()) return 'Bemutató módban nincs ranglista.';
             const missing = /runs_top|schema cache|does not exist/i.test(e.message || '');
-            return missing && user.role === 'admin' ? 'Futtasd le a szofutar.sql fájlt a Supabase SQL Editorban, és itt megjelenik a ranglista.' : 'A ranglista most nem érhető el.';
+            return missing && user.role === 'admin' ? 'A ranglista még nincs bekapcsolva. Szólj az oldal fejlesztőjének (hibakód: DB-szofutar).' : 'A ranglista most nem érhető el.';
         },
         quit() { location.hash = '#/'; },
     };

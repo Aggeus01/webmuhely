@@ -10,6 +10,7 @@ const KINDS = {
     reading: { name: 'Olvasmányok', icon: 'fa-book-open', one: 'olvasmány' },
     letter: { name: 'Levélfeladatok', icon: 'fa-envelope', one: 'levélfeladat' },
     exam_part: { name: 'Vizsgafeladatok', icon: 'fa-award', one: 'vizsgafeladat' },
+    exam: { name: 'Próbavizsgák', icon: 'fa-file-pen', one: 'próbavizsga', manual: true },
     book: { name: 'Könyvek', icon: 'fa-book-open-reader', one: 'könyv' },
     words: { name: 'Szólisták', icon: 'fa-spell-check', one: 'szólista', manual: true },
     grammar: { name: 'Nyelvtani feladatsorok', icon: 'fa-pen', one: 'feladatsor', manual: true },
@@ -19,7 +20,7 @@ const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const IDEAS = {
     reading: ['rejtélyes csomag', 'első munkanap', 'elveszett kutya', 'utazás Skóciába', 'egy robot barát', 'főzőverseny', 'régi fénykép titka', 'focimeccs', 'éjszakai vonat', 'egészséges életmód', 'híres feltalálók', 'klímaváltozás a városban'],
     letter: ['késve érkezett csomag', 'szállásfoglalás nyárra', 'jelentkezés nyári munkára', 'meghívás születésnapra', 'köszönet egy barátnak', 'panasz zajos szomszédra', 'érdeklődés nyelvtanfolyamról', 'hibás termék visszaküldése'],
-    exam_part: [],
+    exam_part: [], exam: [],
     book: [], words: [], grammar: [], reel: [],
 };
 const EXAMS = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
@@ -31,6 +32,9 @@ export async function viewBank(main, kindArg) {
     setAiContext('Közös feladatbank: ' + KINDS[kind].name);
     let list = [];
     let missing = false;
+    const done = new Map((await store.progressList().catch(() => [])).map(p => [p.module_id, p.score]));
+    // melyik azonositoval menti az eredmenyt az adott feladat
+    const Score = x => done.get((x.kind === 'exam' ? 'x-g-' : x.kind !== 'exam_part' ? 'ai-' : /listening/.test(x.topic || '') ? 'lx-' : 'xb-') + x.id);
     try { list = await store.contentList(kind); } catch (e) { missing = true; }
     let lvFilter = sessionStorage.getItem('lp_bank_lv') || '';
     const pendingN = list.filter(x => x.status === 'pending').length;
@@ -38,8 +42,8 @@ export async function viewBank(main, kindArg) {
     main.innerHTML = `<div class="lp-page" style="max-width:1000px">
         <div class="lp-section-title"><i class="fa-solid fa-layer-group"></i>Közös feladatbank</div>
         <div class="d-flex flex-wrap gap-2 mb-3">${Object.entries(KINDS).map(([k, t]) => `<a class="btn btn-sm ${k === kind ? 'btn-ink' : 'btn-outline-secondary'}" href="#/bank/${k}"><i class="fa-solid ${t.icon} me-1"></i>${t.name}</a>`).join('')}</div>
-        ${missing ? '<div class="lp-box small text-danger">A feladatbank még nincs bekapcsolva: az adminnak le kell futtatnia a supabase/bank.sql fájlt.</div>' : ''}
-        ${user.role === 'teacher' || isAdmin ? `<a class="lp-box d-flex align-items-center gap-2 text-decoration-none" href="#/editor/${kind === 'exam_part' ? 'exam' : kind}"><i class="fa-solid fa-pen-to-square text-danger fa-lg"></i><span class="me-auto"><b>Saját anyagot írok</b><br><span class="small text-muted">Tanári tartalomszerkesztő: bármelyik részhez felvehetsz új tételt.</span></span><span class="btn btn-sm btn-lp">Szerkesztő</span></a>` : ''}
+        ${missing ? '<div class="lp-box small text-danger">A feladatbank még nincs bekapcsolva: szólj az oldal fejlesztőjének (hibakód: DB-bank).</div>' : ''}
+        ${(user.role === 'teacher' || isAdmin) && kind !== 'exam' ? `<a class="lp-box d-flex align-items-center gap-2 text-decoration-none" href="#/editor/${kind === 'exam_part' ? 'exam' : kind}"><i class="fa-solid fa-pen-to-square text-danger fa-lg"></i><span class="me-auto"><b>Saját anyagot írok</b><br><span class="small text-muted">Tanári tartalomszerkesztő: bármelyik részhez felvehetsz új tételt.</span></span><span class="btn btn-sm btn-lp">Szerkesztő</span></a>` : ''}
         ${KINDS[kind].manual ? '' : `<div class="lp-box"><b><i class="fa-solid fa-wand-magic-sparkles text-danger me-1"></i>Kérj újat az AI-tól</b>
             ${kind === 'book' ? '<div class="small text-muted mt-1">Új könyvet a <a href="#/books">Könyvtár</a> oldal alján írathatsz az AI-val, fejezetenként; minden új könyv ide is bekerül.</div>' : store.isDemo() ? '<div class="small text-muted mt-1">Bemutató módban nincs AI.</div>' : kind === 'exam_part'
                 ? `<div class="small text-muted mt-1">Vizsgafeladatot a <a href="#/exams">Vizsgák</a> oldal alján kérhetsz bármelyik vizsga formátumában; minden új feladat ide is bekerül.</div>`
@@ -59,12 +63,12 @@ export async function viewBank(main, kindArg) {
     const Draw = () => {
         const rows = list.filter(x => !lvFilter || x.level === lvFilter).filter(x => x.status !== 'rejected' || isAdmin);
         document.getElementById('lp_blist').innerHTML = rows.length ? `<div class="lp-tiles">${rows.map(x => `<div class="lp-tile ${x.status === 'pending' ? 'assigned' : ''}">
-            <div class="d-flex align-items-center gap-2">${levelBadge(x.level)}${x.status === 'pending' ? '<span class="badge text-bg-warning">jóváhagyásra vár</span>' : x.status === 'rejected' ? '<span class="badge text-bg-secondary">elutasítva</span>' : ''}</div>
-            <div class="lp-tile-title mt-2">${esc(x.title)}</div><div class="small text-muted">${esc(x.topic || '')}${x.meta ? ` · ${x.meta.done}/${x.meta.total} fejezet · kb. ${Math.round((x.meta.words || 0) / 100) * 100} szó` : ''}</div>
+            <div class="d-flex align-items-center gap-2">${levelBadge(x.level)}${Score(x) != null ? `<span class="badge text-bg-success"><i class="fa-solid fa-check"></i> ${Score(x)}%</span>` : ''}${x.status === 'pending' ? `<span class="badge text-bg-warning">${x.kind === 'exam' ? 'készül' : 'jóváhagyásra vár'}</span>` : x.status === 'rejected' ? '<span class="badge text-bg-secondary">elutasítva</span>' : ''}</div>
+            <div class="lp-tile-title mt-2">${esc(x.title)}</div><div class="small text-muted">${esc(x.topic || '')}${x.meta && x.kind === 'exam' ? ` · ${x.meta.done}/${x.meta.total} rész kész` : x.meta ? ` · ${x.meta.done}/${x.meta.total} fejezet · kb. ${Math.round((x.meta.words || 0) / 100) * 100} szó` : ''}</div>
             <div class="d-flex flex-wrap gap-1 mt-2"><button class="btn btn-sm btn-lp" data-open="${esc(x.id)}">Megnyitás</button>
             ${isAdmin && x.status !== 'approved' && !(x.meta && x.meta.done < x.meta.total) ? `<button class="btn btn-sm btn-outline-success" data-st="approved" data-id="${esc(x.id)}">Jóváhagyom</button>` : ''}
             ${isAdmin && x.status !== 'rejected' ? `<button class="btn btn-sm btn-outline-secondary" data-st="rejected" data-id="${esc(x.id)}">Elutasítom</button>` : ''}</div></div>`).join('')}</div>`
-            : `<div class="lp-box text-muted small">Még nincs itt semmi ezen a szinten.${KINDS[kind].manual ? '' : ' Kérj egyet az AI-tól fent!'}</div>`;
+            : `<div class="lp-box text-muted small">Még nincs itt semmi ezen a szinten.${KINDS[kind].manual ? (kind === 'exam' ? ' A próbavizsgák éjszaka készülnek, ha az admin bekapcsolta.' : '') : ' Kérj egyet az AI-tól fent!'}</div>`;
         main.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => Open(b.dataset.open)));
         main.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', async () => {
             try { await store.contentSetStatus(b.dataset.id, b.dataset.st); const it = list.find(x => x.id === b.dataset.id); if (it) it.status = b.dataset.st; toast(b.dataset.st === 'approved' ? 'Jóváhagyva, mindenki látja.' : 'Elutasítva.'); Draw(); }
@@ -76,13 +80,17 @@ export async function viewBank(main, kindArg) {
 
     async function Open(id) {
         try {
+            if (kind === 'exam') {
+                if (list.find(x => x.id === id)?.status !== 'approved') { toast('Ez a próbavizsga még nem nyitható meg.'); return; }
+                location.hash = '#/exam/x-g-' + id; return;
+            }
             const it = await store.contentGet(id);
             if (!it) { toast('Nem található.'); return; }
             if (it.kind === 'book') { location.hash = '#/book/ai-' + it.id; return; }
             if (it.kind === 'words') { location.hash = '#/wordlist/' + it.id; return; }
             if (it.kind === 'reel') { location.hash = '#/reels/tc-' + it.id; return; }
             if (it.kind === 'exam_part' && it.data?.skill === 'listening') { location.hash = '#/listening/lx-' + it.id; return; }
-            if (it.kind === 'exam_part') return openExamPart({ exam: it.data.exam, level: it.level, skill: it.data.skill, r: it.data.r });
+            if (it.kind === 'exam_part') return openExamPart({ exam: it.data.exam, level: it.level, skill: it.data.skill, r: it.data.r, bank: it.id });
             const m = moduleFromItem(it);
             location.hash = '#/m/' + m.id;
         } catch (ex) { toast(ex.message, 4000); }

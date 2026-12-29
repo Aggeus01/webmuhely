@@ -61,7 +61,7 @@ export async function viewLog(main) {
     main.innerHTML = `<div class="lp-page" style="max-width:1200px">
         <div class="d-flex align-items-center gap-2 mb-2"><a href="#/admin" class="small"><i class="fa-solid fa-arrow-left me-1"></i>Admin</a></div>
         <div class="lp-section-title"><i class="fa-solid fa-clock-rotate-left"></i>Tevékenységnapló</div>
-        ${log === null ? `<div class="lp-box small text-danger">A napló még nincs bekapcsolva: futtasd le a <b>supabase/naplo.sql</b> fájlt a Supabase SQL Editorban. Addig csak az AI-kérések látszanak.</div>` : ''}
+        ${log === null ? `<div class="lp-box small text-danger">A napló még nincs bekapcsolva: szólj az oldal fejlesztőjének (hibakód: DB-naplo). Addig csak az AI-kérések látszanak.</div>` : ''}
         <div class="lp-box">
             <div class="row g-2 align-items-end">
                 <div class="col-6 col-md-2"><label class="small text-muted">Időszak</label><select class="form-select form-select-sm" id="lp_lg_days">${[[1, 'Ma (24 óra)'], [7, 'Utolsó 7 nap'], [30, 'Utolsó 30 nap'], [90, 'Utolsó 90 nap']].map(([d, n]) => `<option value="${d}" ${state.days === d ? 'selected' : ''}>${n}</option>`).join('')}</select></div>

@@ -13,7 +13,7 @@ const KIND_KEY = 'lp_day_kinds';
 
 export function kindOf(moduleId) {
     const id = String(moduleId);
-    if (id.startsWith('x-')) return 'exam';
+    if (id.startsWith('x-') || id.startsWith('xb-')) return 'exam';
     if (id.startsWith('drill-')) return 'drill';
     if (id.startsWith('verbs-')) return 'verbs';
     if (id.startsWith('listen-') || id.startsWith('l-') || id.startsWith('lg-') || id.startsWith('lx-')) return 'listening';
