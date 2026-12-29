@@ -42,7 +42,7 @@ export async function init() {
         me = db.current ? db.users.find(u => u.id === db.current) || null : null;
         return me;
     }
-    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    const { createClient } = await import('../lib/supabase.js');
     // pkce: a megerosito / jelszo-visszaallito link ?code=... formaban jon vissza, igy nem zavarja a #/ utvonalakat
     sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
     const params = new URLSearchParams(location.search);
@@ -909,27 +909,34 @@ export async function aiUsageList(days = 31) {
 
 // ---------- heti jelentes e-mailben (report_contacts tabla, supabase/heti-email.sql) ----------
 function DemoContacts(db) { if (!db.report_contacts) db.report_contacts = []; return db.report_contacts; }
+const CONTACT_COLS = 'id,student_id,email,name,relation,active,created_at,last_sent_at,confirmed_at';
 export async function reportContacts(studentId = me.id) {
     if (DEMO_MODE) return DemoContacts(DemoDb()).filter(c => c.student_id === studentId);
-    const { data, error } = await sb.from('report_contacts').select('*').eq('student_id', studentId).order('created_at');
+    const { data, error } = await sb.from('report_contacts').select(CONTACT_COLS).eq('student_id', studentId).order('created_at');
     if (error) throw error;
     return data;
 }
 export async function reportContactAdd(c) {
-    if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); }
-    return Insert('report_contacts', { active: true, ...c, created_by: me.id });
+    if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); return Insert('report_contacts', { active: true, ...c }); }
+    const { data, error } = await sb.from('report_contacts').insert(c).select(CONTACT_COLS).single();
+    if (error) throw error;
+    return data;
 }
 export async function reportContactUpdate(id, patch) {
     if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); }
-    return Update('report_contacts', id, patch);
+    if (DEMO_MODE) return Update('report_contacts', id, patch);
+    const { error } = await sb.from('report_contacts').update(patch).eq('id', id);
+    if (error) throw error;
 }
 export async function reportContactRemove(id) {
     if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); }
     return Remove('report_contacts', id);
 }
-export async function reportSendNow(studentId) {
+export const reportSendNow = studentId => ReportCall({ student_id: studentId });
+export const reportInvite = contactId => ReportCall({ invite: contactId });     // felkero level az uj cimre
+async function ReportCall(body) {
     if (DEMO_MODE) throw new Error('Bemutató módban nem küldünk e-mailt.');
-    const { data, error } = await sb.functions.invoke(CONFIG.REPORT_FUNCTION || 'weekly-report', { body: { student_id: studentId } });
+    const { data, error } = await sb.functions.invoke(CONFIG.REPORT_FUNCTION || 'weekly-report', { body });
     if (error) {
         let msg = error.message;
         try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (e) { /* */ }

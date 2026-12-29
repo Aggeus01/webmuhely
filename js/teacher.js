@@ -14,7 +14,7 @@ function LoadFont() {
     fontAsked = true;
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap';
+    l.href = 'lib/caveat.css';
     document.head.appendChild(l);
 }
 

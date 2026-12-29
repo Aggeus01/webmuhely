@@ -11,6 +11,7 @@ import { logActivity } from '../activity.js';
 import { PRACTICE } from '../data/exams.js';
 import { LETTER_TASKS } from '../data/library/letters.js';
 import { WRUBRIC, WRITING_EXAMS, WRITING_LEVELS, TEXT_TYPES, EXAM_TYPES, WORD_RANGE, rubricOf, rubricMax } from '../data/rubrics.js';
+import '../pagebuttons.js';
 
 const STATE_KEY = 'lp_essay_state';      // a valasztott vizsga, szint, feladat, piszkozat
 const PREFILL_KEY = 'lp_essay_prefill';  // a levelíró műhelyből átadott feladat és szöveg
@@ -173,7 +174,7 @@ async function Grade(st) {
             <button class="btn btn-lp" id="lp_es_again"><i class="fa-solid fa-pen me-1"></i>Kijavítom, és újra beküldöm</button>
             <button class="btn btn-ink" id="lp_es_use"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>A javított változatból folytatom</button>
             <a class="btn btn-light" href="#/essay/history"><i class="fa-solid fa-chart-line me-1"></i>A fejlődésem</a>
-            <button class="btn btn-light" onclick="window.print()"><i class="fa-solid fa-print me-1"></i>Nyomtatás</button></div>
+            <button class="btn btn-light" data-page="print"><i class="fa-solid fa-print me-1"></i>Nyomtatás</button></div>
             ${saved ? '' : '<div class="small text-danger mt-1">Az eredményt nem sikerült elmenteni.</div>'}`;
         Wire(out, rec);
         document.getElementById('lp_es_again').addEventListener('click', () => { document.getElementById('lp_es_text').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });

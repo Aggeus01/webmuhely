@@ -11,6 +11,7 @@ import { playScript, stopScript } from '../examvoice.js';
 import { PartHtml, WcHtml, HuWords, MAX_PLAYS, Score, isPass, RecordMistakes, EvalHtml, GradeOnServer, AddAway, AwayHtml, SaveScore, REPEAT_HTML } from './exam.js';
 import { runOral, CriteriaHtml } from './oral.js';
 import { ORAL_FORMATS } from '../data/oral.js';
+import '../pagebuttons.js';
 
 const FAMILIES = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -216,7 +217,7 @@ async function Marking(main, exam, run, Bar, Next) {
     try { await GradeOnServer(exam, st); SaveRun(run); } catch (e) {
         main.innerHTML = `<div class="lp-page"><div style="max-width:760px;margin:0 auto">${Bar('Javítás')}<div class="lp-box">
             <h3><i class="fa-solid fa-triangle-exclamation text-danger me-2"></i>A beadás nem ment át</h3><p>${esc(e.message)}</p>
-            <button class="btn btn-lp" onclick="location.reload()"><i class="fa-solid fa-rotate-right me-1"></i>Újra</button></div></div></div>`;
+            <button class="btn btn-lp" data-page="reload"><i class="fa-solid fa-rotate-right me-1"></i>Újra</button></div></div></div>`;
         return;
     }
     st.submitted = true; st.finished = Date.now(); SaveRun(run);
@@ -244,7 +245,7 @@ async function Marking(main, exam, run, Bar, Next) {
             for (const mk of (r.mistakes || []).slice(0, 10)) { if (p.skill === 'mediation') break; try { await store.mistakeAdd({ category: mk.category, wrong: mk.wrong, correct: mk.correct, note: mk.explanation_hu }); } catch (e) { /* */ } }
             if (!st.help) try { await store.writingAdd(`sim/${exam.id}/${p.id}`, text, r); } catch (e) { /* */ }
             row.innerHTML = `<b>${esc(p.title)}</b>: <b>${Math.round(r.score)}%</b>${r.criteria ? CriteriaHtml(r.criteria) : ''}<details class="mt-1"><summary class="small">Részletes javítás</summary>${EvalHtml(r)}</details>`;
-        } catch (e) { row.innerHTML = `<b>${esc(p.title)}</b>: <span class="text-danger">${esc(e.message)}</span> <button class="btn btn-sm btn-light" onclick="location.reload()">Újra</button>`; return; }
+        } catch (e) { row.innerHTML = `<b>${esc(p.title)}</b>: <span class="text-danger">${esc(e.message)}</span> <button class="btn btn-sm btn-light" data-page="reload">Újra</button>`; return; }
     }
     SaveRun(run);
     list.insertAdjacentHTML('beforeend', `<div class="text-end mt-3"><button class="btn btn-lp" id="lp_sim_n">Tovább a szünetre és a szóbelire <i class="fa-solid fa-arrow-right ms-1"></i></button></div>`);
@@ -275,7 +276,7 @@ function Result(main, exam, run) {
             <tfoot><tr><th>Összesen</th><th class="text-end">${sc.overall}%</th><th class="text-end text-muted">${PASS}%</th></tr></tfoot></table>
         ${run.oral && run.oral.criteria ? `<h3 class="h6">Szóbeli, szempontonként</h3>${CriteriaHtml(run.oral.criteria)}` : ''}
         <div class="small text-muted mt-3">Tájékoztató szimuláció, a hivatalos eredményt csak a vizsgaközpont adja. A rossz válaszok és a javított hibák a hibaprofilodba kerültek.</div>${AwayHtml(st)}
-        <div class="d-flex flex-wrap gap-2 mt-3"><a class="btn btn-lp" href="#/predict"><i class="fa-solid fa-chart-simple me-1"></i>Mi lesz a jegyem?</a><a class="btn btn-ink" href="#/errors/drill">Gyakorlás a hibáimból</a><button class="btn btn-light" id="lp_sim_new">Új vizsganap</button><button class="btn btn-light" onclick="window.print()"><i class="fa-solid fa-print me-1"></i>Nyomtatás</button></div>
+        <div class="d-flex flex-wrap gap-2 mt-3"><a class="btn btn-lp" href="#/predict"><i class="fa-solid fa-chart-simple me-1"></i>Mi lesz a jegyem?</a><a class="btn btn-ink" href="#/errors/drill">Gyakorlás a hibáimból</a><button class="btn btn-light" id="lp_sim_new">Új vizsganap</button><button class="btn btn-light" data-page="print"><i class="fa-solid fa-print me-1"></i>Nyomtatás</button></div>
     </div></div></div>`;
     document.getElementById('lp_sim_new').addEventListener('click', () => { localStorage.removeItem(RUN_KEY); viewSim(main); });
 }
