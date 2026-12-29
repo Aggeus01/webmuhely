@@ -271,7 +271,8 @@ public class MainActivity extends Activity {
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
             Uri u = r.getUrl();
             if (GAZDA.equals(u.getHost()) && "https".equals(u.getScheme())) return false;
-            if (r.isForMainFrame()) kint(u);
+            if (!r.isForMainFrame()) return !"challenges.cloudflare.com".equals(u.getHost()) && !"about".equals(u.getScheme());   // „nem vagyok robot” ablak
+            kint(u);
             return true;
         }
 

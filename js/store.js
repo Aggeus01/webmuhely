@@ -3,6 +3,7 @@
 //  - bemutato: minden a bongeszo localStorage-ben, belepes helyett szerepkor valasztas
 // A felulet csak ezt a modult hivja, igy nem kell tudnia, melyik mod fut.
 
+import { captchaToken } from './captcha.js';
 import { CONFIG, DEMO_MODE } from './config.js';
 import { aiLocked, FAIR_MSG } from './fairplay.js';
 import { cleanContent } from './contentsafe.js';
@@ -76,7 +77,7 @@ export async function setNewPassword(password) {
 }
 
 export async function resendConfirm(email) {
-    const { error } = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: RedirectUrl() } });
+    const { error } = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: RedirectUrl(), captchaToken: await captchaToken() } });
     if (error) throw error;
 }
 
@@ -150,7 +151,7 @@ export function offlineSession() {
 const SessionKey = () => `sb-${new URL(CONFIG.SUPABASE_URL).hostname.split('.')[0]}-auth-token`;
 
 export async function signIn(email, password) {
-    const { error } = await sb.auth.signInWithPassword({ email, password });
+    const { error } = await sb.auth.signInWithPassword({ email, password, options: { captchaToken: await captchaToken() } });
     if (error) throw error;
     await LoadProfile();
     logEvent('belepes', 'Belépés', me?.email || '');
@@ -159,14 +160,14 @@ export async function signIn(email, password) {
 }
 
 export async function signUp(email, password, full_name) {
-    const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name }, emailRedirectTo: RedirectUrl() } });
+    const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name }, emailRedirectTo: RedirectUrl(), captchaToken: await captchaToken() } });
     if (error) throw error;
     if (data.session) await LoadProfile();
     return { needsConfirm: !data.session };
 }
 
 export async function resetPassword(email) {
-    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: RedirectUrl() });
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: RedirectUrl(), captchaToken: await captchaToken() });
     if (error) throw error;
 }
 
