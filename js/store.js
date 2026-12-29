@@ -5,6 +5,7 @@
 
 import { CONFIG, DEMO_MODE } from './config.js';
 import { aiLocked, FAIR_MSG } from './fairplay.js';
+import { cleanContent } from './contentsafe.js';
 
 let sb = null;          // supabase kliens
 let me = null;          // a belepett felhasznalo profilja
@@ -749,18 +750,18 @@ export async function supportFileUrls(paths) {
 // ---------- kozos feladatbank (AI-val generalt olvasmanyok, levelfeladatok, vizsgafeladatok) ----------
 function DemoContent(db) { if (!db.content) db.content = []; return db.content; }
 export async function contentList(kind) {
-    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).map(c => ({ ...c, meta: c.data?.meta })).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
+    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).map(c => ({ ...c, meta: c.data?.meta })).map(cleanContent).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
     // a konyveknel es a probavizsgaknal a teljes szoveg helyett csak az osszefoglalo adatok (data.meta) jonnek le
     const cols = 'id,kind,level,topic,title,status,created_by,created_at' + (kind === 'book' || kind === 'exam' ? ',meta:data->meta' : '');
     const { data, error } = await sb.from('content_items').select(cols).eq('kind', kind).order('created_at', { ascending: false }).limit(1000);
     if (error) throw error;
-    return data;
+    return data.map(cleanContent);
 }
 export async function contentGet(id) {
-    if (DEMO_MODE) return DemoContent(DemoDb()).find(c => c.id === id) || null;
+    if (DEMO_MODE) return cleanContent(DemoContent(DemoDb()).find(c => c.id === id)) || null;
     const { data, error } = await sb.from('content_items').select('*').eq('id', id).maybeSingle();
     if (error) throw error;
-    return data;
+    return cleanContent(data);
 }
 // jovahagyott allapotban mentheti-e: az admin mindig, a tanar ha az admin a Beallitasokban engedi
 export function contentAutoApproved() {
@@ -939,10 +940,10 @@ export async function reportSendNow(studentId) {
 
 // tanari tartalomszerkeszto: a teljes tetelek (adatokkal) es a sajat tetelek listaja
 export async function contentListFull(kind, limit = 300) {
-    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, limit); }
+    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, limit).map(cleanContent); }
     const { data, error } = await sb.from('content_items').select('*').eq('kind', kind).order('created_at', { ascending: false }).limit(limit);
     if (error) throw error;
-    return data;
+    return data.map(cleanContent);
 }
 export async function contentMine() {
     if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.created_by === me.id).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
