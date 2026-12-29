@@ -212,4 +212,4 @@ export const PLACEMENT = [
 ];
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
-export const LEVEL_NAMES = { A1: 'Kezdő', A2: 'Alapfok', B1: 'Küszöbszint', B2: 'Középfok', C1: 'Felsőfok' };
+export const LEVEL_NAMES = { A1: 'Kezdő', A2: 'Alapszint', B1: 'Küszöbszint', B2: 'Középfok', C1: 'Felsőfok' };

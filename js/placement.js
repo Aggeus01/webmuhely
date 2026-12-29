@@ -1,0 +1,67 @@
+// A szintfelmeres eredmenye: hol taroljuk, mit kovetkezik belole a napi tervre, es mennyit haladt azota a diak.
+// Belepve a fiokhoz kotve marad (store.placementSave), a legujabb elol:
+//   { level, date, start: az ajanlott elso lecke, review: [leckek], path: 'level' = a szintjen kezd | 'basics' = elobb az alapok }
+// Belepes nelkul semmit nem mentunk: a vendeg csak megnezi az eredmenyet.
+import * as store from './store.js';
+import { esc, levelBadge } from './ui.js';
+import { STEPS, stepById } from './data/course.js';
+import { nextBasics } from './data/basics.js';
+
+const ASKED_KEY = 'lp_placement_asked';
+const KEEP = 5;
+const Read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
+const Write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* tele a tarhely */ } };
+
+export const placements = (user) => user?.placement || [];
+export const lastPlacement = (user) => placements(user)[0] || null;
+export const addPlacement = (user, rec) => store.placementSave([rec, ...placements(user)].slice(0, KEEP));
+// a valasztott ut (path) a legutobbi eredmenyhez
+export const choosePath = (user, path) => {
+    const [last, ...older] = placements(user);
+    if (last && last.path !== path) return store.placementSave([{ ...last, path }, ...older]);
+};
+
+// a feltett kerdesek, hogy a kovetkezo felmeres masokkal kezdjen
+export const askedBefore = () => Read(ASKED_KEY) || [];
+export const rememberAsked = (answers) => Write(ASKED_KEY, answers.map(a => a.q.q));
+
+// ---------- mi jon ezutan, es hol tart ----------
+const Done = (course, id) => (course[id] || 0) >= 100;
+
+// a valasztott ut kovetkezo lepese a napi tervhez: az alapok kovetkezo resze, vagy az ajanlott elso lecke, amig nincs kesz
+export function placementStart(user, course) {
+    const last = lastPlacement(user);
+    const basics = last?.path === 'basics' ? nextBasics(e => Done(course, e.id)) : null;
+    if (basics) return basics;
+    const step = last && last.level === user.level && stepById(last.start);
+    return step && !Done(course, step.id) ? step : null;
+}
+
+// haladas a szinten: a szint nyelvtani leckei es amit a felmeres atnezesre ajanlott
+export function levelProgress(user, course) {
+    const last = lastPlacement(user);
+    const extra = last ? [last.start, ...(last.review || [])] : [];
+    const steps = STEPS.filter(s => s.level === user.level || extra.includes(s.id));
+    const pct = Math.round(steps.reduce((sum, s) => sum + Math.min(100, course[s.id] || 0), 0) / steps.length);
+    return { pct, done: steps.filter(s => Done(course, s.id)).length, all: steps.length };
+}
+
+export const progressBar = (pct) => `<span class="lp-lv-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Haladás a szinteden"><i style="width:${pct}%"></i></span>`;
+
+// ---------- vekony sav a feladatok folott: a szinted es a haladasod ----------
+const STUDY = /^\/(course|summary|gram|drill|m|listening|learn|verbs|hm|errors)(\/|$)/;
+export async function drawLevelStrip(user, path) {
+    const old = document.getElementById('lp_lv_strip');
+    if (!lastPlacement(user) || !STUDY.test(path)) { old?.remove(); return; }
+    let course;
+    try { course = await store.courseList(); } catch (e) { return; }
+    // kozben masik oldalra lephetett vagy kilephetett
+    if (store.currentUser()?.id !== user.id || !STUDY.test(location.hash.slice(1))) return;
+    const p = levelProgress(user, course);
+    const strip = document.getElementById('lp_lv_strip') || document.createElement('a');
+    strip.id = 'lp_lv_strip';
+    strip.href = '#/placement';
+    strip.title = 'A szintfelmérőd eredménye és a haladásod';
+    strip.innerHTML = `${levelBadge(user.level)}<span>${p.done}/${p.all} lecke</span>${progressBar(p.pct)}<b>${esc(p.pct)}%</b>`;
+    if (!strip.isConnected) document.getElementById('lp_main').before(strip);
+}
