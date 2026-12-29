@@ -34,6 +34,12 @@ export function goalText(goal) {
     return goal.family ? `${goal.family} ${goal.level}` : `${goal.level} szintű nyelvvizsga`;
 }
 
+// milyen szintu szavakat erdemes tanulnia: a sajat szintje, es ha magasabb vizsgara keszul, az is
+export function wordLevels(user) {
+    const own = user?.level || 'A1', goal = activeGoal(user);
+    return goal?.plans && LEVELS.indexOf(goal.level) > LEVELS.indexOf(own) ? [own, goal.level] : [own];
+}
+
 // oszinte figyelmeztetes, ha a cel tul messze van a hatralevo idohoz kepest
 export function paceNote(goal, level) {
     const d = daysLeft(goal);

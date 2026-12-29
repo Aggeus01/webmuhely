@@ -111,6 +111,7 @@ sw.js                    net nélküli működés és értesítések
 | 5 perces kör | `quickround.js`, képernyője: `views/quick.js` |
 | Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
 | Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |
+| Levélírás vázzal (#/letterkit) | `lettercheck.js` (mondatellenőrző), `letterkitprogress.js` (haladás), `data/letterkit/` (mondatok, levelek, végigvezetés), `views/letterkit*.js` |
 | Csalás elleni szabályok | `fairplay.js`, `ownwords.js` |
 | Admin: a fülek kerete, felhasználók listája, egy felhasználó adatlapja | `views/adminshell.js`, `views/admin.js`, `views/adminuser.js`, adatai: `store/admin.js` |
 | Felhasználó keresése egy űrlapon | `userpicker.js` |
@@ -122,7 +123,7 @@ sw.js                    net nélküli működés és értesítések
 | Hang, mikrofon, rajzolt tanár | `voice.js`, `mic.js`, `talk.js`, `teacher.js` |
 | Kifejezések táblája, a tanár végigvezetése rajta | `views/phraseboard.js`, `views/phrasewalk.js`, a szövege: `data/phrases/walk/` |
 | Könnyen összekevert szópárok (to vagy for, say vagy tell…): magyarázat és gyakorlás egy fájlban | `data/pairs/` (új pár felvétele: `index.js`), röviden: `data/gramsum_pairs.js` |
-| Nyelvtan röviden: nagy tábla (`tenseboard.js`): levezetés, helycserék, a kimondott angol példák | `data/gramsum_be.js` (honnan jön a being, a szenvedő és a műveltetés párjai), `data/gramsum_moves.js` (mi ugrik előre), `data/gramsum_notes.js`, `data/gramsum_signs.js` (időhatározók), `data/gramsum_span.js` (for vagy since), `data/gramsum_future.js` (will vagy going to) |
+| Nyelvtan röviden: nagy tábla (`tenseboard.js`): levezetés, helycserék, a kimondott angol példák | `data/gramsum_be.js` (honnan jön a being, a szenvedő és a műveltetés párjai), `data/gramsum_moves.js` (mi ugrik előre), `data/gramsum_notes.js`, `data/gramsum_signs.js` (időhatározók), `data/gramsum_span.js` (for vagy since), `data/gramsum_future.js` (will vagy going to), `data/gramsum_words.js` (emlékeztető a szavakra) |
 | Nyelvtan röviden: megállók feladatokkal | `data/gramsum_practice.js`, `views/gramsum_practice.js`; bevezetők: `data/gramsum_stops.js`; további mondatok: `data/gramsum_more.js`; ne ismétlődjön: `freshtasks.js`; a hibák magyarázata: `data/gramsum_mistakes.js`, `data/gramsum_wrong.js`, `data/gramsum_order.js`; a két mondat összevetése: `sentencediff.js`; was cooking vagy had cooked: `data/gramsum_three.js`, `threeart.js`; az angol nevek: `data/gramsum_names.js` |
 | Nyelvtan röviden: szenvedő és műveltetés; Keverés és a tíz mondat | `data/gramsum_voice.js`; `data/gramsum_mix.js`, `data/gramsum_ten.js`, `views/gramsum_ten.js` |
 | Nyelvtani gyakorlók (feladatok, tesztek, haladás); magyarázat a nagy táblán, csak a to be és a have got leckéje maradt itt | `views/course.js`, `courseprogress.js`, `data/course.js`, `views/lessonplay.js` |

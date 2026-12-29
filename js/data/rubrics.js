@@ -90,5 +90,9 @@ export const WORD_RANGE = {
     Cambridge: { A1: [20, 40], A2: [25, 45], B1: [80, 100], B2: [140, 190], C1: [220, 260] },
 };
 
+// levélnél a LanguageCert külön terjedelmet kér a hivatalos és a baráti szövegre (a vizsgaközpont kézikönyve szerint)
+const LC_LETTER = { B1: [[70, 100], [100, 120]], B2: [[100, 150], [150, 200]], C1: [[150, 200], [250, 300]] };
+export const letterRange = (exam, level, friend) => (exam === 'LanguageCert' && LC_LETTER[level]?.[friend ? 1 : 0]) || WORD_RANGE[exam][level];
+
 export function rubricOf(exam) { return WRUBRIC[exam] || WRUBRIC.ECL; }
 export function rubricMax(exam) { return rubricOf(exam).crit.reduce((a, c) => a + c.max, 0); }

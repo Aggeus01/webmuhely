@@ -28,6 +28,7 @@ const PATHS = {
     letter: {
         label: 'Levél, esszé', icon: 'fa-file-signature', hist: '#/essay/history',
         steps: [
+            ['Tanuld meg a vázat', 'Ugyanaz a pár mondat minden levélben, csak a szavakat cseréled.', '#/letterkit', 'Levélírás vázzal'],
             ['Nézd meg, hogyan épül fel', 'Mintalevelek és kész fordulatok panaszhoz, foglaláshoz, baráti levélhez.', '#/learn/writing', 'Levélíró műhely'],
             ['Írd meg, és pontoztasd', 'Szempontonként kapsz pontot, magyar magyarázattal.', '#/essay', 'Levél beküldése'],
             ['Javítsd ki magad', 'A javítás után a „Most kijavítom magam” gomb végigvezet a hibáidon. Küldd be újra, és látod, mennyit javultál.', '#/essay', 'Folytatom'],
