@@ -6,6 +6,8 @@ import { registerPlanSource } from './activity.js';
 import { MODULES, moduleById } from './modules.js';
 import { STEPS } from './data/course.js';
 import { HM_TOPICS } from './data/hunmistakes.js';
+import { oralId } from './data/oral.js';
+import { activeGoal } from './goal.js';
 import { LG_PER_LEVEL } from './data/listengen.js';
 
 const LVS = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -60,6 +62,9 @@ export function aiWeek(user, progress, course) {
     const dt = Pick(DRILL_BY_LEVEL[lv], seed >> 7);
     const dm = moduleById('drill-' + dt);
     if (dm) items.push({ kind: 'mod', id: dm.id, icon: 'fa-infinity', title: dm.title, href: dm.href, why: 'Rakj össze legalább 10 mondatot, minél kevesebb hibával.' });
+    // 7. szobeli az AI vizsgaztatonal, aki vizsgara keszul
+    const goal = activeGoal(user);
+    if (goal?.plans) { const fam = goal.family || 'ECL'; items.push({ kind: 'mod', id: oralId(fam, goal.level), icon: 'fa-user-tie', title: `Szóbeli: ${fam} ${goal.level}`, href: '#/oral', why: 'Csinálj végig egy teljes szóbelit az AI vizsgáztatóval, és nézd át, mit javasol.' }); }
     const week = { ws, due: due.toISOString(), level: lv, items };
     try { localStorage.setItem(Key(user, ws), JSON.stringify(week)); } catch (e) { /* */ }
     return week;

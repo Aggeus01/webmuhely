@@ -50,6 +50,9 @@ export const ORAL_FORMATS = {
     },
 };
 
+// a teljes szobeli eredmenyenek azonositoja a haladasban (progress.module_id)
+export const oralId = (family, level) => `oral-${family.replace('ó', 'o').toLowerCase()}-${level.toLowerCase()}`;
+
 export const EXAMINER_NAMES = ['Helen Carter', 'David Moore', 'Sarah Bennett', 'James Walsh', 'Emma Clarke', 'Peter Hughes'];
 
 // Cambridge Part 3 jellegu kozos feladatok (sajat)

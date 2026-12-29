@@ -11,7 +11,7 @@ import { createSpeaker } from '../talk.js';
 import { stepById } from '../data/course.js';
 import { eqById, AXES } from '../data/equation.js';
 import { TOPIC_NAME } from '../data/gramgen.js';
-import { TABLES, walkOf, talkLine, sentence, otherKey } from '../data/gramsum.js';
+import { TABLES, walkOf, talkLine, sentence } from '../data/gramsum.js';
 import { NEXT } from '../data/gramsum_when.js';
 import { stepsHtml, dialsHtml, choiceHtml, judge } from './gramsum_tense.js';
 import { partsHtml, timeline } from './equation.js';
@@ -52,7 +52,7 @@ export function viewGramsum(main, key) {
     };
     const Cell = (c, all) => c.parts.filter(p => all || p.col !== 'R' || c.tl?.voice === 'caus' || c.to).map(p => (['W', 'R', 'Q', 'D'].includes(p.col) || (tb.groups && !p.on) ? esc(p.x) : `<em${p.on ? ' class="on"' : ''}>${esc(p.x)}</em>`)).join(' ').replace(/ (<em[^>]*>)’/g, '$1’');
     const Table = () => {
-        const c = walk[i].cell, rival = c.ask ? otherKey(c) : ''; // a masik alak, amellyel ossze szoktuk keverni
+        const c = walk[i].cell, rival = c.ask ? c.no[0] : ''; // a masik alak, amellyel ossze szoktuk keverni
         const Btn = (k, html) => `<button type="button" data-key="${k}"${k === rival ? ' class="rival"' : ''} aria-pressed="${k === walk[i].key}">${html}</button>`;
         const grid = tb.groups
             ? tb.groups.map(g => `<h3 class="gs-gh">${esc(g.name)}</h3><div class="gs-gr">${g.rows.map(r => Btn(r.id, `<small>${esc(r.label)}</small>${Cell(r.cell, true)}`)).join('')}</div>`).join('')
@@ -72,8 +72,6 @@ export function viewGramsum(main, key) {
             <button type="button" class="btn btn-outline-secondary vo" data-act="one">${talk === 'one' ? stop : '<i class="fa-solid fa-volume-high me-2"></i>Mondd el'}</button>
             <button type="button" class="btn btn-link gs-up" data-act="table">Ugrás a táblázathoz</button>`;
     };
-    const Explain = (c) => `<p>${Rich(c.swap)}</p><p>${Rich(c.when)}</p><p class="use">${Rich(c.use)}</p>
-        <div class="gs-ex"><b lang="en">${esc(c.ex[0])}</b><span>${esc(c.ex[1])}</span>${c.ex2 ? `<b lang="en">${esc(c.ex2[0])}</b><span>${esc(c.ex2[1])}</span>` : ''}</div>`;
     const Build = (c) => `<p>${Rich(c.swap)}</p><p>${Rich(c.when)}</p>${dialsHtml(tb, walk[i].key)}
         ${walk[i].end ? `<div class="gs-next"><p>${esc(NEXT)}</p><button type="button" class="btn btn-ink" data-act="begin">Kezdem az elején</button> <button type="button" class="btn btn-outline-secondary" data-act="choose">Magam választok</button></div>` : ''}`;
     const Draw = () => {
@@ -81,7 +79,7 @@ export function viewGramsum(main, key) {
         $('.gs-now').innerHTML = `${c.from ? `<p class="gs-from">Ebből: <b lang="en">${esc(c.from)}</b></p>` : ''}<div class="eq-line">${partsHtml(c.parts, tb.groups ? c.parts.map(p => (p.on ? { ...p, x: '' } : p)) : prev)}</div>
             <p class="eq-hu"><b>${esc(c.hu)}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button></p>${c.tl ? timeline(c.tl) : ''}`;
         $('.gs-t').innerHTML = `<h3>${esc(c.name[0][0].toUpperCase() + c.name[0].slice(1))}</h3><p class="en" lang="en">${esc(c.name[1])}</p>
-            ${tb.id === 'ido' ? Build(c) : c.ask ? choiceHtml(c, i, Rich) : Explain(c)}${Links(c)}${tb.id === 'mikor' && i === walk.length - 1 && on('gram') ? '<p class="gs-next">Átvetted mind a tizenkettőt! <a href="#/gram">Jöhet a gyakorlás</a></p>' : ''}`;
+            ${tb.id === 'ido' ? Build(c) : choiceHtml(c, i, Rich)}${Links(c)}${tb.id === 'mikor' && i === walk.length - 1 && on('gram') ? '<p class="gs-next">Átvetted mind a tizenkettőt! <a href="#/gram">Jöhet a gyakorlás</a></p>' : ''}`;
         $('.gs-steps').innerHTML = tb.id === 'ido' || tb.part ? stepsHtml(tb.id) : '';
         Table(); Controls();
         setAiContext(`Nyelvtan röviden: ${c.name.join(', ')}`, talkLine(walk[i]).replace(/\[\[[^\]]*\]\]/g, '').replace(/[{}]/g, ''));

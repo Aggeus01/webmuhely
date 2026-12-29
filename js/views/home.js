@@ -14,6 +14,7 @@ import { cupHome } from '../cup.js';
 import { levelProgress, progressBar } from '../placement.js';
 import { examResults, levelHistory, changeText, DateHu } from '../levelhistory.js';
 import { methodOfferHtml, methodOfferStart } from '../methodoffer.js';
+import { soloHomeHtml } from './solo.js';
 
 // belepes elott csak a bemutatkozas latszik: a Londinium plakat, rajta a modszer bemutatoja (#/method)
 const POINTS = [
@@ -122,6 +123,7 @@ export async function viewHome(main) {
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs.</div></div>` : ''}
         <div class="lp-now-row">${nowCardHtml(ctx)}${methodOfferHtml()}</div>
         ${on('quick') ? quickCardHtml() : ''}
+        ${soloHomeHtml()}
         ${GamesHtml(user, app, mine)}
         <div id="lp_remind"></div>
         ${fresh ? '<details class="lp-more"><summary>Mutass mindent</summary>' : ''}
