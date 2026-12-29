@@ -1,7 +1,7 @@
 // Az app indítása és útválasztója.
 import * as store from '../../js/store.js';
 import { esc, toast } from '../../js/ui.js';
-import { initWordPop, hideWordPop } from '../../js/wordpop.js';
+import { initWordPop, hideWordPop, setWordBtn } from '../../js/wordpop.js';
 import { initAi, setAiContext, setAiVisible } from '../../js/ai.js';
 import { initActivity } from '../../js/activity.js';
 import { initCup } from '../../js/cup.js';
@@ -85,6 +85,7 @@ async function Route() {
     const { app, mine } = store.settingsNow();
     sajat = !r || !!r.sajat;
     setAiVisible(!sajat && p !== '/method' && !!u && featureOn('ai', u, app, mine));
+    setWordBtn(!sajat && !!u && p !== '/placement');
     setAiContext(neve(p) || 'Kezdő');
     const mely = fo(p) ? 0 : /^\/(t\/|books|vocab$|login)/.test(p) ? 1 : 2;
     // minden képernyő új elemre rajzol, így a régi képernyő késve érkező válasza nem írja felül

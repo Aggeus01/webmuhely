@@ -10,13 +10,11 @@
 <script src="hid.js"></script>
 </head>
 <body>
-<header id="fej" class="fej lp-nav" hidden><button class="vissza" data-vissza aria-label="Vissza"><i class="fa-solid fa-arrow-left"></i></button><b id="fejcim"></b></header>
+<header id="fej" class="fej lp-nav" hidden><button class="vissza" data-vissza aria-label="Vissza"><i class="fa-solid fa-arrow-left"></i></button><b id="fejcim"></b><button id="lp_word_btn" type="button" hidden><i class="fa-solid fa-book-open" aria-hidden="true"></i>Mit jelent?</button><button id="ai_btn" type="button" title="AI segítő" aria-label="AI segítő"><i class="fa-solid fa-robot" aria-hidden="true"></i>Segítő</button></header>
 <main id="lp_main"></main>
 <nav id="lp_tabbar" class="ful" aria-label="Fő menü" hidden></nav>
 <div id="lap" hidden><div class="benne" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <div id="lp_word_pop" role="dialog" aria-live="polite"></div>
-<button id="lp_word_btn" type="button" hidden><i class="fa-solid fa-book-open" aria-hidden="true"></i>Mit jelent?</button>
-<button id="ai_btn" title="AI segítő (húzással áthelyezhető)" aria-label="AI segítő"><i class="fa-solid fa-robot"></i></button>
 <div id="ai_panel" role="dialog" aria-label="AI segítő"></div>
 <script src="bootstrap.js"></script>
 <script type="module" src="app.js"></script>
