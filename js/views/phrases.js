@@ -79,7 +79,7 @@ export async function viewPhrases(main, arg, tab, key) {
         const count = (v) => verb.filter(x => First(x) === v).length;
         // egy ful egy ige; ahol csak par kapcsolat van, azok kozosek
         const heads = [...new Set(verb.map(First))].filter(v => count(v) > 4).sort((a, b) => count(b) - count(a));
-        const Tab = (id, label, list, quiz, lang) => ({ id, label, lang, quiz, groups: byFreq(list) });
+        const Tab = (id, label, list, quiz, lang) => ({ id, label, lang, quiz, walk: 'combos-' + id, groups: byFreq(list) });
         Board(main, { title: 'Kifejezések', lead: 'Rövid szókapcsolatok, amiket minden nap használsz. Tanuld őket egyben!', nav: Tabs(kind.id),
             rows: [{ name: 'Ige', show: true, tabs: [...heads.map(v => Tab(v, v, verb.filter(x => First(x) === v), v, 'en')), Tab('more', 'többi ige', verb.filter(x => !heads.includes(First(x))), 'g-v')] },
                 { name: 'Más', show: true, tabs: ['p', 'd', 'n'].map(g => Tab('g-' + g, COMBO_GROUPS[g], own.filter(x => x.p.group === g), 'g-' + g)) }],
@@ -110,8 +110,8 @@ async function VerbBoard(main, own, tab, key) {
         rows: [{ name: 'Ige', tabs: BASE_VERBS.map(VerbTab) }], base: '#/base', tab, key, saved, search, onMissing: AddOwn });
     const main20 = BASE_VERBS.filter(count).sort((a, b) => count(b) - count(a));
     const rest = verbs.filter(p => !BASE_VERBS.some(v => v.v1 === First(p)));
-    const More = (id, label, list) => ({ id, label, quiz: 'verbs', groups: byFreq(list.map(p => Item(p))) });
-    const Small = ([w, hu]) => ({ id: w, label: w, lang: 'en', quiz: w, lead: `*${w}*: ${hu}. Nem mindig, de sokszor segít kitalálni a jelentést.`, groups: byFreq(verbs.filter(p => p.en.split(' ')[1] === w).map(p => Item(p, 'verb'))) });
+    const More = (id, label, list) => ({ id, label, quiz: 'verbs', walk: id, groups: byFreq(list.map(p => Item(p))) });
+    const Small = ([w, hu]) => ({ id: w, label: w, lang: 'en', quiz: w, walk: w, lead: `*${w}*: ${hu}. Nem mindig, de sokszor segít kitalálni a jelentést.`, groups: byFreq(verbs.filter(p => p.en.split(' ')[1] === w).map(p => Item(p, 'verb'))) });
     Board(main, { title: 'Phrasal verbs', lead: 'Az ige marad, csak a kis szó cserélődik, és vele a jelentés.',
         rows: [{ name: 'Ige', show: true, tabs: [...main20.map(VerbTab), More('more', 'többi, gyakori', rest.filter(p => p.freq < 3)), More('rare', 'többi, ritkább', rest.filter(p => p.freq > 2))] },
             { name: 'Kis szó', show: true, tabs: PARTICLES.map(Small) }], base: '#/phrasal', tab, key, saved, search, onMissing: AddOwn });
