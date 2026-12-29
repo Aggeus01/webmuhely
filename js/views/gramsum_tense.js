@@ -21,10 +21,11 @@ export function dialsHtml(tb, key) {
 export function choiceHtml(c, n, Rich) {
     const [hu, good, bad] = c.test, options = [[good, 1], [bad, 0]];
     if (n % 3) options.reverse();
+    const why = c.wrong ? Rich(c.why).replace(Rich(`{${c.wrong}}`), `<s lang="en">${esc(c.wrong)}</s>`) : Rich(c.why);
     return `<p>${Rich(c.use)}</p><p class="gs-ask">${esc(c.ask)}</p>
         <div class="gs-two"><div><i>igen</i><b lang="en">${esc(c.yes[0])}</b>${esc(c.yes[1])}</div>
             <button type="button" data-key="${otherKey(c)}"><i>${esc(c.no[1])}</i><b lang="en">${esc(c.no[2])}</b>${esc(c.no[3])}</button></div>
-        <p>${Rich(c.why)}</p>
+        <p>${why}</p>
         <div class="gs-test"><p>Te melyiket mondanád? <b>${esc(hu)}</b></p><div>${options.map(([x, ok]) => `<button type="button" data-test="${ok}" lang="en">${esc(x)}</button>`).join('')}</div><p role="status"></p></div>`;
 }
 export function judge(button) {

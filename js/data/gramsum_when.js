@@ -1,6 +1,6 @@
 // Nyelvtan roviden, a 12 igeido 2. resze: melyik mikor kell. Minden igeidonel egyetlen magyar kerdes dont ket alak kozott.
 // use: mire valo; ask: a kerdes; yes: [angol, magyar], ha a valasz igen; no: [a masik alak kulcsa, "nem, …", angol, magyar];
-// why: miert van ra szukseg; test: [magyar mondat, jo angol, rossz angol], amit a diak dont el.
+// why: miert van ra szukseg; wrong: a why-ban szereplo hibas mondat, athuzva latszik; test: [magyar mondat, jo angol, rossz angol], amit a diak dont el.
 // A {…} resz angol, magyar toldalek ne tapadjon hozza: ebbol a szovegbol keszul a tanar hangja is.
 export const WHEN = {
     'simple-pres': { use: 'Ezzel mondom el a szokásaimat, és azt, ami mindig igaz.',
@@ -16,16 +16,17 @@ export const WHEN = {
         why: 'Ha azt mondom: {I cook}, abból csak annyi derül ki, hogy szoktam főzni. Az {am cooking} mondja meg, hogy most ne zavarj.',
         test: ['Esik az eső, vigyél esernyőt!', 'It’s raining, take an umbrella!', 'It rains, take an umbrella!'] },
     'simple-past': { use: 'Ezzel mesélem el, mi történt. Ez kell minden történethez.',
-        ask: 'Vége van, és csak elmesélem?',
-        yes: ['I cooked yesterday.', 'Tegnap főztem.'],
-        no: ['perf-pres', 'nem, itt van az eredménye', 'I’ve cooked dinner.', 'Megfőztem, itt a vacsora.'],
-        why: 'Ami egyszer volt és elmúlt, az ide kerül. {I was a child.} Gyerek voltam. Ha azt is kimondom, mikor volt, akkor biztosan ez kell.',
+        ask: 'Kimondom, mikor volt, vagy csak elmesélem?',
+        yes: ['I cooked dinner yesterday.', 'Tegnap vacsorát főztem.'],
+        no: ['perf-pres', 'nem, az a fontos, hogy megvan', 'I’ve cooked dinner.', 'Megfőztem, itt a vacsora.'],
+        wrong: 'I have cooked yesterday.',
+        why: 'A tegnapi vacsora talán még ott van a hűtőben, mégis ez kell, mert kimondtam, mikor volt. A tegnap már lezárult. Ezért hibás ez: {I have cooked yesterday.} A vizsgán is pontot veszítesz vele.',
         test: ['Tavaly Londonban jártam.', 'I went to London last year.', 'I’ve been to London last year.'] },
     'perf-pres': { use: 'Ezzel mondom el, mi van már kész, vagy mit próbáltam már életemben.',
-        ask: 'Van most eredménye?',
+        ask: 'Van most eredménye, és nem mondom ki, mikor volt?',
         yes: ['I’ve cooked dinner, come and eat!', 'Megfőztem a vacsorát, gyertek enni!'],
-        no: ['simple-past', 'nem, csak elmesélem', 'I cooked dinner yesterday.', 'Tegnap vacsorát főztem.'],
-        why: 'Magyarul mindkettő múlt idő, ezért nehéz. Az angol a {have} szóval mondja meg, hogy most is van belőle valamim: vacsora, kulcs vagy egy élmény. {I’ve been to London.} Jártam már Londonban.',
+        no: ['simple-past', 'nem, mert kimondom, mikor', 'I cooked dinner yesterday.', 'Tegnap vacsorát főztem.'],
+        why: 'A {have} azt mondja: most is van belőle valamim, vacsora, kulcs vagy egy élmény. Hogy mikor történt, azt nem árulja el. Amint kimondom, hogy tegnap, tavaly vagy két órája, a {have} kiesik, akkor is, ha az eredmény még megvan.',
         test: ['Elvesztettem a kulcsomat, nem tudok bemenni.', 'I’ve lost my key, I can’t get in.', 'I was lost my key, I can’t get in.'] },
     'cont-past': { use: 'Ezzel mondom el, mi volt folyamatban, amikor közbejött valami.',
         ask: 'Éppen a közepén voltam, amikor történt valami?',
