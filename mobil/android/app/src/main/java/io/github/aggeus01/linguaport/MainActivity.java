@@ -54,6 +54,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 
 /** Az app egyetlen ablaka: a csomagban lévő felületet mutatja, és a telefon szolgáltatásait adja hozzá. */
 public class MainActivity extends Activity {
@@ -208,7 +209,12 @@ public class MainActivity extends Activity {
         if (kod == V_KEP && kepre != null) {
             Uri[] u = null;
             if (e == RESULT_OK) {
-                if (i != null && i.getData() != null) u = new Uri[]{i.getData()};
+                ClipData tobb = i == null ? null : i.getClipData();
+                if (tobb != null && tobb.getItemCount() > 0 && tobb.getItemAt(0).getUri() != null) {
+                    u = new Uri[tobb.getItemCount()];
+                    for (int k = 0; k < u.length; k++) u[k] = tobb.getItemAt(k).getUri();
+                }
+                else if (i != null && i.getData() != null) u = new Uri[]{i.getData()};
                 else if (foto != null) u = new Uri[]{foto};
             }
             kepre.onReceiveValue(u);
@@ -297,11 +303,27 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, K_FELVETEL);
         }
 
+        /** A felület kiterjesztéseket is adhat (.pdf), a rendszernek típus kell. */
+        private String[] tipusok(String[] kert) {
+            LinkedHashSet<String> t = new LinkedHashSet<>();
+            for (String k : kert) for (String x : k.split(",")) {
+                x = x.trim().toLowerCase();
+                if (x.startsWith(".")) x = MimeTypeMap.getSingleton().getMimeTypeFromExtension(x.substring(1));
+                if (x != null && !x.isEmpty()) t.add(x);
+            }
+            return t.isEmpty() ? new String[]{"image/*"} : t.toArray(new String[0]);
+        }
+
         @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
             if (kepre != null) kepre.onReceiveValue(null);
             kepre = cb;
             foto = null;
-            Intent valaszto = Intent.createChooser(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), "Kép kiválasztása");
+            String[] tipusok = tipusok(p.getAcceptTypes());
+            boolean csakKep = tipusok.length == 1 && tipusok[0].equals("image/*");
+            Intent fajl = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType(csakKep ? "image/*" : "*/*");
+            if (!csakKep) fajl.putExtra(Intent.EXTRA_MIME_TYPES, tipusok);
+            if (p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) fajl.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+            Intent valaszto = Intent.createChooser(fajl, csakKep ? "Kép kiválasztása" : "Kép vagy fájl kiválasztása");
             Intent gep = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
             if (gep.resolveActivity(getPackageManager()) != null) {
                 File m = new File(getCacheDir(), "fotok");
@@ -311,7 +333,8 @@ public class MainActivity extends Activity {
                 gep.setClipData(ClipData.newRawUri("", foto));
                 valaszto.putExtra(Intent.EXTRA_INITIAL_INTENTS, new Intent[]{gep});
             }
-            try { startActivityForResult(valaszto, V_KEP); } catch (ActivityNotFoundException e) { kepre = null; return false; }
+            // a „Fotózok” gomb egyből a kamerát nyitja
+            try { startActivityForResult(p.isCaptureEnabled() && foto != null ? gep : valaszto, V_KEP); } catch (ActivityNotFoundException e) { kepre = null; return false; }
             return true;
         }
     }

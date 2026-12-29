@@ -5,6 +5,7 @@ import { CONFIG } from '../config.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { thread, ticketCode, waitFor, When } from '../supportui.js';
+import { attachClear, attachField, attachList, attachListen, attachShow, attachUpload } from '../attach.js';
 
 const KINDS = [['hiba', 'Hibát találtam', 'fa-bug'], ['kérdés', 'Kérdésem van', 'fa-circle-question'], ['kérés', 'Kérésem, ötletem van', 'fa-lightbulb'], ['egyéb', 'Egyéb', 'fa-comment']];
 let lastPage = '';
@@ -27,6 +28,7 @@ export async function viewContact(main) {
             <form id="lp_fb" class="mt-2">
                 <div class="d-flex flex-wrap gap-2 mb-2">${KINDS.map(([k, l, ic], i) => `<input type="radio" class="btn-check" name="kind" id="fbk${i}" value="${k}" ${i === 0 ? 'checked' : ''}><label class="btn btn-sm btn-outline-secondary" for="fbk${i}"><i class="fa-solid ${ic} me-1"></i>${l}</label>`).join('')}</div>
                 <textarea class="form-control" name="message" rows="5" maxlength="4000" required placeholder="Írd le, mi történt, vagy mit szeretnél. Hibánál segít, ha leírod, melyik oldalon és mit csináltál előtte."></textarea>
+                ${attachField(state?.files)}
                 <div class="small text-muted mt-1">Az üzenethez csatoljuk, melyik oldalról jöttél${lastPage ? ` (<span class="lp-en">${esc(lastPage)}</span>)` : ''}, hogy könnyebb legyen megtalálni a hibát.</div>
                 <button class="btn btn-lp mt-2"><i class="fa-solid fa-paper-plane me-1"></i>Elküldöm</button>
             </form></div>
@@ -40,13 +42,15 @@ export async function viewContact(main) {
     document.getElementById('lp_fb_mail')?.addEventListener('change', async (e) => {
         try { await store.supportCall('support_forum_mail', { p_on: e.target.checked }); toast('Mentve.'); } catch (ex) { toast(ex.message, 4000); e.target.checked = !e.target.checked; }
     });
+    attachListen(mine);
+    attachListen(document.getElementById('lp_fb'));
     document.getElementById('lp_fb').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const f = e.target, btn = f.querySelector('button');
+        const f = e.target, btn = f.querySelector('.btn-lp');
         const msg = f.message.value.trim();
         if (msg.length < 3) { toast('Írj egy kicsit többet!'); return; }
         btn.disabled = true;
-        try { await store.feedbackAdd(f.kind.value, msg, lastPage); toast(state?.mail ? 'Köszönjük, megkaptuk! Levélben is visszaigazoljuk.' : 'Köszönjük, megkaptuk!', 3500); f.message.value = ''; await DrawMine(mine, state); mine.scrollIntoView({ behavior: 'smooth' }); }
+        try { await store.feedbackAdd(f.kind.value, msg, lastPage, await attachUpload(f)); attachClear(f); toast(state?.mail ? 'Köszönjük, megkaptuk! Levélben is visszaigazoljuk.' : 'Köszönjük, megkaptuk!', 3500); f.message.value = ''; await DrawMine(mine, state); mine.scrollIntoView({ behavior: 'smooth' }); }
         catch (ex) { toast(ex.message, 4000); }
         btn.disabled = false;
     });
@@ -56,14 +60,14 @@ const STATUS = { 'új': ['feldolgozás alatt', 'text-bg-warning'], 'megválaszol
 const NO_HELP = 'Ez nem oldotta meg, embert kérek.';
 
 // egy sajat keres a valaszokkal
-function Ticket(f, msgs, mail) {
+function Ticket(f, msgs, mail, canAttach) {
     const [label, cls] = STATUS[f.status] || STATUS['új'], answered = f.status === 'megválaszolva';
     return `<article class="lp-fb lp-sup mt-3" data-id="${esc(f.id)}"><span class="badge ${cls}">${label}</span> ${ticketCode(f) ? `<b class="lp-sup-no">${ticketCode(f)}</b> ` : ''}<span class="small text-muted">${esc(When(f.created_at))} · ${esc(f.kind)}</span>
-        <div class="lp-sup-t">${esc(f.message)}</div>${thread(msgs, 'Te')}
+        <div class="lp-sup-t">${esc(f.message)}</div>${attachList(f.files)}${thread(msgs, 'Te')}
         ${f.ai_state === 'keres' ? '<div class="lp-sup-wait" role="status"><span class="spinner-border spinner-border-sm"></span> Megkaptuk! Az AI segítő most nézi, van-e rá kész megoldás.</div>'
             : f.status === 'új' && f.ai_state !== undefined ? `<div class="lp-sup-wait">Megkaptuk, egy munkatársunk nézi meg, és hamarosan jelentkezünk.${mail ? ' A választ levélben is elküldjük.' : ''}</div>` : ''}
         ${answered ? `<div class="d-flex flex-wrap gap-2 mt-2"><button class="btn btn-sm btn-lp" data-ok>Megoldódott, köszönöm</button><button class="btn btn-sm btn-outline-secondary" data-human>Nem segített, embert kérek</button></div>` : ''}
-        ${f.status !== 'kész' && f.ai_state !== undefined && f.ai_state !== 'keres' ? '<details class="mt-2"><summary class="small">Írok még hozzá</summary><form class="mt-2"><textarea class="form-control" rows="3" maxlength="4000" required aria-label="Üzenet"></textarea><button class="btn btn-sm btn-lp mt-2">Elküldöm</button></form></details>' : ''}</article>`;
+        ${f.status !== 'kész' && f.ai_state !== undefined && f.ai_state !== 'keres' ? `<details class="mt-2"><summary class="small">Írok még hozzá</summary><form class="mt-2"><textarea class="form-control" rows="3" maxlength="4000" required aria-label="Üzenet"></textarea>${attachField(canAttach)}<button class="btn btn-sm btn-lp mt-2">Elküldöm</button></form></details>` : ''}</article>`;
 }
 
 // a sajat keresek doboza; amig az AI dolgozik, magatol frissul
@@ -75,7 +79,8 @@ async function DrawMine(box, state) {
     };
     const show = ({ list, msgs }) => {
         box.hidden = !list.length;
-        box.innerHTML = '<b>Az üzeneteim</b>' + list.map(f => Ticket(f, msgs.filter(m => m.feedback_id === f.id), state?.mail)).join('');
+        box.innerHTML = '<b>Az üzeneteim</b>' + list.map(f => Ticket(f, msgs.filter(m => m.feedback_id === f.id), state?.mail, state?.files)).join('');
+        attachShow(box);
     };
     const waiting = (d) => d.list.some(f => f.ai_state === 'keres' && Date.now() - Date.parse(f.created_at) < 5 * 60e3);
     let d = await load();
@@ -95,9 +100,13 @@ async function DrawMine(box, state) {
     };
     box.onsubmit = async (e) => {
         e.preventDefault();
-        const b = e.target.querySelector('button');
+        const b = e.target.querySelector('.btn-lp');
         b.disabled = true;
-        try { await store.supportCall('support_reply', { p_id: e.target.closest('[data-id]').dataset.id, p_body: e.target.querySelector('textarea').value }); toast('Elküldtük.'); show(d = await load()); }
+        try {
+            const files = await attachUpload(e.target);
+            await store.supportCall('support_reply', { p_id: e.target.closest('[data-id]').dataset.id, p_body: e.target.querySelector('textarea').value, ...(files.length ? { p_files: files } : {}) });
+            toast('Elküldtük.'); show(d = await load());
+        }
         catch (ex) { toast(ex.message, 4000); b.disabled = false; }
     };
 }

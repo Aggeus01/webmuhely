@@ -1806,6 +1806,65 @@ create policy feedback_update on public.feedback for update using (public.is_sup
 revoke update on public.feedback from authenticated;
 grant update (status) on public.feedback to authenticated;      -- az uzenet szovegen utolag senki nem valtoztat
 
+-- ---------- csatolmanyok: kep, PDF, Word- vagy szovegfajl egy kereshez vagy a hozza irt uzenethez ----------
+-- Zart tarhely. Mindenki a sajat mappajaba (<felhasznalo>/<veletlen nev>) tolt fel; megnyitni csak a kerdezo es a kezelok tudjak.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('bejelentes', 'bejelentes', false, 10485760, array['image/jpeg', 'application/pdf', 'text/plain', 'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+-- [{ path, name, type, size }]
+alter table public.feedback add column if not exists files jsonb not null default '[]'::jsonb;
+alter table public.feedback_messages add column if not exists files jsonb not null default '[]'::jsonb;
+create index if not exists feedback_files on public.feedback using gin (files jsonb_path_ops);
+create index if not exists feedback_messages_files on public.feedback_messages using gin (files jsonb_path_ops);
+grant select (files) on public.feedback_messages to authenticated;
+
+-- csak a sajat, valoban feltoltott fajl csatolhato; a tipus es a meret a tarhelyrol jon, nem a bekuldotol
+create or replace function public.support_files(p_files jsonb, p_user uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare n int; r jsonb;
+begin
+    if p_files is null or p_files = '[]'::jsonb then return '[]'::jsonb; end if;
+    if jsonb_typeof(p_files) <> 'array' then raise exception 'Hibás csatolmány.'; end if;
+    n := jsonb_array_length(p_files);
+    if n > 5 then raise exception 'Egyszerre legfeljebb 5 fájlt csatolhatsz.'; end if;
+    select jsonb_agg(jsonb_build_object('path', o.name, 'name', left(coalesce(nullif(btrim(x.f->>'name'), ''), 'fájl'), 120),
+            'type', coalesce(o.metadata->>'mimetype', ''), 'size', coalesce((o.metadata->>'size')::bigint, 0)) order by x.i) into r
+        from jsonb_array_elements(p_files) with ordinality x(f, i)
+        join storage.objects o on o.bucket_id = 'bejelentes' and o.name = x.f->>'path' and split_part(o.name, '/', 1) = p_user::text;
+    if coalesce(jsonb_array_length(r), 0) <> n then raise exception 'A csatolmány feltöltése nem sikerült. Vedd ki, és csatold újra.'; end if;
+    return r;
+end $$;
+
+create or replace function public.support_can_upload(p_name text) returns boolean
+language sql stable security definer set search_path = public as $$
+    select auth.uid() is not null and split_part(p_name, '/', 1) = auth.uid()::text and (public.is_support() or
+        (select count(*) from storage.objects where bucket_id = 'bejelentes' and name like auth.uid()::text || '/%' and created_at > now() - interval '1 day') < 40)
+$$;
+create or replace function public.support_can_open(p_name text) returns boolean
+language sql stable security definer set search_path = public as $$
+    select auth.uid() is not null and (split_part(p_name, '/', 1) = auth.uid()::text or public.is_support() or exists (
+        select 1 from public.feedback_messages m join public.feedback f on f.id = m.feedback_id
+        where f.user_id = auth.uid() and m.files @> jsonb_build_array(jsonb_build_object('path', p_name))))
+$$;
+drop policy if exists bejelentes_feltolt on storage.objects;
+create policy bejelentes_feltolt on storage.objects for insert to authenticated with check (bucket_id = 'bejelentes' and public.support_can_upload(name));
+drop policy if exists bejelentes_olvas on storage.objects;
+create policy bejelentes_olvas on storage.objects for select to authenticated using (bucket_id = 'bejelentes' and public.support_can_open(name));
+
+-- amihez mar nem tartozik keres (torolt fiok, felbehagyott kuldes): az "ugyfelszolgalat" fuggveny torli
+create or replace function public.support_lost_files() returns setof text
+language sql stable security definer set search_path = public as $$
+    select o.name from storage.objects o where o.bucket_id = 'bejelentes' and o.created_at < now() - interval '1 day'
+        and not exists (select 1 from public.feedback f where f.files @> jsonb_build_array(jsonb_build_object('path', o.name)))
+        and not exists (select 1 from public.feedback_messages m where m.files @> jsonb_build_array(jsonb_build_object('path', o.name)))
+    limit 100
+$$;
+revoke all on function public.support_files(jsonb, uuid), public.support_can_upload(text), public.support_can_open(text), public.support_lost_files() from public, anon, authenticated;
+grant execute on function public.support_can_upload(text), public.support_can_open(text) to authenticated;
+grant execute on function public.support_lost_files() to service_role;
+
 -- ---------- a fuggveny inditasa ----------
 create or replace function public.support_kick() returns void
 language plpgsql security definer set search_path = public as $$
@@ -1842,6 +1901,7 @@ begin
         raise exception 'Ma már 10 üzenetet küldtél. A korábbi üzeneteidhez továbbra is írhatsz, újat holnap küldhetsz.';
     end if;
     new.status := 'új'; new.created_at := now();
+    new.files := public.support_files(new.files, new.user_id);
     new.ai_state := case when exists (select 1 from public.support_config where last_run is not null) then 'keres' else 'nincs' end;
     return new;
 end $$;
@@ -1893,7 +1953,7 @@ create unique index if not exists forum_topics_ticket_no on public.forum_topics 
 -- mukodik-e az AI es a levelkuldes, kezelo-e a belepett felhasznalo, hany keres var emberre, ker-e levelet a forumrol
 create or replace function public.support_state() returns jsonb
 language sql stable security definer set search_path = public as $$
-    select jsonb_build_object('ai', c.last_run is not null, 'mail', c.mail_ready, 'staff', public.is_support(),
+    select jsonb_build_object('files', true, 'ai', c.last_run is not null, 'mail', c.mail_ready, 'staff', public.is_support(),
         'mail_error', case when public.is_support() then c.mail_error end,
         'open', case when public.is_support() then (select count(*) from public.feedback where status = 'új') else 0 end,
         'forum_mail', not exists (select 1 from public.support_mail_off where user_id = auth.uid()))
@@ -1913,10 +1973,10 @@ create or replace function public.support_list(p_open boolean default true) retu
 language plpgsql stable security definer set search_path = public as $$
 begin
     if not public.is_support() then raise exception 'Ehhez nincs jogosultságod.'; end if;
-    return coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'ticket_no', f.ticket_no, 'kind', f.kind, 'message', f.message, 'page', f.page, 'status', f.status,
+    return coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'ticket_no', f.ticket_no, 'kind', f.kind, 'message', f.message, 'files', f.files, 'page', f.page, 'status', f.status,
             'ai_state', f.ai_state, 'created_at', f.created_at, 'name', coalesce(nullif(p.full_name, ''), 'Névtelen'),
             'email', case when public.is_admin() then p.email end,
-            'messages', coalesce((select jsonb_agg(jsonb_build_object('who', m.who, 'body', m.body, 'link', m.link, 'created_at', m.created_at,
+            'messages', coalesce((select jsonb_agg(jsonb_build_object('who', m.who, 'body', m.body, 'files', m.files, 'link', m.link, 'created_at', m.created_at,
                     'name', case when m.who = 'staff' then (select full_name from public.profiles where id = m.user_id) end) order by m.created_at, m.id)
                 from public.feedback_messages m where m.feedback_id = f.id), '[]'::jsonb)) order by (f.status = 'új') desc, f.created_at desc)
         from (select * from public.feedback where not p_open or status = 'új' order by (status = 'új') desc, created_at desc limit 100) f
@@ -1924,7 +1984,8 @@ begin
 end $$;
 
 -- valasz egy keresre. p_staff: kezelokent valaszol; p_learn: roviden mirol szol, ha az AI legkozelebb hasznalhatja a valaszt
-create or replace function public.support_reply(p_id uuid, p_body text, p_staff boolean default false, p_learn text default null) returns void
+drop function if exists public.support_reply(uuid, text, boolean, text);
+create or replace function public.support_reply(p_id uuid, p_body text, p_staff boolean default false, p_learn text default null, p_files jsonb default '[]') returns void
 language plpgsql security definer set search_path = public as $$
 declare f public.feedback; b text := btrim(coalesce(p_body, ''), E' \n\r\t'); q text := btrim(coalesce(p_learn, ''));
 begin
@@ -1937,7 +1998,8 @@ begin
         raise exception 'Ma már sok üzenetet írtál. Holnap folytathatod.';
     end if;
     if q <> '' and p_staff and length(q) not between 3 and 200 then raise exception 'A kérdés 3–200 karakter legyen.'; end if;
-    insert into public.feedback_messages (feedback_id, user_id, who, body) values (f.id, auth.uid(), case when p_staff then 'staff' else 'user' end, b);
+    insert into public.feedback_messages (feedback_id, user_id, who, body, files)
+        values (f.id, auth.uid(), case when p_staff then 'staff' else 'user' end, b, public.support_files(p_files, auth.uid()));
     update public.feedback set status = case when p_staff then 'megválaszolva' else 'új' end,
         ai_state = case when ai_state = 'keres' then 'továbbadta' else ai_state end where id = f.id;
     if p_staff and q <> '' then insert into public.support_kb (question, answer) values (q, b); end if;
@@ -2005,11 +2067,11 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 revoke all on function public.is_support(), public.support_kick(), public.support_event(), public.feedback_before(), public.support_state(),
-    public.support_forum_mail(boolean), public.support_list(boolean), public.support_reply(uuid, text, boolean, text), public.support_close(uuid, text),
+    public.support_forum_mail(boolean), public.support_list(boolean), public.support_reply(uuid, text, boolean, text, jsonb), public.support_close(uuid, text),
     public.support_agents_list(), public.support_agent_set(text, boolean), public.support_kb_list(uuid), public.support_claim(int),
     public.support_people(uuid) from public, anon, authenticated;
 grant execute on function public.is_support(), public.support_state(), public.support_forum_mail(boolean), public.support_list(boolean),
-    public.support_reply(uuid, text, boolean, text), public.support_close(uuid, text), public.support_agents_list(),
+    public.support_reply(uuid, text, boolean, text, jsonb), public.support_close(uuid, text), public.support_agents_list(),
     public.support_agent_set(text, boolean), public.support_kb_list(uuid) to authenticated;
 grant execute on function public.support_claim(int), public.support_people(uuid) to service_role;
 
@@ -2018,4 +2080,6 @@ select cron.schedule('londinium-ugyfelszolgalat', '*/2 * * * *', $job$
     select public.support_kick() from public.support_config c
     where c.last_run is null or (not c.mail_ready and c.last_run < now() - interval '1 hour') or exists (select 1 from public.support_events where done_at is null and next_at <= now() and tries < 5)
 $job$);
+-- naponta egyszer akkor is lefut, ha nincs uj keres: a gazdatlan csatolmanyok torlese miatt
+select cron.schedule('londinium-csatolmany-takaritas', '17 3 * * *', $job$ select public.support_kick() $job$);
 notify pgrst, 'reload schema';
