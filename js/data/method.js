@@ -28,10 +28,10 @@ export const CHAPTERS = [
         ['d4', 'Tagadni akarsz? A segédige mögé beteszel egyetlen szót. {I have not cooked.}'],
     ] },
     { title: 'Have vagy was?', lines: [
-        ['h1', 'És mikor melyik múlt idő kell? Egyetlen kérdés dönt: van most eredménye?'],
+        ['h1', 'És mikor melyik múlt idő kell? Kezdd egyetlen kérdéssel: van most eredménye?'],
         ['h2', '{I have cooked.} Megfőztem, itt a vacsora. Van eredménye, tehát {have.}'],
         ['h3', '{I was a child.} Gyerek voltam. Egyszer volt, elmúlt, tehát {was.}'],
-        ['h4', '{I cooked yesterday.} Tegnap főztem. Ez is csak elmeséli, mi történt, ezért nincs benne {have.}'],
+        ['h4', '{I cooked yesterday.} Tegnap főztem. A vacsora talán még ott van a hűtőben, mégis sima múlt. Miért? Mert kimondtam, mikor volt. Ha megmondod, mikor történt, mindig sima múlt kell, nem {have.}'],
         ['h5', 'Sok tankönyv az angol gyerekeknek írt szabályt fordítja le magyarra. Mi abból indulunk ki, ahogy te gondolkodsz. Nem szabályt magolsz, csak felteszel magadnak egy kérdést.'],
     ] },
     { title: 'A nevek', lines: [
