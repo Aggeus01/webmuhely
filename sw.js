@@ -1,5 +1,5 @@
 // Service worker: offline is megnyilik (a sajat fajlokat elmenti), es fogadja a napi emlekeztetot.
-const CACHE = 'lp-v160';
+const CACHE = 'lp-v161';
 const OWN = ['./', 'index.html', 'css/app.css', 'css/travel.css', 'css/quick.css', 'css/londinium.css', 'fonts/open-sans-normal.woff2', 'fonts/open-sans-ext-normal.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/logo-96.png'];
 
 // a kulso stiluslapok es betuk (rogzitett verziok): net nelkul is rendesen nezzen ki az oldal
@@ -66,13 +66,14 @@ self.addEventListener('push', (e) => {
     try { m = e.data.json(); } catch (err) { /* ures uzenet */ }
     e.waitUntil(self.registration.showNotification(m.title || 'Jöhet a mai angol?', {
         body: m.body || 'Koppints a mai feladatodért.', icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', tag: 'lp-napi', lang: 'hu',
+        actions: [{ action: 'quick', title: 'Csak 5 percem van' }],
     }));
 });
 
-// koppintasra a mai feladat nyilik meg (#/ma), a mar nyitott ablakban, ha van
+// koppintasra a mai feladat nyilik meg (#/ma), a gombra egy 5 perces kor; a mar nyitott ablakban, ha van
 self.addEventListener('notificationclick', (e) => {
     e.notification.close();
-    const url = new URL('./#/ma', self.registration.scope).href;
+    const url = new URL(e.action === 'quick' ? './#/quick/5' : './#/ma', self.registration.scope).href;
     e.waitUntil((async () => {
         const open = (await self.clients.matchAll({ type: 'window' }))[0];
         if (!open) return self.clients.openWindow(url);

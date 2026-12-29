@@ -4,18 +4,19 @@ import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { thread, ticketCode, When } from '../supportui.js';
+import { attachField, attachList, attachListen, attachShow, attachUpload } from '../attach.js';
 
 const STATUS = { 'új': ['válaszra vár', 'text-bg-danger'], 'megválaszolva': ['megválaszolva', 'text-bg-info'], 'kész': ['lezárva', 'text-bg-success'] };
 let onlyOpen = true;
 
-function Card(f) {
+function Card(f, canAttach) {
     const [label, cls] = STATUS[f.status] || STATUS['új'];
     return `<article class="lp-box lp-sup" data-id="${esc(f.id)}">
         <div class="d-flex flex-wrap gap-2 align-items-center"><span class="badge ${cls}">${label}</span>${ticketCode(f) ? `<b class="lp-sup-no">${ticketCode(f)}</b>` : ''}<b>${esc(f.name)}</b>${f.email ? `<span class="small text-muted">${esc(f.email)}</span>` : ''}
             <span class="small text-muted">${esc(When(f.created_at))} · ${esc(f.kind)}${f.page ? ` · ${esc(f.page)}` : ''}</span></div>
-        <div class="lp-sup-t">${esc(f.message)}</div>${thread(f.messages, f.name)}
+        <div class="lp-sup-t">${esc(f.message)}</div>${attachList(f.files)}${thread(f.messages, f.name)}
         ${f.ai_state === 'keres' ? '<div class="lp-sup-wait">Az AI segítő most nézi.</div>' : ''}
-        <form class="mt-3" data-reply><textarea class="form-control" rows="3" maxlength="4000" required aria-label="Válasz" placeholder="Válasz ${esc(f.name)} részére"></textarea>
+        <form class="mt-3" data-reply><textarea class="form-control" rows="3" maxlength="4000" required aria-label="Válasz" placeholder="Válasz ${esc(f.name)} részére"></textarea>${attachField(canAttach)}
             <label class="small d-flex gap-2 align-items-center mt-2"><input type="checkbox" class="form-check-input m-0" data-learn> Hasonló kérdésre legközelebb az AI is ezt válaszolhatja</label>
             <div data-q hidden><input class="form-control form-control-sm mt-2" maxlength="200" aria-label="A kérdés röviden" placeholder="A kérdés röviden, név és személyes adat nélkül"></div>
             <div class="d-flex flex-wrap gap-2 mt-2"><button class="btn btn-lp btn-sm">Válasz küldése</button><button type="button" class="btn btn-sm btn-outline-secondary" data-st="${f.status === 'kész' ? 'új' : 'kész'}">${f.status === 'kész' ? 'Újranyitom' : 'Lezárom válasz nélkül'}</button></div></form></article>`;
@@ -48,15 +49,20 @@ export async function viewSupport(main) {
     const run = async (btn, work, done) => { btn.disabled = true; try { await work(); if (done) toast(done, 3000); await again(); } catch (e) { toast(e.message, 5000); btn.disabled = false; } };
     main.innerHTML = `<div class="lp-page" style="max-width:860px"><div class="lp-section-title">Beérkezett kérések</div>${store.isDemo() ? '' : Notice(state)}
         <div class="lp-forum-tabs"><button class="lp-forum-tab" aria-pressed="${onlyOpen}" data-tab="1">Válaszra vár</button><button class="lp-forum-tab" aria-pressed="${!onlyOpen}" data-tab="">Mind</button></div>
-        <div id="lp_s_list">${list.map(Card).join('') || `<div class="lp-box text-muted">${onlyOpen ? 'Most semmi nem vár válaszra.' : 'Még nem jött üzenet.'}</div>`}</div>${agents ? Admin(agents, kb) : ''}</div>`;
+        <div id="lp_s_list">${list.map(f => Card(f, state?.files)).join('') || `<div class="lp-box text-muted">${onlyOpen ? 'Most semmi nem vár válaszra.' : 'Még nem jött üzenet.'}</div>`}</div>${agents ? Admin(agents, kb) : ''}</div>`;
     main.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { onlyOpen = !!b.dataset.tab; again(); }));
 
     const box = document.getElementById('lp_s_list');
+    attachListen(box);
+    attachShow(box);
     box.addEventListener('change', (e) => { if (e.target.matches('[data-learn]')) { const q = e.target.closest('form').querySelector('[data-q]'); q.hidden = !e.target.checked; q.firstElementChild.required = e.target.checked; } });
     box.addEventListener('submit', (e) => {
         e.preventDefault();
         const f = e.target, learn = f.querySelector('[data-learn]').checked ? f.querySelector('[data-q] input').value : null;
-        run(f.querySelector('.btn-lp'), () => store.supportCall('support_reply', { p_id: f.closest('[data-id]').dataset.id, p_body: f.querySelector('textarea').value, p_staff: true, p_learn: learn }),
+        run(f.querySelector('.btn-lp'), async () => {
+            const files = await attachUpload(f);
+            await store.supportCall('support_reply', { p_id: f.closest('[data-id]').dataset.id, p_body: f.querySelector('textarea').value, p_staff: true, p_learn: learn, ...(files.length ? { p_files: files } : {}) });
+        },
             state?.mail ? 'Elküldtük, levélben is megkapja.' : 'Elküldtük, az oldalon látja.');
     });
     box.addEventListener('click', (e) => { const b = e.target.closest('[data-st]'); if (b) run(b, () => store.feedbackSetStatus(b.closest('[data-id]').dataset.id, b.dataset.st)); });

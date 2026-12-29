@@ -41,6 +41,7 @@ export const HELP = [
     // forum
     ['Ki látja, amit a fórumra írok?', 'Minden belépett tanuló, de csak a beceneveddel. A teljes nevedet és az e-mail címedet a többiek nem látják. Amit a Kapcsolat oldalon írsz, azt csak mi látjuk.'],
     ['Valaki sértőt írt a fórumon', 'A bejegyzés alatt a „Jelentem” gombbal szólhatsz, az admin megnézi. Az „Elrejtem az írásait” gombbal magad elől el is tüntetheted.'],
+    ['Csatolhatok képet vagy fájlt a hibabejelentéshez?', 'Igen. A Kapcsolat oldalon (#/contact) az üzenet alatt a „Kép vagy fájl csatolása” gombbal képet, PDF-et, Word- vagy szövegfájlt küldhetsz, telefonon a „Fotózok” gombbal rögtön le is fényképezheted a hibát. Egyszerre legfeljebb 5 fájl mehet, egyenként 10 MB-ig. Csak te és mi látjuk.'],
     ['Mi az a LON-kezdetű azonosító a levélben?', 'Az üzeneted száma, például LON-1001. A Kapcsolat oldalon (#/contact) az üzeneteid mellett is ott van. Ha ugyanarról írsz újra, elég erre hivatkoznod.'],
     ['Nem kérek levelet a fórumról', 'A Kapcsolat oldal alján (#/contact) kikapcsolhatod.'],
 ];
