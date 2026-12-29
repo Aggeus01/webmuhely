@@ -95,7 +95,7 @@ test('a tanár minden levél minden soráról beszél, és van elég gyakorlófe
         assert.ok(list.every(o => !/undefined/.test(o.join())), item[1]);
     }
     assert.ok(INTRO.every(s => s.say.length));
-    assert.equal(Object.keys(LETTER_TALKS()).length, LETTER_TYPES.length + 2);
+    assert.equal(Object.keys(LETTER_TALKS()).length, LETTER_TYPES.length + 3);
 });
 
 test('a tanár minden sornál megmutatja, miből lett, vagy kimondja, hogy ez a mi mondatunk', async () => {
@@ -124,4 +124,24 @@ test('megfejtés: minden fajtához legalább 15 szöveg van, és a megszólítá
     for (const r of [...SHORT, ...LONG]) assert.ok(r.sentences.some(s => /\[/.test(s)), r.id);
     for (const r of LONG) assert.ok(!/\[/.test(r.sentences[r.extra]), r.sentences[r.extra]);
     assert.equal(new Set(all.map(r => r.type + r.id)).size, all.length);
+});
+
+test('összekötés: a kötőszók a megfelelő hangnemből valók, és minden kapcsolatra van több mondatpár', async () => {
+    const { RELATIONS, PAIRS, LETTER_LINKS, CONNECT_TALK, linkedLines, joined } = await import('../js/data/letterkit/connect.js');
+    for (const type of LETTER_TYPES) {
+        const tone = type.who === 'friend' ? 'friend' : 'formal', links = Object.entries(LETTER_LINKS[type.id]), ids = type.lines.map(l => l[0]);
+        assert.ok(links.length >= 2 && links.length <= 4, type.id);
+        for (const [id, [relation, word, why]] of links) assert.ok(ids.indexOf(id) > 0 && RELATIONS[relation][tone].includes(word) && why, `${type.id}: ${id}`);
+        assert.deepEqual(links.map(l => l[0]), ids.filter(id => LETTER_LINKS[type.id][id]), type.id);
+        assert.equal(linkedLines(type.id, type.lines).filter((l, k) => l[1] !== type.lines[k][1]).length, links.length);
+    }
+    for (const id of Object.keys(RELATIONS)) assert.ok(PAIRS.filter(p => p[0] === id).length >= 2, id);
+    for (const [relation, tone, , , why, word] of PAIRS) assert.ok(why && (!word || RELATIONS[relation][tone].includes(word)));
+    for (const s of CONNECT_TALK) assert.ok(!s.at || s.at.length === s.say.length, s.h);
+    assert.equal(joined('because', 'I am happy.', 'The sun is shining.'), 'I am happy because the sun is shining.');
+    assert.equal(joined('However,', 'I called.', 'Nobody answered.'), 'I called. However, nobody answered.');
+});
+
+test('regarding with: a hiba okát mondja meg', () => {
+    assert.match(sentenceMistake('I would be grateful for your help regarding with this matter.', 'I would be grateful for your help regarding this matter.'), /regarding már/);
 });

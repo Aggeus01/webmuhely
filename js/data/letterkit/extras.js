@@ -4,6 +4,8 @@ export const EXTRA_GROUPS = [
     { name: 'Kérés és sürgetés', items: [
         { id: 'solved', en: 'I would be grateful if [the problem] could be [solved as soon as possible].', hu: 'Hálás lennék, ha a problémát minél előbb megoldanák.', tag: '2-es if, szenvedő',
             why: 'Mindegy, ki oldja meg, csak oldják meg. Ezért szenvedő: could be, és utána a harmadik alak.', more: ['I would be grateful if [the room] could be [cleaned before Friday].', 'Hálás lennék, ha a szobát péntek előtt kitakarítanák.'] },
+        { id: 'regarding', en: 'I would be grateful for [your help] regarding [this matter].', hu: 'Hálás lennék a segítségükért ebben az ügyben.', tag: 'udvarias kérés, regarding',
+            why: 'A regarding már magában azt jelenti: valamivel kapcsolatban. Ezért nem kell utána with. Ha with is van, akkor így mondjuk: with regard to.', more: ['I would be grateful for [any information] regarding [the course].', 'Hálás lennék bármilyen információért a tanfolyammal kapcsolatban.'] },
         { id: 'refund', en: 'Could you please give me [a refund]?', hu: 'Vissza tudnák adni a pénzemet?', tag: 'udvarias kérés',
             why: 'A could a can udvarias változata. A refund egy darab dolog, ezért kell elé az a. Helyette állhat csere vagy engedmény is.', more: ['Could you please give me [a replacement]?', 'Tudnának adni egy cseredarabot?'] },
         { id: 'refunded', en: 'Could you please tell me when [the money] will be [refunded]?', hu: 'Meg tudnák mondani, mikor kapom vissza a pénzt?', tag: 'szenvedő, jövő', gram: 'embq',

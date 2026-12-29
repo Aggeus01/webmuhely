@@ -60,6 +60,19 @@ export const MIXED = [
     ['news', 'You have just come back from a trip to Scotland. Write to your friend Tom and [tell him about] the best day.', 'Veled történt valami, és elmeséled.'],
     ['news', 'You saw a famous actor in a café yesterday. Write to your friend Tom and [describe what happened].', 'Nem kérsz és nem hívsz, csak mesélsz.'],
     ['news', '[You have started a new job]. Your friend Tom would like to know [what it is like]. Write to him.', 'A te új munkádról van szó, és azt meséled el, milyen.'],
+    ['complaint', 'You bought running shoes from a sports shop to get fit. After two weeks they [fell apart]. Write to the shop and [ask for a new pair].', 'Rossz volt, amiért fizettél, és cserét vársz.'],
+    ['complaint', 'You pay a company to collect your recycling every Friday, but they [have not come] for a month. Write to the company and [say how you feel about this].', 'Fizetsz érte, és nem kapod meg. A véleményedet kérik, ez panasz.'],
+    ['help', 'You have a doctor’s appointment on Monday, but you [cannot find the letter] with the time on it. Write to the clinic and [ask what you should do].', 'Senki sem rontott el semmit, te akadtál el.'],
+    ['help', 'You found an injured bird near your house and you [do not know what to do]. Write to an animal centre, explain the situation and [ask for help].', 'Nem tudod, mit tegyél, és segítséget kérsz.'],
+    ['info', 'A group in your town cleans the river every spring. You [would like to know more]. Write to them and [ask when they meet and who can join].', 'Még nem jelentkezel, csak kérdezel.'],
+    ['info', 'You want to do more exercise and a new gym has opened near you. Write to the gym and [ask about the classes and the prices].', 'Még nem döntöttél, előbb a részletek kellenek.'],
+    ['apply', 'A national park is [looking for people] to work with visitors in the summer. You love nature. Write to the park, [describe your experience] and say why you want the job.', 'Embert keresnek, és te magadat ajánlod.'],
+    ['thanks', 'You were in hospital for a week, and Ms Clark, a nurse, [was very kind] to you. Write to Ms Clark and [say how much this meant to you].', 'Jót tettek veled, és ezt köszönöd meg.'],
+    ['sorry', 'You [did not go] to your appointment with Mr Hill, your dentist, because you had forgotten about it. Write to Mr Hill and [explain what happened].', 'Te hibáztál, ezért bocsánatot kérsz és megmagyarázod.'],
+    ['invite', 'Your town is planting trees on Saturday, and you [do not want to go alone]. Write to your friend Tom, tell him about it and [ask him to come with you].', 'Azt szeretnéd, hogy ő is ott legyen.'],
+    ['cancel', 'You planned to go cycling with your friend Tom on Sunday, but you [have hurt your knee]. Write to Tom and [suggest another day].', 'Megbeszéltétek, de nem tudsz menni, ezért más napot ajánlasz.'],
+    ['advice', 'Your friend Tom [is always tired] and he sleeps only five hours a night. Write to Tom and [tell him what you would do].', 'Neki van gondja, és te mondod meg, mit tennél a helyében.'],
+    ['news', 'You spent a week on a farm where everything is recycled. Your friend Tom [wants to hear about it]. Write to Tom and [tell him what you did there].', 'Tom az élményeidre kíváncsi, ezért mesélsz.'],
 ].map(([type, text, why]) => ({ type, text, why }));
 
 // ---------- a tanár négy szövegen mutatja meg mind az öt lépést ----------

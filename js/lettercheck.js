@@ -6,6 +6,7 @@ const Words = (text) => Clean(text).toLowerCase().replace(/[.,!?;:]/g, '').split
 const TYPICAL = [
     [/\b(what|who) i (bought|saw|booked|ordered)\b/, /\bi (bought|saw|booked|ordered)\b/, 'A what itt nem jó: az azt jelenti, hogy „amit”, ha nincs előtte tárgy. Itt ott van, ezért which, vagy elhagyod.'],
     [/\bconnection (?!with)/, /connection with/, 'Kapcsolatban valamivel: a -val, -vel itt with. Ezért in connection with.'],
+    [/\bregarding (with|to)\b/, /\bregarding\b/, 'A regarding már azt jelenti: valamivel kapcsolatban. Ezért utána nem kell sem with, sem to.'],
     [/\bif (i|you) would\b/, /\bif (i|you)\b/, 'Az if mellé nem kerül would. Ott csak hátralépünk az időben.'],
     [/\bif i knew\b/, /if i had known/, 'Ez már megtörtént, nem változtatsz rajta. Ezért kettőt lépsz hátra: had known.'],
     [/\bif i (have|had) (know|knew)\b/, /if i had known/, 'A had a harmadik alakot kéri: know, knew, known.'],

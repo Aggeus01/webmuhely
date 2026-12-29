@@ -12,7 +12,7 @@ import { sourceHtml, spineHtml } from './letterkit_source.js';
 
 const W = 260, H = 226, REST = 172, ROOM = `<rect width="${W}" height="${H}" fill="#fff"/><rect y="${H - 26}" width="${W}" height="26" fill="#8d1029"/>`;
 const Said = (seg) => `<span data-said="${esc(Plain(seg.text))}">${esc(seg.text).replace(/\{([^}]*)\}/g, '<b lang="en">$1</b>')}</span>`;
-const pairsHtml = (pairs) => `<section class="lk-paper"><table class="lk-pairs"><thead><tr><th>Hivatalos</th><th>Baráti</th></tr></thead><tbody lang="en">${pairs.map(p => `<tr>${p.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`;
+const pairsHtml = (pairs, heads = ['Hivatalos', 'Baráti'], now = null) => `<section class="lk-paper"><table class="lk-pairs lk-cols${heads.length}"><thead><tr>${heads.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody lang="en">${pairs.map((p, k) => `<tr class="${k === now ? 'now' : ''}">${p.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`;
 
 // steps: js/data/letterkit/talk.js; voice: a hang mappája; end: az utolsó gomb felirata
 export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
@@ -46,7 +46,7 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
         const step = steps[k], at = step.at?.[part] ?? null, on = step.at ? (at === null ? [] : [at]) : step.from || [];
         const OnPhone = (html) => { box.querySelector('.lk-row')?.remove(); $('.lk-say h2').insertAdjacentHTML('afterend', `<div class="lk-row">${html}</div>`); };     // telefonon a levél lejjebb van, ezért a lényeg ide is kell
         paper.classList.toggle('lk-doubled', !!(step.pairs || step.spine || step.facts));
-        if (step.pairs) { paper.innerHTML = pairsHtml(step.pairs); OnPhone(paper.innerHTML); return; }
+        if (step.pairs) { paper.innerHTML = pairsHtml(step.pairs, step.heads, at); OnPhone(paper.innerHTML); return; }
         // a fontos szavak ott látszanak, ahol már megkerestük őket
         const found = step.hunt && mode ? step.at.slice(0, part + 1) : step.before && !step.hunt ? (on.length ? on : []) : true;
         const source = step.task ? sourceHtml(step.task, { on, marked: found }) : '';
