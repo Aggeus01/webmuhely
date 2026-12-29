@@ -8,6 +8,7 @@ import { orderMistake } from './gramsum_order.js';
 import { RETRY_LINES, STOP_LINES } from './gramsum_stops.js';
 import { futureOrder, futurePick } from './gramsum_future.js';
 import { spanOrder, spanPick } from './gramsum_span.js';
+import { WORD_LINES } from './gramsum_words.js';
 import { signTask } from './gramsum_signs.js';
 import { MORE } from './gramsum_more.js';
 import { makeFresh, markSeen, pickFresh } from '../freshtasks.js';
@@ -15,7 +16,7 @@ import { randomItem, shuffle } from '../util.js';
 
 // Egy feladat another() fuggvenye ugyanarrol a szabalyrol ad masik mondatot: hiba utan azzal probalkozhat ujra a diak.
 // minden, amit a tanar a megalloknal mond; a hang mappaja: sum-megallo
-export const COACH_LINES = [...STOP_LINES, ...RETRY_LINES, ...MISTAKE_LINES];
+export const COACH_LINES = [...STOP_LINES, ...RETRY_LINES, ...MISTAKE_LINES, ...WORD_LINES];
 
 const MAX_PART = 5, MAX_PICKS = 3, MAX_WORDS = 11;
 // egy ful reszei nevvel egyutt (kulon is valaszthatok): hany cella utan alljon meg a tanar. A harom idos soroknal harmasaval, a csoportoknal csoportonkent (a hosszut ketteosztva).

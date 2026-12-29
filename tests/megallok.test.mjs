@@ -141,3 +141,20 @@ test('amit a tanár angolul kimond, a nagy táblán is megjelenik, a hang szöve
         assert.equal(Keys(true), Keys(false), w.key);
     }
 });
+
+test('a szavakra csak néhány résznél emlékeztet, mindig más mondattal', async () => {
+    const { WORD_LINES, WORD_TIPS } = await import('../js/data/gramsum_words.js');
+    const { COACH_LINES } = await import('../js/data/gramsum_practice.js');
+    const starts = TABLES.flatMap(tb => { const walk = walkOf(tb); return partsOf(tb, walk).map(p => walk[p.from].key); }), keys = Object.keys(WORD_TIPS);
+    for (const key of keys) assert.ok(starts.includes(key), key);
+    assert.ok(keys.length < starts.length / 3);
+    assert.equal(new Set(WORD_LINES).size, keys.length + 1);
+    assert.deepEqual(COACH_LINES.slice(-WORD_LINES.length), WORD_LINES);
+});
+
+test('a szavak szintje a diák szintje, és a célja is, ha az magasabb', async () => {
+    const { wordLevels } = await import('../js/goal.js');
+    assert.deepEqual(wordLevels({ level: 'A2' }), ['A2']);
+    assert.deepEqual(wordLevels({ level: 'A2', goal: { plans: true, level: 'B2' } }), ['A2', 'B2']);
+    assert.deepEqual(wordLevels({ level: 'B2', goal: { plans: true, level: 'B2' } }), ['B2']);
+});
