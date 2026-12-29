@@ -5,7 +5,7 @@ const MALE = /male|man\b|george|ryan|thomas|daniel|oliver|arthur|alfie|guy|david
 
 export const ACCENTS = { GB: 'Brit', US: 'Amerikai' };
 
-export function voicesFor(accent) {
+function voicesFor(accent) {
     if (!('speechSynthesis' in window)) return [];
     const re = accent === 'US' ? /en[-_]US/i : /en[-_]GB/i;
     // a termeszetesebb hangok elore (Edge „Natural”, Android/Chrome Google)

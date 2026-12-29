@@ -238,3 +238,9 @@ export function initAi() {
 }
 
 export function setAiVisible(on) { document.getElementById('ai_btn').style.display = on ? '' : 'none'; if (!on) Panel().classList.remove('on'); requestAnimationFrame(placeHelp); }
+
+// jatek kozben az AI segito nem latszik; utana csak annak jon vissza, akinek az admin engedi
+export function setAiAllowed(on) {
+    const { app, mine } = store.settingsNow();
+    setAiVisible(on && featureOn('ai', store.currentUser(), app, mine));
+}

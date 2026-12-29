@@ -4,6 +4,7 @@ import * as store from '../store.js';
 import { esc, toast, norm, speak, listen, canListen } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { makeSentence, TOPICS, LEVEL_INFO, LEVEL_CODES } from '../data/sentgen.js';
+import { readJson, shuffle } from '../util.js';
 
 const MODES = [['order', 'Rakd sorba', 'fa-arrows-left-right'], ['dictation', 'Hallás után', 'fa-headphones'], ['speak', 'Mondd ki', 'fa-microphone']];
 const LV = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
@@ -11,14 +12,13 @@ const STATS_KEY = 'lp_drill_stats';
 let INST = 0; // csak a legutobb megnyitott gyakorlo figyeli a billentyuzetet
 
 function Stats() {
-    let s; try { s = JSON.parse(localStorage.getItem(STATS_KEY)) || {}; } catch (e) { s = {}; }
+    const s = readJson(STATS_KEY) || {};
     const today = new Date().toISOString().slice(0, 10);
     if (s.day !== today) { s.day = today; s.today = 0; s.todayOk = 0; }
     return Object.assign({ total: 0, ok: 0, streak: 0, best: 0, today: 0, todayOk: 0 }, s);
 }
 const SaveStats = s => localStorage.setItem(STATS_KEY, JSON.stringify(s));
 
-const Shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const Words = t => norm(t).replace(/[.,!?]/g, ' ').split(/\s+/).filter(Boolean);
 const Same = (a, b) => a.length === b.length && a.every((w, i) => w === b[i]);
 
@@ -76,7 +76,7 @@ export async function viewDrill(main, topicArg) {
         built = [];
         // a mondatkezdo nagybetu elarulna a sorrendet: kisbetuvel mutatjuk (kiveve I es a nevek)
         const starts = cur.starts || [0];
-        pool = Shuffle(cur.tiles.map((w, i) => ({ w: starts.includes(i) && !/^(I|I'm|I'd|I've|Anna|Tom|London)[.,?]?$/.test(w) && !/^I /.test(w) ? w.charAt(0).toLowerCase() + w.slice(1) : w, id: i })));
+        pool = shuffle(cur.tiles.map((w, i) => ({ w: starts.includes(i) && !/^(I|I'm|I'd|I've|Anna|Tom|London)[.,?]?$/.test(w) && !/^I /.test(w) ? w.charAt(0).toLowerCase() + w.slice(1) : w, id: i })));
         // ha veletlenul eppen jo sorrendben jott, keverjuk ujra
         if (pool.length > 2 && pool.every((t, i) => t.id === i)) pool.reverse();
         const box = document.getElementById('lp_drill');

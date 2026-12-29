@@ -39,21 +39,27 @@ async function konyvek() {
 // ---------- cserék a weboldal moduljainak másolatán: [fájl, [[mit, mire], ...]] ----------
 const TELJES = { 'js/help.js': 'help.js', 'js/reminder.js': 'reminder.js', 'js/data/books/load.js': 'load.js' };
 const CSERE = {
-    'js/store.js': [
-        ["import('../lib/supabase.js')", "import('@supabase/supabase-js')"],
+    'js/store.js': [[null, "export { syncNow, reloadProfile, clearLocal } from './store/core.js';"]],
+    'js/store/core.js': [
+        ["import('../../lib/supabase.js')", "import('@supabase/supabase-js')"],
         ['function RedirectUrl() { return location.origin + location.pathname; }', `function RedirectUrl() { return '${WEB}'; }`],
-        ["import { aiLocked, FAIR_MSG } from './fairplay.js';", "import { aiLocked, FAIR_MSG } from './fairplay.js';\nimport * as sor from '#sor';"],
         ['async function LoadProfile() {\n    const { data: u } = await sb.auth.getUser();', 'async function LoadProfile0() {\n    const { data: u, error: ue } = await sb.auth.getUser();\n    if (ue && sor.halozati(ue)) throw ue;'],
         ['    const { data } = await sb.auth.getSession();', '    if (!navigator.onLine && sor.profil() && localStorage.getItem(SessionKey())) { me = sor.profil(); return me; }\n    const { data } = await sb.auth.getSession();'],
         ['    if (data.session) await LoadProfile();\n    if (me) DailyOpen();', '    if (data.session || localStorage.getItem(SessionKey())) await LoadProfile();\n    if (me) DailyOpen();'],
         ['async function Select(', 'async function Select0('],
         ['async function Insert(', 'async function Insert0('],
         ['async function Update(', 'async function Update0('],
-        ['async function ProgressWrite(', 'async function ProgressWrite0('],
-        ['export async function loadSettings(', 'async function loadSettings0('],
-        ["'Megnyitotta az oldalt'", "'Megnyitotta az appot'"],
-        [null, fs.readFileSync(i('www/csere/store-vege.js'), 'utf8')],
+        [null, fs.readFileSync(i('www/csere/store-core.js'), 'utf8')],
     ],
+    'js/store/learning.js': [
+        ['async function ProgressWrite(', 'async function ProgressWrite0('],
+        [null, fs.readFileSync(i('www/csere/store-learning.js'), 'utf8')],
+    ],
+    'js/store/settings.js': [
+        ['export async function loadSettings(', 'async function loadSettings0('],
+        [null, fs.readFileSync(i('www/csere/store-settings.js'), 'utf8')],
+    ],
+    'js/store/log.js': [["'Megnyitotta az oldalt'", "'Megnyitotta az appot'"]],
     // az app mindig saját telefonon fut: az admin „app” kiléptetési ideje érvényes rá
     'js/idle.js': [["const inApp = () => matchMedia('(display-mode: standalone)').matches;", 'const inApp = () => true;']],
     'js/views/books.js': [
@@ -124,12 +130,12 @@ await build({
 });
 await build({ entryPoints: [i('www/hid.js')], outdir: KI, minify: true, charset: 'utf8', target: ['chrome89'], logLevel: 'warning' });
 await build({
-    stdin: { contents: ['app', 'plus', 'escape', 'travel', 'quick', 'examfit', 'blocks', 'method', 'forum'].map(n => `@import "${o('css', n + '.css')}";`).concat(['bor', 'app'].map(n => `@import "${i('www', n + '.css')}";`)).join('\n'), resolveDir: ITT, loader: 'css' },
+    stdin: { contents: ['app', 'exam', 'teacher', 'home', 'reels', 'library', 'grammar', 'words', 'plus', 'escape', 'travel', 'quick', 'examfit', 'blocks', 'method', 'forum', 'admin'].map(n => `@import "${o('css', n + '.css')}";`).concat(['bor', 'app'].map(n => `@import "${i('www', n + '.css')}";`)).join('\n'), resolveDir: ITT, loader: 'css' },
     outfile: path.join(KI, 'app.css'), bundle: true, minify: true, charset: 'utf8', target: ['chrome89'], external: ['font/*'], logLevel: 'warning',
 });
 // a közös részek (szókártya, AI segítő) gombjai a weboldal keretéből: újat az app keretébe is fel kell venni
 for (const [, x] of fs.readFileSync(o('index.html'), 'utf8').matchAll(/id="((?:lp_word|ai_)\w*)"/g)) if (!fs.readFileSync(i('www/index.html'), 'utf8').includes(`id="${x}"`)) hibak.push(`#${x}: a weboldal keretében van, az appéban nincs (mobil/www/index.html)`);
-for (const f of ['js/store.js', ...Object.keys(TELJES), 'js/views/books.js', 'js/teacher.js', 'js/views/method.js']) if (!hasznalt.has(f)) hibak.push(`${f}: nem került az appba, pedig csere tartozik hozzá`);
+for (const f of ['js/store.js', 'js/store/core.js', 'js/store/learning.js', 'js/store/settings.js', 'js/store/log.js', ...Object.keys(TELJES), 'js/views/books.js', 'js/teacher.js', 'js/views/method.js']) if (!hasznalt.has(f)) hibak.push(`${f}: nem került az appba, pedig csere tartozik hozzá`);
 for (const r of utvonalak()) hibak.push(`Az oldalon van, az appban nincs: ${r} (mobil/www/utak.js)`);
 if (hibak.length) { console.error('HIBA:\n' + hibak.join('\n')); process.exit(1); }
 

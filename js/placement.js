@@ -6,11 +6,10 @@ import * as store from './store.js';
 import { esc, levelBadge } from './ui.js';
 import { STEPS, stepById } from './data/course.js';
 import { nextBasics } from './data/basics.js';
+import { readJson, writeJson } from './util.js';
 
 const ASKED_KEY = 'lp_placement_asked';
 const KEEP = 8;
-const Read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
-const Write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* tele a tarhely */ } };
 
 export const placements = (user) => user?.placement || [];
 export const lastPlacement = (user) => placements(user)[0] || null;
@@ -26,8 +25,8 @@ export const choosePath = (user, path) => {
 };
 
 // a feltett kerdesek, hogy a kovetkezo felmeres masokkal kezdjen
-export const askedBefore = () => Read(ASKED_KEY) || [];
-export const rememberAsked = (answers) => Write(ASKED_KEY, answers.map(a => a.q.q));
+export const askedBefore = () => readJson(ASKED_KEY) || [];
+export const rememberAsked = (answers) => writeJson(ASKED_KEY, answers.map(a => a.q.q));
 
 // ---------- mi jon ezutan, es hol tart ----------
 const Done = (course, id) => (course[id] || 0) >= 100;

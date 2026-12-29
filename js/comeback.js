@@ -4,12 +4,13 @@
 import * as store from './store.js';
 import { featureOn } from './features.js';
 import { previewRound } from './quickround.js';
+import { readJson } from './util.js';
 
 const AI_KEY = 'lp_biztato_ai';     // { uid, level, day, items: [[cim, szoveg]] }
 const AI_DAYS = 3, AI_COUNT = 6, WAIT_MS = 25000;
 
 const Allowed = (id) => { const { app, mine } = store.settingsNow(); return featureOn(id, store.currentUser(), app, mine); };
-const Read = () => { try { return JSON.parse(localStorage.getItem(AI_KEY)); } catch (e) { return null; } };
+const Read = () => readJson(AI_KEY);
 
 // a kovetkezo kor tartalma: { topic, words, lesson }, vagy null, ha az 5 perces kor nem erheto el
 export async function nextRound() {

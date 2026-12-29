@@ -1,7 +1,7 @@
-"""A nyelvtani leckek hangos magyarazata gepi hanggal: js/data/talks*.js szovegebol mondatonkent egy mp3
+"""A nyelvtani leckek, a kifejezesek vegigvezetese es a Nyelvtan roviden oldal hangos magyarazata gepi hanggal: js/data/talks*.js, js/data/pairs/, js/data/phrases/walk.js es js/data/gramsum.js szovegebol mondatonkent egy mp3
 (audio/lecke/<lepes>/<mondat-azonosito>.mp3) es a jegyzek (js/data/talk_ai.js). Ahol van sajat felvetel, az szol helyette.
 Kell hozza: pip install supertonic faster-whisper soundfile scipy, valamint node es ffmpeg.
-Futtatas a repo gyokerebol: python tools/lecke-hang.py [lepesek vesszovel, pl. ps,be | all] [hang, pl. M1] [whisper modell]
+Futtatas a repo gyokerebol: python tools/lecke-hang.py [lepesek vesszovel, pl. ps,be,kif-get,sum-ido | all] [hang, pl. M1] [whisper modell]
 Minden darabbol tobb felvetel keszul, a beszedfelismero visszahallgatja, es a legerthetobb marad.
 A kesz darabok a gyorsitotarban maradnak (.cache/hang), igy egy atirt mondat utan csak azt gyartja ujra.
 Tobb szalon: RESZ=0/2 es RESZ=1/2 kulon folyamatban, utana egy sima futtatas osszerakja.
@@ -24,6 +24,11 @@ js = """
 const R = '%s/js/';
 const [t, b, c, p] = await Promise.all(['data/talks.js', 'data/talks_builders.js', 'data/talks_c1.js', 'talkparse.js'].map(f => import(R + f)));
 const all = { ...t.TALKS, ...b.TALKS_B, ...c.TALKS_C1 };
+const w = await import(R + 'data/phrases/walk.js');
+Object.assign(all, (await import(R + 'data/pairs/index.js')).PAIR_TALKS);  // szoparok: to vagy for...
+for (const [id, walk] of Object.entries(w.WALKS)) all[w.walkVoice(id)] = w.walkLines(walk);  // Kifejezesek, phrasal verbs
+const g = await import(R + 'data/gramsum.js');
+for (const tb of g.TABLES) all['sum-' + tb.id] = g.walkOf(tb).map(g.talkLine);  // Nyelvtan roviden: fulenkent
 const out = {};
 for (const [id, lines] of Object.entries(all)) out[id] = p.Parse(lines).map(s => ({ key: p.segKey(s), parts: s.parts.filter(x => x.lang === 'hu' || x.lang === 'en').map(x => ({ lang: x.lang, text: x.text })) })).filter(s => s.parts.length);
 console.log(JSON.stringify(out));
@@ -36,13 +41,14 @@ path = lambda p: f"{CACHE}/{VOICE}-{hashlib.sha1((p['lang'] + SAY.get(p['text'],
 todo, seen = [], set()
 for sid in want:
     for s in steps[sid]:
+        if os.path.exists(f"{OUTDIR}/{sid}/{s['key']}.mp3"): continue  # ez a mondat mar kesz
         for p in s['parts']:
             if path(p) not in seen: seen.add(path(p)); todo.append(p)
 mine = [p for i, p in enumerate(todo) if i % OF == SHARD and not os.path.exists(path(p))]
 if mine:
     from supertonic import TTS
     from faster_whisper import WhisperModel
-    tts = TTS(); sr = tts.sample_rate; style = tts.get_voice_style(VOICE)
+    tts = TTS(intra_op_num_threads=max(1, os.cpu_count() // OF)); sr = tts.sample_rate; style = tts.get_voice_style(VOICE)
     asr = WhisperModel(ASR, device='cpu', compute_type='int8', cpu_threads=max(1, os.cpu_count() // OF))
     for n, p in enumerate(mine):
         best = None

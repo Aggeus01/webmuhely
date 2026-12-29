@@ -5,9 +5,10 @@ import { moduleById, visibleModules, levelIndex } from './modules.js';
 import { examsOf } from './data/exams.js';
 import { LEVELS } from './data/content.js';
 import { isDue } from './srs.js';
-import { activeGoal, nextCourseStep, examPlanItem } from './goal.js';
+import { activeGoal, nextCourseStep, examPlanItem, DayNumber } from './goal.js';
 import './sync.js';        // folytatas masik keszuleken
 import { placementStart } from './placement.js';
+import { readJson } from './util.js';
 
 export const DAILY_GOAL = 30;      // ennyi pont a napi cel
 export const STREAK_MIN = 10;      // ennyi pont kell, hogy a nap beszamitson a sorozatba
@@ -30,7 +31,7 @@ const POINTS = { exam: 20, drill: 5, verbs: 5, listening: 8, hunmistakes: 5, pla
 
 // mai tevekenysegek fajtankent (ezen a keszuleken)
 export function todayKinds() {
-    let s; try { s = JSON.parse(localStorage.getItem(KIND_KEY)) || {}; } catch (e) { s = {}; }
+    const s = readJson(KIND_KEY) || {};
     return s.day === store.localDay() && s.uid === (store.currentUser() || {}).id ? s.k || {} : {};
 }
 function AddKind(kind, n = 1) {
@@ -82,9 +83,6 @@ export function streakInfo(days) {
 const SOURCES = [];
 export function registerPlanSource(fn) { SOURCES.push(fn); }
 
-function DayNumber() { return Math.floor(new Date(store.localDay() + 'T12:00:00').getTime() / 86400000); }
-const TodayDone = (progress, pred) => progress.some(p => store.localDay(new Date(p.completed_at)) === store.localDay() && pred(p));
-
 export function buildPlan(ctx) {
     const { user, gloss, progress, assignments } = ctx;
     const kinds = todayKinds();
@@ -127,14 +125,12 @@ export function buildPlan(ctx) {
 export const EXAM_FAMILIES = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
 const VOCAB_TARGET = { A1: 150, A2: 400, B1: 800, B2: 1500, C1: 2500 };
 
-export function examsFor(family, level) { return examsOf(family, level); }
-
 // 50% probavizsga, 25% nyelvtan, 15% szokincs, 10% olvasas/iras gyakorlat a szinten
 export function readiness(family, level, ctx) {
     const { progress, gloss } = ctx;
     const score = new Map(progress.map(p => [p.module_id, p.score]));
     // ha ennek a vizsganak nincs meg probavizsgaja ezen a szinten, a tobbi resz aranyosan szamit
-    const exams = examsFor(family, level);
+    const exams = examsOf(family, level);
     const mock = exams.length ? Math.max(0, ...exams.map(e => score.get(e.id) || 0)) : null;
     const gram = (ctx.modules || []).filter(m => m.type === 'grammar' && levelIndex(m.level) <= levelIndex(level));
     const gramPct = gram.length ? gram.reduce((a, m) => a + (score.get(m.id) || 0), 0) / gram.length : 0;

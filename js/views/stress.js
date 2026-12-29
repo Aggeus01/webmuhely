@@ -12,6 +12,7 @@ import { say, stopVoice, voicesReady } from '../voice.js';
 import { logActivity } from '../activity.js';
 import { gameEvent } from '../cup.js';
 import { levelIndex } from '../modules.js';
+import { shuffle, readJson } from '../util.js';
 
 const NOISES = {
     none: { name: 'Csend', icon: 'fa-volume-xmark' },
@@ -38,7 +39,6 @@ function Pool(level) {
     }));
     return out;
 }
-const Shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // ---------- zajgenerator ----------
 function NoiseEngine(kind) {
@@ -97,7 +97,7 @@ function NoiseEngine(kind) {
 export async function viewStress(main) {
     setAiContext('Vizsgastressz-tréner');
     const user = store.currentUser();
-    const best = JSON.parse(localStorage.getItem(BEST) || '{}');
+    const best = readJson(BEST) || {};
     let level = sessionStorage.getItem('lp_stress_lv') || (LEVELS.includes(user.level) ? user.level : 'A2');
     let noise = localStorage.getItem('lp_stress_noise') || 'room';
     let pace = localStorage.getItem('lp_stress_pace') || 'exam';
@@ -157,7 +157,7 @@ export async function viewStress(main) {
     async function Run() {
         clearInterval(timer);
         await voicesReady();
-        const qs = Shuffle(Pool(level)).slice(0, N_Q);
+        const qs = shuffle(Pool(level)).slice(0, N_Q);
         const sec = PACE[pace].s;
         const res = [];
         gameEvent('stress', 'start');

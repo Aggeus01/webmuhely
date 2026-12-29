@@ -1,6 +1,6 @@
 // Hibafigyelo, szintfelmero, vizsgainfo, beallitasok.
 import * as store from '../store.js';
-import { esc, toast, levelBadge } from '../ui.js';
+import { esc, toast } from '../ui.js';
 import { MODULES } from '../modules.js';
 import { activeGoal, goalText, leftText } from '../goal.js';
 import { LEVELS, LEVEL_NAMES } from '../data/content.js';

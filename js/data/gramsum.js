@@ -1,6 +1,6 @@
-// Nyelvtan roviden (#/summary): hat ful, mindegyik sajat tablaval. A 12 igeido ket reszbol all: "ido" = hogyan epul fel,
+// Nyelvtan roviden (#/summary): het ful, mindegyik sajat tablaval. A 12 igeido ket reszbol all: "ido" = hogyan epul fel,
 // "mikor" = melyik mikor kell (gramsum_when.js). Utana: kulon esetek (going to, kivetelek, szenvedo, muveltetes, tudok, kell),
-// feltetelesek (if), mondatepitok (gramsum_build.js), B2 es C1 szint (gramsum_c1.js).
+// feltetelesek (if), osszekeverheto parok (gramsum_pairs.js), mondatepitok (gramsum_build.js), B2 es C1 szint (gramsum_c1.js).
 // Egy cella: swap = mit cserelek; ask = a magyar kerdes, ami dont; yes = [angol, magyar], ha a valasz igen;
 // no = [a masik cella kulcsa vagy '', "nem, …", angol, magyar]; why = miert van igy; test = [magyar mondat, jo angol, rossz angol].
 // Ezt olvassa el es mondja el a tanar is (a test kivetelevel). Az "ido" tablaban csak swap es when (hol van az idoben) all.
@@ -8,6 +8,7 @@
 // lesson: a reszletes lecke lepese (data/course.js), gram: a szabad gyakorlas temaja (data/gramgen.js), to: mas gyakorlo oldal [cim, felirat, funkcio]
 import { tokens, hungarian, tenseName } from './equation.js';
 import { BUILD_GROUPS } from './gramsum_build.js';
+import { pairGroups } from './gramsum_pairs.js';
 import { WHEN, NEXT } from './gramsum_when.js';
 import { B2_GROUPS, C1_GROUPS } from './gramsum_c1.js';
 
@@ -243,6 +244,7 @@ export const TABLES = [
     { id: 'kulon', label: 'Külön esetek', board: 'Ezekre figyelek', walk: ['going', 'irr', 'state', 'pass', 'caus', 'can', 'must'],
         rows: [['going', 'going to'], ['irr', 'rendhagyó ige'], ['state', 'nincs -ing'], ['pass', 'szenvedő'], ['caus', 'műveltetés'], ['can', 'tudok'], ['must', 'kell']].map(([id, label]) => Row(id, label, OTHER[id], c => c)) },
     { id: 'ha', label: 'Ha… (if)', board: 'Ha…', list: COND },
+    Groups('par', 'Melyiket mondjam?', pairGroups(OTHER.going.will)),
     Groups('mondat', 'Mondatépítők', BUILD_GROUPS),
     Groups('b2', 'B2 szint', B2_GROUPS),
     Groups('c1', 'C1 szint', C1_GROUPS),

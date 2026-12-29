@@ -1,5 +1,5 @@
-// Nyelvtan roviden (#/summary/<sor>-<ido> vagy #/summary/if1): egyenlet, idovonal es hat ful
-// (12 igeido ket reszben: felepites, majd melyik mikor kell, kulon esetek, feltetelesek, mondatepitok, B2, C1). A rajzolt tanar vegigvezet rajta,
+// Nyelvtan roviden (#/summary/<sor>-<ido> vagy #/summary/if1): egyenlet, idovonal es het ful
+// (12 igeido ket reszben: felepites, majd melyik mikor kell, kulon esetek, feltetelesek, osszekeverheto parok, mondatepitok, B2, C1). A rajzolt tanar vegigvezet rajta,
 // es ugyanazt mondja, ami a lapon olvashato. Minden cellatol gomb visz a reszletes leckehez es a gyakorlashoz.
 import { esc } from '../ui.js';
 import * as store from '../store.js';
@@ -15,7 +15,7 @@ import { TABLES, walkOf, talkLine, sentence } from '../data/gramsum.js';
 import { NEXT } from '../data/gramsum_when.js';
 import { stepsHtml, dialsHtml, choiceHtml, judge } from './gramsum_tense.js';
 import { partsHtml, timeline } from './equation.js';
-import { unlockStep } from './course.js';
+import { unlockStep } from '../courseprogress.js';
 
 const TN = { past: 'múlt', pres: 'jelen', will: 'jövő' };
 const Rich = (s) => esc(s).replace(/\{([^}]*)\}/g, '<em lang="en">$1</em>');

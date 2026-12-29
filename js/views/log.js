@@ -4,6 +4,7 @@
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
+import { inAdmin } from './adminshell.js';
 import { KIND_HU } from '../aijobs.js';
 
 const AREAS = {
@@ -41,17 +42,19 @@ function AiRow(j, nameOf) {
     };
 }
 
-export async function viewLog(main) {
+export const viewLog = inAdmin('log', drawLog);
+async function drawLog(main) {
     setAiContext('Admin: tevékenységnapló');
     main.innerHTML = '<div class="lp-page"><div class="lp-box small text-muted">Napló betöltése…</div></div>';
-    const users = await store.usersList().catch(() => []);
-    const nameOf = id => { const u = users.find(x => x.id === id); return u ? (u.full_name || u.email) : (id ? 'törölt felhasználó' : 'rendszer'); };
+    let names = {};
+    const nameOf = id => names[id] || (id ? 'törölt felhasználó' : 'rendszer');
     let log = null, jobs = [];
     try { log = await store.activityList({ days: state.days, limit: 3000 }); } catch (e) { toast(e.message, 5000); log = []; }
     try {
         const since = Date.now() - state.days * 864e5;
         jobs = (await store.jobList({ all: true, limit: 1000 })).filter(j => Date.parse(j.created_at) >= since);
     } catch (e) { jobs = []; }
+    names = await store.userNames([...jobs, ...(log || [])].map(r => r.user_id)).catch(() => ({}));
     const rows = [
         ...(log || []).map(r => ({ ...r, status: r.ok ? 'rendben' : 'hiba', cls: r.ok ? 'success' : 'danger' })),
         ...jobs.map(j => AiRow(j, nameOf)),
@@ -59,7 +62,6 @@ export async function viewLog(main) {
     const people = [...new Map(rows.map(r => [r.user_id || '', r.user_name || nameOf(r.user_id)])).entries()].sort((a, b) => a[1].localeCompare(b[1], 'hu'));
 
     main.innerHTML = `<div class="lp-page" style="max-width:1200px">
-        <div class="d-flex align-items-center gap-2 mb-2"><a href="#/admin" class="small"><i class="fa-solid fa-arrow-left me-1"></i>Admin</a></div>
         <div class="lp-section-title"><i class="fa-solid fa-clock-rotate-left"></i>Tevékenységnapló</div>
         ${log === null ? `<div class="lp-box small text-danger">A napló még nincs bekapcsolva: szólj az oldal fejlesztőjének (hibakód: DB-naplo). Addig csak az AI-kérések látszanak.</div>` : ''}
         <div class="lp-box">
@@ -76,7 +78,7 @@ export async function viewLog(main) {
                 <button class="btn btn-sm btn-outline-secondary" id="lp_lg_ref"><i class="fa-solid fa-rotate me-1"></i>Frissítés</button>
             </div>
         </div>
-        <div class="lp-box p-0"><div class="table-responsive"><table class="table table-sm align-middle small mb-0 lp-table">
+        <div class="lp-box p-0"><div class="table-responsive"><table class="table table-sm align-middle small mb-0 lp-table adm-log">
             <thead><tr><th style="width:130px">Mikor</th><th>Ki</th><th>Terület</th><th>Mi történt</th><th>Mire / hol</th><th>Állapot</th></tr></thead>
             <tbody id="lp_lg_rows"></tbody></table></div></div>
         <p class="small text-muted">A beállítások, szerepkörök és tartalmak változását az adatbázis maga jegyzi fel, így az is látszik, ami nem a weboldalról jött. Az AI-kérések részletei és az újrapróbálás az <a href="#/ai-jobs">AI-kérések</a> oldalon vannak.</p>
@@ -104,12 +106,12 @@ export async function viewLog(main) {
         }).join('') || '<tr><td colspan="6" class="text-muted text-center py-3">Nincs ilyen esemény.</td></tr>';
     };
     Draw();
-    main.querySelector('#lp_lg_days').addEventListener('change', e => { state.days = Number(e.target.value); viewLog(main); });
+    main.querySelector('#lp_lg_days').addEventListener('change', e => { state.days = Number(e.target.value); drawLog(main); });
     main.querySelector('#lp_lg_user').addEventListener('change', e => { state.user = e.target.value; Draw(); });
     main.querySelector('#lp_lg_area').addEventListener('change', e => { state.area = e.target.value; Draw(); });
     main.querySelector('#lp_lg_bad').addEventListener('change', e => { state.bad = e.target.checked; Draw(); });
     main.querySelector('#lp_lg_q').addEventListener('input', e => { state.q = e.target.value; Draw(); });
-    main.querySelector('#lp_lg_ref').addEventListener('click', () => viewLog(main));
+    main.querySelector('#lp_lg_ref').addEventListener('click', () => drawLog(main));
     main.querySelector('#lp_lg_csv').addEventListener('click', () => {
         const Q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
         const lines = [['Mikor', 'Ki', 'Terület', 'Mi történt', 'Mire', 'Oldal', 'Állapot', 'Hiba'].map(Q).join(';'),

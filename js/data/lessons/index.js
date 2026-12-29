@@ -5,6 +5,7 @@ import { B1 } from './b1.js';
 import { B2 } from './b2.js';
 import { BUILD } from './builders.js';
 import { C1B } from './c1.js';
+import { PAIR_LESSONS } from '../pairs/index.js';
 
-export const LESSONS = { ...A1, ...A2, ...B1, ...B2, ...BUILD, ...C1B };
+const LESSONS = { ...A1, ...A2, ...B1, ...B2, ...BUILD, ...C1B, ...PAIR_LESSONS };
 export const lessonOf = (id) => LESSONS[id] || null;

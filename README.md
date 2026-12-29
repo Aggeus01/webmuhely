@@ -63,25 +63,73 @@ A kulcsot soha ne írd a kódba vagy a `config.js`-be: a repó nyilvános. Claud
 
 ## Felépítés
 
+### Mappák
+
 ```
-index.html            egyetlen oldal, a menü és a tartalom JavaScriptből jön (#/utvonal)
-css/app.css           kinézet (PLM stílus)
-js/app.js             indulás, menü, útválasztó
-js/store.js           adatréteg: Supabase vagy bemutató mód (localStorage)
-js/config.js          Supabase beállítások
-js/phonetic.js        angol szó -> magyaros kiejtés (szótár + szabályok, "kb." jelöléssel)
-js/wordpop.js         felugró szókártya (jelentés, kiejtés, felolvasás, szószedetbe)
-js/ai.js              AI segítő panel
-js/srs.js             időzített ismétlés
-js/quickround.js      az 5 és 10 perces kör összeállítása; a képernyői: js/views/quick.js
-js/placement.js       szintfelmérés eredménye a profilhoz kötve, haladás a szinten; placementtest.js: kérdésválasztás és szintszámítás, placementai.js: AI-értékelés
-js/examfit.js         melyik nyelvvizsga illik a diákhoz (#/which): számítás; js/data/examfit.js: a vizsgák ellenőrzött adatai, examfitai.js: AI-elemzés
-js/views/support.js    beérkezett kérések megválaszolása; js/data/help.js: az ügyfélszolgálat tudástára
-js/data/              tananyag: nyelvtan, olvasmányok, írás, beszéd, szintfelmérő, alapszótár
-js/views/             oldalak: kezdőlap, tananyag, szószedet, hibák, tanári, admin
-supabase/schema.sql   adatbázis + jogosultságok
-supabase/functions/ai Claude hívás (Edge Function)
+index.html, app.html     a weboldal kerete; app.html: az Android app letöltő oldala
+js/                      a weboldal működése (részletesen lent)
+js/views/                képernyők: egy fájl = egy menüpont vagy oldal (#/utvonal)
+js/data/                 tananyag: könyvek, szavak, leckék, vizsgák; itt nincs működés, csak tartalom
+js/store/                mentés, betöltés, belépés témánként; tartalomjegyzéke a js/store.js
+js/settings/             az admin Beállítások oldalának dobozai
+js/escape/               a Szabadulószoba szobái
+js/blocks/               a Háztömb játék szabályai és kérdései
+lib/                     külső csomagok (Bootstrap, ikonok, Supabase); kézzel nem szerkesztjük
+css/                     kinézet; app.css a közös, a többi egy-egy témáé, londinium.css az arculat
+supabase/                adatbázis: schema.sql az alap, a többi .sql egy-egy funkcióé
+supabase/functions/      a szerveren futó programok: ai, emlekezteto, ugyfelszolgalat, weekly-report
+mobil/                   az önálló Android app (saját felület, a weboldal tananyagával)
+szofutar/                a Szófutár játék
+android/                 a korábbi Android app
+tools/                   segédprogramok, amelyek tananyagot, képet vagy hangot készítenek
+tests/                   automatikus ellenőrzések (lásd lent)
+sw.js                    net nélküli működés és értesítések
 ```
+
+### Hol keressem? (js/)
+
+| Mit szeretnék | Fájl |
+|---|---|
+| Indulás, útvonalak: melyik cím melyik képernyőt nyitja | `app.js` |
+| Menüpontok, ki mit láthat | `features.js` |
+| Mentés, betöltés, belépés (Supabase vagy bemutató mód) | `store.js` (tartalomjegyzék), témánként a `store/` mappában; beállítások: `config.js` |
+| Folytatás másik eszközön | `sync.js` |
+| Közös segédfüggvények (keverés, tárolás a böngészőben) | `util.js` |
+| Közös képernyőelemek (üzenet, felolvasás) | `ui.js` |
+| AI segítő ablaka, a lebegő gomb | `ai.js`, `help.js` |
+| AI-kérések állapota | `aijobs.js` |
+| „Mit jelent?” szókártya, magyaros kiejtés | `wordpop.js`, `phonetic.js` |
+| Szavak időzített ismétlése | `srs.js` |
+| Napi pontok, napi terv, a diák célja | `activity.js`, `goal.js` |
+| Nyelvtan tanfolyam | `courseprogress.js` (haladás, szintlépés), képernyője: `views/course.js` |
+| Reels videók | `reelplayer.js` (lejátszó), képernyője: `views/reels.js` |
+| Admin beállítások | dobozonként egy fájl a `settings/` mappában, képernyője: `views/settings.js` |
+| 5 perces kör | `quickround.js`, képernyője: `views/quick.js` |
+| Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
+| Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |
+| Csalás elleni szabályok | `fairplay.js`, `ownwords.js` |
+| Admin: a fülek kerete, felhasználók listája, egy felhasználó adatlapja | `views/adminshell.js`, `views/admin.js`, `views/adminuser.js`, adatai: `store/admin.js` |
+| Felhasználó keresése egy űrlapon | `userpicker.js` |
+| Kitiltás | `ban.js` (üzenet), `store/ban.js` (ellenőrzés) |
+| Kiléptetés tétlenség után | `idle.js` |
+| Napi emlékeztető és a szövegei | `reminder.js`, `encourage.js`, `comeback.js` |
+| Ügyfélszolgálat, csatolmányok | `views/contact.js`, `views/support.js`, `supportui.js`, `attach.js`, tudástár: `data/help.js` |
+| Hang, mikrofon, rajzolt tanár | `voice.js`, `mic.js`, `talk.js`, `teacher.js` |
+| Kifejezések táblája, a tanár végigvezetése rajta | `views/phraseboard.js`, `views/phrasewalk.js`, a szövege: `data/phrases/walk/` |
+| Könnyen összekevert szópárok (to vagy for, say vagy tell…): magyarázat és gyakorlás egy fájlban | `data/pairs/` (új pár felvétele: `index.js`), röviden: `data/gramsum_pairs.js` |
+| AI-könyvek és könyvrajzok | `bookgen.js`, `bookart.js` |
+
+Minden fájl első sorai leírják, mire való.
+
+### Szabályok a kódhoz
+
+- Ha egy segédfüggvény két helyen is kell, a `js/util.js`-be kerül, nem másoljuk.
+- Ami már nem kell, azt töröljük, nem hagyjuk benne; a régi változat a Git előzményeiben megvan.
+- A `supabase/functions/ai/index.ts` szándékosan egyetlen nagy fájl, mert a Supabase felületén egyben kell bemásolni.
+
+### Ellenőrzés
+
+`node --test tests/*.test.mjs` (Node 22, telepíteni nem kell semmit). Megnézi, hogy minden hivatkozott fájl és függvény létezik-e, és hogy a mentés, az ismétlés és a feladatkészítés jól működik-e.
 
 Új tananyag: a `js/data/grammar.js` és `js/data/content.js` fájlokba kell új elemet tenni ugyanabban a formában. A nyelvtani útvonal sorrendjét a `GRAMMAR_ORDER` adja.
 
@@ -163,6 +211,16 @@ Aki egy ideig nem használja az oldalt, azt az oldal kilépteti (js/idle.js). Al
 **Tevékenységnapló** (Admin → Tevékenységnapló, #/log): ki mit csinált és mikor. Belépés, kilépés, regisztráció, beállítás- és szerepkör-változások (előtte/utána), új, szerkesztett, jóváhagyott, elutasított, törölt anyagok, Módosítás megkezdve / mentve / elvetve / félbehagyva / lejárt, mentési hibák, és minden AI-kérés állapota (fut, kész, elakadt, hol állt meg és miért). Szűrhető időszakra, személyre, területre, csak a hibákra; CSV-be letölthető. A beállítások, szerepkörök és tartalmak változását az adatbázis triggerei írják, így az is látszik, ami nem a weboldalról jött.
 
 Egyszeri beállítás: SQL Editor → futtasd le a `supabase/naplo.sql` fájlt. Enélkül az oldal zár és napló nélkül működik tovább (a Módosítás gomb ilyenkor is megvan).
+
+## Felhasználók kezelése, kitiltás, törlés
+
+Az Admin fülekből áll (`js/views/adminshell.js`): Felhasználók, Beérkezett kérések, Beállítások, Tevékenységnapló, Közös feladatbank. A felhasználókat a szerver keresi, szűri és lapozza (`admin_users`, 25-ösével), mert az oldal soha nem töltheti be az összes felhasználót. Új űrlapon, ahol felhasználót kell választani, a `js/userpicker.js` keresőjét használd.
+
+- **Kitiltás** 1, 3, 5, 10 napra, 1 hónapra vagy visszavonásig. A szerver nem engedi belépni, a meglévő belépéseit törli; a nyitva lévő oldal legfeljebb két perc múlva kiírja, meddig tart. Amíg a tiltás él, ugyanabból a böngészőből vagy appból új fiókot sem nyithat. Ezt a készülék jegyzi meg (`lp_ban`), a szerver nem tárol készülék-azonosítót.
+- **Törlés**: végleges, minden adattal együtt. Az admin saját magát nem tilthatja ki és nem törölheti.
+- Mindkettő bekerül a tevékenységnaplóba.
+
+Egyszeri beállítás, SQL Editor: `supabase/felhasznalok.sql` (a `naplo.sql`, `vedelem.sql`, `kapcsolat.sql` és `bank.sql` után). Enélkül a Felhasználók fül a DB-felhasznalok hibakódot írja ki.
 
 ## Heti bajnokság
 

@@ -11,6 +11,7 @@ import { FREQ_NAMES } from '../data/phrases/freq.js';
 import { BASE_VERBS, PARTICLES } from '../data/phrases/base.js';
 import { Rich, SayBtn, SaveBtn, SavedKeys, Wire } from './phrasekit.js';
 import { Board, Item, Sense, byFreq } from './phraseboard.js';
+import { readJson, shuffle, writeJson } from '../util.js';
 
 const NOTE_KEY = 'lp_phrase_notes';
 const LEVELS = [
@@ -25,7 +26,6 @@ let level = 'b2';
 let freq = 0;       // 0 = minden gyakorisag
 let wanted = '';    // a keresobol a sajat gyujtemenybe atvitt kifejezes
 
-const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const LevelBtns = () => `<div class="ph-seg" role="group" aria-label="Szint">${LEVELS.map(l => `<button data-lv="${l.id}" aria-pressed="${l.id === level}">${l.name}</button>`).join('')}</div>`;
 const FreqBtns = () => `<div class="ph-seg" role="group" aria-label="Gyakoriság">${[[0, 'Mind'], ...Object.entries(FREQ_NAMES)].map(([b, n]) => `<button data-fr="${b}" aria-pressed="${+b === freq}">${n}</button>`).join('')}</div>`;
 const Filters = () => `<div class="ph-filters"><div><span>Milyen gyakori?</span>${FreqBtns()}</div><div><span>Szint</span>${LevelBtns()}</div></div>`;
@@ -39,8 +39,8 @@ function WireFilters(root, onChange) {
 }
 const LevelOn = () => LEVELS.find(l => l.id === level).on;
 
-function Notes() { try { return JSON.parse(localStorage.getItem(NOTE_KEY)) || {}; } catch (e) { return {}; } }
-function NoteSave(k, note) { const all = Notes(); all[k] = note; try { localStorage.setItem(NOTE_KEY, JSON.stringify(all)); } catch (e) { /* tele a tarhely */ } }
+const Notes = () => readJson(NOTE_KEY) || {};
+function NoteSave(k, note) { const all = Notes(); all[k] = note; writeJson(NOTE_KEY, all); }
 
 // phrasal verb: az ige marad, a kis szo piros (az cserelodik)
 function Title(p) {
@@ -79,14 +79,14 @@ export async function viewPhrases(main, arg, tab, key) {
         const count = (v) => verb.filter(x => First(x) === v).length;
         // egy ful egy ige; ahol csak par kapcsolat van, azok kozosek
         const heads = [...new Set(verb.map(First))].filter(v => count(v) > 4).sort((a, b) => count(b) - count(a));
-        const Tab = (id, label, list, quiz, lang) => ({ id, label, lang, quiz, groups: byFreq(list) });
+        const Tab = (id, label, list, quiz, lang) => ({ id, label, lang, quiz, walk: 'combos-' + id, groups: byFreq(list) });
         Board(main, { title: 'Kifejezések', lead: 'Rövid szókapcsolatok, amiket minden nap használsz. Tanuld őket egyben!', nav: Tabs(kind.id),
             rows: [{ name: 'Ige', show: true, tabs: [...heads.map(v => Tab(v, v, verb.filter(x => First(x) === v), v, 'en')), Tab('more', 'többi ige', verb.filter(x => !heads.includes(First(x))), 'g-v')] },
                 { name: 'Más', show: true, tabs: ['p', 'd', 'n'].map(g => Tab('g-' + g, COMBO_GROUPS[g], own.filter(x => x.p.group === g), 'g-' + g)) }],
             base: '#/phrases/combos', tab, key, saved, search: items, onMissing: AddOwn });
         return ShowTab(main);
     }
-    const tabs = Object.entries(FREQ_NAMES).map(([b, label]) => ({ id: b, label, quiz: kind.id, groups: [{ name: `${label}: ${kind.name.toLowerCase()}`, items: items.filter(x => x.p.kind === kind.id && x.freq === +b) }] }))
+    const tabs = Object.entries(FREQ_NAMES).map(([b, label]) => ({ id: b, label, quiz: kind.id, walk: `${kind.id}-${b}`, groups: [{ name: `${label}: ${kind.name.toLowerCase()}`, items: items.filter(x => x.p.kind === kind.id && x.freq === +b) }] }))
         .filter(t => t.groups[0].items.length);
     Board(main, { title: 'Kifejezések', lead: 'Koppints egyre, és látod, mikor mondjuk. Elöl a leggyakoribbak.', nav: Tabs(kind.id),
         rows: [{ name: 'Milyen gyakori?', show: true, tabs }], base: `#/phrases/${kind.id}`, tab, key, saved, search: items, onMissing: AddOwn });
@@ -102,7 +102,7 @@ async function VerbBoard(main, own, tab, key) {
         const small = byFreq(verbs.filter(p => First(p) === v.v1).map(p => Item(p))).map(g => ({ ...g, html: `${En(v.v1)} + kis szó <small>${g.name.toLowerCase()}</small>` }));
         const alone = { html: `${En(v.v1)} önállóan`, items: v.senses.map((s, i) => Sense(v.v1, s, i)) };
         const set = { html: 'Állandó kapcsolatai', items: combos.filter(p => First(p) === v.v1).map(p => Item(p)) };
-        return { id: v.v1, label: v.v1, lang: 'en', quiz: v.v1, lead: `*${v.v1} – ${v.v2} – ${v.v3}* ${v.core}`, groups: (own ? [alone, ...small, set] : [...small, alone, set]).filter(g => g.items.length) };
+        return { id: v.v1, label: v.v1, lang: 'en', quiz: v.v1, walk: own ? '' : v.v1, lead: `*${v.v1} – ${v.v2} – ${v.v3}* ${v.core}`, groups: (own ? [alone, ...small, set] : [...small, alone, set]).filter(g => g.items.length) };
     };
     const count = (v) => verbs.filter(p => First(p) === v.v1).length;
     const search = [...verbs, ...combos.filter(p => BASE_VERBS.some(v => v.v1 === First(p)))].map(p => Item(p));
@@ -110,8 +110,8 @@ async function VerbBoard(main, own, tab, key) {
         rows: [{ name: 'Ige', tabs: BASE_VERBS.map(VerbTab) }], base: '#/base', tab, key, saved, search, onMissing: AddOwn });
     const main20 = BASE_VERBS.filter(count).sort((a, b) => count(b) - count(a));
     const rest = verbs.filter(p => !BASE_VERBS.some(v => v.v1 === First(p)));
-    const More = (id, label, list) => ({ id, label, quiz: 'verbs', groups: byFreq(list.map(p => Item(p))) });
-    const Small = ([w, hu]) => ({ id: w, label: w, lang: 'en', quiz: w, lead: `*${w}*: ${hu}. Nem mindig, de sokszor segít kitalálni a jelentést.`, groups: byFreq(verbs.filter(p => p.en.split(' ')[1] === w).map(p => Item(p, 'verb'))) });
+    const More = (id, label, list) => ({ id, label, quiz: 'verbs', walk: id, groups: byFreq(list.map(p => Item(p))) });
+    const Small = ([w, hu]) => ({ id: w, label: w, lang: 'en', quiz: w, walk: w, lead: `*${w}*: ${hu}. Nem mindig, de sokszor segít kitalálni a jelentést.`, groups: byFreq(verbs.filter(p => p.en.split(' ')[1] === w).map(p => Item(p, 'verb'))) });
     Board(main, { title: 'Phrasal verbs', lead: 'Az ige marad, csak a kis szó cserélődik, és vele a jelentés.',
         rows: [{ name: 'Ige', show: true, tabs: [...main20.map(VerbTab), More('more', 'többi, gyakori', rest.filter(p => p.freq < 3)), More('rare', 'többi, ritkább', rest.filter(p => p.freq > 2))] },
             { name: 'Kis szó', show: true, tabs: PARTICLES.map(Small) }], base: '#/phrasal', tab, key, saved, search, onMissing: AddOwn });
@@ -221,7 +221,7 @@ async function QuizPage(main, word = '') {
         const pool = all.filter(p => (word ? About(p) : (!kind || p.kind === kind) && Chosen(p)));
         document.getElementById('ph_filt').hidden = !!word;
         if (!word && pool.length < 4) { box.innerHTML = '<div class="lp-box">Ebből a válogatásból nem jön ki egy kör. Válassz másik gyakoriságot vagy szintet!</div>'; return; }
-        const qs = Shuffle(pool).slice(0, 10);
+        const qs = shuffle(pool).slice(0, 10);
         let i = 0, ok = 0;
         const wrong = [];
         const Show = () => {
@@ -229,7 +229,7 @@ async function QuizPage(main, word = '') {
             const F = (x) => (toEn ? x.en : x.hu);
             const same = pool.filter(x => x.kind === p.kind);
             const src = same.length >= 4 ? same : word ? all.filter(x => x.kind === p.kind) : pool;
-            const opts = Shuffle([F(p), ...[...new Set(Shuffle(src).filter(x => x.hu !== p.hu && phraseKey(x.en) !== phraseKey(p.en)).map(F))].filter(t => t !== F(p)).slice(0, 3)]);
+            const opts = shuffle([F(p), ...[...new Set(shuffle(src).filter(x => x.hu !== p.hu && phraseKey(x.en) !== phraseKey(p.en)).map(F))].filter(t => t !== F(p)).slice(0, 3)]);
             box.innerHTML = `<div class="lp-box ph-q" data-noword><p class="ph-n">${i + 1}. kérdés a ${qs.length}-ből</p>
                 ${toEn ? `<p>Melyik illik ehhez a mondathoz?</p><h2>${esc(p.exHu)}</h2><p class="ph-lit">(${esc(p.hu)})</p>`
                     : `<p>Mit jelent?</p><h2 class="lp-en" lang="en">${Title(p)}${SayBtn(p.en)}</h2><p class="ph-lit lp-en" lang="en">${esc(p.ex)}</p>`}

@@ -20,29 +20,45 @@ export const CHAPTERS = [
         ['c3', 'Most még egyet cserélek. {I will be a teacher.} Tanár leszek. Ez még előttem van.'],
         ['c4', 'Minden más a helyén maradt. Egy csere, és máris másik időben vagy.'],
     ] },
+    { title: 'Kérdés és tagadás', lines: [
+        ['q1', 'Kérdezni akarsz? Az első két elem helyet cserél. {Are you a teacher?}'],
+        ['q2', 'Tagadni akarsz? A második elem mögé beteszel egyetlen szót. {I am not a teacher.}'],
+        ['q3', 'Ugyanaz az egyenlet, csak egy apró mozdulat.'],
+    ] },
     { title: 'A segédigék', lines: [
-        ['d1', 'És a segédigék? Ők mondják meg, hol tart a dolog. {I am cooking.} Főzök, éppen a közepén vagyok.'],
+        ['d1', 'Eddig azt cseréltük, mikor történik valami. A segédigék azt is megmondják, hol tart. {I am cooking.} Főzök, éppen a közepén vagyok.'],
         ['d2', 'Most két elemet cserélek. {I have cooked.} Megfőztem. Kész van, és itt van nálam.'],
         ['d2e', 'Nézd a szó végét! Ott az -ed végződés. Csak a rendhagyó igéknél más, de azokat is szépen megtanuljuk együtt.'],
-        ['d3', 'Kérdezni akarsz? Az első két elem helyet cserél. {Have you cooked?}'],
-        ['d4', 'Tagadni akarsz? A segédige mögé beteszel egyetlen szót. {I have not cooked.}'],
     ] },
-    { title: 'Have vagy was?', lines: [
-        ['h1', 'És mikor melyik múlt idő kell? Kezdd egyetlen kérdéssel: van most eredménye?'],
+    { title: 'A nevek', lines: [
+        ['e1', 'Az iskolában ennek ijesztő neve volt: {Present Perfect.} Magyarul csak annyi: befejezett jelen.'],
+        ['e2', 'Befejezett, mert a főzés már kész. Jelen, mert az eredménye most is itt van nálam. Ez tehát nem múlt, hanem jelen, csak már kész van.'],
+    ] },
+    { title: 'Have vagy sima múlt?', lines: [
+        ['h1', 'És mikor kell a sima múlt? Kezdd egyetlen kérdéssel: van most eredménye?'],
         ['h2', '{I have cooked.} Megfőztem, itt a vacsora. Van eredménye, tehát {have.}'],
         ['h3', '{I was a child.} Gyerek voltam. Egyszer volt, elmúlt, tehát {was.}'],
         ['h4', '{I cooked yesterday.} Tegnap főztem. A vacsora talán még ott van a hűtőben, mégis sima múlt. Miért? Mert kimondtam, mikor volt. Ha megmondod, mikor történt, mindig sima múlt kell, nem {have.}'],
         ['h5', 'Sok tankönyv az angol gyerekeknek írt szabályt fordítja le magyarra. Mi abból indulunk ki, ahogy te gondolkodsz. Nem szabályt magolsz, csak felteszel magadnak egy kérdést.'],
     ] },
-    { title: 'A nevek', lines: [
-        ['e1', 'És azok az ijesztő nevek? {Present Perfect.} Magyarul: befejezett jelen.'],
-        ['e2', 'Befejezett, mert kész van. Jelen, mert most is itt van nálam. A név maga a magyarázat.'],
-    ] },
     { title: 'A rendszer', lines: [
-        ['f1', 'Mögöttem, nálam, előttem. Három hely az időben.'],
+        ['f1', 'Most rakjuk össze: mögöttem, nálam, előttem. Három hely az időben.'],
         ['f2', 'És négyféleképpen nézhetem a cselekvést: megtörténik, éppen folyik, már kész, vagy egy ideje tart.'],
         ['f3', 'Háromszor négy, az tizenkettő. Itt van mind a tizenkét igeidő, egyetlen táblán.'],
         ['f4', 'Amit eddig tanultál, az sem veszett el. Itt a helyére kerül.'],
+    ] },
+    { title: 'A te vizsgád', lines: [
+        ['i1', 'Ha már érted a rendszert, jöhet a nyelvvizsga. De melyik való neked? Nem mindegy, mert nem ugyanazt kérik.'],
+        ['i2', 'A telc vizsgán külön nyelvtani rész is van. Ha a nyelvtan az erősséged, ott pontot hoz.'],
+        ['i3', 'A LanguageCert vizsgán nincs nyelvtani teszt. Viszont hosszabb leveleket írsz, mint a telcen, és minden részből kell az ötven százalék.'],
+        ['i4', 'Ha a vizsga nem az erősségeidre épít, könnyen többször kell nekifutnod.'],
+        ['i5', 'Ezért megnézzük, miben vagy erős, és ahhoz ajánlunk vizsgát. Így érsz a leggyorsabban a célodhoz. A döntés a tiéd.'],
+    ] },
+    // az oraszamok a Cambridge English tajekoztato adatai, nullarol osszeadva (guided learning hours)
+    { title: 'Mennyi idő?', lines: [
+        ['k1', 'És mennyi idő alatt érsz oda? Nulláról a B2, vagyis a középfok nagyjából ötszáz-hatszáz óra.'],
+        ['k2', 'Ha naponta két és fél órát tanulsz, kis szünetekkel, az ideális esetben hét-nyolc hónap. Napi egy órával másfél-két év.'],
+        ['k3', 'De az óra csak akkor számít, ha tényleg gyakorolsz, és érted is, amit tanulsz. Nem az a lényeg, hogy valaki elmondja, hanem hogy te megértsd.'],
     ] },
     { title: 'Londinium', lines: [
         ['g1', 'Ez a Londinium módszer. Több mint húsz év tanítási tapasztalata van benne, és kifejezetten magyaroknak készült.'],

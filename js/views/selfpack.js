@@ -8,6 +8,7 @@ import { setAiContext } from '../ai.js';
 import { say, stopVoice } from '../voice.js';
 import { canDictate, startDictation, alignWords } from '../mic.js';
 import { logActivity } from '../activity.js';
+import { readJson } from '../util.js';
 import '../pagebuttons.js';
 
 const KEY = 'lp_selfpack';
@@ -26,7 +27,7 @@ const FACTS = [
     ['extra', 'Valami érdekes rólad', 'pl. régen kosaraztam a megyei csapatban'],
 ];
 
-function Load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+const Load = () => readJson(KEY) || {};
 
 export async function viewSelfpack(main) {
     setAiContext('Szóbeli puska rólad');

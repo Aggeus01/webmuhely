@@ -2,7 +2,7 @@
 import * as store from '../store.js';
 import { esc, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
-import { moduleById, TYPES } from '../modules.js';
+import { moduleById } from '../modules.js';
 import { DAILY_GOAL, STREAK_MIN, streakInfo, kindOf } from '../activity.js';
 import { hwStatus } from './homework.js';
 
@@ -22,7 +22,7 @@ export async function viewReport(main, userId, offArg) {
     const me = store.currentUser();
     let user = me;
     if (userId && userId !== 'me' && userId !== me.id) {
-        const st = (await store.myStudents()).find(s => String(s.id) === userId);
+        const st = await store.studentGet(userId);
         if (!st) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ennek a diáknak a jelentését nem láthatod.</div></div>'; return; }
         user = st;
     }
@@ -49,7 +49,6 @@ export async function viewReport(main, userId, offArg) {
     const streak = streakInfo(days);
     const maxD = Math.max(DAILY_GOAL, ...week.map(d => d.score));
     const own = user.id === me.id;
-    const name = own ? 'Te' : esc(user.full_name || user.email);
 
     // ertekeles es javaslatok
     const verdict = active >= 5 ? 'Kiváló hét! 🏆 Szinte minden nap tanultál.' : active >= 3 ? 'Jó hét! 👍 A rendszeresség a legfontosabb, így tovább.' : active >= 1 ? 'Volt egy kis tanulás, de több nap kellene. Napi 10–15 perc is sokat számít.' : 'Ezen a héten nem volt tanulás. Semmi baj, a következő hét új esély!';

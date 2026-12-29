@@ -205,7 +205,7 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
 .lp-section-title i { color: var(--ink-2); }
 .lp-box h3, .lp-hub-sec h3 { color: var(--ink-2); font-weight: 700; }
 i.text-danger { color: var(--red) !important; }
-.lp-box, .lp-tile, .lp-card, .lp-now, .lp-plan-item, .lp-pl-opt, .lp-games-row a, .lp-pts > span, .lp-hw, .lp-course-step, .lp-ed-kind, .lp-cup-hero, .lp-banner { border-radius: 12px; }
+.lp-box, .lp-tile, .lp-card, .lp-now, .lp-plan-item, .lp-pl-opt, .lp-games-row a, .lp-pts > span, .lp-hw, .lp-ed-kind, .lp-cup-hero, .lp-banner { border-radius: 12px; }
 .lp-now-btn { border-radius: 8px; }
 .lp-tile { border-top-width: 1px; border-color: var(--line); }
 .lp-tile:hover { border-color: var(--red); box-shadow: 0 10px 24px rgba(97, 3, 19, .12); }
@@ -214,8 +214,6 @@ i.text-danger { color: var(--red) !important; }
 .lp-games-row a { background: var(--tint); } .lp-games-row a:hover { background: #efdde1; }
 .lp-games-row i { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--ink-2); color: #fff; font-size: 17px; display: grid; place-items: center; }
 .btn { --bs-btn-border-radius: 8px; }
-.btn-outline-ink { color: var(--ink-2); border: 2px solid var(--ink-2); background: #fff; font-weight: 600; }
-.btn-outline-ink:hover, .btn-outline-ink:active { background: var(--ink-2) !important; color: #fff !important; }
 .form-control:focus, .form-select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(163, 15, 45, .16); }
 .form-check-input:checked { background-color: var(--red); border-color: var(--red); }
 .nav-tabs { --bs-nav-tabs-link-active-color: var(--ink-2); } .nav-tabs .nav-link.active { font-weight: 700; }

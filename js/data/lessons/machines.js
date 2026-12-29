@@ -1,20 +1,21 @@
 // Mondatgepek: gombokkal atvalthato mondat. groups: a gombsorok; make(valasztas) -> [angol, magyar], *szo* = kiemeles.
+import { capitalize } from '../../util.js';
+import { PAIR_MACHINES } from '../pairs/index.js';
 const WHO = ['I', 'you', 'she', 'we', 'they'];
 const FORM = ['Állítás', 'Tagadás', 'Kérdés'];
-const Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const HAS = [0, 0, 1, 0, 0];
 const be = (w) => (w === 0 ? 'am' : w === 2 ? 'is' : 'are');
 const was = (w) => (w === 0 || w === 2 ? 'was' : 'were');
 const have = (w) => (HAS[w] ? 'has' : 'have');
 // segedige + maradek: allitas, tagadas, kerdes. neg: a tagado alak
-const Aux = (w, f, aux, neg, rest) => f === 2 ? `*${Cap(aux)}* ${WHO[w]} ${rest}?` : `${Cap(WHO[w])} *${f ? neg : aux}* ${rest}.`;
+const Aux = (w, f, aux, neg, rest) => f === 2 ? `*${capitalize(aux)}* ${WHO[w]} ${rest}?` : `${capitalize(WHO[w])} *${f ? neg : aux}* ${rest}.`;
 const N = { am: '’m not', is: 'isn’t', are: 'aren’t', was: 'wasn’t', were: 'weren’t', have: 'haven’t', has: 'hasn’t', had: 'hadn’t', will: 'won’t', can: 'can’t', would: 'wouldn’t' };
 const A = (w, f, aux, rest) => Aux(w, f, aux, N[aux], rest).replace(' *’m not*', '*’m not*');
 // magyar mondat: szemelyenkent ragozott alak, tagadas, kerdes
 const PRON = ['', '', 'Ő ', '', 'Ők '];
 const Hu = (w, f, verb, pre = '', post = '') => {
     const core = `${pre}${f === 1 ? 'nem ' : ''}${verb}${post}`;
-    return Cap(`${PRON[w]}${core}`) + (f === 2 ? '?' : '.');
+    return capitalize(`${PRON[w]}${core}`) + (f === 2 ? '?' : '.');
 };
 const FOZ = ['főzök', 'főzöl', 'főz', 'főzünk', 'főznek'];
 const FOZT = ['főztem', 'főztél', 'főzött', 'főztünk', 'főztek'];
@@ -25,9 +26,10 @@ const VARO = ['várok', 'vársz', 'vár', 'várunk', 'várnak'];
 const T = (rows) => (s) => s.reduce((a, k) => a[k], rows); // egyszeru tablazat: rows[elso][masodik]...
 
 export const MACHINES = {
+    ...PAIR_MACHINES,
     ps: { groups: [WHO, FORM], start: [2, 0], make: ([w, f]) => {
         const s = w === 2;
-        const en = f === 0 ? `${Cap(WHO[w])} cook${s ? '*s*' : ''}.` : Aux(w, f, s ? 'does' : 'do', s ? 'doesn’t' : 'don’t', 'cook');
+        const en = f === 0 ? `${capitalize(WHO[w])} cook${s ? '*s*' : ''}.` : Aux(w, f, s ? 'does' : 'do', s ? 'doesn’t' : 'don’t', 'cook');
         return [en, Hu(w, f, FOZ[w])];
     } },
     be: { groups: [WHO, FORM], start: [2, 0], make: ([w, f]) => {
@@ -58,7 +60,7 @@ export const MACHINES = {
         ['We meet *in* summer.', 'Nyáron találkozunk. (nagy idő)'], ['We met *in* 2025.', '2025-ben találkoztunk. (nagy idő)'], ['We meet *on* my birthday.', 'A születésnapomon találkozunk. (egy nap)']]) },
 
     past: { groups: [WHO, FORM], start: [0, 0], make: ([w, f]) => [
-        f === 0 ? `${Cap(WHO[w])} *went* home.` : Aux(w, f, 'did', 'didn’t', 'go home'),
+        f === 0 ? `${capitalize(WHO[w])} *went* home.` : Aux(w, f, 'did', 'didn’t', 'go home'),
         f === 1 ? Hu(w, 1, MENT[w], '', ' haza') : Hu(w, f, 'haza' + MENT[w])] },
     pastc: { groups: [WHO, FORM], start: [0, 0], make: ([w, f]) => [A(w, f, was(w), 'cook*ing*'), Hu(w, f, FOZT[w], 'éppen ')] },
     future: { groups: [['Most döntöm el', 'Kész terv'], WHO, FORM], start: [0, 0, 0], make: ([t, w, f]) => [
@@ -74,8 +76,6 @@ export const MACHINES = {
     linking: { groups: [['mert', 'ezért', 'de', 'bár', 'amikor']], start: [0], make: T([
         ['I went to bed *because* I was tired.', 'Lefeküdtem, mert fáradt voltam.'], ['I was tired, *so* I went to bed.', 'Fáradt voltam, ezért lefeküdtem.'], ['I was tired, *but* I didn’t go to bed.', 'Fáradt voltam, de nem feküdtem le.'],
         ['*Although* I was tired, I didn’t go to bed.', 'Bár fáradt voltam, nem feküdtem le.'], ['I went to bed *when* I got home.', 'Lefeküdtem, amikor hazaértem.']]) },
-    tofor: { groups: [['kenyeret venni', 'egy sétára', 'a barátommal találkozni', 'egy kávéra']], start: [0], make: T([
-        ['I went out *to* buy bread.', 'Kimentem kenyeret venni. (cselekvés)'], ['I went out *for* a walk.', 'Kimentem egy sétára. (dolog)'], ['I went out *to* meet my friend.', 'Kimentem találkozni a barátommal. (cselekvés)'], ['I went out *for* a coffee.', 'Kimentem egy kávéra. (dolog)']]) },
     domake: { groups: [['torta', 'házi', 'hiba', 'mosogatás', 'döntés', 'sport']], start: [0], make: T([
         ['I *make* a cake.', 'Tortát sütök. (lesz belőle valami)'], ['I *do* my homework.', 'Megírom a házimat. (elvégzem)'], ['I *make* a mistake.', 'Hibázom. (lesz egy hiba)'],
         ['I *do* the dishes.', 'Elmosogatok. (elvégzem)'], ['I *make* a decision.', 'Döntést hozok. (lesz egy döntés)'], ['I *do* sport.', 'Sportolok. (elvégzem)']]) },
@@ -86,14 +86,14 @@ export const MACHINES = {
     pp: { groups: [['Most számít', 'Lezárt múlt'], WHO, FORM], start: [0, 0, 0], make: ([t, w, f]) => {
         const v = ['ettem', 'ettél', 'evett', 'ettünk', 'ettek'][w];
         if (!t) return [A(w, f, have(w), 'eaten'), f === 2 ? Hu(w, 2, v, '', ' már') : Hu(w, f, v, f ? 'még ' : 'már ')];
-        return [f === 0 ? `${Cap(WHO[w])} *ate* at two.` : Aux(w, f, 'did', 'didn’t', 'eat at two'), Hu(w, f, v, 'kettőkor ')];
+        return [f === 0 ? `${capitalize(WHO[w])} *ate* at two.` : Aux(w, f, 'did', 'didn’t', 'eat at two'), Hu(w, f, v, 'kettőkor ')];
     } },
     ppc: { groups: [WHO, FORM.slice(0, 1).concat(FORM[2]), ['egy órája', 'reggel óta']], start: [0, 0, 0], make: ([w, f, k]) => [
         A(w, f ? 2 : 0, have(w), `*been* wait*ing* ${['for an hour', 'since this morning'][k]}`), Hu(w, f ? 2 : 0, VARO[w], ['egy órája ', 'reggel óta '][k])] },
     pastp: { groups: [['Előbb elment', 'Akkor ment el']], start: [0], make: T([
         ['When I arrived, the train *had left*.', 'Mire odaértem, a vonat már elment. (lekésted)'], ['When I arrived, the train *left*.', 'Amikor odaértem, a vonat elindult. (az orrod előtt)']]) },
     usedto: { groups: [WHO, FORM], start: [2, 0], make: ([w, f]) => [
-        f === 0 ? `${Cap(WHO[w])} *used to* smoke.` : Aux(w, f, 'did', 'didn’t', '*use to* smoke'),
+        f === 0 ? `${capitalize(WHO[w])} *used to* smoke.` : Aux(w, f, 'did', 'didn’t', '*use to* smoke'),
         Hu(w, f, ['dohányoztam', 'dohányoztál', 'dohányzott', 'dohányoztunk', 'dohányoztak'][w], 'régen ')] },
     cond1: { groups: [['Mindig igaz', 'Lehet', 'Csak álom'], ['eső', 'pénz']], start: [1, 0], make: T([
         [['If it *rains*, the street *gets* wet.', 'Ha esik, vizes lesz az utca. (mindig)'], ['If you *have* money, you *can* buy things.', 'Ha van pénzed, tudsz vásárolni. (mindig)']],

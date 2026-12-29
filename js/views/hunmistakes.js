@@ -6,8 +6,8 @@ import { setAiContext } from '../ai.js';
 import { HM_TOPICS, MINIMAL_PAIRS } from '../data/hunmistakes.js';
 import { say, stopVoice, voicesReady } from '../voice.js';
 import { registerPlanSource } from '../activity.js';
+import { shuffle } from '../util.js';
 
-const Shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const Accent = () => localStorage.getItem('lp_accent') || 'GB';
 let INST = 0;
 
@@ -46,7 +46,7 @@ export async function viewHm(main, id) {
     const t0 = topics[0];
     setAiContext(`Magyar hibák: ${id === 'mix' ? 'vegyes' : t0.name}`);
     const all = topics.flatMap(t => t.items.map(it => ({ ...it, t })));
-    let queue = Shuffle(all), n = 0, ok = 0, streak = 0, cur = null, answered = false, showHu = localStorage.getItem('lp_hm_hu') === '1';
+    let queue = shuffle(all), n = 0, ok = 0, streak = 0, cur = null, answered = false, showHu = localStorage.getItem('lp_hm_hu') === '1';
     const retry = []; // [ennyi kerdes mulva, item]
     main.innerHTML = `<div class="lp-page" style="max-width:820px">
         <a href="#/hm" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Tipikus magyar hibák</a>
@@ -65,7 +65,7 @@ export async function viewHm(main, id) {
         retry.forEach(r => r[0]--);
         const ri = retry.findIndex(r => r[0] <= 0);
         if (ri >= 0) cur = retry.splice(ri, 1)[0][1];
-        else { if (!queue.length) queue = Shuffle(all); cur = queue.pop(); }
+        else { if (!queue.length) queue = shuffle(all); cur = queue.pop(); }
         answered = false;
         const opts = cur.o.map((o, i) => ({ o, i }));
         const card = document.getElementById('lp_hm_card');

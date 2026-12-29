@@ -326,4 +326,3 @@ export function setLocalWords(raw = '') {
     }
 }
 
-export function allWords() { return [...MAP.values()]; }
