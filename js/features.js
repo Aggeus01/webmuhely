@@ -71,6 +71,12 @@ const MENU_GROUPS = [
         { name: 'Gyakorlás', items: ['course', 'gram', 'drill', 'verbs'] },
         { name: 'Hibák javítása', items: ['hm', 'mistakes', 'errors', 'mirror'] },
     ] },
+    { id: 'skills', label: 'Beszéd, írás', icon: 'fa-comments', hub: true, sections: [
+        { items: [
+            'listening', 'speak', 'pron',
+            { href: '#/learn/writing', icon: 'fa-envelope-open-text', label: 'Levélírás', feat: 'learn', desc: 'panasz, foglalás, állás: mintalevelek, AI-javítás' },
+            'journal'] },
+    ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden lecke egy oldalon', feat: 'learn' } },
     { id: 'words', label: 'Szavak', icon: 'fa-shapes', hub: true, sections: [
         { items: ['quick', 'vocab', 'review', 'glossary', 'photo'] },
     ] },
@@ -86,12 +92,6 @@ const MENU_GROUPS = [
             'books',
             { href: '#/learn/reading', icon: 'fa-book-open', label: 'Rövid olvasmányok', feat: 'learn', desc: 'történetek és cikkek A1–C1, kérdésekkel' }] },
     ] },
-    { id: 'skills', label: 'Beszéd, írás', icon: 'fa-comments', hub: true, sections: [
-        { items: [
-            'listening', 'speak', 'pron',
-            { href: '#/learn/writing', icon: 'fa-envelope-open-text', label: 'Levélírás', feat: 'learn', desc: 'panasz, foglalás, állás: mintalevelek, AI-javítás' },
-            'journal'] },
-    ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden lecke egy oldalon', feat: 'learn' } },
     { id: 'fun', label: 'Szórakozás', icon: 'fa-gamepad', hub: true, sections: [
         { items: ['cup', 'runner', 'blocks', 'escape', 'letters', 'reels', 'duel', 'teach'] },
     ] },
