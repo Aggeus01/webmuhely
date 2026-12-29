@@ -106,6 +106,13 @@ export async function goalSave(goal) {
 export function currentUser() { return me; }
 export function isDemo() { return DEMO_MODE; }
 
+// net nelkul: van-e ezen a keszuleken elmentett belepes (a szerver ilyenkor nem kerdezheto meg)
+export function offlineSession() {
+    if (navigator.onLine || DEMO_MODE) return false;
+    try { return !!localStorage.getItem(SessionKey()); } catch (e) { return false; }
+}
+const SessionKey = () => `sb-${new URL(CONFIG.SUPABASE_URL).hostname.split('.')[0]}-auth-token`;
+
 export async function signIn(email, password) {
     const { error } = await sb.auth.signInWithPassword({ email, password });
     if (error) throw error;
@@ -148,7 +155,7 @@ export async function signOut() {
 // a belepes torlese errol a keszulekrol, szerver nelkul (offline is). Igaz, ha volt mit torolni.
 export function dropSession() {
     if (DEMO_MODE) { const db = DemoDb(), had = !!db.current; db.current = null; DemoSave(db); return had; }
-    const key = `sb-${new URL(CONFIG.SUPABASE_URL).hostname.split('.')[0]}-auth-token`;
+    const key = SessionKey();
     const had = !!localStorage.getItem(key);
     localStorage.removeItem(key);
     return had;

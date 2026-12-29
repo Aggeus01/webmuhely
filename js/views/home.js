@@ -1,5 +1,6 @@
 // Kezdolap (bejelentkezve: sajat iranyitopult) es belepes.
 import * as store from '../store.js';
+import { CONFIG } from '../config.js';
 import { idleBack, idleNotice } from '../idle.js';
 import { esc, toast, heroTraces, levelBadge } from '../ui.js';
 import { TYPES } from '../modules.js';
@@ -11,14 +12,25 @@ import { featureOn, menuModel } from '../features.js';
 import { DAILY_GOAL, streakInfo } from '../activity.js';
 import { cupHome } from '../cup.js';
 
-function Hero() {
-    return `<section class="lp-hero">${heroTraces()}<div class="lp-hero-inner">
-        <div class="lp-overline">Angol nyelvvizsga-felkészítő · A1 – C1</div>
-        <h1 class="lp-title">Tanulj angolul nulláról a nyelvvizsgáig</h1>
-        <p class="lp-lead">Nyelvtan magyarul elmagyarázva, olvasás ahol minden szóra rákattinthatsz, saját szószedet magyaros kiejtéssel, levélírás és beszéd AI segítővel. Telefonon is.</p>
-        <div>${['Nyelvtan', 'Olvasás', 'Levélírás', 'Beszéd', 'Saját szószedet', 'AI segítő', 'Vizsgafelkészítés'].map(c => `<span class="lp-chip">${c}</span>`).join('')}</div>
-        <a href="#/login" class="btn btn-lp mt-3 px-4">Kezdjük! <i class="fa-solid fa-arrow-right ms-1"></i></a>
-    </div></section>`;
+// belepes elott csak a bemutatkozas latszik, es innen nyilik a modszer bemutatoja (#/method)
+function Intro() {
+    const n = CONFIG.APP_NAME;
+    return `<section class="lp-hero lp-intro">${heroTraces()}<div class="lp-hero-inner">
+        <div class="lp-intro-txt">
+            <div><h1 class="lp-title">${n}: az angol nyelvtanulás új rendszere</h1>
+            <p class="lp-lead">Több mint 20 évnyi oktatási tapasztalatra épülő angol oktatási rendszer, kifejezetten magyar anyanyelvűeknek. Nem különálló szabályokat tanít, hanem egy átlátható, logikus, egymásra épülő rendszert.</p></div>
+            <ul class="lp-intro-list">
+                <li><i class="fa-solid fa-check"></i>Megérted, miért számít az angol mondat szerkezete és szórendje.</li>
+                <li><i class="fa-solid fa-check"></i>Tudni fogod, melyik segédige mit csinál a mondatban.</li>
+                <li><i class="fa-solid fa-check"></i>Kiderül, mit jelentenek valójában a nyelvtani elnevezések magyarul.</li>
+                <li><i class="fa-solid fa-check"></i>Rendszerbe kerül az is, amit eddig tanultál.</li>
+            </ul>
+            <div class="lp-intro-go"><a href="#/method" class="btn btn-lp" data-method><i class="fa-solid fa-play me-2"></i>A ${n} módszer bemutatása</a>
+                <a href="#/login" class="btn btn-outline-light">Belépés, regisztráció</a></div>
+        </div>
+        <a class="lp-intro-pic" href="#/method" data-method aria-label="A ${n} módszer bemutatásának indítása"><div id="lp_intro_stage"></div><span class="lp-intro-play"><i class="fa-solid fa-play"></i></span></a>
+    </div></section>
+    <p class="lp-intro-slogan">Értsd meg a rendszert, és váljon magabiztossá az angol nyelvhasználatod!</p>`;
 }
 
 // belepve: koszones es a sajat pontok (osszes, mai, sorozat)
@@ -48,21 +60,17 @@ function GamesHtml(user, app, mine) {
         <div id="lp_cup_home"></div></section>`;
 }
 
-const FEATURES = [
-    ['fa-spell-check', 'Nyelvtan magyarul', 'A szórendtől az inverzióig, lépésről lépésre, azonnali visszajelzéssel.'],
-    ['fa-hand-pointer', 'Kattints a szóra', 'Olvasás közben bármelyik szóra bökve látod a jelentését és a kiejtését (you = JÚ).'],
-    ['fa-book', 'Saját szószedet', 'A kijelölt és elrontott szavak maguktól bekerülnek, és a program emlékeztet, mikor ismételj.'],
-    ['fa-microphone', 'Mondd ki!', 'A telefon meghallgatja a kiejtésedet, és megmondja, érthető volt-e.'],
-    ['fa-envelope', 'Levélírás AI-val', 'Megírod, az AI kijavítja, és magyarul elmagyarázza a hibáidat.'],
-    ['fa-chalkboard-user', 'Tanároknak', 'Osztályok, modulok kiosztása, a diákok haladása és hibái egy helyen.'],
-];
-
 export async function viewHome(main) {
     const user = store.currentUser();
     if (!user) {
-        main.innerHTML = Hero() + `<div class="lp-page"><div class="lp-tiles">${FEATURES.map(f =>
-            `<div class="lp-tile"><div class="lp-tile-icon"><i class="fa-solid ${f[0]}"></i></div><div class="lp-tile-title">${f[1]}</div><p class="lp-tile-text">${f[2]}</p></div>`).join('')}</div>
-            <div class="footer-note">Londinium · nyílt forráskódú tanulóoldal</div></div>`;
+        main.innerHTML = Intro();
+        // a kep es a hang csak itt toltodik be, a belepett diakot nem lassitja
+        Promise.all([import('../methodstage.js'), import('./method.js')]).then(([st, me]) => {
+            const box = document.getElementById('lp_intro_stage');
+            if (!box) return;
+            st.createStage(box, { poster: true }).render(st.T('c4') + 0.6);
+            main.querySelectorAll('[data-method]').forEach(a => a.addEventListener('click', () => me.armMethod()));
+        }).catch(e => console.error(e));
         return;
     }
     const [ctx, days] = await Promise.all([loadPlanCtx(), store.dayList().catch(() => [])]);

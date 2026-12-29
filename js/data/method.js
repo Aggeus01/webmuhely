@@ -1,0 +1,55 @@
+// A Londinium modszer bemutatoja (#/method): fejezetek es a felmondott szoveg. A {…} resz angol.
+// A hang elore elkeszitett fajl (audio/modszer.mp3), az idozitese a method_time.js-ben van: ha egy sor szovege valtozik,
+// a hangot es az idozitest is ujra kell gyartani (tools/modszer-hang.py). A tabla rajzai (js/methodboard.js) a sorok id-jere hivatkoznak.
+export const CHAPTERS = [
+    { title: 'Miért nehéz?', lines: [
+        ['a1', 'Szia, örülök, hogy itt vagy! Évek óta tanulsz angolul, és amikor meg kellene szólalnod, mégis lefagysz?'],
+        ['a2', 'Nem veled van a baj. Szabályokat kaptál, egyesével. A rendszert viszont senki nem mutatta meg.'],
+        ['a3', 'A Londinium ezt a rendszert tanítja. Magyarul, magyar fejjel. Gyere, megmutatom!'],
+    ] },
+    { title: 'A helyek', lines: [
+        ['b1', 'Magyarul a szavak végén ott a rag. A kutya megharapta a postást.'],
+        ['b2', 'Cseréljük meg őket! A postást megharapta a kutya. Ugyanaz történt, mert a rag elárulja, kit haraptak meg.'],
+        ['b3', 'Az angolban nincs ilyen rag. Ott a szórend dönt. {The dog bit the postman.}'],
+        ['b4', 'Most itt is cseréljük meg őket! {The postman bit the dog.} Hoppá! Most a postás harapta meg a kutyát.'],
+        ['b5', 'Ezért az angol mondatnak helyei vannak: ki, mit csinál, és kit vagy mit.'],
+    ] },
+    { title: 'Az egyenlet', lines: [
+        ['c1', 'Ha ezt látod, a mondat olyan lesz, mint egy egyenlet. {I am a teacher.} Tanár vagyok.'],
+        ['c2', 'Egyetlen elemet cserélek. {I was a teacher.} Tanár voltam. Ez már mögöttem van.'],
+        ['c3', 'Most még egyet cserélek. {I will be a teacher.} Tanár leszek. Ez még előttem van.'],
+        ['c4', 'Minden más a helyén maradt. Egy csere, és máris másik időben vagy.'],
+    ] },
+    { title: 'A segédigék', lines: [
+        ['d1', 'És a segédigék? Ők mondják meg, hol tart a dolog. {I am cooking.} Főzök, éppen a közepén vagyok.'],
+        ['d2', 'Most két elemet cserélek. {I have cooked.} Megfőztem. Kész van, és itt van nálam.'],
+        ['d3', 'Kérdezni akarsz? Az első két elem helyet cserél. {Have you cooked?}'],
+        ['d4', 'Tagadni akarsz? A segédige mögé beteszel egyetlen szót. {I have not cooked.}'],
+    ] },
+    { title: 'A nevek', lines: [
+        ['e1', 'És azok az ijesztő nevek? {Present Perfect.} Magyarul: befejezett jelen.'],
+        ['e2', 'Befejezett, mert kész van. Jelen, mert most is itt van nálam. A név maga a magyarázat.'],
+    ] },
+    { title: 'A rendszer', lines: [
+        ['f1', 'Mögöttem, nálam, előttem. Három hely az időben.'],
+        ['f2', 'És négyféleképpen nézhetem a cselekvést: megtörténik, éppen folyik, már kész, vagy egy ideje tart.'],
+        ['f3', 'Háromszor négy, az tizenkettő. Itt van mind a tizenkét igeidő, egyetlen táblán.'],
+        ['f4', 'Amit eddig tanultál, az sem veszett el. Itt a helyére kerül.'],
+    ] },
+    { title: 'Londinium', lines: [
+        ['g1', 'Ez a Londinium módszer. Több mint húsz év tanítási tapasztalata van benne, és kifejezetten magyaroknak készült.'],
+        ['g2', 'Értsd meg a rendszert, és váljon magabiztossá az angol nyelvhasználatod!'],
+        ['g3', 'Kezdjük el együtt!'],
+    ] },
+];
+
+// egy sor mondatokra es nyelvekre bontva: [{ lang, text }]; a hang is ebben a bontasban keszul
+export function pieces(text) {
+    const out = [];
+    text.split(/(\{[^}]*\})/).forEach(p => {
+        if (!p.trim()) return;
+        if (p[0] === '{') out.push({ lang: 'en', text: p.slice(1, -1).trim() });
+        else (p.match(/[^.!?]+[.!?]*/g) || []).map(x => x.trim()).filter(Boolean).forEach(x => out.push({ lang: 'hu', text: x }));
+    });
+    return out;
+}
