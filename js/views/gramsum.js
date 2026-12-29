@@ -5,7 +5,7 @@ import { esc } from '../ui.js';
 import * as store from '../store.js';
 import { say } from '../voice.js';
 import { setAiContext } from '../ai.js';
-import { featureOn } from '../features.js';
+import { FEATURES, featureOn } from '../features.js';
 import { createTeacher } from '../teacher.js';
 import { createTenseBoard } from '../tenseboard.js';
 import { createSpeaker, aiSentence } from '../talk.js';
@@ -16,7 +16,7 @@ import { TABLES, VERBS_PAGE, walkOf, talkLine, sentence } from '../data/gramsum.
 import { COACH_LINES, anotherPick, partsOf } from '../data/gramsum_practice.js';
 import { SIGNS } from '../data/gramsum_signs.js';
 import { RETRY_LINES, STOP_LINES, stopNo } from '../data/gramsum_stops.js';
-import { WORD_LINES, WORD_TIPS, wordTipNo } from '../data/gramsum_words.js';
+import { WORD_GAMES, WORD_LINES, WORD_TIPS, wordTipNo } from '../data/gramsum_words.js';
 import { englishLabel } from '../data/gramsum_names.js';
 import { MISTAKES, mistakeNo } from '../data/gramsum_mistakes.js';
 import { kindMistake, kindName } from '../data/gramsum_ten.js';
@@ -44,6 +44,8 @@ export function viewGramsum(main, key) {
     let rec = null, recOn = false; // sajat hang felvevoje: csak adminnak
     let tb, walk, speaker, coach, teacher, parts, results, big = false, queue = [], quiz, wordsTold = false, i = 0, prev = null, run = 0, talk = '', after = null;
     const wordLinks = on('vocab') ? wordLevels(user).map((l, k) => `<a href="#/vocab/${l.toLowerCase()}">${l} szavak${k ? ' a célodhoz' : ''}</a>`) : [];
+    const gameLinks = WORD_GAMES.filter(on).map(id => FEATURES.find(f => f.id === id)).map(f => `<a href="${f.href}">${esc(f.label)}</a>`);
+    const wordsHtml = [wordLinks.length && `Témánként: ${wordLinks.join(', ')}.`, gameLinks.length && `Játékkal: ${gameLinks.join(', ')}.`].filter(Boolean).join(' ');
     main.innerHTML = `<div class="lp-page lp-gr gs">
         <h1>Nyelvtan röviden</h1>
         <p class="lp-gr-lead mb-0">Egyetlen mondat, egy-két csere. Koppints arra, amelyikben nem vagy biztos.</p>
@@ -107,7 +109,7 @@ export function viewGramsum(main, key) {
         $('.gs-now').innerHTML = `${c.from ? `<p class="gs-from">Ebből: <b lang="en">${esc(c.from)}</b></p>` : ''}<div class="eq-line">${partsHtml(c.parts, tb.groups ? c.parts.map(p => (p.on ? { ...p, x: '' } : p)) : prev)}</div>
             <p class="eq-hu"><b>${esc(c.hu)}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button></p>${c.tl ? timeline(c.tl) : ''}`;
         $('.gs-t').innerHTML = `<h3>${esc(capitalize(c.name[0]))}</h3><p class="en" lang="en">${esc(englishLabel(walk[i]))}</p>
-            ${choiceHtml(walk[i], Rich, tb.id === 'ido' ? dialsHtml(tb, walk[i].key) : '', SIGNS[walk[i].key], DERIVE[walk[i].key])}${i || tb !== TABLES[0] || !wordLinks.length ? '' : `<p class="gs-words">A szavakat közben is tanuld: ${wordLinks.join(', ')}</p>`}`;
+            ${choiceHtml(walk[i], Rich, tb.id === 'ido' ? dialsHtml(tb, walk[i].key) : '', SIGNS[walk[i].key], DERIVE[walk[i].key])}${i || tb !== TABLES[0] || !wordsHtml ? '' : `<p class="gs-words">A szavakat közben is tanuld! ${wordsHtml}</p>`}`;
         $('.gs-x').innerHTML = testHtml(quiz = firstQuiz(walk[i], i)) + Links(c);
         Table(); Controls();
         const pressed = $('.gs-tb [data-key][aria-pressed="true"]'), column = $('.gs-tb');
@@ -140,7 +142,7 @@ export function viewGramsum(main, key) {
     };
     const ToPractice = () => { if (big) ToStage(); else $('.gs-pr').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
     // nehany resz vegen a szavakra is emlekeztet, es oda is visz
-    const TipOf = (key) => WORD_TIPS[key] && { html: `<p>${Rich(WORD_TIPS[key])}${wordLinks.length ? ` <span>${wordLinks.join(', ')}</span>` : ''}</p>`, say: () => WordTip(wordTipNo(key)) };
+    const TipOf = (key) => WORD_TIPS[key] && { html: `<p>${Rich(WORD_TIPS[key])}</p>${wordsHtml ? `<p>${wordsHtml}</p>` : ''}`, say: () => WordTip(wordTipNo(key)) };
     // only: a diak csak ezt a reszt kerte, ezert a vegen nem megyunk magunktol tovabb
     const Stop = (part, only, weak = null, resume = null) => {
         run++; talk = '';
