@@ -63,6 +63,7 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
 @media (min-width: 992px) and (max-width: 1199.98px) { .lp-uname { max-width: 74px; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: bottom; } }
 @media (max-width: 991.98px) {
     .lp-nav > .container-fluid { padding: 0 16px; }
+    .lp-nav .navbar-brand { height: calc(var(--nav-h) - 1px); }
     /* a lenyitott menu teljes lapot kap, az also gyorssav folott */
     .lp-nav .navbar-collapse { height: calc(100vh - var(--nav-h)); height: calc(100dvh - var(--nav-h)); overflow-y: auto; overscroll-behavior: contain; margin: 0 -16px; padding: 8px 24px 110px; background: #fff; }
     .lp-nav .navbar-collapse.collapsing { transition-duration: .2s; }
