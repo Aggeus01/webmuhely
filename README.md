@@ -74,6 +74,7 @@ js/ai.js              AI segítő panel
 js/srs.js             időzített ismétlés
 js/quickround.js      az 5 és 10 perces kör összeállítása; a képernyői: js/views/quick.js
 js/placement.js       szintfelmérés eredménye a profilhoz kötve, haladás a szinten; placementtest.js: kérdésválasztás és szintszámítás, placementai.js: AI-értékelés
+js/examfit.js         melyik nyelvvizsga illik a diákhoz (#/which): számítás; js/data/examfit.js: a vizsgák ellenőrzött adatai, examfitai.js: AI-elemzés
 js/views/support.js    beérkezett kérések megválaszolása; js/data/help.js: az ügyfélszolgálat tudástára
 js/data/              tananyag: nyelvtan, olvasmányok, írás, beszéd, szintfelmérő, alapszótár
 js/views/             oldalak: kezdőlap, tananyag, szószedet, hibák, tanári, admin

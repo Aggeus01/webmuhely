@@ -15,6 +15,8 @@ import { SKILL_NAMES } from '../data/placement.js';
 import { CEFR } from '../data/cefr.js';
 import { stepById } from '../data/course.js';
 import { unlockStep } from './course.js';
+import { placementStrengths } from '../examfit.js';
+import { firstTipHtml } from './examfit.js';
 
 export const START_LEVELS = [['A1', 'Teljesen kezdő vagyok', 'Most kezdem, vagy csak pár szót tudok.'], ['A2', 'Tanultam egy kicsit', 'Bemutatkozni, vásárolni már tudok.'],
     ['B1', 'Elboldogulok', 'Egyszerű beszélgetés, levél, utazás megy.'], ['B2', 'Elég jól tudok', 'Filmet, cikket nagyjából értek, folyékonyan beszélek.'],
@@ -172,9 +174,9 @@ function MistakeOf(step, answers) {
     return miss ? `itt hibáztál: ${miss.q.q.replace('___', '…')}` : 'ezen a szinten ez is kell';
 }
 
-async function Save(user, { level, points, start, review }) {
+async function Save(user, { level, points, answers, start, review }) {
     if (!user) return '';      // a vendeg eredmenyet nem mentjuk
-    await addPlacement(user, { level, points, date: new Date().toISOString(), start: start?.id || null, review: review.map(x => x.step.id), path: 'level' });
+    await addPlacement(user, { level, points, date: new Date().toISOString(), start: start?.id || null, review: review.map(x => x.step.id), path: 'level', strengths: placementStrengths(answers, points) });
     if (start) unlockStep(start.id);
     try { await store.progressSet('placement', LEVELS.indexOf(level) * 20 + 20); } catch (e) { /* nem kritikus */ }
     if (user.level === level) return 'Ez a szint van beállítva nálad, a tananyag már ehhez igazodik. Az eredményt a profilodhoz mentettem.';
@@ -185,9 +187,9 @@ async function Save(user, { level, points, start, review }) {
     } catch (e) { return 'A szintedet a tanárod állítja be, de ő is látja ezt az eredményt.'; }
 }
 
-function Result(main, { level, answers, ai, start, review, skills, change }, saved) {
+function Result(main, { level, points, answers, ai, start, review, skills, change }, saved) {
     const user = store.currentUser();
-    if (!user) { GuestResult(main, { level, answers, start, review }); return; }
+    if (!user) { GuestResult(main, { level, points, answers, start, review }); return; }
     const { app, mine } = store.settingsNow();
     const on = id => featureOn(id, user, app, mine);
     const lessons = on('course');
@@ -210,6 +212,7 @@ function Result(main, { level, answers, ai, start, review, skills, change }, sav
         <a class="lp-box lp-pl-alt" href="#/course/basics" data-path="basics"><span><b>Vagy előbb az alapok, gyorsan</b>
             <small>2–3 alkalom alatt átnézed az alapokat a Londinium módszerrel. Amit már tudsz, a helyére kerül, és olyat is hallhatsz, amit eddig nem mondtak el.</small></span>
             <i class="fa-solid fa-arrow-right"></i></a>` : ''}
+        ${firstTipHtml({ user, level, points, answers })}
         ${(review.length && lessons) || more.length ? `<div class="lp-box"><h3>Ezt érdemes átnézned</h3>
             ${lessons ? review.map(x => Row(`#/course/${x.step.id}`, x.step.title, x.why, x.step.id)).join('') : ''}
             ${more.map(([, href, title, why]) => Row(href, title, why)).join('')}</div>` : ''}
@@ -227,13 +230,14 @@ function Result(main, { level, answers, ai, start, review, skills, change }, sav
 }
 
 // belepes nelkul: a szint es a javaslat latszik, a leckek es az AI-ertekeles belepes utan
-function GuestResult(main, { level, answers, start, review }) {
+function GuestResult(main, { level, points, answers, start, review }) {
     const topics = [start, ...review.map(x => x.step)].filter(Boolean).slice(0, 4);
     const wrong = answers.filter(a => !a.ok);
     main.innerHTML = Page('Az eredményed', `<div class="lp-box">
             <div class="lp-pl-level mt-0">${levelBadge(level)} <span>${LEVEL_NAMES[level]}</span></div>
             <p class="mt-2 mb-0">${esc(CEFR[level].can)}</p></div>
         <div class="lp-box"><h3>Ezzel érdemes kezdened</h3><ol class="lp-pl-steps">${topics.map(s => `<li>${esc(s.title)}</li>`).join('')}</ol></div>
+        ${firstTipHtml({ user: null, level, points, answers })}
         <section class="lp-now"><a class="lp-now-btn" href="#/login"><span class="lp-now-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
             <span class="flex-grow-1"><span class="lp-now-over">Belépés, regisztráció</span><span class="lp-now-title">Belépve az AI is kiértékel</span>
                 <span class="lp-now-sub">Megmondja, mit nézz át, az eredményed a profilodban marad, és látod, mennyit haladsz. Ezt a mostanit nem mentettük el.</span></span>

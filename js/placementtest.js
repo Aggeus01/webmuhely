@@ -13,7 +13,7 @@ const SKILL_ORDER = ['grammar', 'vocab', 'grammar', 'reading', 'grammar', 'vocab
 // tudas-skala: 0 = A1, 1 = A2, ... 4 = C1; -1 = meg az A1 sem megy
 const GRID = Array.from({ length: 61 }, (_, i) => -1 + i * 0.1);
 const START_GUESS = 1.6, START_SPREAD = 1.6;
-const Knows = (ability, questionLevel) => 1 / (1 + Math.exp(-3 * (ability - questionLevel + 0.4)));
+export const Knows = (ability, questionLevel) => 1 / (1 + Math.exp(-3 * (ability - questionLevel + 0.4)));
 
 const Shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 

@@ -27,6 +27,7 @@ export const PAGES = [
     ['#/mistakes', 'Hibáim', 'hiba hibaim'],
     ['#/exams', 'Próbavizsgák', 'vizsga probavizsga ecl origo bme languagecert cambridge'],
     ['#/booking', 'Órafoglalás tanárnál', 'ora foglalas idopont tanar naptar dij'],
+    ['#/which', 'Melyik nyelvvizsga való nekem? Ajánlás az erősségeid alapján, a vizsgák összehasonlítása', 'melyik nyelvvizsga vizsga valasztas ajanlas konnyebb telc languagecert ecl origo bme euroexam cambridge'],
     ['#/placement', 'Gyors szintfelmérő (3 perc): mi a szinted, mivel kezdj, mit nézz át', 'szint szintfelmero teszt honnan mivel kezdjem'],
     ['#/profile', 'Profilom, beállítások', 'profil beallitas jelszo'],
     ['#/ai-jobs', 'AI-kéréseim: mi készül, mi akadt el és miért (könyvírás, pontozás stb.)', 'ai keres allapot elakadt hiba konyv felkesz folytat'],
