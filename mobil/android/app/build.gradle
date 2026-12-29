@@ -1,0 +1,42 @@
+plugins { id 'com.android.application' }
+
+// az aláíró kulcs adatai a repón kívüli fájlból jönnek (LON_KULCS: a helye; sorai: fajl, tarjelszo, nev, kulcsjelszo)
+def kulcs = new Properties()
+def kulcsFajl = file(System.getenv('LON_KULCS') ?: rootProject.file('kulcs.properties').path)
+if (kulcsFajl.exists()) kulcsFajl.withInputStream { kulcs.load(it) }
+
+android {
+    namespace 'io.github.aggeus01.linguaport'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.aggeus01.linguaport'
+        minSdk 24
+        targetSdk 36
+        versionCode 5
+        versionName '2.0.0'
+    }
+    signingConfigs {
+        if (kulcsFajl.exists()) feltolto {
+            storeFile file(kulcs.fajl)
+            storePassword kulcs.tarjelszo
+            keyAlias kulcs.nev
+            keyPassword kulcs.kulcsjelszo
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (kulcsFajl.exists()) signingConfig signingConfigs.feltolto
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    // a kész felület nélkül ne lehessen üres appot építeni
+    preBuild.doFirst { if (!file('src/main/assets/www/index.html').exists()) throw new GradleException('Előbb: node mobil/build.mjs') }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.core:core:1.15.0'
+}
