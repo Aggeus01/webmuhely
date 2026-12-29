@@ -19,7 +19,7 @@ export function kindOf(moduleId) {
     if (id.startsWith('x-') || id.startsWith('xb-')) return 'exam';
     if (id.startsWith('drill-')) return 'drill';
     if (id.startsWith('verbs-')) return 'verbs';
-    if (id.startsWith('listen-') || id.startsWith('l-') || id.startsWith('lg-') || id.startsWith('lx-')) return 'listening';
+    if (id.startsWith('listen-') || id.startsWith('l-') || id.startsWith('lg-') || id.startsWith('lx-') || id.startsWith('xl-')) return 'listening';
     if (id.startsWith('hm-')) return 'hunmistakes';
     if (id.startsWith('esc-')) return 'escape';
     if (id.startsWith('oral-')) return 'speaking';

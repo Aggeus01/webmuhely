@@ -51,6 +51,8 @@ function fromProgress(progress) {
     return progress.map(({ module_id, score, completed_at }) => {
         const id = String(module_id), oral = /^oral-\w+-(\w\d)$/.exec(id);
         if (oral) return { skill: 'speaking', level: oral[1].toUpperCase(), score, weight: 2, date: completed_at };
+        const hearing = /^xl-\w+-(\w\d)-/.exec(id);
+        if (hearing) return { skill: 'listening', level: hearing[1].toUpperCase(), score, weight: 2, date: completed_at };
         const x = PRACTICE.find(p => p.id === id);
         if (x) return { skill: x.skill, level: x.level, score, weight: 1, date: completed_at };
         const m = MODULES.find(p => p.id === id);
