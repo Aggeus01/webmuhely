@@ -26,10 +26,10 @@ const LIST = [
     ['detective', 'B2', "The Detective's Office", 'A magánnyomozó irodája', '15–20', 'user-secret', '#5a4630', 'Chicago, 1928. Vera Stone nyomozó eltűnt, az irodája zárva, és te vagy az egyetlen, aki kiderítheti, hol van.'],
     ['tower', 'B2', 'The Control Tower', 'Az irányítótorony', '15–20', 'plane-arrival', '#7a5530', 'Egyedül vagy az irányítótoronyban, és egy repülőgép leszállási engedélyt kér.'],
     ['manor', 'C1', 'The Manor Library', 'Egy különc lord könyvtára', '20–30', 'landmark', '#5b1f2b', 'Az öreg lord csak akkor enged ki, ha kideríted, ki örökli a kastélyt. Itt senki sem azt mondja, amit gondol: olvass a sorok között!'],
-    ['auction', 'C1', 'The Auction House', 'Az aukciósház', '18–25', 'gavel', '#6a4a1f', 'Az egyik festmény hamis, és holnap milliókért kel el. A szakértők udvariasan fogalmaznak: vedd észre, mit nem mondanak ki.'],
-    ['court', 'C1', "The Judge's Chambers", 'A bíró szobája', '18–25', 'scale-balanced', '#3f3048', 'A bíró bezárt egy félbehagyott üggyel. Az ajtó akkor nyílik, ha megalapozott ítéletet hozol.'],
+    ['auction', 'C1', 'The Auction House', 'Az aukciósház', '18–25', 'gavel', '#6a4a1f', 'Az egyik festmény hamis, és egy óra múlva egy vagyonért kel el. A szakértők udvariasan fogalmaznak: vedd észre, mit nem mondanak ki.'],
+    ['court', 'C1', 'The Courtroom', 'A tárgyalóterem', '18–25', 'scale-balanced', '#3f3048', 'Rád osztották a védőügyvéd szerepét. A terem ajtaja csak akkor nyílik ki, ha megszületik az igazságos ítélet.'],
     ['clocktower', 'C1', 'The Clock Tower', 'Az óratorony', '18–25', 'clock', '#4f5a3a', 'A toronyóra megállt, és vele az idő is. Az órásmester minden utasítását szólásokba rejtette.'],
-    ['embassy', 'C1', 'The Embassy', 'A nagykövetség', '18–25', 'handshake', '#27465e', 'Egy félreérthető mondat miatt két ország összeveszett. Reggelig fogalmazd meg jobban, addig senki sem mehet ki.'],
+    ['embassy', 'C1', 'The Embassy', 'A nagykövetség', '18–25', 'handshake', '#27465e', 'Egyetlen félrefordított szó miatt két ország összeveszett. Amíg ki nem békíted őket, senki sem mehet haza.'],
     ['attic', 'C1', "The Author's Attic", 'Az írónő padlása', '18–25', 'feather', '#54443a', 'A krimiíró bezárt a saját regényébe. Három elbeszélő mesél, és egyikük hazudik.'],
 ];
 export const ROOMS = LIST.map(([id, level, title, hu, minutes, icon, color, text]) => ({ id, level, title, hu, minutes, icon, color, text, load: () => import(`./${id}.js`) }));
