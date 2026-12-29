@@ -97,7 +97,7 @@ export async function viewHome(main) {
 
     main.innerHTML = MyHero(user, days, on('report')) + `<div class="lp-page">
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs. A valódi belépéshez a README-ben leírt Supabase beállítás kell.</div></div>` : ''}
-        ${nowCardHtml(ctx, { extra: methodOfferHtml() })}
+        <div class="lp-now-row">${nowCardHtml(ctx)}${methodOfferHtml()}</div>
         ${GamesHtml(user, app, mine)}
         <div id="lp_remind"></div>
         ${fresh ? '<details class="lp-more"><summary>Mutass mindent</summary>' : ''}
