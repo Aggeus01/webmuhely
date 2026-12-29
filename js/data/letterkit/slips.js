@@ -36,7 +36,7 @@ const SLIPS = {
     possible: [[/^Is it/, 'It is', 'Így ez állítás. Kérdésben a két szó helyet cserél: Is it.'], [/possible to/, 'possible', 'Kimaradt a to. Ez kapcsolja hozzá, amit szeretnél.']],
     way: [[/the best way/, 'best way', 'A legjobbból csak egy van, ezért kell elé a the.'], [/way to /, 'way ', 'Kimaradt a to. Ez köti hozzá, mire jó.']],
     used: [[/used to be/, 'use to be', 'Ez régen volt, ezért múlt idő: used.'], [/crazy about /, 'crazy about the ', 'Általában beszélsz róla, nem egy bizonyosról, ezért nincs the.']],
-    ifwere: [[/I were/, 'I am', 'Nem vagy ő, csak elképzeled. Ezért hátralépsz: were.'], [/I’d/, 'I’ll', 'Az első felében hátraléptél, a másik fele is hátralép: would, röviden ’d.']],
+    ifwere: [[/I were/, 'I am', 'Nem vagy ő, csak elképzeled. Ezért hátralépsz: were.'], [/I’d/, 'I’ll', 'Az első felében hátraléptél, a másik fele is hátralép: I’d, vagyis I would.']],
     whydont: [[/don’t (we|you)/, '$1 don’t', 'Ez kérdés alakú, ezért előbb a don’t jön, utána az, hogy ki.'], [/^Why don’t (we|you)/, 'Why not $1', 'Ha megmondod, ki csinálja, kell a don’t.']],
     cant: [[/can’t come/, 'can’t to come', 'A can után nincs to, rögtön az ige jön.'], [/ because /, ' so ', 'A so azt jelenti: ezért. Te az okot mondod: because.']],
 };

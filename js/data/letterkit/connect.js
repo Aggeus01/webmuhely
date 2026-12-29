@@ -12,6 +12,11 @@ export const RELATIONS = {
     close: { ask: 'Összefoglalom?', formal: ['To sum up,', 'All in all,'], friend: ['All in all,'], sign: 'lezár és összefoglal', near: ['add', 'result'] },
 };
 
+// rossz választásnál: mit jelez az a szó, és mit kell helyette kérdezni
+export const bare = (word) => word.replace(/,$/, '');
+export const wrongWord = (id, tone) => `${bare(RELATIONS[id][tone][0])}: ez ${RELATIONS[id].sign}.`;
+export const askHint = (id) => `Itt ezt kérdezd: ${RELATIONS[id].ask}`;
+
 // két mondat összekötve: az ok a mondat közepére kerül, a többi új mondatot kezd
 const small = (text) => (/^I\b/.test(text) ? text : text[0].toLowerCase() + text.slice(1));
 export const joined = (word, a, b) => (/^(because|as)$/.test(word) ? `${a.replace(/[.!]$/, '')} ${word} ${small(b)}` : `${a} ${word} ${small(b)}`);
@@ -107,7 +112,7 @@ export const SPELLING = [
 ];
 
 // ---------- a tanár magyarázata; pairs: két vagy három oszlop, heads: a fejlécük, at: melyik bekezdésnél melyik sor van kiemelve ----------
-const words = (r, tone) => r[tone].map(w => w.replace(/,$/, '')).join(' / ');
+const words = (r, tone) => r[tone].map(bare).join(' / ');
 export const CONNECT_TALK = [
     { h: 'Miért kell összekötni a mondatokat?', heads: ['Kötőszó nélkül', 'Kötőszóval'], at: [null, null, 1, 2],
         pairs: [['The screen had been damaged.', 'The screen had been damaged.'], ['I was told that it was the best model.', 'However, I was told that it was the best model.'], ['I would like to have my money back.', 'Therefore, I would like to have my money back.']],

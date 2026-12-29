@@ -31,6 +31,7 @@ const g = await import(R + 'data/gramsum.js');
 for (const tb of g.TABLES) { const w = g.walkOf(tb); all['sum-' + tb.id] = [...w.map(x => g.talkLine(x)), ...w.map(x => '{' + g.sentence(x.cell) + '}')]; }  // Nyelvtan roviden: fulenkent, plusz a peldamondat a hangszoro gombhoz
 all['sum-megallo'] = (await import(R + 'data/gramsum_practice.js')).COACH_LINES;  // amit a tanar gyakorlaskor mond
 Object.assign(all, (await import(R + 'data/letterkit/talk.js')).LETTER_TALKS());  // leveliras: level-miert, level-<fajta>
+all['level-gyakorlas'] = (await import(R + 'data/letterkit/practice_voice.js')).PRACTICE_LINES();  // amit a tanar gyakorlas kozben mond
 const out = {};
 for (const [id, lines] of Object.entries(all)) out[id] = p.Parse(lines).map(s => ({ key: p.segKey(s), parts: s.parts.filter(x => x.lang === 'hu' || x.lang === 'en').map(x => ({ lang: x.lang, text: x.text })) })).filter(s => s.parts.length);
 console.log(JSON.stringify(out));
