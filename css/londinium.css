@@ -176,3 +176,4 @@ body { padding-bottom: 0; }
 #ai_btn { border: 2px solid #fff; }
 .lp-st .progress-bar { background: var(--red) !important; }
 body.mt-on #ai_btn { display: none; }
+.lp-banner:not(.demo) { background: var(--tint); border-color: #e6cdd3; color: var(--ink-2); }
