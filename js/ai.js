@@ -6,6 +6,7 @@ import { EXAMS } from './data/exams.js';
 import { phoneticHu } from './phonetic.js';
 import { featureOn, featureOfPath } from './features.js';
 import { makeDraggable } from './dragbtn.js';
+import { examsOpen, examHelp, gameOn } from './fairplay.js';
 
 let history = [];
 let placeBtn = () => {};
@@ -138,13 +139,15 @@ function RenderMessages() {
     const intro = store.isDemo()
         ? '<div class="ai-msg err">Bemutató módban az AI nem érhető el. Ha beállítod a Supabase-t és az AI kulcsot (README), itt bármit kérdezhetsz. A „Hová menjek?” gomb így is működik.</div>'
         : `<div class="ai-msg bot">Szia! Itt vagyok: <b>${esc(pageContext.title)}</b>. Kérdezz nyelvtant, kérj fordítást vagy gyakorló mondatokat, írd be egy mondatodat és kijavítom, vagy mondd meg, hová vigyelek (pl. „foglalj órát csütörtök 17-re”). Amit helyetted csinálnék, azt előbb jóváhagyod.</div>`;
-    b.innerHTML = intro + history.map((m, i) => {
+    const ex = store.isDemo() || gameOn() ? [] : examsOpen();
+    const rule = ex.length ? `<div class="ai-msg err"><b>Próbavizsga közben vagy: ${esc(ex.map(x => x.title).join(', '))}.</b> Kérdezhetsz, de ha válaszolok, a vizsgád onnantól érvénytelen, mert az igazi vizsgán sem kérhetsz segítséget. Előtte még megkérdezem, biztosan akarod-e.</div>` : '';
+    b.innerHTML = intro + rule + history.map((m, i) => {
         if (m.role === 'user') return `<div class="ai-msg user">${esc(m.content)}</div>`;
         const { text, acts } = m.err ? { text: m.content, acts: m.acts || [] } : ParseActions(m.content);
         const all = [...acts, ...(m.acts && !m.err ? m.acts : [])];
         return `<div class="ai-msg ${m.err ? 'err' : 'bot'}">${esc(text)}${all.length ? `<div class="ai-acts">${all.map((a, j) => a.kind === 'go'
             ? `<a class="btn btn-sm btn-ink" href="${esc(a.path)}" data-go><i class="fa-solid fa-arrow-right me-1"></i>${esc(a.label)}</a>`
-            : `<button class="btn btn-sm btn-lp" data-do="${i}.${j}"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>${esc(a.label)}</button>`).join('')}</div>` : ''}${m.confirm !== undefined ? `<div class="ai-confirm" lang="hu">Megcsináljam? <b>${esc(all[m.confirm].label)}</b><div class="mt-1"><button class="btn btn-sm btn-lp" data-yes="${i}">Igen, csináld</button> <button class="btn btn-sm btn-light" data-no="${i}">Mégse</button></div></div>` : ''}</div>`;
+            : `<button class="btn btn-sm btn-lp" data-do="${i}.${j}"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>${esc(a.label)}</button>`).join('')}</div>` : ''}${m.confirm !== undefined ? `<div class="ai-confirm" lang="hu">Megcsináljam? <b>${esc(all[m.confirm].label)}</b><div class="mt-1"><button class="btn btn-sm btn-lp" data-yes="${i}">Igen, csináld</button> <button class="btn btn-sm btn-light" data-no="${i}">Mégse</button></div></div>` : ''}${m.ask ? `<div class="d-flex flex-wrap gap-1 mt-2"><button class="btn btn-sm btn-ink" data-nohelp="${i}">Nem kérdezek, folytatom a vizsgát</button><button class="btn btn-sm btn-outline-danger" data-help="${i}">Kérdezek, legyen érvénytelen</button></div>` : ''}</div>`;
     }).join('');
     b.scrollTop = b.scrollHeight;
 }
@@ -152,17 +155,35 @@ function RenderMessages() {
 async function Send(text) {
     text = text.trim();
     if (!text) return;
+    // folyamatban levo probavizsga: elobb figyelmeztetunk, es csak megerosites utan kerdezunk
+    if (!store.isDemo() && !gameOn() && examsOpen().length) {
+        for (const m of history) if (m.ask) NoHelp(m);
+        const q = { role: 'user', content: text, local: true };
+        history.push(q, { role: 'assistant', local: true, ask: q, content: 'Biztosan kérdezel? Az igazi vizsgán nem kérhetsz segítséget, ezért ha válaszolok, a próbavizsgád érvénytelen lesz. Végig tudod csinálni gyakorlásként, de az eredménye nem számít.' });
+        return RenderMessages();
+    }
     history.push({ role: 'user', content: text });
+    return Ask(text);
+}
+
+function NoHelp(m) { delete m.ask; m.content = 'Rendben, ezt nem válaszoltam meg, a vizsgád érvényes maradt. Sok sikert!'; }
+
+// withHelp: a diak vallalta, hogy a vizsgaja ervenytelen lesz; csak akkor lesz az, ha tenyleg jott valasz
+async function Ask(text, withHelp = false) {
     history.push({ role: 'assistant', content: '…', pending: true });
+    const at = history[history.length - 1];
+    const Put = m => { const i = history.indexOf(at); if (i >= 0) history[i] = m; };
     RenderMessages();
     try {
         const msgs = history.filter(m => !m.pending && !m.err && !m.local).slice(-12).map(m => ({ role: m.role, content: m.content }));
-        const r = await store.aiCall('chat', { messages: msgs, context: pageContext, level: (store.currentUser() || {}).level, site: SiteMap() });
-        history[history.length - 1] = { role: 'assistant', content: r.text };
+        const r = await store.aiCall('chat', { messages: msgs, context: pageContext, level: (store.currentUser() || {}).level, site: SiteMap() }, { examHelp: withHelp });
+        if (withHelp) examHelp();
+        Put({ role: 'assistant', content: r.text });
     } catch (e) {
         const guess = LocalGuess(text);
-        history[history.length - 1] = { role: 'assistant', content: e.message + (guess.length ? ' Ezek az oldalak illenek a kérdésedhez:' : ''), err: true, acts: guess };
+        Put({ role: 'assistant', content: e.message + (withHelp ? ' Nem kaptál választ, ezért a vizsgád érvényes maradt.' : '') + (guess.length ? ' Ezek az oldalak illenek a kérdésedhez:' : ''), err: true, acts: guess });
     }
+
     RenderMessages();
 }
 
@@ -206,8 +227,15 @@ export function initAi() {
     });
     Panel().addEventListener('click', (e) => {
         if (e.target.closest('[data-go]') && window.innerWidth < 768) { Close(); }
-        const b = e.target.closest('[data-act],[data-quick],[data-do],[data-yes],[data-no]');
+        const b = e.target.closest('[data-act],[data-quick],[data-do],[data-yes],[data-no],[data-help],[data-nohelp]');
         if (!b) return;
+        if (b.dataset.nohelp) { NoHelp(history[+b.dataset.nohelp]); RenderMessages(); return Close(); }
+        if (b.dataset.help) {
+            const i = +b.dataset.help, q = history[i].ask;
+            delete q.local;
+            history.splice(i, 1);
+            return Ask(q.content, true);
+        }
         if (b.dataset.do) { const [i, j] = b.dataset.do.split('.').map(Number); history[i].confirm = j; return RenderMessages(); }
         if (b.dataset.no) { delete history[+b.dataset.no].confirm; return RenderMessages(); }
         if (b.dataset.yes) {
