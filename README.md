@@ -67,6 +67,7 @@ js/phonetic.js        angol szó -> magyaros kiejtés (szótár + szabályok, "k
 js/wordpop.js         felugró szókártya (jelentés, kiejtés, felolvasás, szószedetbe)
 js/ai.js              AI segítő panel
 js/srs.js             időzített ismétlés
+js/placement.js       szintfelmérés eredménye a profilhoz kötve, haladás a szinten; placementtest.js: kérdésválasztás és szintszámítás, placementai.js: AI-értékelés
 js/data/              tananyag: nyelvtan, olvasmányok, írás, beszéd, szintfelmérő, alapszótár
 js/views/             oldalak: kezdőlap, tananyag, szószedet, hibák, tanári, admin
 supabase/schema.sql   adatbázis + jogosultságok

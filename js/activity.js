@@ -6,6 +6,7 @@ import { examsOf } from './data/exams.js';
 import { LEVELS } from './data/content.js';
 import { isDue } from './srs.js';
 import { activeGoal, nextCourseStep, examPlanItem } from './goal.js';
+import { placementStart } from './placement.js';
 
 export const DAILY_GOAL = 30;      // ennyi pont a napi cel
 export const STREAK_MIN = 10;      // ennyi pont kell, hogy a nap beszamitson a sorozatba
@@ -100,8 +101,8 @@ export function buildPlan(ctx) {
     if (due || kinds.review) items.push({ id: 'review', icon: 'fa-repeat', title: 'Szóismétlés', sub: due ? `${due} szó vár rád` : 'Minden esedékes szó kész', href: '#/review', min: Math.min(15, Math.max(3, Math.ceil(due / 3))), done: !due || (kinds.review || 0) >= Math.min(due + (kinds.review || 0), 10) });
     // 3. uj nyelvtani lecke (vagy a mai, ha mar kesz)
     const gToday = progress.find(p => store.localDay(new Date(p.completed_at)) === store.localDay() && kindOf(p.module_id) === 'grammar');
-    // akinek van celja, annak a nyelvtan tanfolyam kovetkezo lepese jon, a sajat szintjetol indulva
-    const step = goal && !user.only_assigned && ctx.course ? nextCourseStep(user.level, ctx.course) : null;
+    // a szintfelmero utan valasztott ut jon; akinek van celja, annak utana a tanfolyam kovetkezo lepese, a sajat szintjetol indulva
+    const step = !user.only_assigned && ctx.course ? placementStart(user, ctx.course) || (goal ? nextCourseStep(user.level, ctx.course) : null) : null;
     const next = gToday ? moduleById(gToday.module_id) : visible.find(m => m.type === 'grammar' && !done.has(m.id));
     if (step) items.push({ id: 'lesson', icon: 'fa-spell-check', title: 'Nyelvtan', sub: step.title, href: `#/course/${step.id}`, min: 15, done: !!gToday || (kinds.grammar || 0) > 0 });
     else if (next) items.push({ id: 'lesson', icon: 'fa-spell-check', title: 'Nyelvtani lecke', sub: next.title, href: `#/m/${next.id}`, min: 15, done: !!gToday });
