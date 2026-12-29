@@ -1,6 +1,6 @@
 // Biztato, szemelyes ertesitesek szovege: mit csinalt meg a diak, mi van hatra, es hany % kell meg az alap- vagy kozepfokig.
-// Az oldal elore megirja a kovetkezo ket het uzeneteit (naponta egyet), mert ertesiteskor mar nincs nyitva:
-//   lp_biztato = { uid, days: { 'EEEE-HH-NN': [cim, szoveg] } }
+// Az oldal elore megirja a kovetkezo honap uzeneteit (naponta egyet), mert ertesiteskor mar nincs nyitva:
+//   lp_biztato = { uid, days: { 'EEEE-HH-NN': [cim, szoveg, 'quick'?] } }   ('quick': koppintasra az 5 perces kor indul)
 // Ezt a js/sync.js felviszi a user_state tablaba, onnan kuldi a szerver (supabase/functions/emlekezteto);
 // az onallo app a sajat peldanyat adja at a telefonnak (mobil/www/csere/reminder.js).
 import * as store from './store.js';
@@ -13,11 +13,13 @@ import { stepById } from './data/course.js';
 import { LEVELS } from './data/content.js';
 import { GivenName } from './views/home.js';
 import { syncPush } from './sync.js';
+import { nextRound, comebackIdeas, refreshIdeas } from './comeback.js';
 
 export const KEY = 'lp_biztato';
-const AHEAD = 14;                   // ennyi napra elore
+const AHEAD = 30;                   // ennyi napra elore
 const LEARNED_BOX = 2;              // ettol a doboztol szamit megtanultnak egy szo (mint a vizsgakeszultsegnel)
 const GOOD_SCORE = 60;              // ennel gyengebb eredmenyt nem irunk ki
+const AWAY = 2;                     // ennyi kihagyott nap utan az 5 perces kort ajanljuk
 const EXAM_SOON = 14, EXAM_NEAR = 60;
 const DAY = 86400000;
 const EXAM_NAME = { B1: 'az alapfokig (B1)', B2: 'a középfokig (B2)', C1: 'a felsőfokig (C1)' };
@@ -83,7 +85,14 @@ function MessageFor(num, s, before) {
     const did = s.last?.did ? `${gap > 1 ? 'Legutóbb megvolt' : 'Megvolt'}: ${Cut(s.last.did, 50)}.` : '';
     const exam = left > 0 && left <= EXAM_NEAR ? [`${s.examApprox ? 'kb.' : 'még'} ${left} nap a vizsgáig`, Sentences(did, path || todo)] : null;
     if (exam && left <= EXAM_SOON) return exam;
-    if (!s.last) return exam || [START[num % START.length], Sentences('Elég egy 5 perces kör.', todo)];
+    if (!s.last) {
+        const first = num % 2 && s.ideas.length ? [...s.ideas[Math.floor(num / 2) % s.ideas.length], 'quick'] : null;
+        return exam || first || [START[num % START.length], Sentences('Elég egy 5 perces kör.', todo)];
+    }
+
+    // aki par napja nem jart itt: 5 perces javaslat, minden harmadik nap pedig az, hol tart
+    const away = gap - AWAY, idea = away >= 0 && away % 3 < 2 && s.ideas.length ? s.ideas[(away - Math.floor(away / 3)) % s.ideas.length] : null;
+    if (idea) return [...idea, 'quick'];
 
     const choices = [
         gap <= 1 && [`${gap ? 'tegnap' : 'ma'} ügyes voltál!`, Sentences(did, path || todo)],
@@ -106,14 +115,14 @@ export function buildMessages(user, data) {
         path: data.courseOn && !user.only_assigned ? Path(user, data.course) : null,
         dueAt: data.gloss.map(g => g.due_at ? Date.parse(g.due_at) : 0),
         learned: data.gloss.filter(g => (g.box || 0) >= LEARNED_BOX).length,
-        examNum: exam ? Num(exam) : null, examApprox: !!goal?.approx,
+        ideas: data.ideas || [], examNum: exam ? Num(exam) : null, examApprox: !!goal?.approx,
     };
     const name = GivenName(user);
     const messages = {};
     let before = '';
     for (let num = today; num < today + AHEAD; num++) {
-        const [title, body] = MessageFor(num, state, before);
-        messages[DayOf(num)] = [name ? `${name}, ${title}` : Upper(title), Cut(body, 170)];
+        const [title, body, ...quick] = MessageFor(num, state, before);
+        messages[DayOf(num)] = [name ? `${name}, ${title}` : Upper(title), Cut(body, 170), ...quick];
         before = title;
     }
     return messages;
@@ -129,10 +138,22 @@ async function Save() {
     if (store.currentUser()?.id !== user.id) return;
     const { app, mine } = store.settingsNow();
     const course = Object.fromEntries(courseRows.map(r => [r.id, r.score]));
-    const messages = buildMessages(user, { days, gloss, assignments, progress, courseRows, course, courseOn: featureOn('course', user, app, mine) });
-    localStorage.setItem(KEY, JSON.stringify({ uid: user.id, days: messages }));
-    document.dispatchEvent(new CustomEvent('lp:biztato'));
-    await syncPush();
+    const round = await nextRound().catch(() => null);
+    const Store = () => {
+        const ideas = comebackIdeas(round, user.level);
+        const messages = buildMessages(user, { days, gloss, assignments, progress, courseRows, course, ideas, courseOn: featureOn('course', user, app, mine) });
+        localStorage.setItem(KEY, JSON.stringify({ uid: user.id, days: messages }));
+        document.dispatchEvent(new CustomEvent('lp:biztato'));
+        return syncPush();
+    };
+    await Store();
+    if (await refreshIdeas(round)) await Store();
+}
+
+// a mai ertesites az 5 perces kort ajanlotta-e
+export function todayIsQuick() {
+    try { const m = JSON.parse(localStorage.getItem(KEY)); return m.uid === store.currentUser().id && m.days[store.localDay()][2] === 'quick'; }
+    catch (e) { return false; }
 }
 
 let timer = 0;

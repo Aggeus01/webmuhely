@@ -3,6 +3,7 @@ import * as store from '../store.js';
 import { esc, levelBadge } from '../ui.js';
 import { MODULES } from '../modules.js';
 import { featureOn, featureOfPath } from '../features.js';
+import { todayIsQuick } from '../encourage.js';
 import { activeGoal, goalText, leftText, daysLeft, testPending, needsStart } from '../goal.js';
 import { LEVELS } from '../data/content.js';
 import { DAILY_GOAL, STREAK_MIN, streakInfo, todayKinds, buildPlan, readiness, EXAM_FAMILIES, targetLevel } from '../activity.js';
@@ -30,8 +31,9 @@ function NowTask(ctx) {
     return { plan, doneN, next };
 }
 
-// #/ma: a napi emlekezteto ertesites ide visz, es rogton a kovetkezo mai feladat nyilik meg
+// #/ma: a napi emlekezteto ertesites ide visz, es rogton a kovetkezo mai feladat nyilik meg (vagy az 5 perces kor, ha azt ajanlotta)
 export async function viewNow() {
+    if (todayIsQuick()) { location.replace('#/quick/5'); return; }
     const ctx = await loadPlanCtx();
     const { next } = needsStart(store.currentUser(), ctx.progress) ? {} : NowTask(ctx);
     location.replace(next ? next.href : '#/');

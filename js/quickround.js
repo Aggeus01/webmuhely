@@ -151,9 +151,10 @@ export async function buildRound(minutes, { words = true, grammar = true } = {})
     return round;
 }
 
-// a kezdokepernyohoz: mi jon a kovetkezo korben
-export async function previewRound() {
+// a kezdokepernyohoz es az ertesiteshez: mi jon a kovetkezo korben; n: ennyi uj szot mutat belole
+export async function previewRound(n = 1) {
     const user = store.currentUser();
     const [glossary, course] = await Promise.all([store.glossaryList().catch(() => []), store.courseList().catch(() => ({}))]);
-    return { topic: (await FreshWords(user.level, 1, glossary)).topic, part: NextPart(user, course, Load().parts), due: dueWords(glossary).length };
+    const { topic, words } = await FreshWords(user.level, n, glossary);
+    return { topic, words, part: NextPart(user, course, Load().parts), due: dueWords(glossary).length };
 }
