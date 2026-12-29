@@ -140,12 +140,12 @@ export function meaning(s) {
     if (s.t === 'must') return s.a === 'perf' ? 'Következtetés: minden arra utal, hogy így történt.' : s.op === 1 ? 'Tilos.' : 'Muszáj.';
     if (s.t === 'should') return s.a === 'perf' ? 'Jobb lett volna, de nem így történt.' : 'Tanács: így lenne jó.';
     if (s.t === 'might') return s.a === 'perf' ? 'Talán így történt, nem tudom biztosan.' : 'Talán. Nem tudom biztosan.';
-    if (s.voice === 'be') return { past: 'Mögöttem van: régen volt igaz.', pres: 'Itt van nálam: most igaz.', will: 'Előttem van: majd ezután lesz igaz.' }[s.t];
+    if (s.voice === 'be') return { past: 'Régen volt igaz.', pres: 'Most igaz.', will: 'Majd ezután lesz igaz.' }[s.t];
     return {
-        'past simple': 'Mögöttem van, lezárva.', 'pres simple': 'Körülöttem van: szokás, újra és újra megtörténik.', 'will simple': 'Előttem van: még nem történt meg.',
-        'past cont': 'Mögöttem van, de a közepét nézem: akkor éppen zajlott.', 'pres cont': 'Pont nálam van: most zajlik, még nincs vége.', 'will cont': 'Előttem van, és a közepét nézem: akkor éppen zajlani fog.',
-        'past perf': 'Egy mögöttem lévő pillanatnál is korábbi: akkorra már kész volt.', 'pres perf': 'Mögöttem történt, de az eredménye itt van nálam.', 'will perf': 'Előttem van egy pillanat, és addigra kész lesz.',
-        'past pc': 'Korábban indult, és egy mögöttem lévő pillanatig tartott.', 'pres pc': 'Mögöttem indult, és egészen idáig tart.', 'will pc': 'Egy előttem lévő pillanatig fog tartani.',
+        'past simple': 'Már megtörtént, vége van.', 'pres simple': 'Szokás: újra és újra megtörténik.', 'will simple': 'Még nem történt meg, ezután fog.',
+        'past cont': 'Akkor éppen zajlott, még nem volt vége.', 'pres cont': 'Most zajlik, még nincs vége.', 'will cont': 'Akkor éppen zajlani fog.',
+        'past perf': 'Mire valami más történt, ez már kész volt.', 'pres perf': 'Már kész van, és az eredménye most is itt van.', 'will perf': 'Addigra már kész lesz.',
+        'past pc': 'Akkor már egy ideje tartott.', 'pres pc': 'Régebben kezdődött, és még most is tart.', 'will pc': 'Akkor már egy ideje tartani fog.',
     }[`${s.t} ${s.a}`];
 }
 const T_HU = { past: 'múlt', pres: 'jelen', will: 'jövő' };
@@ -186,10 +186,10 @@ export const EQ = [
         text: ['Az I am már megvan. Tegyél utána egy igét, és ragassz rá -ing-et: I am cooking dinner. Kész a folyamatos jelen: most csinálom, még nincs vége.', 'Most cseréld ki az am-et was-ra. Más nem változik, és máris múltban van az egész mondat.'],
         rule: ['be + ige + ing', 'was cooking · am cooking · will be cooking', 'hibás: I am cook. Az -ing nem maradhat le.'], board: { start: Act({ a: 'cont' }), opts: { t: T3, w: W, op: OP, v: N3 }, axis: 't' }, more: ['pc', 'pastc'] },
     { id: 'eq5', title: 'Két csere: have + 3. alak', ex: 'I have cooked dinner.', goal: 8,
-        text: ['Az előző mondatban két dolgot cserélsz: am → have, cooking → cooked. Kész a befejezett jelen: már megfőztem a vacsorát.', 'A főzés mögöttem van, de az eredménye itt van nálam. Az időt most a have mutatja, tehát megint csak egy szót cserélsz: had, have, will have.'],
+        text: ['Az előző mondatban két dolgot cserélsz: am → have, cooking → cooked. Kész a befejezett jelen: már megfőztem a vacsorát.', 'A főzéssel már végeztem, de az eredménye most is itt van. Az időt most a have mutatja, tehát megint csak egy szót cserélsz: had, have, will have.'],
         rule: ['have + 3. alak: a végére -ed, a rendhagyó igéké saját szó (go → gone)', 'had cooked · have cooked · will have cooked', 'ő: has cooked'], board: { start: Act({ a: 'perf' }), opts: { a: ['cont', 'perf'], t: T3, w: W, op: OP, v: N3 }, axis: 'a' }, more: ['pp', 'pastp'] },
     { id: 'eq6', title: 'A kettő összeadva: have been + -ing', ex: 'I have been cooking dinner.', goal: 8,
-        text: ['Összeadod, amit már tudsz: have + be + ige-ing. Mögöttem kezdődött, és egészen idáig tart.', 'Minden tag megszabja, milyen alak jön utána. A have után 3. alak kell, ezért a be-ből been lesz. A been után pedig -ing jön.'],
+        text: ['Összeadod, amit már tudsz: have + be + ige-ing. Régebben kezdődött, és még most is tart.', 'Minden tag megszabja, milyen alak jön utána. A have után 3. alak kell, ezért a be-ből been lesz. A been után pedig -ing jön.'],
         rule: ['have → been → cooking', 'had been · have been · will have been'], board: { start: Act({ a: 'pc' }), opts: { a: ['cont', 'perf', 'pc'], t: T3, w: W, v: N3 }, axis: 'a' }, more: ['ppc', 'future2'] },
     { id: 'eq7', title: 'Sima ige, be nélkül', ex: 'I cook dinner.', goal: 8,
         text: ['Ez egy külön képlet: itt nincs sem be, sem have, az ige egyedül áll. Az I cook dinner azt jelenti, hogy szoktam főzni, az I cooked dinner pedig lezárt múlt.', 'Az időt maga az ige mutatja: cooked, cook, will cook. Ne keverd a kettőt: vagy I cook, vagy I am cooking.'],

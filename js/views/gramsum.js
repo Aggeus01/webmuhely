@@ -31,7 +31,7 @@ export function viewGramsum(main, key) {
         <h1>Nyelvtan röviden</h1>
         <p class="lp-gr-lead mb-0">Egyetlen mondat, egy-két csere. Koppints arra, amelyikben nem vagy biztos.</p>
         <div class="gs-steps"></div>
-        <div class="gs-g"><div class="gs-l"><div class="gs-st"></div><div class="gs-t" aria-live="polite"></div><div class="gs-c"></div>${admin ? '<div class="gs-rec"></div>' : ''}</div>
+        <div class="gs-g"><div class="gs-st"></div><div class="gs-all"></div><div class="gs-l"><div class="gs-t" aria-live="polite"></div><div class="gs-c"></div>${admin ? '<div class="gs-rec"></div>' : ''}</div>
             <div class="gs-r"><div class="gs-now"></div><div class="gs-tb"></div></div></div></div>`;
     const $ = (s) => main.querySelector(s);
     const stage = $('.gs-st'), Focus = (s) => $(s)?.focus({ preventScroll: true });
@@ -67,8 +67,9 @@ export function viewGramsum(main, key) {
     };
     const Controls = () => {
         const stop = '<i class="fa-solid fa-stop me-2"></i>Állj';
-        $('.gs-c').innerHTML = `<button type="button" class="btn btn-lp" data-act="all">${talk === 'all' ? stop : `<i class="fa-solid fa-play me-2"></i>${i ? 'Innen végignézem a tanárral' : 'Nézzük végig együtt'}`}</button>
-            <button type="button" class="btn btn-outline-secondary st" data-act="prev" ${i ? '' : 'disabled'}><i class="fa-solid fa-arrow-left me-2"></i>Előző</button>
+        $('.gs-all').innerHTML = talk === 'all' ? `<button type="button" class="btn btn-lp" data-act="all">${stop}</button>`
+            : `<button type="button" class="btn btn-lp" data-act="start"><i class="fa-solid fa-play me-2"></i>Az elejétől nézzük végig</button>${i ? '<button type="button" class="btn btn-outline-secondary" data-act="all">Innen tovább</button>' : ''}`;
+        $('.gs-c').innerHTML = `<button type="button" class="btn btn-outline-secondary st" data-act="prev" ${i ? '' : 'disabled'}><i class="fa-solid fa-arrow-left me-2"></i>Előző</button>
             <button type="button" class="btn btn-outline-secondary st" data-act="next" ${i < walk.length - 1 ? '' : 'disabled'}>Tovább<i class="fa-solid fa-arrow-right ms-2"></i></button>
             <button type="button" class="btn btn-outline-secondary vo" data-act="one">${talk === 'one' ? stop : '<i class="fa-solid fa-volume-high me-2"></i>Mondd el'}</button>
             <button type="button" class="btn btn-link gs-up" data-act="table">Ugrás a táblázathoz</button>`;
@@ -131,7 +132,8 @@ export function viewGramsum(main, key) {
             if (box === '.gs-tb') Up();
         }
         else if (act === 'begin' || act === 'choose') { Show(act === 'begin' ? 'm-simple-pres' : 'm-' + walk[i].key, '.gs-tb [aria-pressed="true"]'); if (act === 'begin') Up(); else ToTable(); }
-        else if (act === 'all' || act === 'one') { if (talk === act) Halt(); else { Go(i, act); if (act === 'all') Up(); } Focus(`[data-act="${act}"]`); }
+        else if (act === 'start') { Go(0, 'all'); Url(); Up(); Focus('[data-act="all"]'); }
+        else if (act === 'all' || act === 'one') { if (talk === act) Halt(); else { Go(i, act); if (act === 'all') Up(); } Focus(`[data-act="${act}"], [data-act="start"]`); }
         else if (act === 'prev' || act === 'next') { Go(i + (act === 'next' ? 1 : -1), talk === 'all' ? 'all' : ''); Url(); Focus(`[data-act="${act}"]:not(:disabled)`); }
         else if (act === 'rec') { Halt(); recOn = !recOn; Rec(); Focus('[data-act="rec"]'); }
         else if (act === 'table') ToTable();
