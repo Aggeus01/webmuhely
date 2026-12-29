@@ -6,7 +6,7 @@ const PARTS = [['ido', '1. Így épül fel'], ['mikor', '2. Melyik mikor kell?']
 export const stepsHtml = (now) => PARTS.map(([id, label]) => `<button type="button" data-part="${id}" aria-pressed="${id === now}">${label}</button>`).join('');
 
 const TIMES = [['past', 'mögöttem'], ['pres', 'nálam'], ['will', 'előttem']];
-const VIEWS = [['cont', 'cooking', 'éppen folyik'], ['perf', 'cooked', 'kész'], ['pc', 'been cooking', 'egy ideje tart'], ['simple', 'cook', 'megtörténik']];
+const VIEWS = [['simple', 'cook', 'megtörténik'], ['cont', 'cooking', 'éppen folyik'], ['perf', 'cooked', 'kész'], ['pc', 'been cooking', 'egy ideje tart']];
 const Dial = (title, buttons) => `<div class="gs-dial" role="group" aria-label="${title}"><b>${title}</b><div style="--n:${buttons.length}">${buttons.map(([key, word, note, on]) =>
     `<button type="button" data-key="${key}" aria-pressed="${on}"><span lang="en">${esc(word)}</span><small>${note}</small></button>`).join('')}</div></div>`;
 export function dialsHtml(tb, key) {
