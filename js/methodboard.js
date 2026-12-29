@@ -65,12 +65,14 @@ function Write(g, text, x, y, size = 26, { color = CHALK, anchor = 'middle' } = 
     const id = 'mb' + (++uid), n = El(g, 'g');
     const r = El(El(n, 'clipPath', { id }), 'rect', { y: y - size, height: size * 1.5, width: 0, x: 0 });
     const tx = El(n, 'text', { x, y, 'text-anchor': anchor, 'font-family': HAND, 'font-weight': 600, 'font-size': size, fill: color, 'clip-path': `url(#${id})` }, text);
+    // a dolt kezirasos betuk kilognak a sajat szelessegukbol: ennyi raadas kell, hogy a vago ne nyirja le a szeluket
+    const PL = Math.max(4, size * 0.12), PR = Math.max(6, size * 0.4);
     let len = 0, x0 = 0;
     const api = {
         x: x, y: y - size * 0.3,
         set(k, o = 1) {
             if (k > 0) { len = tx.getComputedTextLength() || Measure(text, size, HAND, 600); x0 = anchor === 'middle' ? x - len / 2 : x; }
-            Set(r, 'x', (x0 - 4).toFixed(1)); Set(r, 'width', (k <= 0 ? 0 : (len + 10) * k).toFixed(1)); Set(n, 'opacity', o.toFixed(2));
+            Set(r, 'x', (x0 - PL).toFixed(1)); Set(r, 'width', (k <= 0 ? 0 : (len + PL + PR) * k).toFixed(1)); Set(n, 'opacity', o.toFixed(2));
             api.tip = [x0 + len * k, y - size * 0.25];
         },
         tip: [x, y],
@@ -86,6 +88,19 @@ const Move = (g, x, y, s = 1, r = 0, sx = 1) => Set(g, 'transform', `translate($
 
 const DOG = 'M12 32 Q14 25 26 25 L50 25 Q55 23 56 14 Q58 6 68 7 L74 11 L86 14 Q90 18 85 22 L74 23 Q70 25 69 32 Q68 42 62 43 L62 60 L56 60 M54 44 L52 60 L47 60 M24 43 L22 60 L16 60 M32 43 L32 60 L27 60 M13 31 Q9 42 24 43 Q42 46 62 43 M13 30 Q3 26 6 13 M59 9 Q50 10 53 24 Q58 25 61 17';
 const POST = 'M30 20 A9 9 0 1 1 48 20 A9 9 0 1 1 30 20 M27 15 L51 15 M30 14 Q30 5 39 5 Q48 5 48 14 M39 30 L39 32 M29 33 Q39 28 49 33 L50 62 L28 62 Z M29 35 L18 48 L24 55 M49 35 L60 46 L56 54 M33 62 L32 88 L26 88 M45 62 L46 88 L52 88 M46 32 L29 52 M20 50 L36 50 L36 64 L20 64 Z M20 50 L28 57 L36 50';
+
+// ---------- Kezdokep: inditas elott ez all a tablan, a kozepen marad hely az Inditas gombnak ----------
+export const COVER_BTN = [220, 166];
+export function Cover(g, opt) {
+    Write(g, `A ${opt.name} módszer`, 220, 48, 45, { color: '#610313' }).set(1);
+    Draw(g, 'M84 60 Q220 53 356 61', { color: PINK, w: 2.4 }).set(1);
+    const row = [Tile(g, 'I', 'who', 25), Tile(g, 'was', 'aux', 25), Tile(g, 'a teacher', 'rest', 25)], x = Row(row, 220, 26), SP = [82, 220, 358];
+    row.forEach((tl, i) => tl.set({ x: x[i], y: 98 }));
+    [0, 1].forEach(i => El(g, 'text', { x: x[i] + row[i].w / 2 + 13, y: 106, 'text-anchor': 'middle', 'font-family': SANS, 'font-size': 22, 'font-weight': 700, fill: SOFT }, '+'));
+    Draw(g, 'M24 236 L414 236 M404 229 L416 236 L404 243' + SP.map(p => ` M${p} 229 L${p} 243`).join(''), { color: SOFT, w: 2.2 }).set(1);
+    ['mögöttem', 'nálam', 'előttem'].forEach((s, i) => Write(g, s, SP[i], 270, 28, { color: i ? SOFT : RED }).set(1));
+    El(g, 'circle', { cx: SP[0], cy: 236, r: 7, fill: RED });
+}
 
 // ---------- 1. Miert nehez? ----------
 function Hard(g, T) {
@@ -207,12 +222,15 @@ function Equation(g, T, Z) {
 // ---------- 4. A segedigek ----------
 function Helpers(g, T, Z) {
     const Y = 56, S = 27;
-    const I = Tile(g, 'I', 'who', S), You = Tile(g, 'You', 'who', S), am = Tile(g, 'am', 'aux', S), have = Tile(g, 'have', 'aux', S), ing = Tile(g, 'cooking', 'verb', S), ed = Tile(g, 'cooked', 'verb', S), not = Tile(g, 'not', 'paper', S);
+    const I = Tile(g, 'I', 'who', S), You = Tile(g, 'You', 'who', S), am = Tile(g, 'am', 'aux', S), have = Tile(g, 'have', 'aux', S), ing = Tile(g, 'cooking', 'verb', S), ed = Tile(g, 'cook', 'verb', S, { tail: 'ed' }), not = Tile(g, 'not', 'paper', S);
     const q = Write(g, '?', 0, 0, 54, { color: GOLD, anchor: 'start' });
     const qg = q && g.lastChild;
     const L = { a: Row([I, am, ing], 220, 10), b: Row([I, have, ed], 220, 10), q: Row([have, You, ed], 206, 10), y: Row([You, have, ed], 220, 10), n: Row([I, have, not, ed], 220, 10) };
     const hu = ['Főzök, éppen a közepén.', 'Megfőztem.', 'Megfőzted?', 'Nem főztem.'].map(s => Write(g, s, 220, 118, 33));
     const l1 = Write(g, 'nálam van', L.b[1] - 6, 22, 24, { color: PINK }), l2 = Write(g, 'kész', L.b[2] + 4, 22, 24, { color: GOLD });
+    // az -ed vegzodes kiemelese a cooked kartya alatt
+    const edW = Measure('ed', S), edX = L.b[2] + (ed.w - S * 1.05) / 2 - edW / 2, edLine = Draw(g, `M${edX - edW / 2} ${Y + 31} L${edX + edW / 2} ${Y + 31}`, { color: RED, w: 3.6 });
+    const edTx = Write(g, '-ed végződés', edX, Y + 62, 33, { color: RED }), irr = Write(g, 'rendhagyó igék: később, együtt', 284, Y + 90, 24, { color: SOFT });
     // fazek es a „hol tart” csik
     const pot = El(g, 'g', { transform: 'translate(52 154)' });
     const pd = Draw(pot, 'M10 34 L14 74 Q15 82 24 82 L76 82 Q85 82 86 74 L90 34 Z M10 44 Q-4 42 -2 54 Q0 60 12 56 M90 44 Q104 42 102 54 Q100 60 88 56', { w: 2.8 });
@@ -223,7 +241,7 @@ function Helpers(g, T, Z) {
     const fill = El(g, 'rect', { x: 191, y: 201, height: 18, rx: 6, width: 0, fill: AMBER });
     const tart = Write(g, 'hol tart?', 296, 186, 27, { color: SOFT }), half = Write(g, 'félig', 296, 252, 28, { color: GOLD }), done = Write(g, 'kész, és nálam van', 296, 252, 28, { color: MINT }), none = Write(g, 'nincs kész', 296, 252, 28, { color: PINK });
     const tick = Draw(g, 'M366 206 L376 216 L396 188', { color: CHALK, w: 5 });
-    const d1 = T('d1', 2), sw = T('d2', 0) + 0.7, d3 = T('d3', 1), ask = T('d3', 1) + 0.9, d4 = T('d4', 0), ins = T('d4', 1) + 1;
+    const d1 = T('d1', 2), sw = T('d2', 0) + 0.7, d3 = T('d3', 1), ask = T('d3', 1) + 0.9, d4 = T('d4', 0), eA = T('d2e', 0), eB = T('d2e', 1), ins = T('d4', 1) + 1;
     return {
         update(t) {
             const s = io(P(t, sw, 0.8)), y = io(P(t, T('d3', 0) + 0.2, 0.7)), qk = io(P(t, ask, 0.9)), bk = io(P(t, d4, 0.7)), n = io(P(t, ins, 0.7));
@@ -238,7 +256,9 @@ function Helpers(g, T, Z) {
             not.set({ x: L.n[2], y: Y - 44 * (1 - n), s: 0.6 + 0.4 * n, o: n });
             have.cap(qk * (1 - bk) > 0.5); You.cap(qk < 0.5);
             Set(qg, 'transform', `translate(${(L.q[2] + ed.w / 2 + 8).toFixed(1)} ${Y + 17})`); q.set(io(P(t, ask + 0.7, 0.4)), 1 - bk);
-            hu[0].set(io(P(t, T('d1', 3), 0.9)), 1 - P(t, sw, 0.3)); hu[1].set(io(P(t, T('d2', 2), 0.6)), 1 - P(t, T('d3', 0), 0.3));
+            hu[0].set(io(P(t, T('d1', 3), 0.9)), 1 - P(t, sw, 0.3)); hu[1].set(io(P(t, T('d2', 2), 0.6)), 1 - P(t, eA, 0.3));
+            const eo = 1 - P(t, T('d3', 0), 0.3);
+            ed.tailColor(t > eB - 0.2 ? RED : ROLE.verb[1]); edLine.set(io(P(t, eB - 0.2, 0.5)), eo); edTx.set(io(P(t, eB, 0.8)), eo); irr.set(io(P(t, T('d2e', 2) + 0.3, 1)), eo);
             hu[2].set(io(P(t, T('d3', 2) + 0.4, 0.6)), 1 - P(t, d4, 0.3)); hu[3].set(io(P(t, T('d4', 2) + 0.5, 0.6)));
             const lab = 1 - P(t, T('d3', 0), 0.3); l1.set(io(P(t, T('d2', 3) + 1.1, 0.6)), lab); l2.set(io(P(t, T('d2', 3), 0.5)), lab);
             const pk = io(P(t, d1 - 0.6, 1.1)); pd.set(pk); ld.set(pk);
@@ -250,11 +270,44 @@ function Helpers(g, T, Z) {
             Set(fill, 'width', (base * 1.106 * mix(0.5 * io(P(t, d1 + 0.5, 1.2)), 1, s) * (1 - n)).toFixed(1)); Set(fill, 'fill', s > 0.6 ? '#4fb77c' : AMBER);
             half.set(io(P(t, T('d1', 3) + 0.6, 0.5)), 1 - s); done.set(io(P(t, T('d2', 3), 1.2)), 1 - P(t, ins, 0.3)); tick.set(io(P(t, sw + 0.8, 0.4)), 1 - P(t, ins, 0.3)); none.set(io(P(t, ins + 0.7, 0.6)));
         },
-        acts: [[T('d1', 1) + 0.6, T('d1', 1) + 1.8, 330, 196, 'stick'], [T('d1', 3), Z('d1', 3), 296, 212, 'stick'], [sw - 0.3, sw + 0.9, L.b[2], Y + 24, 'stick'], [T('d2', 3), Z('d2', 3), 380, 210, 'stick'], [ask - 0.2, Z('d3', 2), L.q[1], Y + 26, 'stick'], [ins - 0.2, Z('d4', 2), L.n[2], Y + 26, 'stick']],
+        acts: [[T('d1', 1) + 0.6, T('d1', 1) + 1.8, 330, 196, 'stick'], [T('d1', 3), Z('d1', 3), 296, 212, 'stick'], [sw - 0.3, sw + 0.9, L.b[2], Y + 24, 'stick'], [T('d2', 3), Z('d2', 3), 380, 210, 'stick'], [eB - 0.5, Z('d2e', 1), edX, Y + 34, 'stick'], [ask - 0.2, Z('d3', 2), L.q[1], Y + 26, 'stick'], [ins - 0.2, Z('d4', 2), L.n[2], Y + 26, 'stick']],
     };
 }
 
-// ---------- 5. A nevek ----------
+// ---------- 5. Have vagy was? Egyetlen kerdes dont ----------
+function Past(g, T, Z) {
+    const S = 20, XL = 112, XR = 328, ask = Write(g, 'Van most eredménye?', 220, 44, 42, { color: '#610313' }), un = Draw(g, 'M96 56 Q220 50 346 57', { color: PINK, w: 2.2 });
+    const cols = El(g, 'g'), mid = Draw(cols, 'M220 72 L220 280', { color: SOFT, w: 1.6 });
+    const yes = Write(cols, 'igen', XL, 92, 32, { color: MINT }), no = Write(cols, 'nem, elmúlt', XR, 92, 32, { color: PINK });
+    const Line = (parts, cx, y, size) => { const tl = parts.map(([w, r]) => Tile(cols, w, r, size)), x = Row(tl, cx, 6); return { set(t, at, hit) { tl.forEach((q, i) => { const k = pop(P(t, at - 0.2 + i * 0.22, 0.4)), b = i === 1 && hit ? Math.sin(P(t, hit, 0.7) * Math.PI) * 0.13 : 0; q.set({ x: x[i], y, s: 0.6 + 0.4 * k + b, o: k }); }); }, x }; };
+    const A = Line([['I', 'who'], ['have', 'aux'], ['cooked', 'verb']], XL, 122, S), B = Line([['I', 'who'], ['was', 'aux'], ['a child', 'rest']], XR, 122, S), C = Line([['I', 'who'], ['cooked', 'verb'], ['yesterday', 'rest']], XR, 206, 15.5);
+    const huA = Write(cols, 'Megfőztem.', XL, 168, 29), huB = Write(cols, 'Gyerek voltam.', XR, 168, 29), huC = Write(cols, 'Tegnap főztem.', XR, 250, 29);
+    // gozolgo tanyer: ez az eredmeny
+    const dish = El(cols, 'g', { transform: 'translate(62 192)' }), plate = Draw(dish, 'M4 34 L96 34 Q90 58 66 60 L34 60 Q10 58 4 34 Z M36 66 L64 66', { w: 2.8 }), food = Draw(dish, 'M16 33 Q24 18 36 26 Q46 12 58 24 Q72 16 84 33', { color: GOLD, w: 3 });
+    const steam = [34, 50, 66].map(x => El(dish, 'path', { d: `M${x} 14 q-5 -6 0 -11 q5 -5 0 -10`, fill: 'none', stroke: SOFT, 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0 }));
+    const here = Write(cols, 'itt a vacsora', XL, 282, 25, { color: MINT });
+    const rule = Write(g, 'angol szabály, lefordítva', 220, 124, 34, { color: SOFT }), strike = Draw(g, 'M66 116 L376 110', { color: RED, w: 3.4 });
+    const ours = Write(g, 'magyar gondolat', 220, 192, 40, { color: MINT }), ar = Draw(g, 'M220 204 L220 232 M211 223 L220 234 L229 223', { color: SOFT, w: 2.6 }), eng = Write(g, 'angol mondat', 220, 268, 40, { color: PINK });
+    const q = T('h1', 1), a = T('h2', 0), b = T('h3', 0), c = T('h4', 0), z = T('h5', 0), us = T('h5', 1), end = T('h5', 2);
+    return {
+        update(t) {
+            const co = 1 - P(t, z - 0.3, 0.4);
+            Set(cols, 'opacity', co.toFixed(2));
+            ask.set(io(P(t, q, 1.3)), 1); un.set(io(P(t, q + 1.2, 0.6)));
+            mid.set(io(P(t, a - 0.6, 0.6))); yes.set(io(P(t, T('h2', 2), 0.5))); no.set(io(P(t, T('h3', 2), 0.7)));
+            A.set(t, a, T('h2', 3)); B.set(t, b, T('h3', 3)); C.set(t, c);
+            huA.set(io(P(t, T('h2', 1), 0.6))); huB.set(io(P(t, T('h3', 1), 0.7))); huC.set(io(P(t, T('h4', 1), 0.7)));
+            const d = T('h2', 1) + 0.5, on = P(t, d + 0.8, 0.5);
+            plate.set(io(P(t, d, 0.7))); food.set(io(P(t, d + 0.4, 0.7))); here.set(io(P(t, d + 0.5, 0.8)));
+            steam.forEach((p, i) => { const f = (t * 0.6 + i / 3) % 1; Set(p, 'opacity', (on * Math.sin(f * Math.PI) * 0.8).toFixed(2)); Set(p, 'transform', `translate(0 ${(3 - f * 9).toFixed(1)})`); });
+            rule.set(io(P(t, z + 0.6, 1.4))); strike.set(io(P(t, us - 0.3, 0.5)));
+            ours.set(io(P(t, us + 0.5, 0.9))); ar.set(io(P(t, us + 1.4, 0.5))); eng.set(io(P(t, us + 1.8, 0.8)));
+        },
+        acts: [[q, Z('h1', 1), 330, 60, 'stick'], [a - 0.2, Z('h2', 0), A.x[1], 142, 'stick'], [T('h2', 2), Z('h2', 3), 150, 226, 'stick'], [b - 0.2, Z('h3', 0), B.x[1], 142, 'stick'], [c - 0.2, Z('h4', 1), 400, 240, 'stick'], [us + 0.4, us + 2, 330, 190, 'stick'], [end + 0.8, Z('h5', 2), 330, 60, 'stick']],
+    };
+}
+
+// ---------- 6. A nevek ----------
 function Names(g, T, Z) {
     const pre = Tile(g, 'Present', 'aux', 34), per = Tile(g, 'Perfect', 'verb', 34);
     const X = [118, 322];
@@ -280,7 +333,7 @@ function Names(g, T, Z) {
     };
 }
 
-// ---------- 6. A rendszer: a 12 igeido egy tablan ----------
+// ---------- 7. A rendszer: a 12 igeido egy tablan ----------
 function System(g, T, Z) {
     const X = [146, 258, 370], Y0 = 34, RH = 60, HEAD = ['mögöttem', 'nálam', 'előttem'];
     const ROWS = [['meg-', 'történik'], ['éppen', 'folyik'], ['már', 'kész'], ['egy ideje', 'tart']];
@@ -320,7 +373,7 @@ function System(g, T, Z) {
     };
 }
 
-// ---------- 7. Londinium ----------
+// ---------- 8. Londinium ----------
 function Finale(g, T, Z, opt) {
     const card = El(g, 'g');
     El(card, 'rect', { x: -112, y: -92, width: 224, height: 188, rx: 4, fill: '#3a0510', opacity: 0.22, transform: 'translate(3 5)' });
@@ -345,4 +398,4 @@ function Finale(g, T, Z, opt) {
     };
 }
 
-export const SCENES = [Hard, Places, Equation, Helpers, Names, System, Finale];
+export const SCENES = [Hard, Places, Equation, Helpers, Past, Names, System, Finale];

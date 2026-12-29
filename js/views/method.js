@@ -68,7 +68,7 @@ export async function viewMethod(main) {
     function Ui() {
         playBtn.innerHTML = `<i class="fa-solid fa-${playing ? 'pause' : 'play'}"></i>`;
         playBtn.setAttribute('aria-label', playing ? 'Szünet' : 'Lejátszás');
-        big.hidden = playing || over; big.querySelector('span').textContent = t > 0.5 ? 'Folytatás' : 'Indítás';
+        big.hidden = playing || over; big.classList.toggle('is-paused', t > 0.5); big.querySelector('span').textContent = t > 0.5 ? 'Folytatás' : 'Indítás';
         end.hidden = !over;
         root.classList.toggle('cap-off', !capOn);
         $('[data-a=cap]').classList.toggle('on', capOn);
