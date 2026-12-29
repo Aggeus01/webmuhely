@@ -100,7 +100,8 @@ a { color: var(--red); }
 .lp-card input { font-size: 20px; text-align: center; }
 
 /* AI segito (PLM portal_ai mintajara) */
-#ai_btn { position: fixed; right: 18px; bottom: 24px; z-index: 1065; width: 54px; height: 54px; border-radius: 50%; border: 0; background: var(--ink-2); color: #fff; font-size: 21px; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; transition: transform .15s; }
+#ai_btn { position: fixed; right: 18px; bottom: 24px; z-index: 1065; width: 54px; height: 54px; border-radius: 50%; border: 0; background: var(--ink-2); color: #fff; font-size: 21px; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; transition: transform .15s; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#ai_btn.dragging { cursor: grabbing; }
 #ai_btn:hover { transform: scale(1.07); }
 #ai_btn.on { background: var(--purple); }
 @media (max-width: 767px) { #ai_btn { bottom: 76px; right: 12px; width: 50px; height: 50px; } }
