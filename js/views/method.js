@@ -31,7 +31,7 @@ export async function viewMethod(main) {
         <div class="mt-stage"><div class="mt-svg"></div>
             <button class="mt-big" type="button"><i class="fa-solid fa-play"></i><span>Indítás</span></button>
             <div class="mt-end" hidden><h2>Értsd meg a rendszert!</h2><p>A nyelvtani leckék is erre a módszerre épülnek.</p>
-                <a class="btn btn-lp btn-lg" href="${go[0]}">${go[1]}</a><button class="btn btn-outline-light" type="button" data-a="again"><i class="fa-solid fa-rotate-left me-2"></i>Megnézem újra</button><small>A bemutató hangja mesterséges intelligenciával készült.</small></div>
+                <a class="btn btn-light btn-lg fw-bold" href="${go[0]}">${go[1]}</a><button class="btn btn-outline-light" type="button" data-a="again"><i class="fa-solid fa-rotate-left me-2"></i>Megnézem újra</button><small>A bemutató hangja mesterséges intelligenciával készült.</small></div>
         </div>
         <div class="mt-cap" lang="hu"></div>
         <footer class="mt-ctl">

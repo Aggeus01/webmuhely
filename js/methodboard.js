@@ -4,9 +4,10 @@
 const NS = 'http://www.w3.org/2000/svg';
 export const BW = 440, BH = 290;
 const SANS = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif', HAND = '"Caveat", "Segoe Print", "Comic Sans MS", cursive';
-const CHALK = '#f5f2ea', SOFT = '#aebbb5', RED = '#e2343a', GOLD = '#ffd166', MINT = '#8fe3b4';
+// a feher tabla filctollszinei: a weboldal bordoja melle meleg es hideg szinek, mind jol olvashato feheren
+const CHALK = '#3a141c', SOFT = '#85696f', RED = '#c4183a', GOLD = '#b25e00', MINT = '#1f7a46', PINK = '#a30f2d', SKY = '#2563a8', AMBER = '#f2b632';
 // szinek a szerepekhez: ki, segedige, ige, tobbi
-const ROLE = { who: ['#2f6fb7', '#fff'], aux: [RED, '#fff'], verb: ['#f2b632', '#23272b'], rest: ['#2f8f63', '#fff'], plain: ['#46525a', '#fff'], paper: ['#f7f1e1', '#23272b'] };
+const ROLE = { who: ['#2f6fb7', '#fff'], aux: [RED, '#fff'], verb: ['#f2b632', '#23272b'], rest: ['#2f8f63', '#fff'], plain: ['#46525a', '#fff'], paper: ['#fff3cf', '#23272b'] };
 
 let uid = 0;
 const clamp = v => Math.max(0, Math.min(1, v));
@@ -39,7 +40,7 @@ function Tile(g, text, role = 'plain', size = 23, { tail = '' } = {}) {
     const [bg, fg] = ROLE[role];
     const w = Measure(text + tail, size) + size * 1.05, h = size * 1.72;
     const n = El(g, 'g', { opacity: 0 });
-    El(n, 'rect', { x: -w / 2 + 1.5, y: -h / 2 + 3, width: w, height: h, rx: 7, fill: '#000', opacity: 0.32 });
+    El(n, 'rect', { x: -w / 2 + 1.5, y: -h / 2 + 3, width: w, height: h, rx: 7, fill: '#3a0510', opacity: 0.2 });
     const face = El(n, 'rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 7, fill: bg });
     El(n, 'rect', { x: -w / 2 + 1, y: -h / 2 + 1, width: w - 2, height: h * 0.42, rx: 6, fill: '#fff', opacity: 0.1 });
     const tx = El(n, 'text', { x: 0, y: size * 0.35, 'text-anchor': 'middle', 'font-family': SANS, 'font-weight': 700, 'font-size': size, fill: fg });
@@ -59,7 +60,7 @@ function Tile(g, text, role = 'plain', size = 23, { tail = '' } = {}) {
 // egy sorba rakja a kartyakat kozepre igazitva: visszaadja a kozeppontokat
 const Row = (tiles, cx = BW / 2, gap = 8) => { const sum = tiles.reduce((a, t) => a + t.w, 0) + gap * (tiles.length - 1); let x = cx - sum / 2; return tiles.map(t => { const c = x + t.w / 2; x += t.w + gap; return c; }); };
 
-// kretaval irt szoveg, balrol jobbra irodik; x a horgonypont
+// kezzel irt szoveg, balrol jobbra irodik; x a horgonypont
 function Write(g, text, x, y, size = 26, { color = CHALK, anchor = 'middle' } = {}) {
     const id = 'mb' + (++uid), n = El(g, 'g');
     const r = El(El(n, 'clipPath', { id }), 'rect', { y: y - size, height: size * 1.5, width: 0, x: 0 });
@@ -76,7 +77,7 @@ function Write(g, text, x, y, size = 26, { color = CHALK, anchor = 'middle' } = 
     };
     return api;
 }
-// kretarajz: vonalak, amelyek megrajzolodnak
+// kezi rajz: vonalak, amelyek megrajzolodnak
 function Draw(g, d, { color = CHALK, w = 2.6 } = {}) {
     const p = El(g, 'path', { d, pathLength: 1, 'stroke-dasharray': '1 1.2', 'stroke-dashoffset': 1.05, fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     return { set(k, o = 1) { Set(p, 'stroke-dashoffset', (1.05 * (1 - k)).toFixed(3)); Set(p, 'opacity', o.toFixed(2)); } };
@@ -121,9 +122,9 @@ function Places(g, T, Z) {
     const dog = El(pic, 'g'), man = El(pic, 'g'), dd = Draw(dog, DOG), md = Draw(man, POST);
     const hit = El(pic, 'g'), star = Draw(hit, 'M0 -13 L4 -4 L13 -6 L6 2 L11 11 L1 7 L-6 13 L-6 4 L-14 1 L-6 -4 Z', { color: RED, w: 3 });
     const same = Write(g, 'ugyanaz történt', 356, 126, 25, { color: GOLD });
-    const hop = Write(g, 'hoppá!', 372, 120, 34, { color: '#ff8a8e' });
-    const tagN = Write(g, '↑ rag', 398, 84, 27, { color: '#ff8a8e' });
-    const slots = [['ki?', 0], ['mit csinál?', 1], ['kit? mit?', 2]].map(([s, i]) => ({ i, w: Write(g, s, SX[i], 270, 30, { color: ['#8fc1ff', GOLD, MINT][i] }), b: Draw(g, `M${SX[i] - SW[i]} 190 L${SX[i] + SW[i]} 190 L${SX[i] + SW[i]} 238 L${SX[i] - SW[i]} 238 Z`, { color: ['#8fc1ff', GOLD, MINT][i], w: 2 }) }));
+    const hop = Write(g, 'hoppá!', 372, 120, 34, { color: PINK });
+    const tagN = Write(g, '↑ rag', 398, 84, 27, { color: PINK });
+    const slots = [['ki?', 0], ['mit csinál?', 1], ['kit? mit?', 2]].map(([s, i]) => ({ i, w: Write(g, s, SX[i], 270, 30, { color: [SKY, GOLD, MINT][i] }), b: Draw(g, `M${SX[i] - SW[i]} 190 L${SX[i] + SW[i]} 190 L${SX[i] + SW[i]} 238 L${SX[i] - SW[i]} 238 Z`, { color: [SKY, GOLD, MINT][i], w: 2 }) }));
     const t1 = T('b1', 1), sw = T('b2', 0) + 0.3, t3 = T('b3', 2), sw2 = T('b4', 0) + 0.7, t5 = T('b5', 0), eng2 = T('b4', 1), end5 = Z('b5', 0);
     const bite1 = t1 + 1.4, bite2 = eng2 + 0.6;
     return {
@@ -211,17 +212,17 @@ function Helpers(g, T, Z) {
     const qg = q && g.lastChild;
     const L = { a: Row([I, am, ing], 220, 10), b: Row([I, have, ed], 220, 10), q: Row([have, You, ed], 206, 10), y: Row([You, have, ed], 220, 10), n: Row([I, have, not, ed], 220, 10) };
     const hu = ['Főzök, éppen a közepén.', 'Megfőztem.', 'Megfőzted?', 'Nem főztem.'].map(s => Write(g, s, 220, 118, 33));
-    const l1 = Write(g, 'nálam van', L.b[1] - 6, 22, 24, { color: '#ff9a9d' }), l2 = Write(g, 'kész', L.b[2] + 4, 22, 24, { color: GOLD });
+    const l1 = Write(g, 'nálam van', L.b[1] - 6, 22, 24, { color: PINK }), l2 = Write(g, 'kész', L.b[2] + 4, 22, 24, { color: GOLD });
     // fazek es a „hol tart” csik
     const pot = El(g, 'g', { transform: 'translate(52 154)' });
     const pd = Draw(pot, 'M10 34 L14 74 Q15 82 24 82 L76 82 Q85 82 86 74 L90 34 Z M10 44 Q-4 42 -2 54 Q0 60 12 56 M90 44 Q104 42 102 54 Q100 60 88 56', { w: 2.8 });
     const lid = El(pot, 'g'), ld = Draw(lid, 'M8 32 Q50 14 92 32 M44 21 Q44 12 50 12 Q56 12 56 21', { w: 2.8 });
     const steam = [30, 50, 70].map(x => El(pot, 'path', { d: `M${x} 8 q-6 -8 0 -15 q6 -7 0 -14`, fill: 'none', stroke: SOFT, 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0 }));
-    const fire = El(pot, 'path', { d: 'M26 98 q4 -8 8 0 M42 98 q4 -9 8 0 M58 98 q4 -8 8 0', fill: 'none', stroke: '#ff9a5c', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0 });
+    const fire = El(pot, 'path', { d: 'M26 98 q4 -8 8 0 M42 98 q4 -9 8 0 M58 98 q4 -8 8 0', fill: 'none', stroke: '#e8702a', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0 });
     const bar = Draw(g, 'M196 196 L396 196 Q406 196 406 206 L406 214 Q406 224 396 224 L196 224 Q186 224 186 214 L186 206 Q186 196 196 196 Z', { w: 2.4 });
-    const fill = El(g, 'rect', { x: 191, y: 201, height: 18, rx: 6, width: 0, fill: GOLD });
-    const tart = Write(g, 'hol tart?', 296, 186, 27, { color: SOFT }), half = Write(g, 'félig', 296, 252, 28, { color: GOLD }), done = Write(g, 'kész, és nálam van', 296, 252, 28, { color: MINT }), none = Write(g, 'nincs kész', 296, 252, 28, { color: '#ff9a9d' });
-    const tick = Draw(g, 'M366 206 L376 216 L396 188', { color: MINT, w: 5 });
+    const fill = El(g, 'rect', { x: 191, y: 201, height: 18, rx: 6, width: 0, fill: AMBER });
+    const tart = Write(g, 'hol tart?', 296, 186, 27, { color: SOFT }), half = Write(g, 'félig', 296, 252, 28, { color: GOLD }), done = Write(g, 'kész, és nálam van', 296, 252, 28, { color: MINT }), none = Write(g, 'nincs kész', 296, 252, 28, { color: PINK });
+    const tick = Draw(g, 'M366 206 L376 216 L396 188', { color: CHALK, w: 5 });
     const d1 = T('d1', 2), sw = T('d2', 0) + 0.7, d3 = T('d3', 1), ask = T('d3', 1) + 0.9, d4 = T('d4', 0), ins = T('d4', 1) + 1;
     return {
         update(t) {
@@ -246,7 +247,7 @@ function Helpers(g, T, Z) {
             steam.forEach((p, i) => { const f = (t * 0.7 + i / 3) % 1; Set(p, 'opacity', (cooking * Math.sin(f * Math.PI) * 0.9).toFixed(2)); Set(p, 'transform', `translate(0 ${(4 - f * 14).toFixed(1)})`); });
             Set(fire, 'opacity', (cooking * (0.7 + 0.3 * Math.sin(t * 13))).toFixed(2));
             bar.set(io(P(t, d1, 0.8))); tart.set(io(P(t, T('d1', 1) + 0.9, 0.7)));
-            Set(fill, 'width', (base * 1.106 * mix(0.5 * io(P(t, d1 + 0.5, 1.2)), 1, s) * (1 - n)).toFixed(1)); Set(fill, 'fill', s > 0.6 ? MINT : GOLD);
+            Set(fill, 'width', (base * 1.106 * mix(0.5 * io(P(t, d1 + 0.5, 1.2)), 1, s) * (1 - n)).toFixed(1)); Set(fill, 'fill', s > 0.6 ? '#4fb77c' : AMBER);
             half.set(io(P(t, T('d1', 3) + 0.6, 0.5)), 1 - s); done.set(io(P(t, T('d2', 3), 1.2)), 1 - P(t, ins, 0.3)); tick.set(io(P(t, sw + 0.8, 0.4)), 1 - P(t, ins, 0.3)); none.set(io(P(t, ins + 0.7, 0.6)));
         },
         acts: [[T('d1', 1) + 0.6, T('d1', 1) + 1.8, 330, 196, 'stick'], [T('d1', 3), Z('d1', 3), 296, 212, 'stick'], [sw - 0.3, sw + 0.9, L.b[2], Y + 24, 'stick'], [T('d2', 3), Z('d2', 3), 380, 210, 'stick'], [ask - 0.2, Z('d3', 2), L.q[1], Y + 26, 'stick'], [ins - 0.2, Z('d4', 2), L.n[2], Y + 26, 'stick']],
@@ -258,10 +259,10 @@ function Names(g, T, Z) {
     const pre = Tile(g, 'Present', 'aux', 34), per = Tile(g, 'Perfect', 'verb', 34);
     const X = [118, 322];
     const ar = X.map(x => Draw(g, `M${x} 82 L${x} 110 M${x - 7} 102 L${x} 111 L${x + 7} 102`, { color: SOFT }));
-    const m = [Write(g, 'jelen', X[0], 142, 40, { color: '#ff9a9d' }), Write(g, 'befejezett', X[1], 142, 40, { color: GOLD })];
+    const m = [Write(g, 'jelen', X[0], 142, 40, { color: PINK }), Write(g, 'befejezett', X[1], 142, 40, { color: GOLD })];
     const w = [Write(g, 'itt van nálam', X[0], 182, 30), Write(g, 'kész van', X[1], 182, 30)];
     const I = Tile(g, 'I', 'who', 27), have = Tile(g, 'have', 'aux', 27), ed = Tile(g, 'cooked', 'verb', 27), r = Row([I, have, ed], 220, 14), Y = 254;
-    const ln = [Draw(g, `M${X[0]} 194 Q${X[0]} 214 ${r[1] - 6} 230`, { color: '#ff9a9d' }), Draw(g, `M${X[1]} 194 Q${X[1]} 214 ${r[2] + 6} 230`, { color: GOLD })];
+    const ln = [Draw(g, `M${X[0]} 194 Q${X[0]} 214 ${r[1] - 6} 230`, { color: PINK }), Draw(g, `M${X[1]} 194 Q${X[1]} 214 ${r[2] + 6} 230`, { color: GOLD })];
     const e0 = T('e1', 1), e1 = T('e1', 2), f = T('e2', 0), j = T('e2', 1), last = T('e2', 2);
     return {
         update(t) {
@@ -286,14 +287,14 @@ function System(g, T, Z) {
     const CELL = [['cooked', 'cook', 'will cook'], ['was|cooking', 'am|cooking', 'will be|cooking'], ['had|cooked', 'have|cooked', 'will have|cooked'], ['had been|cooking', 'have been|cooking', 'will have been|cooking']];
     const head = HEAD.map((h, i) => Write(g, h, X[i], 24, 27, { color: GOLD }));
     const rows = ROWS.map((r, i) => r.map((s, j) => Write(g, s, 6, Y0 + i * RH + 27 + j * 21, 23, { color: MINT, anchor: 'start' })));
-    const grid = Draw(g, `M88 ${Y0} L434 ${Y0} M88 ${Y0 + RH} L434 ${Y0 + RH} M88 ${Y0 + 2 * RH} L434 ${Y0 + 2 * RH} M88 ${Y0 + 3 * RH} L434 ${Y0 + 3 * RH} M88 4 L88 ${Y0 + 4 * RH} M202 4 L202 ${Y0 + 4 * RH} M314 4 L314 ${Y0 + 4 * RH}`, { color: 'rgba(245,242,234,.35)', w: 1.6 });
+    const grid = Draw(g, `M88 ${Y0} L434 ${Y0} M88 ${Y0 + RH} L434 ${Y0 + RH} M88 ${Y0 + 2 * RH} L434 ${Y0 + 2 * RH} M88 ${Y0 + 3 * RH} L434 ${Y0 + 3 * RH} M88 4 L88 ${Y0 + 4 * RH} M202 4 L202 ${Y0 + 4 * RH} M314 4 L314 ${Y0 + 4 * RH}`, { color: 'rgba(97,3,19,.28)', w: 1.6 });
     const cells = CELL.flatMap((r, i) => r.map((c, j) => {
         const n = El(g, 'g', { opacity: 0 }), p = c.split('|'), cy = Y0 + i * RH + RH / 2;
-        const bg = El(n, 'rect', { x: X[j] - 52, y: cy - 25, width: 104, height: 50, rx: 7, fill: j === 1 ? '#5b2a30' : '#2b3a37' });
+        const bg = El(n, 'rect', { x: X[j] - 52, y: cy - 25, width: 104, height: 50, rx: 7, fill: j === 1 ? '#f9dfe4' : '#f6f0f1' });
         p.forEach((s, k) => {
             const verb = k === p.length - 1, split = i === 0 && j === 2;
-            const tx = El(n, 'text', { x: X[j], y: cy + (p.length === 1 ? 6 : k ? 17 : -3), 'text-anchor': 'middle', 'font-family': SANS, 'font-weight': 700, 'font-size': s.length > 12 ? 14.5 : 16, fill: verb && !split ? '#ffd166' : '#ff9a9d' }, split ? '' : s);
-            if (split) { El(tx, 'tspan', { fill: '#ff9a9d' }, 'will '); El(tx, 'tspan', { fill: '#ffd166' }, 'cook'); }
+            const tx = El(n, 'text', { x: X[j], y: cy + (p.length === 1 ? 6 : k ? 17 : -3), 'text-anchor': 'middle', 'font-family': SANS, 'font-weight': 700, 'font-size': s.length > 12 ? 14.5 : 16, fill: verb && !split ? GOLD : PINK }, split ? '' : s);
+            if (split) { El(tx, 'tspan', { fill: PINK }, 'will '); El(tx, 'tspan', { fill: GOLD }, 'cook'); }
         });
         return { n, bg, i, j, cy, at: 0 };
     }));
@@ -322,9 +323,9 @@ function System(g, T, Z) {
 // ---------- 7. Londinium ----------
 function Finale(g, T, Z, opt) {
     const card = El(g, 'g');
-    El(card, 'rect', { x: -112, y: -92, width: 224, height: 188, rx: 4, fill: '#000', opacity: 0.35, transform: 'translate(3 5)' });
-    El(card, 'rect', { x: -112, y: -92, width: 224, height: 188, rx: 4, fill: '#fff' });
-    const word = El(card, 'text', { x: 0, y: 12, 'text-anchor': 'middle', 'font-family': SANS, 'font-weight': 800, 'font-size': 32, 'letter-spacing': 1, fill: '#a3181d' }, opt.name.toUpperCase());
+    El(card, 'rect', { x: -112, y: -92, width: 224, height: 188, rx: 4, fill: '#3a0510', opacity: 0.22, transform: 'translate(3 5)' });
+    El(card, 'rect', { x: -112, y: -92, width: 224, height: 188, rx: 4, fill: '#fff', stroke: '#eadfe1' });
+    const word = El(card, 'text', { x: 0, y: 12, 'text-anchor': 'middle', 'font-family': SANS, 'font-weight': 800, 'font-size': 32, 'letter-spacing': 1, fill: '#610313' }, opt.name.toUpperCase());
     const img = El(card, 'image', { x: -104, y: -86, width: 208, height: 176, href: opt.logo, preserveAspectRatio: 'xMidYMid meet', opacity: 0 });
     img.addEventListener('load', () => { img.setAttribute('opacity', 1); word.setAttribute('opacity', 0); });
     El(card, 'circle', { cx: 0, cy: -84, r: 5, fill: RED });
