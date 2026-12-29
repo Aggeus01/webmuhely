@@ -83,7 +83,7 @@ function MessageFor(num, s, before) {
     const did = s.last?.did ? `${gap > 1 ? 'Legutóbb megvolt' : 'Megvolt'}: ${Cut(s.last.did, 50)}.` : '';
     const exam = left > 0 && left <= EXAM_NEAR ? [`${s.examApprox ? 'kb.' : 'még'} ${left} nap a vizsgáig`, Sentences(did, path || todo)] : null;
     if (exam && left <= EXAM_SOON) return exam;
-    if (!s.last) return exam || [START[num % START.length], Sentences('Elég egy rövid feladat.', todo)];
+    if (!s.last) return exam || [START[num % START.length], Sentences('Elég egy 5 perces kör.', todo)];
 
     const choices = [
         gap <= 1 && [`${gap ? 'tegnap' : 'ma'} ügyes voltál!`, Sentences(did, path || todo)],

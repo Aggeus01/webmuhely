@@ -30,6 +30,12 @@ public class Emlekezteto extends BroadcastReceiver {
         return PendingIntent.getBroadcast(c, 1, new Intent(c, Emlekezteto.class).setAction(SZOL), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
+    /** Megnyitja az appot a megadott képernyőn. */
+    private static PendingIntent nyit(Context c, int szam, String hova) {
+        Intent i = new Intent(c, MainActivity.class).putExtra(MainActivity.HOVA, hova);
+        return PendingIntent.getActivity(c, szam, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
     /** at: „óó:pp”, üresen kikapcsol. */
     static void allit(Context c, String at, String nev) {
         tar(c).edit().putString("at", at).putString("nev", nev).apply();
@@ -72,7 +78,7 @@ public class Emlekezteto extends BroadcastReceiver {
         if (mai != null && mai.length() == 2) { cim = mai.optString(0, cim); szoveg = mai.optString(1, szoveg); }
         nm.notify(1, b.setSmallIcon(R.drawable.ic_notification_icon).setColor(0xFF96102A)
                 .setContentTitle(cim).setContentText(szoveg).setStyle(new Notification.BigTextStyle().bigText(szoveg)).setAutoCancel(true)
-                .setContentIntent(PendingIntent.getActivity(c, 2, new Intent(c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
+                .setContentIntent(nyit(c, 2, "/")).addAction(new Notification.Action.Builder(null, c.getString(R.string.emlek_rovid), nyit(c, 3, "/quick/5")).build())
                 .build());
     }
 }
