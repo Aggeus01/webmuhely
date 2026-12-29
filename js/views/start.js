@@ -17,6 +17,8 @@ const FAMILIES = [
     ['Origó', 'Hazai vizsga, a kétnyelvűben fordítás is van'],
     ['LanguageCert', 'Brit vizsga, írásbeli és szóbeli külön is'],
     ['BME', 'Hazai vizsga, szaknyelvi változata is van'],
+    ['telc', 'Külön nyelvtan és szókincs rész is van'],
+    ['Euroexam', 'Szinte végig használhatsz szótárat'],
     ['Cambridge', 'Nemzetközi vizsga, nem jár le'],
 ];
 const EXAM_LV = { A1: 'kezdő', A2: 'alapszint', B1: 'alapfok', B2: 'középfok', C1: 'felsőfok' };
@@ -49,7 +51,7 @@ export async function viewStart(main) {
                 <div class="small fw-bold mb-1">Milyen szintű vizsga?</div>
                 <div class="lp-st-lv mb-3" role="group" aria-label="A vizsga szintje">${LEVELS.map(l => `<button type="button" class="btn btn-sm ${l === a.examLevel ? 'btn-ink' : 'btn-outline-secondary'}" data-elv="${l}" aria-pressed="${l === a.examLevel}">${l}<small>${EXAM_LV[l]}</small></button>`).join('')}</div>
                 <div class="lp-pl-start">${FAMILIES.map(([f, d]) => Opt(`data-family="${f}"`, f, d, old?.family === f)).join('')}
-                ${Opt('data-family="?"', 'Még nem döntöttem el', 'Általános vizsgafeladatokat kapsz.')}
+                ${Opt('data-family="?"', 'Még nem döntöttem el', 'A végén segítünk kiválasztani, melyik illik hozzád.')}
                 ${Opt('data-family=""', 'Nem vizsgázom', 'Csak meg szeretnék tanulni angolul.')}</div>`,
             when: () => `<h1 class="lp-st-q">Mikor vizsgázol?</h1>
                 <div class="lp-pl-start">${WHEN.map(([n, t, d]) => Opt(`data-when="${n}"`, t, d)).join('')}</div>
@@ -104,6 +106,7 @@ export async function viewStart(main) {
                 <p class="text-muted mb-0">A célod: <b>${esc(goalText(goal))}</b>${left ? ` · ${left}` : ''}</p></div>
             ${note ? `<div class="lp-tip">${esc(note)}</div>` : ''}
             <div class="lp-now-row">${nowCardHtml(ctx, { goalLine: false })}${methodOfferHtml()}</div>
+            ${a.plans && !a.family && featureOn('examfit', user, app, mine) ? '<a class="lp-box lp-pl-alt" href="#/which"><span><b>Melyik nyelvvizsga való nekem?</b><small>Pár gyors kérdés, és ajánlunk egyet az erősségeid alapján.</small></span><i class="fa-solid fa-arrow-right"></i></a>' : ''}
             <p class="text-center small text-muted">Ezt a gombot minden nap megtalálod a <a href="#/">Kezdőlapon</a>. Mindig a következő feladatodhoz visz.</p></div>`;
         methodOfferStart();
         window.scrollTo(0, 0);
