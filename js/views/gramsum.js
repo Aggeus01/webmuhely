@@ -11,7 +11,7 @@ import { createSpeaker } from '../talk.js';
 import { stepById } from '../data/course.js';
 import { eqById, AXES } from '../data/equation.js';
 import { TOPIC_NAME } from '../data/gramgen.js';
-import { TABLES, walkOf, talkLine, sentence } from '../data/gramsum.js';
+import { TABLES, VERBS_PAGE, walkOf, talkLine, sentence } from '../data/gramsum.js';
 import { NEXT } from '../data/gramsum_when.js';
 import { stepsHtml, dialsHtml, choiceHtml, judge } from './gramsum_tense.js';
 import { partsHtml, timeline } from './equation.js';
@@ -47,7 +47,8 @@ export function viewGramsum(main, key) {
         const eq = eqById(c.lesson), step = stepById(c.lesson), out = [];
         if (on('course') && (eq || step)) out.push(`<a class="btn btn-ink" data-lesson="${eq ? '' : c.lesson}" href="#/course/${c.lesson}"><i class="fa-solid fa-book-open me-2"></i>${eq ? 'Lecke és gyakorlás' : 'Részletes lecke'}</a>`);
         if (on('gram') && TOPIC_NAME[c.gram]) out.push(`<a class="btn btn-outline-secondary" href="#/gram/${c.gram}"><i class="fa-solid fa-dumbbell me-2"></i>Gyakorlom</a>`);
-        if (c.to && on(c.to[2])) out.push(`<a class="btn btn-outline-secondary" href="${c.to[0]}"><i class="fa-solid fa-dumbbell me-2"></i>${esc(c.to[1])}</a>`);
+        const page = c.to || (c.irregular && VERBS_PAGE);
+        if (page && on(page[2])) out.push(`<a class="btn btn-outline-secondary" href="${page[0]}"><i class="fa-solid fa-dumbbell me-2"></i>${esc(page[1])}</a>`);
         return out.length ? `<div class="gs-go">${out.join('')}</div>` : '';
     };
     const Cell = (c, all) => c.parts.filter(p => all || p.col !== 'R' || c.tl?.voice === 'caus' || c.to).map(p => (['W', 'R', 'Q', 'D'].includes(p.col) || (tb.groups && !p.on) ? esc(p.x) : `<em${p.on ? ' class="on"' : ''}>${esc(p.x)}</em>`)).join(' ').replace(/ (<em[^>]*>)’/g, '$1’');
@@ -72,7 +73,7 @@ export function viewGramsum(main, key) {
             <button type="button" class="btn btn-outline-secondary vo" data-act="one">${talk === 'one' ? stop : '<i class="fa-solid fa-volume-high me-2"></i>Mondd el'}</button>
             <button type="button" class="btn btn-link gs-up" data-act="table">Ugrás a táblázathoz</button>`;
     };
-    const Build = (c) => `<p>${Rich(c.swap)}</p><p>${Rich(c.when)}</p>${dialsHtml(tb, walk[i].key)}
+    const Build = (c) => `<p>${Rich(c.swap)}</p>${c.irregular ? `<p class="gs-irr">${Rich(c.irregular.text)}</p>` : ''}<p>${Rich(c.when)}</p>${dialsHtml(tb, walk[i].key)}
         ${walk[i].end ? `<div class="gs-next"><p>${esc(NEXT)}</p><button type="button" class="btn btn-ink" data-act="begin">Kezdem az elején</button> <button type="button" class="btn btn-outline-secondary" data-act="choose">Magam választok</button></div>` : ''}`;
     const Draw = () => {
         const c = walk[i].cell;
