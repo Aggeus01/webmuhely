@@ -143,18 +143,22 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
 
 /* belepve: a mai lecke es mellette, kulon kartyan a modszer bemutatoja; keskeny kijelzon egymas alatt */
 .lp-now-row { display: grid; gap: 14px; margin-bottom: 18px; }
-.lp-now-row > .lp-now { margin: 0; }
+.lp-now-row > .lp-now { margin: 0; transition: background .15s; }
+/* rahuzaskor az egesz kartya sotetedik, nem csak egy csik benne */
+.lp-now-row > .lp-now:has(.lp-now-btn:hover) { background: #6d081c; }
+.lp-now-row .lp-now-btn:hover, .lp-now-row .lp-now-btn:focus-visible { background: none; }
 .lp-mo { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 12px; background: var(--ink-2); color: #fff; text-decoration: none; box-shadow: 0 8px 22px rgba(97, 3, 19, .25); }
 .lp-mo:hover { background: #4a020e; color: #fff; }
 .lp-mo:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 .lp-mo b { display: block; font-size: 17px; line-height: 1.25; }
 .lp-mo-txt > span { font-size: 14px; }
+.lp-mo-more { display: none; }
 .lp-mo .lp-intro-pic { flex: none; width: 118px; box-shadow: none; }
 .lp-mo .lp-intro-play { left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; font-size: 14px; padding-left: 3px; }
 @media (min-width: 992px) {
-    .lp-page:not(.lp-st) > .lp-now-row { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; }
+    .lp-page:not(.lp-st) > .lp-now-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; }
     .lp-mo { gap: 20px; padding: 14px; }
-    .lp-mo b { font-size: 20px; } .lp-mo-txt > span { font-size: 15px; }
+    .lp-mo b { font-size: 22px; margin-bottom: 4px; } .lp-mo-more { display: inline; } .lp-mo-txt > span { font-size: 15px; }
     .lp-mo .lp-intro-pic { width: 46%; max-width: 236px; }
     .lp-mo .lp-intro-play { width: 48px; height: 48px; margin: -24px 0 0 -24px; font-size: 18px; }
 }
