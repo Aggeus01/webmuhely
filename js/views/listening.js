@@ -3,16 +3,17 @@
 // Forrasok: kezzel irt parbeszedek (l-*), generalt feladatsorok szintenkent 100 (lg-a1-001 …) es vegtelen veletlen
 // (lg-b1-1234-abcde), valamint AI-val keszult, a kozos bankba mentett feladatok (lx-<id>).
 import * as store from '../store.js';
-import { esc, toast, norm, levelBadge } from '../ui.js';
+import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { LEVELS, LEVEL_NAMES } from '../data/content.js';
 import { LISTENING, listeningById } from '../data/listening.js';
 import { LG_PER_LEVEL, makeListening, listeningGenById, randomListening } from '../data/listengen.js';
 import { ACCENTS, castVoices, playLines, stopVoice, voicesReady, say } from '../voice.js';
+import { IsRight, QType } from '../listening/answers.js';
+import { sentenceDictation, speakerName } from '../listening/dictation.js';
 import { registerPlanSource, logActivity, EXAM_FAMILIES } from '../activity.js';
 
 const Pref = () => ({ accent: localStorage.getItem('lp_accent') || 'GB', rate: Number(localStorage.getItem('lp_rate')) || 0.9 });
-const Who = n => n.replace(/_/g, ' ');
 const PART = '_part';
 const LvKey = 'lp_listen_lv';
 const Fixed = id => /^l-/.test(id) || /^lg-[a-c][12]-\d+$/.test(id) || /^lx-/.test(id);
@@ -44,7 +45,7 @@ function NextN(lv, done) {
 // ---------- AI-val keszult feladat atalakitasa a lejatszo formatumara ----------
 const FEMALE = /^(anna|emma|sarah|lucy|kate|mary|julia|laura|sophie|olivia|amy|emily|helen|rachel|jane|lisa|grace|chloe|mia|zoe|eva|nora|claire|hannah|alice|ella|ruth|ms|mrs|miss|woman|girl|mother|mum|receptionist)/i;
 const MALE = /^(tom|john|james|david|peter|mark|paul|ben|sam|jack|daniel|michael|chris|alex|adam|george|harry|oliver|leo|max|robert|steve|mr|man|boy|father|dad)/i;
-export function listeningFromAi(row) {
+function listeningFromAi(row) {
     const d = row.data || {}, r = d.r || {};
     const script = (r.script || []).filter(x => x && x.line);
     const names = [...new Set(script.map(x => String(x.speaker || 'Speaker').trim() || 'Speaker'))];
@@ -135,36 +136,12 @@ export async function viewListeningList(main) {
     Draw();
 }
 
-// ---------- valasz-ellenorzes a kitoltos kerdesekhez ----------
-function Clean(s) {
-    return norm(s).replace(/[£$€]/g, '').replace(/\b(pounds?|dollars?|euros?|percent|per cent)\b/g, '').replace(/%/g, '')
-        .replace(/^(the|a|an) /, '').replace(/[.,;:!?"]+$/g, '').replace(/\s+/g, ' ').trim();
-}
-export function gapOk(input, answers) {
-    const v = Clean(input);
-    if (!v) return false;
-    return answers.some(a => {
-        const c = Clean(a);
-        if (c === v) return true;
-        const x = Number(v.replace(',', '.')), y = Number(c.replace(',', '.'));
-        return !Number.isNaN(x) && !Number.isNaN(y) && v !== '' && x === y;
-    });
-}
-const QType = q => q.type || 'mc';
-function IsRight(q, v) {
-    if (v == null || v === '') return false;
-    const t = QType(q);
-    if (t === 'gap') return gapOk(v, q.a);
-    if (t === 'tf') return v === q.a;
-    return v === q.a;
-}
-
 // ---------- lejatszo ----------
 export async function viewListening(main, id, given) {
     const at = location.hash;
     const l = given || await Resolve(id);
     if (!l || !l.lines.length) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen hanganyag. <a href="#/listening">Vissza</a></div></div>'; return; }
-    setAiContext(`Hallás: ${l.title}`, l.lines.map(([w, t]) => w === PART ? `\n${t}` : `${Who(w)}: ${t}`).join('\n'));
+    setAiContext(`Hallás: ${l.title}`, l.lines.map(([w, t]) => w === PART ? `\n${t}` : `${speakerName(w)}: ${t}`).join('\n'));
     await voicesReady();
     if (location.hash !== at) return; // kozben maskova navigalt
     let { accent, rate } = Pref();
@@ -202,7 +179,7 @@ export async function viewListening(main, id, given) {
         document.getElementById('lp_lp_lines').innerHTML = l.lines.map(([w, t], i) => w === PART
             ? `<div class="lp-line lp-line-part ${i === cur ? 'on' : ''}" data-line="${i}"><b class="lp-en">${esc(t)}</b></div>`
             : `<div class="lp-line ${i === cur ? 'on' : ''}" data-line="${i}">
-            <span class="lp-line-who">${esc(Who(w))}</span>
+            <span class="lp-line-who">${esc(speakerName(w))}</span>
             <span class="lp-line-text ${checked ? 'lp-en' : ''}" ${checked ? '' : 'data-noword'}>${checked ? esc(t) : t.split(/\s+/).map(() => '<i class="lp-dot"></i>').join(' ')}</span>
             ${checked ? `<button class="btn btn-sm btn-light" data-say="${i}" title="Ezt a mondatot"><i class="fa-solid fa-volume-high"></i></button>` : ''}</div>`).join('');
         document.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => { const [w, t] = l.lines[b.dataset.say]; stopVoice(); say(t, { ...cast[w], rate, accent }); }));
@@ -291,47 +268,11 @@ export async function viewListening(main, id, given) {
             ${vocab.length ? `<h3 class="mt-3" style="font-size:16px">Hasznos kifejezések</h3><div class="lp-vocab">${vocab.map(([en, hu]) => `<div><span class="lp-en">${esc(en.trim())}</span> <span class="text-muted">– ${esc(hu.trim())}</span></div>`).join('')}</div>` : ''}
         </div><div id="lp_lp_dbox"></div>`;
         document.getElementById('lp_lp_again').addEventListener('click', () => viewListening(main, id, l));
-        document.getElementById('lp_lp_dict').addEventListener('click', Dictation);
+        document.getElementById('lp_lp_dict').addEventListener('click', () => sentenceDictation(
+            document.getElementById('lp_lp_dbox'), l.lines.filter(([w]) => w !== PART), () => ({ cast, accent, rate })));
         const rb = document.getElementById('lp_lp_rand');
         if (rb) rb.addEventListener('click', () => { location.hash = '#/listening/' + randomListening(l.level).id; });
     }
-    function Dictation() {
-        const said = l.lines.filter(([w]) => w !== PART);
-        let i = 0, good = 0;
-        const box = document.getElementById('lp_lp_dbox');
-        const Draw = () => {
-            if (i >= said.length) { box.innerHTML = `<div class="lp-box"><h3>Diktálás kész: ${good}/${said.length} hibátlan mondat</h3></div>`; return; }
-            const [who, t] = said[i];
-            box.innerHTML = `<div class="lp-box"><h3>Diktálás ${i + 1}/${said.length}</h3>
-                <p class="small text-muted">Hallgasd meg a mondatot, és írd le pontosan. A kis- és nagybetű, írásjel nem számít.</p>
-                <div class="d-flex gap-2 mb-2"><button class="btn btn-ink" id="lp_d_play"><i class="fa-solid fa-volume-high me-1"></i>${esc(Who(who))} mondata</button>
-                    <button class="btn btn-light" id="lp_d_slow" title="Lassan"><i class="fa-solid fa-person-walking"></i> Lassan</button></div>
-                <input class="form-control mb-2" id="lp_d_in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ide írd…">
-                <button class="btn btn-lp" id="lp_d_ok">Ellenőrzés</button> <button class="btn btn-link text-muted" id="lp_d_skip">Kihagy</button>
-                <div id="lp_d_res" class="mt-2"></div></div>`;
-            const P = r => { stopVoice(); say(t, { ...cast[who], rate: r, accent }); };
-            document.getElementById('lp_d_play').addEventListener('click', () => P(rate));
-            document.getElementById('lp_d_slow').addEventListener('click', () => P(0.65));
-            P(rate);
-            const inp = document.getElementById('lp_d_in'); inp.focus();
-            let done = false;
-            const Ok = () => {
-                if (done) { i++; Draw(); return; }
-                const clean = s => norm(s).replace(/[.,!?;:"]/g, '').replace(/\s+/g, ' ');
-                const right = clean(inp.value) === clean(t);
-                if (right) good++;
-                done = true;
-                document.getElementById('lp_d_res').innerHTML = right ? '<div class="text-success fw-bold">Hibátlan! ✓</div>' : `<div class="lp-fix"><span class="wrong">${esc(inp.value || '–')}</span><br><span class="right lp-en">${esc(t)}</span></div>`;
-                document.getElementById('lp_d_ok').textContent = 'Következő';
-            };
-            document.getElementById('lp_d_ok').addEventListener('click', Ok);
-            inp.addEventListener('keydown', e => { if (e.key === 'Enter') Ok(); });
-            document.getElementById('lp_d_skip').addEventListener('click', () => { i++; Draw(); });
-        };
-        Draw();
-        box.scrollIntoView({ behavior: 'smooth' });
-    }
-
     Lines(); Questions();
     // ha elnavigal, alljon le a hang
     const off = () => { stopVoice(); window.removeEventListener('hashchange', off); };
