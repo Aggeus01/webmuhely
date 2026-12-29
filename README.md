@@ -70,9 +70,10 @@ index.html, app.html     a weboldal kerete; app.html: az Android app letöltő o
 js/                      a weboldal működése (részletesen lent)
 js/views/                képernyők: egy fájl = egy menüpont vagy oldal (#/utvonal)
 js/data/                 tananyag: könyvek, szavak, leckék, vizsgák; itt nincs működés, csak tartalom
+js/store/                mentés, betöltés, belépés témánként; tartalomjegyzéke a js/store.js
 js/escape/               a Szabadulószoba szobái
 lib/                     külső csomagok (Bootstrap, ikonok, Supabase); kézzel nem szerkesztjük
-css/                     kinézet; app.css a közös, a többi egy-egy funkcióé, londinium.css az arculat
+css/                     kinézet; app.css a közös, a többi egy-egy témáé, londinium.css az arculat
 supabase/                adatbázis: schema.sql az alap, a többi .sql egy-egy funkcióé
 supabase/functions/      a szerveren futó programok: ai, emlekezteto, ugyfelszolgalat, weekly-report
 mobil/                   az önálló Android app (saját felület, a weboldal tananyagával)
@@ -89,7 +90,7 @@ sw.js                    net nélküli működés és értesítések
 |---|---|
 | Indulás, útvonalak: melyik cím melyik képernyőt nyitja | `app.js` |
 | Menüpontok, ki mit láthat | `features.js` |
-| Mentés, betöltés, belépés (Supabase vagy bemutató mód) | `store.js`, beállítások: `config.js` |
+| Mentés, betöltés, belépés (Supabase vagy bemutató mód) | `store.js` (tartalomjegyzék), témánként a `store/` mappában; beállítások: `config.js` |
 | Folytatás másik eszközön | `sync.js` |
 | Közös segédfüggvények (keverés, tárolás a böngészőben) | `util.js` |
 | Közös képernyőelemek (üzenet, felolvasás) | `ui.js` |

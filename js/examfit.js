@@ -8,6 +8,7 @@ import { MODULES } from './modules.js';
 import { lastPlacement } from './placement.js';
 import { activeGoal } from './goal.js';
 import { Knows } from './placementtest.js';
+import { readJson, writeJson } from './util.js';
 
 export const FIT_LEVELS = ['B1', 'B2', 'C1'];
 const BASE = 60;                 // ha semmit nem tudunk egy keszsegrol, a sikerhatar korul indulunk
@@ -22,8 +23,8 @@ const Chance = (score, limit) => 1 / (1 + Math.exp(-(score - limit) / SPREAD));
 
 // ---------- a diak valaszai (js/sync.js masik keszulekre is atviszi) ----------
 const Key = () => 'lp_examfit_' + store.currentUser()?.id;
-export function fitState() { try { return JSON.parse(localStorage.getItem(Key())) || { answers: {} }; } catch (e) { return { answers: {} }; } }
-export function fitSave(st) { try { localStorage.setItem(Key(), JSON.stringify(st)); } catch (e) { /* tele a tarhely */ } }
+export const fitState = () => readJson(Key()) || { answers: {} };
+export const fitSave = (st) => writeJson(Key(), st);
 
 export function targetOf(user, level = user?.level) {
     const goal = activeGoal(user);

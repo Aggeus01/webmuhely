@@ -5,6 +5,7 @@ import { esc } from './ui.js';
 import { createTeacher } from './teacher.js';
 import * as store from './store.js';
 import { Parse, Plain, segKey } from './talkparse.js';
+import { voicesReady } from './voice.js';
 export { segKey };
 
 const NICE = /natural|neural|online|premium|enhanced|google/i;
@@ -14,15 +15,6 @@ function pickVoice(langRe, prefer) {
     if (!vs.length) return null;
     const score = v => (NICE.test(v.name) ? 10 : 0) + (prefer && prefer.test(v.name) ? 3 : 0) + (v.localService ? 0 : 1);
     return [...vs].sort((a, b) => score(b) - score(a))[0];
-}
-function voicesReady() {
-    return new Promise(res => {
-        if (!('speechSynthesis' in window)) return res();
-        if (speechSynthesis.getVoices().length) return res();
-        const h = () => { speechSynthesis.removeEventListener('voiceschanged', h); res(); };
-        speechSynthesis.addEventListener('voiceschanged', h);
-        setTimeout(res, 1500);
-    });
 }
 
 const Html = s => esc(s).replace(/\{([^}]*)\}/g, '<b class="lp-talk-en">$1</b>').replace(/\[\[\d+\]\]/g, '<span class="lp-talk-think">gondolkodj…</span>').replace(/\[\[[^\]]*\]\]/g, '');
