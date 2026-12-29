@@ -52,7 +52,7 @@ function PathHtml(rec, user) {
     const half = factsOf(rec.ranking[0].exam.id).abroad ? null : strongerHalf(rec.skills);
     const Link = id => { const [href, name] = FIT_PRACTICE[id]; return Allowed(href) ? `<a href="${href}">${name}</a>` : name; };
     const steps = [
-        gap > 0 ? `Most ${user.level} szinten vagy, a cél ${rec.target}. Előbb a szintedet emeld a <a href="#/course">nyelvtani leckékkel</a> és szavakkal.` : `A szinted már ${user.level}, úgyhogy a vizsgafeladatokra figyelhetsz.`,
+        gap > 0 ? `Most ${user.level} szinten vagy, a cél ${rec.target}. Előbb a szintedet emeld a <a href="#/course">nyelvtani gyakorlókkal</a> és szavakkal.` : `A szinted már ${user.level}, úgyhogy a vizsgafeladatokra figyelhetsz.`,
         `Itt nyerhetsz most a legtöbbet: ${weak.map(s => `<b>${FIT_NAMES[s.id].toLowerCase()}</b> (${Link(s.id)})`).join(', ')}.`,
         half ? `Nálad most a <b>${half}</b> az erősebb. Az írásbeli és a szóbeli külön is letehető, ezért kezdheted azzal, a másikra pedig marad időd készülni.` : '',
         rec.missing.length ? `Ebből még nincs mért eredményed: ${rec.missing.map(id => `${FIT_NAMES[id].toLowerCase()} (${Link(id)})`).join(', ')}. Ha ezeket is megméred, pontosabb lesz az ajánlás.` : 'Írj meg egy teljes próbavizsgát, és csak akkor jelentkezz, ha kényelmesen a határ fölött vagy.',

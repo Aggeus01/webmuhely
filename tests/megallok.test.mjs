@@ -3,7 +3,8 @@ import './browser.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const { TABLES, walkOf } = await import('../js/data/gramsum.js');
+const { TABLES, walkOf, boardKeyOf } = await import('../js/data/gramsum.js');
+const { STEPS } = await import('../js/data/course.js');
 const { partsOf, tasksOf } = await import('../js/data/gramsum_practice.js');
 
 test('a részek hézag nélkül végigérnek minden fülön, és egyik sem hosszabb öt cellánál', () => {
@@ -66,4 +67,9 @@ test('a tíz mondat mind különböző, és az elrontott szerkezet többször j�
 test('minden hivatkozott cella létezik', () => {
     const cells = TABLES.flatMap(walkOf);
     for (const { key, cell } of cells) assert.ok(!cell.no[0] || cells.some(c => c.key === cell.no[0]), key);
+});
+
+test('a nagy tábla minden gyakorlót elmagyaráz, kivéve két alapleckét', () => {
+    const missing = STEPS.filter(s => !boardKeyOf(s.id)).map(s => s.id);
+    assert.deepEqual(missing, ['be', 'havegot']);
 });

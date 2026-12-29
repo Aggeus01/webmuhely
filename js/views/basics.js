@@ -19,7 +19,7 @@ export async function viewBasics(main) {
         <h1>Alapok gyorsan, 3 alkalom alatt</h1>
         <p class="lp-gr-lead">Amit már tudsz, most a helyére kerül. Ugyanazokat az igeidőket nézzük át, de egyetlen egyenletként, így olyan összefüggést is láthatsz, amit eddig nem mondtak el.</p>
         ${next ? `<a class="btn btn-lp btn-lg mb-3" href="#/course/${next.id}"><i class="fa-solid fa-play me-2"></i>${begun ? 'Folytatom' : 'Kezdjük'}: ${esc(next.title)}</a>`
-            : `<p class="lp-tip"><b>Végeztél az alapokkal!</b> ${placed?.start ? `Innen a szinteden folytasd: <a href="#/course/${placed.start}">a neked ajánlott lecke</a>.` : 'Folytasd a <a href="#/course">nyelvtani leckékkel</a>.'}</p>`}
+            : `<p class="lp-tip"><b>Végeztél az alapokkal!</b> ${placed?.start ? `Innen a szinteden folytasd: <a href="#/course/${placed.start}">a neked ajánlott gyakorló</a>.` : 'Folytasd a <a href="#/course">nyelvtani gyakorlókkal</a>.'}</p>`}
         ${begun ? '' : methodOfferHtml()}
         ${BASICS.map(b => `<section class="mt-3"><h2>${esc(b.title)}</h2><p class="lp-gr-p">${esc(b.about)}</p>
             <ul class="co-list">${b.steps.map(e => `<li class="${Done(e) ? 'done' : e === next ? 'now' : ''}"><a href="#/course/${e.id}"><span class="t">${esc(e.title)}</span>

@@ -1,6 +1,6 @@
 // Nyelvtan roviden (#/summary/<sor>-<ido> vagy #/summary/if1): egyenlet, idovonal es a fulek
 // (12 igeido, szenvedo, muveltetes, feltetelesek, kulon esetek, osszekeverheto parok, mondatepitok, B2, C1, a vegen keveres). A rajzolt tanar vegigvezet rajta,
-// es ugyanazt mondja, ami a lapon olvashato. Minden cellatol gomb visz a reszletes leckehez es a gyakorlashoz.
+// es ugyanazt mondja, ami a lapon olvashato. Minden cellatol gomb visz a gyakorlokhoz es a teszthez.
 import { esc } from '../ui.js';
 import * as store from '../store.js';
 import { say } from '../voice.js';
@@ -61,8 +61,8 @@ export function viewGramsum(main, key) {
     };
     const Links = (c) => {
         const eq = eqById(c.lesson), step = stepById(c.lesson), out = [];
-        if (on('course') && (eq || step)) out.push(`<a class="btn btn-ink" data-lesson="${eq ? '' : c.lesson}" href="#/course/${c.lesson}"><i class="fa-solid fa-book-open me-2"></i>${eq ? 'Lecke és gyakorlás' : 'Részletes lecke'}</a>`);
-        if (on('gram') && TOPIC_NAME[c.gram]) out.push(`<a class="btn btn-outline-secondary" href="#/gram/${c.gram}"><i class="fa-solid fa-dumbbell me-2"></i>Gyakorlom</a>`);
+        if (on('course') && (eq || step)) out.push(`<a class="btn btn-ink" data-lesson="${eq ? '' : c.lesson}" href="#/course/${c.lesson}"><i class="fa-solid fa-dumbbell me-2"></i>Gyakorlás és teszt</a>`);
+        else if (on('gram') && TOPIC_NAME[c.gram]) out.push(`<a class="btn btn-outline-secondary" href="#/gram/${c.gram}"><i class="fa-solid fa-dumbbell me-2"></i>Gyakorlom</a>`);
         const page = c.to || (c.irregular && VERBS_PAGE);
         if (page && on(page[2])) out.push(`<a class="btn btn-outline-secondary" href="${page[0]}"><i class="fa-solid fa-dumbbell me-2"></i>${esc(page[1])}</a>`);
         return out.length ? `<div class="gs-go">${out.join('')}</div>` : '';

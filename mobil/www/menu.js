@@ -7,7 +7,7 @@ const f = (href, icon, nev, le) => ({ href, icon, nev, le });
 export const TEMAK = [
     { id: 'nyelvtan', name: 'Nyelvtan', sub: 'Az angol mondat egyenlet', items: [
         f('/egyenlet', 'fa-equals', 'Az igeidők egyenlete', 'cserélj ki egy elemet, és kész az új mondat'),
-        f('/summary', 'fa-table-cells', 'Nyelvtan röviden', 'minden igeidő egy lapon'), f('/course', 'fa-spell-check', 'Nyelvtani leckék', 'lépésről lépésre, A1-től C1-ig'),
+        f('/summary', 'fa-table-cells', 'Nyelvtan röviden', 'minden igeidő egy lapon'), f('/course', 'fa-spell-check', 'Nyelvtani gyakorlók', 'feladatok és tesztek, A1-től C1-ig'),
         f('/gram', 'fa-dumbbell', 'Szabad gyakorlás', 'mindig új feladat témánként'), f('/drill', 'fa-infinity', 'Mondatgyakorló', 'szórend, kérdés, összetett mondat'),
         f('/verbs', 'fa-list-ol', 'Rendhagyó igék', 'go, went, gone'), f('/hm', 'fa-flag', 'Tipikus magyar hibák', 'to vagy for, make vagy do'),
         f('/errors', 'fa-fingerprint', 'Hibaprofilom', 'napi 10 perc a saját hibáidból'), f('/mistakes', 'fa-bug', 'Hibáim', 'minden eddigi hibád, témánként')] },

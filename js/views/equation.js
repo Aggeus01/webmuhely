@@ -1,4 +1,4 @@
-// Az angol mondat mint egyenlet: a lepesek listaja a nyelvtan oldalon, es maguk a lepesek (#/course/eq1...). Tartalom: data/equation.js
+// Az angol mondat mint egyenlet: a lepesek (#/course/eq1...), a listajuk az Alapok gyorsan oldalon (basics.js). Tartalom: data/equation.js
 import { esc } from '../ui.js';
 import * as store from '../store.js';
 import { backLink } from '../back.js';
@@ -110,19 +110,6 @@ function mountBoard(el, board, { table = false, lines = true } = {}) {
     Draw();
 }
 
-// ---------- a lepesek a nyelvtan oldal elejen ----------
-export function eqLanding(el, st) {
-    const next = EQ.find(e => !Done(st, e)) || EXTRA.find(e => !Done(st, e)), begun = [...EQ, ...EXTRA].some(e => st[e.id]);
-    const Card = (e, n) => {
-        const done = Done(st, e), got = st[e.id] || 0;
-        return `<li class="${done ? 'done' : e === next ? 'now' : ''}"><a href="#/course/${e.id}"><span class="n">${n}<span>${done ? '<i class="fa-solid fa-check me-1" aria-hidden="true"></i>Kész' : e === next ? 'Itt tartasz' : got ? `${got} / ${e.goal}` : ''}</span></span><b lang="en">${esc(e.ex)}</b><span class="x">${esc(e.title)}</span>${!done && got ? `<i class="bar" style="width:${100 * got / e.goal}%"></i>` : ''}</a></li>`;
-    };
-    el.innerHTML = `<div class="co-top"><p class="lp-gr-p">Az angol mondat egy egyenlet: egy részét kicseréled, és máris másik igeidőben vagy. Áttekintés egy lapon: <a href="#/summary">Nyelvtan röviden</a>.</p>
-        ${next ? `<a class="btn btn-lp" href="#/course/${next.id}">${begun ? 'Folytatom' : 'Kezdjük az elején'}: ${esc(next.ex)}</a>` : ''}</div>
-        <h2>Lépésről lépésre</h2>
-        <ol class="co-steps">${EQ.map((e, i) => Card(e, `${i + 1}.`)).join('')}${EXTRA.map(e => Card(e, 'Külön téma')).join('')}</ol>`;
-}
-
 // ---------- egy lepes ----------
 export async function viewEq(main, id) {
     const e = eqById(id);
@@ -138,7 +125,7 @@ export async function viewEq(main, id) {
         <div id="eq_board"></div>
         ${e.rule ? `<div class="eq-rule"><h2>Képlet</h2>${e.rule.map(r => `<p>${esc(r)}</p>`).join('')}</div>` : ''}
         <section id="eq_task" class="eq-task" aria-label="Gyakorlás"></section></div>
-        <p class="lp-gr-p mt-3">Alaposabban, részletes leckével: ${e.more.map(m => stepById(m)).filter(Boolean).map(m => `<a href="#/course/${m.id}">${esc(m.title)}</a>`).join(', ')}.</p>
+        <p class="lp-gr-p mt-3">Feladatok és teszt ebből: ${e.more.map(m => stepById(m)).filter(Boolean).map(m => `<a href="#/course/${m.id}">${esc(m.title)}</a>`).join(', ')}.</p>
     </div>`;
     const bd = main.querySelector('#eq_board');
     if (e.board) mountBoard(bd, e.board, { table: e.id === 'eq10' });
