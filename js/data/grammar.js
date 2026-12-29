@@ -133,8 +133,9 @@ export const GRAMMAR = [
 <h4>FOR</h4>
 <ul><li><b>kinek a javára, számára</b>: <span class="lp-en">This present is for you. I cooked dinner for my family.</span></li>
 <li><b>miért – főnév előtt</b>: <span class="lp-en">I went out for a walk. Thanks for your help.</span></li>
-<li><b>mennyi ideig</b>: <span class="lp-en">I have lived here for five years.</span></li></ul>
-<p class="lp-tip">Ige jön utána? → <b>to</b> (<span class="lp-en">to buy</span>). Főnév jön és cél? → <b>for</b> (<span class="lp-en">for milk</span>).<br>
+<li><b>mennyi ideig</b>: <span class="lp-en">I have lived here for five years.</span></li>
+<li><b>mire való egy tárgy</b> (-ing): <span class="lp-en">This knife is for cutting bread.</span></li></ul>
+<p class="lp-tip"><b>1. Ige jön utána?</b> → <b>to</b> (<span class="lp-en">to buy</span>). <b>2. Ember vagy dolog?</b> Odaér → <b>to</b> (<span class="lp-en">I gave it to Anna</span>), érte van → <b>for</b> (<span class="lp-en">I bought it for Anna</span>).<br>
 <s>I went to the shop for buy milk.</s> → <b>I went to the shop to buy milk.</b> / <b>…for some milk.</b></p>
 <h4>Gyakori kifejezések</h4>
 <p><span class="lp-en">wait for, look for, ask for, pay for, apply for</span> &nbsp;|&nbsp; <span class="lp-en">listen to, talk to, belong to, explain to</span></p>`,
@@ -544,7 +545,7 @@ export const GRAMMAR_ORDER = [
     'g-word-order', 'g-to-be', 'g-this-possessive', 'g-have-got', 'g-prepositions-time-place', 'g-articles',
     'g-plural', 'g-there-is', 'g-present-simple', 'g-some-any', 'g-can-imperative', 'g-linking', 'g-must-have-to', 'g-comparison', 'g-adverb',
     'g-present-continuous', 'g-past-simple', 'g-past-continuous', 'g-future', 'g-to-for', 'g-relative', 'g-gerund-infinitive',
-    'g-do-make', 'g-used-to', 'g-conditionals', 'g-present-perfect', 'g-past-perfect', 'g-modals-probability', 'g-passive',
+    'g-do-make', 'g-say-tell', 'g-to-doing', 'g-used-to', 'g-conditionals', 'g-present-perfect', 'g-since-for', 'g-past-perfect', 'g-modals-probability', 'g-passive',
     'g-future-more', 'g-wish', 'g-causative',
     'g-tags', 'g-so-do-i', 'g-reported-speech', 'g-inversion', 'g-past-modals', 'g-participle', 'g-said-to', 'g-subjunctive', 'g-inverted-if', 'g-contrast', 'g-nominal', 'g-letter-mistakes',
 ];

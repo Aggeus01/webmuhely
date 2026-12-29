@@ -19,7 +19,8 @@ GAP, GAP_LANG, GAP_LINE, GAP_CH = 0.3, 0.38, 0.6, 1.15
 EXTRA = {('a1', 0): 0.15, ('b2', 1): 0.5, ('b4', 1): 0.5, ('c1', 0): 0.2, ('c4', 1): 1.6, ('q1', 1): 0.6, ('q2', 1): 0.4, ('e1', 1): 0.6, ('f4', 1): 1.6}
 # kiejtesi segedlet a hangnak (a feliratban az eredeti marad)
 SAY = {'Ott az -ed végződés.': 'Ott az é dé végződés.',
-       'A LanguageCert vizsgán nincs nyelvtani teszt.': 'A lengvidzs szört vizsgán nincs nyelvtani teszt.'}
+       'A LanguageCert vizsgán nincs nyelvtani teszt.': 'A lengvidzs szört vizsgán nincs nyelvtani teszt.',
+       'Nulláról a B2, vagyis a középfok nagyjából ötszáz-hatszáz óra.': 'Nulláról a bé kettő, vagyis a középfok, nagyjából ötszáz-hatszáz óra.'}
 
 js = "import('./js/data/method.js').then(m=>console.log(JSON.stringify(m.CHAPTERS.map(c=>c.lines.map(([id,t])=>[id,m.pieces(t)])))))"
 chapters = json.loads(subprocess.run(['node', '--input-type=module', '-e', js.replace("import('./js", f"import('{os.getcwd()}/js")], capture_output=True, text=True, check=True).stdout)

@@ -175,7 +175,7 @@ async function Play(main, minutes, can) {
                 part.answers.push({ kind: s.kind, good });
                 if (!good) store.mistakeAdd({ category: 'nyelvtan: ' + s.part.step.en, wrong: `${ex.q} → ${value}`, correct: right, note: '' }).catch(() => {});
                 if (good && ex.type !== 'fill') Hear(right);
-                Answered(good, `${good ? '' : `Helyesen: <b class="lp-en" lang="en">${esc(right)}</b><br>`}${esc(ex.hint || s.rule.p || s.rule.h)}`);
+                Answered(good, `${good ? '' : `Helyesen: <b class="lp-en" lang="en">${esc(right)}</b><br>`}${esc(ex.explain || ex.hint || s.rule.p || s.rule.h)}`);
             };
             body.innerHTML = `<h2 class="lp-qk-q" data-noword>${MarkForm(ex.q)}</h2>`;
             if (ex.type === 'choice') return Choices(ex.options.map(o => ({ html: esc(o), good: o === ex.a, o })), ({ o }) => Done(o), 'long');

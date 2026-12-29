@@ -54,6 +54,12 @@ export const CHAPTERS = [
         ['i4', 'Ha a vizsga nem az erősségeidre épít, könnyen többször kell nekifutnod.'],
         ['i5', 'Ezért megnézzük, miben vagy erős, és ahhoz ajánlunk vizsgát. Így érsz a leggyorsabban a célodhoz. A döntés a tiéd.'],
     ] },
+    // az oraszamok a Cambridge English tajekoztato adatai, nullarol osszeadva (guided learning hours)
+    { title: 'Mennyi idő?', lines: [
+        ['k1', 'És mennyi idő alatt érsz oda? Nulláról a B2, vagyis a középfok nagyjából ötszáz-hatszáz óra.'],
+        ['k2', 'Ha naponta két és fél órát tanulsz, kis szünetekkel, az ideális esetben hét-nyolc hónap. Napi egy órával másfél-két év.'],
+        ['k3', 'De az óra csak akkor számít, ha tényleg gyakorolsz, és érted is, amit tanulsz. Nem az a lényeg, hogy valaki elmondja, hanem hogy te megértsd.'],
+    ] },
     { title: 'Londinium', lines: [
         ['g1', 'Ez a Londinium módszer. Több mint húsz év tanítási tapasztalata van benne, és kifejezetten magyaroknak készült.'],
         ['g2', 'Értsd meg a rendszert, és váljon magabiztossá az angol nyelvhasználatod!'],

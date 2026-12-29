@@ -1,5 +1,5 @@
-// Nyelvtan roviden (#/summary/<sor>-<ido> vagy #/summary/if1): egyenlet, idovonal es hat ful
-// (12 igeido ket reszben: felepites, majd melyik mikor kell, kulon esetek, feltetelesek, mondatepitok, B2, C1). A rajzolt tanar vegigvezet rajta,
+// Nyelvtan roviden (#/summary/<sor>-<ido> vagy #/summary/if1): egyenlet, idovonal es het ful
+// (12 igeido ket reszben: felepites, majd melyik mikor kell, kulon esetek, feltetelesek, osszekeverheto parok, mondatepitok, B2, C1). A rajzolt tanar vegigvezet rajta,
 // es ugyanazt mondja, ami a lapon olvashato. Minden cellatol gomb visz a reszletes leckehez es a gyakorlashoz.
 import { esc } from '../ui.js';
 import * as store from '../store.js';
