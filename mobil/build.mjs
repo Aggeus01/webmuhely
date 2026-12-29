@@ -37,7 +37,7 @@ async function konyvek() {
 }
 
 // ---------- cserék a weboldal moduljainak másolatán: [fájl, [[mit, mire], ...]] ----------
-const TELJES = { 'js/reminder.js': 'reminder.js', 'js/data/books/load.js': 'load.js' };
+const TELJES = { 'js/help.js': 'help.js', 'js/reminder.js': 'reminder.js', 'js/data/books/load.js': 'load.js' };
 const CSERE = {
     'js/store.js': [
         ["import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')", "import('@supabase/supabase-js')"],
