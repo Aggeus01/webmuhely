@@ -141,3 +141,7 @@ test('összekötés: a kötőszók a megfelelő hangnemből valók, és minden k
     assert.equal(joined('because', 'I am happy.', 'The sun is shining.'), 'I am happy because the sun is shining.');
     assert.equal(joined('However,', 'I called.', 'Nobody answered.'), 'I called. However, nobody answered.');
 });
+
+test('regarding with: a hiba okát mondja meg', () => {
+    assert.match(sentenceMistake('I would be grateful for your help regarding with this matter.', 'I would be grateful for your help regarding this matter.'), /regarding már/);
+});
