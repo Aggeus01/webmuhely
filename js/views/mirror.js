@@ -4,12 +4,13 @@ import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { say, stopVoice } from '../voice.js';
+import { readJson } from '../util.js';
 
 const HIST_KEY = 'lp_mirror_hist';
 const EXAMPLES = ['Már két éve tanulok angolul.', 'Holnap csinálok egy képet a családról.', 'Mióta laksz itt?', 'Nem tudom, hogy hol van a pályaudvar.', 'Ha lett volna időm, eljöttem volna.', 'Megkérdezhetem, mennyibe kerül?', 'Nagyon örülök, hogy megismerhetlek.', 'Ezt a könyvet a barátomtól kaptam kölcsön.'];
 const HUNGLISH_EXAMPLE = 'Dear Mr Smith, I am working at this company since 5 years. Yesterday I have sent you the documents. Please make a photo about the contract and send me back. I am waiting your answer.';
 
-function Hist() { try { return JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) { return []; } }
+const Hist = () => readJson(HIST_KEY) || [];
 
 export async function viewMirror(main, tab) {
     const user = store.currentUser();

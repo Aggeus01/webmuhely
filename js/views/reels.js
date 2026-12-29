@@ -9,11 +9,11 @@ import { castVoices, say, stopVoice, voicesReady } from '../voice.js';
 import { logActivity } from '../activity.js';
 import { levelIndex } from '../modules.js';
 import { LEVELS } from '../data/content.js';
+import { readJson, shuffle } from '../util.js';
 
 const SEEN = 'lp_reels_seen', LIKED = 'lp_reels_liked';
-const Load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+const Load = k => readJson(k) || {};
 const Save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-const Shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const Wait = ms => new Promise(r => setTimeout(r, ms));
 const Who = n => n.replace(/_/g, ' ');
 const TYPE_HU = { drama: '🎭 Történet', mistakes: '🇭🇺 Magyar hibák', word: '💡 A nap szava', idiom: '🗣️ Kifejezés' };
@@ -62,7 +62,7 @@ export async function viewReels(main, startId) {
         let list = ALL.filter(r => filter === 'auto' ? levelIndex(r.level) <= ul + 1 : filter === 'all' || r.level === filter);
         if (!list.length) list = ALL;
         // ujak elol, tipusok keverve
-        const fresh = Shuffle(list.filter(r => !seen[r.id])), old = Shuffle(list.filter(r => seen[r.id]));
+        const fresh = shuffle(list.filter(r => !seen[r.id])), old = shuffle(list.filter(r => seen[r.id]));
         const out = [...fresh, ...old];
         if (startId) { const i = out.findIndex(r => r.id === startId); if (i > 0) out.unshift(...out.splice(i, 1)); else if (i < 0) { const r = ALL.find(x => x.id === startId); if (r) out.unshift(r); } }
         return out;
@@ -156,8 +156,8 @@ export async function viewReels(main, startId) {
             finished = true;
             let q = r.quiz;
             if (!q && r.type === 'mistakes') { const it = r.items[Math.floor(Math.random() * r.items.length)]; q = { q: 'Melyik a helyes?', o: [it[1], it[0].replace(/\s*\(=.*\)$/, '')], a: 0, en: true }; }
-            if (!q) { const others = Shuffle(REELS.filter(x => (x.type === 'word' || x.type === 'idiom') && x.id !== r.id)).slice(0, 2).map(x => x.hu); q = { q: `Mit jelent: „${r.word}”?`, o: [r.hu, ...others], a: 0 }; }
-            const opts = Shuffle(q.o.map((o, i) => ({ o, i })));
+            if (!q) { const others = shuffle(REELS.filter(x => (x.type === 'word' || x.type === 'idiom') && x.id !== r.id)).slice(0, 2).map(x => x.hu); q = { q: `Mit jelent: „${r.word}”?`, o: [r.hu, ...others], a: 0 }; }
+            const opts = shuffle(q.o.map((o, i) => ({ o, i })));
             stage().innerHTML = `<div class="lp-reel-quiz"><div class="lp-reel-twist-h">❓ Gyors kérdés</div><div class="qq ${r.quiz || q.en ? 'lp-en' : ''}">${esc(q.q)}</div>
                 ${opts.map(x => `<button class="lp-reel-opt" data-o="${x.i}" data-noword><span>${esc(x.o)}</span></button>`).join('')}<div class="lp-reel-after"></div></div>`;
             stage().querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => {

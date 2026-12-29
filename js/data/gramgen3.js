@@ -1,5 +1,6 @@
 // Vegtelen feladatok: there is, tobbes szam, melleknev vagy hatarozo, utokerdes, En is / En sem. Ugyanaz a forma, mint a gramgen2.js-ben.
-import { R, Cap, Ch, Fill, Tr, Ord } from './gramgen2.js';
+import { Ch, Fill, Tr, Ord } from './gramgen2.js';
+import { capitalize, randomItem } from '../util.js';
 
 // sorba rakasnal mas helyes sorrend is johet
 const Also = (ex, ...more) => ({ ...ex, a: [...ex.a, ...more.filter(Boolean)] });
@@ -13,24 +14,24 @@ const TH = [['in this street', ['a bank', 'banks'], ['a school', 'schools'], ['a
 const TH_U = [['milk', 'in the fridge'], ['cheese', 'in the fridge'], ['water', 'in the bottle'], ['bread', 'on the table'], ['coffee', 'in the cup'], ['snow', 'in the garden']];
 const NUM = ['two', 'three', 'four', 'five', 'some', 'a lot of'];
 function ThereIs() {
-    const [place, ...things] = R(TH), [one, many] = R(things), past = Math.random() < 0.25, pl = Math.random() < 0.5, t = past ? ' yesterday' : '';
+    const [place, ...things] = randomItem(TH), [one, many] = randomItem(things), past = Math.random() < 0.25, pl = Math.random() < 0.5, t = past ? ' yesterday' : '';
     const is = past ? 'was' : 'is', are = past ? 'were' : 'are', v = pl ? are : is;
     const hint = 'egy dolog: there is (múltban was), több dolog: there are (múltban were)';
-    const k = R(['fill', 'fill', 'neg', 'q', 'choice', 'order', 'unc']);
+    const k = randomItem(['fill', 'fill', 'neg', 'q', 'choice', 'order', 'unc']);
     if (k === 'unc') {
-        const [u, p] = R(TH_U);
+        const [u, p] = randomItem(TH_U);
         return Math.random() < 0.5 ? Fill(`There ___ some ${u} ${p}. (jelen)`, ['is'], 'amit nem számolunk (milk, water, bread), az egyes szám')
             : Ch('Melyik a helyes?', `There is some ${u} ${p}.`, [`There are some ${u} ${p}.`, `It is some ${u} ${p}.`, `Some ${u} have ${p}.`], 'amit nem számolunk (milk, water, bread), az egyes szám');
     }
-    const thing = pl ? `${R(NUM)} ${many}` : one, text = `There ${v} ${thing} ${place}${t}.`;
+    const thing = pl ? `${randomItem(NUM)} ${many}` : one, text = `There ${v} ${thing} ${place}${t}.`;
     if (k === 'fill') return Fill(`There ___ ${thing} ${place}${t}. ${past ? '(múlt)' : '(jelen)'}`, [v], hint);
     if (k === 'neg') {
         const base = `There ${v} ${pl ? 'some ' + many : one} ${place}${t}.`, rest = `${pl ? 'any ' + many : one} ${place}${t}.`;
         return Tr(`tedd tagadóvá: „${base}”`, [`There ${v}n't ${rest}`, `There ${v} not ${rest}`], pl ? 'some helyett any' : 'is + not, was + not');
     }
-    if (k === 'q') return Tr(`tedd kérdővé: „There ${v} ${pl ? 'some ' + many : one} ${place}${t}.”`, [`${Cap(v)} there ${pl ? 'any ' + many : one} ${place}${t}?`], pl ? 'a be ige előre ugrik, some helyett any' : 'a be ige előre ugrik');
-    if (k === 'choice') return Ch('Melyik a helyes?', text, [`There ${pl ? is : are} ${thing} ${place}${t}.`, `It ${is} ${thing} ${place}${t}.`, `${Cap(place)} ${v} ${thing}${t}.`], hint);
-    return Math.random() < 0.6 ? Also(Ord('', text, hint), `${Cap(place)} there ${v} ${thing}${t}.`) : Ord('', `${Cap(v)} there ${pl ? 'any ' + many : one} ${place}${t}?`, hint);
+    if (k === 'q') return Tr(`tedd kérdővé: „There ${v} ${pl ? 'some ' + many : one} ${place}${t}.”`, [`${capitalize(v)} there ${pl ? 'any ' + many : one} ${place}${t}?`], pl ? 'a be ige előre ugrik, some helyett any' : 'a be ige előre ugrik');
+    if (k === 'choice') return Ch('Melyik a helyes?', text, [`There ${pl ? is : are} ${thing} ${place}${t}.`, `It ${is} ${thing} ${place}${t}.`, `${capitalize(place)} ${v} ${thing}${t}.`], hint);
+    return Math.random() < 0.6 ? Also(Ord('', text, hint), `${capitalize(place)} there ${v} ${thing}${t}.`) : Ord('', `${capitalize(v)} there ${pl ? 'any ' + many : one} ${place}${t}?`, hint);
 }
 
 // ---------- tobbes szam: [egyes, tobbes, elo-e, rossz alakok] ----------
@@ -40,14 +41,14 @@ const PL = [['child', 'children', 1, 'childs', 'childrens'], ['man', 'men', 1, '
     ['box', 'boxes', 0, 'boxs', 'boxies'], ['glass', 'glasses', 0, 'glass', 'glassies'], ['watch', 'watches', 0, 'watchs', 'watchies'], ['bus', 'buses', 0, 'bus', 'busies'], ['city', 'cities', 0, 'citys', 'cityes'], ['key', 'keys', 0, 'keies', 'keyes'],
     ['potato', 'potatoes', 0, 'potatos', 'potaties'], ['tomato', 'tomatoes', 0, 'tomatos', 'tomaties'], ['photo', 'photos', 0, 'photoes', 'photies'], ['car', 'cars', 0, 'car', 'cares'], ['book', 'books', 0, 'book', 'bookes'], ['dress', 'dresses', 0, 'dress', 'dressies']];
 function Plural() {
-    const [one, many, , w1, w2] = R(PL), n = R(['two', 'three', 'four', 'five', 'six', 'ten']), hint = 'többnyire -s vagy -es; néhány szó egészen megváltozik: child, children';
+    const [one, many, , w1, w2] = randomItem(PL), n = randomItem(['two', 'three', 'four', 'five', 'six', 'ten']), hint = 'többnyire -s vagy -es; néhány szó egészen megváltozik: child, children';
     const a = /^[aeiou]/.test(one) ? 'an' : 'a';
-    const frame = R([(x) => `I can see ${n} ${x} in the picture.`, (x) => `There are ${n} ${x} in the picture.`, (x) => `Look at those ${x}!`, (x) => `How many ${x} can you see?`]);
-    const k = R(['fill', 'fill', 'choice', 'choice', 'tr', 'tr', 'order']);
+    const frame = randomItem([(x) => `I can see ${n} ${x} in the picture.`, (x) => `There are ${n} ${x} in the picture.`, (x) => `Look at those ${x}!`, (x) => `How many ${x} can you see?`]);
+    const k = randomItem(['fill', 'fill', 'choice', 'choice', 'tr', 'tr', 'order']);
     if (k === 'fill') return Fill(`${frame('___')} (${one})`, [many], hint);
     if (k === 'choice') return Ch('Melyik a helyes?', frame(many), [frame(w1), frame(w2)], hint);
     if (k === 'tr') {
-        const [s, p] = R([[`This ${one} is very old.`, `These ${many} are very old.`], [`That ${one} is in the picture.`, `Those ${many} are in the picture.`], [`Where is the ${one}?`, `Where are the ${many}?`], [`There is ${a} ${one} in the picture.`, `There are ${n} ${many} in the picture.`]]);
+        const [s, p] = randomItem([[`This ${one} is very old.`, `These ${many} are very old.`], [`That ${one} is in the picture.`, `Those ${many} are in the picture.`], [`Where is the ${one}?`, `Where are the ${many}?`], [`There is ${a} ${one} in the picture.`, `There are ${n} ${many} in the picture.`]]);
         return Tr(`tedd többes számba${/^There is/.test(s) ? ` (${n})` : ''}: „${s}”`, [p], 'a többi szó is változik: this, these; that, those; is, are');
     }
     return Also(Ord('', frame(many), hint), `In the picture there are ${n} ${many}.`, `In the picture I can see ${n} ${many}.`);
@@ -60,16 +61,16 @@ const DO = [['drive', 'drives', 'drove', 'driver', ['good', 'bad', 'careful', 's
     ['dance', 'dances', 'danced', 'dancer', ['good', 'bad', 'beautiful']], ['play', 'plays', 'played', 'player', ['good', 'bad', 'fast']], ['speak', 'speaks', 'spoke', 'speaker', ['good', 'clear', 'quiet', 'loud', 'slow']], ['write', 'writes', 'wrote', 'writer', ['good', 'bad', 'quick', 'careful']]];
 const WHO3 = ['She', 'He', 'Anna', 'Tom', 'My brother', 'My sister', 'Our neighbour', 'My friend'];
 function Adverb() {
-    const [, s3, past, noun, adjs] = R(DO), adj = R(adjs), adv = AD[adj], s = R(WHO3), isP = Math.random() < 0.3, v = isP ? past : s3, t = isP ? R([' yesterday', ' last night']) : '';
+    const [, s3, past, noun, adjs] = randomItem(DO), adj = randomItem(adjs), adv = AD[adj], s = randomItem(WHO3), isP = Math.random() < 0.3, v = isP ? past : s3, t = isP ? randomItem([' yesterday', ' last night']) : '';
     const right = `${s} ${v} ${adv}${t}.`, is = isP ? 'was' : 'is';
     const hint = 'milyen? melléknév (a good singer); hogyan csinálja? határozó (sings well)';
     const wrong = adj === 'good' ? 'goodly' : adj === 'hard' ? 'hardly' : adj === 'fast' ? 'fastly' : adj;
-    const k = R(['fill', 'fill', 'fill2', 'choice', 'tr', 'tr', 'order']);
+    const k = randomItem(['fill', 'fill', 'fill2', 'choice', 'tr', 'tr', 'order']);
     if (k === 'fill') return Fill(`${s} ${v} very ___${t}. (${adj})`, [adv], hint);
     if (k === 'fill2') return Fill(`${s} ${is} a very ___ ${noun}. (${adj === adv ? adj : `${adj} vagy ${adv}`})`, [adj], hint);
     if (k === 'choice') return Ch('Melyik a helyes?', right, [`${s} ${v} ${wrong}${t}.`, `${s} ${is} ${v} ${adv}${t}.`, `${s} ${is} ${adv} ${noun}${t}.`], hint);
     if (k === 'tr') return Tr(`mondd el igével (${s3}): „${s} is a ${adj} ${noun}.”`, [`${s} ${s3} ${adv}.`], hint);
-    return Also(Ord('', `${s} ${v} very ${adv}${t}.`, hint), t && `${Cap(t.trim())} ${s} ${v} very ${adv}.`);
+    return Also(Ord('', `${s} ${v} very ${adv}${t}.`, hint), t && `${capitalize(t.trim())} ${s} ${v} very ${adv}.`);
 }
 
 // ---------- kijelentesek a valaszokhoz es az utokerdeshez ----------
@@ -81,10 +82,10 @@ const TH3 = [['like coffee', "don't like coffee", 'do'], ['work here', "don't wo
 const NEGA = { do: "don't", does: "doesn't", did: "didn't", is: "isn't", are: "aren't", was: "wasn't", were: "weren't", can: "can't", has: "hasn't", have: "haven't", will: "won't" };
 const HE_S = [['He', 'he'], ['She', 'she'], ['Anna', 'she'], ['Tom', 'he'], ['Your brother', 'he'], ['Your sister', 'she']], TH_S = [['You', 'you'], ['They', 'they'], ['Your parents', 'they'], ['Your friends', 'they']];
 function Tags() {
-    const h = Math.random() < 0.5, [S, p] = R(h ? HE_S : TH_S), [pos, neg, aux] = R(h ? HE : TH3), isNeg = Math.random() < 0.35;
+    const h = Math.random() < 0.5, [S, p] = randomItem(h ? HE_S : TH_S), [pos, neg, aux] = randomItem(h ? HE : TH3), isNeg = Math.random() < 0.35;
     const body = `${S} ${isNeg ? neg : pos}`, tag = `${isNeg ? aux : NEGA[aux]} ${p}`, other = `${isNeg ? NEGA[aux] : aux} ${p}`;
     const hint = 'állítás után tagadó, tagadás után állító utókérdés; a segítő ugyanaz, a végén mindig névmás áll';
-    const off = ['do', 'does'].includes(aux) ? (isNeg ? `is ${p}` : `isn't ${p}`) : (isNeg ? `do ${p}` : `don't ${p}`), k = R(['fill', 'fill', 'fill2', 'choice', 'tr', 'order']);
+    const off = ['do', 'does'].includes(aux) ? (isNeg ? `is ${p}` : `isn't ${p}`) : (isNeg ? `do ${p}` : `don't ${p}`), k = randomItem(['fill', 'fill', 'fill2', 'choice', 'tr', 'order']);
     if (k === 'fill') return Fill(`${body}, ___? (ugye?)`, [tag], hint);
     if (k === 'fill2') return Fill(`${body}, ___ ${p}? (ugye?)`, [tag.split(' ')[0]], hint);
     if (k === 'choice') return Ch('Melyik a helyes?', `${body}, ${tag}?`, [`${body}, ${other}?`, `${body}, ${off}?`], hint);
@@ -98,11 +99,11 @@ const ME = [['I like tea.', "I don't like tea.", 'do', 'does', 'do'], ['I work a
     ['I can swim.', "I can't swim.", 'can', 'can', 'can'], ["I've finished.", "I haven't finished.", 'have', 'has', 'have'], ["I've been to London.", "I haven't been to London.", 'have', 'has', 'have'], ['I went home early.', "I didn't sleep well.", 'did', 'did', 'did'], ['I saw the film.', "I didn't see the film.", 'did', 'did', 'did'], ["I'll be there.", "I won't be there.", 'will', 'will', 'will']];
 const WHO_SO = [['I', 2, 'én'], ['I', 2, 'én'], ['I', 2, 'én'], ['my brother', 3, 'a bátyám'], ['my sister', 3, 'a nővérem'], ['Anna', 3, 'Anna'], ['we', 4, 'mi'], ['my parents', 4, 'a szüleim']];
 function SoDoI() {
-    const row = R(ME), [who, c, hu] = R(WHO_SO), isNeg = Math.random() < 0.45, said = isNeg ? row[1] : row[0], aux = row[c], w = isNeg ? 'Neither' : 'So';
+    const row = randomItem(ME), [who, c, hu] = randomItem(WHO_SO), isNeg = Math.random() < 0.45, said = isNeg ? row[1] : row[0], aux = row[c], w = isNeg ? 'Neither' : 'So';
     const right = `${w} ${aux} ${who}.`, m = isNeg ? `${hu} sem` : `${hu} is`;
     const hint = 'is: So + segítő + személy; sem: Neither + segítő + személy; a segítő az elhangzott mondatból jön';
     const off = aux === 'do' || aux === 'does' ? (c === 3 ? 'is' : c === 2 ? 'am' : 'are') : c === 3 ? 'does' : 'do';
-    const k = R(['fill', 'fill', 'fill2', 'choice', 'tr', 'order']);
+    const k = randomItem(['fill', 'fill', 'fill2', 'choice', 'tr', 'order']);
     if (k === 'fill') return Fill(`„${said}” „${w} ___ ${who}.” (${m})`, [aux], hint);
     if (k === 'fill2') return Fill(`„${said}” „___ ${aux} ${who}.” (${m})`, [w, ...(isNeg ? ['Nor'] : [])], hint);
     if (k === 'choice') return Ch(`„${said}” Mondd: ${m}.`, right, [`${isNeg ? 'So' : 'Neither'} ${aux} ${who}.`, `${w} ${who} ${aux}.`, `${w} ${off} ${who}.`], hint);

@@ -6,14 +6,14 @@
 // Ranglista: supabase/haztomb.sql (szintenkent a legjobb pont, csak vegyes szavakkal). A valasz a szotar ismetlesebe is beszamit.
 import * as store from '../store.js';
 import { esc, speak, toast, levelBadge } from '../ui.js';
-import { setAiContext, setAiVisible } from '../ai.js';
-import { featureOn } from '../features.js';
+import { setAiContext, setAiAllowed } from '../ai.js';
 import { logActivity } from '../activity.js';
 import { gameEvent } from '../cup.js';
 import { VOCAB_GROUPS, VOCAB_TOPICS, VOCAB_LEVELS, topicById, loadTopic } from '../data/vocab/index.js';
 import { loadSentences } from '../data/sentences.js';
 import { SrsMark } from './vocab.js';
 import { ShortHu, Playable } from '../data/vocab/playable.js';
+import { readJson, shuffle, writeJson } from '../util.js';
 
 const NEED = 3;             // ennyi jo valasz egy bomba
 const KINDS = {              // pts: a jo valasz pontja
@@ -34,9 +34,7 @@ const HARD = ['XXXXX', 'X/X/X/X/X', 'XXX/XXX/XXX', 'X../X../XXX', 'XXX/..X/..X',
 
 const Rnd = (n) => Math.floor(Math.random() * n);
 const One = (a) => a[Rnd(a.length)];
-const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const Read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
-const Write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* tele */ } };
+const Read = (key, fallback) => readJson(key) ?? fallback;
 const Uid = () => (store.currentUser() || {}).id || '-';
 const GameKey = () => `lp_blocks_game_${Uid()}`;
 const BestKey = () => `lp_blocks_best_${Uid()}`;    // { szint: legtobb pont }
@@ -67,7 +65,7 @@ const RuinSpot = (b) => { const free = b.map((v, k) => (v ? -1 : k)).filter(k =>
 function CanPlaceAll(b, shapes) {
     for (let t = 0; t < 12; t++) {
         let d = b, ok = true;
-        for (const s of Shuffle(shapes)) {
+        for (const s of shuffle(shapes)) {
             const p = Spots(d, s);
             if (!p.length) { ok = false; break; }
             d = Wipe(Lay(d, s, ...One(p), 1));
@@ -82,10 +80,10 @@ function Deal(b, good) {
     const Draw = () => (Math.random() < (tight ? .75 : .5) ? One(EASY) : Math.random() < .85 ? One(MID) : One(HARD));
     let shapes = null;
     for (let t = 0; t < 60 && !shapes; t++) {
-        const a = good ? [Draw(), Draw(), Draw()] : Shuffle([One(HARD), Draw(), Draw()]);
+        const a = good ? [Draw(), Draw(), Draw()] : shuffle([One(HARD), Draw(), Draw()]);
         if (good ? CanPlaceAll(b, a) : a.some(s => Spots(b, s).length)) shapes = a;
     }
-    const colors = Shuffle([1, 2, 3, 4, 5, 6]);
+    const colors = shuffle([1, 2, 3, 4, 5, 6]);
     return (shapes || [One(EASY), 'XX', 'X']).map((s, i) => ({ s, k: colors[i] }));
 }
 
@@ -121,10 +119,10 @@ async function MoreWords(S) {
         if (S.used.length) return false;
         S.used.push('all');
         S.late = S.late || [];
-        for (const s of Shuffle(all)) (seen.has(s.en.toLowerCase()) ? S.late : S.deck).push(S.words.push({ ...s, hu2: s.hu, whole: true }) - 1);
+        for (const s of shuffle(all)) (seen.has(s.en.toLowerCase()) ? S.late : S.deck).push(S.words.push({ ...s, hu2: s.hu, whole: true }) - 1);
         return all.length > 0;
     }
-    const left = (S.topic ? [topicById(S.topic)] : Shuffle(VOCAB_TOPICS.filter(t => t.counts[S.level]))).filter(t => t && !S.used.includes(t.id));
+    const left = (S.topic ? [topicById(S.topic)] : shuffle(VOCAB_TOPICS.filter(t => t.counts[S.level]))).filter(t => t && !S.used.includes(t.id));
     const take = left.slice(0, 6);
     let failed = null, added = 0;
     const lists = await Promise.all(take.map(t => loadTopic(t.id).then(l => { S.used.push(t.id); return l; }, e => { failed = e; return []; })));
@@ -138,7 +136,7 @@ async function MoreWords(S) {
         (seen.has(w.en.toLowerCase()) ? S.late : S.deck).push(S.words.push(w) - 1);   // amit korabbi jatekban mar latott, hatrebb kerul
         added++;
     }
-    S.deck = Shuffle(S.deck);
+    S.deck = shuffle(S.deck);
     if (!added && failed) throw failed;
     return added > 0 || left.length > take.length;
 }
@@ -146,28 +144,28 @@ async function MoreWords(S) {
 function NextWord(S) {
     const seen = Read(SeenKey(), {});
     if (!S.deck.length) {
-        S.deck = Shuffle(S.late?.length ? S.late : S.words.map((_, j) => j));
+        S.deck = shuffle(S.late?.length ? S.late : S.words.map((_, j) => j));
         S.late = [];
         seen[SeenId(S)] = [];
     }
     const i = S.deck.pop(), en = S.words[i].en.toLowerCase();
     seen[SeenId(S)] = [...(seen[SeenId(S)] || []).filter(x => x !== en), en];
-    Write(SeenKey(), seen);
+    writeJson(SeenKey(), seen);
     return i;
 }
 function Options(S, i) {
     const w = S.words[i];
-    let pool = Shuffle(S.words.filter(x => x !== w && !Alike(x, w)));
+    let pool = shuffle(S.words.filter(x => x !== w && !Alike(x, w)));
     if (w.whole) {
         // mondatnal a legjobban hasonlo kezdetu, hosszu es irasjelu mondatok kozul valasztunk, kulonben a kerdojel elarulna
         const Start = (x) => x.en.toLowerCase().split(' ').slice(0, 2);
         const Far = (x) => (x.hu.slice(-1) === w.hu.slice(-1) ? 0 : 40) + Math.abs(x.hu.length - w.hu.length) - Start(x).filter((t, k) => t === Start(w)[k]).length * 8;
         pool = pool.map(x => [Far(x), x]).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]);
-        pool = Shuffle(pool);
+        pool = shuffle(pool);
     }
     const out = [];
     for (const x of [...pool.filter(x => !w.whole && x.topic === w.topic), ...pool]) if (out.length < 2 && !out.some(o => o === x || Alike(o, x))) out.push(x);
-    return Shuffle([w, ...out]).map(x => S.words.indexOf(x));
+    return shuffle([w, ...out]).map(x => S.words.indexOf(x));
 }
 
 // ---------- rajzok ----------
@@ -195,11 +193,6 @@ function Beep(freq, len = .09, at = 0) {
     } catch (e) { /* nincs hang */ }
 }
 
-// jatek kozben nincs AI segito (verseny, nem csalunk); utana visszajon, ha a felhasznalonak be van kapcsolva
-function AiHelp(on) {
-    const { app, mine } = store.settingsNow();
-    setAiVisible(on && featureOn('ai', store.currentUser(), app, mine));
-}
 
 // ---------- ranglista: szintenkent a legjobb eredmenyek, e heten vagy osszesen; a becenev a heti bajnoksage ----------
 const NICK_RULE = '3–20 betű vagy szám. A többi játékos ezt a nevet látja.';
@@ -237,7 +230,7 @@ export async function viewBlocks(main) {
     let topic = topicById(saved.topic)?.play[level] >= 8 ? saved.topic : '';
 
     const Menu = () => {
-        AiHelp(true);
+        setAiAllowed(true);
         const best = Read(BestKey(), {});
         const old = Read(GameKey(), null);
         // aki mar jatszott, annak a szabalyok lejjebb kerulnek, hogy a Kezdjuk gomb elol legyen
@@ -282,7 +275,7 @@ export async function viewBlocks(main) {
 
     const NewGame = async (lv) => {
         if (VOCAB_LEVELS.includes(lv)) { level = lv; if (topic && !(topicById(topic).play[level] >= 8)) topic = ''; }
-        Write(SET_KEY, { level, topic, kind });
+        writeJson(SET_KEY, { level, topic, kind });
         main.innerHTML = '<div class="lp-page lp-lt"><div class="text-muted p-4">Épül a város…</div></div>';
         const page = main.firstElementChild;
         const S = { level, kind, topic: kind === 'words' ? topic : '', words: [], deck: [], used: [], b: Array(64).fill(0), tray: [null, null, null], q: null, n: 0, meter: 0, bombs: 0, score: 0, ok: 0, all: 0, logged: 0, run: 0, over: false, missed: [], learned: [], back: [], late: [], server: null };
@@ -304,7 +297,7 @@ export async function viewBlocks(main) {
 }
 
 function Play(main, S, { fresh, onMenu, onNew }) {
-    AiHelp(false);
+    setAiAllowed(false);
     if (fresh) gameEvent('blocks', 'start');
     const best = Read(BestKey(), {}), points = KINDS[S.kind || 'words'].pts;
     main.innerHTML = `<div class="lp-ht" data-noai data-noword>${TOWN}<div class="lp-ht-in">
@@ -323,7 +316,7 @@ function Play(main, S, { fresh, onMenu, onNew }) {
 
     const Later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(() => { if (root.isConnected) fn(); }, ms); };
     const Sound = () => { const on = Read(SOUND_KEY, true), b = root.querySelector('[data-a="sound"]'); b.innerHTML = `<i class="fa-solid ${on ? 'fa-volume-high' : 'fa-volume-xmark'}"></i>`; b.setAttribute('aria-pressed', on); };
-    const Save = () => { if (S.over) localStorage.removeItem(GameKey()); else Write(GameKey(), S); };
+    const Save = () => { if (S.over) localStorage.removeItem(GameKey()); else writeJson(GameKey(), S); };
     const Say = (t, bad = false) => { const e = $('say'); e.textContent = t; e.classList.toggle('bad', bad); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); };
     // a jo valaszok a napi pontokba is beszamitanak, kilepeskor is
     const Log = () => { const n = S.ok - S.logged; if (n >= 3) { S.logged = S.ok; logActivity('vocab', Math.min(10, n)); } };
@@ -462,8 +455,8 @@ function Play(main, S, { fresh, onMenu, onNew }) {
     const End = () => {
         S.over = true;
         const record = S.score > (best[S.level] || 0);
-        if (record) { best[S.level] = S.score; Write(BestKey(), best); }
-        Save(); Log(); AiHelp(true);
+        if (record) { best[S.level] = S.score; writeJson(BestKey(), best); }
+        Save(); Log(); setAiAllowed(true);
         if (fresh) gameEvent('blocks', 'end', S.all ? Math.round(100 * S.ok / S.all * Math.min(1, S.ok / FULL_ROUND)) : 0);
         const sent = S.server ? store.cupCall('blocks_finish', { p_id: S.server, p_score: S.score, p_good: S.ok, p_total: S.all }).catch(() => false) : Promise.resolve(null);
         const bad = S.missed.map(i => ({ ...S.words[i], learned: S.learned?.includes(i) }));
@@ -500,7 +493,7 @@ function Play(main, S, { fresh, onMenu, onNew }) {
         if (b.dataset.o) { Answer(+b.dataset.o); return; }
         switch (b.dataset.a) {
             case 'quit': clearTimeout(timer); Log(); Save(); if (fresh) gameEvent('blocks', 'stop'); onMenu(); break;
-            case 'sound': Write(SOUND_KEY, !Read(SOUND_KEY, true)); Sound(); break;
+            case 'sound': writeJson(SOUND_KEY, !Read(SOUND_KEY, true)); Sound(); break;
             case 'hear': speak(S.words[S.q.i].en); break;
             case 'next': Go(); break;
         }

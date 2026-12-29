@@ -7,6 +7,7 @@ import { GRAMMAR } from '../data/grammar.js';
 import { canDictate, startDictation } from '../mic.js';
 import { logActivity } from '../activity.js';
 import { levelIndex } from '../modules.js';
+import { readJson } from '../util.js';
 
 const NAMES = ['Bence', 'Lili', 'Marci', 'Zsófi', 'Dani', 'Panni'];
 const MAX_TURNS = 10;
@@ -17,7 +18,7 @@ export async function viewTeach(main, gid) {
     const g = GRAMMAR.find(x => x.id === gid);
     if (!g) {
         const list = GRAMMAR.filter(x => levelIndex(x.level) <= Math.max(1, levelIndex(user.level)) + 1);
-        const best = (() => { try { return JSON.parse(localStorage.getItem('lp_teach')) || {}; } catch (e) { return {}; } })();
+        const best = readJson('lp_teach') || {};
         main.innerHTML = `<div class="lp-page"><div style="max-width:900px;margin:0 auto">
             <a href="#/plus" class="small"><i class="fa-solid fa-arrow-left me-1"></i>Csak nálunk</a>
             <div class="lp-section-title mt-2"><i class="fa-solid fa-person-chalkboard"></i>Fordított óra: taníts te!</div>
@@ -63,7 +64,7 @@ export async function viewTeach(main, gid) {
             const turns = history.filter(h => h.who === 'teacher').length;
             if (r.done || turns >= MAX_TURNS) {
                 done = true;
-                const best = (() => { try { return JSON.parse(localStorage.getItem('lp_teach')) || {}; } catch (e) { return {}; } })();
+                const best = readJson('lp_teach') || {};
                 if (r.done) { best[g.id] = Math.max(best[g.id] || 0, understood); localStorage.setItem('lp_teach', JSON.stringify(best)); logActivity('teach', 10); }
                 Draw();
                 chat.insertAdjacentHTML('beforeend', `<div class="lp-tip">${r.done ? `<b>🎓 ${esc(student)} megértette!</b> ` : '<b>Most nem sikerült teljesen.</b> '}${esc(r.verdict_hu || r.missing_hu || '')}

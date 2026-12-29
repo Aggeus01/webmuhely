@@ -23,7 +23,6 @@ const IDEAS = {
     exam_part: [], exam: [],
     book: [], words: [], grammar: [], reel: [],
 };
-const EXAMS = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
 
 export async function viewBank(main, kindArg) {
     const kind = KINDS[kindArg] ? kindArg : 'reading';

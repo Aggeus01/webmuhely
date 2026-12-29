@@ -3,20 +3,13 @@
 // Ranglista: supabase/szofutar.sql (szintenkent es temponkent a legjobb pont). A szavak a szotar ismetlesebe is beszamitanak.
 import * as store from '../store.js';
 import { toast } from '../ui.js';
-import { setAiContext, setAiVisible } from '../ai.js';
-import { featureOn } from '../features.js';
+import { setAiContext, setAiAllowed } from '../ai.js';
 import { logActivity } from '../activity.js';
 import { gameEvent } from '../cup.js';
 import { VOCAB_LEVELS, loadTopic } from '../data/vocab/index.js';
 import { SrsMark } from './vocab.js';
 
 const FULL_ROUND = 12;      // ennyi jo valasz kell a teljes bajnoki ponthoz
-
-// jatek kozben nincs AI segito; kilepve visszajon, ha a felhasznalonak be van kapcsolva
-function AiHelp(on) {
-    const { app, mine } = store.settingsNow();
-    setAiVisible(on && featureOn('ai', store.currentUser(), app, mine));
-}
 
 // a megvalaszolt szavak az ismetlesbe, a teljes szotari tetellel
 async function MarkWords(log) {
@@ -30,7 +23,7 @@ async function MarkWords(log) {
 
 export function viewRunner(main) {
     setAiContext('Szófutár játék');
-    AiHelp(false);
+    setAiAllowed(false);
     const user = store.currentUser() || {};
     let server = null;      // Promise: a futas azonositoja a szerveren
     const host = window.lpRunner = {
@@ -72,5 +65,5 @@ export function viewRunner(main) {
     });
     const Locked = () => host.pause?.();
     document.addEventListener('lp:locked', Locked);
-    window.addEventListener('hashchange', () => { document.removeEventListener('lp:locked', Locked); if (window.lpRunner === host) delete window.lpRunner; AiHelp(true); }, { once: true });
+    window.addEventListener('hashchange', () => { document.removeEventListener('lp:locked', Locked); if (window.lpRunner === host) delete window.lpRunner; setAiAllowed(true); }, { once: true });
 }

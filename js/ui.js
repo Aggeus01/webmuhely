@@ -12,12 +12,10 @@ export function toast(msg, ms = 2500) {
     setTimeout(() => d.remove(), ms);
 }
 
-export function $(sel, root = document) { return root.querySelector(sel); }
-export function $$(sel, root = document) { return [...root.querySelectorAll(sel)]; }
 
 // valasz normalizalas osszehasonlitashoz (kis-nagybetu, felesleges szokoz, ' fajtak)
 export function norm(s) {
-    return String(s || '').toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?]+$/, '').trim();
+    return String(s || '').toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '').trim();
 }
 
 // ---------- felolvasas (Web Speech API) ----------

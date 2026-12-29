@@ -8,9 +8,9 @@ import { segKey, createRecorder, stopTalk } from './talk.js';
 const FEMALE = /^(mrs|ms|miss|woman|girl|mother|mum|anna|amy|alice|beth|carla|carol|chloe|clara|claire|daisy|diana|ella|ellen|emily|emma|eva|fiona|freya|gemma|grace|hannah|helen|holly|irene|isla|jane|janet|jess|jo|joan|judy|julia|kate|katie|kim|laura|lena|leah|lily|linda|lisa|lucy|maria|martha|maya|megan|mia|nadia|nina|nora|olivia|paula|penny|priya|rachel|rebecca|rita|rosa|rose|ruth|sally|sara|sarah|sofia|sophie|stella|sue|susan|tara|tessa|vera|wendy|yasmin|zoe|receptionist|speaker 2|speaker 4)\b/i;
 const MALE = /^(mr|man|boy|father|dad|adam|alan|alex|andy|arthur|ben|bill|bob|brian|callum|carl|charlie|chris|dan|daniel|david|dylan|ed|eric|ethan|felix|frank|george|greg|harry|henry|ian|jack|jake|james|joe|john|josh|karl|kevin|leo|liam|luke|marcus|mark|martin|matt|max|michael|mike|nathan|neil|nick|noah|oliver|oscar|owen|patrick|paul|pete|peter|phil|rob|robert|ryan|sam|simon|stephen|steve|theo|tim|tom|tony|victor|will|speaker 1|speaker 3|speaker 5)\b/i;
 
-export const voiceFolder = id => 'vizsga-' + id;
+const voiceFolder = id => 'vizsga-' + id;
 const Recs = new Map();
-export function loadRecs(id) {
+function loadRecs(id) {
     if (!Recs.has(id)) Recs.set(id, store.voiceList(voiceFolder(id)).catch(() => new Map()));
     return Recs.get(id);
 }

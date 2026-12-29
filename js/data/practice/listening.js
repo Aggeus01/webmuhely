@@ -1,7 +1,7 @@
 // Vizsgagyakorlo: hallas (L). A bongeszo olvassa fel a szoveget, beszelonkent mas hanggal.
 import { L } from './build.js';
 
-const LC = 'LanguageCert', ECL = 'ECL', OR = 'Origó', BME = 'BME', CA = 'Cambridge';
+const LC = 'LanguageCert', ECL = 'ECL', CA = 'Cambridge';
 
 export const PRACTICE_LISTENING = [
 // ------------------------------------------------------------------ A1

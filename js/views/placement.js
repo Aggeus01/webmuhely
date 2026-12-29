@@ -15,6 +15,7 @@ import { SKILL_NAMES } from '../data/placement.js';
 import { CEFR } from '../data/cefr.js';
 import { stepById } from '../data/course.js';
 import { unlockStep } from './course.js';
+import { shuffle } from '../util.js';
 import { placementStrengths } from '../examfit.js';
 import { firstTipHtml } from './examfit.js';
 
@@ -97,7 +98,7 @@ function Questions(main, test) {
         return;
     }
     const n = test.answers.length;
-    const options = q.o.map((text, i) => ({ text, i })).sort(() => Math.random() - 0.5);
+    const options = shuffle(q.o.map((text, i) => ({ text, i })));
     main.innerHTML = Page('Gyors szintfelmérő', `<div class="lp-box">
         <div class="small text-muted mb-1">${n + 1}. kérdés · ${SKILL_NAMES[q.skill]}</div>
         <div class="progress mb-3" style="height:6px"><div class="progress-bar bg-danger" style="width:${Math.round(n / MAX_QUESTIONS * 100)}%"></div></div>

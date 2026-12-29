@@ -1678,10 +1678,10 @@ export const ART = {
     'bk-b2-memory-editor': {
         cover: 'night city lab chair',
         ch: {
-            'Clinic Seven': 'lab chair screen', 'Rules': 'lab screen figure', 'The Stranger': 'office figure hatman', 'The Card': 'room night lamp screen', 'Eight Years': 'room night book',
+            'Clinic Seven': 'lab chair screen', 'Rules': 'lab screen figure', 'The Stranger': 'office figure hatman', 'Eight Years': 'room night book',
             'Room 412': 'hotel city figures', 'The Summer': 'day lake pier peach figures', 'The Technician': 'day city river', 'Evidence': 'hotel night screen', 'Thursday': 'night city office',
             'The Ninth Floor': 'lab night door', 'The Writing Room': 'lab night screen screen', 'Her Own File': 'lab night screen', 'Brandt': 'lab night figure hatman', 'The Offer': 'lab night chair figure',
-            'Monday': 'room fog lamp', 'The Stranger Again': 'day city road figures car', 'The Envelope': 'hotel book figures', 'Ilona': 'kitchen screen oldwoman',
+            'The Stranger Again': 'day city road figures car', 'The Envelope': 'hotel book figures', 'Ilona': 'kitchen screen oldwoman',
             'Publication': 'night city screen', 'Afterwards': 'day city river birds', 'The Pier': 'dusk lake pier peach figures',
             'Book Two: The Copy': 'dusk city river', 'Dávid': 'lab chair figure', 'Who Else': 'day office screen figure', 'The Card': 'night room door',
             'A Prison Visit': 'day court figures', 'Lena': 'dusk city figure', 'Gábor': 'night city car hatman', "Márton's Machine": 'lab screen lamp', 'Tuesday Again': 'night lab chair',

@@ -1,10 +1,11 @@
 // C1 temak vegtelen gyakorlasa mondatbankbol. Egy sorbol negyfele feladat lesz (felismeres, kitoltes, atiras, szorend).
-import { R, Ch, Fill, Tr, Ord } from './gramgen2.js';
+import { Ch, Fill, Tr, Ord } from './gramgen2.js';
+import { randomItem } from '../util.js';
 
 // sor: [magyar, helyes mondat, [rossz mondatok], hianyos mondat, [jo szavak], 'mit irj at' | null, [atiras masik jo megoldasai]]
 const Bank = (rows, hint) => () => {
-    const [hu, en, wrong, gap, words, from, more = []] = R(rows);
-    const k = R(from ? ['choice', 'fill', 'tr', 'order'] : ['choice', 'fill', 'order']);
+    const [hu, en, wrong, gap, words, from, more = []] = randomItem(rows);
+    const k = randomItem(from ? ['choice', 'fill', 'tr', 'order'] : ['choice', 'fill', 'order']);
     if (k === 'choice') return Ch(hu, en, wrong, hint);
     if (k === 'fill') return Fill(`${gap} (${hu})`, words, hint);
     if (k === 'tr') return Tr(from, [en, ...more], hint);
@@ -106,7 +107,7 @@ const NOM = Bank([
 ], 'ige → főnév; a határozóból (rapidly) melléknév lesz (rapid)');
 function Nominal() {
     if (Math.random() < 0.55) return NOM();
-    const [v, n, s, hu, wrong] = R(NOUN);
+    const [v, n, s, hu, wrong] = randomItem(NOUN);
     if (Math.random() < 0.6) return Fill(`${s} (${v}) – ${hu}`, [n], `${v} → ${n}`);
     return Ch(`Mi a „${v}” főnévi alakja?`, n, wrong, `${v} → ${n}`);
 }

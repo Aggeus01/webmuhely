@@ -2,7 +2,7 @@
 // Mindegyikhez: angol feladat (mint a vizsgan), kiindulo szoveg (hirdetes, kapott e-mail, ertesites),
 // magyar segitseg, hasznos fordulatok, egyszeru sablon (megtanulhato) es mintalevel. Minden szoveg sajat.
 
-export const FORMAL = [
+const FORMAL = [
     ['Megszólítás', 'Dear Sir or Madam, (ha nem tudod a nevet) / Dear Mr Smith, / Dear Ms Brown,'],
     ['1. bekezdés: miért írsz?', 'I am writing to … / I am writing in response to your advertisement …'],
     ['2–3. bekezdés: a feladat pontjai', 'Minden pontra egy-egy bekezdés. Kötőszavak: First of all, In addition, However, Finally.'],
@@ -11,7 +11,7 @@ export const FORMAL = [
     ['Stílus', 'Nincs rövidítés (I am, nem I\'m), nincs felkiáltójel és szleng. Udvarias, kerek mondatok.'],
 ];
 
-export const INFORMAL = [
+const INFORMAL = [
     ['Megszólítás', 'Hi Anna, / Dear Tom, / Hello Kate,'],
     ['Nyitó mondat', 'How are you? / Thanks for your email. / Sorry I haven\'t written for so long.'],
     ['Fő rész', 'A feladat pontjai sorban, rövid bekezdésekben. Lehetnek rövidítések: I\'m, don\'t, can\'t.'],

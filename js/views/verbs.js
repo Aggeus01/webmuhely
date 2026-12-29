@@ -3,6 +3,7 @@ import * as store from '../store.js';
 import { esc, toast, norm, speak } from '../ui.js';
 import { VERBS, FREQ_NAMES } from '../data/verbs.js';
 import { setAiContext, openAi } from '../ai.js';
+import { shuffle } from '../util.js';
 
 const ROUND = 10;
 
@@ -62,7 +63,7 @@ export async function viewVerbs(main) {
     document.getElementById('lp_vsearch').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); Draw(); });
     document.getElementById('lp_vpractice').addEventListener('click', () => Practice(freq, known, Draw));
     document.getElementById('lp_vai').addEventListener('click', () => {
-        const pick = Shuffle(VERBS.filter(v => !freq || v.freq === freq)).slice(0, 5).map(v => `${v.v1} – ${v.v2} – ${v.v3}`).join(', ');
+        const pick = shuffle(VERBS.filter(v => !freq || v.freq === freq)).slice(0, 5).map(v => `${v.v1} – ${v.v2} – ${v.v3}`).join(', ');
         openAi(`Ezeket a rendhagyó igéket tanulom: ${pick}. Írj mindegyikkel két rövid, hétköznapi angol mondatot (egyet múlt időben, egyet present perfecttel), magyar fordítással, és a kiejtést magyaros átírással.`);
     });
 }
@@ -75,7 +76,6 @@ async function AddToGlossary(v) {
     } catch (e) { toast('Nem sikerült: ' + e.message); }
 }
 
-function Shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
 
 // "bought" vagy "burnt / burned": barmelyik elfogadott
 export function FormOk(form, val) {
@@ -87,7 +87,7 @@ export function FormOk(form, val) {
 
 function Practice(freq, known, redraw) {
     const box = document.getElementById('lp_vpractice_box');
-    const set = Shuffle(VERBS.filter(v => (!freq || v.freq === freq) && !v.v3.startsWith('('))).slice(0, ROUND);
+    const set = shuffle(VERBS.filter(v => (!freq || v.freq === freq) && !v.v3.startsWith('('))).slice(0, ROUND);
     let i = 0, ok = 0;
     const wrong = [];
     const Card = () => {

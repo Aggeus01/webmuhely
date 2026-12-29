@@ -13,6 +13,7 @@ import { OrderWords, EndMark, MarkForm, CheckOne } from './learn.js';
 import { cribHtml, Mark } from './lessonplay.js';
 import { addQuickAnswers } from './course.js';
 import { SrsMark } from './vocab.js';
+import { shuffle } from '../util.js';
 
 const VOICE = 'lp_quick_voice';
 const MAX_RETRY = 3;        // ennyi elrontott szo jon elo megegyszer a kor vegen
@@ -163,8 +164,8 @@ async function Play(main, minutes, can) {
             const a = s.ask, right = a.t === 'order' ? a.words.join(' ') : a.opts[0];
             const Done = (good) => { Count(s, good); Answered(good, `${a.t === 'order' && !good ? `<b class="lp-en" lang="en">${esc(right)}</b><br>` : ''}${esc(good ? a.ok : a.no)}`); };
             body.innerHTML = `<h2 class="lp-qk-q">${esc(a.h)}</h2>${a.b ? `<p class="lp-qk-board" lang="en" data-noword>${[a.b].flat().map(Mark).join('<br>')}</p>` : ''}`;
-            if (a.t === 'order') return Tiles(Mix([...a.words, ...a.extra]), (got) => Done(got.join(' ') === right));
-            Choices(Mix(a.opts).map(o => ({ html: esc(o), good: o === right })), o => Done(o.good));
+            if (a.t === 'order') return Tiles(shuffle([...a.words, ...a.extra]), (got) => Done(got.join(' ') === right));
+            Choices(shuffle(a.opts).map(o => ({ html: esc(o), good: o === right })), o => Done(o.good));
         },
         task(s) {
             const { ex } = s, right = String(Array.isArray(ex.a) ? ex.a[0] : ex.a);
@@ -257,4 +258,3 @@ async function Play(main, minutes, can) {
     DrawVoice();
     Show();
 }
-const Mix = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);

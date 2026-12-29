@@ -5,6 +5,7 @@ import { isDue, nextReview, boxLabel, remindTomorrow } from '../srs.js';
 import { phoneticHu } from '../phonetic.js';
 import { setAiContext } from '../ai.js';
 import { verbOf, FormOk } from './verbs.js';
+import { shuffle } from '../util.js';
 
 // a szoszedet kisbetuvel menti a szavakat; ha a pelda maga a mondat, azt mutatjuk (nagybetu, irasjel)
 const Shown = (g) => ((g.example || '').toLowerCase() === g.word ? g.example : g.word);
@@ -122,8 +123,8 @@ export async function viewReview(main) {
     let mode = localStorage.getItem('lp_review_mode') || 'write';
     let queue = all.filter(isDue);
     const free = !queue.length;
-    if (free) queue = [...all].sort(() => Math.random() - 0.5).slice(0, 15);
-    queue.sort(() => Math.random() - 0.5);
+    if (free) queue = shuffle(all).slice(0, 15);
+    queue = shuffle(queue);
     let i = 0, good = 0;
 
     main.innerHTML = `<div class="lp-page">

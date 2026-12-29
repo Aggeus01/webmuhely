@@ -9,10 +9,11 @@ import { GENRES } from '../data/books/parse.js';
 import { ART } from '../data/books/art.js';
 import { scene, cover, GENRE_SCENE, imageSvg } from '../bookart.js';
 import { BookGenBox, aiBookList, loadAiBook } from '../bookgen.js';
+import { readJson } from '../util.js';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const KEY = id => 'lp_book_' + id;
-const Load = id => { try { return JSON.parse(localStorage.getItem(KEY(id))) || { page: -2, ans: {} }; } catch (e) { return { page: -2, ans: {} }; } };
+const Load = id => readJson(KEY(id)) || { page: -2, ans: {} };
 const Store = (id, st) => localStorage.setItem(KEY(id), JSON.stringify(st));
 const Paras = (t, drop) => esc(t).split(/\n\s*\n/).map((p, i) => `<p${drop && i === 0 ? ' class="lp-drop"' : ''}>${p.replace(/\n/g, ' ')}</p>`).join('');
 const coverCache = new Map();

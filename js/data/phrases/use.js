@@ -396,4 +396,3 @@ for (const l of Lines(PAIRS)) {
     else now.rows.push(l.split('|'));
 }
 export const pairOf = (en) => pairs.find(p => p.of.includes(en)) || null;
-export const PAIR_WORDS = pairs.flatMap(p => p.of);

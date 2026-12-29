@@ -9,12 +9,13 @@ import { logActivity } from '../activity.js';
 import { gameEvent } from '../cup.js';
 import { nextReview } from '../srs.js';
 import { VOCAB_GROUPS, VOCAB_TOPICS, VOCAB_LEVELS, topicById, topicTotal, vocabTotal, loadTopic, loadAll } from '../data/vocab/index.js';
+import { readJson, shuffle, writeJson } from '../util.js';
 
 // ---------- ismetles a keszuleken ----------
 const SRS_KEY = 'lp_vocab_srs';
 const LV_KEY = 'lp_vocab_lv';
-function SrsAll() { try { return JSON.parse(localStorage.getItem(SRS_KEY)) || {}; } catch (e) { return {}; } }
-function SrsSave(all) { try { localStorage.setItem(SRS_KEY, JSON.stringify(all)); } catch (e) { /* tele */ } }
+const SrsAll = () => readJson(SRS_KEY) || {};
+const SrsSave = (all) => writeJson(SRS_KEY, all);
 const Key = (w) => w.topic + ':' + w.en.toLowerCase();
 export function SrsMark(w, ok) {
     const all = SrsAll();
@@ -47,8 +48,7 @@ const MODES = [
     { id: 'quiz', name: 'Témakvíz', icon: 'fa-trophy', hu: '15 vegyes kérdés a témából, a végén pontszám.' },
 ];
 
-const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const Pick = (a, n) => Shuffle(a).slice(0, n);
+const Pick = (a, n) => shuffle(a).slice(0, n);
 const ReEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // a szo (vagy ragozott alakja) a peldamondatban: visszaadja a mondatot kihagyott szoval, vagy null-t
@@ -222,7 +222,7 @@ function Questions(mode, pool, all) {
         const vals = [...new Set(src.filter(x => x !== w && f(x) && f(x) !== f(w)).map(f))];
         return Pick(vals, n);
     };
-    const MC = (w, prompt, right, wrongs, extra = {}) => ({ type: 'mc', w, prompt, opts: Shuffle([{ t: right, ok: true }, ...wrongs.map(t => ({ t, ok: false }))]), ...extra });
+    const MC = (w, prompt, right, wrongs, extra = {}) => ({ type: 'mc', w, prompt, opts: shuffle([{ t: right, ok: true }, ...wrongs.map(t => ({ t, ok: false }))]), ...extra });
     const Head = (w, showEn = true) => `<div class="lp-vword">${w.emoji ? `<span class="lp-vemoji">${w.emoji}</span>` : ''}${showEn ? `<div><b class="lp-en">${esc(w.en)}</b> <button class="btn btn-sm btn-link p-0" data-say="${esc(w.en)}"><i class="fa-solid fa-volume-high"></i></button><div class="lp-phon small">${esc(w.ph)}</div></div>` : ''}</div>`;
     const make = {
         cards: (w) => ({ type: 'card', w }),
@@ -237,7 +237,7 @@ function Questions(mode, pool, all) {
     };
     const fit = { emoji: (w) => !!w.emoji, gap: (w) => !!Blank(w), opp: (w) => !!w.opp };
     // eloszor az esedekes es meg nem gyakorolt szavak, aztan a tobbi
-    const Rank = (list) => Shuffle(list).sort((a, b) => Score(a) - Score(b));
+    const Rank = (list) => shuffle(list).sort((a, b) => Score(a) - Score(b));
     const Score = (w) => { const s = SrsOf(w); if (!s) return 1; return new Date(s.d) <= new Date() ? 0 : 2 + (s.b || 0); };
     if (mode === 'quiz') {
         const kinds = ['choose', 'reverse', 'listen', 'spell', 'gap', 'emoji', 'opp'];
