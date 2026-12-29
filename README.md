@@ -115,14 +115,16 @@ Legfeljebb 5 perc múlva magától elindul, és a kezdőlapon megjelenik az ajá
 
 ## Ügyfélszolgálat: azonnali AI-válasz és levelek
 
-Ha valaki a Kapcsolat oldalon vagy a fórumban ír, az `ugyfelszolgalat` függvény azonnal elindul. Ha a tudástárban (`js/data/help.js`, `js/data/pages.js`, és a kezelők által jóváhagyott válaszok) van rá megoldás, az AI válaszol, különben a kérés a *Beérkezett kérések* oldalra (#/support) kerül. A beküldő visszaigazoló levelet kap, a kezelők értesítést, és a kézi válasz is megy levélben. Fórumválaszról témánként óránként legfeljebb egy levél megy.
+Ha valaki a Kapcsolat oldalon vagy a fórumban ír, az `ugyfelszolgalat` függvény azonnal elindul. Ha a tudástárban (`js/data/help.js`, `js/data/pages.js`, és a kezelők által jóváhagyott válaszok) van rá megoldás, az AI válaszol, különben a kérés a *Beérkezett kérések* oldalra (#/support) kerül. A beküldő visszaigazoló levelet kap, a kezelők és a küldő fiók postaládája (`MAIL_USER`) értesítést, és a kézi válasz is megy levélben. Fórumválaszról témánként óránként legfeljebb egy levél megy.
 
 Egyszeri beállítás:
 1. SQL Editor: futtasd le sorban a `supabase/kapcsolat.sql`, `supabase/forum.sql`, `supabase/ugyfelszolgalat.sql` fájlt.
 2. Edge Functions → Deploy a new function → Via Editor: a neve legyen `ugyfelszolgalat`, a tartalma a `supabase/functions/ugyfelszolgalat/index.ts`. A *Verify JWT* kapcsolót kapcsold KI.
 3. Edge Functions → Secrets: `MAIL_USER` (a küldő Gmail-cím) és `MAIL_PASS` (alkalmazásjelszó, ugyanaz, mint az SMTP-beállításnál).
 
-Hibakódok a Beérkezett kérések oldalon: `DB-ugyfelszolgalat` (az SQL hiányzik), `UGYF-1` (a függvény még nem futott), `MAIL-1` (nincs MAIL_USER/MAIL_PASS), `MAIL-2` (a küldés hibázik, az oka: `support_config.mail_error`).
+Hibakódok a Beérkezett kérések oldalon: `DB-ugyfelszolgalat` (az SQL hiányzik), `UGYF-1` (a függvény még nem futott), `MAIL-1` (nincs MAIL_USER/MAIL_PASS), `MAIL-2` (a küldés hibázik, az oka: `support_config.mail_error`), `MAIL-3` (a Gmail nem fogadja el a `MAIL_PASS` jelszót). A kimaradt levelek a javítás után maguktól elmennek, ha 2 napnál nem régebbiek.
+
+Minden kérés és fórumtéma sorszámot kap (`ticket_no`), ez az oldalon és a levelekben `LON-1001` alakban látszik.
 
 ## AI-kérések állapota, szerveren futó könyvírás
 

@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
-import { thread, When } from '../supportui.js';
+import { thread, ticketCode, When } from '../supportui.js';
 
 const STATUS = { 'új': ['válaszra vár', 'text-bg-danger'], 'megválaszolva': ['megválaszolva', 'text-bg-info'], 'kész': ['lezárva', 'text-bg-success'] };
 let onlyOpen = true;
@@ -11,7 +11,7 @@ let onlyOpen = true;
 function Card(f) {
     const [label, cls] = STATUS[f.status] || STATUS['új'];
     return `<article class="lp-box lp-sup" data-id="${esc(f.id)}">
-        <div class="d-flex flex-wrap gap-2 align-items-center"><span class="badge ${cls}">${label}</span><b>${esc(f.name)}</b>${f.email ? `<span class="small text-muted">${esc(f.email)}</span>` : ''}
+        <div class="d-flex flex-wrap gap-2 align-items-center"><span class="badge ${cls}">${label}</span>${ticketCode(f) ? `<b class="lp-sup-no">${ticketCode(f)}</b>` : ''}<b>${esc(f.name)}</b>${f.email ? `<span class="small text-muted">${esc(f.email)}</span>` : ''}
             <span class="small text-muted">${esc(When(f.created_at))} · ${esc(f.kind)}${f.page ? ` · ${esc(f.page)}` : ''}</span></div>
         <div class="lp-sup-t">${esc(f.message)}</div>${thread(f.messages, f.name)}
         ${f.ai_state === 'keres' ? '<div class="lp-sup-wait">Az AI segítő most nézi.</div>' : ''}
@@ -25,6 +25,7 @@ function Card(f) {
 function Notice(s) {
     const text = !s ? 'Válaszolni innen még nem lehet, az üzeneteket viszont látod és lezárhatod (hibakód: DB-ugyfelszolgalat).'
         : !s.ai ? 'Az azonnali AI-válasz és az értesítő levél még nincs bekapcsolva (hibakód: UGYF-1).'
+        : /\b535\b|invalid login|password/i.test(s.mail_error || '') ? 'A levelek nem mennek ki, mert a küldő postafiók nem fogadja el a megadott jelszót (hibakód: MAIL-3).'
         : s.mail_error ? 'A levelek küldése most nem sikerül, a küldő postafiók hibát jelez (hibakód: MAIL-2).'
         : !s.mail ? 'Az értesítő levelek még nincsenek bekapcsolva (hibakód: MAIL-1). Az AI-válasz működik.' : '';
     return text ? `<div class="alert alert-warning small">${text}</div>` : '';

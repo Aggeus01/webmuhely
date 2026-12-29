@@ -1857,6 +1857,38 @@ create trigger support_topic after insert on public.forum_topics for each row ex
 drop trigger if exists support_reply on public.forum_replies;
 create trigger support_reply after insert on public.forum_replies for each row execute function public.support_event('reply');
 
+-- ---------- azonosito: minden keres es forumtema kap egy sorszamot, az oldalon es a levelekben LON-1001 alakban latszik ----------
+create sequence if not exists public.support_ticket_seq start 1001;
+revoke all on sequence public.support_ticket_seq from public, anon, authenticated;
+alter table public.feedback add column if not exists ticket_no bigint;
+alter table public.forum_topics add column if not exists ticket_no bigint;
+
+-- a szamot mindig a szerver adja, a bekuldott ertek nem szamit
+create or replace function public.support_ticket_no() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+    new.ticket_no := nextval('public.support_ticket_seq');
+    return new;
+end $$;
+revoke all on function public.support_ticket_no() from public, anon, authenticated;
+drop trigger if exists support_ticket_no on public.feedback;
+create trigger support_ticket_no before insert on public.feedback for each row execute function public.support_ticket_no();
+drop trigger if exists support_ticket_no on public.forum_topics;
+create trigger support_ticket_no before insert on public.forum_topics for each row execute function public.support_ticket_no();
+
+-- a korabbiak is kapnak, erkezesi sorrendben
+do $$
+declare r record;
+begin
+    for r in select id, created_at, true as fb from public.feedback where ticket_no is null
+             union all select id, created_at, false from public.forum_topics where ticket_no is null order by created_at loop
+        if r.fb then update public.feedback set ticket_no = nextval('public.support_ticket_seq') where id = r.id;
+        else update public.forum_topics set ticket_no = nextval('public.support_ticket_seq') where id = r.id; end if;
+    end loop;
+end $$;
+create unique index if not exists feedback_ticket_no on public.feedback (ticket_no);
+create unique index if not exists forum_topics_ticket_no on public.forum_topics (ticket_no);
+
 -- ---------- amit az oldal es az app hiv ----------
 -- mukodik-e az AI es a levelkuldes, kezelo-e a belepett felhasznalo, hany keres var emberre, ker-e levelet a forumrol
 create or replace function public.support_state() returns jsonb
@@ -1881,7 +1913,7 @@ create or replace function public.support_list(p_open boolean default true) retu
 language plpgsql stable security definer set search_path = public as $$
 begin
     if not public.is_support() then raise exception 'Ehhez nincs jogosultságod.'; end if;
-    return coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'kind', f.kind, 'message', f.message, 'page', f.page, 'status', f.status,
+    return coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'ticket_no', f.ticket_no, 'kind', f.kind, 'message', f.message, 'page', f.page, 'status', f.status,
             'ai_state', f.ai_state, 'created_at', f.created_at, 'name', coalesce(nullif(p.full_name, ''), 'Névtelen'),
             'email', case when public.is_admin() then p.email end,
             'messages', coalesce((select jsonb_agg(jsonb_build_object('who', m.who, 'body', m.body, 'link', m.link, 'created_at', m.created_at,
