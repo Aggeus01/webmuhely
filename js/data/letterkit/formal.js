@@ -13,31 +13,34 @@ const skip = (at, what) => ['Melyik mondat nem kell a levélbe?', at, 'Mi nem ke
 
 export const help = {
     id: 'help', exam: 'wl-b1-cancel-booking', base: 'Vizsga', optional: ['told', 'cond3', 'wonder'],
-    task: ['Last week you booked an exam on a website.', 'You were told the exam was on Monday.', 'When you opened the email, the date was different.', 'You like your new teacher.', 'You called the office twice, but there was no answer.', 'Write an email to the office.', 'Ask for a new date.'],
+    task: ['[Last week] you [booked an exam on a website].', 'You were told [the exam was on Monday].', 'When you opened the email, [the date was different].', 'You like your new teacher.', 'You [called the office twice], but there was [no answer].', 'Write an email [to the office].', 'Ask for [a new date].'],
+    from: { hello: 5, conn: 0, notice: 2, still: 4, told: 1, solved: 6 },
     clues: [
         who(STRANGER, 5),
         ['Mivel kapcsolatban írok?', 0, 'Mivel kapcsolatban?', 'vizsga, múlt héten foglaltam', 'in connection with the exam I booked … last week', 'Az első mondat mindig ugyanaz, csak ezt a szót cseréled benne.'],
         ['Mi a baj?', 2, 'Mi a baj?', 'más a dátum', 'I noticed that the date had been changed', 'Ebben kérsz segítséget. Mire megnyitottad a levelet, a dátum már más volt.'],
         ['Mit mondtak nekem előtte?', 1, 'Mit mondtak?', 'hétfőn lesz a vizsga', 'I was told that the exam was on Monday', 'Ebből látják, hogy nem te tévedtél.'],
         ['Mit tettem már az ügyben?', 4, 'Mit tettem?', 'kétszer hívtam őket', 'I have called you twice, but I am still …', 'Ha ezt megírod, látják, hogy régóta vársz.'],
-        ['Mit kérek?', 6, 'Mit kérek?', 'új időpontot', 'If you gave me a new date, I would be …', 'Segítséget csak akkor kapsz, ha megmondod, pontosan mit kérsz.'],
+        ['Mit kérek?', 6, 'Mit kérek?', 'új időpontot', 'I would be grateful if a new date could be found …', 'Segítséget csak akkor kapsz, ha megmondod, pontosan mit kérsz.'],
         skip(3, 'az új tanár'),
     ],
     cases: [
-        { id: 'ticket', name: 'Jegy', words: 'ticket = jegy, incorrectly = hibásan', note: 'Itt a nevedet írták el: had been written incorrectly.', lines: [
+        { id: 'ticket', task: ['[Last Friday] you [ordered a ticket on a website].', 'You were told [the ticket was ready].', 'When you opened the email, [your name was wrong].', 'You like the band.', 'You [called the office three times], but there was [no answer].', 'Write an email [to the office].', 'Ask for [a new ticket].'],
+            name: 'Jegy', words: 'ticket = jegy, incorrectly = hibásan', note: 'Itt a nevedet írták el: had been written incorrectly.', lines: [
             ['conn', 'I am writing to you in connection with [the ticket] I [ordered on your website] [last Friday].', 'A múlt pénteken a honlapjukon rendelt jeggyel kapcsolatban írok Önöknek.'],
             ['notice', 'When I opened [your email], I noticed that [my name] had been [written incorrectly].', 'Amikor megnyitottam az e-mailjüket, észrevettem, hogy a nevemet hibásan írták.'],
             ['still', 'I have [called you three times], but I am still [waiting for an answer].', 'Háromszor hívtam Önöket, de még mindig válaszra várok.'],
             ['told', 'I was told that [the ticket] was [ready].', 'Azt mondták nekem, hogy kész a jegy.'],
             ['cond3', 'If I had known about [this], I would have [gone to your office].', 'Ha tudtam volna erről, bementem volna az irodájukba.'],
-            WONDER, ['cond2', 'If you [sent me a new ticket], I would be very grateful.', 'Nagyon hálás lennék, ha küldenének egy új jegyet.'], LOOK] },
-        { id: 'course', name: 'Tanfolyam', words: 'group = csoport, close = megszüntet', note: 'A csoportot megszüntették: had been closed. Új csoportot kérsz tőlük.', lines: [
+            WONDER, ['solved', 'I would be grateful if [a new ticket] could be [sent to me].', 'Hálás lennék, ha küldenének nekem egy új jegyet.'], LOOK] },
+        { id: 'course', task: ['[Last month] you [started a course at a language school].', 'You were told [the course was twelve weeks long].', 'When you opened the website, [your group was closed].', 'Your classroom had big windows.', 'You [wrote to the school twice], but there was [no answer].', 'Write an email [to the school].', 'Ask for [a new group].'],
+            name: 'Tanfolyam', words: 'group = csoport, close = megszüntet', note: 'A csoportot megszüntették: had been closed. Új csoportot kérsz tőlük.', lines: [
             ['conn', 'I am writing to you in connection with [the course] I [started at your school] [last month].', 'A múlt hónapban az iskolájukban elkezdett tanfolyammal kapcsolatban írok Önöknek.'],
             ['notice', 'When I opened [your website], I noticed that [my group] had been [closed].', 'Amikor megnyitottam a honlapjukat, észrevettem, hogy a csoportomat megszüntették.'],
             ['still', 'I have [written to you twice], but I am still [waiting for an answer].', 'Kétszer írtam Önöknek, de még mindig válaszra várok.'],
             ['told', 'I was told that [the course] was [twelve weeks long].', 'Azt mondták nekem, hogy a tanfolyam tizenkét hetes.'],
             ['cond3', 'If I had known about [this], I would have [chosen another school].', 'Ha tudtam volna erről, másik iskolát választottam volna.'],
-            WONDER, ['cond2', 'If you [found me a new group], I would be very grateful.', 'Nagyon hálás lennék, ha találnának nekem egy új csoportot.'], LOOK] },
+            WONDER, ['solved', 'I would be grateful if [a new group] could be [found for me].', 'Hálás lennék, ha találnának nekem egy új csoportot.'], LOOK] },
     ],
     gaps: [thing('.'), BAD, DONE, WANT],
     texts: [
@@ -54,7 +57,8 @@ export const help = {
 
 export const info = {
     id: 'info', exam: 'w-letter-info', base: 'Angoltanfolyam', optional: ['notice', 'told', 'still', 'tell'],
-    task: ['Last week you saw an English course on a website.', 'You need English for your job.', 'There was no price on the page.', 'Someone told you the teachers were excellent.', 'You tried two other courses, but they were not right for you.', 'The school has a blue door.', 'Write an email to the school.', 'Ask when the course starts and how long a lesson is.', 'Ask for a price list.'],
+    task: ['[Last week] you saw [an English course on a website].', 'You [need English for your job].', 'There was [no price] on the page.', 'Someone told you [the teachers were excellent].', 'You [tried two other courses], but they were not right for you.', 'The school has a blue door.', 'Write an email [to the school].', 'Ask [when the course starts] and [how long a lesson is].', 'Ask for [a price list].'],
+    from: { hello: 6, conn: 0, interest: 1, notice: 2, told: 3, still: 4, wonder: 7, tell: 7, cond2: 8 },
     clues: [
         who(STRANGER, 6),
         ['Mi érdekel, és hol láttam?', 0, 'Mi érdekel?', 'angoltanfolyam, a honlapon', 'in connection with the English course I saw …', 'Az első mondat mindig ugyanaz, csak ezt a szót cseréled benne.'],
@@ -67,7 +71,8 @@ export const info = {
         skip(5, 'a kék ajtó'),
     ],
     cases: [
-        { id: 'gym', name: 'Edzőterem', words: 'gym = edzőterem, trainer = edző, class = óra, opening hours = nyitvatartás', note: 'A nyitvatartás angolul többes szám: the opening hours. A had been nem változik.', lines: [
+        { id: 'gym', task: ['[Yesterday] you saw [a gym on a website].', 'You [sit at a desk all day], so you want to try [a yoga class].', 'There were [no opening hours] on the page.', 'Someone told you [the trainers were very helpful].', 'You [tried two other gyms], but they were not right for you.', 'Your trainers are red.', 'Write an email [to the gym].', 'Ask [when the gym opens] and [how long a class is].', 'Ask for [a price list].'],
+            name: 'Edzőterem', words: 'gym = edzőterem, trainer = edző, class = óra, opening hours = nyitvatartás', note: 'A nyitvatartás angolul többes szám: the opening hours. A had been nem változik.', lines: [
             ['conn', 'I am writing to you in connection with [the gym] I [saw on your website] [yesterday].', 'A tegnap a honlapjukon látott edzőteremmel kapcsolatban írok Önöknek.'],
             ['interest', 'I am interested in [your yoga class] because [I sit at a desk all day].', 'Érdekel a jógaórájuk, mert egész nap íróasztalnál ülök.'],
             ['notice', 'When I opened [the page], I noticed that [the opening hours] had not been [mentioned].', 'Amikor megnyitottam az oldalt, észrevettem, hogy a nyitvatartást nem említették.'],
@@ -76,7 +81,8 @@ export const info = {
             ['wonder', 'I was wondering if you could [tell me when the gym opens].', 'Azon gondolkodtam, meg tudnák-e mondani, mikor nyit az edzőterem.'],
             ['tell', 'Could you please tell me [how long a class is]?', 'Meg tudnák mondani, milyen hosszú egy óra?'],
             ['cond2', 'If you [sent me a price list], I would be very grateful.', 'Nagyon hálás lennék, ha küldenének egy árlistát.'], LOOK] },
-        { id: 'trip', name: 'Kirándulás', words: 'trip = kirándulás, brochure = prospektus, guide = idegenvezető', note: 'Nem honlapon láttad, hanem prospektusban: in your brochure.', lines: [
+        { id: 'trip', task: ['[Last month] you saw [a trip to Scotland in a brochure].', 'You [love walking in the mountains].', 'There was [nothing about the hotel] in the brochure.', 'Someone told you [the guides were very friendly].', 'You [looked at five trips], but they were not right for you.', 'You have been to Italy twice.', 'Write an email [to the travel agency].', 'Ask [when the trip starts] and [how much the food costs].', 'Ask for [the full programme].'],
+            name: 'Kirándulás', words: 'trip = kirándulás, brochure = prospektus, guide = idegenvezető', note: 'Nem honlapon láttad, hanem prospektusban: in your brochure.', lines: [
             ['conn', 'I am writing to you in connection with [the trip to Scotland] I [saw in your brochure] [last month].', 'A múlt hónapban a prospektusukban látott skóciai kirándulással kapcsolatban írok Önöknek.'],
             ['interest', 'I am interested in [this trip] because [I love walking in the mountains].', 'Érdekel ez a kirándulás, mert imádok a hegyekben túrázni.'],
             ['notice', 'When I opened [the brochure], I noticed that [the hotel] had not been [mentioned].', 'Amikor kinyitottam a prospektust, észrevettem, hogy a szállodát nem említették.'],
@@ -100,20 +106,22 @@ export const info = {
 };
 
 export const booking = {
-    id: 'booking', exam: 'w-letter-booking', base: 'Szálloda', optional: ['told', 'cond3', 'possible', 'cond2'],
-    task: ['Last week you saw some hotel rooms on a website.', 'You are going with three friends.', 'You need two rooms from 10 to 17 July.', 'Someone told you the hotel was very quiet.', 'You want to bring your dog.', 'You have a new camera.', 'Write an email to the hotel.', 'Ask how much the rooms cost, and ask for a price list.'],
+    id: 'booking', exam: 'w-letter-booking', base: 'Szálloda', optional: ['told', 'cond3', 'possible', 'solved'],
+    task: ['[Last week] you saw some [hotel rooms on a website].', 'You are going with [three friends].', 'You need [two rooms from 10 to 17 July].', 'Someone told you the hotel was [very quiet].', 'You want to [bring your dog].', 'You have a new camera.', 'Write an email [to the hotel].', 'Ask [how much the rooms cost], and ask for [a price list].'],
+    from: { hello: 6, conn: 0, like: 2, group: 1, told: 3, tell: 7, possible: 4, solved: 7 },
     clues: [
         who(STRANGER, 6),
         ['Mivel kapcsolatban írok, és hol láttam?', 0, 'Mivel kapcsolatban?', 'szobák, a honlapon', 'in connection with the rooms I saw …', 'Az első mondat mindig ugyanaz, csak ezt a szót cseréled benne.'],
-        ['Mit foglalok, és mikorra?', 2, 'Mit, mikorra?', 'két szobát, július 10–17.', 'I would like to book two rooms from 10 to 17 July', 'Ez a foglalás lényege. Dátum nélkül nem tudnak mit kezdeni a leveleddel.'],
+        ['Mit foglalok, és mikorra?', 2, 'Mit, mikorra?', 'két szobát, július 10-től 17-ig', 'I would like to book two rooms from 10 to 17 July', 'Ez a foglalás lényege. Dátum nélkül nem tudnak mit kezdeni a leveleddel.'],
         ['Hányan leszünk?', 1, 'Hányan?', 'három barát és én: négyen', 'There will be four of us', 'Vigyázz, magadat is számold bele!'],
         ['Mit hallottam a szállodáról?', 3, 'Mit mondtak?', 'nagyon csendes', 'I was told that your hotel was very quiet', 'Ezzel mondod meg, miért őket választod.'],
         ['Mihez kérek engedélyt?', 4, 'Mit szabad?', 'kutyát vinni', 'Is it possible to bring a dog?', 'Amit nem biztos, hogy szabad, arra rákérdezel.'],
-        ['Mit kérdezek és mit kérek?', 7, 'Mit kérek?', 'árat és árlistát', 'Could you please tell me how much … If you sent me …', 'Két dolog van benne, mindkettőre kell egy mondat.'],
+        ['Mit kérdezek és mit kérek?', 7, 'Mit kérek?', 'árat és árlistát', 'Could you please tell me how much … I would be grateful if …', 'Két dolog van benne, mindkettőre kell egy mondat.'],
         skip(5, 'a fényképezőgép'),
     ],
     cases: [
-        { id: 'restaurant', name: 'Étterem', words: 'private room = különterem, set menu = napi menü, cake = torta', note: 'Itt nem két szobát foglalsz, hanem egy asztalt, egy estére.', lines: [
+        { id: 'restaurant', task: ['[Yesterday] you saw [a private room on a restaurant’s website].', 'You are going with [eleven friends].', 'You need [a table for Friday evening].', 'Someone told you the [food was excellent].', 'You want to [order a birthday cake].', 'You have a new shirt.', 'Write an email [to the restaurant].', 'Ask [how much the set menu costs], and ask for [a menu].'],
+            name: 'Étterem', words: 'private room = különterem, set menu = napi menü, cake = torta', note: 'Itt nem két szobát foglalsz, hanem egy asztalt, egy estére.', lines: [
             ['conn', 'I am writing to you in connection with [the private room] I [saw on your website] [yesterday].', 'A tegnap a honlapjukon látott különteremmel kapcsolatban írok Önöknek.'],
             ['like', 'I would like to [book a table for Friday evening].', 'Asztalt szeretnék foglalni péntek estére.'],
             ['group', 'There will be [twelve] of us.', 'Tizenketten leszünk.'],
@@ -121,8 +129,9 @@ export const booking = {
             ['cond3', 'If I had known about [your restaurant earlier], I would have [had my last birthday there].', 'Ha korábban tudtam volna az éttermükről, a múltkori születésnapomat is ott tartottam volna.'],
             ['tell', 'Could you please tell me [how much the set menu costs]?', 'Meg tudnák mondani, mennyibe kerül a napi menü?'],
             ['possible', 'Is it possible to [order a birthday cake]?', 'Lehet születésnapi tortát rendelni?'],
-            ['cond2', 'If you [sent me a menu], I would be very grateful.', 'Nagyon hálás lennék, ha küldenének egy étlapot.'], LOOK] },
-        { id: 'flat', name: 'Nyaraló', words: 'flat = lakás, rent = kibérel, park = parkol', note: 'Lakást nem book, hanem rent: kibérlem.', lines: [
+            ['solved', 'I would be grateful if [a menu] could be [sent to me].', 'Hálás lennék, ha küldenének nekem egy étlapot.'], LOOK] },
+        { id: 'flat', task: ['[Last week] you saw [a holiday flat on a website].', 'You are going with [two friends].', 'You need it [from 1 to 15 August].', 'Someone told you [the beach was five minutes away].', 'You want to [park your car there].', 'You have a new pair of sunglasses.', 'Write an email [to the agency].', 'Ask [how much the flat costs], and ask for [some photos].'],
+            name: 'Nyaraló', words: 'flat = lakás, rent = kibérel, park = parkol', note: 'Lakást nem book, hanem rent: kibérlem.', lines: [
             ['conn', 'I am writing to you in connection with [the flat] I [saw on your website] [last week].', 'A múlt héten a honlapjukon látott lakással kapcsolatban írok Önöknek.'],
             ['like', 'I would like to [rent it from 1 to 15 August].', 'Augusztus 1. és 15. között szeretném kibérelni.'],
             ['group', 'There will be [three] of us.', 'Hárman leszünk.'],
@@ -130,7 +139,7 @@ export const booking = {
             ['cond3', 'If I had known about [your flat earlier], I would have [chosen it last year].', 'Ha korábban tudtam volna a lakásukról, már tavaly is ezt választottam volna.'],
             ['tell', 'Could you please tell me [how much the flat costs]?', 'Meg tudnák mondani, mennyibe kerül a lakás?'],
             ['possible', 'Is it possible to [park a car there]?', 'Lehet ott autóval parkolni?'],
-            ['cond2', 'If you [sent me some photos], I would be very grateful.', 'Nagyon hálás lennék, ha küldenének néhány fényképet.'], LOOK] },
+            ['solved', 'I would be grateful if [some photos] could be [sent to me].', 'Hálás lennék, ha küldenének nekem néhány fényképet.'], LOOK] },
     ],
     gaps: [thing('I saw on your website.'),
         ['what', 'Mit foglalok?', 'I would like to book', '.', 'Ezt foglalod, ez a levél lényege.', 'Csak a foglalás kell, a you need nélkül.'],
@@ -150,7 +159,8 @@ export const booking = {
 
 export const apply = {
     id: 'apply', exam: 'w-letter-job', base: 'Recepciós', optional: ['told', 'cond3', 'tell'],
-    task: ['Last week you saw a job in the newspaper.', 'You like working with people.', 'You have worked as a receptionist for three years, and you are still learning.', 'Someone told you the team was very friendly.', 'Your flat is near a park.', 'Write a letter to Ms Brown.', 'Ask about the working hours.', 'Ask for an interview.'],
+    task: ['[Last week] you saw [a job in the newspaper].', 'You [like working with people].', 'You have [worked as a receptionist for three years], and you are [still learning].', 'Someone told you [the team was very friendly].', 'Your flat is near a park.', 'Write a letter to [Ms Brown].', 'Ask about [the working hours].', 'Ask for [an interview].'],
+    from: { hello: 5, conn: 0, interest: 1, still: 2, told: 3, tell: 6, cond2: 7 },
     clues: [
         who(BROWN, 5),
         ['Mire jelentkezem, és hol láttam?', 0, 'Mire?', 'állás, az újságban', 'in connection with the job I saw in the newspaper', 'Az első mondat mindig ugyanaz, csak ezt a szót cseréled benne.'],
@@ -162,7 +172,8 @@ export const apply = {
         skip(4, 'a park'),
     ],
     cases: [
-        { id: 'cook', name: 'Szakács', words: 'cook = szakács, recipe = recept', note: 'Szakácsként: as a cook. A have worked marad, csak a munka és az idő más.', lines: [
+        { id: 'cook', task: ['[Two days ago] you saw [a job on a website].', 'You [love cooking].', 'You have [worked as a cook for five years], and you are [still learning new recipes].', 'Someone told you [the kitchen was very modern].', 'Your bike is green.', 'Write a letter to [Ms Brown].', 'Ask [when the job starts].', 'Ask for [an interview].'],
+            name: 'Szakács', words: 'cook = szakács, recipe = recept', note: 'Szakácsként: as a cook. A have worked marad, csak a munka és az idő más.', lines: [
             ['conn', 'I am writing to you in connection with [the job] I [saw on your website] [two days ago].', 'A két napja a honlapjukon látott állással kapcsolatban írok Önnek.'],
             ['interest', 'I am interested in [this job] because [I love cooking].', 'Érdekel ez az állás, mert imádok főzni.'],
             ['still', 'I have [worked as a cook for five years], but I am still [learning new recipes].', 'Öt éve dolgozom szakácsként, de még mindig tanulok új recepteket.'],
@@ -170,7 +181,8 @@ export const apply = {
             ['cond3', 'If I had known about [this job earlier], I would have [written to you last week].', 'Ha korábban tudtam volna erről az állásról, már múlt héten írtam volna Önnek.'],
             ['tell', 'Could you please tell me [when the job starts]?', 'Meg tudná mondani, mikor kezdődik a munka?'],
             ['cond2', 'If you [invited me to an interview], I would be very grateful.', 'Nagyon hálás lennék, ha behívna egy interjúra.'], LOOK_ONE] },
-        { id: 'summer', name: 'Nyári egyetem', words: 'study = tanul, apply = jelentkezik, place = hely', note: 'Nem állás, hanem tanfolyam. A váz ugyanaz marad.', lines: [
+        { id: 'summer', task: ['[Last week] you saw [a summer course on a university website].', 'You [want to study in Britain].', 'You have [studied English for six years], and you are [still learning new words].', 'Someone told you [the teachers were excellent].', 'Your room has a small desk.', 'Write a letter to [Ms Brown].', 'Ask [how much the course costs].', 'Ask for [a place on the course].'],
+            name: 'Nyári egyetem', words: 'study = tanul, apply = jelentkezik, place = hely', note: 'Nem állás, hanem tanfolyam. A váz ugyanaz marad.', lines: [
             ['conn', 'I am writing to you in connection with [the summer course] I [saw on your website] [last week].', 'A múlt héten a honlapjukon látott nyári tanfolyammal kapcsolatban írok Önnek.'],
             ['interest', 'I am interested in [this course] because [I want to study in Britain].', 'Érdekel ez a tanfolyam, mert Nagy-Britanniában szeretnék tanulni.'],
             ['still', 'I have [studied English for six years], but I am still [learning new words].', 'Hat éve tanulok angolul, de még mindig tanulok új szavakat.'],
@@ -196,7 +208,8 @@ export const apply = {
 
 export const thanks = {
     id: 'thanks', exam: 'w-letter-thanks', base: 'Szálloda', optional: ['comp', 'sup', 'cond3'],
-    task: ['You spent a week at a hotel, and you want to say thank you.', 'When you opened the door, there were flowers on the table.', 'It was quieter than the other hotels, so you slept very well.', 'It was the best holiday of your life.', 'You have been home for a week, and you are still talking about it.', 'Your suitcase was very heavy.', 'Write a letter to Ms Brown, the manager.', 'Say you want to see her again.'],
+    task: ['You spent [a week at a hotel], and you want to say [thank you].', 'When you [opened the door], there were [flowers on the table].', 'It was [quieter than the other hotels], so you [slept very well].', 'It was [the best holiday of your life].', 'You have been [home for a week], and you are [still talking about it].', 'Your suitcase was very heavy.', 'Write a letter to [Ms Brown], the manager.', 'Say you want to [see her again].'],
+    from: { hello: 6, grat: 0, notice: 1, comp: 2, sup: 3, still: 4, look: 7 },
     clues: [
         who(BROWN, 6),
         ['Mit köszönök meg?', 0, 'Mit köszönök?', 'a szállodában töltött hetet', 'I would like to express my sincere gratitude for …', 'Köszönőlevélnél a hála a téma, ezért itt ez az első mondat.'],
@@ -208,14 +221,16 @@ export const thanks = {
         skip(5, 'a nehéz bőrönd'),
     ],
     cases: [
-        { id: 'family', name: 'Vendéglátó család', words: 'present = ajándék, suitcase = bőrönd, trip = út', note: 'Itt nem szállodában laktál, hanem egy családnál: with your family.', lines: [
+        { id: 'family', task: ['You spent [two weeks with a family], and you want to say [thank you].', 'When you [opened your suitcase], there was [a present in it].', 'It was [more interesting than a hotel], and you [learned a lot].', 'It was [the best trip of your life].', 'You have been [home for two days], and you are [still thinking about them].', 'Your plane was white.', 'Write a letter to [Ms Brown], the mother.', 'Say you want to [see her again].'],
+            name: 'Vendéglátó család', words: 'present = ajándék, suitcase = bőrönd, trip = út', note: 'Itt nem szállodában laktál, hanem egy családnál: with your family.', lines: [
             ['grat', 'I would like to express my sincere gratitude for [the two weeks I spent with your family].', 'Szeretném kifejezni őszinte hálámat a családjuknál töltött két hétért.'],
             ['notice', 'When I opened [my suitcase], I noticed that [a present] had been [put in it].', 'Amikor kinyitottam a bőröndömet, észrevettem, hogy egy ajándékot tettek bele.'],
             ['comp', '[It] was [more interesting] than [a hotel], so I [learned a lot].', 'Érdekesebb volt, mint egy szálloda, ezért sokat tanultam.'],
             ['sup', 'It was [the best trip] of my life.', 'Ez volt életem legjobb útja.'],
             ['still', 'I have [been home for two days], but I am still [thinking about you].', 'Két napja itthon vagyok, de még mindig Önökre gondolok.'],
             ['cond3', 'If I had known about [your town earlier], I would have [visited it before].', 'Ha korábban tudtam volna a városukról, már előbb meglátogattam volna.'], SEE] },
-        { id: 'party', name: 'Ünnepség', words: 'organise = szervez, decorate = feldíszít, midnight = éjfél', note: 'A better rövid szó, ezért nem kell elé more.', lines: [
+        { id: 'party', task: ['Ms Brown [organised a birthday party for you], and you want to say [thank you].', 'When you [opened the door], [the room was decorated].', 'It was [better than your last party], so you [stayed until midnight].', 'It was [the best birthday of your life].', 'You have [looked at the photos twice], and you are [still talking about it].', 'You went there by tram.', 'Write a letter to [Ms Brown].', 'Say you want to [see her again].'],
+            name: 'Ünnepség', words: 'organise = szervez, decorate = feldíszít, midnight = éjfél', note: 'A better rövid szó, ezért nem kell elé more.', lines: [
             ['grat', 'I would like to express my sincere gratitude for [the party you organised].', 'Szeretném kifejezni őszinte hálámat az Ön által szervezett ünnepségért.'],
             ['notice', 'When I opened [the door], I noticed that [the room] had been [decorated].', 'Amikor kinyitottam az ajtót, észrevettem, hogy a szobát feldíszítették.'],
             ['comp', '[It] was [better] than [my last party], so I [stayed until midnight].', 'Jobb volt, mint a legutóbbi ünnepségem, ezért éjfélig maradtam.'],
@@ -240,7 +255,8 @@ export const thanks = {
 
 export const sorry = {
     id: 'sorry', exam: 'wl-b1-apology-formal', base: 'Vizsga', optional: ['tried', 'cond3', 'feel'],
-    task: ['Last week you missed an exam.', 'When you arrived at the station, your train was cancelled.', 'You tried to call, but nobody answered.', 'You did not know about the train, so you did not take a bus.', 'The exam is important to you.', 'You had a sandwich at the station.', 'Write an email to Ms Brown.', 'Ask for a new date.'],
+    task: ['[Last week] you [missed an exam].', 'When you arrived [at the station], [your train was cancelled].', 'You [tried to call], but [nobody answered].', 'You [did not know about the train], so you [did not take a bus].', 'The exam is [important to you].', 'You had a sandwich at the station.', 'Write an email to [Ms Brown].', 'Ask for [a new date].'],
+    from: { hello: 6, conn: 0, notice: 1, tried: 2, cond3: 3, feel: 4, cond2: 7 },
     clues: [
         who(BROWN, 6),
         ['Mi miatt kérek bocsánatot?', 0, 'Mi miatt?', 'nem voltam ott a vizsgán', 'in connection with the exam I missed last week', 'Az első mondat mindig ugyanaz, csak ezt a szót cseréled benne.'],
@@ -252,14 +268,16 @@ export const sorry = {
         skip(5, 'a szendvics'),
     ],
     cases: [
-        { id: 'interview', name: 'Állásinterjú', words: 'bus stop = buszmegálló, chance = lehetőség', note: 'Az utat zárták le: had been closed.', lines: [
+        { id: 'interview', task: ['[Yesterday] you [missed an interview].', 'When you arrived [at the bus stop], [the road was closed].', 'You [tried to write], but [your phone did not work].', 'You [did not know about the road], so you [did not leave earlier].', 'You [really want this job].', 'You had a coffee at the bus stop.', 'Write an email to [Ms Brown].', 'Ask for [another chance].'],
+            name: 'Állásinterjú', words: 'bus stop = buszmegálló, chance = lehetőség', note: 'Az utat zárták le: had been closed.', lines: [
             ['conn', 'I am writing to you in connection with [the interview] I [missed] [yesterday].', 'A tegnapi interjúval kapcsolatban írok Önnek, amelyen nem voltam ott.'],
             ['notice', 'When I arrived at [the bus stop], I noticed that [the road] had been [closed].', 'Amikor a buszmegállóba értem, észrevettem, hogy az utat lezárták.'],
             ['tried', 'I tried to [write to you], but [my phone did not work].', 'Próbáltam írni Önnek, de nem működött a telefonom.'],
             ['cond3', 'If I had known about [this], I would have [left earlier].', 'Ha tudtam volna erről, korábban indultam volna.'],
             ['feel', 'I am very [sorry] because [I really want this job].', 'Nagyon sajnálom, mert tényleg szeretném ezt az állást.'],
             ['cond2', 'If you [gave me another chance], I would be very grateful.', 'Nagyon hálás lennék, ha adna még egy lehetőséget.'], LOOK_ONE] },
-        { id: 'book', name: 'Kölcsönkapott könyv', words: 'borrow = kölcsönkér, repair = megjavít, favourite = kedvenc', note: 'Nem elmulasztottál valamit, hanem kölcsönkértél: borrowed.', lines: [
+        { id: 'book', task: ['[Last month] you [borrowed a book].', 'When you arrived at the office, [the book was damaged by the rain].', 'You [tried to repair it], but it was [too late].', 'You [did not know about the rain], so you [did not leave the book at home].', 'It was [her favourite book].', 'You had an umbrella in your car.', 'Write an email to [Ms Brown], who gave you the book.', 'Ask [how much the book costs].'],
+            name: 'Kölcsönkapott könyv', words: 'borrow = kölcsönkér, repair = megjavít, favourite = kedvenc', note: 'Nem elmulasztottál valamit, hanem kölcsönkértél: borrowed.', lines: [
             ['conn', 'I am writing to you in connection with [the book] I [borrowed from you] [last month].', 'A múlt hónapban Öntől kölcsönkért könyvvel kapcsolatban írok Önnek.'],
             ['notice', 'When I arrived at [the office], I noticed that [the book] had been [damaged].', 'Amikor az irodába értem, észrevettem, hogy a könyv megsérült.'],
             ['tried', 'I tried to [repair it], but [it was too late].', 'Próbáltam megjavítani, de már késő volt.'],

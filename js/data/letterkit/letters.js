@@ -33,7 +33,7 @@ export const LETTER_TYPES = [
         ['told', 'I was told that [the exam] was [on Monday].', 'Azt mondták nekem, hogy a vizsga hétfőn van.'],
         ['cond3', 'If I had known about [this], I would have [chosen another date].', 'Ha tudtam volna erről, másik időpontot választottam volna.'],
         ['wonder', 'I was wondering if you could [help me with this problem].', 'Azon gondolkodtam, tudnának-e segíteni ebben a problémában.'],
-        ['cond2', 'If you [gave me a new date], I would be very grateful.', 'Nagyon hálás lennék, ha adnának egy új időpontot.'],
+        ['solved', 'I would be grateful if [a new date] could be [found as soon as possible].', 'Hálás lennék, ha minél előbb találnának egy új időpontot.'],
         LOOK] },
     { id: 'info', who: 'unknown', name: 'Érdeklődés', sub: 'tanfolyam, program', lines: [
         ['conn', 'I am writing to you in connection with [the English course] I [saw on your website] [last week].', 'A múlt héten a honlapjukon látott angoltanfolyammal kapcsolatban írok Önöknek.'],
@@ -53,7 +53,7 @@ export const LETTER_TYPES = [
         ['cond3', 'If I had known about [your hotel earlier], I would have [chosen it last year].', 'Ha korábban tudtam volna a szállodájukról, már tavaly is ezt választottam volna.'],
         ['tell', 'Could you please tell me [how much the rooms cost]?', 'Meg tudnák mondani, mennyibe kerülnek a szobák?'],
         ['possible', 'Is it possible to [bring a dog]?', 'Lehet kutyát vinni?'],
-        ['cond2', 'If you [sent me a price list], I would be very grateful.', 'Nagyon hálás lennék, ha küldenének egy árlistát.'],
+        ['solved', 'I would be grateful if [a price list] could be [sent to me].', 'Hálás lennék, ha küldenének nekem egy árlistát.'],
         LOOK] },
     { id: 'apply', who: 'named', name: 'Jelentkezés', sub: 'állás, ösztöndíj', lines: [
         ['conn', 'I am writing to you in connection with [the job] I [saw in the newspaper] [last week].', 'A múlt héten az újságban látott állással kapcsolatban írok Önnek.'],
@@ -86,11 +86,13 @@ export const LETTER_TYPES = [
         ['way', '[A good party] is the best way to [get away from the rat race and everyday life].', 'Egy jó buli a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.'],
         ['told', 'I was told that [you] were [free on Saturday].', 'Azt mondták, hogy szombaton ráérsz.'],
         ['whydont', 'Why don’t you [stay with us for the weekend]?', 'Mi lenne, ha nálunk maradnál a hétvégére?'],
+        ['still', 'I’ve [already bought the food], but I’m still [waiting for your answer].', 'Az ételt már megvettem, de a válaszodra még várok.'],
         ['tell', 'Can you tell me [when your train arrives]?', 'Meg tudod mondani, mikor érkezik a vonatod?'],
         ['cond2', 'If you [came], I’d be very happy.', 'Nagyon örülnék, ha eljönnél.'],
         ['look', 'I look forward to [seeing you]!', 'Alig várom, hogy lássalak!']] },
     { id: 'cancel', who: 'friend', name: 'Lemondás', sub: 'nem tudok menni', lines: [
         ['thanks', 'Thanks for [your invitation].', 'Köszi a meghívást.'],
+        ['told', 'I was told that [your parties] were [always great].', 'Azt mondták, hogy mindig nagyon jók a bulijaid.'],
         ['cant', 'I’m sorry, but I can’t come because [I have to work].', 'Sajnálom, de nem tudok menni, mert dolgoznom kell.'],
         ['cond3', 'If I had known about [the party earlier], I would have [asked for a day off].', 'Ha korábban tudtam volna a buliról, szabadnapot kértem volna.'],
         ['feel', 'I’m very [sad] because [I love your parties].', 'Nagyon szomorú vagyok, mert imádom a bulijaidat.'],
@@ -99,6 +101,7 @@ export const LETTER_TYPES = [
     { id: 'advice', who: 'friend', name: 'Tanács', sub: 'bajban van a barátom', lines: [
         ['thanks', 'Thanks for [your email].', 'Köszi a leveledet.'],
         ['cond3', 'If I had known about [this], I would have [called you].', 'Ha tudtam volna erről, felhívtalak volna.'],
+        ['told', 'I was told that [your boss] was [very strict].', 'Azt mondták, hogy nagyon szigorú a főnököd.'],
         ['still', 'I’ve [had the same problem], but I’m still [working there].', 'Nekem is volt ilyen bajom, de még mindig ott dolgozom.'],
         ['ifwere', 'If I were you, I’d [talk to him].', 'A helyedben én beszélnék vele.'],
         ['whydont', 'Why don’t you [call him tonight]?', 'Mi lenne, ha ma este felhívnád?'],
