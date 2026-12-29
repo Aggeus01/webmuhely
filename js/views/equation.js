@@ -7,11 +7,12 @@ import { logActivity } from '../activity.js';
 import { setAiContext } from '../ai.js';
 import { stepById } from '../data/course.js';
 import { EQ, EXTRA, EXCEPTIONS, AXES, COLS, eqById, tokens, english, hungarian, shortForm, meaning, tenseName, rowsOf, valid, makeTask, recognize } from '../data/equation.js';
+import { readJson, writeJson } from '../util.js';
 
 // ---------- haladas: hany jo valasz van egy lepesben ----------
 const Key = () => 'lp_eq_v1_' + (store.currentUser()?.id || 'anon');
-function Load() { try { return JSON.parse(localStorage.getItem(Key())) || {}; } catch (e) { return {}; } }
-function Save(st) { try { localStorage.setItem(Key(), JSON.stringify(st)); } catch (e) { /* */ } }
+const Load = () => readJson(Key()) || {};
+const Save = (st) => writeJson(Key(), st);
 export async function eqState() {
     const st = Load();
     try {

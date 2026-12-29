@@ -7,6 +7,7 @@
 import * as store from './store.js';
 import { esc } from './ui.js';
 import { fairOn } from './fairplay.js';
+import { readJson, writeJson } from './util.js';
 
 const KEY = 'lp_idle';              // { uid, at: utolso hasznalat, touch: utolso erintes, limit: perc, out }
 const WARN_MS = 60e3;
@@ -16,8 +17,8 @@ const SAVE_MS = 3000;
 // percben; 0 = soha. app: a diak a kezdokepernyore tett oldalt vagy az Android appot hasznalja (sajat telefon)
 export const IDLE_DEFAULTS = { admin: 30, teacher: 30, student: 120, app: 10080 };
 
-const Load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
-const Save = (r) => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { /* tele a tarhely */ } };
+const Load = () => readJson(KEY);
+const Save = (r) => writeJson(KEY, r);
 const inApp = () => matchMedia('(display-mode: standalone)').matches;
 
 function Limit(u, rec) {

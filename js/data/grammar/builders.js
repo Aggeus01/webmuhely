@@ -95,4 +95,3 @@ ${T(["I like tea. / <b>I don't</b>.", 'Szeretem a teát. / Én nem.'], ["I can't
         { type: 'choice', q: '„I love pizza.” Mondd: a bátyám is.', options: ['So does my brother.', 'So do my brother.', 'So my brother does.'], a: 'So does my brother.' }, { type: 'choice', q: "„I can't drive.” Mondd: én sem.", options: ['Neither can I.', 'So can I.', 'Neither I can.'], a: 'Neither can I.' }, Od('Én is. („I was at home.”)', 'So was I.')],
 },
 ];
-export const BUILDERS_ORDER = BUILDERS.map(b => b.id);

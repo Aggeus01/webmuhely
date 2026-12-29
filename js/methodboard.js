@@ -16,8 +16,6 @@ const io = k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 const out = k => 1 - Math.pow(1 - k, 3);
 const pop = k => (k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2));
 const mix = (a, b, k) => a + (b - a) * k;
-// egymas utani ertekek: [[ido, ertek], ...], az atmenet d masodperc
-const steps = (t, list, d = 0.7) => { let v = list[0][1]; for (let i = 1; i < list.length; i++) v = mix(v, list[i][1], io(P(t, list[i][0], d))); return v; };
 
 function El(parent, tag, attrs = {}, text) {
     const e = document.createElementNS(NS, tag);
@@ -223,7 +221,7 @@ function Helpers(g, T, Z) {
     const fill = El(g, 'rect', { x: 191, y: 201, height: 18, rx: 6, width: 0, fill: AMBER });
     const tart = Write(g, 'hol tart?', 296, 186, 27, { color: SOFT }), half = Write(g, 'félig', 296, 252, 28, { color: GOLD }), done = Write(g, 'kész, és nálam van', 296, 252, 28, { color: MINT }), none = Write(g, 'nincs kész', 296, 252, 28, { color: PINK });
     const tick = Draw(g, 'M366 206 L376 216 L396 188', { color: CHALK, w: 5 });
-    const d1 = T('d1', 2), sw = T('d2', 0) + 0.7, d3 = T('d3', 1), ask = T('d3', 1) + 0.9, d4 = T('d4', 0), ins = T('d4', 1) + 1;
+    const d1 = T('d1', 2), sw = T('d2', 0) + 0.7, ask = T('d3', 1) + 0.9, d4 = T('d4', 0), ins = T('d4', 1) + 1;
     return {
         update(t) {
             const s = io(P(t, sw, 0.8)), y = io(P(t, T('d3', 0) + 0.2, 0.7)), qk = io(P(t, ask, 0.9)), bk = io(P(t, d4, 0.7)), n = io(P(t, ins, 0.7));

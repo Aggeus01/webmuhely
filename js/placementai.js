@@ -7,7 +7,7 @@ import { STEPS, stepById } from './data/course.js';
 import { CEFR } from './data/cefr.js';
 
 const WAIT_MS = 25000;
-export const MIN_WORDS = 8;        // ennyi szo alatt a sajat mondatokbol nem allapithato meg szint
+const MIN_WORDS = 8;        // ennyi szo alatt a sajat mondatokbol nem allapithato meg szint
 
 function Prompt({ level, answers, suggestion, text, goal }) {
     const li = LEVELS.indexOf(level);

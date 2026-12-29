@@ -62,24 +62,60 @@ A kulcsot soha ne írd a kódba vagy a `config.js`-be: a repó nyilvános. Claud
 
 ## Felépítés
 
+### Mappák
+
 ```
-index.html            egyetlen oldal, a menü és a tartalom JavaScriptből jön (#/utvonal)
-css/app.css           kinézet (PLM stílus)
-js/app.js             indulás, menü, útválasztó
-js/store.js           adatréteg: Supabase vagy bemutató mód (localStorage)
-js/config.js          Supabase beállítások
-js/phonetic.js        angol szó -> magyaros kiejtés (szótár + szabályok, "kb." jelöléssel)
-js/wordpop.js         felugró szókártya (jelentés, kiejtés, felolvasás, szószedetbe)
-js/ai.js              AI segítő panel
-js/srs.js             időzített ismétlés
-js/quickround.js      az 5 és 10 perces kör összeállítása; a képernyői: js/views/quick.js
-js/placement.js       szintfelmérés eredménye a profilhoz kötve, haladás a szinten; placementtest.js: kérdésválasztás és szintszámítás, placementai.js: AI-értékelés
-js/views/support.js    beérkezett kérések megválaszolása; js/data/help.js: az ügyfélszolgálat tudástára
-js/data/              tananyag: nyelvtan, olvasmányok, írás, beszéd, szintfelmérő, alapszótár
-js/views/             oldalak: kezdőlap, tananyag, szószedet, hibák, tanári, admin
-supabase/schema.sql   adatbázis + jogosultságok
-supabase/functions/ai Claude hívás (Edge Function)
+index.html, app.html     a weboldal kerete; app.html: az Android app letöltő oldala
+js/                      a weboldal működése (részletesen lent)
+js/views/                képernyők: egy fájl = egy menüpont vagy oldal (#/utvonal)
+js/data/                 tananyag: könyvek, szavak, leckék, vizsgák; itt nincs működés, csak tartalom
+js/escape/               a Szabadulószoba szobái
+css/                     kinézet; app.css a közös, a többi egy-egy funkcióé, londinium.css az arculat
+supabase/                adatbázis: schema.sql az alap, a többi .sql egy-egy funkcióé
+supabase/functions/      a szerveren futó programok: ai, emlekezteto, ugyfelszolgalat, weekly-report
+mobil/                   az önálló Android app (saját felület, a weboldal tananyagával)
+szofutar/                a Szófutár játék
+android/                 a korábbi Android app
+tools/                   segédprogramok, amelyek tananyagot, képet vagy hangot készítenek
+tests/                   automatikus ellenőrzések (lásd lent)
+sw.js                    net nélküli működés és értesítések
 ```
+
+### Hol keressem? (js/)
+
+| Mit szeretnék | Fájl |
+|---|---|
+| Indulás, útvonalak: melyik cím melyik képernyőt nyitja | `app.js` |
+| Menüpontok, ki mit láthat | `features.js` |
+| Mentés, betöltés, belépés (Supabase vagy bemutató mód) | `store.js`, beállítások: `config.js` |
+| Folytatás másik eszközön | `sync.js` |
+| Közös segédfüggvények (keverés, tárolás a böngészőben) | `util.js` |
+| Közös képernyőelemek (üzenet, felolvasás) | `ui.js` |
+| AI segítő ablaka, a lebegő gomb | `ai.js`, `help.js` |
+| AI-kérések állapota | `aijobs.js` |
+| „Mit jelent?” szókártya, magyaros kiejtés | `wordpop.js`, `phonetic.js` |
+| Szavak időzített ismétlése | `srs.js` |
+| Napi pontok, napi terv, a diák célja | `activity.js`, `goal.js` |
+| 5 perces kör | `quickround.js`, képernyője: `views/quick.js` |
+| Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `views/placement.js` |
+| Csalás elleni szabályok | `fairplay.js`, `ownwords.js` |
+| Kiléptetés tétlenség után | `idle.js` |
+| Napi emlékeztető és a szövegei | `reminder.js`, `encourage.js`, `comeback.js` |
+| Ügyfélszolgálat, csatolmányok | `views/contact.js`, `views/support.js`, `supportui.js`, `attach.js`, tudástár: `data/help.js` |
+| Hang, mikrofon, rajzolt tanár | `voice.js`, `mic.js`, `talk.js`, `teacher.js` |
+| AI-könyvek és könyvrajzok | `bookgen.js`, `bookart.js` |
+
+Minden fájl első sorai leírják, mire való.
+
+### Szabályok a kódhoz
+
+- Ha egy segédfüggvény két helyen is kell, a `js/util.js`-be kerül, nem másoljuk.
+- Ami már nem kell, azt töröljük, nem hagyjuk benne; a régi változat a Git előzményeiben megvan.
+- A `supabase/functions/ai/index.ts` szándékosan egyetlen nagy fájl, mert a Supabase felületén egyben kell bemásolni.
+
+### Ellenőrzés
+
+`node --test tests/*.test.mjs` (Node 22, telepíteni nem kell semmit). Megnézi, hogy minden hivatkozott fájl és függvény létezik-e, és hogy a mentés, az ismétlés és a feladatkészítés jól működik-e.
 
 Új tananyag: a `js/data/grammar.js` és `js/data/content.js` fájlokba kell új elemet tenni ugyanabban a formában. A nyelvtani útvonal sorrendjét a `GRAMMAR_ORDER` adja.
 

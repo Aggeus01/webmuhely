@@ -5,8 +5,8 @@ import { esc, toast, speak } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { logActivity } from '../activity.js';
 import { PLACES, SENTENCES, Plain, search, loadMore } from '../data/travel.js';
+import { shuffle } from '../util.js';
 
-const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const Key = (en) => en.trim().toLowerCase();
 const Say = (en) => `<button type="button" class="tv-b" data-say="${esc(en)}"><i class="fa-solid fa-volume-high me-2"></i>Meghallgatom</button>`;
 const Big = (en) => `<button type="button" class="tv-b" data-big="${esc(en)}"><i class="fa-solid fa-expand me-2"></i>Megmutatom</button>`;
@@ -116,9 +116,9 @@ export async function viewTravel(main, placeId, quiz) {
 const Tiles = (en) => en.replace(/[,.?!]/g, '').split(' ').map((w, i) => (i || /^(I|I'm|I'd|I've)$/.test(w) ? w : w.toLowerCase()));
 
 function Quiz(root, place) {
-    const pats = Shuffle(place.patterns), used = new Set(), qs = [], wrong = [];
+    const pats = shuffle(place.patterns), used = new Set(), qs = [], wrong = [];
     let i = 0, ok = 0;
-    const Pick = (k) => { const p = pats[k % pats.length], s = Shuffle(p.items).find(x => !used.has(x)) || p.items[0]; used.add(s); return s; };
+    const Pick = (k) => { const p = pats[k % pats.length], s = shuffle(p.items).find(x => !used.has(x)) || p.items[0]; used.add(s); return s; };
     ['swap', 'swap', 'reply', 'swap', 'order', 'reply', 'order', 'order'].forEach((type, k) => qs.push({ type, s: Pick(k) }));
     setAiContext(`Utazós mondatok gyakorlása: ${place.name}`);
 
@@ -126,14 +126,14 @@ function Quiz(root, place) {
         const { type, s } = qs[i], p = s.pattern;
         let body, right;
         if (type === 'swap') {
-            const others = [...Shuffle(p.items.filter(x => x !== s)), ...Shuffle(place.patterns.filter(x => x !== p).flatMap(x => x.items))].map(x => x.swap);
+            const others = [...shuffle(p.items.filter(x => x !== s)), ...shuffle(place.patterns.filter(x => x !== p).flatMap(x => x.items))].map(x => x.swap);
             right = s.swap;
-            const opts = Shuffle([right, ...[...new Set(others)].filter(x => x !== right).slice(0, 3)]);
+            const opts = shuffle([right, ...[...new Set(others)].filter(x => x !== right).slice(0, 3)]);
             body = `<p>Mi hiányzik?</p><h2>${esc(s.hu)}</h2><p class="tv-en" lang="en">${esc(p.frame.slice(0, -1) + s.en.slice(-1)).replace('_', '<span class="tv-gap"></span>')}</p>
                 <div class="ph-opts">${opts.map(o => `<button type="button" data-o="${esc(o)}" lang="en">${esc(o)}</button>`).join('')}</div>`;
         } else if (type === 'reply') {
             right = p.replyHu;
-            const opts = Shuffle([right, ...Shuffle(place.patterns.filter(x => x !== p).map(x => x.replyHu)).slice(0, 2)]);
+            const opts = shuffle([right, ...shuffle(place.patterns.filter(x => x !== p).map(x => x.replyHu)).slice(0, 2)]);
             body = `<p>Ezt mondtad: <b lang="en">${esc(s.en)}</b></p><h2>Mit válaszoltak?</h2>
                 <div class="tv-acts"><button type="button" class="tv-b" data-say="${esc(p.reply)}"><i class="fa-solid fa-volume-high me-2"></i>Meghallgatom újra</button><button type="button" class="tv-b" data-text>Elolvasom</button></div><p class="tv-en" lang="en" id="tv_text" hidden>${esc(p.reply)}</p>
                 <div class="ph-opts">${opts.map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
@@ -164,7 +164,7 @@ function Quiz(root, place) {
         }));
         if (type === 'reply') speak(p.reply);
         if (type === 'order') {
-            const words = Tiles(s.en), tiles = Shuffle(words.map((w, k) => ({ w, k }))), put = [];
+            const words = Tiles(s.en), tiles = shuffle(words.map((w, k) => ({ w, k }))), put = [];
             const T = (t) => `<button type="button" lang="en" data-k="${t.k}">${esc(t.w)}</button>`;
             const line = box.querySelector('.tv-line'), pool = box.querySelector('.tv-tiles');
             const Paint = () => { line.innerHTML = put.map(T).join(''); pool.innerHTML = tiles.filter(t => !put.includes(t)).map(T).join(''); };

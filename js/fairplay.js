@@ -1,6 +1,7 @@
 // Tiszta jatek: amig valaki versenyben jatszik (elo parbaj, bajnoki pontert), az AI segito es a szokartya nem erheto el.
 // Probavizsgan a szokartya nem erheto el, az AI segito igen, de az elso valasza utan a vizsga ervenytelen (examHelp).
 // A zar a bongeszo tobbi lapjan is ervenyes (localStorage), es magatol lejar, ha az oldalt kozben bezartak.
+import { readJson, writeJson } from './util.js';
 const KEY = 'lp_fair_until', KEY_EXAM = 'lp_fair_exam';   // jatek, illetve vizsga zarja
 const OPEN_KEY = 'lp_exam_open';   // megkezdett vizsgak: { kulcs: { title, started, until, help } }; help: mikor kert segitseget
 const MAX_MS = 5 * 60000;
@@ -55,8 +56,8 @@ export function examUnlock() {
 }
 
 // ---------- segitsegkeres vizsga kozben ----------
-function OpenAll() { try { return JSON.parse(localStorage.getItem(OPEN_KEY)) || {}; } catch (e) { return {}; } }
-function SaveOpen(all) { try { localStorage.setItem(OPEN_KEY, JSON.stringify(all)); } catch (e) { /* tele a tarhely */ } }
+const OpenAll = () => readJson(OPEN_KEY) || {};
+const SaveOpen = (all) => writeJson(OPEN_KEY, all);
 function Register() {
     const all = OpenAll(), now = Date.now();
     for (const [k, r] of Object.entries(all)) if (r.help ? now - r.help > 90 * 86400e3 : r.until < now) delete all[k];

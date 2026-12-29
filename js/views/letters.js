@@ -4,11 +4,11 @@
 // ismetlesebe is beszamit, igy a nehez szavak kesobb a Szavak temankent > Esedekes ismetlesben is elojonnek.
 import * as store from '../store.js';
 import { esc, speak, levelBadge } from '../ui.js';
-import { setAiContext, setAiVisible } from '../ai.js';
-import { featureOn } from '../features.js';
+import { setAiContext, setAiAllowed } from '../ai.js';
 import { logActivity } from '../activity.js';
 import { VOCAB_GROUPS, VOCAB_TOPICS, VOCAB_LEVELS, topicById, loadTopic } from '../data/vocab/index.js';
 import { SrsMark } from './vocab.js';
+import { readJson, shuffle, writeJson } from '../util.js';
 
 const ROUND = 10;
 const STARS = 3;
@@ -16,9 +16,7 @@ const BEST_KEY = 'lp_letters_best';     // { szint: legtobb csillag egy teljes k
 const SET_KEY = 'lp_letters_set';       // utoljara valasztott { level, topic }
 const LEN = { A1: [3, 7], A2: [3, 8], B1: [4, 10], B2: [5, 11], C1: [5, 12], C2: [5, 13] };
 
-const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const Read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
-const Write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* tele */ } };
+const Read = (k) => readJson(k) || {};
 const StarRow = (n) => `<span class="lp-lt-stars" role="img" aria-label="${n} csillag a ${STARS}-ból">${Array.from({ length: STARS }, (_, i) => `<i class="fa-${i < n ? 'solid' : 'regular'} fa-star"></i>`).join('')}</span>`;
 
 // a kirakando alak: nevelo es "to" nelkul; csak egyszavas, a szinthez illo hosszusagu szo jatszhato
@@ -39,30 +37,25 @@ async function PickWords(level, topic) {
             if (t && !seen.has(t)) { seen.add(t); pool.push({ ...w, target: t }); }
         }
     };
-    if (topic) { Add(await loadTopic(topic)); return Shuffle(pool).slice(0, ROUND); }
+    if (topic) { Add(await loadTopic(topic)); return shuffle(pool).slice(0, ROUND); }
     // vegyesen: nehany veletlen tema eleg, nem kell az egesz szotarat letolteni
-    const topics = Shuffle(VOCAB_TOPICS.filter(t => t.counts[level]));
+    const topics = shuffle(VOCAB_TOPICS.filter(t => t.counts[level]));
     let failed = null;
     for (let i = 0; i < topics.length && pool.length < ROUND * 4; i += 6) {
         const lists = await Promise.all(topics.slice(i, i + 6).map(t => loadTopic(t.id).catch(e => { failed = e; return []; })));
         lists.forEach(Add);
     }
     if (!pool.length && failed) throw failed;
-    return Shuffle(pool).slice(0, ROUND);
+    return shuffle(pool).slice(0, ROUND);
 }
 
-// kor kozben nincs AI segito (verseny, nem csalunk); a kor utan visszajon, ha a felhasznalonak be van kapcsolva
-function AiHelp(on) {
-    const { app, mine } = store.settingsNow();
-    setAiVisible(on && featureOn('ai', store.currentUser(), app, mine));
-}
 // a heti bajnoksag ezekbol az esemenyekbol tudja, hogy egy teljes kor elindult es veget ert
 const Emit = (detail) => document.dispatchEvent(new CustomEvent('lp:game', { detail: { game: 'wordbuild', ...detail } }));
 
 // osszekevert betuk, amelyek nem adjak ki rogton a szot
 function Mix(word) {
     let a;
-    do { a = Shuffle(word.split('')); } while (a.join('') === word);
+    do { a = shuffle(word.split('')); } while (a.join('') === word);
     return a;
 }
 
@@ -74,7 +67,7 @@ export async function viewLetters(main) {
     let topic = topicById(saved.topic)?.counts[level] ? saved.topic : '';
 
     const Menu = () => {
-        AiHelp(true);
+        setAiAllowed(true);
         const best = Read(BEST_KEY);
         main.innerHTML = `<div class="lp-page lp-lt">
             <div class="lp-section-title"><i class="fa-solid fa-puzzle-piece"></i>Szókirakó</div>
@@ -102,7 +95,7 @@ export async function viewLetters(main) {
     };
 
     const NewRound = async () => {
-        Write(SET_KEY, { level, topic });
+        writeJson(SET_KEY, { level, topic });
         main.innerHTML = '<div class="lp-page lp-lt"><div class="text-muted p-4">Betűk keverése…</div></div>';
         const page = main.firstElementChild;
         let words = [], err = '';
@@ -123,7 +116,7 @@ function Game(main, words, opt) {
     const { level, onMenu, onNew } = opt;
     const results = [];
     let i = 0, total = 0;
-    AiHelp(false);
+    setAiAllowed(false);
     if (opt.full) Emit({ phase: 'start' });
     main.innerHTML = `<div class="lp-page lp-lt">
         <div class="d-flex align-items-center justify-content-between mb-2">
@@ -241,11 +234,11 @@ function Game(main, words, opt) {
         const max = words.length * STARS;
         const best = Read(BEST_KEY);
         const record = opt.full && total > (best[level] || 0);
-        if (record) { best[level] = total; Write(BEST_KEY, best); }
+        if (record) { best[level] = total; writeJson(BEST_KEY, best); }
         logActivity('vocab', Math.max(3, results.filter(r => r.stars).length));
         const hard = results.filter(r => r.stars < 2).map(r => r.w);
         const pct = total / max;
-        AiHelp(true);
+        setAiAllowed(true);
         if (opt.full) Emit({ phase: 'end', pct: Math.round(pct * 100) });
         main.innerHTML = `<div class="lp-page lp-lt"><div class="lp-box">
             <div class="text-center">
@@ -267,7 +260,7 @@ function Game(main, words, opt) {
             if (!b) return;
             if (b.dataset.r === 'new') onNew();
             else if (b.dataset.r === 'menu') onMenu();
-            else Game(main, Shuffle(hard), { ...opt, full: false });
+            else Game(main, shuffle(hard), { ...opt, full: false });
         });
     };
 
@@ -285,7 +278,7 @@ function Game(main, words, opt) {
             case 'mix': {
                 // csak a meg szabad betuk cserelnek helyet, a mar kirakottak maradnak
                 const free = tiles.map((_, t) => t).filter(t => !slots.includes(t));
-                const mixed = Shuffle(free.map(t => tiles[t]));
+                const mixed = shuffle(free.map(t => tiles[t]));
                 free.forEach((t, k) => { tiles[t] = mixed[k]; });
                 Draw();
                 break;

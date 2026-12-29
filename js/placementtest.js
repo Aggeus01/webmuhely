@@ -4,6 +4,7 @@ import { LEVELS } from './data/content.js';
 import { PLACEMENT_BANK } from './data/placement.js';
 import { STEPS, stepById } from './data/course.js';
 import { nextCourseStep } from './goal.js';
+import { shuffle } from './util.js';
 
 export const MAX_QUESTIONS = 14;
 const MIN_QUESTIONS = 8;
@@ -15,12 +16,11 @@ const GRID = Array.from({ length: 61 }, (_, i) => -1 + i * 0.1);
 const START_GUESS = 1.6, START_SPREAD = 1.6;
 const Knows = (ability, questionLevel) => 1 / (1 + Math.exp(-3 * (ability - questionLevel + 0.4)));
 
-const Shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
 // seenBefore: az elozo felmeres kerdesei (q szovegek); ezek csak akkor jonnek ujra, ha elfogyott a tobbi
 export function createTest(seenBefore = []) {
     const old = new Set(seenBefore);
-    const bank = LEVELS.flatMap((level, li) => Shuffle(PLACEMENT_BANK[level]).map(q => ({ ...q, level, li })));
+    const bank = LEVELS.flatMap((level, li) => shuffle(PLACEMENT_BANK[level]).map(q => ({ ...q, level, li })));
     bank.sort((a, b) => old.has(a.q) - old.has(b.q));
     const used = new Set();
     const answers = [];            // { q: kerdes, pick: a valasztott valasz indexe, -1 = nem tudom, ok }

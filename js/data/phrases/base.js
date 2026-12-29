@@ -152,7 +152,6 @@ for (const line of RAW.split('\n')) {
     if (s.startsWith('=')) BASE_VERBS.push({ v1: f[0], v2: f[1], v3: f[2], core: f[3], senses: [] });
     else BASE_VERBS[BASE_VERBS.length - 1].senses.push({ hu: f[0], why: f[1], ex: f[2], exHu: f[3], level: f[4] });
 }
-export const baseVerb = (v) => BASE_VERBS.find(b => b.v1 === v) || null;
 
 // A kis szavak iranya: ebbol sokszor kitalalhato a jelentes. szo | mit ad hozza | peldak
 export const PARTICLES = [

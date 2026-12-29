@@ -14,11 +14,11 @@ import { moduleById } from '../modules.js';
 import { makeOne, kindsOf } from '../data/gramgen.js';
 import { STEPS, STAGES, MIN_ACC, TEST_N, TEST_PASS, REVIEW_DAYS, REVIEW_N, COURSE_LEVELS, stepById } from '../data/course.js';
 import { ExerciseHtml, CheckExercises, OrderClicks } from './learn.js';
+import { readJson, shuffle } from '../util.js';
 
 const LV = (l) => Math.max(0, COURSE_LEVELS.indexOf(l));
 const Today = () => store.localDay();
 const AddDays = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
-const Shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
 // ---------- allapot (keszuleken reszletesen, a szerveren lepesenkent szazalekban) ----------
 const Key = () => 'lp_course_v1_' + (store.currentUser()?.id || 'anon');
@@ -28,7 +28,7 @@ export function Chunks(html) {
     if (parts.length > 1 && !/^<h4/.test(parts[0])) parts.splice(0, 2, parts[0] + '\n' + parts[1]);
     return parts.length ? parts : [''];
 }
-function Load() { try { return JSON.parse(localStorage.getItem(Key())) || { steps: {} }; } catch (e) { return { steps: {} }; } }
+const Load = () => readJson(Key()) || { steps: {} };
 function Save(st) { localStorage.setItem(Key(), JSON.stringify(st)); }
 const S = (st, id) => (st.steps[id] = st.steps[id] || { st: {}, done: null, test: false, rv: null });
 
@@ -185,7 +185,7 @@ async function viewStep(main, id) {
     let pool = [];
 
     const Pool = () => {
-        if (!pool.length) pool = Shuffle((m?.exercises || []).map(e => ({ ...e })));
+        if (!pool.length) pool = shuffle((m?.exercises || []).map(e => ({ ...e })));
         return pool.pop();
     };
     const NewEx = () => {

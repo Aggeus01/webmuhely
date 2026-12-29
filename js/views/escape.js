@@ -8,6 +8,7 @@ import { lookupWord, setLocalWords } from '../data/words.js';
 import { phoneticHu } from '../phonetic.js';
 import { COMMON } from '../escape/common.js';
 import { castVoices, say, stopVoice, voicesReady } from '../voice.js';
+import { readJson, writeJson } from '../util.js';
 
 export const ROOMS = [
     { id: 'study', level: 'A1', title: "Grandpa's Study", hu: 'Nagypapa dolgozószobája', minutes: '10–15', text: 'Az ajtó zárva, a kulcs valahol a szobában van. Nagypapa angol üzeneteket hagyott neked. Olvasd el őket, keress, és juss ki!', load: () => import('../escape/study.js') },
@@ -17,8 +18,7 @@ export const ROOMS = [
     { id: 'manor', level: 'C1', title: 'The Manor Library', hu: 'Egy különc lord könyvtára', minutes: '20–30', text: 'Az öreg lord csak akkor enged ki, ha kideríted, ki örökli a kastélyt. Itt senki sem azt mondja, amit gondol: olvass a sorok között!', load: () => import('../escape/manor.js') },
 ];
 
-const Load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
-const Store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* tele van vagy tiltott */ } };
+const Load = (k, d) => readJson(k) || d;
 const Uid = () => (store.currentUser() || {}).id || '-';
 const SaveKey = id => `lp_escape_${Uid()}_${id}`;
 const BestKey = id => `lp_escape_best_${Uid()}_${id}`;
@@ -95,7 +95,7 @@ function Play(main, info, room) {
     const el = id => document.getElementById(id);
     const root = el('esc'), svg = root.querySelector('svg.esc-svg'), scroll = el('esc_scroll'), panel = el('esc_panel');
 
-    const Save = () => Store(SaveKey(info.id), s);
+    const Save = () => writeJson(SaveKey(info.id), s);
     const g = {
         s, root, svg,
         has: id => s.items.includes(id),
@@ -171,7 +171,7 @@ function Play(main, info, room) {
         const hints = Object.values(s.hints).reduce((a, b) => a + b, 0);
         const score = Math.max(40, 100 - hints * 6 - s.wrong * 3);
         const best = Load(BestKey(info.id), null);
-        if (!best || score > best.score || (score === best.score && s.ms < best.ms)) Store(BestKey(info.id), { score, ms: s.ms });
+        if (!best || score > best.score || (score === best.score && s.ms < best.ms)) writeJson(BestKey(info.id), { score, ms: s.ms });
         try { localStorage.removeItem(SaveKey(info.id)); } catch (e) { /* */ }
         clearInterval(tick);
         Sound('win');

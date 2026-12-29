@@ -11,6 +11,7 @@ import { playScript, stopScript } from '../examvoice.js';
 import { PartHtml, WcHtml, HuWords, MAX_PLAYS, Score, isPass, RecordMistakes, EvalHtml, GradeOnServer, AddAway, AwayHtml, SaveScore, REPEAT_HTML } from './exam.js';
 import { runOral, CriteriaHtml } from './oral.js';
 import { ORAL_FORMATS } from '../data/oral.js';
+import { readJson } from '../util.js';
 
 const FAMILIES = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -25,7 +26,7 @@ const DAY = {
     Cambridge: [['Reading and Use of English', ['reading', 'use']], ['Writing', ['writing', 'translation', 'mediation']], ['Listening', ['listening']]],
 };
 
-function Load() { try { return JSON.parse(localStorage.getItem(RUN_KEY)); } catch (e) { return null; } }
+const Load = () => readJson(RUN_KEY);
 function SaveRun(r) { localStorage.setItem(RUN_KEY, JSON.stringify(r)); }
 
 function Phases(exam) {

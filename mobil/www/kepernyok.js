@@ -186,7 +186,6 @@ export function mondat(main) {
 }
 
 // ---------- könyvek ----------
-const LEPES = 9;
 const olvasas = id => { try { return JSON.parse(localStorage.getItem('lp_book_' + id)) || {}; } catch (e) { return {}; } };
 const borito = b => `<img src="boritok/${b.id}.svg" alt="${esc(b.title)}" loading="lazy" decoding="async">`;
 export async function konyvek(main) {

@@ -1,9 +1,9 @@
 // Az angol mondat mint egyenlet: ki + ido + (have) + (be) + ige + tobbi. Egy helyen cserelunk, a tobbi marad.
 // Egy allapot: { voice: be|act|pass|caus, t: ido vagy segedige, a: simple|cont|perf|pc, w: szemely, v: ige (vagy nevszo), op: 0 allitas, 1 tagadas, 2 kerdes }
 // A sorrend vezerfonala: hol van a cselekves hozzam (a mostani pillanathoz) kepest.
+import { capitalize, randomItem, shuffle } from '../util.js';
 const WHO = ['I', 'you', 'she', 'we', 'they'];
 const WHO_HU = ['én', 'te', 'ő (nő)', 'mi', 'ők'];
-const Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // angol alakok: alapalak, -s, mult, -ing, 3. alak
 const HAVE = { base: 'have', s: 'has', past: 'had', ing: 'having', pp: 'had' };
@@ -24,7 +24,7 @@ const NOUNS = [['a teacher', 'teachers', 'tanár', 'tanárok'], ['tired', 'tired
 const VAGYOK = { pres: 'vagyok vagy van vagyunk vannak', past: 'voltam voltál volt voltunk voltak', will: 'leszek leszel lesz leszünk lesznek', would: 'lennék lennél lenne lennénk lennének' };
 const FOGOM = 'fogom fogod fogja fogjuk fogják'.split(' '), TUDOM = 'tudom tudod tudja tudjuk tudják'.split(' ');
 
-export const T_ALL = ['past', 'pres', 'will', 'would'];
+const T_ALL = ['past', 'pres', 'will', 'would'];
 const MODAL = ['will', 'would', 'can', 'should', 'must', 'might'];
 
 // letezik-e (es ertelmes-e) ez az osszeallitas
@@ -72,7 +72,7 @@ export function tokens(s) {
     else out = [who, list[0], ...(s.op === 1 && list[0].col === 'F' ? [{ col: 'N', x: 'not', cap: 'tagadás' }] : []), ...list.slice(1)];
     if (obj) out.push({ col: 'R', x: obj, cap: s.voice === 'be' ? 'mi, milyen, hol' : 'mit' });
     if (s.voice === 'caus') out.push({ col: 'X', x: verb.en.pp, cap: '3. alak' });
-    out[0] = { ...out[0], x: Cap(out[0].x) };
+    out[0] = { ...out[0], x: capitalize(out[0].x) };
     return out;
 }
 export const english = (s) => tokens(s).map(t => t.x).join(' ').replace(' can not ', ' cannot ') + (s.op === 2 ? '?' : '.');
@@ -94,8 +94,8 @@ export function hungarian(s) {
         // magyarul jelen idoben, 3. szemelyben elbujik a "van" (kiveve: hol van)
         const hide = s.t === 'pres' && (s.w === 2 || s.w === 4) && s.v !== 2;
         const v = VAGYOK[s.t].split(' ')[s.w], nincs = s.v === 2 && s.t === 'pres' && (s.w === 2 || s.w === 4);
-        if (neg) return Cap(nincs ? `${pr}${s.w === 2 ? 'nincs' : 'nincsenek'} ${word}` : `${pr}nem ${hide ? '' : v + ' '}${word}`) + q;
-        return Cap(`${pr}${word}${hide ? '' : ' ' + v}`) + q;
+        if (neg) return capitalize(nincs ? `${pr}${s.w === 2 ? 'nincs' : 'nincsenek'} ${word}` : `${pr}nem ${hide ? '' : v + ' '}${word}`) + q;
+        return capitalize(`${pr}${word}${hide ? '' : ' ' + v}`) + q;
     }
     const V = VERBS[s.v], g = s.voice === 'caus' ? V.caus : V.act, w = s.voice === 'pass' ? 4 : s.w;
     const f = (k) => g[k].split(' ')[w], { pf, o } = V, inf = g.inf;
@@ -129,7 +129,7 @@ export function hungarian(s) {
         T['should simple'] = [`${nek}${pf} kellene ${ip} ${o}`, `${nek}nem kellene ${pf}${ip} ${o}`];
         T['should perf'] = [`${nek}${pf} kellett volna ${ip} ${o}`, `${nek}nem kellett volna ${pf}${ip} ${o}`];
     }
-    return Cap(T[`${s.t} ${s.a}`][neg ? 1 : 0]) + q;
+    return capitalize(T[`${s.t} ${s.a}`][neg ? 1 : 0]) + q;
 }
 
 // ---------- hol van hozzam kepest? ----------
@@ -228,8 +228,6 @@ export const EXCEPTIONS = [
 ];
 
 // ---------- feladatok ----------
-const Rnd = (a) => a[Math.floor(Math.random() * a.length)];
-const Mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // csere-jatek: egyforma felepitesu ket mondat; csak a kulonbozo helyek kattinthatok, mindegyiken par lehetoseg
 const POOL = { F: ['am', 'is', 'are', 'was', 'were', 'have', 'has', 'had', 'will'], Q: ['Are', 'Is', 'Were', 'Have', 'Has', 'Had', 'Will'] };
 function SwapTask(from, target) {
@@ -240,8 +238,8 @@ function SwapTask(from, target) {
     const lex = VERBS[target.v].en;
     const slots = a.map((t, i) => {
         if (!diff.includes(i)) return { x: t.x };
-        const more = (t.col === 'V' && target.voice !== 'be' ? [lex.base, lex.ing, lex.pp, lex.past] : POOL[t.col] || (i ? WHO : WHO.map(Cap))).filter(x => x !== t.x && x !== b[i].x);
-        return { x: t.x, opts: Mix([...new Set([t.x, b[i].x, ...Mix([...new Set(more)]).slice(0, 2)])]) };
+        const more = (t.col === 'V' && target.voice !== 'be' ? [lex.base, lex.ing, lex.pp, lex.past] : POOL[t.col] || (i ? WHO : WHO.map(capitalize))).filter(x => x !== t.x && x !== b[i].x);
+        return { x: t.x, opts: shuffle([...new Set([t.x, b[i].x, ...shuffle([...new Set(more)]).slice(0, 2)])]) };
     });
     return { kind: 'swap', from: { en: english(from), hu: hungarian(from) }, ask: hungarian(target), slots, end: target.op === 2 ? '?' : '.', good: english(target), count: diff.length, why: meaning(target), target };
 }
@@ -251,24 +249,24 @@ export function recognize(text, like) {
     return null;
 }
 export function makeTask(step) {
-    if (step.id === 'eqk') { const g = Rnd(EXCEPTIONS), r = Rnd(g.rows); return { kind: 'pick', ask: r[2], opts: Mix([{ en: r[1], good: true }, { en: r[0] }]), good: r[1], why: g.p }; }
+    if (step.id === 'eqk') { const g = randomItem(EXCEPTIONS), r = randomItem(g.rows); return { kind: 'pick', ask: r[2], opts: shuffle([{ en: r[1], good: true }, { en: r[0] }]), good: r[1], why: g.p }; }
     const { opts, start } = step.board, keys = Object.keys(opts);
-    const Any = () => { let s; do { s = { ...start }; keys.forEach(k => { s[k] = Rnd(opts[k]); }); } while (!valid(s)); return s; };
+    const Any = () => { let s; do { s = { ...start }; keys.forEach(k => { s[k] = randomItem(opts[k]); }); } while (!valid(s)); return s; };
     for (;;) {
-        const s = Any(), axis = Math.random() < 0.4 ? step.board.axis : Rnd(keys.filter(k => k !== 'v' || keys.length < 3));
+        const s = Any(), axis = Math.random() < 0.4 ? step.board.axis : randomItem(keys.filter(k => k !== 'v' || keys.length < 3));
         const rows = rowsOf(axis, opts, s).filter(r => r.o !== s[axis]);
         if (!rows.length) continue;
-        const target = Rnd(rows).s, good = english(target), used = new Set([good]);
+        const target = randomItem(rows).s, good = english(target), used = new Set([good]);
         if (Math.random() < 0.45) { const sw = SwapTask(s, target); if (sw) return sw; }
         if (Math.random() < 0.4 && good.split(' ').length > 3) {
             const words = tokens(target).map(t => t.x), extra = [];
-            for (const r of Mix([...rows, { s }])) for (const t of tokens(r.s)) if (extra.length < 2 && !words.some(w => w.toLowerCase() === t.x.toLowerCase()) && !extra.some(e => e.toLowerCase() === t.x.toLowerCase())) extra.push(t.x);
-            return { kind: 'order', ask: hungarian(target), words, tiles: Mix([...words, ...extra]).map(x => (WHO.includes(x.toLowerCase()) && x !== 'I' ? x.toLowerCase() : x)), end: target.op === 2 ? '?' : '.', good, why: meaning(target), target };
+            for (const r of shuffle([...rows, { s }])) for (const t of tokens(r.s)) if (extra.length < 2 && !words.some(w => w.toLowerCase() === t.x.toLowerCase()) && !extra.some(e => e.toLowerCase() === t.x.toLowerCase())) extra.push(t.x);
+            return { kind: 'order', ask: hungarian(target), words, tiles: shuffle([...words, ...extra]).map(x => (WHO.includes(x.toLowerCase()) && x !== 'I' ? x.toLowerCase() : x)), end: target.op === 2 ? '?' : '.', good, why: meaning(target), target };
         }
         const others = [];
         // rossz valaszok: mas helyes mondatok, igy meg lehet mondani, mit jelentenek
-        for (const k of Mix([axis, axis, ...keys.filter(x => x !== 'v')])) for (const r of Mix(rowsOf(k, opts, target))) { const en = english(r.s); if (others.length < 2 && !used.has(en) && hungarian(r.s) !== hungarian(target)) { used.add(en); others.push({ en, hu: hungarian(r.s) }); break; } }
+        for (const k of shuffle([axis, axis, ...keys.filter(x => x !== 'v')])) for (const r of shuffle(rowsOf(k, opts, target))) { const en = english(r.s); if (others.length < 2 && !used.has(en) && hungarian(r.s) !== hungarian(target)) { used.add(en); others.push({ en, hu: hungarian(r.s) }); break; } }
         if (!others.length) continue;
-        return { kind: 'pick', from: { en: english(s), hu: hungarian(s) }, swap: [AXES[axis].name, AXES[axis].label(s[axis], s), AXES[axis].label(target[axis], target)], ask: hungarian(target), opts: Mix([{ en: good, good: true }, ...others]), good, why: meaning(target), target };
+        return { kind: 'pick', from: { en: english(s), hu: hungarian(s) }, swap: [AXES[axis].name, AXES[axis].label(s[axis], s), AXES[axis].label(target[axis], target)], ask: hungarian(target), opts: shuffle([{ en: good, good: true }, ...others]), good, why: meaning(target), target };
     }
 }

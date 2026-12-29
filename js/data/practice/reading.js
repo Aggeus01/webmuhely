@@ -1,7 +1,7 @@
 // Vizsgagyakorlo: vizsgahosszu olvasasok (R), vegyes kerdesekkel (feleletvalasztos + igaz/hamis/nincs benne).
 import { R } from './build.js';
 
-const LC = 'LanguageCert', ECL = 'ECL', OR = 'Origó', BME = 'BME', CA = 'Cambridge';
+const LC = 'LanguageCert', ECL = 'ECL', OR = 'Origó', CA = 'Cambridge';
 const TF = ['True', 'False', 'Not given'];
 const T = 0, F = 1, NG = 2;
 

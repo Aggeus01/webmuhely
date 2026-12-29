@@ -74,4 +74,3 @@ export const REVIEW_DAYS = [7, 21, 60, 150]; // kesz lepes ismetlese ennyi nap m
 export const REVIEW_N = 10;
 
 export const stepById = (id) => STEPS.find(s => s.id === id);
-export const stepOfLesson = (lessonId) => STEPS.find(s => s.lesson === lessonId && !['ppc', 'cond2', 'all'].includes(s.id));
