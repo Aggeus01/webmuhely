@@ -71,7 +71,9 @@ js/                      a weboldal működése (részletesen lent)
 js/views/                képernyők: egy fájl = egy menüpont vagy oldal (#/utvonal)
 js/data/                 tananyag: könyvek, szavak, leckék, vizsgák; itt nincs működés, csak tartalom
 js/store/                mentés, betöltés, belépés témánként; tartalomjegyzéke a js/store.js
+js/settings/             az admin Beállítások oldalának dobozai
 js/escape/               a Szabadulószoba szobái
+js/blocks/               a Háztömb játék szabályai és kérdései
 lib/                     külső csomagok (Bootstrap, ikonok, Supabase); kézzel nem szerkesztjük
 css/                     kinézet; app.css a közös, a többi egy-egy témáé, londinium.css az arculat
 supabase/                adatbázis: schema.sql az alap, a többi .sql egy-egy funkcióé
@@ -99,6 +101,9 @@ sw.js                    net nélküli működés és értesítések
 | „Mit jelent?” szókártya, magyaros kiejtés | `wordpop.js`, `phonetic.js` |
 | Szavak időzített ismétlése | `srs.js` |
 | Napi pontok, napi terv, a diák célja | `activity.js`, `goal.js` |
+| Nyelvtan tanfolyam | `courseprogress.js` (haladás, szintlépés), képernyője: `views/course.js` |
+| Reels videók | `reelplayer.js` (lejátszó), képernyője: `views/reels.js` |
+| Admin beállítások | dobozonként egy fájl a `settings/` mappában, képernyője: `views/settings.js` |
 | 5 perces kör | `quickround.js`, képernyője: `views/quick.js` |
 | Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
 | Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |

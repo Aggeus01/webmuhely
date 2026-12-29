@@ -15,7 +15,7 @@ import { TABLES, walkOf, talkLine, sentence } from '../data/gramsum.js';
 import { NEXT } from '../data/gramsum_when.js';
 import { stepsHtml, dialsHtml, choiceHtml, judge } from './gramsum_tense.js';
 import { partsHtml, timeline } from './equation.js';
-import { unlockStep } from './course.js';
+import { unlockStep } from '../courseprogress.js';
 
 const TN = { past: 'múlt', pres: 'jelen', will: 'jövő' };
 const Rich = (s) => esc(s).replace(/\{([^}]*)\}/g, '<em lang="en">$1</em>');

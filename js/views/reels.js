@@ -5,7 +5,8 @@ import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { REELS } from '../data/reels.js';
 import { reelFromItem } from '../teachercontent.js';
-import { castVoices, say, stopVoice, voicesReady } from '../voice.js';
+import { reelPlayer, sceneHtml, propsFor } from '../reelplayer.js';
+import { stopVoice, voicesReady } from '../voice.js';
 import { logActivity } from '../activity.js';
 import { levelIndex } from '../modules.js';
 import { LEVELS } from '../data/content.js';
@@ -14,30 +15,7 @@ import { readJson, shuffle } from '../util.js';
 const SEEN = 'lp_reels_seen', LIKED = 'lp_reels_liked';
 const Load = k => readJson(k) || {};
 const Save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-const Wait = ms => new Promise(r => setTimeout(r, ms));
-const Who = n => n.replace(/_/g, ' ');
 const TYPE_HU = { drama: '🎭 Történet', mistakes: '🇭🇺 Magyar hibák', word: '💡 A nap szava', idiom: '🗣️ Kifejezés' };
-
-// a jelenet hatterehez kellekek: a helyszin emojija + kulcsszavak alapjan nehany targy
-const SCENE_PROPS = [
-    [/autó|car|showroom/i, ['🚗', '🚙', '💡', '🏷️']], [/kávé|café|cafe/i, ['☕', '🍰', '🪑', '🥐']], [/iroda|office|tárgyal|értekezlet|interjú/i, ['💼', '🖥️', '🪴', '📊']],
-    [/étterem|restaurant/i, ['🍷', '🕯️', '🍽️', '🥂']], [/otthon|home|ház|lakás/i, ['🛋️', '🖼️', '🪴', '📺']], [/bolt|shop|store/i, ['🛒', '🍎', '🥖', '🧾']],
-    [/iskola|school/i, ['📚', '✏️', '🎒', '🏫']], [/raktár|warehouse/i, ['📦', '📦', '🚚', '🏗️']], [/vonat|train/i, ['🚆', '🛤️', '🧳', '🕰️']],
-    [/taxi/i, ['🚕', '🏙️', '🚦', '🧳']], [/repül|osztály|felszáll|plane|flight/i, ['✈️', '☁️', '🧳', '🛫']], [/telefon|phone/i, ['📱', '☎️', '💬', '📞']],
-    [/folyosó|corridor/i, ['🚪', '🖼️', '💡', '🪴']], [/reggel|morning/i, ['🌅', '☀️', '🐦']], [/este|night|késő/i, ['🌙', '✨', '🌃']], [/nap később|szombat|hétfő|péntek/i, ['📅']],
-];
-const TYPE_PROPS = { mistakes: ['❌', '✅', '🇭🇺', '🇬🇧', '💬', '🤔'], word: ['💡', '📚', '✨', '🔤', '📝', '⭐'], idiom: ['🗣️', '💬', '😄', '✨', '🎯', '🧩'], drama: ['🎬', '✨', '🎭'] };
-const EMOJI = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu;
-function PropsFor(text, type) {
-    const out = [...(String(text || '').match(EMOJI) || [])];
-    for (const [re, em] of SCENE_PROPS) if (re.test(text || '')) out.push(...em);
-    for (const e of TYPE_PROPS[type] || []) if (out.length < 7) out.push(e);
-    return [...new Set(out)].slice(0, 8);
-}
-const SPOTS = [[6, 10, 84], [72, 6, 70], [38, 16, 56], [84, 36, 60], [14, 40, 50], [58, 30, 46], [28, 58, 40], [80, 60, 44]];
-function SceneHtml(props) {
-    return props.map((e, i) => { const [x, y, z] = SPOTS[i % SPOTS.length]; return `<span style="left:${x}%;top:${y}%;font-size:${z}px;animation-delay:-${(i * 1.7).toFixed(1)}s">${e}</span>`; }).join('');
-}
 
 let unlocked = false; // a bongeszo csak felhasznaloi erintes utan enged hangot
 
@@ -47,8 +25,8 @@ export async function viewReels(main, startId) {
     setAiContext('Reels: rövid tanító videók');
     const user = store.currentUser();
     await voicesReady();
-    let accent = localStorage.getItem('lp_accent') || 'GB';
-    let rate = Number(localStorage.getItem('lp_reel_rate')) || 0.9;
+    // a lejatszok menet kozben is innen olvassak a beallitast
+    const sound = { accent: localStorage.getItem('lp_accent') || 'GB', rate: Number(localStorage.getItem('lp_reel_rate')) || 0.9 };
     let filter = sessionStorage.getItem('lp_reel_lv') || 'auto';
     const seen = Load(SEEN), liked = Load(LIKED);
     // a tanarok altal irt reelek a kozos bankbol (jovahagyott, vagy a sajat)
@@ -88,119 +66,14 @@ export async function viewReels(main, startId) {
     Fit(); window.addEventListener('resize', Fit);
     document.body.classList.add('lp-reels-on');
 
-    // ---------- egy reel lejatszoja ----------
     const players = new Map();
-    function Player(sec, r) {
-        let steps = [], idx = 0, token = 0, paused = false, finished = false;
-        const cast = r.type === 'drama' ? castVoices(Object.fromEntries(Object.entries(r.cast).map(([k, v]) => [k, v.g])), accent) : null;
-        const stage = () => sec.querySelector('.lp-reel-stage');
-        const bar = () => sec.querySelector('.lp-reel-bar span');
-        const Say = (text, who) => say(text, { ...(cast && who ? cast[who] : {}), rate, accent });
-        // lepesek: fuggveny, ami kirajzol es kimond; a lepesek kozott lehet megallitani
-        const scene = () => sec.querySelector('.lp-reel-scene');
-        const Log = (who, text) => { const l = sec.querySelector('.lp-reel-log'); if (l) { l.insertAdjacentHTML('beforeend', `<div class="${who ? '' : 'narr'}">${who ? `<b>${esc(Who(who))}:</b> ` : ''}<span class="lp-en">${esc(text)}</span></div>`); l.scrollTop = l.scrollHeight; } };
-        steps.push(async () => { const l = sec.querySelector('.lp-reel-log'); if (l) l.innerHTML = ''; });
-        if (r.type === 'drama') {
-            const actors = Object.entries(r.cast).filter(([k]) => k !== 'Narrator');
-            const Cast = who => `<div class="lp-reel-cast">${actors.map(([k, c], i) => `<div class="${k === who ? 'on' : ''}" style="animation-delay:-${i * 0.7}s"><span>${c.e}</span><small>${esc(Who(k))}</small></div>`).join('')}</div>`;
-            for (const sc of r.scenes) {
-                steps.push(async () => {
-                    scene().innerHTML = SceneHtml(PropsFor(sc.set, 'drama'));
-                    stage().innerHTML = `<div class="lp-reel-set">${esc(sc.set)}</div><div class="lp-reel-gap"></div>${Cast('')}`;
-                    const l = sec.querySelector('.lp-reel-log'); if (l) l.insertAdjacentHTML('beforeend', `<div class="set">${esc(sc.set)}</div>`);
-                    await Wait(1300);
-                });
-                for (const [who, text] of sc.lines) steps.push(async () => {
-                    const narr = who === 'Narrator';
-                    stage().innerHTML = `<div class="lp-reel-cap">${esc(sc.set)}</div>
-                        ${narr ? `<div class="lp-reel-sub narr"><span class="lp-en">${esc(text)}</span></div><div class="lp-reel-gap"></div>` : `<div class="lp-reel-gap"></div><div class="lp-reel-bubble" style="--x:${(actors.findIndex(([k]) => k === who) + 0.5) / actors.length * 100}%"><b>${esc(Who(who))}</b><span class="lp-en">${esc(text)}</span></div>`}
-                        ${Cast(narr ? '' : who)}`;
-                    Log(narr ? '' : who, text);
-                    await Say(text, who); await Wait(250);
-                });
-            }
-            steps.push(async () => {
-                scene().innerHTML = SceneHtml(['🤯', '✨', '💥', '⭐', '🎬', '✨']);
-                stage().innerHTML = `<div class="lp-reel-gap"></div><div class="lp-reel-twist"><div class="lp-reel-twist-h">🤯 A csavar</div><span class="lp-en">${esc(r.twist)}</span></div><div class="lp-reel-gap"></div>`;
-                Log('', '🤯 ' + r.twist);
-                await Say(r.twist, 'Narrator'); await Wait(400);
-            });
-        } else if (r.type === 'mistakes') {
-            steps.push(async () => { stage().innerHTML = `<div class="lp-reel-set big">${esc(r.title)}</div>`; await Wait(1800); });
-            r.items.forEach(([bad, good, why], k) => steps.push(async () => {
-                stage().innerHTML = `<div class="lp-reel-num">${k + 1}/${r.items.length}</div><div class="lp-reel-bad">❌ <span class="lp-en">${esc(bad)}</span></div>`;
-                await Wait(1600);
-                stage().insertAdjacentHTML('beforeend', `<div class="lp-reel-good">✅ <span class="lp-en">${esc(good)}</span></div><div class="lp-reel-why">${esc(why)}</div>`);
-                Log('', `❌ ${bad}  →  ✅ ${good}`);
-                await Say(good); await Wait(1200);
-            }));
-        } else {
-            steps.push(async () => {
-                stage().innerHTML = `<div class="lp-reel-word"><div class="lp-reel-wtag">${r.type === 'word' ? 'A nap szava' : 'Kifejezés'}</div><div class="w lp-en">${esc(r.word)}</div>${r.ph ? `<div class="lp-phon">${esc(r.ph)}</div>` : ''}</div>`;
-                Log('', `${r.word} = ${r.hu}`);
-                await Say(r.word); await Wait(500);
-                await say(r.word, { rate: Math.max(0.6, rate - 0.25), accent }); await Wait(300);
-            });
-            steps.push(async () => { stage().querySelector('.lp-reel-word').insertAdjacentHTML('beforeend', `<div class="hu">= ${esc(r.hu)}</div>`); await Wait(1600); });
-            r.ex.forEach(x => steps.push(async () => {
-                const old = stage().querySelector('.lp-reel-ex'); if (old) old.remove();
-                stage().insertAdjacentHTML('beforeend', `<div class="lp-reel-ex lp-en">${esc(x)}</div>`);
-                Log('', x);
-                await Say(x); await Wait(700);
-            }));
-            if (r.note) steps.push(async () => { stage().insertAdjacentHTML('beforeend', `<div class="lp-reel-why">💡 ${esc(r.note)}</div>`); await Wait(2200); });
-        }
-        steps.push(async () => Quiz());
-
-        function Quiz() {
-            finished = true;
-            let q = r.quiz;
-            if (!q && r.type === 'mistakes') { const it = r.items[Math.floor(Math.random() * r.items.length)]; q = { q: 'Melyik a helyes?', o: [it[1], it[0].replace(/\s*\(=.*\)$/, '')], a: 0, en: true }; }
-            if (!q) { const others = shuffle(REELS.filter(x => (x.type === 'word' || x.type === 'idiom') && x.id !== r.id)).slice(0, 2).map(x => x.hu); q = { q: `Mit jelent: „${r.word}”?`, o: [r.hu, ...others], a: 0 }; }
-            const opts = shuffle(q.o.map((o, i) => ({ o, i })));
-            stage().innerHTML = `<div class="lp-reel-quiz"><div class="lp-reel-twist-h">❓ Gyors kérdés</div><div class="qq ${r.quiz || q.en ? 'lp-en' : ''}">${esc(q.q)}</div>
-                ${opts.map(x => `<button class="lp-reel-opt" data-o="${x.i}" data-noword><span>${esc(x.o)}</span></button>`).join('')}<div class="lp-reel-after"></div></div>`;
-            stage().querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => {
-                const right = Number(b.dataset.o) === q.a;
-                stage().querySelectorAll('[data-o]').forEach(x => { x.disabled = true; x.classList.add(Number(x.dataset.o) === q.a ? 'right' : (x === b ? 'wrong' : 'dim')); });
-                if (right) say(['Great!', 'Well done!', 'Correct!', 'Nice one!'][Math.floor(Math.random() * 4)], { accent, rate: 1 });
-                const vocab = String(r.vocab || '').split('\n').map(l => l.split('|')).filter(l => l[1]);
-                stage().querySelector('.lp-reel-after').innerHTML = `<div class="mt-2 fw-bold">${right ? '✓ Szuper!' : '✗ Majdnem!'}</div>
-                    ${vocab.length ? `<div class="lp-reel-vocab">${vocab.map(([e, h]) => `<span><b class="lp-en">${esc(e)}</b> ${esc(h)}</span>`).join('')}</div>` : ''}
-                    <button class="btn btn-light btn-sm mt-2" data-next><i class="fa-solid fa-arrow-down me-1"></i>Következő</button>`;
-                stage().querySelector('[data-next]').addEventListener('click', () => { const nx = sec.nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth' }); });
-                seen[r.id] = right ? 2 : 1; Save(SEEN, seen);
-                logActivity('reels', right ? 3 : 1);
-            }));
-        }
-
-        async function Run() {
-            const my = ++token;
-            while (idx < steps.length) {
-                if (my !== token || paused) return;
-                const n = idx;
-                bar().style.width = Math.round(n / steps.length * 100) + '%';
-                await steps[n]();
-                if (my !== token || paused) return;
-                idx = n + 1;
-            }
-            bar().style.width = '100%';
-        }
-        return {
-            start() { if (finished && idx >= steps.length) return; paused = false; Run(); Icon(); },
-            stop() { paused = true; token++; stopVoice(); Icon(); },
-            toggle() { if (paused) { this.start(); } else { this.stop(); } },
-            restart() { token++; stopVoice(); idx = 0; finished = false; paused = false; Run(); Icon(); },
-            get paused() { return paused; },
-        };
-        function Icon() { const b = sec.querySelector('[data-act=play] i'); if (b) b.className = `fa-solid ${paused ? 'fa-play' : 'fa-pause'}`; }
-    }
+    const NewPlayer = (sec, r) => reelPlayer(sec, r, sound, (right) => { seen[r.id] = right ? 2 : 1; Save(SEEN, seen); logActivity('reels', right ? 3 : 1); });
 
     function Draw(sec, r) {
         const g = r.bg || ['#343a40', '#111'];
         const vocab = String(r.vocab || '').split('\n').map(l => l.split('|')).filter(l => l[1]);
         sec.innerHTML = `<div class="lp-reel-box"><div class="lp-reel-in" style="background:linear-gradient(160deg,${g[0]},${g[1]})">
-            <div class="lp-reel-scene" aria-hidden="true">${SceneHtml(PropsFor(r.type === 'drama' ? (r.scenes[0] || {}).set : r.title || r.word, r.type))}</div>
+            <div class="lp-reel-scene" aria-hidden="true">${sceneHtml(propsFor(r.type === 'drama' ? (r.scenes[0] || {}).set : r.title || r.word, r.type))}</div>
             <div class="lp-reel-floor" aria-hidden="true"></div>
             <div class="lp-reel-bar"><span></span></div>
             <div class="lp-reel-head"><span class="lp-reel-type">${TYPE_HU[r.type]}</span> ${levelBadge(r.level)}</div>
@@ -210,8 +83,8 @@ export async function viewReels(main, startId) {
                 <button data-act="like" class="${liked[r.id] ? 'on' : ''}" title="Tetszik"><i class="fa-solid fa-heart"></i></button>
                 <button data-act="play" title="Szünet / lejátszás"><i class="fa-solid fa-pause"></i></button>
                 <button data-act="again" title="Újra"><i class="fa-solid fa-rotate-left"></i></button>
-                <button data-act="acc" title="Akcentus">${accent === 'US' ? '🇺🇸' : '🇬🇧'}</button>
-                <button data-act="rate" title="Sebesség"><small>${rate.toFixed(2).replace(/0$/, '')}×</small></button>
+                <button data-act="acc" title="Akcentus">${sound.accent === 'US' ? '🇺🇸' : '🇬🇧'}</button>
+                <button data-act="rate" title="Sebesség"><small>${sound.rate.toFixed(2).replace(/0$/, '')}×</small></button>
             </div>
             ${!unlocked ? '<button class="lp-reel-tap" data-act="unlock"><i class="fa-solid fa-play"></i><span>Koppints az indításhoz</span><small>Kapcsold be a hangot 🔊</small></button>' : ''}
         </div>
@@ -233,12 +106,12 @@ export async function viewReels(main, startId) {
             if (a === 'play') p.toggle();
             if (a === 'again') p.restart();
             if (a === 'like') { liked[r.id] = !liked[r.id]; Save(LIKED, liked); b.classList.toggle('on', !!liked[r.id]); if (liked[r.id]) toast('Elmentve a kedvencek közé ❤️'); }
-            if (a === 'acc') { accent = accent === 'US' ? 'GB' : 'US'; localStorage.setItem('lp_accent', accent); feed.querySelectorAll('[data-act=acc]').forEach(x => { x.textContent = accent === 'US' ? '🇺🇸' : '🇬🇧'; }); Rebuild(sec, r); }
-            if (a === 'rate') { const rs = [0.75, 0.9, 1.0, 1.1]; rate = rs[(rs.indexOf(rate) + 1) % rs.length] || 0.9; localStorage.setItem('lp_reel_rate', rate); feed.querySelectorAll('[data-act=rate] small').forEach(x => { x.textContent = rate.toFixed(2).replace(/0$/, '') + '×'; }); Rebuild(sec, r); }
+            if (a === 'acc') { sound.accent = sound.accent === 'US' ? 'GB' : 'US'; localStorage.setItem('lp_accent', sound.accent); feed.querySelectorAll('[data-act=acc]').forEach(x => { x.textContent = sound.accent === 'US' ? '🇺🇸' : '🇬🇧'; }); Rebuild(sec, r); }
+            if (a === 'rate') { const rs = [0.75, 0.9, 1.0, 1.1]; sound.rate = rs[(rs.indexOf(sound.rate) + 1) % rs.length] || 0.9; localStorage.setItem('lp_reel_rate', sound.rate); feed.querySelectorAll('[data-act=rate] small').forEach(x => { x.textContent = sound.rate.toFixed(2).replace(/0$/, '') + '×'; }); Rebuild(sec, r); }
         });
-        players.set(sec, Player(sec, r));
+        players.set(sec, NewPlayer(sec, r));
     }
-    function Rebuild(sec, r) { const p = players.get(sec); p.stop(); players.set(sec, Player(sec, r)); players.get(sec).restart(); }
+    function Rebuild(sec, r) { const p = players.get(sec); p.stop(); players.set(sec, NewPlayer(sec, r)); players.get(sec).restart(); }
 
     // lusta kirajzolas + automatikus lejatszas, amikor a reel kepernyore er
     let active = null;
