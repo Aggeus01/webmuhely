@@ -70,6 +70,7 @@ js/                      a weboldal működése (részletesen lent)
 js/views/                képernyők: egy fájl = egy menüpont vagy oldal (#/utvonal)
 js/data/                 tananyag: könyvek, szavak, leckék, vizsgák; itt nincs működés, csak tartalom
 js/escape/               a Szabadulószoba szobái
+lib/                     külső csomagok (Bootstrap, ikonok, Supabase); kézzel nem szerkesztjük
 css/                     kinézet; app.css a közös, a többi egy-egy funkcióé, londinium.css az arculat
 supabase/                adatbázis: schema.sql az alap, a többi .sql egy-egy funkcióé
 supabase/functions/      a szerveren futó programok: ai, emlekezteto, ugyfelszolgalat, weekly-report
