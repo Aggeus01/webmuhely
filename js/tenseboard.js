@@ -40,12 +40,12 @@ function tenseRows(walk) {
 // ---------- a tobbi ful: egy resz mondatai balrol egymas alatt, folottuk halvanyan az, amibol keszultek ----------
 function partRows(walk, parts) {
     return walk.map(({ cell }, i) => {
-        const part = parts.find(p => i <= p.to), count = part.to - part.from + 1, step = Math.min(118, 390 / Math.max(1, count - 1));
+        const part = parts.find(p => i <= p.to), count = part.to - part.from + 1, step = Math.min(116, 384 / Math.max(1, count - 1));
         const words = cell.parts.map(p => ({ word: p.x, fresh: p.on }));
         const full = words.reduce((sum, w) => sum + widthOf(w.word), 0) + (words.length - 1) * GAP * 2.6, size = Math.min(TEXT, TEXT * (BOARD.w - 110) / full);
         let x = BOARD.x + 50;
         return {
-            y: 98 + (i - part.from) * step, size, from: cell.from,
+            y: 114 + (i - part.from) * step, size, from: cell.from,
             pieces: words.map(({ word, fresh }) => { const wide = widthOf(word, size), at = x + wide / 2, plus = x - GAP * 1.3; x += wide + GAP * 2.6; return { word, fresh, x: at, plus }; }),
         };
     });
@@ -79,7 +79,7 @@ export function createTenseBoard(el, { walk, parts, tenses }) {
     // a sorok kirajzolasa: a sajat betutipus megerkezese utan ujra, mert akkor mas szelesek a szavak
     function Layout() {
         rows = tenses ? tenseRows(walk) : partRows(walk, parts);
-        sheet.innerHTML = rows.map(row => `<g text-anchor="middle" font-size="${row.size}">${row.pieces.map((p, n) => `<g opacity="0">${n ? `<text x="${p.plus}" y="${row.y}" fill="${SOFT}" font-size="${row.size * 0.8}">+</text>` : row.from ? `<text x="${BOARD.x + 50}" y="${row.y - 50}" text-anchor="start" font-size="28" font-weight="600" fill="${SOFT}">${row.from}</text>` : ''}
+        sheet.innerHTML = rows.map(row => `<g text-anchor="middle" font-size="${row.size}">${row.pieces.map((p, n) => `<g opacity="0">${n ? `<text x="${p.plus}" y="${row.y}" fill="${SOFT}" font-size="${row.size * 0.8}">+</text>` : row.from ? `<text x="${BOARD.x + 50}" y="${row.y - 57}" text-anchor="start" font-size="26" font-weight="600" fill="${SOFT}">${row.from}</text>` : ''}
             <text x="${p.x}" y="${row.y}" fill="${p.fresh ? NEW : INK}">${p.word}</text></g>`).join('')}</g>`).join('');
         lines = [...sheet.children].map(g => [...g.children]);
         Earlier();

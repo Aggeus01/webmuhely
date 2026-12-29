@@ -162,7 +162,7 @@
     .gs.big:not(.practising) .gs-tb { position: relative; overflow-y: auto; min-height: 0; padding-top: 0; } .gs.big:not(.practising) .gs-tabs { position: sticky; top: 0; z-index: 1; background: #fafbfc; padding: 12px 0 8px; margin-bottom: 4px; }
     .gs.big .gs-tabs { gap: 4px; } .gs.big .gs-tabs button { min-height: 40px; padding: 2px; font-size: 14.5px; line-height: 1.2; } .gs.big .gs-tabs small { font-size: 12.5px; }
     .gs.big:not(.practising) :is(.gs-st, .gs-all, .gs-c, .gs-cap, .gs-x, .gs-rec) { grid-column: 2; } .gs.big:not(.practising) .gs-c { grid-row: 3; } .gs.big .gs-x { grid-row: 5; } .gs.big .gs-rec { grid-row: 6; }
-    .gs.big .gs-x { display: flex; flex-wrap: wrap; align-items: end; gap: 0 16px; } .gs.big .gs-test { flex: 1; margin: 8px 0 0; } .gs.big .gs-test > div { grid-template-columns: 1fr 1fr; } .gs.big .gs-x { padding: 2px 12px 4px; margin-top: 6px; } .gs.big .gs-cap { margin-top: 6px; } .gs.big .gs-x .gs-go { margin-bottom: 6px; }
+    .gs.big .gs-x { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; } .gs.big .gs-test { display: contents; } .gs.big .gs-test > p { grid-column: 1 / -1; margin: 6px 0; } .gs.big .gs-test > div { grid-template-columns: 1fr 1fr; } .gs.big .gs-x { padding: 2px 12px 4px; margin-top: 6px; } .gs.big .gs-cap { margin-top: 6px; } .gs.big .gs-x .gs-go { grid-area: 2 / 2; flex-wrap: nowrap; } .gs.big .gs-x .gs-go .btn { height: 100%; }
 }
 /* minden szoveg feher lapon all, ne a rajzos hatteren */
 .gs :is(.gs-t, .gs-x, .gs-cap:not(:empty)) { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
