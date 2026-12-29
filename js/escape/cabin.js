@@ -28,6 +28,7 @@ export default buildRoom({
     start: 'Brrr! It is very cold in the cabin. There is a note on the bed.',
     intro: 'You are in the mountains. It is snowing and the wind is very strong. You find a small cabin and go in. But now there is a lot of snow behind the door, and you can’t open it!',
     words: ['snow', 'cold', 'warm', 'wind', 'gloves', 'scarf', 'boots', 'wood', 'fire', 'to wear', 'turn on|bekapcsol', 'helicopter'],
+    vocab: 'emma|Emma (név)|EMÖ\n',
     items: { matches: ['matches', 'fuse', '#c0392b', 'A box of matches. You can make a fire!'] },
     notes: {
         note: { who: 'Emma', lines: ['Welcome to my cabin!', 'Are you cold? There are some clothes next to the door.', 'Put on five warm things. Then make a fire.', 'Don’t go out! It is dangerous.', 'Emma, mountain rescue'] },

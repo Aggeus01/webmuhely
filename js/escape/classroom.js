@@ -27,6 +27,7 @@ export default buildRoom({
     start: 'The classroom is empty. There are some sentences on the blackboard.',
     intro: 'You are in the classroom, and you are very tired. You close your eyes for one minute… and now everybody is at home! The door is locked. But Miss Green always leaves a message.',
     words: ['classroom', 'blackboard', 'timetable', 'subject', 'pupil', 'behind', 'in front of|előtt', 'arm', 'leg', 'head', 'question', 'lesson'],
+    vocab: 'ben|Ben (név)|BEN\nanna|Anna (név)|ENÖ\nkate|Kate (név)|KÉJT\ndavid|David (név)|DÉJVID\nshoe|cipő|SÚ\n',
     items: { chalk: ['chalk', 'battery', '#e9e6da', 'A piece of white chalk.'], bell: ['bell', 'gem', '#e8b64c', 'The school bell. Ring, ring!'] },
     notes: {
         days: { who: 'Miss Green', cls: 'glow', lines: ['Well done! Your English is good.', 'Now find your locker.', 'It is the day with Music and Sport, but without Maths.'] },

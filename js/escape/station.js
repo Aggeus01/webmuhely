@@ -17,14 +17,14 @@ const scene = () => `<svg class="esc-svg" viewBox="0 0 1200 700">${P.backdrop({ 
     ${hot('clock', 'clock', P.clock(790, 262, 34, 12, 0, '#4a5a86'))}
     ${hot('lockers', 'crew lockers', ['1', '2', '3', '4'].map((n, i) => box(886 + (i % 2) * 74, 250 + Math.floor(i / 2) * 142, 70, 136, ['#c0392b', '#3a6ea5', '#f0c25a', '#3c8d5a'][i], 5) + words(921 + (i % 2) * 74, 290 + Math.floor(i / 2) * 142, 24, '#fff', n) + box(906 + (i % 2) * 74, 340 + Math.floor(i / 2) * 142, 30, 7, 'rgba(0,0,0,.4)', 3)).join(''))}
     ${hot('suit', 'spacesuit', `<g transform="translate(1110 540) scale(1.05)">${suit}</g>`)}
-    ${hot('rules', 'safety rules', P.board(420, 290, 130, 130, 5, { title: 'SAFETY', size: 18, ink: '#a3202f' }))}</svg>`;
+    ${hot('rules', 'safety rules', P.board(404, 290, 124, 130, 5, { title: 'SAFETY', size: 18, ink: '#a3202f' }))}</svg>`;
 
 export default buildRoom({
     scene, voices: { Orion: 'm', Earth: 'f' }, rate: .92, ending: P.portrait(ASTRO, '#26316b'),
     start: 'A robot is lying in wait for you: “Stop! Your face is not in my system.”',
     intro: 'You have been asleep in your cabin for sixteen hours. While you were sleeping, the rest of the crew went back to Earth. They must have forgotten you! There is one capsule left, but the robot thinks that you are an alien.',
     words: ['space station|űrállomás', 'crew', 'astronaut', 'alien', 'oxygen', 'gravity', 'to breathe', 'to be cleaned|megtisztítják', 'must be|biztosan az', 'can’t be|nem lehet az', 'to launch', 'to look forward to|alig várja'],
-    vocab: 'station|állomás|SZTÉJSN\norion|Orion (név)|ÖRÁJEN\ncapsule|kapszula, űrkabin|KEPSZJÚL\nalien|földönkívüli|ÉJLIEN\nspacesuit|űrruha|SZPÉJSZSZÚT\nlaunch|indít, kilő; indítás|LÓNCS\n',
+    vocab: 'station|állomás|SZTÉJSN\norion|Orion (név)|ÖRÁJEN\ncapsule|kapszula, űrkabin|KEPSZJÚL\nalien|földönkívüli|ÉJLIEN\nspacesuit|űrruha|SZPÉJSZSZÚT\nlaunch|indít, kilő; indítás|LÓNCS\nglove|kesztyű|GLAV\nyuki|Yuki (név)|JUKI\ntokyo|Tokió|TÓUKIÓU\nmarco|Marco (név)|MÁRKÓU\nellen|Ellen (név)|ELÖN\nsuit|space suit: űrruha; öltöny|SZÚT\n',
     items: { card: ['crew card', 'card', '#3c8d5a', 'Your crew card. Now you are officially human.'], glove: ['glove', 'glove', '#e6e6e0', 'The left glove of the spacesuit. You can’t go without it!'] },
     notes: {
         orion: { who: 'Orion', cls: 'glow', lines: ['OK, HUMAN. YOU ARE PROBABLY NOT AN ALIEN.', 'BUT YOU NEED YOUR CREW CARD. IT IS IN YOUR LOCKER.', 'THE LOCKERS WON’T OPEN UNTIL THE WATER REPORT IS FINISHED.'] },

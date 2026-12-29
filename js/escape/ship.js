@@ -25,6 +25,7 @@ export default buildRoom({
     start: 'You are on an old ship. A parrot is looking at you.',
     intro: 'You wake up in a small room. The floor is moving. You can hear the sea… You are on a ship! The captain isn’t here, but his parrot can talk.',
     words: ['ship', 'captain', 'parrot', 'map', 'island', 'treasure', 'turn left|fordulj balra', 'turn right|fordulj jobbra', 'north', 'south', 'first', 'third'],
+    vocab: 'polly|Polly (név)|POLI\nsam|Sam (név)|SZEM\npip|Pip (név)|PIP\n',
     items: { map: ['map', 'paper', '#f3dfae', 'A map of an island. Put it on the table!'], key: ['gold key', 'key', '#e8b64c', 'A gold key. It opens the door!'] },
     notes: {
         polly: { who: 'Polly', lines: ['My name is Polly. Nice to meet you!', 'There are five barrels.', 'The captain’s map is in the third barrel. It isn’t in the blue barrel!'] },

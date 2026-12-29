@@ -27,6 +27,7 @@ export default buildRoom({
     start: 'The shop is dark. The toys are looking at you!',
     intro: 'It is night. The toy shop is closed, and you are in it! But the toys are not sleeping. They can help you.',
     words: ['toy', 'teddy bear|játékmackó', 'robot', 'ball', 'doll', 'between', 'next to|mellett', 'battery', 'kitchen', 'bedroom', 'cheap', 'expensive'],
+    vocab: 'barney|Barney (név)|BÁRNI\nteddy|teddy (bear): játékmackó|TEDI\nwagon|vagon|VEGÖN\nwagons|vagonok|VEGÖNZ\ntom|Tom (név)|TOM\n',
     items: {
         battery: ['battery', 'battery', '#2f7d5b', 'A battery. Who needs it?'],
         coin: ['coins', 'coin', '#e8b64c', 'You have got four pounds.'],

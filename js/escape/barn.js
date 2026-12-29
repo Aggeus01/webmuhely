@@ -29,6 +29,7 @@ export default buildRoom({
     start: 'You are in an old barn with a lot of animals. The door is shut.',
     intro: 'It is a windy morning on the farm. You go into the barn and… bang! The door shuts behind you. Farmer Joe is at the market. The animals are hungry!',
     words: ['farmer', 'cow', 'hen', 'dog', 'egg', 'corn', 'grass', 'meat', 'hungry', 'to feed', 'market', 'breakfast'],
+    vocab: 'joe|Joe (név)|DZSÓU\nrex|Rex (név)|REKSZ\n',
     items: { bone: ['bone', 'bone', '#f1e6cf', 'A big bone. Who likes bones?'], key: ['barn key', 'key', '#c98a1b', 'The big key to the barn door!'] },
     notes: {
         note: { who: 'Joe', lines: ['Dear helper,', 'I am at the market. Please feed the animals!', 'The cow eats dry grass. She doesn’t like corn.', 'The hens love corn.', 'Rex, the dog, doesn’t eat grass or corn. He eats meat.', 'Farmer Joe'] },

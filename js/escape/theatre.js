@@ -22,7 +22,7 @@ export default buildRoom({
     start: '“Boo!” says somebody behind you. “Oh, I’m so bad at this.”',
     intro: 'The show finished an hour ago, but you went back for your umbrella. Now the stage door won’t open, and it has become very cold. A ghost in a top hat is looking at you. He doesn’t seem dangerous. In fact, he looks rather lonely.',
     words: ['ghost', 'theatre', 'stage', 'curtain', 'lonely', 'jealous', 'used to|régen (rendszeresen) …', 'to pretend', 'neither|egyik sem', 'to forgive', 'luggage', 'audience'],
-    vocab: 'stage|színpad|SZTÉJDZS\nplay|színdarab; játszik|PLÉJ\nboo|hú! (ijesztés)|BÚ\nedgar|Edgar (név)|EDGER\nclara|Clara (név)|KLERÖ\n',
+    vocab: 'stage|színpad|SZTÉJDZS\nplay|színdarab; játszik|PLÉJ\nboo|hú! (ijesztés)|BÚ\nedgar|Edgar (név)|EDGER\nclara|Clara (név)|KLERÖ\ntravellers|utazók|TREVÖLÖRZ\nvictor|Victor (név)|VIKTÖR\npianist|zongorista|PIÖNISZT\nb-a-g-g-a-g-e|a baggage (poggyász) betűzve|BEGIDZS\n',
     items: { key: ['trunk key', 'key', '#c98a1b', 'A small key with a letter E on it.'], ring: ['ring', 'gem', '#e8b64c', 'A gold ring. “For Clara, from E.”'] },
     notes: {
         edgar: { who: 'Edgar', lines: ['Allow me to introduce myself: Edgar Finch, actor. I died in 1911.', 'I can’t leave this theatre until I know the truth.', 'The woman I loved disappeared on the night of our last show.', 'I used to play the piano for her. Play our word, and you’ll get my key!'] },

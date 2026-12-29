@@ -27,7 +27,7 @@ export default buildRoom({
     start: 'The engine has stopped. A red light is flashing on the control panel.',
     intro: 'You are the only visitor on an old submarine. A few minutes ago you were taking photos in this room. Then there was a loud bang, the hatch closed, and the submarine started to sink. The crew are on the other side!',
     words: ['submarine', 'crew', 'pump', 'pressure', 'to sink', 'leak', 'surface', 'depth', 'as soon as|amint', 'until', 'to repair', 'hatch|fedélzeti ajtó, nyílás'],
-    vocab: 'hatch|fedélzeti ajtó, nyílás|HECS\nleak|szivárgás; szivárog|LÍK\nsink|süllyed|SZINK\nbang|durranás|BENG\n',
+    vocab: 'hatch|fedélzeti ajtó, nyílás|HECS\nleak|szivárgás; szivárog|LÍK\nsink|süllyed|SZINK\nbang|durranás|BENG\nsurface|felszín; felszínre jön|SZÖRFISZ\nvisitor|látogató|VIZITÖR\nvalve|szelep|VELV\nsteer|kormányoz|SZTIÖR\nperiscope|periszkóp|PERISZKÓUP\n',
     items: { tape: ['strong tape', 'tape', '#c9d1d8', 'Waterproof tape. It can stop a leak for a few hours.'], spanner: ['spanner', 'tool', '#c0392b', 'A big red spanner. You can turn a valve with it.'] },
     notes: {
         captain: { who: 'Captain', lines: ['This is Captain Reed. Can anybody hear me?', 'We have hit something, and one of the pipes has started to leak.', 'Nobody has been hurt, but we can’t open the hatch from our side.', 'You will have to repair the pipe yourself. I’ll tell you how.', 'First of all, look at the control panel. Don’t touch the engine yet!'] },

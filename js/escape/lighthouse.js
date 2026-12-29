@@ -25,7 +25,7 @@ export default buildRoom({
     start: 'You can hear the wind and the sea. The big lamp isn’t working!',
     intro: 'You came to visit old Tom, the lighthouse keeper. But Tom isn’t here, and the wind shut the heavy door behind you. A storm is coming… and there is a ship on the sea. It can’t see the rocks without the light!',
     words: ['lighthouse', 'storm', 'ship', 'rock', 'to save', 'stairs', 'light', 'fuse|biztosíték', 'to clean', 'between', 'dangerous', 'safe|biztonságos'],
-    vocab: 'safe|biztonságos|SZÉJF\nlight|fény; lámpa|LÁJT\nkeeper|őr (toronyé)|KÍPÖR\n',
+    vocab: 'safe|biztonságos|SZÉJF\nlight|fény; lámpa|LÁJT\nkeeper|őr (toronyé)|KÍPÖR\ntom|Tom (név)|TOM\naurora|Aurora (a hajó neve)|ÓRÓRÖ\n',
     items: { fuse: ['fuse', 'fuse', '#c98a1b', 'A new fuse for the big lamp.'], cloth: ['cloth', 'paper', '#5b9bc9', 'A clean cloth. You can clean glass with it.'] },
     notes: {
         log: { who: 'Keeper', cls: 'diary', lines: ['15 May', 'My grandfather built this lighthouse a long time ago.', 'He started in nineteen oh five and finished three years later.', 'He put the year on the door of the blue cupboard, but not the year when he started!'] },

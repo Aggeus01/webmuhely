@@ -27,6 +27,7 @@ export default buildRoom({
     start: 'You are in a circus wagon. The music has just stopped outside.',
     intro: 'You only wanted to look at the magician’s wagon. But the door closed behind you, and the circus is going to leave in one hour! The Great Zoro always disappears from his wagon. How does he do it?',
     words: ['circus', 'wagon', 'magician', 'clown', 'costume', 'the tallest|a legmagasabb', 'the strongest|a legerősebb', 'to disappear', 'trick', 'monkey', 'before', 'after'],
+    vocab: 'wagon|lakókocsi, kocsi|VEGÖN\nzoro|Zoro (név)|ZÓRÓU\nboris|Boris (név)|BORISZ\nlola|Lola (név)|LÓULÖ\ncoco|Coco (név)|KÓUKÓU\nmina|Mina (név)|MÍNÖ\nsmaller|kisebb|SZMÓLÖR\nshorter|alacsonyabb, rövidebb|SÓRTÖR\nstrongest|legerősebb|SZTRONGÖSZT\ntallest|legmagasabb|TÓLÖSZT\npuff|puff!|PAF\n',
     items: { banana: ['banana', 'food', '#f0c25a', 'A yellow banana. Somebody here wants it!'], ball: ['silver ball', 'gem', '#c9d1d8', 'A small silver ball. It goes into the magic book.'] },
     notes: {
         poster: { who: 'Zoro', lines: ['TONIGHT AT THE CIRCUS', 'The clowns open the show.', 'The lions come after the clowns.', 'The Great Zoro is the last.', 'The dancing horses come before Zoro, but after the lions.'] },

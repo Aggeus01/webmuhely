@@ -26,7 +26,7 @@ export default buildRoom({
     start: 'The museum is quiet. A dinosaur is looking at you. It has no tail!',
     intro: 'You sat down behind the big dinosaur for five minutes… and you fell asleep. Now the museum is closed. The guard isn’t here, and the gate has a very strange lock. It only opens when the skeleton is complete!',
     words: ['dinosaur', 'skeleton', 'bone', 'tail', 'the biggest|a legnagyobb', 'the heaviest|a legnehezebb', 'million', 'plant', 'to lay|(tojást) rak', 'egg', 'to die', 'museum'],
-    vocab: 'gate|kapu|GÉJT\nplant|növény|PLÁNT\nplants|növények|PLÁNTSZ\ncase|vitrin; eset|KÉJSZ\nlay|(tojást) rak|LÉJ\nlaid|(tojást) rakott|LÉJD\n',
+    vocab: 'gate|kapu|GÉJT\nplant|növény|PLÁNT\nplants|növények|PLÁNTSZ\ncase|vitrin; eset|KÉJSZ\nlay|(tojást) rak|LÉJ\nlaid|(tojást) rakott|LÉJD\ngus|Gus (név)|GASZ\ndiplodocus|diplodocus (növényevő dinoszaurusz)|DIPLODÖKÖSZ\nraptor|raptor (ragadozó dinoszaurusz)|REPTÖR\nrex|T. rex: a zsarnokgyík|REKSZ\nstegosaurus|stegosaurus (hátlemezes dinoszaurusz)|SZTEGÖSZÓRÖSZ\nmary|Mary (név)|MERI\nmantell|Mantell (név)|MENTEL\nmegalosaurus|megalosaurus (dinoszaurusz)|MEGÖLÖSZÓRÖSZ\npteranodon|pteranodon (repülő őshüllő)|TERENÖDON\ntriceratops|triceratops (háromszarvú dinoszaurusz)|TRÁJSZERÖTOPSZ\n',
     items: { bone: ['tail bone', 'bone', '#e0cfa4', 'The last bone of the tail!'] },
     notes: {
         guard: { who: 'Guard', lines: ['Hello, this is Gus, the night guard.', 'I am at the doctor’s. A bone fell on my foot!', 'The missing bone is in the glass case. The code is a year.', 'Do the information boards first. Somebody mixed them up!'] },

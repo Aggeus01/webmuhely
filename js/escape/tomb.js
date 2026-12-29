@@ -28,7 +28,7 @@ export default buildRoom({
     start: 'Stones have closed the way behind you. There are strange signs on the wall.',
     intro: 'You were on a tour of the pyramids when the ground suddenly shook. Your guide got out, but you didn’t. Now you are in a room that hasn’t been opened for three thousand years. Somebody left instructions here, and they were meant for you!',
     words: ['tomb|sír, síremlék', 'pharaoh|fáraó', 'pyramid', 'priest', 'statue', 'footsteps|lépések, lábnyomok', 'to bury', 'had already died|már korábban meghalt', 'as heavy as|olyan nehéz, mint', 'feather', 'gold', 'greedy'],
-    vocab: 'tomb|sír, síremlék|TÚM\npharaoh|fáraó|FEERÓU\nsarcophagus|szarkofág|SZÁRKOFEGESZ\nscales|mérleg|SZKÉJLZ\ngreedy|kapzsi|GRÍDI\nbury|eltemet|BERI\nburied|eltemetett|BERID\n',
+    vocab: 'tomb|sír, síremlék|TÚM\npharaoh|fáraó|FEERÓU\nsarcophagus|szarkofág|SZÁRKOFEGESZ\nscales|mérleg|SZKÉJLZ\ngreedy|kapzsi|GRÍDI\nbury|eltemet|BERI\nburied|eltemetett|BERID\nhapu|Hapu (név)|HAPU\nnile|a Nílus|NÁJL\n',
     items: { feather: ['golden feather', 'feather', '#e8b64c', 'A feather made of gold. It looks light, but it isn’t.'], eye: ['blue stone', 'gem', '#3a6ea5', 'A blue stone. It looks like an eye.'] },
     notes: {
         first: { who: 'Priest', lines: ['Welcome, traveller. I am Hapu, the priest who built this room.', 'Good people can leave. Greedy people stay here for ever.', 'Speak to the statue. She only asks one question.'] },

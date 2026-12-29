@@ -24,7 +24,7 @@ export default buildRoom({
     start: 'All the people have gone home. Only the loudspeaker is talking.',
     intro: 'You were looking for some nice cheese, and you didn’t hear the message: “We are closing!” Now it is midnight. The doors are locked, and a security robot called Max is watching you.',
     words: ['customer', 'shopping list|bevásárlólista', 'a loaf of bread|egy kenyér, egy vekni', 'a bar of chocolate|egy tábla csokoládé', 'a packet of crisps|egy zacskó csipsz', 'cheap', 'to pay', 'receipt', 'change|visszajáró', 'frozen', 'how much|mennyi (nem számolható)', 'how many|hány (számolható)'],
-    vocab: 'change|visszajáró pénz; változik|CSÉJNDZS\nbar|tábla (csokié); rúd|BÁR\n',
+    vocab: 'change|visszajáró pénz; változik|CSÉJNDZS\nbar|tábla (csokié); rúd|BÁR\nmax|Max (név)|MEKSZ\n',
     items: { card: ['staff card', 'card', '#3a6ea5', 'A staff card. You can open the freezer with it.'], receipt: ['receipt', 'paper', '#fff', 'The receipt for your shopping. Robots love receipts.'] },
     notes: {
         voice: { who: 'Voice', lines: ['Dear customer, the shop is closed.', 'If you are still here, you must finish your shopping.', 'You can’t leave without a receipt!', 'The shopping list is on the floor.'] },

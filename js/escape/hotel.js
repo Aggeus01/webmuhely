@@ -23,6 +23,7 @@ export default buildRoom({
     start: 'You are in a hotel room. The door has no handle on this side.',
     intro: 'You arrived at the Hotel Mirador late last night. You were so tired that you didn’t look at the number on your door. This morning you wake up in room 13. But this hotel doesn’t have a room 13!',
     words: ['guest', 'reception', 'key card|kulcskártya', 'suitcase', 'heavy', 'heavier than|nehezebb, mint', 'to arrive', 'wardrobe', 'mirror', 'handle', 'left', 'upside down|fejjel lefelé'],
+    vocab: 'mirador|Mirador (a szálloda neve)|MIRÖDOR\ncola|kóla|KÓULÖ\n',
     items: { coins: ['five pounds', 'coin', '#e8b64c', 'Five pounds, in coins.'], handle: ['door handle', 'tool', '#c98a1b', 'A door handle. You know where it goes!'] },
     notes: {
         card: { who: 'Reception', lines: ['Hotel Mirador: information for our guests', 'Breakfast is from 7 to 10.', 'We do not have a room 13. If you are in it, please don’t worry.', 'The last guest of room 13 forgot a green diary. It is on the bed.'] },

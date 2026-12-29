@@ -308,6 +308,7 @@ export async function lookupWordFull(raw) {
     if (near && !near.base) return near;
     const w = String(raw || '').toLowerCase().replace(/’/g, "'").replace(/[^a-z' -]/g, '').replace(/\s+/g, ' ').trim();
     if (!/^[a-z]/.test(w)) return near;
+    if (LOCAL.has(w)) return LOCAL.get(w); // kotojeles szo (twenty-one)
     const map = await Shard(w[0]);
     if (map.has(w)) return map.get(w);
     if (near) return near;
