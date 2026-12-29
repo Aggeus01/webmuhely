@@ -70,7 +70,7 @@ export function buildStep({ box, paper, type, done }) {
             b.classList.add('good');
             Paper(k + 1);
             const s = rows[k][0] && sentenceById(rows[k][0]);
-            status.innerHTML = `<p class="lk-yes">${esc(s ? s.why : who.why)}${s ? grammarLink(s) : ''}</p><button type="button" class="btn btn-lp lk-next">${k + 1 < rows.length ? 'Következő mondat' : 'Kész a levél, leírom'}</button>`;
+            status.innerHTML = `<p class="lk-yes">${esc(s ? s.why : who.why)}${s ? grammarLink(s) : ''}</p><button type="button" class="btn btn-lp lk-next">${k + 1 < rows.length ? 'Következő mondat' : 'Kész a levél, összekötöm'}</button>`;
             const next = status.querySelector('.lk-next');
             next.focus({ preventScroll: true });
             next.onclick = (ev) => { ev.stopPropagation(); if (++k < rows.length) Ask(); else { box.onclick = null; done(); } };
@@ -208,7 +208,7 @@ function earnsOf(type) {
     const tone = `${who.hello.slice(0, -1)} és ${who.bye.slice(0, -1)}${type.who === 'friend' ? ', laza hang, rövidítésekkel.' : ', rövidítés nélkül.'}`;
     const range = `A vázban ott van: ${tags.join(', ')}. Szenvedőből lehet több is, műveltetés csak akkor kell, ha magától belefér.`;
     return { task: TASK, content: TASK, comm: TASK, ca: tone, style: tone, register: tone, grammar: range, formal: range, lang: range,
-        org: 'Miért írok, a részletek, és amit kérek vagy javaslok: három bekezdés, ebben a sorrendben.',
+        org: 'Miért írok, a részletek, és amit kérek vagy javaslok: három bekezdés, ebben a sorrendben. Három vagy négy mondatot köss is össze.',
         vocab: 'A cserélt szavakat a feladatból vedd, és ne ismételd ugyanazt.',
         written: 'A végén olvasd át: bekezdések, vesszők, helyesírás.' };
 }

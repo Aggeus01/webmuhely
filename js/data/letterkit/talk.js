@@ -7,6 +7,7 @@ import { QUESTIONS } from './slips.js';
 import { WALKS } from './walks.js';
 import { SOURCE, OWN, DECIDE } from './source.js';
 import { DECIDE_LINES } from './decide.js';
+import { CONNECT_LINES } from './connect.js';
 import { talkLines } from './lines.js';
 import { capitalize } from '../../util.js';
 export { talkLines };
@@ -132,4 +133,4 @@ export const INTRO = [
     { h: 'És honnan lesz elég szavam?', links: [['Szókirakó', '#/letters'], ['Háztömb', '#/blocks'], ['Szófutár', '#/runner']], say: ['A vázat megtanulod, de a színes helyekre szavak kellenek, és azokat a nyelvtan nem adja a kezedbe.', 'Gyakorold őket játékkal, akár napi öt percet: a Szókirakóval kezdd! A vizsga után is ezek maradnak veled, mert minél több szót tudsz, annál több mindenről tudsz beszélni.'] },
 ];
 
-export const LETTER_TALKS = () => ({ 'level-miert': talkLines(INTRO), 'level-dontes': DECIDE_LINES, ...Object.fromEntries(Object.keys(ABOUT).map(id => ['level-' + id, talkLines(talkOf(id))])) });
+export const LETTER_TALKS = () => ({ 'level-miert': talkLines(INTRO), 'level-dontes': DECIDE_LINES, 'level-kotes': CONNECT_LINES, ...Object.fromEntries(Object.keys(ABOUT).map(id => ['level-' + id, talkLines(talkOf(id))])) });

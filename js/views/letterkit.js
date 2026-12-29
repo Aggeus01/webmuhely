@@ -17,12 +17,13 @@ import { DECIDE_TALK } from '../data/letterkit/decide.js';
 import { mountWriter } from './letterkit_write.js';
 import { mountAddress } from './letterkit_address.js';
 import { mountDecode } from './letterkit_decode.js';
+import { mountConnect, linkStep } from './letterkit_connect.js';
 import { mountLetterTalk } from './letterkit_talk.js';
 import { paperHtml, swapHtml } from './letterkit_paper.js';
 import { talkStep, findStep, buildStep, writeStep, swapStep, textStep, examStep } from './letterkit_steps.js';
 
 const STEPS = [
-    ['talk', 'Magyarázat', talkStep], ['find', 'Megfejtem', findStep], ['build', 'Összerakom', buildStep], ['write', 'Leírom', writeStep],
+    ['talk', 'Magyarázat', talkStep], ['find', 'Megfejtem', findStep], ['build', 'Összerakom', buildStep], ['link', 'Összekötöm', linkStep], ['write', 'Leírom', writeStep],
     ['swap', 'Kicserélem', swapStep], ['text', 'Rövid szövegek', textStep], ['exam', 'Vizsgalevél', examStep],
 ];
 
@@ -32,7 +33,7 @@ export function viewLetterkit(main, id, step) {
 }
 
 // ---------- nyitóoldal ----------
-const TABS = [['', 'Így írunk levelet', Method], ['decode', 'Feladat megfejtése', mountDecode], ['types', 'Levélfajták', TypeBoard], ['hello', 'Megszólítás', mountAddress], ['sentences', `Az ${SENTENCES.length + EXTRAS.length} mondat`, SentenceList], ['why', 'Miért így tanuljuk?', Why]];
+const TABS = [['', 'Így írunk levelet', Method], ['decode', 'Feladat megfejtése', mountDecode], ['types', 'Levélfajták', TypeBoard], ['hello', 'Megszólítás', mountAddress], ['link', 'Összekötés', mountConnect], ['sentences', `Az ${SENTENCES.length + EXTRAS.length} mondat`, SentenceList], ['why', 'Miért így tanuljuk?', Why]];
 function Overview(main, tab) {
     setAiContext('Levélírás vázzal: alapmondatok és színesítők, amelyekben csak a szavakat cseréljük');
     main.innerHTML = `<div class="lp-page lk">
