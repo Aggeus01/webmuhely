@@ -11,7 +11,7 @@ export const CONFIG = {
     // a napi emlekeztetot kuldo edge fuggveny neve (supabase/functions/emlekezteto)
     REMINDER_FUNCTION: 'emlekezteto',
     // a Kapcsolat oldalon megjeleno e-mail cim (a tulajdonos kerte, hogy nyilvanos legyen)
-    CONTACT_EMAIL: 'bajzathdenes3@gmail.com',
+    CONTACT_EMAIL: 'londinium.angol@gmail.com',
     APP_NAME: 'Londinium',
 };
 

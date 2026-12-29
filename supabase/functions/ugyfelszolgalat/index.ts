@@ -192,7 +192,7 @@ async function Send(to: Person, kind: string, ref: string, m: Mail) {
 }
 
 const People = (user?: string) => Ok<Person[]>(db.rpc("support_people", { p_user: user ?? null }));
-const NOREPLY = "Erre a levélre ne válaszolj, mert ezt a postafiókot nem figyeljük. Írni az oldalon tudsz, a fenti gombbal.";
+const NOREPLY = "Ez egy automatikus levél. Ha írnál még hozzá, az oldalon tedd meg, a fenti gombbal, mert ott együtt marad a beszélgetés.";
 const STAFF_FOOT = "Azért kaptad ezt a levelet, mert jogod van válaszolni a Londinium beérkezett kéréseire. Válaszolni az oldalon tudsz, nem erre a levélre.";
 const KIND_HU: Record<string, string> = { hiba: "hibajelzés", "kérdés": "kérdés", "kérés": "kérés", "ötlet": "ötlet", "egyéb": "üzenet" };
 const Short = (s: string, n = 60) => { const t = s.replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
@@ -278,7 +278,7 @@ async function Topic(e: Event) {
         body: Quote(t.title, t.body) + (ai ? Quote("Az AI válasza", ai.body) : ""), button: ["Megnyitom a témát", here], foot: STAFF_FOOT,
     });
 }
-const FORUM_FOOT = "Ha nem kérsz levelet a fórumról, a Kapcsolat oldal alján kikapcsolhatod. Erre a levélre ne válaszolj, írj a téma alatt.";
+const FORUM_FOOT = "Ha nem kérsz levelet a fórumról, a Kapcsolat oldal alján kikapcsolhatod. Válaszolni a téma alatt tudsz.";
 
 // új fórumválasz: a téma nyitójának és a kezelőknek szól; témánként óránként legfeljebb egy levél, benne minden új válasz
 async function Reply(e: Event) {
