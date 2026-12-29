@@ -5,8 +5,10 @@ import { MODULES, TYPES } from './modules.js';
 import { EXAMS } from './data/exams.js';
 import { phoneticHu } from './phonetic.js';
 import { featureOn, featureOfPath } from './features.js';
+import { makeDraggable } from './dragbtn.js';
 
 let history = [];
+let placeBtn = () => {};
 let pageContext = { title: 'Kezdőlap', text: '' };
 
 // az oldal fo helyei: az AI ezekre visz el, es a "Hova menjek?" gomb AI nelkul is felsorolja oket
@@ -169,17 +171,41 @@ export function openAi(prefill) {
     if (!p.innerHTML) Draw();
     p.classList.add('on');
     document.getElementById('ai_btn').classList.add('on');
+    placeBtn();
     if (prefill) Send(prefill);
 }
 
+function Close() {
+    Panel().classList.remove('on');
+    document.getElementById('ai_btn').classList.remove('on');
+    requestAnimationFrame(placeBtn);
+}
+
+// az athelyezett gomb mellett nyiljon az ablak (telefonon mindig a teljes szelesseget kitolti)
+function PlacePanel() {
+    const p = Panel();
+    p.style.cssText = '';
+    if (window.innerWidth < 768 || !p.classList.contains('on')) return;
+    const b = document.getElementById('ai_btn');
+    const w = document.documentElement.clientWidth, x = b.offsetLeft, y = b.offsetTop, s = b.offsetWidth;
+    const left = x + s / 2 > w / 2 ? x - p.offsetWidth - 10 : x + s + 10;
+    const min = Math.min(document.querySelector('.lp-nav')?.offsetHeight || 0, 90) + 8;
+    Object.assign(p.style, {
+        left: Math.max(12, Math.min(left, w - p.offsetWidth - 12)) + 'px',
+        top: Math.max(min, Math.min(y + s - p.offsetHeight, window.innerHeight - p.offsetHeight - 12)) + 'px',
+        right: 'auto', bottom: 'auto',
+    });
+}
+
 export function initAi() {
+    placeBtn = makeDraggable(document.getElementById('ai_btn'), 'lp_ai_pos', { others: '#lp_word_btn', onPlace: PlacePanel });
     document.getElementById('ai_btn').addEventListener('click', () => {
         const p = Panel();
-        if (p.classList.contains('on')) { p.classList.remove('on'); document.getElementById('ai_btn').classList.remove('on'); }
+        if (p.classList.contains('on')) { Close(); }
         else { Draw(); openAi(); }
     });
     Panel().addEventListener('click', (e) => {
-        if (e.target.closest('[data-go]') && window.innerWidth < 768) { Panel().classList.remove('on'); document.getElementById('ai_btn').classList.remove('on'); }
+        if (e.target.closest('[data-go]') && window.innerWidth < 768) { Close(); }
         const b = e.target.closest('[data-act],[data-quick],[data-do],[data-yes],[data-no]');
         if (!b) return;
         if (b.dataset.do) { const [i, j] = b.dataset.do.split('.').map(Number); history[i].confirm = j; return RenderMessages(); }
@@ -201,7 +227,7 @@ export function initAi() {
             if (q[0] === 'Fordíts nekem') { const i = document.getElementById('ai_input'); i.value = 'Fordítsd le (magyarról angolra vagy angolról magyarra), kiejtéssel: '; i.focus(); return; }
             return Send(q[1]);
         }
-        if (b.dataset.act === 'close') { Panel().classList.remove('on'); document.getElementById('ai_btn').classList.remove('on'); }
+        if (b.dataset.act === 'close') { Close(); }
         if (b.dataset.act === 'clear') { history = []; RenderMessages(); }
         if (b.dataset.act === 'send') { const i = document.getElementById('ai_input'); Send(i.value); i.value = ''; }
     });
@@ -214,4 +240,4 @@ export function initAi() {
     });
 }
 
-export function setAiVisible(on) { document.getElementById('ai_btn').style.display = on ? '' : 'none'; if (!on) Panel().classList.remove('on'); }
+export function setAiVisible(on) { document.getElementById('ai_btn').style.display = on ? '' : 'none'; if (!on) Panel().classList.remove('on'); requestAnimationFrame(placeBtn); }
