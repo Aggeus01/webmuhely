@@ -4,6 +4,7 @@ import { esc, toast } from '../../js/ui.js';
 import { initWordPop, hideWordPop, setWordBtn } from '../../js/wordpop.js';
 import { initAi, setAiContext, setAiVisible } from '../../js/ai.js';
 import { initActivity } from '../../js/activity.js';
+import { initEncourage } from '../../js/encourage.js';
 import { initCup } from '../../js/cup.js';
 import { initJobChip } from '../../js/aijobs.js';
 import { initBack } from '../../js/back.js';
@@ -167,5 +168,6 @@ async function Start() {
     if (!store.isDemo()) hydrateExamKeys().catch(() => {});
     await Kuldes();
     reminderSync();
+    initEncourage();
 }
 Start();
