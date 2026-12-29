@@ -88,13 +88,12 @@ async function Knowledge(): Promise<string> {
 
 // belefér-e a havi AI-keretbe (Admin > Beállítások)
 async function InBudget(): Promise<boolean> {
-    const month = new Date().toISOString().slice(0, 8) + "01";
     const [set, spent] = await Promise.all([
         db.from("app_settings").select("data").eq("id", 1).maybeSingle(),
-        db.from("ai_usage").select("cost_usd").gte("day", month),
+        db.rpc("ai_month_cost"),
     ]);
     const budget = Number(set.data?.data?.ai?.budget_usd || 0);
-    return !budget || (spent.data || []).reduce((a, r) => a + Number(r.cost_usd || 0), 0) < budget;
+    return !budget || (!spent.error && Number(spent.data || 0) < budget);
 }
 
 async function AddUsage(userId: string, tokIn: number, tokOut: number) {
