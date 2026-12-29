@@ -39,7 +39,7 @@ body.vanful #lp_job_chip{bottom:84px!important}
 @media(max-width:575px){.lp-title{font-size:28px}.lp-page{padding-left:14px;padding-right:14px}.lp-box{padding:14px}}
 .kozos .badge{white-space:normal;text-align:left}.kozos .d-flex:has(>.ms-auto){flex-wrap:wrap}
 .lp-reading,.lp-page p{font-weight:400}
-.kozos a{color:var(--red)}.kozos a.btn{color:var(--bs-btn-color)}.kozos a.btn:active,.kozos a.btn.active{color:var(--bs-btn-active-color)}
+:where(.kozos) a{color:var(--red)}.kozos a.btn{color:var(--bs-btn-color)}.kozos a.btn:active,.kozos a.btn.active{color:var(--bs-btn-active-color)}
 .kozos .lp-tile .badge{align-self:flex-start;height:auto}.kozos .input-group>.btn{flex:1 0 auto}
 .kozos .mt a{color:#fff}.lp-tile .lp-level{height:auto;align-self:flex-start}
 
