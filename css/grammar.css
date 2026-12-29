@@ -133,11 +133,19 @@
 .gs-t .gs-irr { border-left: 4px solid var(--red); padding: 2px 0 2px 12px; margin: 10px 0; }
 .gs-next { background: #fff; border: 2px solid var(--ink-2); border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
 .gs-next p { flex: 1 0 100%; margin: 0; } .gs-next:has(.btn) { display: flex; flex-wrap: wrap; gap: 8px; }
+.gs-pr { background: #fff; border: 2px solid var(--ink-2); border-radius: 10px; padding: 14px 18px 18px; scroll-margin: 70px 0 90px; grid-area: 1 / 2 / 4 / 3; }
+.gs-ph { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; } .lp-gr .gs-ph h2 { margin: 0; font-size: 24px; } .gs-ph .btn { min-height: 44px; padding: 0; color: var(--red-dark); }
+.gs-pn { margin: 0 0 6px; color: #59626a; font-size: 16px; } .gs-pl { margin: 0 0 14px; } .gs-pl ul { list-style: none; margin: 4px 0 0; padding: 0; } .gs-pl li i { color: var(--green); margin-right: 8px; } .gs-pl div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; } .gs-pl .btn { min-height: 44px; }
+.gs.practising :is(.gs-l, .gs-r, .gs-all, .gs-now, .gs-t, .gs-c, .gs-tb) { display: none; }
+/* nagy tabla: a 12 igeido levezetese a teljes szelessegben, alatta a szoveg es a tablazat */
+@media (min-width: 900px) {
+    .gs.big { max-width: max(1000px, min(1560px, (100vh - 300px) * 2.28)); } .gs.big .gs-st, .gs.big .gs-all { grid-column: 1 / -1; } .gs.big .gs-r { grid-area: 3 / 2; } .gs.big .gs-pr { grid-area: 3 / 1 / 4 / 3; }
+}
 .eq-x button.rival, .gs-gr button.rival { border: 2px dashed var(--ink-2); }
 @media (max-width: 899px) {
     .gs-g { display: flex; flex-direction: column; align-items: stretch; margin-top: 10px; }
     .gs-l, .gs-r { display: contents; }
-    .gs-st { order: 1; scroll-margin-top: 66px; } .gs-all { order: 2; } .gs-now { order: 2; margin-top: 10px; border-radius: 10px; padding-top: 12px; } .gs-t { order: 3; } .gs-c, .gs-rec { order: 4; }
+    .gs-st { order: 1; scroll-margin-top: 66px; } .gs-all { order: 2; } .gs-pr { order: 2; margin-top: 10px; } .gs-now { order: 2; margin-top: 10px; border-radius: 10px; padding-top: 12px; } .gs-t { order: 3; } .gs-c, .gs-rec { order: 4; }
     .gs-tb { order: 5; margin-top: 22px; border-top: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 66px; }
     .gs-now .eq-b b { font-size: 18px; padding: 0 9px; line-height: 38px; } .gs-now .eq-line > i { line-height: 40px; }
     .gs-c .gs-up { display: inline-flex; } .gs-tabs { grid-template-columns: 1fr 1fr; }
