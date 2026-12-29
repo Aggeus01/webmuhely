@@ -23,8 +23,16 @@ export const CHAPTERS = [
     { title: 'A segédigék', lines: [
         ['d1', 'És a segédigék? Ők mondják meg, hol tart a dolog. {I am cooking.} Főzök, éppen a közepén vagyok.'],
         ['d2', 'Most két elemet cserélek. {I have cooked.} Megfőztem. Kész van, és itt van nálam.'],
+        ['d2e', 'Nézd a szó végét! Ott az -ed végződés. Csak a rendhagyó igéknél más, de azokat is szépen megtanuljuk együtt.'],
         ['d3', 'Kérdezni akarsz? Az első két elem helyet cserél. {Have you cooked?}'],
         ['d4', 'Tagadni akarsz? A segédige mögé beteszel egyetlen szót. {I have not cooked.}'],
+    ] },
+    { title: 'Have vagy was?', lines: [
+        ['h1', 'És mikor melyik múlt idő kell? Kezdd egyetlen kérdéssel: van most eredménye?'],
+        ['h2', '{I have cooked.} Megfőztem, itt a vacsora. Van eredménye, tehát {have.}'],
+        ['h3', '{I was a child.} Gyerek voltam. Egyszer volt, elmúlt, tehát {was.}'],
+        ['h4', '{I cooked yesterday.} Tegnap főztem. A vacsora talán még ott van a hűtőben, mégis sima múlt. Miért? Mert kimondtam, mikor volt. Ha megmondod, mikor történt, mindig sima múlt kell, nem {have.}'],
+        ['h5', 'Sok tankönyv az angol gyerekeknek írt szabályt fordítja le magyarra. Mi abból indulunk ki, ahogy te gondolkodsz. Nem szabályt magolsz, csak felteszel magadnak egy kérdést.'],
     ] },
     { title: 'A nevek', lines: [
         ['e1', 'És azok az ijesztő nevek? {Present Perfect.} Magyarul: befejezett jelen.'],

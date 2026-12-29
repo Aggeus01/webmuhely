@@ -18,7 +18,9 @@ body.mt-on { overflow: hidden; }
 .mt-stage { flex: 1; min-height: 0; position: relative; }
 .mt-svg, .mt-svg .lp-tch, .mt-svg svg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; background: none; }
 .mt-svg { cursor: pointer; }
-.mt-big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 0; border-radius: 40px; background: var(--red); color: #fff; font-size: 20px; font-weight: 700; padding: 15px 30px; display: flex; gap: 12px; align-items: center; box-shadow: 0 8px 26px rgba(60, 5, 15, .4); }
+.mt-big { position: absolute; left: var(--bx, 50%); top: var(--by, 50%); transform: translate(-50%, -50%); border: 0; border-radius: 40px; background: var(--red); color: #fff; font-size: 20px; font-weight: 700; padding: 15px 30px; display: flex; gap: 12px; align-items: center; box-shadow: 0 8px 26px rgba(60, 5, 15, .4); }
+/* szunetben a tabla also peremen ul, hogy ne takarja, ami a tablan van */
+.mt-big.is-paused { top: var(--bp, 88%); font-size: 17px; padding: 9px 22px; }
 .mt-big:hover { background: var(--red-dark); }
 .mt-end { position: absolute; inset: 0; background: rgba(97, 3, 19, .96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px; }
 .mt-end h2 { font-weight: 800; font-style: italic; margin: 0; } .mt-end small { color: #ecd3d8; font-size: 13px; margin-top: 8px; } .mt-end p { color: #fff; margin: 0 0 8px; max-width: 420px; }
@@ -36,8 +38,8 @@ body.mt-on { overflow: hidden; }
 .mt-bar button:hover::before, .mt-bar button.on::before { background: rgba(255,255,255,.4); }
 .mt-time { font-size: 13px; color: #ecd3d8; font-variant-numeric: tabular-nums; padding: 0 4px; white-space: nowrap; }
 .mt :focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
-@media (max-width: 600px) { .mt-cap { font-size: 18px; min-height: 66px; } .mt-ctl { padding-left: 6px; padding-right: 6px; gap: 2px; } }
-@media (max-height: 460px) { .mt-cap { min-height: 34px; font-size: 16px; padding: 2px 14px; } .mt-top { padding-top: 0; padding-bottom: 0; } .mt-ctl { padding-bottom: 0; } }
+@media (max-width: 600px) { .mt-big { font-size: 17px; padding: 9px 22px; } .mt-cap { font-size: 18px; min-height: 66px; } .mt-ctl { padding-left: 6px; padding-right: 6px; gap: 2px; } }
+@media (max-height: 460px) { .mt-big { font-size: 17px; padding: 9px 22px; } .mt-cap { min-height: 34px; font-size: 16px; padding: 2px 14px; } .mt-top { padding-top: 0; padding-bottom: 0; } .mt-ctl { padding-bottom: 0; } }
 
 /* kicsiben, a nyitooldal plakatjan */
 .mt-in { display: flex; flex-direction: column; height: 100%; border-radius: 10px; overflow: hidden; background: var(--tint); color: #fff; text-decoration: none; }

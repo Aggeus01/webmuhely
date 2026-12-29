@@ -10,6 +10,7 @@ Mobilbarát angoltanuló oldal A1-től C1-ig, magyar tanulóknak, a nulláról a
 - **5 perces kör** (#/quick, közvetlen indítás: #/quick/5 és #/quick/10): akinek csak pár perce van, pár új szót és egy rövid nyelvtani részt kap, minden válasz után magyarázattal. A válaszok a nyelvtani leckék haladásába is beszámítanak.
 - **Hibafigyelő**: a rossz válaszok témánként gyűlnek (to/for, névelő, igeidő…), ezekből célzott gyakorlást lehet kérni.
 - **Szerepkörök**: admin (felhasználók, szerepek), tanár (diákok, modulok kiosztása, haladás, hibák, írások), diák (a szintjéig mindent lát + a kiosztottakat, vagy csak a kiosztottakat).
+- **Felkészülés tanár nélkül** (#/solo): a szóbeli és a levélírás útja lépésenként, az AI kérdez, javít és pontoz. A szóbeli átiratból kap pontot (a kiejtés nem számít bele), a kiejtést az AI külön, felvett hangból hallgatja meg (`js/hear.js`, `hear_speech` mód, csak Geminivel; a felvételt nem tároljuk). Új AI-mód vagy szempont után a `supabase/functions/ai/index.ts` kódját újra kell telepíteni.
 - **Csak nálunk** (#/plus): AI szóbeli vizsgáztató hanggal vizsgánként (kedves/szigorú/siető), vizsganap-szimulátor szigorú idővel és hivatalos szempontú AI-javítással, „Mi lesz a jegyem?” becslés, személyes hibaprofil napi 10 perces gyakorlóval, magyar-angol tükörmondatok és Hunglish-szűrő, kiejtésjavító mikrofonnal, élő párbaj ranglistával (Supabase Realtime, `supabase/parbaj.sql`), szóbeli puska rólad, fordított óra.
 - **AI segítő** minden oldalon (jobb alsó gomb), tudja, mit nézel éppen.
 - Telefonra telepíthető (PWA), napi emlékeztető értesítéssel (saját időpont, bármikor kikapcsolható).
@@ -74,6 +75,7 @@ js/ai.js              AI segítő panel
 js/srs.js             időzített ismétlés
 js/quickround.js      az 5 és 10 perces kör összeállítása; a képernyői: js/views/quick.js
 js/placement.js       szintfelmérés eredménye a profilhoz kötve, haladás a szinten; placementtest.js: kérdésválasztás és szintszámítás, placementai.js: AI-értékelés
+js/examfit.js         melyik nyelvvizsga illik a diákhoz (#/which): számítás; js/data/examfit.js: a vizsgák ellenőrzött adatai, examfitai.js: AI-elemzés
 js/views/support.js    beérkezett kérések megválaszolása; js/data/help.js: az ügyfélszolgálat tudástára
 js/data/              tananyag: nyelvtan, olvasmányok, írás, beszéd, szintfelmérő, alapszótár
 js/views/             oldalak: kezdőlap, tananyag, szószedet, hibák, tanári, admin

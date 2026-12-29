@@ -31,8 +31,11 @@ export const HELP = [
     ['Teljesen kezdő vagyok, hol kezdjem?', 'A nyelvtani leckéknél (#/course) az A1-es szinttel. Ha már tanultál, de bizonytalan vagy, az „Alapok gyorsan” (#/course/basics) három alkalom alatt átveszi.'],
     ['Hogyan mentek el egy szót?', 'Koppints a szóra egy olvasmányban, vagy a lebegő segítő gombnál válaszd a „Mit jelent?” pontot, és mentsd a szószedetbe. A mentett szavaidat az Ismétlésnél (#/review) gyakorolhatod.'],
     ['Melyik vizsgákra készülhetek?', 'LanguageCert, ECL, Origó, BME és Cambridge próbavizsgák vannak, szintenként (#/exams). A vizsgára jelentkezni nem itt, hanem a vizsgaközpontnál kell.'],
-    ['Kijavítja valaki a levelemet?', 'Igen, az AI: a Levél- és esszéjavításnál (#/essay) beküldöd, és pontszámot, magyarázatot kapsz a választott vizsga szempontjai szerint.'],
-    ['Gyakorolhatom a szóbelit?', 'Igen, az AI szóbeli vizsgáztatóval (#/oral). Végigvisz egy szóbelin, és a végén pontszámot ad.'],
+    ['Kijavítja valaki a levelemet?', 'Igen, az AI: a Levél- és esszéjavításnál (#/essay) beküldöd, és pontszámot, magyarázatot kapsz a választott vizsga szempontjai szerint. A „Most kijavítom magam” gombbal kijavíthatod, újra beküldheted, és látod, mennyit fejlődött.'],
+    ['Gyakorolhatom a szóbelit?', 'Igen, az AI szóbeli vizsgáztatóval (#/oral). Végigvisz egy szóbelin, és a végén pontszámot ad. Egy-egy vizsgarészt külön is gyakorolhatsz. A pontszám abból készül, amit mondtál, a kiejtés nincs benne.'],
+    ['Fel tudok készülni tanár nélkül?', 'A Felkészülés tanár nélkül oldal (#/solo) lépésenként végigvezet a szóbelin és a levélen, és mutatja, mikor állsz készen. A pontszám tájékoztató becslés, a hivatalos eredményt a vizsgaközpont adja.'],
+    ['Ellenőrzi valaki a kiejtésemet?', 'Igen, az AI: a Kiejtésnél (#/pron/hear) legfeljebb 45 másodpercet veszel fel, és megmondja, mely szavak hangzottak rosszul. A felvételt nem tároljuk.'],
+    ['Megszakadt a szóbelim értékelése', 'Nem veszett el. Nyisd meg újra az AI szóbeli vizsgáztatót (#/oral), és nyomd meg az „Értékelés most” gombot.'],
     ['Kaphat a szülőm vagy a tanárom összefoglalót?', 'Igen. A Heti jelentés oldal alján (#/report) megadhatod az e-mail címét. Kap egy felkérő levelet, és ha abban elfogadja, minden vasárnap este megy neki az összefoglaló. A levél alján bármikor leiratkozhat.'],
     ['Hogyan foglalok órát tanárhoz?', 'Az Órafoglalásnál (#/booking) választasz tanárt és szabad időpontot.'],
     // forum

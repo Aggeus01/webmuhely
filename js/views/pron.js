@@ -8,6 +8,8 @@ import { say, stopVoice } from '../voice.js';
 import { canDictate, hearOnce, recordAudio, alignWords, Words } from '../mic.js';
 import { phoneticHu } from '../phonetic.js';
 import { logActivity } from '../activity.js';
+import { mountHear } from '../hear.js';
+import { QUICK_QUESTIONS } from '../data/speaking.js';
 
 const STATS_KEY = 'lp_pron_stats';
 const VOICED_TH = new Set(['the', 'this', 'that', 'these', 'those', 'they', 'them', 'their', 'there', 'then', 'than', 'though', 'with', 'mother', 'father', 'brother', 'other', 'weather', 'together', 'without', 'clothes', 'breathe', 'smooth', 'rather', 'either', 'neither', 'whether']);
@@ -63,6 +65,7 @@ function Stats() { try { return JSON.parse(localStorage.getItem(STATS_KEY)) || {
 export async function viewPron(main, sid) {
     setAiContext('Kiejtésjavító mikrofonnal');
     const accent = localStorage.getItem('lp_accent') === 'US' ? 'US' : 'GB';
+    if (sid === 'hear') return Hear(main);
     const sound = SOUNDS.find(s => s.id === sid);
     if (!sound) return Hub(main);
     let k = 0, rec = null, busy = false;
@@ -145,6 +148,26 @@ function HighlightSent(s, sound) {
     return s.split(/(\s+)/).map(t => { const w = Words(t)[0]; return w && sound.test(w) ? `<b class="lp-pn-target">${esc(t)}</b>` : esc(t); }).join('');
 }
 
+// szabad felvétel: felolvasás vagy válasz egy kérdésre, az AI a hangot értékeli
+function Hear(main) {
+    const user = store.currentUser() || {}, level = QUICK_QUESTIONS[user.level] ? user.level : 'B1';
+    const sents = SOUNDS.flatMap(s => s.sents), R = a => a[Math.floor(Math.random() * a.length)];
+    let mode = 'read';
+    const Draw = () => {
+        main.innerHTML = `<div class="lp-page"><div style="max-width:820px;margin:0 auto">
+            <a href="#/pron" class="small"><i class="fa-solid fa-arrow-left me-1"></i>Kiejtésjavító</a>
+            <div class="lp-section-title mt-2"><i class="fa-solid fa-ear-listen"></i>Az AI meghallgat</div>
+            <div class="d-flex flex-wrap gap-2 mb-3">${[['read', 'Felolvasok'], ['free', 'Válaszolok egy kérdésre']].map(([k, t]) => `<button class="btn btn-sm ${k === mode ? 'btn-ink' : 'btn-outline-secondary'}" data-mode="${k}">${t}</button>`).join('')}
+                <button class="btn btn-sm btn-light ms-auto" id="lp_hear_new"><i class="fa-solid fa-shuffle me-1"></i>Másik</button></div>
+            <div class="lp-box" id="lp_hear"></div></div></div>`;
+        const pick = new Set(); while (pick.size < 4) pick.add(R(sents));
+        mountHear(document.getElementById('lp_hear'), mode === 'read' ? { target: [...pick].join(' '), level } : { question: R(QUICK_QUESTIONS[level]), level });
+        main.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; Draw(); }));
+        document.getElementById('lp_hear_new').addEventListener('click', Draw);
+    };
+    Draw();
+}
+
 function Hub(main) {
     const st = Stats();
     const rated = SOUNDS.map(s => ({ s, r: st[s.id] })).filter(x => x.r && x.r.n >= 3).sort((a, b) => a.r.ok / a.r.n - b.r.ok / b.r.n);
@@ -152,6 +175,7 @@ function Hub(main) {
         <a href="#/plus" class="small"><i class="fa-solid fa-arrow-left me-1"></i>Csak nálunk</a>
         <div class="lp-section-title mt-2"><i class="fa-solid fa-microphone-lines"></i>Kiejtésjavító</div>
         <p class="text-muted">Kimondod a mondatot, a gép megmutatja, melyik szavadat értette félre, és melyik hangot ejtetted valószínűleg magyarosan. Mindegyik hangnál látod a magyaros és a helyes átírást nagybetűvel, meghallgathatod a mintát és a saját hangodat is. Ha a gép félreérti a szót, egy angol is félreértené.</p>
+        <div class="lp-box d-flex flex-wrap align-items-center gap-2"><div class="me-auto"><b>Az AI meghallgat</b><div class="small text-muted">Felveszel pár mondatot, és megmondja, mennyire vagy érthető, és mit ejts másképp.</div></div><a class="btn btn-lp" href="#/pron/hear"><i class="fa-solid fa-ear-listen me-1"></i>Kipróbálom</a></div>
         ${rated.length ? `<div class="lp-box"><h3 class="h6">A kiejtésprofilod</h3><div class="lp-skillbars">${rated.map(({ s, r }) => { const p = Math.round(r.ok / r.n * 100); return `<a href="#/pron/${s.id}" class="text-reset text-decoration-none"><div class="d-flex justify-content-between small"><span>${s.icon} ${esc(s.name)}</span><b>${p}%</b></div><div class="progress" style="height:8px"><div class="progress-bar ${p >= 85 ? 'bg-success' : p >= 60 ? 'bg-warning' : 'bg-danger'}" style="width:${p}%"></div></div></a>`; }).join('')}</div>
             <div class="small text-muted mt-2">A leggyengébb hangod: <b>${esc(rated[0].s.name)}</b>. Kezdd azzal!</div></div>` : ''}
         <div class="lp-tiles">${SOUNDS.map(s => `<a class="lp-tile" href="#/pron/${s.id}"><div class="lp-tile-icon" style="font-size:22px">${s.icon}</div><div class="lp-tile-title">${esc(s.name)}</div><p class="lp-tile-text">${esc(s.pairs.map(p => `${p[0]}: ${p[1].replace(' ✗', '')} helyett ${p[2].replace(' ✓', '')}`)[0])}</p></a>`).join('')}</div>

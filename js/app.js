@@ -47,6 +47,7 @@ import { viewBank } from './views/bank.js';
 import { syncAiExams } from './aiexams.js';
 import { viewBooks, viewBook } from './views/books.js';
 import { viewPlus } from './views/plus.js';
+import { viewSolo } from './views/solo.js';
 import { viewOral } from './views/oral.js';
 import { viewPredict } from './views/predict.js';
 import { viewErrors } from './views/errors.js';
@@ -105,8 +106,10 @@ const ROUTES = [
     { re: /^\/books$/, view: viewBooks },
     { re: /^\/book\/([\w.-]+)$/, view: viewBook },
     { re: /^\/plus$/, view: viewPlus },
-    { re: /^\/oral$/, view: viewOral },
+    { re: /^\/solo(?:\/(oral|letter))?$/, view: viewSolo },
+    { re: /^\/oral(?:\/(history))?$/, view: viewOral },
     { re: /^\/predict$/, view: viewPredict },
+    { re: /^\/which$/, view: async (main) => (await import('./views/examfit.js')).viewExamFit(main) },
     { re: /^\/errors(?:\/(drill))?$/, view: viewErrors },
     { re: /^\/mirror(?:\/(hunglish))?$/, view: viewMirror },
     { re: /^\/pron(?:\/([\w-]+))?$/, view: viewPron },
@@ -208,7 +211,7 @@ async function DrawNav() {
 }
 
 // halvany londoni hatter belepve: nyelvtannal, vizsganal, beszednel es irasnal a metroalagut, mashol az utca; a rajz: css/londinium.css
-const METRO = /^\/(method|summary|gram|drill|verbs|hm|mistakes|errors|mirror|exam|mock|sim|oral|predict|stress|practice|bank|listening|speak|pron|journal|learn|m\/|topic\/(grammar|skills|exam))/;
+const METRO = /^\/(method|summary|gram|drill|verbs|hm|mistakes|errors|mirror|exam|mock|sim|solo|oral|essay|predict|stress|practice|bank|listening|speak|pron|journal|learn|m\/|topic\/(grammar|skills|exam))/;
 function Backdrop(user, path) {
     if (user) document.body.dataset.bg = METRO.test(path) ? 'metro' : 'utca'; else delete document.body.dataset.bg;
 }

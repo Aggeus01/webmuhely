@@ -7,7 +7,7 @@ import { esc, toast } from './ui.js';
 export const KIND_HU = {
     book: 'AI-könyv írása', chat: 'AI segítő', check_text: 'Szövegjavítás', exercises: 'AI-feladatok', check_sentence: 'Mondatjavítás',
     gen_reading: 'Új olvasmány', gen_letter: 'Új levélfeladat', mock_part: 'Új vizsgafeladat', gen_book_plan: 'Könyvterv', gen_book_chapter: 'Könyvfejezet',
-    photo_words: 'Fotóból szavak', oral_turn: 'Szóbeli vizsgáztató', oral_score: 'Szóbeli pontozás', mark_writing: 'Írásbeli javítás',
+    photo_words: 'Fotóból szavak', oral_turn: 'Szóbeli vizsgáztató', oral_score: 'Szóbeli pontozás', hear_speech: 'Kiejtés meghallgatása', mark_writing: 'Írásbeli javítás',
     grade_writing: 'Levél-/esszépontozás', mirror: 'Tükörmondat', hunglish: 'Hunglish-szűrő', self_pack: 'Szóbeli puska', teach_back: 'Fordított óra',
     ai_teacher: 'AI tanár',
 };
