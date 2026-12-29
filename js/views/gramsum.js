@@ -107,7 +107,7 @@ export function viewGramsum(main, key) {
     const Practice = (on) => { main.querySelector('.gs').classList.toggle('practising', on); $('.gs-pr').hidden = !on; };
     const Stop = (part) => {
         run++; talk = '';
-        const last = part.to === walk.length - 1, Leave = (k, mode) => { Practice(false); Go(k, mode); Url(); Up(); };
+        const last = part.to === walk.length - 1, Leave = (k, mode) => { Practice(false); Go(k, mode); Url(); ToStage(); };
         Practice(true);
         mountPractice($('.gs-pr'), { tb, entries: walk.slice(part.from, part.to + 1), results, last, rich: Rich, nameOf: (key) => capitalize(walk.find(w => w.key === key).cell.name[0]),
             done: () => { if (!last) return Leave(part.to + 1, 'all'); Leave(part.to); if (tb.end) coach.play(2, 2, true); },
@@ -141,7 +141,8 @@ export function viewGramsum(main, key) {
         if (home !== tb) Open(home);
         Go(walk.findIndex(w => w.key === key)); Url(); Focus(focus);
     };
-    const Up = () => { if (matchMedia('(max-width: 899px)').matches) stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    const ToStage = () => stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const Up = () => { if (!WIDE.matches) ToStage(); };
     main.querySelector('.gs').addEventListener('click', (e) => {
         const a = e.target.closest('a[data-lesson]');
         if (a) { if (a.dataset.lesson) unlockStep(a.dataset.lesson); return; }

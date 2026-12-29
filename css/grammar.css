@@ -89,7 +89,7 @@
 /* nyelvtan roviden: tanar es magyarazat balra, egyenlet es tablazat jobbra */
 .gs { max-width: 1180px; }
 .gs-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 28px; grid-template-rows: auto auto 1fr; align-items: start; margin-top: 16px; }
-.gs-l, .gs-r, .gs-st { min-width: 0; } .gs-r { grid-area: 1 / 2 / 4 / 3; }
+.gs-l, .gs-r, .gs-st { min-width: 0; } .gs-st { scroll-margin-top: 72px; } .gs-r { grid-area: 1 / 2 / 4 / 3; }
 .gs-all { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .gs-all .btn { min-height: 48px; font-weight: 700; } .gs-all .btn-lp { flex: 1; font-size: 18px; }
 .gs-t { padding-top: 16px; font-size: 17px; }
 .gs-t h3 { font-size: 24px; margin: 0; line-height: 1.2; font-weight: 700; } .gs-t .en { color: #59626a; margin: 0 0 10px; font-size: 16px; }
@@ -145,7 +145,7 @@
 @media (max-width: 899px) {
     .gs-g { display: flex; flex-direction: column; align-items: stretch; margin-top: 10px; }
     .gs-l, .gs-r { display: contents; }
-    .gs-st { order: 1; scroll-margin-top: 66px; } .gs-all { order: 2; } .gs-pr { order: 2; margin-top: 10px; } .gs-now { order: 2; margin-top: 10px; border-radius: 10px; padding-top: 12px; } .gs-t { order: 3; } .gs-c, .gs-rec { order: 4; }
+    .gs-st { order: 1; } .gs-all { order: 2; } .gs-pr { order: 2; margin-top: 10px; } .gs-now { order: 2; margin-top: 10px; border-radius: 10px; padding-top: 12px; } .gs-t { order: 3; } .gs-c, .gs-rec { order: 4; }
     .gs-tb { order: 5; margin-top: 22px; border-top: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 66px; }
     .gs-now .eq-b b { font-size: 18px; padding: 0 9px; line-height: 38px; } .gs-now .eq-line > i { line-height: 40px; }
     .gs-c .gs-up { display: inline-flex; } .gs-tabs { grid-template-columns: 1fr 1fr; }
