@@ -4,7 +4,7 @@ import { viewLog } from './views/log.js';
 import { FEATURES, featureOn, featureOfPath, menuModel } from './features.js';
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
-import { initWordPop, hideWordPop } from './wordpop.js';
+import { initWordPop, hideWordPop, setWordBtn } from './wordpop.js';
 import { initAi, setAiContext, setAiVisible } from './ai.js';
 import { initActivity } from './activity.js';
 import { dueCount } from './srs.js';
@@ -204,6 +204,7 @@ export async function Route() {
     if (user) { try { await store.loadSettings(); } catch (e) { /* a beallitas-tabla meg nincs letrehozva */ } }
     const { app, mine } = store.settingsNow();
     setAiVisible(!!user && featureOn('ai', user, app, mine));
+    setWordBtn(!!user && !/^\/placement/.test(path));
     setAiContext('Kezdőlap');
     await DrawNav();
     if (!r) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen oldal. <a href="#/">Vissza a kezdőlapra</a></div></div>'; return; }

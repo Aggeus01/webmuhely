@@ -53,7 +53,7 @@ export async function viewGlossary(main) {
             <td class="text-nowrap"><button class="btn btn-sm btn-light" data-a="remind" title="Emlékeztess holnap"><i class="fa-regular fa-bell"></i></button>
                 ${store.isDemo() ? '' : '<button class="btn btn-sm btn-light" data-a="ai" title="AI tölti ki"><i class="fa-solid fa-robot"></i></button>'}
                 <button class="btn btn-sm btn-light" data-a="del" title="Törlés"><i class="fa-solid fa-trash text-danger"></i></button></td></tr>`).join('')
-            || '<tr><td colspan="6" class="text-muted p-3">Még nincs itt szó. Olvasás közben koppints egy szóra, és nyomd meg a „Szószedetbe” gombot.</td></tr>';
+            || '<tr><td colspan="6" class="text-muted p-3">Még nincs itt szó. Ha valahol nem értesz egy szót, nyomd meg a „Mit jelent?” gombot, koppints a szóra, majd a „Szószedetbe” gombra.</td></tr>';
     };
     Draw();
     document.getElementById('lp_q').addEventListener('input', (e) => { q = e.target.value.toLowerCase().trim(); Draw(); });

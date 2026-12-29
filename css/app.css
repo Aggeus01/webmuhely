@@ -86,6 +86,18 @@ a { color: var(--red); }
 /* szo kartya (felugro) */
 #lp_word_pop { position: fixed; z-index: 1070; width: 320px; max-width: calc(100vw - 20px); background: #fff; border: 1px solid #ced4da; border-top: 3px solid var(--red); border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.25); padding: 14px; display: none; }
 #lp_word_pop.on { display: block; }
+#lp_word_pop.ask { right: 18px; bottom: 134px; }
+#lp_word_pop .wp-how { margin: 4px 0 8px; }
+#lp_word_pop .wp-have { color: var(--green); font-weight: 600; font-size: 14px; align-self: center; }
+/* szokereso mod: atlatszo reteg a lap folott, a fejlec es az also sav alatt */
+#lp_word_pick { position: fixed; inset: 0; z-index: 1010; cursor: help; background: rgba(97, 3, 19, .05); }
+#lp_word_btn { position: fixed; right: 18px; bottom: 88px; z-index: 1064; border: 2px solid #fff; border-radius: 22px; padding: 8px 14px; background: var(--ink-2); color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+#lp_word_btn i { margin-right: 6px; }
+#lp_word_btn:hover { background: var(--red); }
+#lp_word_btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+body.lp-fair-nowords #lp_word_btn, body.lp-reels-on #lp_word_btn, body.mt-on #lp_word_btn, body:has([data-noai]:not(:empty)) #lp_word_btn, body:has(#lp_menu.show) #lp_word_btn, body:has(#ai_panel.on) #lp_word_btn { display: none; }
+@media print { #lp_word_btn { display: none; } }
+@media (max-width: 767px) { #lp_word_btn { right: 70px; bottom: 81px; } }
 #lp_word_pop .wp-word { font-size: 22px; font-weight: 700; }
 #lp_word_pop .wp-phon { font-size: 18px; }
 #lp_word_pop .wp-hu { font-size: 16px; margin: 6px 0; }
