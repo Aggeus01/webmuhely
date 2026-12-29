@@ -1,0 +1,71 @@
+// B1: The Pharaoh's Tomb. Jelkulcs, talalos kerdesek, 3. alak, szenvedo mult, had + 3. alak, masodik felteteles.
+// Lanc: faliirasok -> szobor (talalos kerdes) -> korsok -> padlo -> falfestmeny -> merleg -> koporso -> kapu.
+import { buildRoom } from './builder.js';
+import { hot, N } from './kit.js';
+import * as P from './props.js';
+const { box, dot, line, shape, words } = P.draw;
+
+// a jelkulcs: minden betuhoz egy kis rajz
+const GLYPH = { r: 'M4 20q10-14 20 0t20 0', i: 'M24 6v30M18 6h12', v: 'M8 8l16 28L40 8', e: 'M8 24q16-18 32 0-16 18-32 0ZM24 20v8', s: 'M36 10q-24 2-12 14t-12 14', a: 'M24 8 8 38h32Z', n: 'M8 38V10l32 28V10', t: 'M24 40V12M10 12h28' };
+const glyph = (k, size = 44) => `<svg viewBox="0 0 48 46" width="${size}" height="${size}"><path d="${GLYPH[k]}" fill="none" stroke="#6b3f12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const legend = `<div class="esc-glyphs">${Object.keys(GLYPH).map(k => `<span>${glyph(k, 30)}<b>${k.toUpperCase()}</b></span>`).join('')}</div><div class="esc-glyphs big">${[...'river'].map(k => `<span>${glyph(k)}</span>`).join('')}</div>`;
+const jar = (x, y, c, head) => shape(`M${x - 20} ${y}q-18-50-4-74h48q14 24-4 74Z`, c) + line(`M${x - 25} ${y - 46}h50M${x - 25} ${y - 36}h50`, '#3a6ea5', 4) + head(x, y - 74);
+const HEADS = [(x, y) => dot(x, y - 14, 17, '#e8d8b4') + shape(`M${x - 18} ${y - 20}q18-22 36 0v18h-8v-14h-20v14h-8Z`, '#3a6ea5'), (x, y) => shape(`M${x - 15} ${y}v-20l-4-22 14 12h10l14-12-4 22v20Z`, '#3b3029'), (x, y) => dot(x, y - 14, 16, '#a8683a') + shape(`M${x + 12} ${y - 18}l14 6-14 6Z`, '#e8b64c'), (x, y) => dot(x - 14, y - 26, 6, '#8a5232') + dot(x + 14, y - 26, 6, '#8a5232') + dot(x, y - 14, 17, '#8a5232')];
+const PHARAOH = P.at(80, 160, 1, shape('M-58 0c4-34 26-44 58-44s54 10 58 44Z', '#e8b64c') + shape('M-46-40q-14-90 46-96 60 6 46 96l-18 4v-40h-56v40Z', '#3a6ea5') + line('M-42-60h16M-44-80h16M-40-100h14M26-60h16M28-80h16M26-100h14', '#f0c25a', 7) + `<ellipse cx="0" cy="-80" rx="28" ry="36" fill="#d9a05c"/>` + dot(-11, -86, 4, '#26190f') + dot(11, -86, 4, '#26190f') + line('M-20-88h-6M20-88h6M-9-62q9 5 18 0', '#26190f', 3) + box(-5, -46, 10, 26, '#3a6ea5', 4));
+const scene = () => `<svg class="esc-svg" viewBox="0 0 1200 700">${P.backdrop({ wall: '#b98a44', wall2: '#d3a65c', pattern: 'stones', mark: 'rgba(90,55,10,.28)', trim: '#7a5118', floor: '#c49a58', floor2: '#a87e40', floorKind: 'plain' })}
+    ${hot('door', 'stone door', P.door(46, { kind: 'stone', color: '#a87e40', dark: '#6b4714', frame: '#5a3a10', out: 'desert' }))}
+    ${hot('wall', 'wall of signs', box(262, 130, 170, 230, '#e3c07a', 4) + ['river', 'saint', 'tests'].map((w, r) => [...w].map((k, i) => `<svg x="${270 + i * 31}" y="${150 + r * 66}" width="30" height="44" viewBox="0 0 48 46"><path d="${GLYPH[k]}" fill="none" stroke="#6b3f12" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`).join('')).join(''))}
+    ${hot('statue', 'statue', P.statue(500, 536, 1.05, '#8a7a5a', '#6b5c3f'))}
+    ${hot('jars', 'jars', P.table(690, 540, 250, 80, '#8a5a24', '#5a3a10') + HEADS.map((h, i) => jar(602 + i * 58, 460, '#f1e3c6', h)).join(''))}
+    ${hot('mural', 'wall painting', box(590, 120, 260, 170, '#f3dfae', 4) + dot(630, 160, 17, '#e8792c') + shape('M660 270l60-90 60 90Z', '#d3a65c') + line('M600 272h240', '#3a6ea5', 9) + N(3, i => dot(800 + i * 14, 210, 7, '#8a4b2a') + box(794 + i * 14, 218, 12, 34, i % 2 ? '#c0392b' : '#3a6ea5')))}
+    ${hot('scales', 'scales', line('M960 530V340M890 350h140M890 350l-24 70M890 350l24 70M1030 350l-24 70M1030 350l24 70', '#8a5a24', 7) + shape('M858 420h64q-32 30-64 0ZM998 420h64q-32 30-64 0Z', '#e8b64c') + box(926, 524, 68, 12, '#5a3a10'))}
+    ${hot('coffin', 'sarcophagus', box(1080, 220, 110, 316, '#5a3a10', 30) + shape('M1092 300q0-70 43-70t43 70v220h-86Z', '#e8b64c') + `<g transform="translate(1055 180)">${PHARAOH}</g>` + line(N(4, i => `M1100 ${380 + i * 34}h70`), '#3a6ea5', 9) + P.on('coffin', box(1092, 350, 86, 170, '#1a0f0a')))}
+    ${hot('floor', 'stone floor', N(2, r => N(6, i => box(330 + i * 92 - r * 20, 580 + r * 54, 84 + r * 6, 44, i % 2 === r % 2 ? '#d9b878' : '#b98a44', 4))))}
+    ${P.lantern(890, 660, 1)}</svg>`;
+
+export default buildRoom({
+    scene, voices: { Priest: 'm' }, rate: .92, ending: P.portrait(PHARAOH, '#f3dfae'),
+    start: 'Stones have closed the way behind you. There are strange signs on the wall.',
+    intro: 'You were on a tour of the pyramids when the ground suddenly shook. Your guide got out, but you didn’t. Now you are in a room that hasn’t been opened for three thousand years. Somebody left instructions here, and they were meant for you!',
+    words: ['tomb|sír, síremlék', 'pharaoh|fáraó', 'pyramid', 'priest', 'statue', 'footsteps|lépések, lábnyomok', 'to bury', 'had already died|már korábban meghalt', 'as heavy as|olyan nehéz, mint', 'feather', 'gold', 'greedy'],
+    vocab: 'tomb|sír, síremlék|TÚM\npharaoh|fáraó|FEERÓU\nsarcophagus|szarkofág|SZÁRKOFEGESZ\nscales|mérleg|SZKÉJLZ\ngreedy|kapzsi|GRÍDI\nbury|eltemet|BERI\nburied|eltemetett|BERID\n',
+    items: { feather: ['golden feather', 'feather', '#e8b64c', 'A feather made of gold. It looks light, but it isn’t.'], eye: ['blue stone', 'gem', '#3a6ea5', 'A blue stone. It looks like an eye.'] },
+    notes: {
+        first: { who: 'Priest', lines: ['Welcome, traveller. I am Hapu, the priest who built this room.', 'Good people can leave. Greedy people stay here for ever.', 'Speak to the statue. She only asks one question.'] },
+        jars: { who: 'Priest', lines: ['There are four jars. Put them in the right order, from left to right.', 'The bird stands between the dog and the monkey.', 'The human is not next to the bird.', 'The monkey is the last one on the right.'] },
+        floor: { who: 'Priest', lines: ['The floor is not safe. Walk only on the third forms:', 'the ones that you can use after “I have…”', 'Be careful! Some words only look right.'] },
+        story: { who: 'Priest', cls: 'diary', lines: ['THE STORY OF OUR KING', 'When the king died, his pyramid was not ready, although the work had started when he was twenty.', 'He had become king at the age of nine, after his father had been killed in a war.', 'After the king’s death his brother finished the pyramid.', 'Three days later the door was closed for ever.'] },
+        scales: { who: 'Priest', lines: ['The king’s heart must be as heavy as the feather and the stones together.', 'The golden feather weighs three times as much as one stone.', 'The heart weighs as much as eight stones.', 'How many stones do you have to put next to the feather?'] },
+        last: { who: 'Priest', lines: ['You have taken nothing. That was the real test.', 'The door will ask you what you would do with the king’s gold.', 'Be honest!'] },
+    },
+    things: {
+        wall: [{ if: 'wall', read: 'first' }, { play: { kind: 'word', title: 'The wall of signs', text: 'Every sign is a letter. What is the big word at the bottom? The Nile is one.', html: legend, ans: 'river', btn: 'Say the word', bad: 'Nothing happens. Compare the signs again.' }, set: 'wall', read: 'first', say: 'You can read the signs now! Talk to the statue.' }],
+        statue: [{ if: 'statue', say: 'The statue is smiling at you.' }, { if: '!wall', say: 'It’s a statue of a queen. There are signs on it that you can’t read yet.' },
+            { play: { kind: 'pick', title: 'The statue’s question', text: '“The more of them you take, the more you leave behind. What are they?”', cls: 'esc-opts two', opts: [['f', 'footsteps'], ['g', 'gold coins'], ['p', 'photos'], ['y', 'years']], ans: 'f', bad: { g: '“If you took coins, there would be fewer of them, not more.”', p: '“You take photos with you. You don’t leave them behind.”', y: '“Nobody can take years.”' } }, set: 'statue', give: 'eye', read: 'jars', show: 'The statue opens her hand. There is a blue stone in it.', say: 'Look at the four jars.', why: 'The more…, the more… = minél több…, annál több… Minél több lépést teszel (take steps), annál több marad mögötted.' }],
+        jars: [{ if: 'jars', say: 'The jars are in the right order.' }, { if: '!statue', say: 'Four jars: a human, a dog, a bird and a monkey.' },
+            { play: { kind: 'place', title: 'The four jars', text: 'Put the jars in the right order.', slots: [['1', 'human'], ['2', 'dog'], ['3', 'bird'], ['4', 'monkey']], bad: 'The jars go back to their places. Read the priest’s note again.' }, set: 'jars', read: 'floor', say: 'You hear a noise under the floor. Be careful where you step!' }],
+        floor: [{ if: 'floor', say: 'You know the way now.' }, { if: '!jars', say: 'Some of the stones look loose. Don’t step on them yet.' },
+            { play: { kind: 'walk', title: 'The stone floor', text: 'Walk only on words that you can use after “I have…”.', rows: [['went', '*forgotten', 'began', 'ate'], ['*chosen', '*spoken', 'wrote', 'drove'], ['*stolen', 'spoke', 'saw', 'took'], ['*broken', '*fallen', '*driven', 'gave'], ['froze', 'fell', '*been', 'was']], bad: 'The stone moves! You jump back. That is a second form, not a third form.' }, set: 'floor', read: 'story', say: 'You’ve crossed the floor. There is a story next to the wall painting.', why: 'be – was – been, drive – drove – driven, fall – fell – fallen, break – broke – broken. A have után mindig a harmadik alak jön.' }],
+        mural: [{ if: 'mural', read: 'scales' }, { if: '!floor', say: 'You can’t see the painting well from here.' },
+            { play: { kind: 'order', title: 'The wall painting', text: 'The pictures are in the wrong order. What REALLY happened first?', opts: [['door', 'The door was closed.'], ['father', 'His father was killed.'], ['bro', 'His brother finished the pyramid.'], ['king', 'He became king.'], ['work', 'The work on the pyramid started.'], ['died', 'The king died.']], ans: ['father', 'king', 'work', 'died', 'bro', 'door'], bad: 'No. HAD + third form shows what happened EARLIER.' }, set: 'mural', give: 'feather', read: 'scales', show: 'The pictures shine for a moment. A golden feather falls into your hand.', say: 'Put the feather on the scales.', why: 'When he died, the work had started: a had + 3. alak a KORÁBBI esemény. Előbb kezdődött a munka, aztán halt meg.' }],
+        scales: [{ if: 'scales', say: 'The heart and the feather are in balance.' }, { if: '!mural', say: 'There is a stone heart on one side. The other side is empty.' },
+            { play: { kind: 'code', title: 'The scales', text: 'You put the feather on the empty side. How many stones do you need? (Two is 02.)', ans: '05', btn: 'Put them on', bad: 'It isn’t in balance. The feather is three times as heavy as one stone.' }, set: 'scales', drop: 'feather', show: 'The two sides are in balance. Behind you, something heavy is moving…', say: 'The sarcophagus is moving!', why: 'three times as much as = háromszor annyi, mint. as heavy as = olyan nehéz, mint. 8 – 3 = 5 kő kell még.' }],
+        coffin: [{ if: 'coffin', read: 'last' }, { if: '!scales', say: 'The king’s sarcophagus. One of its blue eyes is missing. You’d rather not touch it.' },
+            { play: { kind: 'gaps', title: 'The sarcophagus', text: 'Your guide would love to know this. Write it down for him!', lines: ['The king {was buried|buried|has buried} here three thousand years ago.', 'The pyramid {was built|built|was building} by twenty thousand people.', 'They {were paid|paid|were paying} with bread and beer.', 'Nothing {has been stolen|has stolen|stole} so far.', 'The room {hasn’t been opened|hasn’t opened|didn’t open} since then.'], bad: 'Who did it? If we don’t know or it isn’t important, use BE + third form.' }, set: 'coffin', drop: 'eye', read: 'last', show: 'You put the blue stone back. It was the king’s eye! The sarcophagus opens. It’s empty, except for a note.', say: 'Now go to the stone door.', why: 'was buried = eltemették (kész múlt: ago). has been stolen = elloptak (máig: so far, since). Mindkettő: be + 3. alak.' }],
+        door: [{ if: '!coffin', say: 'The stone door has an eye on it. It is watching you.' }, { play: { kind: 'talk', title: 'The stone door', text: 'The eye opens. A deep voice speaks to you.', turns: [
+            ['What would you do if you found the king’s gold?', ['I will take it all home.', 'I would leave it here. It isn’t mine.', 'I would left it here.'], 1, 'Think again, traveller.'],
+            ['And if nobody saw you?', ['If nobody saw me, I would still leave it.', 'If nobody will see me, I leave it.', 'If nobody saw me, I would fill my pockets.'], 0, 'Hm. I don’t like that answer.'],
+            ['Then what do you want?', ['I wish I am at home.', 'I wish I were at home.', 'I wish I will be home.'], 1, 'You WISH…? But it isn’t true now, is it?'],
+        ] }, set: 'door', leave: 'The door moves for the first time in three thousand years. The sun is shining outside!' }],
+    },
+    steps: [
+        ['wall', 'wall', 'A falon jelek vannak. Mindegyik egy betű.', 'Az alsó sor nagy jeleit keresd meg fent, a betűk között. A Nílus is ilyen.', 'river'],
+        ['statue', 'statue', 'A szobor találós kérdést tesz fel.', 'Minél többet „veszel” belőle, annál több marad mögötted. take steps = lépéseket tesz.', 'footsteps'],
+        ['jars', 'jars', 'Rakd sorba a négy korsót!', 'A majom jobb szélen. A madár a kutya és a majom között. Az ember nincs a madár mellett.', 'human, dog, bird, monkey'],
+        ['floor', 'floor', 'Menj át a padlón, de csak a 3. alakokon!', 'I have been, driven, fallen… Alul a „been” kövön kezdd.', 'been, driven, fallen, broken, stolen, chosen, spoken, forgotten'],
+        ['mural', 'mural', 'Rakd időrendbe a falfestményt!', 'Ami had-del van, az előbb történt. Az apa halála után lett király.', 'father, king, work, died, brother, door'],
+        ['scales', 'scales', 'Egyensúlyozd ki a mérleget!', 'A szív 8 kő, a toll 3 kő súlyú.', '8 – 3 = 5, tehát 05'],
+        ['coffin', 'coffin', 'Megmozdult a szarkofág.', 'Vele történt valami: was / were + 3. alak, a máig tartónál has been.', 'was buried, was built, were paid, has been stolen, hasn’t been opened'],
+        ['door', 'door', 'Felelj a kőajtónak!', 'Elképzelt helyzet: if + múlt alak, would + alapalak. I wish I were…', 'I would leave it here. – If nobody saw me, I would still leave it. – I wish I were at home.'],
+    ],
+});

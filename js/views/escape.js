@@ -1,22 +1,15 @@
 // Szabaduloszoba (#/escape): rajzolt szoba, ahol a nyomok, feliratok es zarak angol feladatok.
 // Ez a fajl a jatekmotor: szoba kirajzolasa, taska, jegyzetfuzet, segitseg, mentes, zarokepernyo.
-// Egy szoba kulon fajl a js/escape/ mappaban (rajz, targyak, rejtvenyek); uj szoba = uj fajl + egy sor a ROOMS-ban.
+// Egy szoba kulon fajl a js/escape/ mappaban (rajz, targyak, rejtvenyek); uj szoba = uj fajl + egy sor a js/escape/rooms.js-ben.
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext, setAiVisible } from '../ai.js';
-import { lookupWord, setLocalWords } from '../data/words.js';
+import { lookupWordFull, setLocalWords } from '../data/words.js';
 import { phoneticHu } from '../phonetic.js';
 import { COMMON } from '../escape/common.js';
 import { castVoices, say, stopVoice, voicesReady } from '../voice.js';
 import { readJson, writeJson } from '../util.js';
-
-export const ROOMS = [
-    { id: 'study', level: 'A1', title: "Grandpa's Study", hu: 'Nagypapa dolgozószobája', minutes: '10–15', text: 'Az ajtó zárva, a kulcs valahol a szobában van. Nagypapa angol üzeneteket hagyott neked. Olvasd el őket, keress, és juss ki!', load: () => import('../escape/study.js') },
-    { id: 'cafe', level: 'A2', title: "Rosa's Kitchen", hu: 'Bezárva a kávézó konyhájában', minutes: '12–18', text: 'Elaludtál a konyhában, és Rosa rád zárta a kávézót. A kódot csak a papagája tudja, ő viszont sütiért beszél.', load: () => import('../escape/cafe.js') },
-    { id: 'train', level: 'B1', title: 'The Night Train', hu: 'Bezárva egy hálókocsiban', minutes: '15–20', text: 'Rossz fülkében ébredsz, és kívülről rád zárták az ajtót. Egy nyomozónő hagyott neked segítséget, de nem könnyítette meg a dolgod.', load: () => import('../escape/train.js') },
-    { id: 'lab', level: 'B2', title: "The Inventor's Lab", hu: 'Egy eltűnt feltaláló laborja', minutes: '15–25', text: 'A vihar elvitte az áramot, és a vasajtó rád zárult. Indítsd újra a gépet, de előbb derítsd ki, ki lopta el a mikroszkóp lencséjét.', load: () => import('../escape/lab.js') },
-    { id: 'manor', level: 'C1', title: 'The Manor Library', hu: 'Egy különc lord könyvtára', minutes: '20–30', text: 'Az öreg lord csak akkor enged ki, ha kideríted, ki örökli a kastélyt. Itt senki sem azt mondja, amit gondol: olvass a sorok között!', load: () => import('../escape/manor.js') },
-];
+import { ROOMS } from '../escape/rooms.js';
 
 const Load = (k, d) => readJson(k) || d;
 const Uid = () => (store.currentUser() || {}).id || '-';
@@ -51,22 +44,40 @@ export async function viewEscape(main, roomId) {
     Play(main, info, room);
 }
 
-function List(main) {
+const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+
+// szintenkent egy ful; elsore a diak sajat szintje nyilik ki
+function List(main, level = sessionStorage.getItem('lp_escape_level') || (store.currentUser() || {}).level) {
     setAiContext('Szabadulószoba: angol nyomozós játék');
+    if (!LEVELS.includes(level)) level = 'A1';
+    const best = r => Load(BestKey(r.id), null), count = l => ROOMS.filter(r => r.level === l && best(r)).length;
     main.innerHTML = `<div class="lp-page"><div class="lp-section-title"><i class="fa-solid fa-key"></i>Szabadulószoba</div>
         <p class="text-muted">Be vagy zárva egy szobába, és minden nyom angolul van. Koppints a tárgyakra, olvass, gondolkodj, és találd meg a kiutat.</p>
-        <div class="esc-list">${ROOMS.map(r => {
-            const best = Load(BestKey(r.id), null), open = Load(SaveKey(r.id), null);
-            return `<a class="esc-card" href="#/escape/${r.id}"><span class="esc-card-art"><i class="fa-solid fa-door-closed"></i></span><span class="esc-card-body">
+        <div class="esc-levels" role="tablist">${LEVELS.map(l => `<button role="tab" data-level="${l}" aria-selected="${l === level}">${l}<small>${count(l)} / ${ROOMS.filter(r => r.level === l).length}</small></button>`).join('')}</div>
+        <div class="esc-list">${ROOMS.filter(r => r.level === level).map(r => {
+            const top = best(r), open = Load(SaveKey(r.id), null);
+            return `<a class="esc-card" href="#/escape/${r.id}"><span class="esc-card-art" style="background:${r.color}"><i class="fa-solid fa-${r.icon}"></i></span><span class="esc-card-body">
                 <span class="d-flex align-items-center gap-2">${levelBadge(r.level)}<span class="small text-muted">kb. ${r.minutes} perc</span></span>
                 <b lang="en">${esc(r.title)}</b><span class="esc-card-hu">${esc(r.hu)}</span><span class="small">${esc(r.text)}</span>
-                ${best ? `<span class="esc-stars">${StarRow(Stars(best.score))}<small>legjobb idő: ${Time(best.ms)}</small></span>` : ''}
-                <span class="btn btn-lp mt-1">${open ? 'Folytatom' : best ? 'Újra játszom' : 'Belépek a szobába'}</span></span></a>`;
+                ${top ? `<span class="esc-stars">${StarRow(Stars(top.score))}<small>legjobb idő: ${Time(top.ms)}</small></span>` : ''}
+                <span class="btn btn-lp mt-1">${open ? 'Folytatom' : top ? 'Újra játszom' : 'Belépek a szobába'}</span></span></a>`;
         }).join('')}</div></div>`;
+    main.querySelector('.esc-levels').onclick = e => {
+        const b = e.target.closest('[data-level]'); if (!b) return;
+        sessionStorage.setItem('lp_escape_level', b.dataset.level);
+        List(main, b.dataset.level);
+    };
 }
 
 // a jatekok kozos esemenye (heti bajnoksag figyeli): start indulaskor, end csak kijutaskor
 const GameEvent = d => document.dispatchEvent(new CustomEvent('lp:game', { detail: { game: 'escape', ...d } }));
+
+// a zarokepernyo egy szava: 'angol' vagy 'angol|magyar'; a "to feed" jelenteset a "feed" szonal keressuk
+async function EndWord(entry) {
+    const [word, meaning] = entry.split('|');
+    const found = await lookupWordFull(word) || await lookupWordFull(word.replace(/^to /, ''));
+    return { word, hu: meaning || (found && found.hu) || '', ph: (found && found.en === word && found.ph) || phoneticHu(word).phon };
+}
 
 function Fresh() { return { f: {}, items: [], notes: [], hints: {}, wrong: 0, ms: 0 }; }
 
@@ -130,6 +141,8 @@ function Play(main, info, room) {
     function Draw() {
         for (const k of [...svg.classList]) if (k.startsWith('is-')) svg.classList.remove(k);
         for (const [k, v] of Object.entries(s.f)) if (v) svg.classList.add('is-' + k);
+        for (const t of svg.querySelectorAll('[data-on]')) t.style.display = s.f[t.dataset.on] ? '' : 'none';
+        for (const t of svg.querySelectorAll('[data-off]')) t.style.display = s.f[t.dataset.off] ? 'none' : '';
         root.classList.toggle('dark', !!s.f.dark);
         el('esc_nn').textContent = s.notes.length || '';
         el('esc_bag').innerHTML = s.items.length
@@ -176,7 +189,7 @@ function Play(main, info, room) {
         clearInterval(tick);
         Sound('win');
         GameEvent({ phase: 'end', pct: score });
-        const words = room.words.map(w => { const x = lookupWord(w); return { word: w, hu: (x && x.hu) || '', ph: (x && x.ph) || phoneticHu(w).phon }; });
+        const words = await Promise.all(room.words.map(EndWord));
         root.classList.add('done');
         g.panel('You are free!', `<div class="esc-win">${room.ending}<div class="esc-stars big">${StarRow(Stars(score))}</div>
             <p><b>Kijutottál!</b> Idő: ${Time(s.ms)}, segítség: ${hints}, tévedés: ${s.wrong}.</p></div>
