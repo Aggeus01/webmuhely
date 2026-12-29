@@ -140,6 +140,11 @@ function AiRecs(stepId) {
         .catch(() => new Map()));
 }
 
+// egy kiírt mondat gépi hangja (pl. a hangszóró gomb a példamondat mellett); null, ha nincs
+export function aiSentence(stepId, text) {
+    return AiRecs(stepId).then(m => m.get(segKey({ text }))?.url || null);
+}
+
 let active = null; // egyszerre csak egy lejatszo szol
 export function stopTalk() { if (active) active.stop(); }
 window.addEventListener('hashchange', () => stopTalk());
