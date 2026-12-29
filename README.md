@@ -120,7 +120,9 @@ Egyszeri beállítás:
 2. Edge Functions → Deploy a new function → Via Editor: a neve legyen `ugyfelszolgalat`, a tartalma a `supabase/functions/ugyfelszolgalat/index.ts`. A *Verify JWT* kapcsolót kapcsold KI.
 3. Edge Functions → Secrets: `MAIL_USER` (a küldő Gmail-cím) és `MAIL_PASS` (alkalmazásjelszó, ugyanaz, mint az SMTP-beállításnál).
 
-Hibakódok a Beérkezett kérések oldalon: `DB-ugyfelszolgalat` (az SQL hiányzik), `UGYF-1` (a függvény még nem futott), `MAIL-1` (nincs MAIL_USER/MAIL_PASS), `MAIL-2` (a küldés hibázik, az oka: `support_config.mail_error`).
+Hibakódok a Beérkezett kérések oldalon: `DB-ugyfelszolgalat` (az SQL hiányzik), `UGYF-1` (a függvény még nem futott), `MAIL-1` (nincs MAIL_USER/MAIL_PASS), `MAIL-2` (a küldés hibázik, az oka: `support_config.mail_error`), `MAIL-3` (a Gmail nem fogadja el a `MAIL_PASS` jelszót). A kimaradt levelek a javítás után maguktól elmennek, ha 2 napnál nem régebbiek.
+
+Minden kérés és fórumtéma sorszámot kap (`ticket_no`), ez az oldalon és a levelekben `LON-1001` alakban látszik.
 
 ## AI-kérések állapota, szerveren futó könyvírás
 

@@ -38,5 +38,6 @@ export const HELP = [
     // forum
     ['Ki látja, amit a fórumra írok?', 'Minden belépett tanuló, de csak a beceneveddel. A teljes nevedet és az e-mail címedet a többiek nem látják. Amit a Kapcsolat oldalon írsz, azt csak mi látjuk.'],
     ['Valaki sértőt írt a fórumon', 'A bejegyzés alatt a „Jelentem” gombbal szólhatsz, az admin megnézi. Az „Elrejtem az írásait” gombbal magad elől el is tüntetheted.'],
+    ['Mi az a LON-kezdetű azonosító a levélben?', 'Az üzeneted száma, például LON-1001. A Kapcsolat oldalon (#/contact) az üzeneteid mellett is ott van. Ha ugyanarról írsz újra, elég erre hivatkoznod.'],
     ['Nem kérek levelet a fórumról', 'A Kapcsolat oldal alján (#/contact) kikapcsolhatod.'],
 ];

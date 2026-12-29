@@ -24,7 +24,10 @@ type Person = { id: string; email: string; name: string; forum_mail: boolean };
 type Answer = { solved: boolean; answer: string; link: string };
 
 // az eseményt később kell folytatni (pl. egy órán belül már ment levél a témáról); nem számít hibás próbálkozásnak
-class Later extends Error { constructor(public at: number) { super("később"); } }
+class Later extends Error { constructor(public at: number, public why: string | null = null) { super("később"); } }
+// nem megy a levélküldés (nincs titok, rossz jelszó, nincs kapcsolat): a levél megvárja, legfeljebb 2 napig (support_claim)
+const NO_MAIL = "levélküldésre vár";
+const mailLater = () => new Later(Date.now() + HOUR / 4, NO_MAIL);
 
 // deno-lint-ignore no-explicit-any
 async function Ok<T = any>(q: PromiseLike<{ data: any; error: { message: string } | null }>): Promise<T> {
@@ -147,7 +150,10 @@ const P = (text: string) => `<p style="margin:0 0 16px;font-size:16px;line-heigh
 const Quote = (label: string, text: string) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px"><tr><td bgcolor="#f7edef" style="background:#f7edef;border-radius:14px;padding:16px 20px;${FONT};color:#2a1318">
 <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#610313">${esc(label)}</p><p style="margin:0;font-size:15px;line-height:1.6;overflow-wrap:anywhere">${esc(text).replace(/\n/g, "<br>")}</p></td></tr></table>`;
 
-type Mail = { subject: string; title: string; body: string; button: [string, string]; foot: string };
+// a kérés azonosítója, ahogy az oldalon is látszik (js/supportui.js); üres, ha még nincs sorszáma
+const Code = (row: { ticket_no?: number | null }) => row.ticket_no ? `LON-${row.ticket_no}` : "";
+
+type Mail = { code: string; subject: string; title: string; body: string; button: [string, string]; foot: string };
 // ugyanaz a kinézet, mint a regisztrációs levélé (supabase/email-templates/confirm-signup.html)
 export function Page(m: Mail): string {
     return `<!DOCTYPE html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(m.subject)}</title>
@@ -156,13 +162,14 @@ export function Page(m: Mail): string {
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden">
 <tr><td bgcolor="#610313"><a href="${SITE}" style="text-decoration:none;color:#ffffff"><img src="${SITE}img/email/fejlec.jpg" width="600" alt="LONDINIUM" style="display:block;width:100%;height:auto;border:0;${FONT};font-size:24px;font-weight:700;color:#ffffff;text-align:center"></a></td></tr>
 <tr><td class="belso" style="padding:28px 44px 10px;${FONT};color:#2a1318"><h1 class="cim" style="margin:0 0 16px;font-size:26px;line-height:1.25;font-weight:800;color:#610313">${esc(m.title)}</h1>
+${m.code ? `<p style="margin:0 0 16px;font-size:15px;line-height:1.5">Azonosító: <b style="color:#610313">${esc(m.code)}</b></p>` : ""}
 ${m.body}
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px"><tr><td bgcolor="#a30f2d" style="border-radius:99px"><a href="${esc(m.button[1])}" style="display:inline-block;padding:14px 28px;${FONT};font-size:16px;font-weight:700;color:#ffffff;text-decoration:none">${esc(m.button[0])}</a></td></tr></table></td></tr>
 <tr><td class="belso" style="padding:0 44px 22px;${FONT};font-size:13px;line-height:1.55;color:#6f6165">${esc(m.foot)}</td></tr>
 <tr><td class="belso" align="center" bgcolor="#610313" style="padding:20px 44px 22px;background:#610313;${FONT};font-size:13px;color:#ffffff"><a href="${SITE}" style="color:#ffffff">Weboldal</a> &nbsp;·&nbsp; <a href="${SITE}app.html" style="color:#ffffff">Android app</a> &nbsp;·&nbsp; <a href="${SITE}adatvedelem.html" style="color:#ffffff">Adatvédelem</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
-const Plain = (m: Mail) => `${m.title}\n\n${m.body.replace(/<br>/g, "\n").replace(/<\/p>/g, "\n\n").replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\n{3,}/g, "\n\n").trim()}\n\n${m.button[0]}: ${m.button[1]}\n\n${m.foot}`;
+const Plain = (m: Mail) => `${m.title}\n\n${m.code ? `Azonosító: ${m.code}\n\n` : ""}${m.body.replace(/<br>/g, "\n").replace(/<\/p>/g, "\n\n").replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\n{3,}/g, "\n\n").trim()}\n\n${m.button[0]}: ${m.button[1]}\n\n${m.foot}`;
 
 let transport: ReturnType<typeof nodemailer.createTransport> | null = null;
 async function Send(to: Person, kind: string, ref: string, m: Mail) {
@@ -179,15 +186,19 @@ async function Send(to: Person, kind: string, ref: string, m: Mail) {
     try {
         await transport.sendMail({
             from: { name: "Londinium", address: env("MAIL_USER") }, to: to.email,
-            subject: m.subject.replace(/\s+/g, " ").slice(0, 150), html: Page(m), text: Plain(m),
+            subject: `${m.code ? `[${m.code}] ` : ""}${m.subject}`.replace(/\s+/g, " ").slice(0, 150), html: Page(m), text: Plain(m),
             headers: { "Auto-Submitted": "auto-generated" },
         });
     } catch (e) {
         await db.from("support_mails").delete().eq("id", id);
         // csak a fiók vagy a kapcsolat hibája szól a kezelőknek, egy-egy rossz cím nem
-        if (!/^(EENVELOPE|EMESSAGE)$/.test(String((e as { code?: string }).code))) await db.from("support_config").update({ mail_ready: false, mail_error: String((e as Error).message).slice(0, 300) }).eq("id", true);
-        throw e;
+        if (/^(EENVELOPE|EMESSAGE)$/.test(String((e as { code?: string }).code))) throw e;
+        console.error("levél:", (e as Error).message);
+        await db.from("support_config").update({ mail_ready: false, mail_error: String((e as Error).message).slice(0, 300) }).eq("id", true);
+        throw mailLater();
     }
+    // megy a küldés: ami eddig erre várt, a következő körben sorra kerül
+    await db.from("support_events").update({ next_at: new Date().toISOString(), error: null }).is("done_at", null).eq("error", NO_MAIL);
     await db.from("support_config").update({ mail_ready: true, mail_error: null }).eq("id", true);
 }
 
@@ -226,38 +237,39 @@ async function Ticket(e: Event) {
             .eq("id", f.id).eq("status", "új").in("ai_state", ["keres", "nincs"]).select("id"));
         if (a && hit.length) await Ok(db.from("feedback_messages").insert({ feedback_id: f.id, who: "ai", body: a.body, link: a.link }));
     });
-    if (!mailOn()) return;
+    if (!mailOn()) throw mailLater();
     const ai = await Ok(db.from("feedback_messages").select("body,link").eq("feedback_id", f.id).eq("who", "ai").limit(1).maybeSingle());
     const what = KIND_HU[f.kind] || "üzenet";
     const [owner] = await People(f.user_id);
     if (owner) await Step(e, "user", () => Send(owner, e.kind, e.ref, ai ? {
-        subject: "Megkaptuk az üzeneted, és itt a válasz", title: "Megkaptuk az üzeneted, és van rá megoldás",
+        code: Code(f), subject: "Megkaptuk az üzeneted, és itt a válasz", title: "Megkaptuk az üzeneted, és van rá megoldás",
         body: P("Köszönjük, hogy írtál! Az AI segítőnk átnézte, és ezt javasolja:") + Quote("A válasz", ai.body + (ai.link ? `\n\nItt találod: ${url(ai.link)}` : "")) + Quote("Amit írtál", f.message)
             + P("Ha ez nem segített, nyisd meg az üzeneted, és egy kattintással kérj embert. Akkor mi magunk nézzük meg."),
         button: ["Megnyitom az üzenetem", url("#/contact")], foot: NOREPLY,
     } : {
-        subject: "Megkaptuk az üzeneted, foglalkozunk vele", title: "Megkaptuk az üzeneted",
+        code: Code(f), subject: "Megkaptuk az üzeneted, foglalkozunk vele", title: "Megkaptuk az üzeneted",
         body: P("Köszönjük, hogy írtál! Erre nincs kész válaszunk, ezért egy munkatársunk nézi meg, és hamarosan jelentkezünk. A választ levélben is megkapod.") + Quote("Amit írtál", f.message),
         button: ["Megnyitom az üzenetem", url("#/contact")], foot: NOREPLY,
     }));
     await MailStaff(e, f.user_id, {
-        subject: `${ai ? "Az AI megválaszolta" : "Válaszra vár"}: ${what}, ${Short(f.message)}`, title: ai ? `Új ${what}, az AI már válaszolt` : `Új ${what} vár válaszra`,
+        code: Code(f), subject: `${ai ? "Az AI megválaszolta" : "Válaszra vár"}: ${what}, ${Short(f.message)}`, title: ai ? `Új ${what}, az AI már válaszolt` : `Új ${what} vár válaszra`,
         body: Quote(owner?.name || "Egy tanuló írta", f.message) + (ai ? Quote("Az AI válasza", ai.body) + P("Teendőd csak akkor van, ha a válasz nem jó.") : ""),
         button: [ai ? "Megnézem" : "Válaszolok", url("#/support")], foot: STAFF_FOOT,
     });
 }
 
 async function Message(e: Event) {
-    const m = await Ok(db.from("feedback_messages").select("*, feedback(id,user_id,message)").eq("id", e.ref).maybeSingle());
-    if (!m?.feedback || !mailOn()) return;
+    const m = await Ok(db.from("feedback_messages").select("*, feedback(*)").eq("id", e.ref).maybeSingle());
+    if (!m?.feedback) return;
+    if (!mailOn()) throw mailLater();
     const [owner] = await People(m.feedback.user_id);
     if (e.kind === "user_msg") return MailStaff(e, m.feedback.user_id, {
-        subject: `Válaszra vár: ${Short(m.body)}`, title: "Egy tanuló újra írt",
+        code: Code(m.feedback), subject: `Válaszra vár: ${Short(m.body)}`, title: "Egy tanuló újra írt",
         body: Quote(owner?.name || "A tanuló írta", m.body) + Quote("Az eredeti üzenete", m.feedback.message),
         button: ["Válaszolok", url("#/support")], foot: STAFF_FOOT,
     });
     if (owner) await Step(e, "user", () => Send(owner, e.kind, m.feedback.id, {
-        subject: "Válasz érkezett az üzenetedre", title: "Válaszoltunk az üzenetedre",
+        code: Code(m.feedback), subject: "Válasz érkezett az üzenetedre", title: "Válaszoltunk az üzenetedre",
         body: Quote("A válaszunk", m.body) + Quote("Amit írtál", m.feedback.message),
         button: ["Megnyitom a beszélgetést", url("#/contact")], foot: NOREPLY,
     }));
@@ -270,17 +282,17 @@ async function Topic(e: Event) {
         const a = await Solve(t.user_id, t.kind, `${t.title}\n\n${t.body}`, "közös fórum, a válaszodat minden tanuló látja");
         if (a) await Ok(db.from("forum_replies").insert({ topic_id: t.id, ai: true, body: a.body, link: a.link }));
     });
-    if (!mailOn()) return;
+    if (!mailOn()) throw mailLater();
     const ai = await Ok(db.from("forum_replies").select("body").eq("topic_id", t.id).eq("ai", true).limit(1).maybeSingle());
     const [owner] = await People(t.user_id), here = url("#/forum/" + t.id);
     if (owner?.forum_mail) await Step(e, "user", () => Send(owner, e.kind, t.id, {
-        subject: `${ai ? "Válasz a fórumtémádra" : "Kint van a fórumtémád"}: ${Short(t.title)}`, title: ai ? "Megkaptuk, és van rá válasz" : "Megkaptuk, kint van a fórumon",
+        code: Code(t), subject: `${ai ? "Válasz a fórumtémádra" : "Kint van a fórumtémád"}: ${Short(t.title)}`, title: ai ? "Megkaptuk, és van rá válasz" : "Megkaptuk, kint van a fórumon",
         body: ai ? P(`A(z) „${t.title}” témádra az AI segítőnk már válaszolt:`) + Quote("A válasz", ai.body) + P("Ha nem ez volt a kérdés, írd meg a téma alatt.")
             : P(`Köszönjük, hogy megírtad! A(z) „${t.title}” témádat mi is megnézzük, és a többi tanuló is válaszolhat rá. Ha válasz jön, levélben szólunk.`) + Quote("Amit írtál", t.body),
         button: ["Megnyitom a témát", here], foot: FORUM_FOOT,
     }));
     await MailStaff(e, t.user_id, {
-        subject: `${ai ? "Az AI megválaszolta" : "Válaszra vár"}: új fórumtéma, ${Short(t.title)}`, title: ai ? "Új fórumtéma, az AI már válaszolt" : "Új fórumtéma",
+        code: Code(t), subject: `${ai ? "Az AI megválaszolta" : "Válaszra vár"}: új fórumtéma, ${Short(t.title)}`, title: ai ? "Új fórumtéma, az AI már válaszolt" : "Új fórumtéma",
         body: Quote(t.title, t.body) + (ai ? Quote("Az AI válasza", ai.body) : ""), button: ["Megnyitom a témát", here], foot: STAFF_FOOT,
     });
 }
@@ -288,9 +300,10 @@ const FORUM_FOOT = "Ha nem kérsz levelet a fórumról, a Kapcsolat oldal alján
 
 // új fórumválasz: a téma nyitójának és a kezelőknek szól; témánként óránként legfeljebb egy levél, benne minden új válasz
 async function Reply(e: Event) {
-    const r = await Ok(db.from("forum_replies").select("topic_id, forum_topics(id,title,user_id)").eq("id", e.ref).maybeSingle());
+    const r = await Ok(db.from("forum_replies").select("topic_id, forum_topics(*)").eq("id", e.ref).maybeSingle());
     const t = r?.forum_topics;
-    if (!t || !mailOn()) return;
+    if (!t) return;
+    if (!mailOn()) throw mailLater();
     const [owner] = await People(t.user_id), staff = await People();
     const to = [...(owner ? [owner] : []), ...staff.filter((p) => p.id !== owner?.id)].filter((p) => p.forum_mail);
     let later = 0;
@@ -301,7 +314,7 @@ async function Reply(e: Event) {
         if (!fresh.length) continue;
         if (last && since > Date.now() - HOUR) { later = Math.max(later, since + HOUR); continue; }
         await Send(p, "reply", t.id, {
-            subject: `Új válasz a fórumon: ${Short(t.title)}`, title: p.id === owner?.id ? "Válaszoltak a témádra" : "Új válasz a fórumon",
+            code: Code(t), subject: `Új válasz a fórumon: ${Short(t.title)}`, title: p.id === owner?.id ? "Válaszoltak a témádra" : "Új válasz a fórumon",
             body: P(`Téma: ${t.title}`) + fresh.map((x: { body: string }) => Quote("Új válasz", x.body)).join(""),
             button: ["Megnyitom a témát", url("#/forum/" + t.id)], foot: FORUM_FOOT,
         });
@@ -320,7 +333,7 @@ async function Work() {
             await HANDLERS[e.kind](e);
             await Ok(db.from("support_events").update({ done_at: new Date().toISOString(), error: null }).eq("id", e.id));
         } catch (ex) {
-            if (ex instanceof Later) await db.from("support_events").update({ tries: 0, next_at: new Date(ex.at).toISOString() }).eq("id", e.id);
+            if (ex instanceof Later) await db.from("support_events").update({ tries: 0, next_at: new Date(ex.at).toISOString(), error: ex.why }).eq("id", e.id);
             else { console.error(e.kind, (ex as Error).message); await db.from("support_events").update({ error: String((ex as Error).message).slice(0, 300) }).eq("id", e.id); }
         }
     };
