@@ -6,7 +6,8 @@ import { setAiContext } from '../ai.js';
 import { featureOn } from '../features.js';
 import { ownWords } from '../ownwords.js';
 import { activeGoal, goalText } from '../goal.js';
-import { placements, addPlacement, choosePath, askedBefore, rememberAsked, levelProgress, progressBar } from '../placement.js';
+import { lastPlacement, addPlacement, choosePath, askedBefore, rememberAsked, levelProgress, progressBar } from '../placement.js';
+import { examResults, levelHistory, historyHtml, changeText } from '../levelhistory.js';
 import { createTest, suggest, MAX_QUESTIONS } from '../placementtest.js';
 import { aiEvaluation } from '../placementai.js';
 import { LEVELS, LEVEL_NAMES } from '../data/content.js';
@@ -33,22 +34,26 @@ const LevelsHtml = (now = '') => `<details class="lp-box"${now ? '' : ' open'}><
     <ul class="lp-pl-levels">${LEVELS.map(l => `<li${l === now ? ' class="now" aria-current="true"' : ''}>${levelBadge(l)}<span>${CEFR[l].can}</span></li>`).join('')}</ul>
     <p class="small text-muted mb-0">Ez gyors, tájékoztató felmérés, nem hivatalos nyelvvizsga. A legfelső, C2 szintet nem méri.</p></details>`;
 
-const DateHu = (d) => new Date(d).toLocaleDateString('hu-HU', { year: 'numeric', month: 'short', day: 'numeric' });
+// a szintfelmeresek es a probavizsgak egyutt
+async function History(user) {
+    const [progress, results] = await Promise.all([store.progressList().catch(() => []), examResults()]);
+    return { progress, history: levelHistory(user, progress, results) };
+}
 
 // belepve, ha mar van eredmenye: a szintje, a haladasa, es amit meg at kell neznie
 async function MyLevelHtml(user) {
-    const list = placements(user);
-    if (!list.length) return '';
-    const [course, tasks] = await Promise.all([store.courseList().catch(() => ({})), store.progressList().catch(() => [])]);
-    const last = list[0], p = levelProgress(user, course);
+    const [course, { progress, history }] = await Promise.all([store.courseList().catch(() => ({})), History(user)]);
+    if (!history.now) return '';
+    const last = lastPlacement(user) || {}, p = levelProgress(user, course);
     const steps = [...new Set([last.start, ...(last.review || [])])].map(stepById).filter(Boolean);
-    const since = tasks.filter(t => t.module_id !== 'placement' && t.completed_at > last.date).length;
+    const since = progress.filter(t => t.module_id !== 'placement' && t.completed_at > history.now.date).length;
     const Pct = id => Math.min(100, course[id] || 0);
     return `<div class="lp-box"><h3>A szintem és a haladásom</h3>
         <div class="lp-pl-level mt-0">${levelBadge(user.level)} <span>${LEVEL_NAMES[user.level]}</span></div>
+        ${historyHtml(history)}
+        <h3 class="mt-3">Mennyit gyakoroltál?</h3>
         <div class="lp-pl-prog">${progressBar(p.pct)}<b>${p.pct}%</b></div>
-        <p class="small text-muted">${p.done} lecke kész a szintedhez tartozó ${p.all} nyelvtani leckéből.${since ? ` A felmérés óta ${since} másik feladatot is megoldottál.` : ''}${p.pct >= 90 ? ' <b>Itt az ideje újra felmérni magad!</b>' : ''}</p>
-        <p class="small mb-2">Felmérések: ${[...list].reverse().map(r => `${levelBadge(r.level)} ${DateHu(r.date)}`).join(' <i class="fa-solid fa-arrow-right small text-muted"></i> ')}</p>
+        <p class="small text-muted">${p.done} lecke kész a szintedhez tartozó ${p.all} nyelvtani leckéből.${since ? ` Az utolsó mérés óta ${since} másik feladatot is megoldottál.` : ''}${p.pct >= 90 ? ' <b>Itt az ideje újra felmérni magad!</b>' : ''}</p>
         ${steps.length ? `<h3 class="mt-3">Ezt ajánlottam átnézésre</h3>${steps.map(s => Row(`#/course/${s.id}`, s.title, Pct(s.id) >= 100 ? 'Kész' : Pct(s.id) ? `${Pct(s.id)}%-nál tartasz` : 'Még nem kezdted el', s.id)).join('')}` : ''}</div>`;
 }
 
@@ -69,7 +74,7 @@ export async function viewPlacement(main) {
         </ul>
         <p class="small text-muted">Ha valamit nem tudsz, ne tippelj, nyomd meg a „Nem tudom” gombot. Így lesz pontos az eredmény.</p>
         <div class="d-flex flex-wrap gap-2">
-            <button class="btn btn-lp btn-lg" id="lp_pl_go"><i class="fa-solid fa-play me-2"></i>${mine ? 'Újra felmérem magam' : 'Kezdjük'}</button>
+            <button class="btn btn-lp btn-lg" id="lp_pl_go"><i class="fa-solid fa-play me-2"></i>${mine ? 'Új felmérés' : 'Kezdjük'}</button>
             ${mine ? '' : '<button class="btn btn-outline-secondary" id="lp_pl_zero">Teljesen kezdő vagyok</button>'}
         </div>
         ${user?.role === 'student' && user.only_assigned ? '<p class="small text-muted mt-3 mb-0">A szintedet a tanárod állítja be, de a teszt eredményét ő is látja.</p>' : ''}</div>${LevelsHtml(mine && user.level)}`);
@@ -82,7 +87,7 @@ export async function viewPlacement(main) {
 function Questions(main, test) {
     const q = test.next();
     if (!q) {
-        const done = { level: test.level(), answers: test.answers };
+        const done = { level: test.level(), points: test.points(), answers: test.answers };
         // az AI csak belepve ertekel, a vendeg rogton a szintjet latja
         if (!store.currentUser()) { Evaluate(main, { ...done, text: '' }); return; }
         rememberAsked(test.answers);
@@ -112,8 +117,8 @@ function Questions(main, test) {
 }
 
 // ---------- 2. par sajat mondat (kihagyhato) ----------
-function OwnSentences(main, { level, answers }) {
-    const Done = text => Evaluate(main, { level, answers, text });
+function OwnSentences(main, { level, points, answers }) {
+    const Done = text => Evaluate(main, { level, points, answers, text });
     if (store.isDemo() || !answers.length) { Done(''); return; }
     main.innerHTML = Page('Gyors szintfelmérő', `<div class="lp-box">
         <label class="lp-pl-q d-block" for="lp_pl_text">Írj 2–3 mondatot angolul: mit csináltál tegnap, és mit fogsz csinálni holnap?</label>
@@ -130,7 +135,7 @@ function OwnSentences(main, { level, answers }) {
 }
 
 // ---------- 3. ertekeles ----------
-async function Evaluate(main, { level, answers, text }) {
+async function Evaluate(main, { level, points = 0, answers, text }) {
     const user = store.currentUser();
     main.innerHTML = Page('Gyors szintfelmérő', `<div class="lp-box text-center py-5" role="status" id="lp_pl_wait">
         <i class="fa-solid fa-spinner fa-spin fa-2x text-danger mb-3"></i><div class="fs-5">Kiértékelem a válaszaidat…</div><div class="small text-muted">Pár másodperc az egész.</div></div>`);
@@ -143,7 +148,7 @@ async function Evaluate(main, { level, answers, text }) {
     // ha az AI a mondatok alapjan mas szintet mondott, a sajat javaslat is ahhoz igazodjon
     const base = finalLevel === level ? own : suggest(finalLevel, answers, course);
     const result = {
-        level: finalLevel, answers, ai,
+        level: finalLevel, points: InLevel(points, finalLevel), answers, ai,
         start: ai?.start || base.start,
         review: ai?.review.length ? ai.review : base.review.map(step => ({ step, why: MistakeOf(step, answers) })),
         skills: base.skills,
@@ -152,7 +157,14 @@ async function Evaluate(main, { level, answers, text }) {
     // ha kozben elment az oldalrol, a szint akkor is mentodik, de a masik oldalt nem irjuk felul
     const stay = !!main.querySelector('#lp_pl_wait');
     const saved = await Save(user, result);
+    result.change = user ? changeText((await History(user)).history) : '';
     if (stay && main.querySelector('#lp_pl_wait')) Result(main, result, saved);
+}
+
+// ha az AI a szomszed szintet allapitotta meg, a pontszam is annak a savjaba keruljon
+function InLevel(points, level) {
+    const from = LEVELS.indexOf(level) * 20;
+    return Math.max(from, Math.min(from + (level === 'C1' ? 20 : 19), points));
 }
 
 function MistakeOf(step, answers) {
@@ -160,9 +172,9 @@ function MistakeOf(step, answers) {
     return miss ? `itt hibáztál: ${miss.q.q.replace('___', '…')}` : 'ezen a szinten ez is kell';
 }
 
-async function Save(user, { level, answers, start, review }) {
+async function Save(user, { level, points, start, review }) {
     if (!user) return '';      // a vendeg eredmenyet nem mentjuk
-    await addPlacement(user, { level, date: new Date().toISOString(), start: start?.id || null, review: review.map(x => x.step.id), path: 'level' });
+    await addPlacement(user, { level, points, date: new Date().toISOString(), start: start?.id || null, review: review.map(x => x.step.id), path: 'level' });
     if (start) unlockStep(start.id);
     try { await store.progressSet('placement', LEVELS.indexOf(level) * 20 + 20); } catch (e) { /* nem kritikus */ }
     if (user.level === level) return 'Ez a szint van beállítva nálad, a tananyag már ehhez igazodik. Az eredményt a profilodhoz mentettem.';
@@ -173,7 +185,7 @@ async function Save(user, { level, answers, start, review }) {
     } catch (e) { return 'A szintedet a tanárod állítja be, de ő is látja ezt az eredményt.'; }
 }
 
-function Result(main, { level, answers, ai, start, review, skills }, saved) {
+function Result(main, { level, answers, ai, start, review, skills, change }, saved) {
     const user = store.currentUser();
     if (!user) { GuestResult(main, { level, answers, start, review }); return; }
     const { app, mine } = store.settingsNow();
@@ -185,6 +197,7 @@ function Result(main, { level, answers, ai, start, review, skills }, saved) {
         <div class="lp-section-title"><i class="fa-solid fa-ruler"></i>Az eredményed</div>
         <div class="lp-box">
             <div class="lp-pl-level mt-0">${levelBadge(level)} <span>${LEVEL_NAMES[level]}</span></div>
+            ${change ? `<p class="lp-lv-change mt-2 mb-1">${esc(change)}.</p>` : ''}
             <p class="mt-2 mb-1">${esc(ai ? ai.why : CEFR[level].can)}</p>
             ${ai?.good ? `<p class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>${esc(ai.good)}</p>` : ''}
             <p class="small text-muted mb-0">${saved}${ai || !answers.length || store.isDemo() ? '' : ' Az AI most nem válaszolt, ezért ez az eredmény csak a kérdésekből készült.'}</p>

@@ -104,6 +104,14 @@ A Heti jelentés oldal alján megadható e-mail címekre minden héten automatik
 
 A „Küldés most (próba)” gombbal azonnal kipróbálható.
 
+## „Nem vagyok robot” ellenőrzés
+
+A belépés, a regisztráció és az új jelszó kérése előtt fut (`js/captcha.js`, Cloudflare Turnstile). Kulcs nélkül ki van kapcsolva.
+
+1. Cloudflare > Turnstile > Add widget: a két cím `aggeus01.github.io` és `appassets.androidplatform.net` (az app), a mód *Managed*.
+2. A *Site Key* a `js/config.js` `CAPTCHA_SITE_KEY` mezőjébe kerül (nyilvános). Várd meg, amíg az új oldal és az új app is kint van.
+3. Supabase > Authentication > Bot and Abuse Protection > Enable CAPTCHA protection: *Turnstile*, és ide a *Secret Key*. Innentől a régi appból nem lehet belépni, ezért ez az utolsó lépés.
+
 ## Napi emlékeztető a telefonra
 
 Az Android app az első megnyitáskor egyszer megkérdezi az engedélyt, és elfogadás után az emlékeztető magától bekapcsol (18:00). Böngészőben a tanuló a kezdőlapon vagy a Beállításokban kapcsolja be. Az időpont átállítható, és bármikor kikapcsolható. Minden nap egy rövid, személyes értesítést kap (mit csinált meg legutóbb, mi van hátra, hány % kell még az alap- vagy középfokig, hány nap van a vizsgáig), koppintásra pedig a „Ma ezt csináld” feladat nyílik meg. Aki aznap már gyakorolt, annak nem szól.

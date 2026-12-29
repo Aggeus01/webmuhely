@@ -61,6 +61,8 @@ export function createTest(seenBefore = []) {
     return {
         next, answer, answers,
         skipSound() { noSound = true; },
+        // 0-100 pont, szintenkent 20; a level() hatarai pontosan a 20-asokra esnek
+        points() { return Math.max(0, Math.min(100, Math.round((Estimate().mean + 0.5) * 20))); },
         level() { return LEVELS[Math.max(0, Math.min(LEVELS.length - 1, Math.round(Estimate().mean)))]; },
     };
 }

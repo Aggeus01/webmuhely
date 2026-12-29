@@ -1,6 +1,6 @@
 // A szintfelmeres eredmenye: hol taroljuk, mit kovetkezik belole a napi tervre, es mennyit haladt azota a diak.
 // Belepve a fiokhoz kotve marad (store.placementSave), a legujabb elol:
-//   { level, date, start: az ajanlott elso lecke, review: [leckek], path: 'level' = a szintjen kezd | 'basics' = elobb az alapok }
+//   { level, date, points: 0-100 (js/levelhistory.js), start: az ajanlott elso lecke, review: [leckek], path: 'level' = a szintjen kezd | 'basics' = elobb az alapok }
 // Belepes nelkul semmit nem mentunk: a vendeg csak megnezi az eredmenyet.
 import * as store from './store.js';
 import { esc, levelBadge } from './ui.js';
@@ -8,13 +8,17 @@ import { STEPS, stepById } from './data/course.js';
 import { nextBasics } from './data/basics.js';
 
 const ASKED_KEY = 'lp_placement_asked';
-const KEEP = 5;
+const KEEP = 8;
 const Read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
 const Write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* tele a tarhely */ } };
 
 export const placements = (user) => user?.placement || [];
 export const lastPlacement = (user) => placements(user)[0] || null;
-export const addPlacement = (user, rec) => store.placementSave([rec, ...placements(user)].slice(0, KEEP));
+// a korabbiakbol csak az eredmeny kell; az elso mindig megmarad, ahhoz merjuk a haladast
+export const addPlacement = (user, rec) => {
+    const older = placements(user).map(({ level, date, points }) => ({ level, date, points }));
+    return store.placementSave([rec, ...(older.length < KEEP ? older : [...older.slice(0, KEEP - 2), older.at(-1)])]);
+};
 // a valasztott ut (path) a legutobbi eredmenyhez
 export const choosePath = (user, path) => {
     const [last, ...older] = placements(user);

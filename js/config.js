@@ -12,6 +12,8 @@ export const CONFIG = {
     REMINDER_FUNCTION: 'emlekezteto',
     // a Kapcsolat oldalon megjeleno e-mail cim (a tulajdonos kerte, hogy nyilvanos legyen)
     CONTACT_EMAIL: 'londinium.angol@gmail.com',
+    // a „nem vagyok robot” ellenorzes nyilvanos kulcsa (Cloudflare Turnstile, Site Key); uresen ki van kapcsolva, a README irja le
+    CAPTCHA_SITE_KEY: '',
     APP_NAME: 'Londinium',
 };
 
