@@ -86,7 +86,7 @@ export async function viewPhrases(main, arg, tab, key) {
             base: '#/phrases/combos', tab, key, saved, search: items, onMissing: AddOwn });
         return ShowTab(main);
     }
-    const tabs = Object.entries(FREQ_NAMES).map(([b, label]) => ({ id: b, label, quiz: kind.id, groups: [{ name: `${label}: ${kind.name.toLowerCase()}`, items: items.filter(x => x.p.kind === kind.id && x.freq === +b) }] }))
+    const tabs = Object.entries(FREQ_NAMES).map(([b, label]) => ({ id: b, label, quiz: kind.id, walk: `${kind.id}-${b}`, groups: [{ name: `${label}: ${kind.name.toLowerCase()}`, items: items.filter(x => x.p.kind === kind.id && x.freq === +b) }] }))
         .filter(t => t.groups[0].items.length);
     Board(main, { title: 'Kifejezések', lead: 'Koppints egyre, és látod, mikor mondjuk. Elöl a leggyakoribbak.', nav: Tabs(kind.id),
         rows: [{ name: 'Milyen gyakori?', show: true, tabs }], base: `#/phrases/${kind.id}`, tab, key, saved, search: items, onMissing: AddOwn });
@@ -102,7 +102,7 @@ async function VerbBoard(main, own, tab, key) {
         const small = byFreq(verbs.filter(p => First(p) === v.v1).map(p => Item(p))).map(g => ({ ...g, html: `${En(v.v1)} + kis szó <small>${g.name.toLowerCase()}</small>` }));
         const alone = { html: `${En(v.v1)} önállóan`, items: v.senses.map((s, i) => Sense(v.v1, s, i)) };
         const set = { html: 'Állandó kapcsolatai', items: combos.filter(p => First(p) === v.v1).map(p => Item(p)) };
-        return { id: v.v1, label: v.v1, lang: 'en', quiz: v.v1, lead: `*${v.v1} – ${v.v2} – ${v.v3}* ${v.core}`, groups: (own ? [alone, ...small, set] : [...small, alone, set]).filter(g => g.items.length) };
+        return { id: v.v1, label: v.v1, lang: 'en', quiz: v.v1, walk: own ? '' : v.v1, lead: `*${v.v1} – ${v.v2} – ${v.v3}* ${v.core}`, groups: (own ? [alone, ...small, set] : [...small, alone, set]).filter(g => g.items.length) };
     };
     const count = (v) => verbs.filter(p => First(p) === v.v1).length;
     const search = [...verbs, ...combos.filter(p => BASE_VERBS.some(v => v.v1 === First(p)))].map(p => Item(p));
