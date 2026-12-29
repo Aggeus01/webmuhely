@@ -1,9 +1,12 @@
-// Nyelvtan roviden (#/summary): hat ful, mindegyik sajat tablaval: a 12 igeido, a kulon esetek (going to, kivetelek, szenvedo, muveltetes, tudok, kell) a feltetelesek (if) es a mondatepitok (gramsum_build.js), vegul a B2 es a C1 szint (gramsum_c1.js).
+// Nyelvtan roviden (#/summary): hat ful, mindegyik sajat tablaval. A 12 igeido ket reszbol all: "ido" = hogyan epul fel,
+// "mikor" = melyik mikor kell (gramsum_when.js). Utana: kulon esetek (going to, kivetelek, szenvedo, muveltetes, tudok, kell),
+// feltetelesek (if), mondatepitok (gramsum_build.js), B2 es C1 szint (gramsum_c1.js).
 // Egy cella: swap = mit cserelek, when = hova tesszuk az idoben, use = mire jo; ezt olvassa el es mondja el a tanar is.
 // A szovegben a {…} resz angol (angol hang mondja, ezert magyar toldalek ne tapadjon hozza). ex: elethu pelda [angol, magyar].
 // lesson: a reszletes lecke lepese (data/course.js), gram: a szabad gyakorlas temaja (data/gramgen.js), to: mas gyakorlo oldal [cim, felirat, funkcio]
 import { tokens, hungarian, tenseName } from './equation.js';
 import { BUILD_GROUPS } from './gramsum_build.js';
+import { WHEN, NEXT } from './gramsum_when.js';
 import { B2_GROUPS, C1_GROUPS } from './gramsum_c1.js';
 
 const Groups = (id, label, groups) => ({ id, label, board: label, list: groups.flatMap(g => g.rows), groups });
@@ -22,47 +25,35 @@ const Be = (t) => ({ ...Act('simple', t), voice: 'be' });
 const TENSE = {
     cont: {
         pres: { lesson: 'pc', gram: 'pc', swap: 'Ebből a mondatból indulunk: {I am cooking.}',
-            when: 'Most zajlik, éppen a közepén vagyok.', use: 'Ezzel mondom el, mit csinálok ebben a pillanatban, vagy mivel foglalkozom mostanában.',
-            ex: ['I can’t talk, I’m cooking.', 'Nem tudok beszélni, éppen főzök.'] },
+            when: 'Most zajlik, éppen a közepén vagyok.' },
         past: { lesson: 'pastc', gram: 'pastc', swap: 'Látod, csak egy szót cserélek: {am} helyett {was}.',
-            when: 'Ez már mögöttem van, de akkor éppen a közepén voltam.', use: 'Ezzel mondom el, mi volt folyamatban, amikor közbejött valami.',
-            ex: ['I was cooking when you called.', 'Éppen főztem, amikor hívtál.'] },
+            when: 'Ez már mögöttem van, de akkor éppen a közepén voltam.' },
         will: { lesson: 'future2', gram: 'futc', swap: 'Megint csak azt az egy helyet cserélem: {will be}.',
-            when: 'Még előttem van. Előremutatok egy időpontra, és akkor éppen benne leszek.', use: 'Ezzel mondom el, mit fogok éppen csinálni egy adott időpontban, például mikor ne keressenek.',
-            ex: ['At six I’ll be cooking.', 'Hatkor éppen főzni fogok.'] },
+            when: 'Még előttem van. Előremutatok egy időpontra, és akkor éppen benne leszek.' },
     },
     perf: {
-        pres: { lesson: 'pp', gram: 'pp', swap: 'Most két dolgot cserélek: {am} helyett {have}, és {cooking} helyett {cooked}.',
-            when: 'Mögöttem történt, de az eredménye itt van nálam.', use: 'Ezzel mondom el, mi van már kész, vagy mit próbáltam már életemben. Az nem számít, hogy mikor.',
-            ex: ['I’ve cooked dinner, come and eat!', 'Megfőztem a vacsorát, gyertek enni!'] },
+        pres: { lesson: 'pp', gram: 'pp', swap: 'Most két dolgot cserélek: {am} helyett {have}, és {cooking} helyett {cooked}. Az -ed a végén azt mondja: kész. Csak a rendhagyó igéknél más.',
+            when: 'Mögöttem történt, de az eredménye itt van nálam.' },
         past: { lesson: 'pastp', gram: 'pastp', swap: 'Egyetlen csere: {have} helyett {had}.',
-            when: 'Két dolog is mögöttem van, és ez volt a korábbi.', use: 'Ezzel mondom el, mi volt már kész, mire valami más történt.',
-            ex: ['I had cooked dinner before they arrived.', 'Megfőztem a vacsorát, mielőtt megérkeztek.'] },
+            when: 'Két dolog is mögöttem van, és ez volt a korábbi.' },
         will: { lesson: 'future2', gram: 'futp', swap: 'A {have} elé odateszem: {will}.',
-            when: 'Előttem van egy határidő, és addigra kész leszek.', use: 'Ezzel ígérek határidőt: mikorra lesz meg valami.',
-            ex: ['I’ll have cooked dinner by seven.', 'Hétre megfőzöm a vacsorát.'] },
+            when: 'Előttem van egy határidő, és addigra kész leszek.' },
     },
     pc: {
         pres: { lesson: 'ppc', gram: 'ppc', swap: 'Itt a kettőt összeadom: {have been}, és utána {cooking}.',
-            when: 'Mögöttem kezdődött, és most is tart.', use: 'Ezzel mondom el, mióta csinálok valamit. Magyarul ez sima jelen idő, ezért könnyű elrontani.',
-            ex: ['I’ve been cooking since noon.', 'Dél óta főzök.'] },
+            when: 'Mögöttem kezdődött, és most is tart.' },
         past: { lesson: 'eq6', gram: '', swap: 'Egy csere: {have} helyett {had}.',
-            when: 'Egy múltbeli pillanatnál állok, és addig már egy ideje tartott a dolog.', use: 'Ezzel magyarázom meg, miért volt akkor valami úgy, ahogy volt.',
-            ex: ['I was tired because I had been cooking all day.', 'Fáradt voltam, mert egész nap főztem.'] },
+            when: 'Egy múltbeli pillanatnál állok, és addig már egy ideje tartott a dolog.' },
         will: { lesson: 'eq6', gram: '', swap: 'Elé kerül a {will}, és kész a leghosszabb.',
-            when: 'Előttem van egy időpont, és akkor már egy ideje tartani fog.', use: 'Ezzel mondom el, mióta fogok akkor már csinálni valamit. Ritka, elég, ha felismered.',
-            ex: ['By eight I’ll have been cooking for three hours.', 'Nyolckor már három órája főzni fogok.'] },
+            when: 'Előttem van egy időpont, és akkor már egy ideje tartani fog.' },
     },
     simple: {
         pres: { lesson: 'ps', gram: 'ps', swap: 'Itt nincs se {be}, se {have}, csak maga az ige: {I cook.}',
-            when: 'Nem egy pillanatra gondolok. Volt is, lesz is, szokott lenni.', use: 'Ezzel mondom el a szokásaimat és azt, ami mindig igaz.',
-            ex: ['I cook every Sunday.', 'Minden vasárnap főzök.'] },
+            when: 'Nem egy pillanatra gondolok. Volt is, lesz is, szokott lenni.' },
         past: { lesson: 'past', gram: 'past', swap: 'Most magát az igét cserélem: {cook} helyett {cooked}.',
-            when: 'Mögöttem van, vége, lezárult.', use: 'Ezzel mesélem el, mi történt és mikor. Ez kell minden történethez.',
-            ex: ['I cooked dinner yesterday.', 'Tegnap vacsorát főztem.'] },
+            when: 'Mögöttem van, vége, lezárult.' },
         will: { lesson: 'future', gram: 'will', swap: 'Az ige elé odateszem: {will}.',
-            when: 'Még előttem van, most döntöttem el.', use: 'Ezzel ígérek, felajánlok valamit, vagy megmondom, szerintem mi lesz.',
-            ex: ['Don’t worry, I’ll cook tonight.', 'Ne aggódj, ma este én főzök.'] },
+            when: 'Még előttem van, most döntöttem el.' },
     },
 };
 const TITLE = { cont: 'be + -ing', perf: 'have + 3. alak', pc: 'have been + -ing', simple: 'sima ige' };
@@ -170,9 +161,11 @@ const COND = [
 
 const Row = (id, label, src, make) => ({ id, label, cells: Object.fromEntries(['past', 'pres', 'will'].map(t => [t, make(src[t], t)])) });
 // a tablaban a sorok sorrendje rogzitett; a tanar a be + -ing sorral kezd (walk), onnan egy-egy cserevel jut tovabb
+const Tenses = (extra) => ['simple', 'cont', 'perf', 'pc'].map(a => Row(a, TITLE[a], TENSE[a], (c, t) => { const s = Act(a, t); return { ...FromEq(s), name: tenseName(s), ...c, ...extra(`${a}-${t}`) }; }));
 export const TABLES = [
-    { id: 'ido', label: '12 igeidő', board: 'Csak kicserélek', walk: ['cont', 'perf', 'pc', 'simple'],
-        rows: ['simple', 'cont', 'perf', 'pc'].map(a => Row(a, TITLE[a], TENSE[a], (c, t) => { const s = Act(a, t); return { ...FromEq(s), name: tenseName(s), ...c }; })) },
+    { id: 'ido', label: '12 igeidő', board: 'Csak kicserélek', walk: ['cont', 'perf', 'pc', 'simple'], rows: Tenses(() => ({})), end: NEXT },
+    // a cella kulcsa elott "m-" all; az utja a WHEN sorrendje: ami a leggyakrabban kell, az van elol
+    { id: 'mikor', part: 'ido', label: '12 igeidő', board: 'Melyik kell?', pre: 'm-', order: Object.keys(WHEN), rows: Tenses(k => WHEN[k]) },
     { id: 'kulon', label: 'Külön esetek', board: 'Ezekre figyelek', walk: ['going', 'irr', 'state', 'pass', 'caus', 'can', 'must'],
         rows: [['going', 'going to'], ['irr', 'rendhagyó ige'], ['state', 'nincs -ing'], ['pass', 'szenvedő'], ['caus', 'műveltetés'], ['can', 'tudok'], ['must', 'kell']].map(([id, label]) => Row(id, label, OTHER[id], c => c)) },
     { id: 'ha', label: 'Ha… (if)', board: 'Ha…', list: COND },
@@ -180,12 +173,27 @@ export const TABLES = [
     Groups('b2', 'B2 szint', B2_GROUPS),
     Groups('c1', 'C1 szint', C1_GROUPS),
 ];
-// a tanar utja egy tablan: { key, t, first, cell }
-export const walkOf = (tb) => (tb.list ? tb.list.map((r, i) => ({ key: r.id, first: !i || !!tb.groups, cell: r.cell })) : tb.walk.flatMap(r => ['pres', 'past', 'will'].map((t, i) => ({ key: `${r}-${t}`, t, first: i === 0, cell: tb.rows.find(x => x.id === r).cells[t] }))));
+const Entry = (tb, key, first) => { const [row, t] = key.split('-'); return { key: (tb.pre || '') + key, t, first, cell: tb.rows.find(r => r.id === row).cells[t] }; };
+// a tanar utja egy tablan: { key, t, first, cell, end }
+export function walkOf(tb) {
+    if (tb.list) return tb.list.map((r, i) => ({ key: r.id, first: !i || !!tb.groups, cell: r.cell }));
+    const walk = tb.order ? tb.order.map(k => Entry(tb, k, true)) : tb.walk.flatMap(r => ['pres', 'past', 'will'].map((t, i) => Entry(tb, `${r}-${t}`, i === 0)));
+    if (tb.end) walk[walk.length - 1].end = tb.end;
+    return walk;
+}
+// melyik cellara visz a "nem" ag: a 2. resz masik cellaja, vagy a going to a Kulon esetek kozott
+export const otherKey = (c) => (c.no[0] === 'going' ? 'going-pres' : 'm-' + c.no[0]);
+export const sentence = (c) => c.parts.map(p => p.x).join(' ').replace(/ ’/g, '’').replace(/([^.?!])$/, '$1.');
 
-// a tanar sora: a tablara irt mondat, aztan pontosan az a szoveg, ami a lapon is olvashato
-export function talkLine({ cell: c, first }) {
-    const board = c.board || c.parts.filter(p => p.col !== 'R' || c.tl?.voice === 'caus' || c.to) // a targy csak ott kell, ahol az ige ele kerul
-        .map(p => (p.on ? `*${p.x}*` : p.x)).join(' ').replace(/\* \*/g, ' ').replace(/ \*’/g, '*’');
-    return `${first ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${board}]]${c.swap} ${c.when} ${c.use} {${c.ex[0]}} ${c.ex[1]}${c.ex2 ? ` {${c.ex2[0]}} ${c.ex2[1]}` : ''}`;
+const BoardText = (c) => c.board || c.parts.filter(p => p.col !== 'R' || c.tl?.voice === 'caus' || c.to) // a targy csak ott kell, ahol az ige ele kerul
+    .map(p => (p.on ? `*${p.x}*` : p.x)).join(' ').replace(/\* \*/g, ' ').replace(/ \*’/g, '*’');
+// a tanar sora: a tablara irt mondat, aztan az a szoveg, ami a lapon is olvashato
+export function talkLine({ cell: c, first, end }) {
+    const board = `${first ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${BoardText(c)}]]`;
+    if (c.ask) { // 2. resz: a kerdes es a ket ag
+        const [row, t] = c.no[0].split('-'), other = row === 'going' ? OTHER.going.pres : FromEq(Act(row, t));
+        return `${board}[[b:${BoardText(other)}]]${c.use} ${c.ask} Ha igen: {${c.yes[0]}} ${c.yes[1]} Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${c.why}`;
+    }
+    if (!c.use) return `${board}${c.swap} {${sentence(c)}} ${c.hu} ${c.when}${end ? ' ' + end : ''}`; // 1. resz: csak a csere
+    return `${board}${c.swap} ${c.when} ${c.use} {${c.ex[0]}} ${c.ex[1]}${c.ex2 ? ` {${c.ex2[0]}} ${c.ex2[1]}` : ''}`;
 }
