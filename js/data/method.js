@@ -44,6 +44,13 @@ export const CHAPTERS = [
         ['f3', 'Háromszor négy, az tizenkettő. Itt van mind a tizenkét igeidő, egyetlen táblán.'],
         ['f4', 'Amit eddig tanultál, az sem veszett el. Itt a helyére kerül.'],
     ] },
+    { title: 'A te vizsgád', lines: [
+        ['i1', 'És melyik nyelvvizsga való neked? Nem mindegy, mert nem ugyanazt kérik.'],
+        ['i2', 'A telc vizsgán külön nyelvtani rész is van. Ha a nyelvtan az erősséged, ott pontot hoz.'],
+        ['i3', 'A LanguageCert vizsgán nincs nyelvtani teszt. Viszont hosszabb leveleket írsz, mint a telcen, és minden részből kell az ötven százalék.'],
+        ['i4', 'Ha a vizsga nem az erősségeidre épít, könnyen többször kell nekifutnod.'],
+        ['i5', 'Ezért megnézzük, miben vagy erős, és ahhoz ajánlunk vizsgát. Így érsz a leggyorsabban a célodhoz. A döntés a tiéd.'],
+    ] },
     { title: 'Londinium', lines: [
         ['g1', 'Ez a Londinium módszer. Több mint húsz év tanítási tapasztalata van benne, és kifejezetten magyaroknak készült.'],
         ['g2', 'Értsd meg a rendszert, és váljon magabiztossá az angol nyelvhasználatod!'],

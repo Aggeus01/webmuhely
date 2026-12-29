@@ -375,7 +375,37 @@ function System(g, T, Z) {
     };
 }
 
-// ---------- 8. Londinium ----------
+// ---------- 8. A te vizsgad: mas vizsga mast ker, az erossegeidhez valasztunk ----------
+function Exam(g, T) {
+    const XL = 112, XR = 328, title = Write(g, 'Melyik vizsga való neked?', 220, 42, 38, { color: '#610313' }), un = Draw(g, 'M84 54 Q220 48 356 55', { color: PINK, w: 2.2 });
+    const cols = El(g, 'g'), mid = Draw(cols, 'M220 72 L220 280', { color: SOFT, w: 1.6 });
+    const telc = Tile(cols, 'telc', 'who', 25), lc = Tile(cols, 'LanguageCert', 'aux', 25);
+    const w = (s, x, y, color) => Write(cols, s, x, y, 28, { color });
+    const l = [w('van nyelvtani rész', XL, 158, MINT), w('rövidebb levelek', XL, 206, CHALK)];
+    const r = [w('nincs nyelvtani teszt', XR, 158, PINK), w('hosszabb levelek', XR, 206, CHALK), w('50% minden részből', XR, 254, GOLD)];
+    // sajat erossegek csikokkal, melloluk a hozza illo vizsga
+    const own = El(g, 'g'), SK = [['nyelvtan', 0.9], ['olvasás', 0.7], ['írás', 0.45], ['hallás', 0.6], ['beszéd', 0.8]], BY = i => 92 + i * 34;
+    const nm = SK.map(([s], i) => Write(own, s, 22, BY(i) + 9, 27, { anchor: 'start' }));
+    const bars = SK.map(([, k], i) => { El(own, 'rect', { x: 116, y: BY(i) - 7, width: 130, height: 14, rx: 7, fill: '#f0dfe3' }); return El(own, 'rect', { x: 116, y: BY(i) - 7, width: 0, height: 14, rx: 7, fill: k > 0.65 ? '#4fb77c' : AMBER }); });
+    const ar = Draw(own, 'M258 160 L292 160 M283 151 L294 160 L283 169', { color: SOFT, w: 2.8 }), mine = Tile(own, 'a te vizsgád', 'rest', 20), you = Write(own, 'a döntés a tiéd', 220, 276, 34, { color: PINK });
+    const i2 = T('i2', 0), i3 = T('i3', 0), i5 = T('i5', 0);
+    return {
+        update(t) {
+            title.set(io(P(t, T('i1', 0) + 0.3, 1.3))); un.set(io(P(t, T('i1', 0) + 1.5, 0.6)));
+            Set(cols, 'opacity', (1 - P(t, i5 - 0.4, 0.4)).toFixed(2)); Set(own, 'opacity', P(t, i5 - 0.1, 0.4).toFixed(2));
+            const a = pop(P(t, i2, 0.4)), b = pop(P(t, i3 + 0.2, 0.4));
+            mid.set(io(P(t, i2 - 0.5, 0.6))); telc.set({ x: XL, y: 104, s: 0.6 + 0.4 * a, o: a }); lc.set({ x: XR, y: 104, s: 0.6 + 0.4 * b, o: b });
+            l[0].set(io(P(t, i2 + 1, 0.9))); l[1].set(io(P(t, T('i3', 1) + 1.4, 0.8)));
+            r[0].set(io(P(t, i3 + 1.3, 0.9))); r[1].set(io(P(t, T('i3', 1) + 0.4, 0.8))); r[2].set(io(P(t, T('i3', 1) + 4.2, 1)));
+            nm.forEach((n, i) => n.set(io(P(t, i5 + i * 0.2, 0.5)))); bars.forEach((n, i) => Set(n, 'width', (130 * SK[i][1] * io(P(t, i5 + 0.3 + i * 0.2, 0.8))).toFixed(1)));
+            const m = pop(P(t, i5 + 2.8, 0.45)); ar.set(io(P(t, i5 + 2.2, 0.6))); mine.set({ x: 366, y: 160, s: 0.6 + 0.4 * m, o: m });
+            you.set(io(P(t, T('i5', 2), 0.9)));
+        },
+        acts: [[i2 + 0.8, i2 + 2.4, 200, 160, 'stick'], [T('i2', 1) + 0.3, T('i2', 1) + 1.6, 200, 112, 'stick'], [i3 + 1, i3 + 2.4, 418, 164, 'stick'], [T('i3', 1) + 4.2, T('i3', 1) + 5.8, 418, 258, 'stick'], [i5 + 2.6, i5 + 4, 366, 180, 'stick']],
+    };
+}
+
+// ---------- 9. Londinium ----------
 function Finale(g, T, Z, opt) {
     const card = El(g, 'g');
     El(card, 'rect', { x: -112, y: -92, width: 224, height: 188, rx: 4, fill: '#3a0510', opacity: 0.22, transform: 'translate(3 5)' });
@@ -400,4 +430,4 @@ function Finale(g, T, Z, opt) {
     };
 }
 
-export const SCENES = [Hard, Places, Equation, Helpers, Past, Names, System, Finale];
+export const SCENES = [Hard, Places, Equation, Helpers, Past, Names, System, Exam, Finale];
