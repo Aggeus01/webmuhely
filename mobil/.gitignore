@@ -1,0 +1,12 @@
+node_modules/
+gen/
+kesz-demo/
+package-lock.json
+android/app/src/main/assets/www/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/kulcs.properties
+*.jks
+*.keystore

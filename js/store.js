@@ -90,6 +90,29 @@ async function LoadProfile() {
     // a fiokban es a keszuleken levo cel kozul az ujabb ervenyes (offline mentes utan a helyi lehet frissebb)
     const g1 = u.user.user_metadata?.lp_goal, g2 = GoalLocal(me.id);
     me.goal = g1 && g2 ? (g2.set_at > g1.set_at ? g2 : g1) : g1 || g2 || null;
+    if (profileHook) await profileHook(me);
+}
+
+// ---------- folytatas masik keszuleken (js/sync.js, supabase/folytatas.sql) ----------
+let profileHook = null;
+export function onProfile(fn) { profileHook = fn; }
+// a megadott idopont ota valtozott sorok; null, ha a tabla meg nem letezik
+const NoState = (e) => ['42P01', 'PGRST205', 'PGRST106'].includes(e.code);
+export async function stateList(since) {
+    const out = [];
+    for (let from = 0; ; from += 500) {
+        let q = sb.from('user_state').select('key,value,updated_at').eq('user_id', me.id).order('updated_at').range(from, from + 499);
+        if (since) q = q.gt('updated_at', since);
+        const { data, error } = await q;
+        if (error) { if (NoState(error)) return null; throw error; }
+        out.push(...data);
+        if (data.length < 500) return out;
+    }
+}
+export async function stateSave(rows) {
+    const { error } = await sb.from('user_state').upsert(rows.map(r => ({ user_id: me.id, ...r })), { onConflict: 'user_id,key' });
+    if (error) { if (NoState(error)) return false; throw error; }
+    return true;
 }
 
 // a diak celja (melyik vizsga, milyen szint, mikor; js/goal.js). A belepesi fiok sajat adatai koze mentjuk,
@@ -323,6 +346,7 @@ export async function reminderTest(endpoint) {
 // es a tanar ugyanazzal a joggal latja, mint a diak tobbi haladasat.
 export function localDay(d = new Date()) { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); }
 let dayCache = null;
+export function dayRefresh() { dayCache = null; }     // kozben masik keszuleken is szerezhetett pontot
 export async function dayBump(points) {
     if (!me || !points) return 0;
     const day = localDay();

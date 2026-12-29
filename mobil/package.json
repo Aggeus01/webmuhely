@@ -1,0 +1,13 @@
+{
+  "name": "londinium-mobil",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "demo": "node build.mjs --demo" },
+  "devDependencies": {
+    "@fontsource/caveat": "^5.0.0",
+    "@fortawesome/fontawesome-free": "6.5.2",
+    "@supabase/supabase-js": "^2.121.0",
+    "bootstrap": "5.3.3",
+    "esbuild": "^0.28.2"
+  }
+}

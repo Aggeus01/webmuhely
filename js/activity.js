@@ -6,6 +6,7 @@ import { examsOf } from './data/exams.js';
 import { LEVELS } from './data/content.js';
 import { isDue } from './srs.js';
 import { activeGoal, nextCourseStep, examPlanItem } from './goal.js';
+import './sync.js';        // folytatas masik keszuleken
 
 export const DAILY_GOAL = 30;      // ennyi pont a napi cel
 export const STREAK_MIN = 10;      // ennyi pont kell, hogy a nap beszamitson a sorozatba

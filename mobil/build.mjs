@@ -1,0 +1,152 @@
+// Az app webes részének összerakása: node mobil/build.mjs [--demo] [--ki <mappa>]
+// A felület a mobil/www mappából jön, a tananyag és az adatréteg a weboldal js/ mappájából.
+// A weboldal fájljait nem módosítja: ami az appban másképp kell, azt a másolaton cseréli (CSERE),
+// és hibával megáll, ha a cserélendő sor közben megváltozott az oldalon.
+import { build } from 'esbuild';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ITT = path.dirname(fileURLToPath(import.meta.url)), OLDAL = path.dirname(ITT);
+const demo = process.argv.includes('--demo');
+const kiArg = process.argv.indexOf('--ki');
+const KI = kiArg > 0 ? path.resolve(process.argv[kiArg + 1]) : path.join(ITT, demo ? 'kesz-demo' : 'android/app/src/main/assets/www');
+const GEN = path.join(ITT, 'gen');
+const WEB = 'https://aggeus01.github.io/webmuhely/';
+const o = (...p) => path.join(OLDAL, ...p), i = (...p) => path.join(ITT, ...p);
+
+// ---------- könyvek: listafájl, könyvenként egy szövegfájl, kész borítóképek ----------
+async function konyvek() {
+    const { BOOKS, BOOK_VOCAB } = await import(pathToFileURL(o('js/data/books/index.js')));
+    const { ART } = await import(pathToFileURL(o('js/data/books/art.js')));
+    const { cover } = await import(pathToFileURL(o('js/bookart.js')));
+    fs.rmSync(GEN, { recursive: true, force: true });
+    fs.mkdirSync(path.join(GEN, 'konyv'), { recursive: true });
+    fs.mkdirSync(path.join(KI, 'boritok'), { recursive: true });
+    const lista = BOOKS.map(b => {
+        const { src, vocab, pages, ...adat } = b;
+        fs.writeFileSync(path.join(GEN, 'konyv', b.id + '.js'), 'export default ' + JSON.stringify({ ...adat, pages }));
+        let svg = cover(b, ART[b.id] || b.art || {});
+        if (!/xmlns=/.test(svg.slice(0, 300))) svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+        fs.writeFileSync(path.join(KI, 'boritok', b.id + '.svg'), svg);
+        return { ...adat, chapters: adat.chapters.length, pages: { length: pages.length } };
+    });
+    fs.writeFileSync(path.join(GEN, 'lista.js'), `export const BOOKS = ${JSON.stringify(lista)};\nexport const BOOK_VOCAB = ${JSON.stringify(BOOK_VOCAB)};\n`);
+    fs.writeFileSync(path.join(GEN, 'tolto.js'), `export const TOLTO = {\n${BOOKS.map(b => `${JSON.stringify(b.id)}: () => import('./konyv/${b.id}.js'),`).join('\n')}\n};\n`);
+    return BOOKS.length;
+}
+
+// ---------- cserék a weboldal moduljainak másolatán: [fájl, [[mit, mire], ...]] ----------
+const TELJES = { 'js/reminder.js': 'reminder.js', 'js/data/books/load.js': 'load.js' };
+const CSERE = {
+    'js/store.js': [
+        ["import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')", "import('@supabase/supabase-js')"],
+        ['function RedirectUrl() { return location.origin + location.pathname; }', `function RedirectUrl() { return '${WEB}'; }`],
+        ["import { aiLocked, FAIR_MSG } from './fairplay.js';", "import { aiLocked, FAIR_MSG } from './fairplay.js';\nimport * as sor from '#sor';"],
+        ['async function LoadProfile() {\n    const { data: u } = await sb.auth.getUser();', 'async function LoadProfile0() {\n    const { data: u, error: ue } = await sb.auth.getUser();\n    if (ue && sor.halozati(ue)) throw ue;'],
+        ['    const { data } = await sb.auth.getSession();', '    if (!navigator.onLine && sor.profil() && localStorage.getItem(SessionKey())) { me = sor.profil(); return me; }\n    const { data } = await sb.auth.getSession();'],
+        ['    if (data.session) await LoadProfile();\n    if (me) DailyOpen();', '    if (data.session || localStorage.getItem(SessionKey())) await LoadProfile();\n    if (me) DailyOpen();'],
+        ['async function Select(', 'async function Select0('],
+        ['async function Insert(', 'async function Insert0('],
+        ['async function Update(', 'async function Update0('],
+        ['async function ProgressWrite(', 'async function ProgressWrite0('],
+        ['export async function loadSettings(', 'async function loadSettings0('],
+        ["'Megnyitotta az oldalt'", "'Megnyitotta az appot'"],
+        [null, fs.readFileSync(i('www/csere/store-vege.js'), 'utf8')],
+    ],
+    // az app mindig saját telefonon fut: az admin „app” kiléptetési ideje érvényes rá
+    'js/idle.js': [["const inApp = () => matchMedia('(display-mode: standalone)').matches;", 'const inApp = () => true;']],
+    'js/views/books.js': [
+        ["import { loadBooks, booksError } from", "import { loadBooks, loadBook, booksError } from"],
+        ['b = BOOKS.find(x => x.id === id);', 'b = await loadBook(id);'],
+    ],
+    'js/views/duel.js': [["location.origin + location.pathname + '#/duel/'", `'${WEB}#/duel/'`], ['${esc(location.origin + location.pathname)}#/duel/', `${WEB}#/duel/`]],
+    'js/views/misc.js': [
+        ['href="adatvedelem.html"', `href="${WEB}adatvedelem.html"`],
+        [/\s*<p class="small text-muted mt-3 mb-0"><i class="fa-solid fa-mobile-screen[^\n]*<\/p>/, ''],
+    ],
+    'js/teacher.js': [["    l.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap';", "    l.href = 'data:text/css,';"]],
+    'js/views/method.js': [['audio.src = METHOD_TIME.file;', 'audio.src = window.lpModszerHang || METHOD_TIME.file;'],
+        ["['#/', 'Tovább a kezdőlapra'] : ['#/login', 'Kezdjük! Belépés, regisztráció']", "['#/', 'Tovább a tanuláshoz'] : ['#/login?uj', 'Kezdjük! Regisztrálok']"]],
+};
+if (demo) CSERE['js/config.js'] = [[/SUPABASE_URL: '[^']*'/, "SUPABASE_URL: ''"], [/SUPABASE_ANON_KEY: '[^']*'/, "SUPABASE_ANON_KEY: ''"]];
+// a böngészőről szóló mondatok az appban az appról szóljanak
+const SZOVEG = [
+    [/Engedélyezd a mikrofont a böngészőben\./g, 'Engedélyezd a mikrofont a telefon beállításaiban: Alkalmazások, Londinium, Engedélyek.'],
+    [/Ez a böngésző nem tud felolvasni\./g, 'Ezen a telefonon nincs bekapcsolt felolvasó.'],
+    [/Ez a böngésző nem támogatja a beszédfelismerést \(Chrome vagy Android ajánlott\)\./g, 'Ezen a telefonon nincs beszédfelismerés.'],
+    [/Ez a böngésző nem ismeri fel a beszédet \(Chrome vagy Android ajánlott\)\./g, 'Ezen a telefonon nincs beszédfelismerés.'],
+];
+const hibak = [], hasznalt = new Set();
+const cserelo = {
+    name: 'csere',
+    setup(b) {
+        b.onResolve({ filter: /^#sor$/ }, () => ({ path: i('www/sor.js') }));
+        b.onResolve({ filter: /^#gen\// }, a => ({ path: path.join(GEN, a.path.slice(5)) }));
+        b.onResolve({ filter: /^\.\.?\// }, a => {
+            const f = path.resolve(a.resolveDir, a.path), rel = path.relative(OLDAL, f).split(path.sep).join('/');
+            if (TELJES[rel]) { hasznalt.add(rel); return { path: i('www/csere', TELJES[rel]) }; }
+        });
+        b.onLoad({ filter: /[\\/]js[\\/].*\.js$/ }, a => {
+            const rel = path.relative(OLDAL, a.path).split(path.sep).join('/');
+            if (!rel.startsWith('js/')) return;
+            let s = fs.readFileSync(a.path, 'utf8');
+            for (const [mit, mire] of CSERE[rel] || []) {
+                if (mit === null) { s += '\n' + mire; continue; }
+                const uj = s.replace(mit, () => mire);
+                if (uj === s) hibak.push(`${rel}: nincs meg ez a rész: ${String(mit).slice(0, 90)}`);
+                s = uj;
+            }
+            if (CSERE[rel]) hasznalt.add(rel);
+            for (const [mit, mire] of SZOVEG) s = s.replace(mit, mire);
+            return { contents: s, loader: 'js', resolveDir: path.dirname(a.path) };
+        });
+    },
+};
+
+// ---------- az oldal minden útvonala legyen meg az appban is ----------
+function utvonalak() {
+    const re = f => new Set([...fs.readFileSync(f, 'utf8').matchAll(/re: (\/\^.*?\$\/), /g)].map(m => m[1]));
+    const app = re(i('www/utak.js'));
+    return [...re(o('js/app.js'))].filter(r => !app.has(r));
+}
+
+const masol = (honnan, hova) => fs.cpSync(honnan, path.join(KI, hova), { recursive: true });
+
+fs.rmSync(KI, { recursive: true, force: true });
+fs.mkdirSync(KI, { recursive: true });
+const db = await konyvek();
+const NM = [i('node_modules'), ...(process.env.MOBIL_MODULES ? [process.env.MOBIL_MODULES] : [])];
+const nm = p => NM.map(d => path.join(d, p)).find(f => fs.existsSync(f)) || (() => { throw new Error('Hiányzik: ' + p + ' (npm install a mobil mappában)'); })();
+await build({
+    entryPoints: { app: i('www/app.js') }, outdir: KI, bundle: true, splitting: true, format: 'esm', target: ['chrome89'],
+    minify: true, charset: 'utf8', chunkNames: 'r/[name]-[hash]', nodePaths: NM, plugins: [cserelo], logLevel: 'warning', legalComments: 'none',
+});
+await build({ entryPoints: [i('www/hid.js')], outdir: KI, minify: true, charset: 'utf8', target: ['chrome89'], logLevel: 'warning' });
+await build({
+    stdin: { contents: ['app', 'plus', 'escape', 'travel', 'blocks', 'method'].map(n => `@import "${o('css', n + '.css')}";`).concat(['bor', 'app'].map(n => `@import "${i('www', n + '.css')}";`)).join('\n'), resolveDir: ITT, loader: 'css' },
+    outfile: path.join(KI, 'app.css'), bundle: true, minify: true, charset: 'utf8', target: ['chrome89'], external: ['font/*'], logLevel: 'warning',
+});
+for (const f of ['js/store.js', ...Object.keys(TELJES), 'js/views/books.js', 'js/teacher.js', 'js/views/method.js']) if (!hasznalt.has(f)) hibak.push(`${f}: nem került az appba, pedig csere tartozik hozzá`);
+for (const r of utvonalak()) hibak.push(`Az oldalon van, az appban nincs: ${r} (mobil/www/utak.js)`);
+if (hibak.length) { console.error('HIBA:\n' + hibak.join('\n')); process.exit(1); }
+
+masol(i('www/index.html'), 'index.html');
+masol(i('www/logo.webp'), 'logo.webp');
+masol(i('www/foto'), 'foto');
+masol(i('www/font'), 'font');
+masol(nm('bootstrap/dist/css/bootstrap.min.css'), 'bootstrap.css');
+masol(nm('bootstrap/dist/js/bootstrap.bundle.min.js'), 'bootstrap.js');
+fs.writeFileSync(path.join(KI, 'fa.css'), fs.readFileSync(nm('@fortawesome/fontawesome-free/css/all.min.css'), 'utf8').replace(/url\(\.\.\/webfonts\/([\w-]+)\.woff2\) format\("woff2"\),url\([^)]*\) format\("truetype"\)/g, 'url(font/$1.woff2)'));
+for (const f of ['fa-solid-900', 'fa-regular-400', 'fa-brands-400']) masol(nm(`@fortawesome/fontawesome-free/webfonts/${f}.woff2`), `font/${f}.woff2`);
+for (const f of ['latin', 'latin-ext']) masol(nm(`@fontsource/caveat/files/caveat-${f}-600-normal.woff2`), `font/caveat-${f}.woff2`);
+masol(o('szofutar'), 'szofutar');
+masol(o('audio'), 'audio');
+for (const f of ['logo.webp', 'logo-96.png', 'icon-64.png', 'icon-192.png']) masol(o('icons', f), 'icons/' + f);
+// a futós játék külön keretben fut: a felolvasást a szülőtől kapja
+const sz = path.join(KI, 'szofutar/index.html'), html = fs.readFileSync(sz, 'utf8');
+if (!html.includes('<script src="three.min.js">')) throw new Error('szofutar/index.html megváltozott');
+fs.writeFileSync(sz, html.replace('<script src="three.min.js">', '<script src="../hid.js"></script><script src="three.min.js">'));
+
+const meret = d => fs.readdirSync(d, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? meret(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0);
+console.log(`Kész${demo ? ' (bemutató mód)' : ''}: ${KI}\n${db} könyv, ${(meret(KI) / 1048576).toFixed(1)} MB`);
