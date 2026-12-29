@@ -1,0 +1,47 @@
+// A nem levél szövegek váza: esszé, cikk, beszámoló, történet. Megszólítás helyett cím van (title), elköszönés nincs.
+// Egy sor: [mondat (sentences.js vagy extras.js), angolul, magyarul, új bekezdés]. Az új bekezdés értéke az alcím, vagy '' ha nincs alcím.
+export const GENRE_TYPES = [
+    { id: 'essay', who: 'essay', name: 'Esszé', sub: 'érvek és vélemény', title: '[Living in a City]', lines: [
+        ['nowadays', 'Nowadays more and more people [move to the city].', 'Manapság egyre többen költöznek a városba.', ''],
+        ['depends', 'It depends on [what you need].', 'Attól függ, mire van szükséged.'],
+        ['hands', 'On the one hand, [there are more jobs], but on the other hand, [flats are expensive].', 'Egyrészt több a munka, másrészt viszont drágák a lakások.', ''],
+        ['add', 'In addition, [the air is not clean].', 'Ezenkívül a levegő sem tiszta.'],
+        ['child', 'When I was [a child], I used to [live in a village].', 'Gyerekkoromban faluban laktam.', ''],
+        ['told', 'I was told that [city life] was [exciting].', 'Azt mondták nekem, hogy a városi élet izgalmas.'],
+        ['asfar', 'As far as I am concerned, [money] is not as important as [health].', 'Ami engem illet, a pénz nem olyan fontos, mint az egészség.'],
+        ['imagine', 'If [there were more parks], I would be [happier in the city].', 'Ha több park lenne, boldogabb lennék a városban.'],
+        ['opinion', 'In my opinion, [living in a small town] is [the best choice].', 'Szerintem egy kisvárosban élni a legjobb választás.', ''],
+        ['reason', 'That is the reason why I [would not move to a big city].', 'Ez az oka, hogy nem költöznék nagyvárosba.']] },
+    { id: 'article', who: 'article', name: 'Cikk', sub: 'újságba, honlapra', title: '[Time to Go Hiking!]', lines: [
+        ['nowadays', 'Nowadays more and more people [feel tired all the time].', 'Manapság egyre többen érzik magukat állandóan fáradtnak.', ''],
+        ['way', '[Hiking] is the best way to [get away from the rat race and everyday life].', 'A túrázás a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.'],
+        ['child', 'When I was [a child], I used to [hate walking].', 'Gyerekkoromban utáltam gyalogolni.', ''],
+        ['forget', 'I will never forget the day when I [climbed my first mountain].', 'Sosem felejtem el azt a napot, amikor megmásztam az első hegyemet.'],
+        ['although', 'Although [it was raining], we [had a great time].', 'Bár esett az eső, remekül éreztük magunkat.'],
+        ['such', 'It was such [a beautiful view] that I [did not want to leave].', 'Olyan gyönyörű volt a kilátás, hogy nem akartam elmenni.'],
+        ['cond3', 'If I had known about [this], I would have [started years ago].', 'Ha tudtam volna erről, már évekkel ezelőtt elkezdtem volna.'],
+        ['worth', 'It is worth [starting with a short walk].', 'Érdemes egy rövid sétával kezdeni.', ''],
+        ['makesure', 'Make sure you [wear good shoes].', 'Mindenképp vegyél fel jó cipőt.'],
+        ['recommend', 'I would highly recommend [hiking] to anyone who [needs a break].', 'Nagyon ajánlom a túrázást mindenkinek, akinek pihenésre van szüksége.', '']] },
+    { id: 'report', who: 'report', name: 'Beszámoló', sub: 'mit láttam, mit javaslok', title: '[Report on the School Canteen]', lines: [
+        ['aim', 'The aim of this report is to [describe the school canteen].', 'A beszámoló célja, hogy bemutassa az iskolai menzát.', 'Introduction'],
+        ['told', 'I was told that [the canteen] was [not very popular].', 'Azt mondták nekem, hogy a menza nem túl népszerű.'],
+        ['notice', 'When I arrived at [the canteen], I noticed that [the walls] had been [painted].', 'Amikor a menzára értem, észrevettem, hogy a falakat kifestették.', 'Findings'],
+        ['liked', 'What I liked most was [the friendly staff].', 'A legjobban a barátságos személyzet tetszett.'],
+        ['although', 'Although [the food was fresh], we [waited for twenty minutes].', 'Bár az étel friss volt, húsz percet vártunk.'],
+        ['becauseof', 'Because of [the long queue], we had to [eat very quickly].', 'A hosszú sor miatt nagyon gyorsan kellett ennünk.'],
+        ['add', 'In addition, [the tables were not clean].', 'Ezenkívül az asztalok nem voltak tiszták.'],
+        ['imagine', 'If [there were more staff], I would be [more satisfied].', 'Ha több lenne a személyzet, elégedettebb lennék.', 'Recommendation'],
+        ['opinion', 'In my opinion, [opening earlier] is [the best solution].', 'Szerintem a korábbi nyitás a legjobb megoldás.']] },
+    { id: 'story', who: 'story', name: 'Történet', sub: 'mi történt egyszer', title: '[The Last Bus]', lines: [
+        ['forget', 'I will never forget the day when I [missed the last bus].', 'Sosem felejtem el azt a napot, amikor lekéstem az utolsó buszt.', ''],
+        ['waiting', 'We had been [waiting for an hour] when [an old man stopped his car].', 'Már egy órája vártunk, amikor egy idős férfi megállt az autójával.'],
+        ['although', 'Although [we were afraid], we [got in].', 'Bár féltünk, beszálltunk.', ''],
+        ['becauseof', 'Because of [the snow], we had to [drive very slowly].', 'A hó miatt nagyon lassan kellett mennünk.'],
+        ['such', 'It was such [a long journey] that I [fell asleep].', 'Olyan hosszú út volt, hogy elaludtam.'],
+        ['notice', 'When I opened [my bag], I noticed that [my phone] had been [left at the bus stop].', 'Amikor kinyitottam a táskámat, észrevettem, hogy a telefonom a buszmegállóban maradt.', ''],
+        ['tried', 'I tried to [go back for it], but [it was too late].', 'Próbáltam visszamenni érte, de túl késő volt.'],
+        ['cond3', 'If I had known about [the snow], I would have [stayed at home].', 'Ha tudtam volna a hóról, otthon maradtam volna.', ''],
+        ['sup', 'It was [the longest night] of my life.', 'Ez volt életem leghosszabb éjszakája.'],
+        ['wish', 'I wish I had [caught that bus].', 'Bárcsak elértem volna azt a buszt.']] },
+];
