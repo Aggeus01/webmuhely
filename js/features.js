@@ -63,7 +63,7 @@ export const FEATURES = [
 //   foot      -> osszefoglalo oldal linkje a lista aljan
 export const MENU_GROUPS = [
     { id: 'grammar', label: 'Nyelvtan', icon: 'fa-spell-check', hub: true, sections: [
-        { items: ['gramsum'] },
+        { items: [{ href: '#/method', icon: 'fa-circle-play', label: 'A módszer bemutatása', desc: '2 és fél perces videó: így épül fel az angol' }, 'gramsum'] },
         { name: 'Leckék és gyakorlás', items: ['course', 'gram', 'drill', 'verbs'] },
         { name: 'Hibák javítása', items: ['hm', 'mistakes', 'errors', 'mirror'] },
     ] },

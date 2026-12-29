@@ -101,7 +101,8 @@ export async function viewStart(main) {
                 <p class="text-muted mb-0">A célod: <b>${esc(goalText(goal))}</b>${left ? ` · ${left}` : ''}</p></div>
             ${note ? `<div class="lp-tip">${esc(note)}</div>` : ''}
             ${nowCardHtml(ctx, { goalLine: false })}
-            <p class="text-center small text-muted">Ezt a gombot minden nap megtalálod a <a href="#/">Kezdőlapon</a>. Mindig a következő feladatodhoz visz.</p></div>`;
+            <p class="text-center small text-muted">Ezt a gombot minden nap megtalálod a <a href="#/">Kezdőlapon</a>. Mindig a következő feladatodhoz visz.</p>
+            <p class="text-center"><a href="#/method"><i class="fa-solid fa-circle-play me-1"></i>Nézd meg a módszer bemutatóját is (2 és fél perc)</a></p></div>`;
         window.scrollTo(0, 0);
     }
 
