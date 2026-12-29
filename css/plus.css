@@ -71,7 +71,7 @@ mark.lp-hg-mark { background: #ffe3e3; color: #c92a2a; padding: 0 2px; border-ra
 
 .lp-sp-card.done { border-left: 4px solid var(--green); }
 .lp-sp-gap { color: #adb5bd; letter-spacing: 1px; }
-@media print { .lp-nav, .lp-tabbar, #ai_btn, .btn, .lp-footer { display: none !important; } }
+@media print { .lp-nav, .lp-tabbar, #lp_help, .btn, .lp-footer { display: none !important; } }
 
 /* Szavak temankent (#/vocab) */
 .lp-vq { max-width: 640px; }
@@ -112,7 +112,10 @@ mark.lp-hg-mark { background: #ffe3e3; color: #c92a2a; padding: 0 2px; border-ra
 @media (prefers-reduced-motion: reduce) { .lp-av-dot { animation: none !important; } }
 
 /* tiszta jatek: verseny kozben nincs segito (js/fairplay.js) */
-body.lp-fair #ai_btn, body.lp-fair #ai_panel, body.lp-fair-nowords #lp_word_pop { display: none !important; }
+body.lp-fair:not(.lp-fair-exam) #ai_btn, body.lp-fair:not(.lp-fair-exam) #ai_panel, body.lp-fair-nowords #lp_word_pop { display: none !important; }
+
+.lp-help-note { display: flex; align-items: flex-start; background: #fff4e6; border: 1px solid #f59f00; border-left-width: 5px; border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+.lp-help-note i { color: #b02a37; margin-top: 4px; }
 
 /* heti bajnoksag */
 .lp-cup { max-width: 1050px; }
