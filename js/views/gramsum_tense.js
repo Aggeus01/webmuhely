@@ -18,7 +18,7 @@ export function choiceHtml(c, Rich, dials = '') {
     const other = c.no[0], no = `<i>${Rich(c.no[1])}</i><b lang="en">${esc(c.no[2])}</b>${esc(c.no[3])}`;
     const why = c.wrong ? Rich(c.why).replace(Rich(`{${c.wrong}}`), `<s lang="en">${esc(c.wrong)}</s>`) : Rich(c.why);
     const Warn = (w) => (w ? `<p class="gs-irr">${Rich(w.text)}</p>` : '');
-    return `<p>${Rich(c.swap)}</p>${Warn(c.irregular)}${dials}${c.use ? `<p>${Rich(c.use)}</p>` : ''}<p class="gs-ask">${Rich(c.ask)}</p>
+    return `<p>${Rich(c.swap)}</p>${Warn(c.irregular || c.form)}${dials}${c.use ? `<p>${Rich(c.use)}</p>` : ''}<p class="gs-ask">${Rich(c.ask)}</p>
         <div class="gs-two"><div><i>igen</i><b lang="en">${esc(c.yes[0])}</b>${esc(c.yes[1])}</div>
             ${other ? `<button type="button" data-key="${other}">${no}</button>` : `<div class="no">${no}</div>`}</div>
         <p>${why}</p>${Warn(c.care)}`;

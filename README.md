@@ -124,6 +124,7 @@ sw.js                    net nélküli működés és értesítések
 | Könnyen összekevert szópárok (to vagy for, say vagy tell…): magyarázat és gyakorlás egy fájlban | `data/pairs/` (új pár felvétele: `index.js`), röviden: `data/gramsum_pairs.js` |
 | Nyelvtan röviden: nagy tábla (`tenseboard.js`), megállók feladatokkal | `data/gramsum_practice.js`, `views/gramsum_practice.js`; a hibák magyarázata: `data/gramsum_mistakes.js` |
 | Nyelvtan röviden: szenvedő és műveltetés; Keverés és a tíz mondat | `data/gramsum_voice.js`; `data/gramsum_mix.js`, `data/gramsum_ten.js`, `views/gramsum_ten.js` |
+| Nyelvtani gyakorlók (feladatok, tesztek, haladás); magyarázat a nagy táblán, csak a to be és a have got leckéje maradt itt | `views/course.js`, `courseprogress.js`, `data/course.js`, `views/lessonplay.js` |
 | AI-könyvek és könyvrajzok | `bookgen.js`, `bookart.js` |
 
 Minden fájl első sorai leírják, mire való.

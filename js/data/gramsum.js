@@ -5,6 +5,7 @@
 // no = [a masik cella kulcsa vagy '', "nem, …", angol, magyar]; why = miert van igy; test = [magyar mondat, jo angol, rossz angol].
 // Ezt olvassa el es mondja el a tanar is (a test kivetelevel).
 // irregular = { board, text }: ahol eloszor kerul elo a mult vagy a harmadik alak, ott szolunk a rendhagyo igekrol (gomb is visz hozzajuk).
+// form = { board, text }: miert pont az az alak all ott (will utan be, have utan been).
 // care = { board, text }: amire a vegen kulon figyelmeztetunk, mert konnyu osszekeverni; elotte a kis tabla letorlodik, hogy a ket sor egymas ala ferjen.
 // A szovegben a {…} resz angol (angol hang mondja, ezert magyar toldalek ne tapadjon hozza).
 // lesson: a reszletes lecke lepese (data/course.js), gram: a szabad gyakorlas temaja (data/gramgen.js), to: mas gyakorlo oldal [cim, felirat, funkcio]
@@ -29,7 +30,8 @@ const TENSE = {
     cont: {
         pres: { lesson: 'pc', gram: 'pc', swap: 'Most két dolgot adok hozzá: az ige elé {am}, a végére -ing.' },
         past: { lesson: 'pastc', gram: 'pastc', swap: 'Látod, csak egy szót cserélek: {am} helyett {was}.' },
-        will: { lesson: 'future2', gram: 'futc', swap: 'Megint csak ugyanazt cserélem: {will be}.' },
+        will: { lesson: 'future2', gram: 'futc', swap: 'Megint csak ugyanazt cserélem: {will be}.',
+            form: { board: 'am, is, are, was, were → *be*', text: 'Miért pont {be}? Mert az {am, is, are, was, were} mind ugyanaz az ige, a létige. A szótárban úgy áll, hogy {be}. A {will} után pedig mindig szótári alak jön. Ezért {will be cooking}, és nem {will am cooking}.' } },
     },
     perf: {
         pres: { lesson: 'pp', gram: 'pp', swap: 'Az ige elé {have} kerül, a végére -ed. Együtt azt mondják: kész van.',
@@ -39,9 +41,11 @@ const TENSE = {
             care: { board: 'have dinner → vacsorázik', text: 'Figyelj, a {will have} után az számít, mi jön! {I will have cooked by six.} Hatra kész leszek a főzéssel. {I will have dinner.} Ez viszont csak annyi, hogy vacsorázni fogok. Ha nincs határidő, elég ez: {I will cook.} A {will} után pedig mindig {have} áll, akkor is, ha ő csinálja: {She will have cooked.}' } },
     },
     pc: {
-        pres: { lesson: 'ppc', gram: 'ppc', swap: 'Most összeadom a két előzőt: {have been}, és utána {cooking}.' },
+        pres: { lesson: 'ppc', gram: 'ppc', swap: 'Most összeadom a két előzőt: {have been}, és utána {cooking}.',
+            form: { board: 'have + am, is, are → *been*', text: 'Miért pont {been}? A zajló részhez itt is kell a létige, a {be}. A {have} után viszont mindig a harmadik alak jön, és a {be} harmadik alakja {been}.' } },
         past: { lesson: 'eq6', gram: '', swap: 'Egy csere: {have} helyett {had}.' },
-        will: { lesson: 'eq6', gram: '', swap: 'Elé kerül a {will}, és kész a leghosszabb.' },
+        will: { lesson: 'eq6', gram: '', swap: 'Elé kerül a {will}, és kész a leghosszabb.',
+            form: { board: 'will → have → been → -ing', text: 'Mindig az előző szó dönti el a következőt. A {will} után szótári alak: {have}. A {have} után harmadik alak: {been}. A {been} után -ing: {cooking}.' } },
     },
 };
 // ugyanaz a tortenet az idovonalon: [mikor, mi tortent]. at: a megjelolt idopont, from: ami elotte volt
@@ -217,7 +221,13 @@ const BoardText = (c) => c.board || c.parts.filter(p => p.col !== 'R' || c.tl?.v
 export function talkLine({ cell: c, first }, big = false) {
     const [row, t] = c.no[0].split('-'), other = c.use && (row === 'going' ? OTHER.going.pres : FromEq(Act(row, t)));   // a 12 igeidonel a kis tablara a masik alak is felkerul
     const board = big ? '[[b:#]]' : `${first || c.care ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${BoardText(c)}]]`;
-    const irregular = c.irregular ? ` [[b:${c.irregular.board}]] ${c.irregular.text}` : '', use = c.use ? ` {${sentence(c)}} ${c.hu}${irregular} ${c.use}` : '';
+    const note = c.irregular || c.form, aside = note ? ` [[b:${note.board}]] ${note.text}` : '', use = c.use ? ` {${sentence(c)}} ${c.hu}${aside} ${c.use}` : '';
     const care = c.care ? ` [[clr]][[b:${c.care.board}]] ${c.care.text}` : '', Mark = (big_, small) => (big ? `[[b:${big_}]]` : small);
     return `${board}${c.swap}${use} ${Mark('?', other ? `[[b:${BoardText(other)}]]` : '')}${c.ask} ${Mark('+', '')}Ha igen: {${c.yes[0]}} ${c.yes[1]} ${Mark('-', '')}Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${c.why}${care}`;
+}
+
+// melyik cella magyarazza el a gyakorlo egy lepeset (data/course.js); '' = a nagy tablan meg nincs rola szo
+export function boardKeyOf(stepId) {
+    if (stepId === 'all') return walkOf(TABLES.find(t => t.id === 'keveres'))[0].key;
+    return TABLES.filter(t => t.id !== 'keveres').flatMap(walkOf).find(w => w.cell.lesson === stepId)?.key || '';
 }

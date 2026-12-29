@@ -1,21 +1,26 @@
-// Nyelvtan tanfolyam: szintenkent (A1-C1) sorba rendezett lepesek. Minden lepes: magyarazat, aztan szakaszos,
+// Nyelvtani gyakorlok: szintenkent (A1-C1) sorba rendezett lepesek. Minden lepes: szakaszos,
 // egyesevel jovo feladatok (felismeres -> kitoltes -> atalakitas -> szorend -> vegyes ismetles), amig tenyleg megy.
-// A magyarazat kepernyonkent halad (lessonplay.js), az elejen az angol mondat egyenlete all (equation.js).
+// Magyarazni a Nyelvtan roviden nagy tablaja magyaraz, onnan jon es oda visz vissza gomb (boardKeyOf).
+// Amirol ott meg nincs szo (be, have got), az elott megmarad a kepernyonkenti lecke (lessonplay.js).
 // Kesz lepeseknel idonkent ismetlo kor jon; ha az nem sikerul, a lepes visszaesik.
 import { BankTiles, OrderClicks, ExerciseHtml, CheckExercises } from './learn.js';
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { backLink, goBack } from '../back.js';
-import { viewEq, eqState, eqLanding } from './equation.js';
+import { viewEq } from './equation.js';
 import { cribHtml, playLesson } from './lessonplay.js';
 import { setAiContext, openAi } from '../ai.js';
 import { moduleById } from '../modules.js';
+import { featureOn } from '../features.js';
+import { boardKeyOf } from '../data/gramsum.js';
 import { makeOne } from '../data/gramgen.js';
 import { STEPS, COURSE_LEVELS, stepById, TEST_N, TEST_PASS, REVIEW_N, MIN_ACC, REVIEW_DAYS } from '../data/course.js';
 import { shuffle } from '../util.js';
 import { loadProgress, mergeFromServer, reviewDue, pctOf, isOpen, levelRank, stepState, stagesOf, ruleParts, stageDone, saveProgress, accuracy, addPoint, addAnswer, syncStep, today, addDays } from '../courseprogress.js';
 
-// ---------- a nyelvtan oldala: egyenlet, aztan a reszletes leckek ----------
+const boardOn = (user) => { const { app, mine } = store.settingsNow(); return featureOn('gramsum', user, app, mine); };
+
+// ---------- a gyakorlok listaja ----------
 export async function viewCourse(main, stepId) {
     if (/^eq/.test(stepId || '')) return viewEq(main, stepId);
     if (stepId) return viewStep(main, stepId);
@@ -23,7 +28,6 @@ export async function viewCourse(main, stepId) {
     const user = store.currentUser();
     const st = loadProgress();
     await mergeFromServer(st);
-    const eq = await eqState();
     let level = ''; // a megnyitott szint fule
     const Draw = () => {
         const due = STEPS.filter(s => reviewDue(st.steps[s.id]));
@@ -40,17 +44,15 @@ export async function viewCourse(main, stepId) {
         const ICON = { done: 'fa-check', due: 'fa-rotate', lock: 'fa-lock', now: 'fa-play' };
         const WORD = { done: 'Kész', due: 'Ismétlés', lock: 'Zárva', now: 'Itt tartasz', open: '', part: '' };
         main.innerHTML = `<div class="lp-page lp-gr co">
-            <h1>Nyelvtani leckék</h1>
+            <h1>Nyelvtani gyakorlók</h1>
             ${due.length ? `<div class="lp-gr-due"><i class="fa-solid fa-rotate me-2"></i><b>Ismétlés esedékes:</b> ${due.map(s => `<a href="#/course/${s.id}">${esc(s.title)}</a>`).join(', ')}</div>` : ''}
-            <div id="lp_eq"></div>
-            <div class="co-top"><h2>Részletes leckék</h2>${next ? `<a class="btn btn-ink" href="#/course/${next.id}">${go}: ${esc(next.title)}</a>` : ''}</div>
+            <div class="co-top"><p class="lp-gr-p">Feladatok és tesztek, sorban.${boardOn(user) ? ' Ha valami még nem világos, a <a href="#/summary">Nyelvtan röviden</a> nagy tábláján elmagyarázza a tanár.' : ''}</p>${next ? `<a class="btn btn-ink" href="#/course/${next.id}">${go}: ${esc(next.title)}</a>` : ''}</div>
             <div class="gs-tabs co-tabs" role="tablist" aria-label="Szintek">${COURSE_LEVELS.map(l => { const ls = steps.filter(s => s.level === l); return `<button type="button" role="tab" data-level="${l}" aria-selected="${l === level}">${l}<small>${ls.filter(s => s.pct >= 100 || s.state === 'due').length} / ${ls.length} kész</small></button>`; }).join('')}</div>
             <ul class="co-list">${steps.filter(s => s.level === level).map(s => `<li class="${s.state}">${s.state === 'lock' ? '<button type="button" data-lock="1">' : `<a href="#/course/${s.id}">`}<span class="t">${esc(s.title)}</span><span class="s">${ICON[s.state] ? `<i class="fa-solid ${ICON[s.state]}" aria-hidden="true"></i>` : ''} ${WORD[s.state]}${s.pct && s.pct < 90 ? ` ${s.pct}%` : ''}</span>${s.state === 'lock' ? '</button>' : '</a>'}</li>`).join('')}</ul>
             <p class="co-pct"><b>${needPct}%</b> megvan abból, ami ${level[0] === 'A' ? 'az' : 'a'} ${level} szinthez kell.</p>
             <p class="lp-gr-p">Csak gyakorolnál valamit, sorrend nélkül? <a href="#/gram">Szabad gyakorlás bármelyik igeidőből</a>.</p>
             <div id="lp_learn_bank"></div>
         </div>`;
-        eqLanding(main.querySelector('#lp_eq'), eq);
         main.querySelectorAll('[data-lock]').forEach(b => b.addEventListener('click', () => toast('Ez még zárva van. Előbb fejezd be az előző leckét, vagy írd meg ott a „Már tudom” tesztet.', 4000)));
         main.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => { level = b.dataset.level; Draw(); Bank(); main.querySelector(`[data-level="${level}"]`).focus({ preventScroll: true }); }));
     };
@@ -77,7 +79,9 @@ async function viewStep(main, id) {
     setAiContext(`Nyelvtan tanfolyam: ${step.title} (${step.en}, ${step.level})`, (m?.html || '').replace(/<[^>]+>/g, ' ').slice(0, 4000));
 
     const chunks = ruleParts(m?.html);
-    const guideOn = !s.done && !s.test && !s.gskip && (s.g || 0) < chunks.length && (s.quick || !Object.keys(s.st).length);
+    const board = boardOn(user) ? boardKeyOf(id) : '';
+    const boardLink = (cls, text) => `<a class="btn btn-sm ${cls}" href="#/summary/${board}"><i class="fa-solid fa-chalkboard-user me-1"></i>${text}</a>`;
+    const guideOn = !board && !s.done && !s.test && !s.gskip && (s.g || 0) < chunks.length && (s.quick || !Object.keys(s.st).length);
     let mode = reviewDue(s) ? 'review' : guideOn ? 'guide' : 'stage';
     let cur = stages.find(g => !stageDone(s.st[g.k], g))?.k || stages[stages.length - 1].k;
     let ex = null, answered = false, run = null; // run: teszt / ismetles {n, ok, total}
@@ -104,13 +108,13 @@ async function viewStep(main, id) {
         <div id="lp_cs_head"></div>
         <div class="lp-box" id="lp_cs_box"></div>
         <details class="lp-box" id="lp_cs_crib"><summary class="fw-bold"><i class="fa-solid fa-note-sticky me-1 text-danger"></i>Puska</summary>${cribHtml(step.id)}</details>
-        <details class="lp-box lp-lesson lp-selectable" id="lp_cs_expl"><summary class="fw-bold"><i class="fa-solid fa-book-open me-1 text-danger"></i>Részletes szabály és hangos magyarázat</summary>
+        <details class="lp-box lp-lesson lp-selectable" id="lp_cs_expl"><summary class="fw-bold"><i class="fa-solid fa-book-open me-1 text-danger"></i>Részletes szabály${board ? '' : ' és hangos magyarázat'}</summary>
             <div class="my-3" id="lp_cs_talk"></div>${m?.html || ''}
             <button class="btn btn-sm btn-outline-secondary mt-2" id="lp_cs_ai"><i class="fa-solid fa-robot me-1"></i>Magyarázd el másképp</button></details>
         </div>`;
     const head = main.querySelector('#lp_cs_head'), box = main.querySelector('#lp_cs_box');
     // hangos magyarazat (es az admin felvevoje): csak kinyitaskor toltjuk be, hogy egy hiba itt ne akassza meg a leckét
-    main.querySelector('#lp_cs_expl').addEventListener('toggle', () => {
+    if (!board) main.querySelector('#lp_cs_expl').addEventListener('toggle', () => {
         const el = main.querySelector('#lp_cs_talk');
         if (el.dataset.on) return;
         el.dataset.on = 1;
@@ -140,13 +144,13 @@ async function viewStep(main, id) {
                 ${reviewDue(s) ? '<span class="badge text-bg-warning">ismétlés esedékes</span>' : s.done || s.test ? '<span class="badge text-bg-success">kész</span>' : ''}
                 ${s.done && s.rv?.next && !reviewDue(s) ? `<span class="small text-muted">következő ismétlés: ${esc(s.rv.next)}</span>` : ''}</div>
             <div class="progress mb-2" style="height:10px"><div class="progress-bar ${p >= 100 ? 'bg-success' : 'bg-danger'}" style="width:${p}%"></div></div>
-            <div class="d-flex flex-wrap gap-2"><button class="btn btn-sm btn-ink" data-guide="1"><i class="fa-solid fa-chalkboard-user me-1"></i>Lecke${(s.g || 0) >= chunks.length || s.gskip ? ' újra' : ''}</button>${stages.map((g, k) => {
+            <div class="d-flex flex-wrap gap-2">${board ? boardLink('btn-ink', 'Magyarázat a nagy táblán') : `<button class="btn btn-sm btn-ink" data-guide="1"><i class="fa-solid fa-chalkboard-user me-1"></i>Lecke${(s.g || 0) >= chunks.length || s.gskip ? ' újra' : ''}</button>`}${stages.map((g, k) => {
                 const r = s.st[g.k], dn = stageDone(r, g) || s.test;
                 return `<button class="btn btn-sm ${mode === 'stage' && g.k === cur ? 'btn-ink' : dn ? 'btn-outline-success' : 'btn-outline-secondary'}" data-stage="${g.k}">${dn ? '<i class="fa-solid fa-check me-1"></i>' : ''}${k + 1}. ${esc(g.name)} <span class="opacity-75">${Math.min(r?.ok || 0, g.goal)}/${g.goal}</span></button>`;
             }).join('')}
             ${!(s.done || s.test) ? `<button class="btn btn-sm btn-outline-secondary ms-auto" id="lp_cs_test" title="${TEST_N} vegyes feladat; ${Math.round(TEST_PASS * 100)}%-tól késznek számít"><i class="fa-solid fa-forward me-1"></i>Már tudom: teszt</button>` : ''}</div></div>`;
         head.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => { if (mode !== 'stage') { mode = 'stage'; run = null; } cur = b.dataset.stage; Next(); }));
-        head.querySelector('[data-guide]').addEventListener('click', () => Guide());
+        head.querySelector('[data-guide]')?.addEventListener('click', () => Guide());
         head.querySelector('#lp_cs_test')?.addEventListener('click', () => Test());
     };
 
@@ -164,7 +168,7 @@ async function viewStep(main, id) {
                <div class="small mt-1">Helyes: <b>${Math.min(r.ok, g.goal)}/${g.goal}</b> · utolsó 10: <b>${(r.last || []).length ? Math.round(accuracy(r.last) * 100) + '%' : '–'}</b> (legalább ${Math.round(MIN_ACC * 100)}% kell)</div>`;
         box.innerHTML = `<div class="mb-2">${top}</div><div id="lp_cs_q">${ExerciseHtml(ex, 0, 1).replace('<b>1.</b> ', '')}</div>
             <div class="d-flex flex-wrap gap-2 mt-2"><button class="btn btn-lp" id="lp_cs_check">Ellenőrzés</button>
-            <button class="btn btn-outline-secondary d-none" id="lp_cs_next">Következő <i class="fa-solid fa-arrow-right ms-1"></i></button>
+            <button class="btn btn-outline-secondary d-none" id="lp_cs_next">Következő <i class="fa-solid fa-arrow-right ms-1"></i></button><span class="d-none" id="lp_cs_why">${board ? boardLink('btn-outline-secondary', 'Nem értem, magyarázd el') : ''}</span>
             ${!step.topics && mode === 'stage' ? '<button class="btn btn-sm btn-outline-secondary ms-auto" id="lp_cs_more"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>Új feladatok az AI-tól</button>' : ''}</div>
             <div class="small text-muted mt-2">Enter: ellenőrzés, aztán Enter: következő.</div>`;
         const inp = box.querySelector('input:not([type=hidden]):not([type=radio])');
@@ -182,6 +186,7 @@ async function viewStep(main, id) {
         answered = true;
         const r0 = await CheckExercises(q, [ex], 'nyelvtan: ' + step.en, null);
         const good = r0.ok === 1;
+        box.querySelector('#lp_cs_why').classList.toggle('d-none', good);
         if (good) addPoint();
         if (run) { run.total++; if (good) run.ok++; }
         else {
