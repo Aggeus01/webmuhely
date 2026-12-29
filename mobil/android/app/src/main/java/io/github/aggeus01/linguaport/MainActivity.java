@@ -67,6 +67,7 @@ public class MainActivity extends Activity {
     private View teteje, nyito;
     private WebView web;
     private Hang hang;
+    private Frissites frissites;
     private Runnable figyelesre;
     private PermissionRequest felvetelre;
     private ValueCallback<Uri[]> kepre;
@@ -111,6 +112,7 @@ public class MainActivity extends Activity {
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         hang = new Hang(this, this::js);
+        frissites = new Frissites(this, v -> js("lpHid.frissites", v));
         web.addJavascriptInterface(new Hid(), "LonAndroid");
         web.setWebViewClient(new Lap());
         web.setWebChromeClient(new Ablak());
@@ -182,6 +184,7 @@ public class MainActivity extends Activity {
     // ---------- életciklus ----------
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); if (web != null && web.getUrl() != null) b.putString("hol", web.getUrl()); }
     @Override protected void onStart() { super.onStart(); if (web != null) web.onResume(); }
+    @Override protected void onResume() { super.onResume(); frissites.nezd(); }
     @Override protected void onStop() { if (hang != null) { hang.hallgass(); hang.figyelesVege(true); } if (web != null) web.onPause(); super.onStop(); }
     @Override protected void onDestroy() {
         fo.removeCallbacksAndMessages(null);
@@ -374,6 +377,7 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public void alja(boolean sotet) { fo.post(() -> savok(sotet)); }
         @JavascriptInterface public String verzio() { try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (PackageManager.NameNotFoundException e) { return ""; } }
-        @JavascriptInterface public void kesz() { fo.post(MainActivity.this::nyitoEl); }
+        @JavascriptInterface public void frissits() { fo.post(() -> frissites.most()); }
+        @JavascriptInterface public void kesz() { fo.post(() -> { nyitoEl(); frissites.nezd(); }); }
     }
 }
