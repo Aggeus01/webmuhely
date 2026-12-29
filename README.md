@@ -113,7 +113,7 @@ Legfeljebb 5 perc múlva magától elindul, és a kezdőlapon megjelenik az ajá
 
 ## Ügyfélszolgálat: azonnali AI-válasz és levelek
 
-Ha valaki a Kapcsolat oldalon vagy a fórumban ír, az `ugyfelszolgalat` függvény azonnal elindul. Ha a tudástárban (`js/data/help.js`, `js/data/pages.js`, és a kezelők által jóváhagyott válaszok) van rá megoldás, az AI válaszol, különben a kérés a *Beérkezett kérések* oldalra (#/support) kerül. A beküldő visszaigazoló levelet kap, a kezelők értesítést, és a kézi válasz is megy levélben. Fórumválaszról témánként óránként legfeljebb egy levél megy.
+Ha valaki a Kapcsolat oldalon vagy a fórumban ír, az `ugyfelszolgalat` függvény azonnal elindul. Ha a tudástárban (`js/data/help.js`, `js/data/pages.js`, és a kezelők által jóváhagyott válaszok) van rá megoldás, az AI válaszol, különben a kérés a *Beérkezett kérések* oldalra (#/support) kerül. A beküldő visszaigazoló levelet kap, a kezelők és a küldő fiók postaládája (`MAIL_USER`) értesítést, és a kézi válasz is megy levélben. Fórumválaszról témánként óránként legfeljebb egy levél megy.
 
 Egyszeri beállítás:
 1. SQL Editor: futtasd le sorban a `supabase/kapcsolat.sql`, `supabase/forum.sql`, `supabase/ugyfelszolgalat.sql` fájlt.

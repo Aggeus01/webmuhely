@@ -1,6 +1,6 @@
 // Londinium: ügyfélszolgálat. Az adatbázis hívja, amikor valaki a Kapcsolat oldalon vagy a fórumban ír (supabase/ugyfelszolgalat.sql).
 //  1. Ha van rá kész megoldás, az AI azonnal válaszol. Ha nincs, a kérés emberre vár.
-//  2. A beküldő visszaigazoló levelet kap (benne az AI válaszával, ha van), a kezelők értesítést.
+//  2. A beküldő visszaigazoló levelet kap (benne az AI válaszával, ha van), a kezelők és a közös postaláda (MAIL_USER) értesítést.
 //  3. Ha egy kezelő válaszol, a beküldő levélben is megkapja. Új fórumválaszról a téma nyitója kap levelet.
 // Telepítés: a függvény neve "ugyfelszolgalat", a "Verify JWT" kapcsoló legyen KI (a hívót a support_config jelszava azonosítja).
 // Titkok (Edge Functions > Secrets):
@@ -194,6 +194,7 @@ async function Send(to: Person, kind: string, ref: string, m: Mail) {
 const People = (user?: string) => Ok<Person[]>(db.rpc("support_people", { p_user: user ?? null }));
 const NOREPLY = "Ez egy automatikus levél. Ha írnál még hozzá, az oldalon tedd meg, a fenti gombbal, mert ott együtt marad a beszélgetés.";
 const STAFF_FOOT = "Azért kaptad ezt a levelet, mert jogod van válaszolni a Londinium beérkezett kéréseire. Válaszolni az oldalon tudsz, nem erre a levélre.";
+const INBOX_FOOT = "Ez a Londinium közös postaládája: ide minden új kérésről, üzenetről és fórumtémáról jön egy levél. Válaszolni az oldalon tudsz, nem erre a levélre.";
 const KIND_HU: Record<string, string> = { hiba: "hibajelzés", "kérdés": "kérdés", "kérés": "kérés", "ötlet": "ötlet", "egyéb": "üzenet" };
 const Short = (s: string, n = 60) => { const t = s.replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
 const url = (hash: string) => SITE + hash;
@@ -205,8 +206,13 @@ async function Step(e: Event, name: string, work: () => Promise<unknown>) {
     e.steps[name] = true;
     await Ok(db.from("support_events").update({ steps: e.steps }).eq("id", e.id));
 }
-async function MailStaff(e: Event, m: Mail) {
-    for (const p of await People()) await Step(e, "staff:" + p.id, () => Send(p, e.kind, e.ref, m));
+// a kezelőknek és a közös postaládának (MAIL_USER) szól; from: annak az azonosítója, aki írt
+async function MailStaff(e: Event, from: string, m: Mail) {
+    const staff = await People(), inbox = env("MAIL_USER").trim();
+    for (const p of staff) await Step(e, "staff:" + p.id, () => Send(p, e.kind, e.ref, m));
+    if (staff.some((p) => p.email.toLowerCase() === inbox.toLowerCase())) return;
+    // a postaládához nem tartozik felhasználó, ezért a napló a levél íróját jegyzi fel
+    await Step(e, "inbox", () => Send({ id: from, email: inbox, name: "", forum_mail: true }, "inbox", e.ref, { ...m, foot: INBOX_FOOT }));
 }
 
 // ==================== események ====================
@@ -234,7 +240,7 @@ async function Ticket(e: Event) {
         body: P("Köszönjük, hogy írtál! Erre nincs kész válaszunk, ezért egy munkatársunk nézi meg, és hamarosan jelentkezünk. A választ levélben is megkapod.") + Quote("Amit írtál", f.message),
         button: ["Megnyitom az üzenetem", url("#/contact")], foot: NOREPLY,
     }));
-    await MailStaff(e, {
+    await MailStaff(e, f.user_id, {
         subject: `${ai ? "Az AI megválaszolta" : "Válaszra vár"}: ${what}, ${Short(f.message)}`, title: ai ? `Új ${what}, az AI már válaszolt` : `Új ${what} vár válaszra`,
         body: Quote(owner?.name || "Egy tanuló írta", f.message) + (ai ? Quote("Az AI válasza", ai.body) + P("Teendőd csak akkor van, ha a válasz nem jó.") : ""),
         button: [ai ? "Megnézem" : "Válaszolok", url("#/support")], foot: STAFF_FOOT,
@@ -245,7 +251,7 @@ async function Message(e: Event) {
     const m = await Ok(db.from("feedback_messages").select("*, feedback(id,user_id,message)").eq("id", e.ref).maybeSingle());
     if (!m?.feedback || !mailOn()) return;
     const [owner] = await People(m.feedback.user_id);
-    if (e.kind === "user_msg") return MailStaff(e, {
+    if (e.kind === "user_msg") return MailStaff(e, m.feedback.user_id, {
         subject: `Válaszra vár: ${Short(m.body)}`, title: "Egy tanuló újra írt",
         body: Quote(owner?.name || "A tanuló írta", m.body) + Quote("Az eredeti üzenete", m.feedback.message),
         button: ["Válaszolok", url("#/support")], foot: STAFF_FOOT,
@@ -273,8 +279,8 @@ async function Topic(e: Event) {
             : P(`Köszönjük, hogy megírtad! A(z) „${t.title}” témádat mi is megnézzük, és a többi tanuló is válaszolhat rá. Ha válasz jön, levélben szólunk.`) + Quote("Amit írtál", t.body),
         button: ["Megnyitom a témát", here], foot: FORUM_FOOT,
     }));
-    await MailStaff(e, {
-        subject: `Új fórumtéma: ${Short(t.title)}`, title: ai ? "Új fórumtéma, az AI már válaszolt" : "Új fórumtéma",
+    await MailStaff(e, t.user_id, {
+        subject: `${ai ? "Az AI megválaszolta" : "Válaszra vár"}: új fórumtéma, ${Short(t.title)}`, title: ai ? "Új fórumtéma, az AI már válaszolt" : "Új fórumtéma",
         body: Quote(t.title, t.body) + (ai ? Quote("Az AI válasza", ai.body) : ""), button: ["Megnyitom a témát", here], foot: STAFF_FOOT,
     });
 }
