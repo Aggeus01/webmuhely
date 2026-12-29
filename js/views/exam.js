@@ -176,10 +176,15 @@ function Intro(main, exam, st, Save) {
         <table class="table table-sm"><thead><tr><th>Rész</th><th>Készség</th><th class="text-end">Javasolt idő</th></tr></thead><tbody>
         ${exam.parts.map(p => `<tr><td>${esc(p.title)}</td><td>${SKILL_HU[p.skill]}</td><td class="text-end">${p.minutes} perc</td></tr>`).join('')}
         </tbody><tfoot><tr><th colspan="2">Összesen</th><th class="text-end">${exam.parts.reduce((s, p) => s + p.minutes, 0)} perc</th></tr></tfoot></table>
-        <div class="lp-tip"><b>Így működik:</b> az óra az indításkor elindul. A hallott szöveget legfeljebb ${MAX_PLAYS}-szer hallgathatod meg (kapcsold be a hangot). Ahol még nincs emberi felvétel, ott gépi hang szól. ${needsServer(exam) ? 'Vizsga közben nincs szófordítás, mint az igazin. Az AI segítőtől kérdezhetsz, de ha válaszol, <b>a vizsgád onnantól érvénytelen</b>, és nem számít az eredménye. Ha kilépsz az ablakból, figyelmeztetést kapsz. ' : ''}A válaszaid ebben a böngészőben mentődnek, így félbe is hagyhatod. A végén a <b>Beadás</b> gomb pontoz. Az írást és a szóbelit az AI értékeli. Tájékoztató sikerhatár: ${passText(exam)}.</div>
+        <div id="lp_exam_prev"></div>
+        <div class="lp-tip"><b>Így működik:</b> az óra az indításkor elindul. A hallott szöveget legfeljebb ${MAX_PLAYS}-szer hallgathatod meg (kapcsold be a hangot). Ahol még nincs emberi felvétel, ott gépi hang szól. ${needsServer(exam) ? 'Vizsga közben nincs szófordítás, mint az igazin. Az AI segítőtől kérdezhetsz, de ha válaszol, <b>a vizsgád onnantól érvénytelen</b>, és nem számít az eredménye. <b>Csak az első beadás számít</b>, utána a feladatsor gyakorlásra használható. Ha kilépsz az ablakból, figyelmeztetést kapsz. ' : ''}A válaszaid ebben a böngészőben mentődnek, így félbe is hagyhatod. A végén a <b>Beadás</b> gomb pontoz. Az írást és a szóbelit az AI értékeli. Tájékoztató sikerhatár: ${passText(exam)}.</div>
         <button class="btn btn-lp btn-lg" id="lp_exam_start"><i class="fa-solid fa-play me-2"></i>Indítás</button>
         ${store.currentUser()?.role === 'admin' && exam.id !== 'x-ai' && exam.parts.some(p => p.script) ? '<button class="btn btn-outline-danger btn-lg ms-2" id="lp_exam_rec"><i class="fa-solid fa-microphone me-2"></i>Hallás felvétele emberi hanggal</button><div id="lp_exam_recbox" class="mt-3"></div>' : ''}
     </div></div>`;
+    if (store.currentUser() && needsServer(exam)) store.examResults().then(list => {
+        const box = document.getElementById('lp_exam_prev'), mine = list.filter(x => x.exam_id === exam.id), first = mine.find(x => !x.seen);
+        if (box && mine.length) box.innerHTML = `<div class="lp-help-note"><i class="fa-solid fa-rotate-left me-2"></i><div>${first ? `Ezt a próbavizsgát már beadtad (${first.score}%).` : 'Ennek a próbavizsgának már láttad a megoldását.'} Újra megírhatod gyakorlásnak, de az eredménye már nem számít.</div></div>`;
+    }).catch(() => {});
     const rb = document.getElementById('lp_exam_rec');
     if (rb) rb.addEventListener('click', () => { rb.disabled = true; mountExamRecorder(document.getElementById('lp_exam_recbox'), exam); });
     document.getElementById('lp_exam_start').addEventListener('click', () => { st.started = Date.now(); Save(); Run(main, exam, st, Save); });
@@ -294,6 +299,7 @@ function Run(main, exam, st, Save) {
         await RecordMistakes(exam, st);
         Run(main, exam, st, Save);
         SaveScore(exam, st);
+        Save();
         document.getElementById('lp_result').scrollIntoView({ behavior: 'smooth' });
     };
     const s1 = document.getElementById('lp_exam_submit');
@@ -302,6 +308,8 @@ function Run(main, exam, st, Save) {
     if (s2) s2.addEventListener('click', Submit);
     const rs = document.getElementById('lp_exam_restart');
     if (rs) rs.addEventListener('click', () => {
+        // a szamito eredmeny a jegybecsleshez megmarad
+        if (needsServer(exam) && !st.help && !st.repeat) localStorage.setItem('lp_first_' + exam.id, JSON.stringify(st));
         localStorage.removeItem('lp_exam_' + exam.id);
         examClose('lp_exam_' + exam.id);
         Intro(main, exam, { started: null, answers: {}, plays: {}, submitted: false, ai: {} }, function () { localStorage.setItem('lp_exam_' + exam.id, JSON.stringify(this)); });
@@ -414,6 +422,8 @@ export async function GradeOnServer(exam, st, record = true) {
     const g = await store.examGrade(exam.id, st.answers, record);
     st.keys = g.keys || {};
     if (record) st.server = { score: g.score, attempts: g.attempts, recorded: !!g.recorded, at: Date.now() };
+    // csak az elso beadas szamit; aki mar latta a megoldast, annak ez gyakorlas
+    if (record && (g.counted === undefined ? g.attempts > 1 : !g.counted)) st.repeat = true;
     return true;
 }
 // korabban (a valtozas elott) beadott vizsgak megoldasa: egyszer lekerjuk, hogy a jegybecsles es az eredmeny latszodjon
@@ -477,13 +487,15 @@ export function AwayHtml(st) {
     return `<div class="small text-muted mt-2"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i>Vizsga közben ${st.away.n} alkalommal léptél ki az ablakból, összesen ${s < 60 ? `${s} másodpercre` : `${Math.round(s / 60)} percre`}. Az eredmény akkor mutatja a valódi tudásodat, ha közben nem használtál segítséget.</div>`;
 }
 
+export const REPEAT_HTML = `<div class="lp-help-note" role="status"><i class="fa-solid fa-rotate-left me-2"></i><div><b>Ez most gyakorlás volt.</b> Ezt a próbavizsgát már beadtad, vagy láttad a megoldását, és csak az első beadás számít. A pontodhoz és a jegybecsléshez válassz egy újat a <a href="#/exams">Próbavizsgák</a> közül.</div></div>`;
+
 function DrawResult(exam, st) {
     const r = Score(exam, st);
     const { total: PASS, min } = passRule(exam);
     const SKILL_MIN = min || PASS * 0.67;     // ha nincs keszsegenkenti minimum, csak a csik szinehez kell
     const pass = isPass(exam, r);
     const mins = st.finished ? Math.round((st.finished - st.started) / 60000) : null;
-    document.getElementById('lp_result').innerHTML = `<div class="lp-box lp-result ${pass && !st.help ? 'pass' : 'fail'}">
+    document.getElementById('lp_result').innerHTML = `${st.repeat && !st.help ? REPEAT_HTML : ''}<div class="lp-box lp-result ${pass && !st.help ? 'pass' : 'fail'}">
         <div class="d-flex flex-wrap align-items-center gap-3"><div class="lp-result-big">${r.overall}%</div>
             <div><b>${st.help ? 'Érvénytelen vizsga (segítséggel készült)' : r.pending.length || r.missing.length ? 'Részeredmény' : pass ? 'Ez átmenne! 🎉' : 'Most még nem lenne meg'}</b>
             <div class="small text-muted">Tájékoztató becslés. A sikerhez kell: ${passText(exam)}.${mins != null ? ` Időd: ${mins} perc.` : ''}</div></div></div>
@@ -491,14 +503,20 @@ function DrawResult(exam, st) {
             <div class="progress" style="height:8px"><div class="progress-bar ${v >= PASS ? 'bg-success' : v >= SKILL_MIN ? 'bg-warning' : 'bg-danger'}" style="width:${v}%"></div></div></div>`).join('')}</div>
         ${r.pending.length ? `<div class="lp-tip mt-3"><i class="fa-solid fa-robot me-1"></i>Még nincs értékelve: ${r.pending.map(p => esc(p.title)).join(', ')}. Görgess le, és nyomd meg az <b>Értékelés AI-val</b> gombot${store.isDemo() || !store.currentUser() ? ' (ehhez belépés és beállított AI kell)' : ''}.</div>` : ''}
         ${r.missing.length ? `<div class="lp-tip mt-3"><i class="fa-solid fa-triangle-exclamation me-1"></i>A megoldást most nem sikerült letölteni a szerverről, ezért ezek a részek még nincsenek pontozva: ${r.missing.map(p => esc(p.title)).join(', ')}. Frissítsd az oldalt később.</div>` : ''}
-        ${st.server && st.server.recorded ? `<div class="small mt-2"><i class="fa-solid fa-shield-halved text-success me-1"></i>A feleletválasztós és beírós részeket a szerver pontozta és rögzítette (${st.server.score}%${st.server.attempts > 1 ? `, ${st.server.attempts}. beadásod ennél a vizsgánál` : ''}). A tanárod ezt az eredményt látja.</div>` : ''}
+        ${st.server && st.server.recorded && !st.repeat ? `<div class="small mt-2"><i class="fa-solid fa-shield-halved text-success me-1"></i>A feleletválasztós és beírós részeket a szerver pontozta és rögzítette (${st.server.score}%). A tanárod ezt az eredményt látja.</div>` : ''}
         <div class="small text-muted mt-2">A rossz válaszokat pirossal jelöltem, mellettük a helyes megoldás. A nyelvhelyességi hibák a <a href="#/mistakes">Hibáim</a> oldalra is bekerültek.</div>${AwayHtml(st)}
     </div>`;
 }
 
-async function SaveScore(exam, st) {
+// pont es eredmeny: csak az elso, segitseg nelkuli beadas utan, es egy beadasert csak egyszer jar pont
+export async function SaveScore(exam, st) {
     if (!store.currentUser() || (exam.id === 'x-ai' && !exam.bank) || st.help) return;
-    try { await store.progressSet(exam.bank ? 'xb-' + exam.bank : exam.id, Score(exam, st).overall); } catch (e) { /* nem kritikus */ }
+    try {
+        const again = st.scored;
+        st.scored = true;
+        if (st.repeat) await store.progressTouch(exam.id);
+        else await (again ? store.progressFix : store.progressSet)(exam.bank ? 'xb-' + exam.bank : exam.id, Score(exam, st).overall);
+    } catch (e) { /* nem kritikus */ }
 }
 
 export async function RecordMistakes(exam, st) {

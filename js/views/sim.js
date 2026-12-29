@@ -8,7 +8,7 @@ import { examLock, examUnlock, examHelped, examClose, HELP_HTML } from '../fairp
 import { ownWords } from '../ownwords.js';
 import { EXAMS, SKILL_HU, examsOf, loadExam, passRule } from '../data/exams.js';
 import { playScript, stopScript } from '../examvoice.js';
-import { PartHtml, WcHtml, HuWords, MAX_PLAYS, Score, isPass, RecordMistakes, EvalHtml, GradeOnServer, AddAway, AwayHtml } from './exam.js';
+import { PartHtml, WcHtml, HuWords, MAX_PLAYS, Score, isPass, RecordMistakes, EvalHtml, GradeOnServer, AddAway, AwayHtml, SaveScore, REPEAT_HTML } from './exam.js';
 import { runOral, CriteriaHtml } from './oral.js';
 import { ORAL_FORMATS } from '../data/oral.js';
 
@@ -77,7 +77,7 @@ export async function viewSim(main) {
             ${exam ? `<h3 class="h6">A nap menetrendje (ha 9:00-kor kezdesz)</h3>
             <table class="table table-sm"><tbody>${sched.map(r => `<tr class="${r.brk ? 'text-muted' : ''}"><td style="width:120px">${hhmm(r.from)}–${hhmm(r.from + r.m)}</td><td>${r.brk ? '<i class="fa-solid fa-mug-hot me-1"></i>' : ''}${esc(r.name)}</td><td class="text-end">${r.m} perc</td></tr>`).join('')}</tbody>
             <tfoot><tr><th colspan="2">Összesen</th><th class="text-end">kb. ${Math.round(t / 6) / 10} óra</th></tr></tfoot></table>
-            <div class="lp-tip"><b>Szabályok, mint élesben:</b> a hallott szöveget legfeljebb ${MAX_PLAYS}-szer hallod; egy blokk beadása után nem mehetsz vissza; a szünet átugorható, de élesben is jól jön; szótár és fordító nincs. Az AI segítőtől kérdezhetsz, de ha válaszol, a vizsganap onnantól érvénytelen. Közben bezárhatod az oldalt, ott folytatod, ahol abbahagytad, de az óra közben is megy!</div>
+            <div class="lp-tip"><b>Szabályok, mint élesben:</b> a hallott szöveget legfeljebb ${MAX_PLAYS}-szer hallod; egy blokk beadása után nem mehetsz vissza; a szünet átugorható, de élesben is jól jön; szótár és fordító nincs. Az AI segítőtől kérdezhetsz, de ha válaszol, a vizsganap onnantól érvénytelen. Egy próbavizsgának csak az első beadása számít. Közben bezárhatod az oldalt, ott folytatod, ahol abbahagytad, de az óra közben is megy!</div>
             <button class="btn btn-lp btn-lg" id="lp_sim_go"><i class="fa-solid fa-flag me-2"></i>Indul a vizsganap</button>` : '<div class="text-muted">Ebből a vizsgából ezen a szinten még nincs teljes próbavizsga.</div>'}
         </div></div>`;
         main.querySelectorAll('[data-fam]').forEach(b => b.addEventListener('click', () => { fam = b.dataset.fam; localStorage.setItem('lp_sim_fam', fam); if (!EXAMS.some(e => e.exam === fam && e.level === lv)) lv = 'B1'; Draw(); }));
@@ -254,16 +254,16 @@ async function Marking(main, exam, run, Bar, Next) {
 function Result(main, exam, run) {
     const st = run.st;
     // a "Mi lesz a jegyem?" ebbol a kulcsbol olvas
-    if (!st.help) localStorage.setItem('lp_sim_' + exam.id, JSON.stringify(st));
+    if (!st.help && !st.repeat) localStorage.setItem('lp_sim_' + exam.id, JSON.stringify(st));
     run.over = true; SaveRun(run); examClose('sim');
     const sc = Score(exam, st);
     sc.pending = [...sc.pending, ...sc.missing];
     const { total: PASS, min: SKILL_MIN } = passRule(exam);
     const pass = isPass(exam, sc) && !sc.pending.length && !st.help;
-    if (!st.help) try { store.progressSet(exam.id, sc.overall); } catch (e) { /* */ }
+    SaveScore(exam, st); SaveRun(run);
     const mins = Math.round((Date.now() - st.started) / 60000);
     const forced = Object.values(run.blocks || {}).filter(b => b.forced).length;
-    main.innerHTML = `<div class="lp-page"><div style="max-width:820px;margin:0 auto">${st.help ? HELP_HTML : ''}<div class="lp-box lp-cert ${pass ? 'pass' : 'fail'}">
+    main.innerHTML = `<div class="lp-page"><div style="max-width:820px;margin:0 auto">${st.help ? HELP_HTML : st.repeat ? REPEAT_HTML : ''}<div class="lp-box lp-cert ${pass ? 'pass' : 'fail'}">
         <div class="text-center"><div class="small text-uppercase text-muted" style="letter-spacing:.15em">Szimulált eredménylap</div>
             <h2 style="font-weight:800">${esc(exam.title.replace('próbavizsga', 'vizsganap'))}</h2>
             <div class="small text-muted">${new Date(st.started).toLocaleDateString('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' })} · ${mins} perc a kezdéstől${forced ? ` · ${forced} blokkot az óra adott be` : ''}</div>
