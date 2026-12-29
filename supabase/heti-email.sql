@@ -20,4 +20,4 @@ alter table public.report_contacts enable row level security;
 drop policy if exists report_contacts_all on public.report_contacts;
 create policy report_contacts_all on public.report_contacts for all
     using (public.can_see(student_id)) with check (public.can_see(student_id));
-grant select, insert, update, delete on public.report_contacts to authenticated;
+-- a bongeszo jogait a vedelem.sql adja meg, ezt utana kell lefuttatni

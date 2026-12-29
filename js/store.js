@@ -5,6 +5,7 @@
 
 import { CONFIG, DEMO_MODE } from './config.js';
 import { aiLocked, FAIR_MSG } from './fairplay.js';
+import { cleanContent } from './contentsafe.js';
 
 let sb = null;          // supabase kliens
 let me = null;          // a belepett felhasznalo profilja
@@ -749,18 +750,18 @@ export async function supportFileUrls(paths) {
 // ---------- kozos feladatbank (AI-val generalt olvasmanyok, levelfeladatok, vizsgafeladatok) ----------
 function DemoContent(db) { if (!db.content) db.content = []; return db.content; }
 export async function contentList(kind) {
-    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).map(c => ({ ...c, meta: c.data?.meta })).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
+    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).map(c => ({ ...c, meta: c.data?.meta })).map(cleanContent).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
     // a konyveknel es a probavizsgaknal a teljes szoveg helyett csak az osszefoglalo adatok (data.meta) jonnek le
     const cols = 'id,kind,level,topic,title,status,created_by,created_at' + (kind === 'book' || kind === 'exam' ? ',meta:data->meta' : '');
     const { data, error } = await sb.from('content_items').select(cols).eq('kind', kind).order('created_at', { ascending: false }).limit(1000);
     if (error) throw error;
-    return data;
+    return data.map(cleanContent);
 }
 export async function contentGet(id) {
-    if (DEMO_MODE) return DemoContent(DemoDb()).find(c => c.id === id) || null;
+    if (DEMO_MODE) return cleanContent(DemoContent(DemoDb()).find(c => c.id === id)) || null;
     const { data, error } = await sb.from('content_items').select('*').eq('id', id).maybeSingle();
     if (error) throw error;
-    return data;
+    return cleanContent(data);
 }
 // jovahagyott allapotban mentheti-e: az admin mindig, a tanar ha az admin a Beallitasokban engedi
 export function contentAutoApproved() {
@@ -908,27 +909,34 @@ export async function aiUsageList(days = 31) {
 
 // ---------- heti jelentes e-mailben (report_contacts tabla, supabase/heti-email.sql) ----------
 function DemoContacts(db) { if (!db.report_contacts) db.report_contacts = []; return db.report_contacts; }
+const CONTACT_COLS = 'id,student_id,email,name,relation,active,created_at,last_sent_at,confirmed_at';
 export async function reportContacts(studentId = me.id) {
     if (DEMO_MODE) return DemoContacts(DemoDb()).filter(c => c.student_id === studentId);
-    const { data, error } = await sb.from('report_contacts').select('*').eq('student_id', studentId).order('created_at');
+    const { data, error } = await sb.from('report_contacts').select(CONTACT_COLS).eq('student_id', studentId).order('created_at');
     if (error) throw error;
     return data;
 }
 export async function reportContactAdd(c) {
-    if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); }
-    return Insert('report_contacts', { active: true, ...c, created_by: me.id });
+    if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); return Insert('report_contacts', { active: true, ...c }); }
+    const { data, error } = await sb.from('report_contacts').insert(c).select(CONTACT_COLS).single();
+    if (error) throw error;
+    return data;
 }
 export async function reportContactUpdate(id, patch) {
     if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); }
-    return Update('report_contacts', id, patch);
+    if (DEMO_MODE) return Update('report_contacts', id, patch);
+    const { error } = await sb.from('report_contacts').update(patch).eq('id', id);
+    if (error) throw error;
 }
 export async function reportContactRemove(id) {
     if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); }
     return Remove('report_contacts', id);
 }
-export async function reportSendNow(studentId) {
+export const reportSendNow = studentId => ReportCall({ student_id: studentId });
+export const reportInvite = contactId => ReportCall({ invite: contactId });     // felkero level az uj cimre
+async function ReportCall(body) {
     if (DEMO_MODE) throw new Error('Bemutató módban nem küldünk e-mailt.');
-    const { data, error } = await sb.functions.invoke(CONFIG.REPORT_FUNCTION || 'weekly-report', { body: { student_id: studentId } });
+    const { data, error } = await sb.functions.invoke(CONFIG.REPORT_FUNCTION || 'weekly-report', { body });
     if (error) {
         let msg = error.message;
         try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (e) { /* */ }
@@ -939,10 +947,10 @@ export async function reportSendNow(studentId) {
 
 // tanari tartalomszerkeszto: a teljes tetelek (adatokkal) es a sajat tetelek listaja
 export async function contentListFull(kind, limit = 300) {
-    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, limit); }
+    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, limit).map(cleanContent); }
     const { data, error } = await sb.from('content_items').select('*').eq('kind', kind).order('created_at', { ascending: false }).limit(limit);
     if (error) throw error;
-    return data;
+    return data.map(cleanContent);
 }
 export async function contentMine() {
     if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.created_by === me.id).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
