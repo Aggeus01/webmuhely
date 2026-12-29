@@ -7,6 +7,7 @@
 //   badge        -> a menupont mellett szamlalo ('due' = esedekes szavak, 'hw' = hazi)
 export const FEATURES = [
     { id: 'plus', label: 'Csak nálunk', short: 'Csak nálunk: minden különleges eszköz', icon: 'fa-star', href: '#/plus', paths: ['/plus'], desc: 'AI vizsgáztató, jegybecslés, párbaj és a többi' },
+    { id: 'quick', label: '5 perces kör', icon: 'fa-mug-hot', href: '#/quick', paths: ['/quick'], desc: 'pár új szó és egy falat nyelvtan, magyarázattal' },
     { id: 'homework', label: 'Házi', icon: 'fa-thumbtack', href: '#/homework', paths: ['/homework'], badge: 'hw', desc: 'amit a tanárod kiosztott' },
     { id: 'learn', label: 'Tananyag', icon: 'fa-graduation-cap', href: '#/learn', paths: ['/learn', '/m/'] },
     { id: 'reels', label: 'Reels', icon: 'fa-clapperboard', href: '#/reels', paths: ['/reels'], desc: 'rövid tanító videók: drámák, magyar hibák, a nap szava' },
@@ -69,7 +70,7 @@ export const MENU_GROUPS = [
         { name: 'Hibák javítása', items: ['hm', 'mistakes', 'errors', 'mirror'] },
     ] },
     { id: 'words', label: 'Szavak', icon: 'fa-shapes', hub: true, sections: [
-        { items: ['vocab', 'review', 'glossary', 'photo'] },
+        { items: ['quick', 'vocab', 'review', 'glossary', 'photo'] },
     ] },
     { id: 'phr', label: 'Kifejezések', icon: 'fa-quote-left', hub: true, sections: [
         { items: ['phrases', 'phrasal', 'base'] },
