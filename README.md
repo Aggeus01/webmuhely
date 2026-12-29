@@ -30,8 +30,12 @@ Saját gépen: a mappában `python3 -m http.server 8000`, majd `http://localhost
 2. *SQL Editor → New query*: másold be a [`supabase/schema.sql`](supabase/schema.sql) teljes tartalmát, és futtasd (*Run*). Újra futtatható.
 3. *Authentication → URL Configuration*: a *Site URL* és a *Redirect URLs* is legyen a GitHub Pages címed (pl. `https://aggeus01.github.io/webmuhely/`). Ide irányít vissza a megerősítő és a jelszó-visszaállító levél linkje.
    *Authentication → Sign In / Providers → Email*: a *Confirm email* legyen bekapcsolva (alapból az), így csak megerősített e-mail címmel lehet belépni.
-   *Authentication → Emails*: a *Confirm signup* és a *Reset Password* sablonhoz bemásolhatod a magyar leveleket a [`supabase/email-templates`](supabase/email-templates) mappából.
-   A Supabase saját levélküldője óránként csak néhány levelet enged (tesztelésre jó). Éles használatra a *Project Settings → Authentication → SMTP Settings* alatt adj meg saját levélküldőt (pl. Brevo vagy Resend ingyenes csomagja).
+   *Levélküldő (kötelező):* a Supabase saját levélküldője csak a projekt csapattagjainak kézbesít, óránként 2 levelet, „Supabase Auth” feladónévvel, és ingyenes csomagban a sablonok sem szerkeszthetők vele. Ezért az *Authentication → Emails → SMTP Settings* alatt kapcsold be az *Enable custom SMTP*-t:
+   - *Sender name*: `Londinium` (ezt látja a címzett feladóként), *Sender email*: a küldő cím.
+   - Saját domain nélkül, Gmail-fiókkal: *Host* `smtp.gmail.com`, *Port* `465`, *Username* a Gmail-cím, *Password* egy Google alkalmazásjelszó (nem a fiók jelszava). A *Sender email* ugyanez a Gmail-cím legyen.
+   - Saját domainnel: Brevo (`smtp-relay.brevo.com`, `587`) a Brevóban hitelesített domainnel.
+
+   *Levélsablonok:* az *Authentication → Emails → Templates* alatt a *Confirm signup* és a *Reset password* sablonhoz másold be a [`supabase/email-templates`](supabase/email-templates) mappa két fájljának teljes tartalmát; a tárgy a fájlok elején áll. A levelek képei az `img/email` mappából, az élő oldalról töltődnek be: ezeket a fájlokat ne nevezd át és ne töröld, mert a már elküldött levelekből is eltűnnének. A levélben lévő app-link az `app.html` oldalra visz; ha az app nyilvános lesz, elég azt átírni. Ha az oldal címe megváltozik, a sablonokban is cseréld le.
 4. *Project Settings → API*: másold ki a *Project URL*-t és az *anon public* kulcsot a `js/config.js`-be:
    ```js
    SUPABASE_URL: 'https://xxxx.supabase.co',
@@ -69,6 +73,7 @@ js/wordpop.js         felugró szókártya (jelentés, kiejtés, felolvasás, sz
 js/ai.js              AI segítő panel
 js/srs.js             időzített ismétlés
 js/placement.js       szintfelmérés eredménye a profilhoz kötve, haladás a szinten; placementtest.js: kérdésválasztás és szintszámítás, placementai.js: AI-értékelés
+js/views/support.js    beérkezett kérések megválaszolása; js/data/help.js: az ügyfélszolgálat tudástára
 js/data/              tananyag: nyelvtan, olvasmányok, írás, beszéd, szintfelmérő, alapszótár
 js/views/             oldalak: kezdőlap, tananyag, szószedet, hibák, tanári, admin
 supabase/schema.sql   adatbázis + jogosultságok
@@ -106,6 +111,17 @@ Egyszeri beállítás (titkot nem kell felvenni):
 2. Edge Functions → Deploy a new function → Via Editor: a neve legyen `emlekezteto`, a tartalma a `supabase/functions/emlekezteto/index.ts`. A *Verify JWT* kapcsolót kapcsold KI.
 
 Legfeljebb 5 perc múlva magától elindul, és a kezdőlapon megjelenik az ajánlat. A Beállításokban a „Próba most” gomb azonnal küld egy értesítést.
+
+## Ügyfélszolgálat: azonnali AI-válasz és levelek
+
+Ha valaki a Kapcsolat oldalon vagy a fórumban ír, az `ugyfelszolgalat` függvény azonnal elindul. Ha a tudástárban (`js/data/help.js`, `js/data/pages.js`, és a kezelők által jóváhagyott válaszok) van rá megoldás, az AI válaszol, különben a kérés a *Beérkezett kérések* oldalra (#/support) kerül. A beküldő visszaigazoló levelet kap, a kezelők értesítést, és a kézi válasz is megy levélben. Fórumválaszról témánként óránként legfeljebb egy levél megy.
+
+Egyszeri beállítás:
+1. SQL Editor: futtasd le sorban a `supabase/kapcsolat.sql`, `supabase/forum.sql`, `supabase/ugyfelszolgalat.sql` fájlt.
+2. Edge Functions → Deploy a new function → Via Editor: a neve legyen `ugyfelszolgalat`, a tartalma a `supabase/functions/ugyfelszolgalat/index.ts`. A *Verify JWT* kapcsolót kapcsold KI.
+3. Edge Functions → Secrets: `MAIL_USER` (a küldő Gmail-cím) és `MAIL_PASS` (alkalmazásjelszó, ugyanaz, mint az SMTP-beállításnál).
+
+Hibakódok a Beérkezett kérések oldalon: `DB-ugyfelszolgalat` (az SQL hiányzik), `UGYF-1` (a függvény még nem futott), `MAIL-1` (nincs MAIL_USER/MAIL_PASS), `MAIL-2` (a küldés hibázik, az oka: `support_config.mail_error`).
 
 ## AI-kérések állapota, szerveren futó könyvírás
 

@@ -40,7 +40,7 @@ export const AI_MODES = [
     ['teach_back', 'Fordított óra: egy válasz', [1200, 300]],
 ];
 const ROLES = [['student', 'Diák'], ['teacher', 'Tanár'], ['admin', 'Admin']];
-const ModeName = (k) => k.startsWith('auto_') ? 'Automatikus: ' + (AUTO_NAMES[k.slice(5)] || (AI_MODES.find(m => m[0] === k.slice(5)) || [k, k.slice(5)])[1]) : (AI_MODES.find(m => m[0] === k) || [k, k])[1];
+const ModeName = (k) => k.startsWith('auto_') ? 'Automatikus: ' + (AUTO_NAMES[k.slice(5)] || (AI_MODES.find(m => m[0] === k.slice(5)) || [k, k.slice(5)])[1]) : (AI_MODES.find(m => m[0] === k) || [k, k === 'support' ? 'Ügyfélszolgálat: válasz a kérésekre' : k])[1];
 const AUTO_NAMES = { mock_exam: 'Próbavizsga (egy rész)', gen_grammar: 'Nyelvtani feladatsor', gen_words: 'Új szavak', error: 'Sikertelen próbálkozás' };
 // Ejszakai gyartas: mit keszitsen. [azonosito, nev, leiras, javasolt szam, egyseg, egy darab becsult tokenszama [be, ki], az ellenorzessel egyutt]
 const AUTO_TYPES = [

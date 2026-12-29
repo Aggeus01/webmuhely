@@ -20,6 +20,7 @@ import { reminderSync, reminderSignOut } from './reminder.js';
 import { viewExams, viewExam, hydrateExamKeys } from './views/exam.js';
 import { viewTeacher, viewStudent } from './views/teacher.js';
 import { viewAdmin } from './views/admin.js';
+import { viewSupport } from './views/support.js';
 import { viewVerbs } from './views/verbs.js';
 import { viewBooking } from './views/booking.js';
 import { viewContact } from './views/contact.js';
@@ -135,6 +136,7 @@ const ROUTES = [
     { re: /^\/teacher$/, view: viewTeacher, roles: ['teacher', 'admin'] },
     { re: /^\/teacher\/([\w-]+)$/, view: viewStudent, roles: ['teacher', 'admin'] },
     { re: /^\/admin$/, view: viewAdmin, roles: ['admin'] },
+    { re: /^\/support$/, view: viewSupport },
     { re: /^\/settings$/, view: viewSettings, roles: ['admin'] },
     { re: /^\/log$/, view: viewLog, roles: ['admin'] },
 ];
@@ -146,6 +148,8 @@ async function DrawNav() {
     const hash = location.hash.replace(/^#/, '') || '/';
     let due = 0;
     if (user) { try { due = dueCount(await store.glossaryList()); } catch (e) { /* nem baj */ } }
+    const sup = user && await store.supportState().catch(() => null);
+    const inbox = user && (sup?.staff || user.role === 'admin') ? `<li><a class="dropdown-item ${hash === '/support' ? 'active' : ''}" href="#/support">Beérkezett kérések${sup?.open ? `<span class="lp-badge-due">${sup.open}</span>` : ''}</a></li>` : '';
     const isActive = (href) => { const h = href.slice(1); return h === '/' ? hash === '/' : (hash === h || hash.startsWith(h + '/') || (h.length > 2 && hash.startsWith(h))); };
     const badge = (b) => b === 'due' && due ? `<span class="lp-badge-due">${due}</span>` : '';
     const link = (href, label, b) => `<li class="nav-item"><a class="nav-link ${isActive(href) ? 'active' : ''}" href="${href}">${label}${badge(b)}</a></li>`;
@@ -170,9 +174,10 @@ async function DrawNav() {
         // a modszer bemutatoja sajat helyet kap a temak elott, hogy senki ne menjen el mellette
         const test = featureOn('placement', user, app, mine) ? link('#/placement', 'Szintfelmérő') : '';
         html += link('#/method', 'A módszer') + test + groups.map(dd).join('') + top.map(it => link(it.href, it.label, it.badge)).join('');
-        if (user.role === 'admin') html += `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle ${/^\/(admin|settings|log)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
+        if (user.role === 'admin') html += `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle ${/^\/(admin|settings|log|support)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
             <div class="dropdown-menu"><ul class="list-unstyled mb-0">
-              <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin">Felhasználók, üzenetek</a></li>
+              <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin">Felhasználók</a></li>
+              ${inbox}
               <li><a class="dropdown-item ${hash === '/settings' ? 'active' : ''}" href="#/settings">Beállítások, csomagok, AI-keret</a></li>
               <li><a class="dropdown-item ${hash === '/log' ? 'active' : ''}" href="#/log">Tevékenységnapló</a></li>
               <li><a class="dropdown-item ${hash === '/ai-jobs' ? 'active' : ''}" href="#/ai-jobs">AI-kérések (mindenkié)</a></li>
@@ -190,6 +195,7 @@ async function DrawNav() {
                <li><a class="dropdown-item" href="#/report">Heti jelentés</a></li>
                <li><a class="dropdown-item" href="#/ai-jobs">AI-kéréseim (mi hol tart)</a></li>
                <li><a class="dropdown-item" href="#/contact">Kapcsolat, hibabejelentés</a></li>
+               ${user.role === 'admin' ? '' : inbox}
                <li><a class="dropdown-item" href="#" id="lp_logout">Kilépés</a></li>
              </ul></li>`
         : `<li class="nav-item"><a class="nav-link" href="#/contact">Kapcsolat</a></li><li class="nav-item"><a class="nav-link lp-enter" href="#/login">Belépés</a></li>`;

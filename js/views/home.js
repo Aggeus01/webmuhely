@@ -224,8 +224,9 @@ export async function viewLogin(main) {
                 const r = await store.signUp(email, pw, name);
                 if (r.needsConfirm) {
                     f.querySelectorAll('input').forEach(i => { i.value = ''; });
-                    Ok(`<div class="alert alert-success mb-0"><b>Már csak egy lépés!</b> Küldtünk egy levelet ide: <b>${esc(email)}</b>. Kattints a benne lévő <b>megerősítő linkre</b>, és utána be tudsz lépni.<br>
-                        <small>Nem jött meg pár perc alatt? Nézd meg a Spam / Promóciók mappát, vagy <button type="button" class="btn btn-link btn-sm p-0 align-baseline" id="lp_resend">küldd el újra</button>.</small></div>`);
+                    Ok(`<div class="alert alert-success mb-0"><b>Már csak egy lépés!</b> Küldtünk egy levelet ide: <b>${esc(email)}</b>. Kattints a benne lévő <b>megerősítő linkre</b>, és utána be tudsz lépni.
+                        <span class="d-block mt-2"><b>Nem látod? Nézd meg a Spam mappát is.</b> A feladó: Londinium. Ha ott van, nyomd meg a levélben a „Nem spam” gombot, és utána kattints a megerősítésre.</span>
+                        <small class="d-block mt-2">Pár perc múlva sincs sehol? <button type="button" class="btn btn-link btn-sm p-0 align-baseline" id="lp_resend">Küldd el újra</button></small></div>`);
                     ResendButton(email);
                 } else location.hash = '#/start';
             }
