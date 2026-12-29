@@ -1,9 +1,65 @@
-<!-- Supabase: Authentication > Emails > Confirm signup. Targy: Erősítsd meg a regisztrációd – Londinium -->
-<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;border:1px solid #e3e6ea;border-top:4px solid #e2343a;border-radius:6px;padding:24px;color:#23272b">
-  <h2 style="margin:0 0 12px">Üdv a Londiniumban!</h2>
-  <p>Köszönjük a regisztrációt. Kattints az alábbi gombra, hogy megerősítsd: ez az e-mail cím a tiéd.</p>
-  <p style="text-align:center;margin:28px 0">
-    <a href="{{ .ConfirmationURL }}" style="background:#e2343a;color:#fff;text-decoration:none;font-weight:bold;padding:12px 26px;border-radius:4px;display:inline-block">Regisztráció megerősítése</a>
-  </p>
-  <p style="font-size:13px;color:#6c757d">Ha nem te regisztráltál, nyugodtan hagyd figyelmen kívül ezt a levelet.</p>
-</div>
+<!DOCTYPE html>
+<!-- Supabase: Authentication > Emails > Confirm signup. Tárgy: Erősítsd meg a regisztrációd – Londinium -->
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Erősítsd meg a regisztrációd – Londinium</title>
+<style>
+  @media (max-width:520px) {
+    .belso { padding-left:22px !important; padding-right:22px !important; }
+    .cim { font-size:25px !important; }
+    .oszlop { display:block !important; width:100% !important; box-sizing:border-box; padding:0 0 14px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#efe3e5">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Már csak egy kattintás, és kezdheted az angolt a Londiniummal.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#efe3e5"><tr><td align="center" style="padding:20px 8px">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden">
+    <tr><td bgcolor="#610313">
+      <a href="https://aggeus01.github.io/webmuhely/" style="text-decoration:none;color:#ffffff"><img src="https://aggeus01.github.io/webmuhely/img/email/fejlec.jpg" width="600" alt="LONDINIUM – Az angol nyelvtanulás új rendszere" style="display:block;width:100%;height:auto;border:0;font-family:'Open Sans','Segoe UI',Arial,Helvetica,sans-serif;font-size:24px;line-height:1.4;font-weight:700;color:#ffffff;text-align:center"></a>
+    </td></tr>
+    <tr><td class="belso" align="center" style="padding:26px 44px 8px;font-family:'Open Sans','Segoe UI',Arial,Helvetica,sans-serif;color:#2a1318">
+      <h1 class="cim" style="margin:0 0 14px;font-size:30px;line-height:1.2;font-weight:800;color:#610313">Köszönjük, hogy regisztráltál!</h1>
+      <p style="margin:0 0 26px;font-size:16px;line-height:1.6">Örülünk, hogy a Londiniummal tanulsz angolul. Már csak egy lépés van hátra: erősítsd meg, hogy ez az e-mail-cím a tiéd.</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto"><tr><td align="center" bgcolor="#a30f2d" style="border-radius:99px;border:2px solid #a30f2d">
+              <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:16px 34px;font-family:'Open Sans','Segoe UI',Arial,Helvetica,sans-serif;font-size:17px;line-height:1.25;font-weight:700;color:#ffffff;text-decoration:none">Regisztráció megerősítése</a>
+            </td></tr></table>
+      <p style="margin:22px 0 0;font-size:12px;line-height:1.5;color:#6f6165">Nem működik a gomb? Nyisd meg ezt a linket a böngészőben:<br><a href="{{ .ConfirmationURL }}" style="color:#a30f2d;word-break:break-all">{{ .ConfirmationURL }}</a></p>
+    </td></tr>
+    <tr><td class="belso" style="padding:30px 44px 0">
+      <h2 style="margin:0 0 16px;font-family:'Open Sans','Segoe UI',Arial,Helvetica,sans-serif;font-size:20px;line-height:1.3;font-weight:700;color:#610313;text-align:center">Itt éred el a Londiniumot</h2>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td class="oszlop bal" width="50%" valign="top" style="padding:0 8px 0 0;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f7edef" style="border-radius:14px;background:#f7edef"><tr><td align="center" style="padding:22px 16px 24px;font-family:'Open Sans','Segoe UI',Arial,Helvetica,sans-serif;color:#2a1318">
+              <p style="margin:0 0 6px;font-size:18px;line-height:1.3;font-weight:700;color:#610313">Weboldal</p>
+              <p class="kszoveg" style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#5c4d51">Gépen, tableten és telefonon is, telepítés nélkül.</p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto"><tr><td align="center" bgcolor="#ffffff" style="border-radius:99px;border:2px solid #a30f2d">
+              <a href="https://aggeus01.github.io/webmuhely/" style="display:inline-block;padding:10px 20px;font-family:'Open Sans','Segoe UI',Arial,Helvetica,sans-serif;font-size:14px;line-height:1.25;font-weight:700;color:#a30f2d;text-decoration:none">Weboldal megnyitása</a>
+            </td></tr></table>
+            </td></tr></table>
+          </td>
+          <td class="oszlop jobb" width="50%" valign="top" style="padding:0 8px 0 8px;padding-right:0;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f7edef" style="border-radius:14px;background:#f7edef"><tr><td align="center" style="padding:22px 16px 24px;font-family:'Open Sans','Segoe UI',Arial,Helvetica,sans-serif;color:#2a1318">
+              <p style="margin:0 0 6px;font-size:18px;line-height:1.3;font-weight:700;color:#610313">Android app</p>
+              <p class="kszoveg" style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#5c4d51">Ugyanazzal a fiókkal lépsz be, mint a weboldalon.</p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto"><tr><td align="center" bgcolor="#ffffff" style="border-radius:99px;border:2px solid #a30f2d">
+              <a href="https://aggeus01.github.io/webmuhely/app.html" style="display:inline-block;padding:10px 20px;font-family:'Open Sans','Segoe UI',Arial,Helvetica,sans-serif;font-size:14px;line-height:1.25;font-weight:700;color:#a30f2d;text-decoration:none">Az app letöltése</a>
+            </td></tr></table>
+            </td></tr></table>
+          </td>
+      </tr></table>
+    </td></tr>
+    <tr><td class="belso" align="center" style="padding:22px 44px 18px;font-family:'Open Sans','Segoe UI',Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#6f6165">Azért kaptad ezt a levelet, mert ezzel a címmel regisztráltak a Londinium angoltanuló oldalon. Ha nem te voltál, nincs teendőd, hagyd figyelmen kívül.</td></tr>
+    <tr><td bgcolor="#610313"><img src="https://aggeus01.github.io/webmuhely/img/email/lablec.jpg" width="600" alt="" style="display:block;width:100%;height:auto;border:0"></td></tr>
+    <tr><td class="belso" align="center" bgcolor="#610313" style="padding:6px 44px 28px;background:#610313;font-family:'Open Sans','Segoe UI',Arial,Helvetica,sans-serif;color:#ffffff">
+      <p style="margin:0 0 12px;font-size:17px;line-height:1.45;font-style:italic"><b>Londinium</b> – Értsd meg a rendszert,<br>és válj <b>magabiztossá</b> az angol nyelvhasználatodban!</p>
+      <p style="margin:0;font-size:13px;line-height:1.7"><a href="https://aggeus01.github.io/webmuhely/" style="color:#ffffff">Weboldal</a> &nbsp;·&nbsp; <a href="https://aggeus01.github.io/webmuhely/app.html" style="color:#ffffff">Android app</a> &nbsp;·&nbsp; <a href="https://aggeus01.github.io/webmuhely/#/contact" style="color:#ffffff">Kapcsolat</a> &nbsp;·&nbsp; <a href="https://aggeus01.github.io/webmuhely/adatvedelem.html" style="color:#ffffff">Adatvédelem</a></p>
+    </td></tr>
+  </table>
+</td></tr></table>
+</body>
+</html>
