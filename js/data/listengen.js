@@ -3,6 +3,7 @@
 // csapdakkal (a beszelo kijavitja magat, tobb szam hangzik el). Kerdestipusok:
 //   { type: 'mc', q, o:[...], a: index } | { type: 'gap', q: 'Ár: ___', a: ['12.50', ...] } | { type: 'tf', q, a: true|false }
 // Ugyanaz az id mindig ugyanazt a feladatot adja (haladas, hazi feladat igy mukodik).
+import { capitalize } from '../util.js';
 
 function Rng(seed) {
     let h = 1779033703 ^ seed.length;
@@ -36,7 +37,6 @@ const SayMoney = (p) => { const pounds = Math.floor(p), pence = Math.round((p - 
 const MoneyAns = p => { const s = Money(p); return [s, '£' + s, s.replace(/\.00$/, ''), s + ' pounds']; };
 const TimeAns = (h, m) => { const s = Hour(h, m); const h12 = h > 12 ? h - 12 : h; return [s, Hour(h12, m), s.replace(':', '.'), Hour(h12, m).replace(':', '.'), m === 0 ? String(h12) : s, m === 0 ? `${h12} o'clock` : s, m === 0 ? `${h12}am` : s, m === 0 ? `${h12}pm` : s, m === 0 ? `${h12} pm` : s]; };
 const Opts = (R, right, wrongs, n = 3) => { const o = R.shuffle([right, ...R.picks([...new Set(wrongs)].filter(w => w !== right), n - 1)]); return { o, a: o.indexOf(right) }; };
-const Cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ---------- helyzetsablonok szintenkent ----------
 // mindegyik (R) => { title, topic, speakers: {nev: 'f'|'m'}, lines: [[nev, szoveg]], questions: [...] }
@@ -52,8 +52,8 @@ function Cafe(R) {
     const sugar = R.f() < 0.5;
     const total = Math.round((d[1] + (size === 'large' ? 0.5 : 0) + f[1]) * 100) / 100;
     return { title: `In the café: ${c}'s order`, topic: 'Kávézó', speakers: { Waiter: 'm', [c]: 'f' },
-        lines: [['Waiter', 'Hi there! What can I get you?'], [c, `Hello. Can I have ${other[0]}, please? Oh, no, sorry. ${Cap(d[0])}, please.`], ['Waiter', `Small or large?`], [c, `${Cap(size)}, please.`],
-            ['Waiter', sugar ? 'Do you want sugar?' : 'Milk or sugar?'], [c, sugar ? 'Yes, one sugar, please.' : 'No, thank you. Nothing in it.'], ['Waiter', 'Anything to eat?'], [c, `Yes. ${Cap(f[0])}, please.`],
+        lines: [['Waiter', 'Hi there! What can I get you?'], [c, `Hello. Can I have ${other[0]}, please? Oh, no, sorry. ${capitalize(d[0])}, please.`], ['Waiter', `Small or large?`], [c, `${capitalize(size)}, please.`],
+            ['Waiter', sugar ? 'Do you want sugar?' : 'Milk or sugar?'], [c, sugar ? 'Yes, one sugar, please.' : 'No, thank you. Nothing in it.'], ['Waiter', 'Anything to eat?'], [c, `Yes. ${capitalize(f[0])}, please.`],
             ['Waiter', `OK. That's ${SayMoney(total)}, please.`], [c, 'Here you are. Thank you!']],
         questions: [
             { type: 'mc', q: `What does ${c} drink?`, ...Opts(R, d[0], drinks.map(x => x[0])) },
@@ -123,8 +123,8 @@ function Clothes(R) {
     const size = R.pick(['small', 'medium', 'large']);
     const p1 = R.pick([12, 15, 18, 20, 25, 29, 35]), p2 = p1 + R.pick([3, 5, 7]);
     return { title: `Buying a ${item}`, topic: 'Vásárlás', speakers: { Assistant: 'm', [cu]: 'f' },
-        lines: [['Assistant', 'Can I help you?'], [cu, `Yes, I'm looking for a ${item}.`], ['Assistant', 'What colour?'], [cu, `${Cap(c1)}, please.`],
-            ['Assistant', 'What size?'], [cu, `${Cap(size)}.`], ['Assistant', `Here you are. This one is ${SayMoney(p2)}.`], [cu, 'Hmm, that\'s expensive. Have you got a cheaper one?'],
+        lines: [['Assistant', 'Can I help you?'], [cu, `Yes, I'm looking for a ${item}.`], ['Assistant', 'What colour?'], [cu, `${capitalize(c1)}, please.`],
+            ['Assistant', 'What size?'], [cu, `${capitalize(size)}.`], ['Assistant', `Here you are. This one is ${SayMoney(p2)}.`], [cu, 'Hmm, that\'s expensive. Have you got a cheaper one?'],
             ['Assistant', `This ${c1} one is ${SayMoney(p1)}. And we have it in ${c2} too.`], [cu, `I like the ${c1} one. I'll take it!`]],
         questions: [
             { type: 'mc', q: `What colour ${item} does she buy?`, ...Opts(R, c1, cols) },
@@ -142,7 +142,7 @@ function Directions(R) {
     const mins = R.pick([2, 5, 10]);
     return { title: `Where is ${goal}?`, topic: 'Útbaigazítás', speakers: { [t]: 'f', [l]: 'm' },
         lines: [[t, `Excuse me, where is ${goal}, please?`], [l, `Go straight on. Then turn ${turn} at ${at}.`], [t, `Turn ${other}?`], [l, `No, ${turn}. Turn ${turn} at ${at}.`],
-            [l, `${Cap(goal)} is on the ${other}, next to ${next}.`], [t, 'Is it far?'], [l, `No, it's about ${NUMW[mins]} minutes on foot.`], [t, 'Thank you very much!']],
+            [l, `${capitalize(goal)} is on the ${other}, next to ${next}.`], [t, 'Is it far?'], [l, `No, it's about ${NUMW[mins]} minutes on foot.`], [t, 'Thank you very much!']],
         questions: [
             { type: 'mc', q: `Where does she turn?`, ...Opts(R, `${turn} at ${at}`, [`${other} at ${at}`, `${turn} at the bank`, `${other} at the station`]) },
             { type: 'mc', q: `What is next to ${goal}?`, ...Opts(R, next, ['a café', 'a bookshop', 'a pharmacy', 'a bakery', 'a school']) },
@@ -291,7 +291,7 @@ function Flat(R) {
     const avail = `${ORD[R.int(1, 28)]} of ${R.pick(MONTHS)}`;
     const neg = R.pick(['the kitchen is quite small', 'there is no lift and it\'s on the fourth floor', 'the bus stop is a ten-minute walk away', 'the street can be noisy at night']);
     return { title: 'Viewing a flat', topic: 'Lakás', speakers: { [t]: 'f', Landlord: 'm' },
-        lines: [['Landlord', `So this is the flat. It's ${area}, as you know.`], [t, `It's lovely and bright. How many bedrooms are there?`], ['Landlord', `${Cap(NUMW[rooms])}, and a living room.`],
+        lines: [['Landlord', `So this is the flat. It's ${area}, as you know.`], [t, `It's lovely and bright. How many bedrooms are there?`], ['Landlord', `${capitalize(NUMW[rooms])}, and a living room.`],
             [t, 'And the rent is…?'], ['Landlord', `${rent} pounds a month. ${bills ? 'Bills are included.' : 'Bills are not included, I\'m afraid.'}`], [t, 'Is there a deposit?'],
             ['Landlord', `Yes, ${dep === rent ? 'one month\'s rent' : 'two months\' rent'}, so ${dep} pounds.`], [t, 'Can I keep a cat?'], ['Landlord', pets ? 'Yes, small pets are fine.' : 'Sorry, no pets are allowed.'],
             [t, 'Is there anything I should know?'], ['Landlord', `Well, to be honest, ${neg}.`], [t, 'When is it available?'], ['Landlord', `From the ${avail}.`]],
@@ -411,7 +411,7 @@ function RadioInterview(R) {
         questions: [
             { type: 'gap', q: 'Year the project started: ___', a: [String(yr)] },
             { type: 'gap', q: 'Improvement so far: about ___ percent', a: [String(pct), pct + '%'] },
-            { type: 'mc', q: 'What is the main criticism?', ...Opts(R, Cap(tp.con) + '.', TOPICS_B.map(x => Cap(x.con) + '.')) },
+            { type: 'mc', q: 'What is the main criticism?', ...Opts(R, capitalize(tp.con) + '.', TOPICS_B.map(x => capitalize(x.con) + '.')) },
             { type: 'tf', q: 'Most of the money came from taxes.', a: false },
             { type: 'gap', q: 'Total cost: £___ million', a: [String(cost)] },
             { type: 'mc', q: 'What is the next step?', ...Opts(R, `to ${next}`, ['to extend the project to two more districts', 'to run a public survey in the autumn', 'to apply for national funding next year', 'to publish the full results online in spring']) },
@@ -448,7 +448,7 @@ function News(R) {
     const closed = R.pick(['the High Street', 'the ring road', 'the bridge over the river', 'two primary schools']);
     return { title: `Local news: ${town}`, topic: 'Hírek', speakers: { Reporter: R.pick(['f', 'm']) },
         lines: [['Reporter', `Good evening. Our top story tonight: early this morning, at around ${NUMW[h]} o'clock, ${ev[0]} in ${town}.`], ['Reporter', `Nobody was seriously hurt, but about ${n} people had to leave their homes for several hours.`],
-            ['Reporter', `According to a spokesperson, the cause was probably ${ev[2]}, although an investigation is still going on.`], ['Reporter', `${Cap(closed)} will remain closed for at least ${NUMW[days]} days, and drivers are advised to use alternative routes.`],
+            ['Reporter', `According to a spokesperson, the cause was probably ${ev[2]}, although an investigation is still going on.`], ['Reporter', `${capitalize(closed)} will remain closed for at least ${NUMW[days]} days, and drivers are advised to use alternative routes.`],
             ['Reporter', 'The council has opened a help centre in the sports hall, where residents can get information, hot food and a place to stay.'], ['Reporter', 'We\'ll bring you more news as soon as we have it.']],
         questions: [
             { type: 'mc', q: 'What happened?', ...Opts(R, `a ${ev[1]}`, ['a fire', 'a flood', 'a fallen tree', 'a burst pipe']) },
@@ -509,9 +509,9 @@ function Lecture(R) {
             { type: 'gap', q: 'Year of the frequently cited study: ___', a: [String(yr)] },
             { type: 'gap', q: 'Figure from the study: about ___ percent', a: [String(tp.stat), tp.stat + '%'] },
             { type: 'mc', q: 'What is the lecturer\'s attitude to the headline figure?', ...Opts(R, 'It may be accurate, but the method should be questioned.', ['It may be accurate, but the method should be questioned.', 'It is clearly false.', 'It is the most reliable figure available.', 'It is irrelevant to the topic.']) },
-            { type: 'mc', q: 'What is the strongest objection mentioned?', ...Opts(R, Cap(tp.critic) + '.', TOPICS_C.map(x => Cap(x.critic) + '.')) },
+            { type: 'mc', q: 'What is the strongest objection mentioned?', ...Opts(R, capitalize(tp.critic) + '.', TOPICS_C.map(x => capitalize(x.critic) + '.')) },
             { type: 'tf', q: 'The lecturer accepts that the situation will definitely improve as methods mature.', a: false },
-            { type: 'mc', q: 'What is the lecturer\'s conclusion?', ...Opts(R, Cap(tp.concl) + '.', TOPICS_C.map(x => Cap(x.concl) + '.')) },
+            { type: 'mc', q: 'What is the lecturer\'s conclusion?', ...Opts(R, capitalize(tp.concl) + '.', TOPICS_C.map(x => capitalize(x.concl) + '.')) },
             { type: 'mc', q: 'What must students do for next week?', ...Opts(R, 'read two articles and prepare to argue the opposite view', ['read two articles and prepare to argue the opposite view', 'write an essay on the topic', 'conduct a small study', 'summarise the lecture']) },
         ] };
 },
@@ -525,7 +525,7 @@ function Panel(R) {
             ['Chair', 'Is there anything you two actually agree on?'], [a, `Probably that ${tp.concl}.`], [b, 'I could live with that. Though I suspect we\'d disagree on the details.']],
         questions: [
             { type: 'mc', q: `What is ${a}'s position?`, ...Opts(R, 'She supports it and thinks the evidence is important.', ['She supports it and thinks the evidence is important.', 'She thinks it is a magic solution.', 'She is completely against it.', 'She has no clear opinion.']) },
-            { type: 'mc', q: `What is ${b}'s main concern?`, ...Opts(R, Cap(tp.critic) + '.', TOPICS_C.map(x => Cap(x.critic) + '.')) },
+            { type: 'mc', q: `What is ${b}'s main concern?`, ...Opts(R, capitalize(tp.critic) + '.', TOPICS_C.map(x => capitalize(x.critic) + '.')) },
             { type: 'tf', q: `${b} says the idea should be rejected completely.`, a: false },
             { type: 'mc', q: `What does ${b} want before spending public money?`, ...Opts(R, 'an honest discussion of the trade-offs', ['an honest discussion of the trade-offs', 'a public vote', 'more private investment', 'a ban on the project']) },
             { type: 'mc', q: 'How does the discussion end?', ...Opts(R, 'They find limited agreement but expect to disagree on details.', ['They find limited agreement but expect to disagree on details.', 'They agree on everything.', 'One of them leaves angrily.', 'The chair decides who is right.']) },
@@ -537,9 +537,9 @@ function Negotiation(R) {
     const weeks = R.int(3, 6), pen = R.pick([2, 3, 5]);
     return { title: 'Negotiating a supply deal', topic: 'Üzleti tárgyalás', speakers: { [a]: 'f', [b]: 'm' },
         lines: [[a, `Thanks for coming in, ${b}. We'd like to order ${units} units, but at ${price} pounds each, the price is a sticking point.`], [b, `I understand. For an order of that size, we could go down by ${got} percent.`],
-            [a, `We were hoping for something closer to ${disc} percent, to be honest.`], [b, `${Cap(NUMW[disc] || String(disc))} percent would be very difficult for us. Unless, of course, you could commit to a second order within the year.`],
+            [a, `We were hoping for something closer to ${disc} percent, to be honest.`], [b, `${capitalize(NUMW[disc] || String(disc))} percent would be very difficult for us. Unless, of course, you could commit to a second order within the year.`],
             [a, 'That might be possible, but I can\'t promise it today. What about delivery?'], [b, `Our standard delivery time is ${weeks} weeks.`],
-            [a, `${Cap(NUMW[weeks])} weeks is fine, but we\'d need a penalty clause. If it\'s late, a ${pen} percent reduction per week.`], [b, `That\'s reasonable. So, ${got} percent off now, and we revisit the discount if you place a second order?`],
+            [a, `${capitalize(NUMW[weeks])} weeks is fine, but we\'d need a penalty clause. If it\'s late, a ${pen} percent reduction per week.`], [b, `That\'s reasonable. So, ${got} percent off now, and we revisit the discount if you place a second order?`],
             [a, 'Agreed in principle. I\'ll need to run it past our finance director before we sign anything.']],
         questions: [
             { type: 'gap', q: 'Number of units: ___', a: [String(units)] },

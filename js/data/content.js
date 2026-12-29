@@ -1,4 +1,4 @@
-// Olvasmanyok, irasi es beszed feladatok, szintfelmero. Minden szoveg sajat, a vizsgatemakorokhoz igazodva
+// Olvasmanyok, irasi es beszed feladatok. Minden szoveg sajat, a vizsgatemakorokhoz igazodva
 // (szemelyes adatok, otthon, szabadido, utazas, mindennapi elet, kornyezet, vasarlas).
 
 export const READINGS = [
@@ -190,25 +190,6 @@ export const SPEAKING = [
   prompts: ['Some people think that children should learn a foreign language from the age of three. What is your opinion?', 'How has technology changed the way people communicate?', 'What can individuals do to protect the environment?'] },
 { id: 's-c1-debate', level: 'C1', icon: 'fa-microphone', title: 'Vita', sub: 'Érvelés és ellenérvek',
   prompts: ['To what extent should governments regulate social media?', 'Is economic growth compatible with protecting the environment?'] },
-];
-
-// Szintfelmero: nehezedo kerdesek, a helyes valaszok szamabol adunk szintet
-export const PLACEMENT = [
-    { level: 'A1', q: 'She ___ a teacher.', options: ['am', 'is', 'are'], a: 'is' },
-    { level: 'A1', q: '___ you like coffee?', options: ['Does', 'Are', 'Do'], a: 'Do' },
-    { level: 'A1', q: 'There ___ two books on the table.', options: ['is', 'are', 'be'], a: 'are' },
-    { level: 'A2', q: 'I ___ to London last year.', options: ['go', 'went', 'have gone'], a: 'went' },
-    { level: 'A2', q: 'He is ___ than his brother.', options: ['tall', 'taller', 'tallest'], a: 'taller' },
-    { level: 'A2', q: 'I\'m waiting ___ the bus.', options: ['to', 'for', 'on'], a: 'for' },
-    { level: 'B1', q: 'I have lived here ___ 2015.', options: ['for', 'since', 'from'], a: 'since' },
-    { level: 'B1', q: 'If it rains, we ___ at home.', options: ['stay', 'will stay', 'would stay'], a: 'will stay' },
-    { level: 'B1', q: 'I enjoy ___ in the mountains.', options: ['to walk', 'walking', 'walk'], a: 'walking' },
-    { level: 'B2', q: 'The bridge ___ in 1849.', options: ['built', 'was built', 'has built'], a: 'was built' },
-    { level: 'B2', q: 'She told me that she ___ tired.', options: ['is', 'was', 'be'], a: 'was' },
-    { level: 'B2', q: 'You ___ have told me! Why didn\'t you?', options: ['must', 'should', 'can'], a: 'should' },
-    { level: 'C1', q: 'Never ___ such a beautiful place.', options: ['I have seen', 'have I seen', 'I saw'], a: 'have I seen' },
-    { level: 'C1', q: '___ I known, I would have helped.', options: ['If', 'Had', 'Have'], a: 'Had' },
-    { level: 'C1', q: 'The plan was abandoned ___ widespread opposition.', options: ['in spite', 'owing to', 'although'], a: 'owing to' },
 ];
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];

@@ -6,12 +6,10 @@
 import { TOPICS2 as T2, TOPICS2_NAME as T2_NAME } from './gramgen2.js';
 import { TOPICS3, TOPICS3_NAME } from './gramgen3.js';
 import { TOPICS4, TOPICS4_NAME } from './gramgen4.js';
+import { capitalize, randomItem, shuffle } from '../util.js';
 const TOPICS2 = { ...T2, ...TOPICS3, ...TOPICS4 }, TOPICS2_NAME = { ...T2_NAME, ...TOPICS3_NAME, ...TOPICS4_NAME };
 
-const R = (a) => a[Math.floor(Math.random() * a.length)];
 const Chance = (p) => Math.random() < p;
-const Cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
-const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // ---------------- igealakok ----------------
 const IRR = {
@@ -50,7 +48,7 @@ const SUBJ = [
     { en: 'Peter and Kate', p: 'pl', poss: 'their', obj: 'them' }, { en: 'our teacher', p: '3', poss: 'her', obj: 'her' },
 ];
 const BE = { '1': ['am', 'was'], '2': ['are', 'were'], '3': ['is', 'was'], pl: ['are', 'were'] };
-const SubjCap = (s, first) => first && s.en !== 'I' ? Cap(s.en) : s.en;
+const SubjCap = (s, first) => first && s.en !== 'I' ? capitalize(s.en) : s.en;
 
 // ---------------- igek es kiegeszitesek ----------------
 // [ige, kiegeszitesek, statikus (folyamatos idoben nem hasznaljuk)]
@@ -123,18 +121,18 @@ function Variants(s) {
 function Clause(t, form, opts = {}) {
     const T = TENSES[t];
     const pool = VERBS.filter(x => !x[2] || t === 'ps');
-    const pick = opts.verb ? null : R(pool);
+    const pick = opts.verb ? null : randomItem(pool);
     const [vb, objs] = opts.verb ? [opts.verb, [opts.obj || '']] : pick;
-    const s = opts.subj || R(SUBJ);
+    const s = opts.subj || randomItem(SUBJ);
     const v = VF(vb);
-    const obj = opts.obj ?? R(objs);
-    const time = opts.time ?? (pick && pick[2] ? '' : R(T.times));
+    const obj = opts.obj ?? randomItem(objs);
+    const time = opts.time ?? (pick && pick[2] ? '' : randomItem(T.times));
     const g = Group(t, s, v);
     const tail = [obj, time].filter(Boolean).join(' ');
     let words, vg;
     if (form === 'st') { vg = g.st ? g.st.join(' ') : [g.aux, ...g.rest].join(' '); words = [SubjCap(s, true), vg, tail]; }
     else if (form === 'neg') { vg = [g.aux, 'not', ...g.rest].join(' '); words = [SubjCap(s, true), vg, tail]; }
-    else { vg = null; words = [Cap(g.aux), s.en, g.rest.join(' '), tail]; }
+    else { vg = null; words = [capitalize(g.aux), s.en, g.rest.join(' '), tail]; }
     const text = words.filter(Boolean).join(' ').replace(/\s+/g, ' ') + (form === 'q' ? '?' : '.');
     return { text, vg, s, v, obj, time, t, form, g, tail };
 }
@@ -154,30 +152,30 @@ function Wrongs(c) {
         else if (t === 'past') out.push(L(S, 'did not', v.past, tail), L(S, 'not', v.past, tail), L(S, BE[s.p][1], 'not', v.base, tail));
         else out.push(L(S, 'not', g.aux, ...g.rest, tail), L(S, g.aux, ...g.rest, 'not', tail), L(S, 'do not', ...g.rest, tail));
     } else {
-        if (t === 'ps') out.push(L(Cap(g.aux), s.en, v.s3, tail), L(S, v.base, tail), L(Cap(BE[s.p][0]), s.en, v.base, tail));
-        else if (t === 'past') out.push(L(Cap('did'), s.en, v.past, tail), L(S, v.past, tail), L(Cap(BE[s.p][1]), s.en, v.base, tail));
-        else out.push(L(S, g.aux, ...g.rest, tail), L(Cap(g.aux), ...g.rest, s.en, tail), L('Do', s.en, ...g.rest, tail));
+        if (t === 'ps') out.push(L(capitalize(g.aux), s.en, v.s3, tail), L(S, v.base, tail), L(capitalize(BE[s.p][0]), s.en, v.base, tail));
+        else if (t === 'past') out.push(L(capitalize('did'), s.en, v.past, tail), L(S, v.past, tail), L(capitalize(BE[s.p][1]), s.en, v.base, tail));
+        else out.push(L(S, g.aux, ...g.rest, tail), L(capitalize(g.aux), ...g.rest, s.en, tail), L('Do', s.en, ...g.rest, tail));
     }
     return [...new Set(out)].filter(x => x !== c.text);
 }
 
 const FORM_HU = { st: 'kijelentő', neg: 'tagadó', q: 'kérdő' };
 function TenseExercise(t) {
-    const form = R(['st', 'st', 'neg', 'q']);
+    const form = randomItem(['st', 'st', 'neg', 'q']);
     const c = Clause(t, form);
     const T = TENSES[t];
     const head = `${T.name} (${T.hu}), ${FORM_HU[form]}`;
-    const kind = R(form === 'q' ? ['choice', 'order', 'transform', 'transform'] : ['fill', 'fill', 'choice', 'order', 'transform']);
+    const kind = randomItem(form === 'q' ? ['choice', 'order', 'transform', 'transform'] : ['fill', 'fill', 'choice', 'order', 'transform']);
     if (kind === 'fill' && form !== 'q') {
         const cue = form === 'neg' ? `not / ${c.v.base}` : c.v.base;
         return { type: 'fill', q: `${head}: ${SubjCap(c.s, true)} ___ (${cue}) ${c.tail}.`, a: Variants(c.vg), hint: Hint(t, form) };
     }
     if (kind === 'choice') {
-        const w = Shuffle(Wrongs(c)).slice(0, 2);
-        if (w.length === 2) return { type: 'choice', q: `${head} – melyik a helyes?`, options: Shuffle([c.text, ...w]), a: c.text, hint: Hint(t, form) };
+        const w = shuffle(Wrongs(c)).slice(0, 2);
+        if (w.length === 2) return { type: 'choice', q: `${head} – melyik a helyes?`, options: shuffle([c.text, ...w]), a: c.text, hint: Hint(t, form) };
     }
     if (kind === 'transform') {
-        const target = form === 'st' ? R(['neg', 'q']) : form;
+        const target = form === 'st' ? randomItem(['neg', 'q']) : form;
         const src = form === 'st' ? c : Clause(t, 'st', { subj: c.s, verb: c.v.base, obj: c.obj, time: c.time });
         const dst = target === form ? c : Clause(t, target, { subj: c.s, verb: c.v.base, obj: c.obj, time: c.time });
         return { type: 'fill', q: `${TENSES[t].name}: tedd ${target === 'neg' ? 'tagadóvá' : 'kérdővé'}: „${src.text}”`, a: Variants(dst.text).concat(Variants(dst.text.replace(/[.?]$/, ''))), hint: Hint(t, target), long: true };
@@ -272,64 +270,64 @@ function CondParts(type, s1, s2, p) {
 }
 function CondExercise(type) {
     if (type === 'c0' && Chance(0.65)) {
-        const [cv, co, rv, ro] = R(ROUTINES), sj = R(CSUBJ);
+        const [cv, co, rv, ro] = randomItem(ROUTINES), sj = randomItem(CSUBJ);
         const S2 = { ...sj, en: { Anna: 'she', Tom: 'he' }[sj.en] || sj.en };
         const a = Pres(sj, cv), b = Pres(S2, rv);
         const iff = `If ${sj.en} ${a} ${co}`.trim(), res = `${S2.en} ${b} ${ro}`.trim();
         const text = `${iff}, ${res}.`;
-        const pick = R(['fillA', 'fillB', 'choice', 'order']);
+        const pick = randomItem(['fillA', 'fillB', 'choice', 'order']);
         if (pick === 'fillA') return { type: 'fill', q: `${COND.c0.name} – szokás: If ${sj.en} ___ (${cv}) ${co}, ${res}.`.replace(/\s+/g, ' '), a: Variants(a), hint: COND.c0.form };
         if (pick === 'fillB') return { type: 'fill', q: `${COND.c0.name} – szokás: ${iff}, ${S2.en} ___ (${rv}) ${ro}.`.replace(/\s+/g, ' ').replace(' .', '.'), a: Variants(b), hint: COND.c0.form };
-        if (pick === 'choice') return { type: 'choice', q: `${COND.c0.name} – mindig így szokott lenni. Melyik a legjobb?`, options: Shuffle([text, `If ${sj.en} will ${VF(cv).base} ${co}, ${res}.`.replace(/\s+/g, ' '), `If ${sj.en} ${VF(cv).past} ${co}, ${S2.en} would ${VF(rv).base} ${ro}.`.replace(/\s+/g, ' ').replace(' .', '.')]), a: text, hint: COND.c0.form };
-        return { type: 'order', q: `${COND.c0.name}: rakd sorba.`, a: [text.replace(',', ''), `${Cap(res)} ${iff.replace(/^If/, 'if')}.`], keep: KeepCap(text) };
+        if (pick === 'choice') return { type: 'choice', q: `${COND.c0.name} – mindig így szokott lenni. Melyik a legjobb?`, options: shuffle([text, `If ${sj.en} will ${VF(cv).base} ${co}, ${res}.`.replace(/\s+/g, ' '), `If ${sj.en} ${VF(cv).past} ${co}, ${S2.en} would ${VF(rv).base} ${ro}.`.replace(/\s+/g, ' ').replace(' .', '.')]), a: text, hint: COND.c0.form };
+        return { type: 'order', q: `${COND.c0.name}: rakd sorba.`, a: [text.replace(',', ''), `${capitalize(res)} ${iff.replace(/^If/, 'if')}.`], keep: KeepCap(text) };
     }
     if (type === 'c0') {
-        const f = R(FACTS);
+        const f = randomItem(FACTS);
         const s1 = { en: f[0], p: ['I'].includes(f[0]) ? '1' : ['you', 'plants', 'people', 'the streets'].includes(f[0]) ? 'pl' : '3' };
         const s2 = { en: f[3], p: ['I'].includes(f[3]) ? '1' : ['you', 'they', 'the streets'].includes(f[3]) ? 'pl' : '3' };
         const a = Pres(s1, f[1]), b = Pres(s2, f[4]);
         const text = `If ${f[0]} ${a}${f[2] ? ' ' + f[2] : ''}, ${f[3]} ${b}${f[5] ? ' ' + f[5] : ''}.`;
-        const pick = R(['fillB', 'choice', 'order']);
+        const pick = randomItem(['fillB', 'choice', 'order']);
         if (pick === 'fillB') return { type: 'fill', q: `${COND.c0.name}: If ${f[0]} ${a}${f[2] ? ' ' + f[2] : ''}, ${f[3]} ___ (${f[4].replace('not ', 'not / ')})${f[5] ? ' ' + f[5] : ''}.`, a: Variants(b), hint: COND.c0.form };
         if (pick === 'choice') {
             const w = [`If ${f[0]} ${a}${f[2] ? ' ' + f[2] : ''}, ${f[3]} will ${f[4].replace(/^not /, 'not ')}${f[5] ? ' ' + f[5] : ''}.`, `If ${f[0]} will ${f[1].replace(/^not /, 'not ')}${f[2] ? ' ' + f[2] : ''}, ${f[3]} ${b}${f[5] ? ' ' + f[5] : ''}.`];
-            return { type: 'choice', q: `${COND.c0.name} – általános igazság. Melyik a legjobb?`, options: Shuffle([text, ...w.filter(x => x !== text)]), a: text, hint: COND.c0.form };
+            return { type: 'choice', q: `${COND.c0.name} – általános igazság. Melyik a legjobb?`, options: shuffle([text, ...w.filter(x => x !== text)]), a: text, hint: COND.c0.form };
         }
         return { type: 'order', q: `${COND.c0.name}: rakd sorba.`, a: [text.replace(',', '')], keep: [] };
     }
     if (type === 'wish') {
-        const p = R(PAIRS), s = R(CSUBJ), past = Chance(0.5);
+        const p = randomItem(PAIRS), s = randomItem(CSUBJ), past = Chance(0.5);
         const v = VF(p[0]);
         const ans = past ? 'had ' + v.pp : (p[0] === 'be' ? 'were' : v.past);
-        const who = R([{ en: 'I', p: '1' }, { en: 'she', p: '3' }, { en: 'we', p: 'pl' }]);
+        const who = randomItem([{ en: 'I', p: '1' }, { en: 'she', p: '3' }, { en: 'we', p: 'pl' }]);
         const w = who.en === 'I' ? 'I wish' : who.en === 'she' ? 'She wishes' : 'We wish';
         const sub = s.en === who.en ? (who.en === 'I' ? 'I' : who.en) : s.en;
         const extra = past ? (Chance(0.5) ? ' last year' : '') : '';
         return { type: 'fill', q: `I wish – ${past ? 'múltbeli sajnálkozás' : 'jelenbeli kívánság'}: ${w} ${sub === 'I' ? 'I' : sub} ___ (${p[0]}) ${p[1]}${extra}.`, a: Variants(ans), hint: past ? 'wish + had + 3. alak' : 'wish + múlt idő (be → were)' };
     }
-    let p = R(PAIRS);
+    let p = randomItem(PAIRS);
     // vegyes tipusban a fomondat "now"-t kap: idohatarozos fomondat oda nem illik
     const STATE = ['be', 'have', 'live', 'feel', 'know', 'work', 'speak', 'drive', 'cycle', 'spend', 'keep', 'grow', 'cook', 'move', 'rent', 'own', 'talk', 'stay', 'teach'];
     while ((type === 'cmix' && (!STATE.includes(p[2]) || /tomorrow|today|on time|faster|early|earlier|every|more often|at the gate/.test(p[3] + ' ' + p[1])))
-        || (type === 'c3' && /today|tomorrow/.test(p[1] + ' ' + p[3]))) p = R(PAIRS);
-    const s1 = R(CSUBJ), s2 = s1;
+        || (type === 'c3' && /today|tomorrow/.test(p[1] + ' ' + p[3]))) p = randomItem(PAIRS);
+    const s1 = randomItem(CSUBJ), s2 = s1;
     const S2 = s2 === s1 ? ({ ...s1, en: { I: 'I', you: 'you', we: 'we', they: 'they', he: 'he', she: 'she', Anna: 'she', Tom: 'he' }[s1.en] }) : s2;
     const [cvg, co, rvg, ro] = CondParts(type, s1, S2, p);
     const iff = `If ${s1.en} ${cvg} ${co}`.replace(/\s+/g, ' ');
     const res = `${S2.en} ${rvg} ${ro}`.replace(/\s+/g, ' ');
     const text = `${iff}, ${res}.`;
     const C = COND[type];
-    const pick = R(['fillA', 'fillB', 'choice', 'order', 'which']);
+    const pick = randomItem(['fillA', 'fillB', 'choice', 'order', 'which']);
     if (pick === 'fillA') return { type: 'fill', q: `${C.name}: If ${s1.en} ___ (${p[0]}) ${co}, ${res}.`.replace(/\s+/g, ' '), a: Variants(cvg), hint: C.form };
     if (pick === 'fillB') return { type: 'fill', q: `${C.name}: ${iff}, ${S2.en} ___ (${p[2]}) ${ro}.`.replace(/\s+/g, ' '), a: Variants(rvg), hint: C.form };
     if (pick === 'which') return { type: 'choice', q: `Melyik típusú feltételes mondat? „${text}”`, options: ['0. típus', '1. típus', '2. típus', '3. típus', 'vegyes'], a: { c1: '1. típus', c2: '2. típus', c3: '3. típus', cmix: 'vegyes' }[type], hint: 'Nézd meg az igeidőket mindkét tagmondatban.' };
     if (pick === 'choice') {
         const others = ['c1', 'c2', 'c3'].filter(x => x !== type).map(o => { const [a, , b] = CondParts(o, s1, S2, p); return `If ${s1.en} ${a} ${co}, ${S2.en} ${b} ${ro}.`.replace(/\s+/g, ' '); });
         const bad = `If ${s1.en} would ${VF(p[0]).base} ${co}, ${S2.en} ${rvg} ${ro}.`.replace(/\s+/g, ' ');
-        const optsAll = Shuffle([text, ...Shuffle([...others, bad]).slice(0, 2)]);
+        const optsAll = shuffle([text, ...shuffle([...others, bad]).slice(0, 2)]);
         return { type: 'choice', q: `${C.name} (${C.form}) – melyik a helyes?`, options: optsAll, a: text, hint: 'Az if után soha nem áll will vagy would.' };
     }
-    return { type: 'order', q: `${C.name}: rakd sorba a szavakat.`, a: [text.replace(',', ''), `${Cap(res)} ${iff.replace(/^If/, 'if')}.`], keep: KeepCap(text) };
+    return { type: 'order', q: `${C.name}: rakd sorba a szavakat.`, a: [text.replace(',', ''), `${capitalize(res)} ${iff.replace(/^If/, 'if')}.`], keep: KeepCap(text) };
 }
 
 // ---------------- muveltetes (have something done, make/let/get someone do) ----------------
@@ -352,9 +350,9 @@ const MAKE = [
 function CausExercise(sub) {
     const H = 'make / let / have + valaki + alapalak; get + valaki + to + alapalak';
     if (sub === 'make') {
-        const [vb, subjP, objP, act] = R(MAKE);
-        const who = R(CSUBJ), other = R(CSUBJ.filter(x => x.en !== who.en));
-        const S = subjP ? Cap(subjP.replace('POSS', other.poss)) : SubjCap(who, true);
+        const [vb, subjP, objP, act] = randomItem(MAKE);
+        const who = randomItem(CSUBJ), other = randomItem(CSUBJ.filter(x => x.en !== who.en));
+        const S = subjP ? capitalize(subjP.replace('POSS', other.poss)) : SubjCap(who, true);
         const third = subjP ? true : who.p === '3';
         const O = objP ? objP.replace('POSS', who.poss) : (subjP ? who.obj : other.obj);
         const v = VF(vb), past = Chance(0.6);
@@ -364,23 +362,23 @@ function CausExercise(sub) {
         const right = `${S} ${verb} ${O} ${vb === 'get' ? 'to ' : ''}${act}.`;
         const w1 = `${S} ${verb} ${O} ${vb === 'get' ? '' : 'to '}${act}.`;
         const w2 = `${S} ${verb} ${O} ${VF(a0).ing}${after}.`;
-        if (Chance(0.5)) return { type: 'choice', q: `Műveltetés: ${vb} + valaki + ${vb === 'get' ? 'to + ige' : 'ige'} – melyik a helyes?`, options: Shuffle([right, w1, w2]), a: right, hint: H };
+        if (Chance(0.5)) return { type: 'choice', q: `Műveltetés: ${vb} + valaki + ${vb === 'get' ? 'to + ige' : 'ige'} – melyik a helyes?`, options: shuffle([right, w1, w2]), a: right, hint: H };
         return { type: 'fill', q: `Műveltetés (${vb}): ${S} ${verb} ${O} ___ (${a0})${after}.`, a: Variants(vb === 'get' ? 'to ' + a0 : a0), hint: H };
     }
-    const t = R(Object.keys(CAUS_T)), s = R(CSUBJ), [o, vb] = R(SERVICES);
-    const obj = o.replace('POSS', s.poss), pp = VF(vb).pp, time = R(CAUS_T[t]);
+    const t = randomItem(Object.keys(CAUS_T)), s = randomItem(CSUBJ), [o, vb] = randomItem(SERVICES);
+    const obj = o.replace('POSS', s.poss), pp = VF(vb).pp, time = randomItem(CAUS_T[t]);
     const g = Group(t, s, VF('have'));
     const vg = g.st ? g.st[0] : [g.aux, ...g.rest].join(' ');
     const S = SubjCap(s, true);
     const text = `${S} ${vg} ${obj} ${pp} ${time}.`;
-    const pick = R(['fill', 'fill2', 'choice', 'order', 'transform']);
+    const pick = randomItem(['fill', 'fill2', 'choice', 'order', 'transform']);
     const hint = 'have (megfelelő igeidőben) + tárgy + 3. alak';
     if (pick === 'fill') return { type: 'fill', q: `Műveltetés (${TENSES[t].name}): ${S} ___ (have) ${obj} ${pp} ${time}.`, a: Variants(vg), hint };
     if (pick === 'fill2') return { type: 'fill', q: `Műveltetés (${TENSES[t].name}): ${S} ${vg} ${obj} ___ (${vb}) ${time}.`, a: [pp], hint: 'a tárgy után a 3. alak jön' };
     if (pick === 'choice') {
         const g2 = Group(t, s, VF(vb));
         const self = `${S} ${g2.st ? g2.st[0] : [g2.aux, ...g2.rest].join(' ')} ${obj} ${time}.`;
-        return { type: 'choice', q: 'Műveltetés: melyik mondat jelenti, hogy valaki MÁS (egy szakember) csinálja meg neki?', options: Shuffle([text, self, `${S} ${vg} ${pp} ${obj} ${time}.`]), a: text, hint };
+        return { type: 'choice', q: 'Műveltetés: melyik mondat jelenti, hogy valaki MÁS (egy szakember) csinálja meg neki?', options: shuffle([text, self, `${S} ${vg} ${pp} ${obj} ${time}.`]), a: text, hint };
     }
     if (pick === 'transform') {
         const past = Chance(0.5), when = past ? 'yesterday' : 'next week';
@@ -403,11 +401,11 @@ const PASS = [['the room', 0, 'clean', '', 1], ['the letters', 1, 'send', '', 1]
     ['the money', 0, 'steal', 'from the bank', 0], ['the roads', 1, 'repair', 'in summer', 1], ['the instructions', 1, 'print', 'in five languages', 1]];
 const PASS_T = { ps: ['every day', 'every week', 'usually', ''], past: ['yesterday', 'last year', 'two days ago', ''], pp: ['already', 'recently', 'this week'], will: ['tomorrow', 'next week', 'soon'], pc: ['at the moment', 'right now'], pastc: ['when we arrived'], going: ['next month'] };
 function PassExercise() {
-    const [o, pl, vb, extra, routine] = R(PASS);
+    const [o, pl, vb, extra, routine] = randomItem(PASS);
     // altalanos tenyek / szokasok (rice is grown in Asia, the rubbish is collected on Mondays): csak egyszeru jelen, ido nelkul
     const general = /^(every|on [A-Z]|at night|in summer|in the morning|at seven|in Asia|in Brazil|in many|in Germany|online|in five|by thousands|within a day)/.test(extra);
-    const t = general ? 'ps' : R(Object.keys(PASS_T).filter(k => routine || !['ps', 'pc'].includes(k)));
-    let time = general ? '' : R(PASS_T[t]);
+    const t = general ? 'ps' : randomItem(Object.keys(PASS_T).filter(k => routine || !['ps', 'pc'].includes(k)));
+    let time = general ? '' : randomItem(PASS_T[t]);
     if (/^in (1|the )/.test(extra)) { if (t !== 'past') return PassExercise(); time = ''; }
     const v = VF(vb), p = pl ? 'pl' : '3';
     const be = { ps: BE[p][0], past: BE[p][1], pp: (pl ? 'have' : 'has') + (time === 'already' ? ' already' : '') + ' been', will: 'will be', pc: BE[p][0] + ' being', pastc: BE[p][1] + ' being', going: BE[p][0] + ' going to be' }[t];
@@ -415,16 +413,16 @@ function PassExercise() {
     if (time === 'usually') { time = ''; }
     const vg = `${be} ${v.pp}`;
     const tail = [extra, time].filter(Boolean).join(' ');
-    const L = (x) => `${Cap(o)} ${x} ${tail}`.replace(/\s+/g, ' ').trim() + '.';
+    const L = (x) => `${capitalize(o)} ${x} ${tail}`.replace(/\s+/g, ' ').trim() + '.';
     const text = L(vg);
     const hint = 'be (megfelelő igeidőben) + 3. alak';
-    const pick = R(['fill', 'fill', 'choice', 'order', 'active']);
-    if (pick === 'fill') return { type: 'fill', q: `Szenvedő (${TENSES[t].name}): ${Cap(o)} ___ (${vb}) ${tail}.`.replace(/\s+/g, ' ').replace(' .', '.'), a: [...Variants(vg), ...Variants(vg.replace(' already', ''))], hint };
+    const pick = randomItem(['fill', 'fill', 'choice', 'order', 'active']);
+    if (pick === 'fill') return { type: 'fill', q: `Szenvedő (${TENSES[t].name}): ${capitalize(o)} ___ (${vb}) ${tail}.`.replace(/\s+/g, ' ').replace(' .', '.'), a: [...Variants(vg), ...Variants(vg.replace(' already', ''))], hint };
     if (pick === 'choice') {
         const first = be.split(' ')[0];
         const swap = { is: 'are', are: 'is', was: 'were', were: 'was', has: 'have', have: 'has' }[first];
         const w = [L(v.pp), L(`${be} ${v.ing}`), swap ? L(`${[swap, ...be.split(' ').slice(1)].join(' ')} ${v.pp}`) : L(`${be} ${v.base}`)];
-        return { type: 'choice', q: `Szenvedő szerkezet (${TENSES[t].name}) – melyik a helyes?`, options: Shuffle([text, ...[...new Set(w)].filter(x => x !== text).slice(0, 2)]), a: text, hint };
+        return { type: 'choice', q: `Szenvedő szerkezet (${TENSES[t].name}) – melyik a helyes?`, options: shuffle([text, ...[...new Set(w)].filter(x => x !== text).slice(0, 2)]), a: text, hint };
     }
     if (pick === 'active' && ['ps', 'past', 'will'].includes(t) && !/^by /.test(extra)) {
         const act = t === 'ps' ? (pl ? v.base : v.s3) : t === 'past' ? v.past : 'will ' + v.base;
@@ -458,9 +456,9 @@ function One(topic) {
     if (topic === 'caus') return CausExercise('have');
     if (topic === 'make') return CausExercise('make');
     if (topic === 'passive') return PassExercise();
-    if (topic === 'mix-tenses') return TenseExercise(R(Object.keys(TENSES)));
-    if (topic === 'mix-cond') return CondExercise(R(Object.keys(COND)));
-    return One(R([...Object.keys(TENSES), ...Object.keys(COND), 'caus', 'make', 'passive', ...Object.keys(TOPICS2)]));
+    if (topic === 'mix-tenses') return TenseExercise(randomItem(Object.keys(TENSES)));
+    if (topic === 'mix-cond') return CondExercise(randomItem(Object.keys(COND)));
+    return One(randomItem([...Object.keys(TENSES), ...Object.keys(COND), 'caus', 'make', 'passive', ...Object.keys(TOPICS2)]));
 }
 // n kulonbozo feladat egy temabol (vagy temak listajabol)
 export function makeExercises(topic, n = 10) {
@@ -476,7 +474,6 @@ export function makeExercises(topic, n = 10) {
     }
     return out;
 }
-export const _test = { V, Clause, CondExercise, CausExercise, PassExercise, TenseExercise, VERBS, PAIRS };
 
 // ---------------- tanfolyamhoz: feladatok fajtankent ----------------
 // choice = felismeres, fill = kitoltes, transform = atalakitas (tagado/kerdo/szenvedo/muveltetes), order = szorend
@@ -490,7 +487,7 @@ export function makeOne(topics, kind = null) {
     const list = Array.isArray(topics) ? topics : [topics];
     let ex = null;
     for (let k = 0; k < 60; k++) {
-        try { ex = One(R(list)); } catch (e) { continue; }
+        try { ex = One(randomItem(list)); } catch (e) { continue; }
         if (ex && (!kind || exKind(ex) === kind)) return ex;
     }
     return ex;
@@ -499,6 +496,6 @@ export function makeOne(topics, kind = null) {
 export function kindsOf(topics) {
     const c = { choice: 0, fill: 0, transform: 0, order: 0 };
     const list = Array.isArray(topics) ? topics : [topics];
-    for (let k = 0; k < 300; k++) { try { c[exKind(One(R(list)))]++; } catch (e) { /* */ } }
+    for (let k = 0; k < 300; k++) { try { c[exKind(One(randomItem(list)))]++; } catch (e) { /* */ } }
     return Object.keys(c).filter(k => c[k] >= 12);
 }

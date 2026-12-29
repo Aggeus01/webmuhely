@@ -10,7 +10,6 @@ import { LISTENING, listeningById } from '../data/listening.js';
 import { LG_PER_LEVEL, makeListening, listeningGenById, randomListening } from '../data/listengen.js';
 import { ACCENTS, castVoices, playLines, stopVoice, voicesReady, say } from '../voice.js';
 import { registerPlanSource, logActivity, EXAM_FAMILIES } from '../activity.js';
-import { levelIndex } from '../modules.js';
 
 const Pref = () => ({ accent: localStorage.getItem('lp_accent') || 'GB', rate: Number(localStorage.getItem('lp_rate')) || 0.9 });
 const Who = n => n.replace(/_/g, ' ');

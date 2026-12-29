@@ -11,6 +11,7 @@ import { FREQ_NAMES } from '../data/phrases/freq.js';
 import { BASE_VERBS, PARTICLES } from '../data/phrases/base.js';
 import { Rich, SayBtn, SaveBtn, SavedKeys, Wire } from './phrasekit.js';
 import { Board, Item, Sense, byFreq } from './phraseboard.js';
+import { readJson, shuffle, writeJson } from '../util.js';
 
 const NOTE_KEY = 'lp_phrase_notes';
 const LEVELS = [
@@ -25,7 +26,6 @@ let level = 'b2';
 let freq = 0;       // 0 = minden gyakorisag
 let wanted = '';    // a keresobol a sajat gyujtemenybe atvitt kifejezes
 
-const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const LevelBtns = () => `<div class="ph-seg" role="group" aria-label="Szint">${LEVELS.map(l => `<button data-lv="${l.id}" aria-pressed="${l.id === level}">${l.name}</button>`).join('')}</div>`;
 const FreqBtns = () => `<div class="ph-seg" role="group" aria-label="Gyakoriság">${[[0, 'Mind'], ...Object.entries(FREQ_NAMES)].map(([b, n]) => `<button data-fr="${b}" aria-pressed="${+b === freq}">${n}</button>`).join('')}</div>`;
 const Filters = () => `<div class="ph-filters"><div><span>Milyen gyakori?</span>${FreqBtns()}</div><div><span>Szint</span>${LevelBtns()}</div></div>`;
@@ -39,8 +39,8 @@ function WireFilters(root, onChange) {
 }
 const LevelOn = () => LEVELS.find(l => l.id === level).on;
 
-function Notes() { try { return JSON.parse(localStorage.getItem(NOTE_KEY)) || {}; } catch (e) { return {}; } }
-function NoteSave(k, note) { const all = Notes(); all[k] = note; try { localStorage.setItem(NOTE_KEY, JSON.stringify(all)); } catch (e) { /* tele a tarhely */ } }
+const Notes = () => readJson(NOTE_KEY) || {};
+function NoteSave(k, note) { const all = Notes(); all[k] = note; writeJson(NOTE_KEY, all); }
 
 // phrasal verb: az ige marad, a kis szo piros (az cserelodik)
 function Title(p) {
@@ -221,7 +221,7 @@ async function QuizPage(main, word = '') {
         const pool = all.filter(p => (word ? About(p) : (!kind || p.kind === kind) && Chosen(p)));
         document.getElementById('ph_filt').hidden = !!word;
         if (!word && pool.length < 4) { box.innerHTML = '<div class="lp-box">Ebből a válogatásból nem jön ki egy kör. Válassz másik gyakoriságot vagy szintet!</div>'; return; }
-        const qs = Shuffle(pool).slice(0, 10);
+        const qs = shuffle(pool).slice(0, 10);
         let i = 0, ok = 0;
         const wrong = [];
         const Show = () => {
@@ -229,7 +229,7 @@ async function QuizPage(main, word = '') {
             const F = (x) => (toEn ? x.en : x.hu);
             const same = pool.filter(x => x.kind === p.kind);
             const src = same.length >= 4 ? same : word ? all.filter(x => x.kind === p.kind) : pool;
-            const opts = Shuffle([F(p), ...[...new Set(Shuffle(src).filter(x => x.hu !== p.hu && phraseKey(x.en) !== phraseKey(p.en)).map(F))].filter(t => t !== F(p)).slice(0, 3)]);
+            const opts = shuffle([F(p), ...[...new Set(shuffle(src).filter(x => x.hu !== p.hu && phraseKey(x.en) !== phraseKey(p.en)).map(F))].filter(t => t !== F(p)).slice(0, 3)]);
             box.innerHTML = `<div class="lp-box ph-q" data-noword><p class="ph-n">${i + 1}. kérdés a ${qs.length}-ből</p>
                 ${toEn ? `<p>Melyik illik ehhez a mondathoz?</p><h2>${esc(p.exHu)}</h2><p class="ph-lit">(${esc(p.hu)})</p>`
                     : `<p>Mit jelent?</p><h2 class="lp-en" lang="en">${Title(p)}${SayBtn(p.en)}</h2><p class="ph-lit lp-en" lang="en">${esc(p.ex)}</p>`}

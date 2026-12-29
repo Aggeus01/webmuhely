@@ -7,13 +7,13 @@ import { logActivity } from '../activity.js';
 import { FEATURES, featureOn } from '../features.js';
 import { fairStart, fairEnd } from '../fairplay.js';
 import { chase, timeLeft, levelBoard } from '../cup.js';
+import { randomItem } from '../util.js';
 import '../pagebuttons.js';
 
 const AVATARS = ['🦊', '🐻', '🐼', '🦁', '🐯', '🐸', '🐙', '🦉', '🐧', '🐺', '🦄', '🐲', '🐝', '🦖', '🐬', '🦜'];
 const NICK_A = ['Fürge', 'Bátor', 'Vidám', 'Ravasz', 'Szuper', 'Villám', 'Bölcs', 'Merész', 'Kócos', 'Éber'];
 const NICK_B = ['Róka', 'Medve', 'Bagoly', 'Tigris', 'Hód', 'Sárkány', 'Pingvin', 'Farkas', 'Delfin', 'Sas'];
-const Rand = (a) => a[Math.floor(Math.random() * a.length)];
-const RandNick = () => `${Rand(NICK_A)} ${Rand(NICK_B)} ${10 + Math.floor(Math.random() * 90)}`;
+const RandNick = () => `${randomItem(NICK_A)} ${randomItem(NICK_B)} ${10 + Math.floor(Math.random() * 90)}`;
 const MEDAL = ['🥇', '🥈', '🥉'];
 const DOW = ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'];
 // a pontot ado jatekok: [funkcio, legtobb pont egy korert]
@@ -138,7 +138,7 @@ function RulesHtml(st) {
 
 // ---------- beszallas, becenev ----------
 function JoinHtml(st) {
-    const av = st.avatar || Rand(AVATARS);
+    const av = st.avatar || randomItem(AVATARS);
     return `<form class="lp-box" id="lp_cup_form"><h3>${st.joined ? 'Beceneved és figurád' : 'Szállj be!'}</h3>
         ${st.joined ? '' : '<p class="small text-muted">Napi 10 kérdés, pár perc. Válassz becenevet, a többiek csak ezt látják rólad, a valódi nevedet nem.</p>'}
         <label class="form-label small mb-1" for="lp_cup_nick">Becenév</label>

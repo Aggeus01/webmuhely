@@ -6,12 +6,13 @@ import { esc, toast, norm } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { registerPlanSource, logActivity } from '../activity.js';
 import { MODULES } from '../modules.js';
+import { readJson } from '../util.js';
 
 const FIX_KEY = 'lp_err_fix';       // { mistakeId: { ok: [nap, ...], bad: n } }
 const AI_KEY = 'lp_err_ai';         // { day, cats, items } – naponta egyszer kerunk AI feladatot
 const DRILL_SECONDS = 600;
 
-function Fix() { try { return JSON.parse(localStorage.getItem(FIX_KEY)) || {}; } catch (e) { return {}; } }
+const Fix = () => readJson(FIX_KEY) || {};
 function SaveFix(f) { localStorage.setItem(FIX_KEY, JSON.stringify(f)); }
 export const isBeaten = (f, id) => f[id] && new Set(f[id].ok || []).size >= 2;
 
@@ -125,7 +126,7 @@ async function Drill(main) {
     const aiBox = { loading: false };
     // AI friss feladatok a 2 leggyakoribb kategoriabol (naponta egyszer, a tobbit a gyorsitotarbol)
     const topCats = Object.entries(catN).filter(([c]) => c !== 'kiejtés').sort((a, b) => b[1] - a[1]).slice(0, 2).map(([c]) => c);
-    const cache = (() => { try { return JSON.parse(localStorage.getItem(AI_KEY)); } catch (e) { return null; } })();
+    const cache = readJson(AI_KEY);
     const AddAi = (exs) => { for (const e of exs) items.splice(Math.min(items.length, i + 2 + Math.floor(Math.random() * 4)), 0, { kind: 'ai', q: e.q, a: e.answers, why: e.explain_hu, cat: e.cat }); Stats(); };
     if (topCats.length && !store.isDemo()) {
         if (cache && cache.day === today && cache.cats === topCats.join('|')) AddAi(cache.items);

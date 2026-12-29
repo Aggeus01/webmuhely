@@ -6,9 +6,10 @@ import { setAiContext } from '../ai.js';
 import { logActivity } from '../activity.js';
 import { GRAM_TOPICS, TOPIC_NAME, makeExercises } from '../data/gramgen.js';
 import { ExercisesHtml, CheckExercises, OrderClicks } from './learn.js';
+import { readJson } from '../util.js';
 
 const STATS_KEY = 'lp_gram_stats';
-const Stats = () => { try { return JSON.parse(localStorage.getItem(STATS_KEY)) || {}; } catch (e) { return {}; } };
+const Stats = () => readJson(STATS_KEY) || {};
 
 export function viewGram(main, topicArg) {
     const topic = TOPIC_NAME[topicArg] ? topicArg : null;

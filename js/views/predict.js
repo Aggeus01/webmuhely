@@ -8,19 +8,19 @@ import { Score } from './exam.js';
 import { oralResults } from './oral.js';
 import { MODULES } from '../modules.js';
 import { loadPlanCtx, renderReadiness } from './today.js';
+import { readJson } from '../util.js';
 
 const FAMILIES = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const STRESS = 4;   // az igazi vizsgan atlagosan ennyivel gyengebben megy (izgalom, uj szovegek)
 
-function Load(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
 
 // az osszes beadott teljes vizsga ebbol a csaladbol es szintrol (gyakorlo modban es szimulatorban)
 export function mockRuns(family, level) {
     const runs = [];
     for (const e of examsOf(family, level)) {
         for (const [key, src] of [['lp_exam_' + e.id, 'Próbavizsga'], ['lp_first_' + e.id, 'Próbavizsga'], ['lp_sim_' + e.id, 'Vizsganap-szimulátor']]) {
-            const st = Load(key);
+            const st = readJson(key);
             if (!st || !st.submitted || st.help || st.repeat) continue;   // a segitseggel irt es az ismetelt vizsga nem szamit
             const sc = Score(e, st);
             runs.push({ exam: e, st, sc, src, at: st.finished || st.started || 0 });

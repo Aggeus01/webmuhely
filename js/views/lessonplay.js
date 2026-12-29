@@ -5,9 +5,9 @@ import { createSpeaker } from '../talk.js';
 import { talkOf } from '../data/talks.js';
 import { lessonOf } from '../data/lessons/index.js';
 import { MACHINES } from '../data/lessons/machines.js';
+import { shuffle } from '../util.js';
 
 const VOICE = 'lp_lesson_voice';
-const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // *szo* = kiemeles, ~szo~ = athuzott hiba
 export const Mark = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/~([^~]+)~/g, '<s>$1</s>');
 
@@ -50,7 +50,7 @@ export function playLesson(host, step, { start = 0, onStep, onDone, onExit, onTe
     function Quiz(s) {
         const d = document.createElement('div');
         d.className = 'lp-ls-ans';
-        d.innerHTML = Shuffle(s.opts).map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('');
+        d.innerHTML = shuffle(s.opts).map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('');
         body.append(d);
         d.addEventListener('click', (e) => {
             const b = e.target.closest('button');
@@ -63,7 +63,7 @@ export function playLesson(host, step, { start = 0, onStep, onDone, onExit, onTe
         });
     }
     function Order(s) {
-        const d = document.createElement('div'), tiles = Shuffle([...s.words, ...s.extra]);
+        const d = document.createElement('div'), tiles = shuffle([...s.words, ...s.extra]);
         let got = [];
         body.append(d);
         const Draw = () => {

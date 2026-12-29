@@ -1,6 +1,7 @@
 // Vegtelen mondatgenerator AI nelkul: alany + ige + targy + hely + ido, igeidokkel,
 // tagado es kerdo formaval, gyakorisagi hatarozokkal es osszetett mondatokkal.
 // Minden mondathoz megadjuk a reszek magyar jelenteset (sugonak) es az elfogadhato sorrendeket.
+import { capitalize, randomItem } from '../util.js';
 
 const SUBJ = [
     { en: 'I', hu: 'én', p: '1s' }, { en: 'you', hu: 'te / ti', p: '2' }, { en: 'he', hu: 'ő (fiú)', p: '3s' },
@@ -76,27 +77,25 @@ export const TOPICS = {
 export const LEVEL_CODES = ['', 'A1', 'A2', 'B1', 'B2', 'C1'];
 export const LEVEL_INFO = ['', 'A1: egyszerű kijelentő mondatok, to be, jelen idő', 'A2: + hely, idő, tagadás, kérdés, folyamatos jelen', 'B1: + múlt idők, befejezett jelen, 1. feltételes, összetett mondat', 'B2: + minden igeidő, 2. és 3. feltételes; néha 2 mondat egyszerre', 'C1: 2–3 mondat egy feladatban, összekeverve, minden szerkezettel'];
 
-const R = a => a[Math.floor(Math.random() * a.length)];
 const Chance = p => Math.random() < p;
-const Cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const BE = { '1s': 'am', '2': 'are', '3s': 'is', pl: 'are' };
 const BE_PAST = { '1s': 'was', '2': 'were', '3s': 'was', pl: 'were' };
 const BE_NEG = { am: 'am not', is: "isn't", are: "aren't", was: "wasn't", were: "weren't" };
 
 // egy tagmondat: { words: [...], q: kerdes-e, hu: [[szerep, magyar]], tense }
 function Clause(o) {
-    let s = o.subj || R(SUBJ);
+    let s = o.subj || randomItem(SUBJ);
     // "What do I…?" furcsa: kerdesben ritkabban legyen az alany "I"
-    if (!o.subj && (o.form === 'q' || o.form === 'wh') && s.en === 'I' && Chance(0.8)) s = R(SUBJ.filter(x => x.en !== 'I'));
+    if (!o.subj && (o.form === 'q' || o.form === 'wh') && s.en === 'I' && Chance(0.8)) s = randomItem(SUBJ.filter(x => x.en !== 'I'));
     const p = s.p;
     const tense = o.tense;
     const form = o.form; // st | neg | q | wh
     const hu = [['Ki?', s.hu]];
     if (tense === 'be') {
-        const comp = R(BE_COMP);
+        const comp = randomItem(BE_COMP);
         const past = Chance(0.3);
         const be = past ? BE_PAST[p] : BE[p];
-        const time = !o.noTime && Chance(0.4) ? R(past ? TIMES.past : TIMES.simple.slice(1, 3)) : null;
+        const time = !o.noTime && Chance(0.4) ? randomItem(past ? TIMES.past : TIMES.simple.slice(1, 3)) : null;
         hu.push(['Milyen / hol?', comp[1]]);
         if (time) hu.push(['Mikor?', time[1]]);
         let w;
@@ -107,14 +106,14 @@ function Clause(o) {
         return { words: w, q: form === 'q' || form === 'wh', hu, label: past ? 'to be (múlt)' : 'to be (jelen)', timeIdx: time ? w.length - 1 : -1 };
     }
     const intr = Chance(0.3);
-    const entry = intr ? R(INTRANS) : R(VERBS);
+    const entry = intr ? randomItem(INTRANS) : randomItem(VERBS);
     const v = entry.v;
-    const obj = !intr ? R(entry.o) : null;
-    const place = entry.pl.length && (intr || (o.level >= 2 && Chance(0.5))) ? R(entry.pl) : null;
+    const obj = !intr ? randomItem(entry.o) : null;
+    const place = entry.pl.length && (intr || (o.level >= 2 && Chance(0.5))) ? randomItem(entry.pl) : null;
     const tKey = { simple: 'simple', freq: 'simple', cont: 'cont', past: 'past', will: 'future', going: 'future', can: null, perfect: null, pastcont: 'past', pastperf: null, ppc: 'ppc', would: null, wouldhave: null }[tense];
-    let time = !o.noTime && tKey && (o.level >= 2 || tense !== 'simple') && Chance(tense === 'simple' ? 0.7 : 0.8) ? R(TIMES[tKey]) : null;
-    let freq = tense === 'freq' ? R(FREQ) : null;
-    if (freq && form !== 'st' && freq[0] === 'never') freq = R(FREQ.slice(0, 4));
+    let time = !o.noTime && tKey && (o.level >= 2 || tense !== 'simple') && Chance(tense === 'simple' ? 0.7 : 0.8) ? randomItem(TIMES[tKey]) : null;
+    let freq = tense === 'freq' ? randomItem(FREQ) : null;
+    if (freq && form !== 'st' && freq[0] === 'never') freq = randomItem(FREQ.slice(0, 4));
     if (freq) time = Chance(0.5) ? null : time;
     hu.push(['Mit csinál?', v.hu]);
     if (obj) hu.push(['Mit?', obj[1]]);
@@ -130,7 +129,7 @@ function Clause(o) {
         case 'cont': aux = BE[p]; main = v.ing; label = 'Present Continuous'; break;
         case 'past': aux = form === 'st' ? null : 'did'; main = form === 'st' ? v.past : v.base; label = 'Past Simple'; break;
         case 'perfect': aux = s3 ? 'has' : 'have'; main = v.pp; label = 'Present Perfect';
-            perfAdv = form === 'st' ? R([['just', 'éppen most'], ['already', 'már'], null]) : form === 'neg' ? R([['yet', 'még (nem)'], null]) : R([['ever', 'valaha'], ['yet', 'már'], null]);
+            perfAdv = form === 'st' ? randomItem([['just', 'éppen most'], ['already', 'már'], null]) : form === 'neg' ? randomItem([['yet', 'még (nem)'], null]) : randomItem([['ever', 'valaha'], ['yet', 'már'], null]);
             if (perfAdv) hu.push(['Határozó', perfAdv[1]]);
             break;
         case 'will': aux = 'will'; main = v.base; label = 'Future (will)'; break;
@@ -169,7 +168,7 @@ function Clause(o) {
             if (time) opts.push(['when', 'Mikor?', () => { time = null; }]);
             if (tense === 'simple' || tense === 'freq') opts.push(['how often', 'Milyen gyakran?', () => { time = null; freq = null; }]);
             if (tense === 'past' || tense === 'simple') opts.push(['why', 'Miért?', () => { }]);
-            const pick = opts.length ? R(opts) : ['why', 'Miért?', () => { }];
+            const pick = opts.length ? randomItem(opts) : ['why', 'Miért?', () => { }];
             pick[2]();
             whWord = pick[0];
             hu.push(['Kérdőszó', pick[1]]);
@@ -212,7 +211,7 @@ const CONJ = [['and', 'és', false], ['but', 'de', false], ['so', 'ezért', fals
 
 function Finish(words, q) {
     const flat = words.join(' ').replace(/ 'm not/g, "'m not").split(' ').filter(Boolean);
-    flat[0] = Cap(flat[0]);
+    flat[0] = capitalize(flat[0]);
     return { text: flat.join(' ') + (q ? '?' : '.'), tiles: flat };
 }
 
@@ -230,7 +229,7 @@ const COND = {
 };
 function Conditional(kind) {
     const [t1, t2, name, tip] = COND[kind];
-    const s1 = R(SUBJ), s2 = Chance(0.5) ? Pron(s1) : R(SUBJ);
+    const s1 = randomItem(SUBJ), s2 = Chance(0.5) ? Pron(s1) : randomItem(SUBJ);
     const a = Clause({ level: 3, tense: t1, form: Chance(0.25) ? 'neg' : 'st', subj: s1, noTime: true });
     const b = Clause({ level: 3, tense: t2, form: Chance(0.2) ? 'neg' : 'st', subj: s2, noTime: true });
     // az if-es resz elol all, vesszovel (a vesszo az utolso szo kartyajan van)
@@ -245,7 +244,7 @@ function Conditional(kind) {
 }
 // Past Perfect: ami KORABBAN tortent egy masik multbeli esemenynel
 function PastPerfect() {
-    const s1 = R(SUBJ), s2 = R(SUBJ);
+    const s1 = randomItem(SUBJ), s2 = randomItem(SUBJ);
     const a = Clause({ level: 3, tense: 'pastperf', form: Chance(0.2) ? 'neg' : 'st', subj: s1, noTime: true });
     const b = Clause({ level: 3, tense: 'past', form: 'st', subj: s2, noTime: true });
     let words, hu;
@@ -288,15 +287,15 @@ function OneSentence(level, topic) {
     if (topic === 'past-perfect') return PastPerfect();
     if (topic === 'mixed' && level >= 3) {
         const pool = level === 3 ? ['cond0', 'cond1'] : ['cond1', 'cond2', 'cond3', 'pp'];
-        if (Chance(level === 3 ? 0.12 : 0.22)) { const k = R(pool); return k === 'pp' ? PastPerfect() : Conditional(k); }
+        if (Chance(level === 3 ? 0.12 : 0.22)) { const k = randomItem(pool); return k === 'pp' ? PastPerfect() : Conditional(k); }
     }
     const compound = topic === 'compound' || (topic === 'mixed' && level >= 5 && Chance(0.6));
     if (compound) {
-        const c = R(CONJ);
-        const t1 = R(['simple', 'past', 'past', 'cont', 'will']);
+        const c = randomItem(CONJ);
+        const t1 = randomItem(['simple', 'past', 'past', 'cont', 'will']);
         const t2 = ['when', 'before', 'after'].includes(c[0]) && t1 === 'will' ? 'simple' : t1 === 'cont' ? 'simple' : t1;
         // a ket tagmondat kulon alannyal (vagy ugyanaz nevmassal), idohatarozo nelkul, hogy ertelmes maradjon
-        const s1 = R(SUBJ), s2 = Chance(0.35) ? Pron(s1) : R(SUBJ.filter(x => x.en !== s1.en));
+        const s1 = randomItem(SUBJ), s2 = Chance(0.35) ? Pron(s1) : randomItem(SUBJ.filter(x => x.en !== s1.en));
         const a = Clause({ level: 3, tense: t1, form: Chance(0.25) ? 'neg' : 'st', subj: s1, noTime: true });
         const b = Clause({ level: 2, tense: t2, form: Chance(0.2) ? 'neg' : 'st', subj: s2, noTime: true });
         const main = [...a.words, c[0], ...b.words];
@@ -310,8 +309,8 @@ function OneSentence(level, topic) {
             tip: c[2] ? `A ${c[0]} kezdetű mellékmondat a mondat elejére is kerülhet (akkor vessző kell utána).` : `Két teljes mondat: mindkettőben alany + ige. A ${c[0]} a kettő közé kerül.`,
         };
     }
-    const tense = R(Tenses(level, topic));
-    const form = R(Forms(level, topic));
+    const tense = randomItem(Tenses(level, topic));
+    const form = randomItem(Forms(level, topic));
     const cl = Clause({ level, tense, form });
     const alts = [cl.words];
     // kijelento mondatban az idohatarozo a mondat elejere is mehet
@@ -328,4 +327,3 @@ function Tip(tense, form) {
     return 'Kérdőszó + segédige + alany + ige + …?';
 }
 
-export const _test = { SUBJ, VERBS, INTRANS };

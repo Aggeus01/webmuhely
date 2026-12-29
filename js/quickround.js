@@ -10,6 +10,7 @@ import { nextCourseStep } from './goal.js';
 import { placementStart } from './placement.js';
 import { isDue } from './srs.js';
 import { DueWords, SrsOf, Blank } from './views/vocab.js';
+import { readJson, shuffle, writeJson } from './util.js';
 
 // mennyi fer bele: fresh = uj szo, due = ismetles, parts = nyelvtani falat, tasks = uj feladat falatonkent
 export const SIZES = {
@@ -20,16 +21,15 @@ export const SIZES = {
 const SECONDS = { card: 12, word: 9, rule: 25, ask: 14, task: 18 };
 export const minutesLeft = (screens) => Math.max(1, Math.round(screens.reduce((sum, s) => sum + SECONDS[s.type], 0) / 60));
 
-const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // ---------- allapot ----------
 const Key = () => 'lp_quick_v1_' + store.currentUser().id;
-function Load() { try { return { parts: {}, topic: 0, ...JSON.parse(localStorage.getItem(Key())) }; } catch (e) { return { parts: {}, topic: 0 }; } }
-function Save(state) { try { localStorage.setItem(Key(), JSON.stringify(state)); } catch (e) { /* tele a tarhely */ } }
+const Load = () => ({ parts: {}, topic: 0, ...readJson(Key()) });
+const Save = (state) => writeJson(Key(), state);
 
 // ---------- nyelvtan ----------
 // a lecke kepernyoi falatokra bontva: a kerdesek utan kovetkezo magyarazat mar uj falat
-export function partsOf(stepId) {
+function partsOf(stepId) {
     const parts = [];
     let part = null;
     for (const s of lessonOf(stepId)?.screens || []) {
@@ -49,7 +49,7 @@ function NextPart(user, course, seen) {
     const step = own && lessonOf(own.id) ? own : nextCourseStep(user.level, done);
     if (step) return { step, no: seen[step.id] || 0, of: partsOf(step.id).length };
     // mindent latott mar: barmelyik lecke johet ujra
-    const any = Shuffle(STEPS)[0], of = partsOf(any.id).length;
+    const any = shuffle(STEPS)[0], of = partsOf(any.id).length;
     return { step: any, no: Math.floor(Math.random() * of), of };
 }
 
@@ -94,11 +94,11 @@ async function FreshWords(level, n, glossary) {
     if (topic) return { topic, words, all: pool };
     // minden szot latott mar ezen a szinten: ujra a sajat temajabol
     const t = topics[Load().topic % topics.length], all = (await loadTopic(t.id)).filter(w => w.level === level);
-    return { topic: t, words: Shuffle(all).slice(0, n), all };
+    return { topic: t, words: shuffle(all).slice(0, n), all };
 }
 
 // esedekes ismetles: a sajat szoszedet (g) es a temak szavai
-export function dueWords(glossary) {
+function dueWords(glossary) {
     const own = glossary.filter(g => isDue(g) && g.meaning).map(g => ({ en: g.word, hu: g.meaning, ph: g.phonetic || '', ex: g.example || '', emoji: '', g }));
     const had = new Set(own.map(w => w.en.toLowerCase()));
     return [...own, ...DueWords().filter(w => !had.has(w.en.toLowerCase()))];
@@ -110,8 +110,8 @@ const SameMeaning = (a, b) => a.en.toLowerCase() === b.en.toLowerCase() || Meani
 function WordQuestion(w, mode, pool) {
     const gap = mode === 'gap' ? Blank(w) : null;
     const others = [];
-    for (const x of Shuffle(pool)) if (others.length < 3 && ![w, ...others].some(y => SameMeaning(x, y))) others.push(x);
-    return { type: 'word', w, mode: mode === 'gap' && gap?.hit.toLowerCase() !== w.en.toLowerCase() ? 'en' : mode, gap: gap?.text, opts: Shuffle([w, ...others]) };
+    for (const x of shuffle(pool)) if (others.length < 3 && ![w, ...others].some(y => SameMeaning(x, y))) others.push(x);
+    return { type: 'word', w, mode: mode === 'gap' && gap?.hit.toLowerCase() !== w.en.toLowerCase() ? 'en' : mode, gap: gap?.text, opts: shuffle([w, ...others]) };
 }
 
 // ---------- a kor ----------
@@ -125,12 +125,12 @@ export async function buildRound(minutes, { words = true, grammar = true } = {})
     if (words) {
         const { topic, words: fresh, all } = await FreshWords(user.level, size.fresh, glossary);
         round.topic = topic; round.fresh = fresh;
-        const due = Shuffle(dueWords(glossary)).slice(0, size.due);
+        const due = shuffle(dueWords(glossary)).slice(0, size.due);
         if (!due.length) tasks++;       // nincs mit ismetelni: tobb ido jut a nyelvtanra
         round.screens.push(...due.map(w => ({ ...WordQuestion(w, 'hu', all), last: true })));
         // eloszor megmutatjuk, rogton rakerdezunk, es a kor vegen megegyszer, mas formaban
-        round.newWords = [...fresh.map(w => ({ type: 'card', w })), ...Shuffle(fresh).map(w => WordQuestion(w, 'hu', all))];
-        again.push(...Shuffle(fresh).map((w, i) => ({ ...WordQuestion(w, i % 2 ? 'gap' : 'en', all), last: true })));
+        round.newWords = [...fresh.map(w => ({ type: 'card', w })), ...shuffle(fresh).map(w => WordQuestion(w, 'hu', all))];
+        again.push(...shuffle(fresh).map((w, i) => ({ ...WordQuestion(w, i % 2 ? 'gap' : 'en', all), last: true })));
     }
     if (grammar) {
         const seen = { ...Load().parts };

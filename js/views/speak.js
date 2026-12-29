@@ -4,10 +4,10 @@ import { esc, toast, speak, canListen } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { EvalHtml } from './exam.js';
 import { TALK_TOPICS, SCENES, ROLEPLAYS, QUICK_QUESTIONS } from '../data/speaking.js';
+import { randomItem } from '../util.js';
 
 const TABS = [['topics', 'Vizsgatémák', 'fa-comments'], ['picture', 'Képleírás', 'fa-image'], ['roleplay', 'Szerepjáték AI-val', 'fa-masks-theater'], ['quick', 'Villámkérdések', 'fa-bolt'], ['shadow', 'Utánmondás', 'fa-repeat']];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
-const R = a => a[Math.floor(Math.random() * a.length)];
 
 // folyamatos beszedfelismeres: amit mondasz, folyamatosan iródik a szovegdobozba
 function Recorder(box, { seconds = 90, onStop } = {}) {
@@ -116,7 +116,7 @@ function Topics(box, level) {
 }
 
 function Picture(box, level) {
-    const sc = R(SCENES);
+    const sc = randomItem(SCENES);
     const secs = { A1: 45, A2: 60, B1: 75, B2: 90, C1: 90 }[level];
     box.innerHTML = `<div class="lp-box">
         <div class="lp-scene" aria-label="${esc(sc[1])}">${sc[0]}</div>
@@ -190,7 +190,7 @@ function RoleplayRun(box, level, r) {
 
 function Quick(box, level) {
     const pool = [...QUICK_QUESTIONS[level]];
-    const q = R(pool);
+    const q = randomItem(pool);
     box.innerHTML = `<div class="lp-box text-center">
         <div class="small text-muted">Válaszolj 20 másodperc alatt, gondolkodás nélkül!</div>
         <div class="lp-say-target lp-en my-3">${esc(q)}</div>
