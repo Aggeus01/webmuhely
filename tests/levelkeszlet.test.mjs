@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 
 const { SENTENCES, sentenceById, plain } = await import('../js/data/letterkit/sentences.js');
 const { EXTRAS } = await import('../js/data/letterkit/extras.js');
-const { LETTER_TYPES, WHO, letterType, otherExamples } = await import('../js/data/letterkit/letters.js');
+const { LETTER_TYPES, WHO, letterType, otherExamples, isLetter } = await import('../js/data/letterkit/letters.js');
 const { buildOf } = await import('../js/data/letterkit/slips.js');
 const { WALKS } = await import('../js/data/letterkit/walks.js');
 const { moduleById } = await import('../js/modules.js');
@@ -38,7 +38,7 @@ test('a levélfajták csak létező alapmondatot használnak, hivatalosban nincs
 test('a végigvezetés minden kérdésére van válasz, és hibánál mindig van másik mondat', () => {
     for (const walk of Object.values(WALKS)) {
         const type = letterType(walk.id);
-        assert.ok(moduleById(walk.exam)?.taskEn, walk.exam);
+        assert.ok(!isLetter(type) || moduleById(walk.exam)?.taskEn, walk.exam);
         assert.ok(walk.base && walk.cases.length >= 2);
         const build = buildOf(type);
         for (const [question, wrong] of build) assert.ok(question && wrong.length === 2 && wrong[0][0] !== wrong[1][0], `${walk.id}: ${question} ${JSON.stringify(wrong)}`);
@@ -84,7 +84,7 @@ test('a tanár minden levél minden soráról beszél, és van elég gyakorlófe
     const { tasksOf } = await import('../js/data/letterkit/tasks.js');
     for (const type of LETTER_TYPES) {
         const steps = talkOf(type.id), tasks = tasksOf(type);
-        assert.deepEqual(steps.filter(s => s.row !== undefined).map(s => s.row), [...Array(type.lines.length + 2).keys()], type.id);
+        assert.deepEqual(steps.filter(s => s.row !== undefined).map(s => s.row), [...Array(type.lines.length + (isLetter(type) ? 2 : 1)).keys()], type.id);
         assert.ok(steps.every(s => s.h && s.say?.length), type.id);
         assert.ok(tasks.length >= 4 && tasks.every(t => (t.text.match(/^– /gm) || []).length === 4), type.id);
         assert.equal(new Set(tasks.map(t => t.id)).size, tasks.length);
@@ -120,6 +120,7 @@ test('megfejtés: minden fajtához legalább 15 szöveg van, és a megszólítá
         const own = all.filter(r => r.type === type.id);
         assert.ok(own.length >= 15 && GOALS[type.id], type.id);
         for (const r of own) assert.equal(r.who === 'friend', type.who === 'friend', r.sentences.join(' '));
+        assert.ok(isLetter(type) || own.every(r => r.who === 'text'), type.id);
     }
     for (const r of [...SHORT, ...LONG]) assert.ok(r.sentences.some(s => /\[/.test(s)), r.id);
     for (const r of LONG) assert.ok(!/\[/.test(r.sentences[r.extra]), r.sentences[r.extra]);

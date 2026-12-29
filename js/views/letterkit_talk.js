@@ -6,7 +6,7 @@ import { createTeacher } from '../teacher.js';
 import { createSpeaker, hasVoice } from '../talk.js';
 import { Parse, Plain } from '../talkparse.js';
 import { talkLines } from '../data/letterkit/talk.js';
-import { WHO, typeAs } from '../data/letterkit/letters.js';
+import { rowsOf, typeAs } from '../data/letterkit/letters.js';
 import { paperHtml, swapHtml } from './letterkit_paper.js';
 import { sourceHtml, spineHtml } from './letterkit_source.js';
 
@@ -56,13 +56,13 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
             OnPhone(paper.innerHTML);
             return;
         }
-        const lines = step.lines || type.lines, shown = typeAs(type, step.who), who = WHO[shown.who], row = step.row ?? (step.lines ? 1 : step.who ? 0 : -1);
+        const lines = step.lines || type.lines, shown = typeAs(type, step.who, step.title), row = step.row ?? (step.lines ? 1 : step.who ? 0 : -1);
         // amíg végigmegy, a levél a szeme láttára épül; ha megáll, az egész látszik
         const upTo = mode !== 'all' ? Infinity : step.before ? 0 : step.row !== undefined ? step.row + 1 : Infinity;
         paper.innerHTML = source + (step.own ? '<p class="lk-own">Ez a mondat nincs a feladatban, ezt mi tesszük hozzá.</p>' : '') + paperHtml(shown, lines, { now: step.row ?? (step.who ? 0 : -1), shown: upTo });
         paper.querySelector('.lk-paper').classList.toggle('lk-swapped', part <= 0 && (!!step.lines || !!step.who));
         OnPhone((step.task ? sourceHtml(step.task, { on, marked: found, only: !step.before }) : '') + (step.own ? '<p class="lk-own">Ez a mondat nincs a feladatban, ezt mi tesszük hozzá.</p>' : '')
-            + (row >= 0 ? `<p class="lk-model" lang="en">${swapHtml([who.hello, ...lines.map(l => l[1]), who.bye][row])}</p>` : ''));
+            + (row >= 0 ? `<p class="lk-model" lang="en">${swapHtml(rowsOf(shown, lines)[row][1])}</p>` : ''));
     };
 
     const Go = async (to, how) => {

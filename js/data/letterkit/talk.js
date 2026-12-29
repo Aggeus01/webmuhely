@@ -2,10 +2,11 @@
 // Egy lépés: { h: cím, row: melyik sort emeli ki a levélen (0: megszólítás), lines: a mellette látszó levél, who: más megszólítás, pairs: hivatalos és baráti párok, links: [név, cím], say: [bekezdések] }.
 // A feladat szövege: task: a mondatai, from: melyik mondat van kiemelve, at: bekezdésenként melyik; hunt: a fontos szavak most kerülnek elő.
 // A {…} részeket angolul mondja. A hang kulcsa a szövegből készül (talkparse.js): átírás után a tools/lecke-hang.py-t újra kell futtatni.
-import { letterType } from './letters.js';
+import { isLetter, letterType } from './letters.js';
 import { QUESTIONS } from './slips.js';
 import { WALKS } from './walks.js';
 import { SOURCE, OWN, DECIDE } from './source.js';
+import { GENRE_SAY, GENRE_ABOUT, GENRE_HELLO, GENRE_TOO_LONG } from './genres/talk.js';
 import { DECIDE_LINES } from './decide.js';
 import { CONNECT_LINES } from './connect.js';
 import { talkLines } from './lines.js';
@@ -40,6 +41,7 @@ const SAY = {
     ifwere: ['Ez a tanács mondata. Azt mondod: ha én lennék te.', 'De nem vagy ő, csak elképzeled. Ezért hátralépünk: {If I were you}, és a másik felében {I’d}, ami a {would} rövidítése.', 'A végén csak a tanácsot cseréled.'],
     whydont: ['Javaslatot teszel. Szó szerint azt mondod: miért nem?, de ez itt nem számonkérés, hanem ötlet.', 'Ha együtt csináljátok, {why don’t we}. Ha csak ő, {why don’t you}. Utána a szótári alak.'],
     cant: ['Három dolog kell egy jó lemondáshoz, ebben a sorrendben: sajnálom, nem megy, és az ok.', '{I’m sorry, but I can’t come because}: ez marad. Csak az okot cseréled.'],
+    ...GENRE_SAY,
 };
 // ahol barátnak másképp mondjuk
 const SAY_FRIEND = {
@@ -53,6 +55,7 @@ const HELLO = {
     unknown: ['Az első döntés: kinek írok? Itt nem tudod a nevét, azt sem, hogy férfi vagy nő.', 'Ezért mindkettőt megszólítod: {Dear Sir or Madam}. Innentől végig hivatalos a hang, és semmit nem rövidítünk.'],
     named: ['Az első döntés: kinek írok? Itt megadták a nevét, tehát néven szólítod.', '{Dear Ms Brown}: a vezetéknév elé kell a megszólítás. A hang hivatalos, ezért semmit nem rövidítünk.'],
     friend: ['Az első döntés: kinek írok? Itt a barátodnak, tehát keresztnév kell: {Hi Tom}.', 'Úgy írsz, ahogy beszélsz. Lehet rövidíteni, sőt, kell is, mert ettől lesz baráti a levél.'],
+    ...GENRE_HELLO,
 };
 const BYE = {
     unknown: ['Az elköszönés a megszólítás párja. Nem tudtad a nevét, ezért {Yours faithfully}.', 'Ha ezt a kettőt eltéveszted, a levél hangjára kapsz kevesebb pontot.'],
@@ -84,6 +87,7 @@ const ABOUT = {
         ['A főnök helyett most egy rossz vizsga a gond. Más a baj, más a példád, és más a tanács.', 'A tanács mondata közben ugyanaz marad: {If I were you, I’d make a plan}.']],
     news: ['Megmondod, miről mesélsz, mi volt a meglepetés, milyen volt a többihez képest, és mi maradt meg benned. A végén ötletet adsz, hogy legyen mire válaszolnia.',
         ['Nyaralás helyett most az új lakásodról mesélsz. A meglepetés a sárgára festett konyha.', 'A {big} rövid szó, ezért {bigger}. A {beautiful} hosszú, ezért {more beautiful}.']],
+    ...GENRE_ABOUT,
 };
 
 const TOO_LONG = { h: 'Ha túl hosszú vagy túl rövid', say: ['A levél akkor jó, ha megvan benne a feladat minden pontja, és belefér a szószámba.', 'Ha sok, azt a mondatot vedd ki, amelyik egyik pontra sem felel. Ha kevés, a feladat egyik pontjáról írj még egy mondatot a sajátoddal.'] };
@@ -98,19 +102,19 @@ const EITHER = {
 
 const Sentence = (text) => capitalize(text) + (/[.!?]$/.test(text) ? '' : '.');
 export function talkOf(typeId) {
-    const type = letterType(typeId), walk = WALKS[typeId], { task, from, clues } = walk, other = walk.cases[0], [order, swapped] = ABOUT[typeId], friend = type.who === 'friend', last = type.lines.length + 1;
+    const type = letterType(typeId), walk = WALKS[typeId], { task, from, clues } = walk, other = walk.cases[0], [order, swapped] = ABOUT[typeId], letter = isLetter(type), friend = type.who === 'friend', last = type.lines.length + 1;
     const [happened, want, verdict] = DECIDE[typeId];
     // egy sor: előbb megmutatja a feladatban, miből lett, aztán elmagyarázza
     const Row = (id, row, h, say) => { const has = from[id] !== undefined; return { h, row, task, from: has ? [from[id]] : [], own: !has, say: [SOURCE[typeId][id] || OWN[id], ...say] }; };
     return [
-        { h: 'Milyen levél kell ide?', task, before: true, at: [null, from.hello, happened[0], want[0], null, null], say: ['Olvasd el a feladatot, és tegyél fel három kérdést!', `Kinek írok? ${Sentence(clues[0][3])}`, `Mi történt? ${happened[1]}`, `Mit akarok elérni? ${want[1]}`, verdict, order] },
+        { h: 'Milyen levél kell ide?', task, before: true, at: [null, from.hello, happened[0], want[0], null, null], say: ['Olvasd el a feladatot, és tegyél fel három kérdést!', letter ? `Kinek írok? ${Sentence(clues[0][3])}` : 'Kinek írok? Nem egy embernek, tehát nem levél kell.', `Mi történt? ${happened[1]}`, `Mit akarok elérni? ${want[1]}`, verdict, order] },
         { h: 'Most keressük meg a fontos szavakat', task, before: true, hunt: true, at: [null, ...clues.map(c => c[1])], say: ['Nem kell mindent átvinned. Kérdezz, és csak a választ jegyezd meg!', ...clues.map(c => `${c[0]} ${Sentence(c[3])}`)] },
-        Row('hello', 0, 'Megszólítás', HELLO[type.who]),
+        Row('hello', 0, letter ? 'Megszólítás' : 'Cím', HELLO[type.who]),
         ...type.lines.map(([id], k) => Row(id, k + 1, QUESTIONS[id], (friend && SAY_FRIEND[id]) || SAY[id])),
-        { h: 'Elköszönés', row: last, task, from: [from.hello], say: BYE[type.who] },
-        { h: `Ha más a téma: ${other.name}`, lines: other.lines, task: other.task, from: [], say: swapped },
-        ...(friend ? [] : [typeId === 'complaint' ? { h: 'Vagy ez, vagy az', ...EITHER.seller, from: [from.hello] } : { h: 'Vagy ez, vagy az', task, from: [from.hello], ...EITHER[type.who] }]),
-        TOO_LONG,
+        ...(letter ? [{ h: 'Elköszönés', row: last, task, from: [from.hello], say: BYE[type.who] }] : []),
+        { h: `Ha más a téma: ${other.name}`, lines: other.lines, title: other.title, task: other.task, from: [], say: swapped },
+        ...(friend || !letter ? [] : [typeId === 'complaint' ? { h: 'Vagy ez, vagy az', ...EITHER.seller, from: [from.hello] } : { h: 'Vagy ez, vagy az', task, from: [from.hello], ...EITHER[type.who] }]),
+        letter ? TOO_LONG : GENRE_TOO_LONG,
         { h: 'Most te jössz', task, before: true, from: [], say: ['Ugyanezt a feladatot kapod, és most te keresed meg benne a fontos szavakat.', 'Nem sietek, megvárlak.'] },
     ];
 }

@@ -2,7 +2,7 @@
 import { esc } from '../ui.js';
 import { shuffle, randomItem } from '../util.js';
 import { RELATIONS, PAIRS, SPELLING, CONNECT_TALK, LETTER_LINKS, joined, linkedLines, bare, wrongWord, askHint } from '../data/letterkit/connect.js';
-import { LETTER_TYPES } from '../data/letterkit/letters.js';
+import { LETTER_TYPES, isLetter } from '../data/letterkit/letters.js';
 import { mountLetterTalk } from './letterkit_talk.js';
 import { paperHtml, swapHtml } from './letterkit_paper.js';
 
@@ -79,16 +79,16 @@ export function linkStep({ box, paper, walk, type, done }) {
             <p class="lk-model" lang="en">${swapHtml(type.lines[at - 1][1])}<br><span class="lk-gap now"></span> ${swapHtml(type.lines[at][1])}</p>${optionsHtml(options)}`;
         askOne(box, options, askHint(relation), () => {
             k++; Paper(at + 1);
-            nextButton(box, `<p class="lk-yes">${esc(why)}</p>`, k < links.length ? 'Következő' : 'Megnézem az egész levelet', () => (k < links.length ? Ask() : End()));
+            nextButton(box, `<p class="lk-yes">${esc(why)}</p>`, k < links.length ? 'Következő' : 'Megnézem az egészet', () => (k < links.length ? Ask() : End()));
         });
     };
     const End = () => {
         let on = true;
         const Draw = () => {
             paper.innerHTML = paperHtml(type, on ? linkedLines(walk.id, type.lines) : type.lines);
-            box.innerHTML = `<h2>Ugyanaz a levél, összekötve</h2><p>Nézd meg mindkét változatot! A mondatok ugyanazok, de így már tartoznak egymáshoz.</p>
+            box.innerHTML = `<h2>${isLetter(type) ? 'Ugyanaz a levél' : 'Ugyanaz a szöveg'}, összekötve</h2><p>Nézd meg mindkét változatot! A mondatok ugyanazok, de így már tartoznak egymáshoz.</p>
                 <div class="lk-chips"><button type="button" data-v="0" aria-pressed="${!on}">Kötőszó nélkül</button><button type="button" data-v="1" aria-pressed="${on}">Kötőszóval</button></div>
-                <p>Nem kell minden mondat elé. Egy levélbe három vagy négy elég, oda, ahol fordul valami.</p>
+                <p>Nem kell minden mondat elé. Három vagy négy elég, oda, ahol fordul valami.</p>
                 <div class="lk-btns"><button type="button" class="btn btn-lp" data-go>Leírom</button><a class="btn btn-outline-secondary" href="#/letterkit/link">Többet gyakorlok belőle</a></div>`;
         };
         box.onclick = (e) => { const v = e.target.closest('[data-v]'); if (v) { on = v.dataset.v === '1'; Draw(); box.querySelector(`[data-v="${v.dataset.v}"]`).focus({ preventScroll: true }); } else if (e.target.closest('[data-go]')) { box.onclick = null; done(); } };

@@ -1,4 +1,6 @@
 // Gyakorló vizsgafeladatok levélfajtánként: [azonosító, cím, helyzet, [a feladat pontjai]]. A címzett a levélfajtából adódik (WHO).
+import { GENRE_TASKS } from './genres/tasks.js';
+
 const TASKS = {
     complaint: [
         ['phone', 'Hibás telefon', 'You ordered a phone from an online shop. It arrived three days late and the camera does not work.', ['say what you bought and when', 'describe the two problems', 'say what you have done so far', 'say what you want the shop to do']],
@@ -132,8 +134,10 @@ const TASKS = {
         ['school2', 'Osztálytalálkozó', 'You met your old classmates after ten years. Write to your friend Tom.', ['say where you met', 'say who has changed the most', 'tell him a funny story from the evening', 'ask about his old friends']],
         ['win', 'Nyertem!', 'You have won a prize in a competition. Write to your friend Tom.', ['say what kind of competition it was', 'describe the moment when you heard the news', 'say what the prize is', 'say who you want to share it with']],
     ],
+    ...GENRE_TASKS,
 };
-const TO = { unknown: 'Write an email.', named: 'Write a letter to Ms Brown.', friend: 'Write an email to Tom.' };
+const TO = { unknown: 'Write an email.', named: 'Write a letter to Ms Brown.', friend: 'Write an email to Tom.', essay: 'Write an essay.', article: 'Write an article.', report: 'Write a report.', story: 'Write a story.' };
+const NOUN = { unknown: 'email', named: 'letter', friend: 'email' };
 
 // a levélfajta feladatai a pontozó és a feladatlap számára is kész formában
-export const tasksOf = (type) => TASKS[type.id].map(([id, title, situation, points]) => ({ id, title, text: `${situation}\n${TO[type.who]} In your ${type.who === 'named' ? 'letter' : 'email'}:\n${points.map(p => `– ${p}`).join('\n')}` }));
+export const tasksOf = (type) => TASKS[type.id].map(([id, title, situation, points]) => ({ id, title, text: `${situation}\n${TO[type.who]} In your ${NOUN[type.who] || type.who}:\n${points.map(p => `– ${p}`).join('\n')}` }));

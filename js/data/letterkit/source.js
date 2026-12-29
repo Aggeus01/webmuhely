@@ -1,5 +1,7 @@
 // Honnan jön a mondat? Levélfajtánként: mit mond a tanár a feladat szövegéről, mielőtt az adott sort magyarázza.
 // OWN: ami nincs a feladatban, azt mi tesszük hozzá; ezt mindig kimondja. DECIDE: miből látszik, hogy ez a levélfajta kell.
+import { GENRE_SOURCE, GENRE_DECIDE } from './genres/talk.js';
+
 const NO_NAME = (en, hu) => `A feladatban ez áll: {${en}}. ${hu}, név nélkül.`;
 const BROWN = (en) => `A feladatban ez áll: {${en}}. Megadták a nevet, tehát használod.`;
 const TOM = 'A feladatban ez áll: {Write an email to your friend Tom}. Egy barátnak írsz, és tudod a nevét.';
@@ -117,6 +119,7 @@ export const SOURCE = {
         still: 'A feladatban: {You have been home for a week, and you are still thinking about the sea}. A két fele megvan, csak {I} kell az elejére.',
         whydont: 'A feladat vége: {Suggest going together next summer}. A {suggest} azt jelenti, javasolj, és ezzel a mondattal javasolsz.',
     },
+    ...GENRE_SOURCE,
 };
 
 // [melyik feladatmondat mutatja, mi történt, ezt mondja róla], [melyik mutatja, mit akarok, ezt mondja róla], végül a döntés
@@ -132,4 +135,5 @@ export const DECIDE = {
     cancel: [[0, 'Tom hívott meg téged.'], [1, 'Meg kell mondanod neki, hogy nem mész, mert dolgozol.'], 'Hívtak, de nem tudsz menni. Ez lemondás.'],
     advice: [[0, 'Tomnak gondja van a főnökével.'], [3, 'Van egy ötleted, mit tegyen.'], 'Neki van baja, és te mondod meg, mit tennél. Ez tanácsadó levél.'],
     news: [[2, 'Nyaraltál, és volt benne egy meglepetés.'], [1, 'El akarod mesélni neki.'], 'Veled történt valami, és elmeséled. Ez élménybeszámoló.'],
+    ...GENRE_DECIDE,
 };

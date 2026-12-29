@@ -7,7 +7,7 @@ export const SPINE = [
     ['Mi történt?', 'Rossz, amit kaptam? Elakadtam? Én hibáztam? Hívtak valahová?'],
     ['Mit akarok elérni?', 'A kettőből együtt kiderül, melyik levél kell.'],
     ['Mik a fontos adatok?', 'Mi, mikor, hány darab, mennyi. A mellékes részletet kihagyom.'],
-    ['Most jön a levél.', 'A váz megvan, az adatok a színes helyekre kerülnek.'],
+    ['Most írok.', 'A váz megvan, az adatok a színes helyekre kerülnek.'],
 ];
 
 // fajtánként: happened: mi történt; want: mit akarok elérni; kind: a levél neve mondatban; when: ha rosszul választotta, mikor lenne az jó
@@ -23,6 +23,10 @@ export const GOALS = {
     cancel: { happened: 'Hívott vagy várt valahová.', want: 'Megmondom, hogy nem tudok menni.', kind: 'lemondás', when: 'akkor lenne jó, ha hívott volna, és nem tudnál menni' },
     advice: { happened: 'A barátomnak van gondja.', want: 'Megmondom, mit tennék a helyében.', kind: 'tanácsadó levél', when: 'akkor lenne jó, ha neki lenne gondja, és tőled várna ötletet' },
     news: { happened: 'Történt velem valami.', want: 'Elmesélem neki.', kind: 'élménybeszámoló', when: 'akkor lenne jó, ha veled történt volna valami, és csak mesélnél' },
+    essay: { happened: 'Van egy kérdés, és két oldala van.', want: 'Érvelek, és a végén döntök.', kind: 'esszé', when: 'akkor lenne jó, ha egy kérdés mindkét oldalát kellene megmutatnod' },
+    article: { happened: 'Egy újság vagy honlap írást keres.', want: 'Kedvet csinálok az olvasónak, és tanácsot adok.', kind: 'cikk', when: 'akkor lenne jó, ha egy újság vagy honlap olvasóinak írnál' },
+    report: { happened: 'Kíváncsiak rá, milyennek láttam valamit.', want: 'Leírom, mit láttam, és javaslok valamit.', kind: 'beszámoló', when: 'akkor lenne jó, ha mások a te leírásod alapján döntenének' },
+    story: { happened: 'Valami elindul, és nem tudni, mi lesz a vége.', want: 'Elmesélem az elejétől a végéig.', kind: 'történet', when: 'akkor lenne jó, ha csak mesélned kellene' },
 };
 
 // vegyes feladatok: [fajta, szöveg, miért ez]; a [ ] közti szavak árulják el a fajtát
@@ -73,6 +77,22 @@ export const MIXED = [
     ['cancel', 'You planned to go cycling with your friend Tom on Sunday, but you [have hurt your knee]. Write to Tom and [suggest another day].', 'Megbeszéltétek, de nem tudsz menni, ezért más napot ajánlasz.'],
     ['advice', 'Your friend Tom [is always tired] and he sleeps only five hours a night. Write to Tom and [tell him what you would do].', 'Neki van gondja, és te mondod meg, mit tennél a helyében.'],
     ['news', 'You spent a week on a farm where everything is recycled. Your friend Tom [wants to hear about it]. Write to Tom and [tell him what you did there].', 'Tom az élményeidre kíváncsi, ezért mesélsz.'],
+    ['essay', 'Some people think [children should not use tablets], [others do not agree]. Write for your teacher and [give your opinion].', 'Két vélemény áll szemben, és neked kell döntened.'],
+    ['essay', 'Is it better to [travel alone or with friends]? Write about [the advantages and disadvantages].', 'Az előnyök és a hátrányok: ez mindig két oldalt jelent.'],
+    ['essay', 'Your class has talked about [living in the country]. Your teacher has asked you to write [arguments for and against].', 'A for and against azt jelenti: mellette és ellene.'],
+    ['essay', '[Should museums be free] for everyone? [Give reasons] for your answer.', 'Egy kérdésre kell érvekkel felelned.'],
+    ['article', '[A travel magazine] is looking for texts about unusual holidays. Write about yours and [make the readers want to go there].', 'Olvasóknak írsz, és kedvet csinálsz nekik.'],
+    ['article', '[A school website] wants texts about healthy food. [Give the readers some advice].', 'Egy honlap olvasóinak írsz, és tanácsot adsz.'],
+    ['article', '[A local newspaper] would like to publish something about your favourite sport. Write a text with [a title that people will notice].', 'Újságba kerül, és a címnek fel kell keltenie a figyelmet.'],
+    ['article', '[An online magazine] is asking its readers: who has changed your life? The best texts [will be published].', 'A publish azt jelenti: megjelentetni. Tehát sokan olvassák majd.'],
+    ['report', 'You tested a new café for your college. Write for the director: say [what you saw] and [what they should change].', 'Leírod, mit láttál, és javasolsz valamit.'],
+    ['report', 'Your boss wants to know [if the new computers work well]. Write down [the facts] and [make a suggestion].', 'Tényeket kérnek és javaslatot, mert dönteni akarnak.'],
+    ['report', 'The city wants to build a cycle path. You have asked people about it. [Describe the results] and [recommend what to do].', 'Eredmények, majd ajánlás: ebből döntenek.'],
+    ['report', 'You visited two sports centres. Your club wants to choose one. [Compare them] and [say which one is better for the club].', 'Mások a te leírásod alapján választanak.'],
+    ['story', 'Your teacher has given you [the first sentence]: “The door was open when I got home.” [Continue it].', 'Egy kezdést kaptál, és te meséled tovább.'],
+    ['story', 'Write about [a day when everything went wrong]. Your text must [end with these words]: “I laughed all the way home.”', 'Meg kell mesélned egy napot, az elejétől a megadott végéig.'],
+    ['story', 'A competition is looking for short texts with the title [“The Lost Ring”]. [Invent the characters and the ending].', 'Szereplőket és befejezést találsz ki, tehát mesélsz.'],
+    ['story', '[One night you heard a strange noise] from the garden. Write down [what happened next].', 'Elindul valami, és te mondod el, mi lett belőle.'],
 ].map(([type, text, why]) => ({ type, text, why }));
 
 // ---------- a tanár négy szövegen mutatja meg mind az öt lépést ----------
@@ -92,6 +112,8 @@ const SHOW = [
 export const DECIDE_TALK = [
     { h: 'Így írunk levelet: öt lépés', spine: [null, 0, 1, 2, 3, 4], say: ['A vizsgán kapsz egy szöveget. Azt, hogy milyen levél kell, sokszor nem mondja meg, neked kell kitalálnod.', 'Először azt nézed meg, kinek írsz. Ebből jön a hangnem és a megszólítás.', 'Másodszor: mi történt?', 'Harmadszor: mit akarsz elérni? Ebből a kettőből derül ki, hogy reklamálsz, segítséget kérsz, vagy valami mást írsz.', 'Negyedszer kiszeded a fontos adatokat: mit, mikor, mennyit.', 'És csak ötödszörre írod meg a levelet. A mondatokat hozzá már tudni fogod.'] },
     ...SHOW.map(({ h, text, facts, say }) => ({ h, say, facts, task: [text.text], from: [] })),
+    { h: 'Ha nem levelet kérnek', heads: ['A feladat ezt kéri', 'Ezt írod'], at: [null, 0, 1, 2, 3], pairs: [['Give arguments for and against', 'essay (esszé)'], ['A magazine is looking for texts', 'article (cikk)'], ['Say what they should change', 'report (beszámoló)'], ['What happened next?', 'story (történet)']],
+        say: ['Nem minden feladat levél. Ha nem egy embernek írsz, akkor nincs megszólítás, hanem cím van.', 'Két oldalt kell megmutatnod, és a végén döntened? Az esszé.', 'Egy újság vagy honlap keres írást az olvasóinak? Az cikk.', 'Le kell írnod, mit láttál, és javasolnod kell valamit? Az beszámoló.', 'Ha pedig mesélned kell, mi történt, az történet.'] },
     { h: 'Szavak, amelyek elárulják', spine: [2, 2], say: ['Sokszor egyetlen szó elárulja a fajtát. A {complain} panaszkodást jelent, az {apologise} bocsánatkérést, az {apply} jelentkezést, az {enquire} érdeklődést.', 'Ha ilyet látsz, húzd alá! Ha nincs ilyen, a második és a harmadik kérdés akkor is megmondja.'] },
     { h: 'Most te jössz', spine: [null, null], say: ['Vegyes szövegeket kapsz, és te fejted meg őket. Levelet még nem kell írnod.', 'Nem sietek, megvárlak. Ha elvéted, megmutatom, mi árulta volna el.'] },
 ];

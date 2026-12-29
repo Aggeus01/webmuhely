@@ -1,6 +1,7 @@
 // Az összerakás lépés kérdései és tipikus rossz válaszai alapmondatonként. A rossz választ a jó mondatból képezzük:
 // SLIPS: alapmondat -> [[mit cserélünk, mire, miért nem jó]…]; így egy szabály minden levélfajtában ugyanúgy működik.
 import { plain } from './sentences.js';
+import { GENRE_QUESTIONS, GENRE_SLIPS, GENRE_TITLES } from './genres/slips.js';
 
 const ORDER = 'A kérdés már a mondat elején megtörtént. Utána sima szórend jön, do és does nélkül.';
 const MADE = /^I had (.+?) (checked|cleaned)/;
@@ -9,7 +10,7 @@ export const QUESTIONS = {
     conn: 'Mivel kezdem?', notice: 'Mit vettem észre?', checked: 'Kivel nézettem meg?', solved: 'Mit kérek, és mikorra?', still: 'Mit tettem már, és mi tart még most is?', told: 'Mit mondtak nekem?', comp: 'Milyen volt a többihez képest?',
     cond3: 'Mit tettem volna, ha tudom?', wonder: 'Hogyan kérek udvariasan?', cond2: 'Pontosan mit szeretnék?', look: 'Mi az utolsó mondat?', grat: 'Hogyan köszönöm meg?', thanks: 'Mivel kezdem?',
     like: 'Mit szeretnék?', group: 'Hányan leszünk?', interest: 'Miért érdekel?', tried: 'Mit próbáltam?', feel: 'Mit érzek, és miért?', sup: 'Hogyan mondom, hogy ez volt a legjobb?',
-    tell: 'Hogyan kérdezek udvariasan?', possible: 'Hogyan kérdezem meg, hogy lehet-e?', way: 'Mire a legjobb?', used: 'Mi változott meg régen óta?', ifwere: 'Mit tennék a helyében?', whydont: 'Hogyan javasolok valamit?', cant: 'Hogyan mondom le?',
+    tell: 'Hogyan kérdezek udvariasan?', possible: 'Hogyan kérdezem meg, hogy lehet-e?', way: 'Mire a legjobb?', used: 'Mi változott meg régen óta?', ifwere: 'Mit tennék a helyében?', whydont: 'Hogyan javasolok valamit?', cant: 'Hogyan mondom le?', ...GENRE_QUESTIONS,
 };
 
 const SLIPS = {
@@ -31,7 +32,8 @@ const SLIPS = {
     interest: [[/interested/, 'interesting', 'Ez azt jelenti: érdekes vagyok. Téged érdekel, ezért -ed.'], [/ in /, ' for ', 'Az angol úgy mondja: érdekelve vagyok valamiben. Ezért in.']],
     tried: [[/ tried to /, ' tried ', 'Két ige áll egymás mellett, ezért kell közéjük a to.'], [/, but /, ', because ', 'A because okot mond: mert. Itt fordulat van: próbáltam, de nem sikerült. Az but.']],
     feel: [[/ because /, ' why ', 'A why kérdez: miért? Te az okot mondod: because.'], [/ very /, ' much ', 'Melléknév elé very kell. A much a mennyiséghez tartozik.']],
-    sup: [[/the best/, 'best', 'A legjobbból csak egy van, ezért kell elé a the.'], [/the best/, 'the most good', 'A good rendhagyó: good, better, best.']],
+    sup: [[/the best/, 'best', 'A legjobbból csak egy van, ezért kell elé a the.'], [/the best/, 'the most good', 'A good rendhagyó: good, better, best.'],
+        [/the longest/, 'longest', 'A leghosszabból csak egy van, ezért kell elé a the.'], [/the longest/, 'the most long', 'Rövid szó végére -est kerül. A most csak a hosszú szavak elé kell.']],
     tell: [[/tell me/, 'say me', 'Ha ott van, kinek, akkor tell kell, nem say.'], [/how much the rooms cost/, 'how much do the rooms cost', ORDER], [/how long a (\w+) is/, 'how long is a $1', ORDER], [/how much the food costs/, 'how much does the food cost', ORDER], [/what the working hours are/, 'what are the working hours', ORDER], [/when your train arrives/, 'when does your train arrive', ORDER]],
     possible: [[/^Is it/, 'It is', 'Így ez állítás. Kérdésben a két szó helyet cserél: Is it.'], [/possible to/, 'possible', 'Kimaradt a to. Ez kapcsolja hozzá, amit szeretnél.']],
     way: [[/the best way/, 'best way', 'A legjobbból csak egy van, ezért kell elé a the.'], [/way to /, 'way ', 'Kimaradt a to. Ez köti hozzá, mire jó.']],
@@ -39,6 +41,7 @@ const SLIPS = {
     ifwere: [[/I were/, 'I am', 'Nem vagy ő, csak elképzeled. Ezért hátralépsz: were.'], [/I’d/, 'I’ll', 'Az első felében hátraléptél, a másik fele is hátralép: I’d, vagyis I would.']],
     whydont: [[/don’t (we|you)/, '$1 don’t', 'Ez kérdés alakú, ezért előbb a don’t jön, utána az, hogy ki.'], [/^Why don’t (we|you)/, 'Why not $1', 'Ha megmondod, ki csinálja, kell a don’t.']],
     cant: [[/can’t come/, 'can’t to come', 'A can után nincs to, rögtön az ige jön.'], [/ because /, ' so ', 'A so azt jelenti: ezért. Te az okot mondod: because.']],
+    ...GENRE_SLIPS,
 };
 
 const HELLO = {
@@ -57,4 +60,5 @@ const wrongOf = ([id, en]) => {
     return SLIPS[id].filter(([find]) => find.test(good)).slice(0, 2).map(([find, to, why]) => [good.replace(find, to), why]);
 };
 // a levél összerakása soronként: [kérdés, [[rossz válasz, miért]…]]
-export const buildOf = (type) => [['Hogyan szólítom meg?', HELLO[type.who]], ...type.lines.map(l => [QUESTIONS[l[0]], wrongOf(l)]), ['Hogyan köszönök el?', BYE[type.who]]];
+const TITLE = (type) => [['Dear Sir or Madam,', 'Ez nem levél, ezért nincs megszólítás. Cím kell.'], [GENRE_TITLES[type.who], 'Ebből nem derül ki, miről szól. A cím a témát mutatja meg.']];
+export const buildOf = (type) => (GENRE_TITLES[type.who] ? [['Milyen cím illik rá?', TITLE(type)], ...type.lines.map(l => [QUESTIONS[l[0]], wrongOf(l)])] : [['Hogyan szólítom meg?', HELLO[type.who]], ...type.lines.map(l => [QUESTIONS[l[0]], wrongOf(l)]), ['Hogyan köszönök el?', BYE[type.who]]]);
