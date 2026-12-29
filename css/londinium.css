@@ -74,7 +74,7 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
     .lp-nav .dropdown-menu { padding: 0 0 14px; }
     .lp-nav .dropdown-item { font-size: 17px; min-height: 44px; }
     .lp-nav .dropdown-item small { font-size: 14px; }
-    body:has(#lp_menu.show) #ai_btn { display: none; }
+    body:has(#lp_menu.show) #help_menu #ai_btn { display: none; }
     .lp-mega-name { display: none; }
     .lp-mega-in { display: flex; flex-direction: column-reverse; }
     .lp-mega-foot { display: block; padding: 10px 0; font-weight: 600; }
@@ -201,9 +201,8 @@ body { padding-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .lp-nav *, .lp-nav::after { animation: none !important; transition: none !important; } }
 .lp-page h1 { color: var(--ink-2); font-weight: 800; font-style: italic; }
 .btn-dark, .btn-secondary, .btn-outline-secondary.active, .btn-check:checked + .btn-outline-secondary { --bs-btn-bg: var(--ink-2); --bs-btn-border-color: var(--ink-2); --bs-btn-hover-bg: var(--red-dark); --bs-btn-hover-border-color: var(--red-dark); --bs-btn-active-bg: var(--ink-2); --bs-btn-active-border-color: var(--ink-2); --bs-btn-disabled-bg: var(--ink-2); --bs-btn-disabled-border-color: var(--ink-2); }
-#ai_btn { border: 2px solid #fff; }
 .lp-st .progress-bar { background: var(--red) !important; }
-body.mt-on #ai_btn { display: none; }
+body.mt-on #help_menu #ai_btn { display: none; }
 .lp-banner:not(.demo) { background: var(--tint); border-color: #e6cdd3; color: var(--ink-2); }
 
 /* halvany londoni hatter a belepes utani oldalakon: utca emeletes busszal vagy metroalagut (js/app.js Backdrop) */
