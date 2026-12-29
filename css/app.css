@@ -274,6 +274,29 @@ table.lp-table th { background: var(--ink-2); color: #fff; font-weight: 600; }
 .lp-pl-start .lp-pl-opt b { display: block; }
 .lp-pl-opt small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
 .lp-pl-q { font-size: 20px; font-weight: 600; margin: 6px 0 14px; }
+.lp-pl { max-width: 760px; }
+.lp-pl-steps { padding-left: 20px; margin-bottom: 12px; }
+a.lp-pl-alt { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: inherit; text-decoration: none; border: 1px solid var(--ink-2); }
+a.lp-pl-alt:hover { border-color: var(--red); }
+.lp-pl-alt b { font-size: 18px; }
+.lp-pl-alt small { display: block; color: var(--muted); font-size: 14px; }
+.lp-pl summary { cursor: pointer; font-weight: 700; }
+.lp-pl-levels { list-style: none; margin: 0 0 10px; padding: 0; }
+.lp-pl-levels li { display: flex; gap: 12px; align-items: baseline; padding: 8px; border-top: 1px solid var(--line); }
+.lp-pl-levels li.now { background: var(--tint); font-weight: 600; }
+.lp-pl-prog { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; }
+/* haladas a szinten: a profilhoz kotott szintfelmeresbol */
+.lp-lv-bar { flex: 1; display: block; height: 8px; min-width: 60px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.lp-lv-bar i { display: block; height: 100%; background: var(--red); }
+#lp_lv_strip { display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 10px auto 0; padding: 5px 14px; border: 1px solid var(--line); border-radius: 20px; background: #fff; color: var(--ink); font-size: 14px; text-decoration: none; }
+@media (max-width: 560px) { #lp_lv_strip { margin: 8px 12px 0; } }
+#lp_lv_strip:hover { border-color: var(--red); }
+.lp-lv-line { display: flex; width: 240px; align-items: center; gap: 12px; max-width: 340px; margin-top: 8px; color: inherit; font-size: 14px; text-decoration: none; }
+.lp-lv-test { margin-top: 10px; font-weight: 700; }
+.lp-pl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 2px; min-height: 48px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+.lp-pl-row:hover b { color: var(--red); }
+.lp-pl-row small { display: block; color: var(--muted); }
+.lp-pl-row i { color: var(--muted); font-size: 13px; }
 .lp-pl-level { font-size: 34px; font-weight: 700; margin-top: 4px; }
 .lp-pl-level .lp-level { font-size: 26px; padding: 4px 12px; vertical-align: middle; }
 /* beszedgyakorlo */

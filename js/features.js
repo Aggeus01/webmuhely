@@ -35,7 +35,7 @@ export const FEATURES = [
     { id: 'editor', label: 'Szerkesztő', icon: 'fa-pen-to-square', href: '#/editor', paths: ['/editor'], roles: ['teacher', 'admin'], desc: 'új anyag felvétele a diákoknak' },
     { id: 'teacher', label: 'Tanári', icon: 'fa-chalkboard-user', href: '#/teacher', paths: ['/teacher'], roles: ['teacher', 'admin'], desc: 'a diákjaid és az eredményeik' },
     { id: 'bank', label: 'Közös feladatbank (AI-val új anyag kérése)', icon: 'fa-layer-group', href: '#/bank/reading', paths: ['/bank'], menu: false },
-    { id: 'placement', label: 'Szintfelmérő', icon: 'fa-gauge-high', href: '#/placement', paths: ['/placement'], menu: false, desc: 'megméri, melyik szinten tartasz' },
+    { id: 'placement', label: 'Szintfelmérő', icon: 'fa-gauge-high', href: '#/placement', paths: ['/placement'], menu: false, desc: '3 perc: mi a szinted, mivel kezdj, mit nézz át' },
     { id: 'journal', label: 'Napló', icon: 'fa-feather-pointed', href: '#/journal', paths: ['/journal'], desc: 'minden nap pár mondat angolul, AI-javítással' },
     { id: 'photo', label: 'Fotóból szókártya', icon: 'fa-camera', href: '#/photo', paths: ['/photo'], menu: false, desc: 'fotózz le egy táblát, és az AI kigyűjti a szavakat' },
     { id: 'stress', label: 'Vizsgastressz-tréner', icon: 'fa-heart-pulse', href: '#/stress', paths: ['/stress'], menu: false, desc: 'feladatok időre, háttérzajban' },
@@ -94,7 +94,7 @@ export const MENU_GROUPS = [
         { items: ['cup', 'runner', 'blocks', 'escape', 'letters', 'reels', 'duel', 'teach'] },
     ] },
     { id: 'exam', label: 'Vizsga', icon: 'fa-award', sections: [
-        { items: ['solo', 'exams', 'sim', 'oral', 'selfpack', 'essay', 'predict', 'stress', 'placement'] },
+        { items: ['solo', 'exams', 'sim', 'oral', 'selfpack', 'essay', 'predict', 'stress'] },
     ], foot: 'plus' },
     { id: 'lessons', label: 'Órák', icon: 'fa-chalkboard', sections: [
         { items: ['homework', 'booking', 'teacher', 'editor'] },

@@ -22,6 +22,7 @@ export async function eqState() {
     return st;
 }
 const Done = (st, e) => (st[e.id] || 0) >= e.goal;
+export const eqDone = Done;
 
 // ---------- idovonal: hol van a cselekves hozzam kepest ----------
 const X = { past: 120, pres: 300, will: 480 };
