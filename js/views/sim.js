@@ -260,7 +260,7 @@ function Result(main, exam, run) {
     sc.pending = [...sc.pending, ...sc.missing];
     const { total: PASS, min: SKILL_MIN } = passRule(exam);
     const pass = isPass(exam, sc) && !sc.pending.length && !st.help;
-    SaveScore(exam, st).then(() => SaveRun(run));
+    SaveScore(exam, st); SaveRun(run);
     const mins = Math.round((Date.now() - st.started) / 60000);
     const forced = Object.values(run.blocks || {}).filter(b => b.forced).length;
     main.innerHTML = `<div class="lp-page"><div style="max-width:820px;margin:0 auto">${st.help ? HELP_HTML : st.repeat ? REPEAT_HTML : ''}<div class="lp-box lp-cert ${pass ? 'pass' : 'fail'}">

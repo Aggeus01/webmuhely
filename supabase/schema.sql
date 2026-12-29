@@ -637,6 +637,7 @@ declare
     tries int := 0;
     u uuid := auth.uid();
     before boolean := false;
+    same boolean := false;
 begin
     if u is null then raise exception 'Jelentkezz be.'; end if;
     if p_answers is null or jsonb_typeof(p_answers) <> 'object' then p_answers := '{}'::jsonb; end if;
@@ -672,7 +673,9 @@ begin
     -- ket egyszerre erkezo beadasbol is csak az egyik lehet az elso
     perform pg_advisory_xact_lock(hashtext(u::text || p_exam));
     before := exists (select 1 from public.exam_results where user_id = u and exam_id = p_exam);
-    if p_record or not before then
+    -- ugyanaz a beadas ujrakuldve (pl. megszakadt a net a valasz elott): nem uj beadas
+    same := p_record and exists (select 1 from public.exam_results where user_id = u and exam_id = p_exam and counted and answers = p_answers);
+    if (p_record and not same) or not before then
         insert into public.exam_results (user_id, exam_id, score, parts, answers, counted, seen)
         values (u, p_exam, overall, parts, p_answers, p_record and not before, not p_record);
     end if;
@@ -680,7 +683,7 @@ begin
 
     return jsonb_build_object(
         'keys', (select jsonb_object_agg(key, value - 't' - 's') from jsonb_each(k)),
-        'parts', parts, 'score', overall, 'attempts', tries, 'recorded', p_record, 'counted', p_record and not before);
+        'parts', parts, 'score', overall, 'attempts', tries, 'recorded', p_record, 'counted', p_record and (same or not before));
 end $$;
 revoke all on function public.grade_exam(text, jsonb, boolean) from public, anon;
 grant execute on function public.grade_exam(text, jsonb, boolean) to authenticated;
