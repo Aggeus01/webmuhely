@@ -2,7 +2,7 @@
 // Az egesz kep a hang idejebol szamolodik: render(t). Fekvo es allo elrendezes, az atmeretezest magatol koveti.
 import { createTeacher } from './teacher.js';
 import { Shape } from './avatar.js';
-import { SCENES, BW, BH } from './methodboard.js';
+import { SCENES, Cover, COVER_BTN, BW, BH } from './methodboard.js';
 import { CHAPTERS, pieces } from './data/method.js';
 import { METHOD_TIME } from './data/method_time.js';
 import { CONFIG } from './config.js';
@@ -55,7 +55,7 @@ function Back(l, id) {
 
 // poster: allo kep a nyitooldalra, a tanar mosolyog es pislog
 export function createStage(el, { poster = false } = {}) {
-    let tch = null, l = null, scenes = [], ping = null, lastT = 0, live = false, shown = -1;
+    let tch = null, l = null, cover = null, scenes = [], ping = null, lastT = 0, live = false, shown = -1;
     const id = 'ms' + Math.random().toString(36).slice(2, 7);
     const NSV = 'http://www.w3.org/2000/svg';
     function Build() {
@@ -68,6 +68,12 @@ export function createStage(el, { poster = false } = {}) {
         root.setAttribute('transform', `translate(${(l.b.x + (l.b.w - BW * l.b.k) / 2).toFixed(1)} ${(l.b.y + (l.b.h - BH * l.b.k) / 2).toFixed(1)}) scale(${l.b.k})`);
         tch.ext().appendChild(root);
         shown = -1;
+        cover = document.createElementNS(NSV, 'g');
+        root.appendChild(cover);
+        Cover(cover, { name: CONFIG.APP_NAME });
+        // az Inditas gomb a tabla szabadon hagyott helyere kerul (css: .mt-big)
+        const [bx, by] = ToStage(...COVER_BTN);
+        el.parentElement.style.setProperty('--bx', `${(bx / l.W * 100).toFixed(2)}%`); el.parentElement.style.setProperty('--by', `${(by / l.H * 100).toFixed(2)}%`); el.parentElement.style.setProperty('--bp', `${((l.b.y + l.b.h) / l.H * 100).toFixed(2)}%`);
         scenes = SCENES.map((make) => {
             const g = document.createElementNS(NSV, 'g');
             g.setAttribute('opacity', 0);
@@ -98,6 +104,7 @@ export function createStage(el, { poster = false } = {}) {
         if (c && k < 1) { scenes[c - 1].g.setAttribute('opacity', Math.max(0, 1 - k * 2).toFixed(2)); } else if (c) scenes[c - 1].g.setAttribute('opacity', 0);
         scenes[c].g.setAttribute('opacity', c ? Math.max(0, k * 2 - 1).toFixed(2) : 1);
         scenes[c].update(t);
+        cover.setAttribute('opacity', Math.max(0, 1 - t / 0.5).toFixed(2));
         const a = !poster && scenes[c].acts.find(x => t >= x[0] && t < x[1]);
         if (a) {
             const [x, y] = ToStage(a[2], a[3]), far = Math.hypot(x - l.rest + 24, y - (l.ground - 127 * l.scale)) > 175 * l.scale;
