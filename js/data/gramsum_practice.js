@@ -1,6 +1,8 @@
 // Nyelvtan roviden: a vegigvezetes minden resz utan megall, es par feladat jon (az utolso a nehezebb).
 // Igy derul ki, mi megy mar, es mit erdemes ujra megnezni. A kepernyo: views/gramsum_practice.js
 import { hungarian, meaning, tokens } from './equation.js';
+import { mixTasks } from './gramsum_mix.js';
+import { RULE_LINES } from './gramsum_ten.js';
 import { MISTAKE_LINES, mistakeIn, mistakeOf } from './gramsum_mistakes.js';
 import { randomItem, shuffle } from '../util.js';
 
@@ -9,7 +11,7 @@ export const STOP_LINES = [
     '[[b:Most te jössz!]] Itt álljunk meg egy kicsit, és gyakoroljunk! Tipikus hiba, hogy azt hisszük, már értjük. Amikor valaki elmondja, minden könnyűnek tűnik. Aztán jön egy nehezebb feladat, és kiderül, hogy mégsem láttuk át annyira. Semmi baj, ebben is segítek! Megmutatom, mi megy már szépen, és mi nem még.',
     '[[b:Most te jössz!]] Álljunk meg megint, és próbáld ki! Most derül ki, mi megy már szépen.',
 ];
-export const COACH_LINES = [...STOP_LINES, ...MISTAKE_LINES];
+export const COACH_LINES = [...STOP_LINES, ...MISTAKE_LINES, ...RULE_LINES];
 
 const MAX_PART = 5, MAX_PICKS = 3, MAX_WORDS = 11;
 // egy ful reszei nevvel egyutt (kulon is valaszthatok): hany cella utan alljon meg a tanar. A harom idos soroknal harmasaval, a csoportoknal csoportonkent (a hosszut ketteosztva).
@@ -70,4 +72,4 @@ function CellTasks(entries) {
     const [good, ask] = hard.cell.yes, words = Split(good);
     return [...picks, { kind: 'order', key: hard.key, ask, good, words, tiles: shuffle(words), mistake: () => 'order', why: hard.cell.why }];
 }
-export const tasksOf = (tb, entries) => (tb.id === 'ido' ? BuildTasks(entries) : CellTasks(entries));
+export const tasksOf = (tb, entries) => (tb.id === 'ido' ? BuildTasks(entries) : tb.id === 'keveres' ? mixTasks(entries[0].key === tb.list[0].id) : CellTasks(entries));

@@ -1,0 +1,58 @@
+// Keveres ful: tiz felsorolt mondat, mindegyikhez ki kell valasztani a szerkezetet (data/gramsum_ten.js).
+// Az eppen kovetkezo mondat nyitva van, a megoldottak alatt ott az angol mondat.
+import { esc } from '../ui.js';
+import { logActivity } from '../activity.js';
+import { capitalize, readJson, writeJson } from '../util.js';
+import { KINDS, pickTen } from '../data/gramsum_ten.js';
+
+const STORE = 'lp-mixten';     // { weak: { szerkezet: hibak }, seen: [mondatok] }
+const SEEN_MAX = 40;
+
+// explain(szerkezet): a tanar ujra elmondja a szabalyt; review(cella): azt a cellat nezzuk meg ujra
+export function mountTen(box, { rich, explain, review, done }) {
+    let list, now, memo;
+    const Start = () => {
+        memo = { weak: {}, seen: [], ...readJson(STORE) };
+        list = pickTen(memo.weak, memo.seen); now = 0;
+        memo.seen = [...memo.seen, ...list.map(s => s.hu)].slice(-SEEN_MAX);
+        writeJson(STORE, memo);
+        Draw();
+    };
+    const Open = (s) => (s.picked
+        ? `<div class="eq-fb bad" aria-live="polite"><b>Ide ez kell: ${KINDS[s.kind].name}</b><p><b lang="en">${esc(s.en)}</b></p><p>${rich(KINDS[s.kind].rule)}</p><button type="button" class="btn btn-lp" data-t="next">Nézzük a következőt</button></div>`
+        : `<div class="gs-ten-o">${s.options.map(k => `<button type="button" data-kind="${k}">${capitalize(KINDS[k].name)}</button>`).join('')}</div>`);
+    const Mark = (s, k) => (s.picked ? `<i class="fa-solid fa-${s.picked === s.kind ? 'check' : 'xmark'}"></i>` : `${k + 1}.`);
+    const Row = (s, k, more = '') => `<li class="${k === now ? 'now' : ''}"><span>${Mark(s, k)}</span><div><b>${esc(s.hu)}</b>${k < now ? ` <small lang="en">${esc(s.en)}</small>` : ''}${k === now ? Open(s) : ''}</div>${more}</li>`;
+    // a kor vegen csak az elrontott mondatok maradnak, mindegyik mellett a szabalyhoz viszo gomb
+    function Result() {
+        const wrong = list.filter(s => s.picked !== s.kind);
+        const Again = (s) => `<button type="button" class="btn btn-outline-secondary" data-review="${KINDS[s.kind].cell}">${capitalize(KINDS[s.kind].name)}</button>`;
+        return `<div class="gs-ph"><h2>Tízből ${10 - wrong.length} jó</h2></div>
+            ${wrong.length ? `<p class="gs-pn">Ezekből legközelebb többet kapsz. Koppints a nevére, és elmondom újra!</p><ol class="gs-ten">${wrong.map(s => Row(s, 0, Again(s))).join('')}</ol>` : '<p class="eq-ask"><b>Mindet felismerted!</b></p>'}
+            <div class="gs-go gs-even"><button type="button" class="btn gs-on" data-t="start">Új tíz mondat</button><button type="button" class="btn btn-outline-secondary" data-t="done">Kész vagyok</button></div>`;
+    }
+    function Draw() {
+        box.innerHTML = now === list.length ? Result() : `<div class="gs-ph"><h2>Melyik kell hozzá?</h2><span><button type="button" class="btn btn-link" data-t="done">Kihagyom</button></span></div><ol class="gs-ten">${list.map((s, k) => Row(s, k)).join('')}</ol>`;
+        box.querySelector('.now button, .gs-go button')?.focus({ preventScroll: true });
+        box.querySelector('.now')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    const Next = () => { if (++now === list.length) logActivity('grammar', 5); Draw(); };
+    box.onclick = (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        ev.stopPropagation();
+        const { t, kind, review: cell } = b.dataset;
+        if (t === 'done') done();
+        else if (t === 'start') Start();
+        else if (t === 'next') Next();
+        else if (cell) review(cell);
+        else if (kind) {
+            const s = list[now], ok = kind === s.kind;
+            s.picked = kind;
+            memo.weak[s.kind] = Math.max(0, (memo.weak[s.kind] || 0) + (ok ? -1 : 1));
+            writeJson(STORE, memo);
+            if (ok) Next(); else { Draw(); explain(s.kind); }
+        }
+    };
+    Start();
+}

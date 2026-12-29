@@ -10,21 +10,21 @@ import { MISTAKES } from '../data/gramsum_mistakes.js';
 export function mountPractice(box, { tb, entries, results, nameOf, last, only, following, rich, done, next, review, explain, replay }) {
     let tasks, n;
     const Onward = only || (last && !following) ? done : next;
-    const Start = () => { tasks = tasksOf(tb, entries); n = 0; entries.forEach(e => results.delete(e.key)); Ask(); };
+    const Start = () => { tasks = tasksOf(tb, entries); n = 0; tasks.forEach(t => results.delete(t.key)); Ask(); };
     const Frame = (body, buttons = '') => { box.innerHTML = `<div class="gs-ph"><h2>Most te jössz!</h2>${buttons}</div>${body}`; };
     const AGAIN = '<i class="fa-solid fa-rotate-left me-2"></i>Ezt a részt újra';
     function Ask() {
         const t = tasks[n];
         t.got = [];
         Frame(`<p class="gs-pn">${n + 1}. feladat, összesen ${tasks.length}${t.kind === 'order' ? ', ez már nehezebb' : ''}</p>
-            <p class="eq-ask">${t.kind === 'order' ? 'Rakd össze angolul:' : 'Melyik a helyes?'}<b>${esc(t.ask)}</b></p><div class="eq-a"></div><div class="eq-fb" aria-live="polite"></div>`,
+            <p class="eq-ask">${t.label || (t.kind === 'order' ? 'Rakd össze angolul:' : 'Melyik a helyes?')}<b${t.askLang ? ` lang="${t.askLang}"` : ''}>${esc(t.ask)}</b></p>${t.help ? `<p class="gs-help"><b>Segítség:</b> ${esc(t.help)}</p>` : ''}<div class="eq-a"></div><div class="eq-fb" aria-live="polite"></div>`,
             `<span><button type="button" class="btn btn-link" data-p="replay">${AGAIN}</button><button type="button" class="btn btn-link" data-p="onward">Kihagyom</button></span>`);
         Answers();
     }
     function Answers() {
         const t = tasks[n];
         box.querySelector('.eq-a').innerHTML = t.kind === 'pick'
-            ? `<div class="eq-opts">${t.options.map((o, k) => `<button type="button" lang="en" data-option="${k}">${esc(o)}</button>`).join('')}</div>`
+            ? `<div class="eq-opts">${t.options.map((o, k) => `<button type="button" lang="${t.optionLang || 'en'}" data-option="${k}">${esc(o)}</button>`).join('')}</div>`
             : `<div class="eq-slot">${t.before ? `<span lang="en">${esc(t.before)}</span>` : ''}${t.got.map((k, at) => `<button type="button" lang="en" data-back="${at}">${esc(t.tiles[k])}</button>`).join('')}${t.after ? `<span lang="en">${esc(t.after)}</span>` : ''}</div>
                 <div class="eq-tiles">${t.tiles.map((w, k) => `<button type="button" lang="en" data-tile="${k}" ${t.got.includes(k) ? 'disabled' : ''}>${esc(w)}</button>`).join('')}</div>`;
     }
@@ -35,7 +35,7 @@ export function mountPractice(box, { tb, entries, results, nameOf, last, only, f
         box.querySelector('.eq-tiles')?.remove();
         results.set(t.key, ok && results.get(t.key) !== false);
         fb.className = `eq-fb ${ok ? 'ok' : 'bad'}`;
-        fb.innerHTML = `<b>${ok ? 'Így van!' : 'Még nem. A jó megoldás:'}</b> <b lang="en">${esc(t.good)}</b><p>${rich(mistake ? MISTAKES[mistake][1] : t.why)}</p><div class="b"><button type="button" class="btn btn-lp" data-p="next">${n < tasks.length - 1 ? 'Következő' : 'Lássuk, mi megy már'}</button></div>`;
+        fb.innerHTML = `<b>${ok ? 'Így van!' : 'Még nem. A jó megoldás:'}</b> <b lang="${t.optionLang || 'en'}">${esc(t.good)}</b><p>${rich(mistake ? MISTAKES[mistake][1] : t.why)}</p><div class="b"><button type="button" class="btn btn-lp" data-p="next">${n < tasks.length - 1 ? 'Következő' : 'Lássuk, mi megy már'}</button></div>`;
         if (mistake) explain(mistake);
         fb.querySelector('button').focus({ preventScroll: true });
         fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -43,7 +43,7 @@ export function mountPractice(box, { tb, entries, results, nameOf, last, only, f
     // az utolso megallonal az egesz ful eredmenye latszik, kozben csak az imenti resze
     function Summary() {
         logActivity('grammar', 5);
-        const list = last ? [...results.keys()] : entries.map(e => e.key).filter(k => results.has(k));
+        const list = last ? [...results.keys()] : [...new Set(tasks.map(t => t.key))];
         const good = list.filter(k => results.get(k)), weak = list.filter(k => !results.get(k));
         Frame(`<p class="eq-ask"><b>${weak.length ? 'Jó, hogy megálltunk! Most már látszik, mit nézzünk meg újra.' : 'Ez szépen megy, mehetünk tovább!'}</b></p>
             ${good.length ? `<div class="gs-pl"><b>Ez már megy</b><ul>${good.map(k => `<li><i class="fa-solid fa-check"></i>${esc(nameOf(k))}</li>`).join('')}</ul></div>` : ''}

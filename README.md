@@ -122,7 +122,8 @@ sw.js                    net nélküli működés és értesítések
 | Hang, mikrofon, rajzolt tanár | `voice.js`, `mic.js`, `talk.js`, `teacher.js` |
 | Kifejezések táblája, a tanár végigvezetése rajta | `views/phraseboard.js`, `views/phrasewalk.js`, a szövege: `data/phrases/walk/` |
 | Könnyen összekevert szópárok (to vagy for, say vagy tell…): magyarázat és gyakorlás egy fájlban | `data/pairs/` (új pár felvétele: `index.js`), röviden: `data/gramsum_pairs.js` |
-| Nyelvtan röviden: a 12 igeidő nagy táblája; megállók a végigvezetésben, feladatokkal | `tenseboard.js`; `data/gramsum_practice.js`, `views/gramsum_practice.js` |
+| Nyelvtan röviden: nagy tábla (`tenseboard.js`), megállók feladatokkal | `data/gramsum_practice.js`, `views/gramsum_practice.js`; a hibák magyarázata: `data/gramsum_mistakes.js` |
+| Nyelvtan röviden: szenvedő és műveltetés; Keverés és a tíz mondat | `data/gramsum_voice.js`; `data/gramsum_mix.js`, `data/gramsum_ten.js`, `views/gramsum_ten.js` |
 | AI-könyvek és könyvrajzok | `bookgen.js`, `bookart.js` |
 
 Minden fájl első sorai leírják, mire való.

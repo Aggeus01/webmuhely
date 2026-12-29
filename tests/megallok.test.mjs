@@ -19,7 +19,7 @@ test('minden feladatnak egyetlen jó megoldása van, és kirakható', () => {
     for (const tb of TABLES) {
         const walk = walkOf(tb);
         for (const { from, to } of partsOf(tb, walk)) for (let k = 0; k < 40; k++) for (const t of tasksOf(tb, walk.slice(from, to + 1))) {
-            assert.ok(t.ask && t.why && walk.some(w => w.key === t.key), tb.id);
+            assert.ok(t.ask && t.why && TABLES.some(x => walkOf(x).some(w => w.key === t.key)), tb.id);
             if (t.kind === 'pick') { assert.ok(t.options.length > 1 && new Set(t.options).size === t.options.length); assert.equal(t.options.filter(o => o === t.good).length, 1); }
             else { const left = [...t.tiles]; for (const w of t.words) { const at = left.indexOf(w); assert.ok(at >= 0, `${tb.id}: ${w}`); left.splice(at, 1); } }
         }
@@ -48,4 +48,22 @@ test('a felismert hiba magyarázata a hibára szól', async () => {
         const id = t.kind === 'pick' ? t.mistake(t.options.findIndex(o => o !== t.good)) : t.mistake([...t.tiles].slice(0, t.words.length));
         assert.ok(!id || MISTAKES[id], id);
     } }
+});
+
+test('a tíz mondat mind különböző, és az elrontott szerkezet többször jön', async () => {
+    const { BANK, KINDS, pickTen } = await import('../js/data/gramsum_ten.js');
+    const cells = TABLES.flatMap(walkOf).map(w => w.key);
+    for (const [id, k] of Object.entries(KINDS)) { assert.ok(cells.includes(k.cell), id); assert.ok(BANK[id].length >= 4 && k.rivals.every(r => KINDS[r]), id); }
+    let weakCount = 0;
+    for (let n = 0; n < 200; n++) {
+        const ten = pickTen({ caus: 2 });
+        assert.equal(new Set(ten.map(s => s.hu)).size, 10);
+        for (const s of ten) assert.ok(s.options.length === 3 && s.options.includes(s.kind));
+        weakCount += ten.filter(s => s.kind === 'caus').length;
+    }
+    assert.ok(weakCount > 200);
+});
+test('minden hivatkozott cella létezik', () => {
+    const cells = TABLES.flatMap(walkOf);
+    for (const { key, cell } of cells) assert.ok(!cell.no[0] || cells.some(c => c.key === cell.no[0]), key);
 });
