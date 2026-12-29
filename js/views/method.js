@@ -1,5 +1,5 @@
 // A Londinium modszer bemutatoja (#/method): teljes kepernyos, felmondott eloadas nagy tablaval, belepes nelkul is.
-// A nyitooldalon ugyanez a lejatszo helyben megy (inline): magatol, nemitva mozog, es egy kattintasra hanggal elolrol indul.
+// A nyitooldalon (previewMethod) kicsiben, nemitva, felirattal magatol megy; kattintasra ez a nagy oldal nyilik meg, hanggal, az elejetol.
 // A hang elore elkeszitett fajl, nem a bongeszo felolvasoja; a kep a hang idejet koveti.
 import * as store from '../store.js';
 import { esc } from '../ui.js';
@@ -10,8 +10,8 @@ import { createStage, T, STARTS, DUR, SAID, chapterAt } from '../methodstage.js'
 
 // egy kozos hangelem: a nyitooldal gombja mar a koppintaskor elinditja, kulonben az iPhone nem engedne megszolalni
 let audio = null, armed = false;
-function Sound(preload = 'auto') {
-    if (!audio) { audio = new Audio(); audio.preload = preload; audio.src = METHOD_TIME.file; }
+function Sound() {
+    if (!audio) { audio = new Audio(); audio.preload = 'auto'; audio.src = METHOD_TIME.file; }
     return audio;
 }
 export function armMethod() {
@@ -22,12 +22,10 @@ export function armMethod() {
 }
 const Clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-export async function viewMethod(main) { mountMethod(main); }
-
-export function mountMethod(main, { inline = false } = {}) {
-    const a = Sound(inline ? 'metadata' : 'auto'), user = store.currentUser();
+export async function viewMethod(main) {
+    const a = Sound(), user = store.currentUser();
     const go = user ? ['#/', 'Tovább a kezdőlapra'] : ['#/login', 'Kezdjük! Belépés, regisztráció'];
-    main.innerHTML = `<section class="mt ${inline ? 'mt-in' : ''}" aria-label="A ${esc(CONFIG.APP_NAME)} módszer bemutatása">
+    main.innerHTML = `<section class="mt" aria-label="A ${esc(CONFIG.APP_NAME)} módszer bemutatása">
         <header class="mt-top"><b>A ${esc(CONFIG.APP_NAME)} módszer</b><span class="mt-ch" aria-live="polite"></span>
             <a class="mt-x" href="#/" title="Bezárás" aria-label="Bezárás"><i class="fa-solid fa-xmark"></i></a></header>
         <div class="mt-stage"><div class="mt-svg"></div>
@@ -36,7 +34,6 @@ export function mountMethod(main, { inline = false } = {}) {
                 <a class="btn btn-lp btn-lg" href="${go[0]}">${go[1]}</a><button class="btn btn-outline-light" type="button" data-a="again"><i class="fa-solid fa-rotate-left me-2"></i>Megnézem újra</button><small>A bemutató hangja mesterséges intelligenciával készült.</small></div>
         </div>
         <div class="mt-cap" lang="hu"></div>
-        ${inline ? '<button class="mt-go" type="button"><i class="fa-solid fa-play"></i>Indítás hanggal, az elejétől</button>' : ''}
         <footer class="mt-ctl">
             <button type="button" data-a="play" aria-label="Lejátszás"><i class="fa-solid fa-play"></i></button>
             <div class="mt-bar">${CHAPTERS.map((c, i) => `<button type="button" data-c="${i}" style="flex:${((STARTS[i + 1] ?? DUR) - STARTS[i]).toFixed(1)}" title="${esc(c.title)}" aria-label="${i + 1}. fejezet: ${esc(c.title)}"><i></i></button>`).join('')}</div>
@@ -47,11 +44,8 @@ export function mountMethod(main, { inline = false } = {}) {
     const root = main.querySelector('.mt'), $ = s => root.querySelector(s);
     const stage = createStage($('.mt-svg'));
     const bars = [...root.querySelectorAll('.mt-bar button')], cap = $('.mt-cap'), big = $('.mt-big'), end = $('.mt-end'), playBtn = $('[data-a=play]');
-    if (!inline) document.body.classList.add('mt-on');
+    document.body.classList.add('mt-on');
     let closed = false, playing = false, over = false, wait = 0, t = 0, base = 0, stamp = 0, said = null, ch = -1, sec = -1;
-    // pre: nemitott elozetes a nyitooldalon; csak akkor lep, ha latszik
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let pre = inline, seen = true, tick = 0;
     let capOn = localStorage.getItem('lp_method_cap') !== '0';
 
     // a hang ideje csak lassan frissul: ket frissites kozott az oraval simitjuk
@@ -74,25 +68,19 @@ export function mountMethod(main, { inline = false } = {}) {
     function Ui() {
         playBtn.innerHTML = `<i class="fa-solid fa-${playing ? 'pause' : 'play'}"></i>`;
         playBtn.setAttribute('aria-label', playing ? 'Szünet' : 'Lejátszás');
-        root.classList.toggle('pre', pre);
-        big.hidden = pre || playing || over; big.querySelector('span').textContent = t > 0.5 ? 'Folytatás' : 'Indítás';
+        big.hidden = playing || over; big.querySelector('span').textContent = t > 0.5 ? 'Folytatás' : 'Indítás';
         end.hidden = !over;
         root.classList.toggle('cap-off', !capOn);
         $('[data-a=cap]').classList.toggle('on', capOn);
-        stage.play(playing || (pre && !still));
+        stage.play(playing);
     }
     function Loop() {
         if (!root.isConnected) return Close();
         if (playing) { t = Math.min(DUR, Now()); Draw(); }
-        else if (pre && !still) {
-            const n = performance.now();
-            if (seen && tick) { t += Math.min(0.1, (n - tick) / 1000); if (t >= DUR) t = 0; Draw(); }
-            tick = n;
-        }
         requestAnimationFrame(Loop);
     }
     async function Play() {
-        if (over || pre) { over = false; pre = false; t = 0; root.classList.remove('pre'); }
+        if (over) { over = false; t = 0; }
         if (Math.abs(a.currentTime - t) > 0.3) a.currentTime = t;
         big.hidden = true; end.hidden = true;
         clearTimeout(wait); wait = setTimeout(() => { cap.innerHTML = '<span>Töltődik a hang…</span>'; said = null; }, 500);
@@ -106,7 +94,7 @@ export function mountMethod(main, { inline = false } = {}) {
         base = a.currentTime; stamp = performance.now(); playing = true; Ui();
     }
     function Pause() { t = Now(); playing = false; a.pause(); Ui(); }
-    function Seek(to) { t = Math.max(0, Math.min(DUR - 0.05, to)); over = false; pre = false; a.currentTime = t; base = t; stamp = performance.now(); Draw(); if (playing) Ui(); else Play(); }
+    function Seek(to) { t = Math.max(0, Math.min(DUR - 0.05, to)); over = false; a.currentTime = t; base = t; stamp = performance.now(); Draw(); if (playing) Ui(); else Play(); }
     const Toggle = () => (playing ? Pause() : Play());
     const Ended = () => { t = DUR; playing = false; over = true; Draw(); Ui(); };
     // ha a rendszer allitja meg (hivas, masik app), a kep is alljon meg
@@ -120,30 +108,53 @@ export function mountMethod(main, { inline = false } = {}) {
     const Hidden = () => { if (document.hidden && playing) Pause(); };
     function Close() {
         if (closed) return;
-        closed = true; io?.disconnect(); clearTimeout(wait); playing = false; armed = false; a.pause(); stage.destroy();
+        closed = true; clearTimeout(wait); playing = false; armed = false; a.pause(); stage.destroy();
         document.body.classList.remove('mt-on');
         document.removeEventListener('keydown', Keys); document.removeEventListener('visibilitychange', Hidden); window.removeEventListener('hashchange', Close);
         a.removeEventListener('ended', Ended); a.removeEventListener('pause', Paused);
         if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     }
-    const io = inline ? new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }) : null;
-    io?.observe(root);
-    if (!inline) document.addEventListener('keydown', Keys); document.addEventListener('visibilitychange', Hidden); window.addEventListener('hashchange', Close);
+    document.addEventListener('keydown', Keys); document.addEventListener('visibilitychange', Hidden); window.addEventListener('hashchange', Close);
     a.addEventListener('ended', Ended); a.addEventListener('pause', Paused);
 
-    playBtn.addEventListener('click', Toggle); big.addEventListener('click', Play); root.querySelector('.mt-go')?.addEventListener('click', Play);
+    playBtn.addEventListener('click', Toggle); big.addEventListener('click', Play);
     $('.mt-svg').addEventListener('click', Toggle);
     $('[data-a=again]').addEventListener('click', Play);
     $('[data-a=cap]').addEventListener('click', () => { capOn = !capOn; localStorage.setItem('lp_method_cap', capOn ? '1' : '0'); Ui(); Draw(); });
     const full = $('[data-a=full]');
-    if (!root.requestFullscreen) { if (inline) full.addEventListener('click', () => { location.hash = '#/method'; }); else full.remove(); }
+    if (!root.requestFullscreen) full.remove();
     else full.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()).catch(() => {}));
     bars.forEach((b, i) => b.addEventListener('click', (e) => {
         const r = b.getBoundingClientRect(), e1 = STARTS[i + 1] ?? DUR;
         // egerrel a sav barmely pontjara, billentyuvel a fejezet elejere
         Seek(e.detail ? STARTS[i] + (e1 - STARTS[i]) * (e.clientX - r.left) / r.width * (matchMedia('(pointer:coarse)').matches ? 0 : 1) : STARTS[i]);
     }));
-    if (pre) t = T('c4') + 0.6;    // az elozetes nem ures tablaval indul
     Draw(); Ui(); requestAnimationFrame(Loop);
-    if (armed && !inline) Play();
+    if (armed) Play();
+}
+
+// kicsi, nemitott elozetes a nyitooldal plakatjan; az egesz kep egy gomb
+export function previewMethod(box) {
+    box.innerHTML = `<a class="mt-in" href="#/method" aria-label="A ${esc(CONFIG.APP_NAME)} módszer bemutatásának indítása nagyban, hanggal">
+        <span class="mt-stage"><span class="mt-svg"></span><span class="mt-cap" lang="hu" aria-hidden="true"></span></span>
+        <span class="mt-go"><i class="fa-solid fa-play"></i>Nézd meg a módszert!</span></a>`;
+    const root = box.firstElementChild, cap = root.querySelector('.mt-cap');
+    const stage = createStage(root.querySelector('.mt-svg'));
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let t = T('c4') + 0.6, last = 0, said = null;    // nem ures tablaval indul
+    const Draw = () => {
+        stage.render(t);
+        const s = SAID.filter(p => t >= p.t0 - 0.05).pop(), live = s && t < s.t1 + 0.9 ? s : null;
+        if (live !== said) { said = live; cap.innerHTML = live ? `<span class="${live.lang}">${esc(live.text)}</span>` : ''; }
+    };
+    const Loop = (n) => {
+        if (!root.isConnected) { stage.destroy(); return; }
+        if (last) { t += Math.min(0.1, (n - last) / 1000); if (t >= DUR) t = 0; Draw(); }
+        last = n;
+        requestAnimationFrame(Loop);
+    };
+    // a hangnak mar a koppintaskor el kell indulnia, kulonben az iPhone nem engedi
+    root.addEventListener('click', armMethod);
+    Draw();
+    if (!still) { stage.play(true); requestAnimationFrame(Loop); }
 }

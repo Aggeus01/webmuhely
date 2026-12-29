@@ -36,16 +36,11 @@ body.mt-on { overflow: hidden; }
 @media (max-width: 600px) { .mt-cap { font-size: 18px; min-height: 66px; } .mt-ctl { padding-left: 6px; padding-right: 6px; gap: 2px; } }
 @media (max-height: 460px) { .mt-cap { min-height: 34px; font-size: 16px; padding: 2px 14px; } .mt-top { padding-top: 0; padding-bottom: 0; } .mt-ctl { padding-bottom: 0; } }
 
-/* helyben, a nyitooldal plakatjan */
-.mt-in { position: relative; inset: auto; z-index: auto; height: 100%; border-radius: 10px; overflow: hidden; }
-.mt-in .mt-top { display: none; }
-.mt-in .mt-cap { position: absolute; left: 0; right: 0; bottom: var(--bar); min-height: 0; padding: 4px 10px; font-size: max(14px, 1.15 * var(--u, 14px)); pointer-events: none; }
+/* kicsiben, a nyitooldal plakatjan */
+.mt-in { display: flex; flex-direction: column; height: 100%; border-radius: 10px; overflow: hidden; background: #14181c; color: #fff; text-decoration: none; }
+.mt-in .mt-stage, .mt-in .mt-svg { display: block; }
+.mt-in .mt-cap { position: absolute; left: 0; right: 0; bottom: 0; min-height: 0; padding: 4px 10px; font-size: max(14px, 1.15 * var(--u, 14px)); }
 .mt-in .mt-cap span { background: rgba(15, 18, 21, .86); border-radius: 6px; padding: 3px 12px; }
-.mt-in .mt-ctl, .mt-go { height: var(--bar); padding: 0 6px; flex: none; }
-.mt-in .mt-ctl > button { height: 100%; width: max(38px, 2.6 * var(--u, 14px)); font-size: max(16px, 1.1 * var(--u, 14px)); } .mt-in .mt-time { font-size: max(13px, .9 * var(--u, 14px)); } .mt-in .mt-bar button { height: 100%; }
-.mt-go { border: 0; width: 100%; background: var(--red); color: #fff; font-weight: 700; font-size: max(16px, 1.35 * var(--u, 14px)); display: none; align-items: center; justify-content: center; gap: 12px; }
-.mt-go:hover { background: var(--red-dark); }
-.mt-in.pre .mt-go { display: flex; } .mt-in.pre .mt-ctl { display: none; }
-.mt-in .mt-big { font-size: 17px; padding: 11px 22px; }
-.mt-in .mt-end { gap: 8px; padding: 10px; } .mt-in .mt-end h2 { font-size: 22px; } .mt-in .mt-end p { margin: 0; font-size: 15px; } .mt-in .mt-end .btn { font-size: 15px; padding: 7px 16px; } .mt-in .mt-end small { margin: 0; font-size: 12px; }
-.mt-in:fullscreen { border-radius: 0; --u: 18px; }
+.mt-go { flex: none; height: var(--bar, 44px); background: #d3142f; color: #fff; font-weight: 700; font-size: max(17px, 1.45 * var(--u, 14px)); display: flex; align-items: center; justify-content: center; gap: 12px; }
+.mt-in:hover .mt-go { background: #b01028; }
+.mt-in:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }

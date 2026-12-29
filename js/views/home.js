@@ -94,7 +94,7 @@ export async function viewHome(main) {
         // a kep es a hang csak itt toltodik be, a belepett diakot nem lassitja
         import('./method.js').then(me => {
             const box = document.getElementById('lp_film');
-            if (box) me.mountMethod(box, { inline: true });
+            if (box) me.previewMethod(box);
         }).catch(e => console.error(e));
         return;
     }
