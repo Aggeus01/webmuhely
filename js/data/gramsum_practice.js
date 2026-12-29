@@ -3,6 +3,7 @@
 import { hungarian, meaning, tokens } from './equation.js';
 import { mixTasks } from './gramsum_mix.js';
 import { RULE_LINES } from './gramsum_ten.js';
+import { threeTask } from './gramsum_three.js';
 import { MISTAKE_LINES, mistakeIn, mistakeOf } from './gramsum_mistakes.js';
 import { randomItem, shuffle } from '../util.js';
 
@@ -60,7 +61,8 @@ function BuildTasks(entries) {
     const OtherRows = (s) => shuffle(ROWS.slice(0, row)).slice(0, 2).map(a => ({ ...s, a }));   // csak amit mar vettunk
     const [a, , c] = mixed.map(e => Sentence(e.key)), hard = Sentence(last.key);
     // a "holnap hatra megírják" mellett a sima will is elmegy, ezert ott csak az idok kozul kell valasztani
-    return [Pick(mixed[0], a, OtherTimes(a)), TestPick(mixed[1]), Pick(mixed[2], c, row && mixed[2].key !== 'perf-will' ? OtherRows(c) : OtherTimes(c)), Build(last, hard, [...OtherTimes(hard), ...OtherRows(hard)])];
+    const three = entries.some(e => e.cell.three) ? [threeTask()] : [];
+    return [Pick(mixed[0], a, OtherTimes(a)), TestPick(mixed[1]), ...three, Pick(mixed[2], c, row && mixed[2].key !== 'perf-will' ? OtherRows(c) : OtherTimes(c)), Build(last, hard, [...OtherTimes(hard), ...OtherRows(hard)])];
 }
 // ---------- a tobbi ful: a cellak probamondatai osszekeverve, a vegen egy egesz mondatot kell kirakni ----------
 const Split = (en) => en.replace(/[.!?]+$/, '').split(' ');

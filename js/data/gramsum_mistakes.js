@@ -6,6 +6,7 @@ export const MISTAKES = {
     'will-have': ['will + *have*', 'A {will} után mindig szótári alak áll. Ezért {will have} a jó, akkor is, ha ő csinálja: {She will have.} A {has} és a {had} itt nem jó.'],
     'will-be': ['will + *be*', 'A {will} után mindig szótári alak áll. Ezért {will be} a jó, és nem {am}, {is}, {are} vagy {was}.'],
     'will-verb': ['will + *clean*', 'A {will} után mindig szótári alak áll: {will clean, will write.} Nem kerül a végére se -s, se -ed, se -ing.'],
+    three: ['*was* -ing, *had*, -ed', 'Kérdezd meg: akkor hol tartott a dolog? Éppen folyt: {was cleaning.} Már kész volt: {had cleaned.} Csak utána történt: {cleaned.}'],
     modal: ['would, should + *help*', 'Segédige után mindig szótári alak áll. Ugyanígy van a {will, would, can, could, may, might, must, should} után is.'],
     'have-third': ['have + *cleaned, written*', 'A {have} után a harmadik alak kell: {cleaned, written.} A {had} után is.'],
     'have-been': ['have + *been*', 'A {have} után a harmadik alak kell, és a {be} harmadik alakja {been}.'],

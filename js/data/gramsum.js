@@ -10,6 +10,8 @@
 // A szovegben a {…} resz angol (angol hang mondja, ezert magyar toldalek ne tapadjon hozza).
 // lesson: a reszletes lecke lepese (data/course.js), gram: a szabad gyakorlas temaja (data/gramgen.js), to: mas gyakorlo oldal [cim, felirat, funkcio]
 import { tenseName } from './equation.js';
+import { threeLine } from './gramsum_three.js';
+import { englishName } from './gramsum_names.js';
 import { Act, Be, FromEq, Own } from './gramsum_cells.js';
 import { BUILD_GROUPS } from './gramsum_build.js';
 import { pairGroups } from './gramsum_pairs.js';
@@ -217,13 +219,15 @@ export const sentence = (c) => c.parts.map(p => p.x).join(' ').replace(/ ’/g, 
 const BoardText = (c) => c.board || c.parts.filter(p => p.col !== 'R' || c.tl?.voice === 'caus' || c.to) // a targy csak ott kell, ahol az ige ele kerul
     .map(p => (p.on ? `*${p.x}*` : p.x)).join(' ').replace(/\* \*/g, ' ').replace(/ \*’/g, '*’');
 // a tanar sora: elobb mit cserelek, aztan a dontő kerdes ket aggal es a miert; ugyanaz, ami a lapon is olvashato.
-// big: a nagy tabla (js/tenseboard.js) maga tudja a mondatokat, oda csak jelek mennek: "#" a sor, "?" a kerdes, "+" es "-" a ket ag
-export function talkLine({ cell: c, first }, big = false) {
+// big: a nagy tabla (js/tenseboard.js) maga tudja a mondatokat, oda csak jelek mennek: "#" a sor, "?" a kerdes, "+" es "-" a ket ag, "!" az angol nev
+export function talkLine(entry, big = false) {
+    const { cell: c, first } = entry, name = englishName(entry);
+    const naming = name ? ` [[b:${big ? '!' + name : `*${name}*`}]] Angolul így hívják: {${name}.}` : '';
     const [row, t] = c.no[0].split('-'), other = c.use && (row === 'going' ? OTHER.going.pres : FromEq(Act(row, t)));   // a 12 igeidonel a kis tablara a masik alak is felkerul
     const board = big ? '[[b:#]]' : `${first || c.care ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${BoardText(c)}]]`;
     const note = c.irregular || c.form, aside = note ? ` [[b:${note.board}]] ${note.text}` : '', use = c.use ? ` {${sentence(c)}} ${c.hu}${aside} ${c.use}` : '';
     const care = c.care ? ` [[clr]][[b:${c.care.board}]] ${c.care.text}` : '', Mark = (big_, small) => (big ? `[[b:${big_}]]` : small);
-    return `${board}${c.swap}${use} ${Mark('?', other ? `[[b:${BoardText(other)}]]` : '')}${c.ask} ${Mark('+', '')}Ha igen: {${c.yes[0]}} ${c.yes[1]} ${Mark('-', '')}Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${c.why}${care}`;
+    return `${board}${c.swap}${use} ${Mark('?', other ? `[[b:${BoardText(other)}]]` : '')}${c.ask} ${Mark('+', '')}Ha igen: {${c.yes[0]}} ${c.yes[1]} ${Mark('-', '')}Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${c.why}${care}${naming}${c.three ? ' ' + threeLine(big) : ''}`;
 }
 
 // melyik cella magyarazza el a gyakorlo egy lepeset (data/course.js); '' = a nagy tablan meg nincs rola szo

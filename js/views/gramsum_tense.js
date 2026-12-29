@@ -1,6 +1,8 @@
 // A Nyelvtan roviden oldal (views/gramsum.js) kepernyoelemei: a 12 igeido ket atallithato csereje (mikor, hogyan),
 // es ami minden cellanal ott van: mit cserelek, mikor kell, egy kerdes ket aggal es egy probamondat (choiceHtml).
 import { esc } from '../ui.js';
+import { THREE } from '../data/gramsum_three.js';
+import { THREE_SIZE, threeFrame, threeRow } from '../threeart.js';
 
 const TIMES = [['past', 'mögöttem'], ['pres', 'nálam'], ['will', 'előttem']];
 const VIEWS = [['simple', 'cook', 'megtörténik'], ['cont', 'cooking', 'éppen folyik'], ['perf', 'cooked', 'kész'], ['pc', 'been cooking', 'egy ideje tart']];
@@ -13,6 +15,11 @@ export function dialsHtml(tb, key) {
         + Dial('2. csere: hogyan?', VIEWS.map(([v, word, note]) => [`${v}-${time}`, word, note, v === row]));
 }
 
+// a rajz csak ott latszik, ahol nincs nagy tabla (ott a tanar rajzolja fel)
+const threeHtml = () => `<div class="gs-three"><p class="gs-ask">${esc(THREE.title)}</p><p class="q">${esc(THREE.ask)}</p>
+    <svg viewBox="-4 0 ${THREE_SIZE[0] + 4} ${THREE_SIZE[1]}" aria-hidden="true">${threeFrame()}${THREE.rows.map((r, n) => threeRow(n)).join('')}</svg>
+    <ul>${THREE.rows.map(r => `<li><b lang="en">${esc(r.en)}</b> ${esc(r.hu)}</li>`).join('')}</ul></div>`;
+
 // dials: a ket csere, ha van
 export function choiceHtml(c, Rich, dials = '') {
     const other = c.no[0], no = `<i>${Rich(c.no[1])}</i><b lang="en">${esc(c.no[2])}</b>${esc(c.no[3])}`;
@@ -21,7 +28,7 @@ export function choiceHtml(c, Rich, dials = '') {
     return `<p>${Rich(c.swap)}</p>${Warn(c.irregular || c.form)}${dials}${c.use ? `<p>${Rich(c.use)}</p>` : ''}<p class="gs-ask">${Rich(c.ask)}</p>
         <div class="gs-two"><div><i>igen</i><b lang="en">${esc(c.yes[0])}</b>${esc(c.yes[1])}</div>
             ${other ? `<button type="button" data-key="${other}">${no}</button>` : `<div class="no">${no}</div>`}</div>
-        <p>${why}</p>${Warn(c.care)}`;
+        <p>${why}</p>${Warn(c.care)}${c.three ? threeHtml() : ''}`;
 }
 // n: a cella sorszama, ettol fugg, hogy a jo valasz elol vagy hatul all
 export function testHtml(c, n) {

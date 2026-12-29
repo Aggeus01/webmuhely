@@ -14,6 +14,7 @@ import { eqById, AXES } from '../data/equation.js';
 import { TOPIC_NAME } from '../data/gramgen.js';
 import { TABLES, VERBS_PAGE, walkOf, talkLine, sentence } from '../data/gramsum.js';
 import { COACH_LINES, STOP_LINES, partsOf } from '../data/gramsum_practice.js';
+import { englishLabel } from '../data/gramsum_names.js';
 import { mistakeNo } from '../data/gramsum_mistakes.js';
 import { RULE_LINES, kindName, ruleNo } from '../data/gramsum_ten.js';
 import { mountPractice } from './gramsum_practice.js';
@@ -97,7 +98,7 @@ export function viewGramsum(main, key) {
         const c = walk[i].cell;
         $('.gs-now').innerHTML = `${c.from ? `<p class="gs-from">Ebből: <b lang="en">${esc(c.from)}</b></p>` : ''}<div class="eq-line">${partsHtml(c.parts, tb.groups ? c.parts.map(p => (p.on ? { ...p, x: '' } : p)) : prev)}</div>
             <p class="eq-hu"><b>${esc(c.hu)}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button></p>${c.tl ? timeline(c.tl) : ''}`;
-        $('.gs-t').innerHTML = `<h3>${esc(capitalize(c.name[0]))}</h3><p class="en" lang="en">${esc(c.name[1])}</p>
+        $('.gs-t').innerHTML = `<h3>${esc(capitalize(c.name[0]))}</h3><p class="en" lang="en">${esc(englishLabel(walk[i]))}</p>
             ${choiceHtml(c, Rich, tb.id === 'ido' ? dialsHtml(tb, walk[i].key) : '')}`;
         $('.gs-x').innerHTML = testHtml(c, i) + Links(c);
         Table(); Controls();
