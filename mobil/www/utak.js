@@ -77,6 +77,7 @@ export const UTAK = [
     { re: /^\/mistakes$/, be: () => import('../../js/views/misc.js'), nev: 'viewMistakes' },
     { re: /^\/placement$/, be: () => import('../../js/views/placement.js'), nev: 'viewPlacement', open: true },
     { re: /^\/start$/, be: () => import('../../js/views/start.js'), nev: 'viewStart' },
+    { re: /^\/quick(?:\/(5|10))?$/, be: () => import('../../js/views/quick.js'), nev: 'viewQuick' },
     { re: /^\/ma$/, be: () => import('../../js/views/today.js'), nev: 'viewNow' },
     { re: /^\/profile$/, be: () => import('../../js/views/misc.js'), nev: 'viewProfile' },
     { re: /^\/ai-jobs$/, be: () => import('../../js/aijobs.js'), nev: 'viewAiJobs' },

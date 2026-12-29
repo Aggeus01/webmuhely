@@ -15,6 +15,7 @@ import { viewGlossary, viewReview } from './views/glossary.js';
 import { viewMistakes, viewProfile } from './views/misc.js';
 import { viewPlacement } from './views/placement.js';
 import { drawLevelStrip } from './placement.js';
+import { viewQuick } from './views/quick.js';
 import { viewStart } from './views/start.js';
 import { viewNow } from './views/today.js';
 import { reminderSync, reminderSignOut } from './reminder.js';
@@ -131,6 +132,7 @@ const ROUTES = [
     { re: /^\/mistakes$/, view: viewMistakes },
     { re: /^\/placement$/, view: viewPlacement, open: true },
     { re: /^\/start$/, view: viewStart },
+    { re: /^\/quick(?:\/(5|10))?$/, view: viewQuick },
     { re: /^\/ma$/, view: viewNow },
     { re: /^\/profile$/, view: viewProfile },
     { re: /^\/ai-jobs$/, view: viewAiJobs },

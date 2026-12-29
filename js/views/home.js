@@ -5,7 +5,7 @@ import { idleBack, idleNotice } from '../idle.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { TYPES } from '../modules.js';
 import { LEVEL_NAMES } from '../data/content.js';
-import { todayHtml, loadPlanCtx, nowCardHtml } from './today.js';
+import { todayHtml, loadPlanCtx, nowCardHtml, quickCardHtml } from './today.js';
 import { renderReminderOffer } from '../reminder.js';
 import { needsStart, activeGoal } from '../goal.js';
 import { featureOn, menuModel } from '../features.js';
@@ -117,6 +117,7 @@ export async function viewHome(main) {
     main.innerHTML = MyHero(user, days, ctx.course, { reportOn: on('report'), testOn: on('placement') }) + `<div class="lp-page">
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs.</div></div>` : ''}
         <div class="lp-now-row">${nowCardHtml(ctx)}${methodOfferHtml()}</div>
+        ${on('quick') ? quickCardHtml() : ''}
         ${soloHomeHtml()}
         ${GamesHtml(user, app, mine)}
         <div id="lp_remind"></div>
