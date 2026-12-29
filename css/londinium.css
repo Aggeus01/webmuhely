@@ -152,10 +152,17 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
 }
 @media (max-width: 767px) { .lp-poster { --tab: 56px; } body:has(.lp-poster) { padding-bottom: 56px; } }
 @media (max-width: 991px) and (min-height: 780px) { .lp-poster-txt > .lp-poster-years { display: block; } }
-@media (max-width: 991px) and (min-height: 900px) { .lp-poster-logo { display: block; } .lp-poster-txt > .lp-poster-list { display: grid; } }
+@media (max-width: 991px) and (min-height: 940px) { .lp-poster-logo { display: block; } .lp-poster-txt > .lp-poster-list { display: grid; } }
 @media (max-width: 991px) and (max-height: 720px) { .lp-poster-txt > .lp-poster-btns { grid-template-columns: 1fr 1fr; } .lp-poster-enter, .lp-poster-enter.alt { display: grid; place-items: center; padding: 6px 8px; font-size: 14.5px; line-height: 1.2; } }
 @media (max-width: 991px) and (max-height: 600px) { .lp-poster-box ul, .lp-poster-box p { display: none; } .lp-poster-box h2 { margin: 0; } }
-@media (min-width: 992px) and (max-width: 1199px) { .lp-poster-box small { display: none; } }
+/* gepen a plakat pontosan egy kepernyo: ha szukul a hely, a video es a negy pont sora zsugorodik, gorgetes nem lehet */
+@media (min-width: 992px) {
+    .lp-poster { height: calc(100dvh - var(--nav-h)); min-height: 480px; }
+    .lp-poster-top { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    .lp-poster-txt { flex: 0 1 auto; min-height: 0; grid-template-rows: auto auto auto auto minmax(0, calc(21.4 * var(--u))); }
+    .lp-poster-txt > .lp-poster-film { height: auto; min-height: 0; }
+}
+@media (min-width: 992px) and (max-width: 1279px) { .lp-poster-box small, .lp-poster-list span { display: none; } }
 @media (min-width: 600px) and (max-width: 991px) { .lp-poster-box ul { grid-template-columns: repeat(3, auto); gap: 14px; align-items: center; } .lp-poster-box li > a { padding: 5px 16px 5px 4px; } }
 @media (min-width: 1200px) { .lp-poster-txt { grid-template-columns: minmax(0, 1fr) calc(40 * var(--u)); } }
 /* gepen a plakat az egesz kepernyo: nincs alatta lablec (a Kapcsolat a fejlecben van) */
