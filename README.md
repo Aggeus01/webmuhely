@@ -111,7 +111,7 @@ Egyszeri beállítás (titkot nem kell felvenni):
 1. SQL Editor: futtasd le a `supabase/emlekezteto.sql` fájlt.
 2. Edge Functions → Deploy a new function → Via Editor: a neve legyen `emlekezteto`, a tartalma a `supabase/functions/emlekezteto/index.ts`. A *Verify JWT* kapcsolót kapcsold KI.
 
-Az üzeneteket az oldal két hétre előre megírja (`js/encourage.js`), és a `user_state` táblában hagyja (`supabase/folytatas.sql`); a szerver onnan küldi, az önálló app a telefonon tárolja.
+Az üzeneteket az oldal egy hónapra előre megírja (`js/encourage.js`), és a `user_state` táblában hagyja (`supabase/folytatas.sql`); a szerver onnan küldi, az önálló app a telefonon tárolja.
 
 Legfeljebb 5 perc múlva magától elindul, és a kezdőlapon megjelenik az ajánlat. A Beállításokban a „Próba most” gomb azonnal küld egy értesítést.
 
