@@ -143,7 +143,7 @@ export function createTenseBoard(el, { walk, parts, tenses, rules }) {
     let stepY = 0, objectX = 0;
     function Derive(text) {
         if (text === 'place') { panel = { ...WHOLE }; clear(); extra.insertAdjacentHTML('beforeend', '<g class="derive"></g>'); return; }
-        if (text.startsWith('be:')) panel = BESIDE;
+        if (text.startsWith('be:')) { panel = BESIDE; Note(''); }     // amit a levezetes ujra kiir, ne alljon ott ketszer
         if (text === 'moves') {
             const from = parts.find(p => current <= p.to).from, wide = rows.slice(from, current + 1).some(r => r.pieces.at(-1).x + widthOf(r.pieces.at(-1).word, r.size) / 2 > MOVES.x - 40);
             panel = { ...(wide ? LOW : MOVES) }; Note(''); extra.insertAdjacentHTML('beforeend', `<g class="derive${wide ? '' : ' keep'}"></g>`); return;
@@ -216,7 +216,7 @@ export function createTenseBoard(el, { walk, parts, tenses, rules }) {
         if (text[0] === '^') { Derive(text.slice(1)); return; }
         if (text[0] === '~') { Poster(text.slice(1), 'erről ismered fel', ', ', 196); return; }
         if (text[0] === '=') { Three(text.slice(1)); return; }
-        if (text.includes('→')) { Note(''); headline = true; Text(text.replace(/\*/g, ''), left, ASK_Y, 40, SOFT); return; }
+        if (text.includes('→')) { Note(''); headline = true; Text(text.replace(/\*/g, ''), left, NOTES_Y[0], 44, NEW); return; }
         if (text !== '#') { clear(); Text(text.replace(/\*/g, ''), left, NOTES_Y[0], 48, NEW); headline = true; return; }
         const row = rows[current], first = row.pieces[0], last = row.pieces.at(-1);
         const start = first.x - widthOf(first.word, row.size) / 2 - 16;
