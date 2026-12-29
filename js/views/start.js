@@ -101,7 +101,7 @@ export async function viewStart(main) {
             <div class="text-center mb-3"><h1 class="lp-st-q mb-1">Kész is vagyunk!</h1>
                 <p class="text-muted mb-0">A célod: <b>${esc(goalText(goal))}</b>${left ? ` · ${left}` : ''}</p></div>
             ${note ? `<div class="lp-tip">${esc(note)}</div>` : ''}
-            ${nowCardHtml(ctx, { goalLine: false, extra: methodOfferHtml() })}
+            <div class="lp-now-row">${nowCardHtml(ctx, { goalLine: false })}${methodOfferHtml()}</div>
             <p class="text-center small text-muted">Ezt a gombot minden nap megtalálod a <a href="#/">Kezdőlapon</a>. Mindig a következő feladatodhoz visz.</p></div>`;
         methodOfferStart();
         window.scrollTo(0, 0);

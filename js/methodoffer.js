@@ -1,10 +1,10 @@
-// A modszer bemutatoja belepve is kint van a kezdolapon: kis kep lejatszogombbal a „Ma ezt csináld” savban.
+// A modszer bemutatoja belepve is kint van a kezdolapon: kis kep lejatszogombbal a „Ma ezt csináld” kartya mellett.
 // Mindig ott marad, mert van, aki csak a regisztracio utan keresi.
 import { CONFIG } from './config.js';
 
 export const methodOfferHtml = () => `<a class="lp-mo" id="lp_method" href="#/method">
         <span class="lp-intro-pic"><div></div><span class="lp-intro-play"><i class="fa-solid fa-play"></i></span></span>
-        <span class="lp-mo-txt"><b>Így működik a ${CONFIG.APP_NAME} módszer</b><span>2 és fél perces bemutató</span></span></a>`;
+        <span class="lp-mo-txt"><b>Így működik a ${CONFIG.APP_NAME} módszer</b><span>2 és fél perces bemutató<span class="lp-mo-more">: így épül fel az angol mondat, lépésről lépésre.</span></span></span></a>`;
 
 // a kep es a hang kulon toltodik, hogy a kezdolap ne varjon ra; a hangot a kattintasban kell elinditani
 export function methodOfferStart() {
