@@ -41,8 +41,9 @@ export const FEATURES = [
     { id: 'photo', label: 'Fotóból szókártya', icon: 'fa-camera', href: '#/photo', paths: ['/photo'], menu: false, desc: 'fotózz le egy táblát, és az AI kigyűjti a szavakat' },
     { id: 'stress', label: 'Vizsgastressz-tréner', icon: 'fa-heart-pulse', href: '#/stress', paths: ['/stress'], menu: false, desc: 'feladatok időre, háttérzajban' },
     { id: 'report', label: 'Heti jelentés', icon: 'fa-chart-line', href: '#/report', paths: ['/report'], menu: false },
+    { id: 'solo', label: 'Felkészülés tanár nélkül', icon: 'fa-route', href: '#/solo', paths: ['/solo'], menu: false, desc: 'szóbeli és levél lépésenként: az AI kérdez, javít, pontoz' },
     { id: 'oral', label: 'AI szóbeli vizsgáztató', icon: 'fa-user-tie', href: '#/oral', paths: ['/oral'], menu: false, desc: 'szóbeli vizsga hanggal, a végén pontszám' },
-    { id: 'essay', label: 'Levél- és esszéjavítás pontszámmal', short: 'Levél- és esszéjavítás', icon: 'fa-file-signature', href: '#/essay', paths: ['/essay'], menu: false, desc: 'pontozás az 5 vizsga hivatalos szempontjai szerint, B1–C1' },
+    { id: 'essay', label: 'Levél- és esszéjavítás pontszámmal', short: 'Levél- és esszéjavítás', icon: 'fa-file-signature', href: '#/essay', paths: ['/essay'], menu: false, desc: 'pontozás az 5 vizsga szempontjai szerint, A1–C1' },
     { id: 'sim', label: 'Vizsganap-szimulátor', icon: 'fa-stopwatch', href: '#/sim', paths: ['/sim'], menu: false, desc: 'a teljes vizsganap, szigorú idővel' },
     { id: 'examfit', label: 'Melyik nyelvvizsga való nekem?', icon: 'fa-signs-post', href: '#/which', paths: ['/which'], menu: false, desc: 'ajánlás az erősségeid alapján, AI-elemzéssel' },
     { id: 'predict', label: 'Mi lesz a jegyem?', icon: 'fa-chart-simple', href: '#/predict', paths: ['/predict'], menu: false, desc: 'hány százalékot érnél el most az igazi vizsgán' },
@@ -95,7 +96,7 @@ export const MENU_GROUPS = [
         { items: ['cup', 'runner', 'blocks', 'escape', 'letters', 'reels', 'duel', 'teach'] },
     ] },
     { id: 'exam', label: 'Vizsga', icon: 'fa-award', sections: [
-        { items: ['examfit', 'exams', 'sim', 'oral', 'selfpack', 'essay', 'predict', 'stress'] },
+        { items: ['solo', 'examfit', 'exams', 'sim', 'oral', 'selfpack', 'essay', 'predict', 'stress'] },
     ], foot: 'plus' },
     { id: 'lessons', label: 'Órák', icon: 'fa-chalkboard', sections: [
         { items: ['homework', 'booking', 'teacher', 'editor'] },

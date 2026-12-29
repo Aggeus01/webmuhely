@@ -647,7 +647,7 @@ body.lp-reels-on #help_menu #ai_btn { display: none; }
 .lp-es-mark.major { background: #ffe3e3; border-bottom-color: #e03131; }
 .lp-es-mark sup { font-size: 9px; font-weight: 700; color: #868e96; margin-left: 1px; }
 .lp-es-mark:focus { outline: 2px solid var(--red); }
-@media print { .lp-es-pop, .navbar, #lp_es_again, #lp_es_use { display: none !important; } }
+@media print { .lp-es-pop, .navbar, #lp_es_again { display: none !important; } }
 
 /* Módosítás gomb és zár (js/modify.js): alapból csak olvasható űrlap */
 .lp-modbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem; margin: -.25rem 0 .6rem; }

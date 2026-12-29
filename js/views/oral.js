@@ -1,6 +1,7 @@
 // AI szobeli vizsgaztato (#/oral): a kivalasztott vizsga szobeli reszeinek pontos menete, hanggal.
 // A vizsgaztato felolvassa a kerdeseit, a jelolt mikrofonba valaszol, az AI reagal es tovabbviszi a feladatot,
-// a vegen a vizsga hivatalos szempontjai szerint pontoz, es megmondja, atmenne-e.
+// a vegen a vizsga szempontjai szerint pontoz, es megmondja, atmenne-e. Egy-egy vizsgaresz kulon is gyakorolhato.
+// A pontozas atiratbol megy: a kiejtest kulon, felvett hangbol nezi (js/hear.js). Korabbi szobelik: #/oral/history.
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
@@ -10,7 +11,11 @@ import { say, stopVoice, voicesReady, castVoices } from '../voice.js';
 import { createAvatar, looksGender } from '../avatar.js';
 import { canDictate, startDictation } from '../mic.js';
 import { levelIndex } from '../modules.js';
-import { ORAL_FORMATS, EXAMINER_NAMES, COLLAB, COMPARE } from '../data/oral.js';
+import { logActivity } from '../activity.js';
+import { activeGoal } from '../goal.js';
+import { mountHear } from '../hear.js';
+import { scoreChart } from '../scorechart.js';
+import { ORAL_FORMATS, EXAMINER_NAMES, oralId, COLLAB, COMPARE } from '../data/oral.js';
 import { TALK_TOPICS, SCENES, ROLEPLAYS, QUICK_QUESTIONS } from '../data/speaking.js';
 
 const FAMILIES = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
@@ -72,31 +77,36 @@ function BuildStage(st, lv, used) {
     return s;
 }
 
-function BuildExam(family, lv) {
+// part: egyetlen vizsgaresz azonositoja (kulon gyakorlas), nelkule a teljes szobeli
+function BuildExam(family, lv, part) {
     const used = new Set();
+    const stages = ORAL_FORMATS[family].stages.filter(s => !part || s.id === part);
     return {
-        family, level: lv, examiner: R(EXAMINER_NAMES),
-        stages: ORAL_FORMATS[family].stages.map(st => BuildStage(st, lv, used)),
+        family, level: lv, examiner: R(EXAMINER_NAMES), part: part ? stages[0].name : '',
+        stages: stages.map(st => BuildStage(st, lv, used)),
     };
 }
 
 // ---------- kezdo kepernyo ----------
-export async function viewOral(main) {
+export async function viewOral(main, tab) {
+    if (tab === 'history') return History(main);
     const user = store.currentUser();
     setAiContext('AI szóbeli vizsgáztató');
-    let fam = localStorage.getItem('lp_oral_fam') || 'ECL';
-    let lv = localStorage.getItem('lp_oral_lv') || (LEVELS.includes(user.level) ? user.level : 'B1');
+    let fam = localStorage.getItem('lp_oral_fam') || activeGoal(user)?.family || 'ECL';
+    let lv = localStorage.getItem('lp_oral_lv') || activeGoal(user)?.level || (LEVELS.includes(user.level) ? user.level : 'B1');
     const res = oralResults();
     const Draw = () => {
         const f = ORAL_FORMATS[fam];
         main.innerHTML = `<div class="lp-page"><div class="lp-box" style="max-width:860px;margin:0 auto">
             <a href="#/plus" class="small"><i class="fa-solid fa-arrow-left me-1"></i>Csak nálunk</a>
             <h2 class="mt-2" style="font-size:24px;font-weight:700"><i class="fa-solid fa-user-tie text-danger me-2"></i>AI szóbeli vizsgáztató</h2>
-            <p class="text-muted">Élethű szóbeli vizsga: a vizsgáztató hangosan kérdez, te a mikrofonba válaszolsz, ő reagál, ahogy egy igazi vizsgáztató. A választott vizsga részei pontos sorrendben jönnek. A végén pontszámot kapsz a vizsga hivatalos szempontjai szerint, és megtudod, átmennél-e.</p>
+            <p class="text-muted">Élethű szóbeli vizsga: a vizsgáztató hangosan kérdez, te a mikrofonba válaszolsz, ő reagál, ahogy egy igazi vizsgáztató. Nem kell hozzá tanár: a végén pontszámot kapsz a vizsga szempontjai szerint, magyarul megkapod a hibáidat és a jobb válaszokat, és megtudod, átmennél-e.</p>
+            ${TabsHtml('')}
+            <div id="lp_or_pend"></div>
             <div class="mb-2"><label class="form-label small mb-1">Vizsga</label><div class="d-flex flex-wrap gap-1">${FAMILIES.map(x => `<button class="btn btn-sm ${x === fam ? 'btn-lp' : 'btn-outline-secondary'}" data-fam="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
             <div class="mb-3"><label class="form-label small mb-1">Szint</label><div class="d-flex flex-wrap gap-1">${LEVELS.map(x => `<button class="btn btn-sm ${x === lv ? 'btn-ink' : 'btn-outline-secondary'}" data-lv="${x}">${x}</button>`).join('')}</div></div>
             <div class="lp-tip"><b>${esc(fam)} ${lv} szóbeli menete.</b> ${esc(f.note)}</div>
-            <ol class="lp-oral-steps">${f.stages.map(s => `<li><b>${esc(s.name)}</b> <span class="small text-muted">· kb. ${s.min} perc${s.scored === false ? ' · nem pontozott' : ''}</span></li>`).join('')}</ol>
+            <ol class="lp-oral-steps">${f.stages.map(s => `<li><b>${esc(s.name)}</b> <span class="small text-muted">· kb. ${s.min} perc${s.scored === false ? ' · nem pontozott' : ` · <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-part="${s.id}">csak ezt gyakorlom</button>`}</span></li>`).join('')}</ol>
             ${res[fam + '|' + lv] ? `<div class="small mb-2"><i class="fa-solid fa-clock-rotate-left me-1"></i>Legutóbbi eredményed itt: <b>${res[fam + '|' + lv].pct}%</b> (${new Date(res[fam + '|' + lv].at).toLocaleDateString('hu-HU')})</div>` : ''}
             <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
                 <label class="form-check"><input class="form-check-input" type="checkbox" id="lp_or_auto" ${localStorage.getItem('lp_oral_auto') !== '0' ? 'checked' : ''}> <span class="form-check-label small">A mikrofon magától induljon a kérdés után</span></label>
@@ -106,8 +116,8 @@ export async function viewOral(main) {
             <div class="lp-or-prev mb-3" id="lp_or_prev">${Object.keys(PERSONAS).map(k => `<div data-pv="${k}" title="${esc(PERSONAS[k].name)}"></div>`).join('')}</div>
             ${canDictate() ? '' : '<div class="lp-tip"><i class="fa-solid fa-triangle-exclamation me-1"></i>Ez a böngésző nem ismeri fel a beszédet. A vizsgát így is végigcsinálhatod gépelve, de az igazi élményhez Chrome vagy Android kell.</div>'}
             ${store.isDemo() ? '<div class="lp-tip">Bemutató módban nincs AI: a vizsgáztató csak az előre megírt kérdéseket teszi fel, pontozás nincs.</div>' : ''}
-            <button class="btn btn-lp btn-lg" id="lp_or_start"><i class="fa-solid fa-microphone-lines me-2"></i>Vizsga indítása</button>
-            <div class="small text-muted mt-3">Tipp: csendes helyen, fülhallgatóval a legjobb. Ha nem érted a kérdést, nyomd meg a „Megismételné?” gombot, ezt az igazi vizsgán is szabad. A pontozás tájékoztató becslés, a hivatalos eredményt csak a vizsgaközpont adja.</div>
+            <button class="btn btn-lp btn-lg" id="lp_or_start"><i class="fa-solid fa-microphone-lines me-2"></i>Teljes szóbeli indítása</button>
+            <div class="small text-muted mt-3">Tipp: csendes helyen, fülhallgatóval a legjobb. Ha nem érted a kérdést, nyomd meg a „Megismételné?” gombot, ezt az igazi vizsgán is szabad. A pontozás abból készül, amit mondtál, a kiejtésedet a vizsga után külön hallgatja meg az AI. Tájékoztató becslés, a hivatalos eredményt csak a vizsgaközpont adja.</div>
         </div></div>`;
         const sel = document.getElementById('lp_or_persona');
         const Mark = () => main.querySelectorAll('[data-pv]').forEach(d => d.firstElementChild && d.firstElementChild.classList.toggle('sel', d.dataset.pv === sel.value));
@@ -124,13 +134,16 @@ export async function viewOral(main) {
         sel.addEventListener('change', Mark); Mark();
         main.querySelectorAll('[data-fam]').forEach(b => b.addEventListener('click', () => { fam = b.dataset.fam; localStorage.setItem('lp_oral_fam', fam); Draw(); }));
         main.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { lv = b.dataset.lv; localStorage.setItem('lp_oral_lv', lv); Draw(); }));
-        document.getElementById('lp_or_start').addEventListener('click', async () => {
+        PendingCard(document.getElementById('lp_or_pend'));
+        const Start = async (part) => {
             localStorage.setItem('lp_oral_auto', document.getElementById('lp_or_auto').checked ? '1' : '0');
             const accent = document.getElementById('lp_or_us').checked ? 'US' : 'GB';
             const persona = document.getElementById('lp_or_persona').value; localStorage.setItem('lp_oral_persona', persona);
             await voicesReady();
-            Run(main, BuildExam(fam, lv), { auto: document.getElementById('lp_or_auto').checked, accent, persona });
-        });
+            Run(main, BuildExam(fam, lv, part), { auto: document.getElementById('lp_or_auto').checked, accent, persona });
+        };
+        document.getElementById('lp_or_start').addEventListener('click', () => Start());
+        main.querySelectorAll('[data-part]').forEach(b => b.addEventListener('click', () => Start(b.dataset.part)));
     };
     Draw();
 }
@@ -156,7 +169,7 @@ function Run(main, exam, opts) {
     const t0 = Date.now(); let stageT0 = Date.now();
     const log = exam.stages.map(() => []); // [{who, text}]
     main.innerHTML = `<div class="lp-page"><div style="max-width:860px;margin:0 auto">
-        <div class="lp-exam-bar"><div class="me-auto"><b>${esc(exam.family)} szóbeli</b> ${levelBadge(exam.level)} <span class="small ms-2">${PERSONAS[persona].icon} Vizsgáztató: ${esc(exam.examiner)}</span></div>
+        <div class="lp-exam-bar"><div class="me-auto"><b>${esc(exam.family)} szóbeli${exam.part ? ': egy rész' : ''}</b> ${levelBadge(exam.level)} <span class="small ms-2">${PERSONAS[persona].icon} Vizsgáztató: ${esc(exam.examiner)}</span></div>
             <span class="lp-clock" id="lp_or_clock">0:00</span><button class="btn btn-sm btn-outline-light" id="lp_or_quit"><i class="fa-solid fa-xmark me-1"></i>Kilépés</button></div>
         <div class="lp-oral-progress" id="lp_or_prog"></div>
         <div id="lp_exam_help">${helped ? HELP_HTML : ''}</div>
@@ -275,23 +288,13 @@ function Run(main, exam, opts) {
         const transcript = exam.stages.map((s, i) => `### ${s.name}${s.scored === false ? ' (warm-up, not marked)' : ''}\nTask: ${s.task}\n` + log[i].map(l => `${l.who === 'student' ? 'CANDIDATE' : 'EXAMINER'}: ${l.text}`).join('\n')).join('\n\n');
         const said = log.flat().filter(l => l.who === 'student').map(l => l.text).join(' ');
         const minutes = Math.round((Date.now() - t0) / 60000);
-        main.innerHTML = `<div class="lp-page"><div style="max-width:860px;margin:0 auto"><div class="lp-box" id="lp_or_res"><i class="fa-solid fa-spinner fa-spin me-1"></i>A vizsgáztató a hivatalos szempontok szerint értékel…</div>
+        main.innerHTML = `<div class="lp-page"><div style="max-width:860px;margin:0 auto"><div class="lp-box" id="lp_or_res"></div>
             <div class="lp-box"><details><summary class="fw-bold">A vizsga teljes átirata</summary><div class="small mt-2" style="white-space:pre-wrap">${esc(transcript)}</div></details></div></div></div>`;
         const box = document.getElementById('lp_or_res');
+        RestartLink(box);
         if (store.isDemo()) { box.innerHTML = 'Bemutató módban nincs AI-pontozás. Az átiratot lent megtalálod.'; return; }
         if (said.split(/\s+/).length < 15) { box.innerHTML = '<b>Túl kevés volt a válasz az értékeléshez.</b> Az igazi vizsgán is a hosszabb, összefüggő válaszok érnek pontot. <a href="#/oral">Próbáld újra</a>'; return; }
-        try {
-            const r = await store.aiCall('oral_score', { exam: exam.family, level: exam.level, transcript });
-            const pct = Math.max(0, Math.min(100, Math.round(r.total_pct)));
-            if (!helped) {
-            const all = oralResults(); all[exam.family + '|' + exam.level] = { pct, pass: !!r.pass, at: new Date().toISOString() }; localStorage.setItem(ORAL_KEY, JSON.stringify(all));
-            try { await store.progressSet(`oral-${exam.family.replace('ó', 'o').toLowerCase()}-${exam.level.toLowerCase()}`, pct); } catch (e) { /* */ }
-            }
-            for (const mk of (r.mistakes || []).slice(0, 10)) { try { await store.mistakeAdd({ category: mk.category || 'beszéd', wrong: mk.wrong, correct: mk.correct, note: mk.explanation_hu }); } catch (e) { /* */ } }
-            if (!helped) try { await store.writingAdd(`oral/${exam.family}/${exam.level}`, transcript.slice(0, 20000), r); } catch (e) { /* */ }
-            box.innerHTML = (helped ? HELP_HTML : '') + OralResultHtml(r, exam, minutes);
-            opts.onDone && opts.onDone({ pct, pass: !!r.pass, r });
-        } catch (e) { box.innerHTML = `<div class="text-danger">${esc(e.message)}</div><div class="small mt-2">Az átiratot lent megtalálod.</div>`; }
+        Grade(box, { family: exam.family, level: exam.level, part: exam.part, transcript, minutes, helped: !!helped, inSim: !!opts.onDone, at: new Date().toISOString() }, opts.onDone);
     }
 
     mic.addEventListener('click', () => { if (dict) dict.stop(); else Listen(); });
@@ -307,18 +310,127 @@ export function CriteriaHtml(criteria) {
         <div class="progress" style="height:8px"><div class="progress-bar ${p >= 60 ? 'bg-success' : p >= 40 ? 'bg-warning' : 'bg-danger'}" style="width:${p}%"></div></div><div class="small text-muted mt-1">${esc(c.comment_hu)}</div></div>`; }).join('')}</div>`;
 }
 
-function OralResultHtml(r, exam, minutes) {
+// ---------- pontozas ----------
+// A befejezett szobeli addig megmarad ezen a keszuleken, amig az AI nem ertekelte: ha megszakad a net vagy elfogy a napi keret, nem vesz el.
+const PEND_KEY = () => 'lp_oral_pending_' + (store.currentUser() || {}).id;
+function Pending() { try { return JSON.parse(localStorage.getItem(PEND_KEY())); } catch (e) { return null; } }
+
+// A kiejtest az atiratbol nem lehet pontozni, ezert kimarad, es az osszeg mindig a latott szempontokbol jon.
+export function fairOral(r) {
+    const criteria = (r.criteria || []).filter(c => c.max > 0 && !/kiejtés|pronunciation/i.test(c.name_hu));
+    const all = criteria.reduce((a, c) => a + c.max, 0);
+    const raw = all ? criteria.reduce((a, c) => a + Math.max(0, Math.min(c.max, c.score)), 0) / all * 100 : Number(r.total_pct) || 0;
+    const pct = Math.max(0, Math.min(100, Math.round(raw)));
+    return { ...r, criteria, total_pct: pct, pass: pct >= 60 };
+}
+
+// Az eredmeny ugyanazon a cimen (#/oral) latszik, ezert az ide mutato link magatol nem csinalna semmit: ujra kirajzoljuk a kezdokepernyot.
+function RestartLink(box) {
+    box.onclick = e => {
+        if (location.hash !== '#/oral' || !e.target.closest('a[href="#/oral"]')) return;
+        e.preventDefault(); stopVoice();
+        viewOral(document.getElementById('lp_main')); window.scrollTo(0, 0);
+    };
+}
+
+async function Grade(box, job, onDone) {
+    RestartLink(box);
+    try { localStorage.setItem(PEND_KEY(), JSON.stringify(job)); } catch (e) { /* tele a tarhely */ }
+    box.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>A vizsgáztató értékel a vizsga szempontjai szerint… (kb. fél perc)';
+    let r;
+    try { r = fairOral(await store.aiCall('oral_score', { exam: job.family, level: job.level, part: job.part, transcript: job.transcript })); }
+    catch (e) {
+        box.innerHTML = `<div class="text-danger">${esc(e.message)}</div><p class="small mt-2 mb-2">A szóbelid nem veszett el: elmentettük ezen a készüléken, és később is értékelheted az AI szóbeli vizsgáztató oldalán.</p>
+            <button type="button" class="btn btn-lp" id="lp_or_retry"><i class="fa-solid fa-rotate-right me-1"></i>Értékelés újra</button>`;
+        box.querySelector('#lp_or_retry').addEventListener('click', () => Grade(box, job, onDone));
+        return;
+    }
+    localStorage.removeItem(PEND_KEY());
+    const pct = r.total_pct, rec = { ...r, exam: job.family, level: job.level, part: job.part || '', minutes: job.minutes };
+    if (!job.helped) {
+        // egy kulon gyakorolt resz nem szamit teljes szobelinek (jegybecsles, haladas)
+        if (job.part) logActivity('speaking', 10);
+        else {
+            const all = oralResults(); all[job.family + '|' + job.level] = { pct, pass: r.pass, at: new Date().toISOString() }; localStorage.setItem(ORAL_KEY, JSON.stringify(all));
+            try { await store.progressSet(oralId(job.family, job.level), pct); } catch (e) { /* */ }
+        }
+        try { await store.writingAdd(`oral/${job.family}/${job.level}`, job.transcript.slice(0, 20000), rec); } catch (e) { toast('Az eredményt nem sikerült elmenteni az eredményeid közé.', 4000); }
+    }
+    for (const mk of (r.mistakes || []).slice(0, 10)) { try { await store.mistakeAdd({ category: mk.category || 'beszéd', wrong: mk.wrong, correct: mk.correct, note: mk.explanation_hu }); } catch (e) { /* */ } }
+    box.innerHTML = (job.helped ? HELP_HTML : '') + OralResultHtml(rec) + (job.inSim ? '' : NextHtml(rec));
+    const hear = box.querySelector('#lp_or_hear');
+    if (hear) mountHear(hear, { target: ReadAloud(rec), level: job.level });
+    onDone && onDone({ pct, pass: r.pass, r });
+}
+
+// meg nem ertekelt szobeli a kezdokepernyon
+function PendingCard(el) {
+    const job = Pending();
+    if (!el || !job) return;
+    el.innerHTML = `<div class="lp-tip"><b>Van egy szóbelid, amit még nem értékelt az AI:</b> ${esc(job.family)} ${esc(job.level)}${job.part ? ', ' + esc(job.part) : ''} (${DateHu(job.at)}).
+        <div class="d-flex flex-wrap gap-2 mt-2"><button type="button" class="btn btn-sm btn-lp" data-p="go">Értékelés most</button><button type="button" class="btn btn-sm btn-light" data-p="del">Törlöm</button></div></div>`;
+    el.querySelector('[data-p="go"]').addEventListener('click', () => { el.innerHTML = '<div class="lp-box"></div>'; Grade(el.firstElementChild, job); });
+    el.querySelector('[data-p="del"]').addEventListener('click', () => { localStorage.removeItem(PEND_KEY()); el.innerHTML = ''; });
+}
+
+// a kiejteshez: a legjobb feljavitott valasz eleje, hogy beleferjen a felvetelbe
+function ReadAloud(r) {
+    const text = String(((r.better_answers || [])[0] || {}).better || '').trim();
+    const words = text.split(/\s+/);
+    if (words.length <= 70) return text;
+    const cut = words.slice(0, 70).join(' '), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+    return end > 60 ? cut.slice(0, end + 1) : cut;
+}
+
+function NextHtml(r) {
+    return `${ReadAloud(r) ? '<h4 class="h6 mt-4"><i class="fa-solid fa-ear-listen text-danger me-1"></i>És a kiejtésed? Olvasd fel a jobb választ, és az AI meghallgatja</h4><div id="lp_or_hear"></div>' : ''}
+        <div class="d-flex flex-wrap gap-2 mt-3"><a class="btn btn-lp" href="#/oral"><i class="fa-solid fa-rotate-left me-1"></i>Új szóbeli</a><a class="btn btn-ink" href="#/errors">A hibáim gyakorlása</a><a class="btn btn-light" href="#/oral/history">Eredményeim</a><a class="btn btn-light" href="#/predict">Mi lesz a jegyem?</a></div>`;
+}
+
+function OralResultHtml(r) {
     const pct = Math.round(r.total_pct);
     return `<div class="lp-result ${r.pass ? 'pass' : 'fail'}" style="border-top-width:0">
         <div class="d-flex flex-wrap align-items-center gap-3"><div class="lp-result-big">${pct}%</div>
-            <div><b>${r.pass ? 'Ez a szóbeli átmenne! 🎉' : 'Ez most még nem lenne meg'}</b>
-            <div class="small text-muted">${esc(exam.family)} ${exam.level} szóbeli · ${minutes} perc · tájékoztató becslés, sikerhatár kb. 60%</div></div></div>
+            <div><b>${r.part ? (r.pass ? 'Ez a rész már megy! 🎉' : 'Ezt a részt még gyakorold') : r.pass ? 'Ez a szóbeli átmenne! 🎉' : 'Ez most még nem lenne meg'}</b>
+            <div class="small text-muted">${esc(r.exam)} ${esc(r.level)} szóbeli${r.part ? ' · ' + esc(r.part) : ''}${r.minutes ? ` · ${r.minutes} perc` : ''} · tájékoztató becslés, sikerhatár kb. 60%, a kiejtés nincs benne</div></div></div>
         <p class="mt-3 mb-1">${esc(r.summary_hu)}</p>
         ${CriteriaHtml(r.criteria)}
         <div class="row g-3 mt-1"><div class="col-md-6"><h4 class="h6 mt-2"><i class="fa-solid fa-thumbs-up text-success me-1"></i>Erősségeid</h4><ul class="small">${(r.strengths_hu || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
             <div class="col-md-6"><h4 class="h6 mt-2"><i class="fa-solid fa-bullseye text-danger me-1"></i>Ezt gyakorold</h4><ul class="small">${(r.improve_hu || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
         ${(r.better_answers || []).length ? `<h4 class="h6 mt-2">Így lett volna még jobb</h4>${r.better_answers.map(b => `<div class="lp-ex"><div class="small text-muted">${esc(b.question)}</div><div class="small"><s>${esc(b.answer)}</s></div><div class="lp-en">${esc(b.better)}</div></div>`).join('')}` : ''}
         ${(r.mistakes || []).length ? `<details class="mt-2"><summary class="small fw-bold">Nyelvi hibák (${r.mistakes.length}) – a Hibaprofilodba is bekerültek</summary>${r.mistakes.map(x => `<div class="lp-fix"><span class="wrong">${esc(x.wrong)}</span> → <span class="right">${esc(x.correct)}</span><span class="cat">${esc(x.category)}</span><div class="small mt-1">${esc(x.explanation_hu)}</div></div>`).join('')}</details>` : ''}
-        <div class="d-flex flex-wrap gap-2 mt-3"><a class="btn btn-lp" href="#/oral"><i class="fa-solid fa-rotate-left me-1"></i>Új szóbeli</a><a class="btn btn-ink" href="#/predict"><i class="fa-solid fa-chart-simple me-1"></i>Mi lesz a jegyem?</a><a class="btn btn-light" href="#/errors">Hibaprofilom</a></div>
     </div>`;
+}
+
+// ---------- korabbi szobelik ----------
+const DateHu = d => new Date(d).toLocaleDateString('hu-HU', { year: 'numeric', month: 'short', day: 'numeric' });
+function TabsHtml(on) {
+    return `<ul class="nav nav-tabs mb-3"><li class="nav-item"><a class="nav-link ${on ? '' : 'active'}" href="#/oral">Új szóbeli</a></li>
+        <li class="nav-item"><a class="nav-link ${on ? 'active' : ''}" href="#/oral/history"><i class="fa-solid fa-chart-line me-1"></i>Eredményeim, fejlődés</a></li></ul>`;
+}
+
+// az ertekelt szobelik idorendben: { id, at, text, r }; a regi bejegyzesekben a vizsga es a szint csak az azonositoban van
+export async function oralHistory(userId) {
+    return (await store.writingList(userId)).filter(w => /^oral\//.test(String(w.module_id)) && w.feedback && w.feedback.criteria)
+        .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))
+        .map(w => { const [, exam, level] = w.module_id.split('/'); return { id: w.id, at: w.created_at, text: w.text, r: { exam, level, ...fairOral(w.feedback) } }; });
+}
+
+async function History(main) {
+    setAiContext('Szóbeli eredményeim');
+    main.innerHTML = '<div class="lp-page"><i class="fa-solid fa-spinner fa-spin"></i></div>';
+    let list = [], failed = false;
+    try { list = await oralHistory(); } catch (e) { failed = true; }
+    main.innerHTML = `<div class="lp-page"><div class="lp-box" style="max-width:860px;margin:0 auto">
+        <h2 style="font-size:24px;font-weight:700"><i class="fa-solid fa-user-tie text-danger me-2"></i>AI szóbeli vizsgáztató</h2>
+        ${TabsHtml('history')}
+        ${failed ? '<p class="text-danger">Az eredményeidet most nem sikerült betölteni. Próbáld újra később.</p>' : list.length ? `
+        ${scoreChart(list.map(x => ({ pct: x.r.total_pct, pass: x.r.pass, title: `${DateHu(x.at)}: ${x.r.total_pct}% (${x.r.exam} ${x.r.level})` })))}
+        ${list.slice().reverse().map(x => `<details class="lp-hist" data-oid="${esc(x.id)}"><summary><b>${x.r.total_pct}%</b> · ${esc(x.r.exam)} ${levelBadge(x.r.level)}${x.r.part ? ' · ' + esc(x.r.part) : ' · teljes szóbeli'} <span class="text-muted small">· ${DateHu(x.at)}</span></summary><div></div></details>`).join('')}`
+        : '<div class="text-center py-3"><p class="mb-2">Még nincs értékelt szóbelid.</p><a class="btn btn-lp" href="#/oral">Az első szóbeli</a></div>'}
+    </div></div>`;
+    main.querySelectorAll('[data-oid]').forEach(d => d.addEventListener('toggle', () => {
+        const box = d.lastElementChild, x = list.find(y => String(y.id) === d.dataset.oid);
+        if (d.open && !box.innerHTML) box.innerHTML = OralResultHtml(x.r) + `<details class="mt-2"><summary class="small fw-bold">Amit mondtál (teljes átirat)</summary><div class="small mt-2" style="white-space:pre-wrap">${esc(x.text)}</div></details>`;
+    }));
 }

@@ -21,6 +21,7 @@ export function kindOf(moduleId) {
     if (id.startsWith('listen-') || id.startsWith('l-') || id.startsWith('lg-') || id.startsWith('lx-')) return 'listening';
     if (id.startsWith('hm-')) return 'hunmistakes';
     if (id.startsWith('esc-')) return 'escape';
+    if (id.startsWith('oral-')) return 'speaking';
     if (id === 'placement') return 'placement';
     const m = moduleById(id);
     return m ? m.type : 'other';

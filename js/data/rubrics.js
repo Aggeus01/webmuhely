@@ -5,7 +5,7 @@
 // Az Origó és a BME részletes javítókulcsa nem nyilvános: a vizsgaleírásaik és a hazai gyakorlat alapján közelítjük (approx: true).
 
 export const WRITING_EXAMS = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
-export const WRITING_LEVELS = ['B1', 'B2', 'C1'];
+export const WRITING_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
 export const WRUBRIC = {
     LanguageCert: {
@@ -83,11 +83,11 @@ export const EXAM_TYPES = {
 
 // javasolt terjedelem (szó) vizsgánként és szintenként – a feladat saját előírása felülírja
 export const WORD_RANGE = {
-    LanguageCert: { B1: [100, 150], B2: [150, 200], C1: [200, 250] },
-    ECL: { B1: [120, 160], B2: [180, 220], C1: [220, 260] },
-    'Origó': { B1: [100, 150], B2: [150, 200], C1: [200, 250] },
-    BME: { B1: [120, 150], B2: [170, 200], C1: [200, 250] },
-    Cambridge: { B1: [80, 100], B2: [140, 190], C1: [220, 260] },
+    LanguageCert: { A1: [30, 50], A2: [50, 80], B1: [100, 150], B2: [150, 200], C1: [200, 250] },
+    ECL: { A1: [30, 50], A2: [50, 80], B1: [120, 160], B2: [180, 220], C1: [220, 260] },
+    'Origó': { A1: [30, 50], A2: [50, 80], B1: [100, 150], B2: [150, 200], C1: [200, 250] },
+    BME: { A1: [30, 50], A2: [50, 80], B1: [120, 150], B2: [170, 200], C1: [200, 250] },
+    Cambridge: { A1: [20, 40], A2: [25, 45], B1: [80, 100], B2: [140, 190], C1: [220, 260] },
 };
 
 export function rubricOf(exam) { return WRUBRIC[exam] || WRUBRIC.ECL; }
