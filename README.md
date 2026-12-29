@@ -112,6 +112,9 @@ sw.js                    net nélküli működés és értesítések
 | Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
 | Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |
 | Csalás elleni szabályok | `fairplay.js`, `ownwords.js` |
+| Admin: a fülek kerete, felhasználók listája, egy felhasználó adatlapja | `views/adminshell.js`, `views/admin.js`, `views/adminuser.js`, adatai: `store/admin.js` |
+| Felhasználó keresése egy űrlapon | `userpicker.js` |
+| Kitiltás | `ban.js` (üzenet), `store/ban.js` (ellenőrzés) |
 | Kiléptetés tétlenség után | `idle.js` |
 | Napi emlékeztető és a szövegei | `reminder.js`, `encourage.js`, `comeback.js` |
 | Ügyfélszolgálat, csatolmányok | `views/contact.js`, `views/support.js`, `supportui.js`, `attach.js`, tudástár: `data/help.js` |
@@ -213,6 +216,16 @@ Aki egy ideig nem használja az oldalt, azt az oldal kilépteti (js/idle.js). Al
 **Tevékenységnapló** (Admin → Tevékenységnapló, #/log): ki mit csinált és mikor. Belépés, kilépés, regisztráció, beállítás- és szerepkör-változások (előtte/utána), új, szerkesztett, jóváhagyott, elutasított, törölt anyagok, Módosítás megkezdve / mentve / elvetve / félbehagyva / lejárt, mentési hibák, és minden AI-kérés állapota (fut, kész, elakadt, hol állt meg és miért). Szűrhető időszakra, személyre, területre, csak a hibákra; CSV-be letölthető. A beállítások, szerepkörök és tartalmak változását az adatbázis triggerei írják, így az is látszik, ami nem a weboldalról jött.
 
 Egyszeri beállítás: SQL Editor → futtasd le a `supabase/naplo.sql` fájlt. Enélkül az oldal zár és napló nélkül működik tovább (a Módosítás gomb ilyenkor is megvan).
+
+## Felhasználók kezelése, kitiltás, törlés
+
+Az Admin fülekből áll (`js/views/adminshell.js`): Felhasználók, Beérkezett kérések, Beállítások, Tevékenységnapló, Közös feladatbank. A felhasználókat a szerver keresi, szűri és lapozza (`admin_users`, 25-ösével), mert az oldal soha nem töltheti be az összes felhasználót. Új űrlapon, ahol felhasználót kell választani, a `js/userpicker.js` keresőjét használd.
+
+- **Kitiltás** 1, 3, 5, 10 napra, 1 hónapra vagy visszavonásig. A szerver nem engedi belépni, a meglévő belépéseit törli; a nyitva lévő oldal legfeljebb két perc múlva kiírja, meddig tart. Amíg a tiltás él, ugyanabból a böngészőből vagy appból új fiókot sem nyithat. Ezt a készülék jegyzi meg (`lp_ban`), a szerver nem tárol készülék-azonosítót.
+- **Törlés**: végleges, minden adattal együtt. Az admin saját magát nem tilthatja ki és nem törölheti.
+- Mindkettő bekerül a tevékenységnaplóba.
+
+Egyszeri beállítás, SQL Editor: `supabase/felhasznalok.sql` (a `naplo.sql`, `vedelem.sql`, `kapcsolat.sql` és `bank.sql` után). Enélkül a Felhasználók fül a DB-felhasznalok hibakódot írja ki.
 
 ## Heti bajnokság
 

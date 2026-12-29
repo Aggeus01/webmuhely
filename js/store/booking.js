@@ -4,7 +4,6 @@
 
 import { DEMO_MODE } from '../config.js';
 import { Uid, Now, DemoSave, DemoDb, me, sb } from './core.js';
-import { usersList } from './users.js';
 
 function DemoSlots(db) {
     if (!db.slots) {
@@ -31,8 +30,12 @@ function SlotPrice(s, teacher) {
 
 export async function teachersList() {
     if (DEMO_MODE) DemoSlots(DemoDb());
-    const all = await usersList();
-    return all.filter(u => u.role === 'teacher' || u.role === 'admin');
+    else {
+        const { data, error } = await sb.from('profiles').select('*').in('role', ['teacher', 'admin']).order('full_name');
+        if (error) throw error;
+        return data;
+    }
+    return DemoDb().users.filter(u => u.role !== 'student');
 }
 
 // teacherId: egy tanar naptara; null: a sajat foglalasaim (diakkent es tanarkent)

@@ -9,6 +9,7 @@ import { initCup } from '../../js/cup.js';
 import { initJobChip } from '../../js/aijobs.js';
 import { initBack } from '../../js/back.js';
 import { idleAtStart, initIdle } from '../../js/idle.js';
+import { initBan } from '../../js/ban.js';
 import { featureOn, featureOfPath } from '../../js/features.js';
 import { reminderSync } from '../../js/reminder.js';
 // ezek a részek maguk jelentkeznek be a napi tervhez, ezért az elején kellenek
@@ -165,6 +166,7 @@ async function Start() {
     if (hiba) toast(hiba, 5000);
     window.LonAndroid?.kesz();
     initIdle();
+    initBan();
     if (!store.isDemo()) hydrateExamKeys().catch(() => {});
     await Kuldes();
     reminderSync();
