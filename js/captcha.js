@@ -25,7 +25,8 @@ function showBox() {
     // a stílus itt van, mert a weboldal és az app is ezt a fájlt használja
     box.style.cssText = 'position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.5);visibility:hidden';
     box.innerHTML = '<div role="dialog" aria-label="Robotellenőrzés" style="padding:20px;border-radius:12px;background:#fff;color:#23272b;text-align:center"><p>Egy pillanat, csak ellenőrizzük, hogy nem robot vagy.</p><div data-widget></div></div>';
-    document.body.appendChild(box);
+    // a kileptetes utani belepes (js/idle.js) nyitott dialog: ami azon kivul van, nem latszana
+    (document.querySelector('dialog[open]') || document.body).appendChild(box);
     return box;
 }
 
