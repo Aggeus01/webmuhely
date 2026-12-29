@@ -4,7 +4,7 @@ import * as store from '../store.js';
 import { CONFIG } from '../config.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
-import { thread, waitFor, When } from '../supportui.js';
+import { thread, ticketCode, waitFor, When } from '../supportui.js';
 
 const KINDS = [['hiba', 'Hibát találtam', 'fa-bug'], ['kérdés', 'Kérdésem van', 'fa-circle-question'], ['kérés', 'Kérésem, ötletem van', 'fa-lightbulb'], ['egyéb', 'Egyéb', 'fa-comment']];
 let lastPage = '';
@@ -58,7 +58,7 @@ const NO_HELP = 'Ez nem oldotta meg, embert kérek.';
 // egy sajat keres a valaszokkal
 function Ticket(f, msgs, mail) {
     const [label, cls] = STATUS[f.status] || STATUS['új'], answered = f.status === 'megválaszolva';
-    return `<article class="lp-fb lp-sup mt-3" data-id="${esc(f.id)}"><span class="badge ${cls}">${label}</span> <span class="small text-muted">${esc(When(f.created_at))} · ${esc(f.kind)}</span>
+    return `<article class="lp-fb lp-sup mt-3" data-id="${esc(f.id)}"><span class="badge ${cls}">${label}</span> ${ticketCode(f) ? `<b class="lp-sup-no">${ticketCode(f)}</b> ` : ''}<span class="small text-muted">${esc(When(f.created_at))} · ${esc(f.kind)}</span>
         <div class="lp-sup-t">${esc(f.message)}</div>${thread(msgs, 'Te')}
         ${f.ai_state === 'keres' ? '<div class="lp-sup-wait" role="status"><span class="spinner-border spinner-border-sm"></span> Megkaptuk! Az AI segítő most nézi, van-e rá kész megoldás.</div>'
             : f.status === 'új' && f.ai_state !== undefined ? `<div class="lp-sup-wait">Megkaptuk, egy munkatársunk nézi meg, és hamarosan jelentkezünk.${mail ? ' A választ levélben is elküldjük.' : ''}</div>` : ''}

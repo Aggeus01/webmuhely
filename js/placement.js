@@ -37,11 +37,11 @@ export function placementStart(user, course) {
     return step && !Done(course, step.id) ? step : null;
 }
 
-// haladas a szinten: a szint nyelvtani leckei es amit a felmeres atnezesre ajanlott
-export function levelProgress(user, course) {
+// haladas a szinten: a szint nyelvtani leckei es amit a felmeres atnezesre ajanlott; to: eddig a szintig (alapbol a sajatja)
+export function levelProgress(user, course, to = user.level) {
     const last = lastPlacement(user);
     const extra = last ? [last.start, ...(last.review || [])] : [];
-    const steps = STEPS.filter(s => s.level === user.level || extra.includes(s.id));
+    const steps = STEPS.filter(s => (s.level >= user.level && s.level <= to) || extra.includes(s.id));
     const pct = Math.round(steps.reduce((sum, s) => sum + Math.min(100, course[s.id] || 0), 0) / steps.length);
     return { pct, done: steps.filter(s => Done(course, s.id)).length, all: steps.length };
 }

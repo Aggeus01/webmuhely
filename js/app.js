@@ -7,6 +7,7 @@ import { esc, toast } from './ui.js';
 import { initWordPop, hideWordPop, setWordBtn } from './wordpop.js';
 import { initAi, setAiContext, setAiVisible } from './ai.js';
 import { initActivity } from './activity.js';
+import { initEncourage } from './encourage.js';
 import { dueCount } from './srs.js';
 import { viewHome, viewLogin, viewNewPassword } from './views/home.js';
 import { viewLearn, viewModule } from './views/learn.js';
@@ -295,6 +296,7 @@ async function Start() {
     initIdle();
     if (!store.isDemo()) hydrateExamKeys().catch(() => {});
     reminderSync();
+    initEncourage();
 }
 
 Start();

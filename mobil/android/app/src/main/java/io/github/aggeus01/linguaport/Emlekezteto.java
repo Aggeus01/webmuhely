@@ -11,6 +11,10 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -31,6 +35,9 @@ public class Emlekezteto extends BroadcastReceiver {
         tar(c).edit().putString("at", at).putString("nev", nev).apply();
         idozit(c);
     }
+
+    /** Személyes üzenetek naponként: {"éééé-hh-nn": [cím, szöveg]}. */
+    static void uzenetek(Context c, String json) { tar(c).edit().putString("uzenetek", json).apply(); }
 
     static void idozit(Context c) {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
@@ -57,10 +64,14 @@ public class Emlekezteto extends BroadcastReceiver {
             nm.createNotificationChannel(new NotificationChannel(CSATORNA, c.getString(R.string.csatorna), NotificationManager.IMPORTANCE_DEFAULT));
             b = new Notification.Builder(c, CSATORNA);
         } else b = new Notification.Builder(c);
-        String nev = tar(c).getString("nev", ""), cim = c.getString(R.string.emlek_cim);
+        String nev = tar(c).getString("nev", ""), cim = c.getString(R.string.emlek_cim), szoveg = c.getString(R.string.emlek_szoveg);
+        if (!nev.isEmpty()) cim = nev + ", " + cim.substring(0, 1).toLowerCase() + cim.substring(1);
+        // a felület előre megírta a következő két hét személyes üzeneteit; ha a mai napra nincs, az általános szöveg megy
+        JSONArray mai = null;
+        try { mai = new JSONObject(tar(c).getString("uzenetek", "{}")).optJSONArray(ma); } catch (JSONException e) { /* sérült adat */ }
+        if (mai != null && mai.length() == 2) { cim = mai.optString(0, cim); szoveg = mai.optString(1, szoveg); }
         nm.notify(1, b.setSmallIcon(R.drawable.ic_notification_icon).setColor(0xFF96102A)
-                .setContentTitle(nev.isEmpty() ? cim : nev + ", " + cim.substring(0, 1).toLowerCase() + cim.substring(1))
-                .setContentText(c.getString(R.string.emlek_szoveg)).setAutoCancel(true)
+                .setContentTitle(cim).setContentText(szoveg).setStyle(new Notification.BigTextStyle().bigText(szoveg)).setAutoCancel(true)
                 .setContentIntent(PendingIntent.getActivity(c, 2, new Intent(c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
                 .build());
     }

@@ -105,24 +105,28 @@ A „Küldés most (próba)” gombbal azonnal kipróbálható.
 
 ## Napi emlékeztető a telefonra
 
-Az Android app az első megnyitáskor egyszer megkérdezi az engedélyt, és elfogadás után az emlékeztető magától bekapcsol (18:00). Böngészőben a tanuló a kezdőlapon vagy a Beállításokban kapcsolja be. Az időpont átállítható, és bármikor kikapcsolható. Minden nap egy rövid, személyes értesítést kap (hány szó esedékes, hány nap van a vizsgáig, hány napos a sorozata), koppintásra pedig a „Ma ezt csináld” feladat nyílik meg. Aki aznap már gyakorolt, annak nem szól.
+Az Android app az első megnyitáskor egyszer megkérdezi az engedélyt, és elfogadás után az emlékeztető magától bekapcsol (18:00). Böngészőben a tanuló a kezdőlapon vagy a Beállításokban kapcsolja be. Az időpont átállítható, és bármikor kikapcsolható. Minden nap egy rövid, személyes értesítést kap (mit csinált meg legutóbb, mi van hátra, hány % kell még az alap- vagy középfokig, hány nap van a vizsgáig), koppintásra pedig a „Ma ezt csináld” feladat nyílik meg. Aki aznap már gyakorolt, annak nem szól.
 
 Egyszeri beállítás (titkot nem kell felvenni):
 1. SQL Editor: futtasd le a `supabase/emlekezteto.sql` fájlt.
 2. Edge Functions → Deploy a new function → Via Editor: a neve legyen `emlekezteto`, a tartalma a `supabase/functions/emlekezteto/index.ts`. A *Verify JWT* kapcsolót kapcsold KI.
 
+Az üzeneteket az oldal két hétre előre megírja (`js/encourage.js`), és a `user_state` táblában hagyja (`supabase/folytatas.sql`); a szerver onnan küldi, az önálló app a telefonon tárolja.
+
 Legfeljebb 5 perc múlva magától elindul, és a kezdőlapon megjelenik az ajánlat. A Beállításokban a „Próba most” gomb azonnal küld egy értesítést.
 
 ## Ügyfélszolgálat: azonnali AI-válasz és levelek
 
-Ha valaki a Kapcsolat oldalon vagy a fórumban ír, az `ugyfelszolgalat` függvény azonnal elindul. Ha a tudástárban (`js/data/help.js`, `js/data/pages.js`, és a kezelők által jóváhagyott válaszok) van rá megoldás, az AI válaszol, különben a kérés a *Beérkezett kérések* oldalra (#/support) kerül. A beküldő visszaigazoló levelet kap, a kezelők értesítést, és a kézi válasz is megy levélben. Fórumválaszról témánként óránként legfeljebb egy levél megy.
+Ha valaki a Kapcsolat oldalon vagy a fórumban ír, az `ugyfelszolgalat` függvény azonnal elindul. Ha a tudástárban (`js/data/help.js`, `js/data/pages.js`, és a kezelők által jóváhagyott válaszok) van rá megoldás, az AI válaszol, különben a kérés a *Beérkezett kérések* oldalra (#/support) kerül. A beküldő visszaigazoló levelet kap, a kezelők és a küldő fiók postaládája (`MAIL_USER`) értesítést, és a kézi válasz is megy levélben. Fórumválaszról témánként óránként legfeljebb egy levél megy.
 
 Egyszeri beállítás:
 1. SQL Editor: futtasd le sorban a `supabase/kapcsolat.sql`, `supabase/forum.sql`, `supabase/ugyfelszolgalat.sql` fájlt.
 2. Edge Functions → Deploy a new function → Via Editor: a neve legyen `ugyfelszolgalat`, a tartalma a `supabase/functions/ugyfelszolgalat/index.ts`. A *Verify JWT* kapcsolót kapcsold KI.
 3. Edge Functions → Secrets: `MAIL_USER` (a küldő Gmail-cím) és `MAIL_PASS` (alkalmazásjelszó, ugyanaz, mint az SMTP-beállításnál).
 
-Hibakódok a Beérkezett kérések oldalon: `DB-ugyfelszolgalat` (az SQL hiányzik), `UGYF-1` (a függvény még nem futott), `MAIL-1` (nincs MAIL_USER/MAIL_PASS), `MAIL-2` (a küldés hibázik, az oka: `support_config.mail_error`).
+Hibakódok a Beérkezett kérések oldalon: `DB-ugyfelszolgalat` (az SQL hiányzik), `UGYF-1` (a függvény még nem futott), `MAIL-1` (nincs MAIL_USER/MAIL_PASS), `MAIL-2` (a küldés hibázik, az oka: `support_config.mail_error`), `MAIL-3` (a Gmail nem fogadja el a `MAIL_PASS` jelszót). A kimaradt levelek a javítás után maguktól elmennek, ha 2 napnál nem régebbiek.
+
+Minden kérés és fórumtéma sorszámot kap (`ticket_no`), ez az oldalon és a levelekben `LON-1001` alakban látszik.
 
 ## AI-kérések állapota, szerveren futó könyvírás
 

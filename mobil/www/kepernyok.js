@@ -132,7 +132,7 @@ export async function kezdo(main) {
     if (kov?.ott) $('.folytat', main).addEventListener('click', placeDone);
     if ($('[data-ai]', main)) $('[data-ai]', main).onclick = () => openAi();
     if ($('[data-terv]', main)) $('[data-terv]', main).onclick = async () => (await import('./kozos.js')).lap(`<h2>Mai terv</h2><div class="sorok">${terv.map(p => `<a class="sor ${p.done ? 'kesz' : ''}" href="${p.href}">${ic(p.done ? 'fa-check' : p.icon)}<span><b>${esc(p.title)}</b><small>${esc(p.sub || '')}${p.done ? ', kész' : `, ${p.min} perc`}</small></span>${ic('fa-chevron-right')}</a>`).join('')}</div>`);
-    if (ctx.progress.length > 2) renderReminderOffer($('#emlekez', main));
+    if (ctx.progress.length || Object.keys(ctx.course).length) renderReminderOffer($('#emlekez', main));
 }
 
 export const fotofej = (kep, cim, le, vissza = true) => `<section class="temafej"><img src="foto/${kep}.webp" alt="">${vissza ? `<button class="vissza" data-vissza aria-label="Vissza">${ic('fa-arrow-left')}</button>` : ''}<h1>${cim}</h1><p>${le}</p></section>`;
