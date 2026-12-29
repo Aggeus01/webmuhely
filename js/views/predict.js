@@ -21,7 +21,7 @@ export function mockRuns(family, level) {
     for (const e of examsOf(family, level)) {
         for (const [key, src] of [['lp_exam_' + e.id, 'Próbavizsga'], ['lp_sim_' + e.id, 'Vizsganap-szimulátor']]) {
             const st = Load(key);
-            if (!st || !st.submitted) continue;
+            if (!st || !st.submitted || st.help) continue;   // a segitseggel irt vizsga nem szamit
             const sc = Score(e, st);
             runs.push({ exam: e, st, sc, src, at: st.finished || st.started || 0 });
         }
