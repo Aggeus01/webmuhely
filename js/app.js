@@ -159,7 +159,8 @@ async function DrawNav() {
             return `<li class="nav-item dropdown lp-mega"><a class="nav-link dropdown-toggle ${on ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">${g.label}${due1}</a>
                 <div class="dropdown-menu"><div class="lp-mega-in"><div><div class="lp-mega-name">${g.label}</div>${g.foot ? `<a class="lp-mega-foot" href="${g.foot.href}">${g.foot.label}</a>` : ''}</div><div class="lp-mega-secs">${secs}</div></div></div></li>`;
         };
-        html += groups.map(dd).join('') + top.map(it => link(it.href, it.label, it.badge)).join('');
+        // a modszer bemutatoja sajat helyet kap a temak elott, hogy senki ne menjen el mellette
+        html += link('#/method', 'A módszer') + groups.map(dd).join('') + top.map(it => link(it.href, it.label, it.badge)).join('');
         if (user.role === 'admin') html += `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle ${/^\/(admin|settings|log)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
             <div class="dropdown-menu"><ul class="list-unstyled mb-0">
               <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin">Felhasználók, üzenetek</a></li>
