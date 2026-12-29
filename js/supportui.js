@@ -2,6 +2,8 @@
 import { esc } from './ui.js';
 
 export const When = (iso) => new Date(iso).toLocaleString('hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+// a keres azonositoja; ugyanez all a levelekben (supabase/functions/ugyfelszolgalat)
+export const ticketCode = (f) => f?.ticket_no ? `LON-${f.ticket_no}` : '';
 export const linkButton = (link) => /^#\/[\w\/-]+$/.test(link || '') ? `<a class="btn btn-sm btn-ink mt-2" href="${esc(link)}">Megnyitom ezt a részt</a>` : '';
 
 // messages: [{ who: 'ai' | 'staff' | 'user', body, link, created_at, name }]; user: hogyan nevezzuk a kerdezot

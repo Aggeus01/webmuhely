@@ -331,10 +331,9 @@ async function ProgressWrite(module_id, score) {
 // a napi pontok (day:EEEE-HH-NN sorok) kulon listaban jonnek, ne keveredjenek a leckek koze
 export const progressList = async (userId = me.id) => (await Select('progress', { user_id: userId })).filter(p => !/^(day|course):/.test(String(p.module_id)));
 // nyelvtan tanfolyam: module_id = 'course:<lepes>', score = a lepes elsajatitasa szazalekban
-export async function courseList(userId = me.id) {
-    const rows = await Select('progress', { user_id: userId });
-    return Object.fromEntries(rows.filter(p => String(p.module_id).startsWith('course:')).map(p => [p.module_id.slice(7), p.score]));
-}
+export const courseRows = async (userId = me.id) => (await Select('progress', { user_id: userId }))
+    .filter(p => String(p.module_id).startsWith('course:')).map(p => ({ id: p.module_id.slice(7), score: p.score, completed_at: p.completed_at }));
+export const courseList = async (userId = me.id) => Object.fromEntries((await courseRows(userId)).map(r => [r.id, r.score]));
 export async function courseSave(stepId, pct) {
     if (!me) return;
     await ProgressWrite('course:' + stepId, pct);

@@ -26,6 +26,7 @@
 .lp-forum-rep { font-size: 13px; font-weight: 700; color: var(--bad); }
 
 /* keresek beszelgetese (Kapcsolat, Beerkezett keresek) */
+.lp-sup-no { font-size: 14px; color: var(--muted); user-select: all; }
 .lp-sup-t { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 6px; }
 .lp-sup-m { margin-top: 12px; padding: 12px 16px; border-radius: 12px; background: var(--tint); }
 .lp-sup-m.user { background: none; border: 1px solid var(--line); }
