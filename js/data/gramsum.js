@@ -1,5 +1,6 @@
-// Nyelvtan roviden (#/summary): fulek, mindegyik sajat tablaval. Az elso a 12 igeido ("ido"): a felepites itt van, a dontő kerdes a gramsum_when.js-ben. Utana: kulon esetek (going to, kivetelek, szenvedo, muveltetes, tudok, kell),
-// feltetelesek (if), osszekeverheto parok (gramsum_pairs.js), mondatepitok (gramsum_build.js), B2 es C1 szint (gramsum_c1.js).
+// Nyelvtan roviden (#/summary): fulek, mindegyik sajat tablaval. Az elso a 12 igeido ("ido"): a felepites itt van, a dontő kerdes a gramsum_when.js-ben. 
+// Utana: szenvedo es muveltetes (gramsum_voice.js), kulon esetek (going to, kivetelek, tudok, kell),
+// feltetelesek (if), osszekeverheto parok (gramsum_pairs.js), mondatepitok (gramsum_build.js), B2 es C1 szint (gramsum_c1.js), a vegen keveres (gramsum_mix.js).
 // Egy cella: swap = mit cserelek; ask = a magyar kerdes, ami dont; yes = [angol, magyar], ha a valasz igen;
 // no = [a masik cella kulcsa vagy '', "nem, …", angol, magyar]; why = miert van igy; test = [magyar mondat, jo angol, rossz angol].
 // Ezt olvassa el es mondja el a tanar is (a test kivetelevel).
@@ -7,24 +8,16 @@
 // care = { board, text }: amire a vegen kulon figyelmeztetunk, mert konnyu osszekeverni; elotte a kis tabla letorlodik, hogy a ket sor egymas ala ferjen.
 // A szovegben a {…} resz angol (angol hang mondja, ezert magyar toldalek ne tapadjon hozza).
 // lesson: a reszletes lecke lepese (data/course.js), gram: a szabad gyakorlas temaja (data/gramgen.js), to: mas gyakorlo oldal [cim, felirat, funkcio]
-import { tokens, hungarian, tenseName } from './equation.js';
+import { tenseName } from './equation.js';
+import { Act, Be, FromEq, Own } from './gramsum_cells.js';
 import { BUILD_GROUPS } from './gramsum_build.js';
 import { pairGroups } from './gramsum_pairs.js';
 import { WHEN } from './gramsum_when.js';
 import { B2_GROUPS, C1_GROUPS } from './gramsum_c1.js';
+import { PASSIVE_GROUPS, CAUSATIVE_GROUPS } from './gramsum_voice.js';
+import { MIX_GROUPS } from './gramsum_mix.js';
 
-const Groups = (id, label, groups) => ({ id, label, board: label, list: groups.flatMap(g => g.rows), groups });
-
-const Act = (a, t) => ({ voice: 'act', t, a, w: 0, v: 0, op: 0 });
-const RED = ['F', 'H', 'B', 'P'];
-// a motor mondatabol cella: a piros resz az, amit cserelunk
-function FromEq(s) {
-    const parts = tokens(s).map(t => ({ ...t, on: RED.includes(t.col) || (t.col === 'V' && s.voice !== 'pass' && (s.a === 'simple')) }));
-    return { parts, hu: hungarian(s), tl: s };
-}
-// kezzel irt cella: [oszlop, szoveg, felirat, piros-e]
-const Own = (list, hu, tl) => ({ parts: list.map(([col, x, cap, on]) => ({ col, x, cap, on: !!on })), hu, tl });
-const Be = (t) => ({ ...Act('simple', t), voice: 'be' });
+const Groups = (id, label, level, groups) => ({ id, label, level, board: label, list: groups.flatMap(g => g.rows), groups });
 
 const TENSE = {
     simple: {
@@ -60,7 +53,6 @@ const STORY = {
 };
 const TITLE = { cont: 'be + -ing', perf: 'have + 3. alak', pc: 'have been + -ing', simple: 'sima ige' };
 
-const Pass = (t) => FromEq({ ...Act('simple', t), voice: 'pass' }), Caus = (t) => FromEq({ ...Act('simple', t), voice: 'caus' });
 const W = ['W', 'I', 'ki'], V = ['V', 'cook', 'alapalak'], R = ['R', 'dinner', 'mit'];
 const GO = (x, cap) => ['V', x, cap, 1], HOME = ['R', 'home', 'hova'], KNOW = (x, cap) => ['V', x, cap, 1], ANS = ['R', 'the answer', 'mit'];
 export const VERBS_PAGE = ['#/verbs', 'Rendhagyó igék', 'verbs'];
@@ -124,46 +116,6 @@ const OTHER = {
             no: ['cont-will', 'nem, akkor éppen csinálok majd valamit', 'I’ll be watching a film at eight.', 'Nyolckor éppen filmet fogok nézni.'],
             why: 'A {will} után sima ige jön. A {be} és az -ing itt is kimarad, mert ez állapot.',
             test: ['Holnapra tudni fogom a választ.', 'I’ll know the answer by tomorrow.', 'I’ll be knowing the answer by tomorrow.'] },
-    },
-    pass: {
-        pres: { ...Pass('pres'), name: ['szenvedő, jelen', 'Passive, present'], lesson: 'passive', gram: 'passive', swap: 'A vacsora kerül az elejére, utána {is} és a harmadik alak: {cooked}.',
-            ask: 'Az a fontos, mi történik vele, és nem az, ki csinálja?',
-            yes: ['Dinner is cooked by six every day.', 'Hatra minden nap megfőzik a vacsorát.'],
-            no: ['simple-pres', 'nem, azt is mondom, ki csinálja', 'My mum cooks dinner every day.', 'Minden nap anyukám főzi a vacsorát.'],
-            why: 'Magyarul azt mondom: megfőzik, és nem mondom meg, kik. Az angol mondat első helye viszont nem maradhat üresen, ezért oda a vacsora ül.',
-            test: ['Itt angolul beszélnek.', 'English is spoken here.', 'English speaks here.'] },
-        past: { ...Pass('past'), name: ['szenvedő, múlt', 'Passive, past'], lesson: 'passive', gram: 'passive', swap: 'Ugyanaz a csere, mint eddig: {is} helyett {was}.',
-            ask: 'Az a fontos, mi történt vele?',
-            yes: ['My car was stolen.', 'Ellopták az autómat.'],
-            no: ['simple-past', 'nem, azt is mondom, ki tette', 'My neighbour stole my car.', 'A szomszédom lopta el az autómat.'],
-            why: 'Nem tudom, ki volt, ezért az autó kerül az első helyre. Ha mégis megmondom, a végére teszem: {by my neighbour.}',
-            test: ['Ezt a házat 1900-ban építették.', 'This house was built in 1900.', 'This house built in 1900.'] },
-        will: { ...Pass('will'), name: ['szenvedő, jövő', 'Passive, future'], lesson: 'passive', gram: 'passive', swap: 'Ugyanoda kerül: {will be}.',
-            ask: 'Az lesz a fontos, mi történik vele?',
-            yes: ['You will be informed by email.', 'E-mailben értesítjük.'],
-            no: ['simple-will', 'nem, azt is mondom, ki csinálja', 'I’ll send you an email.', 'Majd küldök egy e-mailt.'],
-            why: 'Hivatalos levélben nem az az érdekes, melyik ügyintéző ír, hanem az, hogy értesítenek. Ezért van tele ilyen mondatokkal minden értesítés.',
-            test: ['A csomagot holnap kézbesítik.', 'The parcel will be delivered tomorrow.', 'The parcel will deliver tomorrow.'] },
-    },
-    caus: {
-        pres: { ...Caus('pres'), name: ['műveltetés, jelen', 'Causative, present'], lesson: 'caus', gram: 'caus', swap: 'A {have} után jön a dolog, és csak utána a harmadik alak.',
-            ask: 'Mással csináltatom?',
-            yes: ['I have my hair cut every month.', 'Minden hónapban levágatom a hajam.'],
-            no: ['simple-pres', 'nem, én magam csinálom', 'I cut my hair every month.', 'Minden hónapban levágom a hajam.'],
-            why: 'Magyarul egyetlen szótag a különbség: levágom, levágatom. Az angol a {have} szóval mondja: úgy intézem, hogy meg legyen csinálva.',
-            test: ['Minden évben átnézetem az autómat.', 'I have my car checked every year.', 'I check my car every year.'] },
-        past: { ...Caus('past'), name: ['műveltetés, múlt', 'Causative, past'], lesson: 'caus', gram: 'caus', swap: 'Csak egy csere: {have} helyett {had}.',
-            ask: 'Mással csináltattam meg?',
-            yes: ['I had my car repaired.', 'Megjavíttattam az autómat.'],
-            no: ['simple-past', 'nem, én javítottam meg', 'I repaired my car.', 'Megjavítottam az autómat.'],
-            why: 'A sorrenden múlik minden. {I had my car repaired.} A szerelő dolgozott. {I had repaired my car.} Addigra én magam javítottam meg.',
-            test: ['Tegnap kihúzattam egy fogamat.', 'I had a tooth pulled out yesterday.', 'I pulled out a tooth yesterday.'] },
-        will: { ...Caus('will'), name: ['műveltetés, jövő', 'Causative, future'], lesson: 'caus', gram: 'caus', swap: 'Elé kerül: {will}.',
-            ask: 'Mással fogom megcsináltatni?',
-            yes: ['I’ll have the kitchen painted.', 'Ki fogom festetni a konyhát.'],
-            no: ['simple-will', 'nem, majd én megcsinálom', 'I’ll paint the kitchen.', 'Majd én kifestem a konyhát.'],
-            why: 'Ugyanaz a sorrend: előbb a dolog, utána a harmadik alak. A {have} helyén {get} is állhat, beszédben ez a gyakoribb: {I’ll get it painted.}',
-            test: ['Meg fogom javíttatni a telefonomat.', 'I’ll have my phone repaired.', 'I’ll repair my phone.'] },
     },
     can: {
         pres: { ...Own([W, ['F', 'can', 'tudok', 1], V, R], 'Meg tudom főzni a vacsorát.', Be('pres')), name: ['tudok, jelen', 'can'], lesson: 'can', gram: 'can', swap: 'Az ige elé odateszem: {can}.',
@@ -237,15 +189,18 @@ const Row = (id, label, src, make) => ({ id, label, cells: Object.fromEntries(['
 // a tablaban a sorok sorrendje rogzitett; a tanar a sima igevel kezd (walk), onnan egy-egy hozzaadassal vagy cserevel jut tovabb
 const TENSES = ['simple', 'cont', 'perf', 'pc'].map(a => Row(a, TITLE[a], TENSE[a], (c, t) => { const s = Act(a, t); return { ...FromEq(s), tl: { ...s, story: STORY[`${a}-${t}`] }, name: tenseName(s), ...c, ...WHEN[`${a}-${t}`] }; }));
 export const TABLES = [
-    { id: 'ido', label: '12 igeidő', board: 'Csak kicserélek', walk: ['simple', 'cont', 'perf', 'pc'], partNames: ['Sima ige', 'Éppen folyik', 'Kész van', 'Egy ideje tart'], rows: TENSES },
-    { id: 'kulon', label: 'Külön esetek', board: 'Ezekre figyelek', walk: ['going', 'irr', 'state', 'pass', 'caus', 'can', 'must'],
-        partNames: ['going to', 'Rendhagyó igék', 'Nincs -ing', 'Szenvedő', 'Műveltetés', 'Tudok', 'Kell'],
-        rows: [['going', 'going to'], ['irr', 'rendhagyó ige'], ['state', 'nincs -ing'], ['pass', 'szenvedő'], ['caus', 'műveltetés'], ['can', 'tudok'], ['must', 'kell']].map(([id, label]) => Row(id, label, OTHER[id], c => c)) },
-    { id: 'ha', label: 'Ha… (if)', board: 'Ha…', list: COND },
-    Groups('par', 'Melyiket mondjam?', pairGroups(OTHER.going.will)),
-    Groups('mondat', 'Mondatépítők', BUILD_GROUPS),
-    Groups('b2', 'B2 szint', B2_GROUPS),
-    Groups('c1', 'C1 szint', C1_GROUPS),
+    { id: 'ido', label: '12 igeidő', level: 'A1–B2', board: 'Csak kicserélek', walk: ['simple', 'cont', 'perf', 'pc'], partNames: ['Sima ige', 'Éppen folyik', 'Kész van', 'Egy ideje tart'], rows: TENSES },
+    Groups('pass', 'Szenvedő', 'B1–B2', PASSIVE_GROUPS),
+    Groups('caus', 'Műveltetés', 'B2', CAUSATIVE_GROUPS),
+    { id: 'ha', label: 'Ha… (if)', level: 'B1–B2', board: 'Ha…', list: COND },
+    { id: 'kulon', label: 'Külön esetek', level: 'A2–B1', board: 'Ezekre figyelek', walk: ['going', 'irr', 'state', 'can', 'must'],
+        partNames: ['going to', 'Rendhagyó igék', 'Nincs -ing', 'Tudok', 'Kell'],
+        rows: [['going', 'going to'], ['irr', 'rendhagyó ige'], ['state', 'nincs -ing'], ['can', 'tudok'], ['must', 'kell']].map(([id, label]) => Row(id, label, OTHER[id], c => c)) },
+    Groups('par', 'Melyiket mondjam?', 'A2–B1', pairGroups(OTHER.going.will)),
+    Groups('mondat', 'Mondatépítők', 'A1–B1', BUILD_GROUPS),
+    Groups('b2', 'További B2', 'B2', B2_GROUPS),
+    Groups('c1', 'C1 szint', 'C1', C1_GROUPS),
+    Groups('keveres', 'Keverés', 'a végén', MIX_GROUPS),
 ];
 const Entry = (tb, key, first) => { const [row, t] = key.split('-'); return { key, t, first, cell: tb.rows.find(r => r.id === row).cells[t] }; };
 // a tanar utja egy tablan: { key, t, first, cell }
