@@ -93,7 +93,7 @@ export async function createBook({ level, genre, topic }, onStep, alive) {
     onStep('A könyvírás elindul a szerveren…', 0, n + 1);
     let r;
     try { r = await store.aiCall('book_start', { level, genre, genre_hu: GENRES[genre]?.[0] || genre, topic }); }
-    catch (e) { if (SERVER_MISSING.has(e.code)) { onStep('A szerveres íráshoz a hyper-processort újra kell telepíteni, addig a böngésző írja: maradj ezen az oldalon.', 0, n + 1); return await createBookLocal({ level, genre, topic }, onStep); } throw e; }
+    catch (e) { if (SERVER_MISSING.has(e.code)) { onStep('A könyvet most a böngésző írja: maradj ezen az oldalon, amíg elkészül.', 0, n + 1); return await createBookLocal({ level, genre, topic }, onStep); } throw e; }
     lastId = null;
     document.dispatchEvent(new CustomEvent('lp:jobs-changed'));
     return await watchBookJob(r.job_id, onStep, alive);

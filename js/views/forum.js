@@ -33,7 +33,7 @@ const NickField = () => `<div class="mb-3"><label class="form-label" for="lp_f_n
 function Failed(main, e) {
     const user = store.currentUser();
     main.innerHTML = Page(`<div class="lp-section-title">Fórum</div><div class="lp-box">${e.code === 'not_deployed'
-        ? `A fórum hamarosan nyílik. Addig a <a href="#/contact">Kapcsolat</a> oldalon írhatsz nekünk.${user.role === 'admin' ? '<div class="small text-muted mt-2">Admin: futtasd le a supabase/forum.sql fájlt a Supabase SQL Editorban.</div>' : ''}`
+        ? `A fórum hamarosan nyílik. Addig a <a href="#/contact">Kapcsolat</a> oldalon írhatsz nekünk.${user.role === 'admin' ? '<div class="small text-muted mt-2">Szólj az oldal fejlesztőjének (hibakód: DB-forum).</div>' : ''}`
         : `${esc(e.message)} <button class="btn btn-sm btn-outline-secondary ms-2" id="lp_f_again">Újra</button>`}</div>`);
     document.getElementById('lp_f_again')?.addEventListener('click', () => viewForum(main, location.hash.split('/')[2]));
 }

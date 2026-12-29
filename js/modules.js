@@ -44,8 +44,8 @@ export function moduleFromItem(it) {
     const d = it.data || {};
     const id = 'ai-' + it.id;
     const m = it.kind === 'grammar'
-        ? { id, type: 'grammar', level: it.level, title: it.title, sub: d.sub || 'Tanári feladatsor', tag: it.topic || 'tanári', icon: 'fa-chalkboard-user', ai: true, teacher: true,
-            html: String(d.explain || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${p.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/\n/g, '<br>')}</p>`).join('') || '<p class="text-muted">A tanár feladatsora.</p>',
+        ? { id, type: 'grammar', level: it.level, title: it.title, sub: d.sub || (d.auto ? 'AI-val készült feladatsor' : 'Tanári feladatsor'), tag: it.topic || 'tanári', icon: d.auto ? 'fa-robot' : 'fa-chalkboard-user', ai: true, teacher: !d.auto,
+            html: String(d.explain || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${p.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/\n/g, '<br>')}</p>`).join('') || '<p class="text-muted">Oldd meg a feladatokat.</p>',
             exercises: toGrammarExercises(d.items || []) }
         : it.kind === 'letter'
         ? { id, type: 'writing', level: it.level, title: it.title, sub: 'AI-val készült levélfeladat', task: d.task_hu, taskEn: d.task_en, min: d.min, max: d.max, phrases: d.phrases || [], model: d.model, icon: 'fa-envelope', ai: true }

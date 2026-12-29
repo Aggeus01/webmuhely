@@ -96,7 +96,7 @@ export async function viewHome(main) {
     const fresh = user.role === 'student' && !!activeGoal(user) && ctx.progress.length < 3 && !ctx.assignments.length;
 
     main.innerHTML = MyHero(user, days, on('report')) + `<div class="lp-page">
-        ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs. A valódi belépéshez a README-ben leírt Supabase beállítás kell.</div></div>` : ''}
+        ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs.</div></div>` : ''}
         <div class="lp-now-row">${nowCardHtml(ctx)}${methodOfferHtml()}</div>
         ${GamesHtml(user, app, mine)}
         <div id="lp_remind"></div>
@@ -125,7 +125,7 @@ export async function viewLogin(main) {
         const users = store.demoUsers();
         main.innerHTML = `<div class="lp-page"><div class="lp-login lp-box">
             <h3><i class="fa-solid fa-flask me-2 text-danger"></i>Bemutató belépés</h3>
-            <p class="text-muted small">A Supabase még nincs beállítva, ezért kipróbálhatod bármelyik szerepkörrel. Az adatok csak ebben a böngészőben maradnak.</p>
+            <p class="text-muted small">Bemutató mód: kipróbálhatod bármelyik szerepkörrel. Az adatok csak ebben a böngészőben maradnak.</p>
             <div class="list-group">${users.map(u => `<button class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-uid="${esc(u.id)}">
                 <span><b>${esc(u.full_name)}</b><br><small class="text-muted">${{ admin: 'Admin: felhasználók, szerepek', teacher: 'Tanár: diákok, kiosztás, haladás', student: 'Diák' }[u.role]}${u.role === 'student' ? ' · ' + u.level + (u.only_assigned ? ' · csak kiosztott modulok' : '') : ''}</small></span>
                 <span class="lp-role">${{ admin: 'admin', teacher: 'tanár', student: 'diák' }[u.role]}</span></button>`).join('')}</div>

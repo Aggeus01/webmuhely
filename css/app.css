@@ -610,8 +610,13 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 /* Módosítás gomb és zár (js/modify.js): alapból csak olvasható űrlap */
 .lp-modbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem; margin: -.25rem 0 .6rem; }
 .lp-modclock { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.lp-readonly input:disabled, .lp-readonly select:disabled, .lp-readonly textarea:disabled { background-color: #e9ecef; color: #212529; opacity: 1; cursor: default; }
-.lp-readonly .form-check-input:disabled { opacity: .75; }
+.lp-readonly input:not(.form-check-input):disabled, .lp-readonly select:disabled, .lp-readonly textarea:disabled { background-color: #e9ecef; color: #212529; opacity: 1; cursor: default; }
+/* a pipák és kapcsolók zárolva is jól látsszanak: mi van bekapcsolva */
+.lp-readonly .form-check-input:disabled { opacity: 1; cursor: default; }
+.lp-readonly .form-check-input:disabled:not(:checked) { background-color: #fff; border-color: #aeb5bc; }
+.lp-auto-rows > div { display: grid; grid-template-columns: minmax(0, 1fr) 72px 88px 84px; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid #eee5e2; }
+.lp-auto-rows > div.off > :not(label) { opacity: .45; }
+@media (max-width: 575px) { .lp-auto-rows > div { grid-template-columns: minmax(0, 1fr) 62px 58px; } .lp-auto-rows .cost { grid-column: 1 / -1; text-align: left !important; padding-left: 1.6em; margin-top: -8px; } }
 .lp-readonly .form-check-input:disabled ~ .form-check-label { opacity: 1; }
 .lp-editing { box-shadow: 0 0 0 2px #ffc107 inset; }
 .lp-changed { background: #fff8e1 !important; }

@@ -420,7 +420,7 @@ async function CheckText(m, text, kind) {
     const fb = document.getElementById('lp_feedback');
     if (wordCount(text) < 3) { fb.innerHTML = '<div class="text-danger small">Írj egy kicsit többet.</div>'; return; }
     if (store.isDemo()) {
-        fb.innerHTML = `<div class="lp-tip">Bemutató módban nincs AI-javítás. Szószám: ${wordCount(text)}. A valódi ellenőrzéshez állítsd be a Supabase-t (README).</div>`;
+        fb.innerHTML = `<div class="lp-tip">Bemutató módban nincs AI-javítás. Szószám: ${wordCount(text)}.</div>`;
         await store.writingAdd(m.id, text, null);
         await store.progressSet(m.id, 50);
         return;

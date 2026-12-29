@@ -113,7 +113,7 @@ async function MailBox(box, user, own) {
     const Draw = () => {
         box.innerHTML = `<h3><i class="fa-solid fa-envelope me-2"></i>Heti jelentés e-mailben</h3>
             <p class="small text-muted mb-2">${own ? 'Add meg' : 'Megadhatod'} egy szülő vagy tanár e-mail címét: minden vasárnap este automatikus összefoglalót kap ${own ? 'a heted' : 'a diák hete'}ről (aktív napok, feladatok, új szavak, hibák). A levél alján egy kattintással leiratkozhat.</p>
-            ${missing ? '<div class="small text-danger">Ehhez az adatbázisban le kell futtatni a supabase/heti-email.sql fájlt (az admin teheti meg).</div>' : `
+            ${missing ? '<div class="small text-danger">A heti e-mail még nincs bekapcsolva. Szólj az oldal fejlesztőjének (hibakód: DB-heti-email).</div>' : `
             ${list.map(c => `<div class="d-flex flex-wrap align-items-center gap-2 border-bottom py-1 small">
                 <span class="flex-grow-1"><b>${esc(c.name || c.relation)}</b> <span class="text-muted">(${esc(c.relation)})</span> · ${esc(c.email)}
                 ${c.active ? '' : ' <span class="badge text-bg-secondary">leiratkozott / szünetel</span>'}${c.last_sent_at ? ` <span class="text-muted">· utoljára: ${new Date(c.last_sent_at).toLocaleDateString('hu-HU')}</span>` : ''}</span>
