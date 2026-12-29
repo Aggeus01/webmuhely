@@ -1,4 +1,4 @@
-// A modszer bemutatoja belepve is kint van a kezdolapon: kis kep lejatszogombbal a „Ma ezt csináld” savban.
+// A modszer bemutatoja belepve is kint van a kezdolapon: kis kep lejatszogombbal a „Ma ezt csináld” kartya mellett.
 // Mindig ott marad, mert van, aki csak a regisztracio utan keresi.
 import { CONFIG } from './config.js';
 
