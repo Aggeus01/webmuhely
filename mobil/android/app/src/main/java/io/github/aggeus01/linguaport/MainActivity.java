@@ -331,6 +331,7 @@ public class MainActivity extends Activity {
             });
         }
         @JavascriptInterface public void emlekezteto(String at, String nev) { Emlekezteto.allit(getApplicationContext(), at, nev); }
+        @JavascriptInterface public void uzenetek(String json) { Emlekezteto.uzenetek(getApplicationContext(), json); }
         @JavascriptInterface public void tanult(String nap) { Emlekezteto.tar(getApplicationContext()).edit().putString("tanult", nap).apply(); }
         @JavascriptInterface public boolean ertesithet() { return ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).areNotificationsEnabled(); }
         @JavascriptInterface public void ertesitesKerese() {
