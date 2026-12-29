@@ -4,6 +4,7 @@
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
 import { GivenName } from './views/home.js';
+import { readJson } from './util.js';
 
 const KEY = 'lp_reminder';          // { uid, at, day } ezen a keszuleken; day: mikor egyeztettunk utoljara a szerverrel
 const LATER = 'lp_reminder_later';  // a kezdolapi ajanlat eddig ne jojjon elo
@@ -13,7 +14,7 @@ const DEFAULT_AT = '18:00';
 const PrefKey = () => 'lp_reminder_pref_' + store.currentUser().id;
 const Pref = () => localStorage.getItem(PrefKey());
 
-function Local() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+const Local = () => readJson(KEY);
 function SaveLocal(at) { localStorage.setItem(KEY, JSON.stringify({ uid: store.currentUser().id, at, day: store.localDay() })); }
 
 const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;

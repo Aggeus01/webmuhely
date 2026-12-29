@@ -65,7 +65,7 @@ export const FEATURES = [
 // temaban sincs, az "Egyéb" ala kerul, igy nem vesz el.
 //   hub: true -> a tema a "Minden lecke egy oldalon" (#/learn) attekintojeben is megjelenik
 //   foot      -> osszefoglalo oldal linkje a lista aljan
-export const MENU_GROUPS = [
+const MENU_GROUPS = [
     { id: 'grammar', label: 'Nyelvtan', icon: 'fa-spell-check', hub: true, sections: [
         { items: ['gramsum'] },
         { name: 'Leckék és gyakorlás', items: ['course', 'gram', 'drill', 'verbs'] },
@@ -117,7 +117,7 @@ export function featureOfPath(path) {
 // settings: app_settings.data, mine: a sajat user_settings sor
 // Elofizetesi csomagok (Admin > Beallitasok): settings.plans = [{ id, name, modules: { funkcio: false }, ai: { mod: napi keret } }],
 // settings.default_plan = akinek nincs sajat csomagja, ez ervenyes. Fizetes meg nincs: a csomagot az admin rendeli hozza.
-export function planOf(settings, mine) {
+function planOf(settings, mine) {
     const plans = settings?.plans || [];
     if (!plans.length) return null;
     return plans.find(p => p.id === mine?.plan) || plans.find(p => p.id === settings.default_plan) || null;

@@ -173,7 +173,7 @@ function Stash(owner) {
     localStorage.removeItem(STASH + uid);
     for (const [k, v] of Object.entries(mine)) Put(k, v);
 }
-export async function syncStart(user) {
+async function syncStart(user) {
     if (store.isDemo()) return;
     uid = user?.id || null;
     if (!uid) return;
