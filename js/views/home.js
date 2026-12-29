@@ -46,7 +46,8 @@ function Intro() {
                 <p class="lp-poster-sub">Az angol nyelvtanulás új rendszere</p>
                 <svg class="lp-poster-line" viewBox="0 0 900 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23C240 2 560 -2 860 8C560 5 260 9 0 23Z" fill="#610313"/></svg>
                 <p class="lp-poster-years"><b>20+ év</b><span>tanítási tapasztalat, magyar anyanyelvűeknek</span></p>
-                <div class="lp-poster-box"><h2>Eddig miért nem ment? <b>Mert gyakoroltattak, de nem magyarázták el.</b></h2>
+                <div class="lp-poster-box"><h2>Máshol gyakorolsz. <b>Itt meg is érted.</b></h2>
+                    <p>Eddig miért nem ment? <b>Mert gyakoroltattak, de nem magyarázták el.</b></p>
                     <ul>${PROMISES.map(([t, d, ic, href]) => { const x = `<i class="fa-solid ${ic}"></i><span><b>${t}</b><small>${d}</small></span>`; return `<li>${href ? `<a href="${href}">${x}</a>` : `<div>${x}</div>`}</li>`; }).join('')}</ul></div>
                 <ul class="lp-poster-list">${POINTS.map(([t, d, ic]) => `<li>${ic}<div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul>
                 <div class="lp-poster-film" id="lp_film"></div>
