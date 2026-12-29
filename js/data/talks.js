@@ -259,7 +259,7 @@ export const TALKS = {
         'Rohansz az állomásra. Odaérsz, és a vonat már nincs ott. [[2]] Mi történt előbb? [[3]] A vonat ment el előbb, és csak utána értél oda te. Két múltbeli esemény, és az egyik a másik előtt.',
         'Mondd magyarul: mire odaértem, a vonat már elment. [[2]] Hogyan mutatja meg a magyar, hogy mi volt előbb? [[3]] A mire és a már szavakkal! Nyelvtannal nem, csak ezekkel a kis szavakkal.',
         'Az angol a nyelvtannal is megmutatja. Ami korábban történt, az még egy lépést hátrál a múltba: [[b:the train *had left*  (előbb)]] Ami később, az egyszerű múlt: [[b:I *arrived*  (utána)]] {When I arrived, the train had already left.}',
-        'A képzése egyszerű: {had} és az ige harmadik alakja, mindenkinél ugyanúgy. [[b:had + 3. alak]]',
+        '[[clr]] És hogyan lesz ilyen mondatod? A befejezett jelent már ismered. [[b:The train *has left*.  (most)]] {The train has left.} A vonat elment, most nincs itt. Egyetlen csere: {has} helyett {had}. [[b:The train *had left*.  (akkor)]] {The train had left.} Akkor már nem volt ott. A harmadik alak marad, és a {had} mindenkinél ugyanaz. [[b:had + 3. alak]]',
         '[[clr]] Figyeld, mekkora a különbség. Ha azt mondod: [[b:When I arrived, the train *left*.]] {When I arrived, the train left.} Ez azt jelenti: amikor odaértem, akkor indult el. Pont az orrod előtt! Majdnem elérted.',
         'De ha azt mondod: [[b:When I arrived, the train *had left*.]] {When I arrived, the train had left.} Akkor már rég elment, mire odaértél. Egészen más történet!',
         'Képzeld el úgy, mint egy mesét, ahol visszaugrasz az időben: egyszer volt, hol nem volt, és azelőtt még korábban... A {had} az a gomb, amivel még egyet visszalépsz.',
