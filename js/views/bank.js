@@ -3,6 +3,7 @@
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
+import { inAdmin } from './adminshell.js';
 import { moduleFromItem } from '../modules.js';
 import { openExamPart } from './exam.js';
 
@@ -24,7 +25,8 @@ const IDEAS = {
     book: [], words: [], grammar: [], reel: [],
 };
 
-export async function viewBank(main, kindArg) {
+export const viewBank = inAdmin('bank', drawBank);
+async function drawBank(main, kindArg) {
     const kind = KINDS[kindArg] ? kindArg : 'reading';
     const user = store.currentUser();
     const isAdmin = user.role === 'admin';
@@ -55,7 +57,7 @@ export async function viewBank(main, kindArg) {
                 <div class="col-sm-2"><button class="btn btn-lp w-100">Kérem</button></div>
                 <div class="col-12 small text-muted" id="lp_bmsg">${isAdmin ? 'Adminként amit kérsz, rögtön mindenkinek elérhető.' : 'Te rögtön használhatod; a többiek az admin jóváhagyása után látják.'}</div></form>`}
         </div>`}
-        <div class="d-flex align-items-center gap-1 mb-2"><span class="small text-muted me-1">Szint:</span><button class="btn btn-sm ${!lvFilter ? 'btn-ink' : 'btn-light'}" data-lv="">Mind</button>${LEVELS.map(l => `<button class="btn btn-sm ${lvFilter === l ? 'btn-ink' : 'btn-light'}" data-lv="${l}">${l}</button>`).join('')}
+        <div class="d-flex flex-wrap align-items-center gap-1 mb-2"><span class="small text-muted me-1">Szint:</span><button class="btn btn-sm ${!lvFilter ? 'btn-ink' : 'btn-light'}" data-lv="">Mind</button>${LEVELS.map(l => `<button class="btn btn-sm ${lvFilter === l ? 'btn-ink' : 'btn-light'}" data-lv="${l}">${l}</button>`).join('')}
             <span class="small text-muted ms-auto">${list.filter(x => x.status === 'approved').length} jóváhagyott ${KINDS[kind].one}${isAdmin && pendingN ? ` · <b class="text-danger">${pendingN} vár jóváhagyásra</b>` : ''}</span></div>
         <div id="lp_blist"></div></div>`;
 
@@ -74,7 +76,7 @@ export async function viewBank(main, kindArg) {
             catch (ex) { toast(ex.message, 4000); }
         }));
     };
-    main.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { lvFilter = b.dataset.lv; sessionStorage.setItem('lp_bank_lv', lvFilter); viewBank(main, kind); }));
+    main.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => { lvFilter = b.dataset.lv; sessionStorage.setItem('lp_bank_lv', lvFilter); drawBank(main, kind); }));
     Draw();
 
     async function Open(id) {

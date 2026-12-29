@@ -3,6 +3,7 @@
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
+import { inAdmin } from './adminshell.js';
 import { thread, ticketCode, When } from '../supportui.js';
 import { attachField, attachList, attachListen, attachShow, attachUpload } from '../attach.js';
 
@@ -39,13 +40,14 @@ const Admin = (agents, kb) => `
         <form class="d-flex flex-wrap gap-2 mt-3"><input class="form-control form-control-sm" style="max-width:280px" type="email" required placeholder="Egy regisztrált felhasználó e-mail címe" aria-label="E-mail cím"><button class="btn btn-sm btn-lp">Megkapja a jogot</button></form></div>
     ${kb.length ? `<details class="lp-box" id="lp_s_kb"><summary><b>Amit az AI a válaszaitokból megtanult (${kb.length})</b></summary>${kb.map(k => `<div class="lp-fb mt-3"><b>${esc(k.question)}</b><div class="lp-sup-t">${esc(k.answer)}</div><button class="btn btn-sm btn-outline-danger mt-1" data-kb="${esc(k.id)}">Törlöm</button></div>`).join('')}</details>` : ''}`;
 
-export async function viewSupport(main) {
+export const viewSupport = inAdmin('support', drawSupport);
+async function drawSupport(main) {
     setAiContext('Beérkezett kérések');
     const user = store.currentUser(), admin = user.role === 'admin';
     const state = await store.supportState();
     if (!state?.staff && !admin) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ehhez az oldalhoz nincs jogosultságod.</div></div>'; return; }
     const [list, agents, kb] = await Promise.all([store.supportList(onlyOpen), state && admin ? store.supportCall('support_agents_list') : null, state ? store.supportCall('support_kb_list') : []]);
-    const again = () => viewSupport(main);
+    const again = () => drawSupport(main);
     const run = async (btn, work, done) => { btn.disabled = true; try { await work(); if (done) toast(done, 3000); await again(); } catch (e) { toast(e.message, 5000); btn.disabled = false; } };
     main.innerHTML = `<div class="lp-page" style="max-width:860px"><div class="lp-section-title">Beérkezett kérések</div>${store.isDemo() ? '' : Notice(state)}
         <div class="lp-forum-tabs"><button class="lp-forum-tab" aria-pressed="${onlyOpen}" data-tab="1">Válaszra vár</button><button class="lp-forum-tab" aria-pressed="${!onlyOpen}" data-tab="">Mind</button></div>

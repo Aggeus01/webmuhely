@@ -158,8 +158,7 @@ export async function viewLogin(main) {
             <button class="btn btn-link btn-sm mt-2 text-muted" id="lp_demo_reset">Bemutató adatok törlése</button>
         </div></div>`;
         main.querySelectorAll('[data-uid]').forEach(b => b.addEventListener('click', () => {
-            store.demoLogin(b.dataset.uid);
-            location.hash = idleBack();
+            try { store.demoLogin(b.dataset.uid); location.hash = idleBack(); } catch (e) { toast(e.message, 5000); }
         }));
         document.getElementById('lp_demo_reset').addEventListener('click', () => { store.demoReset(); toast('Törölve.'); viewLogin(main); });
         return;
@@ -248,6 +247,7 @@ export async function viewLogin(main) {
 // a Supabase angol hibauzenetei magyarul
 export function HuError(m) {
     if (/captcha/i.test(m)) return 'Nem sikerült ellenőrizni, hogy nem robot vagy. Frissítsd az oldalt vagy az appot, kapcsold ki a reklámszűrőt, és próbáld újra.';
+    if (/banned/i.test(m)) return 'Ezt a fiókot az admin kitiltotta.';
     if (/Invalid login/i.test(m)) return 'Hibás e-mail vagy jelszó.';
     if (/already registered|already been registered/i.test(m)) return 'Ezzel az e-mail címmel már regisztráltak. Lépj be, vagy kérj új jelszót.';
     if (/rate limit|too many|seconds/i.test(m)) return 'Túl sok próbálkozás vagy levél rövid idő alatt. Várj pár percet, és próbáld újra.';

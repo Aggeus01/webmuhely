@@ -69,6 +69,7 @@ import { viewEssay } from './views/essay.js';
 import { viewCup } from './views/cup.js';
 import { initCup } from './cup.js';
 import { idleAtStart, initIdle } from './idle.js';
+import { initBan } from './ban.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -295,6 +296,7 @@ async function Start() {
     document.addEventListener('lp:course', () => drawLevelStrip(store.currentUser(), location.hash.slice(1)));
     await Route();
     initIdle();
+    initBan();
     if (!store.isDemo()) hydrateExamKeys().catch(() => {});
     reminderSync();
     initEncourage();

@@ -1,0 +1,137 @@
+/* Admin (#/admin, #/support, #/settings, #/log, #/bank): kozos keret fulekkel, felhasznalok tablazata, adatlap */
+.adm { max-width: 1400px; margin: 0 auto; padding: 24px 16px 40px; }
+.adm-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 14px; }
+.adm-title h1 { margin: 0; font-size: 30px; font-weight: 800; font-style: italic; color: var(--ink-2); }
+.adm-title p { margin: 0; color: var(--muted); }
+.adm-title p b { color: var(--ink); }
+
+/* fulsor: az aktiv ful keretes, es osszeer a tartalommal */
+.adm-tabs { display: flex; gap: 2px; padding: 0 12px; }
+.adm-tabs a { position: relative; display: flex; align-items: center; gap: 8px; margin-bottom: -1px; padding: 11px 16px; border: 1px solid transparent; border-radius: 10px 10px 0 0; color: var(--red); font-weight: 600; text-decoration: none; }
+.adm-tabs a:hover { background: var(--tint); }
+.adm-tabs a[aria-current] { z-index: 1; border-color: var(--line); border-bottom-color: #fff; background: #fff; color: var(--ink-2); box-shadow: inset 0 3px 0 var(--ink-2); }
+.adm-tabs i { font-size: 15px; }
+.adm-tabs em { padding: 1px 7px; border-radius: 10px; background: var(--bad); color: #fff; font-size: 12px; font-style: normal; font-weight: 700; }
+.adm-tabs .short { display: none; }
+.adm-body { min-height: 300px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.adm-body > .lp-page { max-width: none !important; margin: 0; padding: 0; }
+.adm-body > .lp-page > .lp-section-title:first-child { display: none; }
+
+/* kereso */
+.adm-find { position: sticky; top: var(--nav-h, 0); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: -20px -20px 0; padding: 16px 20px 12px; border-radius: 12px 12px 0 0; background: #fff; }
+.adm-find label { position: relative; flex: 0 1 420px; }
+.adm-find label i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.adm-find input { width: 100%; min-height: 44px; padding: 8px 14px 8px 40px; border: 1px solid #cdbdc1; border-radius: 10px; font-size: 16px; }
+.adm-find input:focus { outline: 0; border-color: var(--red); box-shadow: 0 0 0 3px rgba(163, 15, 45, .16); }
+.adm-find .btn-link { color: var(--red); }
+.adm-find [data-count] { color: var(--muted); }
+
+/* kijeloltek */
+.adm-bulk { position: sticky; top: calc(var(--nav-h, 0px) + 70px); z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; padding: 8px 14px; border-radius: 10px; background: var(--ink-2); color: #fff; }
+.adm-bulk[hidden] { display: none; }
+.adm-bulk b { margin-right: 8px; } .adm-bulk .btn-link { color: #fff; }
+
+/* tablazat; a fejlec minden oszlopa lenyilo szuro */
+.adm-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.adm-table th { padding: 0; background: var(--ink-2); }
+.adm-table th:first-child { border-radius: 8px 0 0 8px; } .adm-table th:last-child { border-radius: 0 8px 8px 0; }
+.adm-table .c-pick { width: 44px; padding-left: 14px; }
+.adm-table .form-check-input { width: 18px; height: 18px; margin: 0; }
+.adm .form-check-input:not(:checked), .adm-sheet .form-check-input:not(:checked) { border-color: #a8949a; }
+.adm-fbtn { width: 100%; padding: 11px 8px; border: 0; background: none; color: #fff; font-weight: 600; text-align: left; white-space: nowrap; }
+.adm-fbtn i { margin-left: 7px; font-size: 11px; opacity: .55; }
+.adm-fbtn:hover i { opacity: 1; }
+.adm-fbtn.on { color: #ffd9a0; } .adm-fbtn.on i { opacity: 1; }
+.adm-fbtn:focus-visible { outline: 2px solid #fff; outline-offset: -3px; border-radius: 8px; }
+.adm-fmenu { min-width: 220px; padding: 8px; border-color: var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(97, 3, 19, .18); font-size: 15px; }
+.adm-fmenu label, .adm-fmenu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.adm-fmenu label:hover, .adm-fmenu button:hover { background: var(--tint); }
+.adm-fmenu button[aria-pressed=true] { color: var(--red); font-weight: 700; }
+.adm-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.adm-table tbody tr[data-id] { cursor: pointer; }
+.adm-table tbody tr[data-id]:hover { background: var(--tint); }
+.adm-table tbody tr.on { background: #fbeef0; }
+.adm-table tbody.wait { opacity: .45; }
+.adm-table .empty td { padding: 40px 16px; color: var(--muted); text-align: center; }
+td.c-name button { display: block; max-width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
+.c-name b, .c-name small { display: block; overflow-wrap: anywhere; }
+.c-name small { color: var(--muted); font-size: 13px; }
+.c-new, .c-seen { white-space: nowrap; }
+.c-level { font-weight: 700; }
+td.c-teacher, td.c-new, td.c-seen, .c-state .ok { color: var(--muted); }
+.adm-role { padding: 3px 10px; border-radius: 12px; background: var(--tint); font-size: 13px; font-weight: 600; }
+.adm-role.teacher { background: #f3e3c8; } .adm-role.admin { background: var(--ink-2); color: #fff; }
+.adm-ban { color: var(--bad); font-weight: 700; white-space: nowrap; }
+.adm-more { display: block; margin: 18px auto 0; }
+.adm-more[hidden] { display: none; }
+
+/* felhasznalo keresese (js/userpicker.js) */
+.up-list { display: grid; margin-top: 4px; }
+.up-list button { display: block; width: 100%; min-height: 44px; padding: 5px 10px; border: 0; border-radius: 8px; background: none; color: var(--ink); text-align: left; }
+.up-list button:hover { background: var(--tint); }
+.up-list b, .up-list small { display: block; overflow-wrap: anywhere; } .up-list small { color: var(--muted); }
+
+/* adatlap */
+.adm-sheet { width: min(460px, 100vw); height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 24px; border: 0; background: #fff; color: var(--ink); overflow-y: auto; box-shadow: -12px 0 40px rgba(42, 19, 24, .25); }
+.adm-sheet::backdrop, .adm-ask::backdrop { background: rgba(42, 19, 24, .45); }
+.adm-sheet header { display: flex; justify-content: space-between; gap: 16px; }
+.adm-sheet h2 { margin: 0; color: var(--ink-2); font-size: 24px; font-weight: 800; overflow-wrap: anywhere; }
+.adm-sheet header p { margin: 0 0 6px; color: var(--muted); overflow-wrap: anywhere; }
+.adm-sheet h3 { margin: 0 0 8px; color: var(--ink-2); font-size: 17px; font-weight: 700; }
+.adm-sheet section, .adm-form { padding: 18px 0; border-top: 1px solid var(--line); }
+.adm-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.adm-form h3, .adm-form .lp-modbar, .adm-form .wide { grid-column: 1 / -1; }
+.adm-form h3 { margin: 0; } .adm-form .lp-modbar { margin: -40px 0 0; }
+.adm-form label { font-size: 14px; } .adm-form .check { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.adm-form.lp-editing { margin: 0 -12px; padding: 18px 12px; border-radius: 10px; }
+.adm-form.lp-readonly [data-tpick] { display: none; }
+.adm-form [data-tpick] { margin-top: 6px; }
+.adm-days { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.adm-days span { display: block; padding: 9px 14px; border: 1px solid #cdbdc1; border-radius: 10px; cursor: pointer; }
+.adm-days input:checked + span { border-color: var(--ink-2); background: var(--ink-2); color: #fff; font-weight: 600; }
+.adm-days input:focus-visible + span { outline: 3px solid rgba(163, 15, 45, .35); }
+.adm-sheet [data-reason] { margin-bottom: 12px; }
+.adm-ask { width: min(460px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 14px; color: var(--ink); }
+.adm-ask h3 { color: var(--ink-2); font-size: 20px; font-weight: 700; }
+.adm-ask form > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+/* keskenyebb ablak: eloszor a kevesbe fontos oszlopok tunnek el, az adatlapon mind ott van */
+@media (max-width: 1100px) { .adm-table .c-new { display: none; } .adm-tabs .long { display: none; } .adm-tabs .short { display: inline; } }
+
+/* telefon: a fejlecbol szurogombok lesznek, a sorokbol keskeny lista; oldalra gorgetni nem kell */
+@media (max-width: 767px) {
+    .adm { padding: 14px 10px 90px; }
+    .adm-title h1 { font-size: 26px; } .adm-title p { font-size: 14px; }
+    .adm-tabs { gap: 0; padding: 0; }
+    .adm-tabs a { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 3px; padding: 9px 0 7px; font-size: 11px; }
+    .adm-tabs i { font-size: 18px; }
+    .adm-tabs em { position: absolute; top: 3px; left: calc(50% + 6px); padding: 0 5px; font-size: 11px; }
+    .adm-body { padding: 12px; }
+    .adm-find { margin: -12px -12px 0; padding: 12px 12px 8px; } .adm-find label { flex: 1 1 100%; } .adm-find [data-count] { font-size: 14px; }
+    .adm-table, .adm-table tbody { display: block; }
+    .adm-table thead { display: block; }
+    .adm-table thead tr { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 10px; border-bottom: 1px solid var(--line); }
+    .adm-table th, .adm-table th:first-child, .adm-table th:last-child { width: auto; background: none; }
+    .adm-table th.c-new { display: block; } .adm-table th.c-pick { display: none; }
+    .adm-fbtn { padding: 7px 11px; border: 1px solid #cdbdc1; border-radius: 18px; color: var(--ink); font-size: 14px; }
+    .adm-fbtn.on { border-color: var(--ink-2); background: var(--ink-2); color: #fff; }
+    .adm-table tbody tr[data-id] { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 30px 18px; align-items: center; gap: 6px; min-height: 52px; border-bottom: 1px solid var(--line); }
+    .adm-table td { padding: 0; border: 0; }
+    .adm-table td.c-teacher, .adm-table td.c-new, .adm-table td.c-seen, .c-state .ok, .adm-ban span { display: none; }
+    .adm-sheet .adm-ban span { display: inline; }
+    .adm-table td.c-pick { width: auto; padding: 0; } .adm-table .form-check-input { width: 22px; height: 22px; }
+    .c-name b, .c-name small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } td.c-name button { width: 100%; }
+    .adm-table .empty, .adm-table .empty td { display: block; }
+    .adm-bulk { top: calc(var(--nav-h, 0px) + 98px); }
+    .adm-sheet { width: 100vw; max-width: none; height: auto; max-height: 92dvh; margin: auto 0 0; padding: 20px 16px 28px; border-radius: 18px 18px 0 0; }
+
+    /* naplo es beallitasok: a szeles tablazatok is elfernek */
+    .adm-log thead { display: none; } .adm-log, .adm-log tbody { display: block; }
+    .adm-log tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px; border-bottom: 1px solid var(--line); }
+    .adm-log td { padding: 0 !important; border: 0; overflow-wrap: anywhere; }
+    .adm-log td:nth-child(1), .adm-log td:nth-child(2) { color: var(--muted); }
+    .adm-log td:nth-child(4) { grid-row: 1; font-weight: 600; } .adm-log td:nth-child(6) { grid-row: 1; grid-column: 2; }
+    .adm-log td:nth-child(5) { grid-column: 1 / -1; } .adm-log td[colspan] { grid-column: 1 / -1; }
+    .adm-body .table-responsive th { width: auto !important; min-width: 0 !important; }
+    .adm-body .table-responsive .form-control { min-width: 0; padding-inline: 5px; }
+}
