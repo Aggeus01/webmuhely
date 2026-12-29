@@ -16,7 +16,7 @@ TAKES, STEPS, FPS = 4, 20, 25
 CACHE, OUT, TIMES = '.cache/hang', 'audio/modszer.mp3', 'js/data/method_time.js'
 # rovid csend a mondatok, sorok es fejezetek kozott; EXTRA: ahol a tablan tortenik valami, ott tobb ido kell
 GAP, GAP_LANG, GAP_LINE, GAP_CH = 0.3, 0.38, 0.6, 1.15
-EXTRA = {('a1', 0): 0.15, ('b2', 1): 0.5, ('b4', 1): 0.5, ('c1', 0): 0.2, ('c4', 1): 1.6, ('d3', 1): 0.6, ('e1', 1): 0.6, ('f4', 1): 1.6}
+EXTRA = {('a1', 0): 0.15, ('b2', 1): 0.5, ('b4', 1): 0.5, ('c1', 0): 0.2, ('c4', 1): 1.6, ('q1', 1): 0.6, ('q2', 1): 0.4, ('e1', 1): 0.6, ('f4', 1): 1.6}
 # kiejtesi segedlet a hangnak (a feliratban az eredeti marad)
 SAY = {'Ott az -ed végződés.': 'Ott az é dé végződés.',
        'A LanguageCert vizsgán nincs nyelvtani teszt.': 'A lengvidzs szört vizsgán nincs nyelvtani teszt.'}
