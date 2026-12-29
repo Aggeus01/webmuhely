@@ -2,17 +2,19 @@
 // Igy derul ki, mi megy mar, es mit erdemes ujra megnezni. A kepernyo: views/gramsum_practice.js
 import { hungarian, meaning, tokens } from './equation.js';
 import { mixTasks } from './gramsum_mix.js';
-import { RULE_LINES } from './gramsum_ten.js';
 import { threeTask } from './gramsum_three.js';
-import { MISTAKE_LINES, mistakeIn, mistakeOf } from './gramsum_mistakes.js';
+import { MISTAKE_LINES, mistakeOf } from './gramsum_mistakes.js';
+import { orderMistake } from './gramsum_order.js';
+import { RETRY_LINES, STOP_LINES } from './gramsum_stops.js';
+import { spanOrder, spanPick } from './gramsum_span.js';
+import { signTask } from './gramsum_signs.js';
+import { MORE } from './gramsum_more.js';
+import { makeFresh, pickFresh } from '../freshtasks.js';
 import { randomItem, shuffle } from '../util.js';
 
-// ezt mondja a tanar: az elso megallonal, a kesobbieknel, es a 12 igeido 1. reszenek vegen. A hang mappaja: sum-megallo
-export const STOP_LINES = [
-    '[[b:Most te jössz!]] Itt álljunk meg egy kicsit, és gyakoroljunk! Tipikus hiba, hogy azt hisszük, már értjük. Amikor valaki elmondja, minden könnyűnek tűnik. Aztán jön egy nehezebb feladat, és kiderül, hogy mégsem láttuk át annyira. Semmi baj, ebben is segítek! Megmutatom, mi megy már szépen, és mi nem még.',
-    '[[b:Most te jössz!]] Álljunk meg megint, és próbáld ki! Most derül ki, mi megy már szépen.',
-];
-export const COACH_LINES = [...STOP_LINES, ...MISTAKE_LINES, ...RULE_LINES];
+// Egy feladat another() fuggvenye ugyanarrol a szabalyrol ad masik mondatot: hiba utan azzal probalkozhat ujra a diak.
+// minden, amit a tanar a megalloknal mond; a hang mappaja: sum-megallo
+export const COACH_LINES = [...STOP_LINES, ...RETRY_LINES, ...MISTAKE_LINES];
 
 const MAX_PART = 5, MAX_PICKS = 3, MAX_WORDS = 11;
 // egy ful reszei nevvel egyutt (kulon is valaszthatok): hany cella utan alljon meg a tanar. A harom idos soroknal harmasaval, a csoportoknal csoportonkent (a hosszut ketteosztva).
@@ -37,7 +39,7 @@ const FRAMES = {
 const keyOf = (s) => `${s.a}-${s.t}`, lower = (x) => x[0].toLowerCase() + x.slice(1);
 // she csak ott van, ahol az alakja nem uj (jelenben cooks, has kellene), es Annaval sem lehet osszekeverni
 const WITH_SHE = ['simple-past', 'simple-will', 'cont-past', 'cont-will', 'perf-will'];
-const Sentence = (key) => { const [a, t] = key.split('-'); return { voice: 'act', t, a, w: randomItem(WITH_SHE.includes(key) ? [1, 2, 2, 3, 4] : [1, 3, 4]), v: randomItem([1, 2]), op: 0 }; };
+const Sentence = (key) => { const [a, t] = key.split('-'); return makeFresh(() => ({ voice: 'act', t, a, w: randomItem(WITH_SHE.includes(key) ? [1, 2, 2, 3, 4] : [1, 3, 4]), v: randomItem([0, 1, 2]), op: 0 }), Ask); };
 // a motor sajat idohatarozoi (akkor, addigra, egy ideje) helyett a keret all, es nem kell a hangsulyos "ők" sem
 const Ask = (s) => `${FRAMES[keyOf(s)][0]} ${lower(hungarian(s)).replace(/^(akkor|addigra) /, '').replace(/^(ők|ő) /, '').replace(/^(ők |ő )?(már )?egy ideje /, '')}`;
 // egy mondat a feladat idohatarozojaval: a rossz valaszok is ugyanazt kapjak, igy az ido dont
@@ -53,25 +55,47 @@ function Build(entry, s, others) {
     for (const word of shuffle(others).flatMap(x => Words(x, frame[1]))) if (extra.length < 3 && !words.includes(word) && !extra.includes(word)) extra.push(word);
     return { kind: 'order', key: entry.key, ask: Ask(s), good: Framed(s, frame), before: frame[1], after: frame[2], words, tiles: shuffle([...words, ...extra]), mistake: (said) => mistakeOf(said, words, s), why: `${meaning(s)} A sorrend mindig ugyanaz: ki, segédigék, ige, a többi.` };
 }
-// a cella probamondata ket valasszal: itt a jelentes dont, nem a felepites
-const TestPick = ({ key, cell: c }) => ({ kind: 'pick', key, ask: c.test[0], good: c.test[1], why: c.why, options: shuffle([c.test[1], c.test[2]]), mistake: () => mistakeIn(c.test[2]) });
-function BuildTasks(entries) {
-    const row = ROWS.indexOf(entries[0].key.split('-')[0]), mixed = shuffle(entries), last = randomItem(entries);
-    const OtherTimes = (s) => TIMES.filter(t => t !== s.t).map(t => ({ ...s, t }));
-    const OtherRows = (s) => shuffle(ROWS.slice(0, row)).slice(0, 2).map(a => ({ ...s, a }));   // csak amit mar vettunk
-    const [a, , c] = mixed.map(e => Sentence(e.key)), hard = Sentence(last.key);
-    // a "holnap hatra megírják" mellett a sima will is elmegy, ezert ott csak az idok kozul kell valasztani
-    const three = entries.some(e => e.cell.three) ? [threeTask()] : [];
-    return [Pick(mixed[0], a, OtherTimes(a)), TestPick(mixed[1]), ...three, Pick(mixed[2], c, row && mixed[2].key !== 'perf-will' ? OtherRows(c) : OtherTimes(c)), Build(last, hard, [...OtherTimes(hard), ...OtherRows(hard)])];
+const OtherTimes = (s) => TIMES.filter(t => t !== s.t).map(t => ({ ...s, t }));
+const OtherRows = (s) => shuffle(ROWS.slice(0, ROWS.indexOf(s.a))).slice(0, 2).map(a => ({ ...s, a }));   // csak amit mar vettunk
+const PickOne = (entry, rivals) => { const s = Sentence(entry.key); return { ...Pick(entry, s, rivals(s)), another: () => PickOne(entry, rivals) }; };
+const BuildOne = (entry) => { const s = Sentence(entry.key); return { ...Build(entry, s, [...OtherTimes(s), ...OtherRows(s)]), another: () => BuildOne(entry) }; };
+// a "holnap hatra megírják" mellett a sima will is elmegy, ezert ott csak az idok kozul kell valasztani
+const byRows = (entry) => !entry.key.startsWith('simple') && entry.key !== 'perf-will';
+// again: ujramagyarazas utan jon, csak az elrontott cellakbol, es masfajta feladatokkal kezd
+function BuildTasks(entries, again) {
+    const mixed = shuffle(entries), three = entries.some(e => e.cell.three) ? [threeTask()] : [];
+    const since = entries.find(e => e.key === 'pc-pres'), span = since ? [spanPick(since), spanOrder(since)] : [];     // for vagy since
+    if (again) { const [a, b = a] = mixed; return [signTask(a), BuildOne(a), ...three, ...span, signTask(b), BuildOne(b)]; }
+    const [a, b, c] = mixed;
+    return [PickOne(a, OtherTimes), signTask(b), PickOne(c, byRows(c) ? OtherRows : OtherTimes), ...three, ...span, BuildOne(randomItem(entries))];
 }
 // ---------- a tobbi ful: a cellak probamondatai osszekeverve, a vegen egy egesz mondatot kell kirakni ----------
 const Split = (en) => en.replace(/[.!?]+$/, '').split(' ');
-const Single = (en) => !/[.!?] /.test(en) && Split(en).length <= MAX_WORDS && Split(en).length > 3;
-function CellTasks(entries) {
-    const picks = shuffle(entries).slice(0, MAX_PICKS).map(TestPick);
-    const [hard] = shuffle(entries.filter(e => Single(e.cell.yes[0])));
-    if (!hard) return picks;
-    const [good, ask] = hard.cell.yes, words = Split(good);
-    return [...picks, { kind: 'order', key: hard.key, ask, good, words, tiles: shuffle(words), mistake: () => 'order', why: hard.cell.why }];
+const Single = (en) => !/[.!?] /.test(en) && Split(en).length <= MAX_WORDS && Split(en).length > 2;
+// amelyik parnak ugyanaz a jelentese, vagy a magyarbol nem derul ki a kulonbseg, ott a ket ag kozott nem lehet valasztani
+const SAME = ['hadi', 'desp', 'sosuch', 'tofv', 'redrel', 'shortv', 'rep', 'whatc'];
+function PickCell(entry) {
+    const { key, cell: c } = entry;
+    const pairs = [c.test, ...(MORE[key] || [])].map(p => [...p, `wrong-${key}`]);
+    if (!SAME.includes(key)) pairs.push([c.yes[1], c.yes[0], c.no[2], `meaning-${key}`]);
+    const [ask, good, bad, mistake] = pickFresh(pairs, p => p[1]);
+    return { kind: 'pick', key, ask, good, why: c.why, options: shuffle([good, bad]), mistake: () => mistake, another: () => PickCell(entry) };
 }
-export const tasksOf = (tb, entries) => (tb.id === 'ido' ? BuildTasks(entries) : tb.id === 'keveres' ? mixTasks(entries[0].key === tb.list[0].id) : CellTasks(entries));
+function OrderCell(entry) {
+    const { key, cell: c } = entry;
+    const list = [[c.yes[1], c.yes[0]], c.test, ...(MORE[key] || []).filter(p => !p[3])].filter(([, en]) => Single(en));
+    if (!list.length) return null;
+    const [ask, good] = pickFresh(list, p => p[1]), words = Split(good);
+    return { kind: 'order', key, ask, good, words, tiles: shuffle(words), mistake: (said) => orderMistake(key, said, words), another: () => (new Set(list.map(p => p[1])).size > 1 ? OrderCell : PickCell)(entry), why: c.why };
+}
+// again: a sorrendesek jonnek elore, es keves cellanal is meglegyen a harom feladat
+function CellTasks(entries, again) {
+    const mixed = shuffle(entries);
+    if (again) return [...mixed.slice(0, 2).map(OrderCell).filter(Boolean), ...[...mixed, ...mixed].slice(0, Math.min(MAX_PICKS, mixed.length + 1)).map(PickCell)];
+    const picks = mixed.slice(0, MAX_PICKS).map(PickCell);
+    for (const entry of shuffle(entries)) { const task = OrderCell(entry); if (task) return [...picks, task]; }
+    return picks;
+}
+// a tabla alatti proba masodik mondata, ha az elso nem sikerult
+export const anotherPick = (tb, entry) => (tb.id === 'ido' ? PickOne(entry, OtherTimes) : PickCell(entry));
+export const tasksOf = (tb, entries, again = false) => (tb.id === 'ido' ? BuildTasks(entries, again) : tb.id === 'keveres' ? mixTasks(entries[0].key === tb.list[0].id) : CellTasks(entries, again));

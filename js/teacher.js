@@ -199,9 +199,10 @@ export function createTeacher(el, { title = '', stage = null } = {}) {
     // azonnal felrajzolja a sorokat (ugraskor)
     function Restore(list) {
         Clear();
-        list.forEach(c => { if (c.clr) { Clear(); return; } if (c.cup) { if (cups < CUP_X.length) CupSet(CupEl(cups++, c.cup, c.text), 1); return; } if (lines.length >= LINE_Y.length) Clear(); const ln = Line(lines.length, c.text); ln.rect.setAttribute('width', BOARD.x + BOARD.w); lines.push(ln); });
+        list.forEach(c => { if (c.clr) { Clear(); return; } if (c.cup) { if (cups < CUP_X.length) CupSet(CupEl(cups++, c.cup, c.text), 1); return; } if (c.text[0] === '@') return; if (lines.length >= LINE_Y.length) Clear(); const ln = Line(lines.length, c.text); ln.rect.setAttribute('width', BOARD.x + BOARD.w); lines.push(ln); });
     }
     function Write(text, ms, isTitle = false) {
+        if (text[0] === '@') return;    // a jegyzetsorok csak a nagy tablan fernek el (tenseboard.js)
         const myGen = gen;
         queue = queue.then(() => new Promise(res => {
             if (myGen !== gen) return res();

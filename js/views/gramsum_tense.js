@@ -2,6 +2,9 @@
 // es ami minden cellanal ott van: mit cserelek, mikor kell, egy kerdes ket aggal es egy probamondat (choiceHtml).
 import { esc } from '../ui.js';
 import { THREE } from '../data/gramsum_three.js';
+import { objectOf } from '../data/gramsum_be.js';
+import { SPAN, SPAN_CARE } from '../data/gramsum_span.js';
+import { MOVES } from '../data/gramsum_moves.js';
 import { THREE_SIZE, threeFrame, threeRow } from '../threeart.js';
 
 const TIMES = [['past', 'mögöttem'], ['pres', 'nálam'], ['will', 'előttem']];
@@ -20,25 +23,31 @@ const threeHtml = () => `<div class="gs-three"><p class="gs-ask">${esc(THREE.tit
     <svg viewBox="-4 0 ${THREE_SIZE[0] + 4} ${THREE_SIZE[1]}" aria-hidden="true">${threeFrame()}${THREE.rows.map((r, n) => threeRow(n)).join('')}</svg>
     <ul>${THREE.rows.map(r => `<li><b lang="en">${esc(r.en)}</b> ${esc(r.hu)}</li>`).join('')}</ul></div>`;
 
-// dials: a ket csere, ha van
-export function choiceHtml(c, Rich, dials = '') {
+// a szenvedo levezetese: a mar ismert mondat es alatta a parja (gramsum_be.js)
+const markObject = (en) => { const [before, object, after] = objectOf(en); return `${esc(before)}<b>${esc(object)}</b>${esc(after)}`; };
+const deriveHtml = ({ pair: [active, passive, compare] }, Rich) => `<div class="gs-pair" lang="en">${markObject(active)}<br>${markObject(passive)}</div><p>${Rich(compare)}</p>`;
+// egy szo helyet cserel: mibol mi lesz (gramsum_moves.js)
+const movesHtml = (key) => (MOVES[key] ? `<ul class="gs-moves" lang="en">${MOVES[key].map(([from, to]) => `<li>${esc(from.replace(/\*/g, ''))} <i>→</i> ${esc(to).replace(/\*([^*]+)\*/, '<b>$1</b>')}</li>`).join('')}</ul>` : '');
+// dials: a ket csere, ha van; sign: az igeido idohatarozoi (gramsum_signs.js)
+export function choiceHtml({ key, cell: c }, Rich, dials = '', sign = null, derive = null) {
+    const reasons = [...(derive?.steps.map(([, text]) => text) || []), ...[c.form, c.irregular, c.care].filter(Boolean).map(note => note.text), ...(key === 'pc-pres' ? [SPAN, SPAN_CARE] : [])];   // koppintasra nyilik, a tanar ugyis elmondja
     const other = c.no[0], no = `<i>${Rich(c.no[1])}</i><b lang="en">${esc(c.no[2])}</b>${esc(c.no[3])}`;
     const why = c.wrong ? Rich(c.why).replace(Rich(`{${c.wrong}}`), `<s lang="en">${esc(c.wrong)}</s>`) : Rich(c.why);
-    const Warn = (w) => (w ? `<p class="gs-irr">${Rich(w.text)}</p>` : '');
-    return `<p>${Rich(c.swap)}</p>${Warn(c.irregular || c.form)}${dials}${c.use ? `<p>${Rich(c.use)}</p>` : ''}<p class="gs-ask">${Rich(c.ask)}</p>
+    return `<p>${Rich(c.swap)}</p>${movesHtml(key)}${dials}${reasons.length ? `<details class="gs-why"><summary>Miért pont így épül fel?</summary>${reasons.map(text => `<p>${Rich(text)}</p>`).join('')}</details>` : ''}${derive ? deriveHtml(derive, Rich) : ''}${c.use ? `<p>${Rich(c.use)}</p>` : ''}<p class="gs-ask">${Rich(c.ask)}</p>
         <div class="gs-two"><div><i>igen</i><b lang="en">${esc(c.yes[0])}</b>${esc(c.yes[1])}</div>
             ${other ? `<button type="button" data-key="${other}">${no}</button>` : `<div class="no">${no}</div>`}</div>
-        <p>${why}</p>${Warn(c.care)}${c.three ? threeHtml() : ''}`;
+        <p>${why}</p>${sign ? `<p class="gs-sign"><b>Erről ismered fel:</b> <em lang="en">${sign.words.join(', ')}</em><span>. ${Rich(sign.why)}</span></p>` : ''}${c.three ? threeHtml() : ''}`;
 }
 // n: a cella sorszama, ettol fugg, hogy a jo valasz elol vagy hatul all
-export function testHtml(c, n) {
-    const [hu, good, bad] = c.test, options = [[good, 1], [bad, 0]];
-    if (n % 3) options.reverse();
-    return `<div class="gs-test"><p>Te melyiket mondanád? <b>${esc(hu)}</b></p><div>${options.map(([x, ok]) => `<button type="button" data-test="${ok}" lang="en">${esc(x)}</button>`).join('')}</div><p role="status"></p></div>`;
+export function firstQuiz({ key, cell }, n) {
+    const [ask, good, bad] = cell.test;
+    return { ask, good, options: n % 3 ? [bad, good] : [good, bad], mistake: () => `wrong-${key}` };
 }
-export function judge(button) {
-    const box = button.closest('.gs-test'), good = button.dataset.test === '1';
-    box.querySelectorAll('button').forEach(b => b.classList.remove('good', 'bad'));
-    button.classList.add(good ? 'good' : 'bad');
-    box.querySelector('[role=status]').textContent = good ? 'Így van!' : 'Tedd fel újra a kérdést, és próbáld a másikat!';
+export const testHtml = ({ ask, options }) => `<div class="gs-test"><p>Te melyiket mondanád? <b>${esc(ask)}</b></p><div>${options.map((x, k) => `<button type="button" data-test="${k}" lang="en">${esc(x)}</button>`).join('')}</div><p role="status"></p></div>`;
+// why: mi a baj a rossz mondattal; ha jo volt, ures. Hiba utan a jo mondat is megjelolve latszik, es kerhet egy masikat.
+export function judge(button, { options, good }, why) {
+    const box = button.closest('.gs-test');
+    box.querySelectorAll('[data-test]').forEach((b, k) => { b.classList.remove('bad'); b.classList.toggle('good', options[k] === good); });
+    if (why) button.classList.add('bad');
+    box.querySelector('[role=status]').innerHTML = why ? `${why} <button type="button" class="gs-next" data-act="another">Próbálom egy másikkal</button>` : 'Így van!';
 }
