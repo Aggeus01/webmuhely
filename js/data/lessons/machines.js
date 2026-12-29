@@ -1,5 +1,6 @@
 // Mondatgepek: gombokkal atvalthato mondat. groups: a gombsorok; make(valasztas) -> [angol, magyar], *szo* = kiemeles.
 import { capitalize } from '../../util.js';
+import { PAIR_MACHINES } from '../pairs/index.js';
 const WHO = ['I', 'you', 'she', 'we', 'they'];
 const FORM = ['Állítás', 'Tagadás', 'Kérdés'];
 const HAS = [0, 0, 1, 0, 0];
@@ -25,6 +26,7 @@ const VARO = ['várok', 'vársz', 'vár', 'várunk', 'várnak'];
 const T = (rows) => (s) => s.reduce((a, k) => a[k], rows); // egyszeru tablazat: rows[elso][masodik]...
 
 export const MACHINES = {
+    ...PAIR_MACHINES,
     ps: { groups: [WHO, FORM], start: [2, 0], make: ([w, f]) => {
         const s = w === 2;
         const en = f === 0 ? `${capitalize(WHO[w])} cook${s ? '*s*' : ''}.` : Aux(w, f, s ? 'does' : 'do', s ? 'doesn’t' : 'don’t', 'cook');
@@ -74,8 +76,6 @@ export const MACHINES = {
     linking: { groups: [['mert', 'ezért', 'de', 'bár', 'amikor']], start: [0], make: T([
         ['I went to bed *because* I was tired.', 'Lefeküdtem, mert fáradt voltam.'], ['I was tired, *so* I went to bed.', 'Fáradt voltam, ezért lefeküdtem.'], ['I was tired, *but* I didn’t go to bed.', 'Fáradt voltam, de nem feküdtem le.'],
         ['*Although* I was tired, I didn’t go to bed.', 'Bár fáradt voltam, nem feküdtem le.'], ['I went to bed *when* I got home.', 'Lefeküdtem, amikor hazaértem.']]) },
-    tofor: { groups: [['kenyeret venni', 'egy sétára', 'a barátommal találkozni', 'egy kávéra']], start: [0], make: T([
-        ['I went out *to* buy bread.', 'Kimentem kenyeret venni. (cselekvés)'], ['I went out *for* a walk.', 'Kimentem egy sétára. (dolog)'], ['I went out *to* meet my friend.', 'Kimentem találkozni a barátommal. (cselekvés)'], ['I went out *for* a coffee.', 'Kimentem egy kávéra. (dolog)']]) },
     domake: { groups: [['torta', 'házi', 'hiba', 'mosogatás', 'döntés', 'sport']], start: [0], make: T([
         ['I *make* a cake.', 'Tortát sütök. (lesz belőle valami)'], ['I *do* my homework.', 'Megírom a házimat. (elvégzem)'], ['I *make* a mistake.', 'Hibázom. (lesz egy hiba)'],
         ['I *do* the dishes.', 'Elmosogatok. (elvégzem)'], ['I *make* a decision.', 'Döntést hozok. (lesz egy döntés)'], ['I *do* sport.', 'Sportolok. (elvégzem)']]) },

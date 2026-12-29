@@ -2,6 +2,7 @@
 // Minden fuggveny egy feladatot ad: { type: 'choice'|'fill'|'order', q, a, options?, hint?, keep? }.
 // Atalakitos feladatnal a kerdes "Írd át" -tal kezdodik (a tanfolyam ez alapjan sorolja be).
 import { capitalize, randomItem, shuffle } from '../util.js';
+import { PAIR_NAMES, PAIR_TOPICS } from './pairs/index.js';
 export const Ch = (q, right, wrongs, hint) => ({ type: 'choice', q, options: shuffle([right, ...[...new Set(wrongs)].filter(w => w !== right).slice(0, 3)]), a: right, hint });
 export const Fill = (q, a, hint) => ({ type: 'fill', q, a: Array.isArray(a) ? a : [a], hint });
 // atalakitas: a valasz pont nelkul is jo
@@ -198,19 +199,8 @@ function Linking() {
     return { type: 'choice', q: `${a} ___ ${b}.`, options: ['but', 'so', 'because', 'or'], a: W, hint };
 }
 
-// ---------- to vagy for ----------
-const PURP = [['went to the shop', 'buy some milk', 'some milk'], ['called the hotel', 'book a room', 'a room'], ['went to the bakery', 'get some bread', 'bread'], ['came to Budapest', 'study medicine', 'a medical course'], ['saved money', 'buy a car', 'a new car'],
-    ['went out', 'get some fresh air', 'a walk'], ['went to the doctor', 'get a prescription', 'a check-up'], ['stopped at the café', 'have a coffee', 'a coffee'], ['went to the library', 'borrow a book', 'some books'], ['came home early', 'watch the match', 'dinner']];
-const SUBJ3 = ['I', 'She', 'We', 'Tom', 'They', 'My father'];
-function ToFor() {
-    const [act, verb, noun] = randomItem(PURP), s = randomItem(SUBJ3);
-    const useTo = Math.random() < 0.5;
-    const q = `${s} ${act} ___ ${useTo ? verb : noun}.`;
-    const hint = 'cél igével: to + ige (to buy); cél főnévvel: for + főnév (for a coffee). Nem: for to buy!';
-    return Math.random() < 0.6 ? { type: 'choice', q, options: ['to', 'for', 'for to'], a: useTo ? 'to' : 'for', hint } : Fill(q, [useTo ? 'to' : 'for'], hint);
-}
-
 // ---------- do vagy make ----------
+const SUBJ3 = ['I', 'She', 'We', 'Tom', 'They', 'My father'];
 const DO = ['homework', 'the shopping', 'the washing-up', 'sport', 'exercise', 'a favour', 'business', 'the cleaning', 'an exam', 'your best', 'the ironing', 'some research'];
 const MAKE = ['a mistake', 'a cake', 'breakfast', 'a decision', 'a phone call', 'noise', 'money', 'friends', 'a plan', 'a mess', 'an effort', 'a promise', 'coffee', 'an appointment'];
 function DoMake() {
@@ -326,8 +316,8 @@ function Inversion() {
     return Tr(`kezdd így: „${start}…” – „${plain}”`, [inv], hint);
 }
 
-export const TOPICS2 = { be: Be, this: This, havegot: HaveGot, articles: Articles, someany: SomeAny, can: Can, prep: Prep, comp: Comp, must: Must,
-    linking: Linking, tofor: ToFor, domake: DoMake, gerund: Gerund, usedto: UsedTo, relative: Relative, reported: Reported, modals: Modals, inversion: Inversion };
-export const TOPICS2_NAME = { be: 'to be: am, is, are, was, were', this: 'this/that, my/your, birtokos -s', havegot: 'have got', articles: 'Névelők: a, an, the', someany: 'some, any, much, many', can: 'can, felszólítás',
-    prep: 'in, on, at', comp: 'Fokozás', must: 'must, have to', linking: 'Kötőszavak', tofor: 'to vagy for', domake: 'do vagy make', gerund: '-ing vagy to + ige', usedto: 'used to', relative: 'Vonatkozó mondatok',
+export const TOPICS2 = { ...PAIR_TOPICS, be: Be, this: This, havegot: HaveGot, articles: Articles, someany: SomeAny, can: Can, prep: Prep, comp: Comp, must: Must,
+    linking: Linking, domake: DoMake, gerund: Gerund, usedto: UsedTo, relative: Relative, reported: Reported, modals: Modals, inversion: Inversion };
+export const TOPICS2_NAME = { ...PAIR_NAMES, be: 'to be: am, is, are, was, were', this: 'this/that, my/your, birtokos -s', havegot: 'have got', articles: 'Névelők: a, an, the', someany: 'some, any, much, many', can: 'can, felszólítás',
+    prep: 'in, on, at', comp: 'Fokozás', must: 'must, have to', linking: 'Kötőszavak', domake: 'do vagy make', gerund: '-ing vagy to + ige', usedto: 'used to', relative: 'Vonatkozó mondatok',
     reported: 'Függő beszéd', modals: 'Valószínűség (must be, can\'t be, might have)', inversion: 'Inverzió' };

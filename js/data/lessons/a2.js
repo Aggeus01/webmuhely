@@ -81,19 +81,6 @@ export const A2 = {
         ],
         crib: [['Alap', '*and* = és|*but* = de|*or* = vagy'], ['Ok és következmény', '*because* = mert|*so* = ezért'], ['Ellentét', '*Although* it was cold, we went out.'], ['Idő', '*when*, *before*, *after*'], ['Vigyázz', '~when I will arrive~ → when I arrive|~Although …, but …~ → csak az egyik']],
     },
-    tofor: {
-        screens: [
-            S(1, 1, 'Nézd meg, mi jön utána', 'Cselekvés jön: to. Dolog jön: for.'),
-            S(2, 4, 'To buy bread, for a walk', 'Kenyeret venni: ez cselekvés. Egy sétára: ez dolog.'),
-            Q('Elmentem kenyeret venni.', 'I went out ___ bread.', ['to buy', 'for buy', 'for to buy'], 'Igen: a buy cselekvés, to.', 'A for buy a magyarok kedvenc hibája. Cselekvés előtt to: to buy.'),
-            M('tofor', 'Mondatgép: miért mentem ki?'),
-            S(5, 7, 'Nyíl és ajándékcsomag', 'To: hova? For: kinek szól, vagy mennyi ideig.'),
-            Q('Ez a tiéd (neked hoztam).', 'This is ___ you.', ['for', 'to'], 'Pontosan: ajándékcsomag, for.', 'Kinek szól? This is for you.'),
-            Q('Két órát vártam.', 'I waited ___ two hours.', ['for', 'to', 'since'], 'Így van: időtartam, for.', 'Mennyi ideig? For two hours.'),
-            O('Rakd össze: Iskolába megyek.', 'I’m going to school.', ['for'], 'Szuper! Irány: to.', 'I’m going to school. A to a nyíl.'),
-        ],
-        crib: [['Cselekvés, cél', 'I went *to buy* bread.'], ['Dolog', 'I went *for* a walk.'], ['Hova?', 'I’m going *to* school.'], ['Kinek?', 'This is *for* you.'], ['Mennyi ideig?', '*for* two hours'], ['Vigyázz', '~for buy~ → to buy']],
-    },
     domake: {
         screens: [
             S(1, 3, 'Lesz a végén valami?', 'Lesz egy torta: make. Csak kész a feladat: do.'),
@@ -101,9 +88,9 @@ export const A2 = {
             Q('házit írni', '___ homework', ['do', 'make'], 'Pontosan: elvégzel egy feladatot.', 'Ez elvégzett munka: do homework.'),
             S(4, 4, 'Hiba, döntés: ezek is „lesznek”', 'Make a mistake, make a decision: utána ott van a hiba, a döntés.'),
             M('domake', 'Mondatgép: do vagy make?'),
-            S(5, 6, 'Van, amit párban kell megtanulni', 'Make the bed, do the shopping. Mindig a teljes kifejezést jegyezd meg.'),
+            S(5, 6, 'Kapaszkodó a furcsábbakhoz', 'Make the bed: ott a megvetett ágy. Make a phone call: létrejön egy hívás. Do me a favour: elvégzek valamit neked.'),
             Q('hibázni', '___ a mistake', ['make', 'do'], 'Így van: make a mistake.', 'Létrejön egy hiba: make a mistake.'),
-            Q('bevásárolni', '___ the shopping', ['do', 'make'], 'Igen, ezt párban tanuljuk: do the shopping.', 'Elvégzett feladat: do the shopping.'),
+            Q('bevásárolni', '___ the shopping', ['do', 'make'], 'Igen: elvégzett feladat.', 'Elvégzett feladat: do the shopping.'),
         ],
         crib: [['make: lesz valami', 'make a *cake*, a *sandwich*|make a *mistake*, a *decision*|make *friends*, *money*, the *bed*'], ['do: elvégzem', 'do *homework*, the *dishes*|do *sport*, the *shopping*|do your *best*'], ['Vigyázz', '~do a mistake~ → make a mistake|~make homework~ → do homework']],
     },

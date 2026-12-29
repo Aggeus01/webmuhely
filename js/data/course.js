@@ -29,6 +29,7 @@ export const STEPS = [
     { id: 'domake', title: 'do vagy make?', en: 'do / make', lesson: 'g-do-make', topics: ['domake'], level: 'A2' },
     { id: 'gerund', title: '-ing vagy to + ige?', en: 'Gerund & infinitive', lesson: 'g-gerund-infinitive', topics: ['gerund'], level: 'A2' },
     { id: 'adverb', title: 'Melléknév vagy határozó: good, well', en: 'Adjective or adverb', lesson: 'g-adverb', topics: ['adverb'], level: 'A2', late: true },
+    { id: 'saytell', title: 'say vagy tell?', en: 'say / tell', lesson: 'g-say-tell', topics: ['saytell'], level: 'A2', late: true },
     // B1
     { id: 'pp', title: 'Befejezett jelen', en: 'Present Perfect', lesson: 'g-present-perfect', topics: ['pp'], level: 'B1' },
     { id: 'ppc', title: 'Befejezett folyamatos jelen', en: 'Present Perfect Continuous', lesson: 'g-present-perfect', topics: ['ppc'], level: 'B1' },
@@ -40,6 +41,8 @@ export const STEPS = [
     { id: 'reported', title: 'Függő beszéd', en: 'Reported speech', lesson: 'g-reported-speech', topics: ['reported'], level: 'B1' },
     { id: 'tags', title: 'Utókérdés: …, don’t you?', en: 'Question tags', lesson: 'g-tags', topics: ['tags'], level: 'B1', late: true },
     { id: 'sodoi', title: 'Én is, én sem: So do I', en: 'So do I / Neither do I', lesson: 'g-so-do-i', topics: ['sodoi'], level: 'B1', late: true },
+    { id: 'sincefor', title: 'since vagy for? Hétfő óta, három napja', en: 'since / for', lesson: 'g-since-for', topics: ['sincefor'], level: 'B1', late: true },
+    { id: 'todoing', title: 'stop to do vagy stop doing?', en: 'to do / doing', lesson: 'g-to-doing', topics: ['todoing'], level: 'B1', late: true },
     // B2
     { id: 'cond2', title: 'Feltételes mondatok: 3. és vegyes típus', en: 'Third & Mixed Conditionals', lesson: 'g-conditionals', topics: ['c3', 'cmix'], level: 'B2' },
     { id: 'wish', title: 'Bárcsak: I wish', en: 'Wishes', lesson: 'g-wish', topics: ['wish'], level: 'B2' },
