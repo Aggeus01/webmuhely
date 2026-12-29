@@ -39,8 +39,14 @@
 
     <div id="lp_word_pop" role="dialog" aria-live="polite"></div>
 
-    <button id="lp_word_btn" type="button" hidden><i class="fa-solid fa-book-open" aria-hidden="true"></i>Mit jelent?</button>
-    <button id="ai_btn" title="AI segítő (húzással áthelyezhető)" aria-label="AI segítő"><i class="fa-solid fa-robot"></i></button>
+    <div id="lp_help" class="none">
+        <div id="help_menu">
+            <button id="ai_btn" type="button"><i class="fa-solid fa-robot" aria-hidden="true"></i>AI segítő</button>
+            <button id="lp_word_btn" type="button" hidden><i class="fa-solid fa-book-open" aria-hidden="true"></i>Mit jelent?</button>
+            <button id="help_hide" type="button"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i>Elrejtés a szélre</button>
+        </div>
+        <button id="help_btn" type="button" aria-expanded="false" aria-controls="help_menu"><i class="fa-solid fa-robot" aria-hidden="true"></i><i class="fa-solid fa-book-open" aria-hidden="true"></i></button>
+    </div>
     <div id="ai_panel" role="dialog" aria-label="AI segítő"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
