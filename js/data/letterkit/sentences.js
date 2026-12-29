@@ -1,5 +1,7 @@
-// A levélírás alapmondatai (legfeljebb 25). Az első csoport a váz: ez szinte minden levélben ugyanaz, csak a […] szavakat cseréljük.
+// A levélírás alapmondatai (legfeljebb 25; a színesítő mondatok: extras.js). Az első csoport a váz: ez szinte minden levélben ugyanaz, csak a […] szavakat cseréljük.
 // Mezők: id, en, hu, tag (a benne lévő nyelvtan), why (miért így mondjuk), gram (a Nyelvtan röviden cellája, ahol a szabály bővebben megvan).
+import { EXTRAS } from './extras.js';
+
 export const SENTENCE_GROUPS = [
     { name: 'A váz: minden levélben ez van', items: [
         { id: 'conn', en: 'I am writing to you in connection with [the laptop] I [bought from your shop] [last week].', hu: 'A múlt héten vett laptoppal kapcsolatban írok Önöknek.', tag: 'folyamatos jelen, sima múlt', gram: 'cont-pres',
@@ -42,18 +44,18 @@ export const SENTENCE_GROUPS = [
             why: 'Az érzésed mellé mindig kell egy ok, különben csak egy szó. Az okot a because hozza.' },
         { id: 'sup', en: 'It was [the best holiday] of my life.', hu: 'Ez volt életem legjobb nyaralása.', tag: 'fokozás', gram: 'compa',
             why: 'A legjobbból csak egy van, ezért kell elé a the. A best a good harmadik foka: good, better, best.' },
-        { id: 'add', en: 'In addition, [I would like to know how long a lesson is].', hu: 'Ezenkívül szeretném tudni, milyen hosszú egy óra.', tag: 'kötőszó', gram: 'link',
-            why: 'Ha még egy dolgod van, ez jelzi: nem új téma jön, hanem ugyanannak a folytatása.' },
     ] },
     { name: 'Kérdések', items: [
         { id: 'tell', en: 'Could you please tell me [how much the rooms cost]?', hu: 'Meg tudná mondani, mennyibe kerülnek a szobák?', tag: 'kérdés a mondatban', gram: 'embq',
             why: 'A kérdés már az elején megtörtént: Could you. Ezért utána sima szórend jön, do nélkül: how much the rooms cost.' },
         { id: 'possible', en: 'Is it possible to [bring a dog]?', hu: 'Lehet kutyát vinni?', tag: 'kérdés', gram: 'quest',
             why: 'Az it is possible megfordítva: Is it possible? A to után az jön, amit szeretnél.' },
-        { id: 'advance', en: 'Thank you for [your help] in advance.', hu: 'Előre is köszönöm a segítségüket.', tag: 'lezárás',
-            why: 'Még nem segített, te mégis megköszönöd. Ezért kell a végére: in advance, előre.' },
     ] },
     { name: 'Csak barátnak', items: [
+        { id: 'way', en: '[Travelling] is the best way to [get away from the rat race and everyday life].', hu: 'Az utazás a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.', tag: 'fokozás, -ing alanyként', gram: 'compa',
+            why: 'Az utazás itt nem cselekszik, hanem egy dolog neve, erről beszélsz. Ezért travelling, -ing végződéssel. A rat race a mókuskerék.' },
+        { id: 'used', en: 'I used to be crazy about [pizza], but nowadays I prefer [hamburgers].', hu: 'Régen odavoltam a pizzáért, de mostanában jobban szeretem a hamburgert.', tag: 'used to', gram: 'used',
+            why: 'Régen így volt, ma már nem: ezt mondja a used to. Általában beszélsz a pizzáról, nem egy bizonyosról, ezért nincs the.' },
         { id: 'ifwere', en: 'If I were you, I’d [talk to him].', hu: 'A helyedben én beszélnék vele.', tag: '2-es if', gram: 'if2',
             why: 'Nem vagyok te, csak elképzelem. Ezért lépünk egyet hátra az időben: were és would.' },
         { id: 'whydont', en: 'Why don’t we [meet on Sunday]?', hu: 'Mi lenne, ha vasárnap találkoznánk?', tag: 'javaslat', gram: 'quest',
@@ -64,7 +66,7 @@ export const SENTENCE_GROUPS = [
 ];
 
 export const SENTENCES = SENTENCE_GROUPS.flatMap(g => g.items);
-export const sentenceById = (id) => SENTENCES.find(s => s.id === id);
+export const sentenceById = (id) => SENTENCES.find(s => s.id === id) || EXTRAS.find(s => s.id === id);
 
 // a cserélhető szavak jelölése a mondatokban: [ … ]
 export const plain = (text) => text.replace(/[[\]]/g, '');

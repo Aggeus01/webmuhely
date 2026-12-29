@@ -19,7 +19,7 @@ export function mountWriter(box, { lines, round, words = '', others, onLine, don
     let k = 0, extra = null, mistakes = 0;
     const Show = () => {
         const [id, en, hu] = extra || lines[k], good = plain(en), see = extra ? 'start' : round;
-        box.innerHTML = `<p class="lk-count">${extra ? 'Ugyanaz a mondat, más szavakkal' : `${k + 1}. mondat a ${lines.length}-ből`}</p>
+        box.innerHTML = `<p class="lk-count">${extra ? 'Ugyanaz a mondat, más szavakkal' : `${k + 1} / ${lines.length}`}</p>
             <p class="lk-hu">${esc(hu)}</p>
             ${see === 'copy' ? `<p class="lk-model" lang="en">${esc(good)}</p>` : see === 'start' ? `<p class="lk-model lk-mask" lang="en">${esc(firstLetters(good))}</p>` : ''}
             ${words && see === 'none' ? `<p class="lk-words" lang="en">${esc(words)}</p>` : ''}

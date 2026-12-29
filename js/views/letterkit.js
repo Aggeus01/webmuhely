@@ -1,5 +1,5 @@
 // Levélírás vázzal (#/letterkit): ugyanaz a levélváz minden témához, csak a szavak cserélődnek.
-// Nyitóoldal: levélfajták és a 25 mondat. #/letterkit/<fajta>/<lépés>: végigvezetés (jelenleg a reklamáció).
+// Nyitóoldal: levélfajták a tanár bevezetője, a megszólítás és az 50 mondat. #/letterkit/<fajta>/<lépés>: végigvezetés.
 import * as store from '../store.js';
 import { esc } from '../ui.js';
 import { setAiContext } from '../ai.js';
@@ -7,57 +7,97 @@ import { activeGoal } from '../goal.js';
 import { logActivity } from '../activity.js';
 import { WRUBRIC } from '../data/rubrics.js';
 import { SENTENCES, SENTENCE_GROUPS, sentenceById } from '../data/letterkit/sentences.js';
-import { LETTER_TYPES, WHO, letterType } from '../data/letterkit/letters.js';
+import { EXTRAS, EXTRA_GROUPS } from '../data/letterkit/extras.js';
+import { LETTER_TYPES, WHO, letterType, otherExamples, typeAs } from '../data/letterkit/letters.js';
 import { WALKS } from '../data/letterkit/walks.js';
 import { ENOUGH, markStep, stepDone, writtenCount } from '../letterkitprogress.js';
+import { INTRO } from '../data/letterkit/talk.js';
+import { mountWriter } from './letterkit_write.js';
+import { mountAddress } from './letterkit_address.js';
+import { mountLetterTalk } from './letterkit_talk.js';
 import { paperHtml, swapHtml } from './letterkit_paper.js';
-import { findStep, buildStep, writeStep, swapStep, textStep, examStep } from './letterkit_steps.js';
+import { talkStep, findStep, buildStep, writeStep, swapStep, textStep, examStep } from './letterkit_steps.js';
 
 const STEPS = [
-    ['find', 'Kiszedem', findStep], ['build', 'Összerakom', buildStep], ['write', 'Leírom', writeStep],
+    ['talk', 'Miért így?', talkStep], ['find', 'Kiszedem', findStep], ['build', 'Összerakom', buildStep], ['write', 'Leírom', writeStep],
     ['swap', 'Kicserélem', swapStep], ['text', 'Rövid szövegek', textStep], ['exam', 'Vizsgalevél', examStep],
 ];
 
 export function viewLetterkit(main, id, step) {
     const walk = Object.hasOwn(WALKS, id || '') && WALKS[id];
-    if (walk) Walk(main, walk, STEPS.some(s => s[0] === step) ? step : STEPS[0][0]); else Overview(main, id === 'sentences');
+    if (walk) Walk(main, walk, STEPS.some(s => s[0] === step) ? step : STEPS[0][0]); else Overview(main, TABS.some(t => t[0] === id) ? id : '');
 }
 
 // ---------- nyitóoldal ----------
-function Overview(main, sentences) {
-    setAiContext('Levélírás vázzal: 25 alapmondat, amelyben csak a szavakat cseréljük');
+const TABS = [['', 'Levélfajták', TypeBoard], ['why', 'Miért így tanuljuk?', Why], ['hello', 'Megszólítás', mountAddress], ['sentences', `Az ${SENTENCES.length + EXTRAS.length} mondat`, SentenceList]];
+function Overview(main, tab) {
+    setAiContext('Levélírás vázzal: 25 alapmondat és 25 színesítő, amelyekben csak a szavakat cseréljük');
     main.innerHTML = `<div class="lp-page lk">
         <h1>Levélírás: egy váz, minden téma</h1>
         <p class="lk-lead">Minden levél ugyanabból a pár mondatból áll. Megtanulod őket, és a vizsgán csak a színes szavakat cseréled ki.</p>
-        <div class="lk-chips" role="group" aria-label="Mit nézek"><a href="#/letterkit" ${sentences ? '' : 'aria-current="page"'}>Levélfajták</a><a href="#/letterkit/sentences" ${sentences ? 'aria-current="page"' : ''}>A ${SENTENCES.length} mondat</a></div>
+        <div class="lk-chips" role="group" aria-label="Mit nézek">${TABS.map(([id, name]) => `<a href="#/letterkit${id && '/' + id}" ${id === tab ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</div>
         <div class="lk-body"></div></div>`;
-    if (sentences) SentenceList(main.querySelector('.lk-body')); else TypeBoard(main.querySelector('.lk-body'));
+    TABS.find(t => t[0] === tab)[2](main.querySelector('.lk-body'));
 }
 
+// a tanár elmondja, miért tanulunk kész leveleket
+function Why(box) {
+    box.innerHTML = '<div class="lk-two lk-talk"><div class="lk-box"></div><div class="lk-side"></div></div>';
+    mountLetterTalk({ box: box.querySelector('.lk-box'), paper: box.querySelector('.lk-side'), type: LETTER_TYPES[0], steps: INTRO, voice: 'level-miert', end: 'Kiválasztok egy levelet', done: () => { location.hash = '#/letterkit'; } });
+}
+
+const TypeButtons = (types, now) => `<div class="lk-types">${types.map(t => `<button type="button" data-t="${t.id}" aria-pressed="${t === now}"><b>${esc(t.name)}</b><small>${esc(t.sub)}</small></button>`).join('')}</div>`;
 function TypeBoard(box) {
-    let type = LETTER_TYPES[0];
+    let type = LETTER_TYPES[0], whoNow = '';     // whoNow: a levélen választott megszólítás
     const Draw = () => {
-        const walk = WALKS[type.id], who = WHO[type.who];
+        const shown = typeAs(type, whoNow), who = WHO[shown.who];
         box.innerHTML = `<div class="lk-two"><div>
             <h2>Ha ez a helyzet…</h2>
-            <div class="lk-types">${LETTER_TYPES.map(t => `<button type="button" data-t="${t.id}" aria-pressed="${t === type}"><b>${esc(t.name)}</b><small>${esc(t.sub)}</small></button>`).join('')}</div>
+            <h3>Hivatalos levél</h3>${TypeButtons(LETTER_TYPES.filter(t => t.who !== 'friend'), type)}
+            <h3>Baráti levél</h3>${TypeButtons(LETTER_TYPES.filter(t => t.who === 'friend'), type)}
             <p class="lk-yes"><b>Hangnem: ${esc(who.label)}.</b> ${esc(who.why)}</p>
-            ${walk ? `<a class="btn btn-lp btn-lg" href="#/letterkit/${type.id}">Végigvesszük lépésről lépésre</a>` : '<p>Ennek a levélfajtának itt a váza. A lépésenkénti gyakorlása még készül.</p>'}
-        </div><div><h2>…akkor ez a levél</h2>${paperHtml(type, type.lines, { tagOf: (id) => sentenceById(id).tag })}</div></div>`;
+            <a class="btn btn-lp btn-lg" href="#/letterkit/${type.id}">Végigvesszük lépésről lépésre</a>
+        </div><div><h2>…akkor ez a levél</h2>${paperHtml(shown, type.lines, { tagOf: (id) => sentenceById(id).tag, choose: true })}</div></div>`;
     };
     box.addEventListener('click', (e) => {
-        const b = e.target.closest('[data-t]');
+        const w = e.target.closest('[data-who]'), b = e.target.closest('[data-t]');
+        if (w) { whoNow = w.dataset.who; Draw(); box.querySelector(`[data-who="${whoNow}"]`).focus({ preventScroll: true }); return; }
         if (!b) return;
-        type = letterType(b.dataset.t); Draw(); box.querySelector(`[data-t="${type.id}"]`).focus({ preventScroll: true });
+        type = letterType(b.dataset.t); whoNow = ''; Draw(); box.querySelector(`[data-t="${type.id}"]`).focus({ preventScroll: true });
     });
     Draw();
 }
 
-function SentenceList(box) {
-    box.innerHTML = `<p>Fejből, hiba nélkül leírt mondatok. ${ENOUGH} alkalom után már biztosan megy.</p><div class="lk-list">${SENTENCE_GROUPS.map(g => `<section><h2>${esc(g.name)}</h2>${g.items.map(s => {
-        const n = writtenCount(s.id);
-        return `<details><summary><span lang="en">${swapHtml(s.en)}</span><small>${esc(s.tag)}</small><i class="${n >= ENOUGH ? 'ok' : ''}">${Math.min(n, ENOUGH)}/${ENOUGH}</i></summary><p><b>${esc(s.hu)}</b></p><p>${esc(s.why)}${s.gram ? ` <a href="#/summary/${s.gram}">Bővebben erről</a>` : ''}</p></details>`;
-    }).join('')}</section>`).join('')}</div>`;
+// az 50 mondat: az alap minden levélhez kell, a színesítőkből csak az, ami a témához illik
+const KITS = [{ id: 'core', name: 'Alap', groups: SENTENCE_GROUPS, lead: 'Ezekből áll össze minden levél, ezeket tanuld meg először.' },
+    { id: 'extra', name: 'Színesítő', groups: EXTRA_GROUPS, lead: 'Nem kell mind. Témánként egy-kettőt válassz, és tedd bele a baráti levélbe, a leírásba vagy a szóbelin a beszédedbe.' }];
+const sentenceHtml = (s) => {
+    const n = writtenCount(s.id);
+    return `<details><summary><span lang="en">${swapHtml(s.en)}</span><small>${esc(s.tag)}</small><i class="${n >= ENOUGH ? 'ok' : ''}">${Math.min(n, ENOUGH)}/${ENOUGH}</i></summary><p><b>${esc(s.hu)}</b></p><p>${esc(s.why)}${s.gram ? ` <a href="#/summary/${s.gram}">Bővebben erről</a>` : ''}</p></details>`;
+};
+function SentenceList(box, kit = KITS[0]) {
+    box.innerHTML = `<div class="lk-chips">${KITS.map(k => `<button type="button" data-kit="${k.id}" aria-pressed="${k === kit}">${k.groups.reduce((n, g) => n + g.items.length, 0)} ${k.name.toLowerCase()}</button>`).join('')}</div>
+        <p>${esc(kit.lead)} Ha egyet ${ENOUGH} alkalommal hibátlanul leírtál, már biztosan megy.</p>
+        <div class="lk-list">${kit.groups.map((g, k) => `<section><div class="lk-top"><h2>${esc(g.name)}</h2><button type="button" class="btn btn-link" data-drill="${k}">Gyakorlom</button></div>${g.items.map(sentenceHtml).join('')}</section>`).join('')}</div>`;
+    box.onclick = (e) => {
+        const b = e.target.closest('[data-kit], [data-drill]');
+        if (b?.dataset.kit) { const next = KITS.find(k => k.id === b.dataset.kit); SentenceList(box, next); box.querySelector(`[data-kit="${next.id}"]`).focus({ preventScroll: true }); }
+        else if (b) { box.onclick = null; Drill(box, kit, kit.groups[b.dataset.drill]); }
+    };
+}
+// egy csoport mondatainak leírása: előbb a kezdőbetűk látszanak, aztán fejből
+function Drill(box, kit, group) {
+    const others = (id, en) => { const more = sentenceById(id).more; return more ? [[id, ...more]] : [true, false].flatMap(friend => otherExamples(id, [en], [], friend)); };
+    const Round = (round) => {
+        box.innerHTML = `<div class="lk-one"><h2>${esc(group.name)}</h2><div class="lk-write"></div></div>`;
+        const area = box.querySelector('.lk-write');
+        mountWriter(area, { lines: group.items.map(s => [s.id, s.en, s.hu]), round, others, onLine: () => {}, done: (mistakes) => {
+            area.innerHTML = `<p>${mistakes ? `Kész. ${mistakes} hibád volt, mindet láttad, miért.` : 'Kész, hiba nélkül!'}</p><div class="lk-btns"><button type="button" class="btn btn-lp" data-again>${round === 'start' ? 'Most fejből' : 'Még egyszer fejből'}</button><button type="button" class="btn btn-outline-secondary" data-list>Vissza a mondatokhoz</button></div>`;
+            area.querySelector('[data-again]').onclick = () => Round('none');
+            area.querySelector('[data-list]').onclick = () => SentenceList(box, kit);
+        } });
+    };
+    Round('start');
 }
 
 // ---------- végigvezetés ----------
@@ -67,7 +107,7 @@ function Walk(main, walk, step) {
     main.innerHTML = `<div class="lp-page lk">
         <div class="lk-top"><h1>${esc(type.name)}</h1><a href="#/letterkit">Másik levélfajta</a></div>
         <nav class="lk-steps" aria-label="Lépések">${STEPS.map(([id, name], i) => `<a href="#/letterkit/${walk.id}/${id}" ${i === at ? 'aria-current="step"' : ''} class="${stepDone(walk.id, id) ? 'ok' : ''}">${i + 1}. ${name}</a>`).join('')}</nav>
-        <div class="lk-two"><div class="lk-box"></div><div class="lk-side"></div></div></div>`;
+        <div class="lk-two${step === 'talk' ? ' lk-talk' : ''}"><div class="lk-box"></div><div class="lk-side"></div></div></div>`;
     const now = main.querySelector('[aria-current=step]');     // telefonon a lépések sora oldalra görgethető
     now.parentElement.scrollLeft = now.offsetLeft - now.parentElement.offsetLeft - 40;
     STEPS[at][2]({

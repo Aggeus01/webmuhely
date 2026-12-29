@@ -145,6 +145,9 @@ export function aiSentence(stepId, text) {
     return AiRecs(stepId).then(m => m.get(segKey({ text }))?.url || null);
 }
 
+// van-e már gépi hang ehhez a magyarázathoz
+export const hasVoice = (stepId) => AiRecs(stepId).then(m => m.size > 0);
+
 let active = null; // egyszerre csak egy lejatszo szol
 export function stopTalk() { if (active) active.stop(); }
 window.addEventListener('hashchange', () => stopTalk());
