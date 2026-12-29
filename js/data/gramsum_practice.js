@@ -10,7 +10,7 @@ import { futureOrder, futurePick } from './gramsum_future.js';
 import { spanOrder, spanPick } from './gramsum_span.js';
 import { signTask } from './gramsum_signs.js';
 import { MORE } from './gramsum_more.js';
-import { makeFresh, pickFresh } from '../freshtasks.js';
+import { makeFresh, markSeen, pickFresh } from '../freshtasks.js';
 import { randomItem, shuffle } from '../util.js';
 
 // Egy feladat another() fuggvenye ugyanarrol a szabalyrol ad masik mondatot: hiba utan azzal probalkozhat ujra a diak.
@@ -98,6 +98,8 @@ function CellTasks(entries, again) {
     for (const entry of shuffle(entries)) { const task = OrderCell(entry); if (task) return [...picks, task]; }
     return picks;
 }
+// hiba utan masik mondat ugyanarrol a szabalyrol
+export function anotherOf(task) { markSeen(task.ask, task.good); return task.another(); }
 // a tabla alatti proba masodik mondata, ha az elso nem sikerult
 export const anotherPick = (tb, entry) => (entry.key === 'simple-will' ? futurePick(entry) : tb.id === 'ido' ? PickOne(entry, OtherTimes) : PickCell(entry));
 export const tasksOf = (tb, entries, again = false) => (tb.id === 'ido' ? BuildTasks(entries, again) : tb.id === 'keveres' ? mixTasks(entries[0].key === tb.list[0].id) : CellTasks(entries, again));

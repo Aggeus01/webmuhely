@@ -4,6 +4,8 @@ import { randomItem, readJson, writeJson } from './util.js';
 
 const STORE = 'lp-seen-tasks', MAX = 1500;     // a mar latott feladatok azonositoi, a legfrissebb a vegen
 const load = () => readJson(STORE) || [];
+// ami eppen kint van, az a legfrissebb: igy a kovetkezo biztosan nem ugyanaz
+export const markSeen = (...ids) => ids.forEach(id => remember(load(), id));
 function remember(seen, id) { writeJson(STORE, [...seen.filter(x => x !== id), id].slice(-MAX)); }
 
 // egy elem a listabol: olyan, amit meg nem latott, kulonben az, amelyiket a legregebben
