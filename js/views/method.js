@@ -1,11 +1,12 @@
 // A Londinium modszer bemutatoja (#/method): teljes kepernyos, felmondott eloadas nagy tablaval, belepes nelkul is.
+// A nyitooldalon (previewMethod) kicsiben, nemitva, felirattal magatol megy; kattintasra ez a nagy oldal nyilik meg, hanggal, az elejetol.
 // A hang elore elkeszitett fajl, nem a bongeszo felolvasoja; a kep a hang idejet koveti.
 import * as store from '../store.js';
 import { esc } from '../ui.js';
 import { CONFIG } from '../config.js';
 import { CHAPTERS } from '../data/method.js';
 import { METHOD_TIME } from '../data/method_time.js';
-import { createStage, STARTS, DUR, SAID, chapterAt } from '../methodstage.js';
+import { createStage, T, STARTS, DUR, SAID, chapterAt } from '../methodstage.js';
 
 // egy kozos hangelem: a nyitooldal gombja mar a koppintaskor elinditja, kulonben az iPhone nem engedne megszolalni
 let audio = null, armed = false;
@@ -58,7 +59,7 @@ export async function viewMethod(main) {
     function Draw() {
         stage.render(t);
         const c = chapterAt(t);
-        if (c !== ch) { ch = c; if (playing && c === CHAPTERS.length - 1) localStorage.setItem('lp_method_seen', '1'); $('.mt-ch').textContent = `${c + 1}/${CHAPTERS.length} · ${CHAPTERS[c].title}`; bars.forEach((b, i) => b.classList.toggle('on', i === c)); }
+        if (c !== ch) { ch = c; $('.mt-ch').textContent = `${c + 1}/${CHAPTERS.length} · ${CHAPTERS[c].title}`; bars.forEach((b, i) => b.classList.toggle('on', i === c)); }
         bars.forEach((b, i) => { const e = STARTS[i + 1] ?? DUR; b.firstChild.style.transform = `scaleX(${Math.max(0, Math.min(1, (t - STARTS[i]) / (e - STARTS[i]))).toFixed(3)})`; });
         if (Math.floor(t) !== sec) { sec = Math.floor(t); $('.mt-time').textContent = `${Clock(t)} / ${Clock(DUR)}`; if (playing) document.dispatchEvent(new CustomEvent('lp:alive')); }
         const s = capOn ? SAID.filter(p => t >= p.t0 - 0.05).pop() : null, live = s && t < s.t1 + 0.9 ? s : null;
@@ -130,4 +131,30 @@ export async function viewMethod(main) {
     }));
     Draw(); Ui(); requestAnimationFrame(Loop);
     if (armed) Play();
+}
+
+// kicsi, nemitott elozetes a nyitooldal plakatjan; az egesz kep egy gomb
+export function previewMethod(box) {
+    box.innerHTML = `<a class="mt-in" href="#/method" aria-label="A ${esc(CONFIG.APP_NAME)} módszer bemutatásának indítása nagyban, hanggal">
+        <span class="mt-stage"><span class="mt-svg"></span><span class="mt-cap" lang="hu" aria-hidden="true"></span></span>
+        <span class="mt-go"><i class="fa-solid fa-play"></i>Nézd meg a módszert!</span></a>`;
+    const root = box.firstElementChild, cap = root.querySelector('.mt-cap');
+    const stage = createStage(root.querySelector('.mt-svg'));
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let t = T('c4') + 0.6, last = 0, said = null;    // nem ures tablaval indul
+    const Draw = () => {
+        stage.render(t);
+        const s = SAID.filter(p => t >= p.t0 - 0.05).pop(), live = s && t < s.t1 + 0.9 ? s : null;
+        if (live !== said) { said = live; cap.innerHTML = live ? `<span class="${live.lang}">${esc(live.text)}</span>` : ''; }
+    };
+    const Loop = (n) => {
+        if (!root.isConnected) { stage.destroy(); return; }
+        if (last) { t += Math.min(0.1, (n - last) / 1000); if (t >= DUR) t = 0; Draw(); }
+        last = n;
+        requestAnimationFrame(Loop);
+    };
+    // a hangnak mar a koppintaskor el kell indulnia, kulonben az iPhone nem engedi
+    root.addEventListener('click', armMethod);
+    Draw();
+    if (!still) { stage.play(true); requestAnimationFrame(Loop); }
 }

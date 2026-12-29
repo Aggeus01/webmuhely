@@ -1,6 +1,6 @@
 // Service worker: offline is megnyilik (a sajat fajlokat elmenti), es fogadja a napi emlekeztetot.
-const CACHE = 'lp-v135';
-const OWN = ['./', 'index.html', 'css/app.css', 'css/travel.css', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/logo-96.png'];
+const CACHE = 'lp-v140';
+const OWN = ['./', 'index.html', 'css/app.css', 'css/travel.css', 'css/londinium.css', 'fonts/open-sans-normal.woff2', 'fonts/open-sans-ext-normal.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/logo-96.png'];
 
 // a kulso stiluslapok es betuk (rogzitett verziok): net nelkul is rendesen nezzen ki az oldal
 const CDN = ['https://cdn.jsdelivr.net/npm/bootstrap@', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/'];

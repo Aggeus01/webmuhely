@@ -140,8 +140,9 @@ async function DrawNav() {
     if (user) { try { due = dueCount(await store.glossaryList()); } catch (e) { /* nem baj */ } }
     const isActive = (href) => { const h = href.slice(1); return h === '/' ? hash === '/' : (hash === h || hash.startsWith(h + '/') || (h.length > 2 && hash.startsWith(h))); };
     const badge = (b) => b === 'due' && due ? `<span class="lp-badge-due">${due}</span>` : '';
-    const link = (href, icon, label, b) => `<li class="nav-item"><a class="nav-link ${isActive(href) ? 'active' : ''}" href="${href}"><i class="fa-solid ${icon} me-1"></i>${label}${badge(b)}</a></li>`;
-    let html = link('#/', 'fa-house', 'Kezdőlap');
+    const link = (href, label, b) => `<li class="nav-item"><a class="nav-link ${isActive(href) ? 'active' : ''}" href="${href}">${label}${badge(b)}</a></li>`;
+    // gepen a logo visz a kezdolapra, a telefonos menuben kulon sora van
+    let html = `<li class="nav-item lp-only-m"><a class="nav-link ${isActive('#/') ? 'active' : ''}" href="#/">Kezdőlap</a></li>`;
     if (user) {
         // a menu a features.js-bol jon (csoportok, almenuk); amit az admin elrejtett, nem latszik
         const { app, mine } = store.settingsNow();
@@ -149,38 +150,40 @@ async function DrawNav() {
         // a legjobban illeszkedo menupont aktiv (pl. #/learn/reading a "Rövid olvasmányok", nem a "Minden lecke")
         const all = groups.flatMap(g => [...g.sections.flatMap(s => s.items), ...(g.foot ? [g.foot] : [])]);
         const best = all.filter(it => isActive(it.href)).sort((a, b) => b.href.length - a.href.length)[0];
-        const item = (it) => `<li><a class="dropdown-item ${it === best ? 'active' : ''}" href="${it.href}"><i class="fa-solid ${it.icon} fa-fw"></i><span>${it.label}${badge(it.badge)}${it.desc ? `<small>${it.desc}</small>` : ''}</span></a></li>`;
+        const item = (it) => `<li><a class="dropdown-item ${it === best ? 'active' : ''}" href="${it.href}">${it.label}${badge(it.badge)}${it.desc ? `<small>${it.desc}</small>` : ''}</a></li>`;
         const dd = (g) => {
             const on = g.sections.some(s => s.items.includes(best)) || (g.foot && g.foot === best);
-            const body = g.sections.map(s => (s.name ? `<li class="lp-menu-head">${s.name}</li>` : '') + s.items.map(item).join('')).join('')
-                + (g.foot ? `<li class="lp-menu-foot"><a class="dropdown-item ${g.foot === best ? 'active' : ''}" href="${g.foot.href}"><i class="fa-solid ${g.foot.icon} fa-fw"></i><span>${g.foot.label}</span></a></li>` : '');
-            return `<li class="nav-item dropdown"><a class="nav-link dropdown-toggle ${on ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid ${g.icon} me-1"></i>${g.label}${g.sections.some(s => s.items.some(i => i.badge === 'due')) ? badge('due') : ''}</a>
-                <div class="dropdown-menu lp-topic-menu"><ul class="list-unstyled mb-0">${body}</ul></div></li>`;
+            // teljes szelessegu lap: balra a tema neve, mellette oszloponkent a reszei; a hosszu lista ket hasabos
+            const secs = g.sections.map(s => `<div class="${s.items.length > 4 ? 'wide' : ''}">${g.sections.some(x => x.name) ? `<div class="lp-mega-head">${s.name || 'Kezdd itt'}</div>` : ''}<ul class="list-unstyled mb-0">${s.items.map(item).join('')}</ul></div>`).join('');
+            const due1 = g.sections.some(s => s.items.some(i => i.badge === 'due')) ? badge('due') : '';
+            return `<li class="nav-item dropdown lp-mega"><a class="nav-link dropdown-toggle ${on ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">${g.label}${due1}</a>
+                <div class="dropdown-menu"><div class="lp-mega-in"><div><div class="lp-mega-name">${g.label}</div>${g.foot ? `<a class="lp-mega-foot" href="${g.foot.href}">${g.foot.label}</a>` : ''}</div><div class="lp-mega-secs">${secs}</div></div></div></li>`;
         };
-        html += groups.map(dd).join('') + top.map(it => link(it.href, it.icon, it.label, it.badge)).join('');
-        if (user.role === 'admin') html += `<li class="nav-item dropdown"><a class="nav-link dropdown-toggle ${/^\/(admin|settings|log)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-user-gear me-1"></i>Admin</a>
+        // a modszer bemutatoja sajat helyet kap a temak elott, hogy senki ne menjen el mellette
+        html += link('#/method', 'A módszer') + groups.map(dd).join('') + top.map(it => link(it.href, it.label, it.badge)).join('');
+        if (user.role === 'admin') html += `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle ${/^\/(admin|settings|log)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
             <div class="dropdown-menu"><ul class="list-unstyled mb-0">
-              <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin"><i class="fa-solid fa-users fa-fw me-2"></i>Felhasználók, üzenetek</a></li>
-              <li><a class="dropdown-item ${hash === '/settings' ? 'active' : ''}" href="#/settings"><i class="fa-solid fa-sliders fa-fw me-2"></i>Beállítások, csomagok, AI-keret</a></li>
-              <li><a class="dropdown-item ${hash === '/log' ? 'active' : ''}" href="#/log"><i class="fa-solid fa-clock-rotate-left fa-fw me-2"></i>Tevékenységnapló</a></li>
-              <li><a class="dropdown-item ${hash === '/ai-jobs' ? 'active' : ''}" href="#/ai-jobs"><i class="fa-solid fa-list-check fa-fw me-2"></i>AI-kérések (mindenkié)</a></li>
+              <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin">Felhasználók, üzenetek</a></li>
+              <li><a class="dropdown-item ${hash === '/settings' ? 'active' : ''}" href="#/settings">Beállítások, csomagok, AI-keret</a></li>
+              <li><a class="dropdown-item ${hash === '/log' ? 'active' : ''}" href="#/log">Tevékenységnapló</a></li>
+              <li><a class="dropdown-item ${hash === '/ai-jobs' ? 'active' : ''}" href="#/ai-jobs">AI-kérések (mindenkié)</a></li>
             </ul></div></li>`;
     } else {
         // belepes elott csak a bemutato, a kapcsolat es a belepes latszik
-        html += link('#/method', 'fa-circle-play', 'A módszer');
-        if (store.offlineSession()) html += link('#/travel', 'fa-suitcase-rolling', 'Utazáshoz');
+        html += link('#/method', 'A módszer');
+        if (store.offlineSession()) html += link('#/travel', 'Utazáshoz');
     }
     document.getElementById('lp_menu_items').innerHTML = html;
     document.getElementById('lp_user_menu').innerHTML = user
-        ? `<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="fa-solid fa-circle-user me-1"></i><span class="lp-uname">${esc(user.full_name || user.email)}</span> <span class="lp-role">${ROLE_HU[user.role] || user.role}</span></a>
+        ? `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><span class="lp-uname">${esc(user.full_name || user.email)}</span> <span class="lp-role">${ROLE_HU[user.role] || user.role}</span></a>
              <ul class="dropdown-menu dropdown-menu-end">
-               <li><a class="dropdown-item" href="#/profile"><i class="fa-solid fa-sliders me-2"></i>Beállítások (szint: ${esc(user.level)})</a></li>
-               <li><a class="dropdown-item" href="#/report"><i class="fa-solid fa-chart-line me-2"></i>Heti jelentés</a></li>
-               <li><a class="dropdown-item" href="#/ai-jobs"><i class="fa-solid fa-list-check me-2"></i>AI-kéréseim (mi hol tart)</a></li>
-               <li><a class="dropdown-item" href="#/contact"><i class="fa-solid fa-envelope me-2"></i>Kapcsolat, hibabejelentés</a></li>
-               <li><a class="dropdown-item" href="#" id="lp_logout"><i class="fa-solid fa-right-from-bracket me-2"></i>Kilépés</a></li>
+               <li><a class="dropdown-item" href="#/profile">Beállítások (szint: ${esc(user.level)})</a></li>
+               <li><a class="dropdown-item" href="#/report">Heti jelentés</a></li>
+               <li><a class="dropdown-item" href="#/ai-jobs">AI-kéréseim (mi hol tart)</a></li>
+               <li><a class="dropdown-item" href="#/contact">Kapcsolat, hibabejelentés</a></li>
+               <li><a class="dropdown-item" href="#" id="lp_logout">Kilépés</a></li>
              </ul></li>`
-        : `<li class="nav-item"><a class="nav-link" href="#/contact"><i class="fa-solid fa-envelope me-1"></i>Kapcsolat</a></li><li class="nav-item"><a class="nav-link" href="#/login"><i class="fa-solid fa-right-to-bracket me-1"></i>Belépés</a></li>`;
+        : `<li class="nav-item"><a class="nav-link" href="#/contact">Kapcsolat</a></li><li class="nav-item"><a class="nav-link lp-enter" href="#/login">Belépés</a></li>`;
     const tab = user ? [['#/', 'fa-house', 'Kezdő'], ['#/course', 'fa-spell-check', 'Nyelvtan'], ['#/vocab', 'fa-shapes', 'Szavak'], ['#/review', 'fa-repeat', 'Ismétlés'], ['#/books', 'fa-book-open-reader', 'Könyvek'], ['#/reels', 'fa-clapperboard', 'Reels']]
                      : [['#/', 'fa-house', 'Kezdő'], store.offlineSession() ? ['#/travel', 'fa-suitcase-rolling', 'Utazáshoz'] : ['#/contact', 'fa-envelope', 'Kapcsolat'], ['#/login', 'fa-right-to-bracket', 'Belépés']];
     const { app: ap, mine: mn } = store.settingsNow();
