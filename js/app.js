@@ -13,6 +13,7 @@ import { viewLearn, viewModule } from './views/learn.js';
 import { viewGlossary, viewReview } from './views/glossary.js';
 import { viewMistakes, viewProfile } from './views/misc.js';
 import { viewPlacement } from './views/placement.js';
+import { drawLevelStrip } from './placement.js';
 import { viewStart } from './views/start.js';
 import { viewNow } from './views/today.js';
 import { reminderSync, reminderSignOut } from './reminder.js';
@@ -28,6 +29,7 @@ import { viewGram } from './views/gram.js';
 import { initBack } from './back.js';
 import { viewGramsum } from './views/gramsum.js';
 import { viewCourse } from './views/course.js';
+import { viewBasics } from './views/basics.js';
 import { viewListeningList, viewListening } from './views/listening.js';
 import { viewHmList, viewHm } from './views/hunmistakes.js';
 import { viewHomework } from './views/homework.js';
@@ -93,6 +95,7 @@ const ROUTES = [
     { re: /^\/drill(?:\/([\w-]+))?$/, view: viewDrill },
     { re: /^\/gram(?:\/([\w-]+))?$/, view: viewGram },
     { re: /^\/summary(?:\/([\w-]+))?$/, view: viewGramsum },
+    { re: /^\/course\/basics$/, view: viewBasics },
     { re: /^\/course(?:\/([\w-]+))?$/, view: viewCourse },
     { re: /^\/speak(?:\/([\w-]+))?$/, view: viewSpeak },
     { re: /^\/bank(?:\/([\w-]+))?$/, view: viewBank },
@@ -122,7 +125,7 @@ const ROUTES = [
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },
-    { re: /^\/placement$/, view: viewPlacement },
+    { re: /^\/placement$/, view: viewPlacement, open: true },
     { re: /^\/start$/, view: viewStart },
     { re: /^\/ma$/, view: viewNow },
     { re: /^\/profile$/, view: viewProfile },
@@ -163,7 +166,8 @@ async function DrawNav() {
                 <div class="dropdown-menu"><div class="lp-mega-in"><div><div class="lp-mega-name">${g.label}</div>${g.foot ? `<a class="lp-mega-foot" href="${g.foot.href}">${g.foot.label}</a>` : ''}</div><div class="lp-mega-secs">${secs}</div></div></div></li>`;
         };
         // a modszer bemutatoja sajat helyet kap a temak elott, hogy senki ne menjen el mellette
-        html += link('#/method', 'A módszer') + groups.map(dd).join('') + top.map(it => link(it.href, it.label, it.badge)).join('');
+        const test = featureOn('placement', user, app, mine) ? link('#/placement', 'Szintfelmérő') : '';
+        html += link('#/method', 'A módszer') + test + groups.map(dd).join('') + top.map(it => link(it.href, it.label, it.badge)).join('');
         if (user.role === 'admin') html += `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle ${/^\/(admin|settings|log)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
             <div class="dropdown-menu"><ul class="list-unstyled mb-0">
               <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin">Felhasználók, üzenetek</a></li>
@@ -172,8 +176,8 @@ async function DrawNav() {
               <li><a class="dropdown-item ${hash === '/ai-jobs' ? 'active' : ''}" href="#/ai-jobs">AI-kérések (mindenkié)</a></li>
             </ul></div></li>`;
     } else {
-        // belepes elott csak a bemutato, a kapcsolat es a belepes latszik
-        html += link('#/method', 'A módszer');
+        // belepes elott csak a bemutato, a szintfelmero, a kapcsolat es a belepes latszik
+        html += link('#/method', 'A módszer') + link('#/placement', 'Szintfelmérő');
         if (store.offlineSession()) html += link('#/travel', 'Utazáshoz');
     }
     document.getElementById('lp_menu_items').innerHTML = html;
@@ -188,7 +192,7 @@ async function DrawNav() {
              </ul></li>`
         : `<li class="nav-item"><a class="nav-link" href="#/contact">Kapcsolat</a></li><li class="nav-item"><a class="nav-link lp-enter" href="#/login">Belépés</a></li>`;
     const tab = user ? [['#/', 'fa-house', 'Kezdő'], ['#/course', 'fa-spell-check', 'Nyelvtan'], ['#/vocab', 'fa-shapes', 'Szavak'], ['#/review', 'fa-repeat', 'Ismétlés'], ['#/books', 'fa-book-open-reader', 'Könyvek'], ['#/reels', 'fa-clapperboard', 'Reels']]
-                     : [['#/', 'fa-house', 'Kezdő'], store.offlineSession() ? ['#/travel', 'fa-suitcase-rolling', 'Utazáshoz'] : ['#/contact', 'fa-envelope', 'Kapcsolat'], ['#/login', 'fa-right-to-bracket', 'Belépés']];
+                     : [['#/', 'fa-house', 'Kezdő'], ['#/placement', 'fa-ruler', 'Szintfelmérő'], store.offlineSession() ? ['#/travel', 'fa-suitcase-rolling', 'Utazáshoz'] : ['#/contact', 'fa-envelope', 'Kapcsolat'], ['#/login', 'fa-right-to-bracket', 'Belépés']];
     const { app: ap, mine: mn } = store.settingsNow();
     document.getElementById('lp_tabbar').innerHTML = tab.filter(([href]) => { const f = user && featureOfPath(href.slice(1)); return !f || featureOn(f.id, user, ap, mn); }).map(([href, icon, label]) =>
         `<a href="${href}" class="${isActive(href) ? 'active' : ''}"><i class="fa-solid ${icon}"></i>${label}${href === '#/review' && due ? ` (${due})` : ''}</a>`).join('');
@@ -217,6 +221,7 @@ export async function Route() {
     setWordBtn(!!user && !/^\/placement/.test(path));
     setAiContext('Kezdőlap');
     Backdrop(user, path);
+    drawLevelStrip(user, path);
     await DrawNav();
     if (!r) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen oldal. <a href="#/">Vissza a kezdőlapra</a></div></div>'; return; }
     // net nelkul a mentett belepes nem ellenorizheto, de aki ezen a keszuleken be van lepve, annak az utazos mondatok akkor is mukodnek
@@ -277,6 +282,7 @@ async function Start() {
     window.addEventListener('hashchange', Route);
     document.addEventListener('lp:glossary-changed', DrawNav);
     document.addEventListener('lp:auth-changed', Route);
+    document.addEventListener('lp:course', () => drawLevelStrip(store.currentUser(), location.hash.slice(1)));
     await Route();
     initIdle();
     if (!store.isDemo()) hydrateExamKeys().catch(() => {});

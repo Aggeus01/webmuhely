@@ -9,6 +9,7 @@ import { LEVELS } from '../data/content.js';
 import { activeGoal, goalText, leftText, paceNote } from '../goal.js';
 import { loadPlanCtx, nowCardHtml } from './today.js';
 import { START_LEVELS } from './placement.js';
+import { lastPlacement } from '../placement.js';
 import { GivenName } from './home.js';
 
 const FAMILIES = [
@@ -32,7 +33,7 @@ export async function viewStart(main) {
     const canTest = featureOn('placement', user, app, mine);
     const lockedLevel = user.role === 'student' && user.only_assigned; // ilyenkor a szintet a tanar allitja be
     const a = { level: user.level, test: false, plans: true, family: null, examLevel: old?.level || 'B2', date: null, approx: false };
-    const steps = lockedLevel ? ['exam', 'when'] : ['level', 'exam', 'when'];
+    const steps = lockedLevel || (!old && lastPlacement(user)) ? ['exam', 'when'] : ['level', 'exam', 'when'];
     let pos = 0;
 
     const Opt = (attr, title, sub, on = false) => `<button type="button" class="lp-pl-opt ${on ? 'on' : ''}" ${attr}><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</button>`;
@@ -41,8 +42,9 @@ export async function viewStart(main) {
         const st = steps[pos];
         const body = {
             level: () => `<h1 class="lp-st-q">Mennyire tudsz most angolul?</h1>
-                <div class="lp-pl-start">${START_LEVELS.map(([lv, t, d]) => Opt(`data-level="${lv}"`, t, d, !!old && lv === user.level)).join('')}
-                ${canTest ? Opt('data-level="?"', 'Nem tudom, mérjétek fel', 'Egy kb. 10 perces teszttel kezdünk.') : ''}</div>`,
+                <div class="lp-pl-start">${canTest ? Opt('data-level="?"', 'Nem tudom, mérjétek fel', '3 perces teszt: az AI megmondja a szintedet, és hogy mivel kezdj.') : ''}
+                ${START_LEVELS.map(([lv, t, d]) => Opt(`data-level="${lv}"`, t, d, !!old && lv === user.level)).join('')}
+</div>`,
             exam: () => `<h1 class="lp-st-q">Melyik vizsgára készülsz?</h1>
                 <div class="small fw-bold mb-1">Milyen szintű vizsga?</div>
                 <div class="lp-st-lv mb-3" role="group" aria-label="A vizsga szintje">${LEVELS.map(l => `<button type="button" class="btn btn-sm ${l === a.examLevel ? 'btn-ink' : 'btn-outline-secondary'}" data-elv="${l}" aria-pressed="${l === a.examLevel}">${l}<small>${EXAM_LV[l]}</small></button>`).join('')}</div>

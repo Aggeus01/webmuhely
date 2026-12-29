@@ -25,7 +25,7 @@ function NowTask(ctx) {
     const plan = buildPlan({ ...ctx, user }).filter(p => on(p.href));
     const doneN = plan.filter(p => p.done).length;
     const next = testPending(activeGoal(user), ctx.progress) && on('#/placement')
-        ? { icon: 'fa-ruler', title: 'Szintfelmérő', sub: 'Megnézzük, honnan érdemes indulnod', href: '#/placement', min: 10 }
+        ? { icon: 'fa-ruler', title: 'Szintfelmérő', sub: 'Megnézzük, mivel érdemes kezdened', href: '#/placement', min: 3 }
         : plan.find(p => !p.done);
     return { plan, doneN, next };
 }
