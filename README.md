@@ -74,7 +74,7 @@ js/store/                mentés, betöltés, belépés témánként; tartalomje
 js/settings/             az admin Beállítások oldalának dobozai
 js/editor/               a tanári tartalomszerkesztő űrlapjai és mentése
 js/listening/            a hallásfeladat válaszellenőrzése és a diktálás
-js/escape/               a Szabadulószoba szobái
+js/escape/               a Szabadulószoba 30 szobája; a lista: rooms.js, a rejtvényfajták: puzzles.js, a rajzok: props.js
 js/blocks/               a Háztömb játék szabályai és kérdései
 lib/                     külső csomagok (Bootstrap, ikonok, Supabase); kézzel nem szerkesztjük
 css/                     kinézet; app.css a közös, a többi egy-egy témáé, londinium.css az arculat
