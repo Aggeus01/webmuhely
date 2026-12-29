@@ -1,5 +1,5 @@
 // Service worker: offline is megnyilik (a sajat fajlokat elmenti), es fogadja a napi emlekeztetot.
-const CACHE = 'lp-v175';
+const CACHE = 'lp-v178';
 const OWN = ['./', 'index.html', 'css/app.css', 'css/travel.css', 'css/quick.css', 'css/londinium.css', 'lib/bootstrap.min.css', 'lib/bootstrap.bundle.min.js', 'lib/fontawesome.min.css', 'lib/webfonts/fa-solid-900.woff2', 'lib/supabase.js', 'fonts/open-sans-normal.woff2', 'fonts/open-sans-ext-normal.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/logo-96.png'];
 
 // az utazos mondatok net nelkul is kellenek, akkor is, ha meg sosem nyitottak meg
