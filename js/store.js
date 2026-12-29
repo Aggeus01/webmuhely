@@ -42,7 +42,7 @@ export async function init() {
         me = db.current ? db.users.find(u => u.id === db.current) || null : null;
         return me;
     }
-    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    const { createClient } = await import('../lib/supabase.js');
     // pkce: a megerosito / jelszo-visszaallito link ?code=... formaban jon vissza, igy nem zavarja a #/ utvonalakat
     sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
     const params = new URLSearchParams(location.search);
