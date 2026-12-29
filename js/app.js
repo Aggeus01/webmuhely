@@ -39,6 +39,7 @@ import { viewPhoto } from './views/photo.js';
 import { viewEditor, viewWordList } from './views/editor.js';
 import { viewSpeak } from './views/speak.js';
 import { viewBank } from './views/bank.js';
+import { syncAiExams } from './aiexams.js';
 import { viewBooks, viewBook } from './views/books.js';
 import { viewPlus } from './views/plus.js';
 import { viewOral } from './views/oral.js';
@@ -225,6 +226,9 @@ export async function Route() {
     const feat = user && featureOfPath(path.split('?')[0]);
     if (feat && !featureOn(feat.id, user, app, mine)) { main.innerHTML = `<div class="lp-page"><div class="lp-box">Ez a rész (${esc(feat.label)}) most nincs bekapcsolva neked. <a href="#/">Vissza a kezdőlapra</a></div></div>`; return; }
     if (r.roles && !r.roles.includes(user.role)) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ehhez az oldalhoz nincs jogosultságod.</div></div>'; return; }
+    // az ejszakankent keszult probavizsgak listaja: ahol vizsga latszik, megvarjuk, mashol a hatterben jon
+    const exams = user && syncAiExams();
+    if (exams && /^\/(exam|sim|predict|homework|errors)/.test(path)) await exams;
     const m = path.split('?')[0].match(r.re);
     try {
         await r.view(main, ...m.slice(1));

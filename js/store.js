@@ -436,16 +436,16 @@ export const AI_ERR = {
     offline: 'Nincs internetkapcsolat.',
     page_hidden: 'A képernyő lezárult, vagy másik alkalmazásra/lapra váltottál, és a böngésző közben megszakította a kapcsolatot.',
     page_left: 'Elhagytad vagy bezártad az oldalt, mielőtt a válasz megjött.',
-    not_deployed: 'Az AI függvény (hyper-processor) nincs telepítve a Supabase-ben, vagy más a neve.',
-    old_function: 'A Supabase-ben a hyper-processor régi változata fut, ezt a kérést még nem ismeri: újra kell telepíteni (Edge Functions → hyper-processor → Code → Deploy).',
-    jwt: 'A hyper-processor függvénynél be van kapcsolva a „Verify JWT” kapcsoló: ki kell kapcsolni.',
+    not_deployed: 'Az AI most nem elérhető az oldalon (hibakód: AI-1).',
+    old_function: 'Ez az AI-funkció még nincs bekapcsolva a szerveren (hibakód: AI-2).',
+    jwt: 'Az AI most nem fogadja a kéréseket (hibakód: AI-3).',
     auth: 'Lejárt a belépésed: lépj ki és be újra.',
     timeout: 'Túl sokáig tartott, a szerver megszakította (időtúllépés).',
-    relay: 'A Supabase nem érte el az AI függvényt (átmeneti hiba).',
+    relay: 'A szerver nem érte el az AI-t (átmeneti hiba).',
 };
 const KNOWN_CODES = new Set([...Object.keys(AI_ERR), 'limit', 'ai_error', 'overload', 'key', 'no_table', 'bad_request', 'missing']);
 async function AiCallRaw(mode, payload) {
-    if (DEMO_MODE) throw new Error('Bemutató módban nincs AI. A README leírja, hogyan kapcsold be (Supabase + Anthropic kulcs).');
+    if (DEMO_MODE) throw new Error('Bemutató módban nincs AI.');
     const started = Date.now();
     let data, error;
     try { ({ data, error } = await sb.functions.invoke(CONFIG.AI_FUNCTION, { body: { mode, ...payload } })); }
@@ -651,8 +651,8 @@ export async function feedbackSetStatus(id, status) {
 function DemoContent(db) { if (!db.content) db.content = []; return db.content; }
 export async function contentList(kind) {
     if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).map(c => ({ ...c, meta: c.data?.meta })).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
-    // a konyveknel a teljes szoveg helyett csak az osszefoglalo adatok (data.meta) jonnek le
-    const cols = 'id,kind,level,topic,title,status,created_by,created_at' + (kind === 'book' ? ',meta:data->meta' : '');
+    // a konyveknel es a probavizsgaknal a teljes szoveg helyett csak az osszefoglalo adatok (data.meta) jonnek le
+    const cols = 'id,kind,level,topic,title,status,created_by,created_at' + (kind === 'book' || kind === 'exam' ? ',meta:data->meta' : '');
     const { data, error } = await sb.from('content_items').select(cols).eq('kind', kind).order('created_at', { ascending: false }).limit(1000);
     if (error) throw error;
     return data;
@@ -785,7 +785,7 @@ export async function userSettingsSave(user_id, ai, modules, plan) {
         const row = { user_id, ai: ai || {}, modules: modules || {} };
         if (plan !== undefined) row.plan = plan || null;
         const { error } = await sb.from('user_settings').upsert(row);
-        if (error && /plan/.test(error.message || '')) throw new Error('A csomagokhoz futtasd le a supabase/csomagok.sql fájlt az SQL Editorban.');
+        if (error && /plan/.test(error.message || '')) throw new Error('A csomagok még nincsenek bekapcsolva. Szólj az oldal fejlesztőjének (hibakód: DB-csomagok).');
         if (error) throw error;
     }
     settingsCache = null;
@@ -856,7 +856,7 @@ export async function examGrade(examId, answers, record = true) {
     const { data, error } = await sb.rpc('grade_exam', { p_exam: examId, p_answers: answers || {}, p_record: record });
     if (error) {
         const m = String(error.message || '');
-        if (error.code === 'PGRST202' || /grade_exam|schema cache|does not exist/i.test(m)) throw Object.assign(new Error('A pontozás a szerveren még nincs beállítva (supabase/valaszkulcs.sql).'), { code: 'not_deployed' });
+        if (error.code === 'PGRST202' || /grade_exam|schema cache|does not exist/i.test(m)) throw Object.assign(new Error('A pontozás a szerveren még nincs beállítva (hibakód: DB-valaszkulcs).'), { code: 'not_deployed' });
         if (/unknown_exam/.test(m)) throw Object.assign(new Error('Ennek a vizsgának a megoldása még nincs feltöltve a szerverre.'), { code: 'unknown_exam' });
         throw Object.assign(new Error('Nem sikerült beadni: ' + (m || 'hálózati hiba') + '. A válaszaid megmaradtak, próbáld újra.'), { code: 'network' });
     }

@@ -61,7 +61,7 @@ export async function viewEditor(main, kindArg, editId) {
     main.innerHTML = `<div class="lp-page" style="max-width:1000px">
         <div class="lp-section-title"><i class="fa-solid fa-chalkboard-user"></i>Tanári tartalomszerkesztő</div>
         <p class="text-muted mb-2">Bármikor felvehetsz új anyagot bármelyik részhez. Ami ide kerül, a diákok a saját helyén látják (pl. az olvasmány a Könyvek › Rövid olvasmányok alatt, a hallásfeladat a Hallás oldalon). ${auto ? '<b>Amit mentesz, rögtön mindenkinek megjelenik.</b>' : 'Amit mentesz, te rögtön látod, a diákok az admin jóváhagyása után.'}</p>
-        ${missing ? '<div class="lp-box small text-danger">A közös bank még nincs bekapcsolva: az adminnak le kell futtatnia a supabase/bank.sql és a supabase/tanari-tartalom.sql fájlt.</div>' : ''}
+        ${missing ? '<div class="lp-box small text-danger">A közös bank még nincs bekapcsolva: szólj az oldal fejlesztőjének (hibakód: DB-bank).</div>' : ''}
         <div class="lp-ed-kinds mb-3">${Object.entries(EDIT_KINDS).map(([k, t]) => `<a class="lp-ed-kind ${k === kind ? 'on' : ''}" href="#/editor/${k}"><i class="fa-solid ${t.icon}"></i><span>${t.name}</span></a>`).join('')}</div>
         <div id="lp_ed_form"></div>
         <div class="lp-section-title mt-4"><i class="fa-solid fa-folder-open"></i>Saját anyagaim (${mine.length})</div>
@@ -203,7 +203,7 @@ export async function viewEditor(main, kindArg, editId) {
             location.hash = `#/editor/${kind}/${saved?.id || item?.id || ''}`.replace(/\/$/, '');
             if (item) viewEditor(main, kind, item.id);
         } catch (ex) {
-            const t = /check constraint|kind_check/i.test(ex.message) ? 'Ehhez a típushoz az adminnak le kell futtatnia a supabase/tanari-tartalom.sql fájlt.' : ex.message;
+            const t = /check constraint|kind_check/i.test(ex.message) ? 'Ez a típus még nincs bekapcsolva. Szólj az oldal fejlesztőjének (hibakód: DB-tanari-tartalom).' : ex.message;
             msg.innerHTML = `<span class="text-danger">${esc(t)}</span>`;
             if (!item) store.logFail('tartalom', 'Új anyag mentése nem sikerült', (row.title || '') + ' (' + EDIT_KINDS[kind].name + ')', t);
             throw new Error(t);
