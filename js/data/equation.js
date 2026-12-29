@@ -19,6 +19,7 @@ const VERBS = [
         act: { inf: 'takarítani', infp: 'takarítanom takarítanod takarítania takarítanunk takarítaniuk', p: 'takarítom takarítod takarítja takarítjuk takarítják', m: 'takarítottam takarítottad takarította takarítottuk takarították', c: 'takarítanám takarítanád takarítaná takarítanánk takarítanák' },
         caus: { inf: 'takaríttatni', p: 'takaríttatom takaríttatod takaríttatja takaríttatjuk takaríttatják', m: 'takaríttattam takaríttattad takaríttatta takaríttattuk takaríttatták', c: 'takaríttatnám takaríttatnád takaríttatná takaríttatnánk takaríttatnák' } },
 ];
+export const verbForms = (v) => VERBS[v].en;
 // ami a BE utan all: egyes, tobbes szam angolul es magyarul
 const NOUNS = [['a teacher', 'teachers', 'tanár', 'tanárok'], ['tired', 'tired', 'fáradt', 'fáradtak'], ['at home', 'at home', 'itthon', 'itthon']];
 const VAGYOK = { pres: 'vagyok vagy van vagyunk vannak', past: 'voltam voltál volt voltunk voltak', will: 'leszek leszel lesz leszünk lesznek', would: 'lennék lennél lenne lennénk lennének' };
@@ -241,13 +242,15 @@ function SwapTask(from, target) {
         const more = (t.col === 'V' && target.voice !== 'be' ? [lex.base, lex.ing, lex.pp, lex.past] : POOL[t.col] || (i ? WHO : WHO.map(capitalize))).filter(x => x !== t.x && x !== b[i].x);
         return { x: t.x, opts: shuffle([...new Set([t.x, b[i].x, ...shuffle([...new Set(more)]).slice(0, 2)])]) };
     });
-    return { kind: 'swap', from: { en: english(from), hu: hungarian(from) }, ask: hungarian(target), slots, end: target.op === 2 ? '?' : '.', good: english(target), count: diff.length, why: meaning(target), target };
+    return { kind: 'swap', from: { en: english(from), hu: hungarian(from) }, ask: askFor(target), slots, end: target.op === 2 ? '?' : '.', good: english(target), count: diff.length, why: meaning(target), target };
 }
 // melyik ervenyes mondat all most a tablan (vagy null)
 export function recognize(text, like) {
     for (const t of [...T_ALL]) for (const a of A4) for (const w of W) { const s = { ...like, t, a, w }; if (valid(s) && english(s) === text) return s; }
     return null;
 }
+// "Takarítom a konyhát" magaban most is lehet: a feladatban kiirjuk, hogy a sima jelen szokas
+const askFor = (s) => hungarian(s) + (s.t === 'pres' && s.a === 'simple' && s.voice !== 'be' ? ' (szokás)' : '');
 export function makeTask(step) {
     if (step.id === 'eqk') { const g = randomItem(EXCEPTIONS), r = randomItem(g.rows); return { kind: 'pick', ask: r[2], opts: shuffle([{ en: r[1], good: true }, { en: r[0] }]), good: r[1], why: g.p }; }
     const { opts, start } = step.board, keys = Object.keys(opts);
@@ -261,12 +264,12 @@ export function makeTask(step) {
         if (Math.random() < 0.4 && good.split(' ').length > 3) {
             const words = tokens(target).map(t => t.x), extra = [];
             for (const r of shuffle([...rows, { s }])) for (const t of tokens(r.s)) if (extra.length < 2 && !words.some(w => w.toLowerCase() === t.x.toLowerCase()) && !extra.some(e => e.toLowerCase() === t.x.toLowerCase())) extra.push(t.x);
-            return { kind: 'order', ask: hungarian(target), words, tiles: shuffle([...words, ...extra]).map(x => (WHO.includes(x.toLowerCase()) && x !== 'I' ? x.toLowerCase() : x)), end: target.op === 2 ? '?' : '.', good, why: meaning(target), target };
+            return { kind: 'order', ask: askFor(target), words, tiles: shuffle([...words, ...extra]).map(x => (WHO.includes(x.toLowerCase()) && x !== 'I' ? x.toLowerCase() : x)), end: target.op === 2 ? '?' : '.', good, why: meaning(target), target };
         }
         const others = [];
         // rossz valaszok: mas helyes mondatok, igy meg lehet mondani, mit jelentenek
         for (const k of shuffle([axis, axis, ...keys.filter(x => x !== 'v')])) for (const r of shuffle(rowsOf(k, opts, target))) { const en = english(r.s); if (others.length < 2 && !used.has(en) && hungarian(r.s) !== hungarian(target)) { used.add(en); others.push({ en, hu: hungarian(r.s) }); break; } }
         if (!others.length) continue;
-        return { kind: 'pick', from: { en: english(s), hu: hungarian(s) }, swap: [AXES[axis].name, AXES[axis].label(s[axis], s), AXES[axis].label(target[axis], target)], ask: hungarian(target), opts: shuffle([{ en: good, good: true }, ...others]), good, why: meaning(target), target };
+        return { kind: 'pick', from: { en: english(s), hu: hungarian(s) }, swap: [AXES[axis].name, AXES[axis].label(s[axis], s), AXES[axis].label(target[axis], target)], ask: askFor(target), opts: shuffle([{ en: good, good: true }, ...others]), good, why: meaning(target), target };
     }
 }

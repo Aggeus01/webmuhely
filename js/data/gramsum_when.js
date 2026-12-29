@@ -39,7 +39,7 @@ export const WHEN = {
         yes: ['I was cooking when you called.', 'Éppen főztem, amikor hívtál.'],
         no: ['m-simple-past', 'nem, az egész megtörtént', 'I cooked, then I called you.', 'Főztem, aztán felhívtalak.'],
         why: 'Ez a háttér, a kép, amibe belép valami. Ami közbejött, az a sima múlt: {you called.}',
-        test: ['Zuhanyoztam, amikor csengettek.', 'I was showering when the doorbell rang.', 'I showered when the doorbell rang.'] },
+        test: ['Éppen zuhanyoztam, amikor csengettek.', 'I was showering when the doorbell rang.', 'I showered when the doorbell rang.'] },
     'pc-pres': { use: 'Ezzel mondom el, mióta csinálok valamit.',
         ask: 'Régebben kezdtem, és még most is tart?',
         yes: ['I’ve been cooking since noon.', 'Dél óta főzök.'],

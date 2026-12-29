@@ -25,3 +25,26 @@ test('minden feladatnak egyetlen jó megoldása van, és kirakható', () => {
         }
     }
 });
+
+test('a 12 igeidő magyar mondatából kiderül, melyik igeidő kell', () => {
+    const tb = TABLES[0], walk = walkOf(tb), keyOfAsk = new Map();
+    for (const { from, to } of partsOf(tb, walk)) for (let k = 0; k < 200; k++) for (const t of tasksOf(tb, walk.slice(from, to + 1))) {
+        assert.equal(keyOfAsk.get(t.ask) || t.key, t.key, t.ask);
+        keyOfAsk.set(t.ask, t.key);
+        assert.match(t.ask, /^(Minden szombaton|Tegnap|Holnap|Most|Kész is van|Holnap|Mire Anna|Már két órája|Amikor Anna)/);
+    }
+});
+
+test('a felismert hiba magyarázata a hibára szól', async () => {
+    const { MISTAKES, mistakeOf, mistakeIn } = await import('../js/data/gramsum_mistakes.js');
+    const s = { voice: 'act', t: 'will', a: 'perf', w: 2, v: 2, op: 0 }, right = ['She', 'will', 'have', 'cleaned', 'the kitchen'];
+    assert.equal(mistakeOf(['She', 'will', 'has', 'cleaned', 'the kitchen'], right, s), 'will-have');
+    assert.equal(mistakeOf(['She', 'will', 'have', 'cleaning', 'the kitchen'], right, s), 'have-third');
+    assert.equal(mistakeOf(['She', 'have', 'will', 'cleaned', 'the kitchen'], right, s), 'order');
+    assert.equal(mistakeOf(['She', 'had', 'cleaned', 'the kitchen'], right, s), 'perf-will');
+    assert.equal(mistakeIn('He said he would helped.'), 'modal');
+    for (const tb of TABLES) { const walk = walkOf(tb); for (const { from, to } of partsOf(tb, walk)) for (let k = 0; k < 40; k++) for (const t of tasksOf(tb, walk.slice(from, to + 1))) {
+        const id = t.kind === 'pick' ? t.mistake(t.options.findIndex(o => o !== t.good)) : t.mistake([...t.tiles].slice(0, t.words.length));
+        assert.ok(!id || MISTAKES[id], id);
+    } }
+});

@@ -5,6 +5,7 @@
 // no = [a masik cella kulcsa vagy '', "nem, …", angol, magyar]; why = miert van igy; test = [magyar mondat, jo angol, rossz angol].
 // Ezt olvassa el es mondja el a tanar is (a test kivetelevel). Az "ido" tablaban csak swap es when (hol van az idoben) all.
 // irregular = { board, text }: ahol eloszor kerul elo a mult vagy a harmadik alak, ott szolunk a rendhagyo igekrol (gomb is visz hozzajuk).
+// care = { board, text }: amire a vegen kulon figyelmeztetunk, mert konnyu osszekeverni; elotte a kis tabla letorlodik, hogy a ket sor egymas ala ferjen.
 // A szovegben a {…} resz angol (angol hang mondja, ezert magyar toldalek ne tapadjon hozza).
 // lesson: a reszletes lecke lepese (data/course.js), gram: a szabad gyakorlas temaja (data/gramgen.js), to: mas gyakorlo oldal [cim, felirat, funkcio]
 import { tokens, hungarian, tenseName } from './equation.js';
@@ -51,7 +52,8 @@ const TENSE = {
         past: { lesson: 'pastp', gram: 'pastp', swap: 'Egyetlen csere: {have} helyett {had}.',
             when: 'Ötkor megfőztem. Hatkor hazaért Anna. {When Anna came home, I had cooked.} Mire Anna hazaért, én már megfőztem. Ami előbb volt, az kapja a {had} szót.' },
         will: { lesson: 'future2', gram: 'futp', swap: 'A {have} elé odateszem: {will}.',
-            when: 'Anna holnap hatkor ér haza. Én ötre elkészülök. {When Anna comes home, I will have cooked.} Mire Anna hazaér, kész lesz a vacsora.' },
+            when: 'Anna holnap hatkor ér haza. Én ötre elkészülök. {When Anna comes home, I will have cooked.} Mire Anna hazaér, kész lesz a vacsora.',
+            care: { board: 'I will have dinner → vacsorázni fogok', text: 'Figyelj, a {will have} után az számít, mi jön! {I will have cooked by six.} Hatra kész leszek a főzéssel. {I will have dinner.} Ez viszont csak annyi, hogy vacsorázni fogok. Ha nincs határidő, elég ez: {I will cook.} A {will} után pedig mindig {have} áll, akkor is, ha ő csinálja: {She will have cooked.}' } },
     },
     pc: {
         pres: { lesson: 'ppc', gram: 'ppc', swap: 'Most összeadom a két előzőt: {have been}, és utána {cooking}.',
@@ -94,7 +96,7 @@ const OTHER = {
             yes: ['Someone’s at the door. I’ll get it.', 'Csengettek. Majd én kinyitom.'],
             no: ['going-pres', 'nem, ez már régi terv', 'I’m going to visit my mum on Sunday.', 'Vasárnap meglátogatom anyukámat.'],
             why: 'Magyarul a kettő egyforma: kinyitom, meglátogatom. Az angolból az is kiderül, hogy terveztem, vagy most jutott eszembe. Ígérni és felajánlani is így szoktam.',
-            test: ['Nehéz az a táska? Segítek!', 'Is that bag heavy? I’ll help you!', 'Is that bag heavy? I’m going to help you!'] },
+            test: ['Nehéz az a táska? Várj, segítek!', 'Is that bag heavy? I’ll help you!', 'Is that bag heavy? I’m going to help you!'] },
     },
     irr: {
         pres: { ...Own([W, GO('go', 'alapalak'), HOME], 'Hazamegyek.', Act('simple', 'pres')), name: ['rendhagyó ige, jelen', 'Irregular verb: go'], lesson: 'eqk', to: VERBS_PAGE, swap: 'Jelenben még semmi különös, csak az ige: {I go home.}',
@@ -248,10 +250,11 @@ const Row = (id, label, src, make) => ({ id, label, cells: Object.fromEntries(['
 // a tablaban a sorok sorrendje rogzitett; a tanar a sima igevel kezd (walk), onnan egy-egy hozzaadassal vagy cserevel jut tovabb
 const Tenses = (extra) => ['simple', 'cont', 'perf', 'pc'].map(a => Row(a, TITLE[a], TENSE[a], (c, t) => { const s = Act(a, t); return { ...FromEq(s), tl: { ...s, story: STORY[`${a}-${t}`] }, name: tenseName(s), ...c, ...extra(`${a}-${t}`) }; }));
 export const TABLES = [
-    { id: 'ido', label: '12 igeidő', board: 'Csak kicserélek', walk: ['simple', 'cont', 'perf', 'pc'], rows: Tenses(() => ({})), end: NEXT },
+    { id: 'ido', label: '12 igeidő', board: 'Csak kicserélek', walk: ['simple', 'cont', 'perf', 'pc'], partNames: ['Sima ige', 'Éppen folyik', 'Kész van', 'Egy ideje tart'], rows: Tenses(() => ({})), end: NEXT },
     // a cella kulcsa elott "m-" all; az utja a WHEN sorrendje: ami a leggyakrabban kell, az van elol
-    { id: 'mikor', part: 'ido', label: '12 igeidő', board: 'Melyik kell?', pre: 'm-', order: Object.keys(WHEN), rows: Tenses(k => WHEN[k]) },
+    { id: 'mikor', part: 'ido', label: '12 igeidő', board: 'Melyik kell?', pre: 'm-', order: Object.keys(WHEN), partNames: ['Jelen', 'Múlt', 'Egy ideje és jövő', 'A ritkábbak'], rows: Tenses(k => WHEN[k]) },
     { id: 'kulon', label: 'Külön esetek', board: 'Ezekre figyelek', walk: ['going', 'irr', 'state', 'pass', 'caus', 'can', 'must'],
+        partNames: ['going to', 'Rendhagyó igék', 'Nincs -ing', 'Szenvedő', 'Műveltetés', 'Tudok', 'Kell'],
         rows: [['going', 'going to'], ['irr', 'rendhagyó ige'], ['state', 'nincs -ing'], ['pass', 'szenvedő'], ['caus', 'műveltetés'], ['can', 'tudok'], ['must', 'kell']].map(([id, label]) => Row(id, label, OTHER[id], c => c)) },
     { id: 'ha', label: 'Ha… (if)', board: 'Ha…', list: COND },
     Groups('par', 'Melyiket mondjam?', pairGroups(OTHER.going.will)),
@@ -273,11 +276,11 @@ const BoardText = (c) => c.board || c.parts.filter(p => p.col !== 'R' || c.tl?.v
     .map(p => (p.on ? `*${p.x}*` : p.x)).join(' ').replace(/\* \*/g, ' ').replace(/ \*’/g, '*’');
 // a tanar sora: a tablara irt mondat, aztan az a szoveg, ami a lapon is olvashato
 export function talkLine({ cell: c, first }) {
-    const board = `${first ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${BoardText(c)}]]`;
+    const board = `${first || c.care ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${BoardText(c)}]]`;
     if (c.ask) { // a kerdes es a ket ag; a 12 igeidonel a masik alak is a tablara kerul
         const [row, t] = c.no[0].replace('m-', '').split('-'), other = c.use && (row === 'going' ? OTHER.going.pres : FromEq(Act(row, t)));
         return `${board}${other ? `[[b:${BoardText(other)}]]` : ''}${c.use || c.swap} ${c.ask} Ha igen: {${c.yes[0]}} ${c.yes[1]} Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${c.why}`;
     }
     const irregular = c.irregular ? ` [[b:${c.irregular.board}]] ${c.irregular.text}` : '';
-    return `${board}${c.swap}${irregular} {${sentence(c)}} ${c.hu} ${c.when}`; // 1. resz: csak a csere
+    return `${board}${c.swap}${irregular} {${sentence(c)}} ${c.hu} ${c.when}${c.care ? ` [[b:${c.care.board}]] ${c.care.text}` : ''}`; // 1. resz: csak a csere
 }
