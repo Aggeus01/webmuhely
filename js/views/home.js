@@ -11,6 +11,7 @@ import { needsStart, activeGoal } from '../goal.js';
 import { featureOn, menuModel } from '../features.js';
 import { DAILY_GOAL, streakInfo } from '../activity.js';
 import { cupHome } from '../cup.js';
+import { soloHomeHtml } from './solo.js';
 import { methodOfferHtml, methodOfferStart } from '../methodoffer.js';
 
 // belepes elott csak a bemutatkozas latszik: a Londinium plakat, rajta a modszer bemutatoja (#/method)
@@ -34,7 +35,7 @@ function Intro() {
                 <h1>${n.toUpperCase()}</h1>
                 <p class="lp-poster-sub">Az angol nyelvtanulás új rendszere</p>
                 <svg class="lp-poster-line" viewBox="0 0 900 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23C240 2 560 -2 860 8C560 5 260 9 0 23Z" fill="#610313"/></svg>
-                <p class="lp-poster-box">Egy több mint <b>20 évnyi</b> oktatási tapasztalatra épülő, kifejezetten <b>magyar anyanyelvű tanulók</b> számára kifejlesztett angol oktatási rendszer.</p>
+                <p class="lp-poster-box">Egy több mint <b>20 évnyi</b> oktatási tapasztalatra épülő, kifejezetten <b>magyar anyanyelvű tanulók</b> számára kifejlesztett angol oktatási rendszer. A <b>szóbelire</b> és a <b>levélírásra</b> tanár nélkül is készülhetsz: az AI kérdez, kijavít és pontoz.</p>
                 <ul class="lp-poster-list">${POINTS.map(([t, d, ic]) => `<li>${ic}<div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul>
                 <div class="lp-poster-film" id="lp_film"></div>
                 ${enter}
@@ -98,6 +99,7 @@ export async function viewHome(main) {
     main.innerHTML = MyHero(user, days, on('report')) + `<div class="lp-page">
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs.</div></div>` : ''}
         <div class="lp-now-row">${nowCardHtml(ctx)}${methodOfferHtml()}</div>
+        ${soloHomeHtml()}
         ${GamesHtml(user, app, mine)}
         <div id="lp_remind"></div>
         ${fresh ? '<details class="lp-more"><summary>Mutass mindent</summary>' : ''}

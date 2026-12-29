@@ -1,5 +1,5 @@
 // Levél- és esszéjavítás pontszámmal (#/essay): a tanuló megírja a levelét / esszéjét,
-// kiválasztja a vizsgát (LanguageCert, ECL, Origó, BME, Cambridge) és a szintet (B1–C1), az AI pedig a vizsga
+// kiválasztja a vizsgát (LanguageCert, ECL, Origó, BME, Cambridge) és a szintet (A1–C1), az AI pedig a vizsga
 // hivatalos szempontjai szerint pontoz: szempontonkénti pont + összesen, magyar magyarázat, a hibák a szövegben
 // kiemelve javítással, javított és „maximális pontos” változat. Az eredmények a writings táblába kerülnek
 // (module_id = 'essay:<vizsga>:<szint>'), így a fejlődés látszik (#/essay/history). Új SQL nem kell.
@@ -8,6 +8,8 @@ import { esc, speak, wordCount, levelBadge } from '../ui.js';
 import { setAiContext, openAi } from '../ai.js';
 import { ownWords } from '../ownwords.js';
 import { logActivity } from '../activity.js';
+import { activeGoal } from '../goal.js';
+import { scoreChart } from '../scorechart.js';
 import { PRACTICE } from '../data/exams.js';
 import { LETTER_TASKS } from '../data/library/letters.js';
 import { WRUBRIC, WRITING_EXAMS, WRITING_LEVELS, TEXT_TYPES, EXAM_TYPES, WORD_RANGE, rubricOf, rubricMax } from '../data/rubrics.js';
@@ -65,8 +67,9 @@ export async function viewEssay(main, tab) {
     const st = Load();
     const pre = (() => { try { return JSON.parse(sessionStorage.getItem(PREFILL_KEY) || 'null'); } catch { return null; } })();
     sessionStorage.removeItem(PREFILL_KEY);
-    st.exam = WRUBRIC[st.exam] ? st.exam : 'ECL';
-    st.level = WRITING_LEVELS.includes(st.level) ? st.level : (WRITING_LEVELS.includes(user.level) ? user.level : 'B2');
+    const goal = activeGoal(user);
+    st.exam = WRUBRIC[st.exam] ? st.exam : (goal?.family || 'ECL');
+    st.level = WRITING_LEVELS.includes(st.level) ? st.level : goal?.level || (WRITING_LEVELS.includes(user.level) ? user.level : 'B2');
     if (pre) {
         Object.assign(st, { taskId: 'own', task: pre.task || '', title: pre.title || '', type: GuessType(pre.task || '', `${pre.title || ''} ${pre.type || ''}`), min: pre.min || 0, max: pre.max || 0 });
         if (WRITING_LEVELS.includes(pre.level)) st.level = pre.level;
@@ -85,7 +88,7 @@ function Form(main, st) {
     const groups = [...new Set(tasks.map(t => t.group))];
     main.innerHTML = `<div class="lp-page" style="max-width:1100px">
         <div class="lp-section-title"><i class="fa-solid fa-file-signature"></i>Levél- és esszéjavítás pontszámmal</div>
-        <p class="text-muted">Írd meg a leveledet, esszédet a saját szavaiddal, és az AI úgy pontozza, ahogy a választott vizsgán: szempontonként pontszám, magyar magyarázat, a hibáid kiemelve a szövegben, és egy javított meg egy „maximális pontos” változat. Az eredményeid elmentődnek, így látod, hogyan fejlődsz.</p>
+        <p class="text-muted">Nem kell hozzá tanár: írd meg a leveledet, esszédet a saját szavaiddal, és az AI a választott vizsga szempontjai szerint pontozza, magyarul elmagyarázza a hibáidat, aztán te magad kijavítod, és látod, mennyit javultál.</p>
         <ul class="nav nav-tabs mb-3"><li class="nav-item"><a class="nav-link active" href="#/essay">Új javítás</a></li>
             <li class="nav-item"><a class="nav-link" href="#/essay/history"><i class="fa-solid fa-chart-line me-1"></i>Eredményeim, fejlődés</a></li></ul>
         <div class="row g-3">
@@ -106,6 +109,7 @@ function Form(main, st) {
                 <input type="number" class="form-control form-control-sm" style="width:80px" id="lp_es_min" value="${st.min || dmin}" min="0"> –
                 <input type="number" class="form-control form-control-sm" style="width:80px" id="lp_es_max" value="${st.max || dmax}" min="0"> szó
                 <span class="text-muted">(${esc(st.exam)} ${st.level}: kb. ${dmin}–${dmax})</span></div>
+            <div id="lp_es_fix"></div>
             <div class="small fw-bold mb-1">5. A szöveged</div>
             <textarea class="form-control lp-en" id="lp_es_text" rows="14" spellcheck="false" placeholder="Írd ide a leveledet / esszédet angolul, a saját szavaiddal…">${esc(st.text || '')}</textarea>
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
@@ -119,6 +123,7 @@ function Form(main, st) {
             <p class="small text-muted">${esc(R.note)}</p>
             <ol class="small ps-3">${R.crit.map(c => `<li class="mb-1"><b>${esc(c.hu)}</b> <span class="text-muted">(0–${c.max})</span><br><span class="text-muted">${esc(c.desc)}</span></li>`).join('')}</ol>
             <div class="small">Összesen: <b>${rubricMax(st.exam)} pont</b>, a sikerhez kb. <b>60%</b> kell.</div>
+            ${/^A/.test(st.level) ? '<div class="small text-muted mt-2"><i class="fa-solid fa-circle-info me-1"></i>A1–A2 szinten a vizsgák egyszerűbben pontoznak: itt ugyanezeket a szempontokat használjuk, a szintedhez mérve.</div>' : ''}
             ${R.approx ? '<div class="small text-muted mt-2"><i class="fa-solid fa-circle-info me-1"></i>A vizsgaközpont részletes javítókulcsa nem nyilvános: a szempontokat a vizsgaleírás alapján közelítjük.</div>' : ''}
             <hr><div class="small text-muted"><i class="fa-solid fa-circle-info me-1"></i>Tájékoztató becslés, a hivatalos eredményt csak a vizsgaközpont adja. A hibáid a Hibáim közé is bekerülnek.</div>
         </div></div></div>
@@ -133,7 +138,8 @@ function Form(main, st) {
         $('lp_es_wc').innerHTML = `${n} szó ${mn && n < mn ? `<span class="text-danger">(még legalább ${mn - n})</span>` : mx && n > mx ? '<span class="text-danger">(túl hosszú)</span>' : n ? '<span class="text-success"><i class="fa-solid fa-check"></i></span>' : ''}`;
     };
     ownWords(ta);
-    ta.addEventListener('input', () => { Grab(); Wc(); });
+    FixList($('lp_es_fix'), st, ta);
+    ta.addEventListener('input', () => { Grab(); Wc(); tickFixed(); });
     task.addEventListener('input', () => { Grab(); if (st.taskId !== 'own') { st.taskId = 'own'; $('lp_es_pick').value = 'own'; Save(st); } });
     ['lp_es_min', 'lp_es_max'].forEach(id => $(id).addEventListener('input', () => { Grab(); Wc(); }));
     $('lp_es_type').addEventListener('change', Grab);
@@ -156,7 +162,8 @@ async function Grade(st) {
     const out = document.getElementById('lp_es_out');
     const btn = document.getElementById('lp_es_go');
     const n = wordCount(st.text || '');
-    if (n < 20) { out.innerHTML = '<div class="lp-tip text-danger">Ehhez legalább 20 szavas szöveg kell. Írj még egy kicsit! 🙂</div>'; return; }
+    const least = st.level === 'A1' ? 10 : 20;
+    if (n < least) { out.innerHTML = `<div class="lp-tip text-danger">Ehhez legalább ${least} szavas szöveg kell. Írj még egy kicsit! 🙂</div>`; return; }
     if (!String(st.task || '').trim()) { out.innerHTML = '<div class="lp-tip text-danger">Add meg a feladatot is (válassz egyet a listából, vagy másold be): enélkül nem tudom pontozni a feladatteljesítést.</div>'; return; }
     if (store.isDemo()) { out.innerHTML = `<div class="lp-tip">Bemutató módban nincs AI-javítás (${n} szó). A valódi pontozáshoz be kell jelentkezni.</div>`; return; }
     btn.disabled = true;
@@ -164,27 +171,74 @@ async function Grade(st) {
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
     try {
         const r = await store.aiCall('grade_writing', { exam: st.exam, level: st.level, task: st.task, type_hu: TEXT_TYPES[st.type], text: st.text, min: st.min, max: st.max });
-        const rec = { ...r, task: st.task, title: st.title || '', type: st.type, min: st.min, max: st.max, at: new Date().toISOString() };
+        // a szerver regi valtozata az A1-et nem ismeri, es B2-nek pontozna
+        if (r.level !== st.level) throw new Error(store.AI_ERR.old_function);
+        const prev = SameTask(st) ? st.last : null;
+        const rec = { ...r, version: prev ? prev.version + 1 : 1, task: st.task, title: st.title || '', type: st.type, min: st.min, max: st.max, at: new Date().toISOString() };
         for (const mk of (r.mistakes || []).slice(0, 15)) store.mistakeAdd({ category: mk.category, wrong: mk.quote, correct: mk.correct, note: mk.explanation_hu }).catch(() => {});
         let saved = true;
         try { await store.writingAdd(`${PREFIX}${r.exam}:${r.level}`, st.text, rec); } catch (e) { saved = false; }
         logActivity('writing', 15);
-        out.innerHTML = ResultHtml(st.text, rec) + `<div class="d-flex flex-wrap gap-2 mt-2">
-            <button class="btn btn-lp" id="lp_es_again"><i class="fa-solid fa-pen me-1"></i>Kijavítom, és újra beküldöm</button>
-            <button class="btn btn-ink" id="lp_es_use"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>A javított változatból folytatom</button>
+        st.last = { task: st.task, exam: r.exam, level: r.level, version: rec.version, pct: Pct(r), criteria: r.criteria, mistakes: (r.mistakes || []).map(({ quote, correct, category, explanation_hu }) => ({ quote, correct, category, explanation_hu })) };
+        st.fixing = false; Save(st);
+        FixList(document.getElementById('lp_es_fix'), st, document.getElementById('lp_es_text'));
+        out.innerHTML = (prev ? CompareHtml(prev, rec, st.text) : '') + ResultHtml(st.text, rec, true) + `<div class="d-flex flex-wrap gap-2 mt-2">
+            <button class="btn btn-lp" id="lp_es_again"><i class="fa-solid fa-pen me-1"></i>Most kijavítom magam</button>
+            <a class="btn btn-ink" href="#/errors"><i class="fa-solid fa-dumbbell me-1"></i>A hibáim gyakorlása</a>
             <a class="btn btn-light" href="#/essay/history"><i class="fa-solid fa-chart-line me-1"></i>A fejlődésem</a>
             <button class="btn btn-light" onclick="window.print()"><i class="fa-solid fa-print me-1"></i>Nyomtatás</button></div>
             ${saved ? '' : '<div class="small text-danger mt-1">Az eredményt nem sikerült elmenteni.</div>'}`;
         Wire(out, rec);
-        document.getElementById('lp_es_again').addEventListener('click', () => { document.getElementById('lp_es_text').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-        document.getElementById('lp_es_use').addEventListener('click', () => {
-            st.text = r.corrected || st.text; Save(st);
-            const ta = document.getElementById('lp_es_text'); ta.value = st.text; ta.dispatchEvent(new Event('input'));
-            ta.focus(); window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('lp_es_again').addEventListener('click', () => {
+            st.fixing = true; Save(st);
+            const ta = document.getElementById('lp_es_text'), box = document.getElementById('lp_es_fix');
+            FixList(box, st, ta);
+            out.innerHTML = '';
+            ta.focus({ preventScroll: true });
+            box.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
     } catch (e) {
         out.innerHTML = `<div class="lp-tip text-danger">${esc(e.message)}</div>`;
     } finally { btn.disabled = false; }
+}
+
+// ---------------------------------------------------------------- saját javítás: a hibalista a szöveg fölött, és összevetés az előző változattal
+const SameTask = st => !!st.last && st.last.task === st.task && st.last.exam === st.exam && st.last.level === st.level;
+const Flat = t => String(t || '').replace(/\s+/g, ' ').trim();
+// benne van-e még a hibás rész a szövegben (egész szavanként nézve, hogy az „a” ne találjon bele minden szóba)
+function StillThere(text, quote) {
+    const q = Flat(quote);
+    if (!q) return false;
+    const re = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(^|[^\\p{L}\\p{N}])${re}($|[^\\p{L}\\p{N}])`, 'u').test(Flat(text));
+}
+
+// kirajzolja a teendőket, és visszaad egy függvényt, ami gépelés közben frissíti, mi van már kijavítva
+let tickFixed = () => {};        // a legutóbb kirajzolt hibalista frissítése gépelés közben
+function FixList(box, st, ta) {
+    tickFixed = () => {};
+    if (!box || !st.fixing || !SameTask(st) || !st.last.mistakes.length) { if (box) box.innerHTML = ''; return; }
+    const list = st.last.mistakes;
+    box.innerHTML = `<div class="lp-tip lp-es-fix"><div class="d-flex align-items-center gap-2"><b class="me-auto">Javítsd ki magad a szövegben</b><span class="small" data-n></span></div>
+        <ul>${list.map((m, i) => `<li data-i="${i}"><i class="fa-solid"></i><div><span class="lp-en">„${esc(m.quote)}”</span> <span class="text-muted">· ${esc(m.category)}</span><div class="small">${esc(m.explanation_hu)}</div>
+            <button type="button" class="btn btn-link btn-sm p-0" data-show="${i}">Nem megy, mutasd a megoldást</button></div></li>`).join('')}</ul></div>`;
+    box.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => { b.outerHTML = `<div class="small"><b>Így jó:</b> <span class="lp-en">${esc(list[+b.dataset.show].correct)}</span></div>`; }));
+    tickFixed = () => {
+        let n = 0;
+        box.querySelectorAll('[data-i]').forEach(li => { const ok = !StillThere(ta.value, list[+li.dataset.i].quote); if (ok) n++; li.classList.toggle('ok', ok); li.firstElementChild.className = `fa-solid ${ok ? 'fa-circle-check' : 'fa-circle'}`; });
+        const el = box.querySelector('[data-n]');
+        if (el) el.textContent = n === list.length ? 'Mind megvan, küldd be újra!' : `${n}/${list.length} átírva`;
+    };
+    tickFixed();
+}
+
+function CompareHtml(prev, r, text) {
+    const now = Pct(r), d = now - prev.pct;
+    const gone = prev.mistakes.filter(m => !StillThere(text, m.quote)).length;
+    return `<div class="lp-box lp-es-cmp"><h3><i class="fa-solid fa-arrow-trend-up me-2 text-danger"></i>Az előző változathoz képest</h3>
+        <div class="fs-5"><b>${prev.pct}%</b> → <b class="${d >= 0 ? 'text-success' : 'text-danger'}">${now}%</b> <span class="small text-muted">(${d > 0 ? '+' : ''}${d} százalékpont)</span></div>
+        ${prev.mistakes.length ? `<div class="small">A legutóbbi ${prev.mistakes.length} hibás részből ${gone} már nincs a szövegben.</div>` : ''}
+        <ul class="small mb-0">${r.criteria.map(c => { const o = (prev.criteria || []).find(x => x.id === c.id); return o && o.score !== c.score ? `<li>${esc(c.name_hu)}: ${o.score} → <b>${c.score}</b> / ${c.max}</li>` : ''; }).join('')}</ul></div>`;
 }
 
 // a hibák kiemelése a tanuló saját szövegében (a quote mező alapján), átfedés nélkül
@@ -216,7 +270,8 @@ function Highlight(text, mistakes) {
 
 const COVER = { yes: ['fa-circle-check', 'text-success', 'kifejtve'], partly: ['fa-circle-half-stroke', 'text-warning', 'részben'], no: ['fa-circle-xmark', 'text-danger', 'hiányzik'] };
 
-function ResultHtml(text, r) {
+// fresh: friss javítás; ilyenkor a kész változatok csukva vannak, hogy előbb maga próbálja kijavítani
+function ResultHtml(text, r, fresh = false) {
     const pct = Pct(r);
     const hl = Highlight(text, r.mistakes);
     const mk = r.mistakes || [];
@@ -247,8 +302,8 @@ function ResultHtml(text, r) {
         ${mk.length ? `<details class="mt-3" ${mk.length <= 8 ? 'open' : ''}><summary class="fw-bold small">Az összes hiba listája (${mk.length})</summary>
             ${mk.map((x, i) => `<div class="lp-fix" id="lp_es_mk${i}"><b>${i + 1}.</b> <span class="wrong">${esc(x.quote)}</span> → <span class="right">${esc(x.correct)}</span><span class="cat">${esc(x.category)}</span><div class="small mt-1">${esc(x.explanation_hu)}</div></div>`).join('')}</details>` : ''}
     </div>
-    <div class="lp-box">
-        <ul class="nav nav-pills nav-sm mb-2" role="tablist">
+    <details class="lp-box" ${fresh ? '' : 'open'}><summary class="fw-bold">Kész változatok: javított és maximális pontos${fresh ? ' <span class="fw-normal text-muted small">· előbb próbáld meg magad kijavítani, úgy marad meg</span>' : ''}</summary>
+        <ul class="nav nav-pills nav-sm mb-2 mt-2" role="tablist">
             <li class="nav-item"><button class="nav-link active btn-sm" data-vtab="corr">Javított változat</button></li>
             <li class="nav-item"><button class="nav-link btn-sm" data-vtab="impr">Maximális pontos változat</button></li></ul>
         <div data-vpane="corr"><p class="small text-muted">A te szöveged, csak a hibák kijavítva.</p><div class="lp-reading lp-en" style="white-space:pre-wrap;font-size:16px">${esc(r.corrected || '')}</div>
@@ -257,7 +312,7 @@ function ResultHtml(text, r) {
             ${(r.improved_notes_hu || []).length ? `<h4 class="h6 mt-2">Mitől jobb?</h4><ul class="small">${r.improved_notes_hu.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
             <button class="btn btn-sm btn-light mt-1" data-say="improved"><i class="fa-solid fa-volume-high"></i> Felolvasás</button></div>
         ${r.approx ? '<div class="small text-muted mt-2"><i class="fa-solid fa-circle-info me-1"></i>Ennél a vizsgánál a szempontokat a nyilvános vizsgaleírás alapján közelítjük.</div>' : ''}
-    </div>`;
+    </details>`;
 }
 
 function Wire(root, r) {
@@ -287,20 +342,6 @@ export async function essayResults(userId) {
         .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
 }
 
-function Chart(list) {
-    if (list.length < 2) return '<div class="small text-muted">A grafikonhoz legalább két javítás kell. Írj még egyet! 🙂</div>';
-    const W = 640, H = 200, P = 28, n = list.length;
-    const x = (i) => P + (W - 2 * P) * (n === 1 ? 0.5 : i / (n - 1));
-    const y = (v) => H - P - (H - 2 * P) * v / 100;
-    const pts = list.map((w, i) => `${x(i).toFixed(1)},${y(Pct(w.feedback)).toFixed(1)}`).join(' ');
-    return `<svg viewBox="0 0 ${W} ${H}" class="w-100" style="max-height:240px" role="img" aria-label="Pontszámok időrendben">
-        ${[0, 20, 40, 60, 80, 100].map(v => `<line x1="${P}" x2="${W - P}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 60 ? '#2b8a3e' : '#e9ecef'}" stroke-dasharray="${v === 60 ? '5 4' : ''}"/><text x="4" y="${y(v) + 4}" font-size="10" fill="#868e96">${v}%</text>`).join('')}
-        <text x="${W - P}" y="${y(60) - 4}" font-size="10" fill="#2b8a3e" text-anchor="end">sikerhatár</text>
-        <polyline points="${pts}" fill="none" stroke="#c92a2a" stroke-width="2.5"/>
-        ${list.map((w, i) => `<circle cx="${x(i)}" cy="${y(Pct(w.feedback))}" r="4.5" fill="${w.feedback.pass ? '#2b8a3e' : '#c92a2a'}"><title>${esc(DateFmt(w.created_at))}: ${Pct(w.feedback)}% (${esc(w.feedback.exam)} ${esc(w.feedback.level)})</title></circle>`).join('')}
-    </svg>`;
-}
-
 async function History(main) {
     main.innerHTML = '<div class="lp-page"><i class="fa-solid fa-spinner fa-spin"></i></div>';
     let all = [];
@@ -328,13 +369,13 @@ async function History(main) {
             <div class="lp-box mb-0 py-2">Legjobb: <b>${best}%</b></div>
             ${list.length > 1 ? `<div class="lp-box mb-0 py-2">Az első óta: <b class="${Pct(lastOne.feedback) >= Pct(first.feedback) ? 'text-success' : 'text-danger'}">${Pct(lastOne.feedback) >= Pct(first.feedback) ? '+' : ''}${Pct(lastOne.feedback) - Pct(first.feedback)} pont</b></div>` : ''}
         </div>
-        <div class="lp-box"><h3><i class="fa-solid fa-chart-line me-2 text-danger"></i>A pontszámaid időrendben</h3>${Chart(list)}</div>
+        <div class="lp-box"><h3><i class="fa-solid fa-chart-line me-2 text-danger"></i>A pontszámaid időrendben</h3>${scoreChart(list.map(w => ({ pct: Pct(w.feedback), pass: w.feedback.pass, title: `${DateFmt(w.created_at)}: ${Pct(w.feedback)}% (${w.feedback.exam} ${w.feedback.level})` })))}</div>
         ${avg.length ? `<div class="lp-box"><h3><i class="fa-solid fa-bars-progress me-2 text-danger"></i>Szempontonként (az utolsó ${last.length} javítás átlaga, ${esc(pick)})</h3>
             <div class="lp-skillbars">${avg.map(c => `<div><div class="d-flex justify-content-between small"><span>${esc(c.hu)}</span><b>${c.p == null ? '–' : c.p + '%'}</b></div>
                 <div class="progress" style="height:8px"><div class="progress-bar ${c.p >= 60 ? 'bg-success' : c.p >= 40 ? 'bg-warning' : 'bg-danger'}" style="width:${c.p || 0}%"></div></div></div>`).join('')}</div>
             ${(() => { const weak = avg.filter(c => c.p != null).sort((a, b) => a.p - b.p)[0]; return weak ? `<div class="small mt-2"><i class="fa-solid fa-bullseye text-danger me-1"></i>A leggyengébb pontod most: <b>${esc(weak.hu)}</b> (${esc(weak.desc)}).</div>` : ''; })()}</div>` : ''}
         <div class="lp-section-title mt-3"><i class="fa-solid fa-clock-rotate-left"></i>Korábbi javításaim</div>
-        ${list.slice().reverse().map(w => `<details class="lp-box" data-wid="${esc(w.id)}"><summary><b>${Pct(w.feedback)}%</b> ${w.feedback.pass ? '✅' : ''} · ${esc(w.feedback.exam)} ${levelBadge(w.feedback.level)} · ${esc(TEXT_TYPES[w.feedback.type] || '')}${w.feedback.title ? ` · ${esc(w.feedback.title)}` : ''} <span class="text-muted small">· ${esc(DateFmt(w.created_at))} · ${w.feedback.words} szó</span></summary>
+        ${list.slice().reverse().map(w => `<details class="lp-box" data-wid="${esc(w.id)}"><summary><b>${Pct(w.feedback)}%</b> ${w.feedback.pass ? '✅' : ''} · ${esc(w.feedback.exam)} ${levelBadge(w.feedback.level)} · ${esc(TEXT_TYPES[w.feedback.type] || '')}${w.feedback.title ? ` · ${esc(w.feedback.title)}` : ''}${w.feedback.version > 1 ? ` · ${w.feedback.version}. változat` : ''} <span class="text-muted small">· ${esc(DateFmt(w.created_at))} · ${w.feedback.words} szó</span></summary>
             <div class="small text-muted mt-2 lp-en" style="white-space:pre-wrap">${esc(w.feedback.task || '')}</div><div class="lp-es-old mt-2"></div>
             <button class="btn btn-sm btn-light" data-redo="${esc(w.id)}"><i class="fa-solid fa-rotate-left me-1"></i>Ezt a feladatot újraírom</button></details>`).join('')}`
         : `<div class="lp-box text-center"><p class="mb-2">Még nincs pontozott leveled vagy esszéd.</p><a class="btn btn-lp" href="#/essay">Az első javítás</a></div>`}

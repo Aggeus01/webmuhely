@@ -75,6 +75,41 @@ export async function recordAudio() {
     };
 }
 
+// Felvetel, amit az AI meghallgat: legfeljebb maxMs hosszu. Visszaad: { stop(), done: Promise<Blob> }.
+export async function startRecording({ maxMs = 45000 } = {}) {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) throw new Error('Ez a böngésző nem tud hangot felvenni. Próbáld Chrome-ban vagy Safariban.');
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch (e) { throw new Error(e.name === 'NotFoundError' ? 'Nem találok mikrofont.' : 'Engedélyezd a mikrofont a böngészőben.'); }
+    const mr = new MediaRecorder(stream), chunks = [];
+    mr.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
+    const done = new Promise(resolve => { mr.onstop = () => { clearTimeout(limit); stream.getTracks().forEach(t => t.stop()); resolve(new Blob(chunks, { type: mr.mimeType || 'audio/webm' })); }; });
+    mr.start();
+    const Stop = () => { if (mr.state !== 'inactive') mr.stop(); };
+    const limit = setTimeout(Stop, maxMs);
+    return { stop: Stop, done };
+}
+
+// barmilyen felvetel -> 16 kHz-es, egycsatornas WAV base64-ben (minden bongeszo felvetele igy egyforman ertheto a szervernek)
+export async function toWavBase64(blob) {
+    const RATE = 16000;
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    let buf;
+    try { buf = await ac.decodeAudioData(await blob.arrayBuffer()); } catch (e) { throw new Error('A felvételt nem sikerült feldolgozni. Vedd fel újra.'); } finally { ac.close(); }
+    const off = new OfflineAudioContext(1, Math.max(1, Math.ceil(buf.duration * RATE)), RATE);
+    const src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start();
+    const pcm = (await off.startRendering()).getChannelData(0);
+    const bytes = new Uint8Array(44 + pcm.length * 2), v = new DataView(bytes.buffer);
+    const Txt = (at, t) => { for (let i = 0; i < t.length; i++) bytes[at + i] = t.charCodeAt(i); };
+    Txt(0, 'RIFF'); v.setUint32(4, 36 + pcm.length * 2, true); Txt(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, RATE, true); v.setUint32(28, RATE * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); Txt(36, 'data'); v.setUint32(40, pcm.length * 2, true);
+    let peak = 0;
+    for (let i = 0; i < pcm.length; i++) { const x = Math.max(-1, Math.min(1, pcm[i])); peak = Math.max(peak, Math.abs(x)); v.setInt16(44 + i * 2, x * 32767, true); }
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return { data: btoa(bin), seconds: buf.duration, silent: peak < 0.01 };
+}
+
 // ket szoveg szavainak illesztese (LCS): melyik celszo hianyzik / mit hallott helyette
 export function alignWords(target, heard) {
     const T = Words(target), H = Words(heard);

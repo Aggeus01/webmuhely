@@ -9,6 +9,7 @@ Mobilbarát angoltanuló oldal A1-től C1-ig, magyar tanulóknak, a nulláról a
 - **Írás és beszéd**: levélíró hasznos fordulatokkal, az AI kijavítja és magyarul elmagyarázza a hibákat, az elírt szavakat a szószedetbe teszi.
 - **Hibafigyelő**: a rossz válaszok témánként gyűlnek (to/for, névelő, igeidő…), ezekből célzott gyakorlást lehet kérni.
 - **Szerepkörök**: admin (felhasználók, szerepek), tanár (diákok, modulok kiosztása, haladás, hibák, írások), diák (a szintjéig mindent lát + a kiosztottakat, vagy csak a kiosztottakat).
+- **Felkészülés tanár nélkül** (#/solo): a szóbeli és a levélírás útja lépésenként, az AI kérdez, javít és pontoz. A szóbeli átiratból kap pontot (a kiejtés nem számít bele), a kiejtést az AI külön, felvett hangból hallgatja meg (`js/hear.js`, `hear_speech` mód, csak Geminivel; a felvételt nem tároljuk). Új AI-mód vagy szempont után a `supabase/functions/ai/index.ts` kódját újra kell telepíteni.
 - **Csak nálunk** (#/plus): AI szóbeli vizsgáztató hanggal vizsgánként (kedves/szigorú/siető), vizsganap-szimulátor szigorú idővel és hivatalos szempontú AI-javítással, „Mi lesz a jegyem?” becslés, személyes hibaprofil napi 10 perces gyakorlóval, magyar-angol tükörmondatok és Hunglish-szűrő, kiejtésjavító mikrofonnal, élő párbaj ranglistával (Supabase Realtime, `supabase/parbaj.sql`), szóbeli puska rólad, fordított óra.
 - **AI segítő** minden oldalon (jobb alsó gomb), tudja, mit nézel éppen.
 - Telefonra telepíthető (PWA), napi emlékeztető értesítéssel (saját időpont, bármikor kikapcsolható).

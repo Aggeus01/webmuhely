@@ -186,3 +186,20 @@ body.lp-fair:not(.lp-fair-exam) #ai_btn, body.lp-fair:not(.lp-fair-exam) #ai_pan
 .lp-away { position: fixed; inset: 0; z-index: 1090; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20, 22, 28, .6); }
 .lp-away-box { max-width: 440px; padding: 22px; border-radius: 8px; background: #fff; box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
 .lp-away-box h3 { font-size: 20px; font-weight: 700; }
+
+/* felkeszules tanar nelkul (#/solo), kiejtes meghallgatasa (js/hear.js), sajat javitas (#/essay) */
+.lp-solo { max-width: 860px; }
+.lp-solo-now { display: flex; align-items: center; gap: 16px; } .lp-solo-now > div:first-child { flex: 1; min-width: 0; }
+.lp-solo-dots { display: flex; gap: 8px; } .lp-solo-dots i { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--line); color: transparent; display: grid; place-items: center; }
+.lp-solo-dots i.ok { background: var(--green); border-color: var(--green); color: #fff; }
+.lp-solo-steps { list-style: none; counter-reset: s; padding: 0; margin: 0 0 16px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.lp-solo-steps li { counter-increment: s; display: flex; align-items: center; gap: 14px; padding: 12px 16px; } .lp-solo-steps li + li { border-top: 1px solid var(--line); }
+.lp-solo-steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink-2); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.lp-solo-steps li > div { flex: 1; min-width: 0; } .lp-solo-steps span { display: block; font-size: 14px; color: var(--muted); } .lp-solo-steps .btn { flex: none; min-width: 150px; }
+.lp-solo-home { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .lp-solo-home > div:first-child { flex: 1 1 260px; } .lp-solo-home h3 { margin: 0; } .lp-solo-home p { margin: 0; color: var(--muted); }
+@media (max-width: 575px) { .lp-solo-steps li { flex-wrap: wrap; row-gap: 8px; } .lp-solo-steps li > div { flex: 1 0 calc(100% - 44px); } .lp-solo-steps .btn { margin-left: 44px; } .lp-solo-home .btn { flex: 1; } .lp-solo-home > div:last-child { width: 100%; } }
+.lp-hear-text { font-size: 19px; font-weight: 600; line-height: 1.5; border-left: 3px solid var(--red); padding: 2px 0 2px 12px; margin: 6px 0; }
+.lp-hear-audio { width: 100%; max-width: 420px; height: 40px; display: block; } .lp-hear-res { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.lp-hist { border-top: 1px solid var(--line); padding: 10px 0; } .lp-hist summary { cursor: pointer; }
+.lp-es-fix ul { list-style: none; padding: 0; margin: 8px 0 0; } .lp-es-fix li { display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(0, 0, 0, .08); }
+.lp-es-fix li > i { margin-top: 4px; color: #adb5bd; } .lp-es-fix li.ok > i { color: var(--green); } .lp-es-fix li.ok > div { opacity: .55; }
