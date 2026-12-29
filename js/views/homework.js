@@ -31,13 +31,17 @@ function ServerResult(a, results) {
     const e = EXAMS.find(x => x.id === id);
     if (!e || !needsServer(e)) return null;
     const since = new Date(a.created_at).getTime() - 60000;
-    const list = (results || []).filter(x => x.exam_id === id && new Date(x.created_at).getTime() >= since);
+    const all = (results || []).filter(x => x.exam_id === id && !x.seen);
+    const list = all.filter(x => new Date(x.created_at).getTime() >= since);
+    // csak az elso beadas szamit; regi szervernel nincs counted mezo
+    if (all.some(x => x.counted !== undefined)) { const c = all.find(x => x.counted); return { first: c || null, n: list.length, before: !!c && !list.includes(c), late: !c && list.length > 0 }; }
     return { first: list[0] || null, n: list.length, best: list.reduce((m, x) => Math.max(m, x.score), 0) };
 }
 function SvHtml(r) {
     if (!r.sv) return '';
+    if (r.sv.late) return '<div class="small text-danger"><i class="fa-solid fa-triangle-exclamation me-1"></i>beadás előtt látta a megoldást, nem számít</div>';
     if (!r.sv.first) return r.st.done ? '<div class="small text-danger"><i class="fa-solid fa-triangle-exclamation me-1"></i>nincs szerveren pontozott beadás</div>' : '';
-    return `<div class="small text-muted" title="A feleletválasztós és beírós részek pontszáma, amit a szerver számolt beadáskor. Az írás és a szóbeli AI-értékelése nincs benne."><i class="fa-solid fa-shield-halved text-success me-1"></i>szerver: első beadás ${r.sv.first.score}%${r.sv.n > 1 ? ` · ${r.sv.n} beadás, legjobb ${r.sv.best}%` : ''}</div>`;
+    return `<div class="small text-muted" title="A feleletválasztós és beírós részek pontszáma, amit a szerver számolt beadáskor. Az írás és a szóbeli AI-értékelése nincs benne."><i class="fa-solid fa-shield-halved text-success me-1"></i>szerver: első beadás ${r.sv.first.score}%${r.sv.before ? ' (még a kiadás előtt)' : ''}${r.sv.n > 1 ? (r.sv.best != null ? ` · ${r.sv.n} beadás, legjobb ${r.sv.best}%` : ` · ${r.sv.n} beadás, az első számít`) : ''}</div>`;
 }
 
 function TaskOptions() {
