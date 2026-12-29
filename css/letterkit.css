@@ -58,3 +58,25 @@
     .lk-steps { flex-wrap: nowrap; overflow-x: auto; }
     .lk-facts > div { grid-template-columns: 8em 1fr; }
 }
+
+/* a tanár a levél mellett: balra a levél, jobbra ő és a szövege */
+.lk-talk .lk-box { order: 2; } .lk-talk { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); margin-top: 8px; }
+.lk-stage .lp-tch { background: #fff; box-shadow: none; border: 1px solid var(--line); } .lk-stage { scroll-margin-top: 72px; max-width: 290px; margin-bottom: 10px; } .lk .btn-outline-secondary:not(:disabled):not(:hover) { color: var(--ink); background: #fff; }
+.lk-say { min-height: 13em; } .lk-say .now { background: #ffe3e8; border-radius: 3px; } .lk-row { display: none; }
+.lk-talk .lk-sheet p { margin: 0 -10px 3px; padding: 3px 10px; border-left: 4px solid transparent; }
+.lk-talk .lk-sheet .lk-now { background: var(--tint); border-color: var(--red); font-weight: 600; } .lk-talk .lk-sheet .lk-bye { margin-top: 10px; }
+.lk-swapped mark { animation: lk-swap 1.2s ease-out; } @keyframes lk-swap { from { background: var(--red); color: #fff; } }
+@media (prefers-reduced-motion: reduce) { .lk-swapped mark { animation: none; } }
+.lk-pairs { width: 100%; background: #fff; border: 1px solid var(--line); } .lk-pairs :is(th, td) { padding: 12px 16px; border-bottom: 1px solid var(--line); width: 50%; vertical-align: top; text-align: left; } .lk-pairs td + td, .lk-pairs th + th { border-left: 1px solid var(--line); }
+.lk-exam { white-space: pre-line; } .lk-under { margin-top: 12px; } .lk-how summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.lk-types + h3 { margin-top: 0; }
+@media (max-width: 899px) {
+    .lk-talk { grid-template-columns: minmax(0, 1fr); } .lk-talk .lk-box { order: 0; } .lk-stage { max-width: 200px; margin: 0 auto 8px; } .lk-doubled { display: none; } .lk-say { min-height: 0; } .lk-row { display: block; } .lk-row .lk-model { font-size: 17px; } .lk-row .lk-pairs { margin-bottom: 10px; font-size: 16px; } .lk-row .lk-pairs :is(th, td) { padding: 6px 8px; }
+}
+
+/* megszólítás: vagy ez, vagy az */
+.lk-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 12px; } .lk-who i { color: var(--muted); font-size: 15px; }
+.lk-who button { min-height: 40px; border: 1px dashed #aeb5bc; border-radius: 6px; background: #fff; color: var(--muted); padding: 2px 10px; }
+.lk-who [aria-pressed=true] { border: 2px solid var(--red); color: var(--ink); font-weight: 600; }
+.lk-note { grid-column: 2; color: var(--muted); font-size: 15px; }
+.lk-one { max-width: 720px; } .lk-list .lk-top { margin-bottom: 4px; } .lk-list .btn-link { padding: 4px 0; color: var(--red-dark); }

@@ -1,17 +1,8 @@
 // Rövid szövegek a reklamációhoz: mit veszek ki belőle, és a váz melyik helyére írom.
 // text: a szöveg darabjai [szöveg, szerep]; answers: szerepenként [mi kerül a vázba, más jó megoldások…].
-// TEXT_GAPS: a váz négy helye, ebben a sorrendben: [szerep, kérdés, a mondat eleje, a vége, a jó választás oka, tipp a beíráshoz]
-export const TEXT_GAPS = [
-    ['thing', 'Mivel kapcsolatban írok?', 'I am writing to you in connection with', 'I bought from your shop.', 'Ez az a dolog, amiről az egész levél szól.', 'Csak a dolog kell, a the szóval együtt.'],
-    ['bad', 'Mi volt a baj?', 'I noticed that', '.', 'Ez a hiba, emiatt írsz.', 'A szövegben was vagy were áll. A levélben egy lépéssel hátrébb vagy: had been.'],
-    ['done', 'Mit tettem már az ügyben?', 'I have', ', but I am still waiting for an answer.', 'Ebből látják, hogy nem először szólsz.', 'A have után a harmadik alak jön. A szövegben the shop áll, te nekik írsz: you.'],
-    ['want', 'Mit kérek?', 'If you', ', I would be very grateful.', 'Ez a kérésed, enélkül nem tudják, mit tegyenek.', 'Az if mellett egy lépéssel hátrébb: múlt idő. Te kéred: me.'],
-];
-// ha nem a döntő infót választja: mire jó az a darab
-export const ROLE_WHY = {
-    thing: 'Ez azt mondja meg, mit vettél.', bad: 'Ez azt mondja meg, mi volt a baj.', done: 'Ez azt mondja meg, mit tettél már.', want: 'Ez azt mondja meg, mit szeretnél kapni.',
-    extra: 'Ez csak mellékes részlet, a boltnak nem kell tudnia róla.',
-};
+import { thing, BAD, DONE, WANT } from './gaps.js';
+
+export const COMPLAINT_GAPS = [thing('I bought from your shop.'), BAD, DONE, WANT];
 
 export const COMPLAINT_TEXTS = [
     { id: 'washer', text: [['You bought a washing machine.', 'thing'], ['Your kitchen is very small.', 'extra'], ['When it arrived, the door was broken.', 'bad'], ['You called the shop twice.', 'done'], ['You want a new door.', 'want']],

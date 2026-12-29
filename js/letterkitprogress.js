@@ -11,3 +11,5 @@ export const writtenCount = (id) => (readJson(Key()) || {})['s:' + id] || 0;
 export const countWritten = (id) => Add('s:' + id);
 export const stepDone = (walk, step) => !!(readJson(Key()) || {})[`done:${walk}:${step}`];
 export const markStep = (walk, step) => { if (!stepDone(walk, step)) Add(`done:${walk}:${step}`); };
+export const countTask = (walk, task) => Add(`task:${walk}:${task}`);
+export const taskCount = (walk, task) => (readJson(Key()) || {})[`task:${walk}:${task}`] || 0;

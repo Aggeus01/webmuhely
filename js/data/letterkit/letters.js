@@ -4,10 +4,12 @@ const LOOK = ['look', 'I look forward to [hearing from you].', 'Várom válaszuk
 const SOON = ['look', 'I look forward to [hearing from you]!', 'Várom, hogy írj!'];
 
 export const WHO = {
-    unknown: { hello: 'Dear Sir or Madam,', bye: 'Yours faithfully,', sign: 'Anna Kovács', label: 'hivatalos, nem tudom a nevet',
+    unknown: { hello: 'Dear Sir or Madam,', bye: 'Yours faithfully,', sign: 'Anna Kovács', label: 'hivatalos, nem tudom a nevét',
         why: 'Nem tudod, férfi vagy nő olvassa, ezért mindkettőt megszólítod. A faithfully ennek a párja.' },
-    named: { hello: 'Dear Ms Brown,', bye: 'Yours sincerely,', sign: 'Anna Kovács', label: 'hivatalos, tudom a nevet',
-        why: 'Név szerint szólítod meg, vezetéknévvel. Ilyenkor a zárás: sincerely.' },
+    mr: { hello: 'Dear Mr Smith,', bye: 'Yours sincerely,', sign: 'Anna Kovács', label: 'hivatalos, tudom a nevét, férfi',
+        why: 'Tudod a nevét, ezért vezetéknévvel szólítod meg. Férfinál Mr. Ilyenkor a zárás: sincerely.' },
+    named: { hello: 'Dear Ms Brown,', bye: 'Yours sincerely,', sign: 'Anna Kovács', label: 'hivatalos, tudom a nevét, nő',
+        why: 'Tudod a nevét, ezért vezetéknévvel szólítod meg. Nőnél a Ms mindig jó. Ilyenkor a zárás: sincerely.' },
     friend: { hello: 'Hi Tom,', bye: 'Best wishes,', sign: 'Anna', label: 'baráti',
         why: 'Barátnak úgy írsz, ahogy beszélsz: keresztnév, és lehet rövidíteni: I’m, can’t.' },
 };
@@ -32,7 +34,6 @@ export const LETTER_TYPES = [
         ['cond3', 'If I had known about [this], I would have [chosen another date].', 'Ha tudtam volna erről, másik időpontot választottam volna.'],
         ['wonder', 'I was wondering if you could [help me with this problem].', 'Azon gondolkodtam, tudnának-e segíteni ebben a problémában.'],
         ['cond2', 'If you [gave me a new date], I would be very grateful.', 'Nagyon hálás lennék, ha adnának egy új időpontot.'],
-        ['advance', 'Thank you for [your help] in advance.', 'Előre is köszönöm a segítségüket.'],
         LOOK] },
     { id: 'info', who: 'unknown', name: 'Érdeklődés', sub: 'tanfolyam, program', lines: [
         ['conn', 'I am writing to you in connection with [the English course] I [saw on your website] [last week].', 'A múlt héten a honlapjukon látott angoltanfolyammal kapcsolatban írok Önöknek.'],
@@ -41,7 +42,7 @@ export const LETTER_TYPES = [
         ['told', 'I was told that [your teachers] were [excellent].', 'Azt mondták nekem, hogy kiválóak a tanáraik.'],
         ['still', 'I have [tried two courses], but I am still [looking for the right one].', 'Két tanfolyamot próbáltam, de még mindig keresem az igazit.'],
         ['wonder', 'I was wondering if you could [tell me when the course starts].', 'Azon gondolkodtam, meg tudnák-e mondani, mikor kezdődik a tanfolyam.'],
-        ['add', 'In addition, [I would like to know how long a lesson is].', 'Ezenkívül szeretném tudni, milyen hosszú egy óra.'],
+        ['tell', 'Could you please tell me [how long a lesson is]?', 'Meg tudnák mondani, milyen hosszú egy óra?'],
         ['cond2', 'If you [sent me a price list], I would be very grateful.', 'Nagyon hálás lennék, ha küldenének egy árlistát.'],
         LOOK] },
     { id: 'booking', who: 'unknown', name: 'Foglalás', sub: 'szoba, asztal', lines: [
@@ -80,10 +81,12 @@ export const LETTER_TYPES = [
         ['cond2', 'If you [gave me a new date], I would be very grateful.', 'Nagyon hálás lennék, ha adna egy új időpontot.'],
         LOOK] },
     { id: 'invite', who: 'friend', name: 'Meghívás', sub: 'buli, hétvége', lines: [
-        ['conn', 'I’m writing to you in connection with [the party] I [told you about] [last week].', 'A buli miatt írok, amelyről múlt héten meséltem.'],
+        ['conn', 'I’m writing about [the party] I [mentioned] [last week].', 'A buli miatt írok, amelyről múlt héten meséltem.'],
         ['group', 'There will be [ten] of us.', 'Tízen leszünk.'],
+        ['way', '[A good party] is the best way to [get away from the rat race and everyday life].', 'Egy jó buli a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.'],
         ['told', 'I was told that [you] were [free on Saturday].', 'Azt mondták, hogy szombaton ráérsz.'],
         ['whydont', 'Why don’t you [stay with us for the weekend]?', 'Mi lenne, ha nálunk maradnál a hétvégére?'],
+        ['tell', 'Can you tell me [when your train arrives]?', 'Meg tudod mondani, mikor érkezik a vonatod?'],
         ['cond2', 'If you [came], I’d be very happy.', 'Nagyon örülnék, ha eljönnél.'],
         ['look', 'I look forward to [seeing you]!', 'Alig várom, hogy lássalak!']] },
     { id: 'cancel', who: 'friend', name: 'Lemondás', sub: 'nem tudok menni', lines: [
@@ -96,24 +99,30 @@ export const LETTER_TYPES = [
     { id: 'advice', who: 'friend', name: 'Tanács', sub: 'bajban van a barátom', lines: [
         ['thanks', 'Thanks for [your email].', 'Köszi a leveledet.'],
         ['cond3', 'If I had known about [this], I would have [called you].', 'Ha tudtam volna erről, felhívtalak volna.'],
+        ['still', 'I’ve [had the same problem], but I’m still [working there].', 'Nekem is volt ilyen bajom, de még mindig ott dolgozom.'],
         ['ifwere', 'If I were you, I’d [talk to him].', 'A helyedben én beszélnék vele.'],
         ['whydont', 'Why don’t you [call him tonight]?', 'Mi lenne, ha ma este felhívnád?'],
         SOON] },
     { id: 'news', who: 'friend', name: 'Élménybeszámoló', sub: 'nyaralás, hírek', lines: [
         ['thanks', 'Thanks for [your email].', 'Köszi a leveledet.'],
-        ['conn', 'I’m writing to you in connection with [the holiday] I [told you about] [last week].', 'A nyaralás miatt írok, amelyről múlt héten meséltem.'],
+        ['conn', 'I’m writing about [the holiday] I [mentioned] [last week].', 'A nyaralás miatt írok, amelyről múlt héten meséltem.'],
         ['notice', 'When I opened [the window], I noticed that [the hotel] had been [built on the beach].', 'Amikor kinyitottam az ablakot, észrevettem, hogy a szálloda a tengerparton épült.'],
         ['comp', '[It] was [more beautiful] than [the photos], so I [stayed for two weeks].', 'Szebb volt, mint a képeken, ezért két hétig maradtam.'],
         ['sup', 'It was [the best holiday] of my life.', 'Ez volt életem legjobb nyaralása.'],
+        ['used', 'I used to be crazy about [big cities], but nowadays I prefer [quiet beaches].', 'Régen odavoltam a nagyvárosokért, de mostanában jobban szeretem a csendes strandokat.'],
+        ['way', '[Travelling] is the best way to [get away from the rat race and everyday life].', 'Az utazás a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.'],
         ['still', 'I’ve [been home for a week], but I’m still [thinking about the sea].', 'Egy hete itthon vagyok, de még mindig a tengerre gondolok.'],
         ['whydont', 'Why don’t we [go together next summer]?', 'Mi lenne, ha jövő nyáron együtt mennénk?'],
         SOON] },
 ];
+// hivatalos levélnél a megszólítás választható, és az elköszönés vele vált
+export const FORMAL_WHO = ['unknown', 'mr', 'named'];
+export const typeAs = (type, who) => (who ? { ...type, who } : type);
 export const letterType = (id) => LETTER_TYPES.find(t => t.id === id);
 
 // ugyanaz az alapmondat más szavakkal: hiba után ezekből jön a következő mondat
-export function otherExamples(id, skip, more = []) {
+export function otherExamples(id, skip, more, friend) {
     const seen = new Set(skip), out = [];
-    for (const line of [...more, ...LETTER_TYPES.filter(t => t.who !== 'friend')].flatMap(t => t.lines)) if (line[0] === id && !seen.has(line[1])) { seen.add(line[1]); out.push(line); }
+    for (const line of [...more, ...LETTER_TYPES.filter(t => (t.who === 'friend') === friend)].flatMap(t => t.lines)) if (line[0] === id && !seen.has(line[1])) { seen.add(line[1]); out.push(line); }
     return out;
 }

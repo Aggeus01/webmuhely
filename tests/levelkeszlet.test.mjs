@@ -4,9 +4,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const { SENTENCES, sentenceById, plain } = await import('../js/data/letterkit/sentences.js');
+const { EXTRAS } = await import('../js/data/letterkit/extras.js');
 const { LETTER_TYPES, WHO, letterType, otherExamples } = await import('../js/data/letterkit/letters.js');
+const { buildOf } = await import('../js/data/letterkit/slips.js');
 const { WALKS } = await import('../js/data/letterkit/walks.js');
-const { LETTERS } = await import('../js/data/letters.js');
+const { moduleById } = await import('../js/modules.js');
 const { TABLES, walkOf } = await import('../js/data/gramsum.js');
 const { sentenceMistake, firstLetters } = await import('../js/lettercheck.js');
 
@@ -15,8 +17,12 @@ test('legfeljebb 25 alapmondat van, mind kell valamelyik levélhez, és a nyelvt
     const used = new Set(LETTER_TYPES.flatMap(t => t.lines.map(l => l[0])));
     assert.deepEqual(SENTENCES.filter(s => !used.has(s.id)).map(s => s.id), []);
     const cells = new Set(TABLES.flatMap(t => walkOf(t).map(w => w.key)));
-    assert.deepEqual(SENTENCES.filter(s => s.gram && !cells.has(s.gram)).map(s => s.id), []);
+    assert.deepEqual([...SENTENCES, ...EXTRAS].filter(s => s.gram && !cells.has(s.gram)).map(s => s.id), []);
+    assert.equal(new Set([...SENTENCES, ...EXTRAS].map(s => s.id)).size, 50);
+    assert.ok(EXTRAS.every(s => s.more?.length === 2 && s.en && s.hu && s.why));
 });
+
+test('minden levélfajtának van végigvezetése', () => assert.deepEqual(LETTER_TYPES.map(t => t.id).filter(id => !WALKS[id]), []));
 
 test('a levélfajták csak létező alapmondatot használnak, hivatalosban nincs rövidítés', () => {
     const all = [...LETTER_TYPES, ...Object.values(WALKS).flatMap(w => w.cases.map(c => ({ ...c, who: letterType(w.id).who })))];
@@ -32,11 +38,13 @@ test('a levélfajták csak létező alapmondatot használnak, hivatalosban nincs
 test('a végigvezetés minden kérdésére van válasz, és hibánál mindig van másik mondat', () => {
     for (const walk of Object.values(WALKS)) {
         const type = letterType(walk.id);
-        assert.ok(LETTERS.some(l => l.id === walk.exam));
-        assert.equal(walk.build.length, type.lines.length + 2);
-        assert.deepEqual(walk.clues.map(c => c[1]).sort(), walk.task.map((_, k) => k));
-        for (const [id, en] of type.lines) assert.ok(id === 'look' || otherExamples(id, [en], walk.cases).length, `nincs másik mondat: ${id}`);
-        const texts = [...walk.build.flatMap(([, wrong], k) => (k && k <= type.lines.length ? wrong.map(w => [w[0], plain(type.lines[k - 1][1])]) : []))];
+        assert.ok(moduleById(walk.exam)?.taskEn, walk.exam);
+        assert.ok(walk.base && walk.cases.length >= 2);
+        const build = buildOf(type);
+        for (const [question, wrong] of build) assert.ok(question && wrong.length === 2 && wrong[0][0] !== wrong[1][0], `${walk.id}: ${question} ${JSON.stringify(wrong)}`);
+        assert.deepEqual(walk.clues.map(c => c[1]).sort((a, b) => a - b), walk.task.map((_, k) => k));
+        for (const [id, en] of type.lines) assert.ok(id === 'look' || otherExamples(id, [en], walk.cases, type.who === 'friend').length, `nincs másik mondat: ${id}`);
+        const texts = [...build.flatMap(([, wrong], k) => (k && k <= type.lines.length ? wrong.map(w => [w[0], plain(type.lines[k - 1][1])]) : []))];
         assert.deepEqual(texts.filter(([bad, good]) => !sentenceMistake(bad, good)), []);
         for (const c of walk.cases) assert.deepEqual(c.lines.map(l => l[0]), type.lines.map(l => l[0]));
     }
@@ -62,12 +70,30 @@ test('mondatellenőrző: a jó átmegy, a rossznál a konkrét ok jön', () => {
 });
 
 test('rövid szövegek: minden helyre pontosan egy döntő infó jut, és van benne mellékes is', async () => {
-    const { TEXT_GAPS } = await import('../js/data/letterkit/complaint_texts.js');
     for (const walk of Object.values(WALKS)) {
         for (const id of walk.optional) assert.ok(letterType(walk.id).lines.some(l => l[0] === id), id);
         for (const text of walk.texts) {
-            assert.deepEqual(text.text.map(t => t[1]).sort(), [...TEXT_GAPS.map(g => g[0]), 'extra'].sort(), text.id);
-            for (const [role] of TEXT_GAPS) assert.ok(text.answers[role]?.length, `${text.id}: ${role}`);
+            assert.deepEqual(text.text.map(t => t[1]).sort(), [...walk.gaps.map(g => g[0]), 'extra'].sort(), text.id);
+            for (const [role] of walk.gaps) assert.ok(text.answers[role]?.length, `${text.id}: ${role}`);
         }
     }
+});
+
+test('a tanár minden levél minden soráról beszél, és van elég gyakorlófeladat', async () => {
+    const { talkOf, INTRO, LETTER_TALKS } = await import('../js/data/letterkit/talk.js');
+    const { tasksOf } = await import('../js/data/letterkit/tasks.js');
+    for (const type of LETTER_TYPES) {
+        const steps = talkOf(type.id), tasks = tasksOf(type);
+        assert.deepEqual(steps.filter(s => s.row !== undefined).map(s => s.row), [...Array(type.lines.length + 2).keys()], type.id);
+        assert.ok(steps.every(s => s.h && s.say?.length), type.id);
+        assert.ok(tasks.length >= 4 && tasks.every(t => (t.text.match(/^– /gm) || []).length === 4), type.id);
+        assert.equal(new Set(tasks.map(t => t.id)).size, tasks.length);
+    }
+    const { ADDRESS_CASES, helloOptions, byeOptions } = await import('../js/data/letterkit/address.js');
+    for (const item of ADDRESS_CASES) for (const list of [helloOptions(item), byeOptions(item)]) {
+        assert.equal(list.filter(o => !o[1]).length, 1, item[1]);
+        assert.ok(list.every(o => !/undefined/.test(o.join())), item[1]);
+    }
+    assert.ok(INTRO.every(s => s.say.length));
+    assert.equal(Object.keys(LETTER_TALKS()).length, LETTER_TYPES.length + 1);
 });
