@@ -23,6 +23,13 @@ const POINTS = [
     ['A már tanult anyag rendszerezése', 'Lásd az összefüggéseket, és használd magabiztosan!', '<i class="fa-solid fa-puzzle-piece"></i>'],
 ];
 const BRUSH = 'M12 13L21 13L31 15L40 15L50 15L59 17L68 20L78 20L87 20L97 18L106 19L115 18L125 17L134 16L144 16L153 19L162 18L172 17L181 16L191 12L200 12L209 13L219 13L228 13L238 12L247 8L256 10L266 10L275 9L285 7L294 9L303 7L313 12L322 12L332 11L341 11L350 15L360 14L369 16L379 17L388 16L409 20L402 27L389 34L408 41L396 48L403 55L385 62L381 69L390 76L379 83L388 90L409 97L386 104L374 111L376 118L380 125L402 132L388 139L379 141L369 139L360 138L350 138L341 141L332 135L322 135L313 137L303 134L294 135L285 134L275 133L266 136L256 131L247 132L238 130L228 133L219 131L209 132L200 134L191 132L181 135L172 137L162 133L153 134L144 136L134 140L125 139L115 138L106 139L97 138L87 140L78 137L68 141L59 142L50 142L40 140L31 140L21 134L12 135L12 130L10 123L4 116L31 109L14 102L7 95L3 88L3 81L6 74L22 67L6 60L2 53L16 46L9 39L32 32L5 25Z';
+// amiben mas, mint a tobbi oldal
+const PROMISES = [
+    ['Elmagyarázzuk a nyelvtant', 'Nem csak gyakoroltatjuk.', 'fa-person-chalkboard'],
+    ['Az AI bármikor segít', 'Éjjel-nappal megmutatja, miért nem ment.', 'fa-lightbulb'],
+    ['Kérj személyes konzultációt!', 'Élő tanár segít, ha több kell.', 'fa-comments', '#/contact'],
+];
+
 function Intro() {
     const n = CONFIG.APP_NAME;
     const enter = `<div class="lp-poster-btns"><a href="#/placement" class="btn lp-poster-enter">Mérd fel a szinted 3 perc alatt</a>
@@ -37,7 +44,9 @@ function Intro() {
                 <h1>${n.toUpperCase()}</h1>
                 <p class="lp-poster-sub">Az angol nyelvtanulás új rendszere</p>
                 <svg class="lp-poster-line" viewBox="0 0 900 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23C240 2 560 -2 860 8C560 5 260 9 0 23Z" fill="#610313"/></svg>
-                <p class="lp-poster-box">Egy több mint <b>20 évnyi</b> oktatási tapasztalatra épülő, kifejezetten <b>magyar anyanyelvű tanulók</b> számára kifejlesztett angol oktatási rendszer.</p>
+                <p class="lp-poster-years"><b>20+ év</b><span>tanítási tapasztalat, magyar anyanyelvűeknek</span></p>
+                <div class="lp-poster-box"><h2>Eddig miért nem ment? <b>Mert gyakoroltattak, de nem magyarázták el.</b></h2>
+                    <ul>${PROMISES.map(([t, d, ic, href]) => { const x = `<i class="fa-solid ${ic}"></i><span><b>${t}</b><small>${d}</small></span>`; return `<li>${href ? `<a href="${href}">${x}</a>` : `<div>${x}</div>`}</li>`; }).join('')}</ul></div>
                 <ul class="lp-poster-list">${POINTS.map(([t, d, ic]) => `<li>${ic}<div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul>
                 <div class="lp-poster-film" id="lp_film"></div>
                 ${enter}

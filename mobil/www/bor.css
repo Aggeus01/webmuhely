@@ -1,0 +1,61 @@
+/* A tananyag közös képernyőinek appos kinézete: a weboldal osztályai (Bootstrap, lp-*) az app színeivel és formáival. */
+:root{--red:#96102a;--red-dark:#7a0c21;--red-soft:#ff8d9b;--ink-2:#4a0a1e;--muted:#6d4f57;--line:#eadfe1;--purple:#5b2a86;--yellow:#fdf0d0;
+--bs-body-font-family:Figtree,system-ui,sans-serif;--bs-body-color:#2a0a14;--bs-secondary-color:#6d4f57;--bs-link-color:#96102a;--bs-link-color-rgb:150,16,42;--bs-link-hover-color-rgb:122,12,33;--bs-border-color:#eadfe1;--bs-border-radius:14px;--bs-border-radius-sm:12px;--bs-border-radius-lg:18px;--bs-danger-rgb:150,16,42}
+html,body{background:#fff}
+.lp-page{padding:14px 16px 90px;max-width:760px!important}
+.fejbe{display:none!important}
+.lp-page>a.small.text-muted:first-child:has(.fa-arrow-left),.lp-page a[data-back]{display:none}
+.kozos h1,.kozos h2,.kozos h3,.kozos h4,.lp-tile-title,.lp-now-title{font-family:Gabarito,Figtree,sans-serif;font-weight:700}
+.btn{--bs-btn-border-radius:14px;--bs-btn-padding-y:10px;--bs-btn-padding-x:16px;--bs-btn-font-weight:600;min-height:44px}
+.btn-sm{--bs-btn-border-radius:12px;--bs-btn-padding-y:7px;--bs-btn-padding-x:12px;--bs-btn-font-size:15px;min-height:40px}
+.btn-link{min-height:0}.btn-light{--bs-btn-bg:#f8f1f1;--bs-btn-border-color:#f8f1f1}
+.btn-outline-secondary{--bs-btn-color:#4a0a1e;--bs-btn-border-color:#dccacf;--bs-btn-hover-bg:#f8f1f1;--bs-btn-hover-color:#4a0a1e;--bs-btn-hover-border-color:#dccacf;--bs-btn-active-bg:#96102a;--bs-btn-active-border-color:#96102a;--bs-btn-disabled-color:#6d4f57}
+.btn-outline-danger{--bs-btn-color:#96102a;--bs-btn-border-color:#96102a;--bs-btn-hover-bg:#96102a;--bs-btn-active-bg:#96102a}
+.btn-success{--bs-btn-bg:#0f6b69;--bs-btn-border-color:#0f6b69;--bs-btn-disabled-bg:#0f6b69;--bs-btn-disabled-border-color:#0f6b69;--bs-btn-disabled-opacity:1}
+.btn-danger{--bs-btn-bg:#b3121f;--bs-btn-border-color:#b3121f;--bs-btn-disabled-bg:#b3121f;--bs-btn-disabled-border-color:#b3121f;--bs-btn-disabled-opacity:1}
+.form-control,.form-select{--bs-border-width:2px;border-radius:14px;min-height:48px;font-size:16px}.form-control-sm,.form-select-sm{min-height:42px}
+.form-control:focus,.form-select:focus{border-color:#96102a;box-shadow:none}
+.lp-box{background:#fff;border:0;border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 0 0 1px #eadfe1}
+.lp-box h3{font-size:20px}
+.lp-tile{background:#f8f1f1;border:0;border-radius:20px;padding:16px}.lp-tile:hover{box-shadow:none;transform:none}.lp-tile:active{transform:scale(.98)}
+.lp-tile.assigned{box-shadow:inset 0 0 0 2px var(--purple)}.lp-tile.done{box-shadow:inset 0 0 0 2px #0f6b69}
+.lp-tile-icon{background:#fff;border-radius:14px}.lp-tiles{gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.lp-tip,.lp-banner,.lp-instr,.lp-bank,.lp-ex,.lp-fix,.lp-plan-item,.lp-hw,.lp-pl-opt,.lp-opt,.lp-drill-res,.lp-drill-stats>div,.lp-exam-text,.lp-slot,.lp-cal-day,.lp-chat,.lp-exam-bar,.alert{border-radius:16px}
+.lp-level,.badge{border-radius:9px}.badge{--bs-badge-font-size:13px;--bs-badge-font-weight:600}
+.lp-hero{border:0;background:#96102a;border-radius:0 0 26px 26px}
+.lp-hero-inner{padding:22px 16px}.lp-hero-traces{display:none}
+table.lp-table{font-size:15px}table.lp-table th{background:#f8f1f1;color:#2a0a14}
+.lp-exam-bar{background:#4a0a1e;top:62px}
+.lp-reading{font-family:Figtree,system-ui,sans-serif}
+.lp-wtile{border-radius:14px;border-width:2px;padding:9px 15px}
+.lp-toast{top:auto;bottom:96px;border-radius:16px;background:#33060f;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+#lp_word_pop{border:0;border-radius:24px;padding:18px;box-shadow:0 0 0 1px #eadfe1,0 10px 40px #33060f59}
+@media(max-width:767px){#lp_word_pop{bottom:16px}#ai_panel{bottom:8px;top:64px;height:auto;max-height:none;border-radius:24px;border:0}}
+.ai-head{background:#96102a}.ai-head button{color:#fff;min-width:40px;min-height:40px}.ai-msg{border-radius:16px}.ai-quick button{font-size:14px;padding:6px 12px;border-radius:14px}
+.ai-foot textarea{height:48px}
+.modal-content{border:0;border-radius:26px}
+.nav-tabs{--bs-nav-tabs-border-radius:12px}
+body.vanful #lp_job_chip{bottom:84px!important}
+@media(max-width:575px){.lp-title{font-size:28px}.lp-page{padding-left:14px;padding-right:14px}.lp-box{padding:14px}}
+.kozos .badge{white-space:normal;text-align:left}.kozos .d-flex:has(>.ms-auto){flex-wrap:wrap}
+.lp-reading,.lp-page p{font-weight:400}
+.kozos a{color:var(--red)}.kozos a.btn{color:var(--bs-btn-color)}.kozos a.btn:active,.kozos a.btn.active{color:var(--bs-btn-active-color)}
+.kozos .lp-tile .badge{align-self:flex-start;height:auto}.kozos .input-group>.btn{flex:1 0 auto}
+.kozos .mt a{color:#fff}.lp-tile .lp-level{height:auto;align-self:flex-start}
+
+/* a két segítő gomb a fejlécben áll, így semmit nem takar el */
+#fej #help_menu{position:static;visibility:visible;display:flex;flex:none;width:auto;min-width:0;margin:0 -6px 0 0;padding:0;border:0;box-shadow:none;background:none}
+#fejcim{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fej #ai_btn,#fej #lp_word_btn:not([hidden]){display:grid;justify-items:center;align-content:center;gap:3px;flex:none;width:auto;min-width:52px;height:48px;padding:0 6px;border:0;border-radius:14px;background:none;color:#96102a;text-align:center;box-shadow:none;transform:none;font-size:11px;font-weight:600;line-height:1}
+#fej #ai_btn i,#fej #lp_word_btn i{margin:0;width:auto;color:inherit;font-size:19px}#fej #ai_btn.on{background:#f8e9ec}
+#lp_main .mt-x{color:#610313}
+.alul{display:flex;justify-content:center;gap:26px}.udv .alul .link{white-space:nowrap;flex:none;width:auto!important;min-width:0}
+.lp-mo { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 12px; background: var(--ink-2); color: #fff; text-decoration: none;  }
+.lp-mo:hover { background: #4a020e; color: #fff; }
+.lp-mo:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.lp-mo b { display: block; font-size: 17px; line-height: 1.25; }
+.lp-mo-txt > span { font-size: 14px; }
+.lp-mo-more { display: none; }
+.lp-mo .lp-intro-pic { flex: none; width: 118px; box-shadow: none; }
+.lp-mo .lp-intro-play { left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; font-size: 14px; padding-left: 3px; }
+.lp-mo,.lp-mo:hover{color:#fff!important;text-decoration:none!important}

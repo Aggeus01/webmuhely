@@ -195,3 +195,24 @@ Az oldal nem ír ki technikai teendőt, csak egy hibakódot. Jelentésük a fejl
 ## Előfizetési csomagok
 
 Admin → Beállítások → *Előfizetési csomagok*. A csomagok menüpontokat kapcsolnak ki és AI-kereteket adnak. Felhasználónként hozzárendelhetők, akinek nincs, az az alapértelmezett csomagban van. Előtte futtasd le a `supabase/csomagok.sql` fájlt. Fizetés még nincs.
+
+## Folytatás másik készüléken
+
+Ami korábban csak a böngészőben volt meg (a nyelvtani lecke állása, a könyv oldala, a szókártyák ismétlési ideje, a félbehagyott próbavizsga, a piszkozatok), azt a `js/sync.js` a közös adatbázisba is felteszi, így a gépen elkezdett tanulás a telefonon ugyanott folytatható, és fordítva.
+
+Egyszeri beállítás: SQL Editor → futtasd le a `supabase/folytatas.sql` fájlt. Enélkül minden a régi módon, készülékenként külön marad.
+
+Új képernyőnél, amely a `localStorage`-ba ment folytatható állapotot, a kulcsot fel kell venni a `js/sync.js` `KULCS` listájába.
+
+## Android app (`mobil/`)
+
+Önálló app saját felülettel; a tananyag és az adatbázis közös a weboldallal. A felület a `mobil/www`, az Androidos rész a `mobil/android` mappában van. A tananyag az app csomagjába kerül, ezért az új tartalom az appban új kiadással jelenik meg.
+
+```
+cd mobil && npm install
+node build.mjs --demo          # böngészőben kipróbálható változat: mobil/kesz-demo
+node build.mjs                 # a valódi felület az Android projektbe
+cd android && gradle assembleRelease bundleRelease
+```
+
+Az aláíró kulcs soha nem kerül a repóba: a helyét és a jelszavát a `LON_KULCS` környezeti változóban megadott fájl tartalmazza (`fajl`, `tarjelszo`, `nev`, `kulcsjelszo` sorok). Új kiadásnál a `mobil/android/app/build.gradle` `versionCode` értékét növelni kell.
