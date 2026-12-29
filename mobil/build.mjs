@@ -127,6 +127,8 @@ await build({
     stdin: { contents: ['app', 'plus', 'escape', 'travel', 'blocks', 'method', 'forum'].map(n => `@import "${o('css', n + '.css')}";`).concat(['bor', 'app'].map(n => `@import "${i('www', n + '.css')}";`)).join('\n'), resolveDir: ITT, loader: 'css' },
     outfile: path.join(KI, 'app.css'), bundle: true, minify: true, charset: 'utf8', target: ['chrome89'], external: ['font/*'], logLevel: 'warning',
 });
+// a közös részek (szókártya, AI segítő) gombjai a weboldal keretéből: újat az app keretébe is fel kell venni
+for (const [, x] of fs.readFileSync(o('index.html'), 'utf8').matchAll(/id="((?:lp_word|ai_)\w*)"/g)) if (!fs.readFileSync(i('www/index.html'), 'utf8').includes(`id="${x}"`)) hibak.push(`#${x}: a weboldal keretében van, az appéban nincs (mobil/www/index.html)`);
 for (const f of ['js/store.js', ...Object.keys(TELJES), 'js/views/books.js', 'js/teacher.js', 'js/views/method.js']) if (!hasznalt.has(f)) hibak.push(`${f}: nem került az appba, pedig csere tartozik hozzá`);
 for (const r of utvonalak()) hibak.push(`Az oldalon van, az appban nincs: ${r} (mobil/www/utak.js)`);
 if (hibak.length) { console.error('HIBA:\n' + hibak.join('\n')); process.exit(1); }
