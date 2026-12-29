@@ -3,7 +3,7 @@ const Clean = (text) => String(text || '').replace(/[’‘`´]/g, "'").replace(
 const Words = (text) => Clean(text).toLowerCase().replace(/[.,!?;:]/g, '').split(' ').filter(Boolean);
 
 // a magyarok tipikus levélhibái: [mit írt, mi van a jó mondatban, miért]
-const TYPICAL = [
+export const TYPICAL = [
     [/\b(what|who) i (bought|saw|booked|ordered)\b/, /\bi (bought|saw|booked|ordered)\b/, 'A what itt nem jó: az azt jelenti, hogy „amit”, ha nincs előtte tárgy. Itt ott van, ezért which, vagy elhagyod.'],
     [/\bconnection (?!with)/, /connection with/, 'Kapcsolatban valamivel: a -val, -vel itt with. Ezért in connection with.'],
     [/\bregarding (with|to)\b/, /\bregarding\b/, 'A regarding már azt jelenti: valamivel kapcsolatban. Ezért utána nem kell sem with, sem to.'],

@@ -1,16 +1,15 @@
 // Mondatok összekötése: a tanár magyarázata után két mondat közé választja a kötőszót (külön fülön), a végigvezetésben pedig a saját levelébe.
 import { esc } from '../ui.js';
 import { shuffle, randomItem } from '../util.js';
-import { RELATIONS, PAIRS, SPELLING, CONNECT_TALK, LETTER_LINKS, joined, linkedLines } from '../data/letterkit/connect.js';
+import { RELATIONS, PAIRS, SPELLING, CONNECT_TALK, LETTER_LINKS, joined, linkedLines, bare, wrongWord, askHint } from '../data/letterkit/connect.js';
 import { LETTER_TYPES } from '../data/letterkit/letters.js';
 import { mountLetterTalk } from './letterkit_talk.js';
 import { paperHtml, swapHtml } from './letterkit_paper.js';
 
-const bare = (word) => word.replace(/,$/, '');
 // a jó kötőszó és két másik kapcsolaté; a rossznál ott az ok
 function wordOptions(relation, tone, right) {
     const wrong = shuffle(Object.keys(RELATIONS).filter(id => id !== relation && !RELATIONS[relation].near.includes(id))).slice(0, 2);
-    return shuffle([[right, ''], ...wrong.map(id => [RELATIONS[id][tone][0], `${bare(RELATIONS[id][tone][0])}: ez ${RELATIONS[id].sign}.`])]);
+    return shuffle([[right, ''], ...wrong.map(id => [RELATIONS[id][tone][0], wrongWord(id, tone)])]);
 }
 const optionsHtml = (options) => `<div class="lk-pick" lang="en">${options.map(([o], i) => `<button type="button" data-o="${i}">${esc(o)}</button>`).join('')}</div><div role="status"></div>`;
 
@@ -52,7 +51,7 @@ export function mountConnect(box) {
             if (!queue.length) queue = shuffle(PAIRS);
             const item = again || queue.shift(), [relation, tone, a, b, why, fixed] = item, right = fixed || RELATIONS[relation][tone][0], options = wordOptions(relation, tone, right);
             ask.innerHTML = `<p class="lk-count">${n}. feladat, ${tone === 'formal' ? 'hivatalos levél' : 'baráti levél'}</p><p class="lk-model" lang="en">${esc(a)} <span class="lk-gap now"></span> ${esc(b)}</p><h2>Mi köti össze őket?</h2>${optionsHtml(options)}`;
-            askOne(ask, options, `Itt ezt kérdezd: ${RELATIONS[relation].ask}`, (slipped) => {
+            askOne(ask, options, askHint(relation), (slipped) => {
                 const same = slipped && PAIRS.filter(p => p[0] === relation && p !== item);     // hiba után ugyanarra másik mondatpár jön
                 nextButton(ask, `<p class="lk-yes">${esc(why)}</p><p class="lk-model" lang="en">${esc(joined(right, a, b))}</p>`, same ? 'Kérek egy másikat ugyanerre' : 'Tovább', () => Next(same ? randomItem(same) : null));
             });
@@ -78,7 +77,7 @@ export function linkStep({ box, paper, walk, type, done }) {
         Paper(at + 1);
         box.innerHTML = `<p class="lk-count">${k + 1} / ${links.length}</p><h2>Mi köze a két mondatnak egymáshoz?</h2>
             <p class="lk-model" lang="en">${swapHtml(type.lines[at - 1][1])}<br><span class="lk-gap now"></span> ${swapHtml(type.lines[at][1])}</p>${optionsHtml(options)}`;
-        askOne(box, options, `Itt ezt kérdezd: ${RELATIONS[relation].ask}`, () => {
+        askOne(box, options, askHint(relation), () => {
             k++; Paper(at + 1);
             nextButton(box, `<p class="lk-yes">${esc(why)}</p>`, k < links.length ? 'Következő' : 'Megnézem az egész levelet', () => (k < links.length ? Ask() : End()));
         });

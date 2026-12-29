@@ -18,6 +18,7 @@ import { mountWriter } from './letterkit_write.js';
 import { mountAddress } from './letterkit_address.js';
 import { mountDecode } from './letterkit_decode.js';
 import { mountConnect, linkStep } from './letterkit_connect.js';
+import { mountPracticeVoice } from './letterkit_voice.js';
 import { mountLetterTalk } from './letterkit_talk.js';
 import { paperHtml, swapHtml } from './letterkit_paper.js';
 import { talkStep, findStep, buildStep, writeStep, swapStep, textStep, examStep } from './letterkit_steps.js';
@@ -30,6 +31,7 @@ const STEPS = [
 export function viewLetterkit(main, id, step) {
     const walk = Object.hasOwn(WALKS, id || '') && WALKS[id];
     if (walk) Walk(main, walk, STEPS.some(s => s[0] === step) ? step : STEPS[0][0]); else Overview(main, TABS.some(t => t[0] === id) ? id : '');
+    mountPracticeVoice(main);
 }
 
 // ---------- nyitóoldal ----------
@@ -63,7 +65,7 @@ function TypeBoard(box) {
             <h2>Ha ez a helyzet…</h2>
             <h3>Hivatalos levél</h3>${TypeButtons(LETTER_TYPES.filter(t => t.who !== 'friend'), type)}
             <h3>Baráti levél</h3>${TypeButtons(LETTER_TYPES.filter(t => t.who === 'friend'), type)}
-            <p class="lk-yes"><b>Hangnem: ${esc(who.label)}.</b> ${esc(who.why)}</p>
+            <p class="lk-yes" data-quiet><b>Hangnem: ${esc(who.label)}.</b> ${esc(who.why)}</p>
             <a class="btn btn-lp btn-lg" href="#/letterkit/${type.id}">Végigvesszük lépésről lépésre</a>
         </div><div><h2>…akkor ez a levél</h2>${paperHtml(shown, type.lines, { tagOf: (id) => sentenceById(id).tag, choose: true })}</div></div>`;
     };

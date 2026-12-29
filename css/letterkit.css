@@ -95,3 +95,4 @@
 @media (max-width: 899px) { .lk-running [data-part]:not(.cur) { display: none; } .lk-running .lk-spine li { padding-top: 5px; padding-bottom: 5px; min-height: 38px; font-size: 16px; } .lk-running .lk-spine li::before { top: 4px; } .lk-running .lk-stage { max-width: 130px; } .lk-row { margin-bottom: 10px; } }
 @media (max-width: 899px) { .lk .lk-chips[role=group]:has(a), .lk .lk-rounds[role=group] { flex-wrap: nowrap; overflow-x: auto; } .lk .lk-chips[role=group]:has(a) > *, .lk .lk-rounds[role=group] > * { flex: none; } }
 .lk-pairs .now td { background: var(--tint); } .lk-cols3 :is(th, td) { width: 33.3%; }
+.lk-sound { margin-top: 1.5rem; }

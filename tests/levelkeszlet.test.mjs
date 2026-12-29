@@ -145,3 +145,11 @@ test('összekötés: a kötőszók a megfelelő hangnemből valók, és minden k
 test('regarding with: a hiba okát mondja meg', () => {
     assert.match(sentenceMistake('I would be grateful for your help regarding with this matter.', 'I would be grateful for your help regarding this matter.'), /regarding már/);
 });
+
+test('gyakorlás hangja: az angol részek jelölése nem változtat a kiírt szövegen', async () => {
+    const { PRACTICE_LINES, markEnglish } = await import('../js/data/letterkit/practice_voice.js');
+    const { Parse, segKey } = await import('../js/talkparse.js');
+    const keys = new Set(Parse(PRACTICE_LINES()).map(segKey));
+    for (const s of [...SENTENCES, ...EXTRAS]) for (const seg of Parse([s.why])) assert.ok(keys.has(segKey(seg)), `${s.id}: ${seg.text}`);
+    assert.equal(markEnglish('Addig tartott, amíg jött. Ezért had been, és -ing.'), 'Addig tartott, amíg jött. Ezért {had been}, és -ing.');
+});
