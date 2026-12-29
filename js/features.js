@@ -52,6 +52,7 @@ export const FEATURES = [
     { id: 'selfpack', label: 'Szóbeli puska rólad', icon: 'fa-id-card', href: '#/selfpack', paths: ['/selfpack'], menu: false, desc: 'a saját szóbeli válaszaid angolul' },
     { id: 'teach', label: 'Fordított óra', icon: 'fa-person-chalkboard', href: '#/teach', paths: ['/teach'], menu: false, desc: 'te tanítod a nyelvtant az AI-diáknak' },
     { id: 'escape', label: 'Szabadulószoba', icon: 'fa-key', href: '#/escape', paths: ['/escape'], menu: false, desc: 'keress nyomokat, fejtsd meg az angol rejtvényeket, és juss ki' },
+    { id: 'forum', label: 'Fórum', icon: 'fa-comments', href: '#/forum', paths: ['/forum'], desc: 'visszajelzések, ötletek, kérdések, amire bárki válaszolhat' },
     { id: 'ai', label: 'AI segítő (lebegő gomb)', icon: 'fa-robot', href: '', paths: [], menu: false },
 ];
 
@@ -98,8 +99,8 @@ export const MENU_GROUPS = [
         { items: ['homework', 'booking', 'teacher', 'editor'] },
     ] },
 ];
-// ami kulon, csoport nelkul all a felso sorban (a napi ismetles a szamlalojaval)
-export const MENU_TOP = [];
+// ami kulon, csoport nelkul all a felso sorban
+export const MENU_TOP = ['forum'];
 
 // az utvonalhoz tartozo funkcio (a leghosszabb illeszkedo elotag nyer, pl. /m/l- a Hallas, /m/ a Tananyag)
 export function featureOfPath(path) {

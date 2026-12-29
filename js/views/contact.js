@@ -21,6 +21,7 @@ export async function viewContact(main) {
         </div>
         ${user ? `<div class="lp-box">
             <b><i class="fa-solid fa-pen me-1"></i>Írj nekünk itt az oldalon</b>
+            <div class="small text-muted">Ezt csak mi látjuk. Ha mások véleménye is érdekel, írj a <a href="#/forum">fórumba</a>.</div>
             <form id="lp_fb" class="mt-2">
                 <div class="d-flex flex-wrap gap-2 mb-2">${KINDS.map(([k, l, ic], i) => `<input type="radio" class="btn-check" name="kind" id="fbk${i}" value="${k}" ${i === 0 ? 'checked' : ''}><label class="btn btn-sm btn-outline-secondary" for="fbk${i}"><i class="fa-solid ${ic} me-1"></i>${l}</label>`).join('')}</div>
                 <textarea class="form-control" name="message" rows="5" maxlength="4000" required placeholder="Írd le, mi történt, vagy mit szeretnél. Hibánál segít, ha leírod, melyik oldalon és mit csináltál előtte."></textarea>
