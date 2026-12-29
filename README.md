@@ -238,4 +238,4 @@ node build.mjs                 # a valódi felület az Android projektbe
 cd android && gradle assembleRelease bundleRelease
 ```
 
-Az aláíró kulcs soha nem kerül a repóba: a helyét és a jelszavát a `LON_KULCS` környezeti változóban megadott fájl tartalmazza (`fajl`, `tarjelszo`, `nev`, `kulcsjelszo` sorok). Új kiadásnál a `mobil/android/app/build.gradle` `versionCode` értékét növelni kell.
+Az aláíró kulcs soha nem kerül a repóba: a helyét és a jelszavát a `LON_KULCS` környezeti változóban megadott fájl tartalmazza (`fajl`, `tarjelszo`, `nev`, `kulcsjelszo` sorok). Új kiadásnál a `mobil/android/app/build.gradle` `versionCode` értékét növelni kell. Ha a Playen újabb verzió van a telepítettnél, az app a kezdőképernyőn szól, és egy gombbal frissíthető (`Frissites.java`); ez csak a Playről telepített appban működik.
