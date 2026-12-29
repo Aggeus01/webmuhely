@@ -11,7 +11,7 @@ import { nextReview } from '../srs.js';
 import { SIZES, buildRound, previewRound, nextTopic, partDone, minutesLeft } from '../quickround.js';
 import { OrderWords, EndMark, MarkForm, CheckOne } from './learn.js';
 import { cribHtml, Mark } from './lessonplay.js';
-import { addQuickAnswers } from './course.js';
+import { addQuickAnswers } from '../courseprogress.js';
 import { SrsMark } from './vocab.js';
 import { shuffle } from '../util.js';
 
