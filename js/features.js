@@ -44,6 +44,7 @@ export const FEATURES = [
     { id: 'oral', label: 'AI szóbeli vizsgáztató', icon: 'fa-user-tie', href: '#/oral', paths: ['/oral'], menu: false, desc: 'szóbeli vizsga hanggal, a végén pontszám' },
     { id: 'essay', label: 'Levél- és esszéjavítás pontszámmal', short: 'Levél- és esszéjavítás', icon: 'fa-file-signature', href: '#/essay', paths: ['/essay'], menu: false, desc: 'pontozás az 5 vizsga hivatalos szempontjai szerint, B1–C1' },
     { id: 'sim', label: 'Vizsganap-szimulátor', icon: 'fa-stopwatch', href: '#/sim', paths: ['/sim'], menu: false, desc: 'a teljes vizsganap, szigorú idővel' },
+    { id: 'examfit', label: 'Melyik nyelvvizsga való nekem?', icon: 'fa-signs-post', href: '#/which', paths: ['/which'], menu: false, desc: 'ajánlás az erősségeid alapján, AI-elemzéssel' },
     { id: 'predict', label: 'Mi lesz a jegyem?', icon: 'fa-chart-simple', href: '#/predict', paths: ['/predict'], menu: false, desc: 'hány százalékot érnél el most az igazi vizsgán' },
     { id: 'errors', label: 'Személyes hibaprofil, napi 10 perc', short: 'Személyes hibaprofil', icon: 'fa-fingerprint', href: '#/errors', paths: ['/errors'], menu: false, desc: 'napi 10 perc, csak a te hibáidból' },
     { id: 'mirror', label: 'Tükörmondatok, Hunglish-szűrő', icon: 'fa-arrows-left-right', href: '#/mirror', paths: ['/mirror'], menu: false, desc: 'hogyan mondaná egy angol, amit magyarul gondolsz' },
@@ -94,7 +95,7 @@ export const MENU_GROUPS = [
         { items: ['cup', 'runner', 'blocks', 'escape', 'letters', 'reels', 'duel', 'teach'] },
     ] },
     { id: 'exam', label: 'Vizsga', icon: 'fa-award', sections: [
-        { items: ['exams', 'sim', 'oral', 'selfpack', 'essay', 'predict', 'stress'] },
+        { items: ['examfit', 'exams', 'sim', 'oral', 'selfpack', 'essay', 'predict', 'stress'] },
     ], foot: 'plus' },
     { id: 'lessons', label: 'Órák', icon: 'fa-chalkboard', sections: [
         { items: ['homework', 'booking', 'teacher', 'editor'] },

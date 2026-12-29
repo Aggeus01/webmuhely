@@ -1,0 +1,29 @@
+/* Melyik nyelvvizsga való nekem? (#/which) */
+.lp-fit { max-width: 1180px; }
+.lp-fit-lead { max-width: 65ch; }
+.lp-fit-grid { display: grid; gap: 0 20px; }
+@media (min-width: 992px) { .lp-fit-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+.lp-fit-grid > div { min-width: 0; }
+.lp-fit summary { cursor: pointer; font-weight: 700; }
+.lp-fit-q { padding: 10px 0; border-top: 1px solid var(--line); }
+.lp-fit-q:first-of-type { margin-top: 10px; }
+.lp-fit-q > span { display: block; font-weight: 600; margin-bottom: 6px; }
+.lp-fit-q > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.lp-fit-q .btn { min-height: 38px; }
+.lp-fit-best { border: 2px solid var(--ink-2); }
+.lp-fit-best h2 { font-size: 32px; font-weight: 800; margin: 8px 0 10px; }
+.lp-fit-best h2 .lp-level { font-size: 20px; vertical-align: middle; }
+.lp-fit-stage { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.lp-fit-stage small { color: var(--muted); }
+.lp-fit-dots { display: flex; gap: 4px; }
+.lp-fit-dots i { width: 18px; height: 6px; border-radius: 3px; background: var(--line); }
+.lp-fit-dots i.on { background: var(--red); }
+.lp-fit-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.lp-fit-list li { display: flex; gap: 10px; padding: 4px 0; }
+.lp-fit-list i { color: var(--ink-2); margin-top: 5px; }
+.lp-fit-watch { border-top: 1px solid var(--line); padding-top: 10px; }
+.lp-fit-skill { display: grid; grid-template-columns: 80px 1fr 80px; align-items: center; gap: 12px; padding: 6px 0; }
+.lp-fit-skill small { color: var(--muted); text-align: right; }
+.lp-fit-ai { margin-bottom: 14px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.lp-fit-table { min-width: 860px; font-size: 14px; }
+.lp-fit-table td small { display: block; max-width: 30ch; color: var(--muted); }

@@ -7,6 +7,7 @@ import { playScript, stopScript, mountExamRecorder } from '../examvoice.js';
 import { setAiContext } from '../ai.js';
 import { examLock, examUnlock, examHelped, examClose, HELP_HTML } from '../fairplay.js';
 import { ownWords } from '../ownwords.js';
+import { featureOn } from '../features.js';
 import { LEVELS } from '../data/content.js';
 
 const EXAM_ORDER = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
@@ -25,6 +26,7 @@ function Sizes(x) {
 }
 
 // ---------------- vizsgalista ----------------
+function ShowFit(user) { const { app, mine } = store.settingsNow(); return !!user && featureOn('examfit', user, app, mine); }
 export async function viewExams(main) {
     setAiContext('Nyelvvizsgák, próbavizsgák');
     const user = store.currentUser();
@@ -32,6 +34,7 @@ export async function viewExams(main) {
     if (user) { try { best = new Map((await store.progressList()).map(p => [p.module_id, p.score])); } catch (e) { /* */ } }
     main.innerHTML = `<div class="lp-page">
         <div class="lp-section-title"><i class="fa-solid fa-award"></i>Próbavizsgák</div>
+        ${ShowFit(user) ? '<a class="lp-box d-flex align-items-center gap-2 text-reset text-decoration-none" href="#/which"><i class="fa-solid fa-signs-post text-danger fa-lg"></i><span><b>Melyik nyelvvizsga való nekem?</b> Megnézzük, miben vagy erős, és ajánlunk hozzá vizsgát.</span></a>' : ''}
         <a class="lp-box d-flex align-items-center gap-2 text-reset" href="#/stress" style="text-decoration:none"><i class="fa-solid fa-heart-pulse text-danger fa-lg"></i><span><b>Vizsgastressz-tréner:</b> gyakorold a gyors döntést időnyomás és háttérzaj mellett.</span></a>
         <p class="text-muted">${EXAMS.some(x => x.full) ? 'A számozott próbavizsgák teljes hosszúságúak: annyi szöveg, kérdés és idő, mint az igazi vizsgán. A rövid próba ismerkedésre jó.' : 'A rövid próbák az igazi vizsgánál rövidebbek, ismerkedésre jók.'} A szövegek saját, eredeti anyagok. A hivatalos mintafeladatokat a vizsgaközpontok oldalán találod (linkek lent). A pontos, aktuális szabályokat (időtartam, pontozás, díjak) mindig ott nézd meg.</p>
         ${EXAM_ORDER.map(name => `<div class="lp-box">
