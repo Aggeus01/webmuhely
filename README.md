@@ -126,6 +126,8 @@ Egyszeri beállítás:
 
 Hibakódok a Beérkezett kérések oldalon: `DB-ugyfelszolgalat` (az SQL hiányzik), `UGYF-1` (a függvény még nem futott), `MAIL-1` (nincs MAIL_USER/MAIL_PASS), `MAIL-2` (a küldés hibázik, az oka: `support_config.mail_error`), `MAIL-3` (a Gmail nem fogadja el a `MAIL_PASS` jelszót). A kimaradt levelek a javítás után maguktól elmennek, ha 2 napnál nem régebbiek.
 
+Csatolmányok: a kéréshez és a válaszokhoz kép (újrakódolva, legfeljebb 2000 képpont), PDF, Word- és szövegfájl csatolható (`js/attach.js`), egyszerre 5, egyenként 10 MB-ig. A `bejelentes` zárt tárhelyre kerülnek, csak a kérdező és a kezelők nyithatják meg. A képet és a PDF-et az AI is látja. A gazdátlan fájlokat a függvény naponta törli.
+
 Minden kérés és fórumtéma sorszámot kap (`ticket_no`), ez az oldalon és a levelekben `LON-1001` alakban látszik.
 
 ## AI-kérések állapota, szerveren futó könyvírás

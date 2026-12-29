@@ -1,5 +1,6 @@
 // A keresek beszelgetesenek kozos rajza (Kapcsolat es Beerkezett keresek oldal), es varakozas az AI valaszara.
 import { esc } from './ui.js';
+import { attachList } from './attach.js';
 
 export const When = (iso) => new Date(iso).toLocaleString('hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 // a keres azonositoja; ugyanez all a levelekben (supabase/functions/ugyfelszolgalat)
@@ -9,7 +10,7 @@ export const linkButton = (link) => /^#\/[\w\/-]+$/.test(link || '') ? `<a class
 // messages: [{ who: 'ai' | 'staff' | 'user', body, link, created_at, name }]; user: hogyan nevezzuk a kerdezot
 export const thread = (messages, user) => messages.map(m => `<div class="lp-sup-m ${m.who}">
     <div class="small text-muted"><b>${m.who === 'ai' ? 'AI segítő' : m.who === 'staff' ? esc(m.name || 'Londinium') : esc(user)}</b> · ${esc(When(m.created_at))}</div>
-    <div class="lp-sup-t">${esc(m.body)}</div>${linkButton(m.link)}</div>`).join('');
+    <div class="lp-sup-t">${esc(m.body)}</div>${attachList(m.files)}${linkButton(m.link)}</div>`).join('');
 
 // 3 masodpercenkent megnezi, megjott-e, amire varunk; magatol leall, ha elhagytak az oldalt, vagy letelt az ido
 export function waitFor(root, check, sec = 90) {

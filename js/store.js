@@ -675,10 +675,11 @@ export async function slotCancel(id) {
 
 // ---------- kapcsolat, hibabejelentes ----------
 function DemoFeedback(db) { if (!db.feedback) db.feedback = []; return db.feedback; }
-export async function feedbackAdd(kind, message, page) {
+// files: [{ path, name }], elobb supportUpload
+export async function feedbackAdd(kind, message, page, files = []) {
     if (DEMO_MODE) { const db = DemoDb(); const r = { id: Uid(), user_id: me.id, kind, message, page, status: 'új', created_at: Now() }; DemoFeedback(db).push(r); DemoSave(db); return r; }
-    const { data, error } = await sb.from('feedback').insert({ kind, message, page }).select().single();
-    if (error) throw error;
+    const { data, error } = await sb.from('feedback').insert({ kind, message, page, ...(files.length ? { files } : {}) }).select().single();
+    if (error) throw error.code === 'P0001' ? new Error(error.message) : error;
     return data;
 }
 export async function feedbackList() {
@@ -703,7 +704,7 @@ export async function supportCall(fn, args = {}) {
     if (error.code === 'P0001') throw new Error(error.message);
     throw new Error('Nem sikerült elérni a szervert. Nézd meg, van-e internet, és próbáld újra.');
 }
-// { ai, mail, staff, open, forum_mail, mail_error }; null, ha a szerveren meg nincs beallitva. Egy percig megjegyezzuk, mert a menu is keri
+// { ai, mail, staff, open, forum_mail, mail_error, files }; null, ha a szerveren meg nincs beallitva. Egy percig megjegyezzuk, mert a menu is keri
 let support = null;
 export async function supportState() {
     if (DEMO_MODE || !me) return null;
@@ -724,9 +725,25 @@ export async function supportList(open) {
 }
 export async function feedbackMessages(ids) {
     if (DEMO_MODE || !ids.length) return [];
-    const { data, error } = await sb.from('feedback_messages').select('id,feedback_id,who,body,link,created_at').in('feedback_id', ids).order('created_at');
+    const state = await supportState().catch(() => null);
+    const { data, error } = await sb.from('feedback_messages').select('id,feedback_id,who,body,link,created_at' + (state?.files ? ',files' : '')).in('feedback_id', ids).order('created_at');
     if (error) { if (error.code === 'PGRST205' || error.code === '42P01') return []; throw error; }
     return data;
+}
+
+// csatolmanyok: zart tarhely, mindenki a sajat mappajaba tolt fel
+const FILES_BUCKET = 'bejelentes';
+export async function supportUpload(blob, ext, type) {
+    const path = `${me.id}/${Uid()}.${ext}`;
+    const { error } = await sb.storage.from(FILES_BUCKET).upload(path, blob, { contentType: type, cacheControl: '3600' });
+    if (error) throw new Error(/row-level|policy/i.test(error.message) ? 'Ma már sok fájlt töltöttél fel. Holnap folytathatod.' : 'Nem sikerült feltölteni a csatolmányt. Nézd meg, van-e internet, és próbáld újra.');
+    return path;
+}
+// { path: ideiglenes cim }
+export async function supportFileUrls(paths) {
+    const { data, error } = await sb.storage.from(FILES_BUCKET).createSignedUrls([...new Set(paths)], 3600);
+    if (error) throw error;
+    return Object.fromEntries(data.filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
 }
 
 // ---------- kozos feladatbank (AI-val generalt olvasmanyok, levelfeladatok, vizsgafeladatok) ----------
