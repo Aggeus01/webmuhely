@@ -48,7 +48,7 @@ mine = [p for i, p in enumerate(todo) if i % OF == SHARD and not os.path.exists(
 if mine:
     from supertonic import TTS
     from faster_whisper import WhisperModel
-    tts = TTS(); sr = tts.sample_rate; style = tts.get_voice_style(VOICE)
+    tts = TTS(intra_op_num_threads=max(1, os.cpu_count() // OF)); sr = tts.sample_rate; style = tts.get_voice_style(VOICE)
     asr = WhisperModel(ASR, device='cpu', compute_type='int8', cpu_threads=max(1, os.cpu_count() // OF))
     for n, p in enumerate(mine):
         best = None
