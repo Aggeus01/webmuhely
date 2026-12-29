@@ -92,9 +92,8 @@ const csempe = (t, cls) => `<a class="csempe ${cls}" data-t="${t.id}" href="#${t
 const ALAK = { nyelvtan: 'magas', utazas: 'szeles', beszed: 'magas' };
 
 // a tanfolyam metróvonalként: minden megálló egy lecke, az első a módszer bemutatója
-function vonal(user, progress) {
+function vonal(user, pct) {
     if (!be('course')) return '';
-    const pct = Object.fromEntries(progress.filter(p => p.module_id.startsWith('course:')).map(p => [p.module_id.slice(7), p.score]));
     const most = nextCourseStep(user.level, pct), latta = !!localStorage.getItem('lp_method_seen'), kesz = STEPS.filter(s => pct[s.id] >= 100).length;
     const elso = !latta && !kesz, i = most ? STEPS.indexOf(most) : STEPS.length - 1, tol = Math.max(0, i - (elso ? 0 : 3));
     const allo = (href, nev, le, cls, jel) => `<a class="allo ${cls}" href="#${href}"><i>${jel}</i><b>${nev}</b><small>${le}</small></a>`;
@@ -122,7 +121,7 @@ export async function kezdo(main) {
         <div class="hosle"><h1>${koszon()}, ${esc(GivenName(user))}!</h1><div class="allas"><span>${ic('fa-fire')} ${st.current ? `${st.current} napja tanulsz` : 'Ma kezdheted a sorozatot'}</span><span>${ic('fa-star')} ${szam(ossz)} pont</span></div></div></section>
         <a class="folytat" href="${kov ? kov.href : '#/jatek'}"><span class="gyuru" style="--p:${Math.min(100, st.today / DAILY_GOAL * 100)}"><b>${st.today}</b><small>/ ${DAILY_GOAL}</small></span><span><small>${kov ? (kov.ott ? 'Folytasd innen' : 'Ma ezt csináld') : 'Mára kész vagy'}</small><b>${kov ? esc(kov.title) : 'Jöhet egy játék?'}</b><small>${kov ? `${esc(kov.sub || '')}${kov.min ? `, ${kov.min} perc` : ''}` : 'Minden mai feladat megvan'}</small></span>${ic('fa-play')}</a>
         ${terv.length > 1 ? `<button class="tervsor" data-terv>${ic('fa-list-check')} Mai terv: ${kesz} / ${terv.length} kész ${ic('fa-chevron-right')}</button>` : ''}
-        ${vonal(user, ctx.progress)}
+        ${vonal(user, ctx.course)}
         <div id="emlekez"></div>
         <div class="racs">${temak().map(t => csempe(t, ALAK[t.id] || '')).join('')}</div>${videoKep('A Londinium módszer')}`;
     videoRajz(main);
