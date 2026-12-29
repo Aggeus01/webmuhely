@@ -114,6 +114,7 @@ sw.js                    net nélküli működés és értesítések
 | Csalás elleni szabályok | `fairplay.js`, `ownwords.js` |
 | Admin: a fülek kerete, felhasználók listája, egy felhasználó adatlapja | `views/adminshell.js`, `views/admin.js`, `views/adminuser.js`, adatai: `store/admin.js` |
 | Felhasználó keresése egy űrlapon | `userpicker.js` |
+| Új változat észrevétele nyitva hagyott lapon | `newversion.js` |
 | Kitiltás | `ban.js` (üzenet), `store/ban.js` (ellenőrzés) |
 | Kiléptetés tétlenség után | `idle.js` |
 | Napi emlékeztető és a szövegei | `reminder.js`, `encourage.js`, `comeback.js` |
