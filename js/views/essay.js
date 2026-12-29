@@ -1,4 +1,4 @@
-// Levél- és esszéjavítás pontszámmal (#/essay): a tanuló megírja (vagy bemásolja) a levelét / esszéjét,
+// Levél- és esszéjavítás pontszámmal (#/essay): a tanuló megírja a levelét / esszéjét,
 // kiválasztja a vizsgát (LanguageCert, ECL, Origó, BME, Cambridge) és a szintet (B1–C1), az AI pedig a vizsga
 // hivatalos szempontjai szerint pontoz: szempontonkénti pont + összesen, magyar magyarázat, a hibák a szövegben
 // kiemelve javítással, javított és „maximális pontos” változat. Az eredmények a writings táblába kerülnek
@@ -6,10 +6,12 @@
 import * as store from '../store.js';
 import { esc, speak, wordCount, levelBadge } from '../ui.js';
 import { setAiContext, openAi } from '../ai.js';
+import { ownWords } from '../ownwords.js';
 import { logActivity } from '../activity.js';
 import { PRACTICE } from '../data/exams.js';
 import { LETTER_TASKS } from '../data/library/letters.js';
 import { WRUBRIC, WRITING_EXAMS, WRITING_LEVELS, TEXT_TYPES, EXAM_TYPES, WORD_RANGE, rubricOf, rubricMax } from '../data/rubrics.js';
+import '../pagebuttons.js';
 
 const STATE_KEY = 'lp_essay_state';      // a valasztott vizsga, szint, feladat, piszkozat
 const PREFILL_KEY = 'lp_essay_prefill';  // a levelíró műhelyből átadott feladat és szöveg
@@ -84,7 +86,7 @@ function Form(main, st) {
     const groups = [...new Set(tasks.map(t => t.group))];
     main.innerHTML = `<div class="lp-page" style="max-width:1100px">
         <div class="lp-section-title"><i class="fa-solid fa-file-signature"></i>Levél- és esszéjavítás pontszámmal</div>
-        <p class="text-muted">Írd meg (vagy másold be) a leveledet, esszédet, és az AI úgy pontozza, ahogy a választott vizsgán: szempontonként pontszám, magyar magyarázat, a hibáid kiemelve a szövegben, és egy javított meg egy „maximális pontos” változat. Az eredményeid elmentődnek, így látod, hogyan fejlődsz.</p>
+        <p class="text-muted">Írd meg a leveledet, esszédet a saját szavaiddal, és az AI úgy pontozza, ahogy a választott vizsgán: szempontonként pontszám, magyar magyarázat, a hibáid kiemelve a szövegben, és egy javított meg egy „maximális pontos” változat. Az eredményeid elmentődnek, így látod, hogyan fejlődsz.</p>
         <ul class="nav nav-tabs mb-3"><li class="nav-item"><a class="nav-link active" href="#/essay">Új javítás</a></li>
             <li class="nav-item"><a class="nav-link" href="#/essay/history"><i class="fa-solid fa-chart-line me-1"></i>Eredményeim, fejlődés</a></li></ul>
         <div class="row g-3">
@@ -106,7 +108,7 @@ function Form(main, st) {
                 <input type="number" class="form-control form-control-sm" style="width:80px" id="lp_es_max" value="${st.max || dmax}" min="0"> szó
                 <span class="text-muted">(${esc(st.exam)} ${st.level}: kb. ${dmin}–${dmax})</span></div>
             <div class="small fw-bold mb-1">5. A szöveged</div>
-            <textarea class="form-control lp-en" id="lp_es_text" rows="14" spellcheck="false" placeholder="Írd vagy másold ide a leveledet / esszédet angolul…">${esc(st.text || '')}</textarea>
+            <textarea class="form-control lp-en" id="lp_es_text" rows="14" spellcheck="false" placeholder="Írd ide a leveledet / esszédet angolul, a saját szavaiddal…">${esc(st.text || '')}</textarea>
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
                 <span class="small text-muted" id="lp_es_wc"></span>
                 <div class="d-flex gap-2"><button class="btn btn-outline-secondary btn-sm" id="lp_es_help"><i class="fa-solid fa-robot me-1"></i>Elakadtam</button>
@@ -131,6 +133,7 @@ function Form(main, st) {
         const n = wordCount(ta.value), mn = +$('lp_es_min').value || 0, mx = +$('lp_es_max').value || 0;
         $('lp_es_wc').innerHTML = `${n} szó ${mn && n < mn ? `<span class="text-danger">(még legalább ${mn - n})</span>` : mx && n > mx ? '<span class="text-danger">(túl hosszú)</span>' : n ? '<span class="text-success"><i class="fa-solid fa-check"></i></span>' : ''}`;
     };
+    ownWords(ta);
     ta.addEventListener('input', () => { Grab(); Wc(); });
     task.addEventListener('input', () => { Grab(); if (st.taskId !== 'own') { st.taskId = 'own'; $('lp_es_pick').value = 'own'; Save(st); } });
     ['lp_es_min', 'lp_es_max'].forEach(id => $(id).addEventListener('input', () => { Grab(); Wc(); }));
@@ -171,7 +174,7 @@ async function Grade(st) {
             <button class="btn btn-lp" id="lp_es_again"><i class="fa-solid fa-pen me-1"></i>Kijavítom, és újra beküldöm</button>
             <button class="btn btn-ink" id="lp_es_use"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>A javított változatból folytatom</button>
             <a class="btn btn-light" href="#/essay/history"><i class="fa-solid fa-chart-line me-1"></i>A fejlődésem</a>
-            <button class="btn btn-light" onclick="window.print()"><i class="fa-solid fa-print me-1"></i>Nyomtatás</button></div>
+            <button class="btn btn-light" data-page="print"><i class="fa-solid fa-print me-1"></i>Nyomtatás</button></div>
             ${saved ? '' : '<div class="small text-danger mt-1">Az eredményt nem sikerült elmenteni.</div>'}`;
         Wire(out, rec);
         document.getElementById('lp_es_again').addEventListener('click', () => { document.getElementById('lp_es_text').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });

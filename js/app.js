@@ -1,32 +1,38 @@
 // Belepesi pont: inditas, menu, utvalaszto (#/utvonal).
 import { viewSettings } from './views/settings.js';
 import { viewLog } from './views/log.js';
-import { FEATURES, featureOn, featureOfPath, menuModel } from './features.js';
+import { featureOn, featureOfPath, menuModel } from './features.js';
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
 import { initWordPop, hideWordPop, setWordBtn } from './wordpop.js';
 import { initAi, setAiContext, setAiVisible } from './ai.js';
 import { initActivity } from './activity.js';
+import { initEncourage } from './encourage.js';
 import { dueCount } from './srs.js';
 import { viewHome, viewLogin, viewNewPassword } from './views/home.js';
 import { viewLearn, viewModule } from './views/learn.js';
 import { viewGlossary, viewReview } from './views/glossary.js';
 import { viewMistakes, viewProfile } from './views/misc.js';
 import { viewPlacement } from './views/placement.js';
+import { drawLevelStrip } from './placement.js';
+import { viewQuick } from './views/quick.js';
 import { viewStart } from './views/start.js';
 import { viewNow } from './views/today.js';
 import { reminderSync, reminderSignOut } from './reminder.js';
 import { viewExams, viewExam, hydrateExamKeys } from './views/exam.js';
 import { viewTeacher, viewStudent } from './views/teacher.js';
 import { viewAdmin } from './views/admin.js';
+import { viewSupport } from './views/support.js';
 import { viewVerbs } from './views/verbs.js';
 import { viewBooking } from './views/booking.js';
 import { viewContact } from './views/contact.js';
+import { viewForum } from './views/forum.js';
 import { viewDrill } from './views/drill.js';
 import { viewGram } from './views/gram.js';
 import { initBack } from './back.js';
 import { viewGramsum } from './views/gramsum.js';
 import { viewCourse } from './views/course.js';
+import { viewBasics } from './views/basics.js';
 import { viewListeningList, viewListening } from './views/listening.js';
 import { viewHmList, viewHm } from './views/hunmistakes.js';
 import { viewHomework } from './views/homework.js';
@@ -38,6 +44,7 @@ import { viewPhoto } from './views/photo.js';
 import { viewEditor, viewWordList } from './views/editor.js';
 import { viewSpeak } from './views/speak.js';
 import { viewBank } from './views/bank.js';
+import { syncAiExams } from './aiexams.js';
 import { viewBooks, viewBook } from './views/books.js';
 import { viewPlus } from './views/plus.js';
 import { viewOral } from './views/oral.js';
@@ -87,9 +94,11 @@ const ROUTES = [
     { re: /^\/verbs$/, view: viewVerbs },
     { re: /^\/booking$/, view: viewBooking },
     { re: /^\/contact$/, view: viewContact, open: true },
+    { re: /^\/forum(?:\/([\w-]+))?$/, view: viewForum },
     { re: /^\/drill(?:\/([\w-]+))?$/, view: viewDrill },
     { re: /^\/gram(?:\/([\w-]+))?$/, view: viewGram },
     { re: /^\/summary(?:\/([\w-]+))?$/, view: viewGramsum },
+    { re: /^\/course\/basics$/, view: viewBasics },
     { re: /^\/course(?:\/([\w-]+))?$/, view: viewCourse },
     { re: /^\/speak(?:\/([\w-]+))?$/, view: viewSpeak },
     { re: /^\/bank(?:\/([\w-]+))?$/, view: viewBank },
@@ -119,14 +128,16 @@ const ROUTES = [
     { re: /^\/glossary$/, view: viewGlossary },
     { re: /^\/review$/, view: viewReview },
     { re: /^\/mistakes$/, view: viewMistakes },
-    { re: /^\/placement$/, view: viewPlacement },
+    { re: /^\/placement$/, view: viewPlacement, open: true },
     { re: /^\/start$/, view: viewStart },
+    { re: /^\/quick(?:\/(5|10))?$/, view: viewQuick },
     { re: /^\/ma$/, view: viewNow },
     { re: /^\/profile$/, view: viewProfile },
     { re: /^\/ai-jobs$/, view: viewAiJobs },
     { re: /^\/teacher$/, view: viewTeacher, roles: ['teacher', 'admin'] },
     { re: /^\/teacher\/([\w-]+)$/, view: viewStudent, roles: ['teacher', 'admin'] },
     { re: /^\/admin$/, view: viewAdmin, roles: ['admin'] },
+    { re: /^\/support$/, view: viewSupport },
     { re: /^\/settings$/, view: viewSettings, roles: ['admin'] },
     { re: /^\/log$/, view: viewLog, roles: ['admin'] },
 ];
@@ -138,15 +149,17 @@ async function DrawNav() {
     const hash = location.hash.replace(/^#/, '') || '/';
     let due = 0;
     if (user) { try { due = dueCount(await store.glossaryList()); } catch (e) { /* nem baj */ } }
+    const sup = user && await store.supportState().catch(() => null);
+    const inbox = user && (sup?.staff || user.role === 'admin') ? `<li><a class="dropdown-item ${hash === '/support' ? 'active' : ''}" href="#/support">Beérkezett kérések${sup?.open ? `<span class="lp-badge-due">${sup.open}</span>` : ''}</a></li>` : '';
     const isActive = (href) => { const h = href.slice(1); return h === '/' ? hash === '/' : (hash === h || hash.startsWith(h + '/') || (h.length > 2 && hash.startsWith(h))); };
     const badge = (b) => b === 'due' && due ? `<span class="lp-badge-due">${due}</span>` : '';
-    const link = (href, label, b) => `<li class="nav-item"><a class="nav-link ${isActive(href) ? 'active' : ''}" href="${href}">${label}${badge(b)}</a></li>`;
+    const link = (href, label) => `<li class="nav-item"><a class="nav-link ${isActive(href) ? 'active' : ''}" href="${href}">${label}</a></li>`;
     // gepen a logo visz a kezdolapra, a telefonos menuben kulon sora van
     let html = `<li class="nav-item lp-only-m"><a class="nav-link ${isActive('#/') ? 'active' : ''}" href="#/">Kezdőlap</a></li>`;
     if (user) {
         // a menu a features.js-bol jon (csoportok, almenuk); amit az admin elrejtett, nem latszik
         const { app, mine } = store.settingsNow();
-        const { groups, top } = menuModel(user, app, mine);
+        const { groups } = menuModel(user, app, mine);
         // a legjobban illeszkedo menupont aktiv (pl. #/learn/reading a "Rövid olvasmányok", nem a "Minden lecke")
         const all = groups.flatMap(g => [...g.sections.flatMap(s => s.items), ...(g.foot ? [g.foot] : [])]);
         const best = all.filter(it => isActive(it.href)).sort((a, b) => b.href.length - a.href.length)[0];
@@ -160,17 +173,19 @@ async function DrawNav() {
                 <div class="dropdown-menu"><div class="lp-mega-in"><div><div class="lp-mega-name">${g.label}</div>${g.foot ? `<a class="lp-mega-foot" href="${g.foot.href}">${g.foot.label}</a>` : ''}</div><div class="lp-mega-secs">${secs}</div></div></div></li>`;
         };
         // a modszer bemutatoja sajat helyet kap a temak elott, hogy senki ne menjen el mellette
-        html += link('#/method', 'A módszer') + groups.map(dd).join('') + top.map(it => link(it.href, it.label, it.badge)).join('');
-        if (user.role === 'admin') html += `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle ${/^\/(admin|settings|log)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
+        const test = featureOn('placement', user, app, mine) ? link('#/placement', 'Szintfelmérő') : '';
+        html += link('#/method', 'A módszer') + test + groups.map(dd).join('');
+        if (user.role === 'admin') html += `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle ${/^\/(admin|settings|log|support)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
             <div class="dropdown-menu"><ul class="list-unstyled mb-0">
-              <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin">Felhasználók, üzenetek</a></li>
+              <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin">Felhasználók</a></li>
+              ${inbox}
               <li><a class="dropdown-item ${hash === '/settings' ? 'active' : ''}" href="#/settings">Beállítások, csomagok, AI-keret</a></li>
               <li><a class="dropdown-item ${hash === '/log' ? 'active' : ''}" href="#/log">Tevékenységnapló</a></li>
               <li><a class="dropdown-item ${hash === '/ai-jobs' ? 'active' : ''}" href="#/ai-jobs">AI-kérések (mindenkié)</a></li>
             </ul></div></li>`;
     } else {
-        // belepes elott csak a bemutato, a kapcsolat es a belepes latszik
-        html += link('#/method', 'A módszer');
+        // belepes elott csak a bemutato, a szintfelmero, a kapcsolat es a belepes latszik
+        html += link('#/method', 'A módszer') + link('#/placement', 'Szintfelmérő');
         if (store.offlineSession()) html += link('#/travel', 'Utazáshoz');
     }
     document.getElementById('lp_menu_items').innerHTML = html;
@@ -180,17 +195,23 @@ async function DrawNav() {
                <li><a class="dropdown-item" href="#/profile">Beállítások (szint: ${esc(user.level)})</a></li>
                <li><a class="dropdown-item" href="#/report">Heti jelentés</a></li>
                <li><a class="dropdown-item" href="#/ai-jobs">AI-kéréseim (mi hol tart)</a></li>
-               <li><a class="dropdown-item" href="#/contact">Kapcsolat, hibabejelentés</a></li>
+               ${user.role === 'admin' ? '' : inbox}
                <li><a class="dropdown-item" href="#" id="lp_logout">Kilépés</a></li>
              </ul></li>`
         : `<li class="nav-item"><a class="nav-link" href="#/contact">Kapcsolat</a></li><li class="nav-item"><a class="nav-link lp-enter" href="#/login">Belépés</a></li>`;
     const tab = user ? [['#/', 'fa-house', 'Kezdő'], ['#/course', 'fa-spell-check', 'Nyelvtan'], ['#/vocab', 'fa-shapes', 'Szavak'], ['#/review', 'fa-repeat', 'Ismétlés'], ['#/books', 'fa-book-open-reader', 'Könyvek'], ['#/reels', 'fa-clapperboard', 'Reels']]
-                     : [['#/', 'fa-house', 'Kezdő'], store.offlineSession() ? ['#/travel', 'fa-suitcase-rolling', 'Utazáshoz'] : ['#/contact', 'fa-envelope', 'Kapcsolat'], ['#/login', 'fa-right-to-bracket', 'Belépés']];
+                     : [['#/', 'fa-house', 'Kezdő'], ['#/placement', 'fa-ruler', 'Szintfelmérő'], store.offlineSession() ? ['#/travel', 'fa-suitcase-rolling', 'Utazáshoz'] : ['#/contact', 'fa-envelope', 'Kapcsolat'], ['#/login', 'fa-right-to-bracket', 'Belépés']];
     const { app: ap, mine: mn } = store.settingsNow();
     document.getElementById('lp_tabbar').innerHTML = tab.filter(([href]) => { const f = user && featureOfPath(href.slice(1)); return !f || featureOn(f.id, user, ap, mn); }).map(([href, icon, label]) =>
         `<a href="${href}" class="${isActive(href) ? 'active' : ''}"><i class="fa-solid ${icon}"></i>${label}${href === '#/review' && due ? ` (${due})` : ''}</a>`).join('');
     const lo = document.getElementById('lp_logout');
     if (lo) lo.addEventListener('click', async (e) => { e.preventDefault(); await reminderSignOut(); await store.signOut(); location.hash = '#/'; Route(); });
+}
+
+// halvany londoni hatter belepve: nyelvtannal, vizsganal, beszednel es irasnal a metroalagut, mashol az utca; a rajz: css/londinium.css
+const METRO = /^\/(method|summary|gram|drill|verbs|hm|mistakes|errors|mirror|exam|mock|sim|oral|predict|stress|practice|bank|listening|speak|pron|journal|learn|m\/|topic\/(grammar|skills|exam))/;
+function Backdrop(user, path) {
+    if (user) document.body.dataset.bg = METRO.test(path) ? 'metro' : 'utca'; else delete document.body.dataset.bg;
 }
 
 export async function Route() {
@@ -207,6 +228,8 @@ export async function Route() {
     setAiVisible(!!user && featureOn('ai', user, app, mine));
     setWordBtn(!!user && !/^\/placement/.test(path));
     setAiContext('Kezdőlap');
+    Backdrop(user, path);
+    drawLevelStrip(user, path);
     await DrawNav();
     if (!r) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen oldal. <a href="#/">Vissza a kezdőlapra</a></div></div>'; return; }
     // net nelkul a mentett belepes nem ellenorizheto, de aki ezen a keszuleken be van lepve, annak az utazos mondatok akkor is mukodnek
@@ -216,6 +239,9 @@ export async function Route() {
     const feat = user && featureOfPath(path.split('?')[0]);
     if (feat && !featureOn(feat.id, user, app, mine)) { main.innerHTML = `<div class="lp-page"><div class="lp-box">Ez a rész (${esc(feat.label)}) most nincs bekapcsolva neked. <a href="#/">Vissza a kezdőlapra</a></div></div>`; return; }
     if (r.roles && !r.roles.includes(user.role)) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ehhez az oldalhoz nincs jogosultságod.</div></div>'; return; }
+    // az ejszakankent keszult probavizsgak listaja: ahol vizsga latszik, megvarjuk, mashol a hatterben jon
+    const exams = user && syncAiExams();
+    if (exams && /^\/(exam|sim|predict|homework|errors)/.test(path)) await exams;
     const m = path.split('?')[0].match(r.re);
     try {
         await r.view(main, ...m.slice(1));
@@ -264,10 +290,12 @@ async function Start() {
     window.addEventListener('hashchange', Route);
     document.addEventListener('lp:glossary-changed', DrawNav);
     document.addEventListener('lp:auth-changed', Route);
+    document.addEventListener('lp:course', () => drawLevelStrip(store.currentUser(), location.hash.slice(1)));
     await Route();
     initIdle();
     if (!store.isDemo()) hydrateExamKeys().catch(() => {});
     reminderSync();
+    initEncourage();
 }
 
 Start();

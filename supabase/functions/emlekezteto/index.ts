@@ -85,6 +85,17 @@ async function Push(d: Device, msg: { title: string; body: string }, keys: Keys)
 
 // ---------- a szöveg ----------
 type Row = Device & { name: string; today: string; due: number; streak: number; goal: Record<string, unknown> | null };
+// a diak oldala elore megirja a szemelyes uzeneteit (js/encourage.js), es a user_state tablaban hagyja; ha a mai napra nincs, az altalanos megy
+async function Personal(endpoint: string, today?: string): Promise<{ title: string; body: string } | null> {
+    const { data: d } = await admin.from("reminders").select("user_id,tz").eq("endpoint", endpoint).maybeSingle();
+    if (!d) return null;
+    const { data: s } = await admin.from("user_state").select("value").eq("user_id", d.user_id).eq("key", "lp_biztato").maybeSingle();
+    try {
+        const saved = JSON.parse(s!.value), day = today || new Date().toLocaleDateString("sv-SE", { timeZone: d.tz });
+        const [title, body] = saved.uid === d.user_id ? saved.days[day] : [];
+        return typeof title === "string" && typeof body === "string" ? { title: title.slice(0, 100), body: body.slice(0, 250) } : null;
+    } catch { return null; }
+}
 export function Message(r: Row) {
     const hi = r.name ? `${r.name}, ` : "";
     const up = (s: string) => hi ? s : s[0].toUpperCase() + s.slice(1);
@@ -120,7 +131,7 @@ Deno.serve(async (req) => {
         for (let i = 0; i < rows.length; i += 20) {
             await Promise.all(rows.slice(i, i + 20).map(async (r) => {
                 try {
-                    const res = await Push(r, Message(r), keys);
+                    const res = await Push(r, await Personal(r.endpoint, r.today) || Message(r), keys);
                     if (res === "sent") sent++;
                     else if (res === "gone") await admin.from("reminders").delete().eq("endpoint", r.endpoint);
                     else errors.push(res);
@@ -141,7 +152,7 @@ Deno.serve(async (req) => {
     if (!d) return Json({ error: "Ezen a készüléken nincs bekapcsolva az emlékeztető." }, 404);
     if (d.last_test && Date.now() - Date.parse(d.last_test) < 20000) return Json({ error: "Várj egy kicsit a következő próbáig." }, 429);
     await admin.from("reminders").update({ last_test: new Date().toISOString() }).eq("endpoint", d.endpoint);
-    const res = await Push(d, { title: "Működik az emlékeztető!", body: `${d.name ? d.name + ", így" : "Így"} fogok szólni minden nap. Koppints a mai feladatodért.` }, await LoadKeys(conf));
+    const res = await Push(d, await Personal(d.endpoint) || { title: "Működik az emlékeztető!", body: `${d.name ? d.name + ", így" : "Így"} fogok szólni minden nap. Koppints a mai feladatodért.` }, await LoadKeys(conf));
     if (res === "gone") await admin.from("reminders").delete().eq("endpoint", d.endpoint);
     return res === "sent" ? Json({ sent: 1 }) : Json({ error: res === "gone" ? "Ez a feliratkozás lejárt. Kapcsold ki, majd be az emlékeztetőt." : "Az értesítő szerver hibát jelzett: " + res }, 502);
 });

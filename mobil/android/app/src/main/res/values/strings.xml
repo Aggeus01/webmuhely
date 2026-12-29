@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Londinium</string>
+    <string name="csatorna">Napi emlékeztető</string>
+    <string name="emlek_cim">Pár perc angol?</string>
+    <string name="emlek_szoveg">Ma még nem tanultál. Öt perc is számít a sorozatodba.</string>
+    <string name="emlek_rovid">Csak 5 percem van</string>
+</resources>

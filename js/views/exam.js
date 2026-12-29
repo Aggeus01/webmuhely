@@ -5,7 +5,8 @@ import { esc, toast, norm, listen, canListen, levelBadge, wordCount } from '../u
 import { EXAMS, EXAM_INFO, EXAM_LINKS, SKILL_HU, examById, examsOf, loadExam, passRule, passText, PRACTICE } from '../data/exams.js';
 import { playScript, stopScript, mountExamRecorder } from '../examvoice.js';
 import { setAiContext } from '../ai.js';
-import { examLock, examUnlock } from '../fairplay.js';
+import { examLock, examUnlock, examHelped, examClose, HELP_HTML } from '../fairplay.js';
+import { ownWords } from '../ownwords.js';
 import { LEVELS } from '../data/content.js';
 
 const EXAM_ORDER = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
@@ -68,17 +69,19 @@ export async function viewExams(main) {
             const r = await store.aiCall('mock_part', { exam: f.exam.value, level: f.level.value, skill: f.skill.value });
             const part = PartFromAi(r, f.skill.value);
             // a kozos bankba is mentjuk, hogy masok is gyakorolhassanak vele (admin jovahagyas utan)
-            try { await store.contentAdd({ kind: 'exam_part', level: f.level.value, topic: `${f.exam.value} · ${f.skill.value}`, title: part.title, data: { exam: f.exam.value, skill: f.skill.value, r } }); } catch (e2) { /* a bank tabla meg nincs letrehozva */ }
-            openExamPart({ exam: f.exam.value, level: f.level.value, skill: f.skill.value, r });
+            let bank = '';
+            try { bank = (await store.contentAdd({ kind: 'exam_part', level: f.level.value, topic: `${f.exam.value} · ${f.skill.value}`, title: part.title, data: { exam: f.exam.value, skill: f.skill.value, r } }))?.id; } catch (e2) { /* a bank tabla meg nincs letrehozva */ }
+            openExamPart({ exam: f.exam.value, level: f.level.value, skill: f.skill.value, r, bank });
         } catch (ex) { msg.innerHTML = `<span class="text-danger">${esc(ex.message)}</span>`; }
         btn.disabled = false;
     });
 }
 
 // AI-val keszult (vagy a bankbol valasztott) feladatresz megnyitasa probavizsgakent
-export function openExamPart({ exam: name, level, skill, r }) {
+// bank: a kozos bank teteleinek azonositoja; ezzel mentjuk el, hogy mar megoldotta (xb-<id>)
+export function openExamPart({ exam: name, level, skill, r, bank = '' }) {
     const part = PartFromAi(r, skill);
-    const exam = { id: 'x-ai', exam: name, level, minutes: part.minutes, title: `${name} ${level} – AI gyakorló`, intro: r.instructions_hu || '', parts: [part] };
+    const exam = { id: 'x-ai', exam: name, level, minutes: part.minutes, title: `${name} ${level} – AI gyakorló`, intro: r.instructions_hu || '', parts: [part], bank };
     sessionStorage.setItem(AI_KEY, JSON.stringify(exam));
     localStorage.removeItem('lp_exam_x-ai');
     location.hash = '#/exam/x-ai';
@@ -88,31 +91,48 @@ export function openExamPart({ exam: name, level, skill, r }) {
 // ---------------- vizsgagyakorlo: kulon feladatok vizsgareszenkent ----------------
 const XP_SKILLS = ['reading', 'use', 'listening', 'writing', 'speaking'];
 const XP_ICON = { reading: 'fa-book-open', use: 'fa-spell-check', listening: 'fa-headphones', writing: 'fa-pen-nib', speaking: 'fa-comments' };
-function PracticeBox(box, best, user) {
+async function PracticeBox(box, best, user) {
     if (!box) return;
+    // a kozos bank vizsgafeladatai (ejszaka vagy keresre AI-val keszultek) a beepitettek utan; a hallas a Hallas oldalon nyilik meg
+    const FromBank = rows => rows.filter(r => r.status === 'approved' && EXAM_ORDER.includes(String(r.topic).split(' · ')[0])).map(r => {
+        const [exam, skill] = r.topic.split(' · ');
+        return { id: (skill === 'listening' ? 'lx-' : 'xb-') + r.id, bank: r.id, exam, skill, level: r.level, title: r.title };
+    });
+    let ALL = PRACTICE;
     let lv = localStorage.getItem('lp_xp_level') || (user && EXAM_LEVELS.includes(user.level) ? user.level : 'B1');
     let sk = localStorage.getItem('lp_xp_skill') || 'reading';
     const Draw = () => {
-        const count = s => PRACTICE.filter(x => x.level === lv && x.skill === s).length;
+        const count = s => ALL.filter(x => x.level === lv && x.skill === s).length;
         if (!count(sk)) sk = XP_SKILLS.find(count) || sk;
-        const list = PRACTICE.filter(x => x.level === lv && x.skill === sk);
+        const list = ALL.filter(x => x.level === lv && x.skill === sk);
         const done = list.filter(x => best.has(x.id)).length;
         box.innerHTML = `<h3><i class="fa-solid fa-dumbbell text-danger me-2"></i>Vizsgagyakorló: külön feladatok vizsgarészenként</h3>
-            <p class="small text-muted mb-2">Egy-egy vizsgarész külön, saját új szöveggel és feladattal, a vizsgák feladattípusai szerint (${PRACTICE.length} feladat). Válassz szintet és készséget, és gyakorold, ami neked nehéz.</p>
+            <p class="small text-muted mb-2">Egy-egy vizsgarész külön, saját új szöveggel és feladattal, a vizsgák feladattípusai szerint (${ALL.length} feladat). Válassz szintet és készséget, és gyakorold, ami neked nehéz.</p>
             <div class="d-flex flex-wrap gap-1 mb-2">${EXAM_LEVELS.map(l => `<button class="btn btn-sm ${l === lv ? 'btn-lp' : 'btn-outline-secondary'}" data-xl="${l}">${l}</button>`).join('')}</div>
             <div class="d-flex flex-wrap gap-1 mb-3">${XP_SKILLS.map(s => `<button class="btn btn-sm ${s === sk ? 'btn-ink' : 'btn-outline-secondary'}" data-xs="${s}" ${count(s) ? '' : 'disabled'}><i class="fa-solid ${XP_ICON[s]} me-1"></i>${SKILL_HU[s]} (${count(s)})</button>`).join('')}</div>
             ${list.length ? `<div class="small text-muted mb-2">Kész: ${done} / ${list.length}</div><div class="lp-tiles">${list.map(x => {
                 const sc = best.get(x.id);
-                return `<a class="lp-tile ${sc != null ? 'done' : ''}" href="#/exam/${x.id}">
+                return `<a class="lp-tile ${sc != null ? 'done' : ''}" ${x.bank && x.skill !== 'listening' ? `data-xb="${esc(x.bank)}" ` : ''}href="${x.bank ? (x.skill === 'listening' ? `#/listening/${esc(x.id)}` : '#/exams') : `#/exam/${x.id}`}">
                     <div class="d-flex justify-content-between align-items-start"><div class="lp-tile-icon"><i class="fa-solid ${XP_ICON[x.skill]}"></i></div>${levelBadge(x.level)}</div>
                     <div class="lp-tile-title">${esc(x.title)}</div>
-                    <p class="lp-tile-text">${esc(x.exam)} típus · ${x.parts[0].minutes} perc${x.words ? ` · ${x.words} szó` : ''}</p>
+                    <p class="lp-tile-text">${esc(x.exam)} típus · ${x.bank ? 'AI-val készült' : `${x.parts[0].minutes} perc`}${x.words ? ` · ${x.words} szó` : ''}</p>
                     ${sc != null ? `<div class="small text-success fw-bold"><i class="fa-solid fa-check me-1"></i>Legutóbb: ${sc}%</div>` : ''}</a>`;
             }).join('')}</div>` : '<div class="small text-muted">Ehhez a szinthez ebből még nincs feladat, hamarosan jön.</div>'}`;
         box.querySelectorAll('[data-xl]').forEach(b => b.addEventListener('click', () => { lv = b.dataset.xl; localStorage.setItem('lp_xp_level', lv); Draw(); }));
         box.querySelectorAll('[data-xs]').forEach(b => b.addEventListener('click', () => { sk = b.dataset.xs; localStorage.setItem('lp_xp_skill', sk); Draw(); }));
+        box.querySelectorAll('[data-xb]').forEach(a => a.addEventListener('click', async (e) => {
+            e.preventDefault();
+            try {
+                const it = await store.contentGet(a.dataset.xb);
+                if (!it) throw new Error('Ez a feladat már nem érhető el.');
+                openExamPart({ exam: it.data.exam, level: it.level, skill: it.data.skill, r: it.data.r, bank: it.id });
+            } catch (ex) { toast(ex.message, 4000); }
+        }));
     };
     Draw();
+    if (!user) return;
+    try { ALL = [...PRACTICE, ...FromBank(await store.contentList('exam_part'))]; } catch (e) { return; }
+    if (ALL.length > PRACTICE.length && document.body.contains(box)) Draw();
 }
 
 export function PartFromAi(r, skill) {
@@ -133,11 +153,13 @@ export function PartFromAi(r, skill) {
 export async function viewExam(main, id) {
     let exam = id === 'x-ai' ? JSON.parse(sessionStorage.getItem(AI_KEY) || 'null') : await loadExam(id);
     if (!exam) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen próbavizsga. <a href="#/exams">Vissza a vizsgákhoz</a></div></div>'; return; }
-    setAiContext(`Próbavizsga: ${exam.title}. Vizsga közben ne add meg a helyes választ, csak magyarázz.`);
+    setAiContext(`Próbavizsga: ${exam.title}. Magyarázz érthetően, hogy a diák tanuljon belőle.`);
     const key = 'lp_exam_' + exam.id;
     const saved = JSON.parse(localStorage.getItem(key) || 'null');
     const st = saved || { started: null, answers: {}, plays: {}, submitted: false, ai: {} };
     const Save = () => localStorage.setItem(key, JSON.stringify(st));
+
+    if (st.started && !st.help && examHelped(key, st.started)) { st.help = examHelped(key, st.started); Save(); }
 
     if (!st.started) { Intro(main, exam, st, Save); return; }
     if (st.submitted && !st.keys && needsServer(exam)) {
@@ -154,10 +176,15 @@ function Intro(main, exam, st, Save) {
         <table class="table table-sm"><thead><tr><th>Rész</th><th>Készség</th><th class="text-end">Javasolt idő</th></tr></thead><tbody>
         ${exam.parts.map(p => `<tr><td>${esc(p.title)}</td><td>${SKILL_HU[p.skill]}</td><td class="text-end">${p.minutes} perc</td></tr>`).join('')}
         </tbody><tfoot><tr><th colspan="2">Összesen</th><th class="text-end">${exam.parts.reduce((s, p) => s + p.minutes, 0)} perc</th></tr></tfoot></table>
-        <div class="lp-tip"><b>Így működik:</b> az óra az indításkor elindul. A hallott szöveget legfeljebb ${MAX_PLAYS}-szer hallgathatod meg (kapcsold be a hangot). Ahol még nincs emberi felvétel, ott gépi hang szól. ${needsServer(exam) ? 'Vizsga közben nincs szófordítás és AI segítő, mint az igazin; a beadás után újra működnek. Ha kilépsz az ablakból, figyelmeztetést kapsz. ' : ''}A válaszaid ebben a böngészőben mentődnek, így félbe is hagyhatod. A végén a <b>Beadás</b> gomb pontoz. Az írást és a szóbelit az AI értékeli. Tájékoztató sikerhatár: ${passText(exam)}.</div>
+        <div id="lp_exam_prev"></div>
+        <div class="lp-tip"><b>Így működik:</b> az óra az indításkor elindul. A hallott szöveget legfeljebb ${MAX_PLAYS}-szer hallgathatod meg (kapcsold be a hangot). Ahol még nincs emberi felvétel, ott gépi hang szól. ${needsServer(exam) ? 'Vizsga közben nincs szófordítás, mint az igazin. Az AI segítőtől kérdezhetsz, de ha válaszol, <b>a vizsgád onnantól érvénytelen</b>, és nem számít az eredménye. <b>Csak az első beadás számít</b>, utána a feladatsor gyakorlásra használható. Ha kilépsz az ablakból, figyelmeztetést kapsz. ' : ''}A válaszaid ebben a böngészőben mentődnek, így félbe is hagyhatod. A végén a <b>Beadás</b> gomb pontoz. Az írást és a szóbelit az AI értékeli. Tájékoztató sikerhatár: ${passText(exam)}.</div>
         <button class="btn btn-lp btn-lg" id="lp_exam_start"><i class="fa-solid fa-play me-2"></i>Indítás</button>
         ${store.currentUser()?.role === 'admin' && exam.id !== 'x-ai' && exam.parts.some(p => p.script) ? '<button class="btn btn-outline-danger btn-lg ms-2" id="lp_exam_rec"><i class="fa-solid fa-microphone me-2"></i>Hallás felvétele emberi hanggal</button><div id="lp_exam_recbox" class="mt-3"></div>' : ''}
     </div></div>`;
+    if (store.currentUser() && needsServer(exam)) store.examResults().then(list => {
+        const box = document.getElementById('lp_exam_prev'), mine = list.filter(x => x.exam_id === exam.id), first = mine.find(x => !x.seen);
+        if (box && mine.length) box.innerHTML = `<div class="lp-help-note"><i class="fa-solid fa-rotate-left me-2"></i><div>${first ? `Ezt a próbavizsgát már beadtad (${first.score}%).` : 'Ennek a próbavizsgának már láttad a megoldását.'} Újra megírhatod gyakorlásnak, de az eredménye már nem számít.</div></div>`;
+    }).catch(() => {});
     const rb = document.getElementById('lp_exam_rec');
     if (rb) rb.addEventListener('click', () => { rb.disabled = true; mountExamRecorder(document.getElementById('lp_exam_recbox'), exam); });
     document.getElementById('lp_exam_start').addEventListener('click', () => { st.started = Date.now(); Save(); Run(main, exam, st, Save); });
@@ -173,15 +200,19 @@ function Run(main, exam, st, Save) {
             ${st.submitted ? `<button class="btn btn-sm btn-outline-light" id="lp_exam_restart"><i class="fa-solid fa-rotate-left me-1"></i>Újrakezdés</button>`
                            : `<button class="btn btn-sm btn-lp" id="lp_exam_submit"><i class="fa-solid fa-flag-checkered me-1"></i>Beadás</button>`}</div>
         <div class="lp-exam-nav">${exam.parts.map((p, i) => `<a href="#" data-goto="${i}">${i + 1}. ${SKILL_HU[p.skill]}</a>`).join('')}</div>
+        <div id="lp_exam_help">${st.help ? HELP_HTML : ''}</div>
         <div id="lp_result"></div>
         ${exam.parts.map((p, i) => `<div class="lp-box lp-exam-part" id="lp_part_${i}">${PartHtml(exam, p, i, st)}</div>`).join('')}
         ${st.submitted ? '' : `<div class="text-center mb-4"><button class="btn btn-lp btn-lg" id="lp_exam_submit2"><i class="fa-solid fa-flag-checkered me-2"></i>Beadás</button></div>`}
     </div>`;
 
     const clock = document.getElementById('lp_clock');
-    // vizsga kozben nincs segitseg; a gyakorlo feladatoknal es beadas utan van
-    if (st.submitted || !needsServer(exam)) examUnlock();
-    else examLock(() => !st.submitted && document.body.contains(clock), secs => { AddAway(st, secs); Save(); });
+    // vizsga kozben a segitseg ervenytelenne teszi a vizsgat; a gyakorlo feladatoknal es beadas utan szabad
+    if (st.submitted || st.help || !needsServer(exam)) examUnlock();
+    else examLock(() => !st.submitted && document.body.contains(clock), secs => { AddAway(st, secs); Save(); }, {
+        key: 'lp_exam_' + exam.id, title: exam.title, started: st.started, until: st.started + total * 1000, keep: true,
+        onHelp: at => { st.help = at; Save(); const h = document.getElementById('lp_exam_help'); if (h) h.innerHTML = HELP_HTML; },
+    });
     const Tick = () => {
         if (!document.body.contains(clock)) { clearInterval(timer); return; }
         if (st.submitted) { clock.textContent = 'Beadva'; return; }
@@ -199,6 +230,8 @@ function Run(main, exam, st, Save) {
         document.getElementById('lp_part_' + a.dataset.goto).scrollIntoView({ behavior: 'smooth', block: 'start' });
     }));
 
+    // a hosszabb valaszokat a diak maga irja, bemasolni nem lehet
+    main.querySelectorAll('textarea[data-ans]').forEach(ownWords);
     // valaszok mentese
     main.querySelectorAll('[data-ans]').forEach(el => {
         const ev = el.tagName === 'SELECT' || el.type === 'radio' ? 'change' : 'input';
@@ -261,10 +294,12 @@ function Run(main, exam, st, Save) {
         st.submitted = true;
         st.finished = Date.now();
         Save();
+        examClose('lp_exam_' + exam.id);
         stopScript();
         await RecordMistakes(exam, st);
         Run(main, exam, st, Save);
         SaveScore(exam, st);
+        Save();
         document.getElementById('lp_result').scrollIntoView({ behavior: 'smooth' });
     };
     const s1 = document.getElementById('lp_exam_submit');
@@ -273,7 +308,10 @@ function Run(main, exam, st, Save) {
     if (s2) s2.addEventListener('click', Submit);
     const rs = document.getElementById('lp_exam_restart');
     if (rs) rs.addEventListener('click', () => {
+        // a szamito eredmeny a jegybecsleshez megmarad
+        if (needsServer(exam) && !st.help && !st.repeat) localStorage.setItem('lp_first_' + exam.id, JSON.stringify(st));
         localStorage.removeItem('lp_exam_' + exam.id);
+        examClose('lp_exam_' + exam.id);
         Intro(main, exam, { started: null, answers: {}, plays: {}, submitted: false, ai: {} }, function () { localStorage.setItem('lp_exam_' + exam.id, JSON.stringify(this)); });
         // az Intro sajat allapotot kap; ujratoltes a legegyszerubb
         location.reload();
@@ -380,9 +418,12 @@ export function needsServer(exam) {
 // beadas a szervernek: pontoz, rogzit, es visszaadja a megoldast (st.keys). record=false: csak a megoldas kell ujra.
 export async function GradeOnServer(exam, st, record = true) {
     if (!needsServer(exam) || st.keys) return true;
+    record = record && !st.help;      // ervenytelen vizsga: csak a megoldas kell, a szerver nem rogziti
     const g = await store.examGrade(exam.id, st.answers, record);
     st.keys = g.keys || {};
     if (record) st.server = { score: g.score, attempts: g.attempts, recorded: !!g.recorded, at: Date.now() };
+    // csak az elso beadas szamit; aki mar latta a megoldast, annak ez gyakorlas
+    if (record && (g.counted === undefined ? g.attempts > 1 : !g.counted)) st.repeat = true;
     return true;
 }
 // korabban (a valtozas elott) beadott vizsgak megoldasa: egyszer lekerjuk, hogy a jegybecsles es az eredmeny latszodjon
@@ -446,28 +487,36 @@ export function AwayHtml(st) {
     return `<div class="small text-muted mt-2"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i>Vizsga közben ${st.away.n} alkalommal léptél ki az ablakból, összesen ${s < 60 ? `${s} másodpercre` : `${Math.round(s / 60)} percre`}. Az eredmény akkor mutatja a valódi tudásodat, ha közben nem használtál segítséget.</div>`;
 }
 
+export const REPEAT_HTML = `<div class="lp-help-note" role="status"><i class="fa-solid fa-rotate-left me-2"></i><div><b>Ez most gyakorlás volt.</b> Ezt a próbavizsgát már beadtad, vagy láttad a megoldását, és csak az első beadás számít. A pontodhoz és a jegybecsléshez válassz egy újat a <a href="#/exams">Próbavizsgák</a> közül.</div></div>`;
+
 function DrawResult(exam, st) {
     const r = Score(exam, st);
     const { total: PASS, min } = passRule(exam);
     const SKILL_MIN = min || PASS * 0.67;     // ha nincs keszsegenkenti minimum, csak a csik szinehez kell
     const pass = isPass(exam, r);
     const mins = st.finished ? Math.round((st.finished - st.started) / 60000) : null;
-    document.getElementById('lp_result').innerHTML = `<div class="lp-box lp-result ${pass ? 'pass' : 'fail'}">
+    document.getElementById('lp_result').innerHTML = `${st.repeat && !st.help ? REPEAT_HTML : ''}<div class="lp-box lp-result ${pass && !st.help ? 'pass' : 'fail'}">
         <div class="d-flex flex-wrap align-items-center gap-3"><div class="lp-result-big">${r.overall}%</div>
-            <div><b>${r.pending.length || r.missing.length ? 'Részeredmény' : pass ? 'Ez átmenne! 🎉' : 'Most még nem lenne meg'}</b>
+            <div><b>${st.help ? 'Érvénytelen vizsga (segítséggel készült)' : r.pending.length || r.missing.length ? 'Részeredmény' : pass ? 'Ez átmenne! 🎉' : 'Most még nem lenne meg'}</b>
             <div class="small text-muted">Tájékoztató becslés. A sikerhez kell: ${passText(exam)}.${mins != null ? ` Időd: ${mins} perc.` : ''}</div></div></div>
         <div class="lp-skillbars mt-3">${r.skills.map(([k, v]) => `<div><div class="d-flex justify-content-between small"><span>${SKILL_HU[k]}</span><b>${v}%</b></div>
             <div class="progress" style="height:8px"><div class="progress-bar ${v >= PASS ? 'bg-success' : v >= SKILL_MIN ? 'bg-warning' : 'bg-danger'}" style="width:${v}%"></div></div></div>`).join('')}</div>
         ${r.pending.length ? `<div class="lp-tip mt-3"><i class="fa-solid fa-robot me-1"></i>Még nincs értékelve: ${r.pending.map(p => esc(p.title)).join(', ')}. Görgess le, és nyomd meg az <b>Értékelés AI-val</b> gombot${store.isDemo() || !store.currentUser() ? ' (ehhez belépés és beállított AI kell)' : ''}.</div>` : ''}
         ${r.missing.length ? `<div class="lp-tip mt-3"><i class="fa-solid fa-triangle-exclamation me-1"></i>A megoldást most nem sikerült letölteni a szerverről, ezért ezek a részek még nincsenek pontozva: ${r.missing.map(p => esc(p.title)).join(', ')}. Frissítsd az oldalt később.</div>` : ''}
-        ${st.server && st.server.recorded ? `<div class="small mt-2"><i class="fa-solid fa-shield-halved text-success me-1"></i>A feleletválasztós és beírós részeket a szerver pontozta és rögzítette (${st.server.score}%${st.server.attempts > 1 ? `, ${st.server.attempts}. beadásod ennél a vizsgánál` : ''}). A tanárod ezt az eredményt látja.</div>` : ''}
+        ${st.server && st.server.recorded && !st.repeat ? `<div class="small mt-2"><i class="fa-solid fa-shield-halved text-success me-1"></i>A feleletválasztós és beírós részeket a szerver pontozta és rögzítette (${st.server.score}%). A tanárod ezt az eredményt látja.</div>` : ''}
         <div class="small text-muted mt-2">A rossz válaszokat pirossal jelöltem, mellettük a helyes megoldás. A nyelvhelyességi hibák a <a href="#/mistakes">Hibáim</a> oldalra is bekerültek.</div>${AwayHtml(st)}
     </div>`;
 }
 
-async function SaveScore(exam, st) {
-    if (!store.currentUser() || exam.id === 'x-ai') return;
-    try { await store.progressSet(exam.id, Score(exam, st).overall); } catch (e) { /* nem kritikus */ }
+// pont es eredmeny: csak az elso, segitseg nelkuli beadas utan, es egy beadasert csak egyszer jar pont
+export async function SaveScore(exam, st) {
+    if (!store.currentUser() || (exam.id === 'x-ai' && !exam.bank) || st.help) return;
+    try {
+        const again = st.scored;
+        st.scored = true;
+        if (st.repeat) await store.progressTouch(exam.id);
+        else await (again ? store.progressFix : store.progressSet)(exam.bank ? 'xb-' + exam.bank : exam.id, Score(exam, st).overall);
+    } catch (e) { /* nem kritikus */ }
 }
 
 export async function RecordMistakes(exam, st) {
@@ -509,7 +558,7 @@ async function Evaluate(exam, i, st, Save) {
             if (kind === 'mediation') break;
             try { await store.mistakeAdd({ category: mk.category, wrong: mk.wrong, correct: mk.correct, note: mk.explanation_hu }); } catch (e) { /* */ }
         }
-        try { await store.writingAdd(`${exam.id}/${p.id}`, text, r); } catch (e) { /* */ }
+        if (!st.help) try { await store.writingAdd(`${exam.id}/${p.id}`, text, r); } catch (e) { /* */ }
         box.innerHTML = EvalHtml(r);
         DrawResult(exam, st);
         SaveScore(exam, st);

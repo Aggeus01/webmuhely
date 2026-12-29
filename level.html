@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#610313">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <title>Londinium heti levél</title>
+    <link rel="icon" href="icons/icon-64.png" type="image/png" sizes="64x64">
+    <link rel="stylesheet" href="lib/bootstrap.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/londinium.css">
+</head>
+<body>
+    <!-- A heti jelentés leveleiből ide jön a címzett: itt fogadja el vagy tiltja le a leveleket (js/level.js). -->
+    <nav class="navbar navbar-dark lp-nav">
+        <div class="container-fluid"><a class="navbar-brand" href="./#/"><img src="icons/logo-96.png" alt="" width="40" height="40">Londinium</a></div>
+    </nav>
+    <main class="lp-page">
+        <div class="lp-box text-center" style="max-width:560px;margin:0 auto">
+            <h1 class="mt-2" style="font-size:26px;font-weight:700" id="title">Heti tanulási összefoglaló</h1>
+            <p id="text"></p>
+            <button class="btn btn-lp btn-lg" id="send" hidden></button>
+            <p class="mt-3 mb-0" id="result" role="status"></p>
+        </div>
+    </main>
+    <script type="module" src="js/level.js"></script>
+</body>
+</html>

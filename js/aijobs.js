@@ -19,17 +19,17 @@ const HINT = {
     page_hidden: 'Nyomd meg az Újrapróbálom gombot, és amíg dolgozik, maradj az oldalon.',
     page_left: 'Nyomd meg az Újrapróbálom gombot.',
     lost: 'Nyomd meg az Újrapróbálom gombot.',
-    not_deployed: 'Admin teendő: a Supabase-ben telepíteni kell a hyper-processor függvényt.',
-    old_function: 'Admin teendő: a Supabase-ben újra kell telepíteni a hyper-processor függvényt (Code → Deploy).',
-    jwt: 'Admin teendő: a hyper-processor függvénynél kapcsold ki a „Verify JWT” kapcsolót.',
+    not_deployed: 'Szólj az oldal fejlesztőjének.',
+    old_function: 'Szólj az oldal fejlesztőjének.',
+    jwt: 'Szólj az oldal fejlesztőjének.',
     auth: 'Lépj ki és be újra, aztán próbáld újra.',
     limit: 'Holnap folytatható, vagy az admin megemelheti a keretet (Admin → Beállítások).',
     overload: 'Átmeneti hiba: pár perc múlva próbáld újra.',
     ai_error: 'Átmeneti hiba: próbáld újra.',
     timeout: 'Próbáld újra; ha mindig ez lesz, szólj az adminnak.',
     relay: 'Átmeneti hiba: próbáld újra.',
-    key: 'Admin teendő: ellenőrizd a GEMINI_API_KEY titkot a Supabase-ben.',
-    no_table: 'Admin teendő: futtasd le a supabase/ai-kerelmek.sql-t az SQL Editorban.',
+    key: 'Szólj az oldal fejlesztőjének (hibakód: AI-4).',
+    no_table: 'Szólj az oldal fejlesztőjének (hibakód: DB-ai-kerelmek).',
     missing: 'A könyv törlődött, ezt már nem lehet folytatni.',
     stuck: 'A Folytatom gomb újraindítja.',
     bad_request: 'Ezt a kérést a szerver nem ismeri: frissítsd az oldalt; ha így marad, szólj az adminnak.',
@@ -93,7 +93,7 @@ export async function viewAiJobs(main) {
         });
         const bad = views.filter(x => x.v.state === 'failed' || x.v.state === 'lost' || x.v.state === 'stuck').length;
         const run = views.filter(x => x.v.state === 'running').length;
-        main.querySelector('#lp_jobs_sum').innerHTML = `${run ? `<span class="badge text-bg-primary me-1">${run} folyamatban</span>` : ''}${bad ? `<span class="badge text-bg-danger me-1">${bad} elakadt</span>` : ''}<span class="text-muted">${jobs.length} kérés</span>${store.jobTableMissing() ? `<div class="alert alert-warning small mt-2 mb-0">A kérések most csak ebben a böngészőben látszanak, mert a Supabase-ben még nincs meg az <b>ai_requests</b> tábla. ${isAdmin ? 'Futtasd le a <code>supabase/ai-kerelmek.sql</code> fájlt az SQL Editorban.' : 'Szólj az adminnak.'}</div>` : ''}`;
+        main.querySelector('#lp_jobs_sum').innerHTML = `${run ? `<span class="badge text-bg-primary me-1">${run} folyamatban</span>` : ''}${bad ? `<span class="badge text-bg-danger me-1">${bad} elakadt</span>` : ''}<span class="text-muted">${jobs.length} kérés</span>${store.jobTableMissing() ? `<div class="alert alert-warning small mt-2 mb-0">A kérések most csak ebben a böngészőben látszanak. ${isAdmin ? 'Szólj az oldal fejlesztőjének (hibakód: DB-ai-kerelmek).' : 'Szólj az adminnak.'}</div>` : ''}`;
         const list = onlyBad ? views.filter(x => ['failed', 'lost', 'stuck'].includes(x.v.state)) : views;
         box.innerHTML = list.length ? `<div class="list-group">${list.map(({ j, v }) => {
             const book = j.kind === 'book';

@@ -8,6 +8,7 @@ import { LEVELS, LEVEL_NAMES } from '../data/content.js';
 import { Tile } from './home.js';
 import { clickableText, showWordPop, SentenceOf } from '../wordpop.js';
 import { setAiContext, openAi } from '../ai.js';
+import { ownWords } from '../ownwords.js';
 import { phoneticHu } from '../phonetic.js';
 import { makeSentence } from '../data/sentgen.js';
 import { makeExercises, TOPIC_NAME } from '../data/gramgen.js';
@@ -86,16 +87,16 @@ export async function viewModule(main, id) {
 
 // ---------- gyakorlat blokk (nyelvtan es AI altal generalt feladatok is ezt hasznaljak) ----------
 // tipusok: choice (valasztos), fill (beiras), combine (osszefuzes), order (szavak sorba rakasa kattintassal)
-const OrderWords = (ex) => {
+export const OrderWords = (ex) => {
     const w = String((Array.isArray(ex.a) ? ex.a[0] : ex.a) || '').replace(/[.?!]+$/, '').split(/\s+/).filter(Boolean);
     if (w.length && w[0] !== 'I' && !(ex.keep || []).includes(w[0])) w[0] = w[0][0].toLowerCase() + w[0].slice(1);
     for (let i = w.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [w[i], w[j]] = [w[j], w[i]]; }
     return w;
 };
 // a kirakott mondat vegi irasjel: kerdesnel latszodjon, hogy kerdest kell kirakni
-const EndMark = (ex) => ex.end || (String(Array.isArray(ex.a) ? ex.a[0] : ex.a).match(/[.?!](?=$)/) || [/\?$/.test(ex.q) ? '?' : '.'])[0];
+export const EndMark = (ex) => ex.end || (String(Array.isArray(ex.a) ? ex.a[0] : ex.a).match(/[.?!](?=$)/) || [/\?$/.test(ex.q) ? '?' : '.'])[0];
 // a feladat szovegeben kiemelt mondatfajta
-const MarkForm = (q) => esc(q).replace(/(^|[\s,(])(kérdő|tagadó|kijelentő)(?=$|[\s,.:)])/i, '$1<b class="lp-form">$2</b>');
+export const MarkForm = (q) => esc(q).replace(/(^|[\s,(])(kérdő|tagadó|kijelentő)(?=$|[\s,.:)])/i, '$1<b class="lp-form">$2</b>');
 export function ExerciseHtml(ex, i, num) {
     const n = typeof num === 'number' ? num : i + 1;
     const input = ex.type === 'choice'
@@ -129,7 +130,7 @@ export function OrderClicks(root) {
     });
 }
 
-function CheckOne(ex, val) {
+export function CheckOne(ex, val) {
     if (ex.type === 'choice') return val === ex.a;
     const answers = Array.isArray(ex.a) ? ex.a : [ex.a];
     if (ex.type === 'combine') return answers.some(a => norm(a).replace(/,/g, '') === norm(val).replace(/,/g, ''));
@@ -377,6 +378,7 @@ function Writing(main, m, head) {
         localStorage.setItem(key, ta.value);
     };
     ta.addEventListener('input', Wc);
+    ownWords(ta);
     Wc();
     const Insert = (txt) => {
         const s = ta.selectionStart ?? ta.value.length;
@@ -420,7 +422,7 @@ async function CheckText(m, text, kind) {
     const fb = document.getElementById('lp_feedback');
     if (wordCount(text) < 3) { fb.innerHTML = '<div class="text-danger small">Írj egy kicsit többet.</div>'; return; }
     if (store.isDemo()) {
-        fb.innerHTML = `<div class="lp-tip">Bemutató módban nincs AI-javítás. Szószám: ${wordCount(text)}. A valódi ellenőrzéshez állítsd be a Supabase-t (README).</div>`;
+        fb.innerHTML = `<div class="lp-tip">Bemutató módban nincs AI-javítás. Szószám: ${wordCount(text)}.</div>`;
         await store.writingAdd(m.id, text, null);
         await store.progressSet(m.id, 50);
         return;

@@ -1,0 +1,49 @@
+/* 5 perces kor (js/views/quick.js) es a kezdolapi kartyaja. A teljes kepernyos keret a leckeke (.lp-ls, app.css). */
+.lp-qk-home { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; }
+.lp-qk-home > i { font-size: 24px; color: var(--red); }
+.lp-qk-home > span { flex: 1 1 200px; }
+.lp-qk-home b, .lp-qk-home small { display: block; }
+.lp-qk-home b { font-size: 18px; line-height: 1.25; }
+.lp-qk-home small { font-size: 14px; color: var(--muted); }
+.lp-qk-home .btn { min-height: 44px; min-width: 96px; display: inline-grid; place-items: center; }
+@media (max-width: 575px) { .lp-qk-home > span { flex-basis: calc(100% - 60px); } .lp-qk-home .btn { flex: 1; } }
+
+.lp-qk { max-width: 760px; }
+.lp-qk-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+.lp-qk-pick .btn { padding: 22px 12px; border-radius: 12px; display: grid; gap: 4px; }
+.lp-qk-pick b { font-size: 28px; line-height: 1.1; }
+.lp-qk-pick small { font-size: 14px; font-weight: 400; }
+.lp-qk-next { list-style: none; margin: 0; padding: 0; }
+.lp-qk-next li { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.lp-qk-next li + li { border-top: 1px solid var(--line); }
+.lp-qk-next i { width: 26px; text-align: center; color: var(--red); }
+.lp-qk-next span { flex: 1; }
+.lp-qk-next .lp-level { flex: none; }
+.lp-qk-next small { display: block; color: var(--muted); }
+
+.lp-qk-bar { flex: 1; height: 10px; border-radius: 5px; background: #d5cdbd; overflow: hidden; }
+.lp-qk-bar i { display: block; height: 100%; background: var(--red); transition: width .25s; }
+.lp-qk-left { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.lp-qk-play .lp-ls-body h2.lp-qk-q { font-size: clamp(20px, 3.4vw, 26px); line-height: 1.3; }
+.lp-qk-play .lp-ls-body .lp-qk-over { font-size: 15px; font-weight: 700; color: var(--red-dark); margin-bottom: 6px; }
+.lp-qk-emoji { font-size: 64px; line-height: 1.2; }
+.lp-qk-play .lp-ls-body .lp-qk-hu { font-size: 24px; font-weight: 700; margin-top: 10px; }
+.lp-qk-play .lp-ls-body .lp-qk-ex { margin-top: 10px; }
+.lp-qk-say { border: 0; background: none; color: var(--red); min-width: 44px; min-height: 44px; font-size: 20px; }
+.lp-qk-board { font-size: 22px !important; font-weight: 700; }
+.lp-qk-board em { font-style: normal; color: var(--red-dark); }
+.lp-qk-rule + .lp-qk-rule { margin-top: 26px; }
+.lp-qk-crib { margin: 26px auto 0; width: 100%; max-width: 560px; text-align: left; background: #fffdf3; border-radius: 16px; padding: 12px 18px; }
+.lp-qk-crib summary { font-weight: 700; min-height: 28px; }
+.lp-qk-play .lp-ls-ans.long { max-width: 620px; }
+.lp-qk-play .lp-ls-ans.long button { font-size: 17px; }
+.lp-qk-end { align-self: end; font-size: 26px; line-height: 1.6; }
+.lp-qk-in { max-width: 420px; margin: 18px auto 0; min-height: 52px; font-size: 20px; text-align: center; }
+.lp-qk-why { width: 100%; max-width: 560px; margin: 18px auto 0; padding: 12px 16px; border-radius: 14px; background: #fffdf3; border: 1px solid #e0d7c6; font-size: 17px; }
+.lp-qk-end-grid { display: grid; gap: 12px; width: 100%; max-width: 560px; margin: 18px auto; text-align: left; }
+.lp-qk-end-grid section { background: #fffdf3; border-radius: 14px; padding: 14px 16px; }
+.lp-qk-end-grid h3 { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+.lp-ls-body .lp-qk-end-grid p { font-size: 16px; margin: 4px 0 0; }
+#lp_qk_more { color: var(--red); justify-self: center; }
+.lp-qk-end-grid ul { margin: 0; padding: 0; list-style: none; }
+.lp-qk-end-grid li { padding: 3px 0; }

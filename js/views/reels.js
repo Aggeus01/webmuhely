@@ -41,7 +41,9 @@ function SceneHtml(props) {
 
 let unlocked = false; // a bongeszo csak felhasznaloi erintes utan enged hangot
 
+let opened = 0;
 export async function viewReels(main, startId) {
+    const mine = ++opened;
     setAiContext('Reels: rövid tanító videók');
     const user = store.currentUser();
     await voicesReady();
@@ -52,6 +54,8 @@ export async function viewReels(main, startId) {
     // a tanarok altal irt reelek a kozos bankbol (jovahagyott, vagy a sajat)
     let ALL = REELS;
     try { ALL = [...REELS, ...(await store.contentListFull('reel', 200)).filter(c => c.status === 'approved' || c.created_by === user.id).map(reelFromItem)]; } catch (e) { /* nincs bank */ }
+    // betoltes kozben elleptek innen (vagy ujra megnyitottak): ne irjuk felul az uj oldalt, es ne tiltsuk le a gorgetest
+    if (mine !== opened || !/^#\/reels/.test(location.hash)) return;
 
     function List() {
         const ul = levelIndex(user.level);

@@ -14,7 +14,7 @@ function LoadFont() {
     fontAsked = true;
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap';
+    l.href = 'lib/caveat.css';
     document.head.appendChild(l);
 }
 
@@ -117,7 +117,7 @@ function Scene(id, stage) {
           </g>
           <g class="lp-tch-book"><g transform="rotate(-6)"><rect x="-3" y="-19" width="18" height="25" rx="1.5" fill="#e9a23b"/><rect x="13" y="-18" width="2.6" height="23" fill="#fbf3df"/><rect x="0" y="-14" width="10" height="2" rx="1" fill="#fff3d6" opacity=".8"/></g></g>
           <g class="lp-tch-arm2"><path class="upo" d="" stroke="${JK3}" stroke-width="12" stroke-linecap="round" fill="none"/><path class="loo" d="" stroke="${JK3}" stroke-width="11" stroke-linecap="round" fill="none"/><path class="up" d="" stroke="${JK2}" stroke-width="10" stroke-linecap="round" fill="none"/><path class="lo" d="" stroke="${JK2}" stroke-width="9" stroke-linecap="round" fill="none"/><g class="hd"><g transform="scale(-1 1)">${HANDS}</g></g></g>
-          <path class="lp-tch-stick" d="" stroke="#e8c78f" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path class="lp-tch-stick" d="" stroke="${stage ? '#8a5a2b' : '#e8c78f'}" stroke-width="2" stroke-linecap="round" fill="none"/>
           <g class="lp-tch-arm"><path class="upo" d="" stroke="${JK3}" stroke-width="12" stroke-linecap="round" fill="none"/><path class="loo" d="" stroke="${JK3}" stroke-width="11" stroke-linecap="round" fill="none"/><path class="up" d="" stroke="${JK}" stroke-width="10" stroke-linecap="round" fill="none"/><path class="lo" d="" stroke="${JK}" stroke-width="9" stroke-linecap="round" fill="none"/><g class="hd">${HANDS}</g></g>
         </g>
       </g>

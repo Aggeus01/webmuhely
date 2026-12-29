@@ -3,17 +3,18 @@
 Mobilbarát angoltanuló oldal A1-től C1-ig, magyar tanulóknak, a nulláról a nyelvvizsgáig.
 
 - **Nyelvtan magyarul**: 26 lecke a szórendtől az inverzióig, azonnali ellenőrzéssel, mondatépítő (összefűzős) gyakorlással.
-- **Olvasás**: minden szóra rá lehet koppintani: jelentés, magyaros kiejtés (pl. *you = JÚ*), felolvasás, „Szószedetbe” és „Emlékeztess” gomb. A „Mit jelent?” gombbal bármelyik oldalon, feladatok válaszgombjain is lekérhető és elmenthető egy szó.
+- **Olvasás**: minden szóra rá lehet koppintani: jelentés, magyaros kiejtés (pl. *you = JÚ*), felolvasás, „Szószedetbe” és „Emlékeztess” gomb. A lebegő segítő gomb „Mit jelent?” pontjával bármelyik oldalon, feladatok válaszgombjain is lekérhető és elmenthető egy szó.
 - **Saját szószedet és ismétlés**: időzített ismétlés (1, 3, 7, 14, 30 nap), gyakorlás leírással, kimondással (mikrofon) és mondatalkotással.
 - **Kifejezések** (#/phrases, #/phrasal, #/base): áttekintő táblák kis fülekkel: fordulatok, szólások, szókapcsolatok, phrasal verbs és sokjelentésű igék magyar magyarázattal, életszerű mondattal, saját gyűjteménnyel és gyakorlással.
 - **Írás és beszéd**: levélíró hasznos fordulatokkal, az AI kijavítja és magyarul elmagyarázza a hibákat, az elírt szavakat a szószedetbe teszi.
+- **5 perces kör** (#/quick, közvetlen indítás: #/quick/5 és #/quick/10): akinek csak pár perce van, pár új szót és egy rövid nyelvtani részt kap, minden válasz után magyarázattal. A válaszok a nyelvtani leckék haladásába is beszámítanak.
 - **Hibafigyelő**: a rossz válaszok témánként gyűlnek (to/for, névelő, igeidő…), ezekből célzott gyakorlást lehet kérni.
 - **Szerepkörök**: admin (felhasználók, szerepek), tanár (diákok, modulok kiosztása, haladás, hibák, írások), diák (a szintjéig mindent lát + a kiosztottakat, vagy csak a kiosztottakat).
 - **Csak nálunk** (#/plus): AI szóbeli vizsgáztató hanggal vizsgánként (kedves/szigorú/siető), vizsganap-szimulátor szigorú idővel és hivatalos szempontú AI-javítással, „Mi lesz a jegyem?” becslés, személyes hibaprofil napi 10 perces gyakorlóval, magyar-angol tükörmondatok és Hunglish-szűrő, kiejtésjavító mikrofonnal, élő párbaj ranglistával (Supabase Realtime, `supabase/parbaj.sql`), szóbeli puska rólad, fordított óra.
 - **AI segítő** minden oldalon (jobb alsó gomb), tudja, mit nézel éppen.
 - Telefonra telepíthető (PWA), napi emlékeztető értesítéssel (saját időpont, bármikor kikapcsolható).
 
-A kinézet a PLM portál stílusát követi (sötét fejléc, piros kiemelés, csempék, lebegő AI gomb).
+A kinézet a PLM portál stílusát követi (sötét fejléc, piros kiemelés, csempék, lebegő, áthúzható és elrejthető segítő gomb).
 
 ## 1. Kipróbálás azonnal (bemutató mód)
 
@@ -29,8 +30,12 @@ Saját gépen: a mappában `python3 -m http.server 8000`, majd `http://localhost
 2. *SQL Editor → New query*: másold be a [`supabase/schema.sql`](supabase/schema.sql) teljes tartalmát, és futtasd (*Run*). Újra futtatható.
 3. *Authentication → URL Configuration*: a *Site URL* és a *Redirect URLs* is legyen a GitHub Pages címed (pl. `https://aggeus01.github.io/webmuhely/`). Ide irányít vissza a megerősítő és a jelszó-visszaállító levél linkje.
    *Authentication → Sign In / Providers → Email*: a *Confirm email* legyen bekapcsolva (alapból az), így csak megerősített e-mail címmel lehet belépni.
-   *Authentication → Emails*: a *Confirm signup* és a *Reset Password* sablonhoz bemásolhatod a magyar leveleket a [`supabase/email-templates`](supabase/email-templates) mappából.
-   A Supabase saját levélküldője óránként csak néhány levelet enged (tesztelésre jó). Éles használatra a *Project Settings → Authentication → SMTP Settings* alatt adj meg saját levélküldőt (pl. Brevo vagy Resend ingyenes csomagja).
+   *Levélküldő (kötelező):* a Supabase saját levélküldője csak a projekt csapattagjainak kézbesít, óránként 2 levelet, „Supabase Auth” feladónévvel, és ingyenes csomagban a sablonok sem szerkeszthetők vele. Ezért az *Authentication → Emails → SMTP Settings* alatt kapcsold be az *Enable custom SMTP*-t:
+   - *Sender name*: `Londinium` (ezt látja a címzett feladóként), *Sender email*: a küldő cím.
+   - Saját domain nélkül, Gmail-fiókkal: *Host* `smtp.gmail.com`, *Port* `465`, *Username* a Gmail-cím, *Password* egy Google alkalmazásjelszó (nem a fiók jelszava). A *Sender email* ugyanez a Gmail-cím legyen.
+   - Saját domainnel: Brevo (`smtp-relay.brevo.com`, `587`) a Brevóban hitelesített domainnel.
+
+   *Levélsablonok:* az *Authentication → Emails → Templates* alatt a *Confirm signup* és a *Reset password* sablonhoz másold be a [`supabase/email-templates`](supabase/email-templates) mappa két fájljának teljes tartalmát; a tárgy a fájlok elején áll. A levelek képei az `img/email` mappából, az élő oldalról töltődnek be: ezeket a fájlokat ne nevezd át és ne töröld, mert a már elküldött levelekből is eltűnnének. A levélben lévő app-link az `app.html` oldalra visz; ha az app nyilvános lesz, elég azt átírni. Ha az oldal címe megváltozik, a sablonokban is cseréld le.
 4. *Project Settings → API*: másold ki a *Project URL*-t és az *anon public* kulcsot a `js/config.js`-be:
    ```js
    SUPABASE_URL: 'https://xxxx.supabase.co',
@@ -67,6 +72,9 @@ js/phonetic.js        angol szó -> magyaros kiejtés (szótár + szabályok, "k
 js/wordpop.js         felugró szókártya (jelentés, kiejtés, felolvasás, szószedetbe)
 js/ai.js              AI segítő panel
 js/srs.js             időzített ismétlés
+js/quickround.js      az 5 és 10 perces kör összeállítása; a képernyői: js/views/quick.js
+js/placement.js       szintfelmérés eredménye a profilhoz kötve, haladás a szinten; placementtest.js: kérdésválasztás és szintszámítás, placementai.js: AI-értékelés
+js/views/support.js    beérkezett kérések megválaszolása; js/data/help.js: az ügyfélszolgálat tudástára
 js/data/              tananyag: nyelvtan, olvasmányok, írás, beszéd, szintfelmérő, alapszótár
 js/views/             oldalak: kezdőlap, tananyag, szószedet, hibák, tanári, admin
 supabase/schema.sql   adatbázis + jogosultságok
@@ -87,7 +95,7 @@ Felolvasás minden modern böngészőben működik. A beszédfelismerés (kimond
 
 A Heti jelentés oldal alján megadható e-mail címekre minden héten automatikus összefoglaló megy. Beállítás egyszer:
 
-1. **SQL:** a Supabase SQL Editorban futtasd le a `supabase/heti-email.sql` fájlt.
+1. **SQL:** a Supabase SQL Editorban futtasd le a `supabase/heti-email.sql`, utána a `supabase/vedelem.sql` fájlt. Levelet csak az kap, aki a neki küldött felkérő levélben (`level.html`) elfogadta.
 2. **Brevo (ingyenes, napi 300 levél):** regisztrálj a brevo.com-on, a *Senders* résznél hitelesítsd a feladó címet (megerősítő levél jön rá), majd az *SMTP & API* résznél készíts egy API-kulcsot.
 3. **Titkok** (Supabase > Edge Functions > Secrets): `BREVO_API_KEY` (a Brevo kulcs), `REPORT_FROM` (a hitelesített feladó cím), `CRON_SECRET` (egy hosszú, tetszőleges jelszó), `SITE_URL` (`https://aggeus01.github.io/webmuhely/`).
 4. **Függvény:** Edge Functions > Deploy a new function > Via Editor, a neve legyen `weekly-report`, a tartalma a `supabase/functions/weekly-report/index.ts`. A beállításoknál a *Verify JWT* kapcsolót kapcsold KI (a függvény maga ellenőrzi a bejelentkezést, és a leiratkozó linknek is működnie kell).
@@ -97,13 +105,30 @@ A „Küldés most (próba)” gombbal azonnal kipróbálható.
 
 ## Napi emlékeztető a telefonra
 
-Az Android app az első megnyitáskor egyszer megkérdezi az engedélyt, és elfogadás után az emlékeztető magától bekapcsol (18:00). Böngészőben a tanuló a kezdőlapon vagy a Beállításokban kapcsolja be. Az időpont átállítható, és bármikor kikapcsolható. Minden nap egy rövid, személyes értesítést kap (hány szó esedékes, hány nap van a vizsgáig, hány napos a sorozata), koppintásra pedig a „Ma ezt csináld” feladat nyílik meg. Aki aznap már gyakorolt, annak nem szól.
+Az Android app az első megnyitáskor egyszer megkérdezi az engedélyt, és elfogadás után az emlékeztető magától bekapcsol (18:00). Böngészőben a tanuló a kezdőlapon vagy a Beállításokban kapcsolja be. Az időpont átállítható, és bármikor kikapcsolható. Minden nap egy rövid, személyes értesítést kap (mit csinált meg legutóbb, mi van hátra, hány % kell még az alap- vagy középfokig, hány nap van a vizsgáig), koppintásra pedig a „Ma ezt csináld” feladat nyílik meg. Aki aznap már gyakorolt, annak nem szól.
 
 Egyszeri beállítás (titkot nem kell felvenni):
 1. SQL Editor: futtasd le a `supabase/emlekezteto.sql` fájlt.
 2. Edge Functions → Deploy a new function → Via Editor: a neve legyen `emlekezteto`, a tartalma a `supabase/functions/emlekezteto/index.ts`. A *Verify JWT* kapcsolót kapcsold KI.
 
+Az üzeneteket az oldal egy hónapra előre megírja (`js/encourage.js`), és a `user_state` táblában hagyja (`supabase/folytatas.sql`); a szerver onnan küldi, az önálló app a telefonon tárolja.
+
 Legfeljebb 5 perc múlva magától elindul, és a kezdőlapon megjelenik az ajánlat. A Beállításokban a „Próba most” gomb azonnal küld egy értesítést.
+
+## Ügyfélszolgálat: azonnali AI-válasz és levelek
+
+Ha valaki a Kapcsolat oldalon vagy a fórumban ír, az `ugyfelszolgalat` függvény azonnal elindul. Ha a tudástárban (`js/data/help.js`, `js/data/pages.js`, és a kezelők által jóváhagyott válaszok) van rá megoldás, az AI válaszol, különben a kérés a *Beérkezett kérések* oldalra (#/support) kerül. A beküldő visszaigazoló levelet kap, a kezelők és a küldő fiók postaládája (`MAIL_USER`) értesítést, és a kézi válasz is megy levélben. Fórumválaszról témánként óránként legfeljebb egy levél megy.
+
+Egyszeri beállítás:
+1. SQL Editor: futtasd le sorban a `supabase/kapcsolat.sql`, `supabase/forum.sql`, `supabase/ugyfelszolgalat.sql` fájlt.
+2. Edge Functions → Deploy a new function → Via Editor: a neve legyen `ugyfelszolgalat`, a tartalma a `supabase/functions/ugyfelszolgalat/index.ts`. A *Verify JWT* kapcsolót kapcsold KI.
+3. Edge Functions → Secrets: `MAIL_USER` (a küldő Gmail-cím) és `MAIL_PASS` (alkalmazásjelszó, ugyanaz, mint az SMTP-beállításnál).
+
+Hibakódok a Beérkezett kérések oldalon: `DB-ugyfelszolgalat` (az SQL hiányzik), `UGYF-1` (a függvény még nem futott), `MAIL-1` (nincs MAIL_USER/MAIL_PASS), `MAIL-2` (a küldés hibázik, az oka: `support_config.mail_error`), `MAIL-3` (a Gmail nem fogadja el a `MAIL_PASS` jelszót). A kimaradt levelek a javítás után maguktól elmennek, ha 2 napnál nem régebbiek.
+
+Csatolmányok: a kéréshez és a válaszokhoz kép (újrakódolva, legfeljebb 2000 képpont), PDF, Word- és szövegfájl csatolható (`js/attach.js`), egyszerre 5, egyenként 10 MB-ig. A `bejelentes` zárt tárhelyre kerülnek, csak a kérdező és a kezelők nyithatják meg. A képet és a PDF-et az AI is látja. A gazdátlan fájlokat a függvény naponta törli.
+
+Minden kérés és fórumtéma sorszámot kap (`ticket_no`), ez az oldalon és a levelekben `LON-1001` alakban látszik.
 
 ## AI-kérések állapota, szerveren futó könyvírás
 
@@ -112,7 +137,7 @@ Minden AI-kérés (könyvírás, levél- és esszépontozás, AI tanár, olvasm�
 Az AI-könyv a **szerveren** készül fejezetről fejezetre: a böngésző bezárása vagy a telefon lezárása után is halad. Átmeneti AI-hibánál magától újrapróbálja (15, 30, 45, 60 mp múlva), utána leírja az okát.
 
 Egyszeri beállítás:
-1. SQL Editor: futtasd le a `supabase/ai-kerelmek.sql` fájlt (az `ai_requests` táblát hozza létre).
+1. SQL Editor: futtasd le a `supabase/ai-kerelmek.sql` fájlt (az `ai_requests` táblát hozza létre), utána a `supabase/vedelem.sql`-t (a keretek pontos könyvelése).
 2. Edge Functions → **hyper-processor**: másold be a `supabase/functions/ai/index.ts` új kódját, és telepítsd újra.
 3. Ajánlott biztonsági háló: Integrations → Cron → Create job: név `linguaport-jobs`, ütemezés `*/3 * * * *`, típus *Supabase Edge Function*, függvény `hyper-processor`, metódus POST, fejléc `x-cron-secret: <a CRON_SECRET értéke>`, törzs `{"task":"jobs"}`. Ez 3 percenként újraindítja az esetleg megakadt könyvírást (AI-t nem hív, ha nincs elakadt munka).
 
@@ -144,6 +169,12 @@ A Szófutár (`#/runner`) külön lap a `szofutar/` mappában. Szólistája a sz
 
 Új játék bekötése: két `lp:game` esemény (leírás: `js/cup.js`) és egy sor a `cup_game_rule` függvényben.
 
+## Fórum
+
+`#/forum`: a belépett tanulók témát nyithatnak (hiba, ötlet, kérdés, egyéb), és egymásnak válaszolhatnak. Becenévvel írnak, ugyanazzal, mint a bajnokságban; a teljes nevet csak az admin látja. Az admin bármit törölhet, állapotot állíthat (nyitott, dolgozunk rajta, kész), és a „Jelentett” fülön látja, mit jelentettek. Kitiltás: Admin → Beállítások → egyéni beállítás, *Fórum* kikapcsolva (a szerver is ellenőrzi).
+
+Egyszeri beállítás, SQL Editor: `supabase/forum.sql` (a `bajnoksag.sql` után). A weboldal és az app ugyanazokat a `forum_*` függvényeket hívja.
+
 ## Próbavizsgák: a helyes válaszok a szerveren
 
 A próbavizsgák (#/exam/…, vizsganap-szimulátor) helyes válaszai **nincsenek** a weboldal kódjában, így a böngésző fejlesztői eszközével (Inspector) sem lehet megnézni őket. Beadáskor a Supabase `grade_exam` függvénye pontoz, rögzíti az eredményt (`exam_results`), és csak ekkor küldi vissza a megoldást. A tanár a házi feladatoknál ezt a szerveren rögzített pontszámot is látja (első beadás, beadások száma).
@@ -160,15 +191,51 @@ A vizsgagyakorló rövid feladatai, a nyelvtani és szókincs gyakorlók és az 
 
 ## Automatikus éjszakai tartalomgyártás
 
-Az Admin → Beállítások → *Automatikus tartalomgyártás* résznél kapcsolható be. Ott állítható, hány olvasmány, hallás-, vizsga- és levélfeladat készüljön naponta, milyen szinteken, és hány naponta jöjjön egy új könyv. Az anyagok rögtön jóváhagyva kerülnek a közös bankba. A havi AI-plafon 85%-a felett a gyártás leáll.
+Az Admin → Beállítások → *Automatikus tartalomgyártás* résznél kapcsolható be. Ott pipálható be, miből mennyi készüljön (olvasmány, hallás, nyelvtan, szavak, levél, vizsgafeladat, teljes próbavizsga, könyv) és milyen szinteken. Oda készül új, ahol a tanulóknak a legkevesebb megoldatlan feladat maradt. A megoldásokat egy második AI-hívás a kulcs nélkül is kiszámolja; ami nem egyezik, kimarad. Ami átment, rögtön jóváhagyva kerül a közös bankba. A havi AI-plafon 85%-a felett, vagy napi 12 sikertelen próbálkozás után a gyártás leáll.
+
+A próbavizsga részenként készül, a szerkezetét egy meglévő próbavizsga adja (az oldalról tölti le, ezért költözés után a `SITE_URL` titokba az új cím kell). A kulcsa csak az `exam_keys` táblába kerül. Rossz próbavizsgát az admin a Közös feladatbank → Próbavizsgák alatt utasíthat el.
 
 Egyszeri beállítás:
+0. SQL Editor: futtasd le a `supabase/ejszakai-gyartas.sql` fájlt.
 1. Edge Functions → **hyper-processor**: másold be a `supabase/functions/ai/index.ts` új kódját, és telepítsd újra.
 2. Edge Functions → Secrets: kell egy `CRON_SECRET` (hosszú, tetszőleges jelszó; a heti e-mailhez felvett is jó).
 3. Integrations → Cron → Create job: név `linguaport-autogen`, ütemezés `*/5 0-4 * * *` (UTC), típus *Supabase Edge Function*, függvény `hyper-processor`, metódus POST, fejléc `x-cron-secret: <a CRON_SECRET értéke>`, törzs `{}`.
 
-Minden hívás egy lépést tesz: egy anyagot, egy könyvtervet vagy egy könyvfejezetet. A költség az admin AI-használatánál látszik, „Automatikus: …” néven.
+Minden hívás egy lépést tesz: egy anyagot, egy könyvtervet vagy egy könyvfejezetet. A költség az admin AI-használatánál látszik, „Automatikus: …” néven. Az időzítés UTC, azaz magyar idő szerint télen 1 és 6 óra között fut, egy éjszaka kb. 60 lépés.
+
+## Hibakódok az oldalon
+
+Az oldal nem ír ki technikai teendőt, csak egy hibakódot. Jelentésük a fejlesztőnek:
+
+| Kód | Teendő |
+|---|---|
+| AI-1 | A `hyper-processor` Edge Function nincs telepítve, vagy más a neve (`js/config.js` → `AI_FUNCTION`). |
+| AI-2 | A `hyper-processor` régi változata fut: a `supabase/functions/ai/index.ts` kódját újra kell telepíteni. |
+| AI-3 | A `hyper-processor` függvénynél ki kell kapcsolni a „Verify JWT” kapcsolót. |
+| AI-4 | A `GEMINI_API_KEY` titok hiányzik vagy hibás. |
+| DB-*név* | A `supabase/<név>.sql` fájlt le kell futtatni az SQL Editorban. |
 
 ## Előfizetési csomagok
 
 Admin → Beállítások → *Előfizetési csomagok*. A csomagok menüpontokat kapcsolnak ki és AI-kereteket adnak. Felhasználónként hozzárendelhetők, akinek nincs, az az alapértelmezett csomagban van. Előtte futtasd le a `supabase/csomagok.sql` fájlt. Fizetés még nincs.
+
+## Folytatás másik készüléken
+
+Ami korábban csak a böngészőben volt meg (a nyelvtani lecke állása, a könyv oldala, a szókártyák ismétlési ideje, a félbehagyott próbavizsga, a piszkozatok), azt a `js/sync.js` a közös adatbázisba is felteszi, így a gépen elkezdett tanulás a telefonon ugyanott folytatható, és fordítva.
+
+Egyszeri beállítás: SQL Editor → futtasd le a `supabase/folytatas.sql` fájlt. Enélkül minden a régi módon, készülékenként külön marad.
+
+Új képernyőnél, amely a `localStorage`-ba ment folytatható állapotot, a kulcsot fel kell venni a `js/sync.js` `KULCS` listájába.
+
+## Android app (`mobil/`)
+
+Önálló app saját felülettel; a tananyag és az adatbázis közös a weboldallal. A felület a `mobil/www`, az Androidos rész a `mobil/android` mappában van. A tananyag az app csomagjába kerül, ezért az új tartalom az appban új kiadással jelenik meg.
+
+```
+cd mobil && npm install
+node build.mjs --demo          # böngészőben kipróbálható változat: mobil/kesz-demo
+node build.mjs                 # a valódi felület az Android projektbe
+cd android && gradle assembleRelease bundleRelease
+```
+
+Az aláíró kulcs soha nem kerül a repóba: a helyét és a jelszavát a `LON_KULCS` környezeti változóban megadott fájl tartalmazza (`fajl`, `tarjelszo`, `nev`, `kulcsjelszo` sorok). Új kiadásnál a `mobil/android/app/build.gradle` `versionCode` értékét növelni kell. Ha a Playen újabb verzió van a telepítettnél, az app a kezdőképernyőn szól, és egy gombbal frissíthető (`Frissites.java`); ez csak a Playről telepített appban működik.

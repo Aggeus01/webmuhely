@@ -8,6 +8,7 @@ import { setAiContext } from '../ai.js';
 import { say, stopVoice } from '../voice.js';
 import { canDictate, startDictation, alignWords } from '../mic.js';
 import { logActivity } from '../activity.js';
+import '../pagebuttons.js';
 
 const KEY = 'lp_selfpack';
 const FAMILIES = ['LanguageCert', 'ECL', 'Origó', 'BME', 'Cambridge'];
@@ -75,7 +76,7 @@ function Practice(main, d) {
         <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mb-2"><div class="lp-section-title mb-0 me-auto"><i class="fa-solid fa-id-card"></i>A szóbeli puskám</div>
             <span class="small text-muted">${esc(d.exam)} ${levelBadge(d.level)} · ${known}/${d.answers.length} fejből megy</span>
             <button class="btn btn-sm btn-light" id="lp_sp_edit"><i class="fa-solid fa-pen me-1"></i>Adataim módosítása</button>
-            <button class="btn btn-sm btn-light" onclick="window.print()"><i class="fa-solid fa-print me-1"></i>Nyomtatás</button></div>
+            <button class="btn btn-sm btn-light" data-page="print"><i class="fa-solid fa-print me-1"></i>Nyomtatás</button></div>
         <div class="lp-tip">Minden kártyán: <b>1.</b> hallgasd meg, <b>2.</b> olvasd fel hangosan a mikrofonba, <b>3.</b> nyomd a „Fejből” gombot: egyre több szó tűnik el, amíg az egészet fejből mondod. Ha háromszor 85% fölött sikerül fejből, a válasz „megy”.</div>
         ${d.answers.map((a, i) => `<div class="lp-box lp-sp-card ${d.learned[i] >= 3 ? 'done' : ''}" data-i="${i}">
             <div class="d-flex align-items-center gap-2 mb-1"><span class="badge text-bg-light">${esc(a.topic_hu)}</span><b class="me-auto">${esc(a.question)}</b>${d.learned[i] >= 3 ? '<span class="badge text-bg-success">megy ✓</span>' : ''}</div>

@@ -54,7 +54,7 @@ export async function viewDuel(main, arg) {
     main.innerHTML = `<div class="lp-page"><div style="max-width:900px;margin:0 auto">
         <a href="#/plus" class="small"><i class="fa-solid fa-arrow-left me-1"></i>Csak nálunk</a>
         <div class="lp-section-title mt-2"><i class="fa-solid fa-bolt"></i>Élő párbaj</div>
-        <p class="text-muted">Két diák élőben, ugyanazon a feladatsoron: ${N_Q} kérdés (tipikus magyar hibák, rendhagyó igék), kérdésenként ${Q_SECONDS} mp. A helyes válasz 100 pont, a gyorsaság +50-ig. Látod, ahogy az ellenfeled válaszol! Meccs közben az AI segítő és a szókártya nem elérhető.</p>
+        <p class="text-muted">Két diák élőben, ugyanazon a feladatsoron: ${N_Q} kérdés (tipikus magyar hibák, rendhagyó igék), kérdésenként ${Q_SECONDS} mp. A helyes válasz 100 pont, a gyorsaság +50-ig. Látod, ahogy az ellenfeled válaszol! Meccs közben az AI segítő és a szókártya nem elérhető, és aki kilép, az veszít.</p>
         <div class="row g-3">
             <div class="col-lg-6"><div class="lp-box h-100 mb-0">
                 <div class="mb-2"><label class="form-label small mb-1">Beceneved (ez látszik a ranglistán)</label><input class="form-control" id="lp_du_nick" maxlength="20" value="${esc(nick)}"></div>
@@ -147,14 +147,14 @@ function Room(main, o) {
             const seed = o.seed || Math.floor(Math.random() * 1e9);
             const at = Date.now() + 3500;
             ch.send({ type: 'broadcast', event: 'start', payload: { seed, level: o.level, at, hostName: o.me } });
-            Play(main, { seed, level: o.level, me: o.me, opp: oppName, ch, at, leave });
+            Play(main, { seed, level: o.level, me: o.me, opp: oppName, ch, at, leave, match: `${o.room}-${seed}` });
         } else {
             const el = document.getElementById('lp_du_room'); if (el) el.innerHTML = `Megvan az ellenfél: <b>${esc(oppName)}</b>. Mindjárt indul…`;
         }
     });
     ch.on('broadcast', { event: 'start' }, ({ payload }) => {
         if (started) return; started = true;
-        Play(main, { seed: payload.seed, level: payload.level, me: o.me, opp: payload.hostName || oppName || 'Ellenfél', ch, at: payload.at, leave });
+        Play(main, { seed: payload.seed, level: payload.level, me: o.me, opp: payload.hostName || oppName || 'Ellenfél', ch, at: payload.at, leave, match: `${o.room}-${payload.seed}` });
     });
     ch.subscribe(s => { if (s === 'SUBSCRIBED') ch.track({ uid: user.id, name: o.me, ts: Date.now() }); else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT') { const el = document.getElementById('lp_du_room'); if (el) el.innerHTML = '<span class="text-danger">Nem sikerült csatlakozni az élő szerverhez. Próbáld újra.</span>'; } });
 }
@@ -168,6 +168,8 @@ function Play(main, g) {
     // verseny: az AI segito es a szokartya a meccs vegeig pihen, akkor is, ha valaki nincs benne a bajnoksagban
     fairStart();
     gameEvent('duel', 'start');
+    // null: a szerveren meg a regi ranglista van
+    const reported = g.match ? store.duelReport('duel_start', { p_match: g.match, p_level: g.level, p_name: g.me }).catch(() => false) : Promise.resolve(false);
     main.innerHTML = `<div class="lp-page"><div style="max-width:760px;margin:0 auto">
         <div class="lp-du-score"><div class="me"><small>${esc(g.me)}</small><b id="lp_du_mp">0</b></div><div class="vs">VS</div><div class="op"><small>${esc(g.opp)}</small><b id="lp_du_op">0</b></div></div>
         <div class="lp-du-track" id="lp_du_track"></div>
@@ -227,7 +229,11 @@ function Play(main, g) {
         gameEvent('duel', 'end', right / set.length * 100);
         fairEnd();
         if (g.ch && g.leave) setTimeout(g.leave, 1500);
-        if (!g.bot && !store.isDemo()) { try { await store.duelSave({ name: g.me, opponent: String(g.opp).slice(0, 40), level: g.level, score: me.pts, opp_score: op.pts, result: oppLeft && res !== 'win' ? 'draw' : res }); } catch (e) { toast('A ranglistára most nem sikerült menteni' + (/duel_results|relation/i.test(e.message) ? ' (a parbaj.sql még nincs lefuttatva).' : '.'), 4500); } }
+        if (!g.bot && !store.isDemo()) { try {
+            const on = await reported;
+            if (on) await store.duelReport('duel_finish', { p_match: g.match, p_score: me.pts, p_opp_score: op.pts });
+            else if (on === false) toast('Ez a meccs most nem került fel a ranglistára.', 4500);
+            else await store.duelSave({ name: g.me, opponent: String(g.opp).slice(0, 40), level: g.level, score: me.pts, opp_score: op.pts, result: oppLeft && res !== 'win' ? 'draw' : res }); } catch (e) { toast('A ranglistára most nem sikerült menteni' + (/duel_results|relation/i.test(e.message) ? ': a ranglista még nincs bekapcsolva (hibakód: DB-parbaj).' : '.'), 4500); } }
     }
     Track();
 }
@@ -235,9 +241,12 @@ function Play(main, g) {
 // ---------- ranglista ----------
 async function Board(el) {
     if (store.isDemo()) { el.innerHTML = '<h3>Ranglista</h3><div class="small text-muted">Bemutató módban nincs ranglista.</div>'; return; }
-    let rows;
-    try { rows = await store.duelList(30); }
-    catch (e) { el.innerHTML = `<h3>Ranglista</h3><div class="small text-muted">${/duel_results|relation|schema/i.test(e.message) ? 'A ranglista még nincs bekapcsolva: az adminnak le kell futtatnia a <code>supabase/parbaj.sql</code> fájlt a Supabase SQL Editorban.' : esc(e.message)}</div>`; return; }
+    let rows, tops = null;
+    try {
+        const [week, month] = await Promise.all([7, 30].map(d => store.duelReport('duel_board', { p_days: d })));
+        if (week && month) tops = { week, month }; else rows = await store.duelList(30);
+    }
+    catch (e) { el.innerHTML = `<h3>Ranglista</h3><div class="small text-muted">${/duel_results|relation|schema/i.test(e.message) ? 'A ranglista még nincs bekapcsolva: szólj az oldal fejlesztőjének (hibakód: DB-parbaj).' : esc(e.message)}</div>`; return; }
     const weekAgo = Date.now() - 7 * 86400000;
     const Agg = (list) => {
         const m = new Map();
@@ -247,12 +256,12 @@ async function Board(el) {
     let tab = 'week';
     const me = store.currentUser().id;
     const Draw = () => {
-        const list = Agg(tab === 'week' ? rows.filter(r => new Date(r.created_at).getTime() > weekAgo) : rows);
+        const list = tops ? tops[tab] : Agg(tab === 'week' ? rows.filter(r => new Date(r.created_at).getTime() > weekAgo) : rows);
         el.innerHTML = `<div class="d-flex align-items-center mb-2"><h3 class="mb-0 me-auto"><i class="fa-solid fa-trophy text-warning me-2"></i>Ranglista</h3>
             <div class="btn-group btn-group-sm"><button class="btn ${tab === 'week' ? 'btn-ink' : 'btn-outline-secondary'}" data-t="week">Hét</button><button class="btn ${tab === 'month' ? 'btn-ink' : 'btn-outline-secondary'}" data-t="month">30 nap</button></div></div>
             ${list.length ? `<table class="table table-sm mb-0"><thead><tr><th>#</th><th>Név</th><th class="text-end">GY / D / V</th><th class="text-end">Pont</th></tr></thead><tbody>
-            ${list.map((x, i) => `<tr class="${x.id === me ? 'table-warning' : ''}"><td>${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</td><td>${esc(x.name)}</td><td class="text-end small">${x.w} / ${x.d} / ${x.l}</td><td class="text-end fw-bold">${x.rating}</td></tr>`).join('')}</tbody></table>
-            <div class="small text-muted mt-1">Győzelem 3 pont, döntetlen 1, és minden 1000 meccspont +1. A gép elleni meccs nem számít.</div>` : '<div class="small text-muted">Még nincs meccs ebben az időszakban. Legyél te az első!</div>'}`;
+            ${list.map((x, i) => `<tr class="${x.me || x.id === me ? 'table-warning' : ''}"><td>${['🥇', '🥈', '🥉'][(x.place || i + 1) - 1] || x.place || i + 1}</td><td>${esc(x.name)}</td><td class="text-end small">${x.w} / ${x.d} / ${x.l}</td><td class="text-end fw-bold">${x.rating}</td></tr>`).join('')}</tbody></table>
+            <div class="small text-muted mt-1">Győzelem 3 pont, döntetlen 1, és minden 1000 meccspont +1. A gép elleni meccs nem számít.${tops ? ' Ugyanazzal az ellenféllel naponta 5 meccs számít, és csak az, amelyiknél a két játékos eredménye egyezik. A frissen kilépett ellenfél veresége pár perc múlva jelenik meg.' : ''}</div>` : '<div class="small text-muted">Még nincs meccs ebben az időszakban. Legyél te az első!</div>'}`;
         el.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.t; Draw(); }));
     };
     Draw();

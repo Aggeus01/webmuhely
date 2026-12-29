@@ -4,7 +4,8 @@
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { setAiContext } from '../ai.js';
-import { examLock } from '../fairplay.js';
+import { examLock, examUnlock, HELP_HTML } from '../fairplay.js';
+import { ownWords } from '../ownwords.js';
 import { say, stopVoice, voicesReady, castVoices } from '../voice.js';
 import { createAvatar, looksGender } from '../avatar.js';
 import { canDictate, startDictation } from '../mic.js';
@@ -151,12 +152,14 @@ function Run(main, exam, opts) {
     // a vizsgaztato hangja + a szajmozgas egyutt
     const Say = (text, r = rate) => say(text, { accent, rate: r, voice: cast.voice, pitch: cast.pitch || 1, ...(av ? av.speechHooks(text, r) : {}) });
     let si = 0, asked = 0, busy = false, dict = null, lastLine = '', alive = true, pendingSend = false;
+    let helped = opts.helped || 0;   // segitseget kert az AI segitotol: a szobeli nem szamit
     const t0 = Date.now(); let stageT0 = Date.now();
     const log = exam.stages.map(() => []); // [{who, text}]
     main.innerHTML = `<div class="lp-page"><div style="max-width:860px;margin:0 auto">
         <div class="lp-exam-bar"><div class="me-auto"><b>${esc(exam.family)} szóbeli</b> ${levelBadge(exam.level)} <span class="small ms-2">${PERSONAS[persona].icon} Vizsgáztató: ${esc(exam.examiner)}</span></div>
             <span class="lp-clock" id="lp_or_clock">0:00</span><button class="btn btn-sm btn-outline-light" id="lp_or_quit"><i class="fa-solid fa-xmark me-1"></i>Kilépés</button></div>
         <div class="lp-oral-progress" id="lp_or_prog"></div>
+        <div id="lp_exam_help">${helped ? HELP_HTML : ''}</div>
         <div class="lp-box"><div class="d-flex align-items-center gap-2 mb-2"><h3 class="mb-0 me-auto" id="lp_or_stage"></h3><span class="small text-muted" id="lp_or_stime"></span></div>
             <div class="lp-oral-stage"><div class="lp-oral-avatar" id="lp_or_av"></div><div class="lp-oral-matwrap"><div id="lp_or_mat"></div>
             <div class="lp-oral-chat" id="lp_or_chat"></div>
@@ -173,7 +176,9 @@ function Run(main, exam, opts) {
     const $ = id => document.getElementById(id);
     const chat = $('lp_or_chat'), ta = $('lp_or_text'), mic = $('lp_or_mic'), hint = $('lp_or_hint');
     av = createAvatar($('lp_or_av'), persona, exam.examiner);
-    examLock(() => document.body.contains(chat)); // vizsga kozben nincs szofordito es AI segito
+    ownWords(ta);
+    if (!helped) examLock(() => document.body.contains(chat), undefined, { key: opts.onHelp ? 'sim' : 'oral', title: `${exam.family} ${exam.level} szóbeli`, started: opts.simStarted || t0, keep: !!opts.onHelp,
+        onHelp: at => { helped = at; const h = $('lp_exam_help'); if (h) h.innerHTML = HELP_HTML; if (opts.onHelp) opts.onHelp(at); } });
     const clock = setInterval(() => {
         if (!document.body.contains(chat)) { clearInterval(clock); alive = false; stopVoice(); if (dict) dict.stop(); return; }
         const a = Math.floor((Date.now() - t0) / 1000), b = Math.floor((Date.now() - stageT0) / 1000);
@@ -278,11 +283,13 @@ function Run(main, exam, opts) {
         try {
             const r = await store.aiCall('oral_score', { exam: exam.family, level: exam.level, transcript });
             const pct = Math.max(0, Math.min(100, Math.round(r.total_pct)));
+            if (!helped) {
             const all = oralResults(); all[exam.family + '|' + exam.level] = { pct, pass: !!r.pass, at: new Date().toISOString() }; localStorage.setItem(ORAL_KEY, JSON.stringify(all));
             try { await store.progressSet(`oral-${exam.family.replace('ó', 'o').toLowerCase()}-${exam.level.toLowerCase()}`, pct); } catch (e) { /* */ }
+            }
             for (const mk of (r.mistakes || []).slice(0, 10)) { try { await store.mistakeAdd({ category: mk.category || 'beszéd', wrong: mk.wrong, correct: mk.correct, note: mk.explanation_hu }); } catch (e) { /* */ } }
-            try { await store.writingAdd(`oral/${exam.family}/${exam.level}`, transcript.slice(0, 20000), r); } catch (e) { /* */ }
-            box.innerHTML = OralResultHtml(r, exam, minutes);
+            if (!helped) try { await store.writingAdd(`oral/${exam.family}/${exam.level}`, transcript.slice(0, 20000), r); } catch (e) { /* */ }
+            box.innerHTML = (helped ? HELP_HTML : '') + OralResultHtml(r, exam, minutes);
             opts.onDone && opts.onDone({ pct, pass: !!r.pass, r });
         } catch (e) { box.innerHTML = `<div class="text-danger">${esc(e.message)}</div><div class="small mt-2">Az átiratot lent megtalálod.</div>`; }
     }

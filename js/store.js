@@ -5,6 +5,7 @@
 
 import { CONFIG, DEMO_MODE } from './config.js';
 import { aiLocked, FAIR_MSG } from './fairplay.js';
+import { cleanContent } from './contentsafe.js';
 
 let sb = null;          // supabase kliens
 let me = null;          // a belepett felhasznalo profilja
@@ -41,7 +42,7 @@ export async function init() {
         me = db.current ? db.users.find(u => u.id === db.current) || null : null;
         return me;
     }
-    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    const { createClient } = await import('../lib/supabase.js');
     // pkce: a megerosito / jelszo-visszaallito link ?code=... formaban jon vissza, igy nem zavarja a #/ utvonalakat
     sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
     const params = new URLSearchParams(location.search);
@@ -89,7 +90,32 @@ async function LoadProfile() {
     me = data;
     // a fiokban es a keszuleken levo cel kozul az ujabb ervenyes (offline mentes utan a helyi lehet frissebb)
     const g1 = u.user.user_metadata?.lp_goal, g2 = GoalLocal(me.id);
+    const p1 = u.user.user_metadata?.lp_placement || [], p2 = PlacementLocal(me.id);
+    me.placement = (p2[0]?.date || '') > (p1[0]?.date || '') ? p2 : p1;
     me.goal = g1 && g2 ? (g2.set_at > g1.set_at ? g2 : g1) : g1 || g2 || null;
+    if (profileHook) await profileHook(me);
+}
+
+// ---------- folytatas masik keszuleken (js/sync.js, supabase/folytatas.sql) ----------
+let profileHook = null;
+export function onProfile(fn) { profileHook = fn; }
+// a megadott idopont ota valtozott sorok; null, ha a tabla meg nem letezik
+const NoState = (e) => ['42P01', 'PGRST205', 'PGRST106'].includes(e.code);
+export async function stateList(since) {
+    const out = [];
+    for (let from = 0; ; from += 500) {
+        let q = sb.from('user_state').select('key,value,updated_at').eq('user_id', me.id).order('updated_at').range(from, from + 499);
+        if (since) q = q.gt('updated_at', since);
+        const { data, error } = await q;
+        if (error) { if (NoState(error)) return null; throw error; }
+        out.push(...data);
+        if (data.length < 500) return out;
+    }
+}
+export async function stateSave(rows) {
+    const { error } = await sb.from('user_state').upsert(rows.map(r => ({ user_id: me.id, ...r })), { onConflict: 'user_id,key' });
+    if (error) { if (NoState(error)) return false; throw error; }
+    return true;
 }
 
 // a diak celja (melyik vizsga, milyen szint, mikor; js/goal.js). A belepesi fiok sajat adatai koze mentjuk,
@@ -101,6 +127,16 @@ export async function goalSave(goal) {
     me.goal = goal;
     try { localStorage.setItem(GoalKey(me.id), JSON.stringify(goal)); } catch (e) { /* tele a tarhely */ }
     try { await sb.auth.updateUser({ data: { lp_goal: goal } }); } catch (e) { /* offline: a helyi peldany megvan */ }
+}
+
+// a szintfelmeresek eredmenye, a legujabb elol (js/placement.js); a celhoz hasonloan a belepesi fiokhoz kotve, igy minden keszuleken latszik
+const PlacementKey = (id) => 'lp_placement_' + id;
+function PlacementLocal(id) { try { return JSON.parse(localStorage.getItem(PlacementKey(id))) || []; } catch (e) { return []; } }
+export async function placementSave(list) {
+    if (DEMO_MODE) { await Update('users', me.id, { placement: list }); return; }
+    me.placement = list;
+    try { localStorage.setItem(PlacementKey(me.id), JSON.stringify(list)); } catch (e) { /* tele a tarhely */ }
+    try { await sb.auth.updateUser({ data: { lp_placement: list } }); } catch (e) { /* offline: a helyi peldany megvan */ }
 }
 
 export function currentUser() { return me; }
@@ -274,6 +310,13 @@ export async function progressSet(module_id, score) {
     await ProgressWrite(module_id, score);
     document.dispatchEvent(new CustomEvent('lp:progress', { detail: { module_id, score } }));
 }
+// pont nelkul: ujra foglalkozott vele, de a korabbi (szamito) eredmeny marad
+export async function progressTouch(module_id) {
+    const row = (await Select('progress', { user_id: me.id, module_id }))[0];
+    if (row) await ProgressWrite(module_id, row.score);
+}
+// pont nelkul: ugyanannak a beadasnak pontosabb eredmenye (pl. az AI kesobb ertekelte az irast)
+export const progressFix = (module_id, score) => ProgressWrite(module_id, score);
 async function ProgressWrite(module_id, score) {
     if (DEMO_MODE) {
         const db = DemoDb();
@@ -289,11 +332,14 @@ async function ProgressWrite(module_id, score) {
 // a napi pontok (day:EEEE-HH-NN sorok) kulon listaban jonnek, ne keveredjenek a leckek koze
 export const progressList = async (userId = me.id) => (await Select('progress', { user_id: userId })).filter(p => !/^(day|course):/.test(String(p.module_id)));
 // nyelvtan tanfolyam: module_id = 'course:<lepes>', score = a lepes elsajatitasa szazalekban
-export async function courseList(userId = me.id) {
-    const rows = await Select('progress', { user_id: userId });
-    return Object.fromEntries(rows.filter(p => String(p.module_id).startsWith('course:')).map(p => [p.module_id.slice(7), p.score]));
+export const courseRows = async (userId = me.id) => (await Select('progress', { user_id: userId }))
+    .filter(p => String(p.module_id).startsWith('course:')).map(p => ({ id: p.module_id.slice(7), score: p.score, completed_at: p.completed_at }));
+export const courseList = async (userId = me.id) => Object.fromEntries((await courseRows(userId)).map(r => [r.id, r.score]));
+export async function courseSave(stepId, pct) {
+    if (!me) return;
+    await ProgressWrite('course:' + stepId, pct);
+    document.dispatchEvent(new CustomEvent('lp:course'));
 }
-export async function courseSave(stepId, pct) { if (me) await ProgressWrite('course:' + stepId, pct); }
 
 // ---------- napi emlekezteto (js/reminder.js, supabase/emlekezteto.sql) ----------
 export async function reminderKey() {
@@ -323,6 +369,7 @@ export async function reminderTest(endpoint) {
 // es a tanar ugyanazzal a joggal latja, mint a diak tobbi haladasat.
 export function localDay(d = new Date()) { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); }
 let dayCache = null;
+export function dayRefresh() { dayCache = null; }     // kozben masik keszuleken is szerezhetett pontot
 export async function dayBump(points) {
     if (!me || !points) return 0;
     const day = localDay();
@@ -405,7 +452,7 @@ const NO_LOG = new Set(['word', 'book_start', 'job_kick']);
 // verseny kozben a tanulast segito AI-keresek nem mennek (a hatterben keszulo konyv igen)
 const FAIR_OK = /^(gen_|book_|job_)/;
 export async function aiCall(mode, payload, opts = {}) {
-    if (aiLocked() && !FAIR_OK.test(mode)) { const err = new Error(FAIR_MSG); err.code = 'limit'; throw err; }
+    if (aiLocked(opts.examHelp) && !FAIR_OK.test(mode)) { const err = new Error(FAIR_MSG); err.code = 'limit'; throw err; }
     const wkey = mode === 'word' ? String(payload?.word || '').trim().toLowerCase() : '';
     if (wkey) { const c = WordCache()[wkey]; if (c) return c; }
     document.dispatchEvent(new CustomEvent('lp:alive'));
@@ -436,16 +483,16 @@ export const AI_ERR = {
     offline: 'Nincs internetkapcsolat.',
     page_hidden: 'A képernyő lezárult, vagy másik alkalmazásra/lapra váltottál, és a böngésző közben megszakította a kapcsolatot.',
     page_left: 'Elhagytad vagy bezártad az oldalt, mielőtt a válasz megjött.',
-    not_deployed: 'Az AI függvény (hyper-processor) nincs telepítve a Supabase-ben, vagy más a neve.',
-    old_function: 'A Supabase-ben a hyper-processor régi változata fut, ezt a kérést még nem ismeri: újra kell telepíteni (Edge Functions → hyper-processor → Code → Deploy).',
-    jwt: 'A hyper-processor függvénynél be van kapcsolva a „Verify JWT” kapcsoló: ki kell kapcsolni.',
+    not_deployed: 'Az AI most nem elérhető az oldalon (hibakód: AI-1).',
+    old_function: 'Ez az AI-funkció még nincs bekapcsolva a szerveren (hibakód: AI-2).',
+    jwt: 'Az AI most nem fogadja a kéréseket (hibakód: AI-3).',
     auth: 'Lejárt a belépésed: lépj ki és be újra.',
     timeout: 'Túl sokáig tartott, a szerver megszakította (időtúllépés).',
-    relay: 'A Supabase nem érte el az AI függvényt (átmeneti hiba).',
+    relay: 'A szerver nem érte el az AI-t (átmeneti hiba).',
 };
 const KNOWN_CODES = new Set([...Object.keys(AI_ERR), 'limit', 'ai_error', 'overload', 'key', 'no_table', 'bad_request', 'missing']);
 async function AiCallRaw(mode, payload) {
-    if (DEMO_MODE) throw new Error('Bemutató módban nincs AI. A README leírja, hogyan kapcsold be (Supabase + Anthropic kulcs).');
+    if (DEMO_MODE) throw new Error('Bemutató módban nincs AI.');
     const started = Date.now();
     let data, error;
     try { ({ data, error } = await sb.functions.invoke(CONFIG.AI_FUNCTION, { body: { mode, ...payload } })); }
@@ -629,10 +676,11 @@ export async function slotCancel(id) {
 
 // ---------- kapcsolat, hibabejelentes ----------
 function DemoFeedback(db) { if (!db.feedback) db.feedback = []; return db.feedback; }
-export async function feedbackAdd(kind, message, page) {
+// files: [{ path, name }], elobb supportUpload
+export async function feedbackAdd(kind, message, page, files = []) {
     if (DEMO_MODE) { const db = DemoDb(); const r = { id: Uid(), user_id: me.id, kind, message, page, status: 'új', created_at: Now() }; DemoFeedback(db).push(r); DemoSave(db); return r; }
-    const { data, error } = await sb.from('feedback').insert({ kind, message, page }).select().single();
-    if (error) throw error;
+    const { data, error } = await sb.from('feedback').insert({ kind, message, page, ...(files.length ? { files } : {}) }).select().single();
+    if (error) throw error.code === 'P0001' ? new Error(error.message) : error;
     return data;
 }
 export async function feedbackList() {
@@ -645,23 +693,75 @@ export async function feedbackSetStatus(id, status) {
     if (DEMO_MODE) { const db = DemoDb(); const f = DemoFeedback(db).find(x => x.id === id); if (f) f.status = status; DemoSave(db); return f; }
     const { error } = await sb.from('feedback').update({ status }).eq('id', id);
     if (error) throw error;
+    support = null;
+}
+
+// ---------- ugyfelszolgalat: valaszok a keresekre (supabase/ugyfelszolgalat.sql) ----------
+export async function supportCall(fn, args = {}) {
+    if (DEMO_MODE || !sb) throw new Error('Bemutató módban ez nem érhető el.');
+    const { data, error } = await sb.rpc(fn, args);
+    if (!error) { support = null; return data; }
+    if (NoFn(error)) throw Object.assign(new Error('Ez még nincs bekapcsolva (hibakód: DB-ugyfelszolgalat).'), { code: 'not_deployed' });
+    if (error.code === 'P0001') throw new Error(error.message);
+    throw new Error('Nem sikerült elérni a szervert. Nézd meg, van-e internet, és próbáld újra.');
+}
+// { ai, mail, staff, open, forum_mail, mail_error, files }; null, ha a szerveren meg nincs beallitva. Egy percig megjegyezzuk, mert a menu is keri
+let support = null;
+export async function supportState() {
+    if (DEMO_MODE || !me) return null;
+    if (support?.uid !== me.id || Date.now() - support.at > 60e3) {
+        const uid = me.id, data = await supportCall('support_state').catch(e => { if (e.code !== 'not_deployed') throw e; return null; });
+        support = { uid, at: Date.now(), data };
+    }
+    return support.data;
+}
+// a kezelok listaja; amig a szerveren nincs beallitva, az admin a regi modon latja az uzeneteket (valaszolni nem tud)
+export async function supportList(open) {
+    try { return await supportCall('support_list', { p_open: open }); }
+    catch (e) {
+        if (!DEMO_MODE && e.code !== 'not_deployed') throw e;
+        const [list, users] = await Promise.all([feedbackList(), usersList()]);
+        return list.filter(f => !open || f.status !== 'kész').map(f => { const u = users.find(x => x.id === f.user_id); return { ...f, name: u?.full_name || 'Névtelen', email: u?.email, messages: [], old: true }; });
+    }
+}
+export async function feedbackMessages(ids) {
+    if (DEMO_MODE || !ids.length) return [];
+    const state = await supportState().catch(() => null);
+    const { data, error } = await sb.from('feedback_messages').select('id,feedback_id,who,body,link,created_at' + (state?.files ? ',files' : '')).in('feedback_id', ids).order('created_at');
+    if (error) { if (error.code === 'PGRST205' || error.code === '42P01') return []; throw error; }
+    return data;
+}
+
+// csatolmanyok: zart tarhely, mindenki a sajat mappajaba tolt fel
+const FILES_BUCKET = 'bejelentes';
+export async function supportUpload(blob, ext, type) {
+    const path = `${me.id}/${Uid()}.${ext}`;
+    const { error } = await sb.storage.from(FILES_BUCKET).upload(path, blob, { contentType: type, cacheControl: '3600' });
+    if (error) throw new Error(/row-level|policy/i.test(error.message) ? 'Ma már sok fájlt töltöttél fel. Holnap folytathatod.' : 'Nem sikerült feltölteni a csatolmányt. Nézd meg, van-e internet, és próbáld újra.');
+    return path;
+}
+// { path: ideiglenes cim }
+export async function supportFileUrls(paths) {
+    const { data, error } = await sb.storage.from(FILES_BUCKET).createSignedUrls([...new Set(paths)], 3600);
+    if (error) throw error;
+    return Object.fromEntries(data.filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
 }
 
 // ---------- kozos feladatbank (AI-val generalt olvasmanyok, levelfeladatok, vizsgafeladatok) ----------
 function DemoContent(db) { if (!db.content) db.content = []; return db.content; }
 export async function contentList(kind) {
-    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).map(c => ({ ...c, meta: c.data?.meta })).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
-    // a konyveknel a teljes szoveg helyett csak az osszefoglalo adatok (data.meta) jonnek le
-    const cols = 'id,kind,level,topic,title,status,created_by,created_at' + (kind === 'book' ? ',meta:data->meta' : '');
+    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).map(c => ({ ...c, meta: c.data?.meta })).map(cleanContent).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
+    // a konyveknel es a probavizsgaknal a teljes szoveg helyett csak az osszefoglalo adatok (data.meta) jonnek le
+    const cols = 'id,kind,level,topic,title,status,created_by,created_at' + (kind === 'book' || kind === 'exam' ? ',meta:data->meta' : '');
     const { data, error } = await sb.from('content_items').select(cols).eq('kind', kind).order('created_at', { ascending: false }).limit(1000);
     if (error) throw error;
-    return data;
+    return data.map(cleanContent);
 }
 export async function contentGet(id) {
-    if (DEMO_MODE) return DemoContent(DemoDb()).find(c => c.id === id) || null;
+    if (DEMO_MODE) return cleanContent(DemoContent(DemoDb()).find(c => c.id === id)) || null;
     const { data, error } = await sb.from('content_items').select('*').eq('id', id).maybeSingle();
     if (error) throw error;
-    return data;
+    return cleanContent(data);
 }
 // jovahagyott allapotban mentheti-e: az admin mindig, a tanar ha az admin a Beallitasokban engedi
 export function contentAutoApproved() {
@@ -703,6 +803,23 @@ export async function cupCall(fn, args = {}) {
     if (DEMO_MODE || !sb) throw new Error('Bemutató módban nincs bajnokság.');
     const { data, error } = await sb.rpc(fn, args);
     if (error) throw new Error(error.message);
+    return data;
+}
+// ---------- forum (supabase/forum.sql): minden a szerver fuggvenyein at megy ----------
+export async function forumCall(fn, args = {}) {
+    if (DEMO_MODE || !sb) throw new Error('Bemutató módban nincs fórum.');
+    const { data, error } = await sb.rpc(fn, args);
+    if (!error) return data ?? (fn === 'forum_topic' ? null : true);
+    if (error.code === 'PGRST202') throw Object.assign(new Error('A fórum még nincs beállítva.'), { code: 'not_deployed' });
+    if (error.code === 'P0001') throw new Error(error.message);
+    throw new Error('Nem sikerült elérni a fórumot. Nézd meg, van-e internet, és próbáld újra.');
+}
+const NoFn = error => error.code === 'PGRST202' || /schema cache|does not exist/i.test(error.message || '');
+// a meccs indulasat es vegeredmenyet mindket jatekos bejelenti, a gyoztest a szerver mondja ki. null = a szerveren meg nincs ilyen fuggveny
+export async function duelReport(fn, args) {
+    if (DEMO_MODE) return false;
+    const { data, error } = await sb.rpc(fn, args);
+    if (error) { if (NoFn(error)) return null; throw error; }
     return data;
 }
 export async function duelSave(row) {
@@ -776,7 +893,7 @@ export async function userSettingsSave(user_id, ai, modules, plan) {
         const row = { user_id, ai: ai || {}, modules: modules || {} };
         if (plan !== undefined) row.plan = plan || null;
         const { error } = await sb.from('user_settings').upsert(row);
-        if (error && /plan/.test(error.message || '')) throw new Error('A csomagokhoz futtasd le a supabase/csomagok.sql fájlt az SQL Editorban.');
+        if (error && /plan/.test(error.message || '')) throw new Error('A csomagok még nincsenek bekapcsolva. Szólj az oldal fejlesztőjének (hibakód: DB-csomagok).');
         if (error) throw error;
     }
     settingsCache = null;
@@ -792,27 +909,34 @@ export async function aiUsageList(days = 31) {
 
 // ---------- heti jelentes e-mailben (report_contacts tabla, supabase/heti-email.sql) ----------
 function DemoContacts(db) { if (!db.report_contacts) db.report_contacts = []; return db.report_contacts; }
+const CONTACT_COLS = 'id,student_id,email,name,relation,active,created_at,last_sent_at,confirmed_at';
 export async function reportContacts(studentId = me.id) {
     if (DEMO_MODE) return DemoContacts(DemoDb()).filter(c => c.student_id === studentId);
-    const { data, error } = await sb.from('report_contacts').select('*').eq('student_id', studentId).order('created_at');
+    const { data, error } = await sb.from('report_contacts').select(CONTACT_COLS).eq('student_id', studentId).order('created_at');
     if (error) throw error;
     return data;
 }
 export async function reportContactAdd(c) {
-    if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); }
-    return Insert('report_contacts', { active: true, ...c, created_by: me.id });
+    if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); return Insert('report_contacts', { active: true, ...c }); }
+    const { data, error } = await sb.from('report_contacts').insert(c).select(CONTACT_COLS).single();
+    if (error) throw error;
+    return data;
 }
 export async function reportContactUpdate(id, patch) {
     if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); }
-    return Update('report_contacts', id, patch);
+    if (DEMO_MODE) return Update('report_contacts', id, patch);
+    const { error } = await sb.from('report_contacts').update(patch).eq('id', id);
+    if (error) throw error;
 }
 export async function reportContactRemove(id) {
     if (DEMO_MODE) { const db = DemoDb(); DemoContacts(db); DemoSave(db); }
     return Remove('report_contacts', id);
 }
-export async function reportSendNow(studentId) {
+export const reportSendNow = studentId => ReportCall({ student_id: studentId });
+export const reportInvite = contactId => ReportCall({ invite: contactId });     // felkero level az uj cimre
+async function ReportCall(body) {
     if (DEMO_MODE) throw new Error('Bemutató módban nem küldünk e-mailt.');
-    const { data, error } = await sb.functions.invoke(CONFIG.REPORT_FUNCTION || 'weekly-report', { body: { student_id: studentId } });
+    const { data, error } = await sb.functions.invoke(CONFIG.REPORT_FUNCTION || 'weekly-report', { body });
     if (error) {
         let msg = error.message;
         try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (e) { /* */ }
@@ -823,10 +947,10 @@ export async function reportSendNow(studentId) {
 
 // tanari tartalomszerkeszto: a teljes tetelek (adatokkal) es a sajat tetelek listaja
 export async function contentListFull(kind, limit = 300) {
-    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, limit); }
+    if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.kind === kind && (c.status === 'approved' || c.created_by === me.id || me.role === 'admin')).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, limit).map(cleanContent); }
     const { data, error } = await sb.from('content_items').select('*').eq('kind', kind).order('created_at', { ascending: false }).limit(limit);
     if (error) throw error;
-    return data;
+    return data.map(cleanContent);
 }
 export async function contentMine() {
     if (DEMO_MODE) { const db = DemoDb(); return DemoContent(db).filter(c => c.created_by === me.id).sort((a, b) => b.created_at.localeCompare(a.created_at)); }
@@ -847,7 +971,7 @@ export async function examGrade(examId, answers, record = true) {
     const { data, error } = await sb.rpc('grade_exam', { p_exam: examId, p_answers: answers || {}, p_record: record });
     if (error) {
         const m = String(error.message || '');
-        if (error.code === 'PGRST202' || /grade_exam|schema cache|does not exist/i.test(m)) throw Object.assign(new Error('A pontozás a szerveren még nincs beállítva (supabase/valaszkulcs.sql).'), { code: 'not_deployed' });
+        if (error.code === 'PGRST202' || /grade_exam|schema cache|does not exist/i.test(m)) throw Object.assign(new Error('A pontozás a szerveren még nincs beállítva (hibakód: DB-valaszkulcs).'), { code: 'not_deployed' });
         if (/unknown_exam/.test(m)) throw Object.assign(new Error('Ennek a vizsgának a megoldása még nincs feltöltve a szerverre.'), { code: 'unknown_exam' });
         throw Object.assign(new Error('Nem sikerült beadni: ' + (m || 'hálózati hiba') + '. A válaszaid megmaradtak, próbáld újra.'), { code: 'network' });
     }
@@ -857,7 +981,9 @@ export async function examGrade(examId, answers, record = true) {
 // a szerver altal pontozott beadasok (tanar: a diakjaie). Ha a tabla meg nincs, ures lista.
 export async function examResults(userId) {
     if (DEMO_MODE || !me) return [];
-    const { data, error } = await sb.from('exam_results').select('exam_id, score, created_at').eq('user_id', userId || me.id).order('created_at');
+    const Get = cols => sb.from('exam_results').select(cols).eq('user_id', userId || me.id).order('created_at');
+    let { data, error } = await Get('exam_id, score, created_at, counted, seen');
+    if (error) ({ data, error } = await Get('exam_id, score, created_at'));   // a szerver meg a regi (counted nelkuli) tablat hasznalja
     return error ? [] : data;
 }
 

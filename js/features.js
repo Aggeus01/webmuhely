@@ -7,6 +7,7 @@
 //   badge        -> a menupont mellett szamlalo ('due' = esedekes szavak, 'hw' = hazi)
 export const FEATURES = [
     { id: 'plus', label: 'Csak nálunk', short: 'Csak nálunk: minden különleges eszköz', icon: 'fa-star', href: '#/plus', paths: ['/plus'], desc: 'AI vizsgáztató, jegybecslés, párbaj és a többi' },
+    { id: 'quick', label: '5 perces kör', icon: 'fa-mug-hot', href: '#/quick', paths: ['/quick'], desc: 'pár új szó és egy falat nyelvtan, magyarázattal' },
     { id: 'homework', label: 'Házi', icon: 'fa-thumbtack', href: '#/homework', paths: ['/homework'], badge: 'hw', desc: 'amit a tanárod kiosztott' },
     { id: 'learn', label: 'Tananyag', icon: 'fa-graduation-cap', href: '#/learn', paths: ['/learn', '/m/'] },
     { id: 'reels', label: 'Reels', icon: 'fa-clapperboard', href: '#/reels', paths: ['/reels'], desc: 'rövid tanító videók: drámák, magyar hibák, a nap szava' },
@@ -35,7 +36,7 @@ export const FEATURES = [
     { id: 'editor', label: 'Szerkesztő', icon: 'fa-pen-to-square', href: '#/editor', paths: ['/editor'], roles: ['teacher', 'admin'], desc: 'új anyag felvétele a diákoknak' },
     { id: 'teacher', label: 'Tanári', icon: 'fa-chalkboard-user', href: '#/teacher', paths: ['/teacher'], roles: ['teacher', 'admin'], desc: 'a diákjaid és az eredményeik' },
     { id: 'bank', label: 'Közös feladatbank (AI-val új anyag kérése)', icon: 'fa-layer-group', href: '#/bank/reading', paths: ['/bank'], menu: false },
-    { id: 'placement', label: 'Szintfelmérő', icon: 'fa-gauge-high', href: '#/placement', paths: ['/placement'], menu: false, desc: 'megméri, melyik szinten tartasz' },
+    { id: 'placement', label: 'Szintfelmérő', icon: 'fa-gauge-high', href: '#/placement', paths: ['/placement'], menu: false, desc: '3 perc: mi a szinted, mivel kezdj, mit nézz át' },
     { id: 'journal', label: 'Napló', icon: 'fa-feather-pointed', href: '#/journal', paths: ['/journal'], desc: 'minden nap pár mondat angolul, AI-javítással' },
     { id: 'photo', label: 'Fotóból szókártya', icon: 'fa-camera', href: '#/photo', paths: ['/photo'], menu: false, desc: 'fotózz le egy táblát, és az AI kigyűjti a szavakat' },
     { id: 'stress', label: 'Vizsgastressz-tréner', icon: 'fa-heart-pulse', href: '#/stress', paths: ['/stress'], menu: false, desc: 'feladatok időre, háttérzajban' },
@@ -52,6 +53,7 @@ export const FEATURES = [
     { id: 'selfpack', label: 'Szóbeli puska rólad', icon: 'fa-id-card', href: '#/selfpack', paths: ['/selfpack'], menu: false, desc: 'a saját szóbeli válaszaid angolul' },
     { id: 'teach', label: 'Fordított óra', icon: 'fa-person-chalkboard', href: '#/teach', paths: ['/teach'], menu: false, desc: 'te tanítod a nyelvtant az AI-diáknak' },
     { id: 'escape', label: 'Szabadulószoba', icon: 'fa-key', href: '#/escape', paths: ['/escape'], menu: false, desc: 'keress nyomokat, fejtsd meg az angol rejtvényeket, és juss ki' },
+    { id: 'forum', label: 'Fórum', icon: 'fa-comments', href: '#/forum', paths: ['/forum'], desc: 'ötletek, kérdések, amiket mindenki lát, és bárki válaszolhat' },
     { id: 'ai', label: 'AI segítő (lebegő gomb)', icon: 'fa-robot', href: '', paths: [], menu: false },
 ];
 
@@ -63,12 +65,12 @@ export const FEATURES = [
 //   foot      -> osszefoglalo oldal linkje a lista aljan
 export const MENU_GROUPS = [
     { id: 'grammar', label: 'Nyelvtan', icon: 'fa-spell-check', hub: true, sections: [
-        { items: [{ href: '#/method', icon: 'fa-circle-play', label: 'A módszer bemutatása', desc: '2 és fél perces videó: így épül fel az angol' }, 'gramsum'] },
+        { items: ['gramsum'] },
         { name: 'Leckék és gyakorlás', items: ['course', 'gram', 'drill', 'verbs'] },
         { name: 'Hibák javítása', items: ['hm', 'mistakes', 'errors', 'mirror'] },
     ] },
     { id: 'words', label: 'Szavak', icon: 'fa-shapes', hub: true, sections: [
-        { items: ['vocab', 'review', 'glossary', 'photo'] },
+        { items: ['quick', 'vocab', 'review', 'glossary', 'photo'] },
     ] },
     { id: 'phr', label: 'Kifejezések', icon: 'fa-quote-left', hub: true, sections: [
         { items: ['phrases', 'phrasal', 'base'] },
@@ -92,14 +94,15 @@ export const MENU_GROUPS = [
         { items: ['cup', 'runner', 'blocks', 'escape', 'letters', 'reels', 'duel', 'teach'] },
     ] },
     { id: 'exam', label: 'Vizsga', icon: 'fa-award', sections: [
-        { items: ['exams', 'sim', 'oral', 'selfpack', 'essay', 'predict', 'stress', 'placement'] },
+        { items: ['exams', 'sim', 'oral', 'selfpack', 'essay', 'predict', 'stress'] },
     ], foot: 'plus' },
     { id: 'lessons', label: 'Órák', icon: 'fa-chalkboard', sections: [
         { items: ['homework', 'booking', 'teacher', 'editor'] },
     ] },
+    { id: 'contact', label: 'Kapcsolat', icon: 'fa-envelope', sections: [
+        { items: [{ href: '#/contact', icon: 'fa-bug', label: 'Hibabejelentés', desc: 'hiba, kérdés, ötlet nekünk: csak te és mi látjuk' }, 'forum'] },
+    ] },
 ];
-// ami kulon, csoport nelkul all a felso sorban (a napi ismetles a szamlalojaval)
-export const MENU_TOP = [];
 
 // az utvonalhoz tartozo funkcio (a leghosszabb illeszkedo elotag nyer, pl. /m/l- a Hallas, /m/ a Tananyag)
 export function featureOfPath(path) {
@@ -132,7 +135,7 @@ export function featureOn(id, user, settings, mine) {
 }
 
 // A menu felepitese a lathatosag szerint: [{ id, label, icon, hub, sections: [{ name, items: [{ href, icon, label, desc, badge }] }], foot }]
-// es a csoport nelkuli elemek. Ures csoport nem jelenik meg.
+// Ures csoport nem jelenik meg.
 export function menuModel(user, settings, mine) {
     const byId = Object.fromEntries(FEATURES.map(f => [f.id, f]));
     const used = new Set();
@@ -151,9 +154,8 @@ export function menuModel(user, settings, mine) {
         sections: g.sections.map(s => ({ ...s, items: s.items.map(res).filter(Boolean) })).filter(s => s.items.length),
         foot: g.foot ? res(g.foot) : null,
     }));
-    const top = MENU_TOP.map(res).filter(Boolean);
     // amit nem soroltunk be sehova, de menupont: "Egyéb" csoport (pl. egy kesobb felvett uj funkcio)
     const rest = FEATURES.filter(f => f.menu !== false && f.href && !used.has(f.id) && f.id !== 'learn').map(f => res(f.id)).filter(Boolean);
     if (rest.length) groups.push({ id: 'other', label: 'Egyéb', icon: 'fa-ellipsis', sections: [{ items: rest }] });
-    return { groups: groups.filter(g => g.sections.length), top };
+    return { groups: groups.filter(g => g.sections.length) };
 }

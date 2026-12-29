@@ -91,13 +91,7 @@ a { color: var(--red); }
 #lp_word_pop .wp-have { color: var(--green); font-weight: 600; font-size: 14px; align-self: center; }
 /* szokereso mod: atlatszo reteg a lap folott, a fejlec es az also sav alatt */
 #lp_word_pick { position: fixed; inset: 0; z-index: 1010; cursor: help; background: rgba(97, 3, 19, .05); }
-#lp_word_btn { position: fixed; right: 18px; bottom: 88px; z-index: 1064; border: 2px solid #fff; border-radius: 22px; padding: 8px 14px; background: var(--ink-2); color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
-#lp_word_btn i { margin-right: 6px; }
-#lp_word_btn:hover { background: var(--red); }
-#lp_word_btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-body.lp-fair-nowords #lp_word_btn, body.lp-reels-on #lp_word_btn, body.mt-on #lp_word_btn, body:has([data-noai]:not(:empty)) #lp_word_btn, body:has(#lp_menu.show) #lp_word_btn, body:has(#ai_panel.on) #lp_word_btn { display: none; }
-@media print { #lp_word_btn { display: none; } }
-@media (max-width: 767px) { #lp_word_btn { right: 70px; bottom: 81px; } }
+body.lp-fair-nowords #help_menu #lp_word_btn, body.lp-reels-on #help_menu #lp_word_btn, body.mt-on #help_menu #lp_word_btn, body:has([data-noai]:not(:empty)) #help_menu #lp_word_btn, body:has(#lp_menu.show) #help_menu #lp_word_btn, body:has(#ai_panel.on) #help_menu #lp_word_btn { display: none; }
 #lp_word_pop .wp-word { font-size: 22px; font-weight: 700; }
 #lp_word_pop .wp-phon { font-size: 18px; }
 #lp_word_pop .wp-hu { font-size: 16px; margin: 6px 0; }
@@ -112,11 +106,32 @@ body.lp-fair-nowords #lp_word_btn, body.lp-reels-on #lp_word_btn, body.mt-on #lp
 .lp-card input { font-size: 20px; text-align: center; }
 
 /* AI segito (PLM portal_ai mintajara) */
-#ai_btn { position: fixed; right: 18px; bottom: 24px; z-index: 1065; width: 54px; height: 54px; border-radius: 50%; border: 0; background: var(--ink-2); color: #fff; font-size: 21px; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; transition: transform .15s; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-#ai_btn.dragging { cursor: grabbing; }
-#ai_btn:hover { transform: scale(1.07); }
-#ai_btn.on { background: var(--purple); }
-@media (max-width: 767px) { #ai_btn { bottom: 76px; right: 12px; width: 50px; height: 50px; } }
+/* egyetlen lebego segito gomb, koppintasra ket lehetoseggel; a szelre huzva vekony ful (js/help.js, js/dragbtn.js) */
+#lp_help.none { display: none; }
+#help_btn { position: fixed; right: 18px; bottom: 24px; z-index: 1065; width: 54px; height: 54px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: var(--ink-2); color: #fff; font-size: 21px; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; transition: transform .15s; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#help_btn:hover { transform: scale(1.07); }
+#help_btn .fa-book-open, #lp_help.word #help_btn .fa-robot { display: none; }
+#lp_help.word #help_btn .fa-book-open { display: inline-block; }
+#help_btn.dragging { cursor: grabbing; }
+#help_btn.edge { opacity: .5; }
+#lp_help:has(#ai_btn.on) #help_btn { background: var(--purple); }
+@media (max-width: 767px) { #help_btn { bottom: 76px; right: 12px; width: 50px; height: 50px; } }
+#help_btn.tuck { width: 18px; border-right: 0; border-radius: 12px 0 0 12px; font-size: 13px; opacity: .8; transform: none; }
+#help_btn.tuck.left { border: 2px solid #fff; border-left: 0; border-radius: 0 12px 12px 0; }
+#help_btn.tuck i { display: none !important; }
+#help_btn.tuck::before { content: '‹'; font-size: 20px; line-height: 1; }
+#help_btn.tuck.left::before { content: '›'; }
+#help_btn.tuck::after { content: ''; position: absolute; inset: -4px -4px -4px -18px; }
+#help_btn.tuck.left::after { inset: -4px -18px -4px -4px; }
+#help_menu { position: fixed; z-index: 1065; visibility: hidden; min-width: 200px; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+#help_menu.on { visibility: visible; }
+#help_menu button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; color: var(--ink); font-size: 16px; font-weight: 600; text-align: left; }
+#help_menu button[hidden] { display: none; }
+#help_menu button i { width: 22px; text-align: center; color: var(--ink-2); }
+#help_menu button:hover { background: var(--tint); }
+#help_menu #help_hide { min-height: 40px; color: var(--muted); font-size: 14px; font-weight: 400; }
+#help_menu #help_hide i { color: var(--muted); }
+#help_btn:focus-visible, #help_menu button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 #ai_panel { position: fixed; right: 18px; bottom: 88px; z-index: 1065; width: 420px; max-width: calc(100vw - 24px); height: 600px; max-height: calc(100vh - 120px); background: #fff; border: 1px solid #ced4da; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.25); display: none; flex-direction: column; overflow: hidden; font-size: 14px; }
 #ai_panel.on { display: flex; }
 @media (max-width: 767px) { #ai_panel { right: 6px; left: 6px; width: auto; max-width: none; bottom: 70px; height: calc(100vh - 140px); } }
@@ -146,7 +161,7 @@ body.lp-fair-nowords #lp_word_btn, body.lp-reels-on #lp_word_btn, body.mt-on #lp
 .lp-banner { background: #efe7fb; border: 1px solid #d0bfff; color: #4c2a85; border-radius: 4px; padding: 10px 14px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .lp-banner.demo { background: #fff3bf; border-color: #ffe066; color: #5c4400; }
 
-.lp-toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 2000; background: var(--ink-2); color: #fff; padding: 10px 18px; border-radius: 4px; box-shadow: 0 6px 20px rgba(0,0,0,.25); font-weight: 600; }
+.lp-toast { position: fixed; top: 70px; left: 50%; width: max-content; max-width: calc(100vw - 24px); transform: translateX(-50%); z-index: 2000; background: var(--ink-2); color: #fff; padding: 10px 18px; border-radius: 4px; box-shadow: 0 6px 20px rgba(0,0,0,.25); font-weight: 600; }
 
 table.lp-table { font-size: 14px; }
 table.lp-table th { background: var(--ink-2); color: #fff; font-weight: 600; }
@@ -259,6 +274,29 @@ table.lp-table th { background: var(--ink-2); color: #fff; font-weight: 600; }
 .lp-pl-start .lp-pl-opt b { display: block; }
 .lp-pl-opt small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
 .lp-pl-q { font-size: 20px; font-weight: 600; margin: 6px 0 14px; }
+.lp-pl { max-width: 760px; }
+.lp-pl-steps { padding-left: 20px; margin-bottom: 12px; }
+a.lp-pl-alt { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: inherit; text-decoration: none; border: 1px solid var(--ink-2); }
+a.lp-pl-alt:hover { border-color: var(--red); }
+.lp-pl-alt b { font-size: 18px; }
+.lp-pl-alt small { display: block; color: var(--muted); font-size: 14px; }
+.lp-pl summary { cursor: pointer; font-weight: 700; }
+.lp-pl-levels { list-style: none; margin: 0 0 10px; padding: 0; }
+.lp-pl-levels li { display: flex; gap: 12px; align-items: baseline; padding: 8px; border-top: 1px solid var(--line); }
+.lp-pl-levels li.now { background: var(--tint); font-weight: 600; }
+.lp-pl-prog { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; }
+/* haladas a szinten: a profilhoz kotott szintfelmeresbol */
+.lp-lv-bar { flex: 1; display: block; height: 8px; min-width: 60px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.lp-lv-bar i { display: block; height: 100%; background: var(--red); }
+#lp_lv_strip { display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 10px auto 0; padding: 5px 14px; border: 1px solid var(--line); border-radius: 20px; background: #fff; color: var(--ink); font-size: 14px; text-decoration: none; }
+@media (max-width: 560px) { #lp_lv_strip { margin: 8px 12px 0; } }
+#lp_lv_strip:hover { border-color: var(--red); }
+.lp-lv-line { display: flex; width: 240px; align-items: center; gap: 12px; max-width: 340px; margin-top: 8px; color: inherit; font-size: 14px; text-decoration: none; }
+.lp-lv-test { margin-top: 10px; font-weight: 700; }
+.lp-pl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 2px; min-height: 48px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+.lp-pl-row:hover b { color: var(--red); }
+.lp-pl-row small { display: block; color: var(--muted); }
+.lp-pl-row i { color: var(--muted); font-size: 13px; }
 .lp-pl-level { font-size: 34px; font-weight: 700; margin-top: 4px; }
 .lp-pl-level .lp-level { font-size: 26px; padding: 4px 12px; vertical-align: middle; }
 /* beszedgyakorlo */
@@ -333,13 +371,14 @@ button.lp-tile { width: 100%; }
 
 /* ---------- heti jelentes ---------- */
 @media print {
-    .lp-nav, .lp-tabbar, .lp-footer, #ai_btn, #ai_panel, .d-print-none, .lp-report .btn { display: none !important; }
+    .lp-nav, .lp-tabbar, .lp-footer, #lp_help, #ai_panel, .d-print-none, .lp-report .btn { display: none !important; }
     .lp-report .lp-box { break-inside: avoid; }
 }
 
 /* ---------- reels ---------- */
 body.lp-reels-on { overflow: hidden; }
-body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
+body.lp-reels-on .lp-footer { display: none; }
+body.lp-reels-on #help_menu #ai_btn { display: none; }
 .lp-reels { position: fixed; left: 0; right: 0; top: 56px; bottom: 0; overflow-y: scroll; scroll-snap-type: y mandatory; background: #0b0b0f; z-index: 5; scrollbar-width: none; }
 .lp-reels::-webkit-scrollbar { display: none; }
 .lp-reels-top { position: sticky; top: 0; height: 0; z-index: 4; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 12px; color: #fff; pointer-events: none; }
@@ -610,8 +649,13 @@ body.lp-reels-on .lp-footer, body.lp-reels-on #ai_btn { display: none; }
 /* Módosítás gomb és zár (js/modify.js): alapból csak olvasható űrlap */
 .lp-modbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem; margin: -.25rem 0 .6rem; }
 .lp-modclock { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.lp-readonly input:disabled, .lp-readonly select:disabled, .lp-readonly textarea:disabled { background-color: #e9ecef; color: #212529; opacity: 1; cursor: default; }
-.lp-readonly .form-check-input:disabled { opacity: .75; }
+.lp-readonly input:not(.form-check-input):disabled, .lp-readonly select:disabled, .lp-readonly textarea:disabled { background-color: #e9ecef; color: #212529; opacity: 1; cursor: default; }
+/* a pipák és kapcsolók zárolva is jól látsszanak: mi van bekapcsolva */
+.lp-readonly .form-check-input:disabled { opacity: 1; cursor: default; }
+.lp-readonly .form-check-input:disabled:not(:checked) { background-color: #fff; border-color: #aeb5bc; }
+.lp-auto-rows > div { display: grid; grid-template-columns: minmax(0, 1fr) 72px 88px 84px; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid #eee5e2; }
+.lp-auto-rows > div.off > :not(label) { opacity: .45; }
+@media (max-width: 575px) { .lp-auto-rows > div { grid-template-columns: minmax(0, 1fr) 62px 58px; } .lp-auto-rows .cost { grid-column: 1 / -1; text-align: left !important; padding-left: 1.6em; margin-top: -8px; } }
 .lp-readonly .form-check-input:disabled ~ .form-check-label { opacity: 1; }
 .lp-editing { box-shadow: 0 0 0 2px #ffc107 inset; }
 .lp-changed { background: #fff8e1 !important; }

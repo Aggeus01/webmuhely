@@ -3,9 +3,10 @@ import * as store from '../store.js';
 import { esc, levelBadge } from '../ui.js';
 import { MODULES } from '../modules.js';
 import { featureOn, featureOfPath } from '../features.js';
+import { todayIsQuick } from '../encourage.js';
 import { activeGoal, goalText, leftText, daysLeft, testPending, needsStart } from '../goal.js';
 import { LEVELS } from '../data/content.js';
-import { DAILY_GOAL, STREAK_MIN, streakInfo, buildPlan, readiness, EXAM_FAMILIES, targetLevel } from '../activity.js';
+import { DAILY_GOAL, STREAK_MIN, streakInfo, todayKinds, buildPlan, readiness, EXAM_FAMILIES, targetLevel } from '../activity.js';
 
 const DOW = ['V', 'H', 'K', 'Sz', 'Cs', 'P', 'Sz'];
 
@@ -25,20 +26,21 @@ function NowTask(ctx) {
     const plan = buildPlan({ ...ctx, user }).filter(p => on(p.href));
     const doneN = plan.filter(p => p.done).length;
     const next = testPending(activeGoal(user), ctx.progress) && on('#/placement')
-        ? { icon: 'fa-ruler', title: 'Szintfelmérő', sub: 'Megnézzük, honnan érdemes indulnod', href: '#/placement', min: 10 }
+        ? { icon: 'fa-ruler', title: 'Szintfelmérő', sub: 'Megnézzük, mivel érdemes kezdened', href: '#/placement', min: 3 }
         : plan.find(p => !p.done);
     return { plan, doneN, next };
 }
 
-// #/ma: a napi emlekezteto ertesites ide visz, es rogton a kovetkezo mai feladat nyilik meg
+// #/ma: a napi emlekezteto ertesites ide visz, es rogton a kovetkezo mai feladat nyilik meg (vagy az 5 perces kor, ha azt ajanlotta)
 export async function viewNow() {
+    if (todayIsQuick()) { location.replace('#/quick/5'); return; }
     const ctx = await loadPlanCtx();
     const { next } = needsStart(store.currentUser(), ctx.progress) ? {} : NowTask(ctx);
     location.replace(next ? next.href : '#/');
 }
 
 // "Ma ezt csináld": egyetlen nagy gomb, mindig a mai terv kovetkezo feladatara visz
-export function nowCardHtml(ctx, { goalLine = true, extra = '' } = {}) {
+export function nowCardHtml(ctx, { goalLine = true } = {}) {
     const goal = activeGoal(store.currentUser());
     const { plan, doneN, next } = NowTask(ctx);
     const over = goal && goal.plans && daysLeft(goal) != null && daysLeft(goal) < 0;
@@ -48,7 +50,7 @@ export function nowCardHtml(ctx, { goalLine = true, extra = '' } = {}) {
     if (!next) return `<section class="lp-now done">
         <div class="lp-now-over">Mára kész vagy</div>
         <div class="lp-now-title"><i class="fa-solid fa-trophy me-2"></i>Szuper, mindent megcsináltál!</div>
-        <a class="btn btn-outline-light mt-3" href="#/drill">Van még kedvem: mondatgyakorló</a>${line}${extra}</section>`;
+        <a class="btn btn-outline-light mt-3" href="#/drill">Van még kedvem: mondatgyakorló</a>${line}</section>`;
     return `<section class="lp-now">
         <a class="lp-now-btn" href="${next.href}">
             <span class="lp-now-ico"><i class="fa-solid ${next.icon}"></i></span>
@@ -56,7 +58,15 @@ export function nowCardHtml(ctx, { goalLine = true, extra = '' } = {}) {
                 <span class="lp-now-title">${esc(next.title)}</span>
                 <span class="lp-now-sub">${esc(next.sub || '')} · kb. ${next.min} perc</span></span>
             <i class="fa-solid fa-arrow-right lp-now-go"></i></a>
-        ${doneN ? `<div class="lp-now-goal"><i class="fa-solid fa-check me-1"></i>Mai feladatok: ${doneN}/${plan.length} kész</div>` : ''}${line}${extra}</section>`;
+        ${doneN ? `<div class="lp-now-goal"><i class="fa-solid fa-check me-1"></i>Mai feladatok: ${doneN}/${plan.length} kész</div>` : ''}${line}</section>`;
+}
+
+// akinek most csak par perce van: rovid kor (js/views/quick.js)
+export function quickCardHtml() {
+    const done = todayKinds().quick;
+    return `<section class="lp-qk-home"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+        <span><b>${done ? 'Van még 5 perced?' : 'Csak 5 perced van?'}</b><small>Pár új szó és egy falat nyelvtan, magyarázattal.</small></span>
+        <a class="btn btn-lp" href="#/quick/5">5 perc</a><a class="btn btn-outline-secondary" href="#/quick/10">10 perc</a></section>`;
 }
 
 // a nagy gomb alatt: a mai terv tobbi resze, es a het egy pillantasra

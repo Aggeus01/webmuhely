@@ -45,6 +45,15 @@ export function stagesOf(step) {
 }
 const Acc = (last) => (last && last.length ? last.filter(Boolean).length / last.length : 0);
 const StageDone = (rec, stage) => !!rec && rec.ok >= stage.goal && (rec.last || []).length >= Math.min(10, stage.goal) && Acc(rec.last) >= MIN_ACC;
+// egy szabad gyakorlo valasz beirasa a szakaszba; igaz, ha ezzel a szakasz most lett kesz
+function AddAnswer(s, stage, good) {
+    const r = s.st[stage.k] = s.st[stage.k] || { ok: 0, n: 0, last: [] };
+    r.n++; if (good) r.ok++;
+    r.last = [...(r.last || []), good].slice(-10);
+    if (!StageDone(r, stage) || r.doneAt) return false;
+    r.doneAt = Today();
+    return true;
+}
 export function reviewDue(s) { return !!(s?.done && s.rv?.next && s.rv.next <= Today()); }
 // elsajatitas szazalekban
 export function pctOf(st, step) {
@@ -88,6 +97,20 @@ async function Merge(st) {
         }
         Save(st);
     } catch (e) { /* */ }
+}
+// az 5 perces kor valaszai (js/views/quick.js) ugyanabba a haladasba szamitanak: answers = [{ kind: 'choice' | 'fill' | 'order', good }]
+export async function addQuickAnswers(step, answers) {
+    const st = Load();
+    await Merge(st);
+    const s = S(st, step.id);
+    if (s.done || s.test) return;
+    // aki meg nem kezdte el a leckét, annak a lecke kesobb is a magyarazattal indul
+    if (!Object.keys(s.st).length) s.quick = true;
+    const stages = stagesOf(step);
+    for (const a of answers) { const g = stages.find(x => x.k === a.kind); if (g) AddAnswer(s, g, a.good); }
+    Save(st);
+    // masik keszuleken lehet elorebb is: visszafele nem irunk
+    if (pctOf(st, step) > (sent[step.id] || 0)) await Sync(st, step);
 }
 // pontok a napi celhoz: 10 helyes valaszonkent
 let pend = 0;
@@ -155,7 +178,7 @@ async function viewStep(main, id) {
     setAiContext(`Nyelvtan tanfolyam: ${step.title} (${step.en}, ${step.level})`, (m?.html || '').replace(/<[^>]+>/g, ' ').slice(0, 4000));
 
     const chunks = Chunks(m?.html);
-    const guideOn = !s.done && !s.test && !s.gskip && (s.g || 0) < chunks.length && !Object.keys(s.st).length;
+    const guideOn = !s.done && !s.test && !s.gskip && (s.g || 0) < chunks.length && (s.quick || !Object.keys(s.st).length);
     let mode = reviewDue(s) ? 'review' : guideOn ? 'guide' : 'stage';
     let cur = stages.find(g => !StageDone(s.st[g.k], g))?.k || stages[stages.length - 1].k;
     let ex = null, answered = false, run = null; // run: teszt / ismetles {n, ok, total}
@@ -263,12 +286,8 @@ async function viewStep(main, id) {
         if (good) Point();
         if (run) { run.total++; if (good) run.ok++; }
         else {
-            const r = s.st[cur] = s.st[cur] || { ok: 0, n: 0, last: [] };
-            r.n++; if (good) r.ok++;
-            r.last = [...(r.last || []), good].slice(-10);
             const g = stages.find(x => x.k === cur);
-            if (StageDone(r, g) && !r.doneAt) {
-                r.doneAt = Today();
+            if (AddAnswer(s, g, good)) {
                 const nx = stages.find(x => !StageDone(s.st[x.k], x));
                 if (!nx) { Complete(); Save(st); Sync(st, step); return; }
                 toast(`Szakasz kész: ${g.name}! Jön: ${nx.name}.`, 3000);

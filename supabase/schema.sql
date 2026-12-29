@@ -595,6 +595,17 @@ create table if not exists public.exam_results (
     created_at timestamptz not null default now()
 );
 create index if not exists exam_results_user_idx on public.exam_results(user_id, exam_id, created_at);
+-- counted: ez a beadas szamit-e (vizsgankent csak az elso). seen: nem beadas volt, a diak csak a megoldast kerte le;
+-- aki egyszer mar latta a megoldast, annak a kesobbi beadasa gyakorlas.
+do $$
+begin
+    if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'exam_results' and column_name = 'counted') then
+        alter table public.exam_results add column counted boolean not null default false, add column seen boolean not null default false;
+        update public.exam_results r set counted = true
+         where r.id = (select x.id from public.exam_results x where x.user_id = r.user_id and x.exam_id = r.exam_id order by x.created_at, x.id limit 1);
+    end if;
+end $$;
+create unique index if not exists exam_results_first on public.exam_results(user_id, exam_id) where counted;
 alter table public.exam_results enable row level security;
 drop policy if exists exam_results_select on public.exam_results;
 create policy exam_results_select on public.exam_results for select using (public.can_see(user_id));
@@ -608,7 +619,8 @@ language sql immutable as $$
 $$;
 
 -- beadas: a szerver pontoz, rogziti az eredmenyt (belepett felhasznalonal), es CSAK EKKOR adja vissza a helyes valaszokat.
--- p_record = false: korabbi, mar beadott vizsga megoldasainak ujboli lekerese (nem rogzit uj probalkozast).
+-- p_record = false: csak a megoldas kell (korabban beadott vagy segitseggel irt vizsga). Az elso ilyen lekeres is nyomot hagy (seen),
+-- igy a megoldast nem lehet elore megnezni, es utana szamito eredmenyt beadni.
 create or replace function public.grade_exam(p_exam text, p_answers jsonb, p_record boolean default true) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
@@ -623,7 +635,11 @@ declare
     n int := 0;
     overall int := 0;
     tries int := 0;
+    u uuid := auth.uid();
+    before boolean := false;
+    same boolean := false;
 begin
+    if u is null then raise exception 'Jelentkezz be.'; end if;
     if p_answers is null or jsonb_typeof(p_answers) <> 'object' then p_answers := '{}'::jsonb; end if;
     if pg_column_size(p_answers) > 200000 then raise exception 'too_large'; end if;
     select keys into k from public.exam_keys where exam_id = p_exam;
@@ -654,19 +670,23 @@ begin
     end loop;
     if n > 0 then overall := round(total / n); end if;
 
-    if p_record and auth.uid() is not null then
-        insert into public.exam_results (user_id, exam_id, score, parts, answers) values (auth.uid(), p_exam, overall, parts, p_answers);
+    -- ket egyszerre erkezo beadasbol is csak az egyik lehet az elso
+    perform pg_advisory_xact_lock(hashtext(u::text || p_exam));
+    before := exists (select 1 from public.exam_results where user_id = u and exam_id = p_exam);
+    -- ugyanaz a beadas ujrakuldve (pl. megszakadt a net a valasz elott): nem uj beadas
+    same := p_record and exists (select 1 from public.exam_results where user_id = u and exam_id = p_exam and counted and answers = p_answers);
+    if (p_record and not same) or not before then
+        insert into public.exam_results (user_id, exam_id, score, parts, answers, counted, seen)
+        values (u, p_exam, overall, parts, p_answers, p_record and not before, not p_record);
     end if;
-    if auth.uid() is not null then
-        select count(*) into tries from public.exam_results where user_id = auth.uid() and exam_id = p_exam;
-    end if;
+    select count(*) into tries from public.exam_results where user_id = u and exam_id = p_exam and not seen;
 
     return jsonb_build_object(
         'keys', (select jsonb_object_agg(key, value - 't' - 's') from jsonb_each(k)),
-        'parts', parts, 'score', overall, 'attempts', tries, 'recorded', p_record and auth.uid() is not null);
+        'parts', parts, 'score', overall, 'attempts', tries, 'recorded', p_record, 'counted', p_record and (same or not before));
 end $$;
-revoke all on function public.grade_exam(text, jsonb, boolean) from public;
-grant execute on function public.grade_exam(text, jsonb, boolean) to anon, authenticated;
+revoke all on function public.grade_exam(text, jsonb, boolean) from public, anon;
+grant execute on function public.grade_exam(text, jsonb, boolean) to authenticated;
 
 -- ---------- tevékenységnapló és szerkesztési zár (supabase/naplo.sql) ----------
 
@@ -796,7 +816,7 @@ create trigger profiles_log_new after insert on public.profiles for each row exe
 create or replace function public.log_content() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare st jsonb := '{"approved":"jóváhagyva","pending":"jóváhagyásra vár","rejected":"elutasítva"}';
-    kinds jsonb := '{"reading":"olvasmány","letter":"levél","exam_part":"vizsgafeladat","book":"könyv","words":"szólista","grammar":"nyelvtan","reel":"reel"}';
+    kinds jsonb := '{"reading":"olvasmány","letter":"levél","exam_part":"vizsgafeladat","book":"könyv","words":"szólista","grammar":"nyelvtan","reel":"reel","exam":"próbavizsga"}';
     t text;
 begin
     t := coalesce(kinds ->> coalesce(new.kind, old.kind), coalesce(new.kind, old.kind)) || ' ' || coalesce(new.level, old.level) || ': ' || coalesce(new.title, old.title);
@@ -807,8 +827,8 @@ begin
     elsif new.status is distinct from old.status then
         perform public.log_write('tartalom', 'Anyag ' || coalesce(st ->> new.status, new.status), t, true, null, null, jsonb_build_object('id', new.id));
     elsif new.title is distinct from old.title or new.level is distinct from old.level or new.topic is distinct from old.topic
-          or (new.data is distinct from old.data and new.kind <> 'book') then
-        -- a könyv fejezetenkénti írását nem naplózzuk itt (azt az AI-kérések mutatják)
+          or (new.data is distinct from old.data and new.kind not in ('book', 'exam')) then
+        -- a könyv és a próbavizsga részenkénti írását nem naplózzuk itt (azt az AI-kérések mutatják)
         perform public.log_write('tartalom', 'Anyag szerkesztve', t, true, null, null, jsonb_build_object('id', new.id));
     end if;
     return coalesce(new, old);
@@ -936,6 +956,7 @@ create table if not exists public.cup_rounds (
     pts int not null default 0
 );
 create index if not exists cup_rounds_day on public.cup_rounds (day, user_id);
+alter table public.cup_rounds add column if not exists level text;   -- a jatekos bajnoki szintje a kor indulasakor
 
 alter table public.cup_players enable row level security;
 alter table public.cup_bank enable row level security;
@@ -984,19 +1005,33 @@ language sql stable security definer set search_path = public as $$
     ) x group by x.user_id, x.day
 $$;
 
--- heti allas: az 5 legjobb nap; azonos pontnal az all elorebb, aki elobb erte el
+-- a jatekos bajnoki szintje egy heten: az elso kor rogziti, het kozben nem valtozik. Feljebb a kovetkezo hettol lehet lepni,
+-- lejjebb csak negy het utan, hogy senki ne menjen konnyebb kerdesekert a kezdok koze.
+create or replace function public.cup_level(p_user uuid, p_week date) returns text
+language sql stable security definer set search_path = public as $$
+    with played as (
+        select r.day, r.level from public.cup_runs r where r.user_id = p_user
+        union all
+        select r.day, r.level from public.cup_rounds r where r.user_id = p_user and r.level is not null
+    )
+    select coalesce(
+        (select x.level from played x where x.day >= p_week and x.day < p_week + 7 order by x.day limit 1),
+        greatest((select p.level from public.profiles p where p.id = p_user),
+                 (select max(x.level) from played x where x.day >= p_week - 28 and x.day < p_week)))
+$$;
+
+-- heti allas szintenkent: az 5 legjobb nap; azonos pontnal az all elorebb, aki elobb erte el
 create or replace function public.cup_standings(p_week date)
 returns table (user_id uuid, nick text, avatar text, level text, pts int, days int, place int)
 language sql stable security definer set search_path = public as $$
-    select s.user_id, p.nick, p.avatar,
-           coalesce((select r.level from public.cup_runs r where r.user_id = s.user_id and r.day >= p_week and r.day < p_week + 7 order by r.day limit 1), pr.level),
-           s.pts, s.days, (row_number() over (order by s.pts desc, s.last_at, s.user_id))::int
+    select s.user_id, p.nick, p.avatar, l.level,
+           s.pts, s.days, (row_number() over (partition by l.level order by s.pts desc, s.last_at, s.user_id))::int
     from (select d.user_id, sum(d.t) filter (where d.rn <= 5)::int pts, count(*)::int days, max(d.last_at) last_at
           from (select x.user_id, x.daily + x.games t, x.last_at, row_number() over (partition by x.user_id order by x.daily + x.games desc) rn
                 from public.cup_daily_points(p_week) x where x.daily + x.games > 0) d
           group by d.user_id) s
     join public.cup_players p on p.user_id = s.user_id and p.active
-    join public.profiles pr on pr.id = s.user_id
+    cross join lateral (select public.cup_level(s.user_id, p_week) as level) l
 $$;
 
 -- ---------- amit az oldal hiv ----------
@@ -1046,29 +1081,32 @@ declare
     run public.cup_runs;
     frac numeric := extract(epoch from (now() - (w::timestamp at time zone 'Europe/Budapest'))) / 604800.0;
     board jsonb;
-    humans int;
+    counts jsonb;   -- szintenkent hanyan jatszanak a heten
 begin
     select * into pl from public.cup_players where user_id = u and active;
     select * into run from public.cup_runs where user_id = u and day = d;
-    select coalesce(jsonb_agg(jsonb_build_object('nick', s.nick, 'avatar', s.avatar, 'level', s.level, 'pts', s.pts, 'days', s.days, 'me', s.user_id = u, 'place', s.place) order by s.place), '[]'::jsonb), count(*)
-      into board, humans from public.cup_standings(w) s where s.place <= 50 or s.user_id = u;
+    select coalesce(jsonb_agg(jsonb_build_object('nick', s.nick, 'avatar', s.avatar, 'level', s.level, 'pts', s.pts, 'days', s.days, 'me', s.user_id = u, 'place', s.place) order by s.level, s.place) filter (where s.place <= 50 or s.user_id = u), '[]'::jsonb)
+      into board from public.cup_standings(w) s;
+    select coalesce(jsonb_object_agg(c.level, c.n), '{}'::jsonb) into counts from (select s.level, count(*) n from public.cup_standings(w) s group by s.level) c;
     return jsonb_build_object(
         'today', d, 'week', w,
         'ends_at', ((w + 7)::timestamp at time zone 'Europe/Budapest'),
         'joined', pl.user_id is not null, 'nick', pl.nick, 'avatar', pl.avatar,
         'admin', public.is_admin(),
+        'by_level', true, 'level', public.cup_level(u, w), 'counts', counts,
         'daily', jsonb_build_object('answered', coalesce(jsonb_array_length(run.answers), 0), 'total', coalesce(jsonb_array_length(run.items), 10), 'pts', coalesce(run.pts, 0)),
         'days', (select coalesce(jsonb_object_agg(x.day, jsonb_build_object('daily', x.daily, 'games', x.games)), '{}'::jsonb) from public.cup_daily_points(w) x where x.user_id = u),
         'board', board,
-        -- kevesen vagyunk: jelolt gepi iramdiktalok, akik egyenletesen gyujtenek. Ermet es bajnoki cimet nem kaphatnak.
-        'bots', case when humans < 8 then (
+        -- jelolt gepi iramdiktalok, akik egyenletesen gyujtenek; az oldal azon a szinten mutatja oket, ahol 8-nal kevesebben vannak.
+        -- Ermet es bajnoki cimet nem kaphatnak.
+        'bots', (
             select jsonb_agg(jsonb_build_object('nick', b.n, 'avatar', b.a, 'pts', floor(frac * (b.t + (hashtext(b.n || w::text) & 63)))::int, 'bot', true))
-            from (values ('Lusta Leó', '🦥', 130), ('Szorgos Sári', '🐝', 330), ('Profi Pali', '🤖', 560)) b(n, a, t)) else '[]'::jsonb end,
+            from (values ('Lusta Leó', '🦥', 130), ('Szorgos Sári', '🐝', 330), ('Profi Pali', '🤖', 560)) b(n, a, t)),
         'prev_pts', (select s.pts from public.cup_standings(w - 7) s where s.user_id = u),
         'hall', (select coalesce(jsonb_agg(h.x order by h.wk desc), '[]'::jsonb) from (
-            select g.wk, jsonb_build_object('week', g.wk, 'top', jsonb_agg(jsonb_build_object('nick', s.nick, 'avatar', s.avatar, 'level', s.level, 'pts', s.pts, 'place', s.place, 'me', s.user_id = u) order by s.place)) x
+            select g.wk, jsonb_build_object('week', g.wk, 'top', jsonb_agg(jsonb_build_object('nick', s.nick, 'avatar', s.avatar, 'level', s.level, 'pts', s.pts, 'place', s.place, 'me', s.user_id = u) order by s.level)) x
             from (select w - 7 * i as wk from generate_series(1, 8) i) g
-            cross join lateral (select * from public.cup_standings(g.wk) z where z.place <= 3) s
+            cross join lateral (select * from public.cup_standings(g.wk) z where z.place = 1) s   -- szintenkent egy bajnok
             group by g.wk) h)
     );
 end $$;
@@ -1088,9 +1126,7 @@ declare
 begin
     select * into r from public.cup_runs where user_id = u and day = d for update;
     if r.id is null then
-        -- a het elso futama rogziti a szintet, het kozben nem lehet konnyebbre valtani
-        select x.level into lv from public.cup_runs x where x.user_id = u and x.day >= public.cup_week(d) and x.day < d order by x.day limit 1;
-        if lv is null then select p.level into lv from public.profiles p where p.id = u; end if;
+        lv := public.cup_level(u, public.cup_week(d));
         insert into public.cup_runs (user_id, day, level, items)
         select u, d, lv, jsonb_agg(jsonb_build_object('b', q.id, 'o', (select jsonb_agg(k order by random()) from generate_series(0, jsonb_array_length(q.opts) - 1) k)))
         from (select c.id, c.opts from public.cup_bank c where c.level = lv
@@ -1145,7 +1181,7 @@ declare u uuid := public.cup_uid(); k uuid;
 begin
     if not exists (select 1 from public.cup_players where user_id = u and active) or (select max_pts from public.cup_game_rule(p_game)) is null then return null; end if;
     delete from public.cup_rounds where user_id = u and game = p_game and finished_at is null;
-    insert into public.cup_rounds (user_id, game, day) values (u, p_game, public.cup_today()) returning id into k;
+    insert into public.cup_rounds (user_id, game, day, level) values (u, p_game, public.cup_today(), public.cup_level(u, public.cup_week(public.cup_today()))) returning id into k;
     return k;
 end $$;
 
@@ -1175,7 +1211,7 @@ begin
 end $$;
 
 revoke all on function public.cup_today(), public.cup_week(date), public.cup_game_rule(text), public.cup_uid(), public.cup_need_player(),
-    public.cup_daily_points(date), public.cup_standings(date), public.cup_join(text, text), public.cup_leave(), public.cup_admin_reset_nick(text),
+    public.cup_daily_points(date), public.cup_level(uuid, date), public.cup_standings(date), public.cup_join(text, text), public.cup_leave(), public.cup_admin_reset_nick(text),
     public.cup_state(), public.cup_next(), public.cup_answer(int, int), public.cup_round_start(text), public.cup_round_finish(uuid, int)
     from public, anon, authenticated;
 grant execute on function public.cup_join(text, text), public.cup_leave(), public.cup_admin_reset_nick(text), public.cup_state(),
@@ -1317,3 +1353,843 @@ $$;
 
 revoke all on function public.runs_start(text, text), public.runs_finish(uuid, int, int, int), public.runs_top(text, text, boolean) from public, anon, authenticated;
 grant execute on function public.runs_start(text, text), public.runs_finish(uuid, int, int, int), public.runs_top(text, text, boolean) to authenticated;
+
+-- Londinium: ott folytatható a tanulás a telefonon, ahol a gépen abbamaradt, és fordítva (js/sync.js).
+-- Az SQL Editorban egyben lefuttatni (újra futtatható). Előfeltétel: schema.sql.
+-- Egy sor = egy félbehagyott vagy gyűlő dolog: a nyelvtani lecke állása, a könyv oldala, a szókártyák ismétlési ideje,
+-- a félbehagyott próbavizsga, piszkozat stb. Mindenki csak a sajátját látja és írja, a tanár és az admin sem olvassa.
+create table if not exists public.user_state (
+    user_id uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+    key text not null check (key like 'lp\_%' and length(key) < 160),
+    value text check (octet_length(value) < 600000),      -- null: törölve (pl. beadott piszkozat)
+    updated_at timestamptz not null default now(),
+    primary key (user_id, key)
+);
+create index if not exists user_state_new on public.user_state (user_id, updated_at);
+
+-- az időt mindig a szerver adja, a készülékek órája eltérhet
+create or replace function public.user_state_time() returns trigger language plpgsql set search_path = public as $$
+begin
+    new.updated_at := clock_timestamp();
+    return new;
+end $$;
+drop trigger if exists user_state_time on public.user_state;
+create trigger user_state_time before insert or update on public.user_state for each row execute function public.user_state_time();
+
+alter table public.user_state enable row level security;
+drop policy if exists user_state_own on public.user_state;
+create policy user_state_own on public.user_state for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+revoke all on public.user_state from public, anon, authenticated;
+grant select, insert, update, delete on public.user_state to authenticated;
+grant all on public.user_state to service_role;
+-- Londinium: forum (#/forum). Az SQL Editorban egyben lefuttatni (ujrafuttathato).
+-- Elotte kell: bajnoksag.sql (a becenev onnan jon, igy egy tanulonak mindenhol ugyanaz a beceneve).
+--
+-- A tablakat a bongeszo se olvasni, se irni nem tudja, csak a lenti fuggvenyeken at. A tanulok egymasrol csak a becenevet latjak;
+-- a teljes nevet egyedul az admin kapja meg. A weboldal es az app ugyanezeket a fuggvenyeket hivja.
+-- Kitiltas a forumbol: Admin > Beallitasok > egyeni beallitas, "Forum" kikapcsolva (ezt a szerver is ellenorzi).
+
+create table if not exists public.forum_topics (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references public.profiles(id) on delete cascade,
+    kind text not null check (kind in ('hiba', 'ötlet', 'kérdés', 'egyéb')),
+    title text not null check (length(title) between 3 and 120),
+    body text not null check (length(body) between 3 and 4000),
+    status text not null default 'nyitott' check (status in ('nyitott', 'folyamatban', 'kész')),
+    created_at timestamptz not null default now(),
+    last_at timestamptz not null default now()
+);
+create table if not exists public.forum_replies (
+    id uuid primary key default gen_random_uuid(),
+    topic_id uuid not null references public.forum_topics(id) on delete cascade,
+    user_id uuid not null references public.profiles(id) on delete cascade,
+    body text not null check (length(body) between 1 and 4000),
+    created_at timestamptz not null default now()
+);
+-- az AI valasza (ugyfelszolgalat.sql): nincs szerzoje, es egy oldalra mutathat
+alter table public.forum_replies alter column user_id drop not null;
+alter table public.forum_replies add column if not exists ai boolean not null default false;
+alter table public.forum_replies add column if not exists link text;
+-- jelentes: pontosan az egyik mezo van kitoltve
+create table if not exists public.forum_reports (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references public.profiles(id) on delete cascade,
+    topic_id uuid references public.forum_topics(id) on delete cascade,
+    reply_id uuid references public.forum_replies(id) on delete cascade,
+    created_at timestamptz not null default now(),
+    check (num_nonnulls(topic_id, reply_id) = 1),
+    unique (user_id, topic_id),
+    unique (user_id, reply_id)
+);
+-- akinek az irasait valaki elrejtette maga elol
+create table if not exists public.forum_hidden (
+    user_id uuid not null references public.profiles(id) on delete cascade,
+    author_id uuid not null references public.profiles(id) on delete cascade,
+    primary key (user_id, author_id)
+);
+create index if not exists forum_topics_last on public.forum_topics (last_at desc);
+create index if not exists forum_topics_user on public.forum_topics (user_id, created_at);
+create index if not exists forum_replies_topic on public.forum_replies (topic_id, created_at);
+create index if not exists forum_replies_user on public.forum_replies (user_id, created_at);
+create index if not exists forum_reports_topic on public.forum_reports (topic_id);
+create index if not exists forum_reports_reply on public.forum_reports (reply_id);
+
+alter table public.forum_topics enable row level security;
+alter table public.forum_replies enable row level security;
+alter table public.forum_reports enable row level security;
+alter table public.forum_hidden enable row level security;
+revoke all on public.forum_topics, public.forum_replies, public.forum_reports, public.forum_hidden from public, anon, authenticated;
+grant all on public.forum_topics, public.forum_replies, public.forum_reports, public.forum_hidden to service_role;
+
+-- ---------- belso segedek (a bongeszo nem hivhatja) ----------
+-- a belepett tanulo; hiba, ha nincs belepve, vagy az admin kikapcsolta neki a forumot
+create or replace function public.forum_uid() returns uuid
+language plpgsql stable security definer set search_path = public as $$
+declare u uuid := public.cup_uid(); off boolean := false;
+begin
+    if not public.is_admin() and to_regclass('public.user_settings') is not null then
+        select coalesce(modules ->> 'forum' = 'false', false) into off from public.user_settings where user_id = u;
+        if off then raise exception 'A fórum most nincs bekapcsolva neked.'; end if;
+    end if;
+    return u;
+end $$;
+
+-- a szerzo adatai, ahogy a hivo lathatja
+create or replace function public.forum_author(p_user uuid) returns jsonb
+language sql stable security definer set search_path = public as $$
+    select jsonb_build_object('nick', coalesce(c.nick, 'Névtelen'), 'avatar', coalesce(c.avatar, '🦊'), 'role', p.role, 'me', p.id = auth.uid())
+        || case when public.is_admin() then jsonb_build_object('name', coalesce(nullif(p.full_name, ''), p.email)) else '{}'::jsonb end
+    from public.profiles p left join public.cup_players c on c.user_id = p.id where p.id = p_user
+$$;
+
+create or replace function public.forum_need_nick(u uuid) returns void
+language plpgsql stable security definer set search_path = public as $$
+begin
+    if not exists (select 1 from public.cup_players where user_id = u) then raise exception 'Előbb válassz becenevet.'; end if;
+end $$;
+
+-- ---------- amit az oldal es az app hiv ----------
+-- a bajnoksaggal kozos becenev; aki ott nem jatekos, az ettol meg nem kerul fel a ranglistara
+create or replace function public.forum_nick(p_nick text) returns text
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.forum_uid(); old public.cup_players;
+begin
+    if not public.is_admin() and lower(coalesce(p_nick, '')) ~ 'admin|londinium' then raise exception 'Ez a becenév nem választható, próbálj másikat.'; end if;
+    select * into old from public.cup_players where user_id = u;
+    begin
+        perform public.cup_join(p_nick, old.avatar);
+    exception when raise_exception then
+        raise exception '%', replace(sqlerrm, 'a ranglistát', 'a fórumot');
+    end;
+    if not coalesce(old.active, false) then update public.cup_players set active = false where user_id = u; end if;
+    return (select nick from public.cup_players where user_id = u);
+end $$;
+
+-- temak, a legutobb irt elol. p_view: 'all', 'mine' (amit en nyitottam, vagy ahova irtam), 'reported' (csak admin)
+create or replace function public.forum_list(p_kind text default null, p_view text default 'all', p_before timestamptz default null) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare u uuid := public.forum_uid(); adm boolean := public.is_admin(); res jsonb;
+begin
+    if p_view = 'reported' and not adm then raise exception 'Ehhez admin jog kell.'; end if;
+    with hit as (
+        select t.* from public.forum_topics t
+        where (p_kind is null or t.kind = p_kind)
+          and (p_before is null or t.last_at < p_before)
+          and not exists (select 1 from public.forum_hidden h where h.user_id = u and h.author_id = t.user_id)
+          and (p_view <> 'mine' or t.user_id = u or exists (select 1 from public.forum_replies r where r.topic_id = t.id and r.user_id = u))
+          and (p_view <> 'reported' or exists (select 1 from public.forum_reports x left join public.forum_replies r on r.id = x.reply_id
+                                               where x.topic_id = t.id or r.topic_id = t.id))
+        order by t.last_at desc limit 31
+    ), page as (select * from hit order by last_at desc limit 30)
+    select jsonb_build_object(
+        'admin', adm,
+        'nick', (select nick from public.cup_players where user_id = u),
+        'hidden', (select count(*) from public.forum_hidden where user_id = u),
+        'reported', case when adm then (select count(*) from public.forum_reports) else 0 end,
+        'more', (select count(*) from hit) > 30,
+        'topics', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'kind', t.kind, 'title', t.title, 'body', left(t.body, 160), 'status', t.status,
+                'created_at', t.created_at, 'last_at', t.last_at, 'author', public.forum_author(t.user_id),
+                'replies', (select count(*) from public.forum_replies r where r.topic_id = t.id
+                            and not exists (select 1 from public.forum_hidden h where h.user_id = u and h.author_id = r.user_id))) order by t.last_at desc) from page t), '[]'::jsonb))
+    into res;
+    return res;
+end $$;
+
+-- egy tema a valaszokkal; null, ha nincs (mar), vagy a szerzojet elrejtette
+create or replace function public.forum_topic(p_id uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare u uuid := public.forum_uid(); adm boolean := public.is_admin(); res jsonb;
+begin
+    select jsonb_build_object('id', t.id, 'kind', t.kind, 'title', t.title, 'body', t.body, 'status', t.status, 'created_at', t.created_at,
+        'author', public.forum_author(t.user_id), 'admin', adm,
+        'nick', (select nick from public.cup_players where user_id = u),
+        'reports', case when adm then (select count(*) from public.forum_reports x where x.topic_id = t.id) else 0 end,
+        'replies', coalesce((select jsonb_agg(jsonb_build_object('id', r.id, 'body', r.body, 'link', r.link, 'created_at', r.created_at,
+                'author', case when r.ai then jsonb_build_object('nick', 'Londinium AI', 'avatar', '🤖', 'role', 'ai', 'me', false) else public.forum_author(r.user_id) end,
+                'reports', case when adm then (select count(*) from public.forum_reports x where x.reply_id = r.id) else 0 end) order by r.created_at, r.id)
+            from public.forum_replies r where r.topic_id = t.id
+              and not exists (select 1 from public.forum_hidden h where h.user_id = u and h.author_id = r.user_id)), '[]'::jsonb))
+    into res from public.forum_topics t
+    where t.id = p_id and not exists (select 1 from public.forum_hidden h where h.user_id = u and h.author_id = t.user_id);
+    return res;
+end $$;
+
+create or replace function public.forum_post(p_kind text, p_title text, p_body text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.forum_uid(); k uuid; ti text := btrim(regexp_replace(coalesce(p_title, ''), '\s+', ' ', 'g')); b text := btrim(coalesce(p_body, ''), E' \n\r\t');
+begin
+    perform public.forum_need_nick(u);
+    if p_kind is null or p_kind not in ('hiba', 'ötlet', 'kérdés', 'egyéb') then raise exception 'Válaszd ki, miről szól a téma.'; end if;
+    if length(ti) not between 3 and 120 then raise exception 'A cím 3–120 karakter legyen.'; end if;
+    if length(b) not between 3 and 4000 then raise exception 'A szöveg 3–4000 karakter legyen.'; end if;
+    if not public.is_admin() and (select count(*) from public.forum_topics where user_id = u and created_at > now() - interval '1 day') >= 10 then
+        raise exception 'Ma már 10 témát nyitottál. Holnap újra írhatsz.';
+    end if;
+    insert into public.forum_topics (user_id, kind, title, body) values (u, p_kind, ti, b) returning id into k;
+    return k;
+end $$;
+
+create or replace function public.forum_reply(p_topic uuid, p_body text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.forum_uid(); k uuid; b text := btrim(coalesce(p_body, ''), E' \n\r\t');
+begin
+    perform public.forum_need_nick(u);
+    if length(b) not between 1 and 4000 then raise exception 'A válasz 1–4000 karakter legyen.'; end if;
+    if not public.is_admin() and (select count(*) from public.forum_replies where user_id = u and created_at > now() - interval '1 hour') >= 30 then
+        raise exception 'Egy óra alatt legfeljebb 30 választ írhatsz. Próbáld később.';
+    end if;
+    update public.forum_topics set last_at = now() where id = p_topic;
+    if not found then raise exception 'Ezt a témát közben törölték.'; end if;
+    insert into public.forum_replies (topic_id, user_id, body) values (p_topic, u, b) returning id into k;
+    return k;
+end $$;
+
+-- torles: az admin barmit; a szerzo a sajat valaszat, es a sajat temajat, amig mas nem irt bele. p_what: 'topic' vagy 'reply'
+create or replace function public.forum_delete(p_what text, p_id uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.forum_uid(); adm boolean := public.is_admin(); t public.forum_topics; r public.forum_replies; owner uuid; txt text;
+begin
+    if p_what = 'topic' then
+        select * into t from public.forum_topics where id = p_id for update;
+        if t.id is null then return; end if;
+        if not adm and t.user_id <> u then raise exception 'Csak a saját témádat törölheted.'; end if;
+        if not adm and exists (select 1 from public.forum_replies where topic_id = t.id and user_id <> u) then
+            raise exception 'Már válaszoltak rá, ezért ezt a témát csak az admin törölheti.';
+        end if;
+        delete from public.forum_topics where id = t.id;
+        owner := t.user_id; txt := t.title;
+    elsif p_what = 'reply' then
+        select * into r from public.forum_replies where id = p_id;
+        if r.id is null then return; end if;
+        if not adm and r.user_id is distinct from u then raise exception 'Csak a saját válaszodat törölheted.'; end if;
+        delete from public.forum_replies where id = r.id;
+        update public.forum_topics f set last_at = coalesce((select max(created_at) from public.forum_replies where topic_id = f.id), f.created_at) where f.id = r.topic_id;
+        owner := r.user_id; txt := r.body;
+    else
+        raise exception 'Ismeretlen művelet.';
+    end if;
+    -- mas irasanak torlese bekerul a tevekenysegnaploba (ha a naplo.sql mar lefutott)
+    if owner <> u and to_regclass('public.activity_log') is not null then
+        perform public.log_write('forum', case p_what when 'topic' then 'Fórumtéma törölve' else 'Fórumválasz törölve' end, left(txt, 200));
+    end if;
+end $$;
+
+create or replace function public.forum_status(p_topic uuid, p_status text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+    if not public.is_admin() then raise exception 'Ehhez admin jog kell.'; end if;
+    update public.forum_topics set status = p_status where id = p_topic;
+end $$;
+
+-- jelentes az adminnak; az admin a p_clear-rel jelzi, hogy atnezte, es rendben van
+create or replace function public.forum_report(p_what text, p_id uuid, p_clear boolean default false) returns void
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.forum_uid();
+begin
+    if p_what not in ('topic', 'reply') then raise exception 'Ismeretlen művelet.'; end if;
+    if p_clear then
+        if not public.is_admin() then raise exception 'Ehhez admin jog kell.'; end if;
+        delete from public.forum_reports where case p_what when 'topic' then topic_id else reply_id end = p_id;
+        return;
+    end if;
+    insert into public.forum_reports (user_id, topic_id, reply_id)
+    values (u, case when p_what = 'topic' then p_id end, case when p_what = 'reply' then p_id end) on conflict do nothing;
+exception when foreign_key_violation then
+    raise exception 'Ezt közben törölték.';
+end $$;
+
+-- a szerzo minden irasanak elrejtese magam elol; p_what = 'none': mindenki ujra latszik
+create or replace function public.forum_hide(p_what text, p_id uuid default null) returns void
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public.forum_uid(); a uuid;
+begin
+    if p_what = 'none' then delete from public.forum_hidden where user_id = u; return; end if;
+    if p_what = 'topic' then select user_id into a from public.forum_topics where id = p_id;
+    else select user_id into a from public.forum_replies where id = p_id; end if;
+    if a is null or a = u then return; end if;
+    if (select role from public.profiles where id = a) = 'admin' then raise exception 'Az admin üzenetei nem rejthetők el.'; end if;
+    insert into public.forum_hidden (user_id, author_id) values (u, a) on conflict do nothing;
+end $$;
+
+revoke all on function public.forum_uid(), public.forum_author(uuid), public.forum_need_nick(uuid) from public, anon, authenticated;
+revoke all on function public.forum_nick(text), public.forum_list(text, text, timestamptz), public.forum_topic(uuid), public.forum_post(text, text, text),
+    public.forum_reply(uuid, text), public.forum_delete(text, uuid), public.forum_status(uuid, text), public.forum_report(text, uuid, boolean),
+    public.forum_hide(text, uuid) from public, anon, authenticated;
+grant execute on function public.forum_nick(text), public.forum_list(text, text, timestamptz), public.forum_topic(uuid), public.forum_post(text, text, text),
+    public.forum_reply(uuid, text), public.forum_delete(text, uuid), public.forum_status(uuid, text), public.forum_report(text, uuid, boolean),
+    public.forum_hide(text, uuid) to authenticated;
+notify pgrst, 'reload schema';
+
+-- ===== Éjszakai feladatgyártás (ejszakai-gyartas.sql) =====
+-- új típus a közös bankban: 'exam' = teljes próbavizsga, válaszok nélkül (a kulcs az exam_keys táblában van)
+alter table public.content_items drop constraint if exists content_items_kind_check;
+alter table public.content_items add constraint content_items_kind_check
+    check (kind in ('reading', 'letter', 'exam_part', 'book', 'words', 'grammar', 'reel', 'exam'));
+
+-- készlet és felhasználás: ahol a legkevesebb megoldatlan feladat maradt, oda készül új.
+-- s = hány jóváhagyott AI-feladat van, u = a legszorgalmasabb diák hányat csinált már meg belőlük.
+-- Kulcs: "reading|B1", "listening|A2", próbavizsgánál "exam|ECL|B2" (itt u-ban az oldal saját próbavizsgái is számítanak).
+create or replace function public.autogen_stock() returns jsonb
+language sql stable security definer set search_path = public as $$
+    with items as (
+        select id, case when kind = 'exam' then 'exam|' || topic
+                        when kind = 'exam_part' and data ->> 'skill' = 'listening' then 'listening'
+                        else kind end || '|' || level as k
+        from content_items
+        where (status = 'approved' and kind in ('reading', 'letter', 'exam_part', 'grammar', 'words')) or (kind = 'exam' and status <> 'rejected')
+    ),
+    done as (
+        select p.user_id, i.k, count(distinct i.id) as n
+        from progress p join profiles u on u.id = p.user_id and u.role = 'student'
+        join items i on i.id::text = substr(p.module_id, 4)
+        where p.module_id ~ '^(ai|lx|xb)-'
+        group by 1, 2
+        union all
+        select user_id, k, count(*) from (
+            select distinct r.user_id, r.exam_id, coalesce(i.k, 'exam|' || case split_part(r.exam_id, '-', 2)
+                when 'lc' then 'LanguageCert' when 'ecl' then 'ECL' when 'origo' then 'Origó' when 'bme' then 'BME' when 'cam' then 'Cambridge' end
+                || '|' || upper(split_part(r.exam_id, '-', 3))) as k
+            from exam_results r join profiles u on u.id = r.user_id and u.role = 'student'
+            left join items i on r.exam_id = 'x-g-' || i.id::text
+            where r.exam_id ~ '^x-[a-z]+-[abc][12]-t\d+$' or i.id is not null
+        ) x where k is not null group by 1, 2
+    )
+    select jsonb_build_object(
+        's', coalesce((select jsonb_object_agg(k, n) from (select k, count(*) as n from items group by k) a), '{}'::jsonb),
+        'u', coalesce((select jsonb_object_agg(k, n) from (select k, max(n) as n from done group by k) b), '{}'::jsonb))
+$$;
+revoke all on function public.autogen_stock() from public, anon, authenticated;
+grant execute on function public.autogen_stock() to service_role;
+
+-- a szerver írja a kulcsokat
+grant select, insert, update, delete on public.exam_keys to service_role;
+
+-- ===== Ügyfélszolgálat (ugyfelszolgalat.sql) =====
+-- Londinium: ugyfelszolgalat. Az SQL Editorban egyben lefuttatni (ujrafuttathato).
+-- Elotte kell: kapcsolat.sql, forum.sql.
+--
+-- Mi tortenik, ha valaki ir a Kapcsolat oldalon vagy a forumban:
+--   1. az irasa bekerul a support_events sorba, es az "ugyfelszolgalat" edge fuggveny azonnal elindul (support_kick);
+--   2. ha van ra kesz megoldas, az AI valaszol, kulonben a keres emberre var;
+--   3. a bekuldo visszaigazolo levelet kap, a kezelok pedig ertesitest.
+-- Kezelo: minden admin, es akit az admin a support_agents tablaba felvesz. A nem admin kezelo a bekuldo e-mail cimet nem latja.
+-- Ha a fuggveny vagy a levelkuldes nincs beallitva, az irasok akkor is rendben bekerulnek.
+
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+
+-- ---------- tablak ----------
+create table if not exists public.support_config (
+    id boolean primary key default true check (id),
+    cron_secret text not null default (gen_random_uuid()::text || gen_random_uuid()::text),
+    last_run timestamptz,                 -- mikor futott utoljara a fuggveny (null: meg nincs telepitve)
+    mail_ready boolean not null default false,
+    mail_error text                       -- az utolso levelkuldesi hiba; sikeres kuldeskor torlodik
+);
+insert into public.support_config (id) values (true) on conflict do nothing;
+
+create table if not exists public.support_agents (
+    user_id uuid primary key references public.profiles(id) on delete cascade,
+    created_at timestamptz not null default now()
+);
+
+-- valaszolhat-e a belepett felhasznalo a beerkezett keresekre
+create or replace function public.is_support() returns boolean
+language sql stable security definer set search_path = public as $$
+    select public.is_admin() or exists (select 1 from public.support_agents where user_id = auth.uid())
+$$;
+
+-- a keresek (feedback) allapota: 'új' = emberre var, 'megválaszolva' = az AI vagy egy kezelo valaszolt, 'kész' = lezarva
+alter table public.feedback drop constraint if exists feedback_status_check;
+alter table public.feedback add constraint feedback_status_check check (status in ('új', 'megválaszolva', 'kész'));
+-- mit tett az AI: 'nincs' = nem latta, 'keres' = most nezi, 'megoldotta', 'továbbadta' = embernek hagyta
+alter table public.feedback add column if not exists ai_state text not null default 'nincs';
+alter table public.feedback drop constraint if exists feedback_ai_state_check;
+alter table public.feedback add constraint feedback_ai_state_check check (ai_state in ('nincs', 'keres', 'megoldotta', 'továbbadta'));
+-- a fiok torlesevel a keresei is torlodnek
+alter table public.feedback drop constraint if exists feedback_user_id_fkey;
+alter table public.feedback add constraint feedback_user_id_fkey foreign key (user_id) references public.profiles(id) on delete cascade;
+
+-- a kereshez tartozo beszelgetes (az elso uzenet a feedback.message)
+create table if not exists public.feedback_messages (
+    id uuid primary key default gen_random_uuid(),
+    feedback_id uuid not null references public.feedback(id) on delete cascade,
+    user_id uuid references public.profiles(id) on delete set null,
+    who text not null check (who in ('ai', 'staff', 'user')),
+    body text not null check (length(body) between 1 and 4000),
+    link text,                            -- az oldal egy helye, pl. '#/profile'
+    created_at timestamptz not null default now()
+);
+create index if not exists feedback_messages_idx on public.feedback_messages (feedback_id, created_at);
+
+-- a kezelok altal jovahagyott kerdes-valasz parok, amelyeket az AI legkozelebb hasznalhat
+create table if not exists public.support_kb (
+    id uuid primary key default gen_random_uuid(),
+    question text not null check (length(question) between 3 and 200),
+    answer text not null check (length(answer) between 1 and 4000),
+    created_at timestamptz not null default now()
+);
+
+-- feldolgozasra varo esemenyek. steps: mi keszult mar el, hogy ujraprobalaskor senki ne kapjon ketszer levelet
+create table if not exists public.support_events (
+    id bigserial primary key,
+    kind text not null check (kind in ('ticket', 'user_msg', 'staff_msg', 'topic', 'reply')),
+    ref uuid not null,
+    steps jsonb not null default '{}'::jsonb,
+    tries int not null default 0,
+    next_at timestamptz not null default now(),
+    done_at timestamptz,
+    error text,
+    created_at timestamptz not null default now()
+);
+create index if not exists support_events_open on public.support_events (next_at) where done_at is null;
+
+-- kinek, mirol ment level (a napi keret es a forum-ertesitesek osszevonasa miatt)
+create table if not exists public.support_mails (
+    id bigserial primary key,
+    user_id uuid not null references public.profiles(id) on delete cascade,
+    kind text not null,
+    ref uuid,
+    sent_at timestamptz not null default now()
+);
+create index if not exists support_mails_idx on public.support_mails (user_id, ref, sent_at);
+
+-- aki nem ker levelet a forumtemaira erkezo valaszokrol
+create table if not exists public.support_mail_off (
+    user_id uuid primary key references public.profiles(id) on delete cascade
+);
+
+-- ---------- jogok ----------
+alter table public.support_config enable row level security;
+alter table public.support_agents enable row level security;
+alter table public.feedback_messages enable row level security;
+alter table public.support_kb enable row level security;
+alter table public.support_events enable row level security;
+alter table public.support_mails enable row level security;
+alter table public.support_mail_off enable row level security;
+revoke all on public.support_config, public.support_agents, public.feedback_messages, public.support_kb, public.support_events,
+    public.support_mails, public.support_mail_off from public, anon, authenticated;
+grant all on public.support_config, public.support_agents, public.feedback_messages, public.support_kb, public.support_events,
+    public.support_mails, public.support_mail_off to service_role;
+grant usage, select on sequence public.support_events_id_seq, public.support_mails_id_seq to service_role;
+
+-- a beszelgetest a kerdezo es a kezelok olvashatjak; irni csak a support_reply fuggvennyel lehet
+grant select (id, feedback_id, who, body, link, created_at) on public.feedback_messages to authenticated;
+drop policy if exists feedback_messages_select on public.feedback_messages;
+create policy feedback_messages_select on public.feedback_messages for select
+    using (exists (select 1 from public.feedback f where f.id = feedback_id and (f.user_id = auth.uid() or public.is_support())));
+
+drop policy if exists feedback_select on public.feedback;
+create policy feedback_select on public.feedback for select using (user_id = auth.uid() or public.is_support());
+drop policy if exists feedback_update on public.feedback;
+create policy feedback_update on public.feedback for update using (public.is_support()) with check (public.is_support());
+revoke update on public.feedback from authenticated;
+grant update (status) on public.feedback to authenticated;      -- az uzenet szovegen utolag senki nem valtoztat
+
+-- ---------- csatolmanyok: kep, PDF, Word- vagy szovegfajl egy kereshez vagy a hozza irt uzenethez ----------
+-- Zart tarhely. Mindenki a sajat mappajaba (<felhasznalo>/<veletlen nev>) tolt fel; megnyitni csak a kerdezo es a kezelok tudjak.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('bejelentes', 'bejelentes', false, 10485760, array['image/jpeg', 'application/pdf', 'text/plain', 'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+-- [{ path, name, type, size }]
+alter table public.feedback add column if not exists files jsonb not null default '[]'::jsonb;
+alter table public.feedback_messages add column if not exists files jsonb not null default '[]'::jsonb;
+create index if not exists feedback_files on public.feedback using gin (files jsonb_path_ops);
+create index if not exists feedback_messages_files on public.feedback_messages using gin (files jsonb_path_ops);
+grant select (files) on public.feedback_messages to authenticated;
+
+-- csak a sajat, valoban feltoltott fajl csatolhato; a tipus es a meret a tarhelyrol jon, nem a bekuldotol
+create or replace function public.support_files(p_files jsonb, p_user uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare n int; r jsonb;
+begin
+    if p_files is null or p_files = '[]'::jsonb then return '[]'::jsonb; end if;
+    if jsonb_typeof(p_files) <> 'array' then raise exception 'Hibás csatolmány.'; end if;
+    n := jsonb_array_length(p_files);
+    if n > 5 then raise exception 'Egyszerre legfeljebb 5 fájlt csatolhatsz.'; end if;
+    select jsonb_agg(jsonb_build_object('path', o.name, 'name', left(coalesce(nullif(btrim(x.f->>'name'), ''), 'fájl'), 120),
+            'type', coalesce(o.metadata->>'mimetype', ''), 'size', coalesce((o.metadata->>'size')::bigint, 0)) order by x.i) into r
+        from jsonb_array_elements(p_files) with ordinality x(f, i)
+        join storage.objects o on o.bucket_id = 'bejelentes' and o.name = x.f->>'path' and split_part(o.name, '/', 1) = p_user::text;
+    if coalesce(jsonb_array_length(r), 0) <> n then raise exception 'A csatolmány feltöltése nem sikerült. Vedd ki, és csatold újra.'; end if;
+    return r;
+end $$;
+
+create or replace function public.support_can_upload(p_name text) returns boolean
+language sql stable security definer set search_path = public as $$
+    select auth.uid() is not null and split_part(p_name, '/', 1) = auth.uid()::text and (public.is_support() or
+        (select count(*) from storage.objects where bucket_id = 'bejelentes' and name like auth.uid()::text || '/%' and created_at > now() - interval '1 day') < 40)
+$$;
+create or replace function public.support_can_open(p_name text) returns boolean
+language sql stable security definer set search_path = public as $$
+    select auth.uid() is not null and (split_part(p_name, '/', 1) = auth.uid()::text or public.is_support() or exists (
+        select 1 from public.feedback_messages m join public.feedback f on f.id = m.feedback_id
+        where f.user_id = auth.uid() and m.files @> jsonb_build_array(jsonb_build_object('path', p_name))))
+$$;
+drop policy if exists bejelentes_feltolt on storage.objects;
+create policy bejelentes_feltolt on storage.objects for insert to authenticated with check (bucket_id = 'bejelentes' and public.support_can_upload(name));
+drop policy if exists bejelentes_olvas on storage.objects;
+create policy bejelentes_olvas on storage.objects for select to authenticated using (bucket_id = 'bejelentes' and public.support_can_open(name));
+
+-- amihez mar nem tartozik keres (torolt fiok, felbehagyott kuldes): az "ugyfelszolgalat" fuggveny torli
+create or replace function public.support_lost_files() returns setof text
+language sql stable security definer set search_path = public as $$
+    select o.name from storage.objects o where o.bucket_id = 'bejelentes' and o.created_at < now() - interval '1 day'
+        and not exists (select 1 from public.feedback f where f.files @> jsonb_build_array(jsonb_build_object('path', o.name)))
+        and not exists (select 1 from public.feedback_messages m where m.files @> jsonb_build_array(jsonb_build_object('path', o.name)))
+    limit 100
+$$;
+revoke all on function public.support_files(jsonb, uuid), public.support_can_upload(text), public.support_can_open(text), public.support_lost_files() from public, anon, authenticated;
+grant execute on function public.support_can_upload(text), public.support_can_open(text) to authenticated;
+grant execute on function public.support_lost_files() to service_role;
+
+-- ---------- a fuggveny inditasa ----------
+create or replace function public.support_kick() returns void
+language plpgsql security definer set search_path = public as $$
+begin
+    perform net.http_post(
+        url := 'https://xfayrqswpipipcfwearn.supabase.co/functions/v1/ugyfelszolgalat',
+        headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', c.cron_secret),
+        body := '{}'::jsonb,
+        timeout_milliseconds := 10000)
+    from public.support_config c;
+exception when others then null;           -- az iras akkor is menjen at, ha a hivas nem sikerul; az idozito potolja
+end $$;
+
+create or replace function public.support_event() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare k text := tg_argv[0];
+begin
+    if k = 'message' then
+        if new.who = 'ai' then return new; end if;
+        k := new.who || '_msg';
+    elsif k = 'reply' then
+        if new.ai then return new; end if;      -- kulon sorban, mert "ai" oszlop csak a forumvalaszokon van
+    end if;
+    insert into public.support_events (kind, ref) values (k, new.id);
+    perform public.support_kick();
+    return new;
+end $$;
+
+-- uj keres: a szerver allitja be az allapotat, es naponta legfeljebb 10 johet egy tanulotol
+create or replace function public.feedback_before() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+    if not public.is_admin() and (select count(*) from public.feedback where user_id = new.user_id and created_at > now() - interval '1 day') >= 10 then
+        raise exception 'Ma már 10 üzenetet küldtél. A korábbi üzeneteidhez továbbra is írhatsz, újat holnap küldhetsz.';
+    end if;
+    new.status := 'új'; new.created_at := now();
+    new.files := public.support_files(new.files, new.user_id);
+    new.ai_state := case when exists (select 1 from public.support_config where last_run is not null) then 'keres' else 'nincs' end;
+    return new;
+end $$;
+
+drop trigger if exists feedback_before on public.feedback;
+create trigger feedback_before before insert on public.feedback for each row execute function public.feedback_before();
+drop trigger if exists support_ticket on public.feedback;
+create trigger support_ticket after insert on public.feedback for each row execute function public.support_event('ticket');
+drop trigger if exists support_message on public.feedback_messages;
+create trigger support_message after insert on public.feedback_messages for each row execute function public.support_event('message');
+drop trigger if exists support_topic on public.forum_topics;
+create trigger support_topic after insert on public.forum_topics for each row execute function public.support_event('topic');
+drop trigger if exists support_reply on public.forum_replies;
+create trigger support_reply after insert on public.forum_replies for each row execute function public.support_event('reply');
+
+-- ---------- azonosito: minden keres es forumtema kap egy sorszamot, az oldalon es a levelekben LON-1001 alakban latszik ----------
+create sequence if not exists public.support_ticket_seq start 1001;
+revoke all on sequence public.support_ticket_seq from public, anon, authenticated;
+alter table public.feedback add column if not exists ticket_no bigint;
+alter table public.forum_topics add column if not exists ticket_no bigint;
+
+-- a szamot mindig a szerver adja, a bekuldott ertek nem szamit
+create or replace function public.support_ticket_no() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+    new.ticket_no := nextval('public.support_ticket_seq');
+    return new;
+end $$;
+revoke all on function public.support_ticket_no() from public, anon, authenticated;
+drop trigger if exists support_ticket_no on public.feedback;
+create trigger support_ticket_no before insert on public.feedback for each row execute function public.support_ticket_no();
+drop trigger if exists support_ticket_no on public.forum_topics;
+create trigger support_ticket_no before insert on public.forum_topics for each row execute function public.support_ticket_no();
+
+-- a korabbiak is kapnak, erkezesi sorrendben
+do $$
+declare r record;
+begin
+    for r in select id, created_at, true as fb from public.feedback where ticket_no is null
+             union all select id, created_at, false from public.forum_topics where ticket_no is null order by created_at loop
+        if r.fb then update public.feedback set ticket_no = nextval('public.support_ticket_seq') where id = r.id;
+        else update public.forum_topics set ticket_no = nextval('public.support_ticket_seq') where id = r.id; end if;
+    end loop;
+end $$;
+create unique index if not exists feedback_ticket_no on public.feedback (ticket_no);
+create unique index if not exists forum_topics_ticket_no on public.forum_topics (ticket_no);
+
+-- ---------- amit az oldal es az app hiv ----------
+-- mukodik-e az AI es a levelkuldes, kezelo-e a belepett felhasznalo, hany keres var emberre, ker-e levelet a forumrol
+create or replace function public.support_state() returns jsonb
+language sql stable security definer set search_path = public as $$
+    select jsonb_build_object('files', true, 'ai', c.last_run is not null, 'mail', c.mail_ready, 'staff', public.is_support(),
+        'mail_error', case when public.is_support() then c.mail_error end,
+        'open', case when public.is_support() then (select count(*) from public.feedback where status = 'új') else 0 end,
+        'forum_mail', not exists (select 1 from public.support_mail_off where user_id = auth.uid()))
+    from public.support_config c where auth.uid() is not null
+$$;
+
+create or replace function public.support_forum_mail(p_on boolean) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+    if auth.uid() is null then raise exception 'Jelentkezz be.'; end if;
+    if p_on then delete from public.support_mail_off where user_id = auth.uid();
+    else insert into public.support_mail_off (user_id) values (auth.uid()) on conflict do nothing; end if;
+end $$;
+
+-- a kezelok listaja: elol, ami emberre var. p_open = false: a megvalaszoltak es lezartak is
+create or replace function public.support_list(p_open boolean default true) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+begin
+    if not public.is_support() then raise exception 'Ehhez nincs jogosultságod.'; end if;
+    return coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'ticket_no', f.ticket_no, 'kind', f.kind, 'message', f.message, 'files', f.files, 'page', f.page, 'status', f.status,
+            'ai_state', f.ai_state, 'created_at', f.created_at, 'name', coalesce(nullif(p.full_name, ''), 'Névtelen'),
+            'email', case when public.is_admin() then p.email end,
+            'messages', coalesce((select jsonb_agg(jsonb_build_object('who', m.who, 'body', m.body, 'files', m.files, 'link', m.link, 'created_at', m.created_at,
+                    'name', case when m.who = 'staff' then (select full_name from public.profiles where id = m.user_id) end) order by m.created_at, m.id)
+                from public.feedback_messages m where m.feedback_id = f.id), '[]'::jsonb)) order by (f.status = 'új') desc, f.created_at desc)
+        from (select * from public.feedback where not p_open or status = 'új' order by (status = 'új') desc, created_at desc limit 100) f
+        left join public.profiles p on p.id = f.user_id), '[]'::jsonb);
+end $$;
+
+-- valasz egy keresre. p_staff: kezelokent valaszol; p_learn: roviden mirol szol, ha az AI legkozelebb hasznalhatja a valaszt
+drop function if exists public.support_reply(uuid, text, boolean, text);
+create or replace function public.support_reply(p_id uuid, p_body text, p_staff boolean default false, p_learn text default null, p_files jsonb default '[]') returns void
+language plpgsql security definer set search_path = public as $$
+declare f public.feedback; b text := btrim(coalesce(p_body, ''), E' \n\r\t'); q text := btrim(coalesce(p_learn, ''));
+begin
+    if auth.uid() is null then raise exception 'Jelentkezz be.'; end if;
+    if length(b) not between 1 and 4000 then raise exception 'Az üzenet 1–4000 karakter legyen.'; end if;
+    if p_staff and not public.is_support() then raise exception 'Ehhez nincs jogosultságod.'; end if;
+    select * into f from public.feedback where id = p_id and (p_staff or user_id = auth.uid()) for update;
+    if f.id is null then raise exception 'Ez az üzenet már nem elérhető.'; end if;
+    if not p_staff and (select count(*) from public.feedback_messages where user_id = auth.uid() and who = 'user' and created_at > now() - interval '1 day') >= 30 then
+        raise exception 'Ma már sok üzenetet írtál. Holnap folytathatod.';
+    end if;
+    if q <> '' and p_staff and length(q) not between 3 and 200 then raise exception 'A kérdés 3–200 karakter legyen.'; end if;
+    insert into public.feedback_messages (feedback_id, user_id, who, body, files)
+        values (f.id, auth.uid(), case when p_staff then 'staff' else 'user' end, b, public.support_files(p_files, auth.uid()));
+    update public.feedback set status = case when p_staff then 'megválaszolva' else 'új' end,
+        ai_state = case when ai_state = 'keres' then 'továbbadta' else ai_state end where id = f.id;
+    if p_staff and q <> '' then insert into public.support_kb (question, answer) values (q, b); end if;
+end $$;
+
+-- lezaras: a kerdezo a sajatjat ("megoldodott"), a kezelo barmelyiket; ujranyitni a kezelo tud
+create or replace function public.support_close(p_id uuid, p_status text default 'kész') returns void
+language plpgsql security definer set search_path = public as $$
+begin
+    if p_status not in ('új', 'kész') or (p_status = 'új' and not public.is_support()) then raise exception 'Ismeretlen művelet.'; end if;
+    update public.feedback set status = p_status, ai_state = case when ai_state = 'keres' then 'továbbadta' else ai_state end
+    where id = p_id and (user_id = auth.uid() or public.is_support());
+end $$;
+
+-- az admin kezeli, ki valaszolhat; e-mail cimmel vesz fel valakit
+create or replace function public.support_agents_list() returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+begin
+    if not public.is_admin() then raise exception 'Ehhez admin jog kell.'; end if;
+    return coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'name', coalesce(nullif(p.full_name, ''), p.email), 'email', p.email, 'admin', p.role = 'admin') order by p.role = 'admin' desc, p.full_name)
+        from public.profiles p where p.role = 'admin' or exists (select 1 from public.support_agents a where a.user_id = p.id)), '[]'::jsonb);
+end $$;
+
+create or replace function public.support_agent_set(p_email text, p_on boolean) returns void
+language plpgsql security definer set search_path = public as $$
+declare p public.profiles;
+begin
+    if not public.is_admin() then raise exception 'Ehhez admin jog kell.'; end if;
+    select * into p from public.profiles where email = lower(btrim(coalesce(p_email, '')));
+    if p.id is null then raise exception 'Ezzel az e-mail címmel nincs regisztrált felhasználó.'; end if;
+    if p_on then insert into public.support_agents (user_id) values (p.id) on conflict do nothing;
+    else delete from public.support_agents where user_id = p.id; end if;
+    if to_regclass('public.activity_log') is not null then
+        perform public.log_write('beallitas', case when p_on then 'Válaszadási jog megadva' else 'Válaszadási jog elvéve' end, coalesce(nullif(p.full_name, ''), p.email));
+    end if;
+end $$;
+
+-- a jovahagyott valaszok listaja; p_delete: ezt elobb torli
+create or replace function public.support_kb_list(p_delete uuid default null) returns jsonb
+language plpgsql security definer set search_path = public as $$
+begin
+    if not public.is_support() then raise exception 'Ehhez nincs jogosultságod.'; end if;
+    delete from public.support_kb where id = p_delete;
+    return coalesce((select jsonb_agg(jsonb_build_object('id', id, 'question', question, 'answer', answer) order by created_at desc) from public.support_kb), '[]'::jsonb);
+end $$;
+
+-- ---------- a szerverfuggveny hivja ----------
+-- kiveszi az esedekes esemenyeket; ha a feldolgozas elakad, 5 perc mulva ujra sorra kerulnek (legfeljebb 5-szor)
+create or replace function public.support_claim(p_limit int default 5) returns setof public.support_events
+language sql volatile security definer set search_path = public as $$
+    update public.support_events set done_at = now(), error = 'lejárt' where done_at is null and created_at < now() - interval '2 days';
+    update public.support_events e set tries = e.tries + 1, next_at = now() + interval '5 minutes'
+    where e.id in (select id from public.support_events where done_at is null and next_at <= now() and tries < 5 order by id limit p_limit for update skip locked)
+    returning e.*;
+$$;
+
+-- kinek mehet level: csak megerositett cimre. p_user = null: minden kezelo
+create or replace function public.support_people(p_user uuid default null) returns table (id uuid, email text, name text, forum_mail boolean)
+language sql stable security definer set search_path = public as $$
+    select p.id, u.email::text, coalesce(p.full_name, ''), not exists (select 1 from public.support_mail_off o where o.user_id = p.id)
+    from public.profiles p join auth.users u on u.id = p.id
+    where u.email_confirmed_at is not null
+      and case when p_user is not null then p.id = p_user
+               else p.role = 'admin' or exists (select 1 from public.support_agents a where a.user_id = p.id) end
+$$;
+
+revoke all on function public.is_support(), public.support_kick(), public.support_event(), public.feedback_before(), public.support_state(),
+    public.support_forum_mail(boolean), public.support_list(boolean), public.support_reply(uuid, text, boolean, text, jsonb), public.support_close(uuid, text),
+    public.support_agents_list(), public.support_agent_set(text, boolean), public.support_kb_list(uuid), public.support_claim(int),
+    public.support_people(uuid) from public, anon, authenticated;
+grant execute on function public.is_support(), public.support_state(), public.support_forum_mail(boolean), public.support_list(boolean),
+    public.support_reply(uuid, text, boolean, text, jsonb), public.support_close(uuid, text), public.support_agents_list(),
+    public.support_agent_set(text, boolean), public.support_kb_list(uuid) to authenticated;
+grant execute on function public.support_claim(int), public.support_people(uuid) to service_role;
+
+-- ---------- idozito: 2 percenkent potolja, ami elsore nem sikerult; orankent megnezi, be van-e mar allitva a levelkuldes ----------
+select cron.schedule('londinium-ugyfelszolgalat', '*/2 * * * *', $job$
+    select public.support_kick() from public.support_config c
+    where c.last_run is null or (not c.mail_ready and c.last_run < now() - interval '1 hour') or exists (select 1 from public.support_events where done_at is null and next_at <= now() and tries < 5)
+$job$);
+-- naponta egyszer akkor is lefut, ha nincs uj keres: a gazdatlan csatolmanyok torlese miatt
+select cron.schedule('londinium-csatolmany-takaritas', '17 3 * * *', $job$ select public.support_kick() $job$);
+notify pgrst, 'reload schema';
+
+-- ===== AI-keret es heti level szabalyai (vedelem.sql) =====
+-- ---------- AI-keret ----------
+-- a havi koltseg osszege (a szerver adja ossze, igy barmennyi felhasznalonal pontos)
+create or replace function public.ai_month_cost() returns numeric
+language sql stable security definer set search_path = public as $$
+    select coalesce(sum(cost_usd), 0) from public.ai_usage where day >= date_trunc('month', current_date)::date
+$$;
+
+-- egy AI-hivas elott: ellenorzi a keretet, es rogton le is foglal belole egyet, igy az egyszerre erkezo keresek sem csusznak at.
+-- p_total, p_mode_max: napi darabszam (-1 = korlatlan); p_budget: havi plafon dollarban (0 = nincs).
+-- Valasz: '' = mehet, kulonben melyik keret fogyott el: 'total', 'mode', 'budget'.
+create or replace function public.ai_usage_start(p_user uuid, p_mode text, p_total int, p_mode_max int, p_budget numeric) returns text
+language plpgsql security definer set search_path = public as $$
+declare u public.ai_usage;
+begin
+    insert into public.ai_usage (user_id, day) values (p_user, current_date) on conflict (user_id, day) do nothing;
+    select * into u from public.ai_usage where user_id = p_user and day = current_date for update;
+    if p_total >= 0 and u.calls >= p_total then return 'total'; end if;
+    if p_mode_max >= 0 and coalesce((u.modes ->> p_mode)::int, 0) >= p_mode_max then return 'mode'; end if;
+    if p_budget > 0 and public.ai_month_cost() >= p_budget then return 'budget'; end if;
+    update public.ai_usage set calls = calls + 1,
+        modes = modes || jsonb_build_object(p_mode, coalesce((modes ->> p_mode)::int, 0) + 1)
+     where user_id = p_user and day = current_date;
+    return '';
+end $$;
+
+-- a hivas utan: a tenyleges fogyasztas; p_refund: nem tortent AI-hivas (pl. hibas keres), a lefoglalt darab visszajar
+create or replace function public.ai_usage_end(p_user uuid, p_day date, p_mode text, p_in bigint, p_out bigint, p_cost numeric, p_refund boolean) returns void
+language sql security definer set search_path = public as $$
+    update public.ai_usage set in_tok = in_tok + p_in, out_tok = out_tok + p_out, cost_usd = cost_usd + p_cost,
+        calls = case when p_refund then greatest(0, calls - 1) else calls end,
+        modes = case when not p_refund then modes
+                     when coalesce((modes ->> p_mode)::int, 0) <= 1 then modes - p_mode
+                     else modes || jsonb_build_object(p_mode, (modes ->> p_mode)::int - 1) end
+     where user_id = p_user and day = p_day;
+$$;
+revoke all on function public.ai_month_cost(), public.ai_usage_start(uuid, text, int, int, numeric),
+    public.ai_usage_end(uuid, date, text, bigint, bigint, numeric, boolean) from public, anon, authenticated;
+grant execute on function public.ai_month_cost(), public.ai_usage_start(uuid, text, int, int, numeric),
+    public.ai_usage_end(uuid, date, text, bigint, bigint, numeric, boolean) to service_role;
+
+-- konyviras ('book') sort csak a szerver nyithat es modosithat; a bongeszo a tobbi keres naplojat irja
+drop policy if exists ai_requests_insert on public.ai_requests;
+create policy ai_requests_insert on public.ai_requests for insert with check (user_id = auth.uid() and kind <> 'book');
+drop policy if exists ai_requests_update on public.ai_requests;
+create policy ai_requests_update on public.ai_requests for update
+    using ((user_id = auth.uid() or public.is_admin()) and kind <> 'book') with check ((user_id = auth.uid() or public.is_admin()) and kind <> 'book');
+
+-- ---------- heti jelentes: csak annak megy, aki maga kerte ----------
+-- confirmed_at: a cimzett a neki kuldott levelben elfogadta
+do $$
+begin
+    if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'report_contacts' and column_name = 'confirmed_at') then
+        alter table public.report_contacts add column confirmed_at timestamptz;
+        update public.report_contacts set confirmed_at = last_sent_at where active;    -- aki mar kapja, annak nem kell ujra elfogadnia
+    end if;
+end $$;
+
+-- cimenkent egy sor (a cim lenyomataval): mikor kapott felkero levelet, es kert-e, hogy soha tobbet ne irjunk neki.
+-- Csak a weekly-report fuggveny latja; a cimzett torlese es ujra felvetele ezt nem nullazza.
+create table if not exists public.report_addresses (
+    email_hash text primary key,
+    invited_at timestamptz,
+    invited_by uuid,
+    blocked_at timestamptz
+);
+create index if not exists report_addresses_invited on public.report_addresses (invited_at);
+alter table public.report_addresses enable row level security;
+revoke all on public.report_addresses from public, anon, authenticated;
+grant all on public.report_addresses to service_role;
+grant all on public.report_contacts to service_role;
+
+-- a leiratkozo jelszot (unsub_token) a bongeszo nem latja; cimzettet felvehet, torolhet es szuneteltethet; az elfogadast es a kuldes idejet csak a szerver irja
+revoke all on public.report_contacts from public, anon, authenticated;
+grant delete, select (id, student_id, email, name, relation, active, created_by, created_at, last_sent_at, confirmed_at) on public.report_contacts to authenticated;
+grant insert (student_id, email, name, relation, active, created_by), update (name, relation, active) on public.report_contacts to authenticated;
+
+create or replace function public.report_contacts_limit() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+    new.name := left(new.name, 80); new.relation := left(new.relation, 20);
+    if tg_op = 'INSERT' then
+        new.email := lower(new.email); new.created_by := auth.uid();
+        perform pg_advisory_xact_lock(hashtext('report:' || new.student_id::text));
+        if (select count(*) from public.report_contacts where student_id = new.student_id) >= 4 then
+            raise exception 'Egy diákhoz legfeljebb 4 címzett tartozhat.';
+        end if;
+    end if;
+    return new;
+end $$;
+revoke all on function public.report_contacts_limit() from public, anon, authenticated;
+drop trigger if exists report_contacts_limit on public.report_contacts;
+create trigger report_contacts_limit before insert or update on public.report_contacts for each row execute function public.report_contacts_limit();
+
+-- egy felkero level engedelye: egy cimre 30 naponta egy, egy felhasznalotol napi 3, osszesen napi 60. Igaz = mehet, es fel is jegyezte.
+create or replace function public.report_invite(p_hash text, p_user uuid) returns boolean
+language plpgsql security definer set search_path = public as $$
+begin
+    perform pg_advisory_xact_lock(hashtext('report_invite'));
+    if exists (select 1 from public.report_addresses where email_hash = p_hash and (blocked_at is not null or invited_at > now() - interval '30 days'))
+       or (select count(*) from public.report_addresses where invited_by = p_user and invited_at > now() - interval '1 day') >= 3
+       or (select count(*) from public.report_addresses where invited_at > now() - interval '1 day') >= 60 then return false; end if;
+    insert into public.report_addresses (email_hash, invited_at, invited_by) values (p_hash, now(), p_user)
+        on conflict (email_hash) do update set invited_at = now(), invited_by = p_user;
+    return true;
+end $$;
+revoke all on function public.report_invite(text, uuid) from public, anon, authenticated;
+grant execute on function public.report_invite(text, uuid) to service_role;
+notify pgrst, 'reload schema';

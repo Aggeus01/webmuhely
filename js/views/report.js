@@ -106,17 +106,23 @@ export async function viewReport(main, userId, offArg) {
     MailBox(document.getElementById('lp_rep_mail'), user, own);
 }
 
+function ContactState(c) {
+    if (!c.active) return ' <span class="badge text-bg-secondary">leiratkozott / szünetel</span>';
+    return c.confirmed_at ? '' : ' <span class="badge text-bg-warning">még nem fogadta el</span>';
+}
+
 // heti jelentes e-mailben szulonek / tanarnak (report_contacts tabla + weekly-report edge fuggveny)
 async function MailBox(box, user, own) {
     let list = [], missing = false;
     try { list = await store.reportContacts(user.id); } catch (e) { missing = true; }
     const Draw = () => {
         box.innerHTML = `<h3><i class="fa-solid fa-envelope me-2"></i>Heti jelentés e-mailben</h3>
-            <p class="small text-muted mb-2">${own ? 'Add meg' : 'Megadhatod'} egy szülő vagy tanár e-mail címét: minden vasárnap este automatikus összefoglalót kap ${own ? 'a heted' : 'a diák hete'}ről (aktív napok, feladatok, új szavak, hibák). A levél alján egy kattintással leiratkozhat.</p>
-            ${missing ? '<div class="small text-danger">Ehhez az adatbázisban le kell futtatni a supabase/heti-email.sql fájlt (az admin teheti meg).</div>' : `
+            <p class="small text-muted mb-2">${own ? 'Add meg' : 'Megadhatod'} egy szülő vagy tanár e-mail címét: minden vasárnap este automatikus összefoglalót kap, ha a neki küldött levélben elfogadja (${own ? 'a heted' : 'a diák hete'}: aktív napok, feladatok, új szavak, hibák). A levél alján egy kattintással leiratkozhat.</p>
+            ${missing ? '<div class="small text-danger">A heti e-mail még nincs bekapcsolva. Szólj az oldal fejlesztőjének (hibakód: DB-heti-email).</div>' : `
             ${list.map(c => `<div class="d-flex flex-wrap align-items-center gap-2 border-bottom py-1 small">
                 <span class="flex-grow-1"><b>${esc(c.name || c.relation)}</b> <span class="text-muted">(${esc(c.relation)})</span> · ${esc(c.email)}
-                ${c.active ? '' : ' <span class="badge text-bg-secondary">leiratkozott / szünetel</span>'}${c.last_sent_at ? ` <span class="text-muted">· utoljára: ${new Date(c.last_sent_at).toLocaleDateString('hu-HU')}</span>` : ''}</span>
+                ${ContactState(c)}${c.last_sent_at ? ` <span class="text-muted">· utoljára: ${new Date(c.last_sent_at).toLocaleDateString('hu-HU')}</span>` : ''}</span>
+                ${c.confirmed_at ? '' : `<button class="btn btn-sm btn-light" data-inv="${esc(c.id)}">Felkérés küldése</button>`}
                 <button class="btn btn-sm btn-light" data-tog="${esc(c.id)}">${c.active ? 'Szüneteltet' : 'Újraindít'}</button>
                 <button class="btn btn-sm btn-light text-danger" data-del="${esc(c.id)}" title="Törlés"><i class="fa-solid fa-trash"></i></button></div>`).join('')}
             <form class="row g-2 mt-1" id="lp_rm_form">
@@ -125,16 +131,22 @@ async function MailBox(box, user, own) {
                 <div class="col-sm-2"><select class="form-select form-select-sm" name="rel"><option>szülő</option><option>tanár</option><option>egyéb</option></select></div>
                 <div class="col-sm-2"><button class="btn btn-sm btn-lp w-100">Hozzáad</button></div>
             </form>
-            ${list.some(c => c.active) ? '<button class="btn btn-sm btn-outline-secondary mt-2" id="lp_rm_now"><i class="fa-solid fa-paper-plane me-1"></i>Küldés most (próba)</button>' : ''}
+            ${list.some(c => c.active && c.confirmed_at) ? '<button class="btn btn-sm btn-outline-secondary mt-2" id="lp_rm_now"><i class="fa-solid fa-paper-plane me-1"></i>Küldés most (próba)</button>' : ''}
             <span class="small ms-2" id="lp_rm_msg"></span>`}`;
         if (missing) return;
         const msg = () => document.getElementById('lp_rm_msg');
+        const SendInvite = async id => {
+            msg().innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Küldöm a felkérést…';
+            try { await store.reportInvite(id); msg().innerHTML = '<span class="text-success">Elküldtük neki a felkérést. A heti levél akkor indul, ha elfogadja.</span>'; }
+            catch (ex) { msg().innerHTML = `<span class="text-danger">${esc(ex.message)}</span>`; }
+        };
+        box.querySelectorAll('[data-inv]').forEach(b => b.addEventListener('click', () => SendInvite(b.dataset.inv)));
         document.getElementById('lp_rm_form').addEventListener('submit', async e => {
             e.preventDefault();
             const f = e.target;
             try {
                 const c = await store.reportContactAdd({ student_id: user.id, email: f.email.value.trim().toLowerCase(), name: f.name.value.trim(), relation: f.rel.value });
-                list.push(c); Draw();
+                list.push(c); Draw(); await SendInvite(c.id);
             } catch (ex) { msg().innerHTML = `<span class="text-danger">${esc(/duplicate|unique/i.test(ex.message) ? 'Ez a cím már szerepel.' : ex.message)}</span>`; }
         });
         box.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
