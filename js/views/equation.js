@@ -51,7 +51,7 @@ const Eq = (s, prev) => partsHtml(tokens(s), prev, s.op === 2);
 
 function nowHtml(s, prev) {
     const n = tenseName(s), sh = shortForm(s);
-    return `<div class="eq-line">${Eq(s, prev)}</div>
+    return `<div class="eq-line" data-en="${esc(english(s))}">${Eq(s, prev)}</div>
         <p class="eq-hu"><b>${esc(hungarian(s))}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button>${n ? ` <span>${n[0]}, angolul ${n[1]}</span>` : ''}${sh ? ` <span>Beszédben: ${esc(sh)}</span>` : ''}</p>
         ${timeline(s)}<p class="eq-mean">${esc(meaning(s))}</p>`;
 }
@@ -77,7 +77,7 @@ function mountBoard(el, board, { table = false, lines = true } = {}) {
         // ami soronkent mas, az a kicserelt resz
         const vary = new Set(cols.filter(c => new Set(all.map(ts => txt(ts, c).toLowerCase())).size > 1));
         return `<div class="eq-tabs" role="group" aria-label="Mit cserélsz?"><span>Mit cserélsz?</span>${keys.map(k => `<button type="button" data-axis="${k}" aria-pressed="${k === axis}">${AXES[k].name}</button>`).join('')}</div>
-            <div class="eq-lines" style="--n:${cols.length}">${rows.map((r, i) => `<button type="button" class="eq-row" data-i="${i}" aria-pressed="${r.o === s[axis]}"><span class="l">${esc(AXES[axis].label(r.o, r.s))}</span>${cols.map(c => `<span class="w${vary.has(c) ? ' v' : ''}">${esc(txt(all[i], c))}</span>`).join('')}<span class="m">${esc(hungarian(r.s))}</span></button>`).join('')}</div>`;
+            <div class="eq-lines" style="--n:${cols.length}">${rows.map((r, i) => `<button type="button" class="eq-row" data-en="${esc(english(r.s))}" data-i="${i}" aria-pressed="${r.o === s[axis]}"><span class="l">${esc(AXES[axis].label(r.o, r.s))}</span>${cols.map(c => `<span class="w${vary.has(c) ? ' v' : ''}">${esc(txt(all[i], c))}</span>`).join('')}<span class="m">${esc(hungarian(r.s))}</span></button>`).join('')}</div>`;
     };
     const Draw = (prev) => {
         now.innerHTML = nowHtml(s, prev);

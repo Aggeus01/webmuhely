@@ -91,6 +91,12 @@ export function makeDraggable(btn, key, { others = '', onPlace = () => {} } = {}
     // a gomb alatt levo hivatkozast vagy kepet a bongeszo kulon el akarna huzni, es az megszakitana a mozgatast
     document.addEventListener('dragstart', (e) => { if (start) e.preventDefault(); }, true);
     btn.addEventListener('click', (e) => { if (dragged) { dragged = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+    // erintesnel a bongeszo huzas utan neha elnyeli a kattintast, ezert azt a koppintasbol mi inditjuk
+    btn.addEventListener('touchend', (e) => {
+        if (!e.cancelable) return;
+        e.preventDefault();
+        if (!dragged) btn.click();
+    });
     window.addEventListener('resize', Place);
     Place();
     return Place;
