@@ -108,6 +108,7 @@ sw.js                    net nélküli működés és értesítések
 | Ügyfélszolgálat, csatolmányok | `views/contact.js`, `views/support.js`, `supportui.js`, `attach.js`, tudástár: `data/help.js` |
 | Hang, mikrofon, rajzolt tanár | `voice.js`, `mic.js`, `talk.js`, `teacher.js` |
 | Kifejezések táblája, a tanár végigvezetése rajta | `views/phraseboard.js`, `views/phrasewalk.js`, a szövege: `data/phrases/walk.js` |
+| Könnyen összekevert szópárok (to vagy for, say vagy tell…): magyarázat és gyakorlás egy fájlban | `data/pairs/` (új pár felvétele: `index.js`), röviden: `data/gramsum_pairs.js` |
 | AI-könyvek és könyvrajzok | `bookgen.js`, `bookart.js` |
 
 Minden fájl első sorai leírják, mire való.

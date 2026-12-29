@@ -1,4 +1,4 @@
-"""A nyelvtani leckek, a kifejezesek vegigvezetese es a Nyelvtan roviden oldal hangos magyarazata gepi hanggal: js/data/talks*.js, js/data/phrases/walk.js es js/data/gramsum.js szovegebol mondatonkent egy mp3
+"""A nyelvtani leckek, a kifejezesek vegigvezetese es a Nyelvtan roviden oldal hangos magyarazata gepi hanggal: js/data/talks*.js, js/data/pairs/, js/data/phrases/walk.js es js/data/gramsum.js szovegebol mondatonkent egy mp3
 (audio/lecke/<lepes>/<mondat-azonosito>.mp3) es a jegyzek (js/data/talk_ai.js). Ahol van sajat felvetel, az szol helyette.
 Kell hozza: pip install supertonic faster-whisper soundfile scipy, valamint node es ffmpeg.
 Futtatas a repo gyokerebol: python tools/lecke-hang.py [lepesek vesszovel, pl. ps,be,kif-get,sum-ido | all] [hang, pl. M1] [whisper modell]
@@ -25,6 +25,7 @@ const R = '%s/js/';
 const [t, b, c, p] = await Promise.all(['data/talks.js', 'data/talks_builders.js', 'data/talks_c1.js', 'talkparse.js'].map(f => import(R + f)));
 const all = { ...t.TALKS, ...b.TALKS_B, ...c.TALKS_C1 };
 const w = await import(R + 'data/phrases/walk.js');
+Object.assign(all, (await import(R + 'data/pairs/index.js')).PAIR_TALKS);  // szoparok: to vagy for...
 for (const [id, walk] of Object.entries(w.WALKS)) all[w.walkVoice(id)] = w.walkLines(walk);  // Kifejezesek, phrasal verbs
 const g = await import(R + 'data/gramsum.js');
 for (const tb of g.TABLES) all['sum-' + tb.id] = g.walkOf(tb).map(g.talkLine);  // Nyelvtan roviden: fulenkent
@@ -40,6 +41,7 @@ path = lambda p: f"{CACHE}/{VOICE}-{hashlib.sha1((p['lang'] + SAY.get(p['text'],
 todo, seen = [], set()
 for sid in want:
     for s in steps[sid]:
+        if os.path.exists(f"{OUTDIR}/{sid}/{s['key']}.mp3"): continue  # ez a mondat mar kesz
         for p in s['parts']:
             if path(p) not in seen: seen.add(path(p)); todo.append(p)
 mine = [p for i, p in enumerate(todo) if i % OF == SHARD and not os.path.exists(path(p))]
