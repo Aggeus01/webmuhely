@@ -21,6 +21,7 @@ export async function viewTeacher(main) {
             <div class="col-md-3"><button class="btn btn-lp w-100"><i class="fa-solid fa-user-plus me-1"></i>Hozzáadás</button></div>
             <div class="col-12 small text-muted">A diák regisztrál az oldalon, te pedig az e-mail címével a csoportodba veszed. Utána kioszthatsz neki modulokat.</div>
         </form></div>
+        ${store.currentUser().role === 'admin' && students.length >= store.STUDENTS_MAX ? `<p class="small text-muted">Itt az első ${store.STUDENTS_MAX} diák látszik. A többit az <a href="#/admin">Admin › Felhasználók</a> oldalon keresheted meg.</p>` : ''}
         <div class="lp-box"><div class="table-responsive"><table class="table table-sm lp-table align-middle mb-0">
             <thead><tr><th>Név</th><th>Szint</th><th>Mód</th><th>Lecke</th><th>Átlag</th><th>Szavak</th><th>Ismétlésre vár</th><th>Hibák</th><th></th></tr></thead>
             <tbody>${stats.map(x => `<tr><td><b>${esc(x.s.full_name || x.s.email)}</b><br><small class="text-muted">${esc(x.s.email || '')}</small></td>
@@ -36,8 +37,7 @@ export async function viewTeacher(main) {
 }
 
 export async function viewStudent(main, id) {
-    const students = await store.myStudents();
-    const s = students.find(x => String(x.id) === id);
+    const s = await store.studentGet(id);
     if (!s) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ez a diák nem a te csoportodban van.</div></div>'; return; }
     setAiContext(`Tanári felület: ${s.full_name}`);
     const [assign, prog, mist, writings, gloss] = await Promise.all([

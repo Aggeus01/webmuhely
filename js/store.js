@@ -12,6 +12,8 @@ export * from './store/learning.js';    // szoszedet, hibak, haladas, napi ponto
 export * from './store/reminder.js';    // napi emlekezteto
 export * from './store/recordings.js';  // sajat hangfelvetelek
 export * from './store/users.js';       // felhasznalok, a tanar diakjai
+export * from './store/admin.js';       // Admin > Felhasznalok: kereses, kitiltas, torles
+export { banText, banCheck } from './store/ban.js';     // kitiltas
 export * from './store/ai.js';          // AI-keresek es a naplojuk
 export * from './store/booking.js';     // orafoglalas
 export * from './store/support.js';     // kapcsolat, hibabejelentes, ugyfelszolgalat

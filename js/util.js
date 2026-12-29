@@ -27,3 +27,10 @@ export function readJson(key) {
 export function writeJson(key, value) {
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* mentes nelkul folytatjuk */ }
 }
+
+// ---------- idozites ----------
+// csak akkor fut le, ha ennyi ideig nem hivtak ujra (pl. gepeles kozbeni kereses)
+export function debounce(run, ms) {
+    let timer = 0;
+    return (...args) => { clearTimeout(timer); timer = setTimeout(() => run(...args), ms); };
+}

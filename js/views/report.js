@@ -22,7 +22,7 @@ export async function viewReport(main, userId, offArg) {
     const me = store.currentUser();
     let user = me;
     if (userId && userId !== 'me' && userId !== me.id) {
-        const st = (await store.myStudents()).find(s => String(s.id) === userId);
+        const st = await store.studentGet(userId);
         if (!st) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ennek a diáknak a jelentését nem láthatod.</div></div>'; return; }
         user = st;
     }

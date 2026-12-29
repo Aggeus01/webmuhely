@@ -41,11 +41,13 @@ export async function appSettingsGet() {
     if (error) throw error;
     return data ? data.data : null;
 }
-export async function userSettingsList() {
-    if (DEMO_MODE) { const us = DemoDb().user_settings || {}; return Object.entries(us).map(([user_id, v]) => ({ user_id, ai: {}, modules: {}, ...v })); }
-    const { data, error } = await sb.from('user_settings').select('*');
+// egy felhasznalo egyeni beallitasa
+export async function userSettingsGet(user_id) {
+    const none = { ai: {}, modules: {}, plan: null };
+    if (DEMO_MODE) return { ...none, ...(DemoDb().user_settings || {})[user_id] };
+    const { data, error } = await sb.from('user_settings').select('*').eq('user_id', user_id).maybeSingle();
     if (error) throw error;
-    return data;
+    return data || none;
 }
 // plan: csomag azonosito; undefined = nem nyulunk hozza (igy a csomagok.sql nelkul is mukodik), null = alapertelmezett csomag
 export async function userSettingsSave(user_id, ai, modules, plan) {

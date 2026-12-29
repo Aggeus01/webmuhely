@@ -4,6 +4,7 @@
 import { captchaToken } from '../captcha.js';
 import { DEMO_MODE, CONFIG } from '../config.js';
 import { readJson } from '../util.js';
+import { BanError, banCheck, banNow, banText } from './ban.js';
 import { localDay } from './learning.js';
 import { DailyOpen, logEvent, logFail } from './log.js';
 import { GoalLocal, PlacementLocal, profileHook } from './profile.js';
@@ -51,6 +52,7 @@ export async function init() {
     sb.auth.onAuthStateChange((event) => {
         if (event === 'PASSWORD_RECOVERY') authNotice = 'recovery';
     });
+    const stored = readJson(SessionKey())?.user?.email;      // a kitiltott belepeset a szerver torli, a cimre utana mar csak innen tudunk rakerdezni
     const { data } = await sb.auth.getSession();
     if (hadCode || linkError) {
         // a link adatait levesszuk a cimsorbol
@@ -61,6 +63,10 @@ export async function init() {
     }
     if (data.session) await LoadProfile();
     if (me) DailyOpen();
+    else if (stored) {
+        const until = await banCheck(stored).catch(() => null);
+        if (until) document.dispatchEvent(new CustomEvent('lp:banned', { detail: until }));
+    }
     return me;
 }
 
@@ -108,7 +114,10 @@ const SessionKey = () => `sb-${new URL(CONFIG.SUPABASE_URL).hostname.split('.')[
 
 export async function signIn(email, password) {
     const { error } = await sb.auth.signInWithPassword({ email, password, options: { captchaToken: await captchaToken() } });
-    if (error) throw error;
+    if (error) {
+        const until = error.code === 'user_banned' || /banned/i.test(error.message) ? await banCheck(email) : null;
+        throw until ? BanError(until) : error;
+    }
     await LoadProfile();
     logEvent('belepes', 'Belépés', me?.email || '');
     try { localStorage.setItem('lp_log_open', localDay() + ':' + me.id); } catch (e) { /* */ }
@@ -116,6 +125,11 @@ export async function signIn(email, password) {
 }
 
 export async function signUp(email, password, full_name) {
+    const ban = banNow();
+    if (ban) {
+        const until = await banCheck(ban.email);        // kozben feloldhattak
+        if (until) throw new Error(`Erről az eszközről most nem lehet új fiókot nyitni, mert egy itt használt fiók ki van tiltva ${banText(until)}.`);
+    }
     const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name }, emailRedirectTo: RedirectUrl(), captchaToken: await captchaToken() } });
     if (error) throw error;
     if (data.session) await LoadProfile();
@@ -131,6 +145,9 @@ export function demoUsers() { return DemoDb().users; }
 
 export function demoLogin(userId) {
     const db = DemoDb();
+    const u = db.users.find(x => x.id === userId);
+    if (u?.banned_until > Now()) { banCheck(u.email); throw BanError(u.banned_until); }
+    if (u) u.last_seen = Now();
     db.current = userId;
     DemoSave(db);
     me = db.users.find(u => u.id === userId);
@@ -160,14 +177,20 @@ export async function idleSignOut() {
     dropSession();
 }
 
+// egy felhasznalo minden adata a bemutato modban
+export function DemoDelete(db, id) {
+    for (const t of ['glossary', 'mistakes', 'progress', 'writings']) db[t] = db[t].filter(r => r.user_id !== id);
+    db.assignments = db.assignments.filter(r => r.student_id !== id);
+    db.users = db.users.filter(u => u.id !== id);
+    db.users.forEach(u => { if (u.teacher_id === id) u.teacher_id = null; });
+}
+
 // Fiok vegleges torlese minden adattal (a Google Play eloirja).
 export async function deleteMyAccount() {
     if (DEMO_MODE) {
         const db = DemoDb();
         const id = me && me.id;
-        for (const t of ['glossary', 'mistakes', 'progress', 'writings']) db[t] = db[t].filter(r => r.user_id !== id);
-        db.assignments = db.assignments.filter(r => r.student_id !== id);
-        db.users = db.users.filter(u => u.id !== id);
+        DemoDelete(db, id);
         db.current = null; DemoSave(db); me = null; return;
     }
     const { error } = await sb.rpc('delete_my_account');

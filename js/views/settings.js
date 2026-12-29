@@ -3,11 +3,12 @@
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
+import { inAdmin } from './adminshell.js';
 import { FEATURES } from '../features.js';
 import { modifyGate } from '../modify.js';
 import { IDLE_DEFAULTS } from '../idle.js';
 import { AI_DEFAULTS, AI_MODES, ROLES, Est, Usd, limitOf } from '../settings/aimodes.js';
-import { usageBox } from '../settings/usage.js';
+import { topUsers, usageBox } from '../settings/usage.js';
 import { autogenBox, wireAutogen } from '../settings/autogen.js';
 import { plansBox, wirePlans } from '../settings/plans.js';
 import { personalBox, wirePersonal } from '../settings/personal.js';
@@ -88,23 +89,20 @@ function wireMenu(main, { again, done }) {
 }
 
 // ---------- az oldal ----------
-export async function viewSettings(main) {
+export const viewSettings = inAdmin('settings', drawSettings);
+async function drawSettings(main) {
     setAiContext('Admin beállítások: menüpontok láthatósága, AI-keretek, AI-költség');
-    const users = await store.usersList();
     let app = null, missing = false;
     try { app = await store.appSettingsGet(); } catch (e) { missing = true; }
     if (!app) app = {};
     const ai = { budget_usd: app.ai?.budget_usd ?? AI_DEFAULTS.budget_usd, roles: {} };
     for (const [r] of ROLES) ai.roles[r] = { ...AI_DEFAULTS.roles[r], ...(app.ai?.roles?.[r] || {}) };
-    let overrides = [];
-    try { overrides = await store.userSettingsList(); } catch (e) { /* */ }
     let usage = [];
     try { usage = await store.aiUsageList(62); } catch (e) { /* */ }
-    const nameOf = id => { const u = users.find(x => x.id === id); return u ? (u.full_name || u.email) : 'ismeretlen'; };
-    const page = { app, ai, users, overrides, usage, nameOf, again: () => viewSettings(main), done: (msg) => { toast(msg); viewSettings(main); } };
+    const names = await store.userNames(topUsers(usage).map(([id]) => id)).catch(() => ({}));
+    const page = { app, ai, usage, names, again: () => drawSettings(main), done: (msg) => { toast(msg); drawSettings(main); } };
 
     main.innerHTML = `<div class="lp-page" style="max-width:1100px">
-        <div class="d-flex align-items-center gap-2 mb-2"><a href="#/admin" class="small"><i class="fa-solid fa-arrow-left me-1"></i>Admin</a></div>
         <div class="lp-section-title"><i class="fa-solid fa-sliders"></i>Beállítások</div>
         ${missing ? '<div class="lp-box small text-danger">A beállítások most nem menthetők. Szólj az oldal fejlesztőjének (hibakód: DB-ai-koltseg). Addig az alapértelmezések érvényesek.</div>' : ''}
 
