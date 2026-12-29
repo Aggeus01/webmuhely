@@ -11,6 +11,7 @@ import { needsStart, activeGoal } from '../goal.js';
 import { featureOn, menuModel } from '../features.js';
 import { DAILY_GOAL, streakInfo } from '../activity.js';
 import { cupHome } from '../cup.js';
+import { lastPlacement, levelProgress, progressBar } from '../placement.js';
 import { methodOfferHtml, methodOfferStart } from '../methodoffer.js';
 
 // belepes elott csak a bemutatkozas latszik: a Londinium plakat, rajta a modszer bemutatoja (#/method)
@@ -23,7 +24,8 @@ const POINTS = [
 const BRUSH = 'M12 13L21 13L31 15L40 15L50 15L59 17L68 20L78 20L87 20L97 18L106 19L115 18L125 17L134 16L144 16L153 19L162 18L172 17L181 16L191 12L200 12L209 13L219 13L228 13L238 12L247 8L256 10L266 10L275 9L285 7L294 9L303 7L313 12L322 12L332 11L341 11L350 15L360 14L369 16L379 17L388 16L409 20L402 27L389 34L408 41L396 48L403 55L385 62L381 69L390 76L379 83L388 90L409 97L386 104L374 111L376 118L380 125L402 132L388 139L379 141L369 139L360 138L350 138L341 141L332 135L322 135L313 137L303 134L294 135L285 134L275 133L266 136L256 131L247 132L238 130L228 133L219 131L209 132L200 134L191 132L181 135L172 137L162 133L153 134L144 136L134 140L125 139L115 138L106 139L97 138L87 140L78 137L68 141L59 142L50 142L40 140L31 140L21 134L12 135L12 130L10 123L4 116L31 109L14 102L7 95L3 88L3 81L6 74L22 67L6 60L2 53L16 46L9 39L32 32L5 25Z';
 function Intro() {
     const n = CONFIG.APP_NAME;
-    const enter = '<a href="#/login" class="btn lp-poster-enter">Belépés, regisztráció</a>';
+    const enter = `<div class="lp-poster-btns"><a href="#/placement" class="btn lp-poster-enter">Mérd fel a szinted 3 perc alatt</a>
+        <a href="#/login" class="btn lp-poster-enter alt">Belépés, regisztráció</a></div>`;
     // az egesz plakat a kepernyo magassagahoz igazodik (--u), hogy a bemutato gorgetes nelkul latszodjon
     return `<section class="lp-poster">
         <div class="lp-poster-top">
@@ -49,14 +51,21 @@ function Intro() {
     </section>`;
 }
 
+// a szint alatt: aki mar felmerte magat, a haladasat latja, a tobbiek a szintfelmerot
+function LevelLine(user, course) {
+    if (!lastPlacement(user)) return '<a class="btn btn-sm btn-ink lp-lv-test" href="#/placement"><i class="fa-solid fa-ruler me-2"></i>Mérd fel a szinted 3 perc alatt</a>';
+    const p = levelProgress(user, course);
+    return `<a class="lp-lv-line" href="#/placement">${progressBar(p.pct)}<span><b>${p.pct}%</b> · ${p.done}/${p.all} lecke</span></a>`;
+}
+
 // belepve: koszones es a sajat pontok (osszes, mai, sorozat)
-function MyHero(user, days, reportOn) {
+function MyHero(user, days, course, { reportOn, testOn }) {
     const st = streakInfo(days);
     const total = days.reduce((a, d) => a + d.score, 0);
     const [open, close] = reportOn ? ['<a class="lp-pts" href="#/report" title="Heti jelentés">', '</a>'] : ['<div class="lp-pts">', '</div>'];
     return `<section class="lp-hero lp-hero-me"><div class="lp-hero-inner">
         <div class="lp-hero-hi"><h1 class="lp-title">Szia, ${esc(GivenName(user))}!</h1>
-            <p class="lp-lead mb-0">Szinted: ${levelBadge(user.level)} ${LEVEL_NAMES[user.level] || ''}</p></div>
+            <p class="lp-lead mb-0">Szinted: ${levelBadge(user.level)} ${LEVEL_NAMES[user.level] || ''}</p>${testOn ? LevelLine(user, course) : ''}</div>
         ${open}
             <span class="main"><i class="fa-solid fa-star"></i><b>${total.toLocaleString('hu-HU')}</b><small>összes pontom</small></span>
             <span><i class="fa-solid fa-bullseye"></i><b>${st.today}<em>/${DAILY_GOAL}</em></b><small>mai pont</small></span>
@@ -95,7 +104,7 @@ export async function viewHome(main) {
     // az elso napokban csak a nagy gomb es a jatekok latszanak, a tobbi osszecsukva
     const fresh = user.role === 'student' && !!activeGoal(user) && ctx.progress.length < 3 && !ctx.assignments.length;
 
-    main.innerHTML = MyHero(user, days, on('report')) + `<div class="lp-page">
+    main.innerHTML = MyHero(user, days, ctx.course, { reportOn: on('report'), testOn: on('placement') }) + `<div class="lp-page">
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs.</div></div>` : ''}
         <div class="lp-now-row">${nowCardHtml(ctx)}${methodOfferHtml()}</div>
         ${GamesHtml(user, app, mine)}

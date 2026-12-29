@@ -14,6 +14,7 @@ import { loadBooks, booksError } from '../../js/data/books/load.js';
 import { reminderAt, reminderOn, reminderOff, reminderSignOut, renderReminderOffer } from '../../js/reminder.js';
 import { armMethod, viewMethod } from '../../js/views/method.js';
 import { placeElsewhere, placeDone } from '../../js/sync.js';
+import { placementStart } from '../../js/placement.js';
 import { STEPS } from '../../js/data/course.js';
 import { nextCourseStep } from '../../js/goal.js';
 import { temak, jatekok, eszkozok, VIZSGAK, be } from './menu.js';
@@ -39,7 +40,7 @@ async function videoRajz(main) {
 }
 
 function udvozlo(main) {
-    main.innerHTML = `<section class="udv"><img class="fotoh" src="foto/nyito.webp" alt=""><img class="jelv" src="logo.webp" alt="Londinium"><h1>Angolul, a nulláról a nyelvvizsgáig</h1>${videoKep('A Londinium módszer')}<div><a class="gomb" href="#/login?uj">Regisztrálok</a><a class="gomb ures" href="#/login">Van már fiókom, belépek</a><a class="link" href="#/contact">Kapcsolat</a></div></section>`;
+    main.innerHTML = `<section class="udv"><img class="fotoh" src="foto/nyito.webp" alt=""><img class="jelv" src="logo.webp" alt="Londinium"><h1>Angolul, a nulláról a nyelvvizsgáig</h1>${videoKep('A Londinium módszer')}<div><a class="gomb" href="#/login?uj">Regisztrálok</a><a class="gomb ures" href="#/login">Van már fiókom, belépek</a><span class="alul"><a class="link" href="#/placement">Szintfelmérő, 3 perc</a><a class="link" href="#/contact">Kapcsolat</a></span></div></section>`;
     hangTolt(); videoRajz(main);
 }
 
@@ -94,7 +95,7 @@ const ALAK = { nyelvtan: 'magas', utazas: 'szeles', beszed: 'magas' };
 // a tanfolyam metróvonalként: minden megálló egy lecke, az első a módszer bemutatója
 function vonal(user, pct) {
     if (!be('course')) return '';
-    const most = nextCourseStep(user.level, pct), latta = !!localStorage.getItem('lp_method_seen'), kesz = STEPS.filter(s => pct[s.id] >= 100).length;
+    const innen = placementStart(user, pct), most = STEPS.includes(innen) ? innen : nextCourseStep(user.level, pct), latta = !!localStorage.getItem('lp_method_seen'), kesz = STEPS.filter(s => pct[s.id] >= 100).length;
     const elso = !latta && !kesz, i = most ? STEPS.indexOf(most) : STEPS.length - 1, tol = Math.max(0, i - (elso ? 0 : 3));
     const allo = (href, nev, le, cls, jel) => `<a class="allo ${cls}" href="#${href}"><i>${jel}</i><b>${nev}</b><small>${le}</small></a>`;
     const lista = STEPS.slice(tol, i + 7).map(s => {
@@ -115,7 +116,7 @@ export async function kezdo(main) {
     const terv = buildPlan({ ...ctx, user }).filter(p => van(p.href));
     const ott = placeElsewhere();
     const kov = ott && van(ott.h) ? { title: ott.t || 'Folytatom', sub: 'A másik készülékeden itt tartottál', href: ott.h, ott }
-        : testPending(activeGoal(user), ctx.progress) && be('placement') ? { title: 'Szintfelmérő', sub: 'Megnézzük, honnan érdemes indulnod', href: '#/placement', min: 10 } : terv.find(p => !p.done);
+        : testPending(activeGoal(user), ctx.progress) && be('placement') ? { title: 'Szintfelmérő', sub: 'Megnézzük, honnan érdemes indulnod', href: '#/placement', min: 3 } : terv.find(p => !p.done);
     const kesz = terv.filter(p => p.done).length;
     main.innerHTML = `<section class="hos"><img class="fotoh" src="foto/kezdo.webp" alt=""><div class="hosfej"><img src="logo.webp" alt="Londinium"><span>${be('ai') ? `<button data-ai aria-label="AI segítő">${ic('fa-robot')}</button>` : ''}<button data-kereso aria-label="Keresés">${ic('fa-magnifying-glass')}</button></span></div>
         <div class="hosle"><h1>${koszon()}, ${esc(GivenName(user))}!</h1><div class="allas"><span>${ic('fa-fire')} ${st.current ? `${st.current} napja tanulsz` : 'Ma kezdheted a sorozatot'}</span><span>${ic('fa-star')} ${szam(ossz)} pont</span></div></div></section>

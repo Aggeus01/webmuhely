@@ -49,3 +49,13 @@ body.vanful #lp_job_chip{bottom:84px!important}
 #fej #ai_btn,#fej #lp_word_btn:not([hidden]){display:grid;justify-items:center;align-content:center;gap:3px;flex:none;width:auto;min-width:52px;height:48px;padding:0 6px;border:0;border-radius:14px;background:none;color:#96102a;text-align:center;box-shadow:none;transform:none;font-size:11px;font-weight:600;line-height:1}
 #fej #ai_btn i,#fej #lp_word_btn i{margin:0;width:auto;color:inherit;font-size:19px}#fej #ai_btn.on{background:#f8e9ec}
 #lp_main .mt-x{color:#610313}
+.alul{display:flex;justify-content:center;gap:26px}.udv .alul .link{white-space:nowrap;flex:none;width:auto!important;min-width:0}
+.lp-mo { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 12px; background: var(--ink-2); color: #fff; text-decoration: none;  }
+.lp-mo:hover { background: #4a020e; color: #fff; }
+.lp-mo:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.lp-mo b { display: block; font-size: 17px; line-height: 1.25; }
+.lp-mo-txt > span { font-size: 14px; }
+.lp-mo-more { display: none; }
+.lp-mo .lp-intro-pic { flex: none; width: 118px; box-shadow: none; }
+.lp-mo .lp-intro-play { left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; font-size: 14px; padding-left: 3px; }
+.lp-mo,.lp-mo:hover{color:#fff!important;text-decoration:none!important}

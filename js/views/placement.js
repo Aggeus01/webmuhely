@@ -1,145 +1,240 @@
-// Szintfelmero: alkalmazkodo teszt. Szintenkent 5 kerdes (2 nyelvtan, 1 szokincs, 1 olvasas, 1 hallas).
-// Ha egy szinten legalabb 3 jo, feljebb lep, kulonben lejjebb; ott all meg, ahol mar jart.
-// A vegen beallitja a diak szintjet, es megmutatja, melyik keszsegben eros vagy gyenge.
+// Gyors szintfelmero (kb. 3 perc): 8-14 kerdes, utana par sajat mondat (kihagyhato), vegul az AI ertekelese:
+// mi a szinted, mivel kezdj, mit nezz at. Belepes nelkul is kitoltheto: a szintet akkor is megmondja, de nem ment semmit, es az AI sem ertekel. A kerdesek valasztasa: js/placementtest.js, az AI: js/placementai.js.
 import * as store from '../store.js';
-import { esc, toast, levelBadge, speak } from '../ui.js';
+import { esc, levelBadge, speak } from '../ui.js';
 import { setAiContext } from '../ai.js';
+import { featureOn } from '../features.js';
+import { ownWords } from '../ownwords.js';
+import { activeGoal, goalText } from '../goal.js';
+import { placements, addPlacement, choosePath, askedBefore, rememberAsked, levelProgress, progressBar } from '../placement.js';
+import { createTest, suggest, MAX_QUESTIONS } from '../placementtest.js';
+import { aiEvaluation } from '../placementai.js';
 import { LEVELS, LEVEL_NAMES } from '../data/content.js';
-import { PLACEMENT_BANK, SKILL_NAMES } from '../data/placement.js';
+import { SKILL_NAMES } from '../data/placement.js';
+import { CEFR } from '../data/cefr.js';
+import { stepById } from '../data/course.js';
+import { unlockStep } from './course.js';
 
-const PASS = 3;
 export const START_LEVELS = [['A1', 'Teljesen kezdő vagyok', 'Most kezdem, vagy csak pár szót tudok.'], ['A2', 'Tanultam egy kicsit', 'Bemutatkozni, vásárolni már tudok.'],
     ['B1', 'Elboldogulok', 'Egyszerű beszélgetés, levél, utazás megy.'], ['B2', 'Elég jól tudok', 'Filmet, cikket nagyjából értek, folyékonyan beszélek.'],
     ['C1', 'Nagyon jól tudok', 'Nehéz szövegeket is értek, árnyaltan fogalmazok.']];
-const LEVEL_CAN = {
-    A1: 'Egyszerű mondatokkal bemutatkozol, számokat, időpontokat értesz. Kezdjük az alapokkal: to be, jelen idő, szórend.',
-    A2: 'Hétköznapi helyzetekben (vásárlás, utazás, munka) elboldogulsz, rövid szövegeket értesz. Jön a múlt idő, a jövő, a fokozás.',
-    B1: 'Ismerős témákról beszélgetsz, levelet írsz, a lényeget érted. Ez a küszöbszint: present perfect, feltételes mód, vonatkozó névmások.',
-    B2: 'Folyékonyan beszélsz, cikket, filmet nagyrészt értesz. Ez a középfokú nyelvvizsga szintje: szenvedő szerkezet, függő beszéd, kifejezések.',
-    C1: 'Összetett szövegeket, rejtett jelentést is értesz, árnyaltan fogalmazol. Felsőfok: inverzió, haladó szókincs, stílus.',
+const SKILL_LINKS = {
+    vocab: ['vocab', '#/vocab', 'Szavak témánként', 'a szókincs kérdésekben hibáztál'],
+    reading: ['learn', '#/learn/reading', 'Rövid olvasmányok', 'az olvasott szöveg értése még nem biztos'],
+    listening: ['listening', '#/listening', 'Hallás utáni értés', 'a hallott mondat értése még nem biztos'],
 };
-const HIST_KEY = 'lp_placement';
 
-const Shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const Page = (title, body) => `<div class="lp-page lp-pl" data-noword>
+    <div class="lp-section-title"><i class="fa-solid fa-ruler"></i>${title}</div>${body}</div>`;
 
-function Block(lv) {
-    const bank = Shuffle(PLACEMENT_BANK[lv]);
-    const take = (skill, n) => bank.filter(q => q.skill === skill).slice(0, n);
-    // olvasas a hallas elott, a nyelvtan az elejen: konnyebb ritmus
-    return [...take('grammar', 2), ...take('vocab', 1), ...take('reading', 1), ...take('listening', 1)].map(q => ({ ...q, level: lv }));
+// mi alapjan merunk: a KER szintjei; now: a diak szintje (kiemelve)
+const LevelsHtml = (now = '') => `<details class="lp-box"${now ? '' : ' open'}><summary>Mi alapján mérünk?</summary>
+    <p class="mt-2">A <b>KER</b> szerint: ez a közös európai szintrendszer, a nyelvvizsgák szintjei is ezt követik. Négy dolgot nézünk: nyelvtan, szókincs, olvasott és hallott szöveg értése, és ha írsz pár mondatot, azt is.</p>
+    <ul class="lp-pl-levels">${LEVELS.map(l => `<li${l === now ? ' class="now" aria-current="true"' : ''}>${levelBadge(l)}<span>${CEFR[l].can}</span></li>`).join('')}</ul>
+    <p class="small text-muted mb-0">Ez gyors, tájékoztató felmérés, nem hivatalos nyelvvizsga. A legfelső, C2 szintet nem méri.</p></details>`;
+
+const DateHu = (d) => new Date(d).toLocaleDateString('hu-HU', { year: 'numeric', month: 'short', day: 'numeric' });
+
+// belepve, ha mar van eredmenye: a szintje, a haladasa, es amit meg at kell neznie
+async function MyLevelHtml(user) {
+    const list = placements(user);
+    if (!list.length) return '';
+    const [course, tasks] = await Promise.all([store.courseList().catch(() => ({})), store.progressList().catch(() => [])]);
+    const last = list[0], p = levelProgress(user, course);
+    const steps = [...new Set([last.start, ...(last.review || [])])].map(stepById).filter(Boolean);
+    const since = tasks.filter(t => t.module_id !== 'placement' && t.completed_at > last.date).length;
+    const Pct = id => Math.min(100, course[id] || 0);
+    return `<div class="lp-box"><h3>A szintem és a haladásom</h3>
+        <div class="lp-pl-level mt-0">${levelBadge(user.level)} <span>${LEVEL_NAMES[user.level]}</span></div>
+        <div class="lp-pl-prog">${progressBar(p.pct)}<b>${p.pct}%</b></div>
+        <p class="small text-muted">${p.done} lecke kész a szintedhez tartozó ${p.all} nyelvtani leckéből.${since ? ` A felmérés óta ${since} másik feladatot is megoldottál.` : ''}${p.pct >= 90 ? ' <b>Itt az ideje újra felmérni magad!</b>' : ''}</p>
+        <p class="small mb-2">Felmérések: ${[...list].reverse().map(r => `${levelBadge(r.level)} ${DateHu(r.date)}`).join(' <i class="fa-solid fa-arrow-right small text-muted"></i> ')}</p>
+        ${steps.length ? `<h3 class="mt-3">Ezt ajánlottam átnézésre</h3>${steps.map(s => Row(`#/course/${s.id}`, s.title, Pct(s.id) >= 100 ? 'Kész' : Pct(s.id) ? `${Pct(s.id)}%-nál tartasz` : 'Még nem kezdted el', s.id)).join('')}` : ''}</div>`;
 }
 
-export function lastPlacement() {
-    try { return JSON.parse(localStorage.getItem(HIST_KEY)) || null; } catch (e) { return null; }
-}
+const Row = (href, title, why, step) => `<a class="lp-pl-row" href="${href}" ${step ? `data-step="${step}"` : ''}><span><b>${esc(title)}</b>${why ? `<small>${esc(why)}</small>` : ''}</span><i class="fa-solid fa-chevron-right"></i></a>`;
+// a felmeresen ajanlott lecke akkor is megnyilik, ha a sorrend szerint meg zarva lenne
+const OpenSteps = (main) => main.querySelectorAll('[data-step]').forEach(a => a.addEventListener('click', () => unlockStep(a.dataset.step)));
 
 export async function viewPlacement(main) {
     setAiContext('Szintfelmérő');
     const user = store.currentUser();
-    const last = lastPlacement();
-    main.innerHTML = `<div class="lp-page" style="max-width:760px">
-        <div class="lp-section-title"><i class="fa-solid fa-ruler"></i>Szintfelmérő</div>
-        <div class="lp-box">
-            <p class="mb-2">Kb. <b>10 perc, 10–20 kérdés</b>: nyelvtan, szókincs, rövid olvasás és hallás utáni értés. A teszt alkalmazkodik hozzád: ha jól megy, nehezebb kérdéseket kapsz, ha nem, könnyebbeket.</p>
-            <div class="lp-tip mb-3"><i class="fa-solid fa-lightbulb me-1"></i>Ha nem tudod a választ, nyomd meg a <b>Nem tudom</b> gombot, ne tippelj: így pontosabb lesz az eredmény. A hallás feladatnál kapcsold be a hangot.</div>
-            ${last ? `<p class="small text-muted">Legutóbbi eredményed: ${levelBadge(last.level)} (${new Date(last.date).toLocaleDateString('hu-HU')})</p>` : ''}
-            <div class="fw-bold mb-2">Honnan induljunk? Mit gondolsz magadról?</div>
-            <div class="lp-pl-start">${START_LEVELS.map(([lv, t, d]) => `<button class="lp-pl-opt" data-start="${lv}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>
-            ${user.role === 'student' && user.only_assigned ? '<p class="small text-muted mt-3 mb-0">A szintedet a tanárod állítja be, de a teszt eredményét ő is látja.</p>' : ''}
-        </div></div>`;
-    main.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => Run(main, b.dataset.start)));
+    const mine = user ? await MyLevelHtml(user) : '';
+    main.innerHTML = Page('Gyors szintfelmérő', `${mine}<div class="lp-box">
+        <p class="fs-5 mb-2"><b>3 perc</b>, és megtudod, mi a szinted, és mivel érdemes kezdened.${user ? '' : ' Belépés sem kell hozzá.'}</p>
+        <ul class="lp-pl-steps">
+            <li><b>Kb. 10 rövid kérdés.</b> Mindig a tudásodhoz igazodik a következő.</li>
+            <li><b>Azonnal látod a szintedet,</b> és hogy mivel kezdj.</li>
+            <li><b>Az AI is kiértékeli${user ? '' : ', ha belépsz'}:</b> írsz pár mondatot, és megmondja, mit nézz át.</li>
+        </ul>
+        <p class="small text-muted">Ha valamit nem tudsz, ne tippelj, nyomd meg a „Nem tudom” gombot. Így lesz pontos az eredmény.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-lp btn-lg" id="lp_pl_go"><i class="fa-solid fa-play me-2"></i>${mine ? 'Újra felmérem magam' : 'Kezdjük'}</button>
+            ${mine ? '' : '<button class="btn btn-outline-secondary" id="lp_pl_zero">Teljesen kezdő vagyok</button>'}
+        </div>
+        ${user?.role === 'student' && user.only_assigned ? '<p class="small text-muted mt-3 mb-0">A szintedet a tanárod állítja be, de a teszt eredményét ő is látja.</p>' : ''}</div>${LevelsHtml(mine && user.level)}`);
+    OpenSteps(main);
+    main.querySelector('#lp_pl_go').addEventListener('click', () => Questions(main, createTest(askedBefore())));
+    main.querySelector('#lp_pl_zero')?.addEventListener('click', () => Evaluate(main, { level: 'A1', answers: [], text: '' }));
 }
 
-function Run(main, startLv) {
-    let idx = LEVELS.indexOf(startLv);
-    const visited = {}; // szint -> {ok, n}
-    const answers = [];  // {q, pick}
-    let block = Block(LEVELS[idx]), pos = 0, asked = 0;
-    const maxQ = 5 * LEVELS.length;
-
-    function Draw() {
-        const q = block[pos];
-        const est = Math.min(maxQ, asked + 1);
-        main.innerHTML = `<div class="lp-page" style="max-width:760px">
-            <div class="lp-section-title"><i class="fa-solid fa-ruler"></i>Szintfelmérő</div>
-            <div class="lp-box" data-noword>
-                <div class="d-flex justify-content-between small text-muted mb-1"><span>${est}. kérdés · ${SKILL_NAMES[q.skill]}</span><span>${Object.keys(visited).length + 1}. kör</span></div>
-                <div class="progress mb-3" style="height:6px"><div class="progress-bar bg-danger" style="width:${Math.round((pos) / block.length * 100)}%"></div></div>
-                ${q.skill === 'reading' ? `<div class="lp-exam-text lp-en mb-3" style="max-height:none">${esc(q.text)}</div>` : ''}
-                ${q.skill === 'listening' ? `<div class="text-center mb-3"><button class="btn btn-ink btn-lg" id="lp_pl_play"><i class="fa-solid fa-volume-high me-2"></i>Meghallgatom</button>
-                    <div class="small text-muted mt-1">Többször is meghallgathatod.</div></div>` : ''}
-                <div class="lp-pl-q lp-en">${esc(q.q)}</div>
-                <div class="lp-pl-answers">${Shuffle(q.o.map((o, i) => ({ o, i }))).map(x => `<button class="lp-pl-opt" data-pick="${x.i}"><span class="lp-en">${esc(x.o)}</span></button>`).join('')}</div>
-                <button class="btn btn-link text-muted mt-2" data-pick="-1"><i class="fa-regular fa-circle-question me-1"></i>Nem tudom</button>
-            </div></div>`;
-        if (q.skill === 'listening') {
-            const play = () => speak(q.say, 0.9);
-            document.getElementById('lp_pl_play').addEventListener('click', play);
-            setTimeout(play, 300);
-        }
-        main.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => Pick(Number(b.dataset.pick))));
+// ---------- 1. kerdesek ----------
+function Questions(main, test) {
+    const q = test.next();
+    if (!q) {
+        const done = { level: test.level(), answers: test.answers };
+        // az AI csak belepve ertekel, a vendeg rogton a szintjet latja
+        if (!store.currentUser()) { Evaluate(main, { ...done, text: '' }); return; }
+        rememberAsked(test.answers);
+        OwnSentences(main, done);
+        return;
     }
+    const n = test.answers.length;
+    const options = q.o.map((text, i) => ({ text, i })).sort(() => Math.random() - 0.5);
+    main.innerHTML = Page('Gyors szintfelmérő', `<div class="lp-box">
+        <div class="small text-muted mb-1">${n + 1}. kérdés · ${SKILL_NAMES[q.skill]}</div>
+        <div class="progress mb-3" style="height:6px"><div class="progress-bar bg-danger" style="width:${Math.round(n / MAX_QUESTIONS * 100)}%"></div></div>
+        ${q.skill === 'reading' ? `<div class="lp-exam-text lp-en mb-3" style="max-height:none">${esc(q.text)}</div>` : ''}
+        ${q.skill === 'listening' ? `<div class="text-center mb-3"><button class="btn btn-ink btn-lg" id="lp_pl_play"><i class="fa-solid fa-volume-high me-2"></i>Meghallgatom</button>
+            <div><button class="btn btn-link btn-sm text-muted" id="lp_pl_mute">Most nem tudok hangot hallgatni</button></div></div>` : ''}
+        <div class="lp-pl-q lp-en">${esc(q.q)}</div>
+        <div class="lp-pl-answers">${options.map(x => `<button class="lp-pl-opt" data-pick="${x.i}"><span class="lp-en">${esc(x.text)}</span></button>`).join('')}</div>
+        <button class="btn btn-link text-muted mt-2 px-0" data-pick="-1"><i class="fa-regular fa-circle-question me-1"></i>Nem tudom</button></div>`);
+    window.scrollTo(0, 0);
+    const Quiet = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); };
+    main.querySelector('#lp_pl_play')?.addEventListener('click', () => speak(q.say, 0.9));
+    main.querySelector('#lp_pl_mute')?.addEventListener('click', () => { Quiet(); test.skipSound(); Questions(main, test); });
+    main.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+        Quiet();
+        test.answer(q, Number(b.dataset.pick));
+        Questions(main, test);
+    }, { once: true }));
+}
 
-    function Pick(i) {
-        if ('speechSynthesis' in window) speechSynthesis.cancel();
-        const q = block[pos];
-        answers.push({ q, pick: i });
-        asked++;
-        pos++;
-        if (pos < block.length) { Draw(); return; }
-        // kor vege
-        const lv = LEVELS[idx];
-        const ok = answers.filter(a => a.q.level === lv && a.pick === a.q.a).length;
-        visited[lv] = { ok, n: block.length };
-        const next = ok >= PASS ? idx + 1 : idx - 1;
-        if (next < 0 || next >= LEVELS.length || visited[LEVELS[next]]) { Finish(); return; }
-        idx = next; block = Block(LEVELS[idx]); pos = 0;
-        Draw();
-    }
+// ---------- 2. par sajat mondat (kihagyhato) ----------
+function OwnSentences(main, { level, answers }) {
+    const Done = text => Evaluate(main, { level, answers, text });
+    if (store.isDemo() || !answers.length) { Done(''); return; }
+    main.innerHTML = Page('Gyors szintfelmérő', `<div class="lp-box">
+        <label class="lp-pl-q d-block" for="lp_pl_text">Írj 2–3 mondatot angolul: mit csináltál tegnap, és mit fogsz csinálni holnap?</label>
+        <p class="small text-muted">Ebből látja az AI, hogyan fogalmazol. Nem baj, ha hibás, úgy írd, ahogy magadtól tudod.</p>
+        <textarea class="form-control lp-en" id="lp_pl_text" rows="4" maxlength="600" lang="en" spellcheck="false" autocomplete="off" placeholder="Yesterday I…"></textarea>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <button class="btn btn-lp btn-lg" id="lp_pl_send"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Kérem az értékelést</button>
+            <button class="btn btn-outline-secondary" id="lp_pl_skip">Kihagyom</button></div></div>`);
+    window.scrollTo(0, 0);
+    const ta = main.querySelector('#lp_pl_text');
+    ownWords(ta);
+    main.querySelector('#lp_pl_send').addEventListener('click', () => Done(ta.value.trim()));
+    main.querySelector('#lp_pl_skip').addEventListener('click', () => Done(''));
+}
 
-    async function Finish() {
-        const passed = LEVELS.filter(lv => visited[lv] && visited[lv].ok >= PASS);
-        const level = passed.length ? passed[passed.length - 1] : 'A1';
-        const skills = {};
-        for (const a of answers) { const s = skills[a.q.skill] = skills[a.q.skill] || { ok: 0, n: 0 }; s.n++; if (a.pick === a.q.a) s.ok++; }
-        const okAll = answers.filter(a => a.pick === a.q.a).length;
-        const rec = { level, date: new Date().toISOString(), ok: okAll, n: answers.length, skills, start: startLv };
-        localStorage.setItem(HIST_KEY, JSON.stringify(rec));
-        const user = store.currentUser();
-        let setMsg = '';
-        try { await store.progressSet('placement', LEVELS.indexOf(level) * 20 + 20); } catch (e) { /* nem kritikus */ }
-        if (user.level !== level) {
-            try { await store.userUpdate(user.id, { level }); setMsg = `A szintedet beállítottam: ${levelBadge(level)}. A tananyag és a napi terv ehhez igazodik.`; document.dispatchEvent(new CustomEvent('lp:glossary-changed')); }
-            catch (e) { setMsg = 'A szintedet a tanárod állítja be, de ő is látja ezt az eredményt.'; }
-        } else setMsg = `Maradsz a(z) ${levelBadge(level)} szinten, ez illik hozzád.`;
-        const weak = Object.entries(skills).filter(([, s]) => s.ok / s.n < 0.6).map(([k]) => k);
-        const wrong = answers.filter(a => a.pick !== a.q.a);
-        const tips = { grammar: ['#/learn/grammar', 'Nyelvtani leckék'], vocab: ['#/glossary', 'Szószedet és ismétlés'], reading: ['#/learn/reading', 'Olvasmányok'], listening: ['#/listening', 'Hallás utáni értés'] };
-        main.innerHTML = `<div class="lp-page" style="max-width:760px">
-            <div class="lp-section-title"><i class="fa-solid fa-ruler"></i>Az eredményed</div>
-            <div class="lp-box lp-result text-center">
-                <div class="small text-muted text-uppercase">A szinted</div>
-                <div class="lp-pl-level">${levelBadge(level)} <span>${LEVEL_NAMES[level]}</span></div>
-                <p class="mt-2">${LEVEL_CAN[level]}</p>
-                <div class="lp-tip">${setMsg}</div>
-                <div class="row g-2 text-start mt-2">${Object.entries(skills).map(([k, s]) => { const p = Math.round(s.ok / s.n * 100); return `<div class="col-6"><div class="small fw-bold">${SKILL_NAMES[k]} <span class="text-muted fw-normal">${s.ok}/${s.n}</span></div>
-                    <div class="progress" style="height:8px"><div class="progress-bar ${p >= 60 ? 'bg-success' : 'bg-danger'}" style="width:${p}%"></div></div></div>`; }).join('')}</div>
-                ${weak.length ? `<p class="small mt-3 mb-1">Ezt érdemes gyakorolnod: ${weak.map(k => `<a class="btn btn-sm btn-outline-secondary ms-1" href="${tips[k][0]}">${tips[k][1]}</a>`).join('')}</p>` : ''}
-                <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
-                    <a class="btn btn-lp" href="#/"><i class="fa-solid fa-play me-1"></i>Ma ezt csináld</a>
-                    <a class="btn btn-ink" href="#/learn"><i class="fa-solid fa-graduation-cap me-1"></i>Tananyag</a>
-                    <button class="btn btn-outline-secondary" id="lp_pl_again"><i class="fa-solid fa-rotate me-1"></i>Újra</button>
-                </div>
-            </div>
-            ${wrong.length ? `<div class="lp-box"><h3>Ahol hibáztál</h3><p class="small text-muted">Bármelyik szóra kattintva látod a jelentését.</p>
-                ${wrong.map(a => `<div class="lp-ex bad"><div class="small text-muted">${levelBadge(a.q.level)} ${SKILL_NAMES[a.q.skill]}</div>
-                    ${a.q.text ? `<div class="small lp-en mb-1">${esc(a.q.text)}</div>` : ''}${a.q.say ? `<div class="small lp-en mb-1"><i class="fa-solid fa-volume-high me-1"></i>„${esc(a.q.say)}”</div>` : ''}
-                    <div class="lp-en">${esc(a.q.q)}</div>
-                    <div class="small">${a.pick >= 0 ? `Te: <span class="text-danger">${esc(a.q.o[a.pick])}</span> · ` : ''}Helyes: <b class="text-success">${esc(a.q.o[a.q.a])}</b></div></div>`).join('')}</div>` : ''}
-        </div>`;
-        document.getElementById('lp_pl_again').addEventListener('click', () => viewPlacement(main));
-        toast('Kész a szintfelmérés!');
-    }
+// ---------- 3. ertekeles ----------
+async function Evaluate(main, { level, answers, text }) {
+    const user = store.currentUser();
+    main.innerHTML = Page('Gyors szintfelmérő', `<div class="lp-box text-center py-5" role="status" id="lp_pl_wait">
+        <i class="fa-solid fa-spinner fa-spin fa-2x text-danger mb-3"></i><div class="fs-5">Kiértékelem a válaszaidat…</div><div class="small text-muted">Pár másodperc az egész.</div></div>`);
+    window.scrollTo(0, 0);
+    const course = user ? await store.courseList().catch(() => ({})) : {};
+    const own = suggest(level, answers, course);
+    const goal = activeGoal(user);
+    const ai = user && answers.length ? await aiEvaluation({ level, answers, suggestion: own, text, goal: goal ? goalText(goal) : '' }) : null;
+    const finalLevel = ai?.level || level;
+    // ha az AI a mondatok alapjan mas szintet mondott, a sajat javaslat is ahhoz igazodjon
+    const base = finalLevel === level ? own : suggest(finalLevel, answers, course);
+    const result = {
+        level: finalLevel, answers, ai,
+        start: ai?.start || base.start,
+        review: ai?.review.length ? ai.review : base.review.map(step => ({ step, why: MistakeOf(step, answers) })),
+        skills: base.skills,
+    };
+    result.review = result.review.filter(x => x.step !== result.start);
+    // ha kozben elment az oldalrol, a szint akkor is mentodik, de a masik oldalt nem irjuk felul
+    const stay = !!main.querySelector('#lp_pl_wait');
+    const saved = await Save(user, result);
+    if (stay && main.querySelector('#lp_pl_wait')) Result(main, result, saved);
+}
 
-    Draw();
+function MistakeOf(step, answers) {
+    const miss = answers.find(a => !a.ok && a.q.step === step.id);
+    return miss ? `itt hibáztál: ${miss.q.q.replace('___', '…')}` : 'ezen a szinten ez is kell';
+}
+
+async function Save(user, { level, answers, start, review }) {
+    if (!user) return '';      // a vendeg eredmenyet nem mentjuk
+    await addPlacement(user, { level, date: new Date().toISOString(), start: start?.id || null, review: review.map(x => x.step.id), path: 'level' });
+    if (start) unlockStep(start.id);
+    try { await store.progressSet('placement', LEVELS.indexOf(level) * 20 + 20); } catch (e) { /* nem kritikus */ }
+    if (user.level === level) return 'Ez a szint van beállítva nálad, a tananyag már ehhez igazodik. Az eredményt a profilodhoz mentettem.';
+    try {
+        await store.userUpdate(user.id, { level });
+        document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
+        return 'Beállítottam a szintedet, a tananyag és a napi terv ehhez igazodik. Az eredményt a profilodhoz mentettem.';
+    } catch (e) { return 'A szintedet a tanárod állítja be, de ő is látja ezt az eredményt.'; }
+}
+
+function Result(main, { level, answers, ai, start, review, skills }, saved) {
+    const user = store.currentUser();
+    if (!user) { GuestResult(main, { level, answers, start, review }); return; }
+    const { app, mine } = store.settingsNow();
+    const on = id => featureOn(id, user, app, mine);
+    const lessons = on('course');
+    const wrong = answers.filter(a => !a.ok);
+    const more = skills.map(k => SKILL_LINKS[k]).filter(l => on(l[0]));
+    main.innerHTML = `<div class="lp-page lp-pl">
+        <div class="lp-section-title"><i class="fa-solid fa-ruler"></i>Az eredményed</div>
+        <div class="lp-box">
+            <div class="lp-pl-level mt-0">${levelBadge(level)} <span>${LEVEL_NAMES[level]}</span></div>
+            <p class="mt-2 mb-1">${esc(ai ? ai.why : CEFR[level].can)}</p>
+            ${ai?.good ? `<p class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>${esc(ai.good)}</p>` : ''}
+            <p class="small text-muted mb-0">${saved}${ai || !answers.length || store.isDemo() ? '' : ' Az AI most nem válaszolt, ezért ez az eredmény csak a kérdésekből készült.'}</p>
+        </div>
+        ${start && lessons ? `<section class="lp-now"><a class="lp-now-btn" href="#/course/${start.id}" data-path="level">
+            <span class="lp-now-ico"><i class="fa-solid fa-flag-checkered"></i></span>
+            <span class="flex-grow-1"><span class="lp-now-over">Ezzel kezdd</span><span class="lp-now-title">${esc(start.title)}</span>
+                <span class="lp-now-sub">${esc(ai?.startWhy || 'Innen érdemes továbblépned a szinteden.')}</span></span>
+            <i class="fa-solid fa-arrow-right lp-now-go"></i></a></section>
+        <a class="lp-box lp-pl-alt" href="#/course/basics" data-path="basics"><span><b>Vagy előbb az alapok, gyorsan</b>
+            <small>2–3 alkalom alatt átnézed az alapokat a Londinium módszerrel. Amit már tudsz, a helyére kerül, és olyat is hallhatsz, amit eddig nem mondtak el.</small></span>
+            <i class="fa-solid fa-arrow-right"></i></a>` : ''}
+        ${(review.length && lessons) || more.length ? `<div class="lp-box"><h3>Ezt érdemes átnézned</h3>
+            ${lessons ? review.map(x => Row(`#/course/${x.step.id}`, x.step.title, x.why, x.step.id)).join('') : ''}
+            ${more.map(([, href, title, why]) => Row(href, title, why)).join('')}</div>` : ''}
+        ${ai?.fixes.length ? `<div class="lp-box"><h3>A mondataidból</h3>${ai.fixes.map(f => `<div class="lp-ex bad"><div class="lp-en"><s class="text-danger">${esc(f.wrong)}</s></div>
+            <div class="lp-en"><b class="text-success">${esc(f.right)}</b></div>${f.why ? `<div class="small">${esc(f.why)}</div>` : ''}</div>`).join('')}</div>` : ''}
+        ${wrong.length ? `<details class="lp-box"><summary>A hibás válaszaid (${wrong.length})</summary>${wrong.map(WrongHtml).join('')}</details>` : ''}
+        ${LevelsHtml(level)}
+        <div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-secondary" href="#/">Kezdőlap</a>
+            <button class="btn btn-outline-secondary" id="lp_pl_again"><i class="fa-solid fa-rotate me-1"></i>Újra</button></div></div>`;
+    window.scrollTo(0, 0);
+    OpenSteps(main);
+    // a valasztott utat a napi terv is koveti
+    main.querySelectorAll('[data-path]').forEach(a => a.addEventListener('click', () => choosePath(user, a.dataset.path)));
+    main.querySelector('#lp_pl_again').addEventListener('click', () => viewPlacement(main));
+}
+
+// belepes nelkul: a szint es a javaslat latszik, a leckek es az AI-ertekeles belepes utan
+function GuestResult(main, { level, answers, start, review }) {
+    const topics = [start, ...review.map(x => x.step)].filter(Boolean).slice(0, 4);
+    const wrong = answers.filter(a => !a.ok);
+    main.innerHTML = Page('Az eredményed', `<div class="lp-box">
+            <div class="lp-pl-level mt-0">${levelBadge(level)} <span>${LEVEL_NAMES[level]}</span></div>
+            <p class="mt-2 mb-0">${esc(CEFR[level].can)}</p></div>
+        <div class="lp-box"><h3>Ezzel érdemes kezdened</h3><ol class="lp-pl-steps">${topics.map(s => `<li>${esc(s.title)}</li>`).join('')}</ol></div>
+        <section class="lp-now"><a class="lp-now-btn" href="#/login"><span class="lp-now-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <span class="flex-grow-1"><span class="lp-now-over">Belépés, regisztráció</span><span class="lp-now-title">Belépve az AI is kiértékel</span>
+                <span class="lp-now-sub">Megmondja, mit nézz át, az eredményed a profilodban marad, és látod, mennyit haladsz. Ezt a mostanit nem mentettük el.</span></span>
+            <i class="fa-solid fa-arrow-right lp-now-go"></i></a></section>
+        ${wrong.length ? `<details class="lp-box"><summary>A hibás válaszaid (${wrong.length})</summary>${wrong.map(WrongHtml).join('')}</details>` : ''}
+        ${LevelsHtml(level)}
+        <button class="btn btn-outline-secondary" id="lp_pl_again"><i class="fa-solid fa-rotate me-1"></i>Újra</button>`);
+    window.scrollTo(0, 0);
+    main.querySelector('#lp_pl_again').addEventListener('click', () => viewPlacement(main));
+}
+
+function WrongHtml({ q, pick }) {
+    return `<div class="lp-ex bad"><div class="small text-muted">${levelBadge(q.level)} ${SKILL_NAMES[q.skill]}</div>
+        ${q.text ? `<div class="small lp-en mb-1">${esc(q.text)}</div>` : ''}${q.say ? `<div class="small lp-en mb-1"><i class="fa-solid fa-volume-high me-1"></i>„${esc(q.say)}”</div>` : ''}
+        <div class="lp-en">${esc(q.q)}</div>
+        <div class="small">${pick >= 0 ? `Te: <span class="text-danger">${esc(q.o[pick])}</span> · ` : ''}Helyes: <b class="text-success">${esc(q.o[q.a])}</b></div></div>`;
 }

@@ -16,7 +16,7 @@ const KULCS = [
     [/^lp_blocks_(best|seen)_{u}$/, OSSZE], [/^lp_blocks_game_{u}$/, EGYBEN, /^\/blocks/], [/^lp_run_{u}_.+/, EGYBEN],
     [/^lp_escape_(best_)?{u}_.+/, EGYBEN, /^\/escape/], [/^lp_aiteacher_{u}_.+/, EGYBEN],
     [/^lp_exam_(?!x-ai$).+/, EGYBEN, /^\/exam\//], [/^lp_simrun$/, EGYBEN, /^\/sim/], [/^lp_sim_x-.+/, EGYBEN],
-    [/^lp_(essay_state|placement|mirror_hist|day_kinds|target_level|vocab_lv|method_seen)$/, EGYBEN],
+    [/^lp_(essay_state|placement|placement_asked|mirror_hist|day_kinds|target_level|vocab_lv|method_seen)$/, EGYBEN],
     [/^lp_draft_.+/, EGYBEN, /^\/m\//], [/^lp_journal_draft_.+/, EGYBEN, /^\/journal/], [/^lp_hol$/, EGYBEN],
 ];
 // a melyebben levo mezok kulon olvadnak ossze (a lecke lepesei)

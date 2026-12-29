@@ -89,6 +89,8 @@ async function LoadProfile() {
     me = data;
     // a fiokban es a keszuleken levo cel kozul az ujabb ervenyes (offline mentes utan a helyi lehet frissebb)
     const g1 = u.user.user_metadata?.lp_goal, g2 = GoalLocal(me.id);
+    const p1 = u.user.user_metadata?.lp_placement || [], p2 = PlacementLocal(me.id);
+    me.placement = (p2[0]?.date || '') > (p1[0]?.date || '') ? p2 : p1;
     me.goal = g1 && g2 ? (g2.set_at > g1.set_at ? g2 : g1) : g1 || g2 || null;
     if (profileHook) await profileHook(me);
 }
@@ -124,6 +126,16 @@ export async function goalSave(goal) {
     me.goal = goal;
     try { localStorage.setItem(GoalKey(me.id), JSON.stringify(goal)); } catch (e) { /* tele a tarhely */ }
     try { await sb.auth.updateUser({ data: { lp_goal: goal } }); } catch (e) { /* offline: a helyi peldany megvan */ }
+}
+
+// a szintfelmeresek eredmenye, a legujabb elol (js/placement.js); a celhoz hasonloan a belepesi fiokhoz kotve, igy minden keszuleken latszik
+const PlacementKey = (id) => 'lp_placement_' + id;
+function PlacementLocal(id) { try { return JSON.parse(localStorage.getItem(PlacementKey(id))) || []; } catch (e) { return []; } }
+export async function placementSave(list) {
+    if (DEMO_MODE) { await Update('users', me.id, { placement: list }); return; }
+    me.placement = list;
+    try { localStorage.setItem(PlacementKey(me.id), JSON.stringify(list)); } catch (e) { /* tele a tarhely */ }
+    try { await sb.auth.updateUser({ data: { lp_placement: list } }); } catch (e) { /* offline: a helyi peldany megvan */ }
 }
 
 export function currentUser() { return me; }
@@ -316,7 +328,11 @@ export async function courseList(userId = me.id) {
     const rows = await Select('progress', { user_id: userId });
     return Object.fromEntries(rows.filter(p => String(p.module_id).startsWith('course:')).map(p => [p.module_id.slice(7), p.score]));
 }
-export async function courseSave(stepId, pct) { if (me) await ProgressWrite('course:' + stepId, pct); }
+export async function courseSave(stepId, pct) {
+    if (!me) return;
+    await ProgressWrite('course:' + stepId, pct);
+    document.dispatchEvent(new CustomEvent('lp:course'));
+}
 
 // ---------- napi emlekezteto (js/reminder.js, supabase/emlekezteto.sql) ----------
 export async function reminderKey() {

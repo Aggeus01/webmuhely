@@ -39,7 +39,7 @@ const ESZKOZ = [
     f('/oral', 'fa-user-tie', 'Szóbeli vizsgáztató', 'beszélgetés hanggal, pontszámmal'), f('/sim', 'fa-stopwatch', 'Vizsganap-szimulátor', 'a teljes nap, szigorú idővel'),
     f('/predict', 'fa-chart-simple', 'Mi lesz a jegyem?', 'becslés az eddigi munkádból'), f('/essay', 'fa-file-signature', 'Levél pontozása', 'a vizsgák szempontjai szerint'),
     f('/exams', 'fa-list-check', 'Gyakorló feladatok', 'készségenként, minden szinten'), f('/selfpack', 'fa-id-card', 'Szóbeli puska rólad', 'a saját válaszaid angolul'),
-    f('/stress', 'fa-heart-pulse', 'Vizsgastressz-tréner', 'gyors döntés időnyomás alatt'), f('/placement', 'fa-gauge-high', 'Szintfelmérő', 'megméri, hol tartasz')];
+    f('/stress', 'fa-heart-pulse', 'Vizsgastressz-tréner', 'gyors döntés időnyomás alatt'), f('/placement', 'fa-gauge-high', 'Szintfelmérő', '3 perc: mi a szinted, mivel kezdj')];
 
 const lathato = (href) => { const u = store.currentUser(), { app, mine } = store.settingsNow(), x = featureOfPath(href); return !x || featureOn(x.id, u, app, mine); };
 export const be = id => { const { app, mine } = store.settingsNow(); return featureOn(id, store.currentUser(), app, mine); };
