@@ -53,6 +53,7 @@ export const UTAK = [
     { re: /^\/plus$/, be: () => import('../../js/views/plus.js'), nev: 'viewPlus' },
     { re: /^\/solo(?:\/(oral|letter))?$/, be: () => import('../../js/views/solo.js'), nev: 'viewSolo' },
     { re: /^\/oral(?:\/(history))?$/, be: () => import('../../js/views/oral.js'), nev: 'viewOral' },
+    { re: /^\/which$/, be: () => import('../../js/views/examfit.js'), nev: 'viewExamFit' },
     { re: /^\/predict$/, be: () => import('../../js/views/predict.js'), nev: 'viewPredict' },
     { re: /^\/errors(?:\/(drill))?$/, be: () => import('../../js/views/errors.js'), nev: 'viewErrors' },
     { re: /^\/mirror(?:\/(hunglish))?$/, be: () => import('../../js/views/mirror.js'), nev: 'viewMirror' },

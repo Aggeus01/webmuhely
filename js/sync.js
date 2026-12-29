@@ -11,7 +11,7 @@ const OSSZE = 1, EGYBEN = 2;
 // [kulcs, mod, melyik kepernyo mutatja]; az {u} a belepett felhasznalo azonositoja
 const KULCS = [
     [/^lp_course_v1_{u}$/, OSSZE, /^\/(course|$)/], [/^lp_eq_v1_{u}$/, OSSZE], [/^lp_book_.+/, OSSZE, /^\/book\//],
-    [/^lp_vocab_srs#.+/, OSSZE, /^\/(vocab|ismetles|t\/szavak)/], [/^lp_(gram|drill|pron)_stats$/, OSSZE], [/^lp_err_fix$/, OSSZE, /^\/errors/], [/^lp_quick_v1_{u}$/, OSSZE],
+    [/^lp_vocab_srs#.+/, OSSZE, /^\/(vocab|ismetles|t\/szavak)/], [/^lp_(gram|drill|pron)_stats$/, OSSZE], [/^lp_err_fix$/, OSSZE, /^\/errors/], [/^lp_quick_v1_{u}$/, OSSZE], [/^lp_examfit_{u}$/, EGYBEN, /^\/which/],
     [/^lp_(teach|phrase_notes|oral_results|letters_best|stress_best|reels_seen|reels_liked|selfpack)$/, OSSZE],
     [/^lp_blocks_(best|seen)_{u}$/, OSSZE], [/^lp_blocks_game_{u}$/, EGYBEN, /^\/blocks/], [/^lp_run_{u}_.+/, EGYBEN],
     [/^lp_escape_(best_)?{u}_.+/, EGYBEN, /^\/escape/], [/^lp_aiteacher_{u}_.+/, EGYBEN],

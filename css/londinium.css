@@ -57,7 +57,6 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
 @media (min-width: 992px) and (max-width: 1299.98px) {
     .lp-nav .navbar-nav .nav-link { padding-left: 7px; padding-right: 7px; font-size: 14px; }
     .lp-nav .navbar-brand { margin-right: 12px; font-size: 18px; }
-    .lp-nav .lp-role { display: none; }
     .lp-mega-in { grid-template-columns: 190px minmax(0, 1fr); } .lp-mega-secs { gap: 32px; }
 }
 @media (min-width: 992px) and (max-width: 1199.98px) { .lp-nav .navbar-nav .nav-link { padding-left: 5px; padding-right: 5px; } .lp-uname { max-width: 74px; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: bottom; } }
@@ -231,3 +230,12 @@ body[data-bg="metro"]::before { background-image: url(../img/hatter-metro.svg); 
 @media (max-width: 1280px) { body[data-bg]::before { opacity: .11; -webkit-mask: none; mask: none; } }
 @media (max-width: 767px) { body[data-bg]::before { background-size: auto 78%; background-position: 0 100%; } body[data-bg="metro"]::before { background-size: cover; background-position: 42% 50%; } }
 @media print { body[data-bg]::before { display: none; } }
+
+/* belepo oldal, es ugyanez tetlenseg utan (js/idle.js): varoskep a bal also sarokban, alul bordo hullam */
+body:has(.lp-login) { background: transparent; }
+body:has(.lp-login)::before, .lp-idle.lock::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; --w: min(40vw, 88vh); background: url(../img/london.webp) 0 calc(100% - 30px) / var(--w) auto no-repeat; -webkit-mask: linear-gradient(90deg, #000 calc(.88 * var(--w)), transparent var(--w)); mask: linear-gradient(90deg, #000 calc(.88 * var(--w)), transparent var(--w)); }
+.lp-idle.lock { z-index: 0; padding: 0 16px 90px; background: var(--bg); }
+.lp-idle.lock::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 80px; z-index: -1; background: var(--ink-2); clip-path: polygon(0 0, 8% 11%, 18% 21%, 30% 29%, 42% 33%, 55% 34%, 68% 32%, 80% 26%, 90% 18%, 100% 7%, 100% 100%, 0 100%); }
+.lp-idle.lock .lp-idle-box { margin: 40px auto auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: none; }
+.lp-idle-brand { flex: none; min-height: var(--nav-h); margin: 0 -16px; padding: 0 max(24px, calc(50vw - 696px)); background: #fff; border-bottom: 1px solid var(--line); }
+@media (max-width: 991px) { body:has(.lp-login)::before, .lp-idle.lock::before { --w: 330px; opacity: .45; } }

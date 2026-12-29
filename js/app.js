@@ -109,6 +109,7 @@ const ROUTES = [
     { re: /^\/solo(?:\/(oral|letter))?$/, view: viewSolo },
     { re: /^\/oral(?:\/(history))?$/, view: viewOral },
     { re: /^\/predict$/, view: viewPredict },
+    { re: /^\/which$/, view: async (main) => (await import('./views/examfit.js')).viewExamFit(main) },
     { re: /^\/errors(?:\/(drill))?$/, view: viewErrors },
     { re: /^\/mirror(?:\/(hunglish))?$/, view: viewMirror },
     { re: /^\/pron(?:\/([\w-]+))?$/, view: viewPron },
@@ -144,7 +145,6 @@ const ROUTES = [
     { re: /^\/log$/, view: viewLog, roles: ['admin'] },
 ];
 
-const ROLE_HU = { admin: 'admin', teacher: 'tanár', student: 'diák' };
 
 async function DrawNav() {
     const user = store.currentUser();
@@ -192,7 +192,7 @@ async function DrawNav() {
     }
     document.getElementById('lp_menu_items').innerHTML = html;
     document.getElementById('lp_user_menu').innerHTML = user
-        ? `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><span class="lp-uname">${esc(user.full_name || user.email)}</span> <span class="lp-role">${ROLE_HU[user.role] || user.role}</span></a>
+        ? `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><span class="lp-uname">${esc(user.full_name || user.email)}</span></a>
              <ul class="dropdown-menu dropdown-menu-end">
                <li><a class="dropdown-item" href="#/profile">Beállítások (szint: ${esc(user.level)})</a></li>
                <li><a class="dropdown-item" href="#/report">Heti jelentés</a></li>

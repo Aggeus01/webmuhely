@@ -1,6 +1,6 @@
 // Automatikus kileptetes tetlenseg utan. Az idot az admin allitja (Beallitasok > Automatikus kileptetes, app_settings.data.idle).
 //  - hasznalatnak szamit: kattintas, gepeles, gorgetes, futo probavizsga vagy jatek, felolvasas, hangfelvetel, AI-keres
-//  - az utolso percben figyelmeztet; ha letelik, kijelentkeztet, es belepo ablakkal takarja el az oldalt. A lap alatta erintetlen marad,
+//  - az utolso percben figyelmeztet; ha letelik, kijelentkeztet, es a belepo oldal kepe takarja el a lapot. A lap alatta erintetlen marad,
 //    ezert ugyanazzal a fiokkal visszalepve minden ott folytathato, ahol abbamaradt
 //  - bezart oldalnal is telik az ido: a kovetkezo megnyitaskor a belepes jon
 //  - az utolso hasznalat ideje kozos a bongeszo osszes lapjan (localStorage)
@@ -129,8 +129,9 @@ async function Lock(u, r) {
     if (mode === 'lock') return;
     lockedHash = location.hash;
     const demo = store.isDemo();
-    Open('lock', `<form class="lp-idle-box"><h3 id="lp_idle_h"><i class="fa-solid fa-lock text-danger me-2"></i>Kiléptettünk</h3>
-        <p>Egy ideje nem használtad az oldalt, ezért a biztonságod miatt kiléptettünk. Lépj be újra, és ott folytathatod, ahol abbahagytad.</p>
+    Open('lock', `<div class="lp-idle-brand"><img src="icons/logo-96.png" alt="" width="40" height="40">Londinium</div>
+        <form class="lp-idle-box"><h3 id="lp_idle_h">Belépés</h3>
+        <div class="alert alert-secondary small">Egy ideje nem használtad az oldalt, ezért a biztonságod miatt kiléptettünk. Lépj be újra, és ott folytathatod, ahol abbahagytad.</div>
         ${demo ? '' : `<label class="form-label" for="lp_idle_mail">E-mail</label><input class="form-control mb-2" id="lp_idle_mail" type="email" autocomplete="username" value="${esc(u.email)}" readonly>
         <label class="form-label" for="lp_idle_pw">Jelszó</label><input class="form-control mb-3" id="lp_idle_pw" name="pw" type="password" autocomplete="current-password" required>`}
         <button class="btn btn-lp w-100" disabled>Belépés</button>

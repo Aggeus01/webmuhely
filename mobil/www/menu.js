@@ -37,6 +37,7 @@ const TARTALEK = ['#96102a', '#0b4f4d', '#5b2a86'];
 export const VIZSGAK = [['languagecert', 'LanguageCert'], ['cambridge', 'Cambridge'], ['ecl', 'ECL'], ['origo', 'Origó'], ['bme', 'BME']];
 const ESZKOZ = [
     f('/solo', 'fa-route', 'Felkészülés tanár nélkül', 'szóbeli és levél, lépésenként'),
+    f('/which', 'fa-signs-post', 'Melyik vizsga való nekem?', 'ajánlás az erősségeid alapján'),
     f('/oral', 'fa-user-tie', 'Szóbeli vizsgáztató', 'beszélgetés hanggal, pontszámmal'), f('/sim', 'fa-stopwatch', 'Vizsganap-szimulátor', 'a teljes nap, szigorú idővel'),
     f('/predict', 'fa-chart-simple', 'Mi lesz a jegyem?', 'becslés az eddigi munkádból'), f('/essay', 'fa-file-signature', 'Levél pontozása', 'a vizsgák szempontjai szerint'),
     f('/exams', 'fa-list-check', 'Gyakorló feladatok', 'készségenként, minden szinten'), f('/selfpack', 'fa-id-card', 'Szóbeli puska rólad', 'a saját válaszaid angolul'),

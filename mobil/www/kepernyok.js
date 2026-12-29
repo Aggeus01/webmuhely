@@ -13,6 +13,7 @@ import { LEVEL_NAMES } from '../../js/data/content.js';
 import { loadBooks, booksError } from '../../js/data/books/load.js';
 import { reminderAt, reminderOn, reminderOff, reminderSignOut, renderReminderOffer } from '../../js/reminder.js';
 import { armMethod, viewMethod } from '../../js/views/method.js';
+import { methodLength } from '../../js/methodoffer.js';
 import { placeElsewhere, placeDone } from '../../js/sync.js';
 import { placementStart } from '../../js/placement.js';
 import { STEPS } from '../../js/data/course.js';
@@ -33,7 +34,7 @@ function hangTolt() { return hang ||= fetch('audio/modszer.mp3').then(r => r.blo
 export async function modszer(main) { await hangTolt(); armMethod(); return viewMethod(main); }
 
 // a bemutató képe: a rajzolt tanár a táblánál, koppintásra indul a felmondott előadás
-const videoKep = (cim) => `<a class="video" href="#/method" aria-label="A Londinium módszer bemutatása, indítás"><span class="videokep"></span><i class="lej">${ic('fa-play')}</i><span class="videocim">${cim}<small>2 és fél perc</small></span></a>`;
+const videoKep = (cim) => `<a class="video" href="#/method" aria-label="A Londinium módszer bemutatása, indítás"><span class="videokep"></span><i class="lej">${ic('fa-play')}</i><span class="videocim">${cim}<small>${methodLength()} perc</small></span></a>`;
 async function videoRajz(main) {
     const d = $('.videokep', main);
     try { const st = await import('../../js/methodstage.js'); if (d?.isConnected) st.createStage(d, { poster: true }).render(st.T('c4') + 0.6); } catch (e) { /* kép nélkül is indítható */ }
