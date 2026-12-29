@@ -241,7 +241,7 @@ export async function vizsgaLista(main, id) {
 
 // ---------- én ----------
 export async function en(main) {
-    const u = store.currentUser(), napok = await store.dayList().catch(() => []);
+    const u = store.currentUser(), napok = await store.dayList().catch(() => []), ugyf = await store.supportState().catch(() => null);
     const st = streakInfo(napok), ossz = napok.reduce((a, d) => a + d.score, 0), mx = Math.max(DAILY_GOAL, ...st.week.map(d => d.score));
     const cel = activeGoal(u), at = reminderAt(), fix = u.role === 'student' && u.only_assigned;
     const s = (href, icon, nev, le = '') => `<a href="${href}" ${/^http/.test(href) ? 'target="_blank" rel="noopener"' : ''}>${ic(icon)}<span>${nev}${le ? `<small>${esc(le)}</small>` : ''}</span></a>`;
@@ -252,7 +252,8 @@ export async function en(main) {
         ${s('#/start', 'fa-bullseye', 'Célom', cel ? [goalText(cel), leftText(cel)].filter(Boolean).join(', ') : 'melyik vizsgára készülsz, és mikorra')}
         ${be('report') ? s('#/report', 'fa-chart-line', 'Heti jelentés') : ''}${be('ai') ? s('#/ai-jobs', 'fa-list-check', 'AI-kéréseim', 'mi hol tart') : ''}
         ${s('#/profile', 'fa-sliders', 'Név és fiók', 'név módosítása, fiók törlése')}${s('#/method', 'fa-circle-play', 'A Londinium módszer')}${be('forum') ? s('#/forum', 'fa-comments', 'Fórum', 'ötletek, hibák, kérdések, ugyanaz, mint a weben') : ''}${s('#/contact', 'fa-envelope', 'Kapcsolat', 'hiba, kérdés, ötlet')}
-        ${u.role === 'admin' ? s('#/admin', 'fa-users', 'Felhasználók, üzenetek') + s('#/settings', 'fa-gear', 'Beállítások, csomagok') + s('#/log', 'fa-clock-rotate-left', 'Tevékenységnapló') : ''}
+        ${ugyf?.staff || u.role === 'admin' ? s('#/support', 'fa-inbox', 'Beérkezett kérések', ugyf?.open ? `${ugyf.open} válaszra vár` : '') : ''}
+        ${u.role === 'admin' ? s('#/admin', 'fa-users', 'Felhasználók') + s('#/settings', 'fa-gear', 'Beállítások, csomagok') + s('#/log', 'fa-clock-rotate-left', 'Tevékenységnapló') : ''}
         ${s(WEB + 'adatvedelem.html', 'fa-shield-halved', 'Adatvédelem')}<button data-ki>${ic('fa-right-from-bracket')}<span>Kilépés</span></button></div>
         <p class="minta">Londinium app ${esc(window.LonAndroid?.verzio?.() || '')}</p></div>`;
     $$('[data-szint]', main).forEach(b => { b.onclick = async () => { try { await store.userUpdate(u.id, { level: b.dataset.szint }); localStorage.removeItem('lp_vocab_lv'); $$('[data-szint]', main).forEach(x => x.setAttribute('aria-pressed', x === b)); $('#szn').textContent = LEVEL_NAMES[b.dataset.szint] || ''; toast('Átállítva: ' + b.dataset.szint); } catch (e) { toast(e.message, 4000); } }; });

@@ -22,6 +22,10 @@ create table if not exists public.forum_replies (
     body text not null check (length(body) between 1 and 4000),
     created_at timestamptz not null default now()
 );
+-- az AI valasza (ugyfelszolgalat.sql): nincs szerzoje, es egy oldalra mutathat
+alter table public.forum_replies alter column user_id drop not null;
+alter table public.forum_replies add column if not exists ai boolean not null default false;
+alter table public.forum_replies add column if not exists link text;
 -- jelentes: pontosan az egyik mezo van kitoltve
 create table if not exists public.forum_reports (
     id uuid primary key default gen_random_uuid(),
@@ -136,7 +140,8 @@ begin
         'author', public.forum_author(t.user_id), 'admin', adm,
         'nick', (select nick from public.cup_players where user_id = u),
         'reports', case when adm then (select count(*) from public.forum_reports x where x.topic_id = t.id) else 0 end,
-        'replies', coalesce((select jsonb_agg(jsonb_build_object('id', r.id, 'body', r.body, 'created_at', r.created_at, 'author', public.forum_author(r.user_id),
+        'replies', coalesce((select jsonb_agg(jsonb_build_object('id', r.id, 'body', r.body, 'link', r.link, 'created_at', r.created_at,
+                'author', case when r.ai then jsonb_build_object('nick', 'Londinium AI', 'avatar', '🤖', 'role', 'ai', 'me', false) else public.forum_author(r.user_id) end,
                 'reports', case when adm then (select count(*) from public.forum_reports x where x.reply_id = r.id) else 0 end) order by r.created_at, r.id)
             from public.forum_replies r where r.topic_id = t.id
               and not exists (select 1 from public.forum_hidden h where h.user_id = u and h.author_id = r.user_id)), '[]'::jsonb))
@@ -192,7 +197,7 @@ begin
     elsif p_what = 'reply' then
         select * into r from public.forum_replies where id = p_id;
         if r.id is null then return; end if;
-        if not adm and r.user_id <> u then raise exception 'Csak a saját válaszodat törölheted.'; end if;
+        if not adm and r.user_id is distinct from u then raise exception 'Csak a saját válaszodat törölheted.'; end if;
         delete from public.forum_replies where id = r.id;
         update public.forum_topics f set last_at = coalesce((select max(created_at) from public.forum_replies where topic_id = f.id), f.created_at) where f.id = r.topic_id;
         owner := r.user_id; txt := r.body;
