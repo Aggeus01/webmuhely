@@ -1,6 +1,18 @@
 // A színesítő mondatok: nem kellenek minden levélbe, de feldobják a baráti levelet, a leírást és a szóbelit is. A […] szavakat cseréljük.
 // Mezők, mint a sentences.js-ben; more: ugyanaz a mondat más szavakkal [angolul, magyarul], hiba után ez jön.
 export const EXTRA_GROUPS = [
+    { name: 'Kérés és sürgetés', items: [
+        { id: 'solved', en: 'I would be grateful if [the problem] could be [solved as soon as possible].', hu: 'Hálás lennék, ha a problémát minél előbb megoldanák.', tag: '2-es if, szenvedő',
+            why: 'Mindegy, ki oldja meg, csak oldják meg. Ezért szenvedő: could be, és utána a harmadik alak.', more: ['I would be grateful if [the room] could be [cleaned before Friday].', 'Hálás lennék, ha a szobát péntek előtt kitakarítanák.'] },
+        { id: 'refund', en: 'Could you please give me [a refund]?', hu: 'Vissza tudnák adni a pénzemet?', tag: 'udvarias kérés',
+            why: 'A could a can udvarias változata. A refund egy darab dolog, ezért kell elé az a. Helyette állhat csere vagy engedmény is.', more: ['Could you please give me [a replacement]?', 'Tudnának adni egy cseredarabot?'] },
+        { id: 'refunded', en: 'Could you please tell me when [the money] will be [refunded]?', hu: 'Meg tudnák mondani, mikor kapom vissza a pénzt?', tag: 'szenvedő, jövő', gram: 'embq',
+            why: 'A pénzt visszafizetik, nem ő fizet. Ezért szenvedő, jövőben: will be, és a harmadik alak. A will a pénz után áll, mert a kérdés már az elején megvolt.', more: ['Could you please tell me when [the parcel] will be [delivered]?', 'Meg tudnák mondani, mikor kézbesítik a csomagot?'] },
+        { id: 'already', en: 'I have already [written to you], but [my question] has not been [answered] yet.', hu: 'Már írtam Önöknek, de a kérdésemre még nem válaszoltak.', tag: 'befejezett jelen, szenvedő',
+            why: 'Mindkét fele a mostani eredményről szól: én már írtam, a válasz még nincs meg. A második szenvedő, ezért has not been.', more: ['I have already [paid for the course], but [my place] has not been [confirmed] yet.', 'Már kifizettem a tanfolyamot, de a helyemet még nem erősítették meg.'] },
+        { id: 'advert', en: 'I am writing to you in connection with [the job] which was [advertised] [in the newspaper last week].', hu: 'A múlt héten az újságban meghirdetett állással kapcsolatban írok Önöknek.', tag: 'folyamatos jelen, szenvedő',
+            why: 'A nyitómondat szenvedővel. Az állást valaki meghirdette, mindegy, ki: was advertised. A which azt mondja: amely.', more: ['I am writing to you in connection with [the flat] which was [advertised] [on your website].', 'A honlapjukon meghirdetett lakással kapcsolatban írok Önöknek.'] },
+    ] },
     { name: 'Vélemény', items: [
         { id: 'opinion', en: 'In my opinion, [learning a language] is [worth the effort].', hu: 'Szerintem egy nyelvet tanulni megéri a fáradságot.', tag: 'vélemény, -ing alanyként', gram: 'preping',
             why: 'Az in my opinion jelzi, hogy ez a te véleményed. A tanulás itt egy dolog neve, ezért learning.', more: ['In my opinion, [living in a village] is [healthier].', 'Szerintem falun élni egészségesebb.'] },

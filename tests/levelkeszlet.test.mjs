@@ -18,7 +18,7 @@ test('legfeljebb 25 alapmondat van, mind kell valamelyik levélhez, és a nyelvt
     assert.deepEqual(SENTENCES.filter(s => !used.has(s.id)).map(s => s.id), []);
     const cells = new Set(TABLES.flatMap(t => walkOf(t).map(w => w.key)));
     assert.deepEqual([...SENTENCES, ...EXTRAS].filter(s => s.gram && !cells.has(s.gram)).map(s => s.id), []);
-    assert.equal(new Set([...SENTENCES, ...EXTRAS].map(s => s.id)).size, 50);
+    assert.equal(new Set([...SENTENCES, ...EXTRAS].map(s => s.id)).size, SENTENCES.length + EXTRAS.length);
     assert.ok(EXTRAS.every(s => s.more?.length === 2 && s.en && s.hu && s.why));
 });
 
@@ -95,5 +95,33 @@ test('a tanár minden levél minden soráról beszél, és van elég gyakorlófe
         assert.ok(list.every(o => !/undefined/.test(o.join())), item[1]);
     }
     assert.ok(INTRO.every(s => s.say.length));
-    assert.equal(Object.keys(LETTER_TALKS()).length, LETTER_TYPES.length + 1);
+    assert.equal(Object.keys(LETTER_TALKS()).length, LETTER_TYPES.length + 2);
+});
+
+test('a tanár minden sornál megmutatja, miből lett, vagy kimondja, hogy ez a mi mondatunk', async () => {
+    const { SOURCE, OWN, DECIDE } = await import('../js/data/letterkit/source.js');
+    for (const walk of Object.values(WALKS)) {
+        const ids = ['hello', ...letterType(walk.id).lines.map(l => l[0])];
+        for (const id of ids) assert.ok(walk.from[id] === undefined ? OWN[id] || SOURCE[walk.id][id] : SOURCE[walk.id][id], `${walk.id}: ${id}`);
+        assert.deepEqual(Object.keys({ ...walk.from, ...SOURCE[walk.id] }).filter(id => !ids.includes(id)), [], walk.id);
+        // amit a tanár a feladatból idéz, az tényleg benne van
+        const task = plain(walk.task.join(' ')).toLowerCase();
+        for (const id of Object.keys(walk.from)) { const [quote] = SOURCE[walk.id][id].match(/\{[^}]*\}/); assert.ok(task.includes(quote.slice(1, -1).toLowerCase()), `${walk.id}: ${id} ${quote}`); }
+        assert.equal(DECIDE[walk.id].length, 3);
+        for (const c of walk.cases) assert.equal(c.task?.length, walk.task.length, `${walk.id}: ${c.id}`);
+    }
+});
+
+test('megfejtés: minden fajtához legalább 15 szöveg van, és a megszólítás kiderül belőlük', async () => {
+    const { SHORT, LONG, FULL } = await import('../js/data/letterkit/riddles.js');
+    const { GOALS } = await import('../js/data/letterkit/decide.js');
+    const all = [...SHORT, ...LONG, ...FULL];
+    for (const type of LETTER_TYPES) {
+        const own = all.filter(r => r.type === type.id);
+        assert.ok(own.length >= 15 && GOALS[type.id], type.id);
+        for (const r of own) assert.equal(r.who === 'friend', type.who === 'friend', r.sentences.join(' '));
+    }
+    for (const r of [...SHORT, ...LONG]) assert.ok(r.sentences.some(s => /\[/.test(s)), r.id);
+    for (const r of LONG) assert.ok(!/\[/.test(r.sentences[r.extra]), r.sentences[r.extra]);
+    assert.equal(new Set(all.map(r => r.type + r.id)).size, all.length);
 });

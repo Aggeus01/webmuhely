@@ -21,7 +21,7 @@ const tagOf = (id) => sentenceById(id).tag;
 const grammarLink = (s) => (s.gram ? ` <a href="#/summary/${s.gram}">Bővebben erről</a>` : '');
 
 // ---------- 1. a tanár elmondja, miért így épül fel ----------
-export const talkStep = ({ box, paper, walk, type, done }) => mountLetterTalk({ box, paper, type, steps: talkOf(walk.id), voice: 'level-' + walk.id, end: 'Kiszedem az infókat', done });
+export const talkStep = ({ box, paper, walk, type, done }) => mountLetterTalk({ box, paper, type, steps: talkOf(walk.id), voice: 'level-' + walk.id, end: 'Én jövök, megfejtem', done });
 
 // ---------- 2. mit szedek ki a feladatból ----------
 export function findStep({ box, paper, walk, done }) {
@@ -30,7 +30,7 @@ export function findStep({ box, paper, walk, done }) {
     const Facts = () => { paper.innerHTML = `<section class="lk-facts"><h2>Amit megtudtam</h2>${walk.clues.map((c, i) => (i < found.length ? `<div><b>${esc(c[2])}</b><span>${esc(c[3])}</span><em lang="en">${esc(c[4])}</em></div>` : '<div class="lk-empty"></div>')).join('')}</section>`; };
     const Ask = () => {
         box.innerHTML = `<h2>${esc(walk.clues[k][0])}</h2><p class="lk-lead">Koppints arra a mondatra, amelyik megmondja!</p>
-            <div class="lk-task" lang="en">${walk.task.map((s, i) => `<button type="button" data-s="${i}" class="${found.includes(i) ? 'used' : ''}">${esc(s)}</button>`).join(' ')}</div><div role="status"></div>`;
+            <div class="lk-task" lang="en">${walk.task.map((s, i) => `<button type="button" data-s="${i}" class="${found.includes(i) ? 'used' : ''}">${found.includes(i) ? swapHtml(s) : esc(plain(s))}</button>`).join(' ')}</div><div role="status"></div>`;
     };
     box.onclick = (e) => {
         const b = e.target.closest('[data-s]');
@@ -43,7 +43,7 @@ export function findStep({ box, paper, walk, done }) {
             return;
         }
         box.querySelectorAll('.bad').forEach(x => x.classList.remove('bad'));
-        b.classList.add('good');
+        b.classList.add('good'); b.innerHTML = swapHtml(walk.task[right]);
         found.push(right); Facts();
         status.innerHTML = `<p class="lk-yes">${esc(why)}</p><button type="button" class="btn btn-lp lk-next">${k + 1 < walk.clues.length ? 'Következő kérdés' : 'Összerakom a levelet'}</button>`;
         const next = status.querySelector('button');

@@ -80,3 +80,17 @@
 .lk-who [aria-pressed=true] { border: 2px solid var(--red); color: var(--ink); font-weight: 600; }
 .lk-note { grid-column: 2; color: var(--muted); font-size: 15px; }
 .lk-one { max-width: 720px; } .lk-list .lk-top { margin-bottom: 4px; } .lk-list .btn-link { padding: 4px 0; color: var(--red-dark); }
+
+/* a feladat szövege és a megfejtés öt lépése */
+.lk-source { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--ink-2); border-radius: 4px; padding: 10px 16px; margin-bottom: 12px; }
+.lk .lk-source h3 { margin: 0 0 4px; font-size: 15px; color: var(--muted); } .lk-source p { margin: 0; line-height: 1.55; }
+.lk-source .on { background: var(--tint); box-shadow: 0 0 0 3px var(--tint); font-weight: 600; border-bottom: 2px solid var(--red); }
+.lk-spine { list-style: none; counter-reset: lepes; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.lk-spine li { counter-increment: lepes; position: relative; padding: 11px 16px 11px 56px; border-bottom: 1px solid var(--line); min-height: 52px; } .lk-spine li:last-child { border: 0; }
+.lk-spine li::before { content: counter(lepes); position: absolute; left: 14px; top: 10px; width: 28px; height: 28px; border: 2px solid var(--ink-2); border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.lk-spine .ok::before { background: var(--ink-2); color: #fff; } .lk-spine .now { background: var(--tint); } .lk-spine :is(b, span) { display: block; line-height: 1.4; }
+.lk-own { border-left: 4px solid var(--muted); padding: 2px 12px; color: var(--muted); }
+.lk-hunt p { margin-bottom: 4px; } .lk-say [data-part] { cursor: pointer; }
+.lk-hit button { padding: 3px 1px; margin: 0; border-bottom-color: transparent; } .lk-hit [aria-pressed=true] { background: #ffe3e8; border-color: var(--red); color: var(--red-dark); }
+@media (max-width: 899px) { .lk-running [data-part]:not(.cur) { display: none; } .lk-running .lk-spine li { padding-top: 5px; padding-bottom: 5px; min-height: 38px; font-size: 16px; } .lk-running .lk-spine li::before { top: 4px; } .lk-running .lk-stage { max-width: 130px; } .lk-row { margin-bottom: 10px; } }
+@media (max-width: 899px) { .lk .lk-chips[role=group]:has(a), .lk .lk-rounds[role=group] { flex-wrap: nowrap; overflow-x: auto; } .lk .lk-chips[role=group]:has(a) > *, .lk .lk-rounds[role=group] > * { flex: none; } }

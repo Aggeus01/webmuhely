@@ -7,8 +7,9 @@ const TOM = (at) => ['Kinek írok?', at, 'Kinek?', 'Tomnak, a barátomnak', 'Hi 
 const skip = (at, what) => ['Melyik mondat nem kell a levélbe?', at, 'Mi nem kell?', what, 'kihagyom', 'Ez egyik kérdésre sem felel, ezért kihagyod.'];
 
 export const invite = {
-    id: 'invite', exam: 'wl-b1-invitation-friend', base: 'Buli', optional: ['group', 'way', 'told', 'tell'],
-    task: ['Last week you told Tom about your party.', 'There will be ten people.', 'Someone told you Tom was free on Saturday.', 'He can stay with you for the weekend.', 'Your shoes are new.', 'Write an email to your friend Tom.', 'Ask when his train arrives.', 'Say how happy you would be if he came.'],
+    id: 'invite', exam: 'wl-b1-invitation-friend', base: 'Buli', optional: ['group', 'way', 'told', 'still', 'tell'],
+    task: ['[Last week] you told Tom about [your party].', 'There will be [ten people].', 'Someone told you Tom was [free on Saturday].', 'He can [stay with you for the weekend].', 'Your shoes are new.', 'Write an email to [your friend Tom].', 'Ask [when his train arrives].', 'Say how [happy] you would be [if he came].'],
+    from: { hello: 5, conn: 0, group: 1, told: 2, whydont: 3, tell: 6, cond2: 7 },
     clues: [
         TOM(5),
         ['Mire hívom meg?', 0, 'Mire?', 'a bulimra, már meséltem róla', 'I’m writing about the party I mentioned last week', 'Ugyanaz a nyitás, mint a hivatalosban, csak rövidebben: I’m, és in connection with helyett about.'],
@@ -20,20 +21,24 @@ export const invite = {
         skip(4, 'az új cipő'),
     ],
     cases: [
-        { id: 'trip', name: 'Kirándulás', words: 'trip = kirándulás', note: 'Csak a program, a létszám és az időpont más.', lines: [
+        { id: 'trip', task: ['[Yesterday] you told Tom about [your trip].', 'There will be [five people].', 'Someone told you Tom was [free in August].', 'He can [bring his sister].', 'Your bag is blue.', 'Write an email to [your friend Tom].', 'Ask [what time he gets up].', 'Say how [happy] you would be [if he came with you].'],
+            name: 'Kirándulás', words: 'trip = kirándulás', note: 'Csak a program, a létszám és az időpont más.', lines: [
             ['conn', 'I’m writing about [the trip] I [mentioned] [yesterday].', 'A kirándulás miatt írok, amelyről tegnap meséltem.'],
             ['group', 'There will be [five] of us.', 'Öten leszünk.'],
             ['way', '[Hiking] is the best way to [relax].', 'A túrázás a legjobb módja a pihenésnek.'],
             ['told', 'I was told that [you] were [free in August].', 'Azt mondták, hogy augusztusban ráérsz.'],
             ['whydont', 'Why don’t you [bring your sister]?', 'Mi lenne, ha elhoznád a nővéredet?'],
+            ['still', 'I’ve [already booked the rooms], but I’m still [looking for a map].', 'A szobákat már lefoglaltam, de térképet még keresek.'],
             ['tell', 'Can you tell me [what time you get up]?', 'Meg tudod mondani, hánykor kelsz?'],
             ['cond2', 'If you [came with us], I’d be very happy.', 'Nagyon örülnék, ha velünk jönnél.'], SEE] },
-        { id: 'concert', name: 'Koncert', words: 'ticket = jegy, cheap = olcsó', note: 'A jegyek többen vannak, ezért were.', lines: [
+        { id: 'concert', task: ['[On Monday] you told Tom about [a concert].', 'There will be [three people].', 'Someone told you [the tickets were very cheap].', 'He can [sleep at your place].', 'Your neighbour plays the piano.', 'Write an email to [your friend Tom].', 'Ask [when he finishes work].', 'Say how [happy] you would be [if he came with you].'],
+            name: 'Koncert', words: 'ticket = jegy, cheap = olcsó', note: 'A jegyek többen vannak, ezért were.', lines: [
             ['conn', 'I’m writing about [the concert] I [mentioned] [on Monday].', 'A koncert miatt írok, amelyről hétfőn meséltem.'],
             ['group', 'There will be [three] of us.', 'Hárman leszünk.'],
             ['way', '[Live music] is the best way to [forget about work].', 'Az élőzene a legjobb módja annak, hogy elfelejtsd a munkát.'],
             ['told', 'I was told that [the tickets] were [very cheap].', 'Azt mondták, hogy nagyon olcsók a jegyek.'],
             ['whydont', 'Why don’t you [sleep at my place]?', 'Mi lenne, ha nálam aludnál?'],
+            ['still', 'I’ve [already bought my ticket], but I’m still [waiting for your answer].', 'A jegyemet már megvettem, de a válaszodra még várok.'],
             ['tell', 'Can you tell me [when you finish work]?', 'Meg tudod mondani, mikor végzel a munkával?'],
             ['cond2', 'If you [came with us], I’d be very happy.', 'Nagyon örülnék, ha velünk jönnél.'], SEE] },
     ],
@@ -54,8 +59,9 @@ export const invite = {
 };
 
 export const cancel = {
-    id: 'cancel', exam: 'wl-a2-reply-invitation', base: 'Buli', optional: ['cond3', 'feel'],
-    task: ['Tom invited you to his party.', 'You cannot go because you have to work.', 'You heard about it too late to ask for a day off.', 'You love his parties.', 'Your phone is black.', 'Write an email to your friend Tom.', 'Suggest meeting on Sunday.'],
+    id: 'cancel', exam: 'wl-a2-reply-invitation', base: 'Buli', optional: ['told', 'cond3', 'feel'],
+    task: ['Tom [invited you] to his party.', 'You cannot go because you [have to work].', 'You heard about it [too late to ask for a day off].', 'You [love his parties].', 'Your phone is black.', 'Write an email to [your friend Tom].', 'Suggest [meeting on Sunday].'],
+    from: { hello: 5, thanks: 0, cant: 1, cond3: 2, feel: 3, whydont: 6 },
     clues: [
         TOM(5),
         ['Mire válaszolok?', 0, 'Mire?', 'a meghívására', 'Thanks for your invitation', 'Előbb megköszönöd, csak utána mondasz nemet.'],
@@ -66,14 +72,18 @@ export const cancel = {
         skip(4, 'a fekete telefon'),
     ],
     cases: [
-        { id: 'dinner', name: 'Vacsora', words: 'ill = beteg, babysitter = bébiszitter, cook = szakács', note: 'Más az ok és a javaslat, a sorrend ugyanaz.', lines: [
+        { id: 'dinner', task: ['Tom [invited you to dinner].', 'You cannot go because [your daughter is ill].', 'You heard about it [too late to find a babysitter].', 'Tom is [a great cook].', 'Your kitchen is small.', 'Write an email to [your friend Tom].', 'Suggest [having lunch next week].'],
+            name: 'Vacsora', words: 'ill = beteg, babysitter = bébiszitter, cook = szakács', note: 'Más az ok és a javaslat, a sorrend ugyanaz.', lines: [
             ['thanks', 'Thanks for [inviting me to dinner].', 'Köszi, hogy meghívtál vacsorára.'],
+            ['told', 'I was told that [your new kitchen] was [beautiful].', 'Azt mondták, hogy gyönyörű az új konyhád.'],
             ['cant', 'I’m sorry, but I can’t come because [my daughter is ill].', 'Sajnálom, de nem tudok menni, mert beteg a lányom.'],
             ['cond3', 'If I had known about [the dinner earlier], I would have [found a babysitter].', 'Ha korábban tudtam volna a vacsoráról, kerestem volna egy bébiszittert.'],
             ['feel', 'I’m very [sad] because [you are a great cook].', 'Nagyon szomorú vagyok, mert remekül főzöl.'],
             ['whydont', 'Why don’t we [have lunch next week]?', 'Mi lenne, ha jövő héten ebédelnénk?'], SOON] },
-        { id: 'film', name: 'Mozi', words: 'film = film, exam = vizsga', note: 'A thanks for után bármi állhat, amit megköszönsz.', lines: [
+        { id: 'film', task: ['Tom [wrote you a message] and invited you to the cinema tonight.', 'You cannot go because you [have an exam tomorrow].', 'You heard about it [too late to study last week].', 'You [want to see that film].', 'The cinema is next to a bank.', 'Write an email to [your friend Tom].', 'Suggest [going on Friday].'],
+            name: 'Mozi', words: 'film = film, exam = vizsga', note: 'A thanks for után bármi állhat, amit megköszönsz.', lines: [
             ['thanks', 'Thanks for [your message].', 'Köszi az üzenetedet.'],
+            ['told', 'I was told that [the film] was [very funny].', 'Azt mondták, hogy nagyon vicces a film.'],
             ['cant', 'I’m sorry, but I can’t come because [I have an exam tomorrow].', 'Sajnálom, de nem tudok menni, mert holnap vizsgám van.'],
             ['cond3', 'If I had known about [the film earlier], I would have [studied last week].', 'Ha korábban tudtam volna a filmről, már múlt héten tanultam volna.'],
             ['feel', 'I’m very [sad] because [I want to see that film].', 'Nagyon szomorú vagyok, mert látni akarom azt a filmet.'],
@@ -93,8 +103,9 @@ export const cancel = {
 };
 
 export const advice = {
-    id: 'advice', exam: 'wl-b1-advice-friend', base: 'Baj a főnökkel', optional: ['cond3', 'still'],
-    task: ['Tom wrote you an email about a problem with his boss.', 'You did not know about it, so you did not call him.', 'You had the same problem, and you are still working there.', 'You think he should talk to his boss.', 'He can call him tonight.', 'You had fish for lunch.', 'Write an email to your friend Tom.'],
+    id: 'advice', exam: 'wl-b1-advice-friend', base: 'Baj a főnökkel', optional: ['cond3', 'told', 'still'],
+    task: ['Tom [wrote you an email] about a problem with his boss.', 'You [did not know] about it, so you [did not call him].', 'You [had the same problem], and you are [still working there].', 'You think he should [talk to his boss].', 'He can [call him tonight].', 'You had fish for lunch.', 'Write an email to [your friend Tom].'],
+    from: { hello: 6, thanks: 0, cond3: 1, still: 2, ifwere: 3, whydont: 4 },
     clues: [
         TOM(6),
         ['Mire válaszolok?', 0, 'Mire?', 'a levelére', 'Thanks for your email', 'Előbb jelzed, hogy megkaptad, amit írt.'],
@@ -105,15 +116,19 @@ export const advice = {
         skip(5, 'az ebéd'),
     ],
     cases: [
-        { id: 'exam', name: 'Rossz vizsga', words: 'fail = megbukik, plan = terv, part = rész', note: 'Más a baj és a tanács, a váz ugyanaz.', lines: [
+        { id: 'exam', task: ['Tom [wrote you a message] about [a difficult exam].', 'You [did not know about it], so you [did not help him].', 'You [failed two exams], and you are [still studying].', 'You think he should [make a plan].', 'He can [start with the easy part].', 'It is raining today.', 'Write an email to [your friend Tom].'],
+            name: 'Rossz vizsga', words: 'fail = megbukik, plan = terv, part = rész', note: 'Más a baj és a tanács, a váz ugyanaz.', lines: [
             ['thanks', 'Thanks for [your message].', 'Köszi az üzenetedet.'],
             ['cond3', 'If I had known about [your exam], I would have [helped you].', 'Ha tudtam volna a vizsgádról, segítettem volna.'],
+            ['told', 'I was told that [the exam] was [very difficult].', 'Azt mondták, hogy nagyon nehéz a vizsga.'],
             ['still', 'I’ve [failed two exams], but I’m still [studying].', 'Én két vizsgán megbuktam, de még mindig tanulok.'],
             ['ifwere', 'If I were you, I’d [make a plan].', 'A helyedben én készítenék egy tervet.'],
             ['whydont', 'Why don’t you [start with the easy part]?', 'Mi lenne, ha a könnyű résszel kezdenél?'], SOON] },
-        { id: 'noise', name: 'Zajos szomszéd', words: 'noise = zaj, loud = hangos, neighbour = szomszéd', note: 'A szomszédok többen vannak, ezért them.', lines: [
+        { id: 'noise', task: ['Tom [wrote you a letter] about [his noisy neighbours].', 'You [did not know about the noise], so you [did not invite him to your flat].', 'You have [had loud neighbours], and you are [still living there].', 'You think he should [write to them].', 'He can [take them a cake].', 'Your flat is on the second floor.', 'Write an email to [your friend Tom].'],
+            name: 'Zajos szomszéd', words: 'noise = zaj, loud = hangos, neighbour = szomszéd', note: 'A szomszédok többen vannak, ezért them.', lines: [
             ['thanks', 'Thanks for [your letter].', 'Köszi a leveledet.'],
             ['cond3', 'If I had known about [the noise], I would have [invited you to my flat].', 'Ha tudtam volna a zajról, meghívtalak volna a lakásomba.'],
+            ['told', 'I was told that [your neighbours] were [new in the house].', 'Azt mondták, hogy újak a szomszédaid a házban.'],
             ['still', 'I’ve [had loud neighbours], but I’m still [living here].', 'Nekem is voltak hangos szomszédaim, de még mindig itt lakom.'],
             ['ifwere', 'If I were you, I’d [write to them].', 'A helyedben én írnék nekik.'],
             ['whydont', 'Why don’t you [take them a cake]?', 'Mi lenne, ha vinnél nekik egy süteményt?'], SOON] },
@@ -136,7 +151,8 @@ export const advice = {
 
 export const news = {
     id: 'news', exam: 'wl-b1-news-friend', base: 'Nyaralás', optional: ['notice', 'comp', 'sup', 'used', 'way'],
-    task: ['Tom wrote you an email.', 'Last week you told him about your holiday.', 'When you opened the window, you saw that the hotel was on the beach.', 'It was more beautiful than the photos, so you stayed for two weeks.', 'It was the best holiday of your life.', 'You have been home for a week, and you are still thinking about the sea.', 'You bought a new toothbrush.', 'Write an email to your friend Tom.', 'Suggest going together next summer.'],
+    task: ['Tom [wrote you an email].', '[Last week] you told him about [your holiday].', 'When you [opened the window], you saw that [the hotel was on the beach].', 'It was [more beautiful than the photos], so you [stayed for two weeks].', 'It was [the best holiday of your life].', 'You have been [home for a week], and you are [still thinking about the sea].', 'You bought a new toothbrush.', 'Write an email to [your friend Tom].', 'Suggest [going together next summer].'],
+    from: { hello: 7, thanks: 0, conn: 1, notice: 2, comp: 3, sup: 4, still: 5, whydont: 8 },
     clues: [
         TOM(7),
         ['Mire válaszolok?', 0, 'Mire?', 'a levelére', 'Thanks for your email', 'Előbb jelzed, hogy megkaptad, amit írt.'],
@@ -149,7 +165,8 @@ export const news = {
         skip(6, 'a fogkefe'),
     ],
     cases: [
-        { id: 'flat', name: 'Új lakás', words: 'paint = fest, move in = beköltözik, decision = döntés', note: 'A big rövid szó, ezért bigger, more nélkül.', lines: [
+        { id: 'flat', task: ['Tom [wrote you a message].', '[Last month] you told him about [your new flat].', 'When you [opened the door], you saw that [the kitchen was yellow].', 'It was [bigger than your old flat], so you [moved in at once].', 'It was [the best decision of your life].', 'You have [lived there for a week], and you are [still opening boxes].', 'Your neighbour has a cat.', 'Write an email to [your friend Tom].', 'Suggest [having dinner there on Friday].'],
+            name: 'Új lakás', words: 'paint = fest, move in = beköltözik, decision = döntés', note: 'A big rövid szó, ezért bigger, more nélkül.', lines: [
             ['thanks', 'Thanks for [your message].', 'Köszi az üzenetedet.'],
             ['conn', 'I’m writing about [the flat] I [mentioned] [last month].', 'A lakás miatt írok, amelyről múlt hónapban meséltem.'],
             ['notice', 'When I opened [the door], I noticed that [the kitchen] had been [painted yellow].', 'Amikor kinyitottam az ajtót, észrevettem, hogy a konyhát sárgára festették.'],
@@ -159,7 +176,8 @@ export const news = {
             ['way', '[Moving] is the best way to [start a new life].', 'A költözés a legjobb módja annak, hogy új életet kezdj.'],
             ['still', 'I’ve [lived here for a week], but I’m still [opening boxes].', 'Egy hete itt lakom, de még mindig dobozokat bontok.'],
             ['whydont', 'Why don’t we [have dinner here on Friday]?', 'Mi lenne, ha pénteken itt vacsoráznánk?'], SOON] },
-        { id: 'job', name: 'Új munka', words: 'desk = íróasztal, leave = otthagy', note: 'Az interesting hosszú szó, ezért more interesting.', lines: [
+        { id: 'job', task: ['Tom [wrote you a letter].', '[Last month] you told him about [your new job].', 'When you [opened your desk], [there was a card for you].', 'It was [more interesting than your old job], so you [said yes].', 'It was [the best week of your life].', 'You have [worked there for a month], and you are [still learning names].', 'Your office has a red carpet.', 'Write an email to [your friend Tom].', 'Suggest [meeting after work on Friday].'],
+            name: 'Új munka', words: 'desk = íróasztal, leave = otthagy', note: 'Az interesting hosszú szó, ezért more interesting.', lines: [
             ['thanks', 'Thanks for [your letter].', 'Köszi a leveledet.'],
             ['conn', 'I’m writing about [the job] I [mentioned] [last month].', 'Az állás miatt írok, amelyről múlt hónapban meséltem.'],
             ['notice', 'When I opened [my desk], I noticed that [a card] had been [left for me].', 'Amikor kinyitottam az íróasztalomat, észrevettem, hogy egy kártyát hagytak nekem.'],
