@@ -107,6 +107,7 @@ sw.js                    net nélküli működés és értesítések
 | Napi emlékeztető és a szövegei | `reminder.js`, `encourage.js`, `comeback.js` |
 | Ügyfélszolgálat, csatolmányok | `views/contact.js`, `views/support.js`, `supportui.js`, `attach.js`, tudástár: `data/help.js` |
 | Hang, mikrofon, rajzolt tanár | `voice.js`, `mic.js`, `talk.js`, `teacher.js` |
+| Kifejezések táblája, a tanár végigvezetése rajta | `views/phraseboard.js`, `views/phrasewalk.js`, a szövege: `data/phrases/walk.js` |
 | AI-könyvek és könyvrajzok | `bookgen.js`, `bookart.js` |
 
 Minden fájl első sorai leírják, mire való.
