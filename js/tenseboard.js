@@ -4,6 +4,7 @@
 // Ugyanazt tudja, mint a kis tabla (js/teacher.js), ezert a hang lejatszoja (js/talk.js) ugyanugy vezerli.
 import { createTeacher } from './teacher.js';
 import { BE_FORMS, objectOf } from './data/gramsum_be.js';
+import { FUTURE, FUTURE_TITLE } from './data/gramsum_future.js';
 import { threeFrame, threeRow } from './threeart.js';
 
 const W = 1600, H = 830, FLOOR = 726;
@@ -143,7 +144,7 @@ export function createTenseBoard(el, { walk, parts, tenses, rules }) {
     let stepY = 0, objectX = 0;
     function Derive(text) {
         if (text === 'place') { panel = { ...WHOLE }; clear(); extra.insertAdjacentHTML('beforeend', '<g class="derive"></g>'); return; }
-        if (text.startsWith('be:')) panel = BESIDE;
+        if (text.startsWith('be:')) { panel = BESIDE; Note(''); }     // amit a levezetes ujra kiir, ne alljon ott ketszer
         if (text === 'moves') {
             const from = parts.find(p => current <= p.to).from, wide = rows.slice(from, current + 1).some(r => r.pieces.at(-1).x + widthOf(r.pieces.at(-1).word, r.size) / 2 > MOVES.x - 40);
             panel = { ...(wide ? LOW : MOVES) }; Note(''); extra.insertAdjacentHTML('beforeend', `<g class="derive${wide ? '' : ' keep'}"></g>`); return;
@@ -182,6 +183,13 @@ export function createTenseBoard(el, { walk, parts, tenses, rules }) {
             g.lastElementChild.previousElementSibling.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 1200);
         } else g.insertAdjacentHTML('beforeend', `<circle cx="${from}" cy="${y}" r="14" fill="#fff" stroke="${NEW}" stroke-width="6"/><text x="${from}" y="${y + 42}" fill="${NEW}" text-anchor="middle">since Monday: pont</text>`);
     }
+    // a jovo ket alakja a tabla jobb felen, egymas alatt; a magyarazat vegeig kint marad
+    function Future(n) {
+        const x = COLUMN_X[1] + 24, y = 172 + n * 96, { when, en } = FUTURE[n], words = en.split('*');
+        if (!n) extra.insertAdjacentHTML('beforeend', `<g class="keep future"><text x="${x}" y="84" font-size="42" fill="${NEW}">${FUTURE_TITLE}</text></g>`);
+        const spans = words.map((word, k) => `<tspan fill="${k === 1 ? NEW : INK}">${word}</tspan>`).join('');
+        extra.querySelector('.future').insertAdjacentHTML('beforeend', `<text x="${x}" y="${y - 38}" font-size="28" fill="${SOFT}">${when}</text><text x="${x}" y="${y}" font-size="44" xml:space="preserve">${spans}</text>`);
+    }
     // nyilak az eppen magyarazott sor folott: melyik szo melyik alakot keri
     function Chain() {
         const { pieces, y } = rows[current], id_ = id + 'tip';
@@ -202,21 +210,22 @@ export function createTenseBoard(el, { walk, parts, tenses, rules }) {
         notes.forEach((line, n) => Text(line, BOARD.x + 50, room[n], 40, n === notes.length - 1 ? NEW : INK, 'start', extra.lastElementChild));
     }
     function clear() { extra.innerHTML = ''; notes = []; headline = false; }
-    // text: "#" a sor mondata, "?" a kerdes, "+" es "-" a ket ag, "!" az angol nev, "~" az idohatarozok, "^" a szenvedo es a muveltetes levezetese es a helycserek, "@" a kimondott angol pelda, "%" szakasz vagy pont az idovonalon, ">>" a lanc nyilai, "=" a visszatekintes; barmi mas megjegyzes (→) vagy gyakorlaskor a hiba kepletben
+    // text: "#" a sor mondata, "?" a kerdes, "+" es "-" a ket ag, "!" az angol nev, "~" az idohatarozok, "^" a szenvedo es a muveltetes levezetese es a helycserek, "@" a kimondott angol pelda, "%" szakasz vagy pont az idovonalon, "&" will vagy going to, ">>" a lanc nyilai, "=" a visszatekintes; barmi mas megjegyzes (→) vagy gyakorlaskor a hiba kepletben
     function write(text, ms) {
         const { cell } = walk[current], left = BOARD.x + 50;
         if (text.startsWith('Most te')) return;
         if (text === '?') { Note(''); Text(cell.ask.replace(/[{}]/g, ''), left, ASK_Y, 42, NEW); teacher.aim({ x: 900, y: ASK_Y, mode: 'point' }); return; }
         if (text === '+') { Text(`igen: ${cell.yes[0]}`, left, ANSWERS_Y[0], 38, INK); return; }
         if (text === '-') { Text(`nem: ${cell.no[2]}`, left, ANSWERS_Y[1], 38, SOFT); teacher.aim(null); return; }
+        if (text[0] === '&') { Future(Number(text.slice(1))); return; }
         if (text[0] === '%') { Span(text.slice(1)); return; }
         if (text[0] === '@') { Note(text.slice(1)); return; }
         if (text[0] === '!') { Poster(text.slice(1)); return; }
         if (text === '>>') { Chain(); return; }
         if (text[0] === '^') { Derive(text.slice(1)); return; }
-        if (text[0] === '~') { Poster(text.slice(1), 'erről ismered fel', ', ', 196); return; }
+        if (text[0] === '~') { const [words, title = 'erről ismered fel'] = text.slice(1).split('|').reverse(); Poster(words, title, ', ', 196); return; }
         if (text[0] === '=') { Three(text.slice(1)); return; }
-        if (text.includes('→')) { Note(''); headline = true; Text(text.replace(/\*/g, ''), left, ASK_Y, 40, SOFT); return; }
+        if (text.includes('→')) { Note(''); headline = true; Text(text.replace(/\*/g, ''), left, NOTES_Y[0], 44, NEW); return; }
         if (text !== '#') { clear(); Text(text.replace(/\*/g, ''), left, NOTES_Y[0], 48, NEW); headline = true; return; }
         const row = rows[current], first = row.pieces[0], last = row.pieces.at(-1);
         const start = first.x - widthOf(first.word, row.size) / 2 - 16;

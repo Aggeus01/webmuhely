@@ -30,7 +30,7 @@ test('minden feladatnak egyetlen jó megoldása van, és kirakható', () => {
 test('a 12 igeidő magyar mondatából kiderül, melyik igeidő kell', () => {
     const tb = TABLES[0], walk = walkOf(tb), keyOfAsk = new Map(), tests = walk.map(w => w.cell.test[0]);
     for (const { from, to } of partsOf(tb, walk)) for (let k = 0; k < 200; k++) for (const t of tasksOf(tb, walk.slice(from, to + 1))) {
-        if (tests.includes(t.ask) || /^(three|when-|span-)/.test(t.mistake(t.kind === 'pick' ? 0 : [...t.words].reverse()))) continue;   // kezzel irt mondat, nem a keretbol keszul
+        if (tests.includes(t.ask) || /^(three|when-|span-|future-)/.test(t.mistake(t.kind === 'pick' ? 0 : [...t.words].reverse()))) continue;   // kezzel irt mondat, nem a keretbol keszul
         assert.equal(keyOfAsk.get(t.ask) || t.key, t.key, t.ask);
         keyOfAsk.set(t.ask, t.key);
         assert.match(t.ask, /^(Minden szombaton|Tegnap|Holnap|Most|Kész is van|Holnap|Mire Anna|Már két órája|Amikor Anna)/);
@@ -132,6 +132,7 @@ test('amit a tanár angolul kimond, a nagy táblán is megjelenik, a hang szöve
     const { Plain, Parse, segKey } = await import('../js/talkparse.js');
     assert.equal(withNotes('Csere: {am} helyett {was}. Aztán {I go home.}'), 'Csere: [[b:@/am]]{am} helyett [[b:@→was]]{was}. Aztán [[b:@/I go home.]]{I go home.}');
     assert.equal(withNotes('Itt a {was}.', 'I was cooking.'), 'Itt a {was}.');
+    assert.equal(withNotes('Csere: {go} helyett {went}.', 'go → *went*'), 'Csere: {go} helyett {went}.');     // ne alljon ott ketszer
     for (const tb of TABLES) for (const w of walkOf(tb)) {
         const Keys = (big) => Parse([talkLine(w, big)]).map(segKey).join();
         if (tb.id === 'ido') continue;

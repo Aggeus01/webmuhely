@@ -14,6 +14,7 @@ import { threeLine } from './gramsum_three.js';
 import { deriveLine, placeLine } from './gramsum_be.js';
 import { englishName } from './gramsum_names.js';
 import { movesLine } from './gramsum_moves.js';
+import { futureLine } from './gramsum_future.js';
 import { SPAN, SPAN_CARE, drawSpan } from './gramsum_span.js';
 import { withNotes } from './gramsum_notes.js';
 import { SIGNS, signLine } from './gramsum_signs.js';
@@ -231,14 +232,14 @@ const BoardText = (c) => c.board || c.parts.filter(p => p.col !== 'R' || c.tl?.v
 export function talkLine(entry, big = false) {
     const { cell: c, first } = entry, name = englishName(entry);
     const naming = name ? ` [[b:${big ? '!' + name : `*${name}*`}]] Angolul így hívják: {${name}.}` : '';
-    const sign = SIGNS[entry.key], signs = sign ? ` [[b:${big ? '~' : ''}${sign.words.join(', ')}]] ${signLine(sign)}` : '';
+    const sign = SIGNS[entry.key], signs = sign ? ` [[b:${big ? `~${sign.title ? sign.title + '|' : ''}` : ''}${sign.words.join(', ')}]] ${signLine(sign)}` : '';
     const [row, t] = c.no[0].split('-'), other = c.use && (row === 'going' ? OTHER.going.pres : FromEq(Act(row, t)));   // a 12 igeidonel a kis tablara a masik alak is felkerul
     const board = big ? '[[b:#]]' : `${first || c.care ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${BoardText(c)}]]`;
     const note = c.irregular || c.form, aside = note ? ` [[b:${big && note.chain ? '>>' : note.board}]] ${big ? withNotes(note.text, `${sentence(c)} ${note.board}`) : note.text}` : '', use = c.use ? ` {${sentence(c)}} ${c.hu}${aside} ${c.use}` : '';
     const care = c.care ? ` [[clr]][[b:${c.care.board}]] ${big ? withNotes(c.care.text, c.care.board) : c.care.text}` : '', Mark = (big_, small) => (big ? `[[b:${big_}]]` : small);
     // a nagy tablan minden kimondott angol pelda is megjelenik; a szabaly utani resz tiszta helyre ir
     const rowText = sentence(c), Notes = (text, clean = '') => { const noted = big ? withNotes(text, rowText) : text; return noted === text ? text : clean + noted; };
-    return `${entry.key === 'pass-pres' ? placeLine(big) : ''}${board}${big && entry.key === 'sincef' ? drawSpan(c.swap) : Notes(c.swap)}${movesLine(entry.key, big)}${use}${deriveLine(entry.key, big, rowText)} ${Mark('?', other ? `[[b:${BoardText(other)}]]` : '')}${c.ask} ${Mark('+', '')}Ha igen: {${c.yes[0]}} ${c.yes[1]} ${Mark('-', '')}Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${Notes(c.why, '[[b:@]] ')}${care}${naming}${Notes(signs, ' [[b:@]]')}${entry.key === 'pc-pres' ? ` ${big ? '[[b:@]] ' : '[[clr]][[b:for + mennyi ideje]][[b:since + mikortól]] '}${big ? drawSpan(SPAN) : SPAN} ${Notes(SPAN_CARE, '[[b:@]] ')}` : ''}${c.three ? ' ' + threeLine(big) : ''}`;
+    return `${entry.key === 'pass-pres' ? placeLine(big) : ''}${board}${big && entry.key === 'sincef' ? drawSpan(c.swap) : Notes(c.swap)}${movesLine(entry.key, big)}${use}${entry.key === 'simple-will' ? futureLine(big) : ''}${deriveLine(entry.key, big, rowText)} ${Mark('?', other ? `[[b:${BoardText(other)}]]` : '')}${c.ask} ${Mark('+', '')}Ha igen: {${c.yes[0]}} ${c.yes[1]} ${Mark('-', '')}Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${Notes(c.why, '[[b:@]] ')}${care}${naming}${Notes(signs, ' [[b:@]]')}${entry.key === 'pc-pres' ? ` ${big ? '[[b:@]] ' : '[[clr]][[b:for + mennyi ideje]][[b:since + mikortól]] '}${big ? drawSpan(SPAN) : SPAN} ${Notes(SPAN_CARE, '[[b:@]] ')}` : ''}${c.three ? ' ' + threeLine(big) : ''}`;
 }
 
 // melyik cella magyarazza el a gyakorlo egy lepeset (data/course.js); '' = a nagy tablan meg nincs rola szo
