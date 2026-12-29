@@ -6,6 +6,7 @@ import { threeTask } from './gramsum_three.js';
 import { MISTAKE_LINES, mistakeOf } from './gramsum_mistakes.js';
 import { orderMistake } from './gramsum_order.js';
 import { RETRY_LINES, STOP_LINES } from './gramsum_stops.js';
+import { futureOrder, futurePick } from './gramsum_future.js';
 import { spanOrder, spanPick } from './gramsum_span.js';
 import { signTask } from './gramsum_signs.js';
 import { MORE } from './gramsum_more.js';
@@ -65,9 +66,10 @@ const byRows = (entry) => !entry.key.startsWith('simple') && entry.key !== 'perf
 function BuildTasks(entries, again) {
     const mixed = shuffle(entries), three = entries.some(e => e.cell.three) ? [threeTask()] : [];
     const since = entries.find(e => e.key === 'pc-pres'), span = since ? [spanPick(since), spanOrder(since)] : [];     // for vagy since
-    if (again) { const [a, b = a] = mixed; return [signTask(a), BuildOne(a), ...three, ...span, signTask(b), BuildOne(b)]; }
+    const will = entries.find(e => e.key === 'simple-will'), future = will ? [futurePick(will), futureOrder(will)] : [];     // will vagy going to
+    if (again) { const [a, b = a] = mixed; return [signTask(a), BuildOne(a), ...three, ...span, ...future, signTask(b), BuildOne(b)]; }
     const [a, b, c] = mixed;
-    return [PickOne(a, OtherTimes), signTask(b), PickOne(c, byRows(c) ? OtherRows : OtherTimes), ...three, ...span, BuildOne(randomItem(entries))];
+    return [PickOne(a, OtherTimes), signTask(b), PickOne(c, byRows(c) ? OtherRows : OtherTimes), ...three, ...span, ...future, BuildOne(randomItem(entries))];
 }
 // ---------- a tobbi ful: a cellak probamondatai osszekeverve, a vegen egy egesz mondatot kell kirakni ----------
 const Split = (en) => en.replace(/[.!?]+$/, '').split(' ');
@@ -97,5 +99,5 @@ function CellTasks(entries, again) {
     return picks;
 }
 // a tabla alatti proba masodik mondata, ha az elso nem sikerult
-export const anotherPick = (tb, entry) => (tb.id === 'ido' ? PickOne(entry, OtherTimes) : PickCell(entry));
+export const anotherPick = (tb, entry) => (entry.key === 'simple-will' ? futurePick(entry) : tb.id === 'ido' ? PickOne(entry, OtherTimes) : PickCell(entry));
 export const tasksOf = (tb, entries, again = false) => (tb.id === 'ido' ? BuildTasks(entries, again) : tb.id === 'keveres' ? mixTasks(entries[0].key === tb.list[0].id) : CellTasks(entries, again));
