@@ -57,7 +57,6 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
 @media (min-width: 992px) and (max-width: 1299.98px) {
     .lp-nav .navbar-nav .nav-link { padding-left: 7px; padding-right: 7px; font-size: 14px; }
     .lp-nav .navbar-brand { margin-right: 12px; font-size: 18px; }
-    .lp-nav .lp-role { display: none; }
     .lp-mega-in { grid-template-columns: 190px minmax(0, 1fr); } .lp-mega-secs { gap: 32px; }
 }
 @media (min-width: 992px) and (max-width: 1199.98px) { .lp-nav .navbar-nav .nav-link { padding-left: 5px; padding-right: 5px; } .lp-uname { max-width: 74px; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: bottom; } }
