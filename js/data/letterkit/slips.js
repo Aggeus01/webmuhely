@@ -6,7 +6,7 @@ const ORDER = 'A kérdés már a mondat elején megtörtént. Utána sima szóre
 const MADE = /^I had (.+?) (checked|cleaned)/;
 
 export const QUESTIONS = {
-    conn: 'Mivel kezdem?', notice: 'Mit vettem észre?', checked: 'Kivel nézettem meg?', still: 'Mit tettem már, és mi tart még most is?', told: 'Mit mondtak nekem?', comp: 'Milyen volt a többihez képest?',
+    conn: 'Mivel kezdem?', notice: 'Mit vettem észre?', checked: 'Kivel nézettem meg?', solved: 'Mit kérek, és mikorra?', still: 'Mit tettem már, és mi tart még most is?', told: 'Mit mondtak nekem?', comp: 'Milyen volt a többihez képest?',
     cond3: 'Mit tettem volna, ha tudom?', wonder: 'Hogyan kérek udvariasan?', cond2: 'Pontosan mit szeretnék?', look: 'Mi az utolsó mondat?', grat: 'Hogyan köszönöm meg?', thanks: 'Mivel kezdem?',
     like: 'Mit szeretnék?', group: 'Hányan leszünk?', interest: 'Miért érdekel?', tried: 'Mit próbáltam?', feel: 'Mit érzek, és miért?', sup: 'Hogyan mondom, hogy ez volt a legjobb?',
     tell: 'Hogyan kérdezek udvariasan?', possible: 'Hogyan kérdezem meg, hogy lehet-e?', way: 'Mire a legjobb?', used: 'Mi változott meg régen óta?', ifwere: 'Mit tennék a helyében?', whydont: 'Hogyan javasolok valamit?', cant: 'Hogyan mondom le?',
@@ -17,6 +17,7 @@ const SLIPS = {
     notice: [[/ had (not )?been /, ' had $1', 'Így ő csinált volna valamit. Vele történt, ezért kell a been.'], [/ had (not )?been /, ' had $1be ', 'A had a harmadik alakot kéri: be, was, been.']],
     checked: [[MADE, 'I $2 $1', 'Ez azt jelenti, hogy te magad csináltad. Mással csináltattad, ezért had, aztán a dolog.'], [MADE, 'I had $2 $1', 'Itt a sorrend dönt. Ha a harmadik alak rögtön a had után áll, te csináltad. Előbb a dolog kell.']],
     still: [[/(I am|I’m) still (\w+)ing/, 'I still $2', 'Ez most is tart. Ezért am és -ing kell.'], [/^(I have|I’ve) /, 'I had ', 'A had egy másik múltbeli dolog elé tenné. Itt a mostani eredmény számít, ezért have.']],
+    solved: [[/could be/, 'could', 'Nem a dolog csinálja, hanem vele csinálják. Ezért kell a be.'], [/I would be/, 'I will be', 'Ez csak akkor lesz így, ha megteszik. Kérésnél hátralépsz egyet: would.']],
     told: [[/^I was told/, 'I told', 'Ez azt jelenti: én mondtam. Neked mondták, ezért kell a was.'], [/^I was told/, 'I was said', 'Ha ott van, kinek mondták, akkor tell kell, nem say. Annak a harmadik alakja told.']],
     comp: [[/ than /, ' as ', 'Ha a kettő különbözik, a mint angolul than. Az as akkor kell, ha egyformák.'], [/more (\w+) than/, '$1er than', 'Hosszú szó végére már nem fér -er. Ezért elé kerül a more.'], [/(\w+er) than/, 'more $1 than', 'Rövid szónál az -er már elég. A more csak a hosszú szavak elé kell.']],
     cond3: [[/^If I had known/, 'If I would have known', 'Az if mellé nem kerül would. Ott csak hátralépünk: had known.'], [/, I would have /, ', I had ', 'A másik felébe would have kell. Ez mondja azt, hogy végül nem így történt.']],
@@ -35,7 +36,7 @@ const SLIPS = {
     possible: [[/^Is it/, 'It is', 'Így ez állítás. Kérdésben a két szó helyet cserél: Is it.'], [/possible to/, 'possible', 'Kimaradt a to. Ez kapcsolja hozzá, amit szeretnél.']],
     way: [[/the best way/, 'best way', 'A legjobbból csak egy van, ezért kell elé a the.'], [/way to /, 'way ', 'Kimaradt a to. Ez köti hozzá, mire jó.']],
     used: [[/used to be/, 'use to be', 'Ez régen volt, ezért múlt idő: used.'], [/crazy about /, 'crazy about the ', 'Általában beszélsz róla, nem egy bizonyosról, ezért nincs the.']],
-    ifwere: [[/I were/, 'I am', 'Nem vagy ő, csak elképzeled. Ezért hátralépsz: were.'], [/I’d/, 'I’ll', 'Az első felében hátraléptél, a másik fele is hátralép: would, röviden ’d.']],
+    ifwere: [[/I were/, 'I am', 'Nem vagy ő, csak elképzeled. Ezért hátralépsz: were.'], [/I’d/, 'I’ll', 'Az első felében hátraléptél, a másik fele is hátralép: I’d, vagyis I would.']],
     whydont: [[/don’t (we|you)/, '$1 don’t', 'Ez kérdés alakú, ezért előbb a don’t jön, utána az, hogy ki.'], [/^Why don’t (we|you)/, 'Why not $1', 'Ha megmondod, ki csinálja, kell a don’t.']],
     cant: [[/can’t come/, 'can’t to come', 'A can után nincs to, rögtön az ige jön.'], [/ because /, ' so ', 'A so azt jelenti: ezért. Te az okot mondod: because.']],
 };

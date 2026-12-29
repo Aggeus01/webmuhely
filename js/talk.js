@@ -350,9 +350,17 @@ export function createRecorder(panel, segs, { stepId, recs, reload, changed, pau
     };
 }
 
+// ennyi ido alatt olvashato el a mondat; kozben jelzi, hogy a diak itt van (kileptetes)
+async function ReadTime(seg, on) {
+    const rate = Number(localStorage.getItem('lp_talk_rate')) || 1, end = Date.now() + (900 + Plain(seg.text).length * 62) / rate;
+    document.dispatchEvent(new CustomEvent('lp:alive'));
+    while (on() && Date.now() < end) await new Promise(r => setTimeout(r, 100));
+}
+
 // Kepernyonkenti lecke hangja: a magyarazat from..to sorait mondja el a tanar. Hang nelkul csak felirja a tablara a lenyeget.
 // caption(szoveg): a most mondott mondat (ures, ha vege)
-export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, note = null } = {}) {
+// silent: ahol nincs felvetel vagy AI-hang, ott a bongeszo hangja helyett csendben, olvasasi tempoban megy tovabb
+export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, note = null, silent = false } = {}) {
     const segs = Parse(lines);
     let token = 0, recs = new Map(), ai = new Map();
     const rate = () => Number(localStorage.getItem('lp_talk_rate')) || 1;
@@ -379,11 +387,12 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
             tch.freeze(false); tch.enter();
             if (extra) { tch.clear(); extra.forEach(t => eng.Draw({ lang: 'board', text: t })); }
             if (!voice) { part.forEach(s => s.parts.forEach(eng.Draw)); return; }
-            await Promise.all([eng.Voices(), ready]);
+            await Promise.all([silent ? null : eng.Voices(), ready]);
             for (const s of part) {
                 if (my !== token) return;
                 caption(Plain(s.text));
-                await eng.Say(s, recs.get(segKey(s)) || ai.get(segKey(s)), my);
+                const rec = recs.get(segKey(s)) || ai.get(segKey(s));
+                if (silent && !rec) await ReadTime(s, () => my === token); else await eng.Say(s, rec, my);
                 await new Promise(r => setTimeout(r, 250));
             }
             if (my === token) { caption(''); tch.quiet(); }

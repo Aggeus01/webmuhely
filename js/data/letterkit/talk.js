@@ -1,13 +1,20 @@
 // Amit a rajzolt tanár a levél mellett elmond: miért így épül fel a levél, mit cserélünk benne, és miért.
-// Egy lépés: { h: cím, row: melyik sort emeli ki a levélen (0: megszólítás), lines: a mellette látszó levél, who: más megszólítás, pairs: hivatalos és baráti párok, links: [név, cím], say: [mondatok] }.
+// Egy lépés: { h: cím, row: melyik sort emeli ki a levélen (0: megszólítás), lines: a mellette látszó levél, who: más megszólítás, pairs: hivatalos és baráti párok, links: [név, cím], say: [bekezdések] }.
+// A feladat szövege: task: a mondatai, from: melyik mondat van kiemelve, at: bekezdésenként melyik; hunt: a fontos szavak most kerülnek elő.
 // A {…} részeket angolul mondja. A hang kulcsa a szövegből készül (talkparse.js): átírás után a tools/lecke-hang.py-t újra kell futtatni.
 import { letterType } from './letters.js';
 import { QUESTIONS } from './slips.js';
 import { WALKS } from './walks.js';
+import { SOURCE, OWN, DECIDE } from './source.js';
+import { DECIDE_LINES } from './decide.js';
+import { CONNECT_LINES } from './connect.js';
+import { talkLines } from './lines.js';
+import { capitalize } from '../../util.js';
+export { talkLines };
 
 // ---------- alapmondatonként: mire való, miért így mondjuk, mit cserélsz ----------
 const SAY = {
-    conn: ['Az első mondat elárulja, miért írsz. Aki sok levelet kap, ezt akarja tudni először.', '{I am writing}: éppen most írod, ezért folyamatos jelen. {In connection with}: valamivel kapcsolatban.', 'Három helyet cserélsz: mi az a dolog, mit csináltál, és mikor. Mivel kimondod, mikor volt, ide sima múlt kell.'],
+    conn: ['Az első mondat elárulja, miért írsz. Aki sok levelet kap, ezt akarja tudni először.', '{I am writing}: éppen most írod, ezért folyamatos jelen. {In connection with}: valamivel kapcsolatban.', 'Három helyet cserélsz: mi az a dolog, mit csináltál, és mikor. Mivel kimondod, mikor volt, ide sima múlt kell.', 'Ez a nyitás bármelyik hivatalos levélhez jó. Állásnál csak ennyit cserélsz benne: {the job advertisement I read in the newspaper last week}.'],
     notice: ['Itt mondod el, mi történt. Két dolog van egymás után: valami megtörtént, és te csak később vetted észre.', 'Ami előbb volt, az egy lépéssel hátrébb áll, ezért {had}. Az nem számít, ki csinálta, ezért szenvedő: {had been}, és utána a harmadik alak.', 'Egy mondatban megmutattad a befejezett múltat és a szenvedőt is.'],
     checked: ['Ezzel bizonyítod, hogy utánajártál. Nem te nézted meg, hanem mással nézetted meg.', 'Ezért {had}, utána a dolog, és csak a végén a harmadik alak: {I had it checked}. Ez a műveltetés.', 'Csak akkor tedd bele, ha a feladatban tényleg megnézettél vagy megcsináltattál valamit.'],
     still: ['Itt két dolog találkozik: amit már megtettél, és ami még most is tart.', 'Az első fele eredmény, ezért {I have}, és a harmadik alak. A második fele most is folyik, ezért {I am still}, és egy {ing} végű szó.', 'Két igeidő egy mondatban, és mindkettőnek oka van.'],
@@ -16,6 +23,7 @@ const SAY = {
     cond3: ['Ez a mondat olyasmiről szól, amin már nem tudsz változtatni. Nem tudtad, ezért másképp döntöttél.', 'Mivel ez már lezárult, kettőt lépünk hátra: {if I had known}, és a másik felében {I would have}, meg a harmadik alak.', 'Két helyet cserélsz: miről nem tudtál, és mit tettél volna.'],
     wonder: ['Most kérsz valamit. Ha egyből rákérdezel, az lehet udvarias, de ez még finomabb: csak hangosan gondolkodsz.', '{I was wondering if you could}: azon gondolkodtam, tudná-e. Az {if} itt nem feltételt jelent, hanem kérdést.', 'Utána az jön, amit kérsz, a szótári alakban.'],
     cond2: ['Itt mondod ki pontosan, mit szeretnél. Kérés nélkül nem tudják, mit tegyenek.', 'Rájuk hagyod, megteszik-e, ezért egyet hátralépsz: az {if} után múlt idő, a másik felében {would}. Ettől kérés lesz, nem parancs.', 'Egyetlen helyet cserélsz: mit tegyenek meg érted.'],
+    solved: ['Itt mondod ki pontosan, mit szeretnél, és azt is, hogy mikorra. Kérés nélkül nem tudják, mit tegyenek.', 'Rájuk hagyod, megteszik-e, ezért {I would be grateful if}. Az pedig mindegy, melyikük teszi meg, ezért szenvedő: {could be}, és a harmadik alak.', 'A sürgetést is udvariasan mondod: {as soon as possible}, amint lehet.'],
     look: ['Az utolsó mondat mindig ugyanaz lehet: várod a folytatást.', 'A {to} itt ragot helyettesít: várok valamire. Ezért utána {ing} végű szó jön: {hearing}, vagy ha találkoztok, {seeing}.'],
     grat: ['Köszönőlevélben a hála a téma, ezért rögtön ezzel kezdünk.', '{I would like to express my sincere gratitude for}: szeretném kifejezni őszinte hálámat valamiért. Tanuld meg egyben, mint egy dallamot.', 'Csak azt cseréled, miért vagy hálás.'],
     thanks: ['Ha egy barátnak válaszolsz, először jelzed, hogy megkaptad, amit küldött.', 'A {thanks for} után csak a dolog jön, nem egész mondat.'],
@@ -52,29 +60,29 @@ const BYE = {
     friend: ['Barátnak egyszerűen köszönsz el: {Best wishes}. Alá elég a keresztneved.'],
 };
 
-// ---------- levélfajtánként: mikor írsz ilyet, és mi változik, ha más a téma (a walk első esete) ----------
+// ---------- levélfajtánként: mi benne a sorrend, és mi változik, ha más a téma (a walk első esete) ----------
 const ABOUT = {
-    complaint: [['Vettél valamit, és nem jó. Ez reklamáció.', 'A sorrend mindig ugyanaz: miről írok, mi a baj, mit tettem eddig, és mit kérek. Előbb elhiszik neked, hogy baj van, és csak utána kérsz.'],
+    complaint: ['A sorrend mindig ugyanaz: miről írok, mi a baj, mit tettem eddig, és mit kérek. Előbb elhiszik neked, hogy baj van, és csak utána kérsz.',
         ['Laptop helyett most cipőt vettél. Nézd meg a levelet: a mondatok a helyükön maradtak, csak a színes szavak mások.', 'Egy dologra figyelj. A cipő angolul többes szám, ezért {it was} helyett {they were}.']],
-    help: [['Elakadtál valamiben, és valakinek segítenie kell. Ez segítségkérés.', 'Elmondod, miről van szó, hol akadtál el, mit próbáltál, és mit kérsz. Így, aki olvassa, rögtön tud lépni.'],
+    help: ['Elmondod, miről van szó, hol akadtál el, mit próbáltál, és mit kérsz. Így, aki olvassa, rögtön tud lépni.',
         ['Vizsga helyett most egy jegyről van szó, és a nevedet írták el. A mondat ugyanaz: {I noticed that my name had been written incorrectly}.', 'Csak azt kérdezd meg magadtól: mi az a dolog, mi történt vele, és mit kérek?']],
-    info: [['Tetszik valami, de nem tudsz róla eleget. Ez érdeklődő levél.', 'Elmondod, mi érdekel és miért, aztán jönnek a kérdéseid. A feladat általában megmondja, miket kérdezz, és mindegyikre kell egy mondat.'],
+    info: ['Elmondod, mi érdekel és miért, aztán jönnek a kérdéseid. A feladat általában megmondja, miket kérdezz, és mindegyikre kell egy mondat.',
         ['Tanfolyam helyett most edzőterem érdekel. A váz ugyanaz, csak a kérdések mások: mikor nyit, milyen hosszú egy óra.', 'Figyeld a kérdések végét! Az ige hátul marad: {when the gym opens}.']],
-    booking: [['Szobát vagy asztalt szeretnél. Ez foglalás.', 'Itt az adatok a legfontosabbak: mit, mikorra, hány embernek. Ha egy kimarad, nem tudnak foglalni, és a feladat egyik pontja is elveszik.'],
+    booking: ['Itt az adatok a legfontosabbak: mit, mikorra, hány embernek. Ha egy kimarad, nem tudnak foglalni, és a feladat egyik pontja is elveszik.',
         ['Szoba helyett most egy éttermi asztalt foglalsz. Változik, hogy mit, mikorra és hányan.', 'A mondatok közben meg sem mozdulnak.']],
-    apply: [['Állást látsz, és szeretnéd megkapni. Ez jelentkezés.', 'Elmondod, hol láttad, miért érdekel, mit csináltál eddig, és a végén interjút kérsz. Mindegyik mondat egy kérdésre felel, ami a másik fejében van.'],
+    apply: ['Elmondod, hol láttad, miért érdekel, mit csináltál eddig, és a végén interjút kérsz. Mindegyik mondat egy kérdésre felel, ami a másik fejében van.',
         ['Recepciós helyett most szakács szeretnél lenni. Más a munka, más az ok, és más, mióta csinálod.', 'De az, hogy {I have worked as}, ugyanott marad, mert ezt is régen kezdted, és most is tart.']],
-    thanks: [['Valaki jót tett veled, és ezt megköszönöd. Ez köszönőlevél.', 'Itt a hála a téma, ezért az jön először. Utána elmondod, mi volt benne olyan jó, mert ettől lesz őszinte.'],
+    thanks: ['Itt a hála a téma, ezért az jön először. Utána elmondod, mi volt benne olyan jó, mert ettől lesz őszinte.',
         ['Szálloda helyett most egy családnál laktál. Más, amit megköszönsz, és más a kedves meglepetés.', 'A legfelső fok ugyanúgy marad: {the best trip of my life}.']],
-    sorry: [['Hibáztál, vagy nem tudtál ott lenni valahol. Ez bocsánatkérés.', 'Megmondod, miről van szó, mi volt az ok, mit próbáltál, és hogyan tovább. A sajnálom kevés, az ok és a javaslat teszi teljessé.'],
+    sorry: ['Megmondod, miről van szó, mi volt az ok, mit próbáltál, és hogyan tovább. A sajnálom kevés, az ok és a javaslat teszi teljessé.',
         ['Vizsga helyett most egy állásinterjúról maradtál le, és nem a vonat, hanem az út volt a baj.', 'A mondat ugyanaz: {the road had been closed}. Szenvedő, mert nem te tehetsz róla.']],
-    invite: [['Hívsz valakit valahová. Ez meghívás.', 'Elmondod, mire hívod, hányan lesztek, és ajánlasz valamit, hogy könnyebben igent mondjon. A végén megkérdezed, amit tudnod kell.'],
+    invite: ['Elmondod, mire hívod, hányan lesztek, és ajánlasz valamit, hogy könnyebben igent mondjon. A végén megkérdezed, amit tudnod kell.',
         ['Buli helyett most kirándulni hívod. Más a program, a létszám és az időpont.', 'Ez a váz minden meghíváshoz jó, csak ezt a hármat kell kitöltened.']],
-    cancel: [['Meghívtak, de nem tudsz menni. Ez lemondás.', 'Előbb megköszönöd, csak utána mondasz nemet, és a végén ajánlasz valamit helyette. Így nem bántod meg.'],
-        ['Most vacsorára hívtak, és a lányod beteg. Csak az ok változott, és az, mit ajánlasz helyette.', 'Bármi miatt mondasz le valamit, ez az öt mondat elég hozzá.']],
-    advice: [['A barátod bajban van, és tanácsot kér. Ez tanácsadó levél.', 'Előbb megmutatod, hogy megértetted, aztán jön a saját példád, és csak utána a tanács. Ettől nem kioktatás lesz.'],
+    cancel: ['Előbb megköszönöd, csak utána mondasz nemet, és a végén ajánlasz valamit helyette. Így nem bántod meg.',
+        ['Most vacsorára hívtak, és a lányod beteg. Csak az ok változott, és az, mit ajánlasz helyette.', 'Bármi miatt mondasz le valamit, ez a pár mondat elég hozzá.']],
+    advice: ['Előbb megmutatod, hogy megértetted, aztán jön a saját példád, és csak utána a tanács. Ettől nem kioktatás lesz.',
         ['A főnök helyett most egy rossz vizsga a gond. Más a baj, más a példád, és más a tanács.', 'A tanács mondata közben ugyanaz marad: {If I were you, I’d make a plan}.']],
-    news: [['Mesélsz valamiről, ami veled történt. Ez élménybeszámoló.', 'Megmondod, miről mesélsz, mi volt a meglepetés, milyen volt a többihez képest, és mi maradt meg benned. A végén ötletet adsz, hogy legyen mire válaszolnia.'],
+    news: ['Megmondod, miről mesélsz, mi volt a meglepetés, milyen volt a többihez képest, és mi maradt meg benned. A végén ötletet adsz, hogy legyen mire válaszolnia.',
         ['Nyaralás helyett most az új lakásodról mesélsz. A meglepetés a sárgára festett konyha.', 'A {big} rövid szó, ezért {bigger}. A {beautiful} hosszú, ezért {more beautiful}.']],
 };
 
@@ -85,19 +93,25 @@ const SELLER = WALKS.complaint.cases.find(c => c.who);
 const EITHER = {
     unknown: { who: 'mr', say: ['Mi van, ha tudod a nevét? Akkor nem kell a {Sir or Madam}, hanem a nevét írod: {Dear Mr Smith}.', 'Vagy ez, vagy az. És nézd az utolsó sort: vele együtt az is vált, {Yours sincerely} lesz.'] },
     named: { who: 'unknown', say: ['Mi van, ha nincs név a feladatban? Akkor ne találj ki egyet, hanem írd azt: {Dear Sir or Madam}.', 'Vagy ez, vagy az. És nézd az utolsó sort: vele együtt az is vált, {Yours faithfully} lesz.'] },
-    seller: { who: SELLER.who, lines: SELLER.lines, say: ['Mi van, ha nem boltban vetted, hanem valakitől, és tudod a nevét? Akkor a nevét írod: {Dear Mr Smith}. Nőnél {Ms}, mert abból nem derül ki, férjnél van-e.', 'Vagy ez, vagy az. Az utolsó sor vele vált: {Yours sincerely}.', 'A levélben is ő szerepel: nem a boltból vetted, hanem tőle, {from you}. És nem másik boltot választottál volna, hanem másik eladót.'] },
+    seller: { who: SELLER.who, lines: SELLER.lines, task: SELLER.task, say: ['Mi van, ha nem boltban vetted, hanem valakitől, és tudod a nevét? Akkor a nevét írod: {Dear Mr Smith}. Nőnél {Ms}, mert abból nem derül ki, férjnél van-e.', 'Vagy ez, vagy az. Az utolsó sor vele vált: {Yours sincerely}.', 'A levélben is ő szerepel: nem a boltból vetted, hanem tőle, {from you}. És nem másik boltot választottál volna, hanem másik eladót.'] },
 };
 
+const Sentence = (text) => capitalize(text) + (/[.!?]$/.test(text) ? '' : '.');
 export function talkOf(typeId) {
-    const type = letterType(typeId), other = WALKS[typeId].cases[0], [when, swapped] = ABOUT[typeId], friend = type.who === 'friend', last = type.lines.length + 1;
+    const type = letterType(typeId), walk = WALKS[typeId], { task, from, clues } = walk, other = walk.cases[0], [order, swapped] = ABOUT[typeId], friend = type.who === 'friend', last = type.lines.length + 1;
+    const [happened, want, verdict] = DECIDE[typeId];
+    // egy sor: előbb megmutatja a feladatban, miből lett, aztán elmagyarázza
+    const Row = (id, row, h, say) => { const has = from[id] !== undefined; return { h, row, task, from: has ? [from[id]] : [], own: !has, say: [SOURCE[typeId][id] || OWN[id], ...say] }; };
     return [
-        { h: 'Milyen levél ez?', say: when },
-        { h: 'Megszólítás', row: 0, say: HELLO[type.who] },
-        ...type.lines.map(([id], k) => ({ h: QUESTIONS[id], row: k + 1, say: (friend && SAY_FRIEND[id]) || SAY[id] })),
-        { h: 'Elköszönés', row: last, say: BYE[type.who] },
-        { h: `Ha más a téma: ${other.name}`, lines: other.lines, say: swapped },
-        ...(friend ? [] : [{ h: 'Vagy ez, vagy az', ...EITHER[typeId === 'complaint' ? 'seller' : type.who] }]),
+        { h: 'Milyen levél kell ide?', task, before: true, at: [null, from.hello, happened[0], want[0], null, null], say: ['Olvasd el a feladatot, és tegyél fel három kérdést!', `Kinek írok? ${Sentence(clues[0][3])}`, `Mi történt? ${happened[1]}`, `Mit akarok elérni? ${want[1]}`, verdict, order] },
+        { h: 'Most keressük meg a fontos szavakat', task, before: true, hunt: true, at: [null, ...clues.map(c => c[1])], say: ['Nem kell mindent átvinned. Kérdezz, és csak a választ jegyezd meg!', ...clues.map(c => `${c[0]} ${Sentence(c[3])}`)] },
+        Row('hello', 0, 'Megszólítás', HELLO[type.who]),
+        ...type.lines.map(([id], k) => Row(id, k + 1, QUESTIONS[id], (friend && SAY_FRIEND[id]) || SAY[id])),
+        { h: 'Elköszönés', row: last, task, from: [from.hello], say: BYE[type.who] },
+        { h: `Ha más a téma: ${other.name}`, lines: other.lines, task: other.task, from: [], say: swapped },
+        ...(friend ? [] : [typeId === 'complaint' ? { h: 'Vagy ez, vagy az', ...EITHER.seller, from: [from.hello] } : { h: 'Vagy ez, vagy az', task, from: [from.hello], ...EITHER[type.who] }]),
         TOO_LONG,
+        { h: 'Most te jössz', task, before: true, from: [], say: ['Ugyanezt a feladatot kapod, és most te keresed meg benne a fontos szavakat.', 'Nem sietek, megvárlak.'] },
     ];
 }
 
@@ -109,15 +123,14 @@ const PAIRS = [
     ['If you came, I would be very grateful.', 'If you came, I’d be very happy.'],
     ['Yours faithfully,', 'Best wishes,'],
 ];
+const BASE = WALKS.complaint;
 export const INTRO = [
-    { h: 'Miért tanulunk kész leveleket?', say: ['A vizsgán nem az a kérdés, mennyi jó ötleted van egy váratlan témáról. Az a kérdés, ismered-e a nyelvtant, és meg tudod-e mutatni írásban.', 'Ha ott találod ki a mondatokat, az idő és az izgalom ellened dolgozik. Ha előre megtanulod őket, csak a szavakat kell cserélned.'] },
-    { h: 'Miért pont ezek a mondatok?', row: 2, say: ['Minden mondatban van valami, amit a javító látni szeretne. Ebben például két dolog is: befejezett múlt és szenvedő.', 'Nem kell gondolkodnod, hová tegyél nyelvtant, mert már benne van. Neked csak azt kell értened, miért van ott.'] },
-    { h: 'Miért kell a feladat szövege is?', row: 1, say: ['A váz egyedül kevés. A feladatban pontok vannak, és mindegyikre felelned kell, mert a tartalomra is jár pont.', 'Ezért kiszedjük a szövegből a döntő infókat: ki, mit, mikor, és mi a kérés. Ezek kerülnek a színes helyekre.'] },
-    { h: 'Mi változik, ha más a téma?', lines: WALKS.complaint.cases[0].lines, say: ['Nézd, most laptop helyett cipőről szól a levél. A mondatok maradtak, csak a színes szavak cserélődtek.', 'Olyan ez, mint egy matekpélda. A képlet ugyanaz, csak más számokat írsz bele.'] },
+    { h: 'Miért tanulunk kész leveleket?', task: BASE.task, from: [], say: ['A vizsgán nem az a kérdés, mennyi jó ötleted van egy váratlan témáról. Az a kérdés, ismered-e a nyelvtant, és meg tudod-e mutatni írásban.', 'Ha ott találod ki a mondatokat, az idő és az izgalom ellened dolgozik. Ha előre megtanulod őket, csak a szavakat kell cserélned.'] },
+    { h: 'Miért pont ezek a mondatok?', row: 2, task: BASE.task, from: [BASE.from.notice], say: ['Minden mondatban van valami, amit a javító látni szeretne. Ebben például két dolog is: befejezett múlt és szenvedő.', 'Nem kell gondolkodnod, hová tegyél nyelvtant, mert már benne van. Neked csak azt kell értened, miért van ott.'] },
+    { h: 'Miért kell a feladat szövege is?', row: 1, task: BASE.task, from: [BASE.from.conn], say: ['A váz egyedül kevés. A feladatban pontok vannak, és mindegyikre felelned kell, mert a tartalomra is jár pont.', 'Ezért kiszedjük a szövegből a döntő infókat: ki, mit, mikor, és mi a kérés. Ezek kerülnek a színes helyekre.'] },
+    { h: 'Mi változik, ha más a téma?', lines: BASE.cases[0].lines, task: BASE.cases[0].task, from: [], say: ['Nézd, most laptop helyett cipőről szól a levél. A mondatok maradtak, csak a színes szavak cserélődtek.', 'Olyan ez, mint egy matekpélda. A képlet ugyanaz, csak más számokat írsz bele.'] },
     { h: 'Hivatalos vagy baráti?', pairs: PAIRS, say: ['Ugyanazt mondjuk mindkettőben, csak másképp öltöztetjük. Balra a hivatalos, jobbra a baráti.', 'Hivatalosan mindent kiírunk: {I am writing}. Barátnak rövidítünk: {I’m writing}.', 'Idegentől így kérdezel: {Could you please tell me}. Baráttól elég ennyi: {Can you tell me}. A nyelvtan ugyanaz marad.', 'Egy a fontos: a kettőt ne keverd egy levélen belül, mert a hangnemre külön figyelnek.'] },
     { h: 'És honnan lesz elég szavam?', links: [['Szókirakó', '#/letters'], ['Háztömb', '#/blocks'], ['Szófutár', '#/runner']], say: ['A vázat megtanulod, de a színes helyekre szavak kellenek, és azokat a nyelvtan nem adja a kezedbe.', 'Gyakorold őket játékkal, akár napi öt percet: a Szókirakóval kezdd! A vizsga után is ezek maradnak veled, mert minél több szót tudsz, annál több mindenről tudsz beszélni.'] },
 ];
 
-// a hanggyártónak: melyik magyarázathoz milyen sorok tartoznak (egy sor egy lépés)
-export const talkLines = (steps) => steps.map(s => s.say.join(' '));
-export const LETTER_TALKS = () => ({ 'level-miert': talkLines(INTRO), ...Object.fromEntries(Object.keys(ABOUT).map(id => ['level-' + id, talkLines(talkOf(id))])) });
+export const LETTER_TALKS = () => ({ 'level-miert': talkLines(INTRO), 'level-dontes': DECIDE_LINES, 'level-kotes': CONNECT_LINES, ...Object.fromEntries(Object.keys(ABOUT).map(id => ['level-' + id, talkLines(talkOf(id))])) });

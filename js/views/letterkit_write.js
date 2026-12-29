@@ -44,7 +44,7 @@ export function mountWriter(box, { lines, round, words = '', others, onLine, don
             mistakes++;
             box.querySelector('form').hidden = true;
             const more = extra ? [] : others(id, en);
-            status.innerHTML = `<p class="lk-no"><b>${esc(wrong)}</b></p>${compareHtml(area.value.trim(), good, 'en', true)}<p>${esc(why)}</p>
+            status.innerHTML = `<p class="lk-no"><b>${esc(wrong)}</b></p>${compareHtml(area.value.trim(), good, 'en', true)}<p data-hear>${esc(why)}</p>
                 <button type="button" class="btn btn-lp">${more.length ? 'Megpróbálom más szavakkal' : 'Tovább'}</button>`;
             const go = status.querySelector('button');
             go.focus({ preventScroll: true });

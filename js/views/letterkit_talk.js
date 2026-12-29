@@ -1,5 +1,6 @@
-// A rajzolt tanár a levél mellett: lépésenként elmondja, miért így épül fel a levél, és közben a szóban forgó sor ki van emelve.
-// Amit mond, az mellette olvasható is. Magától nem szólal meg; hang gomb csak akkor van, ha elkészült az AI-hangja.
+// A rajzolt tanár a levél mellett. Egy gombra az elejétől a végéig elmondja, miből lesz a levél: közben a feladat szövegében és a levélen is
+// az van kiemelve, amiről beszél. Megállítható, egy rész újra kérhető, és lépésenként is olvasható. Magától nem indul el.
+// Amihez még nincs AI-hang, azt olvasási tempóban, felirattal mutatja (createSpeaker silent).
 import { esc } from '../ui.js';
 import { createTeacher } from '../teacher.js';
 import { createSpeaker, hasVoice } from '../talk.js';
@@ -7,62 +8,97 @@ import { Parse, Plain } from '../talkparse.js';
 import { talkLines } from '../data/letterkit/talk.js';
 import { WHO, typeAs } from '../data/letterkit/letters.js';
 import { paperHtml, swapHtml } from './letterkit_paper.js';
+import { sourceHtml, spineHtml } from './letterkit_source.js';
 
 const W = 260, H = 226, REST = 172, ROOM = `<rect width="${W}" height="${H}" fill="#fff"/><rect y="${H - 26}" width="${W}" height="26" fill="#8d1029"/>`;
 const Said = (seg) => `<span data-said="${esc(Plain(seg.text))}">${esc(seg.text).replace(/\{([^}]*)\}/g, '<b lang="en">$1</b>')}</span>`;
-const pairsHtml = (pairs) => `<section class="lk-paper"><table class="lk-pairs"><thead><tr><th>Hivatalos</th><th>Baráti</th></tr></thead><tbody lang="en">${pairs.map(p => `<tr>${p.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`;
+const pairsHtml = (pairs, heads = ['Hivatalos', 'Baráti'], now = null) => `<section class="lk-paper"><table class="lk-pairs lk-cols${heads.length}"><thead><tr>${heads.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody lang="en">${pairs.map((p, k) => `<tr class="${k === now ? 'now' : ''}">${p.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`;
 
 // steps: js/data/letterkit/talk.js; voice: a hang mappája; end: az utolsó gomb felirata
 export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
-    box.innerHTML = '<div class="lk-stage"></div><div class="lk-say"></div><div class="lk-btns"></div><p class="lk-count" data-ai hidden>A magyarázat hangja mesterséges intelligenciával készült.</p>';
+    box.innerHTML = '<div class="lk-stage"></div><div class="lk-btns lk-all"></div><div class="lk-say"></div><div class="lk-btns lk-step"></div><p class="lk-count lk-voice"></p>';
     const $ = (s) => box.querySelector(s), teacher = createTeacher($('.lk-stage'), { stage: { W, H, back: ROOM, scale: 1, ground: H - 12, rest: REST } });
-    const Caption = (said) => box.querySelectorAll('[data-said]').forEach(el => el.classList.toggle('now', !!said && el.dataset.said === said));
-    const speaker = createSpeaker(teacher, talkLines(steps), { stepId: voice, caption: Caption });
-    let k = 0, run = 0, talking = false, canTalk = false;
+    let k = 0, run = 0, mode = '', part = -1;     // mode: 'all' végigmegy, 'one' csak ezt a részt mondja, '' áll; part: a most mondott bekezdés
 
+    // amit a tanár éppen mond, az ki van emelve, és vele együtt az is, amiről beszél
+    const Caption = (said) => {
+        let now = null;
+        box.querySelectorAll('[data-said]').forEach(el => { const on = !!said && el.dataset.said === said; el.classList.toggle('now', on); if (on) now = el; });
+        if (!now) return;
+        const p = Number(now.closest('[data-part]').dataset.part);
+        if (p !== part) { part = p; Side(); }
+        box.querySelectorAll('[data-part]').forEach(el => el.classList.toggle('cur', Number(el.dataset.part) === p));     // telefonon menet közben csak ez a bekezdés látszik
+        const r = now.getBoundingClientRect();
+        if (r.bottom > innerHeight - 70 || r.top < 60) now.scrollIntoView({ block: 'center' });
+    };
+    const speaker = createSpeaker(teacher, talkLines(steps), { stepId: voice, caption: Caption, silent: true });
+
+    const Button = (act, icon, text, look = 'outline-secondary', off = false) => `<button type="button" class="btn btn-${look}" data-a="${act}" ${off ? 'disabled' : ''}>${icon ? `<i class="fa-solid fa-${icon} me-2" aria-hidden="true"></i>` : ''}${esc(text)}</button>`;
     const Buttons = () => {
+        box.classList.toggle('lk-running', !!mode);
         const last = k === steps.length - 1;
-        $('.lk-btns').innerHTML = `<button type="button" class="btn btn-outline-secondary" data-a="prev" ${k ? '' : 'disabled'}>Vissza</button>
-            ${canTalk ? `<button type="button" class="btn btn-outline-secondary" data-a="talk"><i class="fa-solid fa-${talking ? 'stop' : 'play'} me-2" aria-hidden="true"></i>${talking ? 'Állj' : 'Mondd el'}</button>` : ''}
-            <button type="button" class="btn btn-lp" data-a="next">${last ? esc(end) : 'Tovább'}</button>`;
+        $('.lk-all').innerHTML = (mode ? Button('stop', 'stop', 'Állj', 'lp') : Button('start', 'play', 'Az elejétől nézzük végig', last ? undefined : 'lp') + (k && !last ? Button('on', 'forward', 'Innen tovább') : '')) + (k || mode ? Button('again', 'rotate-left', 'Ezt a részt újra') : '');
+        $('.lk-step').innerHTML = Button('prev', '', 'Vissza', undefined, !k) + (last ? Button('end', '', end, 'lp') : Button('next', '', 'Tovább'));
     };
-    const Letter = (step) => {
-        const OnPhone = (html) => $('.lk-say h2').insertAdjacentHTML('afterend', `<div class="lk-row">${html}</div>`);     // telefonon a levél lejjebb van, ezért a lényeg ide is kell
-        paper.classList.toggle('lk-doubled', !!step.pairs);
-        if (step.pairs) { paper.innerHTML = pairsHtml(step.pairs); OnPhone(pairsHtml(step.pairs)); return; }
-        const lines = step.lines || type.lines, shown = typeAs(type, step.who), who = WHO[shown.who];
-        paper.innerHTML = paperHtml(shown, lines, { now: step.row ?? (step.who ? 0 : -1) });
-        paper.firstElementChild.classList.toggle('lk-swapped', !!step.lines || !!step.who);
-        const row = step.row ?? (step.lines ? 1 : step.who ? 0 : -1);
-        if (row >= 0) OnPhone(`<p class="lk-model" lang="en">${swapHtml([who.hello, ...lines.map(l => l[1]), who.bye][row])}</p>`);
+
+    // a tanár mellett: a feladat szövege, alatta a levél vagy a megfejtés öt lépése
+    const Side = () => {
+        const step = steps[k], at = step.at?.[part] ?? null, on = step.at ? (at === null ? [] : [at]) : step.from || [];
+        const OnPhone = (html) => { box.querySelector('.lk-row')?.remove(); $('.lk-say h2').insertAdjacentHTML('afterend', `<div class="lk-row">${html}</div>`); };     // telefonon a levél lejjebb van, ezért a lényeg ide is kell
+        paper.classList.toggle('lk-doubled', !!(step.pairs || step.spine || step.facts));
+        if (step.pairs) { paper.innerHTML = pairsHtml(step.pairs, step.heads, at); OnPhone(paper.innerHTML); return; }
+        // a fontos szavak ott látszanak, ahol már megkerestük őket
+        const found = step.hunt && mode ? step.at.slice(0, part + 1) : step.before && !step.hunt ? (on.length ? on : []) : true;
+        const source = step.task ? sourceHtml(step.task, { on, marked: found }) : '';
+        if (step.spine || step.facts) {
+            const upTo = mode && part >= 0 ? part : 4;
+            paper.innerHTML = source + spineHtml(step.facts ? { answers: step.facts.slice(0, upTo + 1), now: mode ? upTo : null } : { now: step.spine[part] ?? null, notes: true });
+            OnPhone(paper.innerHTML);
+            return;
+        }
+        const lines = step.lines || type.lines, shown = typeAs(type, step.who), who = WHO[shown.who], row = step.row ?? (step.lines ? 1 : step.who ? 0 : -1);
+        // amíg végigmegy, a levél a szeme láttára épül; ha megáll, az egész látszik
+        const upTo = mode !== 'all' ? Infinity : step.before ? 0 : step.row !== undefined ? step.row + 1 : Infinity;
+        paper.innerHTML = source + (step.own ? '<p class="lk-own">Ez a mondat nincs a feladatban, ezt mi tesszük hozzá.</p>' : '') + paperHtml(shown, lines, { now: step.row ?? (step.who ? 0 : -1), shown: upTo });
+        paper.querySelector('.lk-paper').classList.toggle('lk-swapped', part <= 0 && (!!step.lines || !!step.who));
+        OnPhone((step.task ? sourceHtml(step.task, { on, marked: found, only: !step.before }) : '') + (step.own ? '<p class="lk-own">Ez a mondat nincs a feladatban, ezt mi tesszük hozzá.</p>' : '')
+            + (row >= 0 ? `<p class="lk-model" lang="en">${swapHtml([who.hello, ...lines.map(l => l[1]), who.bye][row])}</p>` : ''));
     };
-    const Go = async (to, aloud) => {
+
+    const Go = async (to, how) => {
         const my = ++run, step = steps[to];
-        k = to; talking = aloud;
-        $('.lk-say').innerHTML = `<p class="lk-count">${k + 1} / ${steps.length}</p><h2>${esc(step.h)}</h2>${step.say.map(s => `<p>${Parse([s]).map(Said).join(' ')}</p>`).join('')}
+        k = to; mode = how; part = -1;
+        $('.lk-say').innerHTML = `<p class="lk-count">${k + 1} / ${steps.length}</p><h2>${esc(step.h)}</h2><div class="${step.hunt ? 'lk-hunt' : ''}">${step.say.map((s, i) => `<p data-part="${i}">${Parse([s]).map(Said).join(' ')}</p>`).join('')}</div>
             ${step.links ? `<p class="lk-chips">${step.links.map(([name, href]) => `<a href="${href}">${esc(name)}</a>`).join('')}</p>` : ''}`;
-        Letter(step); Buttons();
-        teacher.aim(step.row === undefined ? null : { x: REST - 95, y: 70 + 100 * step.row / (type.lines.length + 1), mode: 'point' });
-        const at = $('.lk-say').getBoundingClientRect().top;
-        if (my > 1 && (at < 60 || at > innerHeight * 0.7)) $('.lk-stage').scrollIntoView({ block: 'start' });     // telefonon a lépés eleje legyen látható
-        await speaker.play(k, k, aloud);
-        if (my !== run || !aloud || !document.contains(box)) return;
-        if (k < steps.length - 1) Go(k + 1, true); else { talking = false; Buttons(); }
+        Side(); Buttons();
+        teacher.aim(step.row === undefined ? null : { x: REST - 95, y: 90 + 90 * step.row / (type.lines.length + 1), mode: 'point' });
+        const top = $('.lk-say').getBoundingClientRect().top;
+        if (my > 1 && (top < 60 || top > innerHeight * 0.7)) $('.lk-stage').scrollIntoView({ block: 'start' });     // telefonon a lépés eleje legyen látható
+        await speaker.play(k, k, !!mode);
+        if (my !== run || !mode || !document.contains(box)) return;
+        if (mode === 'all' && k < steps.length - 1) { Go(k + 1, 'all'); return; }
+        mode = ''; part = -1; Side(); Buttons();
+        if (k === steps.length - 1) $('[data-a="end"]').focus({ preventScroll: true });     // itt a diák jön, a tanár megvárja
     };
-    const Halt = () => { run++; talking = false; speaker.stop(); };
+    const Halt = () => { run++; mode = ''; part = -1; speaker.stop(); };
     box.onclick = (e) => {
-        const act = e.target.closest('[data-a]')?.dataset.a;
+        const act = e.target.closest('[data-a]')?.dataset.a, said = e.target.closest('[data-part]');
+        // egy bekezdésre koppintva megmutatja, melyik mondatról szól
+        if (!act && said && !mode) { part = Number(said.dataset.part); Side(); return; }
         if (!act) return;
-        if (act === 'talk') { if (talking) { Halt(); Buttons(); } else Go(k, true); }
-        else if (act === 'next' && k === steps.length - 1) { Halt(); box.onclick = paper.onclick = null; done(); return; }
-        else Go(k + (act === 'next' ? 1 : -1), talking);
-        ($(`[data-a="${act}"]:not(:disabled)`) || $('[data-a="next"]')).focus({ preventScroll: true });
+        if (act === 'end') { Halt(); box.onclick = paper.onclick = null; done(); return; }
+        if (act === 'stop') { Halt(); Side(); Buttons(); }
+        else if (act === 'start') Go(0, 'all');
+        else if (act === 'on') Go(k, 'all');
+        else if (act === 'again') Go(k, mode || 'one');
+        else Go(k + (act === 'next' ? 1 : -1), mode);
+        ($(`[data-a="${act}"]:not(:disabled)`) || $('.lk-all button')).focus({ preventScroll: true });
     };
     // a levél egyik sorára koppintva arról a sorról beszél
     paper.onclick = (e) => {
         const row = e.target.closest('[data-row]'), to = row ? steps.findIndex(s => s.row === Number(row.dataset.row)) : -1;
-        if (to >= 0) Go(to, talking);
+        if (to >= 0) Go(to, mode);
     };
-    Go(0, false);
-    hasVoice(voice).then(yes => { canTalk = yes; $('[data-ai]').hidden = !yes; Buttons(); });
+    Go(0, '');
+    hasVoice(voice).then(yes => { $('.lk-voice').textContent = yes ? 'A magyarázat hangja mesterséges intelligenciával készült.' : 'A tanár hangja még készül. Addig felirattal megy végig, olvasási tempóban.'; });
 }
