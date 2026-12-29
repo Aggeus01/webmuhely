@@ -106,6 +106,19 @@ function vonal(user, pct) {
     return `<section class="vonalas"><h2>A te vonalad</h2><a href="#/course">${kesz} / ${STEPS.length} megálló</a><div class="metro">${eleje}${lista.join('')}<a class="allo veg" href="#/course"><i>${ic('fa-ellipsis')}</i><b>Mind</b><small>A1–C1</small></a></div></section>`;
 }
 
+// új verzió a Play Áruházban: egy koppintással frissül; elrejtve másnap szól újra
+const FRISS_KESOBB = 'lonapp_friss_kesobb';
+function frissitesSor() {
+    const hely = $('#frissites'), v = window.lpHid?.ujVerzio;
+    if (!hely) return;
+    const kesobb = `${v}:${store.localDay()}`;
+    if (!v || localStorage.getItem(FRISS_KESOBB) === kesobb) { hely.innerHTML = ''; return; }
+    hely.innerHTML = `<div class="friss" role="status">${ic('fa-circle-down')}<span><b>Van új verzió</b><small>Pár perc, és mehetsz tovább.</small></span><button class="gomb" data-f>Frissítem</button><button class="el" aria-label="Most nem">${ic('fa-xmark')}</button></div>`;
+    $('[data-f]', hely).onclick = () => window.LonAndroid.frissits();
+    $('.el', hely).onclick = () => { localStorage.setItem(FRISS_KESOBB, kesobb); hely.innerHTML = ''; };
+}
+document.addEventListener('app:frissites', frissitesSor);
+
 export async function kezdo(main) {
     const user = store.currentUser();
     if (!user) return udvozlo(main);
@@ -121,12 +134,14 @@ export async function kezdo(main) {
     main.innerHTML = `<section class="hos"><img class="fotoh" src="foto/kezdo.webp" alt=""><div class="hosfej"><img src="logo.webp" alt="Londinium"><span>${be('ai') ? `<button data-ai aria-label="AI segítő">${ic('fa-robot')}</button>` : ''}<button data-kereso aria-label="Keresés">${ic('fa-magnifying-glass')}</button></span></div>
         <div class="hosle"><h1>${koszon()}, ${esc(GivenName(user))}!</h1><div class="allas"><span>${ic('fa-fire')} ${st.current ? `${st.current} napja tanulsz` : 'Ma kezdheted a sorozatot'}</span><span>${ic('fa-star')} ${szam(ossz)} pont</span></div></div></section>
         <a class="folytat" href="${kov ? kov.href : '#/jatek'}"><span class="gyuru" style="--p:${Math.min(100, st.today / DAILY_GOAL * 100)}"><b>${st.today}</b><small>/ ${DAILY_GOAL}</small></span><span><small>${kov ? (kov.ott ? 'Folytasd innen' : 'Ma ezt csináld') : 'Mára kész vagy'}</small><b>${kov ? esc(kov.title) : 'Jöhet egy játék?'}</b><small>${kov ? `${esc(kov.sub || '')}${kov.min ? `, ${kov.min} perc` : ''}` : 'Minden mai feladat megvan'}</small></span>${ic('fa-play')}</a>
+        <div id="frissites"></div>
         ${be('quick') ? `<div class="otperc">${ic('fa-mug-hot')}<b>Csak pár perced van?</b><a href="#/quick/5">5 perc</a><a href="#/quick/10">10 perc</a></div>` : ''}
         ${terv.length > 1 ? `<button class="tervsor" data-terv>${ic('fa-list-check')} Mai terv: ${kesz} / ${terv.length} kész ${ic('fa-chevron-right')}</button>` : ''}
         ${vonal(user, ctx.course)}
         <div id="emlekez"></div>
         <div class="racs">${temak().map(t => csempe(t, ALAK[t.id] || '')).join('')}</div>${videoKep('A Londinium módszer')}`;
     videoRajz(main);
+    frissitesSor();
     const m = $('.metro .most', main);
     if (m) m.parentElement.scrollLeft = m.offsetLeft - m.parentElement.offsetLeft - 90;
     if (kov?.ott) $('.folytat', main).addEventListener('click', placeDone);
@@ -252,7 +267,9 @@ export async function en(main) {
         <div class="beall"><div>${ic('fa-bell')}<label for="emlek">Napi emlékeztető<small>ha aznap még nem tanultál</small></label><input type="time" id="mikor" value="${at || '18:00'}" aria-label="Mikor szóljon" ${at ? '' : 'hidden'}><input type="checkbox" role="switch" id="emlek" ${at ? 'checked' : ''}></div>
         ${s('#/start', 'fa-bullseye', 'Célom', cel ? [goalText(cel), leftText(cel)].filter(Boolean).join(', ') : 'melyik vizsgára készülsz, és mikorra')}
         ${be('report') ? s('#/report', 'fa-chart-line', 'Heti jelentés') : ''}${be('ai') ? s('#/ai-jobs', 'fa-list-check', 'AI-kéréseim', 'mi hol tart') : ''}
-        ${s('#/profile', 'fa-sliders', 'Név és fiók', 'név módosítása, fiók törlése')}${s('#/method', 'fa-circle-play', 'A Londinium módszer')}${be('forum') ? s('#/forum', 'fa-comments', 'Fórum', 'ötletek, hibák, kérdések, ugyanaz, mint a weben') : ''}${s('#/contact', 'fa-envelope', 'Kapcsolat', 'hiba, kérdés, ötlet')}
+        ${s('#/profile', 'fa-sliders', 'Név és fiók', 'név módosítása, fiók törlése')}${s('#/method', 'fa-circle-play', 'A Londinium módszer')}</div>
+        <h2>Kapcsolat</h2><div class="beall">${s('#/contact', 'fa-bug', 'Hibabejelentés', 'hiba, kérdés, ötlet: csak te és mi látjuk')}${be('forum') ? s('#/forum', 'fa-comments', 'Fórum', 'mindenki látja, és bárki válaszolhat') : ''}</div>
+        <div class="beall">
         ${ugyf?.staff || u.role === 'admin' ? s('#/support', 'fa-inbox', 'Beérkezett kérések', ugyf?.open ? `${ugyf.open} válaszra vár` : '') : ''}
         ${u.role === 'admin' ? s('#/admin', 'fa-users', 'Felhasználók') + s('#/settings', 'fa-gear', 'Beállítások, csomagok') + s('#/log', 'fa-clock-rotate-left', 'Tevékenységnapló') : ''}
         ${s(WEB + 'adatvedelem.html', 'fa-shield-halved', 'Adatvédelem')}<button data-ki>${ic('fa-right-from-bracket')}<span>Kilépés</span></button></div>

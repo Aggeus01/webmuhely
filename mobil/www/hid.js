@@ -57,6 +57,8 @@
     if (A.vanFelismero()) window.SpeechRecognition = window.webkitSpeechRecognition = Felismero;
 
     window.lpHid = {
+        ujVerzio: 0,        // a Playen elérhető újabb verzió száma
+        frissites(v) { this.ujVerzio = v; document.dispatchEvent(new Event('app:frissites')); },
         hangok(lista) {
             hangok = lista.map(v => ({ voiceURI: v.id, name: v.nev, lang: v.nyelv, localService: !v.net, default: false }));
             szinteto.dispatchEvent(esemeny('voiceschanged'));

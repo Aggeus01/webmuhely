@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#610313">
     <meta name="description" content="Angol nyelvvizsga-felkészítő A1-től C1-ig. Szóbelire és levélírásra tanár nélkül is: az AI kérdez, kijavít és pontoz. Saját szószedettel, magyaros kiejtéssel.">
+    <!-- Csak a saját fájlok kódja futhat le; új külső címet ide is fel kell venni (lib/README.md). -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xfayrqswpipipcfwearn.supabase.co; media-src 'self' data: blob: https://xfayrqswpipipcfwearn.supabase.co; font-src 'self' data:; connect-src 'self' blob: data: https://xfayrqswpipipcfwearn.supabase.co wss://xfayrqswpipipcfwearn.supabase.co; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title>Londinium – angol nyelvvizsga-felkészítő</title>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icons/icon-64.png" type="image/png" sizes="64x64">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="lib/bootstrap.min.css">
+    <link rel="stylesheet" href="lib/fontawesome.min.css">
     <link rel="stylesheet" href="css/app.css">
     <link rel="stylesheet" href="css/plus.css">
     <link rel="stylesheet" href="css/escape.css">
@@ -50,14 +52,8 @@
     </div>
     <div id="ai_panel" role="dialog" aria-label="AI segítő"></div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // ha az oldal valamelyik fajlja nem toltodott le (pl. atmeneti szerverhiba), ne maradjon feher az oldal
-        function lpBootFail() {
-            var m = document.getElementById('lp_main');
-            if (m && !m.children.length) m.innerHTML = '<div class="lp-page"><div class="lp-box"><p class="mb-2">Az oldalt most nem sikerült teljesen betölteni (a szerver átmenetileg nem válaszolt).</p><button class="btn btn-lp" onclick="location.reload()">Újratöltés</button></div></div>';
-        }
-    </script>
-    <script type="module" src="js/app.js" onerror="lpBootFail()"></script>
+    <script src="lib/bootstrap.bundle.min.js"></script>
+    <script src="js/boot.js"></script>
+    <script type="module" src="js/app.js" id="lp_app"></script>
 </body>
 </html>

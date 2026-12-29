@@ -28,9 +28,10 @@ alter table public.ai_requests enable row level security;
 drop policy if exists ai_requests_select on public.ai_requests;
 create policy ai_requests_select on public.ai_requests for select using (user_id = auth.uid() or public.is_admin());
 drop policy if exists ai_requests_insert on public.ai_requests;
-create policy ai_requests_insert on public.ai_requests for insert with check (user_id = auth.uid());
+create policy ai_requests_insert on public.ai_requests for insert with check (user_id = auth.uid() and kind <> 'book');
 drop policy if exists ai_requests_update on public.ai_requests;
-create policy ai_requests_update on public.ai_requests for update using (user_id = auth.uid() or public.is_admin()) with check (user_id = auth.uid() or public.is_admin());
+create policy ai_requests_update on public.ai_requests for update
+    using ((user_id = auth.uid() or public.is_admin()) and kind <> 'book') with check ((user_id = auth.uid() or public.is_admin()) and kind <> 'book');
 drop policy if exists ai_requests_delete on public.ai_requests;
 create policy ai_requests_delete on public.ai_requests for delete using (user_id = auth.uid() or public.is_admin());
 grant select, insert, update, delete on public.ai_requests to authenticated;

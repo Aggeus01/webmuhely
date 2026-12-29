@@ -1,7 +1,7 @@
 // Belepesi pont: inditas, menu, utvalaszto (#/utvonal).
 import { viewSettings } from './views/settings.js';
 import { viewLog } from './views/log.js';
-import { FEATURES, featureOn, featureOfPath, menuModel } from './features.js';
+import { featureOn, featureOfPath, menuModel } from './features.js';
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
 import { initWordPop, hideWordPop, setWordBtn } from './wordpop.js';
@@ -155,13 +155,13 @@ async function DrawNav() {
     const inbox = user && (sup?.staff || user.role === 'admin') ? `<li><a class="dropdown-item ${hash === '/support' ? 'active' : ''}" href="#/support">Beérkezett kérések${sup?.open ? `<span class="lp-badge-due">${sup.open}</span>` : ''}</a></li>` : '';
     const isActive = (href) => { const h = href.slice(1); return h === '/' ? hash === '/' : (hash === h || hash.startsWith(h + '/') || (h.length > 2 && hash.startsWith(h))); };
     const badge = (b) => b === 'due' && due ? `<span class="lp-badge-due">${due}</span>` : '';
-    const link = (href, label, b) => `<li class="nav-item"><a class="nav-link ${isActive(href) ? 'active' : ''}" href="${href}">${label}${badge(b)}</a></li>`;
+    const link = (href, label) => `<li class="nav-item"><a class="nav-link ${isActive(href) ? 'active' : ''}" href="${href}">${label}</a></li>`;
     // gepen a logo visz a kezdolapra, a telefonos menuben kulon sora van
     let html = `<li class="nav-item lp-only-m"><a class="nav-link ${isActive('#/') ? 'active' : ''}" href="#/">Kezdőlap</a></li>`;
     if (user) {
         // a menu a features.js-bol jon (csoportok, almenuk); amit az admin elrejtett, nem latszik
         const { app, mine } = store.settingsNow();
-        const { groups, top } = menuModel(user, app, mine);
+        const { groups } = menuModel(user, app, mine);
         // a legjobban illeszkedo menupont aktiv (pl. #/learn/reading a "Rövid olvasmányok", nem a "Minden lecke")
         const all = groups.flatMap(g => [...g.sections.flatMap(s => s.items), ...(g.foot ? [g.foot] : [])]);
         const best = all.filter(it => isActive(it.href)).sort((a, b) => b.href.length - a.href.length)[0];
@@ -176,7 +176,7 @@ async function DrawNav() {
         };
         // a modszer bemutatoja sajat helyet kap a temak elott, hogy senki ne menjen el mellette
         const test = featureOn('placement', user, app, mine) ? link('#/placement', 'Szintfelmérő') : '';
-        html += link('#/method', 'A módszer') + test + groups.map(dd).join('') + top.map(it => link(it.href, it.label, it.badge)).join('');
+        html += link('#/method', 'A módszer') + test + groups.map(dd).join('');
         if (user.role === 'admin') html += `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle ${/^\/(admin|settings|log|support)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
             <div class="dropdown-menu"><ul class="list-unstyled mb-0">
               <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin">Felhasználók</a></li>
@@ -197,7 +197,6 @@ async function DrawNav() {
                <li><a class="dropdown-item" href="#/profile">Beállítások (szint: ${esc(user.level)})</a></li>
                <li><a class="dropdown-item" href="#/report">Heti jelentés</a></li>
                <li><a class="dropdown-item" href="#/ai-jobs">AI-kéréseim (mi hol tart)</a></li>
-               <li><a class="dropdown-item" href="#/contact">Kapcsolat, hibabejelentés</a></li>
                ${user.role === 'admin' ? '' : inbox}
                <li><a class="dropdown-item" href="#" id="lp_logout">Kilépés</a></li>
              </ul></li>`

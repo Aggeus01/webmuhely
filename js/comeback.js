@@ -22,9 +22,10 @@ export async function nextRound() {
 // kesz mondatok: [cim, szoveg]
 function Templates({ topic, words, lesson }, level) {
     const short = words.filter(w => w.en.length <= 22 && !/[.?!]/.test(w.en));
+    const examples = short.length > 1 ? `, például: ${short.slice(0, 3).map(w => w.en).join(', ')}` : '';
     const quiz = short[0], said = words.find(w => w.ex && w.ex.length <= 70 && w.ex !== w.en);
     return [
-        words.length && ['csak 5 perced van? Elég!', `Tanulj ma pár új szót a te szinteden (${level}). Téma: ${topic}${short.length > 1 ? `, például: ${short.slice(0, 3).map(w => w.en).join(', ')}` : ''}.`],
+        words.length && ['csak 5 perced van? Elég!', `Tanulj ma pár új szót a te szinteden (${level}). Téma: ${topic}${examples}.`],
         said && ['érted ezt a mondatot?', `„${said.ex}” Egy 5 perces körben megtanulod a szavait is.`],
         lesson && ['van 5 perced nyelvtanra?', `Javaslat: ${lesson}. Rövid magyarázat, aztán pár kérdés a te szinteden (${level}).`],
         quiz && [`tudod, mit jelent: ${quiz.en}?`, 'Egy 5 perces körben kiderül, és mellé pár új szót is megtanulsz.'],
@@ -54,7 +55,8 @@ Szabályok:
 A következő köre: téma: ${topic || 'vegyes'}; szavak: ${words.map(w => `${w.en} = ${w.hu}`).join('; ') || 'nincs'}; nyelvtan: ${lesson || 'nincs'}.`;
 }
 
-export function checkItems(raw) {
+// csak ami hasznalhato: megfelelo hosszu, benne van az 5 perc, es nincs benne link
+function CheckItems(raw) {
     const { items } = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
     const Text = (v) => (typeof v === 'string' ? v.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim() : '');
     return (Array.isArray(items) ? items : []).map(x => [Text(x?.title), Text(x?.body)])
@@ -73,7 +75,7 @@ export async function refreshIdeas(round) {
     try {
         const call = store.aiCall('chat', { messages: [{ role: 'user', content: Prompt(round, user.level) }], context: { title: 'Értesítések' }, level: user.level }, { log: false });
         const late = new Promise((_, no) => { timer = setTimeout(() => no(new Error('Túl lassú válasz')), WAIT_MS); });
-        items = checkItems(String((await Promise.race([call, late])).text || ''));
+        items = CheckItems(String((await Promise.race([call, late])).text || ''));
     } catch (e) { console.warn('AI-javaslat az értesítéshez:', e.message); } finally { clearTimeout(timer); }
     if (store.currentUser()?.id !== user.id) return false;
     localStorage.setItem(AI_KEY, JSON.stringify({ uid: user.id, level: user.level, day: today, items }));

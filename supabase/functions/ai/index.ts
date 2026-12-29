@@ -858,9 +858,7 @@ async function AutoGen(): Promise<Response> {
     const levels: string[] = (Array.isArray(cfg.levels) && cfg.levels.length ? cfg.levels : AUTO_DEFAULT.levels).filter((l: string) => BOOK_SIZE[l]);
 
     const today = new Date().toISOString().slice(0, 10);
-    const month = today.slice(0, 8) + "01";
-    const { data: spent } = await admin.from("ai_usage").select("cost_usd").gte("day", month);
-    const monthCost = (spent || []).reduce((a: number, r: { cost_usd: number | string }) => a + Number(r.cost_usd || 0), 0);
+    const monthCost = await MonthCost(admin);
     const budget = Number(app.ai?.budget_usd ?? DEFAULT_SETTINGS.budget_usd);
     // a havi plafon 85%-a felett mar nem gyart, hogy a tanuloknak is maradjon
     if (budget > 0 && monthCost >= budget * 0.85) return Json({ skipped: "a havi AI-keret 85%-a elfogyott" });
@@ -1071,16 +1069,23 @@ async function AutoGen(): Promise<Response> {
 
 // ---------- AI-keretek (a felhasznaloi hivas es a szerveres konyviras is ezt hasznalja) ----------
 type Lim = { role: string; lim: Record<string, number>; calls: number; used: Record<string, number>; monthCost: number; budget: number; newDb: boolean; app: Record<string, any> };
+// a havi koltseg; amig a vedelem.sql nem futott le, a sorokbol adjuk ossze (a lekerdezes legfeljebb 1000 sort ad)
+// deno-lint-ignore no-explicit-any
+async function MonthCost(admin: any): Promise<number> {
+    const { data, error } = await admin.rpc("ai_month_cost");
+    if (!error) return Number(data || 0);
+    const { data: rows } = await admin.from("ai_usage").select("cost_usd").gte("day", new Date().toISOString().slice(0, 8) + "01");
+    return (rows || []).reduce((a: number, r: { cost_usd: number | string }) => a + Number(r.cost_usd || 0), 0);
+}
 // deno-lint-ignore no-explicit-any
 async function Limits(admin: any, uid: string): Promise<Lim> {
     const today = new Date().toISOString().slice(0, 10);
-    const month = today.slice(0, 8) + "01";
-    const [prof, set, over, usage, spent] = await Promise.all([
+    const [prof, set, over, usage, monthCost] = await Promise.all([
         admin.from("profiles").select("role").eq("id", uid).maybeSingle(),
         admin.from("app_settings").select("data").eq("id", 1).maybeSingle(),
         admin.from("user_settings").select("*").eq("user_id", uid).maybeSingle(),
         admin.from("ai_usage").select("*").eq("user_id", uid).eq("day", today).maybeSingle(),
-        admin.from("ai_usage").select("cost_usd").gte("day", month),
+        MonthCost(admin),
     ]);
     const role = prof.data?.role || "student";
     const newDb = !set.error && !!set.data; // az ai-koltseg.sql le van-e futtatva
@@ -1092,16 +1097,39 @@ async function Limits(admin: any, uid: string): Promise<Lim> {
     const plan = role === "admin" ? undefined : (plans.find(p => p.id === over.data?.plan) || plans.find(p => p.id === set.data?.data?.default_plan));
     const lim: Record<string, number> = { ...(DEFAULT_SETTINGS.roles[role] || {}), ...(settings.roles?.[role] || {}), ...(plan?.ai || {}), ...(over.data?.ai || {}) };
     if (!newDb) lim.total = DAILY_LIMIT;
-    const monthCost = (spent.data || []).reduce((a: number, r: { cost_usd: number | string }) => a + Number(r.cost_usd || 0), 0);
     return { role, lim, calls: usage.data?.calls ?? 0, used: (usage.data?.modes || {}) as Record<string, number>, monthCost, budget: Number(settings.budget_usd || 0), newDb, app: set.data?.data || {} };
+}
+const LimOf = (x: Lim, k: string) => (typeof x.lim[k] === "number" ? x.lim[k] : -1);
+const BudgetOf = (x: Lim) => (x.role === "admin" ? 0 : x.budget);   // az adminra a havi plafon nem vonatkozik
+// melyik keret fogyott el -> magyar ok
+function StopText(x: Lim, mode: string, which: string): string {
+    if (which === "total") return `Elérted a mai AI-keretedet (${LimOf(x, "total")} kérés). Holnap folytathatod!`;
+    if (which === "mode") return `Mára elfogyott a keret ehhez: ${MODE_HU[mode] || mode} (${LimOf(x, mode)} db naponta). Holnap újra kérhetsz, vagy addig használd a meglévő anyagokat.`;
+    return "Az oldal havi AI-kerete elfogyott. Szólj az adminnak, vagy a hónap elején újra mehet.";
 }
 // ures szoveg = mehet; kulonben a magyar ok, amiert nem
 function LimitStop(x: Lim, mode: string): string {
-    const L = (k: string) => (typeof x.lim[k] === "number" ? x.lim[k] : -1);
-    if (L("total") >= 0 && x.calls >= L("total")) return `Elérted a mai AI-keretedet (${L("total")} kérés). Holnap folytathatod!`;
-    if (L(mode) >= 0 && (x.used[mode] || 0) >= L(mode)) return `Mára elfogyott a keret ehhez: ${MODE_HU[mode] || mode} (${L(mode)} db naponta). Holnap újra kérhetsz, vagy addig használd a meglévő anyagokat.`;
-    if (x.role !== "admin" && x.budget > 0 && x.monthCost >= x.budget) return "Az oldal havi AI-kerete elfogyott. Szólj az adminnak, vagy a hónap elején újra mehet.";
+    if (LimOf(x, "total") >= 0 && x.calls >= LimOf(x, "total")) return StopText(x, mode, "total");
+    if (LimOf(x, mode) >= 0 && (x.used[mode] || 0) >= LimOf(x, mode)) return StopText(x, mode, "mode");
+    if (BudgetOf(x) > 0 && x.monthCost >= BudgetOf(x)) return StopText(x, mode, "budget");
     return "";
+}
+// egy AI-hivas konyvelese: elore lefoglal egyet a keretbol (stop: miert nem mehet), a close a vegen beirja a fogyasztast.
+// Ha nem tortent AI-hivas (M ures), a lefoglalt darab visszajar.
+// deno-lint-ignore no-explicit-any
+async function OpenCall(admin: any, uid: string, mode: string, x: Lim): Promise<{ M: Meter; stop: string; close: () => Promise<void> }> {
+    const M: Meter = { in: 0, out: 0 }, day = new Date().toISOString().slice(0, 10);
+    const { data, error } = await admin.rpc("ai_usage_start", { p_user: uid, p_mode: mode, p_total: LimOf(x, "total"), p_mode_max: LimOf(x, mode), p_budget: BudgetOf(x) });
+    if (error) console.error("ai_usage_start (vedelem.sql?)", error.message);   // a hivo elotte mar megnezte a LimitStop-ot
+    let closed = false;
+    const close = async () => {
+        if (closed) return;
+        closed = true;
+        const used = M.in + M.out > 0, [pin, pout] = Prices();
+        if (error) { if (used) await Usage(admin, uid, mode, M); return; }
+        await admin.rpc("ai_usage_end", { p_user: uid, p_day: day, p_mode: mode, p_in: M.in, p_out: M.out, p_cost: (M.in * pin + M.out * pout) / 1e6, p_refund: !used });
+    };
+    return { M, stop: data ? StopText(x, mode, data) : "", close };
 }
 // deno-lint-ignore no-explicit-any
 async function Usage(admin: any, uid: string, mode: string, M: Meter) {
@@ -1157,17 +1185,21 @@ async function BookStep(jobId: string): Promise<void> {
     const admin = createClient(SB_URL, SR_KEY);
     const nowIso = new Date().toISOString();
     // foglalas: egyszerre csak egy futas dolgozhat egy konyvon
-    const { data: job } = await admin.from("ai_requests").update({ lease_until: new Date(Date.now() + 240e3).toISOString(), updated_at: nowIso })
-        .eq("id", jobId).eq("status", "running").or(`lease_until.is.null,lease_until.lt."${nowIso}"`).select("*").maybeSingle();
+    // (kulon kerdezzuk vissza: az or() szuro a modositas valaszara is ervenyes, es a friss lease_until mar nem felel meg neki)
+    const lease = new Date(Date.now() + 240e3 + Math.floor(Math.random() * 10e3)).toISOString();
+    await admin.from("ai_requests").update({ lease_until: lease, updated_at: nowIso })
+        .eq("id", jobId).eq("kind", "book").eq("status", "running").or(`lease_until.is.null,lease_until.lt."${nowIso}"`);
+    const { data: job } = await admin.from("ai_requests").select("*").eq("id", jobId).eq("lease_until", lease).maybeSingle();
     if (!job) return;
     const Set = (p: Record<string, unknown>) => admin.from("ai_requests").update({ ...p, updated_at: new Date().toISOString() }).eq("id", jobId);
     const Fail = (code: string, msg: string) => Set({ status: "failed", error_code: code, error: msg, lease_until: null, finished_at: new Date().toISOString() });
     const uid = job.user_id as string;
     const mode = job.ref_id ? "gen_book_chapter" : "gen_book_plan";
     const X = await Limits(admin, uid);
-    const stop = LimitStop(X, mode);
+    const early = LimitStop(X, mode);
+    if (early) { await Fail("limit", early); return; }
+    const { M, stop, close } = await OpenCall(admin, uid, mode, X);
     if (stop) { await Fail("limit", stop); return; }
-    const M: Meter = { in: 0, out: 0 };
     try {
         const p = (job.params || {}) as Record<string, string>;
         if (!job.ref_id) {
@@ -1185,13 +1217,14 @@ async function BookStep(jobId: string): Promise<void> {
                 data: { genre: p.genre || "adventure", blurb: plan.blurb || "", characters: plan.characters || "", vocab, plan: chapters, src: "", meta: { genre: p.genre || "adventure", blurb: plan.blurb || "", total: chapters.length, done: 0, words: 0, pages: 0 } },
             }).select("id").single();
             if (error) throw new Error("Nem sikerült menteni a könyvet: " + error.message);
-            await Usage(admin, uid, "gen_book_plan", M);
+            await close();
             await Set({ ref_id: it.id, title, total: chapters.length, progress: 0, attempts: 0, error: null, error_code: null, lease_until: null });
             await Kick(jobId);
             return;
         }
-        const { data: it } = await admin.from("content_items").select("id, level, title, data").eq("id", job.ref_id).maybeSingle();
-        if (!it) { await Fail("missing", "A könyv időközben törlődött."); return; }
+        const { data: it } = await admin.from("content_items").select("id, level, title, data, created_by").eq("id", job.ref_id).maybeSingle();
+        if (!it) { await close(); await Fail("missing", "A könyv időközben törlődött."); return; }
+        if (it.created_by !== uid && X.role !== "admin") { await close(); await Fail("missing", "Ez a könyv másé."); return; }
         const d = it.data || {};
         const i = d.meta?.done || 0, total = d.meta?.total || 0;
         if (i < total) {
@@ -1201,14 +1234,14 @@ async function BookStep(jobId: string): Promise<void> {
             const meta = { ...d.meta, done: i + 1, words: SrcWords(src), pages: (src.match(/^---$/gm) || []).length };
             const { error } = await admin.from("content_items").update({ data: { ...d, src, meta } }).eq("id", it.id);
             if (error) throw new Error("Nem sikerült menteni a fejezetet: " + error.message);
-            await Usage(admin, uid, "gen_book_chapter", M);
         }
+        await close();
         const done = Math.min(total, i + 1);
         if (done >= total) await Set({ status: "done", progress: total, total, title: it.title, lease_until: null, attempts: 0, error: null, error_code: null, finished_at: new Date().toISOString() });
         else { await Set({ progress: done, total, title: it.title, lease_until: null, attempts: 0, error: null, error_code: null }); await Kick(jobId); }
     } catch (e) {
         console.error("book", e);
-        try { if (M.in || M.out) await Usage(admin, uid, mode, M); } catch { /* */ }
+        await close().catch(() => {});
         const { code, msg, transient } = AiErr(e);
         const att = (job.attempts || 0) + 1;
         if (transient && att < 5) {
@@ -1333,7 +1366,7 @@ async function Handle(req: Request): Promise<Response> {
 
     const stop = LimitStop(X, mode);
     if (stop) return Json({ error: stop, code: "limit" }, 429);
-    const { newDb, calls } = X;
+    const { newDb } = X;
 
     // szomagyarazat kozos gyorsitotarbol: egy szo csak egyszer kerul penzbe
     const wordKey = mode === "word" ? s(body.word, 80).trim().toLowerCase() : "";
@@ -1342,19 +1375,9 @@ async function Handle(req: Request): Promise<Response> {
         if (hit) { await admin.from("ai_word_cache").update({ hits: (hit.hits || 0) + 1 }).eq("word", wordKey); return Json({ ...hit.data, cached: true }); }
     }
 
-    // a hivas konyvelese a valasz utan (tokenek es becsult koltseg)
-    const M: Meter = { in: 0, out: 0 };
-    const Book = async () => {
-        const [pin, pout] = Prices();
-        const cost = (M.in * pin + M.out * pout) / 1e6;
-        if (newDb) {
-            const { error } = await admin.rpc("ai_usage_add", { p_user: uid, p_mode: mode || "?", p_in: M.in, p_out: M.out, p_cost: cost });
-            if (!error) return;
-        }
-        await admin.from("ai_usage").upsert({ user_id: uid, day: today, calls: calls + 1 });
-    };
+    const { M, stop: full, close } = await OpenCall(admin, uid, mode || "?", X);
+    if (full) return Json({ error: full, code: "limit" }, 429);
     const Done = async (data: unknown) => {
-        await Book();
         if (wordKey && newDb && data && typeof data === "object") await admin.from("ai_word_cache").upsert({ word: wordKey, data });
         return Json(data);
     };
@@ -1513,8 +1536,9 @@ async function Handle(req: Request): Promise<Response> {
         }
     } catch (e) {
         console.error(e);
-        try { if (M.in || M.out) await Book(); } catch { /* */ }
         const { code, msg, transient } = AiErr(e);
         return Json({ error: msg + (transient ? " Próbáld újra." : ""), code }, 500);
+    } finally {
+        await close().catch((e) => console.error("close", e));
     }
 }

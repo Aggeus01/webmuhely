@@ -96,7 +96,7 @@ Felolvasás minden modern böngészőben működik. A beszédfelismerés (kimond
 
 A Heti jelentés oldal alján megadható e-mail címekre minden héten automatikus összefoglaló megy. Beállítás egyszer:
 
-1. **SQL:** a Supabase SQL Editorban futtasd le a `supabase/heti-email.sql` fájlt.
+1. **SQL:** a Supabase SQL Editorban futtasd le a `supabase/heti-email.sql`, utána a `supabase/vedelem.sql` fájlt. Levelet csak az kap, aki a neki küldött felkérő levélben (`level.html`) elfogadta.
 2. **Brevo (ingyenes, napi 300 levél):** regisztrálj a brevo.com-on, a *Senders* résznél hitelesítsd a feladó címet (megerősítő levél jön rá), majd az *SMTP & API* résznél készíts egy API-kulcsot.
 3. **Titkok** (Supabase > Edge Functions > Secrets): `BREVO_API_KEY` (a Brevo kulcs), `REPORT_FROM` (a hitelesített feladó cím), `CRON_SECRET` (egy hosszú, tetszőleges jelszó), `SITE_URL` (`https://aggeus01.github.io/webmuhely/`).
 4. **Függvény:** Edge Functions > Deploy a new function > Via Editor, a neve legyen `weekly-report`, a tartalma a `supabase/functions/weekly-report/index.ts`. A beállításoknál a *Verify JWT* kapcsolót kapcsold KI (a függvény maga ellenőrzi a bejelentkezést, és a leiratkozó linknek is működnie kell).
@@ -138,7 +138,7 @@ Minden AI-kérés (könyvírás, levél- és esszépontozás, AI tanár, olvasm�
 Az AI-könyv a **szerveren** készül fejezetről fejezetre: a böngésző bezárása vagy a telefon lezárása után is halad. Átmeneti AI-hibánál magától újrapróbálja (15, 30, 45, 60 mp múlva), utána leírja az okát.
 
 Egyszeri beállítás:
-1. SQL Editor: futtasd le a `supabase/ai-kerelmek.sql` fájlt (az `ai_requests` táblát hozza létre).
+1. SQL Editor: futtasd le a `supabase/ai-kerelmek.sql` fájlt (az `ai_requests` táblát hozza létre), utána a `supabase/vedelem.sql`-t (a keretek pontos könyvelése).
 2. Edge Functions → **hyper-processor**: másold be a `supabase/functions/ai/index.ts` új kódját, és telepítsd újra.
 3. Ajánlott biztonsági háló: Integrations → Cron → Create job: név `linguaport-jobs`, ütemezés `*/3 * * * *`, típus *Supabase Edge Function*, függvény `hyper-processor`, metódus POST, fejléc `x-cron-secret: <a CRON_SECRET értéke>`, törzs `{"task":"jobs"}`. Ez 3 percenként újraindítja az esetleg megakadt könyvírást (AI-t nem hív, ha nincs elakadt munka).
 
@@ -239,4 +239,4 @@ node build.mjs                 # a valódi felület az Android projektbe
 cd android && gradle assembleRelease bundleRelease
 ```
 
-Az aláíró kulcs soha nem kerül a repóba: a helyét és a jelszavát a `LON_KULCS` környezeti változóban megadott fájl tartalmazza (`fajl`, `tarjelszo`, `nev`, `kulcsjelszo` sorok). Új kiadásnál a `mobil/android/app/build.gradle` `versionCode` értékét növelni kell.
+Az aláíró kulcs soha nem kerül a repóba: a helyét és a jelszavát a `LON_KULCS` környezeti változóban megadott fájl tartalmazza (`fajl`, `tarjelszo`, `nev`, `kulcsjelszo` sorok). Új kiadásnál a `mobil/android/app/build.gradle` `versionCode` értékét növelni kell. Ha a Playen újabb verzió van a telepítettnél, az app a kezdőképernyőn szól, és egy gombbal frissíthető (`Frissites.java`); ez csak a Playről telepített appban működik.
