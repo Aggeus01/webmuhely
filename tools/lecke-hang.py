@@ -19,6 +19,8 @@ TAKES, TTS_STEPS = 4, 20
 CACHE, OUTDIR, LIST = '.cache/hang', 'audio/lecke', 'js/data/talk_ai.js'
 GAP, GAP_LANG = 0.3, 0.38
 SAY = {}  # kiejtesi segedlet a hangnak (a feliratban az eredeti marad)
+def Speakable(t):  # a hangmodell nem ismeri a magyar idezojeleket
+    return t.translate({ord(c): None for c in '„”“«»'})
 
 js = """
 const R = '%s/js/';
@@ -56,7 +58,7 @@ if mine:
     for n, p in enumerate(mine):
         best = None
         for _ in range(TAKES):
-            a = np.asarray(tts.synthesize(SAY.get(p['text'], p['text']), style, total_steps=TTS_STEPS, speed=1.0, lang=p['lang'])[0]).squeeze().astype('float32')
+            a = np.asarray(tts.synthesize(Speakable(SAY.get(p['text'], p['text'])), style, total_steps=TTS_STEPS, speed=1.0, lang=p['lang'])[0]).squeeze().astype('float32')
             loud = np.flatnonzero(np.abs(a) > 0.012)
             if not len(loud): continue
             a = a[max(0, loud[0] - int(.03 * sr)): loud[-1] + int(.09 * sr)]
