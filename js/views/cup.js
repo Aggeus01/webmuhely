@@ -7,6 +7,7 @@ import { logActivity } from '../activity.js';
 import { FEATURES, featureOn } from '../features.js';
 import { fairStart, fairEnd } from '../fairplay.js';
 import { chase, timeLeft, levelBoard } from '../cup.js';
+import '../pagebuttons.js';
 
 const AVATARS = ['🦊', '🐻', '🐼', '🦁', '🐯', '🐸', '🐙', '🦉', '🐧', '🐺', '🦄', '🐲', '🐝', '🦖', '🐬', '🦜'];
 const NICK_A = ['Fürge', 'Bátor', 'Vidám', 'Ravasz', 'Szuper', 'Villám', 'Bölcs', 'Merész', 'Kócos', 'Éber'];
@@ -24,7 +25,7 @@ function Failed(main, e) {
     const admin = store.currentUser()?.role === 'admin';
     Shell(main, `<div class="lp-section-title"><i class="fa-solid fa-trophy"></i>Heti bajnokság</div><div class="lp-box">${missing
         ? `A bajnokság hamarosan indul!${admin ? ' <div class="small text-muted mt-2">Szólj az oldal fejlesztőjének (hibakód: DB-bajnoksag).</div>' : ''}`
-        : `Most nem érem el a bajnokságot. ${esc(e.message)} <div class="mt-2"><button class="btn btn-sm btn-ink" onclick="location.reload()">Újra</button></div>`}</div>`);
+        : `Most nem érem el a bajnokságot. ${esc(e.message)} <div class="mt-2"><button class="btn btn-sm btn-ink" data-page="reload">Újra</button></div>`}</div>`);
 }
 
 export async function viewCup(main, arg) {

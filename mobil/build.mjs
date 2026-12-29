@@ -40,7 +40,7 @@ async function konyvek() {
 const TELJES = { 'js/help.js': 'help.js', 'js/reminder.js': 'reminder.js', 'js/data/books/load.js': 'load.js' };
 const CSERE = {
     'js/store.js': [
-        ["import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')", "import('@supabase/supabase-js')"],
+        ["import('../lib/supabase.js')", "import('@supabase/supabase-js')"],
         ['function RedirectUrl() { return location.origin + location.pathname; }', `function RedirectUrl() { return '${WEB}'; }`],
         ["import { aiLocked, FAIR_MSG } from './fairplay.js';", "import { aiLocked, FAIR_MSG } from './fairplay.js';\nimport * as sor from '#sor';"],
         ['async function LoadProfile() {\n    const { data: u } = await sb.auth.getUser();', 'async function LoadProfile0() {\n    const { data: u, error: ue } = await sb.auth.getUser();\n    if (ue && sor.halozati(ue)) throw ue;'],
@@ -65,7 +65,7 @@ const CSERE = {
         ['href="adatvedelem.html"', `href="${WEB}adatvedelem.html"`],
         [/\s*<p class="small text-muted mt-3 mb-0"><i class="fa-solid fa-mobile-screen[^\n]*<\/p>/, ''],
     ],
-    'js/teacher.js': [["    l.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap';", "    l.href = 'data:text/css,';"]],
+    'js/teacher.js': [["    l.href = 'lib/caveat.css';", "    l.href = 'data:text/css,';"]],
     'js/views/method.js': [['audio.src = METHOD_TIME.file;', 'audio.src = window.lpModszerHang || METHOD_TIME.file;'],
         ["['#/', 'Tovább a kezdőlapra'] : ['#/login', 'Kezdjük! Belépés, regisztráció']", "['#/', 'Tovább a tanuláshoz'] : ['#/login?uj', 'Kezdjük! Regisztrálok']"]],
 };
