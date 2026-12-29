@@ -11,7 +11,8 @@ import { needsStart, activeGoal } from '../goal.js';
 import { featureOn, menuModel } from '../features.js';
 import { DAILY_GOAL, streakInfo } from '../activity.js';
 import { cupHome } from '../cup.js';
-import { lastPlacement, levelProgress, progressBar } from '../placement.js';
+import { levelProgress, progressBar } from '../placement.js';
+import { examResults, levelHistory, changeText, DateHu } from '../levelhistory.js';
 import { methodOfferHtml, methodOfferStart } from '../methodoffer.js';
 
 // belepes elott csak a bemutatkozas latszik: a Londinium plakat, rajta a modszer bemutatoja (#/method)
@@ -60,21 +61,24 @@ function Intro() {
     </section>`;
 }
 
-// a szint alatt: aki mar felmerte magat, a haladasat latja, a tobbiek a szintfelmerot
-function LevelLine(user, course) {
-    if (!lastPlacement(user)) return '<a class="btn btn-sm btn-ink lp-lv-test" href="#/placement"><i class="fa-solid fa-ruler me-2"></i>Mérd fel a szinted 3 perc alatt</a>';
-    const p = levelProgress(user, course);
-    return `<a class="lp-lv-line" href="#/placement">${progressBar(p.pct)}<span><b>${p.pct}%</b> · ${p.done}/${p.all} lecke</span></a>`;
+// a szint alatt: a meresek szerinti haladas, kulon a gyakorlas, es az uj felmeres; akinek meg nincs szintje, annak a szintfelmero
+function LevelLine(user, course, history) {
+    const known = history.now || user.level !== 'A1';      // felmerte, vagy maga allitotta be
+    const button = `<a class="btn btn-sm ${known ? 'btn-outline-secondary' : 'btn-ink'} lp-lv-test" href="#/placement"><i class="fa-solid fa-ruler me-2"></i>${known ? 'Új felmérés' : 'Mérd fel a szinted 3 perc alatt'}</a>`;
+    if (!history.now) return button;
+    const p = levelProgress(user, course), change = changeText(history);
+    return `<a class="lp-lv-line" href="#/placement"><span><b>${esc(change || `Felmérve: ${DateHu(history.now.date)}`)}</b></span></a>
+        <a class="lp-lv-line" href="#/placement">${progressBar(p.pct)}<span>Gyakorlás: ${p.done}/${p.all} lecke</span></a>${button}`;
 }
 
 // belepve: koszones es a sajat pontok (osszes, mai, sorozat)
-function MyHero(user, days, course, { reportOn, testOn }) {
+function MyHero(user, days, course, history, { reportOn, testOn }) {
     const st = streakInfo(days);
     const total = days.reduce((a, d) => a + d.score, 0);
     const [open, close] = reportOn ? ['<a class="lp-pts" href="#/report" title="Heti jelentés">', '</a>'] : ['<div class="lp-pts">', '</div>'];
     return `<section class="lp-hero lp-hero-me"><div class="lp-hero-inner">
         <div class="lp-hero-hi"><h1 class="lp-title">Szia, ${esc(GivenName(user))}!</h1>
-            <p class="lp-lead mb-0">Szinted: ${levelBadge(user.level)} ${LEVEL_NAMES[user.level] || ''}</p>${testOn ? LevelLine(user, course) : ''}</div>
+            <p class="lp-lead mb-0">Szinted: ${levelBadge(user.level)} ${LEVEL_NAMES[user.level] || ''}</p>${testOn ? LevelLine(user, course, history) : ''}</div>
         ${open}
             <span class="main"><i class="fa-solid fa-star"></i><b>${total.toLocaleString('hu-HU')}</b><small>összes pontom</small></span>
             <span><i class="fa-solid fa-bullseye"></i><b>${st.today}<em>/${DAILY_GOAL}</em></b><small>mai pont</small></span>
@@ -105,7 +109,7 @@ export async function viewHome(main) {
         }).catch(e => console.error(e));
         return;
     }
-    const [ctx, days] = await Promise.all([loadPlanCtx(), store.dayList().catch(() => [])]);
+    const [ctx, days, results] = await Promise.all([loadPlanCtx(), store.dayList().catch(() => []), examResults()]);
     // az uj diak elobb a 3 kerdest kapja meg
     if (needsStart(user, ctx.progress)) { location.replace('#/start'); return; }
     const { app, mine } = store.settingsNow();
@@ -113,7 +117,7 @@ export async function viewHome(main) {
     // az elso napokban csak a nagy gomb es a jatekok latszanak, a tobbi osszecsukva
     const fresh = user.role === 'student' && !!activeGoal(user) && ctx.progress.length < 3 && !ctx.assignments.length;
 
-    main.innerHTML = MyHero(user, days, ctx.course, { reportOn: on('report'), testOn: on('placement') }) + `<div class="lp-page">
+    main.innerHTML = MyHero(user, days, ctx.course, levelHistory(user, ctx.progress, results), { reportOn: on('report'), testOn: on('placement') }) + `<div class="lp-page">
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs.</div></div>` : ''}
         <div class="lp-now-row">${nowCardHtml(ctx)}${methodOfferHtml()}</div>
         ${on('quick') ? quickCardHtml() : ''}
@@ -240,6 +244,7 @@ export async function viewLogin(main) {
 
 // a Supabase angol hibauzenetei magyarul
 export function HuError(m) {
+    if (/captcha/i.test(m)) return 'Nem sikerült ellenőrizni, hogy nem robot vagy. Frissítsd az oldalt vagy az appot, kapcsold ki a reklámszűrőt, és próbáld újra.';
     if (/Invalid login/i.test(m)) return 'Hibás e-mail vagy jelszó.';
     if (/already registered|already been registered/i.test(m)) return 'Ezzel az e-mail címmel már regisztráltak. Lépj be, vagy kérj új jelszót.';
     if (/rate limit|too many|seconds/i.test(m)) return 'Túl sok próbálkozás vagy levél rövid idő alatt. Várj pár percet, és próbáld újra.';
