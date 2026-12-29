@@ -1,5 +1,5 @@
 // Nyelvtan roviden (#/summary/<sor>-<ido> vagy #/summary/if1): egyenlet, idovonal es het ful
-// (12 igeido ket reszben: felepites, majd melyik mikor kell, kulon esetek, feltetelesek, osszekeverheto parok, mondatepitok, B2, C1). A rajzolt tanar vegigvezet rajta,
+// (12 igeido, kulon esetek, feltetelesek, osszekeverheto parok, mondatepitok, B2, C1). A rajzolt tanar vegigvezet rajta,
 // es ugyanazt mondja, ami a lapon olvashato. Minden cellatol gomb visz a reszletes leckehez es a gyakorlashoz.
 import { esc } from '../ui.js';
 import * as store from '../store.js';
@@ -13,20 +13,20 @@ import { stepById } from '../data/course.js';
 import { eqById, AXES } from '../data/equation.js';
 import { TOPIC_NAME } from '../data/gramgen.js';
 import { TABLES, VERBS_PAGE, walkOf, talkLine, sentence } from '../data/gramsum.js';
-import { NEXT } from '../data/gramsum_when.js';
 import { COACH_LINES, STOP_LINES, partsOf } from '../data/gramsum_practice.js';
 import { mistakeNo } from '../data/gramsum_mistakes.js';
 import { mountPractice } from './gramsum_practice.js';
-import { stepsHtml, dialsHtml, choiceHtml, judge } from './gramsum_tense.js';
+import { dialsHtml, choiceHtml, testHtml, judge } from './gramsum_tense.js';
 import { partsHtml, timeline } from './equation.js';
 import { unlockStep } from '../courseprogress.js';
 import { capitalize } from '../util.js';
 
-const WIDE = matchMedia('(min-width: 900px)');   // ennel szelesebb kepernyon a 12 igeido a nagy tablan epul fel
+const WIDE = matchMedia('(min-width: 900px)');   // ennel szelesebb kepernyon nagy tablan magyaraz a tanar
 const TN = { past: 'múlt', pres: 'jelen', will: 'jövő' };
 const Rich = (s) => esc(s).replace(/\{([^}]*)\}/g, '<em lang="en">$1</em>');
 
 export function viewGramsum(main, key) {
+    key = key?.replace(/^m-/, '');   // regi link: a "melyik mikor kell" resz kulon ful volt
     const { app, mine } = store.settingsNow(), user = store.currentUser();
     const on = (id) => featureOn(id, user, app, mine);
     // a tanar csak keresre szolal meg: talk = '' (csend) | 'one' (ezt az egyet) | 'part' (csak ezt a reszt, gyakorlassal) | 'all' (innen vegig)
@@ -36,8 +36,8 @@ export function viewGramsum(main, key) {
     main.innerHTML = `<div class="lp-page lp-gr gs">
         <h1>Nyelvtan röviden</h1>
         <p class="lp-gr-lead mb-0">Egyetlen mondat, egy-két csere. Koppints arra, amelyikben nem vagy biztos.</p>
-        <div class="gs-steps"></div>
-        <div class="gs-g"><div class="gs-st"></div><div class="gs-all"></div><div class="gs-parts" role="group" aria-label="Csak egy részt nézek meg"></div><div class="gs-c"></div><p class="gs-cap"></p><div class="gs-pr" hidden></div><div class="gs-l"><div class="gs-t" aria-live="polite"></div>${admin ? '<div class="gs-rec"></div>' : ''}</div>
+        <div class="gs-parts" role="group" aria-label="Csak egy részt nézek meg"></div>
+        <div class="gs-g"><div class="gs-st"></div><div class="gs-all"></div><div class="gs-c"></div><p class="gs-cap"></p><div class="gs-pr" hidden></div><div class="gs-l"><div class="gs-t" aria-live="polite"></div><div class="gs-x"></div>${admin ? '<div class="gs-rec"></div>' : ''}</div>
             <div class="gs-r"><div class="gs-now"></div><div class="gs-tb"></div></div></div></div>`;
     const $ = (s) => main.querySelector(s);
     const stage = $('.gs-st'), Focus = (s) => $(s)?.focus({ preventScroll: true });
@@ -48,13 +48,13 @@ export function viewGramsum(main, key) {
     const Open = (t) => {
         speaker?.stop();
         tb = t; walk = walkOf(t); i = 0; prev = null; talk = '';
-        big = t.id === 'ido' && WIDE.matches;
+        big = WIDE.matches; parts = partsOf(t, walk);
         main.querySelector('.gs').classList.toggle('big', big);
         teacher?.destroy(); stage.innerHTML = '';
-        teacher = big ? createTenseBoard(stage, walk) : createTeacher(stage, { title: t.board });
-        speaker = createSpeaker(teacher, walk.map(talkLine), { stepId: 'sum-' + t.id, caption: Caption });
+        teacher = big ? createTenseBoard(stage, { walk, parts, tenses: t.id === 'ido' }) : createTeacher(stage, { title: t.board });
+        speaker = createSpeaker(teacher, walk.map(w => talkLine(w, big)), { stepId: 'sum-' + t.id, caption: Caption });
         coach = createSpeaker(teacher, COACH_LINES, { stepId: 'sum-megallo', caption: Caption });
-        parts = partsOf(t, walk); results = new Map(); stops = 0;
+        results = new Map(); stops = 0;
     };
     const Links = (c) => {
         const eq = eqById(c.lesson), step = stepById(c.lesson), out = [];
@@ -73,10 +73,10 @@ export function viewGramsum(main, key) {
             : tb.list
             ? `<div class="eq-x gs-if" role="group" aria-label="Feltételes mondatok">${tb.list.map(r => `<span class="r">${esc(r.label)}<small>${esc(r.sub)}</small></span>${Btn(r.id, Cell(r.cell, true))}`).join('')}</div>`
             : `<div class="eq-x" role="group" aria-label="${esc(tb.label)}"><span class="h c"></span>${['past', 'pres', 'will'].map(t => `<span class="h"><b>${AXES.t.label(t)}</b>${TN[t]}</span>`).join('')}
-            ${tb.rows.map(r => `<span class="r">${esc(r.label)}</span>${Object.entries(r.cells).map(([t, c]) => Btn(`${tb.pre || ''}${r.id}-${t}`, Cell(c))).join('')}`).join('')}</div>`;
+            ${tb.rows.map(r => `<span class="r">${esc(r.label)}</span>${Object.entries(r.cells).map(([t, c]) => Btn(`${r.id}-${t}`, Cell(c))).join('')}`).join('')}</div>`;
         const note = tb.id === 'kulon' && on('course') ? 'Még több kivétel, helyes és hibás mondatokkal: <a href="#/course/eqk">Kivételek</a>.'
             : tb.id === 'ha' && on('gram') ? 'Ritkább társaik: <a href="#/gram/c0">0. típus</a> (ami mindig igaz) és <a href="#/gram/cmix">vegyes típus</a>.' : '';
-        $('.gs-tb').innerHTML = `<div class="gs-tabs" role="tablist">${TABLES.filter(t => !t.part).map(t => `<button type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === (tb.part || tb.id)}">${esc(t.label)}</button>`).join('')}</div>${grid}${note ? `<p class="gs-note">${note}</p>` : ''}`;
+        $('.gs-tb').innerHTML = `<div class="gs-tabs" role="tablist">${TABLES.map(t => `<button type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === tb.id}">${esc(t.label)}</button>`).join('')}</div>${grid}${note ? `<p class="gs-note">${note}</p>` : ''}`;
     };
     const PartOf = (k) => parts.find(p => k <= p.to);
     const Controls = () => {
@@ -90,16 +90,16 @@ export function viewGramsum(main, key) {
             <button type="button" class="btn btn-outline-secondary vo" data-act="one">${talk === 'one' ? stop : '<i class="fa-solid fa-volume-high me-2"></i>Mondd el'}</button>
             <button type="button" class="btn btn-link gs-up" data-act="table">Ugrás a táblázathoz</button>`;
     };
-    const Build = (c) => `<p>${Rich(c.swap)}</p>${c.irregular ? `<p class="gs-irr">${Rich(c.irregular.text)}</p>` : ''}<p>${Rich(c.when)}</p>${c.care ? `<p class="gs-irr">${Rich(c.care.text)}</p>` : ''}${dialsHtml(tb, walk[i].key)}
-        ${walk[i].end ? `<div class="gs-next"><p>${esc(NEXT)}</p><button type="button" class="btn btn-ink" data-act="begin">Kezdem az elején</button> <button type="button" class="btn btn-outline-secondary" data-act="choose">Magam választok</button></div>` : ''}`;
     const Draw = () => {
         const c = walk[i].cell;
         $('.gs-now').innerHTML = `${c.from ? `<p class="gs-from">Ebből: <b lang="en">${esc(c.from)}</b></p>` : ''}<div class="eq-line">${partsHtml(c.parts, tb.groups ? c.parts.map(p => (p.on ? { ...p, x: '' } : p)) : prev)}</div>
             <p class="eq-hu"><b>${esc(c.hu)}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button></p>${c.tl ? timeline(c.tl) : ''}`;
         $('.gs-t').innerHTML = `<h3>${esc(capitalize(c.name[0]))}</h3><p class="en" lang="en">${esc(c.name[1])}</p>
-            ${tb.id === 'ido' ? Build(c) : choiceHtml(c, i, Rich)}${Links(c)}${tb.id === 'mikor' && i === walk.length - 1 && on('gram') ? '<p class="gs-next">Átvetted mind a tizenkettőt! <a href="#/gram">Jöhet a gyakorlás</a></p>' : ''}`;
-        $('.gs-steps').innerHTML = tb.id === 'ido' || tb.part ? stepsHtml(tb.id) : '';
+            ${choiceHtml(c, Rich, tb.id === 'ido' ? dialsHtml(tb, walk[i].key) : '')}`;
+        $('.gs-x').innerHTML = testHtml(c, i) + Links(c);
         Table(); Controls();
+        const pressed = $('.gs-tb [data-key][aria-pressed="true"]'), column = $('.gs-tb');
+        if (column.scrollHeight > column.clientHeight) column.scrollTop = pressed.offsetTop - column.clientHeight / 2;
         setAiContext(`Nyelvtan röviden: ${c.name.join(', ')}`, talkLine(walk[i]).replace(/\[\[[^\]]*\]\]/g, '').replace(/[{}]/g, ''));
     };
     const Rec = () => {
@@ -114,11 +114,11 @@ export function viewGramsum(main, key) {
     // only: a diak csak ezt a reszt kerte, ezert a vegen nem megyunk magunktol tovabb
     const Stop = (part, only) => {
         run++; talk = '';
-        const last = part.to === walk.length - 1, Leave = (k, mode) => { Practice(false); Go(k, mode); Url(); ToStage(); };
+        const last = part.to === walk.length - 1, following = last && TABLES[TABLES.indexOf(tb) + 1], Leave = (k, mode) => { Practice(false); Go(k, mode); Url(); ToStage(); };
         Practice(true);
-        mountPractice($('.gs-pr'), { tb, entries: walk.slice(part.from, part.to + 1), results, last, only, rich: Rich, nameOf: (key) => capitalize(walk.find(w => w.key === key).cell.name[0]),
-            next: () => Leave(part.to + 1, 'all'),
-            done: () => { Leave(part.to); if (last && !only && tb.end) coach.play(2, 2, true); },
+        mountPractice($('.gs-pr'), { tb, entries: walk.slice(part.from, part.to + 1), results, last, only, following: following?.label, rich: Rich, nameOf: (key) => capitalize(walk.find(w => w.key === key).cell.name[0]),
+            next: () => { if (following) Open(following); Leave(following ? 0 : part.to + 1, 'all'); },
+            done: () => Leave(part.to),
             explain: (mistake) => { const at = STOP_LINES.length + mistakeNo(mistake); coach.play(at, at, true); },
             replay: () => Leave(part.from, only ? 'part' : 'all'),
             review: (key) => Leave(walk.findIndex(w => w.key === key), 'one') });
@@ -162,14 +162,12 @@ export function viewGramsum(main, key) {
         const act = b.dataset.act;
         if (b.classList.contains('eq-say')) { Halt(); say(sentence(walk[i].cell)); }
         else if (b.dataset.tab) { Open(TABLES.find(t => t.id === b.dataset.tab)); Go(0); Url(); Focus(`[data-tab="${tb.id}"]`); }
-        else if (b.dataset.part) Show((b.dataset.part === 'mikor' ? 'm-' : '') + walk[i].key.replace('m-', ''), `[data-part="${b.dataset.part}"]`);
         else if (b.dataset.test) judge(b);
         else if (b.dataset.key) {
             const box = b.closest('.gs-tb') ? '.gs-tb' : '.gs-t';
             Show(b.dataset.key, `${box} [data-key="${b.dataset.key}"]`);
             if (box === '.gs-tb') Up();
         }
-        else if (act === 'begin' || act === 'choose') { Show(act === 'begin' ? 'm-simple-pres' : 'm-' + walk[i].key, '.gs-tb [aria-pressed="true"]'); if (act === 'begin') Up(); else ToTable(); }
         else if (act === 'start') { Go(0, 'all'); Url(); if (big) ToStage(); else Up(); Focus('[data-act="all"]'); }
         else if (act === 'again' || b.dataset.only) {
             const mode = act && talk === 'all' ? 'all' : 'part';
@@ -182,7 +180,7 @@ export function viewGramsum(main, key) {
         else if (act === 'table') ToTable();
     });
     // ablakmeretezeskor a kis es a nagy tabla helyet cserel
-    const Resize = () => { if (!stage.isConnected) WIDE.removeEventListener('change', Resize); else if (tb.id === 'ido') { const k = i; Open(tb); Go(k); } };
+    const Resize = () => { if (!stage.isConnected) WIDE.removeEventListener('change', Resize); else { const k = i; Open(tb); Go(k); } };
     WIDE.addEventListener('change', Resize);
     Open(TABLES.find(t => walkOf(t).some(w => w.key === key)) || TABLES[0]);
     Go(Math.max(0, walk.findIndex(w => w.key === key)));

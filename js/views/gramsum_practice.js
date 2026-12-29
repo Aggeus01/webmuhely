@@ -5,11 +5,11 @@ import { logActivity } from '../activity.js';
 import { tasksOf } from '../data/gramsum_practice.js';
 import { MISTAKES } from '../data/gramsum_mistakes.js';
 
-// entries: a resz cellai; results: kulcs -> jol ment-e (a hivo orzi, megallokon at); last: ez volt az utolso resz; only: csak ezt az egy reszt kerte a diak;
+// entries: a resz cellai; results: kulcs -> jol ment-e (a hivo orzi, megallokon at); last: ez volt az utolso resz; following: a kovetkezo ful neve, ha van; only: csak ezt az egy reszt kerte a diak;
 // next(): johet a kovetkezo resz; done(): eleg ennyi; explain(hiba): a tanar mondja el, mi volt a baj (data/gramsum_mistakes.js); review(kulcs): ezt a cellat nezzuk meg ujra; replay(): az egesz reszt elolrol
-export function mountPractice(box, { tb, entries, results, nameOf, last, only, rich, done, next, review, explain, replay }) {
+export function mountPractice(box, { tb, entries, results, nameOf, last, only, following, rich, done, next, review, explain, replay }) {
     let tasks, n;
-    const Onward = last || only ? done : next;
+    const Onward = only || (last && !following) ? done : next;
     const Start = () => { tasks = tasksOf(tb, entries); n = 0; entries.forEach(e => results.delete(e.key)); Ask(); };
     const Frame = (body, buttons = '') => { box.innerHTML = `<div class="gs-ph"><h2>Most te jössz!</h2>${buttons}</div>${body}`; };
     const AGAIN = '<i class="fa-solid fa-rotate-left me-2"></i>Ezt a részt újra';
@@ -48,7 +48,7 @@ export function mountPractice(box, { tb, entries, results, nameOf, last, only, r
         Frame(`<p class="eq-ask"><b>${weak.length ? 'Jó, hogy megálltunk! Most már látszik, mit nézzünk meg újra.' : 'Ez szépen megy, mehetünk tovább!'}</b></p>
             ${good.length ? `<div class="gs-pl"><b>Ez már megy</b><ul>${good.map(k => `<li><i class="fa-solid fa-check"></i>${esc(nameOf(k))}</li>`).join('')}</ul></div>` : ''}
             ${weak.length ? `<div class="gs-pl"><b>Ez még nem megy szépen. Koppints rá, és elmondom újra!</b><div>${weak.map(k => `<button type="button" class="btn btn-outline-secondary" data-again="${k}">${esc(nameOf(k))}</button>`).join('')}</div></div>` : ''}
-            <div class="gs-go gs-even"><button type="button" class="btn gs-on" data-p="onward">${last || only ? 'Kész vagyok' : 'Folytassuk'}</button><button type="button" class="btn btn-outline-secondary" data-p="replay">${AGAIN}</button><button type="button" class="btn btn-outline-secondary" data-p="start">Még egyszer gyakorlom</button>${only && !last ? '<button type="button" class="btn btn-outline-secondary" data-p="next-part">Jöhet a következő rész</button>' : ''}</div>`);
+            <div class="gs-go gs-even"><button type="button" class="btn gs-on" data-p="onward">${Onward === done ? 'Kész vagyok' : following ? `Jöhet: ${esc(following)}` : 'Folytassuk'}</button><button type="button" class="btn btn-outline-secondary" data-p="replay">${AGAIN}</button><button type="button" class="btn btn-outline-secondary" data-p="start">Még egyszer gyakorlom</button>${only && (!last || following) ? `<button type="button" class="btn btn-outline-secondary" data-p="next-part">Jöhet${following ? `: ${esc(following)}` : ' a következő rész'}</button>` : ''}</div>`);
         box.querySelector('.gs-go button').focus({ preventScroll: true });
     }
     box.onclick = (ev) => {

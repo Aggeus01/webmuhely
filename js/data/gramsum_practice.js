@@ -8,7 +8,6 @@ import { randomItem, shuffle } from '../util.js';
 export const STOP_LINES = [
     '[[b:Most te jössz!]] Itt álljunk meg egy kicsit, és gyakoroljunk! Tipikus hiba, hogy azt hisszük, már értjük. Amikor valaki elmondja, minden könnyűnek tűnik. Aztán jön egy nehezebb feladat, és kiderül, hogy mégsem láttuk át annyira. Semmi baj, ebben is segítek! Megmutatom, mi megy már szépen, és mi nem még.',
     '[[b:Most te jössz!]] Álljunk meg megint, és próbáld ki! Most derül ki, mi megy már szépen.',
-    'Ennyi az egész: két csere. Most nézzük meg, melyik mikor kell!',
 ];
 export const COACH_LINES = [...STOP_LINES, ...MISTAKE_LINES];
 
@@ -51,19 +50,21 @@ function Build(entry, s, others) {
     for (const word of shuffle(others).flatMap(x => Words(x, frame[1]))) if (extra.length < 3 && !words.includes(word) && !extra.includes(word)) extra.push(word);
     return { kind: 'order', key: entry.key, ask: Ask(s), good: Framed(s, frame), before: frame[1], after: frame[2], words, tiles: shuffle([...words, ...extra]), mistake: (said) => mistakeOf(said, words, s), why: `${meaning(s)} A sorrend mindig ugyanaz: ki, segédigék, ige, a többi.` };
 }
+// a cella probamondata ket valasszal: itt a jelentes dont, nem a felepites
+const TestPick = ({ key, cell: c }) => ({ kind: 'pick', key, ask: c.test[0], good: c.test[1], why: c.why, options: shuffle([c.test[1], c.test[2]]), mistake: () => mistakeIn(c.test[2]) });
 function BuildTasks(entries) {
     const row = ROWS.indexOf(entries[0].key.split('-')[0]), mixed = shuffle(entries), last = randomItem(entries);
     const OtherTimes = (s) => TIMES.filter(t => t !== s.t).map(t => ({ ...s, t }));
     const OtherRows = (s) => shuffle(ROWS.slice(0, row)).slice(0, 2).map(a => ({ ...s, a }));   // csak amit mar vettunk
-    const [a, b, c] = mixed.map(e => Sentence(e.key)), hard = Sentence(last.key);
+    const [a, , c] = mixed.map(e => Sentence(e.key)), hard = Sentence(last.key);
     // a "holnap hatra megírják" mellett a sima will is elmegy, ezert ott csak az idok kozul kell valasztani
-    return [Pick(mixed[0], a, OtherTimes(a)), Pick(mixed[1], b, OtherTimes(b)), Pick(mixed[2], c, row && mixed[2].key !== 'perf-will' ? OtherRows(c) : OtherTimes(c)), Build(last, hard, [...OtherTimes(hard), ...OtherRows(hard)])];
+    return [Pick(mixed[0], a, OtherTimes(a)), TestPick(mixed[1]), Pick(mixed[2], c, row && mixed[2].key !== 'perf-will' ? OtherRows(c) : OtherTimes(c)), Build(last, hard, [...OtherTimes(hard), ...OtherRows(hard)])];
 }
 // ---------- a tobbi ful: a cellak probamondatai osszekeverve, a vegen egy egesz mondatot kell kirakni ----------
 const Split = (en) => en.replace(/[.!?]+$/, '').split(' ');
 const Single = (en) => !/[.!?] /.test(en) && Split(en).length <= MAX_WORDS && Split(en).length > 3;
 function CellTasks(entries) {
-    const picks = shuffle(entries).slice(0, MAX_PICKS).map(({ key, cell: c }) => ({ kind: 'pick', key, ask: c.test[0], good: c.test[1], why: c.why, options: shuffle([c.test[1], c.test[2]]), mistake: () => mistakeIn(c.test[2]) }));
+    const picks = shuffle(entries).slice(0, MAX_PICKS).map(TestPick);
     const [hard] = shuffle(entries.filter(e => Single(e.cell.yes[0])));
     if (!hard) return picks;
     const [good, ask] = hard.cell.yes, words = Split(good);
