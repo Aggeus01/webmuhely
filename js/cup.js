@@ -41,11 +41,17 @@ export function initCup() {
     window.addEventListener('hashchange', () => { round = null; fairEnd(); });
 }
 
+// egy szint ranglistaja (alapbol a sajat). Gepi iramdiktalo csak ott van, ahol 8-nal kevesebben jatszanak
+export function levelBoard(st, level = st.level) {
+    if (!st.by_level) return { board: st.board, bots: st.bots || [] };
+    return { board: st.board.filter(x => x.level === level), bots: (st.counts[level] || 0) < 8 ? st.bots : [] };
+}
 // a sajat es a kovetkezo hely tavolsaga; a gepi iramdiktalok is lehetnek "kovetkezok"
 export function chase(st) {
-    const me = st.board.find(x => x.me);
+    const mates = levelBoard(st);
+    const me = mates.board.find(x => x.me);
     const pts = me ? me.pts : 0;
-    const next = [...st.board, ...(st.bots || [])].filter(x => !x.me && x.pts >= pts).sort((a, b) => a.pts - b.pts)[0];
+    const next = [...mates.board, ...mates.bots].filter(x => !x.me && x.pts >= pts).sort((a, b) => a.pts - b.pts)[0];
     return { me, pts, next, gap: next ? next.pts - pts + 1 : 0 };
 }
 export function timeLeft(iso) {

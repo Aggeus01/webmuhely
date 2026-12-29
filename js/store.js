@@ -309,6 +309,13 @@ export async function progressSet(module_id, score) {
     await ProgressWrite(module_id, score);
     document.dispatchEvent(new CustomEvent('lp:progress', { detail: { module_id, score } }));
 }
+// pont nelkul: ujra foglalkozott vele, de a korabbi (szamito) eredmeny marad
+export async function progressTouch(module_id) {
+    const row = (await Select('progress', { user_id: me.id, module_id }))[0];
+    if (row) await ProgressWrite(module_id, row.score);
+}
+// pont nelkul: ugyanannak a beadasnak pontosabb eredmenye (pl. az AI kesobb ertekelte az irast)
+export const progressFix = (module_id, score) => ProgressWrite(module_id, score);
 async function ProgressWrite(module_id, score) {
     if (DEMO_MODE) {
         const db = DemoDb();
@@ -754,6 +761,14 @@ export async function forumCall(fn, args = {}) {
     if (error.code === 'P0001') throw new Error(error.message);
     throw new Error('Nem sikerült elérni a fórumot. Nézd meg, van-e internet, és próbáld újra.');
 }
+const NoFn = error => error.code === 'PGRST202' || /schema cache|does not exist/i.test(error.message || '');
+// a meccs indulasat es vegeredmenyet mindket jatekos bejelenti, a gyoztest a szerver mondja ki. null = a szerveren meg nincs ilyen fuggveny
+export async function duelReport(fn, args) {
+    if (DEMO_MODE) return false;
+    const { data, error } = await sb.rpc(fn, args);
+    if (error) { if (NoFn(error)) return null; throw error; }
+    return data;
+}
 export async function duelSave(row) {
     if (DEMO_MODE) { const db = DemoDb(); (db.duels = db.duels || []).push({ id: Uid(), user_id: me.id, created_at: Now(), ...row }); DemoSave(db); return; }
     const { error } = await sb.from('duel_results').insert({ user_id: me.id, ...row });
@@ -906,7 +921,9 @@ export async function examGrade(examId, answers, record = true) {
 // a szerver altal pontozott beadasok (tanar: a diakjaie). Ha a tabla meg nincs, ures lista.
 export async function examResults(userId) {
     if (DEMO_MODE || !me) return [];
-    const { data, error } = await sb.from('exam_results').select('exam_id, score, created_at').eq('user_id', userId || me.id).order('created_at');
+    const Get = cols => sb.from('exam_results').select(cols).eq('user_id', userId || me.id).order('created_at');
+    let { data, error } = await Get('exam_id, score, created_at, counted, seen');
+    if (error) ({ data, error } = await Get('exam_id, score, created_at'));   // a szerver meg a regi (counted nelkuli) tablat hasznalja
     return error ? [] : data;
 }
 
