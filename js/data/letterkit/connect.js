@@ -63,15 +63,30 @@ export const LETTER_LINKS = {
         comp: ['add', 'Also,', 'A tengerpart után jön még egy jó dolog. Hozzáteszed.'],
         sup: ['close', 'All in all,', 'Egy mondatban összefoglalod, milyen volt.'],
         whydont: ['result', 'So', 'Ennyire jó volt, ezért ajánlod, hogy menjetek együtt.'] },
+    essay: {
+        told: ['contrast', 'However,', 'Te faluban laktál, neked mégis a városról meséltek jókat. Ez ellentét.'],
+        opinion: ['close', 'To sum up,', 'Az érvek végén összefoglalod, mit gondolsz.'] },
+    article: {
+        forget: ['contrast', 'However,', 'Utáltál gyalogolni, aztán jött egy nap, amely mindent megváltoztatott. Ez ellentét.'],
+        worth: ['order', 'First of all,', 'Több tanácsod is lesz, és ez az első.'],
+        recommend: ['close', 'All in all,', 'Egy mondatban összefoglalod, kinek való.'] },
+    report: {
+        notice: ['contrast', 'However,', 'Azt mondták, nem népszerű, te mégis frissen festett falakat láttál. Ez ellentét.'],
+        imagine: ['result', 'Therefore,', 'Sor volt, és piszkosak voltak az asztalok. Ebből következik, hogy több ember kellene.'],
+        opinion: ['close', 'To sum up,', 'A végén összefoglalod, mit javasolsz.'] },
+    story: {
+        notice: ['order', 'After that,', 'Előbb elaludtál, utána nyitottad ki a táskát. Ez időrend.'],
+        tried: ['result', 'Therefore,', 'A telefon a megállóban maradt, ezért mentél volna vissza. Az egyikből jön a másik.'],
+        sup: ['close', 'All in all,', 'Egy mondatban összefoglalod, milyen éjszaka volt.'] },
 };
 // a levél sorai kötőszóval; upTo: eddig a kötőszóig
 export function linkedLines(typeId, lines, upTo = Infinity) {
     let n = 0;
-    return lines.map(([id, en, hu]) => {
+    return lines.map(([id, en, hu, ...head]) => {
         const link = LETTER_LINKS[typeId][id];
-        if (!link || n++ >= upTo) return [id, en, hu];
+        if (!link || n++ >= upTo) return [id, en, hu, ...head];
         const text = /^I\b/.test(en) ? en : en.replace(/^(\[?)(\w)/, (_, b, c) => b + c.toLowerCase());
-        return [id, `[${link[1]}] ${text}`, hu];
+        return [id, `[${link[1]}] ${text}`, hu, ...head];
     });
 }
 

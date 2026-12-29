@@ -9,7 +9,7 @@ import { logActivity } from '../activity.js';
 import { WRUBRIC } from '../data/rubrics.js';
 import { SENTENCES, SENTENCE_GROUPS, sentenceById } from '../data/letterkit/sentences.js';
 import { EXTRAS, EXTRA_GROUPS } from '../data/letterkit/extras.js';
-import { LETTER_TYPES, WHO, letterType, otherExamples, typeAs } from '../data/letterkit/letters.js';
+import { LETTER_TYPES, WHO, isLetter, letterType, otherExamples, typeAs } from '../data/letterkit/letters.js';
 import { WALKS } from '../data/letterkit/walks.js';
 import { ENOUGH, markStep, stepDone, writtenCount } from '../letterkitprogress.js';
 import { INTRO } from '../data/letterkit/talk.js';
@@ -25,7 +25,7 @@ import { talkStep, findStep, buildStep, writeStep, swapStep, textStep, examStep 
 
 const STEPS = [
     ['talk', 'Magyarázat', talkStep], ['find', 'Megfejtem', findStep], ['build', 'Összerakom', buildStep], ['link', 'Összekötöm', linkStep], ['write', 'Leírom', writeStep],
-    ['swap', 'Kicserélem', swapStep], ['text', 'Rövid szövegek', textStep], ['exam', 'Vizsgalevél', examStep],
+    ['swap', 'Kicserélem', swapStep], ['text', 'Rövid szövegek', textStep], ['exam', 'Vizsgafeladat', examStep],
 ];
 
 export function viewLetterkit(main, id, step) {
@@ -35,12 +35,12 @@ export function viewLetterkit(main, id, step) {
 }
 
 // ---------- nyitóoldal ----------
-const TABS = [['', 'Így írunk levelet', Method], ['decode', 'Feladat megfejtése', mountDecode], ['types', 'Levélfajták', TypeBoard], ['hello', 'Megszólítás', mountAddress], ['link', 'Összekötés', mountConnect], ['sentences', `Az ${SENTENCES.length + EXTRAS.length} mondat`, SentenceList], ['why', 'Miért így tanuljuk?', Why]];
+const TABS = [['', 'Így írunk levelet', Method], ['decode', 'Feladat megfejtése', mountDecode], ['types', 'Fajták', TypeBoard], ['hello', 'Megszólítás', mountAddress], ['link', 'Összekötés', mountConnect], ['sentences', `Az ${SENTENCES.length + EXTRAS.length} mondat`, SentenceList], ['why', 'Miért így tanuljuk?', Why]];
 function Overview(main, tab) {
     setAiContext('Levélírás vázzal: alapmondatok és színesítők, amelyekben csak a szavakat cseréljük');
     main.innerHTML = `<div class="lp-page lk">
         <h1>Levélírás: előbb megfejtem, aztán megírom</h1>
-        <p class="lk-lead">Az első feladat mindig az, hogy a szövegből kitaláld, milyen levél kell. A levélhez utána már csak a színes szavakat cseréled.</p>
+        <p class="lk-lead">Az első feladat mindig az, hogy a szövegből kitaláld, milyen levél vagy más szöveg kell. Utána már csak a színes szavakat cseréled.</p>
         <div class="lk-chips" role="group" aria-label="Mit nézek">${TABS.map(([id, name]) => `<a href="#/letterkit${id && '/' + id}" ${id === tab ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</div>
         <div class="lk-body"></div></div>`;
     const now = main.querySelector('[aria-current=page]');     // telefonon a fülek sora oldalra görgethető
@@ -63,11 +63,12 @@ function TypeBoard(box) {
         const shown = typeAs(type, whoNow), who = WHO[shown.who];
         box.innerHTML = `<div class="lk-two"><div>
             <h2>Ha ez a helyzet…</h2>
-            <h3>Hivatalos levél</h3>${TypeButtons(LETTER_TYPES.filter(t => t.who !== 'friend'), type)}
+            <h3>Hivatalos levél</h3>${TypeButtons(LETTER_TYPES.filter(t => isLetter(t) && t.who !== 'friend'), type)}
             <h3>Baráti levél</h3>${TypeButtons(LETTER_TYPES.filter(t => t.who === 'friend'), type)}
+            <h3>Más szöveg a vizsgán</h3>${TypeButtons(LETTER_TYPES.filter(t => !isLetter(t)), type)}
             <p class="lk-yes" data-quiet><b>Hangnem: ${esc(who.label)}.</b> ${esc(who.why)}</p>
             <a class="btn btn-lp btn-lg" href="#/letterkit/${type.id}">Végigvesszük lépésről lépésre</a>
-        </div><div><h2>…akkor ez a levél</h2>${paperHtml(shown, type.lines, { tagOf: (id) => sentenceById(id).tag, choose: true })}</div></div>`;
+        </div><div><h2>…akkor ez a ${isLetter(type) ? 'levél' : 'szöveg'}</h2>${paperHtml(shown, type.lines, { tagOf: (id) => sentenceById(id).tag, choose: true })}</div></div>`;
     };
     box.addEventListener('click', (e) => {
         const w = e.target.closest('[data-who]'), b = e.target.closest('[data-t]');
@@ -115,7 +116,7 @@ function Walk(main, walk, step) {
     const type = letterType(walk.id), at = STEPS.findIndex(s => s[0] === step), goal = activeGoal(store.currentUser());
     setAiContext(`Levélírás vázzal: ${type.name}, ${STEPS[at][1]}`);
     main.innerHTML = `<div class="lp-page lk">
-        <div class="lk-top"><h1>${esc(type.name)}</h1><a href="#/letterkit/types">Másik levélfajta</a></div>
+        <div class="lk-top"><h1>${esc(type.name)}</h1><a href="#/letterkit/types">Másik fajta</a></div>
         <nav class="lk-steps" aria-label="Lépések">${STEPS.map(([id, name], i) => `<a href="#/letterkit/${walk.id}/${id}" ${i === at ? 'aria-current="step"' : ''} class="${stepDone(walk.id, id) ? 'ok' : ''}">${i + 1}. ${name}</a>`).join('')}</nav>
         <div class="lk-two${step === 'talk' ? ' lk-talk' : ''}"><div class="lk-box"></div><div class="lk-side"></div></div></div>`;
     const now = main.querySelector('[aria-current=step]');     // telefonon a lépések sora oldalra görgethető
