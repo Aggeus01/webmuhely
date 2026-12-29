@@ -59,3 +59,20 @@ body.vanful #lp_job_chip{bottom:84px!important}
 .lp-mo .lp-intro-pic { flex: none; width: 118px; box-shadow: none; }
 .lp-mo .lp-intro-play { left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; font-size: 14px; padding-left: 3px; }
 .lp-mo,.lp-mo:hover{color:#fff!important;text-decoration:none!important}
+
+/* Nyelvtan röviden elfordított telefonon: balra a nagy tábla teljes magasságban, jobbra a gombok */
+.fordit{display:block;margin-top:6px;font-size:15px;color:var(--halk)}
+@media(orientation:landscape) and (max-height:500px){
+.fordit{display:none}
+body:has(.gs.big) #fej{position:static;min-height:44px;padding-top:0;padding-bottom:0}
+.gs.big{display:block;max-width:none!important;padding:8px 12px 24px}.gs.big>.lp-gr-lead{display:none}
+.gs.big .gs-parts{display:none}
+.gs.big:not(.practising) .gs-g{display:grid;grid-template-columns:minmax(0,calc((100vh - 64px)*1.928)) minmax(150px,1fr);grid-template-rows:auto 1fr auto;gap:8px 12px;margin:0;align-items:start}
+.gs.big:not(.practising) .gs-st{grid-area:1/1/3/2;scroll-margin-top:6px}
+.gs.big .gs-all{grid-area:1/2;margin:0;display:flex;flex-direction:column;gap:6px}
+.gs.big .gs-c{grid-area:2/2;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.gs.big :is(.gs-all,.gs-c) .btn{min-height:44px;padding:4px 6px;font-size:14px;line-height:1.15}.gs.big .gs-c .vo{flex:1 0 100%}.gs.big .gs-c .gs-up{display:none}
+.gs.big .gs-cap{display:block;grid-area:3/1/4/3;margin:0;font-size:16px;text-align:center}
+.gs.big:not(.practising) :is(.gs-l,.gs-r){display:contents}.gs.big .gs-now{grid-area:4/1/5/3}.gs.big .gs-t{grid-area:5/1/6/3}.gs.big .gs-x{grid-area:6/1/7/3;margin:0}.gs.big .gs-tb{grid-area:7/1/8/3}.gs.big .gs-rec{grid-area:8/1/9/3}
+.gs.big.practising .gs-g{display:block}.gs.big.practising .gs-st{display:none}
+}

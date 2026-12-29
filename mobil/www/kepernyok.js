@@ -91,7 +91,7 @@ export function belepes(main) {
 
 // ---------- kezdő ----------
 const csempe = (t, cls) => `<a class="csempe ${cls}" data-t="${t.id}" href="#${t.href || '/t/' + t.id}"><img src="foto/${t.id}.webp" alt="" loading="lazy"><span><b>${t.name}</b><small>${t.sub}</small></span></a>`;
-const ALAK = { nyelvtan: 'magas', utazas: 'szeles', beszed: 'magas' };
+const ALAK = { nyelvtan: 'magas', utazas: 'szeles' };
 
 // a tanfolyam metróvonalként: minden megálló egy lecke, az első a módszer bemutatója
 function vonal(user, pct) {

@@ -10,3 +10,4 @@ android/local.properties
 android/kulcs.properties
 *.jks
 *.keystore
+gen-hang/
