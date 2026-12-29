@@ -98,7 +98,8 @@ sw.js                    net nélküli működés és értesítések
 | Szavak időzített ismétlése | `srs.js` |
 | Napi pontok, napi terv, a diák célja | `activity.js`, `goal.js` |
 | 5 perces kör | `quickround.js`, képernyője: `views/quick.js` |
-| Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `views/placement.js` |
+| Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
+| Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |
 | Csalás elleni szabályok | `fairplay.js`, `ownwords.js` |
 | Kiléptetés tétlenség után | `idle.js` |
 | Napi emlékeztető és a szövegei | `reminder.js`, `encourage.js`, `comeback.js` |

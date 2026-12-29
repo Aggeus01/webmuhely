@@ -277,9 +277,11 @@ function Past(g, T, Z) {
     const S = 20, XL = 112, XR = 328, ask = Write(g, 'Van most eredménye?', 220, 44, 42, { color: '#610313' }), un = Draw(g, 'M96 56 Q220 50 346 57', { color: PINK, w: 2.2 });
     const cols = El(g, 'g'), mid = Draw(cols, 'M220 72 L220 280', { color: SOFT, w: 1.6 });
     const yes = Write(cols, 'igen', XL, 92, 32, { color: MINT }), no = Write(cols, 'nem, elmúlt', XR, 92, 32, { color: PINK });
-    const Line = (parts, cx, y, size) => { const tl = parts.map(([w, r]) => Tile(cols, w, r, size)), x = Row(tl, cx, 6); return { set(t, at, hit) { tl.forEach((q, i) => { const k = pop(P(t, at - 0.2 + i * 0.22, 0.4)), b = i === 1 && hit ? Math.sin(P(t, hit, 0.7) * Math.PI) * 0.13 : 0; q.set({ x: x[i], y, s: 0.6 + 0.4 * k + b, o: k }); }); }, x }; };
-    const A = Line([['I', 'who'], ['have', 'aux'], ['cooked', 'verb']], XL, 122, S), B = Line([['I', 'who'], ['was', 'aux'], ['a child', 'rest']], XR, 122, S), C = Line([['I', 'who'], ['cooked', 'verb'], ['yesterday', 'rest']], XR, 206, 15.5);
-    const huA = Write(cols, 'Megfőztem.', XL, 168, 29), huB = Write(cols, 'Gyerek voltam.', XR, 168, 29), huC = Write(cols, 'Tegnap főztem.', XR, 250, 29);
+    const Line = (parts, cx, y, size) => { const tl = parts.map(([w, r]) => Tile(cols, w, r, size)), x = Row(tl, cx, 6); return { set(t, at, hit, hi = 1) { tl.forEach((q, i) => { const k = pop(P(t, at - 0.2 + i * 0.22, 0.4)), b = i === hi && hit ? Math.sin(P(t, hit, 0.7) * Math.PI) * 0.13 : 0; q.set({ x: x[i], y, s: 0.6 + 0.4 * k + b, o: k }); }); }, x }; };
+    const A = Line([['I', 'who'], ['have', 'aux'], ['cooked', 'verb']], XL, 122, S), B = Line([['I', 'who'], ['was', 'aux'], ['a child', 'rest']], XR, 122, S), C = Line([['I', 'who'], ['cooked', 'verb'], ['yesterday', 'rest']], XR, 224, 15.5);
+    const huA = Write(cols, 'Megfőztem.', XL, 168, 29), huB = Write(cols, 'Gyerek voltam.', XR, 162, 27), huC = Write(cols, 'Tegnap főztem.', XR, 264, 27);
+    // a masik ok a sima multra: kimondtuk, mikor volt
+    const when = Write(cols, 'vagy megmondom, mikor', XR, 200, 26, { color: PINK });
     // gozolgo tanyer: ez az eredmeny
     const dish = El(cols, 'g', { transform: 'translate(62 192)' }), plate = Draw(dish, 'M4 34 L96 34 Q90 58 66 60 L34 60 Q10 58 4 34 Z M36 66 L64 66', { w: 2.8 }), food = Draw(dish, 'M16 33 Q24 18 36 26 Q46 12 58 24 Q72 16 84 33', { color: GOLD, w: 3 });
     const steam = [34, 50, 66].map(x => El(dish, 'path', { d: `M${x} 14 q-5 -6 0 -11 q5 -5 0 -10`, fill: 'none', stroke: SOFT, 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0 }));
@@ -293,7 +295,7 @@ function Past(g, T, Z) {
             Set(cols, 'opacity', co.toFixed(2));
             ask.set(io(P(t, q, 1.3)), 1); un.set(io(P(t, q + 1.2, 0.6)));
             mid.set(io(P(t, a - 0.6, 0.6))); yes.set(io(P(t, T('h2', 2), 0.5))); no.set(io(P(t, T('h3', 2), 0.7)));
-            A.set(t, a, T('h2', 3)); B.set(t, b, T('h3', 3)); C.set(t, c);
+            A.set(t, a, T('h2', 3)); B.set(t, b, T('h3', 3)); C.set(t, c, T('h4', 4) + 0.2, 2); when.set(io(P(t, T('h4', 4), 1.1)));
             huA.set(io(P(t, T('h2', 1), 0.6))); huB.set(io(P(t, T('h3', 1), 0.7))); huC.set(io(P(t, T('h4', 1), 0.7)));
             const d = T('h2', 1) + 0.5, on = P(t, d + 0.8, 0.5);
             plate.set(io(P(t, d, 0.7))); food.set(io(P(t, d + 0.4, 0.7))); here.set(io(P(t, d + 0.5, 0.8)));
@@ -301,7 +303,7 @@ function Past(g, T, Z) {
             rule.set(io(P(t, z + 0.6, 1.4))); strike.set(io(P(t, us - 0.3, 0.5)));
             ours.set(io(P(t, us + 0.5, 0.9))); ar.set(io(P(t, us + 1.4, 0.5))); eng.set(io(P(t, us + 1.8, 0.8)));
         },
-        acts: [[q, Z('h1', 1), 330, 60, 'stick'], [a - 0.2, Z('h2', 0), A.x[1], 142, 'stick'], [T('h2', 2), Z('h2', 3), 150, 226, 'stick'], [b - 0.2, Z('h3', 0), B.x[1], 142, 'stick'], [c - 0.2, Z('h4', 1), 400, 240, 'stick'], [us + 0.4, us + 2, 330, 190, 'stick'], [end + 0.8, Z('h5', 2), 330, 60, 'stick']],
+        acts: [[q, Z('h1', 1), 330, 60, 'stick'], [a - 0.2, Z('h2', 0), A.x[1], 142, 'stick'], [T('h2', 2), Z('h2', 3), 150, 226, 'stick'], [b - 0.2, Z('h3', 0), B.x[1], 142, 'stick'], [c - 0.2, Z('h4', 1), 400, 250, 'stick'], [T('h4', 4) - 0.1, Z('h4', 4), 410, 206, 'stick'], [us + 0.4, us + 2, 330, 190, 'stick'], [end + 0.8, Z('h5', 2), 330, 60, 'stick']],
     };
 }
 

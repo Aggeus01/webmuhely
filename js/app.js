@@ -107,6 +107,7 @@ const ROUTES = [
     { re: /^\/plus$/, view: viewPlus },
     { re: /^\/oral$/, view: viewOral },
     { re: /^\/predict$/, view: viewPredict },
+    { re: /^\/which$/, view: async (main) => (await import('./views/examfit.js')).viewExamFit(main) },
     { re: /^\/errors(?:\/(drill))?$/, view: viewErrors },
     { re: /^\/mirror(?:\/(hunglish))?$/, view: viewMirror },
     { re: /^\/pron(?:\/([\w-]+))?$/, view: viewPron },
