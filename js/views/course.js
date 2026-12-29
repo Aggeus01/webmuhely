@@ -16,6 +16,7 @@ import { boardKeyOf } from '../data/gramsum.js';
 import { makeOne } from '../data/gramgen.js';
 import { STEPS, COURSE_LEVELS, stepById, TEST_N, TEST_PASS, REVIEW_N, MIN_ACC, REVIEW_DAYS } from '../data/course.js';
 import { shuffle } from '../util.js';
+import { makeFresh } from '../freshtasks.js';
 import { loadProgress, mergeFromServer, reviewDue, pctOf, isOpen, levelRank, stepState, stagesOf, ruleParts, stageDone, saveProgress, accuracy, addPoint, addAnswer, syncStep, today, addDays } from '../courseprogress.js';
 
 const boardOn = (user) => { const { app, mine } = store.settingsNow(); return featureOn('gramsum', user, app, mine); };
@@ -91,14 +92,15 @@ async function viewStep(main, id) {
         if (!pool.length) pool = shuffle((m?.exercises || []).map(e => ({ ...e })));
         return pool.pop();
     };
+    const Fresh = (make) => makeFresh(make, e => `${e.q}|${e.a}`);   // ugyanaz a mondat ne jojjon vissza
     const NewEx = () => {
         if (mode !== 'stage' || cur === 'mixed') {
             if (!step.topics) return Pool();
             const useEarlier = earlier.length && Math.random() < (mode === 'stage' ? 0.3 : 0.15);
-            return makeOne(useEarlier ? earlier : step.topics, null);
+            return Fresh(() => makeOne(useEarlier ? earlier : step.topics, null));
         }
         if (cur === 'lesson') return Pool();
-        return makeOne(step.topics, cur);
+        return Fresh(() => makeOne(step.topics, cur));
     };
 
     main.innerHTML = `<div class="lp-page" style="max-width:760px">

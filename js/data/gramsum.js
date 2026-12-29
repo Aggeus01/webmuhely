@@ -11,7 +11,12 @@
 // lesson: a reszletes lecke lepese (data/course.js), gram: a szabad gyakorlas temaja (data/gramgen.js), to: mas gyakorlo oldal [cim, felirat, funkcio]
 import { tenseName } from './equation.js';
 import { threeLine } from './gramsum_three.js';
+import { deriveLine, placeLine } from './gramsum_be.js';
 import { englishName } from './gramsum_names.js';
+import { movesLine } from './gramsum_moves.js';
+import { SPAN, SPAN_CARE, drawSpan } from './gramsum_span.js';
+import { withNotes } from './gramsum_notes.js';
+import { SIGNS, signLine } from './gramsum_signs.js';
 import { Act, Be, FromEq, Own } from './gramsum_cells.js';
 import { BUILD_GROUPS } from './gramsum_build.js';
 import { pairGroups } from './gramsum_pairs.js';
@@ -26,28 +31,31 @@ const TENSE = {
     simple: {
         pres: { lesson: 'ps', gram: 'ps', swap: 'Innen indulunk. Csak én vagyok, és az ige: {I cook.}' },
         past: { lesson: 'past', gram: 'past', swap: 'Egyetlen dolgot teszek hozzá, a végére: {cook, cooked.} Az -ed teszi múlttá.',
-            irregular: { board: 'go → *went*', text: 'Vigyázz, a rendhagyó igék nem kapnak -ed végződést! Saját alakjuk van: {go} helyett {went}. Ezeket külön kell megtanulni.' } },
-        will: { lesson: 'future', gram: 'will', swap: 'Az ige elé odateszem: {will}. Az ige nem változik.' },
+            irregular: { board: 'go → *went*', text: 'Vigyázz, a rendhagyó igék nem kapnak -ed végződést! Saját alakjuk van: {go} helyett {went}. Erre nincs olyan szabály, amiből kitalálhatnád, ezeket külön kell megtanulni.' } },
+        will: { lesson: 'future', gram: 'will', swap: 'Az ige elé odateszem: {will}. Ez már megmutatta, hogy a dolog előttem van. Az igének nem kell még egyszer mutatnia, ezért szótári alakban marad.' },
     },
     cont: {
-        pres: { lesson: 'pc', gram: 'pc', swap: 'Most két dolgot adok hozzá: az ige elé {am}, a végére -ing.' },
+        pres: { lesson: 'pc', gram: 'pc', swap: 'Most két dolgot adok hozzá: az ige elé {am}, a végére -ing.',
+            form: { chain: true, board: 'be → *-ing*', text: 'Miért kell az {am?} Az -ing azt mondja, miben vagyok éppen benne: a főzésben. Hogy valamiben vagyok, ahhoz kell a létige, vagyis a {be.} Ez csak kapaszkodó, de jól működik. Röviden: {be} és -ing.' } },
         past: { lesson: 'pastc', gram: 'pastc', swap: 'Látod, csak egy szót cserélek: {am} helyett {was}.' },
         will: { lesson: 'future2', gram: 'futc', swap: 'Megint csak ugyanazt cserélem: {will be}.',
-            form: { board: 'am, is, are, was, were → *be*', text: 'Miért pont {be}? Mert az {am, is, are, was, were} mind ugyanaz az ige, a létige. A szótárban úgy áll, hogy {be}. A {will} után pedig mindig szótári alak jön. Ezért {will be cooking}, és nem {will am cooking}.' } },
+            form: { chain: true, board: 'will → *be* → *-ing*', text: 'Itt már két segítő szó áll egymás után. Innentől minden mondat egy lánc, és mindegyik szónak megvan a dolga. A {will} már megmutatta, hogy ez a jövő, a következő szónak ezt nem kell újra mutatnia. Ezért utána szótári alak jön, és az {am, is, are} szótári alakja {be.} A {be} pedig azért kell, mert akkor is benne leszek valamiben: {cooking.}' } },
     },
     perf: {
-        pres: { lesson: 'pp', gram: 'pp', swap: 'Az ige elé {have} kerül, a végére -ed. Együtt azt mondják: kész van.',
-            irregular: { board: 'go → *gone*', text: 'A rendhagyó igéknél nem -ed kell, hanem a harmadik alak: {go, went, gone.} {She has gone home.} Már hazament.' } },
+        pres: { lesson: 'pp', gram: 'pp', swap: 'Az ige elé {have} kerül. A {have} azt jelenti: megvan nekem. A harmadik alak, a {cooked} pedig azt: megfőzve. Együtt: megvan, megfőzve, vagyis kész.',
+            irregular: { board: 'go → *gone*', text: 'A rendhagyó igéknél nem -ed kell, hanem a harmadik alak: {go, went, gone.} {She has gone home.} Már hazament.' },
+            care: { board: 'today + *have*', text: 'A {today} viszont még tart, ezért az megfér a {have} mellett: {I have cooked today.} Ma főztem.' } },
         past: { lesson: 'pastp', gram: 'pastp', swap: 'Egyetlen csere: {have} helyett {had}.' },
         will: { lesson: 'future2', gram: 'futp', swap: 'A {have} elé odateszem: {will}.',
-            care: { board: 'have dinner → vacsorázik', text: 'Figyelj, a {will have} után az számít, mi jön! {I will have cooked by six.} Hatra kész leszek a főzéssel. {I will have dinner.} Ez viszont csak annyi, hogy vacsorázni fogok. Ha nincs határidő, elég ez: {I will cook.} A {will} után pedig mindig {have} áll, akkor is, ha ő csinálja: {She will have cooked.}' } },
+            form: { chain: true, board: 'will → *have* → *3. alak*', text: 'Nézd a láncot! A {will} már megmutatta, hogy ez a jövő, ezért a {have} szótári alakban marad. A {have} azt mondja, hogy meglesz, a {cooked} pedig azt, hogy megfőzve.' },
+            care: { board: 'have dinner → vacsorázik', text: 'Figyelj, a {will have} után az számít, mi jön! {I will have cooked by six.} Hatra kész leszek a főzéssel. {I will have dinner.} Ez viszont csak annyi, hogy vacsorázni fogok. Ha nincs határidő, elég ez: {I will cook.} És akkor is {have} marad, ha ő csinálja, mert a {will} után szótári alak jön: {She will have cooked by six.}' } },
     },
     pc: {
         pres: { lesson: 'ppc', gram: 'ppc', swap: 'Most összeadom a két előzőt: {have been}, és utána {cooking}.',
-            form: { board: 'have + am, is, are → *been*', text: 'Miért pont {been}? A zajló részhez itt is kell a létige, a {be}. A {have} után viszont mindig a harmadik alak jön, és a {be} harmadik alakja {been}.' } },
+            form: { chain: true, board: 'have → *been* → *-ing*', text: 'Miért pont {been?} Két dolgot mondok egyszerre. A {have} azt mondja, hogy ebből már megvan valamennyi. A {be} azt, hogy benne vagyok. A {have} után harmadik alak jön, és a {be} harmadik alakja {been.} Utána az, amiben benne vagyok: {cooking.}' } },
         past: { lesson: 'eq6', gram: '', swap: 'Egy csere: {have} helyett {had}.' },
         will: { lesson: 'eq6', gram: '', swap: 'Elé kerül a {will}, és kész a leghosszabb.',
-            form: { board: 'will → have → been → -ing', text: 'Mindig az előző szó dönti el a következőt. A {will} után szótári alak: {have}. A {have} után harmadik alak: {been}. A {been} után -ing: {cooking}.' } },
+            form: { chain: true, board: 'will → *have* → *been* → *-ing*', text: 'Hosszú, de minden darabjának megvan a dolga. A {will} mutatja a jövőt, ezért utána szótári alak jön: {have.} A {have} mondja, hogy addigra már megvan belőle valamennyi, ezért utána harmadik alak jön: {been.} A {be} pedig azt, hogy még benne vagyok: {cooking.}' } },
     },
 };
 // ugyanaz a tortenet az idovonalon: [mikor, mi tortent]. at: a megjelolt idopont, from: ami elotte volt
@@ -64,7 +72,7 @@ const GO = (x, cap) => ['V', x, cap, 1], HOME = ['R', 'home', 'hova'], KNOW = (x
 export const VERBS_PAGE = ['#/verbs', 'Rendhagyó igék', 'verbs'];
 const OTHER = {
     going: {
-        pres: { ...Own([W, ['F', 'am', 'most', 1], ['B', 'going to', 'készülök'], V, R], 'Vacsorát fogok főzni, már eldöntöttem.', Act('simple', 'will')), name: ['going to, terv', 'be going to'], lesson: 'future', gram: 'going', swap: 'Az ige elé odateszem: {am going to}. Utána az ige alapalakja jön.',
+        pres: { ...Own([W, ['F', 'am', 'most', 1], ['B', 'going to', 'készülök'], V, R], 'Vacsorát fogok főzni, már eldöntöttem.', Act('simple', 'will')), name: ['going to, terv', 'be going to'], lesson: 'future', gram: 'going', swap: 'Az ige elé odateszem: {am going to}. Ez már megmutatta, hogy előttem van, ezért utána szótári alak jön.',
             ask: 'Már előre elterveztem?',
             yes: ['I’m going to cook tonight, I’ve bought everything.', 'Ma este főzni fogok, már mindent megvettem.'],
             no: ['simple-will', 'nem, most jut eszembe', 'I’ll cook tonight.', 'Jó, akkor ma este én főzök.'],
@@ -108,7 +116,7 @@ const OTHER = {
             ask: 'Ez állapot, amit nem lehet éppen csinálni?',
             yes: ['I want a coffee.', 'Kérek egy kávét.'],
             no: ['cont-pres', 'nem, ezt éppen csinálom', 'I’m drinking a coffee.', 'Éppen kávét iszom.'],
-            why: 'Amit tudok, szeretek vagy akarok, az bennem van. Nem cselekvés, aminek a közepén tartok, ezért nem kap se {be} szót, se -ing végződést. Ilyen még: {like, need, understand.}',
+            why: 'Amit tudok, szeretek vagy akarok, az bennem van. Nem cselekvés, aminek a közepén tartok, ezért nem kap se {be} szót, se -ing végződést. Ilyen még: {like, need, understand.} Egy kérdés dönt: ez csak így van, vagy most történik? {I have a car.} Van egy autóm, ez csak így van. {I’m having dinner.} Éppen vacsorázom, ez most történik.',
             test: ['Most már értem!', 'Now I understand!', 'Now I am understanding!'] },
         past: { ...Own([W, KNOW('knew', 'nincs -ing'), ANS], 'Tudtam a választ.', Be('past')), name: ['állapot, múlt', 'knew, liked, wanted'], lesson: 'eqk', swap: 'Csak az igét cserélem: {know} helyett {knew}.',
             ask: 'Régen ilyen volt az állapot?',
@@ -140,7 +148,7 @@ const OTHER = {
             ask: 'Később leszek rá képes?',
             yes: ['Soon you’ll be able to speak English.', 'Hamarosan tudsz majd angolul beszélni.'],
             no: ['can-pres', 'nem, már most is megy', 'You can speak English.', 'Tudsz angolul beszélni.'],
-            why: 'A {will} és a {can} is segédige, kettő nem állhat egymás mellett. Ezért a {can} helyére a hosszabb párja lép: {be able to}.',
+            why: 'A {will} után szótári alak kell, a {can} szónak viszont olyan nincs. Ezért a helyére a hosszabb párja lép, annak már van: {be able to}.',
             test: ['Jövőre már tudni fogok vezetni.', 'I’ll be able to drive next year.', 'I’ll can drive next year.'] },
     },
     must: {
@@ -160,7 +168,7 @@ const OTHER = {
             ask: 'Később lesz kötelező?',
             yes: ['You’ll have to pay a deposit.', 'Foglalót kell majd fizetned.'],
             no: ['must-pres', 'nem, már most kell', 'You have to pay now.', 'Most kell fizetned.'],
-            why: 'A {must} nem állhat a {will} mellett, mert két segédige nem fér meg egymás mellett. Itt is a {have to} segít ki.',
+            why: 'A {will} után szótári alak kell, a {must} szónak viszont olyan nincs. Ezért itt is a {have to} segít ki.',
             test: ['Holnap várnod kell majd.', 'You’ll have to wait tomorrow.', 'You’ll must wait tomorrow.'] },
     },
 };
@@ -219,15 +227,18 @@ export const sentence = (c) => c.parts.map(p => p.x).join(' ').replace(/ ’/g, 
 const BoardText = (c) => c.board || c.parts.filter(p => p.col !== 'R' || c.tl?.voice === 'caus' || c.to) // a targy csak ott kell, ahol az ige ele kerul
     .map(p => (p.on ? `*${p.x}*` : p.x)).join(' ').replace(/\* \*/g, ' ').replace(/ \*’/g, '*’');
 // a tanar sora: elobb mit cserelek, aztan a dontő kerdes ket aggal es a miert; ugyanaz, ami a lapon is olvashato.
-// big: a nagy tabla (js/tenseboard.js) maga tudja a mondatokat, oda csak jelek mennek: "#" a sor, "?" a kerdes, "+" es "-" a ket ag, "!" az angol nev
+// big: a nagy tabla (js/tenseboard.js) maga tudja a mondatokat, oda csak jelek mennek: "#" a sor, "?" a kerdes, "+" es "-" a ket ag, "!" az angol nev, "~" az idohatarozok, "^" a szenvedo levezetese, ">>" a lanc: melyik szo milyen alakot ker
 export function talkLine(entry, big = false) {
     const { cell: c, first } = entry, name = englishName(entry);
     const naming = name ? ` [[b:${big ? '!' + name : `*${name}*`}]] Angolul így hívják: {${name}.}` : '';
+    const sign = SIGNS[entry.key], signs = sign ? ` [[b:${big ? '~' : ''}${sign.words.join(', ')}]] ${signLine(sign)}` : '';
     const [row, t] = c.no[0].split('-'), other = c.use && (row === 'going' ? OTHER.going.pres : FromEq(Act(row, t)));   // a 12 igeidonel a kis tablara a masik alak is felkerul
     const board = big ? '[[b:#]]' : `${first || c.care ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${BoardText(c)}]]`;
-    const note = c.irregular || c.form, aside = note ? ` [[b:${note.board}]] ${note.text}` : '', use = c.use ? ` {${sentence(c)}} ${c.hu}${aside} ${c.use}` : '';
-    const care = c.care ? ` [[clr]][[b:${c.care.board}]] ${c.care.text}` : '', Mark = (big_, small) => (big ? `[[b:${big_}]]` : small);
-    return `${board}${c.swap}${use} ${Mark('?', other ? `[[b:${BoardText(other)}]]` : '')}${c.ask} ${Mark('+', '')}Ha igen: {${c.yes[0]}} ${c.yes[1]} ${Mark('-', '')}Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${c.why}${care}${naming}${c.three ? ' ' + threeLine(big) : ''}`;
+    const note = c.irregular || c.form, aside = note ? ` [[b:${big && note.chain ? '>>' : note.board}]] ${big ? withNotes(note.text, `${sentence(c)} ${note.board}`) : note.text}` : '', use = c.use ? ` {${sentence(c)}} ${c.hu}${aside} ${c.use}` : '';
+    const care = c.care ? ` [[clr]][[b:${c.care.board}]] ${big ? withNotes(c.care.text, c.care.board) : c.care.text}` : '', Mark = (big_, small) => (big ? `[[b:${big_}]]` : small);
+    // a nagy tablan minden kimondott angol pelda is megjelenik; a szabaly utani resz tiszta helyre ir
+    const rowText = sentence(c), Notes = (text, clean = '') => { const noted = big ? withNotes(text, rowText) : text; return noted === text ? text : clean + noted; };
+    return `${entry.key === 'pass-pres' ? placeLine(big) : ''}${board}${big && entry.key === 'sincef' ? drawSpan(c.swap) : Notes(c.swap)}${movesLine(entry.key, big)}${use}${deriveLine(entry.key, big, rowText)} ${Mark('?', other ? `[[b:${BoardText(other)}]]` : '')}${c.ask} ${Mark('+', '')}Ha igen: {${c.yes[0]}} ${c.yes[1]} ${Mark('-', '')}Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${Notes(c.why, '[[b:@]] ')}${care}${naming}${Notes(signs, ' [[b:@]]')}${entry.key === 'pc-pres' ? ` ${big ? '[[b:@]] ' : '[[clr]][[b:for + mennyi ideje]][[b:since + mikortól]] '}${big ? drawSpan(SPAN) : SPAN} ${Notes(SPAN_CARE, '[[b:@]] ')}` : ''}${c.three ? ' ' + threeLine(big) : ''}`;
 }
 
 // melyik cella magyarazza el a gyakorlo egy lepeset (data/course.js); '' = a nagy tablan meg nincs rola szo

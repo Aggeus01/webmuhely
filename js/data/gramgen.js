@@ -7,6 +7,7 @@ import { TOPICS2 as T2, TOPICS2_NAME as T2_NAME } from './gramgen2.js';
 import { TOPICS3, TOPICS3_NAME } from './gramgen3.js';
 import { TOPICS4, TOPICS4_NAME } from './gramgen4.js';
 import { capitalize, randomItem, shuffle } from '../util.js';
+import { makeFresh } from '../freshtasks.js';
 const TOPICS2 = { ...T2, ...TOPICS3, ...TOPICS4 }, TOPICS2_NAME = { ...T2_NAME, ...TOPICS3_NAME, ...TOPICS4_NAME };
 
 const Chance = (p) => Math.random() < p;
@@ -467,7 +468,7 @@ export function makeExercises(topic, n = 10) {
     for (let k = 0; out.length < n && k < n * 20; k++) {
         const t = topics[out.length % topics.length];
         let ex;
-        try { ex = One(t); } catch (e) { continue; }
+        try { ex = makeFresh(() => One(t), e => `${e.q}|${e.a}`, 12); } catch (e) { continue; }
         if (!ex || seen.has(ex.q + '|' + ex.a)) continue;
         seen.add(ex.q + '|' + ex.a);
         out.push(ex);

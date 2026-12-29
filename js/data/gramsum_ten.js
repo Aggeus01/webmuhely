@@ -2,26 +2,26 @@
 // Rossz valasznal a tanar ujra elmondja a szabalyt. Amit a diak elrontott, abbol a kovetkezo korben tobb jon.
 import { randomItem, shuffle } from '../util.js';
 
-// szerkezet: name, cell: melyik cella magyarazza el, board es rule: amit a tanar felir es elmond, rivals: amivel ossze szoktak keverni
+// szerkezet: name, cell: melyik cella magyarazza el, when: mikor kellene, board es rule: amit a tanar felir es elmond, rivals: amivel ossze szoktak keverni
 // (a szenvedo es a muveltetes mellett nincs ott a sima mult, mert a was made es a had it cut is mult)
 export const KINDS = {
-    pres: { name: 'egyszerű jelen', cell: 'simple-pres', rivals: ['now', 'perf', 'pc'], board: 'sima ige', rule: 'Szokás, vagy mindig így van. Ilyenkor sima jelen idő kell: {I cook every day.}' },
-    now: { name: 'folyamatos jelen', cell: 'cont-pres', rivals: ['pres', 'pc', 'cont'], board: 'am, is, are + *-ing*', rule: 'Most éppen folyik. Ilyenkor {be} és -ing kell: {I am cooking.}' },
-    past: { name: 'egyszerű múlt', cell: 'simple-past', rivals: ['perf', 'cont', 'before'], board: 'cook + *-ed*', rule: 'Elmúlt, és kimondom, mikor volt. Ilyenkor sima múlt kell: {I cooked yesterday.}' },
-    cont: { name: 'folyamatos múlt', cell: 'cont-past', rivals: ['past', 'perf', 'before'], board: 'was, were + *-ing*', rule: 'A közepén jártam, amikor közbejött valami. Ilyenkor {was} és -ing kell: {I was cooking.}' },
-    perf: { name: 'befejezett jelen', cell: 'perf-pres', rivals: ['past', 'before', 'pres'], board: 'have + *3. alak*', rule: 'Most megvan, és nem mondok lezárult időt. Ilyenkor {have} és harmadik alak kell: {I have cooked.}' },
-    pc: { name: 'befejezett folyamatos jelen', cell: 'pc-pres', rivals: ['pres', 'now', 'past'], board: 'have been + *-ing*', rule: 'Régebben kezdődött, és még most is tart. Ilyenkor {have been} és -ing kell: {I have been cooking.}' },
-    before: { name: 'befejezett múlt', cell: 'perf-past', rivals: ['perf', 'cont', 'caus'], board: 'had + *3. alak*', rule: 'Már kész volt, mire valami más történt. Ilyenkor {had} és harmadik alak kell: {I had cooked.}' },
-    by: { name: 'befejezett jövő', cell: 'perf-will', rivals: ['perf', 'caus', 'if1'], board: 'will have + *3. alak*', rule: 'Egy határidőre kész lesz. Ilyenkor {will have} és harmadik alak kell: {I will have cooked by six.}' },
-    pass: { name: 'szenvedő', cell: 'pass-past', rivals: ['caus', 'pc', 'cont'], board: 'be + *3. alak*', rule: 'A dologgal csinálják, és nem az a fontos, ki teszi. Ilyenkor {be} és harmadik alak kell: {Dinner is cooked.}' },
-    caus: { name: 'műveltetés', cell: 'caus-past', rivals: ['pass', 'perf', 'before'], board: 'have + mit + *3. alak*', rule: 'Mással csináltatom. Ilyenkor a dolog középre kerül: {I have my hair cut.}' },
-    if1: { name: '1-es típusú feltételes', cell: 'if1', rivals: ['if2', 'if3'], board: 'If + jelen, *will*', rule: 'Tényleg megtörténhet. Az {if} után jelen idő áll, a másik felében {will}: {If it rains, I will stay at home.}' },
-    if2: { name: '2-es típusú feltételes', cell: 'if2', rivals: ['if1', 'if3'], board: 'If + múlt, *would*', rule: 'Csak elképzelem. Az {if} után múlt idejű alak áll, a másik felében {would}: {If I had time, I would help.}' },
-    if3: { name: '3-as típusú feltételes', cell: 'if3', rivals: ['if1', 'if2'], board: 'If + had, *would have*', rule: 'Elmúlt, és már nem lehet rajta változtatni. Az {if} után {had} áll, a másik felében {would have}: {If I had known, I would have come.}' },
+    pres: { name: 'egyszerű jelen', cell: 'simple-pres', when: 'ha ez szokás, vagy mindig így van', rivals: ['now', 'perf', 'pc'], board: 'sima ige', rule: 'Szokás, vagy mindig így van. Ilyenkor sima jelen idő kell: {I cook every day.}' },
+    now: { name: 'folyamatos jelen', cell: 'cont-pres', when: 'ha most éppen folyik', rivals: ['pres', 'pc', 'cont'], board: 'am, is, are + *-ing*', rule: 'Most éppen folyik. Ilyenkor {be} és -ing kell: {I am cooking.}' },
+    past: { name: 'egyszerű múlt', cell: 'simple-past', when: 'ha elmúlt, és azt is tudjuk, mikor', rivals: ['perf', 'cont', 'before'], board: 'cook + *-ed*', rule: 'Elmúlt, és kimondom, mikor volt. Ilyenkor sima múlt kell: {I cooked yesterday.}' },
+    cont: { name: 'folyamatos múlt', cell: 'cont-past', when: 'ha akkor éppen a közepén jártam', rivals: ['past', 'perf', 'before'], board: 'was, were + *-ing*', rule: 'A közepén jártam, amikor közbejött valami. Ilyenkor {was} és -ing kell: {I was cooking.}' },
+    perf: { name: 'befejezett jelen', cell: 'perf-pres', when: 'ha most megvan az eredménye', rivals: ['past', 'before', 'pres'], board: 'have + *3. alak*', rule: 'Most megvan, és nem mondok lezárult időt. Ilyenkor {have} és harmadik alak kell: {I have cooked.}' },
+    pc: { name: 'befejezett folyamatos jelen', cell: 'pc-pres', when: 'ha régebben kezdődött, és még most is tart', rivals: ['pres', 'now', 'past'], board: 'have been + *-ing*', rule: 'Régebben kezdődött, és még most is tart. Ilyenkor {have been} és -ing kell: {I have been cooking.}' },
+    before: { name: 'befejezett múlt', cell: 'perf-past', when: 'ha már kész volt, mire a múltban más történt', rivals: ['perf', 'cont', 'caus'], board: 'had + *3. alak*', rule: 'Már kész volt, mire valami más történt. Ilyenkor {had} és harmadik alak kell: {When Anna came home, I had cooked.}' },
+    by: { name: 'befejezett jövő', cell: 'perf-will', when: 'ha egy későbbi határidőre kész lesz', rivals: ['perf', 'caus', 'if1'], board: 'will have + *3. alak*', rule: 'Egy határidőre kész lesz. Ilyenkor {will have} és harmadik alak kell: {I will have cooked by six.}' },
+    pass: { name: 'szenvedő', cell: 'pass-past', when: 'ha a dologgal csinálják, és nem az a fontos, ki teszi', rivals: ['caus', 'pc', 'cont'], board: 'be + *3. alak*', rule: 'A dologgal csinálják, és azt mondom róla, milyen lett: megfőzött. Ahhoz kell a létige, vagyis {be} és harmadik alak: {Dinner is cooked.}' },
+    caus: { name: 'műveltetés', cell: 'caus-past', when: 'ha mással csináltatom', rivals: ['pass', 'perf', 'before'], board: 'have + mit + *3. alak*', rule: 'Mással csináltatom, vagyis elintézem, hogy a hajam levágott legyen. Ezért a dolog középre kerül: {I have my hair cut.}' },
+    if1: { name: '1-es típusú feltételes', cell: 'if1', when: 'ha ez tényleg megtörténhet', rivals: ['if2', 'if3'], board: 'If + jelen, *will*', rule: 'Tényleg megtörténhet. Az {if} után jelen idő áll, a másik felében {will}: {If it rains, I will stay at home.}' },
+    if2: { name: '2-es típusú feltételes', cell: 'if2', when: 'ha most csak elképzelem', rivals: ['if1', 'if3'], board: 'If + múlt, *would*', rule: 'Csak elképzelem. Az {if} után múlt idejű alak áll, a másik felében {would}: {If I had time, I would help.}' },
+    if3: { name: '3-as típusú feltételes', cell: 'if3', when: 'ha már elmúlt, és nem lehet rajta változtatni', rivals: ['if1', 'if2'], board: 'If + had, *would have*', rule: 'Elmúlt, és már nem lehet rajta változtatni. Az {if} után {had} áll, a másik felében {would have}: {If I had known, I would have come.}' },
 };
 export const kindName = (cell) => Object.values(KINDS).find(k => k.cell === cell)?.name;
-export const RULE_LINES = Object.values(KINDS).map(k => `[[clr]][[b:${k.board}]] ${k.rule}`);
-export const ruleNo = (kind) => Object.keys(KINDS).indexOf(kind);
+
+export const kindMistake = (good, chosen) => `kind-${good}-${chosen}`;   // a hiba neve (gramsum_mistakes.js)
 
 // szerkezet -> [magyar, angol]; a magyarbol egyertelmunek kell lennie, melyik kell a valaszthatok kozul
 export const BANK = {
@@ -41,6 +41,12 @@ export const BANK = {
 };
 
 // weak: { szerkezet: hanyszor ment rosszul }, seen: a mar latott magyar mondatok. Egy szerkezet egy korben legfeljebb haromszor jon elo.
+const question = (kind, hu, en) => ({ hu, en, kind, options: shuffle([kind, ...shuffle(KINDS[kind].rivals).slice(0, 2)]) });
+// hiba utan egy masik mondat ugyanabbol a szerkezetbol; asked: a korben mar szerepelt magyar mondatok
+export function anotherOf(kind, asked) {
+    const rest = BANK[kind].filter(([hu]) => hu !== asked.at(-1)), fresh = rest.filter(([hu]) => !asked.includes(hu));
+    return question(kind, ...randomItem(fresh.length ? fresh : rest));
+}
 export function pickTen(weak = {}, seen = []) {
     const chosen = [], count = {};
     const Fresh = (kind) => BANK[kind].filter(([hu]) => !chosen.some(c => c.hu === hu));
@@ -49,7 +55,7 @@ export function pickTen(weak = {}, seen = []) {
         const kind = randomItem(lot), fresh = Fresh(kind), unseen = fresh.filter(([hu]) => !seen.includes(hu));
         const [hu, en] = randomItem(unseen.length ? unseen : fresh);
         count[kind] = (count[kind] || 0) + 1;
-        chosen.push({ hu, en, kind, options: shuffle([kind, ...shuffle(KINDS[kind].rivals).slice(0, 2)]) });
+        chosen.push(question(kind, hu, en));
     }
     return shuffle(chosen);
 }

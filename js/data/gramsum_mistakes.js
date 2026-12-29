@@ -1,17 +1,30 @@
 // Tipikus hibak a Nyelvtan roviden gyakorlo megalloin: ha felismerheto, mit rontott el a diak, a tanar pont azt irja fel es mondja el.
-// Egy hiba: [amit a tablara ir, amit mond]. A {…} resz angol, magyar toldalek ne tapadjon hozza (ebbol keszul a hang is).
+// A tobbi ful hibai: gramsum_wrong.js. Egy hiba: [amit a tablara ir, amit mond]. A {…} resz angol, magyar toldalek ne tapadjon hozza (ebbol keszul a hang is).
 import { verbForms } from './equation.js';
+import { SIGNS } from './gramsum_signs.js';
+import { SWAPPED } from './gramsum_order.js';
+import { SPAN_MISTAKES } from './gramsum_span.js';
+import { withNotes } from './gramsum_notes.js';
+import { WRONG } from './gramsum_wrong.js';
+import { KINDS, kindMistake } from './gramsum_ten.js';
+import { TABLES, sentence, walkOf } from './gramsum.js';
+import { capitalize } from '../util.js';
+
+const CELLS = TABLES.flatMap(walkOf), KIND_IDS = Object.keys(KINDS);
+const The = (name) => (/^[aáeéiíoóöőuúüű]/i.test(name) ? 'Az ' : 'A ') + name;
+// a jo mondat, amit a diak a masik jelentese miatt valasztott rosszul
+const otherMeaning = ({ cell: c }) => ['', `Ez is helyes mondat, csak mást jelent: ${c.no[3]} Ide ez kell: {${c.yes[0]}}`];
+const wrongOrder = ({ cell: c }) => [`*${c.parts.map(p => p.x).join(' + ')}*`, `A szavak jók, csak a sorrend más. Nézd, így épül fel: {${sentence(c)}} Ugyanebben a sorrendben kell most is.`];
 
 export const MISTAKES = {
-    'will-have': ['will + *have*', 'A {will} után mindig szótári alak áll. Ezért {will have} a jó, akkor is, ha ő csinálja: {She will have.} A {has} és a {had} itt nem jó.'],
-    'will-be': ['will + *be*', 'A {will} után mindig szótári alak áll. Ezért {will be} a jó, és nem {am}, {is}, {are} vagy {was}.'],
-    'will-verb': ['will + *clean*', 'A {will} után mindig szótári alak áll: {will clean, will write.} Nem kerül a végére se -s, se -ed, se -ing.'],
+    'will-have': ['will + *have*', 'A {will} már megmutatta, hogy ez a jövő, ezért utána elég a szótári alak: {will have.} Akkor is, ha ő csinálja: {She will have.} A {has} és a {had} itt nem jó.'],
+    'will-be': ['will + *be*', 'A {will} már megmutatta, hogy ez a jövő, ezért utána elég a szótári alak. Az {am, is, are, was} szótári alakja {be:} {will be.}'],
+    'will-verb': ['will + *clean*', 'A {will} már megmutatta, hogy ez a jövő, az igének ezt nem kell újra mutatnia. Szótári alakban marad: {will clean, will write.}'],
     three: ['*was* -ing, *had*, -ed', 'Kérdezd meg: akkor hol tartott a dolog? Éppen folyt: {was cleaning.} Már kész volt: {had cleaned.} Csak utána történt: {cleaned.}'],
-    modal: ['would, should + *help*', 'Segédige után mindig szótári alak áll. Ugyanígy van a {will, would, can, could, may, might, must, should} után is.'],
-    'have-third': ['have + *cleaned, written*', 'A {have} után a harmadik alak kell: {cleaned, written.} A {had} után is.'],
-    'have-been': ['have + *been*', 'A {have} után a harmadik alak kell, és a {be} harmadik alakja {been}.'],
-    'be-ing': ['be + clean + *-ing*', 'Ha ott a {be}, az ige végére -ing kell: {cleaning, writing.}'],
-    'need-be': ['*be* + cleaning', 'Az -ing magában kevés. Elé kell a {be} is, például így: {We are cleaning.}'],
+    'have-third': ['have + *cleaned, written*', 'A {have} azt mondja, hogy megvan, a harmadik alak pedig azt, hogy elkészítve. Ezért kell ide {cleaned, written.} A {had} után is így van.'],
+    'have-been': ['have + *been*', 'A {have} után harmadik alak jön, mert azt mondom, hogy ebből már megvan valamennyi. A {be} harmadik alakja {been.}'],
+    'be-ing': ['be + clean + *-ing*', 'A {be} azt mondja, hogy benne vagyok valamiben. Hogy miben, azt az -ing mutatja: {cleaning, writing.}'],
+    'need-be': ['*be* + cleaning', 'Az -ing csak azt mondja, miben vagyok benne. Hogy benne vagyok, ahhoz kell a létige is: {We are cleaning.}'],
     order: ['ki + segédigék + ige', 'A szavak jók, csak a sorrend más. Előbb az, hogy ki, aztán a segédigék, aztán az ige, és a végén a többi.'],
     subject: ['*We* clean', 'Az angol mondat azzal kezdődik, hogy ki csinálja.'],
     'simple-pres': ['We *clean*', 'Ez szokás, minden szombaton így van. Ilyenkor sima ige kell, segédige nélkül.'],
@@ -26,8 +39,18 @@ export const MISTAKES = {
     'pc-pres': ['*have been* + cleaning', 'Két órája kezdődött, és még most is tart. Ehhez {have been} kell, és az ige végére -ing.'],
     'pc-past': ['*had been* + cleaning', 'Akkor már két órája tartott. Ehhez {had been} kell, és az ige végére -ing.'],
     'pc-will': ['*will have been* + cleaning', 'Akkor már két órája tartani fog. Ehhez {will have been} kell, és az ige végére -ing.'],
+    // az idohatarozos feladatok: when-<igeido>
+    ...Object.fromEntries(Object.entries(SIGNS).map(([key, { words, why }]) => [`when-${key}`, [`*${words.join(', ')}*`, why]])),
+    // a cellak feladatai: a tipikus hiba, a masik jelentes es a rossz sorrend
+    ...Object.fromEntries(Object.entries(WRONG).map(([key, line]) => [`wrong-${key}`, line])),
+    ...Object.fromEntries(CELLS.flatMap(w => [[`meaning-${w.key}`, otherMeaning(w)], [`order-${w.key}`, wrongOrder(w)]])),
+    ...SWAPPED,
+    ...SPAN_MISTAKES,
+    // Keveres: mas szerkezetet valasztott; elobb az, hogy a valasztott mikor kellene, aztan, hogy ide mi kell es miert
+    ...Object.fromEntries(KIND_IDS.flatMap(good => KIND_IDS.filter(k => k !== good).map(chosen => [kindMistake(good, chosen),
+        [KINDS[good].board, `${The(KINDS[chosen].name)} akkor kellene, ${KINDS[chosen].when}. Ide más kell: ${KINDS[good].name}. ${KINDS[good].rule}`]]))),
 };
-export const MISTAKE_LINES = Object.values(MISTAKES).map(([board, text]) => `[[clr]][[b:${board}]] ${text}`);
+export const MISTAKE_LINES = Object.values(MISTAKES).map(([board, text]) => `[[clr]]${board ? `[[b:${board}]] ` : ''}${withNotes(text, board)}`);
 export const mistakeNo = (id) => Object.keys(MISTAKES).indexOf(id);
 
 const HAVE = ['have', 'has', 'had'], BE = ['be', 'am', 'is', 'are', 'was', 'were', 'been'];
@@ -47,5 +70,3 @@ export function mistakeOf(words, right, s) {
     if (said[0] !== good[0]) return 'subject';
     return `${s.a}-${s.t}`;     // a szavak osszeillenek, csak masik igeido lett belole
 }
-// a tobbi ful rossz valaszai: segedige utan nem szotari alak
-export const mistakeIn = (sentence) => (/(\b(will|would|can|could|may|might|must|shall|should)|[’']ll) (has|had|brought|told|\w+ed)\b/.test(sentence) ? 'modal' : '');
