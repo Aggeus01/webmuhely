@@ -251,7 +251,7 @@ export async function en(main) {
         <div class="beall"><div>${ic('fa-bell')}<label for="emlek">Napi emlékeztető<small>ha aznap még nem tanultál</small></label><input type="time" id="mikor" value="${at || '18:00'}" aria-label="Mikor szóljon" ${at ? '' : 'hidden'}><input type="checkbox" role="switch" id="emlek" ${at ? 'checked' : ''}></div>
         ${s('#/start', 'fa-bullseye', 'Célom', cel ? [goalText(cel), leftText(cel)].filter(Boolean).join(', ') : 'melyik vizsgára készülsz, és mikorra')}
         ${be('report') ? s('#/report', 'fa-chart-line', 'Heti jelentés') : ''}${be('ai') ? s('#/ai-jobs', 'fa-list-check', 'AI-kéréseim', 'mi hol tart') : ''}
-        ${s('#/profile', 'fa-sliders', 'Név és fiók', 'név módosítása, fiók törlése')}${s('#/method', 'fa-circle-play', 'A Londinium módszer')}${s('#/contact', 'fa-envelope', 'Kapcsolat', 'hiba, kérdés, ötlet')}
+        ${s('#/profile', 'fa-sliders', 'Név és fiók', 'név módosítása, fiók törlése')}${s('#/method', 'fa-circle-play', 'A Londinium módszer')}${be('forum') ? s('#/forum', 'fa-comments', 'Fórum', 'ötletek, hibák, kérdések, ugyanaz, mint a weben') : ''}${s('#/contact', 'fa-envelope', 'Kapcsolat', 'hiba, kérdés, ötlet')}
         ${u.role === 'admin' ? s('#/admin', 'fa-users', 'Felhasználók, üzenetek') + s('#/settings', 'fa-gear', 'Beállítások, csomagok') + s('#/log', 'fa-clock-rotate-left', 'Tevékenységnapló') : ''}
         ${s(WEB + 'adatvedelem.html', 'fa-shield-halved', 'Adatvédelem')}<button data-ki>${ic('fa-right-from-bracket')}<span>Kilépés</span></button></div>
         <p class="minta">Londinium app ${esc(window.LonAndroid?.verzio?.() || '')}</p></div>`;

@@ -4,7 +4,7 @@ import { viewLog } from './views/log.js';
 import { FEATURES, featureOn, featureOfPath, menuModel } from './features.js';
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
-import { initWordPop, hideWordPop } from './wordpop.js';
+import { initWordPop, hideWordPop, setWordBtn } from './wordpop.js';
 import { initAi, setAiContext, setAiVisible } from './ai.js';
 import { initActivity } from './activity.js';
 import { dueCount } from './srs.js';
@@ -22,6 +22,7 @@ import { viewAdmin } from './views/admin.js';
 import { viewVerbs } from './views/verbs.js';
 import { viewBooking } from './views/booking.js';
 import { viewContact } from './views/contact.js';
+import { viewForum } from './views/forum.js';
 import { viewDrill } from './views/drill.js';
 import { viewGram } from './views/gram.js';
 import { initBack } from './back.js';
@@ -87,6 +88,7 @@ const ROUTES = [
     { re: /^\/verbs$/, view: viewVerbs },
     { re: /^\/booking$/, view: viewBooking },
     { re: /^\/contact$/, view: viewContact, open: true },
+    { re: /^\/forum(?:\/([\w-]+))?$/, view: viewForum },
     { re: /^\/drill(?:\/([\w-]+))?$/, view: viewDrill },
     { re: /^\/gram(?:\/([\w-]+))?$/, view: viewGram },
     { re: /^\/summary(?:\/([\w-]+))?$/, view: viewGramsum },
@@ -205,6 +207,7 @@ export async function Route() {
     if (user) { try { await store.loadSettings(); } catch (e) { /* a beallitas-tabla meg nincs letrehozva */ } }
     const { app, mine } = store.settingsNow();
     setAiVisible(!!user && featureOn('ai', user, app, mine));
+    setWordBtn(!!user && !/^\/placement/.test(path));
     setAiContext('Kezdőlap');
     await DrawNav();
     if (!r) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen oldal. <a href="#/">Vissza a kezdőlapra</a></div></div>'; return; }

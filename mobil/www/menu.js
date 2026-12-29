@@ -54,20 +54,20 @@ export function jatekok() {
         return { href: x.href.slice(1), icon: x.icon, nev: x.label, le: sz[1], bg: sz[0] };
     });
 }
-export const minden = () => [...temak().flatMap(t => t.items.map(x => ({ ...x, hol: t.name }))), ...jatekok().map(x => ({ ...x, hol: 'Játék' })), ...eszkozok().map(x => ({ ...x, hol: 'Vizsga' }))];
+export const minden = () => [...temak().flatMap(t => t.items.map(x => ({ ...x, hol: t.name }))), ...jatekok().map(x => ({ ...x, hol: 'Játék' })), ...eszkozok().map(x => ({ ...x, hol: 'Vizsga' })), ...(lathato('/forum') ? [{ ...f('/forum', 'fa-comments', 'Fórum', 'ötletek, hibák, kérdések'), hol: 'Én' }] : [])];
 // melyik képernyő van egy lap „fölött” (ha közvetlenül nyílt meg, a vissza gomb ide visz) és mi a neve
 export function szulo(path) {
     if (/^\/(kartya|vocab\/)/.test(path)) return path === '/kartya/ismetles' ? '/ismetles' : '/vocab';
     if (/^\/(book\/|konyvtar)/.test(path)) return '/books';
     if (/^\/(exam\/|vizsga\/)/.test(path)) return '/vizsga';
-    if (/^\/(profile|start|ai-jobs|admin|settings|log|contact)/.test(path)) return store.currentUser() ? '/en' : '/';
+    if (/^\/(profile|start|ai-jobs|admin|settings|log|contact|forum)/.test(path)) return store.currentUser() ? '/en' : '/';
     const jo = x => path === x.href || path.startsWith(x.href + '/');
     if (jatekok().some(jo) || path.startsWith('/cup')) return '/jatek';
     if (ESZKOZ.some(jo)) return '/vizsga';
     const t = TEMAK.find(x => x.items.some(jo) && x.items.some(y => y.href !== path || y.href !== x.href));
     return t && !t.href ? '/t/' + t.id : '/';
 }
-const EGYEB = { '/start': 'Célom', '/profile': 'Név és fiók', '/ai-jobs': 'AI-kéréseim', '/admin': 'Felhasználók', '/contact': 'Kapcsolat', '/new-password': 'Új jelszó', '/konyvtar': 'Könyvtár', '/cup': 'Heti bajnokság', '/learn': 'Minden lecke' };
+const EGYEB = { '/start': 'Célom', '/profile': 'Név és fiók', '/ai-jobs': 'AI-kéréseim', '/admin': 'Felhasználók', '/contact': 'Kapcsolat', '/forum': 'Fórum', '/new-password': 'Új jelszó', '/konyvtar': 'Könyvtár', '/cup': 'Heti bajnokság', '/learn': 'Minden lecke' };
 export function neve(path) {
     if (EGYEB[path]) return EGYEB[path];
     const l = [...TEMAK.flatMap(t => t.items), ...ESZKOZ, ...jatekok()].filter(x => path === x.href || path.startsWith(x.href + '/')).sort((a, b) => b.href.length - a.href.length)[0];

@@ -124,7 +124,7 @@ await build({
 });
 await build({ entryPoints: [i('www/hid.js')], outdir: KI, minify: true, charset: 'utf8', target: ['chrome89'], logLevel: 'warning' });
 await build({
-    stdin: { contents: ['app', 'plus', 'escape', 'travel', 'blocks', 'method'].map(n => `@import "${o('css', n + '.css')}";`).concat(['bor', 'app'].map(n => `@import "${i('www', n + '.css')}";`)).join('\n'), resolveDir: ITT, loader: 'css' },
+    stdin: { contents: ['app', 'plus', 'escape', 'travel', 'blocks', 'method', 'forum'].map(n => `@import "${o('css', n + '.css')}";`).concat(['bor', 'app'].map(n => `@import "${i('www', n + '.css')}";`)).join('\n'), resolveDir: ITT, loader: 'css' },
     outfile: path.join(KI, 'app.css'), bundle: true, minify: true, charset: 'utf8', target: ['chrome89'], external: ['font/*'], logLevel: 'warning',
 });
 for (const f of ['js/store.js', ...Object.keys(TELJES), 'js/views/books.js', 'js/teacher.js', 'js/views/method.js']) if (!hasznalt.has(f)) hibak.push(`${f}: nem került az appba, pedig csere tartozik hozzá`);

@@ -3,7 +3,7 @@
 Mobilbarát angoltanuló oldal A1-től C1-ig, magyar tanulóknak, a nulláról a nyelvvizsgáig.
 
 - **Nyelvtan magyarul**: 26 lecke a szórendtől az inverzióig, azonnali ellenőrzéssel, mondatépítő (összefűzős) gyakorlással.
-- **Olvasás**: minden szóra rá lehet koppintani: jelentés, magyaros kiejtés (pl. *you = JÚ*), felolvasás, „Szószedetbe” és „Emlékeztess” gomb.
+- **Olvasás**: minden szóra rá lehet koppintani: jelentés, magyaros kiejtés (pl. *you = JÚ*), felolvasás, „Szószedetbe” és „Emlékeztess” gomb. A „Mit jelent?” gombbal bármelyik oldalon, feladatok válaszgombjain is lekérhető és elmenthető egy szó.
 - **Saját szószedet és ismétlés**: időzített ismétlés (1, 3, 7, 14, 30 nap), gyakorlás leírással, kimondással (mikrofon) és mondatalkotással.
 - **Kifejezések** (#/phrases, #/phrasal, #/base): áttekintő táblák kis fülekkel: fordulatok, szólások, szókapcsolatok, phrasal verbs és sokjelentésű igék magyar magyarázattal, életszerű mondattal, saját gyűjteménnyel és gyakorlással.
 - **Írás és beszéd**: levélíró hasznos fordulatokkal, az AI kijavítja és magyarul elmagyarázza a hibákat, az elírt szavakat a szószedetbe teszi.
@@ -143,6 +143,12 @@ A Háztömb ranglistájához ezután a `supabase/haztomb.sql` kell (a becenév a
 A Szófutár (`#/runner`) külön lap a `szofutar/` mappában. Szólistája a szótárból készül: `python3 tools/szofutar-szavak.py` (szótárbővítés után újra).
 
 Új játék bekötése: két `lp:game` esemény (leírás: `js/cup.js`) és egy sor a `cup_game_rule` függvényben.
+
+## Fórum
+
+`#/forum`: a belépett tanulók témát nyithatnak (hiba, ötlet, kérdés, egyéb), és egymásnak válaszolhatnak. Becenévvel írnak, ugyanazzal, mint a bajnokságban; a teljes nevet csak az admin látja. Az admin bármit törölhet, állapotot állíthat (nyitott, dolgozunk rajta, kész), és a „Jelentett” fülön látja, mit jelentettek. Kitiltás: Admin → Beállítások → egyéni beállítás, *Fórum* kikapcsolva (a szerver is ellenőrzi).
+
+Egyszeri beállítás, SQL Editor: `supabase/forum.sql` (a `bajnoksag.sql` után). A weboldal és az app ugyanazokat a `forum_*` függvényeket hívja.
 
 ## Próbavizsgák: a helyes válaszok a szerveren
 

@@ -17,6 +17,7 @@ export const UTAK = [
     // a tananyag képernyői: a program közös a weboldallal, a kinézet az appé (bor.css)
     { re: /^\/?$/, be: () => import('./kepernyok.js'), nev: 'kezdo', sajat: true, open: true },
     { re: /^\/login$/, be: () => import('./kepernyok.js'), nev: 'belepes', sajat: true, open: true },
+    { re: /^\/forum(?:\/([\w-]+))?$/, be: () => import('../../js/views/forum.js'), nev: 'viewForum' },
     { re: /^\/method$/, be: () => import('./kepernyok.js'), nev: 'modszer', open: true },
     { re: /^\/exams$/, be: () => import('../../js/views/exam.js'), nev: 'viewExams' },
     { re: /^\/exam\/([\w-]+)$/, be: () => import('../../js/views/exam.js'), nev: 'viewExam' },
