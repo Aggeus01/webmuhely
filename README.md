@@ -74,7 +74,7 @@ js/store/                mentés, betöltés, belépés témánként; tartalomje
 js/settings/             az admin Beállítások oldalának dobozai
 js/editor/               a tanári tartalomszerkesztő űrlapjai és mentése
 js/listening/            a hallásfeladat válaszellenőrzése és a diktálás
-js/escape/               a Szabadulószoba szobái
+js/escape/               a Szabadulószoba 30 szobája; a lista: rooms.js, a rejtvényfajták: puzzles.js, a rajzok: props.js
 js/blocks/               a Háztömb játék szabályai és kérdései
 lib/                     külső csomagok (Bootstrap, ikonok, Supabase); kézzel nem szerkesztjük
 css/                     kinézet; app.css a közös, a többi egy-egy témáé, londinium.css az arculat
@@ -112,6 +112,7 @@ sw.js                    net nélküli működés és értesítések
 | Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
 | Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |
 | Levélírás vázzal (#/letterkit) | `lettercheck.js` (mondatellenőrző), `letterkitprogress.js` (haladás), `data/letterkit/` (mondatok, levelek, végigvezetés), `views/letterkit*.js` |
+| Hallásvizsga (#/listening/xl-…) | `data/listenexam/sets.js` (melyik vizsga miből áll), `data/listenexam/a1.js`…`c1.js` (rövid felvételek), `listening/examset.js` (összerakás), `views/listenexam.js` (a vizsga menete) |
 | Csalás elleni szabályok | `fairplay.js`, `ownwords.js` |
 | Admin: a fülek kerete, felhasználók listája, egy felhasználó adatlapja | `views/adminshell.js`, `views/admin.js`, `views/adminuser.js`, adatai: `store/admin.js` |
 | Felhasználó keresése egy űrlapon | `userpicker.js` |
@@ -310,7 +311,7 @@ Egyszeri beállítás: SQL Editor → futtasd le a `supabase/folytatas.sql` fáj
 Önálló app saját felülettel; a tananyag és az adatbázis közös a weboldallal. A felület a `mobil/www`, az Androidos rész a `mobil/android` mappában van. A tananyag az app csomagjába kerül, ezért az új tartalom az appban új kiadással jelenik meg.
 
 ```
-cd mobil && npm install
+cd mobil && npm install        # ffmpeg is kell: a tanár hangját kisebb Opus fájlokká alakítja
 node build.mjs --demo          # böngészőben kipróbálható változat: mobil/kesz-demo
 node build.mjs                 # a valódi felület az Android projektbe
 cd android && gradle assembleRelease bundleRelease

@@ -70,6 +70,7 @@ export const UTAK = [
     { re: /^\/phrasal(?:\/(\w+))?(?:\/([\w-]+))?$/, be: () => import('../../js/views/phrases.js'), nev: 'viewPhrasal' },
     { re: /^\/base(?:\/(\w+))?(?:\/([\w-]+))?$/, be: () => import('../../js/views/phrases.js'), nev: 'viewBase' },
     { re: /^\/travel(?:\/(\w+))?(?:\/(quiz))?$/, be: () => import('../../js/views/travel.js'), nev: 'viewTravel' },
+    { re: /^\/letterkit(?:\/([\w-]+))?(?:\/(\w+))?$/, be: () => import('../../js/views/letterkit.js'), nev: 'viewLetterkit' },
     { re: /^\/letters$/, be: () => import('../../js/views/letters.js'), nev: 'viewLetters' },
     { re: /^\/blocks$/, be: () => import('../../js/views/blocks.js'), nev: 'viewBlocks' },
     { re: /^\/runner$/, be: () => import('../../js/views/runner.js'), nev: 'viewRunner' },

@@ -91,7 +91,7 @@ export function belepes(main) {
 
 // ---------- kezdő ----------
 const csempe = (t, cls) => `<a class="csempe ${cls}" data-t="${t.id}" href="#${t.href || '/t/' + t.id}"><img src="foto/${t.id}.webp" alt="" loading="lazy"><span><b>${t.name}</b><small>${t.sub}</small></span></a>`;
-const ALAK = { nyelvtan: 'magas', utazas: 'szeles', beszed: 'magas' };
+const ALAK = { nyelvtan: 'magas', utazas: 'szeles' };
 
 // a tanfolyam metróvonalként: minden megálló egy lecke, az első a módszer bemutatója
 function vonal(user, pct) {
@@ -103,7 +103,7 @@ function vonal(user, pct) {
         const k = pct[s.id] >= 100, m = s === most && !elso;
         return allo('/course/' + s.id, esc(s.en), k ? 'kész' : m ? (pct[s.id] ? pct[s.id] + '%' : 'itt tartasz') : s.level, k ? 'kesz' : m ? 'most' : '', k ? ic('fa-check') : m ? ic('fa-play') : '');
     });
-    const eleje = tol && latta ? '' : allo('/method', 'A módszer', latta ? 'megnézted' : '2 és fél perc', elso ? 'most' : latta ? 'kesz' : '', elso ? ic('fa-play') : latta ? ic('fa-check') : '');
+    const eleje = tol && latta ? '' : allo('/method', 'A módszer', latta ? 'megnézted' : `${methodLength()} perc`, elso ? 'most' : latta ? 'kesz' : '', elso ? ic('fa-play') : latta ? ic('fa-check') : '');
     return `<section class="vonalas"><h2>A te vonalad</h2><a href="#/course">${kesz} / ${STEPS.length} megálló</a><div class="metro">${eleje}${lista.join('')}<a class="allo veg" href="#/course"><i>${ic('fa-ellipsis')}</i><b>Mind</b><small>A1–C1</small></a></div></section>`;
 }
 

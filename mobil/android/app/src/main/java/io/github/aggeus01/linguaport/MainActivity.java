@@ -262,6 +262,7 @@ public class MainActivity extends Activity {
                 case "webp": return "image/webp";
                 case "woff2": return "font/woff2";
                 case "mp3": return "audio/mpeg";
+                case "ogg": return "audio/ogg";
                 default: String t = MimeTypeMap.getSingleton().getMimeTypeFromExtension(v); return t != null ? t : "application/octet-stream";
             }
         }

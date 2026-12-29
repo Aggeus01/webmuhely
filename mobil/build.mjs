@@ -4,7 +4,10 @@
 // és hibával megáll, ha a cserélendő sor közben megváltozott az oldalon.
 import { build } from 'esbuild';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ITT = path.dirname(fileURLToPath(import.meta.url)), OLDAL = path.dirname(ITT);
@@ -71,6 +74,10 @@ const CSERE = {
         ['href="adatvedelem.html"', `href="${WEB}adatvedelem.html"`],
         [/\s*<p class="small text-muted mt-3 mb-0"><i class="fa-solid fa-mobile-screen[^\n]*<\/p>/, ''],
     ],
+    // elfordított telefonon is a nagy tábla látszik (elrendezése: bor.css)
+    'js/views/gramsum.js': [["matchMedia('(min-width: 900px)')", "matchMedia('(min-width: 900px), (orientation: landscape) and (max-height: 500px)')"],
+        ['Koppints arra, amelyikben nem vagy biztos.</p>', 'Koppints arra, amelyikben nem vagy biztos.<span class="fordit"><i class="fa-solid fa-mobile-screen me-2" aria-hidden="true"></i>Fordítsd el a telefont, és nagy táblán látod.</span></p>']],
+    'js/talk.js': [['/${k}.mp3`', '/${k}.ogg`']],
     'js/teacher.js': [["    l.href = 'lib/caveat.css';", "    l.href = 'data:text/css,';"]],
     'js/views/method.js': [['audio.src = METHOD_TIME.file;', 'audio.src = window.lpModszerHang || METHOD_TIME.file;'],
         ["['#/', 'Tovább a kezdőlapra'] : ['#/login', 'Kezdjük! Belépés, regisztráció']", "['#/', 'Tovább a tanuláshoz'] : ['#/login?uj', 'Kezdjük! Regisztrálok']"]],
@@ -83,6 +90,7 @@ const SZOVEG = [
     [/Ez a böngésző nem támogatja a beszédfelismerést \(Chrome vagy Android ajánlott\)\./g, 'Ezen a telefonon nincs beszédfelismerés.'],
     [/Ez a böngésző nem ismeri fel a beszédet \(Chrome vagy Android ajánlott\)\./g, 'Ezen a telefonon nincs beszédfelismerés.'],
 ];
+const STILUS = ['app', 'exam', 'teacher', 'home', 'reels', 'library', 'grammar', 'letterkit', 'words', 'plus', 'escape', 'travel', 'quick', 'examfit', 'blocks', 'method', 'forum', 'admin'];
 const hibak = [], hasznalt = new Set();
 const cserelo = {
     name: 'csere',
@@ -110,6 +118,25 @@ const cserelo = {
     },
 };
 
+// ---------- a tanár hangja: az mp3 helyett feleakkora Opus fájl kerül az appba (ffmpeg kell hozzá) ----------
+// a kész fájlok a gen-hang mappában maradnak, így legközelebb csak az új mondatokat kell átalakítani
+async function hangok() {
+    const fut = promisify(execFile), innen = o('audio/lecke'), tar = i('gen-hang');
+    const sor = fs.readdirSync(innen, { recursive: true }).map(String).filter(f => f.endsWith('.mp3'));
+    const egy = async f => {
+        const be = path.join(innen, f), ki = path.join(tar, f.replace(/mp3$/, 'ogg'));
+        if (!fs.existsSync(ki) || fs.statSync(ki).mtimeMs < fs.statSync(be).mtimeMs) {
+            fs.mkdirSync(path.dirname(ki), { recursive: true });
+            await fut('ffmpeg', ['-v', 'error', '-y', '-i', be, '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '24k', '-application', 'voip', '-f', 'ogg', ki + '.tmp']);
+            fs.renameSync(ki + '.tmp', ki);
+        }
+        const cel = path.join(KI, 'audio/lecke', path.relative(tar, ki));
+        fs.mkdirSync(path.dirname(cel), { recursive: true });
+        fs.copyFileSync(ki, cel);
+    };
+    await Promise.all(Array.from({ length: os.cpus().length }, async () => { while (sor.length) await egy(sor.pop()); }));
+}
+
 // ---------- az oldal minden útvonala legyen meg az appban is ----------
 function utvonalak() {
     const re = f => new Set([...fs.readFileSync(f, 'utf8').matchAll(/re: (\/\^.*?\$\/), /g)].map(m => m[1]));
@@ -130,12 +157,14 @@ await build({
 });
 await build({ entryPoints: [i('www/hid.js')], outdir: KI, minify: true, charset: 'utf8', target: ['chrome89'], logLevel: 'warning' });
 await build({
-    stdin: { contents: ['app', 'exam', 'teacher', 'home', 'reels', 'library', 'grammar', 'words', 'plus', 'escape', 'travel', 'quick', 'examfit', 'blocks', 'method', 'forum', 'admin'].map(n => `@import "${o('css', n + '.css')}";`).concat(['bor', 'app'].map(n => `@import "${i('www', n + '.css')}";`)).join('\n'), resolveDir: ITT, loader: 'css' },
+    stdin: { contents: STILUS.map(n => `@import "${o('css', n + '.css')}";`).concat(['bor', 'app'].map(n => `@import "${i('www', n + '.css')}";`)).join('\n'), resolveDir: ITT, loader: 'css' },
     outfile: path.join(KI, 'app.css'), bundle: true, minify: true, charset: 'utf8', target: ['chrome89'], external: ['font/*'], logLevel: 'warning',
 });
 // a közös részek (szókártya, AI segítő) gombjai a weboldal keretéből: újat az app keretébe is fel kell venni
 for (const [, x] of fs.readFileSync(o('index.html'), 'utf8').matchAll(/id="((?:lp_word|ai_)\w*)"/g)) if (!fs.readFileSync(i('www/index.html'), 'utf8').includes(`id="${x}"`)) hibak.push(`#${x}: a weboldal keretében van, az appéban nincs (mobil/www/index.html)`);
 for (const f of ['js/store.js', 'js/store/core.js', 'js/store/learning.js', 'js/store/settings.js', 'js/store/log.js', ...Object.keys(TELJES), 'js/views/books.js', 'js/teacher.js', 'js/views/method.js']) if (!hasznalt.has(f)) hibak.push(`${f}: nem került az appba, pedig csere tartozik hozzá`);
+// a weboldal minden stíluslapja legyen meg az appban is (a londinium.css helyett az app saját ruhája van)
+for (const [, x] of fs.readFileSync(o('index.html'), 'utf8').matchAll(/href="css\/(\w+)\.css/g)) if (x !== 'londinium' && !STILUS.includes(x)) hibak.push(`css/${x}.css: a weboldalon van, az appban nincs (mobil/build.mjs, STILUS)`);
 for (const r of utvonalak()) hibak.push(`Az oldalon van, az appban nincs: ${r} (mobil/www/utak.js)`);
 if (hibak.length) { console.error('HIBA:\n' + hibak.join('\n')); process.exit(1); }
 
@@ -151,7 +180,8 @@ fs.writeFileSync(path.join(KI, 'fa.css'), fs.readFileSync(nm('@fortawesome/fonta
 for (const f of ['fa-solid-900', 'fa-regular-400', 'fa-brands-400']) masol(nm(`@fortawesome/fontawesome-free/webfonts/${f}.woff2`), `font/${f}.woff2`);
 for (const f of ['latin', 'latin-ext']) masol(nm(`@fontsource/caveat/files/caveat-${f}-600-normal.woff2`), `font/caveat-${f}.woff2`);
 masol(o('szofutar'), 'szofutar');
-masol(o('audio'), 'audio');
+masol(o('audio/modszer.mp3'), 'audio/modszer.mp3');
+await hangok();
 for (const f of ['logo.webp', 'logo-96.png', 'icon-64.png', 'icon-192.png']) masol(o('icons', f), 'icons/' + f);
 // a futós játék külön keretben fut: a felolvasást a szülőtől kapja
 const sz = path.join(KI, 'szofutar/index.html'), html = fs.readFileSync(sz, 'utf8');

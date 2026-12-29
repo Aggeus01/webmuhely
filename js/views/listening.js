@@ -11,6 +11,7 @@ import { LG_PER_LEVEL, makeListening, listeningGenById, randomListening } from '
 import { ACCENTS, castVoices, playLines, stopVoice, voicesReady, say } from '../voice.js';
 import { IsRight, QType } from '../listening/answers.js';
 import { sentenceDictation, speakerName } from '../listening/dictation.js';
+import { examBox } from '../listening/exambox.js';
 import { registerPlanSource, logActivity, EXAM_FAMILIES } from '../activity.js';
 
 const Pref = () => ({ accent: localStorage.getItem('lp_accent') || 'GB', rate: Number(localStorage.getItem('lp_rate')) || 0.9 });
@@ -21,7 +22,7 @@ const Fixed = id => /^l-/.test(id) || /^lg-[a-c][12]-\d+$/.test(id) || /^lx-/.te
 // napi terv: a kovetkezo meg meg nem hallgatott feladat a sajat szinten (eloszor a kezzel irtak, aztan a feladatsorok)
 registerPlanSource(({ user, progress }, kinds) => {
     const done = new Set(progress.map(p => p.module_id));
-    const isL = id => /^(l|lg|lx)-/.test(String(id));
+    const isL = id => /^(l|lg|lx|xl)-/.test(String(id));
     const today = progress.find(p => isL(p.module_id) && store.localDay(new Date(p.completed_at)) === store.localDay());
     let href, sub;
     if (today) { href = `#/listening/${today.module_id}`; sub = 'Mai hallásfeladat kész'; }
@@ -86,9 +87,11 @@ export async function viewListeningList(main) {
         const mine = bank.filter(c => c.level === lv);
         main.innerHTML = `<div class="lp-page">
         <div class="lp-section-title"><i class="fa-solid fa-headphones"></i>Hallás utáni értés</div>
-        <p class="text-muted">Párbeszédek és vizsgaszerű feladatsorok <b>brit</b> vagy <b>amerikai</b> hangon, lassítható sebességgel. Szintenként ${LG_PER_LEVEL} feladatsor, és utána végtelen sok új. Feljebb a feladatsorok hosszabbak és több részből állnak, mint a vizsgán. Kérdéstípusok: feleletválasztós, kitöltős (jegyzet, számok, nevek) és igaz/hamis.</p>
+        <p class="text-muted">Párbeszédek és vizsgaszerű feladatsorok <b>brit</b> vagy <b>amerikai</b> hangon, lassítható sebességgel. Ha vizsgára készülsz, a hallásvizsga a te vizsgád felépítését követi. Alatta gyakorolhatsz a saját tempódban.</p>
         <div class="btn-group mb-3 flex-wrap" role="group">${LEVELS.map(x => `<button class="btn ${x === lv ? 'btn-ink' : 'btn-outline-secondary'}" data-lv="${x}">${x}</button>`).join('')}</div>
+        ${examBox(lv, score, user)}
         <div class="lp-box">
+            <h3><i class="fa-solid fa-dumbbell me-2"></i>Gyakorlás a saját tempódban</h3>
             <div class="d-flex flex-wrap align-items-center gap-2">
                 <a class="btn btn-lp btn-lg" href="#/listening/${GenId(lv, next)}"><i class="fa-solid fa-play me-2"></i>${doneN ? 'Folytatás' : 'Kezdés'}: ${next}. feladatsor</a>
                 <button class="btn btn-ink" id="lp_lg_rand"><i class="fa-solid fa-shuffle me-1"></i>Véletlen új feladat</button>
@@ -138,6 +141,7 @@ export async function viewListeningList(main) {
 
 // ---------- lejatszo ----------
 export async function viewListening(main, id, given) {
+    if (/^xl-/.test(id)) { await (await import('./listenexam.js')).viewListenExam(main, id); return; }
     const at = location.hash;
     const l = given || await Resolve(id);
     if (!l || !l.lines.length) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen hanganyag. <a href="#/listening">Vissza</a></div></div>'; return; }
@@ -169,26 +173,33 @@ export async function viewListening(main, id, given) {
             </div>
             ${parts.length > 1 ? `<div class="d-flex flex-wrap gap-2 mt-2 small align-items-center"><span class="text-muted">Csak egy rész:</span>${parts.map((p, i) => `<button class="btn btn-sm btn-outline-secondary" data-part="${i}"><i class="fa-solid fa-play me-1"></i>${i + 1}. rész</button>`).join('')}</div>` : ''}
             <div class="lp-lines mt-3" id="lp_lp_lines"></div>
-            <div class="small text-muted mt-2" id="lp_lp_info">Hallgasd meg, aztán válaszolj a kérdésekre${parts.length > 1 ? ' (a kérdések részenként vannak, mint a vizsgán)' : ''}. A kérdéseket érdemes előre elolvasni. Annyiszor játszhatod le, ahányszor akarod (vizsgán általában kétszer hallod).</div>
+            <div class="small text-muted mt-2" id="lp_lp_info">Olvasd el lent a kérdéseket, aztán indítsd el a felvételt, és közben válaszolj. Annyiszor játszhatod le, ahányszor akarod (vizsgán csak kétszer hallod).</div>
         </div>
         <div class="lp-box" id="lp_lp_q"></div>
         <div id="lp_lp_after"></div>
     </div>`;
 
+    // ellenorzes elott csak azt mutatjuk, hol tart a felvetel, igy a kerdesek kozvetlenul a lejatszo alatt vannak; utana olvashato a szoveg
     function Lines() {
-        document.getElementById('lp_lp_lines').innerHTML = l.lines.map(([w, t], i) => w === PART
+        document.getElementById('lp_lp_lines').innerHTML = !checked ? NowPlaying() : l.lines.map(([w, t], i) => w === PART
             ? `<div class="lp-line lp-line-part ${i === cur ? 'on' : ''}" data-line="${i}"><b class="lp-en">${esc(t)}</b></div>`
             : `<div class="lp-line ${i === cur ? 'on' : ''}" data-line="${i}">
-            <span class="lp-line-who">${esc(speakerName(w))}</span>
-            <span class="lp-line-text ${checked ? 'lp-en' : ''}" ${checked ? '' : 'data-noword'}>${checked ? esc(t) : t.split(/\s+/).map(() => '<i class="lp-dot"></i>').join(' ')}</span>
-            ${checked ? `<button class="btn btn-sm btn-light" data-say="${i}" title="Ezt a mondatot"><i class="fa-solid fa-volume-high"></i></button>` : ''}</div>`).join('');
+            <span class="lp-line-who">${esc(speakerName(w))}</span><span class="lp-line-text lp-en">${esc(t)}</span>
+            <button class="btn btn-sm btn-light" data-say="${i}" title="Ezt a mondatot"><i class="fa-solid fa-volume-high"></i></button></div>`).join('');
         document.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => { const [w, t] = l.lines[b.dataset.say]; stopVoice(); say(t, { ...cast[w], rate, accent }); }));
+    }
+    function NowPlaying() {
+        if (cur < 0) return '';
+        const part = parts.findLast(p => p.from <= cur), who = l.lines[cur][0];
+        return `<div><div class="progress" style="height:6px"><div class="progress-bar" style="width:${Math.round((cur + 1) / l.lines.length * 100)}%"></div></div>
+            <div class="small mt-1">${part ? `<b class="lp-en">${esc(part.title)}</b>` : ''}${part && who !== PART ? ' · ' : ''}${who === PART ? '' : `most beszél: <b>${esc(speakerName(who))}</b>`}</div></div>`;
     }
     function Mark(i) {
         cur = i;
+        if (!checked) { Lines(); return; }
         document.querySelectorAll('.lp-line').forEach(x => x.classList.toggle('on', Number(x.dataset.line) === i));
         const el = document.querySelector(`.lp-line[data-line="${i}"]`);
-        if (el && checked) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
     function PlayBtn(on) {
         document.getElementById('lp_lp_play').innerHTML = on ? '<i class="fa-solid fa-stop me-2"></i>Megállít' : `<i class="fa-solid fa-play me-2"></i>${plays ? 'Újra' : 'Lejátszás'}`;
