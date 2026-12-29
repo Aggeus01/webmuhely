@@ -108,13 +108,14 @@ test('minden cellának van konkrét hibamagyarázata, és minden rossz válasz a
 });
 
 test('hiba után másik mondat jön ugyanarról, és a műveltetésnél a felcserélt sorrend a saját jelentését kapja', async () => {
+    const { anotherOf } = await import('../js/data/gramsum_practice.js');
     const { orderMistake } = await import('../js/data/gramsum_order.js');
     const words = (s) => s.split(' ');
     assert.equal(orderMistake('caus-should', words('You should have checked your car'), words('You should have your car checked')), 'swap-caus-should');
     assert.equal(orderMistake('caus-past', words('I had repaired my car'), words('I had my car repaired')), 'swap-caus');
     assert.equal(orderMistake('caus-past', words('my car I had repaired'), words('I had my car repaired')), 'order-caus-past');
     for (const tb of TABLES) { const walk = walkOf(tb); for (const { from, to } of partsOf(tb, walk)) for (const again of [false, true]) for (const t of tasksOf(tb, walk.slice(from, to + 1), again)) {
-        const other = t.another();
+        const other = anotherOf(t);
         assert.equal(other.key, t.key); assert.notEqual(other.ask + other.good, t.ask + t.good); assert.ok(other.another);
     } }
 });
