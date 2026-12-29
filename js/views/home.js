@@ -11,6 +11,7 @@ import { needsStart, activeGoal } from '../goal.js';
 import { featureOn, menuModel } from '../features.js';
 import { DAILY_GOAL, streakInfo } from '../activity.js';
 import { cupHome } from '../cup.js';
+import { methodOfferHtml, methodOfferStart } from '../methodoffer.js';
 
 // belepes elott csak a bemutatkozas latszik: a Londinium plakat, rajta a modszer bemutatoja (#/method)
 const POINTS = [
@@ -64,18 +65,6 @@ function MyHero(user, days, reportOn) {
     </div></section>`;
 }
 
-// a modszer bemutatoja belepve is: amig valaki nem nezte vegig (vagy el nem tette), a kezdolapon ajanljuk; a Nyelvtan menuben mindig ott van
-const SEEN = 'lp_method_seen';
-function MethodOffer(el) {
-    if (!el || localStorage.getItem(SEEN)) return;
-    el.innerHTML = `<div class="lp-banner"><i class="fa-solid fa-circle-play text-danger"></i>
-        <div class="flex-grow-1"><b>Nézd meg, hogyan működik a ${CONFIG.APP_NAME} módszer!</b><br><small>2 és fél perces bemutató. Később a Nyelvtan menüben is megtalálod.</small></div>
-        <a class="btn btn-sm btn-lp" href="#/method" data-method>Megnézem</a>
-        <button type="button" class="btn btn-sm btn-link text-muted p-0" data-seen>Már láttam</button></div>`;
-    el.querySelector('[data-seen]').addEventListener('click', () => { localStorage.setItem(SEEN, '1'); el.innerHTML = ''; });
-    import('./method.js').then(me => el.querySelector('[data-method]')?.addEventListener('click', () => me.armMethod())).catch(e => console.error(e));
-}
-
 // jatekok egy kattintasra: a Szorakozas menu jatekai, igy egy uj jatek magatol megjelenik itt is
 const NOT_GAME = ['#/cup', '#/reels', '#/teach'];
 function GamesHtml(user, app, mine) {
@@ -108,15 +97,14 @@ export async function viewHome(main) {
 
     main.innerHTML = MyHero(user, days, on('report')) + `<div class="lp-page">
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs. A valódi belépéshez a README-ben leírt Supabase beállítás kell.</div></div>` : ''}
-        <div id="lp_method"></div>
-        ${nowCardHtml(ctx)}
+        ${nowCardHtml(ctx, { extra: methodOfferHtml() })}
         ${GamesHtml(user, app, mine)}
         <div id="lp_remind"></div>
         ${fresh ? '<details class="lp-more"><summary>Mutass mindent</summary>' : ''}
         ${todayHtml(ctx, days)}
         ${fresh ? '</details>' : ''}
     </div>`;
-    MethodOffer(document.getElementById('lp_method'));
+    methodOfferStart();
     if (on('cup')) cupHome(document.getElementById('lp_cup_home'), !fresh);
     renderReminderOffer(document.getElementById('lp_remind')).catch(e => console.error(e));
 }

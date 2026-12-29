@@ -59,7 +59,7 @@ export async function viewMethod(main) {
     function Draw() {
         stage.render(t);
         const c = chapterAt(t);
-        if (c !== ch) { ch = c; if (playing && c === CHAPTERS.length - 1) localStorage.setItem('lp_method_seen', '1'); $('.mt-ch').textContent = `${c + 1}/${CHAPTERS.length} · ${CHAPTERS[c].title}`; bars.forEach((b, i) => b.classList.toggle('on', i === c)); }
+        if (c !== ch) { ch = c; $('.mt-ch').textContent = `${c + 1}/${CHAPTERS.length} · ${CHAPTERS[c].title}`; bars.forEach((b, i) => b.classList.toggle('on', i === c)); }
         bars.forEach((b, i) => { const e = STARTS[i + 1] ?? DUR; b.firstChild.style.transform = `scaleX(${Math.max(0, Math.min(1, (t - STARTS[i]) / (e - STARTS[i]))).toFixed(3)})`; });
         if (Math.floor(t) !== sec) { sec = Math.floor(t); $('.mt-time').textContent = `${Clock(t)} / ${Clock(DUR)}`; if (playing) document.dispatchEvent(new CustomEvent('lp:alive')); }
         const s = capOn ? SAID.filter(p => t >= p.t0 - 0.05).pop() : null, live = s && t < s.t1 + 0.9 ? s : null;
