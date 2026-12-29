@@ -1,52 +1,145 @@
-// Admin: minden felhasznalo, szerepkor, szint, tanar hozzarendeles.
+// Admin > Felhasznalok (#/admin): kereso, tablazat szurovel a fejlecben, kijeloles es kozos muvelet.
+// Barmennyi felhasznalonal gyors: a szerver keres, szur es rendez, es egyszerre PAGE sort kuld (supabase/felhasznalok.sql).
+// Egy sorra kattintva oldalt nyilik az adatlap (js/views/adminuser.js). Telefonon a tablazat sorai keskeny listava valnak (css/admin.css).
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
+import { debounce } from '../util.js';
 import { LEVELS } from '../data/content.js';
 import { setAiContext } from '../ai.js';
-import { modifyGate } from '../modify.js';
+import { ROLE_HU, userPicker } from '../userpicker.js';
+import { inAdmin, refreshAdminHead } from './adminshell.js';
+import { BAN_DAYS, confirmAction, openUser, seenText } from './adminuser.js';
 
-export async function viewAdmin(main) {
-    setAiContext('Admin felület');
-    const users = await store.usersList();
-    const teachers = users.filter(u => u.role === 'teacher' || u.role === 'admin');
-    const me = store.currentUser();
-    const open = (await store.supportList(true).catch(() => [])).filter(f => f.status === 'új').length;
-    main.innerHTML = `<div class="lp-page">
-        <a class="lp-box d-flex flex-wrap gap-2 align-items-center text-decoration-none" href="#/support"><i class="fa-solid fa-inbox text-danger"></i><b>Beérkezett kérések</b>${open ? `<span class="badge text-bg-danger">${open} válaszra vár</span>` : ''}<span class="small text-muted">Üzenetek, hibabejelentések, válaszok, és hogy ki válaszolhat.</span><span class="ms-auto btn btn-sm btn-lp">Megnyitás</span></a>
-        <a class="lp-box d-flex flex-wrap gap-2 align-items-center text-decoration-none" href="#/settings"><i class="fa-solid fa-sliders text-danger"></i><b>Beállítások</b><span class="small text-muted">Ki mit lát a menüben, AI-keretek és havi költségplafon, AI-használat és költség, egyéni beállítás felhasználónként.</span><span class="ms-auto btn btn-sm btn-lp">Megnyitás</span></a>
-        <a class="lp-box d-flex flex-wrap gap-2 align-items-center text-decoration-none" href="#/log"><i class="fa-solid fa-clock-rotate-left text-danger"></i><b>Tevékenységnapló</b><span class="small text-muted">Ki mit csinált és mikor: belépések, beállítás- és szerepkör-változások, jóváhagyások, AI-kérések, és ami elakadt vagy félbemaradt.</span><span class="ms-auto btn btn-sm btn-lp">Megnyitás</span></a>
-        <div class="lp-box d-flex flex-wrap gap-2 align-items-center"><i class="fa-solid fa-layer-group"></i><b>Közös feladatbank</b><span class="small text-muted">Az AI-val kért új olvasmányokat, leveleket és vizsgafeladatokat itt hagyhatod jóvá:</span>
-            <a class="btn btn-sm btn-outline-secondary" href="#/bank/reading">Olvasmányok</a><a class="btn btn-sm btn-outline-secondary" href="#/bank/letter">Levelek</a><a class="btn btn-sm btn-outline-secondary" href="#/bank/exam_part">Vizsgafeladatok</a><a class="btn btn-sm btn-outline-secondary" href="#/bank/book">Könyvek</a></div>
-        <div class="lp-section-title"><i class="fa-solid fa-user-gear"></i>Felhasználók <span class="badge text-bg-secondary">${users.length}</span></div>
-        <div class="lp-box" id="lp_g_users"><div data-free><input class="form-control form-control-sm mb-2" style="max-width:260px" id="lp_uq" placeholder="Keresés név vagy e-mail szerint…"></div>
-        <div class="table-responsive"><table class="table table-sm lp-table align-middle mb-0">
-            <thead><tr><th>Név</th><th>E-mail</th><th>Szerepkör</th><th>Szint</th><th>Tanár</th><th>Csak kiosztott</th></tr></thead>
-            <tbody id="lp_users">${users.map(u => `<tr data-id="${esc(u.id)}" data-s="${esc(((u.full_name || '') + ' ' + (u.email || '')).toLowerCase())}">
-                <td><b>${esc(u.full_name || '–')}</b></td><td class="small">${esc(u.email || '')}</td>
-                <td><select class="form-select form-select-sm" data-f="role" ${u.id === me.id ? 'data-free disabled title="Saját szerepköröd nem veheted el"' : ''}>
-                    ${[['student', 'diák'], ['teacher', 'tanár'], ['admin', 'admin']].map(([v, l]) => `<option value="${v}" ${u.role === v ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
-                <td><select class="form-select form-select-sm" data-f="level">${LEVELS.map(l => `<option ${u.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
-                <td>${u.role === 'student' ? `<select class="form-select form-select-sm" data-f="teacher_id"><option value="">–</option>${teachers.map(t => `<option value="${esc(t.id)}" ${u.teacher_id === t.id ? 'selected' : ''}>${esc(t.full_name || t.email)}</option>`).join('')}</select>` : ''}</td>
-                <td>${u.role === 'student' ? `<input type="checkbox" class="form-check-input" data-f="only_assigned" ${u.only_assigned ? 'checked' : ''}>` : ''}</td></tr>`).join('')}</tbody>
-        </table></div></div>
-        <p class="small text-muted">A szerepkör változás a felhasználó következő oldalbetöltésekor érvényes. Az első regisztrált felhasználó automatikusan admin lesz.</p></div>`;
-    document.getElementById('lp_uq').addEventListener('input', (e) => {
-        const q = e.target.value.toLowerCase();
-        main.querySelectorAll('#lp_users tr').forEach(tr => { tr.style.display = tr.dataset.s.includes(q) ? '' : 'none'; });
+const PAGE = 25;
+const SORTS = { seen: 'Legutóbb aktív', new: 'Legújabb regisztráló', name: 'Név, A–Z', name_desc: 'Név, Z–A' };
+// a szurok es a rendezes megmarad, amig az oldal nyitva van; teacher: { id, name }
+let filter = {}, sort = 'seen';
+
+const chosen = (key) => filter[key] || [];
+const CheckList = (key, options) => options.map(([value, name]) => `<label><input type="checkbox" class="form-check-input" data-many="${key}" value="${value}" ${chosen(key).includes(value) ? 'checked' : ''}>${name}</label>`).join('');
+const OnOff = (key, name) => `<label><input type="checkbox" class="form-check-input" data-flag="${key}" ${filter[key] ? 'checked' : ''}>${name}</label>`;
+const SortBtn = (id) => `<button type="button" data-sort="${id}" aria-pressed="${sort === id}">${SORTS[id]}</button>`;
+
+// a fejlec oszlopai: [osztaly, nev, be van-e kapcsolva a szuro, a lenyilo szuro tartalma]
+const COLUMNS = () => [
+    ['name', 'Név', false, SortBtn('name') + SortBtn('name_desc')],
+    ['role', 'Szerepkör', chosen('roles').length, CheckList('roles', Object.entries(ROLE_HU))],
+    ['level', 'Szint', chosen('levels').length, CheckList('levels', LEVELS.map(l => [l, l]))],
+    ['teacher', 'Tanár', filter.teacher, '<div data-teacher></div>'],
+    ['new', 'Regisztrált', filter.fresh, OnOff('fresh', 'Az elmúlt 7 napban') + SortBtn('new')],
+    ['seen', 'Utoljára itt', filter.today, OnOff('today', 'Ma itt járt') + SortBtn('seen')],
+    ['state', 'Állapot', filter.banned, OnOff('banned', 'Csak a kitiltottak')],
+];
+
+const Row = (u, picked) => `<tr data-id="${esc(u.id)}" class="${picked ? 'on' : ''}">
+    <td class="c-pick">${u.role === 'admin' ? '' : `<input type="checkbox" class="form-check-input" data-pick aria-label="${esc(u.full_name || u.email)} kijelölése" ${picked ? 'checked' : ''}>`}</td>
+    <td class="c-name"><button type="button" data-open><b>${esc(u.full_name || '–')}</b><small>${esc(u.email || '')}</small></button></td>
+    <td class="c-role"><span class="adm-role ${u.role}">${ROLE_HU[u.role]}</span></td><td class="c-level">${esc(u.level)}</td>
+    <td class="c-teacher">${esc(u.teacher_name || '')}</td><td class="c-new">${new Date(u.created_at || Date.now()).toLocaleDateString('hu-HU')}</td><td class="c-seen">${seenText(u.last_seen)}</td>
+    <td class="c-state">${u.banned_until ? `<span class="adm-ban" title="Kitiltva ${esc(store.banText(u.banned_until))}"><i class="fa-solid fa-ban"></i><span> kitiltva</span></span>` : '<span class="ok">rendben</span>'}</td></tr>`;
+
+async function drawUsers(main) {
+    setAiContext('Admin: felhasználók');
+    let rows = [], turn = 0;
+    const picked = new Map();       // id -> felhasznalo; lapozaskor es szureskor is megmarad
+    main.innerHTML = `<section class="adm-users"><div class="adm-find"><label><i class="fa-solid fa-magnifying-glass"></i><input type="search" data-q placeholder="Keresés név vagy e-mail szerint" aria-label="Keresés név vagy e-mail szerint" value="${esc(filter.q || '')}" autocomplete="off"></label>
+            <span data-count role="status"></span><button type="button" class="btn btn-sm btn-link" data-clear hidden>Szűrők törlése</button></div>
+        <div class="adm-bulk" data-bulk hidden></div>
+        <table class="adm-table"><thead></thead><tbody></tbody></table>
+        <button type="button" class="btn btn-outline-secondary adm-more" data-more hidden>További ${PAGE} felhasználó</button></section>`;
+    const $ = (s) => main.querySelector(s), head = $('thead'), body = $('tbody'), bulk = $('[data-bulk]');
+
+    const DrawHead = () => {
+        head.innerHTML = `<tr><th class="c-pick"><input type="checkbox" class="form-check-input" data-all aria-label="Mind kijelölése"></th>${COLUMNS().map(([id, name, on, menu]) => `<th class="c-${id}"><div class="dropdown">
+            <button type="button" class="adm-fbtn ${on ? 'on' : ''}" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" title="${name}: szűrés, rendezés">${name}<i class="fa-solid fa-filter"></i></button><div class="dropdown-menu adm-fmenu">${menu}</div></div></th>`).join('')}</tr>`;
+        userPicker(head.querySelector('[data-teacher]'), { roles: ['teacher', 'admin'], label: 'Tanár keresése', none: 'Nincs tanára', onPick: (t) => { filter.teacher = t ? { id: t.id, name: t.full_name || t.email } : { id: 'none', name: 'nincs tanára' }; Changed(true); } });
+        if (filter.teacher) head.querySelector('[data-teacher]').insertAdjacentHTML('afterbegin', `<button type="button" data-noteacher>${esc(filter.teacher.name)} <i class="fa-solid fa-xmark"></i></button>`);
+    };
+    const DrawRows = () => {
+        body.innerHTML = rows.map(u => Row(u, picked.has(u.id))).join('') || '<tr class="empty"><td colspan="8">Nincs ilyen felhasználó. Próbáld kevesebb szűrővel.</td></tr>';
+        DrawBulk();
+    };
+    const Load = async (more = false) => {
+        const mine = ++turn, args = { ...filter, teacher: filter.teacher?.id };
+        body.classList.toggle('wait', !more);
+        try {
+            const r = await store.adminUsers(args, sort, more ? rows.at(-1)?.cursor : null, PAGE);
+            if (mine !== turn || !main.isConnected) return;
+            rows = more ? [...rows, ...r.rows] : r.rows;
+            if (!more) $('[data-count]').textContent = r.count > 1000 ? 'több mint 1000 találat' : `${r.count} találat`;
+            $('[data-more]').hidden = r.rows.length < PAGE;
+            DrawRows();
+        } catch (e) { if (mine === turn) body.innerHTML = `<tr class="empty"><td colspan="8" class="text-danger">${esc(e.message)}</td></tr>`; }
+        body.classList.remove('wait');
+    };
+    // a szuro vagy a rendezes valtozott
+    const Changed = (redrawHead) => {
+        if (redrawHead) DrawHead();
+        else head.querySelectorAll('.adm-fbtn').forEach((b, i) => b.classList.toggle('on', !!COLUMNS()[i][2]));
+        $('[data-clear]').hidden = !Object.values(filter).some(v => Array.isArray(v) ? v.length : v);
+        Load();
+    };
+    const Reload = () => { picked.clear(); refreshAdminHead(); return Load(); };
+
+    // ---------- szurok ----------
+    $('[data-q]').addEventListener('input', debounce((e) => { filter.q = e.target.value.trim(); Changed(); }, 250));
+    $('[data-clear]').addEventListener('click', () => { filter = {}; $('[data-q]').value = ''; Changed(true); });
+    $('[data-more]').addEventListener('click', () => Load(true));
+    head.addEventListener('change', (e) => {
+        const { many, flag } = e.target.dataset;
+        if (many) { filter[many] = [...head.querySelectorAll(`[data-many="${many}"]:checked`)].map(i => i.value); Changed(); }
+        else if (flag) { filter[flag] = e.target.checked; Changed(); }
+        else if (e.target.matches('[data-all]')) { rows.filter(u => u.role !== 'admin').forEach(u => { if (e.target.checked) picked.set(u.id, u); else picked.delete(u.id); }); DrawRows(); }
     });
-    // a valtozasok csak a Mentes gombra mennek el (Modositas -> Mentes / Megse)
-    const pending = {};
-    document.getElementById('lp_users').addEventListener('change', (e) => {
-        const el = e.target.closest('[data-f]');
-        if (!el) return;
-        const id = el.closest('tr').dataset.id;
-        (pending[id] = pending[id] || {})[el.dataset.f] = el.type === 'checkbox' ? el.checked : (el.value || null);
-        el.closest('td').classList.add('lp-changed');
+    head.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-sort], [data-noteacher]');
+        if (!b) return;
+        if (b.dataset.sort) sort = b.dataset.sort; else delete filter.teacher;
+        Changed(true);
     });
-    modifyGate(document.getElementById('lp_g_users'), { resource: 'users', label: 'Admin › Felhasználók', onCancel: () => viewAdmin(main), onSave: async () => {
-        const ids = Object.keys(pending);
-        for (const id of ids) { await store.userUpdate(id, pending[id]); delete pending[id]; }
-        toast(ids.length ? `Mentve (${ids.length} felhasználó).` : 'Nem volt változás.');
-        viewAdmin(main);
-    } });
+
+    // ---------- sorok ----------
+    body.addEventListener('click', (e) => {
+        const tr = e.target.closest('tr[data-id]');
+        if (!tr || e.target.closest('.c-pick')) return;
+        openUser(rows.find(u => u.id === tr.dataset.id), Reload);
+    });
+    body.addEventListener('change', (e) => {
+        const tr = e.target.closest('tr'), u = rows.find(x => x.id === tr.dataset.id);
+        if (e.target.checked) picked.set(u.id, u); else picked.delete(u.id);
+        tr.classList.toggle('on', e.target.checked);
+        DrawBulk();
+    });
+
+    // ---------- kozos muvelet a kijelolteken ----------
+    const DrawBulk = () => {
+        const n = picked.size;
+        bulk.hidden = !n;
+        if (!n) { bulk.innerHTML = ''; return; }
+        if (bulk.childElementCount) { bulk.querySelector('b').textContent = `${n} kijelölve`; return; }
+        bulk.innerHTML = `<b>${n} kijelölve</b>
+            <div class="dropdown"><button type="button" class="btn btn-sm btn-light" data-bs-toggle="dropdown" data-bs-auto-close="outside">Tanárhoz rendelés</button><div class="dropdown-menu adm-fmenu"><div data-bteacher></div></div></div>
+            <div class="dropdown"><button type="button" class="btn btn-sm btn-light" data-bs-toggle="dropdown">Szint</button><div class="dropdown-menu adm-fmenu">${LEVELS.map(l => `<button type="button" data-do="level" data-v="${l}">${l}</button>`).join('')}</div></div>
+            <div class="dropdown"><button type="button" class="btn btn-sm btn-light" data-bs-toggle="dropdown">Kitiltás</button><div class="dropdown-menu adm-fmenu">${BAN_DAYS.map(([d, name]) => `<button type="button" data-do="ban" data-v="${d}">${name}</button>`).join('')}<button type="button" data-do="ban" data-v="0">Kitiltás feloldása</button></div></div>
+            <button type="button" class="btn btn-sm btn-light" data-do="delete">Törlés</button><button type="button" class="btn btn-sm btn-link" data-none>Kijelölés törlése</button>`;
+        userPicker(bulk.querySelector('[data-bteacher]'), { roles: ['teacher', 'admin'], label: 'Tanár keresése', none: 'Ne legyen tanáruk', onPick: (t) => Do('teacher', t?.id || '', t ? `Tanár beállítva: ${t.full_name || t.email}` : 'Tanár levéve') });
+    };
+    const Do = async (action, value, done) => {
+        try { const n = await store.adminBulk([...picked.keys()], action, value); toast(`${done} (${n} felhasználó).`, 3500); await Reload(); }
+        catch (e) { toast(e.message, 5000); }
+    };
+    bulk.addEventListener('click', async (e) => {
+        const b = e.target.closest('[data-do], [data-none]');
+        if (!b) return;
+        const { do: action, v } = b.dataset, people = [...picked.values()];
+        if (!action) { picked.clear(); head.querySelector('[data-all]').checked = false; DrawRows(); }
+        else if (action === 'level') Do('level', v, `Szint beállítva: ${v}`);
+        else if (action === 'ban' && v === '0') Do('ban', 0, 'Kitiltás feloldva');
+        else if (action === 'ban') { if (await confirmAction({ title: `${people.length} felhasználó kitiltása`, people, text: `Mindegyiket kitiltod: ${b.textContent}. Bármikor feloldhatod.`, button: `Kitiltok ${people.length} felhasználót` })) Do('ban', v, 'Kitiltva'); }
+        else if (await confirmAction({ title: `${people.length} felhasználó törlése`, people, text: 'Minden adatuk végleg elvész: szavak, haladás, írások, fórumbejegyzések. Nem vonható vissza.', button: `Végleg törlök ${people.length} felhasználót`, typed: people.length > 1 })) Do('delete', '', 'Törölve');
+    });
+
+    DrawHead();
+    Changed();
 }
+export const viewAdmin = inAdmin('users', drawUsers);

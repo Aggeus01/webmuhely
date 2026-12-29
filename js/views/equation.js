@@ -1,4 +1,4 @@
-// Az angol mondat mint egyenlet: a lepesek listaja a nyelvtan oldalon, es maguk a lepesek (#/course/eq1...). Tartalom: data/equation.js
+// Az angol mondat mint egyenlet: a lepesek (#/course/eq1...), a listajuk az Alapok gyorsan oldalon (basics.js). Tartalom: data/equation.js
 import { esc } from '../ui.js';
 import * as store from '../store.js';
 import { backLink } from '../back.js';
@@ -27,10 +27,14 @@ export const eqDone = Done;
 
 // ---------- idovonal: hol van a cselekves hozzam kepest ----------
 const X = { past: 120, pres: 300, will: 480 };
+// story: { from, at } = [mikor, mi tortent]: ket felirat a vonal folott, hogy latsszon, mi volt elobb (data/gramsum.js)
+const STORY_X = { past: [75, 215], pres: [180, 300], will: [385, 525] };
+const Label = (x, [when, what]) => `<text x="${x}" y="18" class="w">${esc(when)}</text><text x="${x}" y="38">${esc(what)}</text>`;
 export function timeline(s) {
-    const R = '#c4262c', x = X[s.t], real = x != null;
+    const R = '#c4262c', { from, at } = s.story || {}, real = X[s.t] != null, [begin, end] = from ? STORY_X[s.t] : [], x = from ? end : X[s.t];
     let m = '';
-    const flag = real && s.t !== 'pres' && s.a !== 'simple' ? `<path d="M${x} 40V88" stroke="#343a40" stroke-width="3" stroke-dasharray="5 5"/><text x="${x}" y="30">akkor</text>` : '';
+    const flag = real && s.t !== 'pres' && s.a !== 'simple' ? `<path d="M${x} 46V88" stroke="#343a40" stroke-width="3" stroke-dasharray="5 5"/>${at ? Label(x, at) : `<text x="${x}" y="30">akkor</text>`}` : '';
+    const labels = from ? Label(begin, from) : '', tall = !real || flag || labels;
     const bar = (a, b, cut) => `<rect x="${a}" y="53" width="${b - a}" height="22" rx="${cut ? 4 : 11}" fill="${R}"/>`;
     if (!real) {
         const cx = s.a === 'perf' || s.a === 'pc' ? 190 : 300;
@@ -38,9 +42,11 @@ export function timeline(s) {
     } else if (s.voice === 'be') m = bar(x - 60, x + 60);
     else if (s.a === 'simple') m = s.t === 'pres' ? [-140, -70, 0, 70, 140].map(d => `<circle cx="${x + d}" cy="64" r="10" fill="${R}"/>`).join('') : `<circle cx="${x}" cy="64" r="14" fill="${R}"/>`;
     else if (s.a === 'cont') m = bar(x - 55, x + 55);
-    else if (s.a === 'perf') m = `<circle cx="${x - 75}" cy="64" r="14" fill="${R}"/><path d="M${x - 81} 64l5 5 8-10" fill="none" stroke="#fff" stroke-width="3"/><path d="M${x - 56} 64H${x - 12}M${x - 22} 55L${x - 11} 64L${x - 22} 73" fill="none" stroke="${R}" stroke-width="4"/>`;
-    else m = bar(x - 100, x, true);
-    return `<svg class="eq-tl" viewBox="0 ${real && !flag ? 40 : 0} 600 ${real && !flag ? 80 : 120}" role="img" aria-label="${esc(meaning(s))}"><path d="M14 64H586M574 55L587 64L574 73" fill="none" stroke="#9aa1a8" stroke-width="3"/>${m}${flag}
+    else if (s.a === 'perf') m = from
+        ? `<circle cx="${begin}" cy="64" r="14" fill="${R}"/><path d="M${begin - 6} 64l5 5 8-10" fill="none" stroke="#fff" stroke-width="3"/>`
+        : `<circle cx="${x - 75}" cy="64" r="14" fill="${R}"/><path d="M${x - 81} 64l5 5 8-10" fill="none" stroke="#fff" stroke-width="3"/><path d="M${x - 56} 64H${x - 12}M${x - 22} 55L${x - 11} 64L${x - 22} 73" fill="none" stroke="${R}" stroke-width="4"/>`;
+    else m = bar(from ? begin : x - 100, x, true);
+    return `<svg class="eq-tl" viewBox="0 ${tall ? 0 : 40} 600 ${tall ? 120 : 80}" role="img" aria-label="${esc(meaning(s))}"><path d="M14 64H586M574 55L587 64L574 73" fill="none" stroke="#9aa1a8" stroke-width="3"/>${m}${flag}${labels}
         <path d="M300 ${real ? 44 : 50}V88" stroke="#23272b" stroke-width="4"/><g font-weight="700"><text x="300" y="112">én, most</text></g><text x="60" y="112">mögöttem</text><text x="540" y="112">előttem</text></svg>`;
 }
 
@@ -104,19 +110,6 @@ function mountBoard(el, board, { table = false, lines = true } = {}) {
     Draw();
 }
 
-// ---------- a lepesek a nyelvtan oldal elejen ----------
-export function eqLanding(el, st) {
-    const next = EQ.find(e => !Done(st, e)) || EXTRA.find(e => !Done(st, e)), begun = [...EQ, ...EXTRA].some(e => st[e.id]);
-    const Card = (e, n) => {
-        const done = Done(st, e), got = st[e.id] || 0;
-        return `<li class="${done ? 'done' : e === next ? 'now' : ''}"><a href="#/course/${e.id}"><span class="n">${n}<span>${done ? '<i class="fa-solid fa-check me-1" aria-hidden="true"></i>Kész' : e === next ? 'Itt tartasz' : got ? `${got} / ${e.goal}` : ''}</span></span><b lang="en">${esc(e.ex)}</b><span class="x">${esc(e.title)}</span>${!done && got ? `<i class="bar" style="width:${100 * got / e.goal}%"></i>` : ''}</a></li>`;
-    };
-    el.innerHTML = `<div class="co-top"><p class="lp-gr-p">Az angol mondat egy egyenlet: egy részét kicseréled, és máris másik igeidőben vagy. Áttekintés egy lapon: <a href="#/summary">Nyelvtan röviden</a>.</p>
-        ${next ? `<a class="btn btn-lp" href="#/course/${next.id}">${begun ? 'Folytatom' : 'Kezdjük az elején'}: ${esc(next.ex)}</a>` : ''}</div>
-        <h2>Lépésről lépésre</h2>
-        <ol class="co-steps">${EQ.map((e, i) => Card(e, `${i + 1}.`)).join('')}${EXTRA.map(e => Card(e, 'Külön téma')).join('')}</ol>`;
-}
-
 // ---------- egy lepes ----------
 export async function viewEq(main, id) {
     const e = eqById(id);
@@ -132,7 +125,7 @@ export async function viewEq(main, id) {
         <div id="eq_board"></div>
         ${e.rule ? `<div class="eq-rule"><h2>Képlet</h2>${e.rule.map(r => `<p>${esc(r)}</p>`).join('')}</div>` : ''}
         <section id="eq_task" class="eq-task" aria-label="Gyakorlás"></section></div>
-        <p class="lp-gr-p mt-3">Alaposabban, részletes leckével: ${e.more.map(m => stepById(m)).filter(Boolean).map(m => `<a href="#/course/${m.id}">${esc(m.title)}</a>`).join(', ')}.</p>
+        <p class="lp-gr-p mt-3">Feladatok és teszt ebből: ${e.more.map(m => stepById(m)).filter(Boolean).map(m => `<a href="#/course/${m.id}">${esc(m.title)}</a>`).join(', ')}.</p>
     </div>`;
     const bd = main.querySelector('#eq_board');
     if (e.board) mountBoard(bd, e.board, { table: e.id === 'eq10' });

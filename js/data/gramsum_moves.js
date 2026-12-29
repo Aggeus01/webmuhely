@@ -1,0 +1,26 @@
+// Ahol egy szo helyet cserel, ott a tablan is latszodjon: felul a kiindulo mondat, alatta a kesz, es a *jelolt* szo atuszik a helyere.
+// Ha felul nincs jelolt szo, akkor nincs mit atvinni: az also sorban uj szo jelenik meg. Egy lepes: [mibol, mi lesz, amit mond]
+export const MOVES = {
+    neg: [['I *am* cooking.', 'I *am not* cooking.', 'Itt van {am,} elég mögé a {not.}'],
+        ['I *have* cooked.', 'I *have not* cooked.', 'A {have} mögé ugyanígy.'],
+        ['I cook.', 'I *don’t* cook.', 'Itt nincs segítő, amire a {not} rátapadhatna. Ezért beteszem: {don’t.}']],
+    quest: [['You *are* cooking.', '*Are* you cooking?', 'Az {are} átugrott előre, és máris kérdés.'],
+        ['You *have* cooked.', '*Have* you cooked?', 'A {have} ugyanígy.'],
+        ['You cook.', '*Do* you cook?', 'Itt nincs mit előrevinni. Ezért beteszem a {do} szót.']],
+    embq: [['Where *is* the station?', 'Do you know where the station *is?*', 'Az {is} visszament a helyére, a végére.'],
+        ['Where does he live?', 'Do you know where he *lives?*', 'A {does} eltűnt, ezért az -s visszakerült az igére.']],
+    tag: [['It *is* cold.', 'It is cold, *isn’t* it?', 'Állítok, ezért a végén tagadok.'],
+        ['You *aren’t* tired.', 'You aren’t tired, *are* you?', 'Tagadok, ezért a végén állítok.'],
+        ['You like it.', 'You like it, *don’t* you?', 'Itt nincs segítő, ezért a {do} jön, tagadva.']],
+    sodo: [['I *am* tired.', 'So *am* I.', 'Ő azt mondta, {am,} én is azt viszem tovább.'],
+        ['I like tea.', 'So *do* I.', 'Az ő mondatában nincs segítő, ezért {do} kell.']],
+    never: [['I have *never* seen it.', '*Never* have I seen it.', 'A {never} előreugrott, és a {have} is az {I} elé került.']],
+    hadi: [['If I *had* known,', '*Had* I known,', 'Az {if} eltűnt, a {had} pedig a helyére ugrott.']],
+};
+export const moveSentence = (en) => en.replace(/\*/g, '');
+export function movesLine(key, big) {
+    const list = MOVES[key];
+    if (!list) return '';
+    const Board = (mark, en) => `[[b:${big ? '^' + mark + en : moveSentence(en)}]]`;
+    return ` ${big ? '[[b:^moves]]' : ''}${list.map(([from, to, text]) => `${big ? '' : '[[clr]]'}${Board('<', from)} {${moveSentence(from)}} ${Board('>', to)} {${moveSentence(to)}} ${text}`).join(' ')}`;
+}

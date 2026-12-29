@@ -65,6 +65,8 @@ export function Blank(w) {
 // ---------- lap ----------
 export async function viewVocab(main, arg) {
     if (!arg) return Picker(main);
+    const level = VOCAB_LEVELS.find(l => l.toLowerCase() === arg);     // #/vocab/b2: a temak rogton erre a szintre szurve
+    if (level) { localStorage.setItem(LV_KEY, level); return Picker(main); }
     if (arg === 'review') {
         const pool = DueWords();
         return TopicPage(main, { id: 'review', name: 'Esedékes szavak', emoji: '🔁' }, pool, { review: true });

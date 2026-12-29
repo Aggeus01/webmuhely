@@ -5,6 +5,7 @@
 // [[c:full:I do]] bogret rajzol (full / half / empty) felirattal.
 import { TALKS_B } from './talks_builders.js';
 import { TALKS_C1 } from './talks_c1.js';
+import { PAIR_TALKS } from './pairs/index.js';
 export const TALKS = {
     ps: [
         'Szia! Most nem szabályokat fogsz kapni. Megmutatom, miért van úgy az angolban, ahogy van. Magyarul gondolkodunk, és onnan indulunk.',
@@ -81,6 +82,7 @@ export const TALKS = {
         '[[b:*an* apple   *an* hour]] Itt nem a betű dönt, hanem a hang. Az {hour} h betűvel kezdődik, de a h néma, magánhangzóval szól, ezért {an hour}. [[b:*a* university  (jú hanggal kezdődik)]] A {university} viszont jú hanggal kezdődik, ezért {a}.',
         '[[clr]] Most egy különbség, ahol a magyar és az angol eltér. Mondd magyarul: szeretem a kutyákat. [[2]] Van benne névelő? [[2]] Van: a kutyákat. Pedig nem bizonyos kutyákra gondolsz, hanem úgy általában az összesre.',
         'Az angol ilyenkor nem tesz névelőt. Ha általában beszélsz valamiről, a szó egyedül áll: [[b:I like dogs.  (általában)]] {I like dogs.} Ha {the}-t tennél elé, az azt jelentené: azokat a bizonyos kutyákat szeretem, akikről beszéltünk.',
+        '[[clr]] Két dolog kilóg a sorból, de adok hozzájuk kapaszkodót! Tanár vagyok. Egy vagyok a sok tanár közül, ezért kell az egy. [[b:I’m *a* teacher.]] {I am a teacher.} Süt a nap. Napból csak egy van, így mindenki tudja, melyikről beszélek. [[b:*The* sun is shining.]] {The sun is shining.}',
         'Foglaljuk össze. Új szereplő: {a}. Ismert szereplő: {the}. Általában beszélsz: semmi. És ha magánhangzó jön: {an}. Jöhet a gyakorlás!'
     ],
     pc: [
@@ -129,6 +131,7 @@ export const TALKS = {
         'A tetején a nagy, hosszú idők: hónapok, évek, évszakok. Ezek olyanok, mint egy nagy doboz, amiben benne vagyunk, ezért {in}. [[b:*in* May, *in* 2025, *in* summer]] {in May, in summer}. Magyarul is: májusban, nyáron.',
         'Középen a napok. Egy nap olyan, mint egy lap a naptárban, és mi rajta vagyunk, ezért {on}. [[b:*on* Monday, *on* my birthday]] {on Monday, on my birthday.} Magyarul is: hétfőn. Hallod? -n, mint {on}!',
         'Legalul, a tölcsér hegyén a pontos időpont, egy pont az órán, ezért {at}. [[b:*at* seven o’clock]] {at seven o\'clock.} Magyarul: hétkor.',
+        '[[clr]] Van néhány kivétel, de adok hozzájuk kapaszkodót! Reggel: a reggel hosszú, benne vagyunk. [[b:*in* the morning]] {in the morning.} Éjszaka: átalusszuk, ezért csak egy pontnak tűnik. [[b:*at* night]] {at night.} Budapesten: a város körülvesz, benne vagyunk. [[b:*in* Budapest]] {I live in Budapest.}',
         'Próbáld ki: hétfőn találkozunk. Melyik kell? [[3]] {on Monday}, mert az egy nap. És este hétkor? [[3]] {at seven}, mert az egy pont.',
         'Összefoglalva: benne, {in}. Rajta, {on}. Egy pontban, {at}. Az időnél pedig a tölcsér: nagy idő {in}, nap {on}, pontos óra {at}. Jöhet a gyakorlás!'
     ],
@@ -205,24 +208,13 @@ export const TALKS = {
         'És az idő madzagjai: [[b:*when* = amikor   *before* = előtt   *after* = után]] Hívlak, amikor megérkezem: [[4]] {I\'ll call you when I arrive.} Figyeld: a {when} után jelen idő jön, pont mint a magyarban: amikor megérkezem.',
         'Egy tipp a vizsgára: az értékelők figyelik, hogy változatos madzagokat használsz-e. Ne mindig {and}-et mondj! Jöhet a gyakorlás!'
     ],
-    tofor: [
-        'Szia! Most egy apró, de bosszantó kérdés jön: {to} vagy {for}? Magyarul mindkettőt sokszor úgy mondjuk: azért, hogy, vagy: -nak, -nek. Ezért keverjük össze őket.',
-        'Adok egy egyszerű trükköt, ami a hibák nagy részét megoldja. Nézd meg, mi jön utána! Ha ige, vagyis cselekvés, akkor {to}. Ha dolog, vagyis főnév, akkor {for}. [[b:+ ige → *to*   + dolog → *for*]]',
-        'Mondd magyarul: elmentem a boltba, hogy kenyeret vegyek. [[2]] Mi jön a hogy után? Venni. Az egy cselekvés! Tehát {to}: [[b:I went out *to* buy bread.]] {I went to the shop to buy bread.}',
-        'És most: kimentem egy sétára. Mi jön a -ra után? Egy séta. Az egy dolog, főnév. Tehát {for}: [[b:I went out *for* a walk.]] {I went out for a walk.}',
-        'A magyarok kedvenc hibája: {for buy}. Pedig a {buy} cselekvés, tehát mindig {to buy}. [[b:*to* buy  (nem: for buy)]]',
-        '[[clr]] A {to} egy nyíl is, ami irányt mutat: hova mész? [[b:I’m going *to* school.  (irány)]] {I\'m going to school.} Mint a magyar -ba, -be.',
-        'A {for} pedig egy ajándékcsomag: kinek szól? [[b:This is *for* you.  (kinek)]] {This present is for you.} Mint a magyar -nak, -nek.',
-        'És egy utolsó: ha azt mondod, mennyi ideig, akkor is {for}: [[b:*for* two hours = két órán át]] {I waited for two hours.}',
-        'Összefoglalva: cselekvés vagy irány, {to}. Dolog, ajándék vagy időtartam, {for}. Jöhet a gyakorlás!'
-    ],
     domake: [
         'Szia! Most két ige jön, ami magyarul egy szó: csinál. Angolul viszont kettő: {do} és {make}. Melyik mikor?',
         'Feltehetsz magadnak egy gyerekes kérdést, ami szinte mindig segít: lesz a végén valami, amit meg tudok fogni? [[3]]',
         'Ha igen, ha a végén ott van egy új dolog, akkor {make}. Sütsz egy tortát: a végén ott a torta, megeheted. [[b:*make* = lesz belőle valami]] {make a cake, make a sandwich, make a mess.}',
         'Ha nincs új dolog, csak dolgoztál, elvégeztél egy feladatot, akkor {do}. Megírod a házit, elmosogatsz: a végén nem lesz új tárgy, csak kész a munka. [[b:*do* = elvégzek egy feladatot]] {do homework, do the dishes, do sport.}',
         'Próbáld ki: hibázni. Lesz belőle valami? [[3]] Lesz egy hiba, ami ott marad! Tehát: [[b:*make* a mistake]] {make a mistake.} És döntést hozni? [[3]] Lesz egy döntés: {make a decision.}',
-        '[[clr]] Őszintén megmondom: nem mindig logikus. Ágyat vetni {make the bed}, bevásárolni {do the shopping}. [[b:*make* the bed   *do* the shopping]] Ezeket egyszerűen meg kell tanulni, mint egy dalszöveget.',
+        '[[clr]] Van néhány, ami elsőre furcsa. De adok hozzájuk kapaszkodót! Ágyazni: a végén ott a szépen megvetett ágy. [[b:*make* the bed]] {make the bed.} Telefonálni: létrejön egy hívás. [[b:*make* a phone call]] {make a phone call.} Szívességet tenni: elvégzek valamit a másiknak. [[b:*do* me a favour]] {Can you do me a favour?}',
         'A legjobb módszer: soha ne külön tanuld a szót, hanem mindig párban, kifejezésként. Akkor a füled magától tudja majd.',
         'Összefoglalva: lesz a végén valami? {make}. Csak elvégzel egy munkát? {do}. Jöhet a gyakorlás!'
     ],
@@ -241,7 +233,7 @@ export const TALKS = {
         'Szia! Most jön az az igeidő, amitől a magyarok a legjobban félnek: a befejezett jelen, angolul {Present Perfect}. Elárulom, miért nehéz: mert a magyarban nincs ilyen. De a gondolat mögötte nagyon egyszerű, egy gyerek is érti.',
         'Állsz az ajtó előtt, kotorászol a táskádban, és azt mondod: elvesztettem a kulcsomat! [[2]] Mikor vesztetted el? [[3]] Nem tudod. És nem is érdekes! Ami érdekes: most nincs meg, és nem tudsz bemenni.',
         'A magyar erre múlt időt mond: elvesztettem. Az angol viszont megkérdezi magától: a múltról mesélek, vagy arról, ami most van? Itt a most a fontos, a mostani baj. Ezért az angol jelen időt választ, egy múltbeli eseménnyel a hátán.',
-        '[[b:I *have lost* my keys.  (és most nincs meg!)]] {I\'ve lost my keys.} Nézd a szavakat: {have}, birtoklok. Most birtoklom az eredményt: az elveszett kulcsot. [[b:have / has + 3. alak]]',
+        '[[b:I *have lost* my keys.  (és most nincs meg!)]] {I\'ve lost my keys.} Nézd a szavakat: {have}, birtoklok. Most birtoklom az eredményt: az elveszett kulcsot. [[b:have / has + 3. alak]] A harmadik alak a legtöbb igénél -ed végű. A rendhagyó igéknek viszont saját alakjuk van, ezeket meg kell tanulni. [[b:lose → *lost*   see → *seen*]] {lose, lost, lost. see, saw, seen.}',
         '[[clr]] Emlékszel a bögrére? [[c:full:I do]] [[c:half:I am]] [[c:empty:I *have*]] Ez az üres bögre. Megittad a teát, és most itt az üres bögre előtted. {I\'ve drunk my tea.} Nem az számít, mikor ittad meg, hanem hogy most üres.',
         '[[clr]] Második helyzet. Valaki megkérdezi: voltál már Londonban? [[2]] Nem az érdekli, mikor. Az érdekli, hogy most, a mai napig, az életed zsákjában benne van-e ez az élmény. [[b:I’ve *been* to London.  (benne van a zsákomban)]] {I\'ve been to London. Have you ever been to London?}',
         'Harmadik helyzet. Mondd magyarul: tíz éve itt lakom. [[2]] Milyen igeidő ez? [[2]] Jelen! Mert most is itt laksz. Az angol viszont azt mondja: ez tíz éve kezdődött, és egy hosszú szalagként húzódik egészen máig. [[b:I’ve lived here *for* ten years.  (tíz éve és még most is)]] {I\'ve lived here for ten years.}',
@@ -267,7 +259,7 @@ export const TALKS = {
         'Rohansz az állomásra. Odaérsz, és a vonat már nincs ott. [[2]] Mi történt előbb? [[3]] A vonat ment el előbb, és csak utána értél oda te. Két múltbeli esemény, és az egyik a másik előtt.',
         'Mondd magyarul: mire odaértem, a vonat már elment. [[2]] Hogyan mutatja meg a magyar, hogy mi volt előbb? [[3]] A mire és a már szavakkal! Nyelvtannal nem, csak ezekkel a kis szavakkal.',
         'Az angol a nyelvtannal is megmutatja. Ami korábban történt, az még egy lépést hátrál a múltba: [[b:the train *had left*  (előbb)]] Ami később, az egyszerű múlt: [[b:I *arrived*  (utána)]] {When I arrived, the train had already left.}',
-        'A képzése egyszerű: {had} és az ige harmadik alakja, mindenkinél ugyanúgy. [[b:had + 3. alak]]',
+        '[[clr]] És hogyan lesz ilyen mondatod? A befejezett jelent már ismered. [[b:The train *has left*.  (most)]] {The train has left.} A vonat elment, most nincs itt. Egyetlen csere: {has} helyett {had}. [[b:The train *had left*.  (akkor)]] {The train had left.} Akkor már nem volt ott. A harmadik alak marad, és a {had} mindenkinél ugyanaz. [[b:had + 3. alak]]',
         '[[clr]] Figyeld, mekkora a különbség. Ha azt mondod: [[b:When I arrived, the train *left*.]] {When I arrived, the train left.} Ez azt jelenti: amikor odaértem, akkor indult el. Pont az orrod előtt! Majdnem elérted.',
         'De ha azt mondod: [[b:When I arrived, the train *had left*.]] {When I arrived, the train had left.} Akkor már rég elment, mire odaértél. Egészen más történet!',
         'Képzeld el úgy, mint egy mesét, ahol visszaugrasz az időben: egyszer volt, hol nem volt, és azelőtt még korábban... A {had} az a gomb, amivel még egyet visszalépsz.',
@@ -416,4 +408,4 @@ export const TALKS = {
     ]
 };
 
-export function talkOf(id) { return TALKS[id] || TALKS_B[id] || TALKS_C1[id] || null; }
+export function talkOf(id) { return PAIR_TALKS[id] || TALKS[id] || TALKS_B[id] || TALKS_C1[id] || null; }

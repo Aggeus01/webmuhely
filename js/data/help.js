@@ -28,7 +28,7 @@ export const HELP = [
     ['Miért nem tudok szöveget bemásolni a levélíráshoz?', 'Mert a vizsgán is magadnak kell megírnod. A saját, ott írt szövegedet kimásolhatod és visszateheted.'],
     // tanulas
     ['Nem tudom a szintemet, hol kezdjem?', 'Csináld meg a 3 perces szintfelmérőt (#/placement). Megmondja, mi a szinted, mivel kezdj, és mit nézz át.'],
-    ['Teljesen kezdő vagyok, hol kezdjem?', 'A nyelvtani leckéknél (#/course) az A1-es szinttel. Ha már tanultál, de bizonytalan vagy, az „Alapok gyorsan” (#/course/basics) három alkalom alatt átveszi.'],
+    ['Teljesen kezdő vagyok, hol kezdjem?', 'A Nyelvtan röviden (#/summary) elején: ott a tanár a táblánál mindent elmagyaráz. Gyakorolni a Nyelvtani gyakorlóknál (#/course) az A1-es szinttel kezdj. Ha már tanultál, de bizonytalan vagy, az „Alapok gyorsan” (#/course/basics) három alkalom alatt átveszi.'],
     ['Hogyan mentek el egy szót?', 'Koppints a szóra egy olvasmányban, vagy a lebegő segítő gombnál válaszd a „Mit jelent?” pontot, és mentsd a szószedetbe. A mentett szavaidat az Ismétlésnél (#/review) gyakorolhatod.'],
     ['Melyik vizsgákra készülhetek?', 'LanguageCert, ECL, Origó, BME és Cambridge próbavizsgák vannak, szintenként (#/exams). A vizsgára jelentkezni nem itt, hanem a vizsgaközpontnál kell.'],
     ['Kijavítja valaki a levelemet?', 'Igen, az AI: a Levél- és esszéjavításnál (#/essay) beküldöd, és pontszámot, magyarázatot kapsz a választott vizsga szempontjai szerint. A „Most kijavítom magam” gombbal kijavíthatod, újra beküldheted, és látod, mennyit fejlődött.'],

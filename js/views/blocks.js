@@ -5,15 +5,15 @@
 // Harom jatekmod: szavak, kifejezesek, mondatok (js/data/sentences.js); a nehezebb tobb pontot er.
 // Ranglista: supabase/haztomb.sql (szintenkent a legjobb pont, csak vegyes szavakkal). A valasz a szotar ismetlesebe is beszamit.
 import * as store from '../store.js';
-import { esc, speak, toast, levelBadge } from '../ui.js';
+import { levelBadge, esc, toast, speak } from '../ui.js';
 import { setAiContext, setAiAllowed } from '../ai.js';
 import { logActivity } from '../activity.js';
 import { gameEvent } from '../cup.js';
-import { VOCAB_GROUPS, VOCAB_TOPICS, VOCAB_LEVELS, topicById, loadTopic } from '../data/vocab/index.js';
-import { loadSentences } from '../data/sentences.js';
+import { VOCAB_LEVELS, topicById, VOCAB_GROUPS } from '../data/vocab/index.js';
 import { SrsMark } from './vocab.js';
-import { ShortHu, Playable } from '../data/vocab/playable.js';
-import { readJson, shuffle, writeJson } from '../util.js';
+import { writeJson } from '../util.js';
+import { Uid, Read, MoreWords, Options, NextWord } from '../blocks/questions.js';
+import { Size, Cells, RUIN, Spots, RuinSpot, Deal, Fits, Lay, FullLines, Wipe, Zone } from '../blocks/board.js';
 
 const NEED = 3;             // ennyi jo valasz egy bomba
 const KINDS = {              // pts: a jo valasz pontja
@@ -28,145 +28,8 @@ const FULL_ROUND = 12;      // ennyi jo valasz kell a teljes bajnoki ponthoz
 const SOUND_KEY = 'lp_blocks_sound';
 const SET_KEY = 'lp_blocks_set';        // utoljara valasztott { level, topic, kind }
 
-const EASY = ['X', 'XX', 'X/X', 'XXX', 'XXX', 'X/X/X', 'XX/XX', 'XX/XX', 'XX/X.', 'XX/.X', 'X./XX', '.X/XX'];
-const MID = ['XXX/.X.', '.X./XXX', 'X./XX/X.', '.X/XX/.X', 'XX./.XX', '.XX/XX.', 'X../XXX', 'XXX/X..', 'XX/X./X.', '.X/.X/XX', 'XXXX', 'X/X/X/X', 'XXX/XXX', 'XX/XX/XX'];
-const HARD = ['XXXXX', 'X/X/X/X/X', 'XXX/XXX/XXX', 'X../X../XXX', 'XXX/..X/..X', '.X./XXX/.X.'];
-
-const Rnd = (n) => Math.floor(Math.random() * n);
-const One = (a) => a[Rnd(a.length)];
-const Read = (key, fallback) => readJson(key) ?? fallback;
-const Uid = () => (store.currentUser() || {}).id || '-';
 const GameKey = () => `lp_blocks_game_${Uid()}`;
 const BestKey = () => `lp_blocks_best_${Uid()}`;    // { szint: legtobb pont }
-
-const SeenKey = () => `lp_blocks_seen_${Uid()}`;    // { szint: [mar kerdezett szavak] }
-
-// ---------- a tabla szabalyai (b: 64 mezo, 0 = ures, 1-6 = szin, 7 = romos haz) ----------
-const Cells = (s) => s.split('/').flatMap((r, y) => [...r].flatMap((c, x) => (c === 'X' ? [[y, x]] : [])));
-const Size = (s) => [s.split('/').length, s.split('/')[0].length];
-const Fits = (b, s, y, x) => Cells(s).every(([r, c]) => y + r >= 0 && y + r < 8 && x + c >= 0 && x + c < 8 && !b[(y + r) * 8 + x + c]);
-const Spots = (b, s) => { const o = []; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if (Fits(b, s, y, x)) o.push([y, x]); return o; };
-const Lay = (b, s, y, x, k) => { b = [...b]; Cells(s).forEach(([r, c]) => { b[(y + r) * 8 + x + c] = k; }); return b; };
-function FullLines(b) {
-    const out = [];
-    for (let i = 0; i < 8; i++) {
-        const row = Array.from({ length: 8 }, (_, j) => i * 8 + j), col = Array.from({ length: 8 }, (_, j) => j * 8 + i);
-        if (row.every(k => b[k])) out.push(row);
-        if (col.every(k => b[k])) out.push(col);
-    }
-    return out;
-}
-const Wipe = (b) => { const l = FullLines(b); b = [...b]; l.flat().forEach(k => { b[k] = 0; }); return b; };
-const Zone = (y, x) => { const o = []; for (let r = y - 1; r < y + 2; r++) for (let c = x - 1; c < x + 2; c++) if (r >= 0 && r < 8 && c >= 0 && c < 8) o.push(r * 8 + c); return o; };
-// romos haz helye: veletlen ures mezo, ami nem tolt ki sort (-1, ha nincs ilyen)
-const RUIN = 7;
-const RuinSpot = (b) => { const free = b.map((v, k) => (v ? -1 : k)).filter(k => k >= 0 && !FullLines(b.map((v, j) => (j === k ? RUIN : v))).length); return free.length ? One(free) : -1; };
-// lerakhato-e mind a harom valamilyen sorrendben (nehany veletlen probaval)
-function CanPlaceAll(b, shapes) {
-    for (let t = 0; t < 12; t++) {
-        let d = b, ok = true;
-        for (const s of shuffle(shapes)) {
-            const p = Spots(d, s);
-            if (!p.length) { ok = false; break; }
-            d = Wipe(Lay(d, s, ...One(p), 1));
-        }
-        if (ok) return true;
-    }
-    return false;
-}
-// jo valasz utan a harom forma biztosan lerakhato; rossz utan az egyik nehez, de legalabb egy elfer
-function Deal(b, good) {
-    const tight = b.filter(Boolean).length > 34;
-    const Draw = () => (Math.random() < (tight ? .75 : .5) ? One(EASY) : Math.random() < .85 ? One(MID) : One(HARD));
-    let shapes = null;
-    for (let t = 0; t < 60 && !shapes; t++) {
-        const a = good ? [Draw(), Draw(), Draw()] : shuffle([One(HARD), Draw(), Draw()]);
-        if (good ? CanPlaceAll(b, a) : a.some(s => Spots(b, s).length)) shapes = a;
-    }
-    const colors = shuffle([1, 2, 3, 4, 5, 6]);
-    return (shapes || [One(EASY), 'XX', 'X']).map((s, i) => ({ s, k: colors[i] }));
-}
-
-// ---------- szavak ----------
-// a gombokon a rovid jelentes all: zarojel es a pontosvesszo utani resz nelkul
-// rokon ertelmu magyar szavak: ha ketto egy kerdesbe kerulne, mindketto jo valasz lenne
-const ALIKE = ['bicikli kerékpár', 'autó kocsi gépkocsi', 'lakás ház otthon lakóhely lakhely rezidencia', 'ruha öltözet viselet öltözék ruházat', 'kedves barátságos szívélyes', 'okos intelligens értelmes eszes',
-    'gyors sebes fürge', 'szép gyönyörű csinos csodaszép', 'orvos doktor', 'üzlet bolt áruház', 'munka állás foglalkozás hivatás', 'pici kicsi apró', 'nagy hatalmas óriási', 'boldog vidám derűs', 'szomorú bánatos', 'mérges dühös',
-    'félelem rémület rettegés ijedtség', 'fizetés bér kereset jövedelem', 'hiba tévedés', 'szemét hulladék', 'kirándulás túra utazás út', 'beszélget cseveg beszél', 'néz bámul figyel', 'kiabál ordít üvölt', 'sült pirított', 'erdő dzsungel',
-    'ellop lop elrabol', 'befejez abbahagy', 'kezd elkezd', 'fontos lényeges jelentős', 'furcsa különös szokatlan', 'finom ízletes', 'unalmas egyhangú', 'cél célpont', 'vita vitatkozás veszekedés', 'száraz kietlen', 'ijesztő félelmetes rémisztő']
-    .map(s => s.split(' '));
-const Tokens = (hu) => hu.toLowerCase().split(/[ ,]+/).filter(t => t.length > 1);
-// ket mondat akkor hasonlit tulsagosan, ha a szavaik (rag nelkul, elso ot betu) harmada kozos
-const Stems = (hu) => new Set(hu.toLowerCase().replace(/[.,?!]/g, '').split(' ').filter(t => t.length > 3).map(t => t.slice(0, 5)));
-function AlikeSentence(a, b) {
-    const x = Stems(a.hu), y = Stems(b.hu), n = [...x].filter(t => y.has(t)).length;
-    return a.hu.toLowerCase() === b.hu.toLowerCase() || n > 0 && n >= Math.min(x.size, y.size) / 3;
-}
-function Alike(a, b) {
-    if (a.whole) return AlikeSentence(a, b);
-    // a teljes jelentest nezzuk: a gombrol lemaradt masodik jelentes is lehet jo valasz (get out = kiszall; kimegy)
-    const x = Tokens(a.hu.replace(/[;()]/g, ' ')), y = Tokens(b.hu.replace(/[;()]/g, ' '));
-    return a.en.toLowerCase() === b.en.toLowerCase()
-        || x.some(t => y.some(u => t === u || (t.length > 4 && u.length > 4 && t.slice(0, 5) === u.slice(0, 5)) || ALIKE.some(g => g.includes(t) && g.includes(u))));
-}
-const SeenId = (S) => S.level + (S.kind && S.kind !== 'words' ? ':' + S.kind : '');
-const SeenOf = (S) => Read(SeenKey(), {})[SeenId(S)] || [];
-// hianyzo szavak behozasa: egy tema, vagy vegyesen hat ujabb veletlen tema; igaz, ha jott uj szo, vagy van meg betoltetlen tema
-async function MoreWords(S) {
-    if (S.kind === 'sentences') {
-        if (S.used.length) return false;
-        const all = await loadSentences(S.level), seen = new Set(SeenOf(S));
-        if (S.used.length) return false;
-        S.used.push('all');
-        S.late = S.late || [];
-        for (const s of shuffle(all)) (seen.has(s.en.toLowerCase()) ? S.late : S.deck).push(S.words.push({ ...s, hu2: s.hu, whole: true }) - 1);
-        return all.length > 0;
-    }
-    const left = (S.topic ? [topicById(S.topic)] : shuffle(VOCAB_TOPICS.filter(t => t.counts[S.level]))).filter(t => t && !S.used.includes(t.id));
-    const take = left.slice(0, 6);
-    let failed = null, added = 0;
-    const lists = await Promise.all(take.map(t => loadTopic(t.id).then(l => { S.used.push(t.id); return l; }, e => { failed = e; return []; })));
-    const have = new Set(S.words.map(w => w.en.toLowerCase()));
-    const seen = new Set(SeenOf(S));
-    S.late = S.late || [];
-    for (const l of lists) for (const x of l) {
-        const w = { en: x.en, hu: x.hu, hu2: ShortHu(x.hu), ph: x.ph, ex: x.ex, level: x.level, emoji: x.emoji, opp: x.opp, topic: x.topic };
-        if (w.level !== S.level || have.has(w.en.toLowerCase()) || !Playable(w, S.kind)) continue;
-        have.add(w.en.toLowerCase());
-        (seen.has(w.en.toLowerCase()) ? S.late : S.deck).push(S.words.push(w) - 1);   // amit korabbi jatekban mar latott, hatrebb kerul
-        added++;
-    }
-    S.deck = shuffle(S.deck);
-    if (!added && failed) throw failed;
-    return added > 0 || left.length > take.length;
-}
-// a kovetkezo szo: eloszor a meg sosem latottak, utana a korabbi jatekokbol ismertek; ugyanaz csak akkor jon ujra, ha minden elfogyott
-function NextWord(S) {
-    const seen = Read(SeenKey(), {});
-    if (!S.deck.length) {
-        S.deck = shuffle(S.late?.length ? S.late : S.words.map((_, j) => j));
-        S.late = [];
-        seen[SeenId(S)] = [];
-    }
-    const i = S.deck.pop(), en = S.words[i].en.toLowerCase();
-    seen[SeenId(S)] = [...(seen[SeenId(S)] || []).filter(x => x !== en), en];
-    writeJson(SeenKey(), seen);
-    return i;
-}
-function Options(S, i) {
-    const w = S.words[i];
-    let pool = shuffle(S.words.filter(x => x !== w && !Alike(x, w)));
-    if (w.whole) {
-        // mondatnal a legjobban hasonlo kezdetu, hosszu es irasjelu mondatok kozul valasztunk, kulonben a kerdojel elarulna
-        const Start = (x) => x.en.toLowerCase().split(' ').slice(0, 2);
-        const Far = (x) => (x.hu.slice(-1) === w.hu.slice(-1) ? 0 : 40) + Math.abs(x.hu.length - w.hu.length) - Start(x).filter((t, k) => t === Start(w)[k]).length * 8;
-        pool = pool.map(x => [Far(x), x]).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]);
-        pool = shuffle(pool);
-    }
-    const out = [];
-    for (const x of [...pool.filter(x => !w.whole && x.topic === w.topic), ...pool]) if (out.length < 2 && !out.some(o => o === x || Alike(o, x))) out.push(x);
-    return shuffle([w, ...out]).map(x => S.words.indexOf(x));
-}
 
 // ---------- rajzok ----------
 const BOMB = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M25 12q3-9 10-6" fill="none" stroke="#f3e6cf" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="6" r="4" fill="#ffe9a8"/><circle cx="18" cy="24" r="14" fill="#0a1d20"/><path d="M9 21a10 10 0 0 1 7-7" fill="none" stroke="#7fa5a6" stroke-width="3" stroke-linecap="round"/></svg>';
@@ -192,7 +55,6 @@ function Beep(freq, len = .09, at = 0) {
         o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len);
     } catch (e) { /* nincs hang */ }
 }
-
 
 // ---------- ranglista: szintenkent a legjobb eredmenyek, e heten vagy osszesen; a becenev a heti bajnoksage ----------
 const NICK_RULE = '3–20 betű vagy szám. A többi játékos ezt a nevet látja.';

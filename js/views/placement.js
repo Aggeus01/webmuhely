@@ -14,7 +14,7 @@ import { LEVELS, LEVEL_NAMES } from '../data/content.js';
 import { SKILL_NAMES } from '../data/placement.js';
 import { CEFR } from '../data/cefr.js';
 import { stepById } from '../data/course.js';
-import { unlockStep } from './course.js';
+import { unlockStep } from '../courseprogress.js';
 import { shuffle } from '../util.js';
 import { placementStrengths } from '../examfit.js';
 import { firstTipHtml } from './examfit.js';

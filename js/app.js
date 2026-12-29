@@ -69,6 +69,8 @@ import { viewEssay } from './views/essay.js';
 import { viewCup } from './views/cup.js';
 import { initCup } from './cup.js';
 import { idleAtStart, initIdle } from './idle.js';
+import { watchNewVersion } from './newversion.js';
+import { initBan } from './ban.js';
 
 const ROUTES = [
     { re: /^\/?$/, view: viewHome, open: true },
@@ -125,6 +127,7 @@ const ROUTES = [
     { re: /^\/phrasal(?:\/(\w+))?(?:\/([\w-]+))?$/, view: viewPhrasal },
     { re: /^\/base(?:\/(\w+))?(?:\/([\w-]+))?$/, view: viewBase },
     { re: /^\/travel(?:\/(\w+))?(?:\/(quiz))?$/, view: viewTravel },
+    { re: /^\/letterkit(?:\/([\w-]+))?(?:\/(\w+))?$/, view: async (main, ...args) => (await import('./views/letterkit.js')).viewLetterkit(main, ...args) },
     { re: /^\/letters$/, view: viewLetters },
     { re: /^\/blocks$/, view: viewBlocks },
     { re: /^\/runner$/, view: viewRunner },
@@ -211,7 +214,7 @@ async function DrawNav() {
 }
 
 // halvany londoni hatter belepve: nyelvtannal, vizsganal, beszednel es irasnal a metroalagut, mashol az utca; a rajz: css/londinium.css
-const METRO = /^\/(method|summary|gram|drill|verbs|hm|mistakes|errors|mirror|exam|mock|sim|solo|oral|essay|predict|stress|practice|bank|listening|speak|pron|journal|learn|m\/|topic\/(grammar|skills|exam))/;
+const METRO = /^\/(method|summary|gram|drill|verbs|hm|mistakes|errors|mirror|exam|mock|sim|solo|oral|essay|predict|stress|practice|bank|listening|speak|pron|journal|letterkit|learn|m\/|topic\/(grammar|skills|exam))/;
 function Backdrop(user, path) {
     if (user) document.body.dataset.bg = METRO.test(path) ? 'metro' : 'utca'; else delete document.body.dataset.bg;
 }
@@ -254,28 +257,8 @@ export async function Route() {
     window.scrollTo(0, 0);
 }
 
-// Nyitva hagyott lapon is legyen friss az oldal: idonkent megnezzuk, van-e uj valtozat, es ha van,
-// a kovetkezo menupontra koppintaskor ujratoltunk (feladat kozben soha).
-function WatchUpdate() {
-    if (!('serviceWorker' in navigator)) return;
-    const had = !!navigator.serviceWorker.controller;
-    let fresh = false, reg = null, last = Date.now();
-    navigator.serviceWorker.register('sw.js').then(r => { reg = r; }).catch(() => {});
-    navigator.serviceWorker.addEventListener('controllerchange', () => { fresh = had; });
-    const Check = () => { if (!reg || document.hidden || Date.now() - last < 5 * 60000) return; last = Date.now(); reg.update().catch(() => {}); };
-    window.addEventListener('hashchange', Check);
-    document.addEventListener('visibilitychange', Check);
-    document.addEventListener('click', (e) => {
-        const a = fresh && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest('.lp-nav a[href^="#/"], .lp-tabbar a[href^="#/"]');
-        if (!a) return;
-        e.preventDefault(); e.stopPropagation();
-        history.pushState(null, '', a.getAttribute('href'));
-        location.reload();
-    }, true);
-}
-
 async function Start() {
-    WatchUpdate();
+    watchNewVersion();
     initWordPop();
     initAi();
     initActivity();
@@ -295,6 +278,7 @@ async function Start() {
     document.addEventListener('lp:course', () => drawLevelStrip(store.currentUser(), location.hash.slice(1)));
     await Route();
     initIdle();
+    initBan();
     if (!store.isDemo()) hydrateExamKeys().catch(() => {});
     reminderSync();
     initEncourage();

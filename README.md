@@ -71,7 +71,11 @@ js/                      a weboldal működése (részletesen lent)
 js/views/                képernyők: egy fájl = egy menüpont vagy oldal (#/utvonal)
 js/data/                 tananyag: könyvek, szavak, leckék, vizsgák; itt nincs működés, csak tartalom
 js/store/                mentés, betöltés, belépés témánként; tartalomjegyzéke a js/store.js
+js/settings/             az admin Beállítások oldalának dobozai
+js/editor/               a tanári tartalomszerkesztő űrlapjai és mentése
+js/listening/            a hallásfeladat válaszellenőrzése és a diktálás
 js/escape/               a Szabadulószoba szobái
+js/blocks/               a Háztömb játék szabályai és kérdései
 lib/                     külső csomagok (Bootstrap, ikonok, Supabase); kézzel nem szerkesztjük
 css/                     kinézet; app.css a közös, a többi egy-egy témáé, londinium.css az arculat
 supabase/                adatbázis: schema.sql az alap, a többi .sql egy-egy funkcióé
@@ -99,15 +103,30 @@ sw.js                    net nélküli működés és értesítések
 | „Mit jelent?” szókártya, magyaros kiejtés | `wordpop.js`, `phonetic.js` |
 | Szavak időzített ismétlése | `srs.js` |
 | Napi pontok, napi terv, a diák célja | `activity.js`, `goal.js` |
+| Nyelvtan tanfolyam | `courseprogress.js` (haladás, szintlépés), képernyője: `views/course.js` |
+| Reels videók | `reelplayer.js` (lejátszó), képernyője: `views/reels.js` |
+| Admin beállítások | dobozonként egy fájl a `settings/` mappában, képernyője: `views/settings.js` |
+| Tanári tartalomszerkesztő | `editor/forms.js` (űrlapok), `editor/build.js` (mentés), `editor/book.js` (könyvborító), képernyője: `views/editor.js` |
+| Időpontfoglalás | `views/booking.js` |
 | 5 perces kör | `quickround.js`, képernyője: `views/quick.js` |
 | Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
 | Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |
+| Levélírás vázzal (#/letterkit) | `lettercheck.js` (mondatellenőrző), `letterkitprogress.js` (haladás), `data/letterkit/` (mondatok, levelek, végigvezetés), `views/letterkit*.js` |
 | Csalás elleni szabályok | `fairplay.js`, `ownwords.js` |
+| Admin: a fülek kerete, felhasználók listája, egy felhasználó adatlapja | `views/adminshell.js`, `views/admin.js`, `views/adminuser.js`, adatai: `store/admin.js` |
+| Felhasználó keresése egy űrlapon | `userpicker.js` |
+| Új változat észrevétele nyitva hagyott lapon | `newversion.js` |
+| Kitiltás | `ban.js` (üzenet), `store/ban.js` (ellenőrzés) |
 | Kiléptetés tétlenség után | `idle.js` |
 | Napi emlékeztető és a szövegei | `reminder.js`, `encourage.js`, `comeback.js` |
 | Ügyfélszolgálat, csatolmányok | `views/contact.js`, `views/support.js`, `supportui.js`, `attach.js`, tudástár: `data/help.js` |
 | Hang, mikrofon, rajzolt tanár | `voice.js`, `mic.js`, `talk.js`, `teacher.js` |
-| Kifejezések táblája, a tanár végigvezetése rajta | `views/phraseboard.js`, `views/phrasewalk.js`, a szövege: `data/phrases/walk.js` |
+| Kifejezések táblája, a tanár végigvezetése rajta | `views/phraseboard.js`, `views/phrasewalk.js`, a szövege: `data/phrases/walk/` |
+| Könnyen összekevert szópárok (to vagy for, say vagy tell…): magyarázat és gyakorlás egy fájlban | `data/pairs/` (új pár felvétele: `index.js`), röviden: `data/gramsum_pairs.js` |
+| Nyelvtan röviden: nagy tábla (`tenseboard.js`): levezetés, helycserék, a kimondott angol példák | `data/gramsum_be.js` (honnan jön a being, a szenvedő és a műveltetés párjai), `data/gramsum_moves.js` (mi ugrik előre), `data/gramsum_notes.js`, `data/gramsum_signs.js` (időhatározók), `data/gramsum_span.js` (for vagy since), `data/gramsum_future.js` (will vagy going to), `data/gramsum_words.js` (emlékeztető a szavakra) |
+| Nyelvtan röviden: megállók feladatokkal | `data/gramsum_practice.js`, `views/gramsum_practice.js`; bevezetők: `data/gramsum_stops.js`; további mondatok: `data/gramsum_more.js`; ne ismétlődjön: `freshtasks.js`; a hibák magyarázata: `data/gramsum_mistakes.js`, `data/gramsum_wrong.js`, `data/gramsum_order.js`; a két mondat összevetése: `sentencediff.js`; was cooking vagy had cooked: `data/gramsum_three.js`, `threeart.js`; az angol nevek: `data/gramsum_names.js` |
+| Nyelvtan röviden: szenvedő és műveltetés; Keverés és a tíz mondat | `data/gramsum_voice.js`; `data/gramsum_mix.js`, `data/gramsum_ten.js`, `views/gramsum_ten.js` |
+| Nyelvtani gyakorlók (feladatok, tesztek, haladás); magyarázat a nagy táblán, csak a to be és a have got leckéje maradt itt | `views/course.js`, `courseprogress.js`, `data/course.js`, `views/lessonplay.js` |
 | AI-könyvek és könyvrajzok | `bookgen.js`, `bookart.js` |
 
 Minden fájl első sorai leírják, mire való.
@@ -203,6 +222,16 @@ Aki egy ideig nem használja az oldalt, azt az oldal kilépteti (js/idle.js). Al
 **Tevékenységnapló** (Admin → Tevékenységnapló, #/log): ki mit csinált és mikor. Belépés, kilépés, regisztráció, beállítás- és szerepkör-változások (előtte/utána), új, szerkesztett, jóváhagyott, elutasított, törölt anyagok, Módosítás megkezdve / mentve / elvetve / félbehagyva / lejárt, mentési hibák, és minden AI-kérés állapota (fut, kész, elakadt, hol állt meg és miért). Szűrhető időszakra, személyre, területre, csak a hibákra; CSV-be letölthető. A beállítások, szerepkörök és tartalmak változását az adatbázis triggerei írják, így az is látszik, ami nem a weboldalról jött.
 
 Egyszeri beállítás: SQL Editor → futtasd le a `supabase/naplo.sql` fájlt. Enélkül az oldal zár és napló nélkül működik tovább (a Módosítás gomb ilyenkor is megvan).
+
+## Felhasználók kezelése, kitiltás, törlés
+
+Az Admin fülekből áll (`js/views/adminshell.js`): Felhasználók, Beérkezett kérések, Beállítások, Tevékenységnapló, Közös feladatbank. A felhasználókat a szerver keresi, szűri és lapozza (`admin_users`, 25-ösével), mert az oldal soha nem töltheti be az összes felhasználót. Új űrlapon, ahol felhasználót kell választani, a `js/userpicker.js` keresőjét használd.
+
+- **Kitiltás** 1, 3, 5, 10 napra, 1 hónapra vagy visszavonásig. A szerver nem engedi belépni, a meglévő belépéseit törli; a nyitva lévő oldal legfeljebb két perc múlva kiírja, meddig tart. Amíg a tiltás él, ugyanabból a böngészőből vagy appból új fiókot sem nyithat. Ezt a készülék jegyzi meg (`lp_ban`), a szerver nem tárol készülék-azonosítót.
+- **Törlés**: végleges, minden adattal együtt. Az admin saját magát nem tilthatja ki és nem törölheti.
+- Mindkettő bekerül a tevékenységnaplóba.
+
+Egyszeri beállítás, SQL Editor: `supabase/felhasznalok.sql` (a `naplo.sql`, `vedelem.sql`, `kapcsolat.sql` és `bank.sql` után). Enélkül a Felhasználók fül a DB-felhasznalok hibakódot írja ki.
 
 ## Heti bajnokság
 

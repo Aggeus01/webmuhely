@@ -60,8 +60,7 @@ export async function viewAiJobs(main) {
     const isAdmin = me.role === 'admin';
     let all = isAdmin && sessionStorage.getItem('lp_jobs_all') !== '0';
     let onlyBad = false;
-    let names = {};
-    if (isAdmin) { try { (await store.usersList()).forEach(u => { names[u.id] = u.full_name || u.email; }); } catch (e) { /* */ } }
+    const names = {};
     main.innerHTML = `<div class="lp-page"><div class="lp-box">
         <h4 class="mb-1"><i class="fa-solid fa-list-check text-danger me-2"></i>AI-kéréseim</h4>
         <p class="small text-muted">Itt látod, mit kértél az AI-tól (könyvírás, levél- és esszépontozás, AI tanár, olvasmány stb.), hol tart, és ha valami elakadt, miért. A könyvírás a szerveren fut: akkor is halad, ha bezárod az oldalt.</p>
@@ -80,6 +79,7 @@ export async function viewAiJobs(main) {
         let jobs;
         try { jobs = await store.jobList({ all, limit: all ? 300 : 150 }); }
         catch (e) { box.innerHTML = `<div class="text-danger small">Nem sikerült betölteni: ${esc(e.message)}</div>`; return; }
+        if (all) Object.assign(names, await store.userNames(jobs.map(j => j.user_id).filter(id => !names[id])).catch(() => ({})));
         if (!alive()) return;
         // egy konyvhoz tobb kerelem is lehet (elakadt, aztan folytatta): a regebbi elakadt sor mar csak tortenet
         const seen = new Set();

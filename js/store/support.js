@@ -2,7 +2,7 @@
 
 import { DEMO_MODE } from '../config.js';
 import { DemoDb, Uid, me, Now, DemoSave, sb, NoFn } from './core.js';
-import { usersList } from './users.js';
+import { userNames } from './users.js';
 
 // ---------- kapcsolat, hibabejelentes ----------
 function DemoFeedback(db) { if (!db.feedback) db.feedback = []; return db.feedback; }
@@ -50,8 +50,8 @@ export async function supportList(open) {
     try { return await supportCall('support_list', { p_open: open }); }
     catch (e) {
         if (!DEMO_MODE && e.code !== 'not_deployed') throw e;
-        const [list, users] = await Promise.all([feedbackList(), usersList()]);
-        return list.filter(f => !open || f.status !== 'kész').map(f => { const u = users.find(x => x.id === f.user_id); return { ...f, name: u?.full_name || 'Névtelen', email: u?.email, messages: [], old: true }; });
+        const list = (await feedbackList()).filter(f => !open || f.status !== 'kész'), names = await userNames(list.map(f => f.user_id));
+        return list.map(f => ({ ...f, name: names[f.user_id] || 'Névtelen', messages: [], old: true }));
     }
 }
 export async function feedbackMessages(ids) {

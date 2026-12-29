@@ -19,6 +19,7 @@ const VERBS = [
         act: { inf: 'takarítani', infp: 'takarítanom takarítanod takarítania takarítanunk takarítaniuk', p: 'takarítom takarítod takarítja takarítjuk takarítják', m: 'takarítottam takarítottad takarította takarítottuk takarították', c: 'takarítanám takarítanád takarítaná takarítanánk takarítanák' },
         caus: { inf: 'takaríttatni', p: 'takaríttatom takaríttatod takaríttatja takaríttatjuk takaríttatják', m: 'takaríttattam takaríttattad takaríttatta takaríttattuk takaríttatták', c: 'takaríttatnám takaríttatnád takaríttatná takaríttatnánk takaríttatnák' } },
 ];
+export const verbForms = (v) => VERBS[v].en;
 // ami a BE utan all: egyes, tobbes szam angolul es magyarul
 const NOUNS = [['a teacher', 'teachers', 'tanár', 'tanárok'], ['tired', 'tired', 'fáradt', 'fáradtak'], ['at home', 'at home', 'itthon', 'itthon']];
 const VAGYOK = { pres: 'vagyok vagy van vagyunk vannak', past: 'voltam voltál volt voltunk voltak', will: 'leszek leszel lesz leszünk lesznek', would: 'lennék lennél lenne lennénk lennének' };
@@ -140,12 +141,12 @@ export function meaning(s) {
     if (s.t === 'must') return s.a === 'perf' ? 'Következtetés: minden arra utal, hogy így történt.' : s.op === 1 ? 'Tilos.' : 'Muszáj.';
     if (s.t === 'should') return s.a === 'perf' ? 'Jobb lett volna, de nem így történt.' : 'Tanács: így lenne jó.';
     if (s.t === 'might') return s.a === 'perf' ? 'Talán így történt, nem tudom biztosan.' : 'Talán. Nem tudom biztosan.';
-    if (s.voice === 'be') return { past: 'Mögöttem van: régen volt igaz.', pres: 'Itt van nálam: most igaz.', will: 'Előttem van: majd ezután lesz igaz.' }[s.t];
+    if (s.voice === 'be') return { past: 'Régen volt igaz.', pres: 'Most igaz.', will: 'Majd ezután lesz igaz.' }[s.t];
     return {
-        'past simple': 'Mögöttem van, lezárva.', 'pres simple': 'Körülöttem van: szokás, újra és újra megtörténik.', 'will simple': 'Előttem van: még nem történt meg.',
-        'past cont': 'Mögöttem van, de a közepét nézem: akkor éppen zajlott.', 'pres cont': 'Pont nálam van: most zajlik, még nincs vége.', 'will cont': 'Előttem van, és a közepét nézem: akkor éppen zajlani fog.',
-        'past perf': 'Egy mögöttem lévő pillanatnál is korábbi: akkorra már kész volt.', 'pres perf': 'Mögöttem történt, de az eredménye itt van nálam.', 'will perf': 'Előttem van egy pillanat, és addigra kész lesz.',
-        'past pc': 'Korábban indult, és egy mögöttem lévő pillanatig tartott.', 'pres pc': 'Mögöttem indult, és egészen idáig tart.', 'will pc': 'Egy előttem lévő pillanatig fog tartani.',
+        'past simple': 'Már megtörtént, vége van.', 'pres simple': 'Szokás: újra és újra megtörténik.', 'will simple': 'Még nem történt meg, ezután fog.',
+        'past cont': 'Akkor éppen zajlott, még nem volt vége.', 'pres cont': 'Most zajlik, még nincs vége.', 'will cont': 'Akkor éppen zajlani fog.',
+        'past perf': 'Mire valami más történt, ez már kész volt.', 'pres perf': 'Már kész van, és az eredménye most is itt van.', 'will perf': 'Addigra már kész lesz.',
+        'past pc': 'Akkor már egy ideje tartott.', 'pres pc': 'Régebben kezdődött, és még most is tart.', 'will pc': 'Akkor már egy ideje tartani fog.',
     }[`${s.t} ${s.a}`];
 }
 const T_HU = { past: 'múlt', pres: 'jelen', will: 'jövő' };
@@ -186,14 +187,14 @@ export const EQ = [
         text: ['Az I am már megvan. Tegyél utána egy igét, és ragassz rá -ing-et: I am cooking dinner. Kész a folyamatos jelen: most csinálom, még nincs vége.', 'Most cseréld ki az am-et was-ra. Más nem változik, és máris múltban van az egész mondat.'],
         rule: ['be + ige + ing', 'was cooking · am cooking · will be cooking', 'hibás: I am cook. Az -ing nem maradhat le.'], board: { start: Act({ a: 'cont' }), opts: { t: T3, w: W, op: OP, v: N3 }, axis: 't' }, more: ['pc', 'pastc'] },
     { id: 'eq5', title: 'Két csere: have + 3. alak', ex: 'I have cooked dinner.', goal: 8,
-        text: ['Az előző mondatban két dolgot cserélsz: am → have, cooking → cooked. Kész a befejezett jelen: már megfőztem a vacsorát.', 'A főzés mögöttem van, de az eredménye itt van nálam. Az időt most a have mutatja, tehát megint csak egy szót cserélsz: had, have, will have.'],
-        rule: ['have + 3. alak', 'had cooked · have cooked · will have cooked', 'ő: has cooked'], board: { start: Act({ a: 'perf' }), opts: { a: ['cont', 'perf'], t: T3, w: W, op: OP, v: N3 }, axis: 'a' }, more: ['pp', 'pastp'] },
+        text: ['Az előző mondatban két dolgot cserélsz: am → have, cooking → cooked. Kész a befejezett jelen: már megfőztem a vacsorát.', 'A főzéssel már végeztem, de az eredménye most is itt van. Az időt most a have mutatja, tehát megint csak egy szót cserélsz: had, have, will have.'],
+        rule: ['have + 3. alak: a végére -ed, a rendhagyó igéké saját szó (go → gone)', 'had cooked · have cooked · will have cooked', 'ő: has cooked'], board: { start: Act({ a: 'perf' }), opts: { a: ['cont', 'perf'], t: T3, w: W, op: OP, v: N3 }, axis: 'a' }, more: ['pp', 'pastp'] },
     { id: 'eq6', title: 'A kettő összeadva: have been + -ing', ex: 'I have been cooking dinner.', goal: 8,
-        text: ['Összeadod, amit már tudsz: have + be + ige-ing. Mögöttem kezdődött, és egészen idáig tart.', 'Minden tag megszabja, milyen alak jön utána. A have után 3. alak kell, ezért a be-ből been lesz. A been után pedig -ing jön.'],
+        text: ['Összeadod, amit már tudsz: have + be + ige-ing. Régebben kezdődött, és még most is tart.', 'Minden tag megszabja, milyen alak jön utána. A have után 3. alak kell, ezért a be-ből been lesz. A been után pedig -ing jön.'],
         rule: ['have → been → cooking', 'had been · have been · will have been'], board: { start: Act({ a: 'pc' }), opts: { a: ['cont', 'perf', 'pc'], t: T3, w: W, v: N3 }, axis: 'a' }, more: ['ppc', 'future2'] },
     { id: 'eq7', title: 'Sima ige, be nélkül', ex: 'I cook dinner.', goal: 8,
         text: ['Ez egy külön képlet: itt nincs sem be, sem have, az ige egyedül áll. Az I cook dinner azt jelenti, hogy szoktam főzni, az I cooked dinner pedig lezárt múlt.', 'Az időt maga az ige mutatja: cooked, cook, will cook. Ne keverd a kettőt: vagy I cook, vagy I am cooking.'],
-        rule: ['mögöttem: cooked', 'nálam: cook, ő: cooks', 'előttem: will + alapalak'], board: { start: Act({}), opts: { t: T3, a: ['simple', 'cont'], w: W, v: N3 }, axis: 't' }, more: ['ps', 'past', 'future'] },
+        rule: ['mögöttem: cooked, a végére -ed. A rendhagyó igék mások: go → went', 'nálam: cook, ő: cooks', 'előttem: will + alapalak'], board: { start: Act({}), opts: { t: T3, a: ['simple', 'cont'], w: W, v: N3 }, axis: 't' }, more: ['ps', 'past', 'future'] },
     { id: 'eq8', title: 'A rejtett segítő: do', ex: 'Do you cook dinner?', goal: 8,
         text: ['A sima igében elbújik egy segítő: cook = do + cook, cooks = does + cook, cooked = did + cook.', 'Állításnál nem látszik. Tagadásnál és kérdésnél előjön, magával viszi az -s-t és a múltat, az ige pedig visszaáll alapalakra.'],
         rule: ['She cooks → Does she cook?', 'She cooked → Did she cook?', 'a will maga is segítő, mellé nem kell do'], board: { start: Act({ w: 2 }), opts: { op: OP, t: T3, w: W, v: N3 }, axis: 'op' }, more: ['ps', 'past'] },
@@ -241,13 +242,15 @@ function SwapTask(from, target) {
         const more = (t.col === 'V' && target.voice !== 'be' ? [lex.base, lex.ing, lex.pp, lex.past] : POOL[t.col] || (i ? WHO : WHO.map(capitalize))).filter(x => x !== t.x && x !== b[i].x);
         return { x: t.x, opts: shuffle([...new Set([t.x, b[i].x, ...shuffle([...new Set(more)]).slice(0, 2)])]) };
     });
-    return { kind: 'swap', from: { en: english(from), hu: hungarian(from) }, ask: hungarian(target), slots, end: target.op === 2 ? '?' : '.', good: english(target), count: diff.length, why: meaning(target), target };
+    return { kind: 'swap', from: { en: english(from), hu: hungarian(from) }, ask: askFor(target), slots, end: target.op === 2 ? '?' : '.', good: english(target), count: diff.length, why: meaning(target), target };
 }
 // melyik ervenyes mondat all most a tablan (vagy null)
 export function recognize(text, like) {
     for (const t of [...T_ALL]) for (const a of A4) for (const w of W) { const s = { ...like, t, a, w }; if (valid(s) && english(s) === text) return s; }
     return null;
 }
+// "Takarítom a konyhát" magaban most is lehet: a feladatban kiirjuk, hogy a sima jelen szokas
+const askFor = (s) => hungarian(s) + (s.t === 'pres' && s.a === 'simple' && s.voice !== 'be' ? ' (szokás)' : '');
 export function makeTask(step) {
     if (step.id === 'eqk') { const g = randomItem(EXCEPTIONS), r = randomItem(g.rows); return { kind: 'pick', ask: r[2], opts: shuffle([{ en: r[1], good: true }, { en: r[0] }]), good: r[1], why: g.p }; }
     const { opts, start } = step.board, keys = Object.keys(opts);
@@ -261,12 +264,12 @@ export function makeTask(step) {
         if (Math.random() < 0.4 && good.split(' ').length > 3) {
             const words = tokens(target).map(t => t.x), extra = [];
             for (const r of shuffle([...rows, { s }])) for (const t of tokens(r.s)) if (extra.length < 2 && !words.some(w => w.toLowerCase() === t.x.toLowerCase()) && !extra.some(e => e.toLowerCase() === t.x.toLowerCase())) extra.push(t.x);
-            return { kind: 'order', ask: hungarian(target), words, tiles: shuffle([...words, ...extra]).map(x => (WHO.includes(x.toLowerCase()) && x !== 'I' ? x.toLowerCase() : x)), end: target.op === 2 ? '?' : '.', good, why: meaning(target), target };
+            return { kind: 'order', ask: askFor(target), words, tiles: shuffle([...words, ...extra]).map(x => (WHO.includes(x.toLowerCase()) && x !== 'I' ? x.toLowerCase() : x)), end: target.op === 2 ? '?' : '.', good, why: meaning(target), target };
         }
         const others = [];
         // rossz valaszok: mas helyes mondatok, igy meg lehet mondani, mit jelentenek
         for (const k of shuffle([axis, axis, ...keys.filter(x => x !== 'v')])) for (const r of shuffle(rowsOf(k, opts, target))) { const en = english(r.s); if (others.length < 2 && !used.has(en) && hungarian(r.s) !== hungarian(target)) { used.add(en); others.push({ en, hu: hungarian(r.s) }); break; } }
         if (!others.length) continue;
-        return { kind: 'pick', from: { en: english(s), hu: hungarian(s) }, swap: [AXES[axis].name, AXES[axis].label(s[axis], s), AXES[axis].label(target[axis], target)], ask: hungarian(target), opts: shuffle([{ en: good, good: true }, ...others]), good, why: meaning(target), target };
+        return { kind: 'pick', from: { en: english(s), hu: hungarian(s) }, swap: [AXES[axis].name, AXES[axis].label(s[axis], s), AXES[axis].label(target[axis], target)], ask: askFor(target), opts: shuffle([{ en: good, good: true }, ...others]), good, why: meaning(target), target };
     }
 }

@@ -11,7 +11,7 @@ import { nextReview } from '../srs.js';
 import { SIZES, buildRound, previewRound, nextTopic, partDone, minutesLeft } from '../quickround.js';
 import { OrderWords, EndMark, MarkForm, CheckOne } from './learn.js';
 import { cribHtml, Mark } from './lessonplay.js';
-import { addQuickAnswers } from './course.js';
+import { addQuickAnswers } from '../courseprogress.js';
 import { SrsMark } from './vocab.js';
 import { shuffle } from '../util.js';
 
@@ -175,7 +175,7 @@ async function Play(main, minutes, can) {
                 part.answers.push({ kind: s.kind, good });
                 if (!good) store.mistakeAdd({ category: 'nyelvtan: ' + s.part.step.en, wrong: `${ex.q} → ${value}`, correct: right, note: '' }).catch(() => {});
                 if (good && ex.type !== 'fill') Hear(right);
-                Answered(good, `${good ? '' : `Helyesen: <b class="lp-en" lang="en">${esc(right)}</b><br>`}${esc(ex.hint || s.rule.p || s.rule.h)}`);
+                Answered(good, `${good ? '' : `Helyesen: <b class="lp-en" lang="en">${esc(right)}</b><br>`}${esc(ex.explain || ex.hint || s.rule.p || s.rule.h)}`);
             };
             body.innerHTML = `<h2 class="lp-qk-q" data-noword>${MarkForm(ex.q)}</h2>`;
             if (ex.type === 'choice') return Choices(ex.options.map(o => ({ html: esc(o), good: o === ex.a, o })), ({ o }) => Done(o), 'long');
@@ -240,7 +240,7 @@ async function Play(main, minutes, can) {
         body.innerHTML = `<p class="lp-qk-over">${minutes} perc angol megvolt</p><h2>${score.ok} / ${score.all} elsőre jó</h2>
             <p>+${SIZES[minutes].points} pont${streak.today >= STREAK_MIN ? `, ${streak.current > 1 ? `már ${streak.current} napja tanulsz egyfolytában` : 'és a mai nap beszámít a sorozatodba'}` : ''}.</p>
             <div class="lp-qk-end-grid">
-            ${[...new Set(round.parts.map(p => p.step))].map(step => `<section><h3>${esc(step.title)}</h3><p>${failed.some(p => p.step === step) ? 'Ez még nem ment biztosan, ezért a következő körben újra átnézzük.' : `Kész: ${PartNo(round.parts.filter(p => p.step === step).pop())}`} <a href="#/course/${step.id}">Részletes lecke</a></p></section>`).join('')}
+            ${[...new Set(round.parts.map(p => p.step))].map(step => `<section><h3>${esc(step.title)}</h3><p>${failed.some(p => p.step === step) ? 'Ez még nem ment biztosan, ezért a következő körben újra átnézzük.' : `Kész: ${PartNo(round.parts.filter(p => p.step === step).pop())}`} <a href="#/course/${step.id}">Gyakorlás és teszt</a></p></section>`).join('')}
             ${round.fresh.length ? `<section><h3>Új szavaid</h3><ul>${round.fresh.map(w => `<li><b class="lp-en" lang="en">${esc(w.en)}</b> ${esc(w.hu)}${missed.has(w) ? ' <small>(holnap újra jön)</small>' : ''}</li>`).join('')}</ul></section>` : ''}
             ${can.grammar ? `<section><h3>${esc(user.level)} szintű nyelvtan</h3>${progressBar(level.pct)}<p>${level.pct >= 100 ? 'Minden lecke megvan ezen a szinten!' : level.pct < 10 ? `${level.pct}% megvan. Minden körrel közelebb kerülsz a végéhez.` : `${level.pct}% megvan, már csak ${100 - level.pct}% van hátra.`}</p></section>` : ''}</div>
             <button type="button" class="btn btn-link" id="lp_qk_more">Még egy ${minutes} perces kör</button>`;
