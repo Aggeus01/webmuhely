@@ -53,7 +53,7 @@ export const FEATURES = [
     { id: 'selfpack', label: 'Szóbeli puska rólad', icon: 'fa-id-card', href: '#/selfpack', paths: ['/selfpack'], menu: false, desc: 'a saját szóbeli válaszaid angolul' },
     { id: 'teach', label: 'Fordított óra', icon: 'fa-person-chalkboard', href: '#/teach', paths: ['/teach'], menu: false, desc: 'te tanítod a nyelvtant az AI-diáknak' },
     { id: 'escape', label: 'Szabadulószoba', icon: 'fa-key', href: '#/escape', paths: ['/escape'], menu: false, desc: 'keress nyomokat, fejtsd meg az angol rejtvényeket, és juss ki' },
-    { id: 'forum', label: 'Fórum', icon: 'fa-comments', href: '#/forum', paths: ['/forum'], desc: 'visszajelzések, ötletek, kérdések, amire bárki válaszolhat' },
+    { id: 'forum', label: 'Fórum', icon: 'fa-comments', href: '#/forum', paths: ['/forum'], desc: 'ötletek, kérdések, amiket mindenki lát, és bárki válaszolhat' },
     { id: 'ai', label: 'AI segítő (lebegő gomb)', icon: 'fa-robot', href: '', paths: [], menu: false },
 ];
 
@@ -99,9 +99,10 @@ export const MENU_GROUPS = [
     { id: 'lessons', label: 'Órák', icon: 'fa-chalkboard', sections: [
         { items: ['homework', 'booking', 'teacher', 'editor'] },
     ] },
+    { id: 'contact', label: 'Kapcsolat', icon: 'fa-envelope', sections: [
+        { items: [{ href: '#/contact', icon: 'fa-bug', label: 'Hibabejelentés', desc: 'hiba, kérdés, ötlet nekünk: csak te és mi látjuk' }, 'forum'] },
+    ] },
 ];
-// ami kulon, csoport nelkul all a felso sorban
-export const MENU_TOP = ['forum'];
 
 // az utvonalhoz tartozo funkcio (a leghosszabb illeszkedo elotag nyer, pl. /m/l- a Hallas, /m/ a Tananyag)
 export function featureOfPath(path) {
@@ -134,7 +135,7 @@ export function featureOn(id, user, settings, mine) {
 }
 
 // A menu felepitese a lathatosag szerint: [{ id, label, icon, hub, sections: [{ name, items: [{ href, icon, label, desc, badge }] }], foot }]
-// es a csoport nelkuli elemek. Ures csoport nem jelenik meg.
+// Ures csoport nem jelenik meg.
 export function menuModel(user, settings, mine) {
     const byId = Object.fromEntries(FEATURES.map(f => [f.id, f]));
     const used = new Set();
@@ -153,9 +154,8 @@ export function menuModel(user, settings, mine) {
         sections: g.sections.map(s => ({ ...s, items: s.items.map(res).filter(Boolean) })).filter(s => s.items.length),
         foot: g.foot ? res(g.foot) : null,
     }));
-    const top = MENU_TOP.map(res).filter(Boolean);
     // amit nem soroltunk be sehova, de menupont: "Egyéb" csoport (pl. egy kesobb felvett uj funkcio)
     const rest = FEATURES.filter(f => f.menu !== false && f.href && !used.has(f.id) && f.id !== 'learn').map(f => res(f.id)).filter(Boolean);
     if (rest.length) groups.push({ id: 'other', label: 'Egyéb', icon: 'fa-ellipsis', sections: [{ items: rest }] });
-    return { groups: groups.filter(g => g.sections.length), top };
+    return { groups: groups.filter(g => g.sections.length) };
 }
