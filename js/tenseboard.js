@@ -39,12 +39,12 @@ function tenseRows(walk) {
 // ---------- a tobbi ful: egy resz mondatai balrol egymas alatt, folottuk halvanyan az, amibol keszultek ----------
 function partRows(walk, parts) {
     return walk.map(({ cell }, i) => {
-        const part = parts.find(p => i <= p.to), count = part.to - part.from + 1, step = Math.min(118, 440 / Math.max(1, count - 1));
+        const part = parts.find(p => i <= p.to), count = part.to - part.from + 1, step = Math.min(118, 390 / Math.max(1, count - 1));
         const words = cell.parts.map(p => ({ word: p.x, fresh: p.on }));
         const full = words.reduce((sum, w) => sum + widthOf(w.word), 0) + (words.length - 1) * GAP * 2.6, size = Math.min(TEXT, TEXT * (BOARD.w - 110) / full);
         let x = BOARD.x + 50;
         return {
-            y: 100 + (i - part.from) * step, size, from: count < 5 ? cell.from : '',
+            y: 98 + (i - part.from) * step, size, from: cell.from,
             pieces: words.map(({ word, fresh }) => { const wide = widthOf(word, size), at = x + wide / 2, plus = x - GAP * 1.3; x += wide + GAP * 2.6; return { word, fresh, x: at, plus }; }),
         };
     });
@@ -108,7 +108,7 @@ export function createTenseBoard(el, { walk, parts, tenses }) {
     function write(text, ms) {
         const { cell } = walk[current], left = BOARD.x + 50;
         if (text.startsWith('Most te')) return;
-        if (text === '?') { clear(); Text(cell.ask, left, ASK_Y, 42, NEW); teacher.aim({ x: 900, y: ASK_Y, mode: 'point' }); return; }
+        if (text === '?') { clear(); Text(cell.ask.replace(/[{}]/g, ''), left, ASK_Y, 42, NEW); teacher.aim({ x: 900, y: ASK_Y, mode: 'point' }); return; }
         if (text === '+') { Text(`igen: ${cell.yes[0]}`, left, ANSWERS_Y[0], 38, INK); return; }
         if (text === '-') { Text(`nem: ${cell.no[2]}`, left, ANSWERS_Y[1], 38, SOFT); teacher.aim(null); return; }
         if (text.includes('→')) { Text(text.replace(/\*/g, ''), left, ASK_Y, 40, SOFT); return; }

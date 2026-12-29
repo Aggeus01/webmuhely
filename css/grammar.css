@@ -107,6 +107,7 @@
 .gs-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
 .gs-tabs button { min-height: 46px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 700; padding: 4px; }
 .gs-tabs button[aria-selected=true] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }
+.gs-tabs small { display: block; font-size: 14px; font-weight: 400; line-height: 1.2; color: #59626a; } .gs-tabs [aria-selected=true] small { color: #e6dcde; } .gs-help { margin: 0 0 8px; font-size: 16px; }
 .gs-from { margin: 0 0 10px; font-size: 16px; color: #59626a; } .gs-from b { color: var(--ink); }
 .lp-gr .gs-gh { font-size: 16px; font-weight: 700; margin: 16px 0 6px; } .gs-gr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .gs-gr button { min-height: 58px; border: 1px solid #c9ced4; border-radius: 8px; background: #fff; color: var(--ink); font-size: 16px; line-height: 1.25; padding: 7px 10px; text-align: left; }
@@ -135,6 +136,9 @@
 .gs-ph { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; } .lp-gr .gs-ph h2 { margin: 0; font-size: 24px; } .gs-ph .btn { min-height: 44px; padding: 0; color: var(--red-dark); } .gs-ph span { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .gs-pr .eq-slot span { font-size: 18px; font-weight: 600; } .gs-pn { margin: 0 0 6px; color: #59626a; font-size: 16px; } .gs-pl { margin: 0 0 14px; } .gs-pl ul { list-style: none; margin: 4px 0 0; padding: 0; } .gs-pl li i { color: var(--green); margin-right: 8px; } .gs-pl div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; } .gs-pl .btn { min-height: 44px; }
 .gs-x { font-size: 17px; } .gs-x p { margin: 0 0 8px; }
+.gs-ten { list-style: none; margin: 4px 0 12px; padding: 0; } .gs-ten li { display: flex; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); line-height: 1.35; } .gs-ten li > span { flex: 0 0 24px; } .gs-ten li > div { flex: 1; } .gs-ten b { font-weight: 600; } .gs-ten small { display: block; font-size: 15px; color: #59626a; } .gs-ten li > .btn { align-self: center; flex: 0 1 38%; min-height: 44px; line-height: 1.2; }
+.gs-ten .now > div > b { font-size: 19px; font-weight: 700; } .gs-ten .fa-check { color: var(--green); } .gs-ten .fa-xmark { color: var(--bad); }
+.gs-ten-o { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; margin: 8px 0 4px; } .gs-ten-o button { min-height: 44px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; line-height: 1.2; padding: 4px 10px; } .gs-ten-o button:hover { border-color: var(--ink-2); }
 .gs.practising :is(.gs-l, .gs-x, .gs-r, .gs-all, .gs-parts, .gs-now, .gs-t, .gs-c, .gs-tb) { display: none; }
 .gs-cap { display: none; }
 /* nagy tabla: a cim, a tabla, a gombok es az eppen kimondott mondat egy kepernyon; gorgetve jon a szoveg es a tablazat */
@@ -148,6 +152,7 @@
     .gs.big .gs-l { grid-area: 5 / 1 / 6 / 7; margin-right: 16px; } .gs.big .gs-r { grid-area: 5 / 7 / 6 / 13; margin-top: 16px; }
     .gs-cap { margin: 10px 0 0; min-height: 30px; font-size: 20px; line-height: 1.4; text-align: center; text-wrap: balance; }
     .gs.big .gs-pr { padding: 8px 16px 12px; } .gs.big .gs-even .btn { min-width: 0; padding: 4px 8px; line-height: 1.2; } .gs.big .gs-even { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } .gs.big .gs-ph h2 { font-size: 21px; } .gs.big .gs-pr :is(.eq-opts, .eq-tiles, .eq-slot) button { min-height: 42px; font-size: 17px; line-height: 1.25; padding: 4px 12px; } .gs.big .eq-fb { padding: 10px 12px; margin-top: 10px; scroll-margin-bottom: 8px; }
+    .gs.big .gs-ten li { padding: 3px 0; font-size: 16px; } .gs.big .gs-ten small { display: inline; }
     .gs.big.practising { max-width: min(2100px, 100vw - 40px); } .gs.big.practising .gs-g { grid-template-columns: minmax(0, 11fr) minmax(400px, 8fr); column-gap: 24px; }
     .gs.big.practising .gs-st { grid-area: 1 / 1; } .gs.big.practising .gs-cap { grid-area: 2 / 1; } .gs.big .gs-pr { grid-area: 1 / 2 / 4 / 3; }
 }
