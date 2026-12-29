@@ -6,7 +6,7 @@ import { createTeacher } from './teacher.js';
 const W = 1600, H = 700;
 const BOARD = { x: 24, y: 24, w: 1262, h: 540 };
 const INK = '#2b2226', NEW = '#b3122f', SOFT = '#8b7d81';
-const TEXT = 50, SLOT = 110, REST_X = 1446, REACH = 330;
+const TEXT = 50, SLOT = 110, REST_X = 1446, STICK_FROM = 1000;   // a tanar vegig a tabla mellett all; ennel kozelebbi sorra palcaval, a tavolabbira kezzel mutat
 const LINE_Y = [104, 176, 248, 356, 428, 500], NOTE_Y = 302;   // egy oszlopban ket haromsoros csoport
 const COLUMN_X = [84, 676];                                     // a masodik ket csoport a jobb oszlopba kerul
 const PLACES = { past: [240, 'mögöttem'], pres: [650, 'nálam'], will: [1060, 'előttem'] };
@@ -29,7 +29,6 @@ function layout(walk) {
         return {
             y: LINE_Y[(group % 2) * 3 + i % 3],
             pieces: words.map((word, n) => ({ word, fresh: !before.includes(word), x: x0 + SLOT * (n + slots - verbAt(words)) })),
-            walkTo: group > 1 ? REST_X : 0,
         };
     });
 }
@@ -59,13 +58,13 @@ export function createTenseBoard(el, walk) {
         g.setAttribute('font-family', '"Caveat", "Segoe Print", cursive'); g.setAttribute('font-weight', 700); g.setAttribute('font-size', TEXT); g.setAttribute('text-anchor', 'middle');
         return [...g.children];
     });
-    const note = Add(`<text y="${NOTE_Y}" font-family='"Caveat", "Segoe Print", cursive' font-weight="600" font-size="36" fill="${SOFT}"></text>`).firstChild;
+    const note = Add(`<text y="${NOTE_Y}" text-anchor="end" font-family='"Caveat", "Segoe Print", cursive' font-weight="600" font-size="36" fill="${SOFT}"></text>`).firstChild;
     let current = 0, writing = null, dotX = PLACES[walk[0].t][0], alive = true;
 
     const Reveal = (line, upTo) => line.forEach((g, n) => g.setAttribute('opacity', Math.max(0, Math.min(1, upTo - n)).toFixed(2)));
-    const Aim = (piece, mode) => {
-        const y = rows[current].y - 14, x = piece.x + 46;
-        teacher.aim({ x, y, mode, at: rows[current].walkTo || x + REACH });
+    const Aim = (piece) => {
+        const x = piece.x + 46;
+        teacher.aim({ x, y: rows[current].y - 14, mode: x > STICK_FROM ? 'stick' : 'point' });
     };
     // az elozo sorok kint vannak, a mostani meg nincs
     function show(i) {
@@ -73,12 +72,18 @@ export function createTenseBoard(el, walk) {
         lines.forEach((line, k) => Reveal(line, k < i ? line.length : 0));
         note.textContent = '';
         band.setAttribute('opacity', 0);
-        teacher.aim({ at: rows[i].walkTo || rows[i].pieces.at(-1).x + 46 + REACH });
+        teacher.aim(null);
     }
     function write(text, ms) {
         const row = rows[current];
-        if (!text.startsWith('I ') && !text.includes('→')) return;   // ide csak a levezetes kerul
-        if (text.includes('→')) { note.textContent = text.replace(/\*/g, ''); note.setAttribute('x', row.pieces.at(-1).x - 150); return; }
+        if (text.startsWith('Most te')) return;     // ide csak a levezetes kerul, meg ami hozza tartozik
+        if (text.includes('→') || !text.startsWith('I ')) {     // megjegyzes a sor alatt, vagy gyakorlaskor a hiba kepletben
+            const about = text.includes('→');
+            note.textContent = text.replace(/\*/g, '');
+            note.setAttribute('x', about ? row.pieces.at(-1).x + 40 : BOARD.x + BOARD.w - 40);
+            note.setAttribute('fill', about ? SOFT : NEW); note.setAttribute('font-size', about ? 36 : 48);
+            return;
+        }
         band.setAttribute('x', row.pieces[0].x - 34); band.setAttribute('y', row.y - 48); band.setAttribute('width', row.pieces.at(-1).x - row.pieces[0].x + 84);
         band.setAttribute('opacity', 1);
         writing = { start: performance.now(), time: Math.max(1400, ms || 0) };
@@ -91,8 +96,8 @@ export function createTenseBoard(el, walk) {
         if (writing) {
             const row = rows[current], done = Math.max(0, now - writing.start) / writing.time * row.pieces.length;
             Reveal(lines[current], done * 1.4);
-            Aim(done < row.pieces.length ? row.pieces[Math.floor(done)] : row.pieces.at(-1), 'stick');
-            if (done > row.pieces.length * 2) { writing = null; teacher.aim({ at: row.walkTo || row.pieces.at(-1).x + 46 + REACH }); }
+            Aim(done < row.pieces.length ? row.pieces[Math.floor(done)] : row.pieces.at(-1));
+            if (done > row.pieces.length * 2) { writing = null; teacher.aim(null); }
         }
         requestAnimationFrame(Frame);
     }

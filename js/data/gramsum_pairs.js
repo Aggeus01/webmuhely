@@ -74,7 +74,7 @@ export const pairGroups = (willCell) => [
             yes: ['I like dogs.', 'Szeretem a kutyákat.'],
             no: ['', 'nem, bizonyos kutyákra gondolok', 'I like the dogs next door.', 'Szeretem a szomszéd kutyáit.'],
             why: 'Magyarul mindig ott a névelő: a kutyákat, a zenét. Az angolban a {the} azt jelenti: tudod, melyik. Ha mindegyikre gondolok, nincs mit megmutatni.',
-            test: ['Szeretem a zenét.', 'I love music.', 'I love the music.'] }),
+            test: ['Szeretem a zenét, bármilyet.', 'I love music.', 'I love the music.'] }),
         B('some', 'some vagy any', 'I have some milk.', [['I don’t have', 'nincs'], ['any', 'semennyi', 1], ['milk', 'mit']], 'Nincs tejem.', { name: ['some vagy any', 'some or any'], lesson: 'someany', gram: 'someany',
             swap: 'Tagadásnál és kérdésnél {some} helyett {any} kell.', ask: 'Kérdezek vagy tagadok?',
             yes: ['Have you got any questions?', 'Van kérdésed?'],

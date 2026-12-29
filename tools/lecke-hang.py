@@ -29,7 +29,7 @@ Object.assign(all, (await import(R + 'data/pairs/index.js')).PAIR_TALKS);  // sz
 for (const [id, walk] of Object.entries(w.WALKS)) all[w.walkVoice(id)] = w.walkLines(walk);  // Kifejezesek, phrasal verbs
 const g = await import(R + 'data/gramsum.js');
 for (const tb of g.TABLES) all['sum-' + tb.id] = g.walkOf(tb).map(g.talkLine);  // Nyelvtan roviden: fulenkent
-all['sum-megallo'] = (await import(R + 'data/gramsum_practice.js')).STOP_LINES;  // amit a tanar a gyakorlas elott mond
+all['sum-megallo'] = (await import(R + 'data/gramsum_practice.js')).COACH_LINES;  // amit a tanar gyakorlaskor mond
 const out = {};
 for (const [id, lines] of Object.entries(all)) out[id] = p.Parse(lines).map(s => ({ key: p.segKey(s), parts: s.parts.filter(x => x.lang === 'hu' || x.lang === 'en').map(x => ({ lang: x.lang, text: x.text })) })).filter(s => s.parts.length);
 console.log(JSON.stringify(out));
