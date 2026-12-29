@@ -23,7 +23,7 @@ function Failed(main, e) {
     const missing = /cup_|schema cache|does not exist/i.test(e.message || '');
     const admin = store.currentUser()?.role === 'admin';
     Shell(main, `<div class="lp-section-title"><i class="fa-solid fa-trophy"></i>Heti bajnokság</div><div class="lp-box">${missing
-        ? `A bajnokság hamarosan indul!${admin ? ' <div class="small text-muted mt-2">Admin: futtasd le a bajnokság SQL-fájlját a Supabase SQL Editorban.</div>' : ''}`
+        ? `A bajnokság hamarosan indul!${admin ? ' <div class="small text-muted mt-2">Szólj az oldal fejlesztőjének (hibakód: DB-bajnoksag).</div>' : ''}`
         : `Most nem érem el a bajnokságot. ${esc(e.message)} <div class="mt-2"><button class="btn btn-sm btn-ink" onclick="location.reload()">Újra</button></div>`}</div>`);
 }
 

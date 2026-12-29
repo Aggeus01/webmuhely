@@ -40,10 +40,26 @@ export { PRACTICE };
 // EXAMS: csak a rovid lista (cimek, reszek). A feladatok szovege vizsgankent kulon fajl, loadExam() tolti be.
 export const EXAMS = EXAMS_LIST;
 
+// az ejszakankent keszulo probavizsgak (js/aiexams.js) is ide kerulnek, x-g-<uuid> azonositoval; a szoveguk az adatbazisbol jon
+export function addExams(list) {
+    for (const e of list) if (!EXAMS.some(x => x.id === e.id)) {
+        // a sajat csaladja es szintje teljes hosszu vizsgai utan, a rovid proba ele
+        const i = EXAMS.findLastIndex(x => x.exam === e.exam && x.level === e.level && x.full);
+        EXAMS.splice(i < 0 ? EXAMS.length : i + 1, 0, e);
+    }
+}
+let source = null;
+export function setExamSource(fn) { source = fn; }
+
 const loaded = new Map();
 export async function loadExam(id) {
     const e = examById(id);
     if (!e || (e.parts || []).every(p => !p.n || p.items)) return e;
+    if (e.ai && !loaded.has(id)) {
+        const full = source && await source(id);
+        if (!full) throw new Error('A próbavizsga most nem töltődött be. Frissítsd az oldalt.');
+        loaded.set(id, full);
+    }
     if (!loaded.has(id)) loaded.set(id, (await import(e.practice ? `./practice/long/${id}.js` : `./exams/${id}.js`)).default);
     return loaded.get(id);
 }

@@ -129,7 +129,7 @@ create trigger profiles_log_new after insert on public.profiles for each row exe
 create or replace function public.log_content() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare st jsonb := '{"approved":"jóváhagyva","pending":"jóváhagyásra vár","rejected":"elutasítva"}';
-    kinds jsonb := '{"reading":"olvasmány","letter":"levél","exam_part":"vizsgafeladat","book":"könyv","words":"szólista","grammar":"nyelvtan","reel":"reel"}';
+    kinds jsonb := '{"reading":"olvasmány","letter":"levél","exam_part":"vizsgafeladat","book":"könyv","words":"szólista","grammar":"nyelvtan","reel":"reel","exam":"próbavizsga"}';
     t text;
 begin
     t := coalesce(kinds ->> coalesce(new.kind, old.kind), coalesce(new.kind, old.kind)) || ' ' || coalesce(new.level, old.level) || ': ' || coalesce(new.title, old.title);
@@ -140,8 +140,8 @@ begin
     elsif new.status is distinct from old.status then
         perform public.log_write('tartalom', 'Anyag ' || coalesce(st ->> new.status, new.status), t, true, null, null, jsonb_build_object('id', new.id));
     elsif new.title is distinct from old.title or new.level is distinct from old.level or new.topic is distinct from old.topic
-          or (new.data is distinct from old.data and new.kind <> 'book') then
-        -- a könyv fejezetenkénti írását nem naplózzuk itt (azt az AI-kérések mutatják)
+          or (new.data is distinct from old.data and new.kind not in ('book', 'exam')) then
+        -- a könyv és a próbavizsga részenkénti írását nem naplózzuk itt (azt az AI-kérések mutatják)
         perform public.log_write('tartalom', 'Anyag szerkesztve', t, true, null, null, jsonb_build_object('id', new.id));
     end if;
     return coalesce(new, old);
