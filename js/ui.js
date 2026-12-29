@@ -65,11 +65,3 @@ export function levelBadge(lv) { return `<span class="lp-level ${esc(lv)}">${esc
 
 export function wordCount(t) { return (String(t).trim().match(/[A-Za-z'’-]+/g) || []).length; }
 
-export function heroTraces() {
-    // a PLM kezdolap "aramkor" diszitesenek mintajara, sajat rajz
-    return `<svg class="lp-hero-traces" viewBox="0 0 600 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-        <path d="M600 40 H420 L380 80 H220"/><path class="red" d="M600 120 H470 L430 160 H300 L270 190 H160"/>
-        <path d="M600 210 H500 L460 250 H330"/><path d="M600 270 H380 L350 240 H250"/>
-        <circle cx="220" cy="80" r="7"/><circle cx="160" cy="190" r="7"/><circle cx="330" cy="250" r="7"/><circle cx="250" cy="240" r="7"/>
-    </svg>`;
-}

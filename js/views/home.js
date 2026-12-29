@@ -2,7 +2,7 @@
 import * as store from '../store.js';
 import { CONFIG } from '../config.js';
 import { idleBack, idleNotice } from '../idle.js';
-import { esc, toast, heroTraces, levelBadge } from '../ui.js';
+import { esc, toast, levelBadge } from '../ui.js';
 import { TYPES } from '../modules.js';
 import { LEVEL_NAMES } from '../data/content.js';
 import { todayHtml, loadPlanCtx, nowCardHtml } from './today.js';
@@ -12,25 +12,42 @@ import { featureOn, menuModel } from '../features.js';
 import { DAILY_GOAL, streakInfo } from '../activity.js';
 import { cupHome } from '../cup.js';
 
-// belepes elott csak a bemutatkozas latszik, es innen nyilik a modszer bemutatoja (#/method)
+// belepes elott csak a bemutatkozas latszik: a Londinium plakat, alatta a modszer bemutatoja (#/method)
+const POINTS = [
+    ['Angol szórend', 'Értsd meg, miért fontos a mondat helyes felépítése!', '<i class="abc" aria-hidden="true">A\nB C</i>'],
+    ['Segédigék', 'Ismerd meg szerepüket és helyes használatukat!', '<i class="fa-solid fa-check"></i>'],
+    ['Nyelvtani fogalmak', 'A magyar elnevezések pontos értelmezésével!', '<i class="fa-solid fa-book-open"></i>'],
+    ['A már tanult anyag rendszerezése', 'Lásd az összefüggéseket, és használd magabiztosan!', '<i class="fa-solid fa-puzzle-piece"></i>'],
+];
+const BRUSH = 'M12 13L21 13L31 15L40 15L50 15L59 17L68 20L78 20L87 20L97 18L106 19L115 18L125 17L134 16L144 16L153 19L162 18L172 17L181 16L191 12L200 12L209 13L219 13L228 13L238 12L247 8L256 10L266 10L275 9L285 7L294 9L303 7L313 12L322 12L332 11L341 11L350 15L360 14L369 16L379 17L388 16L409 20L402 27L389 34L408 41L396 48L403 55L385 62L381 69L390 76L379 83L388 90L409 97L386 104L374 111L376 118L380 125L402 132L388 139L379 141L369 139L360 138L350 138L341 141L332 135L322 135L313 137L303 134L294 135L285 134L275 133L266 136L256 131L247 132L238 130L228 133L219 131L209 132L200 134L191 132L181 135L172 137L162 133L153 134L144 136L134 140L125 139L115 138L106 139L97 138L87 140L78 137L68 141L59 142L50 142L40 140L31 140L21 134L12 135L12 130L10 123L4 116L31 109L14 102L7 95L3 88L3 81L6 74L22 67L6 60L2 53L16 46L9 39L32 32L5 25Z';
 function Intro() {
     const n = CONFIG.APP_NAME;
-    return `<section class="lp-hero lp-intro">${heroTraces()}<div class="lp-hero-inner">
-        <div class="lp-intro-txt">
-            <div><h1 class="lp-title">${n}: az angol nyelvtanulás új rendszere</h1>
-            <p class="lp-lead">Több mint 20 évnyi oktatási tapasztalatra épülő angol oktatási rendszer, kifejezetten magyar anyanyelvűeknek. Nem különálló szabályokat tanít, hanem egy átlátható, logikus, egymásra épülő rendszert.</p></div>
-            <ul class="lp-intro-list">
-                <li><i class="fa-solid fa-check"></i>Megérted, miért számít az angol mondat szerkezete és szórendje.</li>
-                <li><i class="fa-solid fa-check"></i>Tudni fogod, melyik segédige mit csinál a mondatban.</li>
-                <li><i class="fa-solid fa-check"></i>Kiderül, mit jelentenek valójában a nyelvtani elnevezések magyarul.</li>
-                <li><i class="fa-solid fa-check"></i>Rendszerbe kerül az is, amit eddig tanultál.</li>
-            </ul>
-            <div class="lp-intro-go"><a href="#/method" class="btn btn-lp" data-method><i class="fa-solid fa-play me-2"></i>A ${n} módszer bemutatása</a>
-                <a href="#/login" class="btn btn-outline-light">Belépés, regisztráció</a></div>
+    // a varoskep es a hullam ugyanabban a rajzban van, igy minden szelessegen osszeer
+    return `<section class="lp-poster">
+        <div class="lp-poster-top">
+            <svg class="lp-poster-scene" viewBox="0 396 1536 472" aria-hidden="true"><image href="img/london.webp" x="0" y="396" width="634" height="472"/>
+                <path d="M430 868C620 850 1010 884 1536 776V868Z" fill="#610313"/></svg>
+            <div><img class="lp-poster-logo" src="icons/logo.svg" alt="" width="520" height="480"></div>
+            <div class="lp-poster-txt">
+                <h1>${n.toUpperCase()}</h1>
+                <p class="lp-poster-sub">Az angol nyelvtanulás új rendszere</p>
+                <svg class="lp-poster-line" viewBox="0 0 900 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23C240 2 560 -2 860 8C560 5 260 9 0 23Z" fill="#610313"/></svg>
+                <p class="lp-poster-box">Egy több mint <b>20 évnyi</b> oktatási tapasztalatra épülő, kifejezetten <b>magyar anyanyelvű tanulók</b> számára kifejlesztett angol oktatási rendszer.</p>
+                <div class="lp-poster-go"><a href="#/method" class="btn btn-lp" data-method><i class="fa-solid fa-play me-2"></i>A ${n} módszer bemutatása</a>
+                    <a href="#/login" class="btn btn-outline-ink">Belépés, regisztráció</a></div>
+                <ul class="lp-poster-list">${POINTS.map(([t, d, ic]) => `<li>${ic}<div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul>
+            </div>
         </div>
+        <div class="lp-poster-end"><div>
+            <p><b>${n}</b> – Értsd meg a rendszert,<br>és válj <b>magabiztossá</b> az angol nyelvhasználatodban!</p>
+            <p class="lp-poster-brush"><svg viewBox="0 0 412 150" role="img" aria-label="Logikus rendszer. Magabiztos tudás."><path d="${BRUSH}" fill="#fff"/>
+                <g fill="#610313" font-size="33" font-weight="700" font-style="italic" text-anchor="middle" transform="rotate(-4 206 75)"><text x="206" y="68">Logikus rendszer.</text><text x="206" y="110">Magabiztos tudás.</text></g></svg></p>
+        </div></div>
+    </section>
+    <section class="lp-intro-see"><div><h2>Nézd meg, hogyan működik a módszer!</h2>
+        <p>Nem különálló szabályokat tanulsz, hanem egy átlátható, logikus, egymásra épülő rendszert.</p></div>
         <a class="lp-intro-pic" href="#/method" data-method aria-label="A ${n} módszer bemutatásának indítása"><div id="lp_intro_stage"></div><span class="lp-intro-play"><i class="fa-solid fa-play"></i></span></a>
-    </div></section>
-    <p class="lp-intro-slogan">Értsd meg a rendszert, és váljon magabiztossá az angol nyelvhasználatod!</p>`;
+    </section>`;
 }
 
 // belepve: koszones es a sajat pontok (osszes, mai, sorozat)
@@ -38,7 +55,7 @@ function MyHero(user, days, reportOn) {
     const st = streakInfo(days);
     const total = days.reduce((a, d) => a + d.score, 0);
     const [open, close] = reportOn ? ['<a class="lp-pts" href="#/report" title="Heti jelentés">', '</a>'] : ['<div class="lp-pts">', '</div>'];
-    return `<section class="lp-hero lp-hero-me">${heroTraces()}<div class="lp-hero-inner">
+    return `<section class="lp-hero lp-hero-me"><div class="lp-hero-inner">
         <div class="lp-hero-hi"><h1 class="lp-title">Szia, ${esc(GivenName(user))}!</h1>
             <p class="lp-lead mb-0">Szinted: ${levelBadge(user.level)} ${LEVEL_NAMES[user.level] || ''}</p></div>
         ${open}
