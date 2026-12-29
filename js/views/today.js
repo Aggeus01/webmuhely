@@ -5,7 +5,7 @@ import { MODULES } from '../modules.js';
 import { featureOn, featureOfPath } from '../features.js';
 import { activeGoal, goalText, leftText, daysLeft, testPending, needsStart } from '../goal.js';
 import { LEVELS } from '../data/content.js';
-import { DAILY_GOAL, STREAK_MIN, streakInfo, buildPlan, readiness, EXAM_FAMILIES, targetLevel } from '../activity.js';
+import { DAILY_GOAL, STREAK_MIN, streakInfo, todayKinds, buildPlan, readiness, EXAM_FAMILIES, targetLevel } from '../activity.js';
 
 const DOW = ['V', 'H', 'K', 'Sz', 'Cs', 'P', 'Sz'];
 
@@ -57,6 +57,14 @@ export function nowCardHtml(ctx, { goalLine = true } = {}) {
                 <span class="lp-now-sub">${esc(next.sub || '')} · kb. ${next.min} perc</span></span>
             <i class="fa-solid fa-arrow-right lp-now-go"></i></a>
         ${doneN ? `<div class="lp-now-goal"><i class="fa-solid fa-check me-1"></i>Mai feladatok: ${doneN}/${plan.length} kész</div>` : ''}${line}</section>`;
+}
+
+// akinek most csak par perce van: rovid kor (js/views/quick.js)
+export function quickCardHtml() {
+    const done = todayKinds().quick;
+    return `<section class="lp-qk-home"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+        <span><b>${done ? 'Van még 5 perced?' : 'Csak 5 perced van?'}</b><small>Pár új szó és egy falat nyelvtan, magyarázattal.</small></span>
+        <a class="btn btn-lp" href="#/quick/5">5 perc</a><a class="btn btn-outline-secondary" href="#/quick/10">10 perc</a></section>`;
 }
 
 // a nagy gomb alatt: a mai terv tobbi resze, es a het egy pillantasra

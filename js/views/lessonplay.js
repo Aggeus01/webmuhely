@@ -9,7 +9,7 @@ import { MACHINES } from '../data/lessons/machines.js';
 const VOICE = 'lp_lesson_voice';
 const Shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // *szo* = kiemeles, ~szo~ = athuzott hiba
-const Mark = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/~([^~]+)~/g, '<s>$1</s>');
+export const Mark = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/~([^~]+)~/g, '<s>$1</s>');
 
 export function cribHtml(id) {
     const L = lessonOf(id);

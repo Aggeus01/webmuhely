@@ -121,6 +121,7 @@ export async function kezdo(main) {
     main.innerHTML = `<section class="hos"><img class="fotoh" src="foto/kezdo.webp" alt=""><div class="hosfej"><img src="logo.webp" alt="Londinium"><span>${be('ai') ? `<button data-ai aria-label="AI segítő">${ic('fa-robot')}</button>` : ''}<button data-kereso aria-label="Keresés">${ic('fa-magnifying-glass')}</button></span></div>
         <div class="hosle"><h1>${koszon()}, ${esc(GivenName(user))}!</h1><div class="allas"><span>${ic('fa-fire')} ${st.current ? `${st.current} napja tanulsz` : 'Ma kezdheted a sorozatot'}</span><span>${ic('fa-star')} ${szam(ossz)} pont</span></div></div></section>
         <a class="folytat" href="${kov ? kov.href : '#/jatek'}"><span class="gyuru" style="--p:${Math.min(100, st.today / DAILY_GOAL * 100)}"><b>${st.today}</b><small>/ ${DAILY_GOAL}</small></span><span><small>${kov ? (kov.ott ? 'Folytasd innen' : 'Ma ezt csináld') : 'Mára kész vagy'}</small><b>${kov ? esc(kov.title) : 'Jöhet egy játék?'}</b><small>${kov ? `${esc(kov.sub || '')}${kov.min ? `, ${kov.min} perc` : ''}` : 'Minden mai feladat megvan'}</small></span>${ic('fa-play')}</a>
+        ${be('quick') ? `<div class="otperc">${ic('fa-mug-hot')}<b>Csak pár perced van?</b><a href="#/quick/5">5 perc</a><a href="#/quick/10">10 perc</a></div>` : ''}
         ${terv.length > 1 ? `<button class="tervsor" data-terv>${ic('fa-list-check')} Mai terv: ${kesz} / ${terv.length} kész ${ic('fa-chevron-right')}</button>` : ''}
         ${vonal(user, ctx.course)}
         <div id="emlekez"></div>

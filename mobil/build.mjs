@@ -124,7 +124,7 @@ await build({
 });
 await build({ entryPoints: [i('www/hid.js')], outdir: KI, minify: true, charset: 'utf8', target: ['chrome89'], logLevel: 'warning' });
 await build({
-    stdin: { contents: ['app', 'plus', 'escape', 'travel', 'blocks', 'method', 'forum'].map(n => `@import "${o('css', n + '.css')}";`).concat(['bor', 'app'].map(n => `@import "${i('www', n + '.css')}";`)).join('\n'), resolveDir: ITT, loader: 'css' },
+    stdin: { contents: ['app', 'plus', 'escape', 'travel', 'quick', 'blocks', 'method', 'forum'].map(n => `@import "${o('css', n + '.css')}";`).concat(['bor', 'app'].map(n => `@import "${i('www', n + '.css')}";`)).join('\n'), resolveDir: ITT, loader: 'css' },
     outfile: path.join(KI, 'app.css'), bundle: true, minify: true, charset: 'utf8', target: ['chrome89'], external: ['font/*'], logLevel: 'warning',
 });
 // a közös részek (szókártya, AI segítő) gombjai a weboldal keretéből: újat az app keretébe is fel kell venni

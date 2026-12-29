@@ -23,8 +23,8 @@ export function SrsMark(w, ok) {
     all[Key(w)] = { b: nx.box, d: nx.due_at, w: { en: w.en, hu: w.hu, ph: w.ph, level: w.level, emoji: w.emoji, ex: w.ex, opp: w.opp, topic: w.topic } };
     SrsSave(all);
 }
-const SrsOf = (w) => SrsAll()[Key(w)];
-function DueWords() {
+export const SrsOf = (w) => SrsAll()[Key(w)];
+export function DueWords() {
     const now = new Date();
     return Object.values(SrsAll()).filter(s => s.w && new Date(s.d) <= now).map(s => s.w);
 }
@@ -52,7 +52,7 @@ const Pick = (a, n) => Shuffle(a).slice(0, n);
 const ReEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // a szo (vagy ragozott alakja) a peldamondatban: visszaadja a mondatot kihagyott szoval, vagy null-t
-function Blank(w) {
+export function Blank(w) {
     if (!w.ex) return null;
     const base = w.en.replace(/^(to|a|an|the) /i, '');
     let re = new RegExp(`\\b${ReEsc(base)}(s|es|ed|d|ing|er|est)?\\b`, 'i');
