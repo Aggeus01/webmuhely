@@ -1,9 +1,11 @@
 // A Nyelvtan roviden oldal (views/gramsum.js) kepernyoelemei: a 12 igeido ket atallithato csereje (mikor, hogyan),
 // es ami minden cellanal ott van: mit cserelek, mikor kell, egy kerdes ket aggal es egy probamondat (choiceHtml).
 import { esc } from '../ui.js';
+import { capitalize } from '../util.js';
 import { THREE } from '../data/gramsum_three.js';
 import { objectOf } from '../data/gramsum_be.js';
 import { SPAN, SPAN_CARE } from '../data/gramsum_span.js';
+import { FUTURE, futureLine } from '../data/gramsum_future.js';
 import { MOVES } from '../data/gramsum_moves.js';
 import { THREE_SIZE, threeFrame, threeRow } from '../threeart.js';
 
@@ -28,15 +30,18 @@ const markObject = (en) => { const [before, object, after] = objectOf(en); retur
 const deriveHtml = ({ pair: [active, passive, compare] }, Rich) => `<div class="gs-pair" lang="en">${markObject(active)}<br>${markObject(passive)}</div><p>${Rich(compare)}</p>`;
 // egy szo helyet cserel: mibol mi lesz (gramsum_moves.js)
 const movesHtml = (key) => (MOVES[key] ? `<ul class="gs-moves" lang="en">${MOVES[key].map(([from, to]) => `<li>${esc(from.replace(/\*/g, ''))} <i>→</i> ${esc(to).replace(/\*([^*]+)\*/, '<b>$1</b>')}</li>`).join('')}</ul>` : '');
+// will vagy going to: a jovo ket alakja egymas alatt
+const Marked = (en) => esc(en).replace(/\*([^*]+)\*/, '<b>$1</b>');
+const futureHtml = (key) => (key === 'simple-will' ? `<ul class="gs-moves">${FUTURE.slice(0, 2).map(({ when, en }) => `<li><span lang="en">${Marked(en)}</span> <small>${when.split(': ')[1]}</small></li>`).join('')}</ul>` : '');
 // dials: a ket csere, ha van; sign: az igeido idohatarozoi (gramsum_signs.js)
 export function choiceHtml({ key, cell: c }, Rich, dials = '', sign = null, derive = null) {
-    const reasons = [...(derive?.steps.map(([, text]) => text) || []), ...[c.form, c.irregular, c.care].filter(Boolean).map(note => note.text), ...(key === 'pc-pres' ? [SPAN, SPAN_CARE] : [])];   // koppintasra nyilik, a tanar ugyis elmondja
+    const reasons = [...(derive?.steps.map(([, text]) => text) || []), ...[c.form, c.irregular, c.care].filter(Boolean).map(note => note.text), ...(key === 'pc-pres' ? [SPAN, SPAN_CARE] : key === 'simple-will' ? [futureLine(false).replace(/\[\[[^\]]*\]\]/g, '')] : [])];   // koppintasra nyilik, a tanar ugyis elmondja
     const other = c.no[0], no = `<i>${Rich(c.no[1])}</i><b lang="en">${esc(c.no[2])}</b>${esc(c.no[3])}`;
     const why = c.wrong ? Rich(c.why).replace(Rich(`{${c.wrong}}`), `<s lang="en">${esc(c.wrong)}</s>`) : Rich(c.why);
-    return `<p>${Rich(c.swap)}</p>${movesHtml(key)}${dials}${reasons.length ? `<details class="gs-why"><summary>Miért pont így épül fel?</summary>${reasons.map(text => `<p>${Rich(text)}</p>`).join('')}</details>` : ''}${derive ? deriveHtml(derive, Rich) : ''}${c.use ? `<p>${Rich(c.use)}</p>` : ''}<p class="gs-ask">${Rich(c.ask)}</p>
+    return `<p>${Rich(c.swap)}</p>${movesHtml(key)}${dials}${futureHtml(key)}${reasons.length ? `<details class="gs-why"><summary>Miért pont így épül fel?</summary>${reasons.map(text => `<p>${Rich(text)}</p>`).join('')}</details>` : ''}${derive ? deriveHtml(derive, Rich) : ''}${c.use ? `<p>${Rich(c.use)}</p>` : ''}<p class="gs-ask">${Rich(c.ask)}</p>
         <div class="gs-two"><div><i>igen</i><b lang="en">${esc(c.yes[0])}</b>${esc(c.yes[1])}</div>
             ${other ? `<button type="button" data-key="${other}">${no}</button>` : `<div class="no">${no}</div>`}</div>
-        <p>${why}</p>${sign ? `<p class="gs-sign"><b>Erről ismered fel:</b> <em lang="en">${sign.words.join(', ')}</em><span>. ${Rich(sign.why)}</span></p>` : ''}${c.three ? threeHtml() : ''}`;
+        <p>${why}</p>${sign ? `<p class="gs-sign"><b>${sign.title ? capitalize(sign.title) : 'Erről ismered fel'}:</b> <em lang="en">${sign.words.join(', ')}</em><span>. ${Rich(sign.why)}</span></p>` : ''}${c.three ? threeHtml() : ''}`;
 }
 // n: a cella sorszama, ettol fugg, hogy a jo valasz elol vagy hatul all
 export function firstQuiz({ key, cell }, n) {

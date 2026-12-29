@@ -24,7 +24,7 @@ const LIST = [
     ['Hosszú ideje várnak.', 'They have been waiting', 'for', 'a long time'], ['Gyerekkorom óta zongorázom.', 'I have been playing the piano', 'since', 'my childhood'],
 ];
 const Other = (word) => (word === 'for' ? 'since' : 'for');
-const Task = (kind, build) => function Make(entry) { const [ask, start, word, time] = pickFresh(LIST, x => kind + x[0]); return { kind, key: entry.key, why: WHY[word], another: () => Make(entry), ...build(ask, start, word, time) }; };
+const Task = (kind, build) => function Make(entry) { const [ask, start, word, time] = pickFresh(LIST, x => x[0]); return { kind, key: entry.key, why: WHY[word], another: () => Make(entry), ...build(ask, start, word, time) }; };
 export const spanPick = Task('pick', (hu, start, word, time) => ({ label: 'Szakasz vagy pont? Melyik illik ide?', ask: `${start} … ${time}.`, askLang: 'en', good: word, options: shuffle(['for', 'since']), mistake: () => `span-${word}` }));
 export const spanOrder = Task('order', (hu, start, word, time) => {
     const words = [...start.split(' '), word, time];
