@@ -166,14 +166,29 @@ A vizsgagyakorló rövid feladatai, a nyelvtani és szókincs gyakorlók és az 
 
 ## Automatikus éjszakai tartalomgyártás
 
-Az Admin → Beállítások → *Automatikus tartalomgyártás* résznél kapcsolható be. Ott állítható, hány olvasmány, hallás-, vizsga- és levélfeladat készüljön naponta, milyen szinteken, és hány naponta jöjjön egy új könyv. Az anyagok rögtön jóváhagyva kerülnek a közös bankba. A havi AI-plafon 85%-a felett a gyártás leáll.
+Az Admin → Beállítások → *Automatikus tartalomgyártás* résznél kapcsolható be. Ott pipálható be, miből mennyi készüljön (olvasmány, hallás, nyelvtan, szavak, levél, vizsgafeladat, teljes próbavizsga, könyv) és milyen szinteken. Oda készül új, ahol a tanulóknak a legkevesebb megoldatlan feladat maradt. A megoldásokat egy második AI-hívás a kulcs nélkül is kiszámolja; ami nem egyezik, kimarad. Ami átment, rögtön jóváhagyva kerül a közös bankba. A havi AI-plafon 85%-a felett, vagy napi 12 sikertelen próbálkozás után a gyártás leáll.
+
+A próbavizsga részenként készül, a szerkezetét egy meglévő próbavizsga adja (az oldalról tölti le, ezért költözés után a `SITE_URL` titokba az új cím kell). A kulcsa csak az `exam_keys` táblába kerül. Rossz próbavizsgát az admin a Közös feladatbank → Próbavizsgák alatt utasíthat el.
 
 Egyszeri beállítás:
+0. SQL Editor: futtasd le a `supabase/ejszakai-gyartas.sql` fájlt.
 1. Edge Functions → **hyper-processor**: másold be a `supabase/functions/ai/index.ts` új kódját, és telepítsd újra.
 2. Edge Functions → Secrets: kell egy `CRON_SECRET` (hosszú, tetszőleges jelszó; a heti e-mailhez felvett is jó).
 3. Integrations → Cron → Create job: név `linguaport-autogen`, ütemezés `*/5 0-4 * * *` (UTC), típus *Supabase Edge Function*, függvény `hyper-processor`, metódus POST, fejléc `x-cron-secret: <a CRON_SECRET értéke>`, törzs `{}`.
 
-Minden hívás egy lépést tesz: egy anyagot, egy könyvtervet vagy egy könyvfejezetet. A költség az admin AI-használatánál látszik, „Automatikus: …” néven.
+Minden hívás egy lépést tesz: egy anyagot, egy könyvtervet vagy egy könyvfejezetet. A költség az admin AI-használatánál látszik, „Automatikus: …” néven. Az időzítés UTC, azaz magyar idő szerint télen 1 és 6 óra között fut, egy éjszaka kb. 60 lépés.
+
+## Hibakódok az oldalon
+
+Az oldal nem ír ki technikai teendőt, csak egy hibakódot. Jelentésük a fejlesztőnek:
+
+| Kód | Teendő |
+|---|---|
+| AI-1 | A `hyper-processor` Edge Function nincs telepítve, vagy más a neve (`js/config.js` → `AI_FUNCTION`). |
+| AI-2 | A `hyper-processor` régi változata fut: a `supabase/functions/ai/index.ts` kódját újra kell telepíteni. |
+| AI-3 | A `hyper-processor` függvénynél ki kell kapcsolni a „Verify JWT” kapcsolót. |
+| AI-4 | A `GEMINI_API_KEY` titok hiányzik vagy hibás. |
+| DB-*név* | A `supabase/<név>.sql` fájlt le kell futtatni az SQL Editorban. |
 
 ## Előfizetési csomagok
 

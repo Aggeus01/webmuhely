@@ -18,9 +18,6 @@ export const chapterAt = (t) => { let k = 0; STARTS.forEach((s, i) => { if (t >=
 // minden kimondott mondat egy listaban, a szajmozgashoz es a felirathoz
 export const SAID = CHAPTERS.flatMap((c, ch) => c.lines.flatMap(([id, text]) => pieces(text).map((p, i) => ({ ...p, id, ch, t0: T(id, i), t1: Z(id, i) }))));
 
-// londoni latkep korvonala a hatterben (sajat rajz), 900 szeles, az alja y = 0
-const SKYLINE = 'M0 0 V-34 H36 V-52 H70 V-30 H96 V-60 L101 -84 L106 -60 V-30 H150 V-46 H176 V-118 H172 V-128 H176 V-140 L188 -172 L200 -140 V-128 H204 V-118 H200 V-46 H232 V-58 H262 V-36 H300 V-24 H420 V-40 H438 V-92 L444 -104 L450 -92 V-62 Q486 -34 522 -62 V-92 L528 -104 L534 -92 V-40 H552 V-24 H590 V-66 H616 V-44 H640 L668 -176 L696 -44 H716 V-70 H728 Q730 -124 746 -134 Q762 -124 764 -70 V-40 H800 V-58 H834 V-30 H900 V0 Z';
-
 function Layout(w, h) {
     const a = w / h, tall = a < 1.05, cw = tall ? 460 : 700, ch = tall ? 640 : 392;
     const W = Math.max(cw, ch * a), H = Math.max(ch, cw / a), ox = (W - cw) / 2, oy = (H - ch) / 2;
@@ -29,27 +26,31 @@ function Layout(w, h) {
         : { tall, W, H, b: { x: ox + 14, y: oy + 14, w: 512, h: 340, k: 1.12 }, floor: H - oy - 46, scale: 1.28, ground: H - oy - 10, rest: ox + 616 };
 }
 
+// a weboldal arculata: feher fal a plakat varoskepevel, bordo padlo, feher tabla bordo keretben
+const CITY = 'img/london.webp', CITY_R = 632 / 850;    // magassag / szelesseg; a hid alja a kep 80%-anal van
 function Back(l, id) {
     const { W, H, b, floor } = l;
-    const sk = Math.max(0.75, W / 900), sx = (W - 900 * sk) / 2;
+    const cw = l.tall ? W : 600, ch = cw * CITY_R, cy = floor - ch * 0.8;
+    // a toronyora a tanar mellett latszik; fekvo kepen a tabla bal oldalan is van varos
+    const city = x => `<image href="${CITY}" x="${x.toFixed(1)}" y="${cy.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" preserveAspectRatio="none"/>`;
+    const right = b.x + b.w;    // a tabla ket oldalan kulon kep, a tabla mogott vagjuk el
     return `<defs>
-        <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2026"/><stop offset="1" stop-color="#39424b"/></linearGradient>
-        <radialGradient id="${id}l" cx="${(l.rest / W).toFixed(2)}" cy=".62" r=".5"><stop offset="0" stop-color="#ffe3b8" stop-opacity=".34"/><stop offset="1" stop-color="#ffe3b8" stop-opacity="0"/></radialGradient>
-        <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4030"/><stop offset="1" stop-color="#33241b"/></linearGradient>
-        <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25463a"/><stop offset=".5" stop-color="#1d3a30"/><stop offset="1" stop-color="#183128"/></linearGradient>
-        <radialGradient id="${id}s"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-        <linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a45"/><stop offset="1" stop-color="#5f4730"/></linearGradient>
-        <clipPath id="${id}c"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/></clipPath>
+        <radialGradient id="${id}w" cx="${(l.rest / W).toFixed(2)}" cy=".5" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f3dfe3"/></radialGradient>
+        <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a30f2d"/><stop offset="1" stop-color="#610313"/></linearGradient>
+        <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fbf3f4"/></linearGradient>
+        <linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c1029"/><stop offset="1" stop-color="#610313"/></linearGradient>
+        <radialGradient id="${id}s"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".7" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <clipPath id="${id}cl"><rect width="${b.x}" height="${H}"/></clipPath><clipPath id="${id}cr"><rect x="${right}" width="${W - right}" height="${H}"/></clipPath>
       </defs>
       <rect width="${W}" height="${H}" fill="url(#${id}w)"/>
-      <path d="${SKYLINE}" transform="translate(${sx.toFixed(1)} ${floor}) scale(${sk.toFixed(3)} ${(sk * (l.tall ? 1.25 : 1)).toFixed(3)})" fill="#7d1b20" opacity=".5"/>
-      <rect width="${W}" height="${H}" fill="url(#${id}l)"/>
-      <rect y="${floor}" width="${W}" height="${H - floor}" fill="url(#${id}f)"/><rect y="${floor}" width="${W}" height="2.5" fill="#7a5a43"/>
-      <rect x="${b.x - 8}" y="${b.y - 4}" width="${b.w + 16}" height="${b.h + 18}" rx="6" fill="#000" opacity=".35"/>
-      <rect x="${b.x - 8}" y="${b.y - 8}" width="${b.w + 16}" height="${b.h + 16}" rx="5" fill="url(#${id}r)"/>
-      <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="url(#${id}b)"/>
-      <g clip-path="url(#${id}c)"><ellipse cx="${b.x + b.w * 0.3}" cy="${b.y + b.h * 0.35}" rx="${b.w * 0.4}" ry="${b.h * 0.3}" fill="url(#${id}s)"/><ellipse cx="${b.x + b.w * 0.75}" cy="${b.y + b.h * 0.7}" rx="${b.w * 0.35}" ry="${b.h * 0.3}" fill="url(#${id}s)"/></g>
-      <rect x="${b.x + 26}" y="${b.y + b.h + 4}" width="34" height="4" rx="2" fill="#f5f2ea"/><rect x="${b.x + 66}" y="${b.y + b.h + 4}" width="18" height="4" rx="2" fill="#e2343a"/>`;
+      <g opacity=".5">${l.tall ? city(0) : `<g clip-path="url(#${id}cl)">${city(Math.min(0, b.x - 8 - cw * 0.34))}</g><g clip-path="url(#${id}cr)">${city(l.rest + 62 - cw * 0.87)}</g>`}</g>
+      <path d="M0 ${floor + 5} Q${W * 0.3} ${floor - 9} ${W * 0.62} ${floor + 1} T${W} ${floor - 3} V${H} H0 Z" fill="#fff"/>
+      <path d="M0 ${floor + 9} Q${W * 0.3} ${floor - 4} ${W * 0.62} ${floor + 5} T${W} ${floor + 2} V${H} H0 Z" fill="url(#${id}f)"/>
+      <ellipse cx="${l.rest}" cy="${l.ground - 1}" rx="${46 * l.scale}" ry="${6.5 * l.scale}" fill="url(#${id}s)"/>
+      <rect x="${b.x - 8}" y="${b.y - 3}" width="${b.w + 16}" height="${b.h + 18}" rx="8" fill="#3a0510" opacity=".25"/>
+      <rect x="${b.x - 8}" y="${b.y - 8}" width="${b.w + 16}" height="${b.h + 16}" rx="7" fill="url(#${id}r)"/>
+      <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="2" fill="url(#${id}b)"/>
+      <rect x="${b.x + 26}" y="${b.y + b.h + 2.5}" width="30" height="4" rx="2" fill="#fff"/><rect x="${b.x + 62}" y="${b.y + b.h + 2.5}" width="22" height="4" rx="2" fill="#f2b632"/><rect x="${b.x + 90}" y="${b.y + b.h + 2.5}" width="22" height="4" rx="2" fill="#5a9bdc"/>`;
 }
 
 // poster: allo kep a nyitooldalra, a tanar mosolyog es pislog
@@ -74,7 +75,7 @@ export function createStage(el, { poster = false } = {}) {
             return { g, ...make(g, T, Z, { name: CONFIG.APP_NAME, logo: 'icons/logo.webp' }) };
         });
         ping = document.createElementNS(NSV, 'circle');
-        ping.setAttribute('fill', 'none'); ping.setAttribute('stroke', '#fff'); ping.setAttribute('stroke-width', 2.5); ping.setAttribute('opacity', 0);
+        ping.setAttribute('fill', 'none'); ping.setAttribute('stroke', '#a30f2d'); ping.setAttribute('stroke-width', 2.5); ping.setAttribute('opacity', 0);
         root.appendChild(ping);
         tch.enter(); tch.stand();
         tch.freeze(!live && !poster);

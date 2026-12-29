@@ -210,7 +210,7 @@ async function TopList(el, level, week = false) {
     try { top = await store.cupCall('blocks_top', { p_level: level, p_week: week }); } catch (e) {
         // amig a ranglista SQL-je nem futott le, csak az admin lat errol egy sort
         const missing = /blocks_top|schema cache|does not exist/i.test(e.message || '');
-        if (el.isConnected && el.dataset.at === mark) el.innerHTML = missing && store.currentUser()?.role === 'admin' ? '<div class="lp-box small text-muted">Ranglista: futtasd le a Háztömb SQL-fájlját a Supabase SQL Editorban, és itt megjelenik.</div>' : '';
+        if (el.isConnected && el.dataset.at === mark) el.innerHTML = missing && store.currentUser()?.role === 'admin' ? '<div class="lp-box small text-muted">A ranglista még nincs bekapcsolva. Szólj az oldal fejlesztőjének (hibakód: DB-haztomb).</div>' : '';
         return;
     }
     if (!el.isConnected || el.dataset.at !== mark) return;

@@ -227,7 +227,7 @@ function Play(main, g) {
         gameEvent('duel', 'end', right / set.length * 100);
         fairEnd();
         if (g.ch && g.leave) setTimeout(g.leave, 1500);
-        if (!g.bot && !store.isDemo()) { try { await store.duelSave({ name: g.me, opponent: String(g.opp).slice(0, 40), level: g.level, score: me.pts, opp_score: op.pts, result: oppLeft && res !== 'win' ? 'draw' : res }); } catch (e) { toast('A ranglistára most nem sikerült menteni' + (/duel_results|relation/i.test(e.message) ? ' (a parbaj.sql még nincs lefuttatva).' : '.'), 4500); } }
+        if (!g.bot && !store.isDemo()) { try { await store.duelSave({ name: g.me, opponent: String(g.opp).slice(0, 40), level: g.level, score: me.pts, opp_score: op.pts, result: oppLeft && res !== 'win' ? 'draw' : res }); } catch (e) { toast('A ranglistára most nem sikerült menteni' + (/duel_results|relation/i.test(e.message) ? ': a ranglista még nincs bekapcsolva (hibakód: DB-parbaj).' : '.'), 4500); } }
     }
     Track();
 }
@@ -237,7 +237,7 @@ async function Board(el) {
     if (store.isDemo()) { el.innerHTML = '<h3>Ranglista</h3><div class="small text-muted">Bemutató módban nincs ranglista.</div>'; return; }
     let rows;
     try { rows = await store.duelList(30); }
-    catch (e) { el.innerHTML = `<h3>Ranglista</h3><div class="small text-muted">${/duel_results|relation|schema/i.test(e.message) ? 'A ranglista még nincs bekapcsolva: az adminnak le kell futtatnia a <code>supabase/parbaj.sql</code> fájlt a Supabase SQL Editorban.' : esc(e.message)}</div>`; return; }
+    catch (e) { el.innerHTML = `<h3>Ranglista</h3><div class="small text-muted">${/duel_results|relation|schema/i.test(e.message) ? 'A ranglista még nincs bekapcsolva: szólj az oldal fejlesztőjének (hibakód: DB-parbaj).' : esc(e.message)}</div>`; return; }
     const weekAgo = Date.now() - 7 * 86400000;
     const Agg = (list) => {
         const m = new Map();

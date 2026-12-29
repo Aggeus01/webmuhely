@@ -136,7 +136,7 @@ function RenderMessages() {
     const b = document.getElementById('ai_body');
     if (!b) return;
     const intro = store.isDemo()
-        ? '<div class="ai-msg err">Bemutató módban az AI nem érhető el. Ha beállítod a Supabase-t és az AI kulcsot (README), itt bármit kérdezhetsz. A „Hová menjek?” gomb így is működik.</div>'
+        ? '<div class="ai-msg err">Bemutató módban az AI nem érhető el. A „Hová menjek?” gomb így is működik.</div>'
         : `<div class="ai-msg bot">Szia! Itt vagyok: <b>${esc(pageContext.title)}</b>. Kérdezz nyelvtant, kérj fordítást vagy gyakorló mondatokat, írd be egy mondatodat és kijavítom, vagy mondd meg, hová vigyelek (pl. „foglalj órát csütörtök 17-re”). Amit helyetted csinálnék, azt előbb jóváhagyod.</div>`;
     const ex = store.isDemo() || gameOn() ? [] : examsOpen();
     const rule = ex.length ? `<div class="ai-msg err"><b>Próbavizsga közben vagy: ${esc(ex.map(x => x.title).join(', '))}.</b> Kérdezhetsz, de ha válaszolok, a vizsgád onnantól érvénytelen, mert az igazi vizsgán sem kérhetsz segítséget. Előtte még megkérdezem, biztosan akarod-e.</div>` : '';
