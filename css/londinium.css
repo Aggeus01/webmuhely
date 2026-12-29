@@ -107,7 +107,8 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
 .lp-poster-box li > * { display: flex; align-items: center; gap: calc(.9 * var(--u)); color: #fff; text-decoration: none; }
 .lp-poster-box i { flex: none; width: calc(3.2 * var(--u)); height: calc(3.2 * var(--u)); border-radius: 50%; background: #fff; color: var(--ink-2); font-size: calc(1.4 * var(--u)); display: grid; place-items: center; }
 .lp-poster-box li b { display: block; font-size: max(14.5px, 1.3 * var(--u)); line-height: 1.2; } .lp-poster-box small { display: block; font-size: max(13px, 1.05 * var(--u)); line-height: 1.25; }
-.lp-poster-box a:hover b, .lp-poster-box a small { text-decoration: underline; text-underline-offset: 3px; }
+.lp-poster-box li > a { margin: calc(-.5 * var(--u)) calc(-.8 * var(--u)) calc(-.5 * var(--u)) 0; padding: calc(.5 * var(--u)) calc(1.4 * var(--u)) calc(.5 * var(--u)) calc(.6 * var(--u)); border-radius: 99px; background: var(--red); }
+.lp-poster-box a:hover { background: #c01638; } .lp-poster-box a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .lp-poster-txt > .lp-poster-years { position: absolute; right: 0; top: calc(1 * var(--u)); width: calc(16 * var(--u)); margin: 0; padding-left: calc(1.2 * var(--u)); border-left: 3px solid var(--red); font-stretch: 86%; font-style: italic; }
 .lp-poster-years b { display: block; font-size: calc(3.6 * var(--u)); font-weight: 800; line-height: 1; color: var(--red); } .lp-poster-years span { display: block; margin-top: 4px; font-size: max(13.5px, 1.2 * var(--u)); line-height: 1.25; }
 .lp-poster-txt > .lp-poster-list { --ic: calc(3.9 * var(--u)); --g: calc(1.9 * var(--u)); grid-column: 1; position: relative; list-style: none; margin: calc(1.3 * var(--u)) 0 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
@@ -140,7 +141,7 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
     .lp-poster-txt > .lp-poster-btns { display: grid; gap: 7px; } .lp-poster-enter { padding: 9px; font-size: 17px; background: var(--ink-2); color: #fff; }
     .lp-poster-enter.alt { padding: 6px; border-color: var(--ink-2); color: var(--ink-2); font-size: 16px; }
     .lp-poster-box { padding: 9px 12px 10px; border-radius: 12px; } .lp-poster-box h2 { margin-bottom: 7px; font-size: clamp(16px, 2.9vw, 24px); text-align: center; text-wrap: balance; } .lp-poster-box h2 b { display: block; }
-    .lp-poster-box ul { grid-template-columns: 1fr; gap: 5px; } .lp-poster-box li > * { gap: 9px; } .lp-poster-box i { width: 26px; height: 26px; font-size: 12px; } .lp-poster-box small { display: none; } .lp-poster-box li b { font-size: clamp(15px, 2.4vw, 19px); }
+    .lp-poster-box ul { grid-template-columns: 1fr; gap: 5px; } .lp-poster-box li > * { gap: 9px; } .lp-poster-box li > a { margin: 2px -4px 0; padding: 5px 4px; } .lp-poster-box i { width: 26px; height: 26px; font-size: 12px; } .lp-poster-box small { display: none; } .lp-poster-box li b { font-size: clamp(15px, 2.4vw, 19px); }
     .lp-poster-txt > .lp-poster-years { display: none; position: static; width: auto; padding: 0; border: 0; text-align: center; } .lp-poster-years b, .lp-poster-years span { display: inline; margin: 0; font-size: clamp(14px, 2.4vw, 19px); } .lp-poster-years b { margin-right: 5px; }
     .lp-poster-txt > .lp-poster-list { --ic: clamp(38px, 7vw, 60px); order: 2; display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; }
     .lp-poster-list::before, .lp-poster-list span { display: none; }
