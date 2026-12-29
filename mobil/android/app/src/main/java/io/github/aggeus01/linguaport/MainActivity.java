@@ -58,6 +58,7 @@ import java.util.Collections;
 /** Az app egyetlen ablaka: a csomagban lévő felületet mutatja, és a telefon szolgáltatásait adja hozzá. */
 public class MainActivity extends Activity {
     private static final String GAZDA = "appassets.androidplatform.net", KEZDO = "https://" + GAZDA + "/index.html";
+    static final String HOVA = "hova";
     private static final int K_FELISMERES = 1, K_FELVETEL = 2, K_ERTESITES = 3, V_KEP = 11, V_MENTES = 12;
 
     private final Handler fo = new Handler(Looper.getMainLooper());
@@ -114,10 +115,21 @@ public class MainActivity extends Activity {
         web.setWebChromeClient(new Ablak());
         // ha a rendszer közben bezárta az appot, ugyanott folytatjuk
         String hol = b == null ? null : b.getString("hol");
-        web.loadUrl(hol != null && hol.startsWith(KEZDO) ? hol : KEZDO);
+        web.loadUrl(hol != null && hol.startsWith(KEZDO) ? hol : KEZDO + "#" + hova(getIntent()));
         // ha a felület valamiért nem jelez, a nyitókép akkor se maradjon ott
         fo.postDelayed(this::nyitoEl, 8000);
         if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::vissza);
+    }
+
+    /** Az értesítés melyik képernyőre visz; más app ne nyithasson meg akármit. */
+    private static String hova(Intent i) {
+        String h = i == null ? null : i.getStringExtra(HOVA);
+        return h != null && h.matches("/[a-z0-9/]{0,30}") ? h : "/";
+    }
+
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        if (i.hasExtra(HOVA) && !"/".equals(hova(i))) js("(h=>{location.hash=h})", hova(i));
     }
 
     private View nyitokep() {
