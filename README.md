@@ -72,6 +72,8 @@ js/views/                képernyők: egy fájl = egy menüpont vagy oldal (#/ut
 js/data/                 tananyag: könyvek, szavak, leckék, vizsgák; itt nincs működés, csak tartalom
 js/store/                mentés, betöltés, belépés témánként; tartalomjegyzéke a js/store.js
 js/settings/             az admin Beállítások oldalának dobozai
+js/editor/               a tanári tartalomszerkesztő űrlapjai és mentése
+js/listening/            a hallásfeladat válaszellenőrzése és a diktálás
 js/escape/               a Szabadulószoba szobái
 js/blocks/               a Háztömb játék szabályai és kérdései
 lib/                     külső csomagok (Bootstrap, ikonok, Supabase); kézzel nem szerkesztjük
@@ -104,6 +106,8 @@ sw.js                    net nélküli működés és értesítések
 | Nyelvtan tanfolyam | `courseprogress.js` (haladás, szintlépés), képernyője: `views/course.js` |
 | Reels videók | `reelplayer.js` (lejátszó), képernyője: `views/reels.js` |
 | Admin beállítások | dobozonként egy fájl a `settings/` mappában, képernyője: `views/settings.js` |
+| Tanári tartalomszerkesztő | `editor/forms.js` (űrlapok), `editor/build.js` (mentés), `editor/book.js` (könyvborító), képernyője: `views/editor.js` |
+| Időpontfoglalás | `views/booking.js` |
 | 5 perces kör | `quickround.js`, képernyője: `views/quick.js` |
 | Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
 | Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |
