@@ -127,6 +127,7 @@ const ROUTES = [
     { re: /^\/phrasal(?:\/(\w+))?(?:\/([\w-]+))?$/, view: viewPhrasal },
     { re: /^\/base(?:\/(\w+))?(?:\/([\w-]+))?$/, view: viewBase },
     { re: /^\/travel(?:\/(\w+))?(?:\/(quiz))?$/, view: viewTravel },
+    { re: /^\/letterkit(?:\/([\w-]+))?(?:\/(\w+))?$/, view: async (main, ...args) => (await import('./views/letterkit.js')).viewLetterkit(main, ...args) },
     { re: /^\/letters$/, view: viewLetters },
     { re: /^\/blocks$/, view: viewBlocks },
     { re: /^\/runner$/, view: viewRunner },
@@ -213,7 +214,7 @@ async function DrawNav() {
 }
 
 // halvany londoni hatter belepve: nyelvtannal, vizsganal, beszednel es irasnal a metroalagut, mashol az utca; a rajz: css/londinium.css
-const METRO = /^\/(method|summary|gram|drill|verbs|hm|mistakes|errors|mirror|exam|mock|sim|solo|oral|essay|predict|stress|practice|bank|listening|speak|pron|journal|learn|m\/|topic\/(grammar|skills|exam))/;
+const METRO = /^\/(method|summary|gram|drill|verbs|hm|mistakes|errors|mirror|exam|mock|sim|solo|oral|essay|predict|stress|practice|bank|listening|speak|pron|journal|letterkit|learn|m\/|topic\/(grammar|skills|exam))/;
 function Backdrop(user, path) {
     if (user) document.body.dataset.bg = METRO.test(path) ? 'metro' : 'utca'; else delete document.body.dataset.bg;
 }

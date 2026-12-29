@@ -7,6 +7,7 @@ export const PAGES = [
     ['#/learn/grammar', 'Nyelvtan', 'nyelvtan grammar igeido'],
     ['#/learn/reading', 'Olvasás, történetek', 'olvasas tortenet konyv szoveg'],
     ['#/learn/writing', 'Levélírás', 'level iras email panasz foglalas allas'],
+    ['#/letterkit', 'Levélírás vázzal: 25 mondat, amelyben csak a szavakat cseréled', 'level iras vaz sablon mondat reklamacio panasz segitsegkeres foglalas'],
     ['#/learn/speaking', 'Beszéd', 'beszed szobeli kiejtes mikrofon'],
     ['#/speak', 'Beszédgyakorló (vizsgatémák, képleírás, szerepjáték)', 'beszed szobeli beszelgetes szerepjatek kepleiras kiejtes mikrofon'],
     ['#/bank/reading', 'Közös feladatbank: AI-val írt olvasmányok', 'uj olvasmany tortenet ai bank generalas'],
