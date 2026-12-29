@@ -1,7 +1,6 @@
-// A 12 igeido ket reszenek kepernyoelemei a Nyelvtan roviden oldalon (views/gramsum.js):
-// 1. felepites: ket atallithato csere (mikor, hogyan); 2. melyik mikor kell: egy kerdes, ket ag es egy probamondat.
+// A Nyelvtan roviden oldal (views/gramsum.js) kepernyoelemei. A 12 igeido 1. resze: ket atallithato csere (mikor, hogyan).
+// Minden mas: melyik mikor kell, egy kerdes, ket ag es egy probamondat (choiceHtml).
 import { esc } from '../ui.js';
-import { otherKey } from '../data/gramsum.js';
 
 const PARTS = [['ido', '1. Így épül fel'], ['mikor', '2. Melyik mikor kell?']];
 export const stepsHtml = (now) => PARTS.map(([id, label]) => `<button type="button" data-part="${id}" aria-pressed="${id === now}">${label}</button>`).join('');
@@ -21,10 +20,11 @@ export function dialsHtml(tb, key) {
 export function choiceHtml(c, n, Rich) {
     const [hu, good, bad] = c.test, options = [[good, 1], [bad, 0]];
     if (n % 3) options.reverse();
+    const other = c.no[0], no = `<i>${Rich(c.no[1])}</i><b lang="en">${esc(c.no[2])}</b>${esc(c.no[3])}`;
     const why = c.wrong ? Rich(c.why).replace(Rich(`{${c.wrong}}`), `<s lang="en">${esc(c.wrong)}</s>`) : Rich(c.why);
-    return `<p>${Rich(c.use)}</p><p class="gs-ask">${esc(c.ask)}</p>
+    return `<p>${Rich(c.use || c.swap)}</p><p class="gs-ask">${Rich(c.ask)}</p>
         <div class="gs-two"><div><i>igen</i><b lang="en">${esc(c.yes[0])}</b>${esc(c.yes[1])}</div>
-            <button type="button" data-key="${otherKey(c)}"><i>${esc(c.no[1])}</i><b lang="en">${esc(c.no[2])}</b>${esc(c.no[3])}</button></div>
+            ${other ? `<button type="button" data-key="${other}">${no}</button>` : `<div class="no">${no}</div>`}</div>
         <p>${why}</p>
         <div class="gs-test"><p>Te melyiket mondanád? <b>${esc(hu)}</b></p><div>${options.map(([x, ok]) => `<button type="button" data-test="${ok}" lang="en">${esc(x)}</button>`).join('')}</div><p role="status"></p></div>`;
 }
