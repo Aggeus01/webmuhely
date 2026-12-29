@@ -3,7 +3,7 @@
 Mobilbarát angoltanuló oldal A1-től C1-ig, magyar tanulóknak, a nulláról a nyelvvizsgáig.
 
 - **Nyelvtan magyarul**: 26 lecke a szórendtől az inverzióig, azonnali ellenőrzéssel, mondatépítő (összefűzős) gyakorlással.
-- **Olvasás**: minden szóra rá lehet koppintani: jelentés, magyaros kiejtés (pl. *you = JÚ*), felolvasás, „Szószedetbe” és „Emlékeztess” gomb. A „Mit jelent?” gombbal bármelyik oldalon, feladatok válaszgombjain is lekérhető és elmenthető egy szó.
+- **Olvasás**: minden szóra rá lehet koppintani: jelentés, magyaros kiejtés (pl. *you = JÚ*), felolvasás, „Szószedetbe” és „Emlékeztess” gomb. A lebegő segítő gomb „Mit jelent?” pontjával bármelyik oldalon, feladatok válaszgombjain is lekérhető és elmenthető egy szó.
 - **Saját szószedet és ismétlés**: időzített ismétlés (1, 3, 7, 14, 30 nap), gyakorlás leírással, kimondással (mikrofon) és mondatalkotással.
 - **Kifejezések** (#/phrases, #/phrasal, #/base): áttekintő táblák kis fülekkel: fordulatok, szólások, szókapcsolatok, phrasal verbs és sokjelentésű igék magyar magyarázattal, életszerű mondattal, saját gyűjteménnyel és gyakorlással.
 - **Írás és beszéd**: levélíró hasznos fordulatokkal, az AI kijavítja és magyarul elmagyarázza a hibákat, az elírt szavakat a szószedetbe teszi.
@@ -13,7 +13,7 @@ Mobilbarát angoltanuló oldal A1-től C1-ig, magyar tanulóknak, a nulláról a
 - **AI segítő** minden oldalon (jobb alsó gomb), tudja, mit nézel éppen.
 - Telefonra telepíthető (PWA), napi emlékeztető értesítéssel (saját időpont, bármikor kikapcsolható).
 
-A kinézet a PLM portál stílusát követi (sötét fejléc, piros kiemelés, csempék, lebegő AI gomb).
+A kinézet a PLM portál stílusát követi (sötét fejléc, piros kiemelés, csempék, lebegő, áthúzható és elrejthető segítő gomb).
 
 ## 1. Kipróbálás azonnal (bemutató mód)
 

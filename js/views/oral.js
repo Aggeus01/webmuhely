@@ -159,7 +159,7 @@ function Run(main, exam, opts) {
         <div class="lp-exam-bar"><div class="me-auto"><b>${esc(exam.family)} szóbeli</b> ${levelBadge(exam.level)} <span class="small ms-2">${PERSONAS[persona].icon} Vizsgáztató: ${esc(exam.examiner)}</span></div>
             <span class="lp-clock" id="lp_or_clock">0:00</span><button class="btn btn-sm btn-outline-light" id="lp_or_quit"><i class="fa-solid fa-xmark me-1"></i>Kilépés</button></div>
         <div class="lp-oral-progress" id="lp_or_prog"></div>
-        <div id="lp_help">${helped ? HELP_HTML : ''}</div>
+        <div id="lp_exam_help">${helped ? HELP_HTML : ''}</div>
         <div class="lp-box"><div class="d-flex align-items-center gap-2 mb-2"><h3 class="mb-0 me-auto" id="lp_or_stage"></h3><span class="small text-muted" id="lp_or_stime"></span></div>
             <div class="lp-oral-stage"><div class="lp-oral-avatar" id="lp_or_av"></div><div class="lp-oral-matwrap"><div id="lp_or_mat"></div>
             <div class="lp-oral-chat" id="lp_or_chat"></div>
@@ -178,7 +178,7 @@ function Run(main, exam, opts) {
     av = createAvatar($('lp_or_av'), persona, exam.examiner);
     ownWords(ta);
     if (!helped) examLock(() => document.body.contains(chat), undefined, { key: opts.onHelp ? 'sim' : 'oral', title: `${exam.family} ${exam.level} szóbeli`, started: opts.simStarted || t0, keep: !!opts.onHelp,
-        onHelp: at => { helped = at; const h = $('lp_help'); if (h) h.innerHTML = HELP_HTML; if (opts.onHelp) opts.onHelp(at); } });
+        onHelp: at => { helped = at; const h = $('lp_exam_help'); if (h) h.innerHTML = HELP_HTML; if (opts.onHelp) opts.onHelp(at); } });
     const clock = setInterval(() => {
         if (!document.body.contains(chat)) { clearInterval(clock); alive = false; stopVoice(); if (dict) dict.stop(); return; }
         const a = Math.floor((Date.now() - t0) / 1000), b = Math.floor((Date.now() - stageT0) / 1000);

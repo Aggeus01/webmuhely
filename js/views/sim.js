@@ -100,7 +100,7 @@ async function Resume(main, run) {
     const cur = ph[run.phase];
     if (!run.st.help && examHelped('sim', run.st.started)) { run.st.help = examHelped('sim', run.st.started); SaveRun(run); }
     const Next = () => { run.phase++; run.phaseStart = Date.now(); SaveRun(run); Resume(main, run); };
-    const OnHelp = at => { run.st.help = at; SaveRun(run); const h = document.getElementById('lp_help'); if (h) h.innerHTML = HELP_HTML; };
+    const OnHelp = at => { run.st.help = at; SaveRun(run); const h = document.getElementById('lp_exam_help'); if (h) h.innerHTML = HELP_HTML; };
     if (cur.type === 'result' || run.st.help) examUnlock();
     else examLock(() => location.hash.startsWith('#/sim') && !!Load() && !Load().over,
         cur.type === 'block' && (secs => { AddAway(run.st, secs); SaveRun(run); }),
@@ -108,7 +108,7 @@ async function Resume(main, run) {
             until: run.st.started + ph.reduce((a, p) => a + (p.minutes || (p.type === 'oral' ? 20 : 0)), 0) * 60000 });
     const Bar = (title, extra = '') => `<div class="lp-exam-bar"><div class="me-auto"><b>${esc(exam.title)}</b> ${levelBadge(exam.level)} <span class="small ms-2">${esc(title)}</span></div>${extra}
         <button class="btn btn-sm btn-outline-light" id="lp_sim_quit" title="A vizsganap feladása"><i class="fa-solid fa-xmark"></i></button></div>
-        <div class="lp-oral-progress">${ph.filter(p => p.type === 'block' || p.type === 'oral').map(p => { const k = ph.indexOf(p); return `<span class="${k < run.phase ? 'done' : k === run.phase ? 'on' : ''}">${esc(p.type === 'oral' ? 'Szóbeli' : p.name)}</span>`; }).join('')}</div><div id="lp_help">${run.st.help ? HELP_HTML : ''}</div>`;
+        <div class="lp-oral-progress">${ph.filter(p => p.type === 'block' || p.type === 'oral').map(p => { const k = ph.indexOf(p); return `<span class="${k < run.phase ? 'done' : k === run.phase ? 'on' : ''}">${esc(p.type === 'oral' ? 'Szóbeli' : p.name)}</span>`; }).join('')}</div><div id="lp_exam_help">${run.st.help ? HELP_HTML : ''}</div>`;
     const WireQuit = () => { const q = document.getElementById('lp_sim_quit'); if (q) q.addEventListener('click', () => { if (q.dataset.armed) { localStorage.removeItem(RUN_KEY); examUnlock(); examClose('sim'); location.hash = '#/plus'; } else { q.dataset.armed = '1'; q.innerHTML = 'Biztosan feladod? Kattints újra'; setTimeout(() => { q.dataset.armed = ''; q.innerHTML = '<i class="fa-solid fa-xmark"></i>'; }, 4000); } }); };
 
     if (cur.type === 'checkin') {

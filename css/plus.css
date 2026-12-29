@@ -71,7 +71,7 @@ mark.lp-hg-mark { background: #ffe3e3; color: #c92a2a; padding: 0 2px; border-ra
 
 .lp-sp-card.done { border-left: 4px solid var(--green); }
 .lp-sp-gap { color: #adb5bd; letter-spacing: 1px; }
-@media print { .lp-nav, .lp-tabbar, #ai_btn, .btn, .lp-footer { display: none !important; } }
+@media print { .lp-nav, .lp-tabbar, #lp_help, .btn, .lp-footer { display: none !important; } }
 
 /* Szavak temankent (#/vocab) */
 .lp-vq { max-width: 640px; }

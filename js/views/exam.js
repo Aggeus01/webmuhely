@@ -176,7 +176,7 @@ function Run(main, exam, st, Save) {
             ${st.submitted ? `<button class="btn btn-sm btn-outline-light" id="lp_exam_restart"><i class="fa-solid fa-rotate-left me-1"></i>Újrakezdés</button>`
                            : `<button class="btn btn-sm btn-lp" id="lp_exam_submit"><i class="fa-solid fa-flag-checkered me-1"></i>Beadás</button>`}</div>
         <div class="lp-exam-nav">${exam.parts.map((p, i) => `<a href="#" data-goto="${i}">${i + 1}. ${SKILL_HU[p.skill]}</a>`).join('')}</div>
-        <div id="lp_help">${st.help ? HELP_HTML : ''}</div>
+        <div id="lp_exam_help">${st.help ? HELP_HTML : ''}</div>
         <div id="lp_result"></div>
         ${exam.parts.map((p, i) => `<div class="lp-box lp-exam-part" id="lp_part_${i}">${PartHtml(exam, p, i, st)}</div>`).join('')}
         ${st.submitted ? '' : `<div class="text-center mb-4"><button class="btn btn-lp btn-lg" id="lp_exam_submit2"><i class="fa-solid fa-flag-checkered me-2"></i>Beadás</button></div>`}
@@ -187,7 +187,7 @@ function Run(main, exam, st, Save) {
     if (st.submitted || st.help || !needsServer(exam)) examUnlock();
     else examLock(() => !st.submitted && document.body.contains(clock), secs => { AddAway(st, secs); Save(); }, {
         key: 'lp_exam_' + exam.id, title: exam.title, started: st.started, until: st.started + total * 1000, keep: true,
-        onHelp: at => { st.help = at; Save(); const h = document.getElementById('lp_help'); if (h) h.innerHTML = HELP_HTML; },
+        onHelp: at => { st.help = at; Save(); const h = document.getElementById('lp_exam_help'); if (h) h.innerHTML = HELP_HTML; },
     });
     const Tick = () => {
         if (!document.body.contains(clock)) { clearInterval(timer); return; }

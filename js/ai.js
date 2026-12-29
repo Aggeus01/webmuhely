@@ -1,15 +1,14 @@
-// AI segito panel (jobb also gomb, a PLM portal_ai mintajara). Tudja, melyik oldalon vagy.
+// AI segito panel (a lebego segito gombbol nyilik, js/help.js; a PLM portal_ai mintajara). Tudja, melyik oldalon vagy.
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
 import { MODULES, TYPES } from './modules.js';
 import { EXAMS } from './data/exams.js';
 import { phoneticHu } from './phonetic.js';
 import { featureOn, featureOfPath } from './features.js';
-import { makeDraggable } from './dragbtn.js';
 import { examsOpen, examHelp, gameOn } from './fairplay.js';
+import { initHelp, placeHelp } from './help.js';
 
 let history = [];
-let placeBtn = () => {};
 let pageContext = { title: 'Kezdőlap', text: '' };
 
 // az oldal fo helyei: az AI ezekre visz el, es a "Hova menjek?" gomb AI nelkul is felsorolja oket
@@ -192,14 +191,14 @@ export function openAi(prefill) {
     if (!p.innerHTML) Draw();
     p.classList.add('on');
     document.getElementById('ai_btn').classList.add('on');
-    placeBtn();
+    placeHelp();
     if (prefill) Send(prefill);
 }
 
 function Close() {
     Panel().classList.remove('on');
     document.getElementById('ai_btn').classList.remove('on');
-    requestAnimationFrame(placeBtn);
+    requestAnimationFrame(placeHelp);
 }
 
 // az athelyezett gomb mellett nyiljon az ablak (telefonon mindig a teljes szelesseget kitolti)
@@ -207,7 +206,7 @@ function PlacePanel() {
     const p = Panel();
     p.style.cssText = '';
     if (window.innerWidth < 768 || !p.classList.contains('on')) return;
-    const b = document.getElementById('ai_btn');
+    const b = document.getElementById('help_btn');
     const w = document.documentElement.clientWidth, x = b.offsetLeft, y = b.offsetTop, s = b.offsetWidth;
     const left = x + s / 2 > w / 2 ? x - p.offsetWidth - 10 : x + s + 10;
     const min = Math.min(document.querySelector('.lp-nav')?.offsetHeight || 0, 90) + 8;
@@ -219,7 +218,7 @@ function PlacePanel() {
 }
 
 export function initAi() {
-    placeBtn = makeDraggable(document.getElementById('ai_btn'), 'lp_ai_pos', { others: '#lp_word_btn', onPlace: PlacePanel });
+    initHelp({ onPlace: PlacePanel });
     document.getElementById('ai_btn').addEventListener('click', () => {
         const p = Panel();
         if (p.classList.contains('on')) { Close(); }
@@ -268,4 +267,4 @@ export function initAi() {
     });
 }
 
-export function setAiVisible(on) { document.getElementById('ai_btn').style.display = on ? '' : 'none'; if (!on) Panel().classList.remove('on'); requestAnimationFrame(placeBtn); }
+export function setAiVisible(on) { document.getElementById('ai_btn').style.display = on ? '' : 'none'; if (!on) Panel().classList.remove('on'); requestAnimationFrame(placeHelp); }
