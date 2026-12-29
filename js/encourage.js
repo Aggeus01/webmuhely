@@ -72,42 +72,54 @@ function PathText({ pct, done, all, to }) {
     return done ? `${Upper(to)} ${all} leckéből ${done} már megvan.` : '';
 }
 
-// egy nap uzenete: a cim naprol napra mas, a szoveg mindig azt mondja el, mi van meg, es mi jon
-// before: az elozo napi cim, hogy ne ismetlodjon egymas utan
-function MessageFor(num, s, before) {
-    const gap = s.last ? num - s.last.num : null;
-    const due = s.dueAt.filter(t => t <= (num + 0.5) * DAY).length;
-    const left = s.examNum == null ? null : s.examNum - num;
-    if (left === 0) return ['ma van a vizsgád!', 'Sok sikert! Egy gyors bemelegítés még belefér.'];
-
-    const todo = due ? `Ma ${due} szó vár rád${s.next ? `, és ez a lecke: ${s.next}` : ''}.` : s.next ? `Ma ez jön: ${s.next}.` : 'Koppints a mai feladatodért.';
-    const path = s.path ? PathText(s.path) : '';
-    const did = s.last?.did ? `${gap > 1 ? 'Legutóbb megvolt' : 'Megvolt'}: ${Cut(s.last.did, 50)}.` : '';
-    const exam = left > 0 && left <= EXAM_NEAR ? [`${s.examApprox ? 'kb.' : 'még'} ${left} nap a vizsgáig`, Sentences(did, path || todo)] : null;
-    if (exam && left <= EXAM_SOON) return exam;
-    if (!s.last) {
-        const first = num % 2 && s.ideas.length ? [...s.ideas[Math.floor(num / 2) % s.ideas.length], 'quick'] : null;
-        return exam || first || [START[num % START.length], Sentences('Elég egy 5 perces kör.', todo)];
-    }
-
-    // aki par napja nem jart itt: 5 perces javaslat, minden harmadik nap pedig az, hol tart
-    const away = gap - AWAY, idea = away >= 0 && away % 3 < 2 && s.ideas.length ? s.ideas[(away - Math.floor(away / 3)) % s.ideas.length] : null;
-    if (idea) return [...idea, 'quick'];
-
-    const choices = [
-        gap <= 1 && [`${gap ? 'tegnap' : 'ma'} ügyes voltál!`, Sentences(did, path || todo)],
-        gap <= 1 && s.last.streak >= 2 && [`${s.last.streak} napja minden nap tanulsz!`, Sentences(did, path || todo)],
-        gap >= 3 && [BACK[num % BACK.length], Sentences(did, todo)],
-        s.path?.pct >= 10 && [`${s.path.to} már ${s.path.pct}% megvan`, Sentences(did, todo)],
-        s.learned >= 10 && [`már ${s.learned} szót megtanultál!`, Sentences(path, todo)],
-        exam,
-        gap === 2 && ['jöhet a mai angol?', Sentences(did, path || todo)],
-    ].filter(Boolean);
-    const at = num % choices.length, order = [...choices.slice(at), ...choices.slice(0, at)];
-    return order.find(([title]) => title !== before) || order[0];
+// aki par napja nem jart itt: ket nap 5 perces javaslat, a harmadikon az, hol tart
+function IdeaFor(away, ideas) {
+    if (away < 0 || away % 3 === 2 || !ideas.length) return null;
+    return [...ideas[(away - Math.floor(away / 3)) % ideas.length], 'quick'];
 }
 
-export function buildMessages(user, data) {
+// aki meg nem tanult: felvaltva 5 perces javaslat es biztatas a kezdesre
+function FirstFor(num, ideas, todo) {
+    if (num % 2 && ideas.length) return [...ideas[Math.floor(num / 2) % ideas.length], 'quick'];
+    return [START[num % START.length], Sentences('Elég egy 5 perces kör.', todo)];
+}
+
+// a mai tennivalo: hany szo esedekes, es melyik lecke jon
+function TodoText(due, next) {
+    if (due) return `Ma ${due} szó vár rád${next ? `, és ez a lecke: ${next}` : ''}.`;
+    return next ? `Ma ez jön: ${next}.` : 'Koppints a mai feladatodért.';
+}
+
+// egy nap uzenete: a cim naprol napra mas, a szoveg azt mondja el, mi van meg, es mi jon
+// before: az elozo napi cim, hogy ne ismetlodjon egymas utan
+function MessageFor(num, { last, next, path, dueAt, learned, ideas, examNum, examApprox }, before) {
+    const left = examNum == null ? null : examNum - num;        // ennyi nap a vizsgaig
+    if (left === 0) return ['ma van a vizsgád!', 'Sok sikert! Egy gyors bemelegítés még belefér.'];
+
+    const gap = last ? num - last.num : null;                   // ennyi napja tanult utoljara
+    const todo = TodoText(dueAt.filter(t => t <= (num + 0.5) * DAY).length, next);
+    const way = path ? PathText(path) : '';
+    const did = last?.did ? `${gap > 1 ? 'Legutóbb megvolt' : 'Megvolt'}: ${Cut(last.did, 50)}.` : '';
+    const exam = left > 0 && left <= EXAM_NEAR ? [`${examApprox ? 'kb.' : 'még'} ${left} nap a vizsgáig`, Sentences(did, way || todo)] : null;
+    if (exam && left <= EXAM_SOON) return exam;
+    if (!last) return exam || FirstFor(num, ideas, todo);
+    const idea = IdeaFor(gap - AWAY, ideas);
+    if (idea) return idea;
+
+    const choices = [
+        gap < AWAY && [`${gap ? 'tegnap' : 'ma'} ügyes voltál!`, Sentences(did, way || todo)],
+        gap < AWAY && last.streak >= 2 && [`${last.streak} napja minden nap tanulsz!`, Sentences(did, way || todo)],
+        gap >= AWAY && [BACK[num % BACK.length], Sentences(did, todo)],
+        path?.pct >= 10 && [`${path.to} már ${path.pct}% megvan`, Sentences(did, todo)],
+        learned >= 10 && [`már ${learned} szót megtanultál!`, Sentences(way, todo)],
+        exam,
+    ].filter(Boolean);
+    const at = num % choices.length;
+    return [...choices.slice(at), ...choices.slice(0, at)].find(([title]) => title !== before) || choices[at];
+}
+
+// a kovetkezo honap uzenetei naponkent
+function BuildMessages(user, data) {
     const goal = activeGoal(user), exam = goal?.plans && daysLeft(goal) >= 0 && goal.date;
     const today = Num(store.localDay());
     const state = {
@@ -115,7 +127,7 @@ export function buildMessages(user, data) {
         path: data.courseOn && !user.only_assigned ? Path(user, data.course) : null,
         dueAt: data.gloss.map(g => g.due_at ? Date.parse(g.due_at) : 0),
         learned: data.gloss.filter(g => (g.box || 0) >= LEARNED_BOX).length,
-        ideas: data.ideas || [], examNum: exam ? Num(exam) : null, examApprox: !!goal?.approx,
+        ideas: data.ideas, examNum: exam ? Num(exam) : null, examApprox: !!goal?.approx,
     };
     const name = GivenName(user);
     const messages = {};
@@ -141,7 +153,7 @@ async function Save() {
     const round = await nextRound().catch(() => null);
     const Store = () => {
         const ideas = comebackIdeas(round, user.level);
-        const messages = buildMessages(user, { days, gloss, assignments, progress, courseRows, course, ideas, courseOn: featureOn('course', user, app, mine) });
+        const messages = BuildMessages(user, { days, gloss, assignments, progress, courseRows, course, ideas, courseOn: featureOn('course', user, app, mine) });
         localStorage.setItem(KEY, JSON.stringify({ uid: user.id, days: messages }));
         document.dispatchEvent(new CustomEvent('lp:biztato'));
         return syncPush();
@@ -152,8 +164,10 @@ async function Save() {
 
 // a mai ertesites az 5 perces kort ajanlotta-e
 export function todayIsQuick() {
-    try { const m = JSON.parse(localStorage.getItem(KEY)); return m.uid === store.currentUser().id && m.days[store.localDay()][2] === 'quick'; }
-    catch (e) { return false; }
+    try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        return saved.uid === store.currentUser().id && saved.days[store.localDay()][2] === 'quick';
+    } catch (e) { return false; }
 }
 
 let timer = 0;
