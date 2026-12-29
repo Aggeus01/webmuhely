@@ -429,7 +429,33 @@ function Exam(g, T) {
     };
 }
 
-// ---------- 10. Londinium ----------
+// ---------- 10. Mennyi ido? Ut az A1-tol a B2-ig, orakkal ----------
+function Hours(g, T, Z) {
+    const title = Write(g, 'Mennyi idő a középfok?', 220, 40, 38, { color: '#610313' }), un = Draw(g, 'M88 52 Q220 46 352 53', { color: PINK, w: 2.2 });
+    const PT = [[58, 158], [166, 138], [274, 116], [382, 92]], LV = ['A1', 'A2', 'B1', 'B2'], HR = ['90–100', '180–200', '350–400', '500–600'];
+    const road = Draw(g, 'M14 164 L58 158 L166 138 L274 116 L382 92', { color: SOFT, w: 3 });
+    const tl = LV.map((s, i) => Tile(g, s, i === 3 ? 'aux' : 'who', 21)), hr = HR.map((s, i) => Write(g, `${s} óra`, PT[i][0], PT[i][1] + 38, 23, { color: i === 3 ? PINK : CHALK }));
+    const walker = El(g, 'circle', { r: 6, fill: AMBER, stroke: '#fff', 'stroke-width': 1.5, opacity: 0 });
+    const r1 = Write(g, 'napi 2,5 óra: kb. 7–8 hónap', 220, 230, 32, { color: MINT }), r2 = Write(g, 'napi 1 óra: másfél-két év', 220, 262, 28, { color: SOFT });
+    const key = Write(g, 'megértés + gyakorlás', 220, 248, 44, { color: PINK });
+    const src = El(g, 'text', { x: 220, y: 284, 'text-anchor': 'middle', 'font-family': SANS, 'font-size': 11, fill: SOFT, opacity: 0 }, 'Tájékoztató adat nulláról számolva (Cambridge English), egyénenként változik.');
+    const k1 = T('k1', 0), h = T('k1', 1), k2 = T('k2', 0), k3 = T('k3', 0), len = Z('k2', 0) - k2;
+    return {
+        update(t) {
+            title.set(io(P(t, k1 + 0.1, 1.2))); un.set(io(P(t, k1 + 1.2, 0.5))); road.set(io(P(t, k1 + 0.9, 1.6)));
+            tl.forEach((q, i) => { const k = pop(P(t, k1 + 1.1 + i * 0.35, 0.4)), hot = i === 3 ? Math.sin(P(t, h + 0.8, 0.8) * Math.PI) * 0.18 : 0; q.set({ x: PT[i][0], y: PT[i][1], s: 0.6 + 0.4 * k + hot, o: k }); });
+            hr.forEach((w, i) => w.set(io(P(t, h + 0.2 + i * 0.75, 0.7))));
+            const go = P(t, k2 + 0.3, len) * 3, a = Math.min(2, Math.floor(go)), f = go - a;
+            Set(walker, 'cx', mix(PT[a][0], PT[a + 1][0], f).toFixed(1)); Set(walker, 'cy', (mix(PT[a][1], PT[a + 1][1], f) - 25 - Math.abs(Math.sin(t * 5)) * 4).toFixed(1)); Set(walker, 'opacity', P(t, k2, 0.4).toFixed(2));
+            const off = 1 - P(t, k3 - 0.2, 0.35);
+            r1.set(io(P(t, k2 + len * 0.55, 1.4)), off); r2.set(io(P(t, T('k2', 1) + 0.2, 1.1)), off);
+            key.set(io(P(t, k3 + 1.4, 1.4))); Set(src, 'opacity', P(t, h + 1, 0.6).toFixed(2));
+        },
+        acts: [[h + 1.6, h + 3.4, 382, 114, 'stick'], [k2 + len * 0.55, Z('k2', 0), 390, 224, 'stick'], [k3 + 1.6, k3 + 3.4, 380, 236, 'stick']],
+    };
+}
+
+// ---------- 11. Londinium ----------
 function Finale(g, T, Z, opt) {
     const card = El(g, 'g');
     El(card, 'rect', { x: -112, y: -92, width: 224, height: 188, rx: 4, fill: '#3a0510', opacity: 0.22, transform: 'translate(3 5)' });
@@ -454,4 +480,4 @@ function Finale(g, T, Z, opt) {
     };
 }
 
-export const SCENES = [Hard, Places, Equation, Ask, Helpers, Names, Past, System, Exam, Finale];
+export const SCENES = [Hard, Places, Equation, Ask, Helpers, Names, Past, System, Exam, Hours, Finale];
