@@ -60,7 +60,7 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
     .lp-nav .lp-role { display: none; }
     .lp-mega-in { grid-template-columns: 190px minmax(0, 1fr); } .lp-mega-secs { gap: 32px; }
 }
-@media (min-width: 992px) and (max-width: 1199.98px) { .lp-uname { max-width: 74px; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: bottom; } }
+@media (min-width: 992px) and (max-width: 1199.98px) { .lp-nav .navbar-nav .nav-link { padding-left: 5px; padding-right: 5px; } .lp-uname { max-width: 74px; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: bottom; } }
 @media (max-width: 991.98px) {
     .lp-nav > .container-fluid { padding: 0 16px; }
     .lp-nav .navbar-brand { height: calc(var(--nav-h) - 1px); }
@@ -141,22 +141,26 @@ body { font-family: var(--bs-body-font-family); font-stretch: 92%; min-height: 1
 /* gepen a plakat az egesz kepernyo: nincs alatta lablec (a Kapcsolat a fejlecben van) */
 @media (min-width: 992px) { body:has(.lp-poster) .lp-footer { display: none; } body:has(.lp-poster) .lp-nav > .container-fluid { max-width: none; } }
 
-/* belepve: a modszer bemutatoja kicsiben a „Ma ezt csináld” savban; gepen a sav kozepen, keskenyebb kijelzon az aljan */
-.lp-mo { display: flex; align-items: center; gap: 14px; margin: 6px 8px 8px; padding: 8px; border-radius: 10px; background: var(--ink-2); color: #fff; text-align: left; text-decoration: none; }
+/* belepve: a mai lecke es mellette, kulon kartyan a modszer bemutatoja; keskeny kijelzon egymas alatt */
+.lp-now-row { display: grid; gap: 14px; margin-bottom: 18px; }
+.lp-now-row > .lp-now { margin: 0; transition: background .15s; }
+/* rahuzaskor az egesz kartya sotetedik, nem csak egy csik benne */
+.lp-now-row > .lp-now:has(.lp-now-btn:hover) { background: #6d081c; }
+.lp-now-row .lp-now-btn:hover, .lp-now-row .lp-now-btn:focus-visible { background: none; }
+.lp-mo { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 12px; background: var(--ink-2); color: #fff; text-decoration: none; box-shadow: 0 8px 22px rgba(97, 3, 19, .25); }
 .lp-mo:hover { background: #4a020e; color: #fff; }
-.lp-mo:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+.lp-mo:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 .lp-mo b { display: block; font-size: 17px; line-height: 1.25; }
 .lp-mo-txt > span { font-size: 14px; }
+.lp-mo-more { display: none; }
 .lp-mo .lp-intro-pic { flex: none; width: 118px; box-shadow: none; }
 .lp-mo .lp-intro-play { left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; font-size: 14px; padding-left: 3px; }
-.lp-now.done .lp-mo { max-width: 460px; margin: 16px auto 0; }
 @media (min-width: 992px) {
-    .lp-page:not(.lp-st) > .lp-now:not(.done) { position: relative; }
-    .lp-page:not(.lp-st) > .lp-now:not(.done) .lp-mo { position: absolute; left: 41%; top: 50%; transform: translateY(-50%); width: 440px; margin: 0; }
-    .lp-page:not(.lp-st) > .lp-now:not(.done) .lp-now-btn > .flex-grow-1 { flex: 0 1 auto; max-width: calc(41% - 105px); margin-right: auto; }
-    .lp-page:not(.lp-st) > .lp-now:not(.done) .lp-now-goal { max-width: 40%; }
-    .lp-mo { gap: 18px; } .lp-mo b { font-size: 18px; } .lp-mo .lp-intro-pic { width: 170px; }
-    .lp-mo .lp-intro-play { width: 44px; height: 44px; margin: -22px 0 0 -22px; font-size: 17px; }
+    .lp-page:not(.lp-st) > .lp-now-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; }
+    .lp-mo { gap: 20px; padding: 14px; }
+    .lp-mo b { font-size: 22px; margin-bottom: 4px; } .lp-mo-more { display: inline; } .lp-mo-txt > span { font-size: 15px; }
+    .lp-mo .lp-intro-pic { width: 46%; max-width: 236px; }
+    .lp-mo .lp-intro-play { width: 48px; height: 48px; margin: -24px 0 0 -24px; font-size: 18px; }
 }
 
 /* belepve: koszones a varossal a hatterben */
@@ -201,3 +205,13 @@ body { padding-bottom: 0; }
 .lp-st .progress-bar { background: var(--red) !important; }
 body.mt-on #ai_btn { display: none; }
 .lp-banner:not(.demo) { background: var(--tint); border-color: #e6cdd3; color: var(--ink-2); }
+
+/* halvany londoni hatter a belepes utani oldalakon: utca emeletes busszal vagy metroalagut (js/app.js Backdrop) */
+body[data-bg] { background: transparent; }
+body.lp-fair[data-bg]::before { display: none; }
+body[data-bg]::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(../img/hatter-utca.svg) 50% 100% / cover no-repeat; opacity: .5;
+    -webkit-mask: linear-gradient(90deg, #000, rgba(0, 0, 0, .22) calc(50% - 640px), rgba(0, 0, 0, .22) calc(50% + 640px), #000); mask: linear-gradient(90deg, #000, rgba(0, 0, 0, .22) calc(50% - 640px), rgba(0, 0, 0, .22) calc(50% + 640px), #000); }
+body[data-bg="metro"]::before { background-image: url(../img/hatter-metro.svg); background-position: 50% 50%; }
+@media (max-width: 1280px) { body[data-bg]::before { opacity: .11; -webkit-mask: none; mask: none; } }
+@media (max-width: 767px) { body[data-bg]::before { background-size: auto 78%; background-position: 0 100%; } body[data-bg="metro"]::before { background-size: cover; background-position: 42% 50%; } }
+@media print { body[data-bg]::before { display: none; } }

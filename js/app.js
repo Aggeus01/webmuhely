@@ -195,6 +195,12 @@ async function DrawNav() {
     if (lo) lo.addEventListener('click', async (e) => { e.preventDefault(); await reminderSignOut(); await store.signOut(); location.hash = '#/'; Route(); });
 }
 
+// halvany londoni hatter belepve: nyelvtannal, vizsganal, beszednel es irasnal a metroalagut, mashol az utca; a rajz: css/londinium.css
+const METRO = /^\/(method|summary|gram|drill|verbs|hm|mistakes|errors|mirror|exam|mock|sim|oral|predict|stress|practice|bank|listening|speak|pron|journal|learn|m\/|topic\/(grammar|skills|exam))/;
+function Backdrop(user, path) {
+    if (user) document.body.dataset.bg = METRO.test(path) ? 'metro' : 'utca'; else delete document.body.dataset.bg;
+}
+
 export async function Route() {
     hideWordPop();
     const path = location.hash.replace(/^#/, '') || '/';
@@ -209,6 +215,7 @@ export async function Route() {
     setAiVisible(!!user && featureOn('ai', user, app, mine));
     setWordBtn(!!user && !/^\/placement/.test(path));
     setAiContext('Kezdőlap');
+    Backdrop(user, path);
     await DrawNav();
     if (!r) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen oldal. <a href="#/">Vissza a kezdőlapra</a></div></div>'; return; }
     // net nelkul a mentett belepes nem ellenorizheto, de aki ezen a keszuleken be van lepve, annak az utazos mondatok akkor is mukodnek
