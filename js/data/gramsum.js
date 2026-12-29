@@ -272,12 +272,12 @@ export const sentence = (c) => c.parts.map(p => p.x).join(' ').replace(/ ’/g, 
 const BoardText = (c) => c.board || c.parts.filter(p => p.col !== 'R' || c.tl?.voice === 'caus' || c.to) // a targy csak ott kell, ahol az ige ele kerul
     .map(p => (p.on ? `*${p.x}*` : p.x)).join(' ').replace(/\* \*/g, ' ').replace(/ \*’/g, '*’');
 // a tanar sora: a tablara irt mondat, aztan az a szoveg, ami a lapon is olvashato
-export function talkLine({ cell: c, first, end }) {
+export function talkLine({ cell: c, first }) {
     const board = `${first ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${BoardText(c)}]]`;
     if (c.ask) { // a kerdes es a ket ag; a 12 igeidonel a masik alak is a tablara kerul
         const [row, t] = c.no[0].replace('m-', '').split('-'), other = c.use && (row === 'going' ? OTHER.going.pres : FromEq(Act(row, t)));
         return `${board}${other ? `[[b:${BoardText(other)}]]` : ''}${c.use || c.swap} ${c.ask} Ha igen: {${c.yes[0]}} ${c.yes[1]} Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${c.why}`;
     }
     const irregular = c.irregular ? ` [[b:${c.irregular.board}]] ${c.irregular.text}` : '';
-    return `${board}${c.swap}${irregular} {${sentence(c)}} ${c.hu} ${c.when}${end ? ' ' + end : ''}`; // 1. resz: csak a csere
+    return `${board}${c.swap}${irregular} {${sentence(c)}} ${c.hu} ${c.when}`; // 1. resz: csak a csere
 }
