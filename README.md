@@ -310,7 +310,7 @@ Egyszeri beállítás: SQL Editor → futtasd le a `supabase/folytatas.sql` fáj
 Önálló app saját felülettel; a tananyag és az adatbázis közös a weboldallal. A felület a `mobil/www`, az Androidos rész a `mobil/android` mappában van. A tananyag az app csomagjába kerül, ezért az új tartalom az appban új kiadással jelenik meg.
 
 ```
-cd mobil && npm install
+cd mobil && npm install        # ffmpeg is kell: a tanár hangját kisebb Opus fájlokká alakítja
 node build.mjs --demo          # böngészőben kipróbálható változat: mobil/kesz-demo
 node build.mjs                 # a valódi felület az Android projektbe
 cd android && gradle assembleRelease bundleRelease

@@ -6,8 +6,8 @@ import { PLACES } from '../../js/data/travel.js';
 const f = (href, icon, nev, le) => ({ href, icon, nev, le });
 export const TEMAK = [
     { id: 'nyelvtan', name: 'Nyelvtan', sub: 'Az angol mondat egyenlet', items: [
-        f('/egyenlet', 'fa-equals', 'Az igeidők egyenlete', 'cserélj ki egy elemet, és kész az új mondat'),
-        f('/summary', 'fa-table-cells', 'Nyelvtan röviden', 'minden igeidő egy lapon'), f('/course', 'fa-spell-check', 'Nyelvtani gyakorlók', 'feladatok és tesztek, A1-től C1-ig'),
+        f('/summary', 'fa-table-cells', 'Nyelvtan röviden', 'a tanár a táblánál végigvezet, A1-től C1-ig'),
+        f('/egyenlet', 'fa-equals', 'Az igeidők egyenlete', 'cserélj ki egy elemet, és kész az új mondat'), f('/course', 'fa-spell-check', 'Nyelvtani gyakorlók', 'feladatok és tesztek, A1-től C1-ig'),
         f('/gram', 'fa-dumbbell', 'Szabad gyakorlás', 'mindig új feladat témánként'), f('/drill', 'fa-infinity', 'Mondatgyakorló', 'szórend, kérdés, összetett mondat'),
         f('/verbs', 'fa-list-ol', 'Rendhagyó igék', 'go, went, gone'), f('/hm', 'fa-flag', 'Tipikus magyar hibák', 'to vagy for, make vagy do'),
         f('/errors', 'fa-fingerprint', 'Hibaprofilom', 'napi 10 perc a saját hibáidból'), f('/mistakes', 'fa-bug', 'Hibáim', 'minden eddigi hibád, témánként')] },
@@ -23,10 +23,12 @@ export const TEMAK = [
         ...PLACES.map(p => f('/travel/' + p.id, p.icon, p.name, ''))] },
     { id: 'konyvek', name: 'Könyvek', sub: 'Regények a szinteden', href: '/books', items: [
         f('/books', 'fa-book-open-reader', 'Könyvek', 'regények a szinteden'), f('/learn/reading', 'fa-book-open', 'Rövid olvasmányok', 'történetek és cikkek kérdésekkel')] },
-    { id: 'beszed', name: 'Beszéd és írás', sub: 'Hallás, kiejtés, levelek', items: [
-        f('/listening', 'fa-headphones', 'Hallás utáni értés', 'brit és amerikai hangon'), f('/speak', 'fa-microphone-lines', 'Beszédgyakorló', 'vizsgatémák időre'),
-        f('/pron', 'fa-wave-square', 'Kiejtésjavító', 'mit ejtettél magyarosan'), f('/learn/writing', 'fa-envelope-open-text', 'Levélírás', 'mintalevelek és javítás'),
+    { id: 'iras', name: 'Írás', sub: 'Levél, esszé, napló', items: [
+        f('/letterkit', 'fa-envelope-open-text', 'Levélírás vázzal', 'megfejted a feladatot, és megírod a levelet'), f('/learn/writing', 'fa-envelope', 'Levélírás', 'mintalevelek és javítás'),
         f('/journal', 'fa-feather-pointed', 'Napló', 'naponta pár mondat angolul')] },
+    { id: 'beszed', name: 'Hallás, beszéd', sub: 'Értés és kiejtés', items: [
+        f('/listening', 'fa-headphones', 'Hallás utáni értés', 'brit és amerikai hangon'), f('/speak', 'fa-microphone-lines', 'Beszédgyakorló', 'vizsgatémák időre'),
+        f('/pron', 'fa-wave-square', 'Kiejtésjavító', 'mit ejtettél magyarosan')] },
     { id: 'orak', name: 'Órák', sub: 'Tanár, házi, időpont', items: [
         f('/homework', 'fa-thumbtack', 'Házi feladat', 'amit a tanárod kiosztott'), f('/booking', 'fa-calendar-days', 'Órafoglalás', 'válassz időpontot'),
         f('/report', 'fa-chart-line', 'Heti jelentés', 'mennyit haladtál, tanárnak is'),
