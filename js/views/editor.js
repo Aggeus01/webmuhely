@@ -28,7 +28,7 @@ const EDIT_KINDS = {
     grammar: { name: 'Nyelvtani feladatsor', icon: 'fa-pen', where: 'Nyelvtan' },
     reading: { name: 'Olvasmány', icon: 'fa-book-open', where: 'Könyvek › Rövid olvasmányok' },
     listening: { name: 'Hallásfeladat', icon: 'fa-headphones', where: 'Hallás' },
-    letter: { name: 'Levélfeladat', icon: 'fa-envelope', where: 'Beszéd, írás › Levélírás' },
+    letter: { name: 'Levélfeladat', icon: 'fa-envelope', where: 'Írás › Levélírás' },
     exam: { name: 'Vizsgafeladat', icon: 'fa-award', where: 'Közös bank › Vizsgafeladatok' },
     reel: { name: 'Reel', icon: 'fa-clapperboard', where: 'Reels' },
     book: { name: 'Könyv', icon: 'fa-book-open-reader', where: 'Könyvtár' },

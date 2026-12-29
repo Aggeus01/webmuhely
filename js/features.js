@@ -43,7 +43,7 @@ export const FEATURES = [
     { id: 'report', label: 'Heti jelentés', icon: 'fa-chart-line', href: '#/report', paths: ['/report'], menu: false },
     { id: 'solo', label: 'Felkészülés tanár nélkül', icon: 'fa-route', href: '#/solo', paths: ['/solo'], menu: false, desc: 'szóbeli és levél lépésenként: az AI kérdez, javít, pontoz' },
     { id: 'oral', label: 'AI szóbeli vizsgáztató', icon: 'fa-user-tie', href: '#/oral', paths: ['/oral'], menu: false, desc: 'szóbeli vizsga hanggal, a végén pontszám' },
-    { id: 'letterkit', label: 'Levélírás vázzal', icon: 'fa-envelope-open-text', href: '#/letterkit', paths: ['/letterkit'], menu: false, desc: '25 mondat, amiből bármilyen levél összeáll' },
+    { id: 'letterkit', label: 'Levélírás vázzal', icon: 'fa-envelope-open-text', href: '#/letterkit', paths: ['/letterkit'], desc: '25 mondat, amiből bármilyen levél összeáll' },
     { id: 'essay', label: 'Levél- és esszéjavítás pontszámmal', short: 'Levél- és esszéjavítás', icon: 'fa-file-signature', href: '#/essay', paths: ['/essay'], menu: false, desc: 'pontozás az 5 vizsga szempontjai szerint, A1–C1' },
     { id: 'sim', label: 'Vizsganap-szimulátor', icon: 'fa-stopwatch', href: '#/sim', paths: ['/sim'], menu: false, desc: 'a teljes vizsganap, szigorú idővel' },
     { id: 'examfit', label: 'Melyik nyelvvizsga való nekem?', icon: 'fa-signs-post', href: '#/which', paths: ['/which'], menu: false, desc: 'ajánlás az erősségeid alapján, AI-elemzéssel' },
@@ -72,12 +72,15 @@ const MENU_GROUPS = [
         { name: 'Gyakorlás', items: ['course', 'gram', 'drill', 'verbs'] },
         { name: 'Hibák javítása', items: ['hm', 'mistakes', 'errors', 'mirror'] },
     ] },
-    { id: 'skills', label: 'Beszéd, írás', icon: 'fa-comments', hub: true, sections: [
+    { id: 'speech', label: 'Hallás, beszéd', icon: 'fa-comments', hub: true, sections: [
+        { items: ['listening', 'speak', 'pron'] },
+    ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden lecke egy oldalon', feat: 'learn' } },
+    { id: 'writing', label: 'Írás', icon: 'fa-pen', hub: true, sections: [
         { items: [
-            'listening', 'speak', 'pron',
+            'letterkit',
             { href: '#/learn/writing', icon: 'fa-envelope-open-text', label: 'Levélírás', feat: 'learn', desc: 'panasz, foglalás, állás: mintalevelek, AI-javítás' },
             'journal'] },
-    ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden lecke egy oldalon', feat: 'learn' } },
+    ] },
     { id: 'words', label: 'Szavak', icon: 'fa-shapes', hub: true, sections: [
         { items: ['quick', 'vocab', 'review', 'glossary', 'photo'] },
     ] },

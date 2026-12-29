@@ -2,7 +2,7 @@
 // A feladatok: data/gramsum_practice.js; a kinezet az egyenlet-gyakorloe (css/grammar.css, .eq-*).
 import { esc } from '../ui.js';
 import { logActivity } from '../activity.js';
-import { tasksOf } from '../data/gramsum_practice.js';
+import { anotherOf, tasksOf } from '../data/gramsum_practice.js';
 import { compareHtml } from '../sentencediff.js';
 import { MISTAKES } from '../data/gramsum_mistakes.js';
 
@@ -72,9 +72,9 @@ export function mountPractice(box, { tb, entries, results, nameOf, last, only, f
         if (d.p === 'start') return Start();
         if (d.p === 'retry') return retry(own);
         if (d.p === 'more') { entries = entries.filter(e => own.includes(e.key)); again = true; return Start(); }
-        if (d.p === 'explain') { weak.delete(t.key); tasks[n] = t.another(); return entries.some(e => e.key === t.key) ? retry([t.key], { tasks, n, weak }) : review(t.key); }
+        if (d.p === 'explain') { weak.delete(t.key); tasks[n] = anotherOf(t); return entries.some(e => e.key === t.key) ? retry([t.key], { tasks, n, weak }) : review(t.key); }
         if (d.p === 'another' || d.p === 'next') hush();     // uj feladatnal mar ne a regirol beszeljen
-        if (d.p === 'another') { tasks[n] = { ...t.another(), misses: t.misses }; return Ask(); }   // addig jon uj mondat, amig egyet magatol el nem talal
+        if (d.p === 'another') { tasks[n] = { ...anotherOf(t), misses: t.misses }; return Ask(); }   // addig jon uj mondat, amig egyet magatol el nem talal
         if (d.p === 'next') { if (++n < tasks.length) Ask(); else Summary(); return; }
         if (d.again) return review(d.again);
         if (t.closed) return;
