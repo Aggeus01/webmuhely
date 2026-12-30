@@ -49,6 +49,8 @@ function vissza() {
     if (lapNyitva()) { lapZar(); return true; }
     if ($('#lp_word_pop').classList.contains('on')) { hideWordPop(); return true; }
     if ($('#ai_panel').classList.contains('on')) { $('#ai_panel').classList.remove('on'); $('#ai_btn').classList.remove('on'); return true; }
+    const ablak = [...document.querySelectorAll('dialog[open]:not(.lp-idle)')].pop();
+    if (ablak) { ablak.close(); return true; }
     const nyitott = document.querySelector('.modal.show');
     if (nyitott && window.bootstrap) { window.bootstrap.Modal.getInstance(nyitott)?.hide(); return true; }
     const p = ut();
@@ -99,7 +101,7 @@ async function Route() {
     uj.id = 'lp_main'; uj.className = sajat ? 'sajat' : 'kozos';
     main.replaceWith(uj); main = uj;
     figyelo.disconnect(); figyelo.observe(main, { childList: true, subtree: true });
-    main.classList.add(mely > melyseg ? 'be' : mely < melyseg ? 'ki' : 'at');
+    main.classList.add(mely > melyseg ? 'kep-be' : mely < melyseg ? 'kep-ki' : 'kep-at');
     melyseg = mely;
     $('#fej').hidden = sajat || p === '/method';
     $('#fejcim').textContent = neve(p);
