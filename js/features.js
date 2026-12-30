@@ -119,6 +119,11 @@ export function featureOfPath(path) {
     return best;
 }
 
+// az oldal neve, amig maga az oldal nem ad pontosabbat (setAiContext)
+const OTHER_PAGES = { '/': 'Kezdőlap', '/ma': 'Mai terv', '/method': 'A módszer bemutatója', '/start': 'Első lépések', '/profile': 'Saját beállítások', '/contact': 'Kapcsolat',
+    '/ai-jobs': 'AI-kérések', '/new-password': 'Új jelszó', '/admin': 'Admin: felhasználók', '/settings': 'Admin: beállítások', '/log': 'Admin: tevékenységnapló', '/support': 'Beérkezett kérések' };
+export const pageLabel = (path) => OTHER_PAGES[path] || featureOfPath(path)?.label || path;
+
 // lathato-e a funkcio ennek a felhasznalonak. Az admin mindent lat (igy nem zarhatja ki magat).
 // settings: app_settings.data, mine: a sajat user_settings sor
 // Elofizetesi csomagok (Admin > Beallitasok): settings.plans = [{ id, name, modules: { funkcio: false }, ai: { mod: napi keret } }],

@@ -13,6 +13,7 @@ import { IsRight, QType } from '../listening/answers.js';
 import { sentenceDictation, speakerName } from '../listening/dictation.js';
 import { examBox } from '../listening/exambox.js';
 import { registerPlanSource, logActivity, EXAM_FAMILIES } from '../activity.js';
+import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 
 const Pref = () => ({ accent: localStorage.getItem('lp_accent') || 'GB', rate: Number(localStorage.getItem('lp_rate')) || 0.9 });
 const PART = '_part';
@@ -152,7 +153,12 @@ export async function viewListening(main, id, given) {
     const Cast = () => castVoices({ ...l.speakers, [PART]: 'm' }, accent);
     let cast = Cast();
     let stop = null, checked = false, cur = -1, plays = 0;
-    const picks = {};
+    // hol tart: a valaszai, es melyik sornal allt meg a felvetel (az AI-tol most kert feladat meg nincs mentve, azt nem lehet folytatni)
+    const placeId = 'hear:' + id, old = id === 'lx-new' ? null : savedPlace(placeId);
+    const picks = { ...old?.picks };
+    let line = old?.line || 0;
+    plays = old?.plays || 0;
+    const Keep = () => { if (!checked && id !== 'lx-new') keepPlace(placeId, { picks, line, plays }); };
     const qs = l.questions;
     // reszek: a '_part' sorok kozti szakaszok (lejatszas reszenkent is)
     const parts = [];
@@ -167,7 +173,7 @@ export async function viewListening(main, id, given) {
         ${l.instructions ? `<div class="lp-box small">${esc(l.instructions)}</div>` : ''}
         <div class="lp-box lp-player">
             <div class="d-flex flex-wrap align-items-center gap-3">
-                <button class="btn btn-lp btn-lg" id="lp_lp_play"><i class="fa-solid fa-play me-2"></i>Lejátszás</button>
+                <button class="btn btn-lp btn-lg" id="lp_lp_play"><i class="fa-solid fa-play me-2"></i>Lejátszás</button><button class="btn btn-outline-secondary" id="lp_lp_first" hidden>Az elejéről</button>
                 <div class="btn-group btn-group-sm" role="group">${Object.entries(ACCENTS).map(([k, n]) => `<button class="btn ${k === accent ? 'btn-ink' : 'btn-outline-secondary'}" data-acc="${k}">${k === 'GB' ? '🇬🇧' : '🇺🇸'} ${n}</button>`).join('')}</div>
                 <label class="d-flex align-items-center gap-2 small">Sebesség <input type="range" min="0.6" max="1.2" step="0.05" value="${rate}" id="lp_lp_rate" style="width:120px"> <b id="lp_lp_ratev">${rate.toFixed(2)}×</b></label>
             </div>
@@ -202,16 +208,18 @@ export async function viewListening(main, id, given) {
         if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
     function PlayBtn(on) {
-        document.getElementById('lp_lp_play').innerHTML = on ? '<i class="fa-solid fa-stop me-2"></i>Megállít' : `<i class="fa-solid fa-play me-2"></i>${plays ? 'Újra' : 'Lejátszás'}`;
+        document.getElementById('lp_lp_play').innerHTML = on ? '<i class="fa-solid fa-stop me-2"></i>Megállít' : `<i class="fa-solid fa-play me-2"></i>${line ? 'Folytatás' : plays ? 'Újra' : 'Lejátszás'}`;
+        document.getElementById('lp_lp_first').hidden = on || !line;
     }
     function Halt() { if (stop) { stop(); stop = null; } PlayBtn(false); Mark(-1); }
     function PlayRange(from, to) {
         plays++;
         const seg = l.lines.slice(from, to);
-        stop = playLines(seg, cast, { rate, accent, onLine: i => Mark(from + i), onEnd: () => { stop = null; PlayBtn(false); Mark(-1); } });
+        stop = playLines(seg, cast, { rate, accent, onLine: i => { line = from + i; Keep(); Mark(line); }, onEnd: () => { stop = null; line = 0; Keep(); PlayBtn(false); Mark(-1); } });
         PlayBtn(true);
     }
-    document.getElementById('lp_lp_play').addEventListener('click', () => { if (stop) { Halt(); return; } PlayRange(0, l.lines.length); });
+    document.getElementById('lp_lp_play').addEventListener('click', () => { if (stop) { Halt(); return; } PlayRange(line, l.lines.length); });
+    document.getElementById('lp_lp_first').addEventListener('click', () => PlayRange(0, l.lines.length));
     main.querySelectorAll('[data-part]').forEach(b => b.addEventListener('click', () => { Halt(); const p = parts[Number(b.dataset.part)]; PlayRange(p.from, p.to); }));
     main.querySelectorAll('[data-acc]').forEach(b => b.addEventListener('click', () => {
         accent = b.dataset.acc; localStorage.setItem('lp_accent', accent); cast = Cast();
@@ -247,8 +255,9 @@ export async function viewListening(main, id, given) {
         box.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', () => {
             const i = Number(r.name.slice(2)), t = QType(qs[i]);
             picks[i] = t === 'tf' ? r.value === 'true' : Number(r.value);
+            Keep();
         }));
-        box.querySelectorAll('[data-gap]').forEach(inp => inp.addEventListener('input', () => { picks[Number(inp.dataset.gap)] = inp.value; }));
+        box.querySelectorAll('[data-gap]').forEach(inp => inp.addEventListener('input', () => { picks[Number(inp.dataset.gap)] = inp.value; Keep(); }));
         const c = document.getElementById('lp_lp_check');
         if (c) c.addEventListener('click', Check);
     }
@@ -256,7 +265,8 @@ export async function viewListening(main, id, given) {
         if (!plays) { toast('Előbb hallgasd meg! 🎧'); return; }
         const answered = qs.filter((q, i) => picks[i] != null && picks[i] !== '').length;
         if (answered < qs.length && !confirm('Nem válaszoltál minden kérdésre. Így ellenőrizzem?')) return;
-        checked = true; Halt();
+        checked = true; line = 0; Halt();
+        dropPlace(placeId);
         const ok = qs.filter((q, i) => IsRight(q, picks[i])).length;
         const pct = Math.round(ok / qs.length * 100);
         try { if (Fixed(id || l.id) && !/^lx-new/.test(id || '')) await store.progressSet(id || l.id, pct); else logActivity('listening', 8); } catch (e) { /* */ }
@@ -284,7 +294,11 @@ export async function viewListening(main, id, given) {
         const rb = document.getElementById('lp_lp_rand');
         if (rb) rb.addEventListener('click', () => { location.hash = '#/listening/' + randomListening(l.level).id; });
     }
-    Lines(); Questions();
+    Lines(); Questions(); PlayBtn(false);
+    const answered = Object.values(picks).filter(v => v !== '').length;
+    if (line || answered) askResume(main.querySelector('.lp-player'), {
+        where: [line && `a felvétel ${Math.round(line / l.lines.length * 100)}%-ánál`, answered && `${answered} válaszod már megvan`].filter(Boolean).join(', '),
+        go: () => { if (line) PlayRange(line, l.lines.length); }, again: () => { dropPlace(placeId); viewListening(main, id, l); } });
     // ha elnavigal, alljon le a hang
     const off = () => { stopVoice(); window.removeEventListener('hashchange', off); };
     window.addEventListener('hashchange', off);

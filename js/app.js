@@ -1,11 +1,12 @@
 // Belepesi pont: inditas, menu, utvalaszto (#/utvonal).
 import { viewSettings } from './views/settings.js';
 import { viewLog } from './views/log.js';
-import { featureOn, featureOfPath, menuModel } from './features.js';
+import { featureOn, featureOfPath, menuModel, pageLabel } from './features.js';
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
 import { initWordPop, hideWordPop, setWordBtn } from './wordpop.js';
-import { initAi, setAiContext, setAiVisible } from './ai.js';
+import { currentPageName, initAi, setAiContext, setAiVisible } from './ai.js';
+import { initPageLog, pageLeft, pageOpened } from './pagelog.js';
 import { initActivity } from './activity.js';
 import { initEncourage } from './encourage.js';
 import { dueCount } from './srs.js';
@@ -136,7 +137,7 @@ const ROUTES = [
     { re: /^\/mistakes$/, view: viewMistakes },
     { re: /^\/placement$/, view: viewPlacement, open: true },
     { re: /^\/start$/, view: viewStart },
-    { re: /^\/quick(?:\/(5|10))?$/, view: viewQuick },
+    { re: /^\/quick(?:\/(3|5|10))?$/, view: viewQuick },
     { re: /^\/ma$/, view: viewNow },
     { re: /^\/profile$/, view: viewProfile },
     { re: /^\/ai-jobs$/, view: viewAiJobs },
@@ -222,6 +223,8 @@ function Backdrop(user, path) {
 export async function Route() {
     hideWordPop();
     const path = location.hash.replace(/^#/, '') || '/';
+    const page = path.split('?')[0];
+    pageLeft(page);
     const user = store.currentUser();
     const main = document.getElementById('lp_main');
     const r = ROUTES.find(x => x.re.test(path.split('?')[0]));
@@ -232,7 +235,7 @@ export async function Route() {
     const { app, mine } = store.settingsNow();
     setAiVisible(!!user && featureOn('ai', user, app, mine));
     setWordBtn(!!user && !/^\/placement/.test(path));
-    setAiContext('Kezdőlap');
+    setAiContext(pageLabel(page));
     Backdrop(user, path);
     drawLevelStrip(user, path);
     await DrawNav();
@@ -250,6 +253,7 @@ export async function Route() {
     const m = path.split('?')[0].match(r.re);
     try {
         await r.view(main, ...m.slice(1));
+        if ((location.hash.slice(1) || '/').split('?')[0] === page) pageOpened(page, currentPageName());     // kozben nem lepett tovabb
     } catch (e) {
         console.error(e);
         main.innerHTML = `<div class="lp-page"><div class="lp-box text-danger">Hiba történt: ${esc(e.message)}</div></div>`;
@@ -262,6 +266,7 @@ async function Start() {
     initWordPop();
     initAi();
     initActivity();
+    initPageLog();
     initCup();
     initJobChip();
     idleAtStart();

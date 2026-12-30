@@ -28,6 +28,7 @@ import { partsHtml, timeline } from './equation.js';
 import { wordLevels } from '../goal.js';
 import { unlockStep } from '../courseprogress.js';
 import { capitalize } from '../util.js';
+import { askResume, keepPlace, savedPlace } from '../resume.js';
 
 const WIDE = matchMedia('(min-width: 900px)');   // ennel szelesebb kepernyon nagy tablan magyaraz a tanar
 const WITH_RULES = ['ido', 'pass', 'caus', 'ha', 'kulon', 'keveres'];   // ezeken a fuleken kint van a tablan, melyik segito szo milyen alakot ker
@@ -93,11 +94,14 @@ export function viewGramsum(main, key) {
         $('.gs-tb').innerHTML = `<div class="gs-tabs" role="tablist">${TABLES.map(t => `<button type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === tb.id}">${esc(t.label)}<small>${t.level}</small></button>`).join('')}</div>${grid}${note ? `<p class="gs-note">${note}</p>` : ''}`;
     };
     const PartOf = (k) => parts.find(p => k <= p.to);
+    // hol tart: a legutobbi ful, es fulenkent a cella; a vegigvett ful elolrol indul
+    const Keep = () => { keepPlace('sum', tb.id); keepPlace('sum:' + tb.id, walk[i].key); };
+    const Kept = () => { const k = walk.findIndex(w => w.key === savedPlace('sum:' + tb.id)); return k < walk.length - 1 ? Math.max(0, k) : 0; };
     const Controls = () => {
         const stop = '<i class="fa-solid fa-stop me-2"></i>Állj';
         const again = i ? '<button type="button" class="btn btn-outline-secondary" data-act="again"><i class="fa-solid fa-rotate-left me-2"></i>Ezt a részt újra</button>' : '';
         $('.gs-all').innerHTML = (['all', 'part', 'again'].includes(talk) ? `<button type="button" class="btn btn-lp" data-act="${talk}">${stop}</button>`
-            : `<button type="button" class="btn btn-lp" data-act="start"><i class="fa-solid fa-play me-2"></i>Az elejétől nézzük végig</button>${i ? '<button type="button" class="btn gs-on" data-act="all"><i class="fa-solid fa-forward me-2"></i>Innen tovább</button>' : ''}`) + again;
+            : `${i ? '<button type="button" class="btn gs-on" data-act="all"><i class="fa-solid fa-forward me-2"></i>Innen folytatom</button>' : ''}<button type="button" class="btn ${i ? 'btn-outline-secondary' : 'btn-lp'}" data-act="start"><i class="fa-solid fa-play me-2"></i>Az elejétől nézzük végig</button>`) + again;
         $('.gs-parts').innerHTML = parts.length > 1 ? `<span>Csak egy rész:</span>${parts.map((p, k) => `<button type="button" data-only="${k}" aria-pressed="${p === PartOf(i)}">${esc(p.name)}</button>`).join('')}${tb.id === 'keveres' ? '<button type="button" data-act="ten">Tíz mondat</button>' : ''}` : '';
         $('.gs-c').innerHTML = `<button type="button" class="btn btn-outline-secondary st" data-act="prev" ${i ? '' : 'disabled'}><i class="fa-solid fa-arrow-left me-2"></i>Előző</button>
             <button type="button" class="btn btn-outline-secondary st" data-act="next" ${i < walk.length - 1 ? '' : 'disabled'}>Tovább<i class="fa-solid fa-arrow-right ms-2"></i></button>
@@ -182,6 +186,7 @@ export function viewGramsum(main, key) {
         const my = ++run;
         if (k !== i) prev = walk[i].cell.parts;
         i = k; talk = mode;
+        if (mode === 'all' || mode === 'part') Keep();
         Practice(false); Draw(); Rec();
         teacher.show?.(i);
         const t0 = Date.now();
@@ -213,12 +218,13 @@ export function viewGramsum(main, key) {
         if (!b) return;
         const act = b.dataset.act;
         if (b.classList.contains('eq-say')) { Halt(); const en = sentence(walk[i].cell); aiSentence('sum-' + tb.id, en).then(url => { if (url) new Audio(url).play().catch(() => say(en)); else say(en); }); }
-        else if (b.dataset.tab) { Open(TABLES.find(t => t.id === b.dataset.tab)); Go(0); Url(); Focus(`[data-tab="${tb.id}"]`); }
+        else if (b.dataset.tab) { Open(TABLES.find(t => t.id === b.dataset.tab)); Go(Kept()); Keep(); Url(); Focus(`[data-tab="${tb.id}"]`); }
         else if (b.dataset.test) { const said = quiz.options[b.dataset.test], wrong = said === quiz.good ? '' : quiz.mistake(Number(b.dataset.test)); Halt(); judge(b, quiz, wrong && Rich(MISTAKES[wrong][1])); if (wrong) Explain(wrong); }
         else if (act === 'another') { Halt(); quiz = anotherPick(tb, walk[i]); $('.gs-test').outerHTML = testHtml(quiz); Focus('[data-test]'); }
         else if (b.dataset.key) {
             const box = b.closest('.gs-tb') ? '.gs-tb' : '.gs-t';
             Show(b.dataset.key, `${box} [data-key="${b.dataset.key}"]`);
+            Keep();
             if (box === '.gs-tb') Up();
         }
         else if (act === 'start') { FromStart(); Url(); if (big) ToStage(); else Up(); Focus('[data-act="all"]'); }
@@ -229,13 +235,16 @@ export function viewGramsum(main, key) {
         else if (act === 'ten') Ten();
         else if (act === 'part') { Halt(); Focus('[data-act="start"]'); }
         else if (act === 'all' || act === 'one') { if (talk === act) Halt(); else { Go(i, act); if (act === 'all') Up(); } Focus(`[data-act="${act}"], [data-act="start"]`); }
-        else if (act === 'prev' || act === 'next') { Go(i + (act === 'next' ? 1 : -1), talk === 'all' ? 'all' : ''); Url(); Focus(`[data-act="${act}"]:not(:disabled)`); }
+        else if (act === 'prev' || act === 'next') { Go(i + (act === 'next' ? 1 : -1), talk === 'all' ? 'all' : ''); Keep(); Url(); Focus(`[data-act="${act}"]:not(:disabled)`); }
         else if (act === 'rec') { Halt(); recOn = !recOn; Rec(); Focus('[data-act="rec"]'); }
         else if (act === 'table') ToTable();
     });
     // ablakmeretezeskor a kis es a nagy tabla helyet cserel
     const Resize = () => { if (!stage.isConnected) WIDE.removeEventListener('change', Resize); else { const k = i; Open(tb); Go(k); } };
     WIDE.addEventListener('change', Resize);
-    Open(tableOf(key) || TABLES[0]);
-    Go(Math.max(0, walk.findIndex(w => w.key === key)));
+    // konkret cella nelkul oda nyilik, ahol legutobb tartott
+    Open(tableOf(key) || TABLES.find(t => t.id === savedPlace('sum')) || TABLES[0]);
+    const at = tableOf(key) ? walk.findIndex(w => w.key === key) : Kept();
+    Go(at);
+    if (at && !tableOf(key)) askResume($('.gs-parts'), { where: `${tb.label}, ${walk[at].cell.name[0]}`, go: () => { Go(at, 'all'); Url(); ToStage(); }, again: () => { FromStart(); Url(); ToStage(); } });
 }

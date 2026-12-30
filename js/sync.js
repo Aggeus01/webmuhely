@@ -19,6 +19,7 @@ const KULCS = [
     [/^lp_(essay_state|placement|placement_asked|mirror_hist|day_kinds|biztato|biztato_ai|target_level|vocab_lv|method_seen)$/, EGYBEN],
     [/^lp_draft_.+/, EGYBEN, /^\/m\//], [/^lp_journal_draft_.+/, EGYBEN, /^\/journal/], [/^lp_hol$/, EGYBEN],
     [/^lp_letterkit_{u}$/, OSSZE],
+    [/^lp_places_{u}$/, OSSZE],      // felbehagyott magyarazatok es gyakorlo korok (js/resume.js)
     [/^lp_oral_pending_{u}$/, EGYBEN],      // befejezett, de meg nem ertekelt szobeli (js/views/oral.js)
 ];
 // a melyebben levo mezok kulon olvadnak ossze (a lecke lepesei)
@@ -195,17 +196,19 @@ async function syncStart(user) {
 store.onProfile(syncStart);
 
 // ---------- hol tartott ----------
-const HELY = /^\/(course|book|exam|m|vocab|escape|kartya|travel|phrases)\/.+|^\/(gram|drill|blocks|letters|listening|speak|essay|sim|journal|base|phrasal|verbs|hm|reels|oral|pron|reading|selfpack)$/;
+const HELY = /^\/(course|book|exam|m|vocab|escape|kartya|travel|phrases|summary|letterkit|quick|hm|gram|drill|listening|speak|phrasal|base)\/.+|^\/(summary|letterkit|gram|drill|blocks|letters|listening|speak|essay|sim|journal|base|phrasal|verbs|hm|reels|oral|pron|reading|selfpack)$/;
+// a Nyelvtan roviden cimsora cellarol cellara valtozik, a helyet ott a js/resume.js tudja
+const Screen = (hash) => hash.replace(/^#\/summary\/.*/, '#/summary');
 let holTimer = 0;
 function Place() {
     clearTimeout(holTimer);
-    const h = location.hash;
-    if (!uid || !HELY.test(h.replace(/^#/, '').split('?')[0])) return;
+    const h = Screen(location.hash);
+    if (!store.currentUser() || !HELY.test(h.replace(/^#/, '').split('?')[0])) return;
     // csak ahol tenyleg idozik
     holTimer = setTimeout(() => {
-        if (location.hash !== h || !meta) return;
-        const root = document.getElementById('lp_main'), t = root?.querySelector('h1, h2, .lp-section-title, h3')?.textContent.replace(/\s+/g, ' ').trim() || '';
-        Put(HOL, JSON.stringify({ h, t: t.slice(0, 60), at: Date.now(), dev: meta.dev }));
+        if (Screen(location.hash) !== h) return;
+        const root = document.getElementById('lp_main'), t = (root?.querySelector('.lp-qk-play')?.getAttribute('aria-label') || root?.querySelector('h1, h2, .lp-section-title, h3')?.textContent || '').replace(/\s+/g, ' ').trim();
+        Put(HOL, JSON.stringify({ h, t: t.slice(0, 60), at: Date.now(), dev: meta?.dev }));
     }, 6000);
 }
 // a masik keszuleken utoljara megnyitott kepernyo, ha azota itt nem tanult tovabb: { h, t, at } vagy null
@@ -215,25 +218,9 @@ export function placeElsewhere() {
 }
 export function placeDone() { if (meta) { meta.skip = Date.now(); SaveMeta(); } }
 
-function Bar() {
-    document.getElementById('lp_goon')?.remove();
-    if (window.LP_APP || !/^#?\/?$/.test(location.hash)) return;
-    const p = placeElsewhere();
-    if (!p) return;
-    const el = document.createElement('div');
-    el.id = 'lp_goon'; el.setAttribute('role', 'status');
-    el.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1040;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 24px);padding:10px 10px 10px 18px;border-radius:14px;background:#33060f;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.35)';
-    el.innerHTML = '<span></span><a class="btn btn-light btn-sm text-nowrap">Folytatom</a><button type="button" class="btn-close btn-close-white" aria-label="Bezárás"></button>';
-    el.firstChild.textContent = 'A másik készülékeden itt tartottál' + (p.t ? ': ' + p.t : '');
-    el.children[1].href = p.h;
-    el.children[1].onclick = el.children[2].onclick = () => { placeDone(); el.remove(); };
-    document.body.appendChild(el);
-}
-
-window.addEventListener('hashchange', () => { Place(); setTimeout(Bar, 0); });
-document.addEventListener('lp:synced', (e) => { if (e.detail.includes(HOL)) setTimeout(Bar, 0); });
-document.addEventListener('lp:auth-changed', () => { if (!store.currentUser()) uid = null; setTimeout(Bar, 600); });
-setTimeout(() => { Place(); Bar(); }, 1500);
+window.addEventListener('hashchange', Place);
+document.addEventListener('lp:auth-changed', () => { if (!store.currentUser()) uid = null; });
+setTimeout(Place, 1500);
 
 // ---------- idozites ----------
 const Alive = () => { const now = Date.now(), away = now - seenAt; seenAt = now; if (away > 45e3 && now - lastPull > 15e3) Cycle(); };

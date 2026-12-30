@@ -1,4 +1,4 @@
-// 5 perces kor (#/quick, #/quick/5, #/quick/10): annak, akinek most csak par perce van. Par uj szo, egy falat nyelvtan, es minden valasz utan
+// 5 perces kor (#/quick, #/quick/5, #/quick/10): annak, akinek most csak par perce van; a 3 perces (#/quick/3) csak szo. Par uj szo, egy falat nyelvtan, es minden valasz utan
 // ott a magyarazat is. A kort a js/quickround.js allitja ossze; a teljes kepernyos keret stilusa a leckeke (.lp-ls).
 import * as store from '../store.js';
 import { esc, speak, toast, levelBadge } from '../ui.js';
@@ -8,7 +8,8 @@ import { featureOn } from '../features.js';
 import { logActivity, streakInfo, STREAK_MIN } from '../activity.js';
 import { levelProgress, progressBar } from '../placement.js';
 import { nextReview } from '../srs.js';
-import { SIZES, buildRound, previewRound, nextTopic, backToTop, partDone, minutesLeft } from '../quickround.js';
+import { SIZES, buildRound, previewRound, nextTopic, backToTop, partDone, minutesLeft, packRound, unpackRound } from '../quickround.js';
+import { askResume, dropPlace, keepPlace, placeFinished, savedPlace } from '../resume.js';
 import { OrderWords, EndMark, MarkForm, CheckOne } from './learn.js';
 import { cribHtml, Mark } from './lessonplay.js';
 import { addQuickAnswers } from '../courseprogress.js';
@@ -16,6 +17,7 @@ import { SrsMark } from './vocab.js';
 import { shuffle } from '../util.js';
 
 const VOICE = 'lp_quick_voice';
+const KEEP_DAYS = 7;        // egy felbehagyott kor ennyi napig folytathato
 const MAX_RETRY = 3;        // ennyi elrontott szo jon elo megegyszer a kor vegen
 const Say = (en) => `<button type="button" class="lp-qk-say" data-say="${esc(en)}" aria-label="Meghallgatom"><i class="fa-solid fa-volume-high"></i></button>`;
 
@@ -27,7 +29,8 @@ function Allowed() {
 export async function viewQuick(main, minutes) {
     const can = Allowed();
     if (!can.words && !can.grammar) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ehhez a szavak vagy a nyelvtan részre van szükség, de most egyik sincs bekapcsolva neked.</div></div>'; return; }
-    return minutes ? Play(main, Number(minutes), can) : StartPage(main, can);
+    const possible = minutes && (SIZES[minutes].parts ? true : can.words);
+    return possible ? Play(main, Number(minutes), SIZES[minutes].parts ? can : { ...can, grammar: false }) : StartPage(main, can);
 }
 
 // ---------- kezdolap: 5 vagy 10 perc ----------
@@ -37,7 +40,8 @@ async function StartPage(main, can) {
     main.innerHTML = `<div class="lp-page lp-qk">
         <h1>Mennyi időd van?</h1>
         <p class="lp-lead">Pár új szó és egy falat nyelvtan. Minden válasz után megmondjuk azt is, miért.</p>
-        <div class="lp-qk-pick"><a class="btn btn-lp" href="#/quick/5"><b>5 perc</b><small>${Contents(5, can)}</small></a>
+        <div class="lp-qk-pick">${can.words ? `<a class="btn btn-outline-secondary" href="#/quick/3"><b>3 perc</b><small>csak szavak: ${SIZES[3].fresh} új szó</small></a>` : ''}
+            <a class="btn btn-lp" href="#/quick/5"><b>5 perc</b><small>${Contents(5, can)}</small></a>
             <a class="btn btn-ink" href="#/quick/10"><b>10 perc</b><small>${Contents(10, can)}</small></a></div>
         <div class="lp-box"><h3>Ez jön most</h3><ul class="lp-qk-next">
             ${can.grammar ? `<li><i class="fa-solid fa-spell-check"></i><span><b>${esc(part.step.title)}</b> ${levelBadge(part.step.level)}<small>${PartNo(part)}</small></span></li>` : ''}
@@ -55,16 +59,24 @@ const Contents = (min, can) => [can.words && `${SIZES[min].fresh} új szó`, can
 async function Play(main, minutes, can) {
     const path = location.hash;
     main.innerHTML = '<div class="lp-page"><div class="text-muted p-4">Összeállítom a kört…</div></div>';
-    let round;
-    try { round = await buildRound(minutes, can); } catch (e) { main.innerHTML = `<div class="lp-page"><div class="lp-tip">Most nem sikerült összeállítani a kört. ${esc(e.message)}</div></div>`; return; }
+    const placeId = 'quick:' + minutes, saved = savedPlace(placeId, KEEP_DAYS);
+    let round = saved && unpackRound(saved.round);
+    const old = round ? saved : null;
+    if (!round) try { round = await buildRound(minutes, can); } catch (e) { main.innerHTML = `<div class="lp-page"><div class="lp-tip">Most nem sikerült összeállítani a kört. ${esc(e.message)}</div></div>`; return; }
     if (location.hash !== path) return;     // kozben ellepett
     main.innerHTML = '<div class="lp-page"></div>';
-    setAiContext('5 perces kör', round.parts.map(p => p.step.title).join(', '));
+    setAiContext(`${minutes} perces kör`, round.parts.map(p => p.step.title).join(', '));
 
     const screens = round.screens;
-    const score = { ok: 0, all: 0 }, missed = new Set(), wordOk = new Map(), failed = [];
-    let part = { ok: 0, all: 0, answers: [] };
-    let i = 0, retry = 0, voice = true;
+    const Words = (list) => list.map(k => round.words[k]);
+    const score = old?.score || { ok: 0, all: 0 }, missed = new Set(old && Words(old.missed)), wordOk = new Map(old?.wordOk.map(([k, good]) => [round.words[k], good])), failed = old ? old.failed.map(k => round.parts[k]) : [];
+    let part = old?.part || { ok: 0, all: 0, answers: [] };
+    let i = old?.i || 0, retry = old?.retry || 0, voice = true;
+    // hol tart: at a kovetkezo kepernyo sorszama
+    const Keep = (at) => {
+        const pack = packRound(round), No = (w) => pack.words.indexOf(w);
+        keepPlace(placeId, { round: pack, i: at, score, missed: [...missed].map(No), wordOk: [...wordOk].map(([w, good]) => [No(w), good]), failed: failed.map(p => round.parts.indexOf(p)), part, retry });
+    };
     try { voice = localStorage.getItem(VOICE) !== '0'; } catch (e) { /* */ }
 
     const el = document.createElement('section');
@@ -90,6 +102,7 @@ async function Play(main, minutes, can) {
         body.querySelectorAll('[data-noword]').forEach(x => x.removeAttribute('data-noword'));
         body.insertAdjacentHTML('beforeend', `<div class="lp-qk-why">${why}</div>`);
         Foot(good ? 'ok' : 'bad', good ? 'Jó!' : 'Nem egészen.');
+        if (!screens[i].partEnd) Keep(i + 1);        // a falat vege a Tovabb gombnal konyvelodik el, addig az utolso kerdes jon ujra
         next.focus({ preventScroll: true });
         body.lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
@@ -196,17 +209,18 @@ async function Play(main, minutes, can) {
         try { await store.glossaryUpdate(w.g.id, { ...nextReview(w.g.box || 0, good), correct: (w.g.correct || 0) + (good ? 1 : 0), wrong: (w.g.wrong || 0) + (good ? 0 : 1), remind: good ? false : w.g.remind }); }
         catch (e) { toast(e.message, 4000); }
     }
+    let saving = Promise.resolve();
     // egy nyelvtani falat vege: a valaszok a tanfolyam haladasaba is beszamitanak
-    async function SavePart(p) {
+    function SavePart(p) {
         const passed = part.ok * 2 >= part.all, answers = part.answers;
         part = { ok: 0, all: 0, answers: [] };
         partDone(p, passed);
         if (!passed) failed.push(p);
-        await addQuickAnswers(p.step, answers).catch(e => console.warn(e));
+        saving = saving.then(() => addQuickAnswers(p.step, answers)).catch(e => console.warn(e));
     }
 
-    let saving = Promise.resolve();
     function Show() {
+        Keep(i);
         const s = screens[i], pct = Math.round(i / screens.length * 100);
         $('.lp-qk-bar').setAttribute('aria-valuenow', pct);
         $('.lp-qk-bar i').style.width = pct + '%';
@@ -221,7 +235,7 @@ async function Play(main, minutes, can) {
         if (next.disabled) return;
         if (check) { const run = check; check = null; next.textContent = 'Tovább'; run(); return; }
         if (i >= screens.length) return Exit();
-        if (screens[i].partEnd) { const p = screens[i].part; saving = saving.then(() => SavePart(p)); }
+        if (screens[i].partEnd) SavePart(screens[i].part);
         i++;
         if (i < screens.length) Show(); else Finish();
     }
@@ -231,6 +245,8 @@ async function Play(main, minutes, can) {
     // ---------- a kor vege ----------
     async function Finish() {
         next.disabled = true;
+        dropPlace(placeId);
+        placeFinished();
         await saving;
         await logActivity('quick', SIZES[minutes].points);
         const user = store.currentUser();
@@ -258,5 +274,7 @@ async function Play(main, minutes, can) {
     window.addEventListener('hashchange', Close);
     document.addEventListener('keydown', Keys);
     DrawVoice();
+    if (i >= screens.length) { Finish(); return; }
     Show();
+    if (i && old) askResume(body.firstElementChild, { where: `kb. ${minutesLeft(screens.slice(i))} perc van hátra a körből`, again: () => { dropPlace(placeId); Close(); Play(main, minutes, can); } });
 }

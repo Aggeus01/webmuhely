@@ -69,6 +69,9 @@ td.c-teacher, td.c-new, td.c-seen, .c-state .ok { color: var(--muted); }
 .up-list { display: grid; margin-top: 4px; }
 .up-list button { display: block; width: 100%; min-height: 44px; padding: 5px 10px; border: 0; border-radius: 8px; background: none; color: var(--ink); text-align: left; }
 .up-list button:hover { background: var(--tint); }
+/* a naplo szuroje: a talalatok a tablazat fole nyilnak, es mashova kattintva eltunnek */
+.adm-log-who { position: relative; } .adm-log-who > div { outline: 0; } .adm-log-who > div:not(:focus-within) .up-list { display: none; }
+.adm-log-who .up-list:not(:empty) { position: absolute; z-index: 5; left: 4px; right: 4px; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 8px 24px #0002; }
 .up-list b, .up-list small { display: block; overflow-wrap: anywhere; } .up-list small { color: var(--muted); }
 
 /* adatlap */

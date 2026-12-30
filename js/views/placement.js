@@ -15,6 +15,7 @@ import { SKILL_NAMES } from '../data/placement.js';
 import { CEFR } from '../data/cefr.js';
 import { stepById } from '../data/course.js';
 import { unlockStep } from '../courseprogress.js';
+import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import { shuffle } from '../util.js';
 import { placementStrengths } from '../examfit.js';
 import { firstTipHtml } from './examfit.js';
@@ -83,6 +84,9 @@ export async function viewPlacement(main) {
         ${user?.role === 'student' && user.only_assigned ? '<p class="small text-muted mt-3 mb-0">A szintedet a tanárod állítja be, de a teszt eredményét ő is látja.</p>' : ''}</div>${LevelsHtml(mine && user.level)}`);
     OpenSteps(main);
     main.querySelector('#lp_pl_go').addEventListener('click', () => Questions(main, createTest(askedBefore())));
+    const old = savedPlace('placement', 7);
+    if (old) askResume(main.querySelector('.lp-page > .lp-box'), { where: `szintfelmérő, ${old.answers.length} kérdésre már válaszoltál`,
+        go: () => { const test = createTest(askedBefore()); test.restore(old); Questions(main, test); }, again: () => Questions(main, createTest(askedBefore())) });
     main.querySelector('#lp_pl_zero')?.addEventListener('click', () => Evaluate(main, { level: 'A1', answers: [], text: '' }));
 }
 
@@ -115,6 +119,7 @@ function Questions(main, test) {
     main.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
         Quiet();
         test.answer(q, Number(b.dataset.pick));
+        keepPlace('placement', test.save());
         Questions(main, test);
     }, { once: true }));
 }
@@ -139,6 +144,7 @@ function OwnSentences(main, { level, points, answers }) {
 
 // ---------- 3. ertekeles ----------
 async function Evaluate(main, { level, points = 0, answers, text }) {
+    dropPlace('placement');
     const user = store.currentUser();
     main.innerHTML = Page('Gyors szintfelmérő', `<div class="lp-box text-center py-5" role="status" id="lp_pl_wait">
         <i class="fa-solid fa-spinner fa-spin fa-2x text-danger mb-3"></i><div class="fs-5">Kiértékelem a válaszaidat…</div><div class="small text-muted">Pár másodperc az egész.</div></div>`);

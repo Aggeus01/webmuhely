@@ -9,6 +9,7 @@ import { talkLines } from '../data/letterkit/talk.js';
 import { rowsOf, typeAs } from '../data/letterkit/letters.js';
 import { paperHtml, swapHtml } from './letterkit_paper.js';
 import { keepTalkPlace, talkPlace } from '../letterkitprogress.js';
+import { askResume } from '../resume.js';
 import { sourceHtml, spineHtml } from './letterkit_source.js';
 
 const W = 260, H = 226, REST = 172, ROOM = `<rect width="${W}" height="${H}" fill="#fff"/><rect y="${H - 26}" width="${W}" height="26" fill="#8d1029"/>`;
@@ -111,6 +112,8 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
         const row = e.target.closest('[data-row]'), to = row ? steps.findIndex(s => s.row === Number(row.dataset.row)) : -1;
         if (to >= 0) Go(to, mode);
     };
-    Go(Math.min(talkPlace(voice), steps.length - 1), '');
+    const at = Math.min(talkPlace(voice), steps.length - 1);
+    Go(at, '');
+    if (at && at < steps.length - 1) askResume($('.lk-stage'), { where: `${at + 1} / ${steps.length}, ${steps[at].h}`, go: () => Go(at, 'all'), again: () => Go(0, 'all') });
     hasVoice(voice).then(yes => { $('.lk-voice').textContent = yes ? 'A magyarázat hangja mesterséges intelligenciával készült.' : 'A tanár hangja még készül. Addig felirattal megy végig, olvasási tempóban.'; });
 }

@@ -15,6 +15,7 @@ import { featureOn } from '../features.js';
 import { boardKeyOf } from '../data/gramsum.js';
 import { makeOne } from '../data/gramgen.js';
 import { STEPS, COURSE_LEVELS, stepById, TEST_N, TEST_PASS, REVIEW_N, MIN_ACC, REVIEW_DAYS } from '../data/course.js';
+import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import { shuffle } from '../util.js';
 import { makeFresh } from '../freshtasks.js';
 import { loadProgress, mergeFromServer, reviewDue, pctOf, isOpen, levelRank, stepState, stagesOf, ruleParts, stageDone, saveProgress, accuracy, addPoint, addAnswer, syncStep, today, addDays } from '../courseprogress.js';
@@ -25,7 +26,7 @@ const boardOn = (user) => { const { app, mine } = store.settingsNow(); return fe
 export async function viewCourse(main, stepId) {
     if (/^eq/.test(stepId || '')) return viewEq(main, stepId);
     if (stepId) return viewStep(main, stepId);
-    setAiContext('Nyelvtan tanfolyam: szintenként sorba rendezett nyelvtani lépések, végtelen gyakorlással');
+    setAiContext('Nyelvtan tanfolyam: szintenként sorba rendezett nyelvtani lépések, végtelen gyakorlással', '', 'Nyelvtani gyakorlók');
     const user = store.currentUser();
     const st = loadProgress();
     await mergeFromServer(st);
@@ -136,6 +137,7 @@ async function viewStep(main, id) {
             onDone: () => { s.g = chunks.length; s.ls = 0; saveProgress(st); mode = 'stage'; run = null; Next(); window.scrollTo(0, 0); },
         });
     };
+    const placeId = 'run:' + id;     // a felbehagyott teszt vagy ismetlo kor; a tobbi feladat haladasa az s-ben van
     const Test = () => { mode = 'test'; run = { n: TEST_N, ok: 0, total: 0 }; Next(); };
     main.querySelector('#lp_cs_ai').addEventListener('click', () => openAi(`Magyarázd el nagyon egyszerűen, magyarul: ${step.title} (${step.en}). Hogyan képezzük (állító, tagadó, kérdő), mikor használjuk, és adj 5 hétköznapi példát fordítással.`));
     OrderClicks(box);
@@ -190,7 +192,7 @@ async function viewStep(main, id) {
         const good = r0.ok === 1;
         box.querySelector('#lp_cs_why').classList.toggle('d-none', good);
         if (good) addPoint();
-        if (run) { run.total++; if (good) run.ok++; }
+        if (run) { run.total++; if (good) run.ok++; if (run.total < run.n) keepPlace(placeId, { ...run, mode }); else dropPlace(placeId); }
         else {
             const g = stages.find(x => x.k === cur);
             if (addAnswer(s, g, good)) {
@@ -262,7 +264,12 @@ async function viewStep(main, id) {
         else if (answered) Next();
     });
     Head();
-    if (mode === 'review') {
+    const old = savedPlace(placeId);
+    if (old && (old.mode === 'review' ? mode === 'review' : !s.done && !s.test)) {
+        ({ mode } = old); run = { n: old.n, ok: old.ok, total: old.total };
+        Next();
+        askResume(box, { where: `${mode === 'test' ? 'Már tudom teszt' : 'ismétlő kör'}, ${run.total + 1} / ${run.n}`, again: () => { dropPlace(placeId); run = { n: old.n, ok: 0, total: 0 }; Next(); } });
+    } else if (mode === 'review') {
         box.innerHTML = `<div class="lp-tip"><i class="fa-solid fa-rotate me-1"></i><b>Ismétlés esedékes.</b> ${REVIEW_N} vegyes feladat: ha 80% megy, a lépés kész marad, és legközelebb ritkábban jön.</div>
             <button class="btn btn-lp mt-2" id="lp_cs_rv">Kezdjük</button> <button class="btn btn-outline-secondary mt-2" id="lp_cs_skip">Inkább csak gyakorlok</button>`;
         box.querySelector('#lp_cs_rv').addEventListener('click', Next);

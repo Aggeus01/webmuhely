@@ -120,6 +120,7 @@ sw.js                    net nélküli működés és értesítések
 | Új változat észrevétele nyitva hagyott lapon | `newversion.js` |
 | Kitiltás | `ban.js` (üzenet), `store/ban.js` (ellenőrzés) |
 | Kiléptetés tétlenség után | `idle.js` |
+| Megnyitott oldalak naplózása | `pagelog.js`, az oldal neve: `setAiContext` (`ai.js`), megjelenítés: `views/log.js`, SQL: `supabase/oldalnaplo.sql` |
 | Napi emlékeztető és a szövegei | `reminder.js`, `encourage.js`, `comeback.js` |
 | Ügyfélszolgálat, csatolmányok | `views/contact.js`, `views/support.js`, `supportui.js`, `attach.js`, tudástár: `data/help.js` |
 | Hang, mikrofon, rajzolt tanár | `voice.js`, `mic.js`, `talk.js`, `teacher.js` |
@@ -221,9 +222,9 @@ Aki egy ideig nem használja az oldalt, azt az oldal kilépteti (js/idle.js). Al
 
 **Módosítás gomb zárral** (mint egy céges PLM-ben): az admin és tanári űrlapok (Beállítások részei, Felhasználók, egy diák beállításai és kiosztott moduljai, egy meglévő anyag szerkesztése) alapból csak olvashatók. A **Módosítás** gomb 10 percre lefoglalja az űrlapot (lakat és visszaszámláló látszik), ilyenkor más nem szerkesztheti: aki próbálja, azt látja, ki szerkeszti és meddig. Csak a **Mentés** ment, a **Mégse** eldobja a változást. Amíg dolgozol, a zár magától hosszabbodik; ha lejár, vagy mentés nélkül elnavigálsz, a változás nem mentődik, és ez bekerül a naplóba.
 
-**Tevékenységnapló** (Admin → Tevékenységnapló, #/log): ki mit csinált és mikor. Belépés, kilépés, regisztráció, beállítás- és szerepkör-változások (előtte/utána), új, szerkesztett, jóváhagyott, elutasított, törölt anyagok, Módosítás megkezdve / mentve / elvetve / félbehagyva / lejárt, mentési hibák, és minden AI-kérés állapota (fut, kész, elakadt, hol állt meg és miért). Szűrhető időszakra, személyre, területre, csak a hibákra; CSV-be letölthető. A beállítások, szerepkörök és tartalmak változását az adatbázis triggerei írják, így az is látszik, ami nem a weboldalról jött.
+**Tevékenységnapló** (Admin → Tevékenységnapló, #/log): ki mit csinált és mikor. Belépés, kilépés, regisztráció, beállítás- és szerepkör-változások (előtte/utána), új, szerkesztett, jóváhagyott, elutasított, törölt anyagok, Módosítás megkezdve / mentve / elvetve / félbehagyva / lejárt, mentési hibák, és minden AI-kérés állapota (fut, kész, elakadt, hol állt meg és miért). Bekerül az is, ki melyik oldalt nyitotta meg és mennyi ideig használta (`js/pagelog.js`); ezek a sorok 90 nap után törlődnek. Szűrhető időszakra, személyre, területre, csak a hibákra; a szerver keres és lapoz; CSV-be letölthető. A beállítások, szerepkörök és tartalmak változását az adatbázis triggerei írják, így az is látszik, ami nem a weboldalról jött.
 
-Egyszeri beállítás: SQL Editor → futtasd le a `supabase/naplo.sql` fájlt. Enélkül az oldal zár és napló nélkül működik tovább (a Módosítás gomb ilyenkor is megvan).
+Egyszeri beállítás: SQL Editor → futtasd le a `supabase/naplo.sql`, majd a `supabase/oldalnaplo.sql` fájlt. Enélkül az oldal zár és napló nélkül működik tovább (a Módosítás gomb ilyenkor is megvan).
 
 ## Felhasználók kezelése, kitiltás, törlés
 

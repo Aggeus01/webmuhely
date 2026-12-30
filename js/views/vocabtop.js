@@ -18,7 +18,8 @@ const num = (n) => n.toLocaleString('hu-HU');
 
 // hany szo megy mar egy listabol. Egy masik temaban megtanult azonos szo is szamit.
 function learned(words) {
-    const progress = Map.groupBy(wordProgress(), s => bareWord(s.w.en));
+    const progress = new Map();
+    for (const s of wordProgress()) { const word = bareWord(s.w.en); progress.set(word, [...(progress.get(word) || []), s]); }
     let seen = 0, known = 0;
     for (const w of words) {
         const own = (progress.get(bareWord(w.en)) || []).filter(s => sharesMeaning(s.w, w));
@@ -58,7 +59,7 @@ export async function viewTopWords(main) {
         const packs = Array.from({ length: PACKS_PER_STEP }, (_, i) => words.slice(i * PACK, (i + 1) * PACK));
         const at = packs.findIndex(p => learned(p).known < p.length), first = step * PACKS_PER_STEP;
         const { known } = learned(words);
-        box.innerHTML = `<div class="vt-now"><p><b>${STEP_NOTES[step]}</b><br>${num(known)} szó megvan a ${num(words.length)}-ből.</p>
+        box.innerHTML = `<div class="vt-now"><p><b>${STEP_NOTES[step]}</b><br>${num(known)} szó van meg az ${num(words.length)}-ből.</p>
             ${at < 0 ? '' : `<a class="btn btn-lp" href="#/vocab/top-${first + at + 1}"><i class="fa-solid fa-play me-1"></i>${known ? 'Folytatom' : 'Kezdem'}: ${packTitle(first + at)}</a>`}</div>
             <div class="vt-packs">${packs.map((p, i) => packTile(p, first + i, i === at)).join('')}</div>`;
     };
@@ -70,7 +71,7 @@ export async function viewTopWords(main) {
 export async function viewTopPack(main, number) {
     const pack = Math.min(Math.max(number, 1), PACKS) - 1;
     const words = await loadPack(pack);
-    return TopicPage(main, { id: 'top', name: `Legfontosabb szavak: ${packTitle(pack)}`, emoji: '⭐' }, words, {
+    return TopicPage(main, { id: 'top-' + (pack + 1), name: `Legfontosabb szavak: ${packTitle(pack)}`, emoji: '⭐' }, words, {
         back: { href: '#/vocab/top', label: 'A legfontosabb szavak' },
         next: pack + 1 < PACKS ? { href: `#/vocab/top-${pack + 2}`, label: `Tovább: ${packTitle(pack + 1)}` } : null,
         tick: true,

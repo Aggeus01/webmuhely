@@ -10,6 +10,7 @@ import { gameEvent } from '../cup.js';
 import { nextReview } from '../srs.js';
 import { VOCAB_GROUPS, VOCAB_TOPICS, VOCAB_LEVELS, topicById, topicTotal, vocabTotal, loadTopic, loadAll } from '../data/vocab/index.js';
 import { topicMarks, topicMarkCounts } from '../data/vocab/top/index.js';
+import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import { readJson, shuffle, writeJson } from '../util.js';
 
 // ---------- ismetles a keszuleken ----------
@@ -206,6 +207,13 @@ export function TopicPage(main, t, words, opt) {
     };
     const StopPlay = () => { gameEvent('vocab', 'stop'); document.getElementById('lp_vplay').innerHTML = ''; };
     DrawModes(); DrawList();
+    const placeId = 'vocab:' + t.id, old = savedPlace(placeId), known = old && new Set(words.map(Key));
+    if (old && [...old.qs.map(q => q[1]), ...old.wrong].every(k => known.has(k))) {
+        const play = document.getElementById('lp_vplay');
+        askResume(document.getElementById('lp_vmodes'), { where: `${MODES.find(m => m.id === old.mode).name}, ${old.i + 1} / ${old.qs.length}`,
+            go: () => { Play(play, old.mode, Pool(), words, () => DrawList(), placeId, old); play.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+            again: () => { dropPlace(placeId); Play(play, old.mode, PracticePool(), words, () => DrawList(), placeId); play.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    }
     main.querySelector('.lp-page').addEventListener('click', (e) => { const b = e.target.closest('[data-say]'); if (b) speak(b.dataset.say); });
     document.getElementById('lp_vlist').addEventListener('change', (e) => {
         if (!e.target.dataset.known) return;
@@ -225,7 +233,7 @@ export function TopicPage(main, t, words, opt) {
     document.getElementById('lp_vmodes').addEventListener('click', (e) => {
         const b = e.target.closest('[data-m]');
         if (!b || b.disabled) return;
-        Play(document.getElementById('lp_vplay'), b.dataset.m, PracticePool(), words, () => DrawList());
+        Play(document.getElementById('lp_vplay'), b.dataset.m, PracticePool(), words, () => DrawList(), placeId);
         document.getElementById('lp_vplay').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     const glo = document.getElementById('lp_vglo');
@@ -256,7 +264,8 @@ function confirmAdd(n) {
 }
 
 // ---------- gyakorlas ----------
-function Questions(mode, pool, all) {
+// old: egy felbehagyott kor kerdesei, [mod, szo] parok; ezekbol ugyanazok a kerdesek allnak ossze
+function Questions(mode, pool, all, old = null) {
     const N = mode === 'quiz' ? 15 : 10;
     const others = (w, f, n = 3) => {
         const src = pool.length >= 6 ? pool : all;
@@ -278,25 +287,29 @@ function Questions(mode, pool, all) {
     };
     const fit = { emoji: (w) => !!w.emoji, gap: (w) => !!Blank(w), opp: (w) => !!w.opp };
     // eloszor az esedekes es meg nem gyakorolt szavak, aztan a tobbi
+    const Build = (kind, w) => ({ ...make[kind](w), kind });
+    if (old) return old.map(([kind, w]) => Build(kind, w));
     const Rank = (list) => shuffle(list).sort((a, b) => Score(a) - Score(b));
     const Score = (w) => { const s = SrsOf(w); if (!s) return isImportant(w) ? 1 + w.step / 10 : 1.5; return new Date(s.d) <= new Date() ? 0 : 2 + (s.b || 0); };
     if (mode === 'quiz') {
         const kinds = ['choose', 'reverse', 'listen', 'spell', 'gap', 'emoji', 'opp'];
         return Rank(pool).slice(0, N).map(w => {
             const ok = kinds.filter(k => !fit[k] || fit[k](w));
-            return make[ok[Math.floor(Math.random() * ok.length)]](w);
+            return Build(ok[Math.floor(Math.random() * ok.length)], w);
         });
     }
     const src = fit[mode] ? pool.filter(fit[mode]) : pool;
-    return Rank(src).slice(0, N).map(make[mode]);
+    return Rank(src).slice(0, N).map(w => Build(mode, w));
 }
 
-function Play(box, mode, pool, all, onChange) {
+// placeId: hova jegyezze meg, hol tart; old: a felbehagyott kor { mode, qs, i, ok, wrong }
+function Play(box, mode, pool, all, onChange, placeId, old = null) {
     const info = MODES.find(m => m.id === mode);
-    let qs = Questions(mode, pool, all);
-    let i = 0, ok = 0; const wrong = [];
+    const Find = (key) => all.find(w => Key(w) === key);
+    let qs = Questions(mode, pool, all, old?.qs.map(([kind, key]) => [kind, Find(key)]));
+    let i = old?.i || 0, ok = old?.ok || 0; const wrong = old ? old.wrong.map(Find) : [];
     // a teljes, 15 kerdeses temakviz bajnoki pontot is er
-    const cup = mode === 'quiz' && qs.length === 15;
+    const cup = !old && mode === 'quiz' && qs.length === 15;
     gameEvent('vocab', cup ? 'start' : 'stop');
     const Finish = () => {
         const pct = Math.round(ok / qs.length * 100);
@@ -309,11 +322,12 @@ function Play(box, mode, pool, all, onChange) {
             <button class="btn btn-outline-secondary" data-again="close">Bezár</button></div></div>`;
         box.querySelectorAll('[data-again]').forEach(b => b.addEventListener('click', () => {
             if (b.dataset.again === 'close') { box.innerHTML = ''; return; }
-            Play(box, mode, b.dataset.again === 'wrong' ? wrong : pool, all, onChange);
+            Play(box, mode, b.dataset.again === 'wrong' ? wrong : pool, all, onChange, placeId);
         }));
         onChange();
     };
-    const Mark = (w, good) => { SrsMark(w, good); if (good) ok++; else wrong.push(w); };
+    const Mark = (w, good) => { SrsMark(w, good); if (good) ok++; else wrong.push(w);
+        if (i + 1 < qs.length) keepPlace(placeId, { mode, qs: qs.map(q => [q.kind, Key(q.w)]), i: i + 1, ok, wrong: wrong.map(Key) }); else dropPlace(placeId); };
     const Next = () => { i++; if (i >= qs.length) Finish(); else Show(); };
     const Show = () => {
         const q = qs[i];
