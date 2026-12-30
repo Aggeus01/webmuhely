@@ -111,3 +111,26 @@ test('próbavizsgát csak akkor ajánlunk, ha a szavak, a nyelvtan és az írás
     assert.ok(now.letters >= 2 && now.grammar === 100, JSON.stringify(now));
     assert.equal(offer.exam.exam, 'ECL');
 });
+
+test('az út minden szavának van magyarázata, magyar mondata, és a mondatból kérdezhető', async () => {
+    const { explain, loadWhy } = await import('../js/data/vocab/path/why/index.js');
+    const stages = (await loadPath()).filter(s => s.id !== 'exam');
+    for (const { id, words } of stages) {
+        const lines = await loadWhy(id);
+        assert.deepEqual([...lines.keys()].filter(en => !words.some(w => w.en === en)), [], `${id}: ismeretlen szó`);
+        await explain(words);
+        for (const w of words) {
+            assert.ok(w.why && /[.!?]$/.test(w.why), `${w.en}: miért?`);
+            assert.ok(w.exHu && /[.!?]$/.test(w.exHu), `${w.en}: magyar mondat`);
+            assert.ok(/^[A-Z]/.test(w.ex) && /[.!?]$/.test(w.ex), `${w.en}: egész angol mondat`);
+        }
+    }
+});
+
+test('a régi szó is visszakapja a magyarázatát, de más jelentésű szó nem', async () => {
+    const { explain } = await import('../js/data/vocab/path/why/index.js');
+    const w = (await loadPath()).find(s => s.id === 'b1').words[0], old = { en: w.en, hu: w.hu, ex: w.ex }, other = { en: w.en, hu: 'egészen más', ex: w.ex };
+    await explain([old, other]);
+    assert.ok(old.why && old.exHu);
+    assert.equal(other.why, undefined);
+});

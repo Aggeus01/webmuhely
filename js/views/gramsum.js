@@ -21,6 +21,7 @@ import { COACH_LINES, anotherPick, partsOf } from '../data/gramsum_practice.js';
 import { SIGNS } from '../data/gramsum_signs.js';
 import { RETRY_LINES, STOP_LINES, stopNo } from '../data/gramsum_stops.js';
 import { WORD_GAMES, WORD_LINES, WORD_TIPS, wordTipNo } from '../data/gramsum_words.js';
+import { TERMS, markTerms } from '../data/gramsum_terms.js';
 import { englishLabel } from '../data/gramsum_names.js';
 import { MISTAKES, mistakeNo } from '../data/gramsum_mistakes.js';
 import { kindMistake, kindName } from '../data/gramsum_ten.js';
@@ -41,6 +42,7 @@ const WITH_RULES = ['ido', 'pass', 'caus', 'ha', 'kulon', 'keveres'];   // ezeke
 const TN = { past: 'múlt', pres: 'jelen', will: 'jövő' };
 const tableOf = (key) => TABLES.find(t => walkOf(t).some(w => w.key === key));
 const Rich = (s) => esc(s).replace(/\{([^}]*)\}/g, '<em lang="en">$1</em>');
+const RichTerms = (s) => markTerms(Rich(s));      // a szakszavakra koppintva megjelenik, mit jelentenek
 
 export function viewGramsum(main, key) {
     key = key?.replace(/^m-/, '');   // regi link: a "melyik mikor kell" resz kulon ful volt
@@ -71,6 +73,7 @@ export function viewGramsum(main, key) {
     const WordsHere = () => englishWords(walk[i].key);
     // hu: angol mondatnal a magyar jelentese
     const Caption = (text, hu = '') => {
+        $('.gs-list')?.classList.toggle('now', /rendhagyó/i.test(hu || text));
         cap.innerHTML = hu ? `<span lang="en" data-en="${esc(text)}">${Learnable(text, WordsHere())}</span>${Subtitles() ? `<small>${esc(hu)}</small>` : ''}` : esc(text || Opening(walk[i].cell.swap.replace(/[{}]/g, '')));
     };
     // a nyelvet a fejlec kapcsoloja adja (js/teachlang.js); ahol meg nincs angol szoveg, ott magyarul beszel
@@ -101,7 +104,7 @@ export function viewGramsum(main, key) {
         if (on('course') && (eq || step)) out.push(`<a class="btn btn-ink" data-lesson="${eq ? '' : c.lesson}" href="#/course/${c.lesson}"><i class="fa-solid fa-dumbbell me-2"></i>Gyakorlás és teszt</a>`);
         else if (on('gram') && TOPIC_NAME[c.gram]) out.push(`<a class="btn btn-outline-secondary" href="#/gram/${c.gram}"><i class="fa-solid fa-dumbbell me-2"></i>Gyakorlom</a>`);
         const page = c.to || (c.irregular && VERBS_PAGE);
-        if (page && on(page[2])) out.push(`<a class="btn btn-outline-secondary" href="${page[0]}"><i class="fa-solid fa-dumbbell me-2"></i>${esc(page[1])}</a>`);
+        if (page && on(page[2])) out.push(`<a class="btn gs-list" href="${page[0]}"><i class="fa-solid fa-list me-2"></i>${esc(page[1])}</a>`);
         return out.length ? `<div class="gs-go">${out.join('')}</div>` : '';
     };
     const Cell = (c, all) => c.parts.filter(p => all || p.col !== 'R' || c.tl?.voice === 'caus' || c.to).map(p => (['W', 'R', 'Q', 'D'].includes(p.col) || (tb.groups && !p.on) ? esc(p.x) : `<em${p.on ? ' class="on"' : ''}>${esc(p.x)}</em>`)).join(' ').replace(/ (<em[^>]*>)’/g, '$1’');
@@ -138,7 +141,7 @@ export function viewGramsum(main, key) {
         $('.gs-now').innerHTML = `${c.from ? `<p class="gs-from">Ebből: <b lang="en">${esc(c.from)}</b></p>` : ''}<div class="eq-line">${partsHtml(c.parts, tb.groups ? c.parts.map(p => (p.on ? { ...p, x: '' } : p)) : prev)}</div>
             <p class="eq-hu"><b>${esc(c.hu)}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button></p>${c.tl ? timeline(c.tl) : ''}`;
         $('.gs-t').innerHTML = `<h3>${esc(capitalize(c.name[0]))}</h3><p class="en" lang="en">${esc(englishLabel(walk[i]))}</p>
-            ${choiceHtml(walk[i], Rich, tb.id === 'ido' ? dialsHtml(tb, walk[i].key) : '', SIGNS[walk[i].key], DERIVE[walk[i].key])}${i || tb !== TABLES[0] || !wordsHtml ? '' : `<p class="gs-words">A szavakat közben is tanuld! ${wordsHtml}</p>`}`;
+            ${choiceHtml(walk[i], RichTerms, tb.id === 'ido' ? dialsHtml(tb, walk[i].key) : '', SIGNS[walk[i].key], DERIVE[walk[i].key])}${i || tb !== TABLES[0] || !wordsHtml ? '' : `<p class="gs-words">A szavakat közben is tanuld! ${wordsHtml}</p>`}`;
         $('.gs-x').innerHTML = testHtml(quiz = firstQuiz(walk[i], i)) + Links(c);
         Table(); Controls(); English();
         const pressed = $('.gs-tb [data-key][aria-pressed="true"]'), column = $('.gs-tb');
@@ -177,7 +180,7 @@ export function viewGramsum(main, key) {
         run++; talk = '';
         const last = part.to === walk.length - 1, following = last && TABLES[TABLES.indexOf(tb) + 1];
         Practice(true);
-        mountPractice($('.gs-pr'), { tb, entries: walk.slice(part.from, part.to + 1).filter(w => !weak || weak.includes(w.key)), again: !!weak, resume, results, last, only, following: tb.id === 'keveres' && last ? 'tíz mondat' : following?.label, rich: Rich, nameOf: (key) => capitalize(walk.find(w => w.key === key)?.cell.name[0] || kindName(key)),
+        mountPractice($('.gs-pr'), { tb, entries: walk.slice(part.from, part.to + 1).filter(w => !weak || weak.includes(w.key)), again: !!weak, resume, results, last, only, following: tb.id === 'keveres' && last ? 'tíz mondat' : following?.label, rich: RichTerms, nameOf: (key) => capitalize(walk.find(w => w.key === key)?.cell.name[0] || kindName(key)),
             next: () => { if (tb.id === 'keveres' && last) return Ten(); if (following) Open(following); Leave(following ? 0 : part.to + 1, 'all'); },
             done: () => Leave(part.to),
             tip: only || weak ? null : TipOf(walk[part.from].key),
@@ -203,7 +206,7 @@ export function viewGramsum(main, key) {
     const Ten = () => {
         Halt();
         Practice(true);
-        mountTen($('.gs-pr'), { rich: Rich, review: Review, explain: (kind, picked) => Explain(kindMistake(kind, picked)), ask: (key, task) => askAboutTask(key, task, [coach]), done: () => Leave(walk.length - 1) });
+        mountTen($('.gs-pr'), { rich: RichTerms, review: Review, explain: (kind, picked) => Explain(kindMistake(kind, picked)), ask: (key, task) => askAboutTask(key, task, [coach]), done: () => Leave(walk.length - 1) });
         ToPractice();
     };
     // a k. cella megmutatasa; mode: megszolal-e a tanar (kulonben csak felirja a tablara)
@@ -237,6 +240,15 @@ export function viewGramsum(main, key) {
     // a nagy tablas nezet egy kepernyo, ott a lap teteje kell
     const ToStage = () => (big ? window.scrollTo({ top: 0, behavior: 'smooth' }) : stage.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     const Up = () => { if (!WIDE.matches) ToStage(); };
+    // egy szakszo jelentese a bekezdese alatt nyilik ki, ujabb koppintasra eltunik; a gyakorlo sajat gombkezeloje elott fut
+    const Meaning = (term) => {
+        const place = term.closest('p') || term, open = place.nextElementSibling?.dataset.meaning === term.dataset.term;
+        main.querySelectorAll('[data-meaning]').forEach(x => x.remove());
+        if (open) return;
+        const [, title, text, link] = TERMS[term.dataset.term], [href, label, feature] = link || [];
+        place.insertAdjacentHTML('afterend', `<div class="gs-tip" data-meaning="${term.dataset.term}" role="status"><p><b>${title}:</b> ${Rich(text)}${href && (!feature || on(feature)) ? ` <a href="${href}">${label}</a>` : ''}</p></div>`);
+    };
+    main.querySelector('.gs').addEventListener('click', (e) => { const term = e.target.closest('[data-term]'); if (term) { e.stopPropagation(); Meaning(term); } }, true);
     main.querySelector('.gs').addEventListener('click', (e) => {
         const a = e.target.closest('a[data-lesson]');
         if (a) { if (a.dataset.lesson) unlockStep(a.dataset.lesson); return; }
@@ -246,7 +258,7 @@ export function viewGramsum(main, key) {
         if (b.dataset.word) showWordPop(b.dataset.word, speaker.english(i).find(t => new RegExp(`\\b${b.dataset.word}`, 'i').test(t)) || '', b.getBoundingClientRect(), location.hash);
         else if (b.classList.contains('eq-say')) { Halt(); const en = sentence(walk[i].cell); aiSentence('sum-' + tb.id, en).then(url => { if (url) new Audio(url).play().catch(() => say(en)); else say(en); }); }
         else if (b.dataset.tab) { Open(TABLES.find(t => t.id === b.dataset.tab)); Go(Kept()); Keep(); Url(); Focus(`[data-tab="${tb.id}"]`); }
-        else if (b.dataset.test) { const said = quiz.options[b.dataset.test], wrong = said === quiz.good ? '' : quiz.mistake(Number(b.dataset.test)); Halt(); judge(b, quiz, wrong && Rich(MISTAKES[wrong][1])); if (wrong) Explain(wrong); }
+        else if (b.dataset.test) { const said = quiz.options[b.dataset.test], wrong = said === quiz.good ? '' : quiz.mistake(Number(b.dataset.test)); Halt(); judge(b, quiz, wrong && RichTerms(MISTAKES[wrong][1])); if (wrong) Explain(wrong); }
         else if (act === 'another') { Halt(); quiz = anotherPick(tb, walk[i]); $('.gs-test').outerHTML = testHtml(quiz); Focus('[data-test]'); }
         else if (b.dataset.key) {
             const box = b.closest('.gs-tb') ? '.gs-tb' : '.gs-t';

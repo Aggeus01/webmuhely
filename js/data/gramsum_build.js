@@ -5,7 +5,7 @@ export const B = (id, label, from, parts, hu, more) => ({ id, label, cell: { fro
 export const BUILD_GROUPS = [
     { name: 'Tagadás, kérdés, válasz', rows: [
         B('neg', 'tagadás', 'I cook.', [['I', 'ki'], ['don’t', 'tagadás', 1], ['cook', 'alapalak']], 'Nem főzök.', { name: ['tagadás', 'Negatives'], lesson: 'eq3', gram: '',
-            swap: 'Magyarul elég a nem szó. Az angolban a {not} egy segítő mögé kerül. Nézd!', ask: 'Azt mondom, hogy valami nem igaz?',
+            swap: 'Magyarul elég a nem szó. Az angolban a {not} egy segítő szó mögé kerül. Ilyen kis szó az {am,} a {have} és a {do.} Nézd!', ask: 'Azt mondom, hogy valami nem igaz?',
             yes: ['I don’t eat meat.', 'Nem eszem húst.'],
             no: ['simple-pres', 'nem, állítok valamit', 'I eat meat.', 'Eszem húst.'],
             why: 'A tagadás mindig egy segítőre kapaszkodik. Ha nincs a mondatban, beteszem: {do}. Ha ő csinálja: {does}. Múltban: {did}. Az időt már ez a szó mutatja, ezért az ige szótári alakban marad.',
@@ -93,7 +93,7 @@ export const BUILD_GROUPS = [
             why: 'Egyetlen szó, a {be} fordítja meg a jelentést. Itt a {to} elöljáró, ezért utána -ing jön. Ha még csak most szokom: {I’m getting used to it.}',
             test: ['Hozzá vagyok szokva a hideghez.', 'I’m used to the cold.', 'I used to the cold.'] }),
         B('preping', 'jó vagyok benne', 'I cook well.', [['I’m good', 'jó vagyok'], ['at', 'elöljáró', 1], ['cooking', '-ing', 1]], 'Jól főzök. Szó szerint: jó vagyok a főzésben.', { name: ['elöljáró után -ing', 'Preposition + -ing'], lesson: 'gerund', gram: 'gerund',
-            swap: 'Elöljáró után az ige mindig {-ing} végű: {at cooking, before going, without asking.}', ask: 'Elöljáró áll az ige előtt?',
+            swap: 'Az elöljáró kis szó, mint az {at,} a {before} vagy a {without.} Utána az ige mindig {-ing} végű: {at cooking, before going, without asking.}', ask: 'Elöljáró áll az ige előtt?',
             yes: ['Thank you for helping me.', 'Köszönöm, hogy segítettél.'],
             no: ['ing', 'nem, egy másik ige áll előtte', 'I want to help you.', 'Segíteni szeretnék neked.'],
             why: 'Elöljáró után főnév jön, és az -ing csinál az igéből főnevet: főzés, segítés. Ezért kell mindig: {before going, without asking.}',

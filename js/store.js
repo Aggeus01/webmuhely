@@ -6,7 +6,7 @@
 
 // belepes, a belepett felhasznalo, a tablak alapmuveletei
 export { init, takeAuthNotice, setNewPassword, resendConfirm, currentUser, isDemo, offlineSession, signIn, signUp, resetPassword,
-    demoUsers, demoLogin, demoReset, signOut, idleSignOut, dropSession, deleteMyAccount } from './store/core.js';
+    demoUsers, demoLogin, demoReset, signOut, idleSignOut, forgetUser, resumeSession, dropSession, deleteMyAccount } from './store/core.js';
 export * from './store/profile.js';     // cel, szintfelmeres, folytatas masik keszuleken
 export * from './store/learning.js';    // szoszedet, hibak, haladas, napi pontok, hazi feladat, irasok
 export * from './store/reminder.js';    // napi emlekezteto

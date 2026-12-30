@@ -2,7 +2,8 @@
 export const TEXT = {
     // neg
     'Magyarul elég a nem szó.': 'In Hungarian, one little word is enough to make a sentence negative.',
-    'Az angolban a not egy segítő mögé kerül.': 'In English, not goes after a helping word.',
+    'Az angolban a not egy segítő szó mögé kerül.': 'In English, not goes after a helping word.',
+    'Ilyen kis szó az am, a have és a do.': 'Am, have and do are little words like this.',
     'Nézd!': 'Look!',
     'I am cooking.': 'I am cooking.',
     'I am not cooking.': 'I am not cooking.',
@@ -248,7 +249,8 @@ export const TEXT = {
     'Ha még csak most szokom: I’m getting used to it.': 'If it is still new, but it is becoming normal for me, I say: I’m getting used to it.',
     'Angolul így hívják: Be used to.': 'The name of this structure is Be used to.',
     // preping
-    'Elöljáró után az ige mindig -ing végű: at cooking, before going, without asking.': 'After a preposition, the verb always gets the -ing ending: at cooking, before going, without asking.',
+    'Az elöljáró kis szó, mint az at, a before vagy a without.': 'A preposition is a little word, like at, before or without.',
+    'Utána az ige mindig -ing végű: at cooking, before going, without asking.': 'After it, the verb always gets the -ing ending: at cooking, before going, without asking.',
     'Elöljáró áll az ige előtt?': 'So ask yourself: is there a preposition before the verb?',
     'Ha igen: Thank you for helping me.': 'If the answer is yes, you say: Thank you for helping me.',
     'Köszönöm, hogy segítettél.': '',
@@ -451,7 +453,7 @@ export const TEXT = {
 };
 // a szovegbol kozben megtanulhato szavak, nyelvtanonkent
 export const WORDS = {
-    'neg': { 'hold on to': 'kapaszkodik', meat: 'hús', enough: 'elég', true: 'igaz' },
+    'neg': { meat: 'hús', enough: 'elég', true: 'igaz' },
     'quest': { jump: 'ugrik', voice: 'hang' },
     'whoq': { name: 'név', happen: 'történik', 'word order': 'szórend' },
     'embq': { disappear: 'eltűnik', station: 'állomás', wonder: 'kíváncsi', directly: 'közvetlenül' },
