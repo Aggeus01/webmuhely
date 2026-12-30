@@ -246,3 +246,6 @@ body[data-bg="metro"]::before { background-image: url(../img/hatter-metro.svg); 
 body:has(.lp-login) { background: transparent; }
 body:has(.lp-login)::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; --w: min(40vw, 88vh); background: url(../img/london.webp) 0 calc(100% - 30px) / var(--w) auto no-repeat; -webkit-mask: linear-gradient(90deg, #000 calc(.88 * var(--w)), transparent var(--w)); mask: linear-gradient(90deg, #000 calc(.88 * var(--w)), transparent var(--w)); }
 @media (max-width: 991px) { body:has(.lp-login)::before { --w: 330px; opacity: .45; } }
+/* a HU / EN kapcsolonak is jusson hely a menu mellett */
+@media (min-width: 992px) and (max-width: 1499.98px) { .lp-nav > .container-fluid { padding: 0 12px; } .lp-nav .navbar-brand { margin-right: 10px; } .lp-tl { margin-left: 4px; } .lp-tl button { min-width: 30px; padding: 0 4px; font-size: 13px; } }
+@media (min-width: 992px) and (max-width: 1199.98px) { .lp-nav .navbar-nav .nav-link { padding-left: 3px; padding-right: 3px; font-size: 13.2px; } }

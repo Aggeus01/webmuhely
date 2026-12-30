@@ -17,7 +17,7 @@ const NO_LOG = new Set(['word', 'book_start', 'job_kick']);
 const FAIR_OK = /^(gen_|book_|job_)/;
 export async function aiCall(mode, payload, opts = {}) {
     if (aiLocked(opts.examHelp) && !FAIR_OK.test(mode)) { const err = new Error(FAIR_MSG); err.code = 'limit'; throw err; }
-    const wkey = mode === 'word' ? String(payload?.word || '').trim().toLowerCase() : '';
+    const wkey = mode === 'word' ? (payload?.lang === 'en' ? 'en:' : '') + String(payload?.word || '').trim().toLowerCase() : '';     // az angol magyarazat kulon szo a tarban
     if (wkey) { const c = WordCache()[wkey]; if (c) return c; }
     document.dispatchEvent(new CustomEvent('lp:alive'));
     const job = !NO_LOG.has(mode) && opts.log !== false ? await jobOpen(mode, opts.title) : null;
@@ -29,7 +29,7 @@ export async function aiCall(mode, payload, opts = {}) {
         throw e;
     }
     if (job) jobClose(job.id).catch(() => {});
-    if (wkey && res && res.meaning) {
+    if (wkey && res && (payload.lang === 'en' ? res.explain : res.meaning)) {
         const c = WordCache(); c[wkey] = res;
         const keys = Object.keys(c); if (keys.length > 3000) keys.slice(0, keys.length - 3000).forEach(k => delete c[k]);
         writeJson(WORD_CACHE, c);

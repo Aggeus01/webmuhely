@@ -18,6 +18,7 @@ SHARD, OF = (int(x) for x in os.environ.get('RESZ', '0/1').split('/'))
 TAKES, TTS_STEPS = 4, 20
 CACHE, OUTDIR, LIST = '.cache/hang', 'audio/lecke', 'js/data/talk_ai.js'
 GAP, GAP_LANG = 0.3, 0.38
+SLOW = 0.9  # az angol nyelvu magyarazat (en-...) kicsit lassabb, hogy a kezdo is kovesse
 SAY = {}  # kiejtesi segedlet a hangnak (a feliratban az eredeti marad)
 def Speakable(t):  # a hangmodell nem ismeri a magyar idezojeleket
     return t.translate({ord(c): None for c in '„”“«»'})
@@ -34,7 +35,13 @@ for (const tb of g.TABLES) { const w = g.walkOf(tb); all['sum-' + tb.id] = [...w
 all['sum-megallo'] = (await import(R + 'data/gramsum_practice.js')).COACH_LINES;  // amit a tanar gyakorlaskor mond
 Object.assign(all, (await import(R + 'data/letterkit/talk.js')).LETTER_TALKS());  // leveliras: level-miert, level-<fajta>
 all['level-gyakorlas'] = (await import(R + 'data/letterkit/practice_voice.js')).PRACTICE_LINES();  // amit a tanar gyakorlas kozben mond
-const out = {};
+const e = await import(R + 'data/gramsum_english/index.js'), out = {};
+await e.loadEnglish(...e.ENGLISH_PARTS);
+// a tanar angolul: ugyanazok a mondatok az angol parjukkal, kulon mappaban (en-<lepes>)
+for (const [id, lines] of Object.entries(all)) {
+    const said = [...new Set(p.Parse(lines).map(s => e.englishOf(p.spoken(s))).filter(Boolean))];
+    if (id.startsWith('sum-') && said.length) out['en-' + id] = said.map(text => ({ key: p.segKey({ text }), parts: [{ lang: 'en', text }] }));
+}
 for (const [id, lines] of Object.entries(all)) out[id] = p.Parse(lines).map(s => ({ key: p.segKey(s), parts: s.parts.filter(x => x.lang === 'hu' || x.lang === 'en').map(x => ({ lang: x.lang, text: x.text })) })).filter(s => s.parts.length);
 console.log(JSON.stringify(out));
 """ % os.getcwd()
@@ -42,10 +49,11 @@ steps = json.loads(subprocess.run(['node', '--input-type=module', '-e', js], cap
 want = list(steps) if STEPS_ARG == 'all' else STEPS_ARG.split(',')
 os.makedirs(CACHE, exist_ok=True)
 norm = lambda s: re.sub(r'[^\w ]', '', s.lower())
-path = lambda p: f"{CACHE}/{VOICE}-{hashlib.sha1((p['lang'] + SAY.get(p['text'], p['text'])).encode()).hexdigest()[:12]}.wav"
+path = lambda p: f"{CACHE}/{VOICE}-{hashlib.sha1((p['lang'] + SAY.get(p['text'], p['text']) + ('' if p['speed'] == 1.0 else str(p['speed']))).encode()).hexdigest()[:12]}.wav"
 todo, seen = [], set()
 for sid in want:
     for s in steps[sid]:
+        for p in s['parts']: p['speed'] = SLOW if sid.startswith('en-') else 1.0
         if os.path.exists(f"{OUTDIR}/{sid}/{s['key']}.mp3"): continue  # ez a mondat mar kesz
         for p in s['parts']:
             if path(p) not in seen: seen.add(path(p)); todo.append(p)
@@ -58,7 +66,7 @@ if mine:
     for n, p in enumerate(mine):
         best = None
         for _ in range(TAKES):
-            a = np.asarray(tts.synthesize(Speakable(SAY.get(p['text'], p['text'])), style, total_steps=TTS_STEPS, speed=1.0, lang=p['lang'])[0]).squeeze().astype('float32')
+            a = np.asarray(tts.synthesize(Speakable(SAY.get(p['text'], p['text'])), style, total_steps=TTS_STEPS, speed=p['speed'], lang=p['lang'])[0]).squeeze().astype('float32')
             loud = np.flatnonzero(np.abs(a) > 0.012)
             if not len(loud): continue
             a = a[max(0, loud[0] - int(.03 * sr)): loud[-1] + int(.09 * sr)]

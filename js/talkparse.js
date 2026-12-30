@@ -43,8 +43,10 @@ export const Plain = s => s.replace(/\[\[[^\]]*\]\]/g, '').replace(/[{}]/g, '');
 
 // mondat-azonosito a felvetelekhez: a kimondott szovegbol (jelolesek nelkul)
 export function segKey(seg) {
-    const t = Plain(seg.text).replace(/\s+/g, ' ').trim();
+    const t = spoken(seg);
     let h = 0x811c9dc5;
     for (let k = 0; k < t.length; k++) { h ^= t.charCodeAt(k); h = Math.imul(h, 0x01000193) >>> 0; }
     return h.toString(16).padStart(8, '0');
 }
+// a kimondott szoveg jelolesek nelkul: ez a kulcsa a mondat angol parjanak (data/gramsum_english.js)
+export const spoken = (seg) => Plain(seg.text).replace(/\s+/g, ' ').trim();

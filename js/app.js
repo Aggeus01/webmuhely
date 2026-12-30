@@ -4,6 +4,7 @@ import { viewLog } from './views/log.js';
 import { featureOn, featureOfPath, menuModel, pageLabel } from './features.js';
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
+import { initTeachLang, showTeachLang } from './teachlang.js';
 import { initWordPop, hideWordPop, setWordBtn } from './wordpop.js';
 import { currentPageName, initAi, setAiContext, setAiVisible } from './ai.js';
 import { initPageLog, pageLeft, pageOpened } from './pagelog.js';
@@ -237,6 +238,7 @@ export async function Route() {
     if (user) { try { await store.loadSettings(); } catch (e) { /* a beallitas-tabla meg nincs letrehozva */ } }
     const { app, mine } = store.settingsNow();
     setAiVisible(!!user && featureOn('ai', user, app, mine));
+    showTeachLang(!!user);
     setWordBtn(!!user && !/^\/placement/.test(path));
     setAiContext(pageLabel(page));
     Backdrop(user, path);
@@ -266,7 +268,7 @@ export async function Route() {
 
 async function Start() {
     watchNewVersion();
-    initWordPop();
+    initWordPop(); initTeachLang();
     initAi();
     initActivity();
     initPageLog();

@@ -170,6 +170,8 @@ body.lp-fair-nowords #help_menu #lp_word_btn, body.lp-reels-on #help_menu #lp_wo
     .vt-packs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vt-now .btn { width: 100%; justify-content: center; }
 }
 
+/* szokartya: egyszeru angol magyarazat a magyar jelentes alatt */
+.wp-en { margin: 4px 0 8px; font-size: 16px; line-height: 1.4; }
 /* Szavak a kozepfokig: a napi szavak az 5 perces kor oldalan (js/views/quick.js, dailywords.js, wordcard.js) */
 .wp-today h2, .wp-pace h2, .wp-stages h2, .wp-status h2 { font-size: 20px; font-weight: 700; margin: 0 0 12px; } .wp-stages p { margin: 14px 0 0; } .wp-pace, .wp-stages, .wp-status { margin-top: 16px; }
 .wp-today { display: flex; align-items: center; gap: 16px 24px; margin-top: 18px; padding: 22px 24px; border-radius: 14px; background: var(--ink-2); color: #fff; }

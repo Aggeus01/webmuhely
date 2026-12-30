@@ -1,6 +1,7 @@
 // Az app indítása és útválasztója.
 import * as store from '../../js/store.js';
 import { esc, toast } from '../../js/ui.js';
+import { initTeachLang, showTeachLang } from '../../js/teachlang.js';
 import { initWordPop, hideWordPop, setWordBtn } from '../../js/wordpop.js';
 import { currentPageName, initAi, setAiContext, setAiVisible } from '../../js/ai.js';
 import { initPageLog, pageLeft, pageOpened } from '../../js/pagelog.js';
@@ -89,6 +90,7 @@ async function Route() {
     const { app, mine } = store.settingsNow();
     sajat = !r || !!r.sajat;
     setAiVisible(!sajat && p !== '/method' && !!u && featureOn('ai', u, app, mine));
+    showTeachLang(!sajat && !!u);
     setWordBtn(!sajat && !!u && p !== '/placement');
     setAiContext(neve(p) || 'Kezdő', '', neve(p) || (p === '/' ? 'Kezdő' : p));
     const mely = fo(p) ? 0 : /^\/(t\/|books|vocab$|login)/.test(p) ? 1 : 2;
@@ -151,7 +153,7 @@ window.addEventListener('online', async () => { document.body.classList.remove('
 window.addEventListener('offline', () => { document.body.classList.add('nincsnet'); toast('Nincs net. Amit most tanulsz, később elmentem.', 3500); });
 
 async function Start() {
-    initWordPop(); initAi(); initActivity(); initPageLog(); initCup(); initJobChip(); idleAtStart();
+    initWordPop(); initTeachLang(); initAi(); initActivity(); initPageLog(); initCup(); initJobChip(); idleAtStart();
     document.body.classList.toggle('nincsnet', !navigator.onLine);
     let hiba = '';
     try { await store.init(); } catch (e) { hiba = navigator.onLine ? 'Nem sikerült csatlakozni: ' + e.message : 'Nincs internet. A belépéshez kapcsolódj a hálózathoz.'; }
