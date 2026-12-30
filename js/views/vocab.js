@@ -29,7 +29,7 @@ function SrsPut(w, nx) {
 export const SrsOf = (w) => SrsAll()[Key(w)];
 export function SrsMark(w, ok) { SrsPut(w, nextReview(SrsOf(w)?.b || 0, ok)); }
 // „ezt mar tudom”: nem kell vegigkerdezni, de ket het mulva egyszer visszakerdezzuk. on = false: megis tanulni akarja
-function SrsKnown(w, on) {
+export function SrsKnown(w, on) {
     if (on) SrsPut(w, nextReview(KNOWN_BOX, true));
     else { const all = SrsAll(); delete all[Key(w)]; SrsSave(all); }
 }
@@ -108,8 +108,8 @@ async function Picker(main) {
     const lvl = localStorage.getItem(LV_KEY) || '';
     main.innerHTML = `<div class="lp-page" style="max-width:1100px">
         <div class="lp-section-title"><i class="fa-solid fa-shapes"></i>Szavak témánként <span class="badge text-bg-secondary">${total.toLocaleString('hu-HU')}</span></div>
-        <a class="vt-offer" href="#/vocab/top"><i class="fa-solid fa-star"></i><span><b>Mit tanulj meg először?</b>
-            Nem kell mindet tudnod. Itt a 3000 leggyakoribb szó, fontossági sorrendben.</span><i class="fa-solid fa-arrow-right"></i></a>
+        <a class="vt-offer" href="#/quick"><i class="fa-solid fa-star"></i><span><b>Mit tanulj meg először?</b>
+            Nem kell mindet tudnod. Mondd meg, napi hány szóra van időd, és sorban adjuk a középfokig kellő szavakat, mondatokban.</span><i class="fa-solid fa-arrow-right"></i></a>
         <div class="lp-box mb-3">
             <div class="small text-muted mb-2">Minden témában a szavak magyar jelentéssel, magyaros kiejtéssel (pl. you = JÚ) és példamondattal.
             Válassz témát, gyakorolj 10 féle módon, és amit megtanultál, a program a megfelelő időben újra kikérdezi.

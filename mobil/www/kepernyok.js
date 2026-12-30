@@ -2,6 +2,7 @@
 import * as store from '../../js/store.js';
 import { speak, toast } from '../../js/ui.js';
 import { GivenName, HuError, viewLogin } from '../../js/views/home.js';
+import { bindGoalAsk, goalAskHtml } from '../../js/views/goalask.js';
 import { loadPlanCtx } from '../../js/views/today.js';
 import { buildPlan, streakInfo, logActivity, DAILY_GOAL } from '../../js/activity.js';
 import { activeGoal, goalText, leftText, needsStart, testPending } from '../../js/goal.js';
@@ -138,12 +139,14 @@ export async function kezdo(main) {
         <a class="folytat" href="${kov ? kov.href : '#/jatek'}"><span class="gyuru" style="--p:${Math.min(100, st.today / DAILY_GOAL * 100)}"><b>${st.today}</b><small>/ ${DAILY_GOAL}</small></span><span><small>${kov ? (kov.ott ? 'Folytasd innen' : 'Ma ezt csináld') : 'Mára kész vagy'}</small><b>${kov ? esc(kov.title) : 'Jöhet egy játék?'}</b><small>${kov ? `${esc(kov.sub || '')}${kov.min ? `, ${kov.min} perc` : ''}` : 'Minden mai feladat megvan'}</small></span>${ic('fa-play')}</a>
         ${itt.map((p, k) => `<a class="tervsor" href="${esc(p.h)}">${ic(featureOfPath(p.h.slice(1))?.icon || 'fa-rotate-left')} ${k ? '' : 'Folytathatjuk? 😃 '}${esc(p.t || featureOfPath(p.h.slice(1))?.label || '')} ${ic('fa-chevron-right')}</a>`).join('')}
         <div id="frissites"></div>
-        ${be('quick') ? `<div class="otperc">${ic('fa-mug-hot')}<b>Csak pár perced van?</b>${be('vocab') ? '<a href="#/quick/3">3 perc szó</a>' : ''}<a href="#/quick/5">5 perc</a><a href="#/quick/10">10 perc</a></div>` : ''}
+        ${goalAskHtml()}
+        ${be('quick') ? `<div class="otperc">${ic('fa-mug-hot')}<b>Csak pár perced van?</b>${be('vocab') ? '<a href="#/quick/3">Mai szavak</a>' : ''}<a href="#/quick/5">5 perc</a><a href="#/quick/10">10 perc</a></div>` : ''}
         ${terv.length > 1 ? `<button class="tervsor" data-terv>${ic('fa-list-check')} Mai terv: ${kesz} / ${terv.length} kész ${ic('fa-chevron-right')}</button>` : ''}
         ${vonal(user, ctx.course)}
         <div id="emlekez"></div>
         <div class="racs">${temak().map(t => csempe(t, ALAK[t.id] || '')).join('')}</div>${videoKep('A Londinium módszer')}`;
     videoRajz(main);
+    bindGoalAsk(main);
     frissitesSor();
     const m = $('.metro .most', main);
     if (m) m.parentElement.scrollLeft = m.offsetLeft - m.parentElement.offsetLeft - 90;
@@ -267,7 +270,7 @@ export async function en(main) {
         <h2>Az elmúlt hét nap</h2><div class="hetes">${st.week.map((d, i) => `<div><small>${d.score}</small><i style="height:${Math.max(3, d.score / mx * 110)}px" class="${d.score >= DAILY_GOAL ? 'elert' : ''}"></i><span>${i === 6 ? 'Ma' : DOW[new Date(d.day + 'T12:00:00').getDay()]}</span></div>`).join('')}</div>
         <h2>Szintem</h2>${fix ? `<p>${esc(u.level)}, a tanárod állítja</p>` : szintSor(u.level)}<p class="halk" id="szn">${esc(LEVEL_NAMES[u.level] || '')}</p>
         <div class="beall"><div>${ic('fa-bell')}<label for="emlek">Napi emlékeztető<small>ha aznap még nem tanultál</small></label><input type="time" id="mikor" value="${at || '18:00'}" aria-label="Mikor szóljon" ${at ? '' : 'hidden'}><input type="checkbox" role="switch" id="emlek" ${at ? 'checked' : ''}></div>
-        ${s('#/start', 'fa-bullseye', 'Célom', cel ? [goalText(cel), leftText(cel)].filter(Boolean).join(', ') : 'melyik vizsgára készülsz, és mikorra')}
+        ${s('#/start', 'fa-bullseye', 'Célom', cel ? [goalText(cel), leftText(cel)].filter(Boolean).join(', ') : 'társalgás, utazás, munka vagy vizsga')}
         ${be('report') ? s('#/report', 'fa-chart-line', 'Heti jelentés') : ''}${be('ai') ? s('#/ai-jobs', 'fa-list-check', 'AI-kéréseim', 'mi hol tart') : ''}
         ${s('#/profile', 'fa-sliders', 'Név és fiók', 'név módosítása, fiók törlése')}${s('#/method', 'fa-circle-play', 'A Londinium módszer')}</div>
         <h2>Kapcsolat</h2><div class="beall">${s('#/contact', 'fa-bug', 'Hibabejelentés', 'hiba, kérdés, ötlet: csak te és mi látjuk')}${be('forum') ? s('#/forum', 'fa-comments', 'Fórum', 'mindenki látja, és bárki válaszolhat') : ''}</div>
