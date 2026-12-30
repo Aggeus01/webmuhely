@@ -6,6 +6,7 @@
 // Ezt olvassa el es mondja el a tanar is (a test kivetelevel).
 // irregular = { title, board, text }: ahol eloszor kerul elo a mult vagy a harmadik alak, ott szolunk a rendhagyo igekrol (gomb is visz hozzajuk).
 // form = { board, text }: miert pont az az alak all ott (will utan be, have utan been).
+// Az alapszabalyok (gramsum_basics.js) a miert utan jonnek, ott, ahol eloszor kellenek.
 // A vegen kulon figyelmeztetunk arra, amit konnyu elrontani (gramsum_care.js); elotte a kis tabla letorlodik, hogy a ket sor egymas ala ferjen.
 // A szovegben a {…} resz angol (angol hang mondja, ezert magyar toldalek ne tapadjon hozza).
 // lesson: a reszletes lecke lepese (data/course.js), gram: a szabad gyakorlas temaja (data/gramgen.js), to: mas gyakorlo oldal [cim, felirat, funkcio]
@@ -17,6 +18,7 @@ import { movesLine } from './gramsum_moves.js';
 import { BARE } from './gramsum_bare.js';
 import { futureLine } from './gramsum_future.js';
 import { SPAN, SPAN_CARE, drawSpan } from './gramsum_span.js';
+import { basicsOf } from './gramsum_basics.js';
 import { careOf } from './gramsum_care.js';
 import { withNotes } from './gramsum_notes.js';
 import { SIGNS, signLine } from './gramsum_signs.js';
@@ -46,7 +48,7 @@ const TENSE = {
     },
     perf: {
         pres: { lesson: 'pp', gram: 'pp', swap: 'Az ige elé {have} kerül. A {have} azt jelenti: megvan nekem. A harmadik alak, a {cooked} pedig azt: megfőzve. Együtt: megvan, megfőzve, vagyis kész.',
-            irregular: { title: 'Mi az a harmadik alak?', board: 'go → *gone*', text: 'Mi az a harmadik alak? Minden igének három alakja van. A legtöbbnél könnyű: {cook, cooked, cooked.} A rendhagyó igéknél viszont külön szavak: {go, went, gone.} {She has gone home.} Már hazament. A listájukat itt találod a tábla alatt, a Rendhagyó igék gombnál. Ott a 3. alak oszlopát nézd!' } },
+            irregular: { title: 'Mi az a harmadik alak?', board: 'go → *gone*', text: 'Mi az a harmadik alak? Minden igének három alakja van. A legtöbbnél könnyű: {cook, cooked, cooked.} A rendhagyó igéknél viszont külön szavak: {go, went, gone.} {She has gone home.} Már hazament. A listájukat itt találod a tábla alatt, a Rendhagyó igék gombnál. Ott a harmadik alak oszlopát nézd!' } },
         past: { lesson: 'pastp', gram: 'pastp', swap: 'Egyetlen csere: {have} helyett {had}.' },
         will: { lesson: 'future2', gram: 'futp', swap: 'A {have} elé odateszem: {will}.',
             form: { chain: true, board: 'will → *have* → *3. alak*', text: 'Nézd a láncot! A {will} már megmutatta, hogy ez a jövő, ezért a {have} szótári alakban marad. A {have} azt mondja, hogy meglesz, a {cooked} pedig azt, hogy megfőzve.' } },
@@ -236,10 +238,11 @@ export function talkLine(entry, big = false) {
     const [row, t] = c.no[0].split('-'), other = c.use && (row === 'going' ? OTHER.going.pres : FromEq(Act(row, t)));   // a 12 igeidonel a kis tablara a masik alak is felkerul
     const board = big ? '[[b:#]]' : `${first || warn ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${BoardText(c)}]]`;
     const note = c.irregular || c.form, aside = note ? ` [[b:${big && note.chain ? '>>' : note.board}]] ${big ? withNotes(note.text, `${sentence(c)} ${note.board}`) : note.text}` : '', use = c.use ? ` {${sentence(c)}} ${c.hu}${aside} ${c.use}` : '';
-    const care = warn ? ` [[clr]][[b:${warn.board}]] ${big ? withNotes(warn.text, warn.board, true) : warn.text}` : '', Mark = (big_, small) => (big ? `[[b:${big_}]]` : small);
+    const Aside = ({ board, text }) => ` [[clr]][[b:${board}]] ${big ? withNotes(text, board, true) : text}`, basics = basicsOf(entry.key).map(Aside).join('');
+    const care = warn ? Aside(warn) : '', Mark = (big_, small) => (big ? `[[b:${big_}]]` : small);
     // a nagy tablan minden kimondott angol pelda is megjelenik; a szabaly utani resz tiszta helyre ir
     const rowText = sentence(c), Notes = (text, clean = '') => { const noted = big ? withNotes(text, rowText) : text; return noted === text ? text : clean + noted; };
-    return `${entry.key === 'pass-pres' ? placeLine(big) : ''}${board}${big && entry.key === 'sincef' ? drawSpan(c.swap) : Notes(c.swap)}${movesLine(entry.key, big)}${use}${entry.key === 'simple-will' ? futureLine(big) : ''}${deriveLine(entry.key, big, rowText)} ${Mark('?', other ? `[[b:${BoardText(other)}]]` : '')}${c.ask} ${Mark('+', '')}Ha igen: {${c.yes[0]}} ${c.yes[1]} ${Mark('-', '')}Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${Notes(c.why, '[[b:@]] ')}${care}${naming}${Notes(signs, ' [[b:@]]')}${entry.key === 'pc-pres' ? ` ${big ? '[[b:@]] ' : '[[clr]][[b:for + mennyi ideje]][[b:since + mikortól]] '}${big ? drawSpan(SPAN) : SPAN} ${Notes(SPAN_CARE, '[[b:@]] ')}` : ''}${c.three ? ' ' + threeLine(big) : ''}`;
+    return `${entry.key === 'pass-pres' ? placeLine(big) : ''}${board}${big && entry.key === 'sincef' ? drawSpan(c.swap) : Notes(c.swap)}${movesLine(entry.key, big)}${use}${entry.key === 'simple-will' ? futureLine(big) : ''}${deriveLine(entry.key, big, rowText)} ${Mark('?', other ? `[[b:${BoardText(other)}]]` : '')}${c.ask} ${Mark('+', '')}Ha igen: {${c.yes[0]}} ${c.yes[1]} ${Mark('-', '')}Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${Notes(c.why, '[[b:@]] ')}${basics}${care}${naming}${Notes(signs, ' [[b:@]]')}${entry.key === 'pc-pres' ? ` ${big ? '[[b:@]] ' : '[[clr]][[b:for + mennyi ideje]][[b:since + mikortól]] '}${big ? drawSpan(SPAN) : SPAN} ${Notes(SPAN_CARE, '[[b:@]] ')}` : ''}${c.three ? ' ' + threeLine(big) : ''}`;
 }
 
 // melyik cella magyarazza el a gyakorlo egy lepeset (data/course.js); '' = a nagy tablan meg nincs rola szo

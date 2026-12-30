@@ -61,6 +61,12 @@ export const pairGroups = (willCell) => [
             no: ['', 'nem, azért álltam meg, hogy megtegyem', 'I stopped to smoke.', 'Megálltam rágyújtani.'],
             why: 'A {to} olyan, mint egy nyíl, előre mutat. Ugyanígy: {Remember to lock the door!} Ne felejtsd el bezárni! {I remember locking the door.} Emlékszem, hogy bezártam.',
             test: ['Ne felejts el felhívni!', 'Remember to call me!', 'Remember calling me!'] }),
+        B('verbp', 'listen to, depend on', '', [['I listen', 'hallgatok'], ['to', 'az ige kis szava', 1], ['music', 'mit']], 'Zenét hallgatok.', { name: ['az ige és a kis szava', 'Dependent prepositions'], lesson: 'prep', gram: 'prep',
+            swap: 'Van olyan ige, amelyik magával hozza a kis szavát: {listen to, look at, depend on.} Tanuld őket egyben, mintha egyetlen szó lenne!', ask: 'Olyan ige ez, amelyiknek saját kis szava van?',
+            yes: ['I listen to music every day.', 'Minden nap zenét hallgatok.'],
+            no: ['', 'nem, az ige egyedül áll', 'I watch TV every day.', 'Minden nap tévét nézek.'],
+            why: 'Magyarul ezt a rag intézi el: rád nézek, tőled függ. Az angolban nincs ilyen rag, ezért külön szó áll az ige után: {I look at you. It depends on you.} A magyar rag néha becsap: tőled függ, mégis {on} kell. Miért pont az? Erre nincs jó ok. Kapaszkodó: mindig a párjával együtt írd fel, egy rövid mondatban.',
+            test: ['Az időjárástól függ.', 'It depends on the weather.', 'It depends from the weather.'] }),
     ] },
     { name: 'Melyikről, mennyiről beszélek?', rows: [
         B('art', 'a, an vagy the', '', [['I saw', 'láttam'], ['a', 'egy', 1], ['dog.', 'új'], ['The', 'a', 1], ['dog', 'már ismerős'], ['was cute', 'milyen']], 'Láttam egy kutyát. A kutya aranyos volt.', { name: ['a, an vagy the', 'Articles'], lesson: 'articles', gram: 'articles',
