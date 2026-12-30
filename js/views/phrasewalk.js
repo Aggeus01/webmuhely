@@ -6,6 +6,7 @@ import { createSpeaker } from '../talk.js';
 import { askButton, askTeacher, plainTalk } from '../askteacher.js';
 import { WALKS, walkLines, walkVoice } from '../data/phrases/walk.js';
 import { askResume, keepPlace, savedPlace } from '../resume.js';
+import { mountPace } from '../teachpace.js';
 
 const Text = (s) => esc(s.replace(/\[\[[^\]]*\]\]/g, '').trim()).replace(/\{([^}]*)\}/g, '<b lang="en">$1</b>');
 
@@ -21,12 +22,13 @@ export const walkOffer = (id) => (WALKS[id] ? `<button type="button" class="btn 
 // box: ide rajzol; onStep(key): a tablan ezt emelje ki; onExit(key): vege, vagy kileptek
 export function startWalk(box, id, { onStep, onExit }) {
     const { board, steps } = WALKS[id];
-    box.innerHTML = `<div class="pw-stage"></div><div class="pw-text" aria-live="polite"></div><div class="pw-c"></div>
+    box.innerHTML = `<div class="pw-stage"></div><div class="pw-text" aria-live="polite"></div><div class="pw-next"></div><div class="pw-c"></div><div class="pw-pace"></div>
         <p class="pw-note">A magyarázat hangja mesterséges intelligenciával készült.</p>`;
     const $ = (s) => box.querySelector(s), stage = $('.pw-stage');
     const Reveal = () => { const a = $('.pw-answer'); if (a?.hidden) { a.hidden = false; $('.pw-show').remove(); } };
     const caption = (said) => { if (said && $('.pw-answer')?.textContent.startsWith(said)) Reveal(); };
     const speaker = createSpeaker(createTeacher(stage, { title: board }), walkLines(WALKS[id]), { stepId: walkVoice(id), caption });
+    mountPace($('.pw-pace'), $('.pw-next'));
     let i = 0, run = 0, talking = false, key = '';
 
     const Controls = () => {

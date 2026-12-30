@@ -337,3 +337,7 @@ body.lp-ls-open { overflow: hidden; }
 .gs-said summary { font-weight: 600; min-height: 44px; display: list-item; align-content: center; } .gs-said p b { color: var(--red-dark); } .gs-said details p[lang] { font-size: 17px; line-height: 1.6; } .gs-said > p:first-child b { color: inherit; }
 @media (max-width: 899px) { .gs.en .gs-cap { order: 1; margin: 8px 0 0; font-size: 18px; min-height: 76px; } .gs-said { order: 3; } }
 @media (min-width: 1500px) { .gs.big.en:not(.practising) .gs-said { grid-column: 2; grid-row: 6; } .gs.big.en:not(.practising) .gs-rec { grid-row: 7; } }
+/* a tanar tempoja: a beallitas a tabla folott, a ket gomb a mondat alatt */
+.gs-cap > p { margin: 0; } .gs-cap:has(.gs-step:not([hidden])) { display: block; } .gs.practising .gs-pace { display: none; }
+@media (min-width: 900px) { .gs.big .gs-pace { margin: 4px 0 0; } .gs.big .gs-pace :is(button, label) { min-height: 34px; } .gs-cap .gs-step { max-width: 520px; margin: 6px auto 4px; } }
+@media (max-width: 899px) { .gs-cap:has(.gs-step:not([hidden])) { order: 1; margin: 8px 0 0; font-size: 18px; } }
