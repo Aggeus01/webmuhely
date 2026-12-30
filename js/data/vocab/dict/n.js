@@ -12,6 +12,7 @@ nail-biter|körömrágó|NÉJL BÁJTER\n\
 nail-biting|izgalmas, körömrágós|NÉJL BÁJTING\n\
 nails|köröm|NÉJLZ\n\
 naive|naiv|NÁJÍV\n\
+naked|meztelen|NÉJKID\n\
 naked truth|a meztelen igazság|NÉJKID TRÚTH\n\
 namaste|namaszte|NÁMÖSZTÉJ\n\
 name|név|NÉJM\n\
@@ -35,6 +36,7 @@ narwhal|narvál|NÁRVÖL\n\
 nasal spray|orrspray|NÉJZÖL SZPRÉJ\n\
 nasty|csúnya, gonosz|NÁSZTI\n\
 nation|nemzet|NÉJSÖN\n\
+national|országos, nemzeti|NESÖNEL\n\
 national anthem|himnusz|NESÖNL ENTHÖM\n\
 national debt|államadósság|NESÖNL DET\n\
 national dish|nemzeti étel|NESÖNÖL DIS\n\
@@ -46,6 +48,7 @@ nationalisation|államosítás|NESÖNÖLÁJZÉJSÖN\n\
 nationalise|államosít|NESÖNÖLÁJZ\n\
 nationality|állampolgárság|NESÖNELITI\n\
 nationwide|országos|NÉJSÖNVÁJD\n\
+native|anyanyelvi; őshonos|NÉJTIV\n\
 native country|szülőföld|NÉJTIV KANTRI\n\
 native speaker|anyanyelvi beszélő|NÉJTIV SZPÍKER\n\
 nativity|betlehemes játék|NÖTIVITI\n\
@@ -73,6 +76,7 @@ navigation|navigáció|NEVIGÉJSÖN\n\
 navy|sötétkék|NÉJVI\n\
 nba|NBA (amerikai profi liga)|EN BÍ ÉJ\n\
 near|közel|NÍR\n\
+nearby|közeli, a közelben|NÍRBÁJ\n\
 nearest hospital|legközelebbi kórház|NÍRESZT HOSZPITL\n\
 nearly|majdnem|NÍRLI\n\
 nearly seven|majdnem hét|NÍRLI SZEVN\n\
@@ -165,6 +169,7 @@ new year's resolution|újévi fogadalom|NJÚ JÍRZ REZÖLÚSÖN\n\
 new zealand|Új-Zéland|NJÚ ZÍLEND\n\
 newborn|újszülött|NJÚBORN\n\
 newcomer|újonnan érkezett|NJÚKAMER\n\
+newly|újonnan, frissen|NJÚLI\n\
 newlywed|ifjú házas|NJÚLIVED\n\
 newlyweds|ifjú házasok|NJÚLIVEDZ\n\
 news|hírek|NJÚZ\n\
@@ -288,7 +293,9 @@ noob|kezdő (játékos)|NÚB\n\
 noodle box|tésztás doboz|NÚDL BOKSZ\n\
 noodles|metélt tészta|NÚDLZ\n\
 noon|dél|NÚN\n\
+nor|sem|NÓR\n\
 norm|norma|NORM\n\
+normal|szokásos, normális|NÓRMEL\n\
 normally|rendesen, általában|NORMÖLI\n\
 norse|északi (germán)|NORSZ\n\
 north|észak|NORTH\n\
@@ -307,6 +314,7 @@ nosedive|zuhan|NÓZDÁJV\n\
 nostalgic|nosztalgikus|NOSZTELDZSIK\n\
 nostril|orrlyuk|NOSZTRÖL\n\
 nosy|kíváncsiskodó|NÓZI\n\
+not|nem|NOT\n\
 not as described|nem a leírásnak megfelelő|NOT EZ DISZKRÁJBD\n\
 not bad|nem rossz|NOT BED\n\
 not cut out for|nem neki való|NOT KAT AUT FOR\n\
@@ -357,6 +365,7 @@ now and again|időnként|NAU END ÖGEN\n\
 now and then|időnként|NAU END DZSEN\n\
 now open|Most nyitottunk|NAU ÓPÖN\n\
 nowadays|manapság|NAUÖDÉJZ\n\
+nowhere|sehol|NÓUVER\n\
 nozzle|töltőpisztoly|NOZL\n\
 np|nincs mit|EN PÍ\n\
 nuance|árnyalat|NJÚÁNSZ\n\
@@ -379,6 +388,7 @@ number plate|rendszámtábla|NAMBER PLÉJT\n\
 numeracy|számolási készség|NJÚMÖRÖSZI\n\
 numerate|számolni tudó|NJÚMERÖT\n\
 numerator|számláló|NJÚMÖRÉJTER\n\
+numerous|számos|NJÚMERESZ\n\
 numismatics|éremtan|NJÚMIZMETIKSZ\n\
 nun|apáca|NAN\n\
 nuptial|menyegzői|NAPSÖL\n\

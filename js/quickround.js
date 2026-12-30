@@ -1,4 +1,4 @@
-// Egy rovid (5 vagy 10 perces) kor osszeallitasa: mely szavak, melyik nyelvtani falat es milyen kerdesek jonnek. A kepernyok: js/views/quick.js.
+// Egy rovid (3, 5 vagy 10 perces) kor osszeallitasa: mely szavak, melyik nyelvtani falat es milyen kerdesek jonnek. A kepernyok: js/views/quick.js.
 // Falat = a reszletes lecke (data/lessons) egy darabja: egy-ket rovid magyarazat es a hozza tartozo kerdes, utana par uj feladat ugyanarrol.
 // Az allapot (hol tart a falatokban, melyik szotema jon) a keszuleken van, es a js/sync.js viszi at a masikra.
 import * as store from './store.js';
@@ -6,6 +6,8 @@ import { lessonOf } from './data/lessons/index.js';
 import { STEPS, stepById } from './data/course.js';
 import { makeOne, exKind } from './data/gramgen.js';
 import { VOCAB_TOPICS, loadTopic } from './data/vocab/index.js';
+import { loadStep } from './data/vocab/top/index.js';
+import { sharesMeaning } from './data/vocab/meaning.js';
 import { nextCourseStep } from './goal.js';
 import { placementStart } from './placement.js';
 import { isDue } from './srs.js';
@@ -13,7 +15,9 @@ import { DueWords, SrsOf, Blank } from './views/vocab.js';
 import { readJson, shuffle, writeJson } from './util.js';
 
 // mennyi fer bele: fresh = uj szo, due = ismetles, parts = nyelvtani falat, tasks = uj feladat falatonkent
+// a 3 perces korben csak szo van (parts: 0)
 export const SIZES = {
+    3: { fresh: 5, due: 3, parts: 0, tasks: 0, points: 6 },
     5: { fresh: 5, due: 3, parts: 1, tasks: 4, points: 10 },
     10: { fresh: 8, due: 5, parts: 2, tasks: 5, points: 20 },
 };
@@ -77,11 +81,23 @@ export function partDone({ step, no }, passed) {
 
 // ---------- szavak ----------
 const TopicsAt = (level) => VOCAB_TOPICS.filter(t => (t.counts[level] || 0) >= 5);
-export function nextTopic() { const state = Load(); state.topic++; Save(state); }
+const TOP = { id: 'top', name: 'A legfontosabb szavak', emoji: '⭐' };
+// a masik tema gomb: a legfontosabb szavakrol a temakra valt, utana temarol temara
+export function nextTopic() { const state = Load(); if (state.byTopic) state.topic++; else state.byTopic = true; Save(state); }
+export function backToTop() { Save({ ...Load(), byTopic: false }); }
 
-// uj szavak: a soron levo temabol, ami meg sem a szokartyakon, sem a sajat szoszedetben nem volt; ha keves maradt, a kovetkezo temaval potoljuk
+// uj szavak a 3000 leggyakoribbbol, a diak szintjen, gyakorisagi sorrendben; null, ha ezek mar elfogytak
+async function FreshTopWords(level, n, own) {
+    const all = (await Promise.all([0, 1, 2].map(loadStep))).flat().filter(w => w.level === level);
+    const words = all.filter(w => !SrsOf(w) && !own.has(w.en.toLowerCase())).slice(0, n);
+    return words.length === n ? { topic: TOP, words, all } : null;
+}
+
+// uj szavak: eloszor a leggyakoribbak; ha azok elfogytak, vagy a diak masik temat kert, akkor a soron levo temabol, ami meg sem a szokartyakon, sem a sajat szoszedetben nem volt; ha keves maradt, a kovetkezo temaval potoljuk
 async function FreshWords(level, n, glossary) {
     const topics = TopicsAt(level), own = new Set(glossary.map(g => g.word.toLowerCase())), words = [], pool = [];
+    const top = Load().byTopic ? null : await FreshTopWords(level, n, own).catch(() => null);
+    if (top) return top;
     let topic = null, after = 0;        // after: hany temaval jarunk a soron levo utan
     for (let k = 0; k < topics.length && words.length < n; k++) {
         const t = topics[(Load().topic + after) % topics.length];
@@ -89,7 +105,7 @@ async function FreshWords(level, n, glossary) {
         const fresh = all.filter(w => !SrsOf(w) && !own.has(w.en.toLowerCase()) && !words.some(x => x.en === w.en)).slice(0, n - words.length);
         if (fresh.length) { topic ||= t; words.push(...fresh); pool.push(...all); after++; }
         else if (topic) after++;
-        else nextTopic();       // ez a tema mar elfogyott
+        else Save({ ...Load(), topic: Load().topic + 1 });       // ez a tema mar elfogyott
     }
     if (topic) return { topic, words, all: pool };
     // minden szot latott mar ezen a szinten: ujra a sajat temajabol
@@ -104,8 +120,7 @@ function dueWords(glossary) {
     return [...own, ...DueWords().filter(w => !had.has(w.en.toLowerCase()))];
 }
 
-const Meanings = (hu) => hu.toLowerCase().replace(/\([^)]*\)/g, '').split(/[,;/]/).map(x => x.trim()).filter(Boolean);
-const SameMeaning = (a, b) => a.en.toLowerCase() === b.en.toLowerCase() || Meanings(a.hu).some(m => Meanings(b.hu).includes(m));
+const SameMeaning = (a, b) => a.en.toLowerCase() === b.en.toLowerCase() || sharesMeaning(a, b);
 // mode: hu = angol szo, magyar valaszok; en = magyar szo, angol valaszok; gap = hianyzo szo a mondatban
 function WordQuestion(w, mode, pool) {
     const gap = mode === 'gap' ? Blank(w) : null;
@@ -132,7 +147,7 @@ export async function buildRound(minutes, { words = true, grammar = true } = {})
         round.newWords = [...fresh.map(w => ({ type: 'card', w })), ...shuffle(fresh).map(w => WordQuestion(w, 'hu', all))];
         again.push(...shuffle(fresh).map((w, i) => ({ ...WordQuestion(w, i % 2 ? 'gap' : 'en', all), last: true })));
     }
-    if (grammar) {
+    if (grammar && size.parts) {
         const seen = { ...Load().parts };
         for (let k = 0; k < size.parts; k++) {
             const part = NextPart(user, course, seen);

@@ -15,7 +15,7 @@ import { reminderAt, reminderOn, reminderOff, reminderSignOut, renderReminderOff
 import { armMethod, viewMethod } from '../../js/views/method.js';
 import { methodLength } from '../../js/methodoffer.js';
 import { placeElsewhere, placeDone } from '../../js/sync.js';
-import { lastPlace } from '../../js/resume.js';
+import { recentScreens } from '../../js/resume.js';
 import { placementStart } from '../../js/placement.js';
 import { STEPS } from '../../js/data/course.js';
 import { nextCourseStep } from '../../js/goal.js';
@@ -129,16 +129,16 @@ export async function kezdo(main) {
     const st = streakInfo(napok), ossz = napok.reduce((a, d) => a + d.score, 0);
     const van = h => { const f = featureOfPath(h.slice(1)); return !f || be(f.id); };
     const terv = buildPlan({ ...ctx, user }).filter(p => van(p.href));
-    const ott = placeElsewhere(), itt = ott ? null : lastPlace();
+    const ott = placeElsewhere(), itt = recentScreens(12).filter(p => van(p.h) && p.h !== ott?.h).slice(0, 3);
     const kov = ott && van(ott.h) ? { title: ott.t || 'Folytatom', sub: 'A másik készülékeden itt tartottál', href: ott.h, ott }
         : testPending(activeGoal(user), ctx.progress) && be('placement') ? { title: 'Szintfelmérő', sub: 'Megnézzük, honnan érdemes indulnod', href: '#/placement', min: 3 } : terv.find(p => !p.done);
     const kesz = terv.filter(p => p.done).length;
     main.innerHTML = `<section class="hos"><img class="fotoh" src="foto/kezdo.webp" alt=""><div class="hosfej"><img src="logo.webp" alt="Londinium"><span>${be('ai') ? `<button data-ai aria-label="AI segítő">${ic('fa-robot')}</button>` : ''}<button data-kereso aria-label="Keresés">${ic('fa-magnifying-glass')}</button></span></div>
         <div class="hosle"><h1>${koszon()}, ${esc(GivenName(user))}!</h1><div class="allas"><span>${ic('fa-fire')} ${st.current ? `${st.current} napja tanulsz` : 'Ma kezdheted a sorozatot'}</span><span>${ic('fa-star')} ${szam(ossz)} pont</span></div></div></section>
         <a class="folytat" href="${kov ? kov.href : '#/jatek'}"><span class="gyuru" style="--p:${Math.min(100, st.today / DAILY_GOAL * 100)}"><b>${st.today}</b><small>/ ${DAILY_GOAL}</small></span><span><small>${kov ? (kov.ott ? 'Folytasd innen' : 'Ma ezt csináld') : 'Mára kész vagy'}</small><b>${kov ? esc(kov.title) : 'Jöhet egy játék?'}</b><small>${kov ? `${esc(kov.sub || '')}${kov.min ? `, ${kov.min} perc` : ''}` : 'Minden mai feladat megvan'}</small></span>${ic('fa-play')}</a>
-        ${itt && van(itt.h) ? `<a class="tervsor" href="${esc(itt.h)}">${ic('fa-rotate-left')} Folytathatjuk? 😃 ${esc(itt.t || '')} ${ic('fa-chevron-right')}</a>` : ''}
+        ${itt.map((p, k) => `<a class="tervsor" href="${esc(p.h)}">${ic(featureOfPath(p.h.slice(1))?.icon || 'fa-rotate-left')} ${k ? '' : 'Folytathatjuk? 😃 '}${esc(p.t || featureOfPath(p.h.slice(1))?.label || '')} ${ic('fa-chevron-right')}</a>`).join('')}
         <div id="frissites"></div>
-        ${be('quick') ? `<div class="otperc">${ic('fa-mug-hot')}<b>Csak pár perced van?</b><a href="#/quick/5">5 perc</a><a href="#/quick/10">10 perc</a></div>` : ''}
+        ${be('quick') ? `<div class="otperc">${ic('fa-mug-hot')}<b>Csak pár perced van?</b>${be('vocab') ? '<a href="#/quick/3">3 perc szó</a>' : ''}<a href="#/quick/5">5 perc</a><a href="#/quick/10">10 perc</a></div>` : ''}
         ${terv.length > 1 ? `<button class="tervsor" data-terv>${ic('fa-list-check')} Mai terv: ${kesz} / ${terv.length} kész ${ic('fa-chevron-right')}</button>` : ''}
         ${vonal(user, ctx.course)}
         <div id="emlekez"></div>

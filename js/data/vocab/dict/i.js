@@ -53,6 +53,7 @@ icy|jeges, csúszós|ÁJSZI\n\
 icymi|ha lemaradtál volna|ÁJ SZÍ VÁJ EM ÁJ\n\
 id card|személyi igazolvány|ÁJ DÍ KÁRD\n\
 idea|ötlet|ÁJDÍÖ\n\
+ideal|ideális, eszményi|ÁJDÍEL\n\
 identical twins|egypetéjű ikrek|ÁJDENTIKL TVINZ\n\
 identify|azonosít|ÁJDENTIFÁJ\n\
 identity|identitás|ÁJDENTITI\n\
@@ -61,6 +62,7 @@ identity theft|személyazonosság-lopás|ÁJDENTITI THEFT\n\
 idiom|szólás|IDIÖM\n\
 idiosyncrasy|egyéni sajátosság|IDIÓSZINKRÖSZI\n\
 idiosyncratic|sajátos, egyéni|IDIÓSZINKRETIK\n\
+idiot|idióta|IDIET\n\
 idiotic|idióta|IDIOTIK\n\
 idk|nem tudom|ÁJ DÍ KÉJ\n\
 idol|bálvány, példakép|ÁJDL\n\
@@ -130,12 +132,13 @@ imply vs infer|sugall vs következtet|IMPLÁJ VÖRSZÖSZ INFÖR\n\
 impolite|udvariatlan|IMPÖLÁJT\n\
 import|importál; behozatal|IMPÓRT\n\
 import duty|behozatali vám|IMPORT DJÚTI\n\
+importance|fontosság|IMPÓRTENSZ\n\
 important|fontos|IMPÓRTENT\n\
 impose|kiró, rákényszerít|IMPÓZ\n\
 impossible|lehetetlen|IMPOSZIBL\n\
 impostor syndrome|imposztor-szindróma|IMPOSZTER SZINDRÓM\n\
 impress|lenyűgöz|IMPRESZ\n\
-impression|megjelenés (hirdetésé)|IMPRESÖN\n\
+impression|benyomás|IMPRESÖN\n\
 impressive|lenyűgöző, impozáns|IMPRESZIV\n\
 imprint|kiadói márka|IMPRINT\n\
 improve|javul, javít|IMPRÚV\n\
@@ -298,6 +301,8 @@ incarceration|bebörtönzés|INKÁRSZÖRÉJSÖN\n\
 incensed|feldühödött|INSZENSZT\n\
 incentive|ösztönző|INSZENTIV\n\
 incessant|szüntelen|INSZESZÖNT\n\
+inch|hüvelyk (2,54 cm)|INCS\n\
+incident|eset, incidens|INSZIDENT\n\
 incision|bemetszés|INSZIZSÖN\n\
 incisor|metszőfog|INSZÁJZER\n\
 incite|felbujt|INSZÁJT\n\
@@ -350,9 +355,11 @@ indignant|felháborodott|INDIGNÖNT\n\
 indigo|indigókék|INDIGÓ\n\
 indirect light|szórt fény|INDÁJREKT LÁJT\n\
 indispensable|nélkülözhetetlen|INDISZPENSZÖBL\n\
+individual|egyéni; egyén|INDIVIDZSUEL\n\
 indolent|lusta, tunya|INDÖLÖNT\n\
 indonesia|Indonézia|INDÖNÍZSÖ\n\
 indulge|kényezteti magát|INDALDZS\n\
+industrial|ipari|INDASZTRIEL\n\
 industrial revolution|ipari forradalom|INDASZTRIÖL REVOLÚSÖN\n\
 industrial zone|ipari övezet|INDASZTRIÖL ZÓN\n\
 industry|ipar|INDASZTRI\n\
@@ -401,8 +408,10 @@ inherent|velejáró|INHÍRÖNT\n\
 inherit|örököl|INHERIT\n\
 inheritance|örökség|INHERITENSZ\n\
 inheritance tax|örökösödési adó|INHERITÖNSZ TEKSZ\n\
+initial|kezdeti|INISEL\n\
 initially|kezdetben|INISÖLI\n\
 initiate|kezdeményez|INISIÉJT\n\
+initiative|kezdeményezés|INISETIV\n\
 injection|injekció|INDZSEKSÖN\n\
 injunction|bírói tilalom|INDZSANKSÖN\n\
 injured|sérült|INDZSERD\n\
@@ -411,6 +420,7 @@ injury time|hosszabbítás (sérülés miatt)|INDZSÖRI TÁJM\n\
 ink|tinta, festék|INK\n\
 inkwell|tintatartó|INKVEL\n\
 inmate|rab, elítélt|INMÉJT\n\
+inner|belső|INER\n\
 inner city|belváros (szegény negyed)|INER SZITI\n\
 inner peace|belső béke|INER PÍSZ\n\
 inner tube|belső gumi|INER TJÚB\n\
@@ -420,6 +430,9 @@ innocent|ártatlan|INÖSZÖNT\n\
 innovation|innováció|INOVÉJSÖN\n\
 innovative|innovatív|INÖVÉJTIV\n\
 inpatient|fekvőbeteg|INPÉJSÖNT\n\
+input|bemenet, hozzászólás|INPUT\n\
+inquiry|vizsgálat, érdeklődés|INKVÁJERI\n\
+insane|őrült|INSZÉJN\n\
 inscription|felirat|INSZKRIPSÖN\n\
 inscrutable|kifürkészhetetlen|INSZKRÚTÖBL\n\
 insect|rovar|INSZEKT\n\
@@ -444,6 +457,7 @@ insolent|pimasz|INSZÖLÖNT\n\
 insolvent|fizetésképtelen|INSZOLVÖNT\n\
 insomnia|álmatlanság|INSZOMNIÖ\n\
 inspect|ellenőriz|INSZPEKT\n\
+inspector|ellenőr, felügyelő|INSZPEKTER\n\
 inspiration|ihlet|INSZPIRÉJSÖN\n\
 inspire|inspirál|INSZPÁJER\n\
 inspired|ihletett|INSZPÁJERD\n\
@@ -451,6 +465,7 @@ install|telepít|INSZTÓL\n\
 installation|installáció|INSZTÖLÉJSÖN\n\
 installment|részlet (US)|INSZTÓLMÖNT\n\
 instalment|részlet|INSZTÓLMÖNT\n\
+instance|példa, eset|INSZTENSZ\n\
 instant|azonnali|INSZTÖNT\n\
 instant coffee|instant kávé|INSZTÖNT KOFI\n\
 instantly|azonnal|INSZTÖNTLI\n\
@@ -458,13 +473,17 @@ instead|helyette|INSZTED\n\
 instead of|valami helyett|INSZTED OV\n\
 instigate|kezdeményez, szít|INSZTIGÉJT\n\
 instinct|ösztön|INSZTINKT\n\
+institute|intézet|INSZTITJÚT\n\
+institution|intézmény|INSZTITJÚSÖN\n\
+instruction|utasítás|INSZTRAKSÖN\n\
 instruction manual|használati útmutató|INSZTRAKSÖN MENJUÖL\n\
 instructor|oktató|INSZTRAKTER\n\
-instrument|hangszer|INSZTRUMENT\n\
+instrument|hangszer; műszer|INSZTRUMENT\n\
 insulate|szigetel|INSZJULÉJT\n\
 insulation|szigetelés|INSZJULÉJSÖN\n\
 insulator|szigetelő|INSZJULÉJTER\n\
 insulin|inzulin|INSZJULIN\n\
+insult|megsért; sértés|INSZALT\n\
 insurance|biztosítás|INSÚRÖNSZ\n\
 insurance card|biztosítási kártya|INSÚRÖNSZ KÁRD\n\
 insurance claim|biztosítási kárigény|INSURÖNSZ KLÉJM\n\
@@ -476,9 +495,14 @@ integer|egész szám|INTIDZSER\n\
 integrate|beilleszkedik|INTIGRÉJT\n\
 integration|beilleszkedés, integráció|INTIGRÉJSÖN\n\
 integrity|feddhetetlenség|INTEGRITI\n\
+intellectual|szellemi, értelmiségi|INTELEKCSUEL\n\
 intellectual property|szellemi tulajdon|INTILEKCSUÖL PROPÖRTI\n\
+intelligence|értelem, intelligencia|INTELIDZSENSZ\n\
 intelligent|intelligens|INTELIDZSÖNT\n\
+intend|szándékozik|INTEND\n\
+intense|erős, heves|INTENSZ\n\
 intensive care|intenzív osztály|INTENSZIV KER\n\
+intention|szándék|INTENSÖN\n\
 intentionally|szándékosan|INTENSÖNÖLI\n\
 interaction|kölcsönhatás|INTERÖKSÖN\n\
 interactive|interaktív|INTERÖKTIV\n\
@@ -487,7 +511,7 @@ interchange|átszállóhely|INTERCSÉJNDZS\n\
 intercom|kaputelefon|INTERKOM\n\
 interdependent|egymásra utalt|INTERDIPENDÖNT\n\
 interdisciplinary|interdiszciplináris|INTERDISZIPLINÖRI\n\
-interest|érdeklődési kör|INTRESZT\n\
+interest|érdeklődés; kamat|INTRESZT\n\
 interest rate|kamatláb|INTRESZT RÉJT\n\
 interest-free|kamatmentes|INTRESZT FRÍ\n\
 interested in|érdeklődik valami iránt|INTRESZTID IN\n\
@@ -501,6 +525,8 @@ intermittent|szakaszos, időnként jelentkező|INTERMITÖNT\n\
 intermittent fasting|időszakos böjt|INTERMITÖNT FÁSZTING\n\
 intermittently|időnként, szakaszosan|INTERMITÖNTLI\n\
 intern|gyakornok|INTÖRN\n\
+internal|belső|INTÖRNEL\n\
+international|nemzetközi|INTERNESÖNEL\n\
 international news|nemzetközi hírek|INTERNESÖNÖL NJÚZ\n\
 internet|az internet|INTERNET\n\
 internet age|az internet kora|INTERNET ÉJDZS\n\
@@ -517,10 +543,12 @@ interstellar|csillagközi|INTERSZTELER\n\
 interval|szünet (előadásé)|INTÖRVÖL\n\
 interval training|intervallumedzés|INTÖRVÖL TRÉJNING\n\
 intervene|közbelép|INTERVÍN\n\
+intervention|beavatkozás|INTERVENSÖN\n\
 interview|interjú|INTÖVJÚ\n\
 interview panel|felvételi bizottság|INTERVJÚ PENL\n\
 intestine|bél|INTESZTIN\n\
 intestines|belek|INTESZTINZ\n\
+into|bele, be|INTU\n\
 intolerance|intolerancia|INTOLÖRÖNSZ\n\
 intonation|hanglejtés|INTÖNÉJSÖN\n\
 intranet|belső hálózat|INTRÖNET\n\
@@ -528,6 +556,8 @@ intransigent|hajthatatlan|INTRENZIDZSÖNT\n\
 intrepid|rettenthetetlen|INTREPID\n\
 intricate|bonyolult|INTRIKÖT\n\
 intrigued|kíváncsi, érdeklődő|INTRÍGD\n\
+introduce|bemutat|INTREDJÚSZ\n\
+introduction|bemutatás, bevezetés|INTREDAKSÖN\n\
 introspection|önvizsgálat|INTRÖSZPEKSÖN\n\
 introvert|introvertált|INTRÖVÖRT\n\
 intrusive|tolakodó|INTRÚSZIV\n\
@@ -595,7 +625,7 @@ isolated|elszigetelt|ÁJSZÖLÉJTID\n\
 isolation|elszigeteltség|ÁJSZÖLÉJSÖN\n\
 isotope|izotóp|ÁJSZÖTÓP\n\
 israel|Izrael|IZRÉJL\n\
-issue|szám (lapé); kérdés, ügy|ISÚ\n\
+issue|ügy, probléma|ISÚ\n\
 isthmus|földszoros|ISZMÖSZ\n\
 it|az, ő (tárgy, állat)|IT\n\
 it appeals to me|vonz engem|IT ÖPÍLZ TU MÍ\n\
@@ -643,8 +673,11 @@ italics|dőlt betű|ITELIKSZ\n\
 italy|Olaszország|ITELI\n\
 itch|viszket|ICS\n\
 itchy|viszkető|ICSI\n\
+item|tétel, darab|ÁJTEM\n\
 itemised bill|tételes számla|ÁJTÖMÁJZD BIL\n\
 itinerary|útiterv|ÁJTINERÖRI\n\
+its|az ő …-ja (tárgy, állat)|IC\n\
 its vs it's|annak a / az van|ITSZ / ITSZ\n\
+itself|magát, önmaga (tárgy)|ITSZELF\n\
 ivory|elefántcsontszínű|ÁJVÖRI\n\
 ivy|borostyán|ÁJVI";

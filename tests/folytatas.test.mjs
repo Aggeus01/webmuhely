@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 const Repeat = globalThis.setInterval;
 globalThis.setInterval = (...args) => Repeat(...args).unref();
 
-const { savedPlace, keepPlace, dropPlace } = await import('../js/resume.js');
+const { savedPlace, keepPlace, dropPlace, rememberScreen, recentScreens, forgetScreen } = await import('../js/resume.js');
 const store = await import('../js/store.js');
 const { createTest } = await import('../js/placementtest.js');
 
@@ -47,4 +47,26 @@ test('az 5 es 10 perces kor mentes utan ugyanaz', async () => {
         const word = back.screens.find(s => s.type === 'word');
         assert.ok(word.opts.includes(word.w), 'a jo valasz ugyanaz a szo marad');
     }
+});
+
+test('a kezdolap a nyelvtant es a levelirast is felajanlja, reszenkent az utolso helyet', () => {
+    const now = Date.now();
+    rememberScreen({ h: '#/letterkit/complaint', t: 'Reklamáció', at: now - 3000 });
+    rememberScreen({ h: '#/course/be', t: 'A to be ige', at: now - 2000 });
+    rememberScreen({ h: '#/course/ps', t: 'Egyszerű jelen', at: now - 1000 });
+    rememberScreen({ h: '#/vocab/animals', t: 'Állatok', at: now - 30 * 864e5 });
+    assert.deepEqual(recentScreens().map(p => p.h), ['#/course/ps', '#/letterkit/complaint']);
+    forgetScreen('#/course/ps');
+    assert.deepEqual(recentScreens().map(p => p.h), ['#/letterkit/complaint']);
+});
+
+test('a jatek nem szoritja ki a tanulast, es a regebben felbehagyott nyelvtan, leveliras is latszik', () => {
+    const id = store.currentUser().id;
+    localStorage.removeItem('lp_recent_' + id);
+    localStorage.setItem('lp_course_v1_' + id, JSON.stringify({ steps: { be: { st: {}, done: '2026-12-01' }, ps: { st: {}, ls: 3 } } }));
+    localStorage.setItem('lp_letterkit_' + id, JSON.stringify({ 'talk:level-dontes': 2, 'done:complaint:talk': 1 }));
+    rememberScreen({ h: '#/escape/london', t: '', at: Date.now(), dev: 'telefon' });
+    assert.deepEqual(recentScreens().map(p => p.h), ['#/course/ps', '#/letterkit/complaint', '#/escape/london']);
+    forgetScreen('#/course/ps');
+    assert.deepEqual(recentScreens().map(p => p.h), ['#/letterkit/complaint', '#/escape/london']);
 });

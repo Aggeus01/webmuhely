@@ -12,6 +12,7 @@ aberration|tévelygés, eltérés|EBÖRÉJSÖN\n\
 abhor|irtózik|ÖBHOR\n\
 ability|képesség|ÖBILITI\n\
 abjectly miserable|végtelenül nyomorult|EBDZSEKTLI MIZÖRÖBL\n\
+able|képes rá|ÉJBL\n\
 able-bodied|ép testű|ÉJBL BODID\n\
 aboard|a fedélzeten|ÖBORD\n\
 abode|lakhely|ÖBÓUD\n\
@@ -33,6 +34,7 @@ absence|hiányzás|EBSZÖNSZ\n\
 absent|hiányzó|EBSZÖNT\n\
 absent-minded|szórakozott|EBSZÖNT MÁJNDID\n\
 absenteeism|munkahelyi hiányzás|EBSZÖNTÍIZM\n\
+absolute|teljes, abszolút|EBSZELÚT\n\
 absolute zero|abszolút nulla fok|EBSZÖLÚT ZÍRÓ\n\
 absolutely|teljesen|EBSZÖLÚTLI\n\
 absolutely amazing|egyszerűen fantasztikus|EBSZÖLÚTLI ÖMÉJZING\n\
@@ -51,6 +53,7 @@ abysmal|borzalmas|ÖBIZMÖL\n\
 acacia honey|akácméz|ÖKÉJSA HANI\n\
 academic|tanulmányi, akadémiai|EKÖDEMIK\n\
 academic year|tanév|EKÖDEMIK JÍR\n\
+academy|akadémia|EKEDEMI\n\
 accelerate|gyorsít|ÖKSZELÖRÉJT\n\
 acceleration|gyorsulás|EKSZELÖRÉJSÖN\n\
 accelerator|gázpedál|ÖKSZELÖRÉJTER\n\
@@ -61,6 +64,7 @@ accept cookies|elfogadja a sütiket|ÖKSZEPT KUKIZ\n\
 accept vs except|elfogad – kivéve|EKSZEPT / IKSZEPT\n\
 acceptable|elfogadható|ÖKSZEPTÖBL\n\
 acceptance speech|köszönőbeszéd|ÖKSZEPTÖNSZ SZPÍCS\n\
+access|hozzáférés, bejutás|EKSZESZ\n\
 access to education|hozzáférés az oktatáshoz|EKSZESZ TU EDJUKÉJSN\n\
 accessibility|akadálymentesség|EKSZESZIBILITI\n\
 accessible|elérhető, hozzáférhető|ÖKSZESZIBL\n\
@@ -72,9 +76,10 @@ accidentally|véletlenül|EKSZIDENTÖLI\n\
 acclaimed|elismert|ÖKLÉJMD\n\
 accommodate|elszállásol; befogad|ÖKOMÖDÉJT\n\
 accommodation|szállás|EKOMÖDÉJSÖN\n\
+accompany|elkísér|EKAMPENI\n\
 accomplice|bűntárs|ÖKOMPLISZ\n\
 accomplish|véghez visz|ÖKOMPLIS\n\
-according to|szerint|ÖKORDING TU\n\
+according to|valaki szerint|EKÓRDING TU\n\
 according to the chart|a diagram szerint|EKÓRDING TU DZSE CSÁRT\n\
 accordingly|ennek megfelelően|ÖKORDINGLI\n\
 accordion|harmonika|ÖKORDIÖN\n\
@@ -108,12 +113,15 @@ acquired taste|meg kell szokni az ízét|ÖKVÁJERD TÉJSZT\n\
 acquisition|felvásárlás|EKVIZISÖN\n\
 acquit|felment|ÖKVIT\n\
 acquittal|felmentés|ÖKVITL\n\
+acre|hold (kb. 4000 m²)|ÉJKER\n\
 acrimony|keserűség, epésség|EKRIMÖNI\n\
 acrobat|akrobata|EKRÖBET\n\
 across|át, keresztül (felszínen)|EKROSZ\n\
 acrylic|akril|ÖKRILIK\n\
+act|cselekszik; színészkedik|EKT\n\
 act up|rendetlenkedik, rosszul működik|EKT AP\n\
 act your age|viselkedj a korodhoz illően|EKT JOR ÉJDZS\n\
+action|cselekvés, tett|EKSÖN\n\
 action camera|akciókamera|EKSÖN KEMRÖ\n\
 action figure|akciófigura|EKSÖN FIGER\n\
 action film|akciófilm|EKSÖN FILM\n\
@@ -151,6 +159,8 @@ addicted|függő|EDIKTID\n\
 addicted to|függő vmitől|ÖDIKTID TU\n\
 addiction|függőség|ÖDIKSÖN\n\
 addictive|függőséget okozó|EDIKTIV\n\
+addition|összeadás; kiegészítés|EDISÖN\n\
+additional|további, kiegészítő|EDISÖNEL\n\
 additive|adalékanyag|EDITIV\n\
 address|cím|ÖDRESZ\n\
 address card|lakcímkártya|ÖDRESZ KÁRD\n\
@@ -161,6 +171,8 @@ adjective|melléknév|EDZSIKTIV\n\
 adjust|beállít, igazodik|ÖDZSASZT\n\
 adjustable|állítható|ÖDZSASZTÖBL\n\
 administer|beadagol; igazgat|ÖDMINISZTER\n\
+administration|ügyintézés, vezetés|EDMINISZTRÉJSÖN\n\
+administrative|adminisztratív|EDMINISZTRETIV\n\
 administrator|adminisztrátor|ÖDMINISZTRÉJTER\n\
 admirable|csodálatra méltó|EDMIRÖBL\n\
 admire|csodál|ÖDMÁJER\n\
@@ -181,7 +193,7 @@ adorable|imádnivaló|ÖDORÖBL\n\
 adore|imád|ÖDOR\n\
 adrenaline|adrenalin|ÖDRENÖLIN\n\
 adult|felnőtt|EDALT\n\
-advance|előleg|ÖDVÁNSZ\n\
+advance|halad, fejlődik; előre|EDVÁNSZ\n\
 advantage|előny|ÖDVÁNTIDZS\n\
 advent calendar|adventi naptár|EDVENT KELENDER\n\
 adventure|kaland|ÖDVENCSER\n\
@@ -192,13 +204,15 @@ advertise|reklámoz, hirdet|EDVÖTÁJZ\n\
 advertisement|hirdetés, reklám|EDVÖRTISZMENT\n\
 advertiser|hirdető|EDVÖRTÁJZER\n\
 advertising|reklámozás|EDVERTÁJZING\n\
+advice|tanács|EDVÁJSZ\n\
 advice vs advise|tanács (főnév) – tanácsol (ige)|EDVÁJSZ / EDVÁJZ\n\
 advise|tanácsol|ÖDVÁJZ\n\
 advise someone to do|tanácsol|ÖDVÁJZ SZAMVAN TU DU\n\
 advocate|támogat, kiáll|EDVÖKÉJT\n\
 aesthetic|esztétikai|ÍSZSZETIK\n\
 affable|nyájas|EFÖBL\n\
-affair|viszony (házasságon kívüli)|EFER\n\
+affair|ügy|EFER\n\
+affect|hatással van rá|EFEKT\n\
 affect vs effect|hat (ige) vs hatás (főnév)|EFEKT / IFEKT\n\
 affidavit|eskü alatt tett nyilatkozat|EFIDÉJVIT\n\
 affliction|szenvedés, csapás|ÖFLIKSÖN\n\
@@ -212,6 +226,7 @@ aficionado|nagy rajongó|ÖFISZIÖNÁDÓU\n\
 afraid|fél (valamitől)|EFRÉJD\n\
 afraid of|fél valamitől|EFRÉJD OV\n\
 africa|Afrika|EFRIKÖ\n\
+african|afrikai|EFRIKEN\n\
 after|után|ÁFTER\n\
 after meals|étkezés után|ÁFTÖ MÍLZ\n\
 after that|azután|ÁFTER DZSET\n\
@@ -225,6 +240,8 @@ afternoon tea|délutáni tea|ÁFTÖNÚN TÍ\n\
 aftershock|utórengés|ÁFTÖSOK\n\
 aftertaste|utóíz|ÁFTERTÉJSZT\n\
 afterwards|utána|ÁFTERVÖRDZ\n\
+again|megint, újra|EGEN\n\
+against|ellen, neki|EGENSZT\n\
 against all odds|minden esély ellenére|EGENSZT ÓL ODZ\n\
 against the clock|versenyt futva az idővel|ÖGENSZT DZÖ KLOK\n\
 against the law|törvényellenes|ÖGENSZT DZSÖ LÓ\n\
@@ -237,6 +254,7 @@ aged|érlelt|ÉJDZSD\n\
 ageing|öregedés|ÉJDZSING\n\
 ageing population|az elöregedő társadalom|ÉJDZSING POPJULÉJSN\n\
 ageism|életkor szerinti diszkrimináció|ÉJDZSIZM\n\
+agency|ügynökség|ÉJDZSENSZI\n\
 agenda|napirend|EDZSENDÖ\n\
 agent|ügynök|ÉJDZSÖNT\n\
 aggrandise|felnagyít (magát)|ÖGRENDÁJZ\n\
@@ -253,12 +271,15 @@ agree to disagree|elfogadják, hogy nem értenek egyet|ÖGRÍ TU DISZÖGRÍ\n\
 agree with|egyetért valakivel|ÖGRÍ VIDZS\n\
 agreement|megállapodás|ÖGRÍMÖNT\n\
 agribusiness|agrárgazdaság|EGRIBIZNISZ\n\
+agriculture|mezőgazdaság|EGRIKALCSÖR\n\
 agronomist|agronómus|ÖGRONÖMISZT\n\
+ahead|előre, előttünk|EHED\n\
 ahead of its time|megelőzte korát|ÖHED OV ITSZ TÁJM\n\
 ahead of schedule|a tervezettnél előbb|EHED OV SEDJÚL\n\
 ahead of your time|megelőzi a korát|EHED OV JOR TÁJM\n\
 ai|MI|ÉJ ÁJ\n\
 ai engineer|MI-mérnök|ÉJ ÁJ ENDZSINÍR\n\
+aid|segély, segítség|ÉJD\n\
 ailment|betegség (kisebb)|ÉJLMENT\n\
 aim|cél, célja|ÉJM\n\
 air|levegő|ER\n\
@@ -280,6 +301,7 @@ air your dirty laundry|kiteregeti a szennyest|ER JOR DÖRTI LÓNDRI\n\
 air-purifying|levegőtisztító|ER PJÚRIFÁJING\n\
 airbag|légzsák|ERBEG\n\
 airbnb|Airbnb szállás|ER BÍ ÖN BÍ\n\
+aircraft|repülőgép|ERKRÁFT\n\
 airline|légitársaság|ERLÁJN\n\
 airplane|a repülőgép|ERPLÉJN\n\
 airport|repülőtér|ERPÓRT\n\
@@ -300,9 +322,11 @@ albeit|bár, jóllehet|ÓLBÍIT\n\
 album|album|ELBÖM\n\
 alchemist|alkimista|ELKÖMISZT\n\
 alchemy|alkímia|ELKÖMI\n\
+alcohol|alkohol|ELKEHOL\n\
 alcove|fülke|ELKÓV\n\
 alder|éger|ÓLDER\n\
 ale|felsőerjesztésű sör|ÉJL\n\
+alert|éber; riasztás|ELÖRT\n\
 algae|alga|ELDZSÍ\n\
 algebra|algebra|ELDZSIBRE\n\
 algeria|Algéria|ELDZSÍRIÖ\n\
@@ -311,8 +335,10 @@ alibi|alibi|ELIBÁJ\n\
 alien|földönkívüli|ÉJLIÖN\n\
 alight here for the museum|Itt szálljon le a múzeumhoz|ÖLÁJT HÍR FOR DZÖ MJÚZIÖM\n\
 alignment|futómű-beállítás|ÖLÁJNMÖNT\n\
+alive|élő, életben van|ELÁJV\n\
 alive and kicking|életerős|ÖLÁJV END KIKING\n\
 alkali|lúg|ELKÖLÁJ\n\
+all|minden, mind, összes|ÓL\n\
 all aboard|beszállás|ÓL ÖBORD\n\
 all blacks|All Blacks (új-zélandi válogatott)|ÓL BLEKSZ\n\
 all clear|minden rendben (veszély elmúlt)|ÓL KLÍR\n\
@@ -335,6 +361,7 @@ all work and no play|csak munka, semmi szórakozás|ÓL VÖRK END NÓ PLÉJ\n\
 all-inclusive|all inclusive|ÓL INKLÚSZIV\n\
 all-inclusive package|all inclusive csomag|ÓL INKLÚSZIV PEKIDZS\n\
 all-nighter|átvirrasztott éjszaka (tanulás)|ÓL NÁJTER\n\
+allege|állít (bizonyíték nélkül)|ELEDZS\n\
 allegedly|állítólag|ÖLEDZSIDLI\n\
 allegory|allegória|ELIGÖRI\n\
 allen key|imbuszkulcs|ELÖN KÍ\n\
@@ -376,8 +403,10 @@ alpaca|alpaka|ELPEKÖ\n\
 alps|az Alpok|ELPSZ\n\
 already|már|ÓLREDI\n\
 already vs all ready|már / mind kész|ÓLREDI / ÓL REDI\n\
+alright|rendben, jól|ÓLRÁJT\n\
 also|is, szintén|ÓLSZÓU\n\
 alter|átalakít (ruhát)|ÓLTER\n\
+alternative|más lehetőség, alternatív|ÓLTÖRNETIV\n\
 alternatively|vagy pedig|OLTÖRNÖTIVLI\n\
 alternator|generátor (autóban)|ÓLTERNÉJTER\n\
 although|bár, habár|ÓLDZÓ\n\
@@ -426,6 +455,7 @@ amputate|amputál|EMPJUTÉJT\n\
 amulet|amulett|EMJULIT\n\
 amuse-bouche|ínyencfalat|ÖMJÚZ BÚS\n\
 amused|jól szórakozó|ÖMJÚZD\n\
+an|egy (magánhangzó előtt)|EN\n\
 anaconda|anakonda|ENÖKONDÖ\n\
 anaesthetic|érzéstelenítő|ENISZTHETIK\n\
 anaesthetist|aneszteziológus|ÖNÍSZTHÖTISZT\n\
@@ -490,6 +520,7 @@ anon|nemsokára|ÖNON\n\
 anonymise|anonimizál|ÖNONIMÁJZ\n\
 anonymous|névtelen, személytelen|ÖNONIMÖSZ\n\
 anorak|anorák|ENÖREK\n\
+another|még egy, egy másik|ENADZER\n\
 answer|válasz|ÁNSZER\n\
 answer sheet|válaszlap|ÁNSZER SÍT\n\
 answer the phone|felveszi a telefont|ÁNSZÖR DZSÖ FÓN\n\
@@ -535,10 +566,14 @@ anxious|szorongó, aggódó|ENKSÖSZ\n\
 anxiously|aggódva|ENKSÖSZLI\n\
 any|bármi, semennyi (kérdés, tagadás)|ENI\n\
 any minute now|bármelyik percben|ENI MINIT NAU\n\
+anybody|bárki, valaki (kérdésben)|ENIBODI\n\
 anymore|már nem|ENIMÓR\n\
+anyone|bárki, valaki (kérdésben)|ENIVAN\n\
 anything|bármi|ENITING\n\
 anytime|bármikor|ENITÁJM\n\
 anyway|egyébként, mindegy|ENIVÉJ\n\
+anywhere|bárhol, sehol (tagadásban)|ENIVER\n\
+apart|külön, egymástól távol|EPÁRT\n\
 apart from|eltekintve, kivéve|ÖPÁRT FROM\n\
 apartment|apartman|ÖPÁRTMÖNT\n\
 apathetic|közönyös|EPÖTHETIK\n\
@@ -598,6 +633,7 @@ apprentice|tanonc|ÖPRENTISZ\n\
 apprenticeship|szakmunkásképzés|ÖPRENTISZSIP\n\
 approach|megközelítés|EPRÓCS\n\
 appropriate|megfelelő|ÖPRÓPRIÖT\n\
+approval|jóváhagyás|EPRÚVEL\n\
 approve|jóváhagy|ÖPRÚV\n\
 approximately|körülbelül|ÖPROKSZIMÖTLI\n\
 apr|teljes hiteldíj mutató (THM)|ÉJ PÍ ÁR\n\
@@ -640,6 +676,7 @@ argument|érv; vita|ÁRGJUMÖNT\n\
 argyle|rombuszminta|ÁRGÁJL\n\
 aria|ária|ÁRIÖ\n\
 arid|száraz, kopár|ERID\n\
+arise|felmerül|ERÁJZ\n\
 arm|kar|ÁRM\n\
 armadillo|tatu|ÁRMÖDILÓ\n\
 armbands|karúszó|ÁRMBENDZ\n\
@@ -660,6 +697,7 @@ around noon|dél körül|ERAUND NÚN\n\
 around the clock|éjjel-nappal|ÖRAUND DZÖ KLOK\n\
 arraignment|vádemelési meghallgatás|ÖRÉJNMÖNT\n\
 arrange|elrendez, megszervez|ÖRÉJNDZS\n\
+arrangement|elrendezés; megállapodás|ERÉJNDZSMENT\n\
 array|tömb|ÖRÉJ\n\
 arrears|hátralék|ÖRÍRZ\n\
 arrest|letartóztat|ERESZT\n\
@@ -685,6 +723,7 @@ arthritis|ízületi gyulladás|ÁRTHRÁJTISZ\n\
 artichoke|articsóka|ÁRTICSÓK\n\
 article|cikk|ÁRTIKL\n\
 articulate|ékesszóló; világosan kifejez|ÁRTIKJULÖT\n\
+artificial|mesterséges|ÁRTIFISEL\n\
 artificial intelligence|mesterséges intelligencia|ÁRTIFISÖL INTELIDZSÖNSZ\n\
 artisan|kézműves|ÁRTIZEN\n\
 artisanal|kézműves|ÁRTIZENL\n\
@@ -740,6 +779,8 @@ ashamed vs embarrassed|szégyelli magát – zavarban van|ESÉJMD / IMBERÖSZT\n
 ashes|az Ashes (angol–ausztrál sorozat)|ESIZ\n\
 ashore|partra, a parton|ÖSOR\n\
 asia|Ázsia|ÉJZSÖ\n\
+asian|ázsiai|ÉJZSÖN\n\
+aside|félre|ESZÁJD\n\
 ask|kérdez, kér|ÁSZK\n\
 ask a favour|szívességet kér|ÁSZK Ö FÉJVÖR\n\
 ask a question|kérdez valamit|ÁSZK Ö KVESCSN\n\
@@ -767,7 +808,10 @@ assignment|beadandó feladat|ÖSZÁJNMÖNT\n\
 assimilate|beilleszkedik, asszimilálódik|ÖSZIMILÉJT\n\
 assist|segédkezik|ÖSZISZT\n\
 assistance|segítség|ÖSZISZTÖNSZ\n\
+assistant|asszisztens, segítő|ESZISZTENT\n\
 assistant referee|partjelző|ÖSZISZTÖNT REFÖRÍ\n\
+associate|társít; munkatárs|ESZÓUSIÉJT\n\
+association|egyesület|ESZÓUSIÉJSÖN\n\
 assuage|enyhít|ÖSZVÉJDZS\n\
 assume|feltételez|ESZJÚM\n\
 assumption|feltételezés|ÖSZAMPSÖN\n\
@@ -842,17 +886,21 @@ attachment|csatolmány|ÖTECSMÖNT\n\
 attack|támad|ÖTEK\n\
 attain|elér (célt)|ETÉJN\n\
 attainment|eredmény, teljesítmény|ÖTÉJNMÖNT\n\
+attempt|megkísérel; kísérlet|ETEMPT\n\
 attend|részt vesz (órán)|ÖTEND\n\
 attendance|jelenlét|ÖTENDÖNSZ\n\
 attendant|parkolóőr|ÖTENDÖNT\n\
 attendee|résztvevő|ETENDÍ\n\
+attention|figyelem|ETENSÖN\n\
 attention to detail|precizitás|ÖTENSÖN TU DÍTÉJL\n\
 attic|padlás|ETIK\n\
 attire|öltözet|ÖTÁJER\n\
 attitude|hozzáállás|ETITJÚD\n\
 attorney|ügyvéd (amerikai)|ÖTÖRNI\n\
+attract|vonz|ETREKT\n\
 attraction|látványosság|ÖTREKSÖN\n\
 attractive|vonzó|ÖTREKTIV\n\
+attribute|tulajdonság; tulajdonít|ETRIBJÚT\n\
 aubergine|padlizsán|ÓBERZSÍN\n\
 auction|árverés|ÓKSÖN\n\
 auction website|aukciós oldal|ÓKSÖN VEBSZÁJT\n\
@@ -886,6 +934,7 @@ authorisation|jogosultság|ÓTHÖRÁJZÉJSÖN\n\
 authorise|engedélyez|ÓTHÖRÁJZ\n\
 authorised personnel only|Csak jogosult személyzet|ÓTÖRÁJZD PÖRSZÖNEL ÓNLI\n\
 authoritarian|tekintélyelvű|ÓSZORITERIÖN\n\
+authority|hatóság; tekintély|ÓTORITI\n\
 autism|autizmus|ÓTIZM\n\
 autistic|autista|ÓTISZTIK\n\
 autocracy|önkényuralom|OTOKRÖSZI\n\
@@ -893,6 +942,7 @@ autocrat|autokrata|ÓTÖKRET\n\
 autograph|autogram|ÓTÖGRÁF\n\
 automate|automatizál|ÓTÖMÉJT\n\
 automatic|automata (váltó)|ÓTÖMETIK\n\
+automatically|automatikusan|ÓTEMETIKLI\n\
 automation|automatizálás|ÓTÖMÉJSÖN\n\
 autonomous vehicle|önvezető jármű|ÓTONÖMÖSZ VÍIKL\n\
 autonomy|önállóság|Ó TONÖMI\n\
@@ -921,8 +971,10 @@ awaken|felébred (irodalmi)|ÖVÉJKÖN\n\
 award|díj|ÖVORD\n\
 award ceremony|díjátadó|EVÓRD SZERIMÖNI\n\
 award-winning|díjnyertes|ÖVORD VINING\n\
+aware|tudatában van|EVER\n\
 aware of|tudatában van|EVER OV\n\
 awareness|tudatosság|ÖVERNESZ\n\
+away|el, távol|EVÉJ\n\
 away game|idegenbeli meccs|ÖVÉJ GÉJM\n\
 awesome|király, szuper|ÓSZÖM\n\
 awful|szörnyű|ÓFUL\n\

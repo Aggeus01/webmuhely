@@ -62,10 +62,12 @@ export function nowCardHtml(ctx, { goalLine = true } = {}) {
 }
 
 // akinek most csak par perce van: rovid kor (js/views/quick.js)
-export function quickCardHtml() {
+// words: lathatja-e a szavakat (a 3 perces korben csak az van)
+export function quickCardHtml(words = true) {
     const done = todayKinds().quick;
     return `<section class="lp-qk-home"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
-        <span><b>${done ? 'Van még 5 perced?' : 'Csak 5 perced van?'}</b><small>Pár új szó és egy falat nyelvtan, magyarázattal.</small></span>
+        <span><b>${done ? 'Van még pár perced?' : 'Csak pár perced van?'}</b><small>${words ? '3 perc alatt 5 fontos új szó, 5 vagy 10 perc alatt egy falat nyelvtan is.' : 'Egy falat nyelvtan, magyarázattal.'}</small></span>
+        ${words ? '<a class="btn btn-outline-secondary" href="#/quick/3">3 perc szavak</a>' : ''}
         <a class="btn btn-lp" href="#/quick/5">5 perc</a><a class="btn btn-outline-secondary" href="#/quick/10">10 perc</a></section>`;
 }
 

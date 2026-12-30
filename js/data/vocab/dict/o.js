@@ -11,6 +11,7 @@ obesity|elhízás|ÓBÍSZITI\n\
 obey|engedelmeskedik|ÖBÉJ\n\
 obfuscate|elhomályosít|OBFÖSZKÉJT\n\
 obituary|gyászjelentés (nekrológ)|ÖBICSUÖRI\n\
+object|tárgy|OBDZSEKT\n\
 objection|kifogás, ellenvetés|ÖBDZSEKSN\n\
 objective|célkitűzés|ÖBDZSEKTIV\n\
 oblivious to|nem tud róla, nem vesz tudomást|ÖBLIVIÖSZ TU\n\
@@ -29,11 +30,13 @@ obtuse|tompa (eszű)|ÖBTJÚSZ\n\
 obviate|kiküszöböl|OBVIÉJT\n\
 obvious|nyilvánvaló|OBVIÖSZ\n\
 obviously|nyilvánvalóan|OBVIÖSZLI\n\
+occasion|alkalom|OKÉJZSÖN\n\
 occasionally|alkalmanként|ÖKÉJZSÖNÖLI\n\
 occupancy|kihasználtság|OKJUPÖNSZI\n\
 occupancy rate|kihasználtság|OKJUPÖNSZI RÉJT\n\
 occupation|foglalkozás|OKJUPÉJSÖN\n\
 occupy|megszáll|OKJUPÁJ\n\
+occur|előfordul, megtörténik|EKÖR\n\
 ocd|kényszerbetegség|Ó SZÍ DÍ\n\
 ocean|óceán|ÓSÖN\n\
 ocean liner|óceánjáró|ÓSÖN LÁJNER\n\
@@ -56,8 +59,9 @@ ode to joy|Örömóda|ÓD TU DZSOJ\n\
 odometer|kilométer-számláló|ÓDOMITER\n\
 odour|szag|ÓDER\n\
 odyssey|odüsszeia|ODISZI\n\
+of|-nak a …-ja (birtok)|OV\n\
 of medium height|közepes magasságú|OV MÍDIÖM HÁJT\n\
-off|ki (kikapcsolva)|OF\n\
+off|le, el; kikapcsolva|OF\n\
 off air|adáson kívül|OF ER\n\
 off duty|szolgálaton kívül|OF DJÚTI\n\
 off season|holtszezon|OF SZÍZN\n\
@@ -74,6 +78,7 @@ off-season|holtszezon|OF SZÍZN\n\
 off-the-peg|konfekció|OF DZSÖ PEG\n\
 off-white|törtfehér|OF VÁJT\n\
 offence|bűncselekmény, szabálysértés|ÖFENSZ\n\
+offensive|sértő; támadó|EFENSZIV\n\
 offer|ajánlat|OFER\n\
 offer your seat|átadja a helyét|OFER JOR SZÍT\n\
 office|iroda|OFISZ\n\
@@ -84,6 +89,7 @@ office party|irodai buli|OFISZ PÁRTI\n\
 office politics|irodai politika, intrikák|OFISZ POLITIKSZ\n\
 officer|tiszt|OFISZER\n\
 official|hivatalos; hivatalnok|EFISL\n\
+officially|hivatalosan|EFISELI\n\
 officiant|szertartásvezető|ÖFISIÖNT\n\
 officiate|esketést vezet|ÖFISIÉJT\n\
 officious|fontoskodó|ÖFISÖSZ\n\
@@ -98,6 +104,7 @@ ofsted|iskolai felügyelet (UK)|OFSZTED\n\
 often|gyakran|OFN\n\
 ogle|stíröl|ÓGL\n\
 ogre|emberevő óriás|ÓGER\n\
+oh|ó, jaj|ÓU\n\
 oil|olaj|OJL\n\
 oil change|olajcsere|OJL CSÉJNDZS\n\
 oil paint|olajfesték|OJL PÉJNT\n\
@@ -236,6 +243,7 @@ one-way rental|egyirányú bérlés|VAN VÉJ RENTÖL\n\
 one-way street|egyirányú utca|VAN VÉJ SZTRÍT\n\
 one-way ticket|egyirányú jegy|VAN VÉJ TIKIT\n\
 onesie|overál (pizsama)|VANZI\n\
+ongoing|folyamatban lévő|ONGÓUING\n\
 onion|hagyma|ANJÖN\n\
 online|online|ONLÁJN\n\
 online application|online kérelem|ONLÁJN EPLIKÉJSÖN\n\
@@ -250,8 +258,10 @@ online multiplayer|online többjátékos|ONLÁJN MALTIPLÉJÖ\n\
 online safety|biztonság az interneten|ONLÁJN SZÉJFTI\n\
 online scam|online átverés|ONLÁJN SZKEM\n\
 online services|online szolgáltatások|ONLÁJN SZÖRVISZIZ\n\
+only|csak, egyetlen|ÓUNLI\n\
 only boring people get bored|csak az unalmas emberek unatkoznak|ÓNLI BORING PÍPL GET BORD\n\
 only child|egyke|ÓNLI CSÁJLD\n\
+onto|rá, -ra|ONTU\n\
 ontology|ontológia|ONTOLÖDZSI\n\
 op-ed|véleménycikk|OP ED\n\
 opaque|átlátszatlan|ÓUPÉJK\n\
@@ -311,9 +321,11 @@ opera|opera|OPÖRÖ\n\
 opera glasses|színházi látcső|OPRÖ GLÁSZIZ\n\
 opera house|az Operaház|OPRÖ HAUSZ\n\
 opera singer|operaénekes|OPERE SZINGER\n\
+operate|működtet, műt|OPERÉJT\n\
 operating system|operációs rendszer|OPÖRÉJTING SZISZTÖM\n\
 operating theatre|műtő|OPÖRÉJTING THIÖTER\n\
 operation|operáció|OPÖRÉJSÖN\n\
+operator|kezelő (gépé), szolgáltató|OPERÉJTER\n\
 opinion|vélemény|ÖPINJÖN\n\
 opinion poll|közvélemény-kutatás|ÖPINJÖN PÓL\n\
 opossum|oposszum|ÖPOSZÖM\n\
@@ -331,6 +343,7 @@ opt-out|kimaradás, leiratkozás|OPT AUT\n\
 optician|optikus|OPTISÖN\n\
 optician's|optika|OPTISÖNZ\n\
 optimistic|optimista|OPTIMISZTIK\n\
+option|választási lehetőség|OPSÖN\n\
 optional|nem kötelező|OPSÖNL\n\
 optional subject|választható tárgy|OPSÖNÖL SZABDZSIKT\n\
 opulence|fényűzés|OPJULÖNSZ\n\
@@ -359,13 +372,14 @@ organ donor|szervdonor|ORGÖN DÓNER\n\
 organic|bio|ÓRGENIK\n\
 organic farming|biogazdálkodás|ÓRGENIK FÁRMING\n\
 organic waste|szerves hulladék|ORGENIK VÉJSZT\n\
-organisation|szervezet|ORGÖNÁJZÉJSÖN\n\
+organisation|szervezet|ÓRGENÁJZÉJSÖN\n\
 organise|rendszerez|ORGÖNÁJZ\n\
 organised|szervezett|ORGÖNÁJZD\n\
 organised crime|szervezett bűnözés|ORGÖNÁJZD KRÁJM\n\
 organism|élőlény|ORGÖNIZM\n\
 orienteering|tájfutás|ORIENTÍRING\n\
 origami|origami|ORIGÁMI\n\
+origin|eredet|ORIDZSIN\n\
 original|eredeti|ÖRIDZSINL\n\
 original price|eredeti ár|ÖRIDZSINÖL PRÁJSZ\n\
 original version|eredeti nyelvű változat|ÖRIDZSINÖL VÖRZSÖN\n\
@@ -382,11 +396,15 @@ ostensibly|látszólag|OSZTENSZIBLI\n\
 ostentatious|hivalkodó|OSZTENTÉJSÖSZ\n\
 ostracise|kiközösít|OSZTRÖSZÁJZ\n\
 ostrich|strucc|OSZTRICS\n\
+other|másik, többi|ADZER\n\
 other side|a másik oldal|ADZSER SZÁJD\n\
 other vs another|másik (több) vs egy másik|ADZER / ENADZER\n\
 otherwise|különben|ADZERVÁJZ\n\
 otter|vidra|OTER\n\
+ought to|kellene, illene|ÓT TU\n\
 our|a mi ...-nk|AUER\n\
+ourselves|magunkat, mi magunk|AUERSZELVZ\n\
+out|ki, kint|AUT\n\
 out for delivery|kiszállítás alatt|AUT FÓR DILIVÖRI\n\
 out like a light|azonnal elalszik|AUT LÁJK Ö LÁJT\n\
 out of bounds|Belépni tilos (terület)|AUT OV BAUNDZ\n\
@@ -438,6 +456,7 @@ outline|vázlat, felvázol|AUTLÁJN\n\
 outlook|kilátások|AUTLUK\n\
 outpatient|járóbeteg|AUTPÉJSÖNT\n\
 outpatients|járóbeteg-rendelés|AUTPÉJSÖNTSZ\n\
+output|teljesítmény, kimenet|AUTPUT\n\
 outraged|felháborodott|AUTRÉJDZSD\n\
 outreach|kihelyezett segítség|AUTRÍCS\n\
 outside|kint|AUTSZÁJD\n\
@@ -527,11 +546,14 @@ owe|tartozik|Ó\n\
 owe money|tartozik|Ó MANI\n\
 owing to|… miatt (hivatalos)|ÓING TU\n\
 owl|bagoly|AUL\n\
+own|saját|ÓUN\n\
 own brand|saját márka|ÓN BREND\n\
 own goal|öngól|ÓN GÓL\n\
 own up|beismer|ÓN AP\n\
 own up to|beismer|ÓN AP TU\n\
 own-brand|saját márkás|ÓN BREND\n\
+owner|tulajdonos|ÓUNER\n\
+ownership|tulajdon|ÓUNERSIP\n\
 oxbow lake|holtág|OKSZBÓ LÉJK\n\
 oxidation|oxidáció|OKSZIDÉJSÖN\n\
 oxygen|oxigén|OKSZIDZSÖN\n\

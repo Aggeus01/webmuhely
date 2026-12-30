@@ -17,6 +17,7 @@ safe and sound|épen és egészségesen|SZÉJF END SZAUND\n\
 safe as houses|teljesen biztonságos|SZÉJF EZ HAUZIZ\n\
 safe house|biztonságos ház|SZÉJF HAUSZ\n\
 safely|biztonságosan|SZÉJFLI\n\
+safety|biztonság|SZÉJFTI\n\
 safety car|biztonsági autó|SZÉJFTI KÁR\n\
 safety first|biztonság mindenekelőtt|SZÉJFTI FÖRSZT\n\
 safety goggles|védőszemüveg|SZÉJFTI GOGLZ\n\
@@ -30,6 +31,7 @@ sailing|vitorlázás|SZÉJLING\n\
 sailing boat|vitorlás|SZÉJLING BÓT\n\
 sailor|tengerész|SZÉJLER\n\
 saint|szent|SZÉJNT\n\
+sake|kedvéért (for … sake)|SZÉJK\n\
 salad|saláta (étel)|SZELED\n\
 salad bowl|salátástál|SZELÖD BÓL\n\
 salad spinner|salátacentrifuga|SZELÖD SZPINER\n\
@@ -104,6 +106,7 @@ satire|szatíra|SZETÁJER\n\
 satirise|kigúnyol, szatirizál|SZETIRÁJZ\n\
 satisfied|elégedett|SZETISZFÁJD\n\
 satisfied customer|elégedett vásárló|SZETISZFÁJD KASZTÖMÖ\n\
+satisfy|kielégít, eleget tesz|SZETISZFÁJ\n\
 satnav|navigáció (GPS)|SZETNEV\n\
 saturated fat|telített zsír|SZECSÖRÉJTID FET\n\
 saturation|telítettség|SZECSÖRÉJSÖN\n\
@@ -191,6 +194,7 @@ scapegoat|bűnbak|SZKÉJPGÓT\n\
 scar|heg|SZKÁR\n\
 scarce|ritka, szűkös|SZKERSZ\n\
 scarcely|alig|SZKERSZLI\n\
+scare|megijeszt|SZKER\n\
 scarecrow|madárijesztő|SZKERKRÓ\n\
 scared|megijedt|SZKERD\n\
 scared of|fél vmitől|SZKERD OV\n\
@@ -204,6 +208,7 @@ scatter|szétszór|SZKETER\n\
 scatterbrained|kelekótya|SZKETERBRÉJND\n\
 scattered showers|szórványos zápor|SZKETERD SAUERZ\n\
 scavenger|dögevő|SZKEVINDZSER\n\
+scenario|forgatókönyv, helyzet|SZENÁRIÓU\n\
 scene|jelenet|SZÍN\n\
 scenery|tájkép, látvány|SZÍNERI\n\
 scenic|festői (tájú)|SZÍNIK\n\
@@ -212,6 +217,7 @@ scent|illat|SZENT\n\
 sceptical|szkeptikus|SZKEPTIKL\n\
 schedule|beosztás, menetrend|SEDJÚL\n\
 schema|séma (adatbázis)|SZKÍMÖ\n\
+scheme|terv, program|SZKÍM\n\
 scheming|ármánykodó|SZKÍMING\n\
 schengen area|schengeni övezet|SENGÖN ERIÖ\n\
 schnitzel|rántott hús|SNICL\n\
@@ -238,6 +244,7 @@ sci-fi|tudományos-fantasztikus (röviden)|SZÁJ FÁJ\n\
 science|természettudomány|SZÁJENSZ\n\
 science fiction|sci-fi|SZÁJENSZ FIKSÖN\n\
 science lab|szertár, labor|SZÁJÖNSZ LEB\n\
+scientific|tudományos|SZÁJENTIFIK\n\
 scientist|tudós|SZÁJENTISZT\n\
 scissors|olló|SZIZÖZ\n\
 scoff|befal (UK, laza)|SZKOF\n\
@@ -358,6 +365,7 @@ second fiddle|másodhegedűs (alárendelt szerep)|SZEKÖND FIDL\n\
 second to none|páratlan|SZEKÖND TU NAN\n\
 second-hand|használt|SZEKÖND HEND\n\
 second-rate|másodrangú|SZEKÖND RÉJT\n\
+secondary|másodlagos; közép-|SZEKENDRI\n\
 secondary school|középiskola|SZEKÖNDÖRI SZKÚL\n\
 secondary source|másodlagos forrás|SZEKÖNDRI SZORSZ\n\
 secondly|másodszor|SZEKÖNDLI\n\
@@ -369,8 +377,10 @@ secret identity|titkos személyazonosság|SZÍKRIT ÁJDENTITI\n\
 secret passage|titkos járat|SZÍKRIT PESZIDZS\n\
 secret santa|titkos ajándékozás|SZÍKRIT SZENTÖ\n\
 secretary|titkár|SZEKRÖTÖRI\n\
+section|rész, szakasz|SZEKSÖN\n\
+sector|ágazat, szektor|SZEKTER\n\
 secular|világi|SZEKJULER\n\
-secure|biztosít, megszerez|SZIKJÚR\n\
+secure|biztonságos|SZIKJÚR\n\
 secure connection|biztonságos kapcsolat|SZIKJÚR KÖNEKSÖN\n\
 secure payment|biztonságos fizetés|SZIKJÚR PÉJMENT\n\
 security|biztonság|SZIKJURITI\n\
@@ -397,17 +407,21 @@ seed the lawn|füvesít|SZÍD DZSÖ LÓN\n\
 seed tray|palántázó tálca|SZÍD TRÉJ\n\
 seedling|palánta|SZÍDLING\n\
 seeing is believing|hiszem, ha látom|SZÍING IZ BILÍVING\n\
+seek|keres, törekszik|SZÍK\n\
 seek a better life|jobb életet keres|SZÍK E BETÖ LÁJF\n\
 seem|tűnik valaminek|SZÍM\n\
 seem to do|úgy tűnik|SZÍM TU DU\n\
 seemingly|látszólag|SZÍMINGLI\n\
 seesaw|libikóka|SZÍSZÓ\n\
 seething|forrongó (dühtől)|SZÍDZSING\n\
+segment|szelet, rész|SZEGMENT\n\
 seismic|szeizmikus|SZÁJZMIK\n\
 seitan|szejtán (búzahús)|SZÉJTEN\n\
 seize|megragad|SZÍZ\n\
 seizure|roham (görcs)|SZÍZSER\n\
 seldom|ritkán|SZELDÖM\n\
+select|kiválaszt|SZELEKT\n\
+selection|válogatás, választék|SZELEKSÖN\n\
 self-|ön- (pl. self-confident)|SZELF\n\
 self-assessment|önadózás|SZELF ÖSZESZMÖNT\n\
 self-care|öngondoskodás|SZELF KER\n\
@@ -459,12 +473,13 @@ send in the clowns|jöjjenek a bohócok|SZEND IN DZSÖ KLAUNZ\n\
 sender|feladó|SZENDER\n\
 senescence|öregedés (biológiai)|SZENESZÖNSZ\n\
 senility|szenilitás|SZÖNILITI\n\
-senior|idős, nyugdíjas|SZÍNIER\n\
+senior|rangidős; idős|SZÍNJER\n\
 senior citizen|idős polgár|SZÍNIER SZITIZÖN\n\
 senior management|felső vezetés|SZÍNIÖR MENIDZSMÖNT\n\
 sensation|szenzáció, érzés|SZENSZÉJSÖN\n\
 sensational|szenzációhajhász|SZENSZÉJSÖNÖL\n\
 sensationalism|szenzációhajhászás|SZENSZÉJSÖNÖLIZM\n\
+sense|érzék; értelem|SZENSZ\n\
 sense of humour|humorérzék|SZENSZ OV HJÚMER\n\
 sense of smell|szaglás|SZENSZ OV SZMEL\n\
 sensible|józan, értelmes|SZENSZIBL\n\
@@ -473,14 +488,15 @@ sensitive|érzékeny|SZENSZITIV\n\
 sensitive skin|érzékeny bőr|SZENSZITIV SZKIN\n\
 sensor|érzékelő|SZENSZER\n\
 sent off|kiállították|SZENT OF\n\
-sentence|ítélet, elítél|SZENTÖNSZ\n\
+sentence|mondat|SZENTENSZ\n\
 sentient|érző, öntudatos|SZENSÖNT\n\
 seo|keresőoptimalizálás|ESZ Í Ó\n\
-separate|különválik|SZEPÖRÉJT\n\
+separate|külön, elkülönít|SZEPRET\n\
 separated|külön élő|SZEPÖRÉJTID\n\
 separation anxiety|elválási szorongás|SZEPÖRÉJSÖN ENGZÁJÖTI\n\
 september|szeptember (a 9. hónap)|SZEPTEMBER\n\
 sequel|folytatás|SZÍKVÖL\n\
+sequence|sorrend, sorozat|SZÍKVENSZ\n\
 sequoia|mamutfenyő|SZIKVOJÖ\n\
 serbia|Szerbia|SZÖRBIÖ\n\
 serbian|szerb|SZÖRBIEN\n\
@@ -495,21 +511,21 @@ serpent|kígyó (nagy, mesebeli)|SZÖRPÖNT\n\
 serrated|fogazott|SZÖRÉJTID\n\
 serum|szérum|SZÍRÖM\n\
 servant|szolga, cseléd|SZÖRVÖNT\n\
-serve|tálal, felszolgál|SZÖRV\n\
+serve|felszolgál, kiszolgál|SZÖRV\n\
 serve and protect|szolgálni és védeni|SZÖRV END PRÖTEKT\n\
 serve time|börtönbüntetést tölt|SZÖRV TÁJM\n\
 serve your country|a hazáját szolgálja|SZÖRV JOR KANTRI\n\
 server|szerver|SZÖRVER\n\
-service|szerviz|SZÖRVISZ\n\
+service|szolgáltatás, kiszolgálás|SZÖRVISZ\n\
 service charge|felszolgálási díj|SZÖRVISZ CSÁRDZS\n\
 service history|szervizkönyv|SZÖRVISZ HISZTÖRI\n\
 service included|a szervizdíj benne van|SZÖRVISZ INKLÚDID\n\
 service station|benzinkút, pihenőhely|SZÖRVISZ SZTÉJSÖN\n\
 service with a smile|mosolygós kiszolgálás|SZÖRVISZ VIDZS Ö SZMÁJL\n\
 serving dish|tálaló tál|SZÖRVING DIS\n\
-session|ülés(szak)|SZESÖN\n\
+session|foglalkozás, alkalom|SZESÖN\n\
 session expired|a munkamenet lejárt|SZESÖN IKSZPÁJERD\n\
-set|díszlet, forgatási helyszín|SZET\n\
+set|készlet; beállít|SZET\n\
 set a goal|célt tűz ki|SZET Ö GÓL\n\
 set a record|rekordot állít fel|SZET Ö REKORD\n\
 set about|nekilát|SZET ÖBAUT\n\
@@ -553,18 +569,23 @@ settle down|letelepedik; megnyugszik|SZETL DAUN\n\
 settle in|beilleszkedik, berendezkedik|SZETL IN\n\
 settle in a new country|letelepszik egy új országban|SZETL IN E NJÚ KANTRI\n\
 settle out of court|peren kívül megegyezik|SZETL AUT OV KORT\n\
-settlement|peren kívüli egyezség|SZETLMÖNT\n\
+settlement|település; megállapodás|SZETLMENT\n\
 seven|hét (szám)|SZEVN\n\
 seven-metre throw|hétméteres|SZEVÖN MÍTER THRÓ\n\
+seventh|hetedik|SZEVENT\n\
 seventh heaven|hetedik mennyország|SZEVÖNTH HEVÖN\n\
+several|több, számos|SZEVRÖL\n\
 severance pay|végkielégítés|SZEVERÖNSZ PÉJ\n\
+severe|súlyos, komoly|SZIVÍR\n\
 sew|varr|SZÓ\n\
 sew on|felvarr|SZÓ ON\n\
 sewage|szennyvíz|SZÚIDZS\n\
 sewer|szennyvízcsatorna|SZÚER\n\
 sewing|varrás|SZÓUING\n\
 sewing machine|varrógép|SZÓING MÖSÍN\n\
+sex|nem (férfi, nő); szex|SZEKSZ\n\
 sexism|szexizmus|SZEKSZIZM\n\
+sexy|szexi|SZEKSZI\n\
 shabby|kopott|SEBI\n\
 shade|árnyék|SÉJD\n\
 shading|árnyékolás|SÉJDING\n\
@@ -579,10 +600,12 @@ shake your head|fejet ráz|SÉJK JOR HED\n\
 shaker|shaker|SÉJKER\n\
 shaking like a leaf|reszket, mint a nyárfalevél|SÉJKING LÁJK Ö LÍF\n\
 shaky|remegő|SÉJKI\n\
+shall|segítő szó: …-jak? (ajánlat)|SEL\n\
 shallow|sekély|SELÓ\n\
 shallow end|sekély rész|SELÓ END\n\
 shallow person|felszínes ember|SELÓ PÖRSZÖN\n\
 shallow water|sekély víz|SELÓ VÓTER\n\
+shame|szégyen; kár|SÉJM\n\
 shampoo|sampon|SEMPÚ\n\
 shamrock|lóhere (ír)|SEMROK\n\
 shank|csülök|SENK\n\
@@ -660,6 +683,7 @@ shelves|polcok|SELVZ\n\
 shelving|polcrendszer|SELVING\n\
 shepherd|juhász|SEPÖRD\n\
 shepherd's pie|pásztorpite (darált hús, krumpli)|SEPÖRDZ PÁJ\n\
+sheriff|seriff|SERIF\n\
 sherlock holmes|Sherlock Holmes (a híres detektív)|SÖRLOK HÓMZ\n\
 shield|pajzs|SÍLD\n\
 shift|műszak|SIFT\n\
@@ -723,9 +747,11 @@ shortlist|szűkített lista|SORTLISZT\n\
 shortlisted|szűkebb körbe került|SORTLISZTID\n\
 shortly|nemsokára|SORTLI\n\
 shorts|rövidnadrág|SORTSZ\n\
+shot|lövés|SOT\n\
 shot clock|támadóidő-óra|SOT KLOK\n\
 shot in the dark|vaktában tippel|SOT IN DZSÖ DÁRK\n\
 shot put|súlylökés|SOT PUT\n\
+should|kellene|SUD\n\
 shoulder|váll|SÓULDER\n\
 shoulder bag|válltáska|SÓLDER BEG\n\
 shoulder season|előszezon, utószezon|SÓLDER SZÍZÖN\n\
@@ -735,7 +761,7 @@ shout|kiabál|SAUT\n\
 shout at|rákiabál valakire|SAUT ET\n\
 shovel|lapát|SAVL\n\
 shovel snow|havat lapátol|SAVL SZNÓ\n\
-show|műsor|SÓ\n\
+show|mutat, megmutat|SÓU\n\
 show and tell|bemutató (iskolai, tárgyakkal)|SÓ END TEL\n\
 show around|körbevezet|SÓ ERAUND\n\
 show business|szórakoztatóipar|SÓ BIZNISZ\n\
@@ -779,6 +805,7 @@ shrug|vállat von|SRAG\n\
 shrug off|elbagatellizál|SRAG OF\n\
 shudder|borzong|SADER\n\
 shuffle|kever (kártyát)|SAFL\n\
+shut|becsuk|SAT\n\
 shut away|elzárkózik|SAT ÖVÉJ\n\
 shut down|leállít, bezár (üzemet)|SAT DAUN\n\
 shut down a factory|bezár egy gyárat|SAT DAUN Ö FEKTÖRI\n\
@@ -818,6 +845,7 @@ sick leave|betegszabadság|SZIK LÍV\n\
 sick note|orvosi igazolás|SZIK NÓT\n\
 sick pay|táppénz|SZIK PÉJ\n\
 sickle|sarló|SZIKL\n\
+side|oldal|SZÁJD\n\
 side dish|köret|SZÁJD DIS\n\
 side effect|mellékhatás|SZÁJD IFEKT\n\
 side effects|mellékhatások|SZÁJD IFEKTSZ\n\
@@ -898,7 +926,7 @@ sing someone's praises|valakit dicsér egekig|SZING SZAMVANZ PRÉJZIZ\n\
 sing-along|közös éneklés|SZING ÖLONG\n\
 singapore|Szingapúr|SZINGÖPOR\n\
 singer|énekes|SZINGER\n\
-single|egyedülálló|SZINGL\n\
+single|egyetlen; egyedülálló|SZINGL\n\
 single bed|egyszemélyes ágy|SZINGL BED\n\
 single market|egységes piac|SZINGL MÁRKIT\n\
 single mum|egyedülálló anya|SZINGL MAM\n\
@@ -949,12 +977,14 @@ sit-in|ülősztrájk|SZIT IN\n\
 sit-up|felülés|SZIT AP\n\
 sitar|szitár|SZITÁR\n\
 sitcom|szituációs komédia|SZITKOM\n\
-site|lelőhely|SZÁJT\n\
+site|helyszín, telek; weboldal|SZÁJT\n\
 sitting duck|könnyű célpont|SZITING DAK\n\
 sitting on a volcano|puskaporos hordón ül|SZITING ON Ö VOLKÉJNÓ\n\
 sitting room|nappali (UK)|SZITING RÚM\n\
+situation|helyzet|SZICSUÉJSÖN\n\
 six|hat|SZIKSZ\n\
 six nations|Hat Nemzet tornája|SZIKSZ NÉJSÖNZ\n\
+sixth|hatodik|SZIKSZT\n\
 sixth form|érettségi előtti 2 év|SZIKSZTH FORM\n\
 size|méret|SZÁJZ\n\
 size guide|mérettáblázat|SZÁJZ GÁJD\n\
@@ -1039,6 +1069,7 @@ slap|pofon üt|SZLEP\n\
 slap on the wrist|enyhe büntetés|SZLEP ON DZÖ RISZT\n\
 slapshot|csapott lövés|SZLEPSOT\n\
 slate grey|palaszürke|SZLÉJT GRÉJ\n\
+slave|rabszolga|SZLÉJV\n\
 slavery|rabszolgaság|SZLÉJVÖRI\n\
 slay|megöl (szörnyet)|SZLÉJ\n\
 sled|szán|SZLED\n\
@@ -1264,6 +1295,7 @@ soap opera|szappanopera|SZÓP OPÖRÖ\n\
 soar|meredeken emelkedik|SZOR\n\
 sob|zokog|SZOB\n\
 sociable|társaságkedvelő|SZÓSÖBL\n\
+social|társas, társadalmi|SZÓUSEL\n\
 social class|társadalmi osztály|SZÓSÖL KLÁSZ\n\
 social engineering|pszichológiai manipuláció|SZÓSÖL ENDZSINÍRING\n\
 social exclusion|társadalmi kirekesztés|SZÓSL IKSZKLÚZSN\n\
@@ -1330,6 +1362,9 @@ solvent|fizetőképes|SZOLVÖNT\n\
 sombre|komor|SZOMBER\n\
 some|néhány, egy kis|SZAM\n\
 some extent|bizonyos mértékig|SZAM IKSZTENT\n\
+somebody|valaki|SZAMBODI\n\
+somehow|valahogy|SZAMHAU\n\
+someone|valaki|SZAMVAN\n\
 somersault|bukfenc, szaltó|SZAMÖRSZÓLT\n\
 something|valami|SZAMTING\n\
 something of the sort|valami ilyesmi|SZAMTHING OV DZSÖ SZORT\n\
@@ -1362,6 +1397,7 @@ sorrowful|bánatos|SZORÓFUL\n\
 sorry|bocsánat, sajnálom|SZORI\n\
 sorry about|sajnálja|SZORI ÖBAUT\n\
 sorry to bother you|elnézést a zavarásért|SZORI TU BODZSER JÚ\n\
+sort|fajta; szétválogat|SZÓRT\n\
 sort alphabetically|ábécérendbe rendez|SZORT ELFÖBETIKLI\n\
 sort by date|dátum szerint rendez|SZORT BÁJ DÉJT\n\
 sort code|bankfiók kódja (UK)|SZORT KÓD\n\
@@ -1445,6 +1481,7 @@ spam|kéretlen levél|SZPEM\n\
 spaniel|spániel|SZPENJÖL\n\
 spanish|spanyol|SZPENIS\n\
 spanner|villáskulcs|SZPENER\n\
+spare|megkímél; tartalék|SZPER\n\
 spare key|pótkulcs|SZPER KÍ\n\
 spare parts|alkatrészek|SZPER PÁRTSZ\n\
 spare room|vendégszoba|SZPER RÚM\n\
@@ -1488,6 +1525,7 @@ special needs|sajátos nevelési igény|SZPESL NÍDZ\n\
 special offer|akciós ajánlat|SZPESL OFÖ\n\
 special price|különleges ár|SZPESÖL PRÁJSZ\n\
 specialist|szakorvos|SZPESÖLISZT\n\
+specialize|szakosodik|SZPESELÁJZ\n\
 specialty|specialitás|SZPESÖLTI\n\
 species|faj|SZPÍSÍZ\n\
 specific|konkrét, sajátos|SZPÖSZIFIK\n\
@@ -1635,6 +1673,7 @@ spouse|házastárs|SZPAUSZ\n\
 sprain|kificamít|SZPRÉJN\n\
 sprained ankle|kificamodott boka|SZPRÉJND ENKL\n\
 sprawl|terjeszkedés (városé)|SZPRÓL\n\
+spray|permet; befúj|SZPRÉJ\n\
 spread|terjed|SZPRED\n\
 spreadsheet|táblázatkezelő|SZPREDSÍT\n\
 sprig of parsley|egy ág petrezselyem|SZPRIG OV PÁRSZLI\n\
@@ -1714,7 +1753,7 @@ stained|foltos|SZTÉJND\n\
 stained glass|ólomüveg|SZTÉJND GLÁSZ\n\
 staircase|lépcsőház|SZTERKÉJSZ\n\
 stairs|lépcső|SZTERZ\n\
-stake|karó|SZTÉJK\n\
+stake|tét|SZTÉJK\n\
 stake-out|megfigyelés (rejtett)|SZTÉJK AUT\n\
 stakeholder|érintett fél|SZTÉJKHÓLDER\n\
 stalactite|cseppkő (függő)|SZTELEKTÁJT\n\
@@ -1763,6 +1802,7 @@ stand-in|helyettes|SZTEND IN\n\
 stand-up|rövid napi megbeszélés|SZTEND AP\n\
 stand-up comedy|élő humoros előadás|SZTEND AP KOMÖDI\n\
 stand-up meeting|napi rövid megbeszélés|SZTEND AP MÍTING\n\
+standard|szokásos; színvonal|SZTENDERD\n\
 standard deviation|szórás|SZTENDÖRD DÍVIÉJSÖN\n\
 standby|készenlét|SZTENDBÁJ\n\
 standing charge|alapdíj|SZTENDING CSÁRDZS\n\
@@ -1810,12 +1850,12 @@ starvation|éhezés|SZTÁRVÉJSÖN\n\
 starve|éhezik|SZTÁRV\n\
 starving|éhen hal(ok)|SZTÁRVING\n\
 starving artist|nélkülöző művész|SZTÁRVING ÁRTISZT\n\
-state|állam|SZTÉJT\n\
+state|állapot; állam|SZTÉJT\n\
 state of the art|csúcstechnológiás|SZTÉJT OV DZSI ÁRT\n\
 state school|állami iskola|SZTÉJT SZKÚL\n\
 state-of-the-art|legkorszerűbb|SZTÉJT OV DZSI ÁRT\n\
 statelessness|hontalanság|SZTÉJTLESZNESZ\n\
-statement|kivonat|SZTÉJTMÖNT\n\
+statement|kijelentés|SZTÉJTMENT\n\
 statement piece|figyelemfelkeltő darab|SZTÉJTMÖNT PÍSZ\n\
 statesman|államférfi|SZTÉJTSZMÖN\n\
 static|sistergés (zaj)|SZTETIK\n\
@@ -1874,6 +1914,7 @@ stay-at-home mum|otthon lévő anyuka|SZTÉJ ET HÓM MAM\n\
 staycation|otthoni szabadság|SZTÉJKÉJSÖN\n\
 staycationer|otthon nyaraló|SZTÉJKÉJSÖNER\n\
 steadily|egyenletesen|SZTEDILI\n\
+steady|egyenletes, stabil|SZTEDI\n\
 steak|steak, hússzelet|SZTÉJK\n\
 steal|lop|SZTÍL\n\
 steal someone's thunder|ellopja valaki dicsőségét|SZTÍL SZAMVANZ SZANDÖ\n\
@@ -1925,6 +1966,7 @@ sterile|steril|SZTERÁJL\n\
 stern|tat|SZTÖRN\n\
 stethoscope|sztetoszkóp|SZTETHÖSZKÓP\n\
 stew|ragu, pörkölt|SZTJÚ\n\
+stick|bot; ragaszt|SZTIK\n\
 stick insect|botsáska|SZTIK INSZEKT\n\
 stick to|ragaszkodik (tervhez)|SZTIK TU\n\
 stick to your guns|kitart az álláspontja mellett|SZTIK TU JOR GANZ\n\
@@ -2019,13 +2061,14 @@ straight hair|egyenes haj|SZTRÉJT HER\n\
 straight line|egyenes vonal|SZTRÉJT LÁJN\n\
 straight on|egyenesen előre|SZTRÉJT ON\n\
 straightforward|egyszerű, egyenes|SZTRÉJTFORVÖRD\n\
-strain|leszűr (szitán)|SZTRÉJN\n\
+strain|megterhelés; megerőltet|SZTRÉJN\n\
 strait|szoros|SZTRÉJT\n\
 stranded|hajótörött, rekedt|SZTRENDID\n\
 strange|furcsa|SZTRÉJNDZS\n\
 strange noise|furcsa zaj|SZTRÉJNDZS NOJZ\n\
 stranger|idegen|SZTRÉJNDZSER\n\
 strap|pánt|SZTREP\n\
+strategic|stratégiai|SZTRETÍDZSIK\n\
 strategy|stratégia|SZTRETÖDZSI\n\
 straw|szívószál|SZTRÓ\n\
 strawberry|eper|SZTRÓBERI\n\
@@ -2051,6 +2094,7 @@ streetlight|utcai lámpa|SZTRÍTLÁJT\n\
 streets ahead|messze előrébb (UK)|SZTRÍTSZ ÖHED\n\
 streetwear|utcai divat|SZTRÍTVER\n\
 strength|erő|SZTRENGTH\n\
+strengthen|megerősít|SZTRENTEN\n\
 strenuous|megerőltető|SZTRENJUÖSZ\n\
 stress|stressz|SZTRESZ\n\
 stress relief|stresszoldás|SZTRESZ RILÍF\n\
@@ -2070,7 +2114,7 @@ strictly no admittance|Belépni szigorúan tilos|SZTRIKTLI NÓ ÖDMITÖNSZ\n\
 strictly speaking|szigorúan véve|SZTRIKTLI SZPÍKING\n\
 stride|nagy léptekkel megy|SZTRÁJD\n\
 strident|éles, harsány|SZTRÁJDÖNT\n\
-strike|sztrájk|SZTRÁJK\n\
+strike|lecsap; sztrájk|SZTRÁJK\n\
 strike a balance|egyensúlyt talál|SZTRÁJK E BELENSZ\n\
 strike a chord|megérint (érzelmileg)|SZTRÁJK Ö KORD\n\
 strike gold|aranyat talál (sikerül)|SZTRÁJK GÓLD\n\
@@ -2081,7 +2125,7 @@ strimmer|szegélynyíró|SZTRIMER\n\
 string|zsineg|SZTRING\n\
 string quartet|vonósnégyes|SZTRING KVORTET\n\
 stringy|rostos, szálas|SZTRINGI\n\
-strip|képsor|SZTRIP\n\
+strip|csík|SZTRIP\n\
 striped|csíkos|SZTRÁJPT\n\
 stripes|csíkok|SZTRÁJPSZ\n\
 stroke|simogat|SZTRÓK\n\
@@ -2116,7 +2160,9 @@ strong winds|erős szél|SZTRONG VINDZ\n\
 strong-willed|erős akaratú|SZTRONG VILD\n\
 strongly|erősen|SZTRONGLI\n\
 strongly believe|szilárdan hisz|SZTRONGLI BILÍV\n\
+structure|szerkezet, felépítés|SZTRAKCSÖR\n\
 strudel|rétes|SZTRÚDL\n\
+struggle|küzdelem; küszködik|SZTRAGL\n\
 stub|jegycsonk|SZTAB\n\
 stubborn|makacs|SZTABÖRN\n\
 stud finder|gerendakereső|SZTAD FÁJNDER\n\
@@ -2132,6 +2178,7 @@ study abroad|külföldi tanulmányok|SZTADI ÖBROD\n\
 study group|tanulócsoport|SZTADI GRÚP\n\
 study habits|tanulási szokások|SZTADI HEBITSZ\n\
 study plan|tanulási terv|SZTADI PLEN\n\
+stuff|cucc, holmi|SZTAF\n\
 stuff yourself|teletömi magát|SZTAF JORSZELF\n\
 stuffed animal|plüssállat|SZTAFT ENIMÖL\n\
 stuffed cabbage|töltött káposzta|SZTAFT KEBIDZS\n\
@@ -2173,6 +2220,7 @@ subrogation|engedményezés|SZABRÖGÉJSÖN\n\
 subscribe|feliratkozik|SZÖBSZKRÁJB\n\
 subscriber|feliratkozó|SZÖBSZKRÁJBER\n\
 subscription|előfizetés|SZÖBSZKRIPSÖN\n\
+subsequent|későbbi, rákövetkező|SZABSZIKVENT\n\
 subsequently|ezt követően|SZABSZIKVÖNTLI\n\
 subside|csillapodik|SZÖBSZÁJD\n\
 subsidence|talajsüllyedés|SZÖBSZÁJDÖNSZ\n\
@@ -2196,6 +2244,7 @@ success|siker|SZÖKSZESZ\n\
 successful|sikeres|SZÖKSZESZFÖL\n\
 successfully|sikeresen|SZÖKSZESZFULI\n\
 succulent|zamatos, lédús|SZAKJULÖNT\n\
+such|ilyen, olyan|SZACS\n\
 such as|mint például|SZACS EZ\n\
 suck|szív, szopogat|SZAK\n\
 suck up to|hízeleg valakinek|SZAK AP TU\n\
@@ -2204,6 +2253,7 @@ suddenly|hirtelen|SZADÖNLI\n\
 sudoku|szudoku|SZUDÓUKU\n\
 sue|beperel|SZÚ\n\
 suede|velúr|SZVÉJD\n\
+suffer|szenved|SZAFER\n\
 suffer from|szenved valamitől|SZAFÖR FROM\n\
 sufficient|elegendő (hivatalos; lazán: enough)|SZÖFISÖNT\n\
 suffix|képző, toldalék|SZAFIKSZ\n\
@@ -2274,6 +2324,7 @@ superficial|felszínes|SZÚPERFISÖL\n\
 superfood|szuperétel|SZÚPERFÚD\n\
 superhero|szuperhős|SZÚPERHÍRÓ\n\
 superhero film|szuperhősfilm|SZÚPERHÍRÓ FILM\n\
+superior|jobb, felsőbbrendű|SZUPÍRIER\n\
 superior to|felülmúl|SZUPÍRIER TU\n\
 supermarket|szupermarket|SZÚPERMÁRKIT\n\
 supernova|szupernóva|SZÚPERNÓVÖ\n\
@@ -2301,15 +2352,18 @@ supporting actor|mellékszereplő|SZÖPORTING EKTER\n\
 supporting role|mellékszerep|SZÖPORTING RÓL\n\
 supportive|támogató|SZÖPORTIV\n\
 suppose|feltételez, gondol|SZÖPÓZ\n\
+supreme|legfelső, legfőbb|SZUPRÍM\n\
 surcharge|felár|SZÖRCSÁRDZS\n\
+sure|biztos|SÚR\n\
 surely|bizonyára|SÚRLI\n\
 surf|hullámzás, tajték|SZÖRF\n\
+surface|felszín, felület|SZÖRFISZ\n\
 surfboard|szörfdeszka|SZÖRFBORD\n\
 surfing|szörfözés|SZÖRFING\n\
 surge|hirtelen megugrás|SZÖRDZS\n\
 surge pricing|csúcsidős felár|SZÖRDZS PRÁJSZING\n\
 surgeon|sebész|SZÖRDZSÖN\n\
-surgery|rendelő; műtét|SZÖRDZSERI\n\
+surgery|műtét|SZÖRDZSERI\n\
 surmise|sejt, gyanít|SZÖRMÁJZ\n\
 surname|vezetéknév|SZÖRNÉJM\n\
 surpass|felülmúl|SZÖRPÁSZ\n\
@@ -2321,10 +2375,12 @@ surprised at|meglepődik valamin|SZÖRPRÁJZD ET\n\
 surprising|meglepő|SZÖRPRÁJZING\n\
 surprisingly|meglepően|SZÖRPRÁJZINGLI\n\
 surrender|megadja magát|SZÖRENDER\n\
+surround|körülvesz|SZERAUND\n\
 surveillance|megfigyelés|SZÖRVÉJLÖNSZ\n\
 survey|felmérés|SZÖRVÉJ\n\
 survey data|felmérési adatok|SZÖRVÉJ DÉJTÖ\n\
 surveyor|földmérő, felmérő|SZÖRVÉJER\n\
+survival|túlélés|SZERVÁJVEL\n\
 survival of the fittest|a legrátermettebb túlélése|SZÖRVÁJVÖL OV DZSÖ FITISZT\n\
 survival show|túlélőshow|SZÖRVÁJVÖL SÓ\n\
 survive|túlél|SZÖRVÁJV\n\
@@ -2334,6 +2390,7 @@ susceptible|fogékony (betegségre)|SZÖSZEPTIBL\n\
 susceptible to|fogékony valamire|SZÖSZEPTIBL TU\n\
 sushi|szusi|SZÚSI\n\
 suspect|gyanúsított; gyanít|SZASZPEKT\n\
+suspend|felfüggeszt|SZESZPEND\n\
 suspended sentence|felfüggesztett büntetés|SZÖSZPENDID SZENTÖNSZ\n\
 suspense|feszültség|SZÖSZPENSZ\n\
 suspension|felfüggesztés|SZÖSZPENSÖN\n\
@@ -2356,6 +2413,7 @@ swap|cserél|SZVOP\n\
 swarm|raj|SZVÓRM\n\
 swarthy|sötét bőrű|SZVORDZI\n\
 sway|ring, imbolyog|SZVÉJ\n\
+swear|esküszik; káromkodik|SZVER\n\
 sweat|izzad, verejték|SZVET\n\
 sweat a lot|sokat izzad|SZVET Ö LOT\n\
 sweatband|izzadságpánt|SZVETBEND\n\
@@ -2459,5 +2517,6 @@ synthetic|műszálas, szintetikus|SZINSZETIK\n\
 syria|Szíria|SZIRIÖ\n\
 syringe|fecskendő|SZIRINDZS\n\
 syrup|szirup|SZIRÖP\n\
+system|rendszer|SZISZTEM\n\
 system administrator|rendszergazda|SZISZTÖM ÖDMINISZTRÉJTER\n\
 sziget festival|a Sziget Fesztivál|SZIGET FESZTIVÖL";

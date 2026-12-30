@@ -52,12 +52,43 @@ export function askResume(anchor, { where, go, again }) {
 }
 
 // ---------- a kezdőlap „Folytathatjuk?” kártyája ----------
-// az utoljára megnyitott képernyő (a js/sync.js jegyzi meg): { h, t, at, elsewhere: másik készüléken volt-e } vagy null
-const LAST = 'lp_hol';
-export function lastPlace() {
-    const p = readJson(LAST), here = readJson('lp_sync')?.dev;
-    if (!store.currentUser() || !p || !/^#\//.test(p.h) || Date.now() - p.at > 14 * 864e5) return null;
-    return { h: p.h, t: p.t, at: p.at, elsewhere: !!here && !!p.dev && p.dev !== here };
+// minden részből (nyelvtan, levélírás, szavak…) az utoljára megnyitott képernyő: { rész: { h: cím, t: felirat, at, dev: melyik készülék } }
+const RecentKey = () => 'lp_recent_' + store.currentUser()?.id;
+const PartOf = (h) => h.split(/[/?]/)[1];
+const RECENT_DAYS = 14;
+
+// a js/sync.js hívja, ha a diák tényleg elidőzött a képernyőn
+export function rememberScreen(place) { writeJson(RecentKey(), { ...readJson(RecentKey()), [PartOf(place.h)]: place }); }
+
+// a játék nem szoríthatja ki a tanulást: csak a félbehagyott tananyag után jön
+const GAMES = ['escape', 'blocks', 'letters', 'reels'];
+
+// ami még a részenkénti lista előtt maradt félbe: a nyelvtan és a levélírás a saját mentett haladásából derül ki
+function OlderScreens() {
+    const id = store.currentUser().id, sum = Load().sum;
+    const steps = Object.entries(readJson('lp_course_v1_' + id)?.steps || {});
+    const lesson = steps.findLast(([, s]) => !s.done && !s.test && (s.ls || Object.keys(s.st || {}).length))?.[0];
+    const letters = Object.entries(readJson('lp_letterkit_' + id) || {}).filter(([, n]) => n).map(([k]) => k);
+    const walk = letters.map(k => /^(?:done:|talk:level-)(\w+)/.exec(k)?.[1]).findLast(w => w && !['dontes', 'miert'].includes(w));
+    return {
+        ...(sum && { summary: { h: '#/summary', t: '', at: sum.at } }),
+        ...(lesson && { course: { h: '#/course/' + lesson, t: '', at: 0 } }),
+        ...(letters.length && { letterkit: { h: '#/letterkit' + (walk ? '/' + walk : ''), t: '', at: 0 } }),
+    };
 }
-// végzett vele, vagy nem kéri: ne ajánljuk fel újra
-export function placeFinished() { localStorage.removeItem(LAST); }
+
+// a félbehagyott részek: elöl a tananyag, azon belül a legutóbbi; elsewhere: másik készüléken járt ott
+export function recentScreens(max = 4) {
+    if (!store.currentUser()) return [];
+    const here = readJson('lp_sync')?.dev, IsGame = (p) => GAMES.includes(PartOf(p.h));
+    return Object.values({ ...OlderScreens(), ...readJson(RecentKey()) })
+        .filter(p => p.h && (!p.at || Date.now() - p.at < RECENT_DAYS * 864e5))
+        .sort((a, b) => IsGame(a) - IsGame(b) || b.at - a.at).slice(0, max)
+        .map(p => ({ ...p, elsewhere: !!here && !!p.dev && p.dev !== here }));
+}
+// végzett vele, vagy nem kéri: ne ajánljuk fel, amíg újra meg nem nyitja (az üres bejegyzés miatt a régi haladásból sem jön vissza)
+export function forgetScreen(h) {
+    const all = readJson(RecentKey()) || {};
+    all[PartOf(h)] = { at: Date.now() };
+    writeJson(RecentKey(), all);
+}
