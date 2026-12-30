@@ -4,6 +4,7 @@ import { logActivity } from '../activity.js';
 import { setAiContext } from '../ai.js';
 import { goBack } from '../back.js';
 import { lessonText, plain } from '../data/vocab/path/index.js';
+import { explain } from '../data/vocab/path/why/index.js';
 import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import * as store from '../store.js';
 import { goalState } from '../wordgoal.js';
@@ -25,6 +26,7 @@ export async function playToday(main) {
     main.innerHTML = '<div class="lp-page"><div class="text-muted p-4">Összeállítom a mai szavakat…</div></div>';
     const saved = savedPlace(PLACE, KEEP_DAYS);
     const old = saved && await unpackSession(saved);
+    if (old) await explain(old.words);
     const state = pathState(), pool = await allWords();
     if (location.hash !== path) return;     // közben ellépett
     main.innerHTML = '<div class="lp-page"></div>';
@@ -75,6 +77,8 @@ export async function playToday(main) {
                 words.push(...more);
                 if (more.length) return Round(more, false);
                 const due = dueForToday(state.pace).filter(d => !words.some(w => w.en === d.en));
+                await explain([...words, ...due]);
+                if (!el.isConnected) return;
                 run = { words, known, due, queue: await buildQueue(words, known, due), i: 0, missed: [] };
                 Show();
             };

@@ -1,5 +1,6 @@
 // A szótanulás útja (#/quick): öt szakasz az alapszavaktól a középfokig, mindegyik szó egyszer szerepel.
-// A vizsgaszavak (exam.js) magyarázattal és szöveggel jönnek, a többi szakasz a 3000 leggyakoribb szóból áll (../top/), szint és gyakoriság szerint.
+// A vizsgaszavak (exam.js) magyarázattal és szöveggel jönnek, a többi szakasz a 3000 leggyakoribb szóból áll (../top/), szint és gyakoriság szerint;
+// azok magyarázata külön, csak a kártyák előtt töltődik be (why/index.js).
 import { Blank } from '../../../views/vocab.js';
 import { bareWord } from '../meaning.js';
 import { COVER, loadStep } from '../top/index.js';
@@ -17,7 +18,7 @@ const SKIP = new Set(('damn lord grant republican democrat democratic senate sen
     + 'terrorist raid assault conservative liberal communist regime petition charter lease creek beast warrior vessel torture islam christian muslim jewish catholic '
     + 'indian holy bishop sexy idiot dumb bang hell screw gonna wanna gotta kinda dude bro ass shit fuck bitch gay racist slave devil bat sword knight pope naked breast van poker').split(' '));
 
-const cut = (sentence) => ({ text: sentence.replace(/\[[^\]]+\]/, '_____'), hit: /\[([^\]]+)\]/.exec(sentence)[1] });
+export const cut = (sentence) => ({ text: sentence.replace(/\[[^\]]+\]/, '_____'), hit: /\[([^\]]+)\]/.exec(sentence)[1] });
 export const plain = (text) => text.replace(/[[\]]/g, '');
 
 // "en|hu|miért|társai|mondat|magyarul|kiejtés"; frequent: ugyanez a szó a 3000 leggyakoribb között, onnan jön a témája, így a haladás közös
