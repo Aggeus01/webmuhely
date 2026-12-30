@@ -1,14 +1,10 @@
 // Amit a tanár az esszéről, cikkről, beszámolóról és történetről mond (a mezők: ../talk.js és ../source.js). A {…} részeket angolul mondja.
 export const GENRE_SAY = {
     nowadays: ['Ezzel a mondattal szinte bármilyen témát meg lehet nyitni: megmutatod, miért beszélünk most erről.', 'Az egyre több angolul több és több: {more and more}. Általában igaz, ezért egyszerű jelen.', 'Egy helyet cserélsz: mit csinálnak egyre többen.'],
-    depends: ['Mielőtt döntenél, jelzed, hogy nem mindenkinek ugyanaz a jó.', 'Az angol valamin függ: {it depends on}. Utána sima szórend jön: {what you need}.'],
-    hands: ['Itt mutatod meg egyszerre mindkét oldalt. Képzeld el, hogy mindkét kezedben van egy érv.', '{On the one hand}: egyrészt. {But on the other hand}: másrészt viszont. Mindkettő után egy egész mondat jön.', 'Két helyet cserélsz: mi szól mellette, és mi szól ellene.'],
     add: ['Van még egy dolgod ugyanarról. Ezt jelzed előre, hogy az olvasó tudja, nem új téma jön.', '{In addition}, utána vessző, és egy sima mondat.'],
     child: ['Itt jön a saját példád. Egy személyes emlék mindig hihetőbb, mint egy általános állítás.', 'Régen így volt, ma már nem: {I used to}, és utána a szótári alak.', 'Két helyet cserélsz: mikor volt, és mit csináltál.'],
-    asfar: ['Itt két dolgot mérsz össze, és megmondod, neked melyik számít jobban.', '{As far as I am concerned}: ami engem illet. Tanuld meg egyben!', 'Ha a kettő nem egyforma: {not as important as}. Az elsőnek azt írod, ami kevésbé fontos.'],
     imagine: ['Itt elképzelsz valamit, ami most nincs így. Ettől lesz a szövegedben feltételes mód.', 'Mivel csak elképzeled, egyet hátralépsz: az {if} után múlt idő, a másik felében {would}.', 'Két helyet cserélsz: mi lenne másképp, és te milyen lennél tőle.'],
     opinion: ['Itt mondod ki, mit gondolsz. E nélkül a szöveg befejezetlen.', '{In my opinion}: szerintem. Ha utána egy tevékenység áll, {ing} végződést kap, mert így lesz belőle dolog.', 'Két helyet cserélsz: miről beszélsz, és milyennek tartod.'],
-    reason: ['Az utolsó mondat visszaköt az érvekhez: ezért döntöttél így.', '{That is the reason why}: ez az oka, hogy. Utána egy sima mondat jön rólad.'],
     forget: ['Ezzel a mondattal rögtön felkelted a figyelmet: valami emlékezetes jön.', 'Két idő van benne. {I will never forget}: ezután sem felejtem el. A nap viszont már elmúlt, ezért utána sima múlt jön.', 'Csak azt cseréled, mi történt azon a napon.'],
     although: ['Itt valami nehéz volt, és mégis megtörtént. Ez a feszültség teszi érdekessé a szöveget.', 'Az {although} azt jelenti: bár. Már megmondja, hogy ellentét jön, ezért a másik felébe nem kell {but}.'],
     such: ['Megmondod, milyen volt, és rögtön azt is, mi lett belőle.', '{It was such a}: olyan volt. Aztán jön a dolog a jelzőjével, és a {that} után a következmény.'],
@@ -25,19 +21,6 @@ export const GENRE_SAY = {
 const OURS = 'Ezt ne keresd a feladatban, mi tesszük hozzá.';
 // miből lett a cím és a sorok
 export const GENRE_SOURCE = {
-    essay: {
-        hello: 'A feladatban ez áll: {Write an essay}. Utána ott a kérdés is, abból lesz a cím.',
-        nowadays: 'A feladat első mondata: {More and more people move to the city}. Ezt szinte szó szerint átveszed.',
-        depends: `${OURS} Bármelyik esszébe jó, mert jelzi, hogy két oldal jön.`,
-        hands: 'A feladatban: {There are more jobs there}. Ez szól mellette. A következő mondatban ott van, mi szól ellene.',
-        add: 'A feladatban: {the air is not clean}. Ez a második érv ellene, külön mondatot kap.',
-        child: 'A feladatban: {You lived in a village as a child}. Neked volt ilyen, ezért {you} helyett {I}.',
-        told: `${OURS} Így egy szenvedő is lesz az esszében.`,
-        asfar: 'A feladatban: {You think health is more important than money}. Megfordítod: a pénz nem olyan fontos, mint az egészség.',
-        imagine: `${OURS} Így egy 2-es if is lesz az esszében.`,
-        opinion: 'A feladat vége: {Say which place you would choose}. Döntened kell, ez nem maradhat ki.',
-        reason: `${OURS} Ez zárja le az esszét.`,
-    },
     article: {
         hello: 'A feladatban ez áll: {A magazine is looking for articles about free time}. Ebből tudod, hogy cikk kell, és azt is, miről.',
         nowadays: 'A feladatban: {Many people feel tired all the time}. Ez az olvasó gondja, ezzel nyitsz.',
@@ -78,14 +61,14 @@ export const GENRE_SOURCE = {
     },
 };
 export const GENRE_DECIDE = {
-    essay: [[0, 'Van egy kérdés, és két oldala van.'], [7, 'Érvelned kell, és a végén dönteni.'], 'Egy kérdés, két oldal, és a végén a te véleményed. Ez esszé.'],
+    essay: [[1, 'Van egy kérdés, és két oldala van.'], [6, 'Érvelned kell, és a végén dönteni.'], 'Egy kérdés, két oldal, és a végén a te véleményed. Ez esszé.'],
     article: [[0, 'Egy újság írást keres az olvasóinak.'], [6, 'Kedvet csinálsz hozzá, és tanácsot adsz.'], 'Sok embernek írsz, akik nem ismernek, és fel kell keltened a figyelmüket. Ez cikk.'],
     report: [[2, 'Megnéztél egy helyet, és láttál jót is, rosszat is.'], [6, 'Leírod, és megmondod, min változtassanak.'], 'Mások a te leírásod alapján döntenek. Ez beszámoló.'],
     story: [[0, 'Lekésted az utolsó buszt, és ezzel elindult valami.'], [6, 'Elmeséled, mi lett belőle.'], 'Van eleje, van benne baj, és van vége. Ez történet.'],
 };
 // [mi a sorrend, [mi változik, ha más a téma]]
 export const GENRE_ABOUT = {
-    essay: ['A sorrend mindig ugyanaz: miért beszélünk erről, a két oldal, a saját példád, és a végén a döntésed. Négy bekezdés, mindegyiknek egy dolga van.',
+    essay: ['A sorrend mindig ugyanaz: miért beszélünk erről, a két oldal, a saját tapasztalatod, min múlik nálad, és a végén a döntésed. Öt bekezdés, mindegyiknek egy dolga van.',
         ['Város helyett most az online tanulás a kérdés. Más a két érv, más a saját példa, és más a döntés.', 'A mondatok eleje viszont meg sem mozdult.']],
     article: ['A sorrend: az olvasó gondja, amit ajánlasz rá, a saját élményed, a tanácsok, és kinek ajánlod. Így az olvasó végig úgy érzi, hogy hozzá beszélsz.',
         ['Túrázás helyett most a főzésről írsz. Más a gond, más az élmény, és más a tanács.', 'A tevékenység neve ugyanúgy {ing} végű: {hiking} helyett {cooking}.']],

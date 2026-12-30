@@ -50,7 +50,7 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
         if (step.pairs) { paper.innerHTML = pairsHtml(step.pairs, step.heads, at); OnPhone(paper.innerHTML); return; }
         // a fontos szavak ott látszanak, ahol már megkerestük őket
         const found = step.hunt && mode ? step.at.slice(0, part + 1) : step.before && !step.hunt ? (on.length ? on : []) : true;
-        const source = step.task ? sourceHtml(step.task, { on, marked: found }) : '';
+        const source = step.task ? sourceHtml(step.task, { on, marked: found, done: step.done }) : '';
         if (step.spine || step.facts) {
             const upTo = mode && part >= 0 ? part : 4;
             paper.innerHTML = source + spineHtml(step.facts ? { answers: step.facts.slice(0, upTo + 1), now: mode ? upTo : null } : { now: step.spine[part] ?? null, notes: true });
@@ -68,6 +68,13 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
             + (row >= 0 && built !== '' ? `<p class="lk-model" lang="en">${swapHtml(rowsOf(shown, lines)[row][1])}</p>` : ''));
     };
 
+    // gépen a feladat a lap tetején marad: ha a sor alá- vagy kicsúszna, odagörget
+    const Reach = () => {
+        const row = paper.querySelector('.lk-now')?.getBoundingClientRect(), task = paper.querySelector('.lk-source')?.getBoundingClientRect();
+        if (!row?.height || !task || innerWidth < 900) return;
+        if (row.top < task.bottom + 8) scrollBy(0, row.top - task.bottom - 8); else if (row.bottom > innerHeight - 24) scrollBy(0, row.bottom - innerHeight + 24);
+    };
+
     const Go = async (to, how) => {
         const my = ++run, step = steps[to];
         k = to; mode = how; part = -1;
@@ -78,6 +85,7 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
         teacher.aim(step.row === undefined ? null : { x: REST - 95, y: 90 + 90 * step.row / (type.lines.length + 1), mode: 'point' });
         const top = $('.lk-say').getBoundingClientRect().top;
         if (my > 1 && (top < 60 || top > innerHeight * 0.7)) $('.lk-stage').scrollIntoView({ block: 'start' });     // telefonon a lépés eleje legyen látható
+        Reach();
         await speaker.play(k, k, !!mode);
         if (my !== run || !mode || !document.contains(box)) return;
         if (mode === 'all' && k < steps.length - 1) { Go(k + 1, 'all'); return; }
