@@ -42,7 +42,7 @@ public class Emlekezteto extends BroadcastReceiver {
         idozit(c);
     }
 
-    /** Személyes üzenetek naponként: {"éééé-hh-nn": [cím, szöveg, "quick"?]}; a "quick" koppintásra az 5 perces kört indítja. */
+    /** Személyes üzenetek naponként: {"éééé-hh-nn": [cím, szöveg, "quick" | "words"?]}; koppintásra a "quick" az 5 perces kört, a "words" a mai szavakat indítja. */
     static void uzenetek(Context c, String json) { tar(c).edit().putString("uzenetek", json).apply(); }
 
     static void idozit(Context c) {
@@ -78,7 +78,7 @@ public class Emlekezteto extends BroadcastReceiver {
         if (mai != null && mai.length() >= 2) { cim = mai.optString(0, cim); szoveg = mai.optString(1, szoveg); }
         nm.notify(1, b.setSmallIcon(R.drawable.ic_notification_icon).setColor(0xFF96102A)
                 .setContentTitle(cim).setContentText(szoveg).setStyle(new Notification.BigTextStyle().bigText(szoveg)).setAutoCancel(true)
-                .setContentIntent(nyit(c, 2, mai != null && "quick".equals(mai.optString(2)) ? "/quick/5" : "/")).addAction(new Notification.Action.Builder(null, c.getString(R.string.emlek_rovid), nyit(c, 3, "/quick/5")).build())
+                .setContentIntent(nyit(c, 2, mai == null ? "/" : "quick".equals(mai.optString(2)) ? "/quick/5" : "words".equals(mai.optString(2)) ? "/quick/3" : "/")).addAction(new Notification.Action.Builder(null, c.getString(R.string.emlek_rovid), nyit(c, 3, "/quick/5")).build())
                 .build());
     }
 }

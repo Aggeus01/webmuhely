@@ -8,6 +8,7 @@ import { LEVEL_NAMES } from '../data/content.js';
 import { todayHtml, loadPlanCtx, nowCardHtml, quickCardHtml } from './today.js';
 import { renderReminderOffer } from '../reminder.js';
 import { needsStart, activeGoal } from '../goal.js';
+import { bindGoalAsk, goalAskHtml } from './goalask.js';
 import { featureOfPath, featureOn, menuModel } from '../features.js';
 import { DAILY_GOAL, streakInfo } from '../activity.js';
 import { cupHome } from '../cup.js';
@@ -134,6 +135,7 @@ export async function viewHome(main) {
 
     main.innerHTML = MyHero(user, days, ctx.course, levelHistory(user, ctx.progress, results), { reportOn: on('report'), testOn: on('placement') }) + `<div class="lp-page">
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs.</div></div>` : ''}
+        ${goalAskHtml()}
         ${resumeCardHtml(on)}
         <div class="lp-now-row">${nowCardHtml(ctx)}${methodOfferHtml()}</div>
         ${on('quick') ? quickCardHtml(on('vocab')) : ''}
@@ -152,6 +154,7 @@ export async function viewHome(main) {
         b.parentElement.remove();
         if (!card.querySelector('.lp-resume-part')) card.remove();
     });
+    bindGoalAsk(main);
     methodOfferStart();
     if (on('cup')) cupHome(document.getElementById('lp_cup_home'), !fresh);
     renderReminderOffer(document.getElementById('lp_remind')).catch(e => console.error(e));

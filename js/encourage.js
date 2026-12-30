@@ -1,6 +1,6 @@
 // Biztato, szemelyes ertesitesek szovege: mit csinalt meg a diak, mi van hatra, es hany % kell meg az alap- vagy kozepfokig.
 // Az oldal elore megirja a kovetkezo honap uzeneteit (naponta egyet), mert ertesiteskor mar nincs nyitva:
-//   lp_biztato = { uid, days: { 'EEEE-HH-NN': [cim, szoveg, 'quick'?] } }   ('quick': koppintasra az 5 perces kor indul)
+//   lp_biztato = { uid, days: { 'EEEE-HH-NN': [cim, szoveg, 'quick' | 'words'?] } }   (koppintasra az 5 perces kor vagy a mai szavak indulnak)
 // Ezt a js/sync.js felviszi a user_state tablaba, onnan kuldi a szerver (supabase/functions/emlekezteto);
 // az onallo app a sajat peldanyat adja at a telefonnak (mobil/www/csere/reminder.js).
 import * as store from './store.js';
@@ -13,6 +13,7 @@ import { stepById } from './data/course.js';
 import { LEVELS } from './data/content.js';
 import { GivenName } from './views/home.js';
 import { syncPush } from './sync.js';
+import { paceOn, pathProgress, pathState } from './wordpath.js';
 import { nextRound, comebackIdeas, refreshIdeas } from './comeback.js';
 
 export const KEY = 'lp_biztato';
@@ -72,10 +73,18 @@ function PathText({ pct, done, all, to }) {
     return done ? `${Upper(to)} ${all} leckéből ${done} már megvan.` : '';
 }
 
-// aki par napja nem jart itt: ket nap 5 perces javaslat, a harmadikon az, hol tart
+// a napi szavak: hany szo jut arra a napra; aki napok ota kihagyja, annak kevesebb (js/wordpath.js, paceOn)
+function WordsFor(num, { state, next }) {
+    if (!next.length) return null;
+    const n = paceOn(state, DayOf(num)), list = next.slice(0, Math.min(n, 4)).join(', ');
+    if (n < state.n) return [`ma elég ${n} szó is`, `Kicsi lépés, de előre visz: ${list}. Pár perc, és megvan.`, 'words'];
+    return [`${n} új szó vár rád mára`, `Mondatokban, magyarázattal: ${list}.`, 'words'];
+}
+
+// aki par napja nem jart itt: az elso nap kevesebb szo, a masodik 5 perces javaslat, a harmadikon az, hol tart
 function IdeaFor(away, ideas) {
-    if (away < 0 || away % 3 === 2 || !ideas.length) return null;
-    return [...ideas[(away - Math.floor(away / 3)) % ideas.length], 'quick'];
+    if (away % 3 !== 1 || !ideas.length) return null;
+    return [...ideas[Math.floor(away / 3) % ideas.length], 'quick'];
 }
 
 // aki meg nem tanult: felvaltva 5 perces javaslat es biztatas a kezdesre
@@ -92,7 +101,7 @@ function TodoText(due, next) {
 
 // egy nap uzenete: a cim naprol napra mas, a szoveg azt mondja el, mi van meg, es mi jon
 // before: az elozo napi cim, hogy ne ismetlodjon egymas utan
-function MessageFor(num, { last, next, path, dueAt, learned, ideas, examNum, examApprox }, before) {
+function MessageFor(num, { last, next, path, dueAt, learned, ideas, words, examNum, examApprox }, before) {
     const left = examNum == null ? null : examNum - num;        // ennyi nap a vizsgaig
     if (left === 0) return ['ma van a vizsgád!', 'Sok sikert! Egy gyors bemelegítés még belefér.'];
 
@@ -103,6 +112,9 @@ function MessageFor(num, { last, next, path, dueAt, learned, ideas, examNum, exa
     const exam = left > 0 && left <= EXAM_NEAR ? [`${examApprox ? 'kb.' : 'még'} ${left} nap a vizsgáig`, Sentences(did, way || todo)] : null;
     if (exam && left <= EXAM_SOON) return exam;
     if (!last) return exam || FirstFor(num, ideas, todo);
+    // a napi szavak: tanulas utan minden masodik nap, kihagyas utan minden harmadik
+    const wordsToday = words && (gap < AWAY ? num % 2 === 0 : (gap - AWAY) % 3 === 0) && WordsFor(num, words);
+    if (wordsToday && wordsToday[0] !== before) return wordsToday;
     const idea = IdeaFor(gap - AWAY, ideas);
     if (idea) return idea;
 
@@ -119,7 +131,7 @@ function MessageFor(num, { last, next, path, dueAt, learned, ideas, examNum, exa
 }
 
 // a kovetkezo honap uzenetei naponkent
-function BuildMessages(user, data) {
+export function BuildMessages(user, data) {
     const goal = activeGoal(user), exam = goal?.plans && daysLeft(goal) >= 0 && goal.date;
     const today = Num(store.localDay());
     const state = {
@@ -127,7 +139,7 @@ function BuildMessages(user, data) {
         path: data.courseOn && !user.only_assigned ? Path(user, data.course) : null,
         dueAt: data.gloss.map(g => g.due_at ? Date.parse(g.due_at) : 0),
         learned: data.gloss.filter(g => (g.box || 0) >= LEARNED_BOX).length,
-        ideas: data.ideas, examNum: exam ? Num(exam) : null, examApprox: !!goal?.approx,
+        ideas: data.ideas, words: data.words, examNum: exam ? Num(exam) : null, examApprox: !!goal?.approx,
     };
     const name = GivenName(user);
     const messages = {};
@@ -151,9 +163,11 @@ async function Save() {
     const { app, mine } = store.settingsNow();
     const course = Object.fromEntries(courseRows.map(r => [r.id, r.score]));
     const round = await nextRound().catch(() => null);
+    const words = featureOn('quick', user, app, mine) && featureOn('vocab', user, app, mine)
+        ? await pathProgress().then(({ ahead }) => ({ state: pathState(), next: ahead.slice(0, 4).map(w => w.en) })).catch(() => null) : null;
     const Store = () => {
         const ideas = comebackIdeas(round, user.level);
-        const messages = BuildMessages(user, { days, gloss, assignments, progress, courseRows, course, ideas, courseOn: featureOn('course', user, app, mine) });
+        const messages = BuildMessages(user, { days, gloss, assignments, progress, courseRows, course, ideas, words, courseOn: featureOn('course', user, app, mine) });
         localStorage.setItem(KEY, JSON.stringify({ uid: user.id, days: messages }));
         document.dispatchEvent(new CustomEvent('lp:biztato'));
         return syncPush();
@@ -162,12 +176,12 @@ async function Save() {
     if (await refreshIdeas(round)) await Store();
 }
 
-// a mai ertesites az 5 perces kort ajanlotta-e
-export function todayIsQuick() {
+// hova vigyen a mai ertesites: az 5 perces korre, a mai szavakra, vagy sehova kulon ('')
+export function todayOffer() {
     try {
         const saved = JSON.parse(localStorage.getItem(KEY));
-        return saved.uid === store.currentUser().id && saved.days[store.localDay()][2] === 'quick';
-    } catch (e) { return false; }
+        return saved.uid === store.currentUser().id && { quick: '#/quick/5', words: '#/quick/3' }[saved.days[store.localDay()][2]] || '';
+    } catch (e) { return ''; }
 }
 
 let timer = 0;
