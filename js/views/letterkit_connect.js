@@ -70,7 +70,7 @@ export function mountConnect(box) {
 // ---------- a végigvezetés lépése: a saját levele, kötőszó nélkül és kötőszóval ----------
 export function linkStep({ box, paper, walk, type, done }) {
     const links = Object.entries(LETTER_LINKS[walk.id]), tone = type.who === 'friend' ? 'friend' : 'formal', placeId = `lk:${walk.id}:link`;
-    let k = savedPlace(placeId) || 0;
+    let k = Math.min(savedPlace(placeId) || 0, links.length - 1);
     const row = (id) => type.lines.findIndex(l => l[0] === id);
     const Paper = (now) => { paper.innerHTML = paperHtml(type, linkedLines(walk.id, type.lines, k), { now }); };
     const Ask = () => {

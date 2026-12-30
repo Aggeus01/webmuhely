@@ -9,6 +9,7 @@ import { buildOf } from '../data/letterkit/slips.js';
 import { letterRange, rubricOf } from '../data/rubrics.js';
 import { paperHtml, letterWords, swapHtml } from './letterkit_paper.js';
 import { mountWriter, ROUNDS } from './letterkit_write.js';
+import { sourceHtml } from './letterkit_source.js';
 import { mountLetterTalk } from './letterkit_talk.js';
 import { openEssay } from './essay.js';
 import { moduleById } from '../modules.js';
@@ -27,14 +28,36 @@ export const talkStep = ({ box, paper, walk, type, done }) => mountLetterTalk({ 
 // ---------- 2. mit szedek ki a feladatból ----------
 export function findStep({ box, paper, walk, done }) {
     const placeId = `lk:${walk.id}:find`;
-    let k = savedPlace(placeId) || 0;
+    let k = Math.min(savedPlace(placeId) || 0, walk.clues.length - 1);
     const found = walk.clues.slice(0, k).map(c => c[1]);
     const Facts = () => { paper.innerHTML = `<section class="lk-facts"><h2>Amit megtudtam</h2>${walk.clues.map((c, i) => (i < found.length ? `<div><b>${esc(c[2])}</b><span>${esc(c[3])}</span><em lang="en">${esc(c[4])}</em></div>` : '<div class="lk-empty"></div>')).join('')}</section>`; };
+    const After = (why) => {
+        const status = box.querySelector('[role=status]');
+        found.push(walk.clues[k][1]); Facts();
+        if (k + 1 < walk.clues.length) keepPlace(placeId, k + 1); else dropPlace(placeId);
+        status.innerHTML = `<p class="lk-yes">${esc(why)}</p><button type="button" class="btn btn-lp lk-next">${k + 1 < walk.clues.length ? 'Következő kérdés' : 'Összerakom'}</button>`;
+        const next = status.querySelector('button');
+        next.focus({ preventScroll: true });
+        next.onclick = (ev) => { ev.stopPropagation(); if (++k < walk.clues.length) Ask(); else { box.onclick = null; done(); } };
+    };
+    // egy szempont: mit kér, és mivel felelek rá
+    const AskPoint = ([good, at, name, , , , wrong]) => {
+        const options = shuffle([[good, ''], ...wrong]);
+        box.innerHTML = `${sourceHtml(walk.task, { on: [at], done: found })}<h2>${esc(name)}: mit kér tőled?</h2><div class="lk-pick">${options.map((o, i) => `<button type="button" data-o="${i}">${esc(o[0])}</button>`).join('')}</div><div role="status"></div>`;
+    };
     const Ask = () => {
+        if (walk.clues[k][6]) { AskPoint(walk.clues[k]); return; }
         box.innerHTML = `<h2>${esc(walk.clues[k][0])}</h2><p class="lk-lead">Koppints arra a mondatra, amelyik megmondja!</p>
-            <div class="lk-task" lang="en">${walk.task.map((s, i) => `<button type="button" data-s="${i}" class="${found.includes(i) ? 'used' : ''}">${found.includes(i) ? swapHtml(s) : esc(plain(s))}</button>`).join(' ')}</div><div role="status"></div>`;
+            <div class="lk-task" lang="en">${walk.task.map((s, i) => `${s.startsWith('– ') ? '<br>' : ''}<button type="button" data-s="${i}" class="${found.includes(i) ? 'used' : ''}">${found.includes(i) ? swapHtml(s) : esc(plain(s))}</button>`).join(' ')}</div><div role="status"></div>`;
     };
     box.onclick = (e) => {
+        const o = e.target.closest('[data-o]');
+        if (o && !box.querySelector('.lk-next')) {
+            const [, , , , , why, wrong] = walk.clues[k], reason = wrong.find(w => w[0] === o.textContent)?.[1];
+            o.classList.add(reason ? 'bad' : 'good');
+            if (reason) { o.disabled = true; box.querySelector('[role=status]').innerHTML = `<p class="lk-no">${esc(reason)}</p>`; } else After(why);
+            return;
+        }
         const b = e.target.closest('[data-s]');
         if (!b || box.querySelector('.lk-next')) return;
         const [, right, , , , why] = walk.clues[k], picked = Number(b.dataset.s), status = box.querySelector('[role=status]');
@@ -46,12 +69,7 @@ export function findStep({ box, paper, walk, done }) {
         }
         box.querySelectorAll('.bad').forEach(x => x.classList.remove('bad'));
         b.classList.add('good'); b.innerHTML = swapHtml(walk.task[right]);
-        found.push(right); Facts();
-        if (k + 1 < walk.clues.length) keepPlace(placeId, k + 1); else dropPlace(placeId);
-        status.innerHTML = `<p class="lk-yes">${esc(why)}</p><button type="button" class="btn btn-lp lk-next">${k + 1 < walk.clues.length ? 'Következő kérdés' : 'Összerakom'}</button>`;
-        const next = status.querySelector('button');
-        next.focus({ preventScroll: true });
-        next.onclick = (ev) => { ev.stopPropagation(); if (++k < walk.clues.length) Ask(); else { box.onclick = null; done(); } };
+        After(why);
     };
     Facts(); Ask();
     if (k) askResume(box.firstElementChild, { where: `${k + 1}. kérdés, összesen ${walk.clues.length}`, again: () => { dropPlace(placeId); findStep({ box, paper, walk, done }); } });
@@ -60,7 +78,7 @@ export function findStep({ box, paper, walk, done }) {
 // ---------- 3. összerakom, mondatonként ----------
 export function buildStep({ box, paper, type, done }) {
     const who = WHO[type.who], build = buildOf(type), rows = rowsOf(type), placeId = `lk:${type.id}:build`;
-    let k = savedPlace(placeId) || 0;
+    let k = Math.min(savedPlace(placeId) || 0, rows.length - 1);
     const Paper = (shown) => { paper.innerHTML = paperHtml(type, type.lines, { shown, tagOf }); };
     const Ask = () => {
         const [question, wrong] = build[k], good = plain(rows[k][1]);
