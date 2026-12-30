@@ -63,7 +63,8 @@ export function viewGram(main, topicArg) {
         const res = document.getElementById('lp_gram_res');
         if (!r.total) { res.innerHTML = '<div class="lp-tip">Előbb oldj meg legalább egy feladatot.</div>'; return; }
         wrong = [...box.querySelectorAll('.lp-ex.bad')].map(x => Number(x.dataset.i));
-        if (!checked) {
+        const first = !checked;     // ujraellenorzeskor ugyanazok a hibak nem szamitanak megint
+        if (first) {
             const all = Stats(); const s = all[topic] || { n: 0, ok: 0 };
             s.n += r.total; s.ok += r.ok; all[topic] = s;
             localStorage.setItem(STATS_KEY, JSON.stringify(all));
@@ -74,7 +75,7 @@ export function viewGram(main, topicArg) {
         ShowStat();
         res.innerHTML = `<div class="lp-tip"><b>${r.ok} / ${r.total}</b> helyes (${r.score}%). ${r.score === 100 ? 'Szuper! 🎉' : 'A hibák a „Hibáim” közé kerültek.'}
             <button class="btn btn-sm btn-ink ms-2" id="lp_gram_next">Újabb 10</button></div>
-            ${help.offer(...Array(r.ok).fill(true), ...Array(r.total - r.ok).fill(false)) || (wrong.length ? `<div class="mt-2">${help.button}</div>` : '')}`;
+            ${(first && help.offer(...Array(r.ok).fill(true), ...Array(r.total - r.ok).fill(false))) || (wrong.length ? `<div class="mt-2">${help.button}</div>` : '')}`;
         document.getElementById('lp_gram_next').addEventListener('click', () => { New(); main.scrollIntoView({ behavior: 'smooth' }); });
     });
     watchAnswers(box, (answers) => { if (!checked) keepPlace(placeId, { exs, answers }); });
