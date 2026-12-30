@@ -9,17 +9,18 @@ import { FUTURE, futureLine } from '../data/gramsum_future.js';
 import { basicsOf } from '../data/gramsum_basics.js';
 import { careOf } from '../data/gramsum_care.js';
 import { MOVES } from '../data/gramsum_moves.js';
+import { timeMark } from '../timecolors.js';
 import { THREE_SIZE, threeFrame, threeRow } from '../threeart.js';
 
 const TIMES = [['past', 'mögöttem'], ['pres', 'nálam'], ['will', 'előttem']];
 const VIEWS = [['simple', 'cook', 'megtörténik'], ['cont', 'cooking', 'éppen folyik'], ['perf', 'cooked', 'kész'], ['pc', 'been cooking', 'egy ideje tart']];
-const Dial = (title, buttons) => `<div class="gs-dial" role="group" aria-label="${title}"><b>${title}</b><div style="--n:${buttons.length}">${buttons.map(([key, word, note, on]) =>
-    `<button type="button" data-key="${key}" aria-pressed="${on}"><span lang="en">${esc(word)}</span><small>${note}</small></button>`).join('')}</div></div>`;
+const Dial = (title, buttons) => `<div class="gs-dial" role="group" aria-label="${title}"><b>${title}</b><div style="--n:${buttons.length}">${buttons.map(([key, word, note, on, time]) =>
+    `<button type="button" data-key="${key}"${timeMark(time)} aria-pressed="${on}"><span lang="en">${esc(word)}</span><small>${note}</small></button>`).join('')}</div></div>`;
 export function dialsHtml(tb, key) {
     const [row, time] = key.split('-'), cells = tb.rows.find(r => r.id === row).cells;
     const Changing = (c) => c.parts.filter(p => p.col !== 'W' && p.col !== 'R' && (row === 'simple' || p.col !== 'V')).map(p => p.x).join(' ');
-    return Dial('1. csere: mikor?', TIMES.map(([t, note]) => [`${row}-${t}`, Changing(cells[t]), note, t === time]))
-        + Dial('2. csere: hogyan?', VIEWS.map(([v, word, note]) => [`${v}-${time}`, word, note, v === row]));
+    return Dial('1. csere: mikor?', TIMES.map(([t, note]) => [`${row}-${t}`, Changing(cells[t]), note, t === time, t]))
+        + Dial('2. csere: hogyan?', VIEWS.map(([v, word, note]) => [`${v}-${time}`, word, note, v === row, time]));
 }
 
 // a rajz csak ott latszik, ahol nincs nagy tabla (ott a tanar rajzolja fel)
