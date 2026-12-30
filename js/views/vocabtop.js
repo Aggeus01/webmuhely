@@ -46,6 +46,7 @@ export async function viewTopWords(main) {
         <a href="#/vocab" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Minden téma</a>
         <h1 class="lp-section-title mt-2">A legfontosabb szavak</h1>
         <p class="vt-lead">Nem kell mind a ${num(Math.floor(vocabTotal() / 1000) * 1000)} szót megtanulnod. Ezt a ${num(PACKS * PACK)} szót tanuld meg, felülről lefelé: a hétköznapi angol szövegek nagyjából ${COVER.at(-1)}%-át ezek adják. A többi ráér, abból elég annyi, amennyi érdekel.</p>
+        <p><a href="#/quick">Vezess végig a fontos szavakon, napi pár szóval</a></p>
         <div class="vt-steps" role="group" aria-label="Lépcső">${COVER.map((percent, i) => `<button type="button" data-step="${i}">
             <b>${STEP_NAMES[i]}</b><span>${num(i * STEP + 1)}–${num((i + 1) * STEP)}. szó</span><small>eddig a szövegek ${percent}%-a</small></button>`).join('')}</div>
         <div id="vt_step"></div>

@@ -1,10 +1,13 @@
-// A diak celja: melyik vizsgara, milyen szinten es mikorra keszul (az "Első lépések" 3 kerdesebol, #/start).
+// A diak celja: miert tanul, melyik vizsgara, milyen szinten es mikorra keszul (az "Első lépések" kerdeseibol, #/start).
 // goal = { family: 'ECL' | null, plans: true | false, level: 'B2', date: 'EEEE-HH-NN' | null, approx, test, skipped, set_at }
+//   why: 'talk' (tarsalgas) | 'travel' | 'work' | 'exam', a regi valaszokban nincs; job, job_name: munkahoz a szakma (js/data/vocab/path/jobs.js)
+//   auto: a vizsga szintjet mi javasoltuk, uj szintfelmeres utan igazodik; why_asked: egyszer mar megkerdeztuk a celjat
 //   plans: vizsgazni szeretne (family lehet ures, ha meg nem dontott); test: elobb szintfelmerot ker
 import * as store from './store.js';
 import { LEVELS } from './data/content.js';
 import { EXAMS, PRACTICE } from './data/exams.js';
 import { STEPS } from './data/course.js';
+import { jobById } from './data/vocab/path/jobs.js';
 
 const DAY = 86400000;
 export const DayNumber = () => Math.floor(new Date(store.localDay() + 'T12:00:00').getTime() / DAY);
@@ -14,6 +17,13 @@ export function activeGoal(user) { const g = user && user.goal; return g && !g.s
 
 // uj diak: meg nem valaszolt a kerdesekre (es nem is hagyta ki), es meg semmit nem csinalt
 export function needsStart(user, progress) { return !!user && user.role === 'student' && !user.goal && !progress.length; }
+
+// aki meg a „Mi a célod?” kerdes elott valaszolt: egyszer nala is rakerdezunk (js/views/goalask.js)
+export function needsWhy(user) { const g = activeGoal(user); return !!g && user.role === 'student' && !g.why && !g.why_asked; }
+
+// melyik vizsgat javasoljuk annak, aki nem tudja, milyen szintut szeretne: a sajat szintje folotti elsot
+export const suggestExam = (level) => ({ A1: 'B1', A2: 'B1', B1: 'B2', B2: 'B2' }[level] || 'C1');
+export const jobName = (goal) => goal.job_name || jobById(goal.job).name;
 
 export function daysLeft(goal) {
     if (!goal || !goal.date) return null;
@@ -30,7 +40,7 @@ export function leftText(goal) {
 }
 
 export function goalText(goal) {
-    if (!goal.plans) return 'Tanulás vizsga nélkül';
+    if (!goal.plans) return { talk: 'Társalgás angolul', travel: 'Angol utazáshoz', work: goal.why === 'work' && `Angol a munkámhoz: ${jobName(goal)}` }[goal.why] || 'Tanulás vizsga nélkül';
     return goal.family ? `${goal.family} ${goal.level}` : `${goal.level} szintű nyelvvizsga`;
 }
 

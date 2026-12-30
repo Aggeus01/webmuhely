@@ -5,6 +5,7 @@
 import * as store from './store.js';
 import { esc, levelBadge } from './ui.js';
 import { STEPS, stepById } from './data/course.js';
+import { activeGoal, suggestExam } from './goal.js';
 import { nextBasics } from './data/basics.js';
 import { readJson, writeJson } from './util.js';
 
@@ -14,8 +15,11 @@ const KEEP = 8;
 export const placements = (user) => user?.placement || [];
 export const lastPlacement = (user) => placements(user)[0] || null;
 // a korabbiakbol csak az eredmeny kell; az elso mindig megmarad, ahhoz merjuk a haladast
-export const addPlacement = (user, rec) => {
+export const addPlacement = async (user, rec) => {
     const older = placements(user).map(({ level, date, points }) => ({ level, date, points }));
+    // aki rank bizta a vizsga szintjet, annak a celja is az uj eredmenyhez igazodik
+    const goal = activeGoal(user);
+    if (goal?.auto) await store.goalSave({ ...goal, level: suggestExam(rec.level) });
     return store.placementSave([rec, ...(older.length < KEEP ? older : [...older.slice(0, KEEP - 2), older.at(-1)])]);
 };
 // a valasztott ut (path) a legutobbi eredmenyhez

@@ -1,4 +1,4 @@
-// Egy rovid (3, 5 vagy 10 perces) kor osszeallitasa: mely szavak, melyik nyelvtani falat es milyen kerdesek jonnek. A kepernyok: js/views/quick.js.
+// Egy rovid (5 vagy 10 perces) kor osszeallitasa: mely szavak, melyik nyelvtani falat es milyen kerdesek jonnek. A kepernyok: js/views/quick.js.
 // Falat = a reszletes lecke (data/lessons) egy darabja: egy-ket rovid magyarazat es a hozza tartozo kerdes, utana par uj feladat ugyanarrol.
 // Az allapot (hol tart a falatokban, melyik szotema jon) a keszuleken van, es a js/sync.js viszi at a masikra.
 import * as store from './store.js';
@@ -6,7 +6,7 @@ import { lessonOf } from './data/lessons/index.js';
 import { STEPS, stepById } from './data/course.js';
 import { makeOne, exKind } from './data/gramgen.js';
 import { VOCAB_TOPICS, loadTopic } from './data/vocab/index.js';
-import { loadStep } from './data/vocab/top/index.js';
+import { pathProgress, pathState } from './wordpath.js';
 import { sharesMeaning } from './data/vocab/meaning.js';
 import { nextCourseStep } from './goal.js';
 import { placementStart } from './placement.js';
@@ -15,9 +15,8 @@ import { DueWords, SrsOf, Blank } from './views/vocab.js';
 import { readJson, shuffle, writeJson } from './util.js';
 
 // mennyi fer bele: fresh = uj szo, due = ismetles, parts = nyelvtani falat, tasks = uj feladat falatonkent
-// a 3 perces korben csak szo van (parts: 0)
+// a #/quick/3 a mai szavak (views/dailywords.js), az nem innen jon
 export const SIZES = {
-    3: { fresh: 5, due: 3, parts: 0, tasks: 0, points: 6 },
     5: { fresh: 5, due: 3, parts: 1, tasks: 4, points: 10 },
     10: { fresh: 8, due: 5, parts: 2, tasks: 5, points: 20 },
 };
@@ -81,22 +80,22 @@ export function partDone({ step, no }, passed) {
 
 // ---------- szavak ----------
 const TopicsAt = (level) => VOCAB_TOPICS.filter(t => (t.counts[level] || 0) >= 5);
-const TOP = { id: 'top', name: 'A legfontosabb szavak', emoji: '⭐' };
+const TOP = { id: 'top', name: 'Szavak a középfokig', emoji: '⭐' };
 // a masik tema gomb: a legfontosabb szavakrol a temakra valt, utana temarol temara
 export function nextTopic() { const state = Load(); if (state.byTopic) state.topic++; else state.byTopic = true; Save(state); }
 export function backToTop() { Save({ ...Load(), byTopic: false }); }
 
-// uj szavak a 3000 leggyakoribbbol, a diak szintjen, gyakorisagi sorrendben; null, ha ezek mar elfogytak
-async function FreshTopWords(level, n, own) {
-    const all = (await Promise.all([0, 1, 2].map(loadStep))).flat().filter(w => w.level === level);
-    const words = all.filter(w => !SrsOf(w) && !own.has(w.en.toLowerCase())).slice(0, n);
-    return words.length === n ? { topic: TOP, words, all } : null;
+// a mai uj szavak a kozepfokig vezeto utrol (js/wordpath.js), legfeljebb n, es nem tobb, mint ami mara hatravan (ha mar megvolt, akkor is jon par); null, ha elfogytak
+async function FreshPathWords(n, own) {
+    const { todo, pace } = pathState(), { ahead } = await pathProgress();
+    const words = ahead.filter(w => !own.has(w.en.toLowerCase())).slice(0, Math.min(n, todo || Math.min(pace, 3)));
+    return words.length ? { topic: TOP, words, all: ahead.slice(0, 300) } : null;
 }
 
-// uj szavak: eloszor a leggyakoribbak; ha azok elfogytak, vagy a diak masik temat kert, akkor a soron levo temabol, ami meg sem a szokartyakon, sem a sajat szoszedetben nem volt; ha keves maradt, a kovetkezo temaval potoljuk
+// uj szavak: eloszor a kozepfokig vezeto ut szavai; ha azok elfogytak, vagy a diak masik temat kert, akkor a soron levo temabol, ami meg sem a szokartyakon, sem a sajat szoszedetben nem volt; ha keves maradt, a kovetkezo temaval potoljuk
 async function FreshWords(level, n, glossary) {
     const topics = TopicsAt(level), own = new Set(glossary.map(g => g.word.toLowerCase())), words = [], pool = [];
-    const top = Load().byTopic ? null : await FreshTopWords(level, n, own).catch(() => null);
+    const top = Load().byTopic ? null : await FreshPathWords(n, own).catch(() => null);
     if (top) return top;
     let topic = null, after = 0;        // after: hany temaval jarunk a soron levo utan
     for (let k = 0; k < topics.length && words.length < n; k++) {
@@ -123,10 +122,12 @@ function dueWords(glossary) {
 const SameMeaning = (a, b) => a.en.toLowerCase() === b.en.toLowerCase() || sharesMeaning(a, b);
 // mode: hu = angol szo, magyar valaszok; en = magyar szo, angol valaszok; gap = hianyzo szo a mondatban
 function WordQuestion(w, mode, pool) {
-    const gap = mode === 'gap' ? Blank(w) : null;
+    const gap = mode === 'gap' ? w.gap || Blank(w) : null;
+    // ragozott szonal csak akkor kerdezunk a mondatbol, ha a magyar mondat is ott van
+    const usable = gap && (w.exHu || gap.hit.toLowerCase() === w.en.toLowerCase());
     const others = [];
     for (const x of shuffle(pool)) if (others.length < 3 && ![w, ...others].some(y => SameMeaning(x, y))) others.push(x);
-    return { type: 'word', w, mode: mode === 'gap' && gap?.hit.toLowerCase() !== w.en.toLowerCase() ? 'en' : mode, gap: gap?.text, opts: shuffle([w, ...others]) };
+    return { type: 'word', w, mode: mode === 'gap' && !usable ? 'en' : mode, gap: gap?.text, opts: shuffle([w, ...others]) };
 }
 
 // ---------- a kor ----------
@@ -143,9 +144,9 @@ export async function buildRound(minutes, { words = true, grammar = true } = {})
         const due = shuffle(dueWords(glossary)).slice(0, size.due);
         if (!due.length) tasks++;       // nincs mit ismetelni: tobb ido jut a nyelvtanra
         round.screens.push(...due.map(w => ({ ...WordQuestion(w, 'hu', all), last: true })));
-        // eloszor megmutatjuk, rogton rakerdezunk, es a kor vegen megegyszer, mas formaban
+        // eloszor megmutatjuk, rogton rakerdezunk, es a kor vegen megegyszer, mondatban
         round.newWords = [...fresh.map(w => ({ type: 'card', w })), ...shuffle(fresh).map(w => WordQuestion(w, 'hu', all))];
-        again.push(...shuffle(fresh).map((w, i) => ({ ...WordQuestion(w, i % 2 ? 'gap' : 'en', all), last: true })));
+        again.push(...shuffle(fresh).map(w => ({ ...WordQuestion(w, 'gap', all), last: true })));
     }
     if (grammar && size.parts) {
         const seen = { ...Load().parts };
