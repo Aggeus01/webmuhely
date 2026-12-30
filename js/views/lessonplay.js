@@ -2,6 +2,7 @@
 import { esc } from '../ui.js';
 import { createTeacher } from '../teacher.js';
 import { createSpeaker } from '../talk.js';
+import { askButton, askTeacher, plainTalk } from '../askteacher.js';
 import { talkOf } from '../data/talks.js';
 import { lessonOf } from '../data/lessons/index.js';
 import { MACHINES } from '../data/lessons/machines.js';
@@ -29,7 +30,7 @@ export function playLesson(host, step, { start = 0, onStep, onDone, onExit, onTe
     el.className = 'lp-ls';
     el.setAttribute('aria-label', 'Lecke: ' + step.title);
     el.innerHTML = `<div class="lp-ls-top"><button type="button" class="lp-ls-x" aria-label="Kilépés a leckéből"><i class="fa-solid fa-xmark"></i></button><div class="lp-ls-seg" role="progressbar" aria-valuemin="1" aria-valuemax="${list.length}"></div>
-            <button type="button" class="lp-ls-voice"></button></div>
+            ${askButton('data-ask')}<button type="button" class="lp-ls-voice"></button></div>
         <div class="lp-ls-stage"></div>
         <div class="lp-ls-body" aria-live="polite"></div>
         <div class="lp-ls-foot"><button type="button" class="lp-ls-back" aria-label="Előző képernyő"><i class="fa-solid fa-arrow-left"></i></button><span class="msg"></span><button type="button" class="btn btn-lp lp-ls-next">Tovább</button></div>`;
@@ -124,6 +125,10 @@ export function playLesson(host, step, { start = 0, onStep, onDone, onExit, onTe
     $('.lp-ls-back').addEventListener('click', () => { if (i) { i--; Show(); } });
     $('.lp-ls-x').addEventListener('click', () => { Close(); onExit(); });
     $('.lp-ls-voice').addEventListener('click', () => { voice = !voice; try { localStorage.setItem(VOICE, voice ? '1' : '0'); } catch (e) { /* */ } Voice(); speaker.stop(); Talk(list[i]); });
+    $('[data-ask]')?.addEventListener('click', () => {
+        const s = list[i], said = s.t === 'say' ? lines.slice(s.from, s.to + 1).join(' ') : '';
+        askTeacher({ topic: `lesson:${step.id}:${i}`, title: `${step.title}: ${s.h}`, page: plainTalk([s.p, s.b, said].flat().filter(Boolean).join(' ')), speakers: [speaker], talking: voice && s.t === 'say' });
+    });
     window.addEventListener('hashchange', Close);
     document.addEventListener('keydown', Keys);
     Voice(); Show();

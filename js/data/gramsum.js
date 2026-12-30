@@ -246,3 +246,7 @@ export function boardKeyOf(stepId) {
     if (stepId === 'all') return walkOf(TABLES.find(t => t.id === 'keveres'))[0].key;
     return TABLES.filter(t => t.id !== 'keveres').flatMap(walkOf).find(w => w.cell.lesson === stepId)?.key || '';
 }
+
+// egy cella a kulcsa szerint, es az a cella, amelyik a szabad gyakorlas egy temajat (data/gramgen.js) magyarazza
+export const cellOf = (key) => TABLES.flatMap(walkOf).find(w => w.key === key);
+export const boardKeyOfTopic = (gram) => (gram && TABLES.filter(t => t.id !== 'keveres').flatMap(walkOf).find(w => w.cell.gram === gram)?.key) || '';

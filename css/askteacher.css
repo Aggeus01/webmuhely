@@ -1,0 +1,30 @@
+/* „Kérdezek” a rajzolt tanár mellett: gépen a tábla jobb szélén, telefonon alulról nyílik, így a tábla látszik mögötte */
+.at { width: min(440px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 20px; border: 0; background: #fff; color: var(--ink); font-size: 17px; overflow: hidden; }
+.at[open] { display: flex; flex-direction: column; gap: 12px; }
+.at::backdrop { background: rgba(40, 8, 16, .25); }
+.at header { display: flex; justify-content: space-between; gap: 12px; }
+.at header .btn-close { flex: none; margin: 0; padding: 12px; }
+.at h2 { margin: 0; color: var(--ink-2); font-size: 22px; font-weight: 700; } .at header p { margin: 2px 0 0; color: var(--muted); font-size: 16px; } .at header p::first-letter { text-transform: uppercase; }
+.at-log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; overscroll-behavior: contain; }
+.at-item p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.45; }
+.at-item.me { align-self: flex-end; max-width: 88%; padding: 8px 14px; border-radius: 14px 14px 2px 14px; background: #f3e9eb; }
+.at-item.teacher:not(.wait) { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.at-item.wait { color: var(--muted); } .at-item.err { color: var(--bad); }
+.at-item .at-ex { margin-top: 10px; padding-left: 12px; border-left: 4px solid var(--red); } .at-ex b { display: block; font-size: 18px; }
+.at-q { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 8px 12px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); text-align: left; }
+.at-q:hover { border-color: var(--ink-2); } .at-q.other { border-style: dashed; font-weight: 600; }
+.at-rate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 16px; } .at-rate span { flex: 1 0 100%; }
+.at-rate .btn { flex: 1; } .at .btn { min-height: 44px; }
+.at form { display: flex; gap: 8px; } .at textarea { font-size: 17px; resize: none; } .at form .btn { flex: 0 0 52px; }
+.at-open { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+@media (max-width: 767px) {
+    .at { width: 100vw; height: auto; max-height: 82dvh; margin: auto 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; }
+}
+
+/* gyakorlás közben: ha valami többször nem megy */
+.at-offer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding: 12px 14px; border-left: 4px solid var(--red); background: #fbf4f4; font-size: 17px; }
+.at-offer p { flex: 1 0 100%; margin: 0; } .at-offer .btn { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Admin > Kérdések a tanárnak */
+.tq { display: grid; gap: 10px; margin-bottom: 14px; } .tq > * { margin: 0; } .tq h3 { font-size: 19px; font-weight: 700; } .tq-meta { color: var(--muted); font-size: 15px; } .tq-meta::first-letter { text-transform: uppercase; }
+.tq .btn { min-height: 44px; } .tq .at-ex { padding-left: 12px; border-left: 4px solid var(--red); }

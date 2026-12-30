@@ -3,6 +3,7 @@
 import { esc } from '../ui.js';
 import { createTeacher } from '../teacher.js';
 import { createSpeaker } from '../talk.js';
+import { askButton, askTeacher, plainTalk } from '../askteacher.js';
 import { WALKS, walkLines, walkVoice } from '../data/phrases/walk.js';
 import { askResume, keepPlace, savedPlace } from '../resume.js';
 
@@ -32,7 +33,7 @@ export function startWalk(box, id, { onStep, onExit }) {
         const last = i === steps.length - 1;
         $('.pw-c').innerHTML = `<button type="button" class="btn btn-outline-secondary" data-walk="prev" aria-label="Előző" ${i ? '' : 'disabled'}><i class="fa-solid fa-arrow-left"></i></button>
             <button type="button" class="btn btn-lp" data-walk="talk">${talking ? '<i class="fa-solid fa-stop me-2"></i>Állj' : '<i class="fa-solid fa-play me-2"></i>Mondd el'}</button>
-            <button type="button" class="btn btn-outline-secondary" data-walk="next" aria-label="Tovább" ${last ? 'disabled' : ''}><i class="fa-solid fa-arrow-right"></i></button>${last ? '<button type="button" class="btn btn-ink pw-end" data-walk="exit">Kész, megnézem a többit</button>' : ''}`;
+            <button type="button" class="btn btn-outline-secondary" data-walk="next" aria-label="Tovább" ${last ? 'disabled' : ''}><i class="fa-solid fa-arrow-right"></i></button>${askButton('data-walk="ask"')}${last ? '<button type="button" class="btn btn-ink pw-end" data-walk="exit">Kész, megnézem a többit</button>' : ''}`;
     };
     const Go = async (k, voice) => {
         const my = ++run, s = steps[k];
@@ -53,6 +54,7 @@ export function startWalk(box, id, { onStep, onExit }) {
         if (!act) return;
         if (act === 'exit') { Close(); onExit(key); return; }
         if (act === 'show') { Reveal(); return; }
+        if (act === 'ask') { askTeacher({ topic: `walk:${id}:${i}`, title: steps[i].h, page: plainTalk(steps[i].say.join(' ')), speakers: [speaker], talking }); return; }
         if (act === 'talk') { if (talking) { Halt(); Controls(); } else Go(i, true); }
         else Go(i + (act === 'next' ? 1 : -1), talking);
         ($(`[data-walk="${act}"]:not(:disabled)`) || $('[data-walk="talk"]')).focus({ preventScroll: true });
