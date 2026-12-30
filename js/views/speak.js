@@ -4,6 +4,7 @@ import { esc, toast, speak, canListen } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { EvalHtml } from './exam.js';
 import { TALK_TOPICS, SCENES, ROLEPLAYS, QUICK_QUESTIONS } from '../data/speaking.js';
+import { keepPlace, savedPlace } from '../resume.js';
 import { randomItem } from '../util.js';
 
 const TABS = [['topics', 'Vizsgatémák', 'fa-comments'], ['picture', 'Képleírás', 'fa-image'], ['roleplay', 'Szerepjáték AI-val', 'fa-masks-theater'], ['quick', 'Villámkérdések', 'fa-bolt'], ['shadow', 'Utánmondás', 'fa-repeat']];
@@ -95,8 +96,11 @@ function Topics(box, level) {
     box.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => {
         const t = list[Number(b.dataset.t)];
         const secs = { A1: 45, A2: 60, B1: 75, B2: 90, C1: 120 }[level];
-        let q = 0;
+        // a tema ott nyilik ki, ahol abbahagyta; az utolso kerdes utan elolrol
+        const placeId = `speak:${level}:${b.dataset.t}`, at = savedPlace(placeId) || 0;
+        let q = at < t.length - 3 ? at : 0;
         const Draw = () => {
+            keepPlace(placeId, q);
             box.innerHTML = `<div class="lp-box"><a href="#" class="small text-muted" id="lp_sback"><i class="fa-solid fa-arrow-left me-1"></i>Témák</a>
                 <h3 class="mt-2">${esc(t[1])} <small class="text-muted lp-en">${esc(t[0])}</small></h3>
                 <div class="small text-muted">${q + 1}. kérdés / ${t.length - 2} · kb. ${secs} másodperc a válaszra, mint a vizsgán</div>

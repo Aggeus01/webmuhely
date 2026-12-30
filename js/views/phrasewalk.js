@@ -4,6 +4,7 @@ import { esc } from '../ui.js';
 import { createTeacher } from '../teacher.js';
 import { createSpeaker } from '../talk.js';
 import { WALKS, walkLines, walkVoice } from '../data/phrases/walk.js';
+import { askResume, keepPlace, savedPlace } from '../resume.js';
 
 const Text = (s) => esc(s.replace(/\[\[[^\]]*\]\]/g, '').trim()).replace(/\{([^}]*)\}/g, '<b lang="en">$1</b>');
 
@@ -36,6 +37,7 @@ export function startWalk(box, id, { onStep, onExit }) {
     const Go = async (k, voice) => {
         const my = ++run, s = steps[k];
         i = k; talking = voice;
+        keepPlace('walk:' + id, k);
         if (s.key) key = s.key;
         $('.pw-text').innerHTML = `<div class="pw-head"><small>${k + 1} / ${steps.length}</small><button type="button" class="btn btn-link" data-walk="exit">Kilépek</button></div><h2>${esc(s.h)}</h2>${s.say.map(Paragraph).join('')}`;
         Controls(); onStep(s.key);
@@ -57,6 +59,11 @@ export function startWalk(box, id, { onStep, onExit }) {
     };
     const Close = () => { Halt(); box.removeEventListener('click', Click); box.innerHTML = ''; };
     box.addEventListener('click', Click);
-    Go(0, true);
+    // a felbehagyott magyarazatnal elobb megkerdezi, folytathatjuk-e; a vegignezett elolrol indul
+    const at = savedPlace('walk:' + id) || 0;
+    if (at > 0 && at < steps.length - 1) {
+        Go(at, false);
+        askResume(stage, { where: `${at + 1} / ${steps.length}, ${steps[at].h}`, go: () => Go(at, true), again: () => Go(0, true) });
+    } else Go(0, true);
     return { close: Close };
 }

@@ -49,3 +49,6 @@ body.mt-on { overflow: hidden; }
 .mt-go { flex: none; height: var(--bar, 44px); background: #d3142f; color: #fff; font-weight: 700; font-size: max(17px, 1.45 * var(--u, 14px)); display: flex; align-items: center; justify-content: center; gap: 12px; }
 .mt-in:hover .mt-go { background: #b01028; }
 .mt-in:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+/* felbehagyott bemutato: onnan megy tovabb, de elolrol is kerheto */
+.mt-resume { position: absolute; left: 50%; width: max-content; top: 10px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 20px); padding: 8px 8px 8px 16px; border-radius: 12px; background: var(--ink-2); color: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
+.mt-resume .btn { white-space: nowrap; min-height: 44px; }

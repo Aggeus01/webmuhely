@@ -1,5 +1,5 @@
 // A Londinium modszer bemutatoja (#/method): teljes kepernyos, felmondott eloadas nagy tablaval, belepes nelkul is.
-// A nyitooldalon (previewMethod) kicsiben, nemitva, felirattal magatol megy; kattintasra ez a nagy oldal nyilik meg, hanggal, az elejetol.
+// A nyitooldalon (previewMethod) kicsiben, nemitva, felirattal magatol megy; kattintasra ez a nagy oldal nyilik meg, hanggal, az elejetol, vagy onnan, ahol legutobb abbahagyta.
 // A hang elore elkeszitett fajl, nem a bongeszo felolvasoja; a kep a hang idejet koveti.
 import * as store from '../store.js';
 import { esc } from '../ui.js';
@@ -7,6 +7,7 @@ import { CONFIG } from '../config.js';
 import { CHAPTERS } from '../data/method.js';
 import { METHOD_TIME } from '../data/method_time.js';
 import { createStage, T, STARTS, DUR, SAID, chapterAt } from '../methodstage.js';
+import { dropPlace, keepPlace, savedPlace } from '../resume.js';
 
 // egy kozos hangelem: a nyitooldal gombja mar a koppintaskor elinditja, kulonben az iPhone nem engedne megszolalni
 let audio = null, armed = false;
@@ -14,21 +15,24 @@ function Sound() {
     if (!audio) { audio = new Audio(); audio.preload = 'auto'; audio.src = METHOD_TIME.file; }
     return audio;
 }
+// hol hagyta abba (mp); az elso par es az utolso par masodperc nem szamit
+const StartAt = () => { const t = savedPlace('method') || 0; return t > 8 && t < DUR - 8 ? t : 0; };
 export function armMethod() {
     const a = Sound();
     armed = true;
-    a.currentTime = 0;
+    a.currentTime = StartAt();
     a.play().catch(() => { armed = false; });
 }
 const Clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 export async function viewMethod(main) {
     const a = Sound(), user = store.currentUser();
+    const from = StartAt();
     const go = user ? ['#/', 'Tovább a kezdőlapra'] : ['#/login', 'Kezdjük! Belépés, regisztráció'];
     main.innerHTML = `<section class="mt" aria-label="A ${esc(CONFIG.APP_NAME)} módszer bemutatása">
         <header class="mt-top"><b>A ${esc(CONFIG.APP_NAME)} módszer</b><span class="mt-ch" aria-live="polite"></span>
             <a class="mt-x" href="#/" title="Bezárás" aria-label="Bezárás"><i class="fa-solid fa-xmark"></i></a></header>
-        <div class="mt-stage"><div class="mt-svg"></div>
+        <div class="mt-stage"><div class="mt-svg"></div>${from ? '<div class="mt-resume" role="status"><span>Örülök, hogy visszajöttél! 😃 Innen folytatjuk.</span><button type="button" class="btn btn-light">Az elejéről</button></div>' : ''}
             <button class="mt-big" type="button"><i class="fa-solid fa-play"></i><span>Indítás</span></button>
             <div class="mt-end" hidden><h2>Értsd meg a rendszert!</h2><p>A nyelvtani leckék is erre a módszerre épülnek.</p>
                 <a class="btn btn-light btn-lg fw-bold" href="${go[0]}">${go[1]}</a><button class="btn btn-outline-light" type="button" data-a="again"><i class="fa-solid fa-rotate-left me-2"></i>Megnézem újra</button><small>A bemutató hangja mesterséges intelligenciával készült.</small></div>
@@ -45,9 +49,10 @@ export async function viewMethod(main) {
     const stage = createStage($('.mt-svg'));
     const bars = [...root.querySelectorAll('.mt-bar button')], cap = $('.mt-cap'), big = $('.mt-big'), end = $('.mt-end'), playBtn = $('[data-a=play]');
     document.body.classList.add('mt-on');
-    let closed = false, playing = false, over = false, wait = 0, t = 0, base = 0, stamp = 0, said = null, ch = -1, sec = -1;
+    let closed = false, playing = false, over = false, wait = 0, t = from, base = from, stamp = 0, said = null, ch = -1, sec = -1;
     let capOn = localStorage.getItem('lp_method_cap') !== '0';
 
+    const Keep = () => { if (t > 8 && !over) keepPlace('method', Math.floor(t)); };
     // a hang ideje csak lassan frissul: ket frissites kozott az oraval simitjuk
     const Now = () => {
         if (!playing) return t;
@@ -61,7 +66,7 @@ export async function viewMethod(main) {
         const c = chapterAt(t);
         if (c !== ch) { ch = c; $('.mt-ch').textContent = `${c + 1}/${CHAPTERS.length} · ${CHAPTERS[c].title}`; bars.forEach((b, i) => b.classList.toggle('on', i === c)); }
         bars.forEach((b, i) => { const e = STARTS[i + 1] ?? DUR; b.firstChild.style.transform = `scaleX(${Math.max(0, Math.min(1, (t - STARTS[i]) / (e - STARTS[i]))).toFixed(3)})`; });
-        if (Math.floor(t) !== sec) { sec = Math.floor(t); $('.mt-time').textContent = `${Clock(t)} / ${Clock(DUR)}`; if (playing) document.dispatchEvent(new CustomEvent('lp:alive')); }
+        if (Math.floor(t) !== sec) { sec = Math.floor(t); if (playing && sec % 15 === 0) Keep(); $('.mt-time').textContent = `${Clock(t)} / ${Clock(DUR)}`; if (playing) document.dispatchEvent(new CustomEvent('lp:alive')); }
         const s = capOn ? SAID.filter(p => t >= p.t0 - 0.05).pop() : null, live = s && t < s.t1 + 0.9 ? s : null;
         if (live !== said) { said = live; cap.innerHTML = live ? `<span class="${live.lang}" ${live.lang === 'en' ? 'lang="en"' : ''}>${esc(live.text)}</span>` : ''; }
     }
@@ -93,10 +98,10 @@ export async function viewMethod(main) {
         if (closed) { a.pause(); return; }
         base = a.currentTime; stamp = performance.now(); playing = true; Ui();
     }
-    function Pause() { t = Now(); playing = false; a.pause(); Ui(); }
+    function Pause() { t = Now(); playing = false; a.pause(); Keep(); Ui(); }
     function Seek(to) { t = Math.max(0, Math.min(DUR - 0.05, to)); over = false; a.currentTime = t; base = t; stamp = performance.now(); Draw(); if (playing) Ui(); else Play(); }
     const Toggle = () => (playing ? Pause() : Play());
-    const Ended = () => { t = DUR; playing = false; over = true; Draw(); Ui(); };
+    const Ended = () => { dropPlace('method'); t = DUR; playing = false; over = true; Draw(); Ui(); };
     // ha a rendszer allitja meg (hivas, masik app), a kep is alljon meg
     const Paused = () => { if (playing && !a.ended) { t = a.currentTime; playing = false; Ui(); } };
     const Keys = (e) => {
@@ -108,6 +113,8 @@ export async function viewMethod(main) {
     const Hidden = () => { if (document.hidden && playing) Pause(); };
     function Close() {
         if (closed) return;
+        if (playing) t = Now();
+        Keep();
         closed = true; clearTimeout(wait); playing = false; armed = false; a.pause(); stage.destroy();
         document.body.classList.remove('mt-on');
         document.removeEventListener('keydown', Keys); document.removeEventListener('visibilitychange', Hidden); window.removeEventListener('hashchange', Close);
@@ -129,6 +136,11 @@ export async function viewMethod(main) {
         // egerrel a sav barmely pontjara, billentyuvel a fejezet elejere
         Seek(e.detail ? STARTS[i] + (e1 - STARTS[i]) * (e.clientX - r.left) / r.width * (matchMedia('(pointer:coarse)').matches ? 0 : 1) : STARTS[i]);
     }));
+    const hello = $('.mt-resume');
+    if (hello) {
+        hello.querySelector('button').addEventListener('click', () => { hello.remove(); Seek(0); });
+        setTimeout(() => hello.remove(), 12000);
+    }
     Draw(); Ui(); requestAnimationFrame(Loop);
     if (armed) Play();
 }

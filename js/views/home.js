@@ -15,6 +15,7 @@ import { levelProgress, progressBar } from '../placement.js';
 import { examResults, levelHistory, changeText, DateHu } from '../levelhistory.js';
 import { methodOfferHtml, methodOfferStart } from '../methodoffer.js';
 import { soloHomeHtml } from './solo.js';
+import { lastPlace, placeFinished } from '../resume.js';
 
 // belepes elott csak a bemutatkozas latszik: a Londinium plakat, rajta a modszer bemutatoja (#/method)
 const POINTS = [
@@ -100,6 +101,13 @@ function GamesHtml(user, app, mine) {
         <div id="lp_cup_home"></div></section>`;
 }
 
+// ahol legutobb abbahagyta, akar masik keszuleken
+function resumeCardHtml() {
+    const p = lastPlace();
+    return p ? `<section class="lp-resume" id="lp_home_resume"><span><b>Folytathatjuk? 😃</b><small>${p.elsewhere ? 'A másik készülékeden itt tartottál' : 'Legutóbb itt tartottál'}${p.t ? `: ${esc(p.t)}` : ''}</small></span>
+        <a class="btn btn-lp" href="${esc(p.h)}">Folytassuk</a><button type="button" class="btn-close" aria-label="Most nem"></button></section>` : '';
+}
+
 export async function viewHome(main) {
     const user = store.currentUser();
     if (!user) {
@@ -121,6 +129,7 @@ export async function viewHome(main) {
 
     main.innerHTML = MyHero(user, days, ctx.course, levelHistory(user, ctx.progress, results), { reportOn: on('report'), testOn: on('placement') }) + `<div class="lp-page">
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs.</div></div>` : ''}
+        ${resumeCardHtml()}
         <div class="lp-now-row">${nowCardHtml(ctx)}${methodOfferHtml()}</div>
         ${on('quick') ? quickCardHtml() : ''}
         ${soloHomeHtml()}
@@ -130,6 +139,7 @@ export async function viewHome(main) {
         ${todayHtml(ctx, days)}
         ${fresh ? '</details>' : ''}
     </div>`;
+    main.querySelector('#lp_home_resume .btn-close')?.addEventListener('click', () => { placeFinished(); document.getElementById('lp_home_resume').remove(); });
     methodOfferStart();
     if (on('cup')) cupHome(document.getElementById('lp_cup_home'), !fresh);
     renderReminderOffer(document.getElementById('lp_remind')).catch(e => console.error(e));

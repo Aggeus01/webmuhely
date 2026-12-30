@@ -3,7 +3,7 @@
 // Az allapot (hol tart a falatokban, melyik szotema jon) a keszuleken van, es a js/sync.js viszi at a masikra.
 import * as store from './store.js';
 import { lessonOf } from './data/lessons/index.js';
-import { STEPS } from './data/course.js';
+import { STEPS, stepById } from './data/course.js';
 import { makeOne, exKind } from './data/gramgen.js';
 import { VOCAB_TOPICS, loadTopic } from './data/vocab/index.js';
 import { nextCourseStep } from './goal.js';
@@ -149,6 +149,19 @@ export async function buildRound(minutes, { words = true, grammar = true } = {})
     round.screens.push(...again);
     delete round.newWords;
     return round;
+}
+
+// felbehagyott kor mentese es visszaallitasa: egy szo tobb kepernyon is szerepel, ezert a szavak es a falatok kulon listaban vannak, a kepernyok a sorszamukat tudjak
+export function packRound(round) {
+    const words = [...new Set([...round.fresh, ...round.screens.flatMap(s => [s.w, ...(s.opts || [])]).filter(Boolean)])];
+    const screens = round.screens.map(s => ({ ...s, w: s.w && words.indexOf(s.w), opts: s.opts?.map(w => words.indexOf(w)), part: s.part && round.parts.indexOf(s.part) }));
+    return { minutes: round.minutes, words, fresh: round.fresh.length, parts: round.parts.map(p => ({ ...p, step: p.step.id })), screens };
+}
+export function unpackRound({ minutes, words, fresh, parts, screens }) {
+    const own = parts.map(p => ({ ...p, step: stepById(p.step) }));
+    if (own.some(p => !p.step)) return null;        // a lecke azota megszunt
+    const back = screens.map(s => ({ ...s, ...(s.w != null && { w: words[s.w] }), ...(s.opts && { opts: s.opts.map(i => words[i]) }), ...(s.part != null && { part: own[s.part] }) }));
+    return { minutes, fresh: words.slice(0, fresh), parts: own, screens: back, words };
 }
 
 // a kezdokepernyohoz es az ertesiteshez: mi jon a kovetkezo korben; n: ennyi uj szot mutat belole

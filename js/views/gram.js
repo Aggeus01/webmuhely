@@ -5,7 +5,8 @@ import { backLink } from '../back.js';
 import { setAiContext } from '../ai.js';
 import { logActivity } from '../activity.js';
 import { GRAM_TOPICS, TOPIC_NAME, makeExercises } from '../data/gramgen.js';
-import { ExercisesHtml, CheckExercises, OrderClicks } from './learn.js';
+import { ExercisesHtml, CheckExercises, OrderClicks, fillAnswers, watchAnswers } from './learn.js';
+import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import { readJson } from '../util.js';
 
 const STATS_KEY = 'lp_gram_stats';
@@ -37,7 +38,9 @@ export function viewGram(main, topicArg) {
         const s = Stats()[topic];
         document.getElementById('lp_gram_stat').innerHTML = s ? `Eddig ebből a témából: <b>${s.n}</b> feladat, <b>${Math.round(s.ok / s.n * 100)}%</b> helyes.` : 'A feladatok mindig újak: annyiszor kérhetsz újabb 10-et, ahányszor csak akarsz.';
     };
+    const placeId = 'gram:' + topic;
     const New = () => {
+        dropPlace(placeId);
         exs = makeExercises(topic, 10);
         checked = false;
         box.innerHTML = ExercisesHtml(exs);
@@ -55,6 +58,7 @@ export function viewGram(main, topicArg) {
             s.n += r.total; s.ok += r.ok; all[topic] = s;
             localStorage.setItem(STATS_KEY, JSON.stringify(all));
             checked = true;
+            dropPlace(placeId);
             logActivity('grammar', Math.max(3, r.ok));
         }
         ShowStat();
@@ -62,7 +66,14 @@ export function viewGram(main, topicArg) {
             <button class="btn btn-sm btn-ink ms-2" id="lp_gram_next">Újabb 10</button></div>`;
         document.getElementById('lp_gram_next').addEventListener('click', () => { New(); main.scrollIntoView({ behavior: 'smooth' }); });
     });
-    New();
+    watchAnswers(box, (answers) => { if (!checked) keepPlace(placeId, { exs, answers }); });
+    const old = savedPlace(placeId);
+    if (!old) { New(); return; }
+    exs = old.exs;
+    box.innerHTML = ExercisesHtml(exs);
+    fillAnswers(box, old.answers);
+    ShowStat();
+    askResume(box, { where: `${Object.keys(old.answers).length} válaszod már megvan, összesen ${exs.length}`, again: New });
 }
 
 function Picker(main) {

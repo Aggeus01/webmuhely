@@ -5,6 +5,7 @@ import { esc, toast, speak } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { logActivity } from '../activity.js';
 import { PLACES, SENTENCES, Plain, search, loadMore } from '../data/travel.js';
+import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import { shuffle } from '../util.js';
 
 const Key = (en) => en.trim().toLowerCase();
@@ -115,11 +116,16 @@ export async function viewTravel(main, placeId, quiz) {
 // ---------- gyakorlas: a cserelheto resz, a varhato valasz es a mondat kirakasa ----------
 const Tiles = (en) => en.replace(/[,.?!]/g, '').split(' ').map((w, i) => (i || /^(I|I'm|I'd|I've)$/.test(w) ? w : w.toLowerCase()));
 
-function Quiz(root, place) {
+function Quiz(root, place, fresh = false) {
     const pats = shuffle(place.patterns), used = new Set(), qs = [], wrong = [];
     let i = 0, ok = 0;
     const Pick = (k) => { const p = pats[k % pats.length], s = shuffle(p.items).find(x => !used.has(x)) || p.items[0]; used.add(s); return s; };
-    ['swap', 'swap', 'reply', 'swap', 'order', 'reply', 'order', 'order'].forEach((type, k) => qs.push({ type, s: Pick(k) }));
+    // felbehagyott kor: ugyanazok a kerdesek, a kovetkezotol
+    const placeId = 'travel:' + place.id, old = fresh ? null : savedPlace(placeId), sentences = place.patterns.flatMap(p => p.items);
+    const oldQs = (old?.qs || []).map(([type, en]) => ({ type, s: sentences.find(s => s.en === en) }));
+    const resumed = oldQs.length > old?.i && oldQs.every(q => q.s);
+    if (resumed) { qs.push(...oldQs); i = old.i; ok = old.ok; wrong.push(...sentences.filter(s => old.wrong.includes(s.en))); }
+    else ['swap', 'swap', 'reply', 'swap', 'order', 'reply', 'order', 'order'].forEach((type, k) => qs.push({ type, s: Pick(k) }));
     setAiContext(`Utazós mondatok gyakorlása: ${place.name}`);
 
     const Show = () => {
@@ -145,6 +151,7 @@ function Quiz(root, place) {
         const box = root.querySelector('.ph-q');
         const Done = (good) => {
             if (good) ok++; else if (!wrong.includes(s)) wrong.push(s);
+            if (i + 1 < qs.length) keepPlace(placeId, { qs: qs.map(q => [q.type, q.s.en]), i: i + 1, ok, wrong: wrong.map(x => x.en) }); else dropPlace(placeId);
             const en = type === 'reply' ? p.reply : s.en;
             box.querySelector('#tv_fb').innerHTML = `<p class="ph-res ${good ? 'good' : 'bad'}">${good ? 'Helyes!' : 'Nem ez az. Így jó:'}</p>
                 <p class="tv-en" lang="en">${type === 'reply' ? esc(en) : Marked(s)}</p><p class="lp-phon">${esc(type === 'reply' ? p.replyPh : s.ph)}</p><p class="tv-hu">${esc(type === 'reply' ? p.replyHu : s.hu)}</p>
@@ -190,7 +197,7 @@ function Quiz(root, place) {
             <div class="tv-acts">${todo.length && store.currentUser() ? '<button type="button" class="btn btn-lp" id="tv_all">Mehetnek az ismétlésbe</button>' : ''}
             <button type="button" class="btn btn-outline-secondary" id="tv_again">Új kör</button><a class="btn btn-outline-secondary" href="#/travel/${next.id}">Következő: ${esc(next.name)}</a></div></div>
             <a class="ph-link" href="#/travel/${place.id}">Vissza a mondatokhoz</a>`;
-        root.querySelector('#tv_again').addEventListener('click', () => Quiz(root, place));
+        root.querySelector('#tv_again').addEventListener('click', () => Quiz(root, place, true));
         root.querySelector('#tv_all')?.addEventListener('click', async (e) => {
             const b = e.currentTarget;
             b.disabled = true;
@@ -199,4 +206,5 @@ function Quiz(root, place) {
         });
     };
     Show();
+    if (resumed) askResume(root.querySelector('.ph-q'), { where: `${i + 1}. kérdés, összesen ${qs.length}`, again: () => { dropPlace(placeId); Quiz(root, place, true); } });
 }

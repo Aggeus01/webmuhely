@@ -6,6 +6,7 @@ import { setAiContext } from '../ai.js';
 import { HM_TOPICS, MINIMAL_PAIRS } from '../data/hunmistakes.js';
 import { say, stopVoice, voicesReady } from '../voice.js';
 import { registerPlanSource } from '../activity.js';
+import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import { shuffle } from '../util.js';
 
 const Accent = () => localStorage.getItem('lp_accent') || 'GB';
@@ -48,6 +49,10 @@ export async function viewHm(main, id) {
     const all = topics.flatMap(t => t.items.map(it => ({ ...it, t })));
     let queue = shuffle(all), n = 0, ok = 0, streak = 0, cur = null, answered = false, showHu = localStorage.getItem('lp_hm_hu') === '1';
     const retry = []; // [ennyi kerdes mulva, item]
+    // hol hagyta abba: a szamlalok, es ami meg hatra van a sorbol
+    const placeId = 'hm:' + id, old = savedPlace(placeId), At = (k) => all[k];
+    if (old) { ({ n, ok, streak } = old); queue = old.queue.map(At).filter(Boolean); retry.push(...old.retry.filter(r => At(r[1])).map(([k, at]) => [k, At(at)])); }
+    const Keep = () => keepPlace(placeId, { n, ok, streak, queue: queue.map(x => all.indexOf(x)), retry: retry.map(([k, x]) => [k, all.indexOf(x)]) });
     main.innerHTML = `<div class="lp-page" style="max-width:820px">
         <a href="#/hm" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Tipikus magyar hibák</a>
         <h2 class="mt-2 mb-2" style="font-weight:700">${id === 'mix' ? 'Minden keverve' : esc(t0.name)}</h2>
@@ -89,6 +94,7 @@ export async function viewHm(main, id) {
             retry.push([3, cur]);
             store.mistakeAdd({ category: cur.t.name, wrong: cur.q.replace('___', cur.o[i]), correct: full, note: cur.why }).catch(() => {});
         }
+        Keep();
         document.querySelectorAll('#lp_hm_card [data-o]').forEach(b => { const k = Number(b.dataset.o); b.classList.add(k === cur.a ? 'right' : (k === i ? 'wrong' : 'dim')); b.disabled = true; });
         document.getElementById('lp_hm_res').innerHTML = `<div class="${right ? 'lp-ex ok' : 'lp-ex bad'}"><b>${right ? '✓ Helyes!' : '✗ Nem egészen.'}</b> <span class="lp-en">${esc(full)}</span>
             <button class="btn btn-sm btn-light ms-1" id="lp_hm_say"><i class="fa-solid fa-volume-high"></i></button>
@@ -108,6 +114,7 @@ export async function viewHm(main, id) {
     };
     document.addEventListener('keydown', Key);
     Next();
+    if (old) askResume(document.getElementById('lp_hm_stats'), { where: `${n} mondat már megvan`, again: () => { dropPlace(placeId); viewHm(main, id); } });
 }
 
 // ---------- kiejtesi parok ----------

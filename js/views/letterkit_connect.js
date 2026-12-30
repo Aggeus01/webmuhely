@@ -1,4 +1,5 @@
 // Mondatok összekötése: a tanár magyarázata után két mondat közé választja a kötőszót (külön fülön), a végigvezetésben pedig a saját levelébe.
+import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import { esc } from '../ui.js';
 import { shuffle, randomItem } from '../util.js';
 import { RELATIONS, PAIRS, SPELLING, CONNECT_TALK, LETTER_LINKS, joined, linkedLines, bare, wrongWord, askHint } from '../data/letterkit/connect.js';
@@ -68,8 +69,8 @@ export function mountConnect(box) {
 
 // ---------- a végigvezetés lépése: a saját levele, kötőszó nélkül és kötőszóval ----------
 export function linkStep({ box, paper, walk, type, done }) {
-    const links = Object.entries(LETTER_LINKS[walk.id]), tone = type.who === 'friend' ? 'friend' : 'formal';
-    let k = 0;
+    const links = Object.entries(LETTER_LINKS[walk.id]), tone = type.who === 'friend' ? 'friend' : 'formal', placeId = `lk:${walk.id}:link`;
+    let k = Math.min(savedPlace(placeId) || 0, links.length - 1);
     const row = (id) => type.lines.findIndex(l => l[0] === id);
     const Paper = (now) => { paper.innerHTML = paperHtml(type, linkedLines(walk.id, type.lines, k), { now }); };
     const Ask = () => {
@@ -79,6 +80,7 @@ export function linkStep({ box, paper, walk, type, done }) {
             <p class="lk-model" lang="en">${swapHtml(type.lines[at - 1][1])}<br><span class="lk-gap now"></span> ${swapHtml(type.lines[at][1])}</p>${optionsHtml(options)}`;
         askOne(box, options, askHint(relation), () => {
             k++; Paper(at + 1);
+            if (k < links.length) keepPlace(placeId, k); else dropPlace(placeId);
             nextButton(box, `<p class="lk-yes">${esc(why)}</p>`, k < links.length ? 'Következő' : 'Megnézem az egészet', () => (k < links.length ? Ask() : End()));
         });
     };
@@ -95,4 +97,5 @@ export function linkStep({ box, paper, walk, type, done }) {
         Draw();
     };
     Ask();
+    if (k) askResume(box.firstElementChild, { where: `${k + 1}. mondatpár, összesen ${links.length}`, again: () => { dropPlace(placeId); linkStep({ box, paper, walk, type, done }); } });
 }
