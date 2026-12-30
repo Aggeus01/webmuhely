@@ -43,8 +43,8 @@ for (const [id, lines] of Object.entries(all)) {
     if (id.startsWith('sum-') && said.length) out['en-' + id] = said.map(text => ({ key: p.segKey({ text }), parts: [{ lang: 'en', text }] }));
 }
 // levelirasnal ugyanigy; amit tobb fajtanal is elmond, az egyszer keszul el (en-level-shared)
-const l = await import(R + 'data/letterkit/english/index.js'), Voices = (text) => [...new Set(Object.values(text).filter(Boolean))].map(text => ({ key: p.segKey({ text }), parts: [{ lang: 'en', text }] }));
-for (const id of ['level-shared', ...l.ENGLISH_LETTERS]) out['en-' + id] = Voices((await import(R + 'data/letterkit/english/' + id.replace('level-', '') + '.js')).TEXT);
+const l = await import(R + 'data/letterkit/english/index.js'), folder = new URL('data/letterkit/english/', 'file://' + R), Voices = (text) => [...new Set(Object.values(text).filter(Boolean))].map(text => ({ key: p.segKey({ text }), parts: [{ lang: 'en', text }] }));
+for (const id of ['level-shared', ...l.ENGLISH_LETTERS]) out['en-' + id] = Voices((await import(new URL(id.replace('level-', '') + '.js', folder))).TEXT);
 for (const [id, lines] of Object.entries(all)) out[id] = p.Parse(lines).map(s => ({ key: p.segKey(s), parts: s.parts.filter(x => x.lang === 'hu' || x.lang === 'en').map(x => ({ lang: x.lang, text: x.text })) })).filter(s => s.parts.length);
 console.log(JSON.stringify(out));
 """ % os.getcwd()
