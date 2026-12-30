@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 const Repeat = globalThis.setInterval;
 globalThis.setInterval = (...args) => Repeat(...args).unref();
 
-const { savedPlace, keepPlace, dropPlace } = await import('../js/resume.js');
+const { savedPlace, keepPlace, dropPlace, rememberScreen, recentScreens, forgetScreen } = await import('../js/resume.js');
 const store = await import('../js/store.js');
 const { createTest } = await import('../js/placementtest.js');
 
@@ -47,4 +47,15 @@ test('az 5 es 10 perces kor mentes utan ugyanaz', async () => {
         const word = back.screens.find(s => s.type === 'word');
         assert.ok(word.opts.includes(word.w), 'a jo valasz ugyanaz a szo marad');
     }
+});
+
+test('a kezdolap a nyelvtant es a levelirast is felajanlja, reszenkent az utolso helyet', () => {
+    const now = Date.now();
+    rememberScreen({ h: '#/letterkit/complaint', t: 'Reklamáció', at: now - 3000 });
+    rememberScreen({ h: '#/course/be', t: 'A to be ige', at: now - 2000 });
+    rememberScreen({ h: '#/course/ps', t: 'Egyszerű jelen', at: now - 1000 });
+    rememberScreen({ h: '#/vocab/animals', t: 'Állatok', at: now - 30 * 864e5 });
+    assert.deepEqual(recentScreens().map(p => p.h), ['#/course/ps', '#/letterkit/complaint']);
+    forgetScreen('#/course/ps');
+    assert.deepEqual(recentScreens().map(p => p.h), ['#/letterkit/complaint']);
 });

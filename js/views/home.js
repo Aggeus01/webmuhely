@@ -8,14 +8,14 @@ import { LEVEL_NAMES } from '../data/content.js';
 import { todayHtml, loadPlanCtx, nowCardHtml, quickCardHtml } from './today.js';
 import { renderReminderOffer } from '../reminder.js';
 import { needsStart, activeGoal } from '../goal.js';
-import { featureOn, menuModel } from '../features.js';
+import { featureOfPath, featureOn, menuModel } from '../features.js';
 import { DAILY_GOAL, streakInfo } from '../activity.js';
 import { cupHome } from '../cup.js';
 import { levelProgress, progressBar } from '../placement.js';
 import { examResults, levelHistory, changeText, DateHu } from '../levelhistory.js';
 import { methodOfferHtml, methodOfferStart } from '../methodoffer.js';
 import { soloHomeHtml } from './solo.js';
-import { lastPlace, placeFinished } from '../resume.js';
+import { forgetScreen, recentScreens } from '../resume.js';
 
 // belepes elott csak a bemutatkozas latszik: a Londinium plakat, rajta a modszer bemutatoja (#/method)
 const POINTS = [
@@ -101,11 +101,16 @@ function GamesHtml(user, app, mine) {
         <div id="lp_cup_home"></div></section>`;
 }
 
-// ahol legutobb abbahagyta, akar masik keszuleken
-function resumeCardHtml() {
-    const p = lastPlace();
-    return p ? `<section class="lp-resume" id="lp_home_resume"><span><b>Folytathatjuk? 😃</b><small>${p.elsewhere ? 'A másik készülékeden itt tartottál' : 'Legutóbb itt tartottál'}${p.t ? `: ${esc(p.t)}` : ''}</small></span>
-        <a class="btn btn-lp" href="${esc(p.h)}">Folytassuk</a><button type="button" class="btn-close" aria-label="Most nem"></button></section>` : '';
+// a felbehagyott reszek, legfeljebb harom: a nyelvtant es a levelirast is onnan folytathatja, ahol abbahagyta
+function resumeCardHtml(on) {
+    const places = recentScreens(8).map(p => ({ ...p, part: featureOfPath(p.h.slice(1)) })).filter(p => !p.part || on(p.part.id)).slice(0, 3);
+    if (!places.length) return '';
+    return `<section class="lp-resume lp-resume-home"><span><b>Folytathatjuk? 😃</b><small>Onnan mész tovább, ahol abbahagytad.</small></span>
+        <div>${places.map(({ h, t, part, elsewhere }) => {
+            const name = part?.short || part?.label || t, where = [t !== name && t, elsewhere && 'a másik készülékeden'].filter(Boolean).join(', ');
+            return `<div class="lp-resume-part"><a href="${esc(h)}"><i class="fa-solid ${part?.icon || 'fa-forward'}"></i><span><b>${esc(name)}</b>${where ? `<small>${esc(where)}</small>` : ''}</span></a>
+                <button type="button" class="btn-close" data-forget="${esc(h)}" aria-label="${esc(name)}: ne ajánld fel"></button></div>`;
+        }).join('')}</div></section>`;
 }
 
 export async function viewHome(main) {
@@ -129,7 +134,7 @@ export async function viewHome(main) {
 
     main.innerHTML = MyHero(user, days, ctx.course, levelHistory(user, ctx.progress, results), { reportOn: on('report'), testOn: on('placement') }) + `<div class="lp-page">
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs.</div></div>` : ''}
-        ${resumeCardHtml()}
+        ${resumeCardHtml(on)}
         <div class="lp-now-row">${nowCardHtml(ctx)}${methodOfferHtml()}</div>
         ${on('quick') ? quickCardHtml() : ''}
         ${soloHomeHtml()}
@@ -139,7 +144,14 @@ export async function viewHome(main) {
         ${todayHtml(ctx, days)}
         ${fresh ? '</details>' : ''}
     </div>`;
-    main.querySelector('#lp_home_resume .btn-close')?.addEventListener('click', () => { placeFinished(); document.getElementById('lp_home_resume').remove(); });
+    main.querySelector('.lp-resume-home')?.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-forget]');
+        if (!b) return;
+        forgetScreen(b.dataset.forget);
+        const card = b.closest('.lp-resume-home');
+        b.parentElement.remove();
+        if (!card.querySelector('.lp-resume-part')) card.remove();
+    });
     methodOfferStart();
     if (on('cup')) cupHome(document.getElementById('lp_cup_home'), !fresh);
     renderReminderOffer(document.getElementById('lp_remind')).catch(e => console.error(e));

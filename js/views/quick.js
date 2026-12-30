@@ -9,7 +9,7 @@ import { logActivity, streakInfo, STREAK_MIN } from '../activity.js';
 import { levelProgress, progressBar } from '../placement.js';
 import { nextReview } from '../srs.js';
 import { SIZES, buildRound, previewRound, nextTopic, partDone, minutesLeft, packRound, unpackRound } from '../quickround.js';
-import { askResume, dropPlace, keepPlace, placeFinished, savedPlace } from '../resume.js';
+import { askResume, dropPlace, keepPlace, forgetScreen, savedPlace } from '../resume.js';
 import { OrderWords, EndMark, MarkForm, CheckOne } from './learn.js';
 import { cribHtml, Mark } from './lessonplay.js';
 import { addQuickAnswers } from '../courseprogress.js';
@@ -242,7 +242,7 @@ async function Play(main, minutes, can) {
     async function Finish() {
         next.disabled = true;
         dropPlace(placeId);
-        placeFinished();
+        forgetScreen(path);
         await saving;
         await logActivity('quick', SIZES[minutes].points);
         const user = store.currentUser();
