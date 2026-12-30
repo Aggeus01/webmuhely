@@ -100,3 +100,6 @@
 .lk-short { margin: 8px 0 0; color: var(--muted); } .lk-short span { font-weight: 700; }
 .lk-source .pt { display: table; margin-top: 4px; } .lk-source .pt.ok::after { content: ' ✓'; color: var(--green); font-weight: 700; }
 @media (min-width: 900px) { .lk-talk .lk-source { position: sticky; top: 60px; z-index: 1; } }
+/* ha a tanar mondatonkent megall: a ket gomb mindig kez alatt van, a hosszu szoveg alatt is */
+.lk-next { position: sticky; bottom: 8px; z-index: 5; } .lk-next .btn-outline-secondary { background: #fff; }
+@media (max-width: 899px) { .lk-next { bottom: 72px; margin-bottom: 8px; } }

@@ -7,6 +7,7 @@ import * as store from './store.js';
 import { askResume, dropPlace, keepPlace, savedPlace } from './resume.js';
 import { Parse, Plain, segKey, spoken } from './talkparse.js';
 import { voicesReady } from './voice.js';
+import { endWait, stepButtons, stopsBySentence, teachRate, waitForStudent } from './teachpace.js';
 export { segKey };
 
 const NICE = /natural|neural|online|premium|enhanced|google/i;
@@ -167,6 +168,7 @@ let active = null; // egyszerre csak egy lejatszo szol
 export function stopTalk() { if (active) active.stop(); }
 window.addEventListener('hashchange', () => stopTalk());
 document.addEventListener('lp:locked', () => stopTalk());
+document.addEventListener('lp:pace', () => active?.tempo?.());     // a diak menet kozben tempot valtott (js/teachpace.js)
 
 // box: ide rajzolja a lejatszot; lines: a magyarazat sorai
 // stage: ide kerul a rajzolt tanar a tablaval; board: a tabla cime
@@ -369,7 +371,7 @@ export function createRecorder(panel, segs, { stepId, recs, reload, changed, pau
 
 // ennyi ido alatt olvashato el a mondat; kozben jelzi, hogy a diak itt van (kileptetes)
 async function ReadTime(seg, on, held) {
-    const rate = Number(localStorage.getItem('lp_talk_rate')) || 1;
+    const rate = teachRate();
     let end = Date.now() + (900 + Plain(seg.text).length * 62) / rate;
     document.dispatchEvent(new CustomEvent('lp:alive'));
     while (on() && Date.now() < end) { await new Promise(r => setTimeout(r, 100)); if (held()) end += 100; }
@@ -383,14 +385,14 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
     // egy mondat angolul; amihez meg nincs angol hang, az magyarul hangzik el
     const EnglishOf = (s) => { const en = english?.of(spoken(s)); return en && !aiEn.has(segKey({ text: en })) ? undefined : en; };
     const segs = Parse(lines), InEnglish = (s) => (english?.on() ? EnglishOf(s) : undefined);
-    let again = false, talking = false, aiEn = new Map();
+    let again = false, talking = false, waiting = false, aiEn = new Map();
     let token = 0, recs = new Map(), ai = new Map();
-    const rate = () => Number(localStorage.getItem('lp_talk_rate')) || 1;
+    const rate = teachRate;
     const eng = Engine({ tch, rate, token: () => token, note: note || document.createElement('span') });
     const Load = () => store.voiceList(stepId).then(m => { recs = m; }).catch(() => {});
     const ready = Promise.all([stepId ? Load() : null, AiRecs(stepId).then(m => { ai = m; }), english && AiRecs('en-' + stepId).then(m => { aiEn = m; })]);
-    const Stop = () => { token++; talking = false; eng.Halt(); tch.quiet(); tch.think(false); caption(''); };
-    const ctl = { stop: Stop };
+    const Stop = () => { token++; talking = false; eng.Halt(); if (waiting) endWait('next'); if (active === ctl) stepButtons(false); tch.quiet(); tch.think(false); caption(''); };
+    const ctl = { stop: Stop, tempo: () => { eng.audio.playbackRate = rate(); stepButtons(talking); } };
     // egy mondat a diak nyelven; again: nyelvvaltas miatt ugyanaz a mondat ujra, a tablara ilyenkor mar nem ir
     const SayOne = async (s, my, repeated) => {
         const parts = repeated ? s.parts.filter(p => p.lang === 'hu' || p.lang === 'en') : s.parts, en = InEnglish(s);
@@ -400,13 +402,29 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
         const rec = en ? aiEn.get(segKey(said)) : recs.get(segKey(s)) || ai.get(segKey(s));
         if (silent && !rec) await ReadTime(said, () => my === token && !again, eng.held); else await eng.Say(said, rec, my);
     };
+    // egy mondat, es ha kozben a diak nyelvet valtott, ugyanaz a masik nyelven is
+    const Tell = async (s, my, repeated) => {
+        again = false;
+        await SayOne(s, my, repeated);
+        while (again && my === token) { again = false; await SayOne(s, my, true); }
+    };
+    // ha a diak mondatonkent keri: megvarja, amig tovabbkuldi, vagy ujra elmondja
+    const Wait = async (s, my) => {
+        while (my === token && stopsBySentence() && InEnglish(s) !== '' && spoken(s)) {
+            waiting = true;
+            const what = await waitForStudent();
+            waiting = false;
+            if (what === 'next') return;
+            await Tell(s, my, true);
+        }
+    };
     return {
         stop: Stop,
         ready,
         // van-e angolul is az egesz sor
         hasEnglish: (line) => !!english && segs.filter(s => s.line === line).every(s => EnglishOf(s) !== undefined),
         // nyelvvaltas kozben: ugyanazt a mondatot mondja el a masik nyelven, es onnan megy tovabb
-        switchLanguage() { if (talking) { again = true; eng.Cut(); } },
+        switchLanguage() { if (waiting) endWait('again'); else if (talking) { again = true; eng.Cut(); } },
         // egy sor angol mondatai
         english: (line) => segs.filter(s => s.line === line).map(s => english.of(spoken(s))).filter(Boolean),
         // a diak kozbekerdez vagy egy szot nez: a mondat kozepen is megall, es a release-tol ugyanonnan megy tovabb
@@ -433,13 +451,13 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
             await Promise.all([silent ? null : eng.Voices(), ready, english?.ready()]);
             for (const s of part) {
                 if (my !== token) return;
-                talking = true; again = false;
-                await SayOne(s, my, false);
-                while (again && my === token) { again = false; await SayOne(s, my, true); }
+                talking = true; stepButtons(true);
+                await Tell(s, my, false);
+                await Wait(s, my);
                 if (my !== token) return;
-                await new Promise(r => setTimeout(r, 250));
+                await new Promise(r => setTimeout(r, rate() < 1 ? 700 : 250));
             }
-            if (my === token) { talking = false; caption(''); tch.quiet(); }
+            if (my === token) { talking = false; stepButtons(false); caption(''); tch.quiet(); }
         },
     };
 }

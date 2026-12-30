@@ -17,6 +17,7 @@ import { TABLES, VERBS_PAGE, walkOf, talkLine, sentence } from '../data/gramsum.
 import { englishOf, englishWords, loadEnglish } from '../data/gramsum_english/index.js';
 import { showWordPop } from '../wordpop.js';
 import { teachesInEnglish } from '../teachlang.js';
+import { mountPace } from '../teachpace.js';
 import { COACH_LINES, anotherPick, partsOf } from '../data/gramsum_practice.js';
 import { SIGNS } from '../data/gramsum_signs.js';
 import { RETRY_LINES, STOP_LINES, stopNo } from '../data/gramsum_stops.js';
@@ -59,15 +60,17 @@ export function viewGramsum(main, key) {
         <h1>Nyelvtan röviden</h1>
         <p class="lp-gr-lead mb-0">Egyetlen mondat, egy-két csere. Koppints arra, amelyikben nem vagy biztos.</p>
         <div class="gs-parts" role="group" aria-label="Csak egy részt nézek meg"></div>
-        <div class="gs-lang"></div>
-        <div class="gs-g"><div class="gs-st"></div><div class="gs-all"></div><div class="gs-c"></div><p class="gs-cap"></p><div class="gs-pr" hidden></div><div class="gs-l"><div class="gs-said"></div><div class="gs-t" aria-live="polite"></div><div class="gs-x"></div>${admin ? '<div class="gs-rec"></div>' : ''}</div>
+        <div class="gs-pace"></div><div class="gs-lang"></div>
+        <div class="gs-g"><div class="gs-st"></div><div class="gs-all"></div><div class="gs-c"></div><div class="gs-cap"><p></p><div class="gs-step"></div></div><div class="gs-pr" hidden></div><div class="gs-l"><div class="gs-said"></div><div class="gs-t" aria-live="polite"></div><div class="gs-x"></div>${admin ? '<div class="gs-rec"></div>' : ''}</div>
             <div class="gs-r"><div class="gs-now"></div><div class="gs-tb"></div></div></div></div>`;
     const $ = (s) => main.querySelector(s);
     const stage = $('.gs-st'), Focus = (s) => $(s)?.focus({ preventScroll: true });
 
+    mountPace($('.gs-pace'), $('.gs-step'));
+
     // a nagy tabla alatt az eppen kimondott mondat latszik, csendben az, hogy mit cserelek
     const Opening = (text) => text.split(/(?<=[.!?]) /).reduce((all, s) => (all.length + s.length < 90 ? `${all} ${s}` : all));   // annyi mondat, amennyi egy-ket sorban elfer
-    const cap = $('.gs-cap'), Subtitles = () => localStorage.getItem('lp_teacher_subs') !== '0';
+    const cap = $('.gs-cap p'), Subtitles = () => localStorage.getItem('lp_teacher_subs') !== '0';
     // az angol szovegben a megtanulando szavak ki vannak emelve
     const Learnable = (text, words) => Object.keys(words).reduce((html, w) => html.replace(new RegExp(`\\b${w}\\w*`, 'i'), '<b>$&</b>'), esc(text));
     const WordsHere = () => englishWords(walk[i].key);

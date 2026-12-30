@@ -11,6 +11,7 @@ import { rowsOf, typeAs } from '../data/letterkit/letters.js';
 import { paperHtml, swapHtml } from './letterkit_paper.js';
 import { keepTalkPlace, talkPlace } from '../letterkitprogress.js';
 import { askResume } from '../resume.js';
+import { mountPace } from '../teachpace.js';
 import { sourceHtml, spineHtml } from './letterkit_source.js';
 
 const W = 260, H = 226, REST = 172, ROOM = `<rect width="${W}" height="${H}" fill="#fff"/><rect y="${H - 26}" width="${W}" height="26" fill="#8d1029"/>`;
@@ -19,7 +20,7 @@ const pairsHtml = (pairs, heads = ['Hivatalos', 'Baráti'], now = null) => `<sec
 
 // steps: js/data/letterkit/talk.js; voice: a hang mappája; end: az utolsó gomb felirata
 export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
-    box.innerHTML = '<div class="lk-stage"></div><div class="lk-btns lk-all"></div><div class="lk-say"></div><div class="lk-btns lk-step"></div><p class="lk-count lk-voice"></p>';
+    box.innerHTML = '<div class="lk-stage"></div><div class="lk-btns lk-all"></div><div class="lk-pace"></div><div class="lk-say"></div><div class="lk-next"></div><div class="lk-btns lk-step"></div><p class="lk-count lk-voice"></p>';
     const $ = (s) => box.querySelector(s), teacher = createTeacher($('.lk-stage'), { stage: { W, H, back: ROOM, scale: 1, ground: H - 12, rest: REST } });
     let k = 0, run = 0, mode = '', part = -1;     // mode: 'all' végigmegy, 'one' csak ezt a részt mondja, '' áll; part: a most mondott bekezdés
 
@@ -35,6 +36,8 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
         if (r.bottom > innerHeight - 70 || r.top < 60) now.scrollIntoView({ block: 'center' });
     };
     const speaker = createSpeaker(teacher, talkLines(steps), { stepId: voice, caption: Caption, silent: true });
+
+    mountPace($('.lk-pace'), $('.lk-next'));
 
     const Button = (act, icon, text, look = 'outline-secondary', off = false) => `<button type="button" class="btn btn-${look}" data-a="${act}" ${off ? 'disabled' : ''}>${icon ? `<i class="fa-solid fa-${icon} me-2" aria-hidden="true"></i>` : ''}${esc(text)}</button>`;
     const Buttons = () => {
