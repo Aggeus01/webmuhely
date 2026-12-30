@@ -5,27 +5,33 @@ import { esc } from '../ui.js';
 import { createTeacher } from '../teacher.js';
 import { createSpeaker, hasVoice } from '../talk.js';
 import { askButton, askTeacher, plainTalk } from '../askteacher.js';
-import { Parse, Plain } from '../talkparse.js';
+import { Parse, spoken } from '../talkparse.js';
 import { talkLines } from '../data/letterkit/talk.js';
 import { rowsOf, typeAs } from '../data/letterkit/letters.js';
 import { paperHtml, swapHtml } from './letterkit_paper.js';
 import { keepTalkPlace, talkPlace } from '../letterkitprogress.js';
 import { askResume } from '../resume.js';
 import { mountPace } from '../teachpace.js';
+import { teachesInEnglish } from '../teachlang.js';
+import { letterEnglish, loadLetterEnglish } from '../data/letterkit/english/index.js';
 import { sourceHtml, spineHtml } from './letterkit_source.js';
 
 const W = 260, H = 226, REST = 172, ROOM = `<rect width="${W}" height="${H}" fill="#fff"/><rect y="${H - 26}" width="${W}" height="26" fill="#8d1029"/>`;
-const Said = (seg) => `<span data-said="${esc(Plain(seg.text))}">${esc(seg.text).replace(/\{([^}]*)\}/g, '<b lang="en">$1</b>')}</span>`;
+const Said = (seg) => `<span data-said="${esc(spoken(seg))}">${esc(seg.text).replace(/\{([^}]*)\}/g, '<b lang="en">$1</b>')}</span>`;
+// ugyanaz a mondat angolul; bármelyik szavára koppintva jön a szókártya (js/wordpop.js)
+const SaidEnglish = (seg) => { const en = letterEnglish(spoken(seg)); return en ? `<span lang="en" data-said="${esc(spoken(seg))}" data-en="${esc(en)}">${esc(en)}</span>` : ''; };
+const Subtitles = () => localStorage.getItem('lp_teacher_subs') !== '0';
 const pairsHtml = (pairs, heads = ['Hivatalos', 'Baráti'], now = null) => `<section class="lk-paper"><table class="lk-pairs lk-cols${heads.length}"><thead><tr>${heads.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody lang="en">${pairs.map((p, k) => `<tr class="${k === now ? 'now' : ''}">${p.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`;
 
 // steps: js/data/letterkit/talk.js; voice: a hang mappája; end: az utolsó gomb felirata
 export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
-    box.innerHTML = '<div class="lk-stage"></div><div class="lk-btns lk-all"></div><div class="lk-pace"></div><div class="lk-say"></div><div class="lk-next"></div><div class="lk-btns lk-step"></div><p class="lk-count lk-voice"></p>';
+    box.innerHTML = '<div class="lk-stage"></div><div class="lk-btns lk-all"></div><div class="lk-pace"></div><div class="lk-lang"></div><div class="lk-say"></div><div class="lk-next"></div><div class="lk-btns lk-step"></div><p class="lk-count lk-voice"></p>';
     const $ = (s) => box.querySelector(s), teacher = createTeacher($('.lk-stage'), { stage: { W, H, back: ROOM, scale: 1, ground: H - 12, rest: REST } });
     let k = 0, run = 0, mode = '', part = -1;     // mode: 'all' végigmegy, 'one' csak ezt a részt mondja, '' áll; part: a most mondott bekezdés
 
     // amit a tanár éppen mond, az ki van emelve, és vele együtt az is, amiről beszél
-    const Caption = (said) => {
+    const Caption = (text, hu = '') => {
+        const said = hu || text.replace(/\s+/g, ' ').trim();
         let now = null;
         box.querySelectorAll('[data-said]').forEach(el => { const on = !!said && el.dataset.said === said; el.classList.toggle('now', on); if (on) now = el; });
         if (!now) return;
@@ -35,7 +41,21 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
         const r = now.getBoundingClientRect();
         if (r.bottom > innerHeight - 70 || r.top < 60) now.scrollIntoView({ block: 'center' });
     };
-    const speaker = createSpeaker(teacher, talkLines(steps), { stepId: voice, caption: Caption, silent: true });
+    const speaker = createSpeaker(teacher, talkLines(steps), { stepId: voice, caption: Caption, silent: true, english: { on: teachesInEnglish, of: letterEnglish, ready: () => English(), shared: 'en-level-shared' } });
+    const English = () => (teachesInEnglish() ? loadLetterEnglish(voice).catch(() => {}) : null);
+
+    // egy bekezdés: angolul az angol mondatok, alattuk kisebb betűvel a magyar, ha kéri; amíg nem töltődött le az angol, magyarul
+    const Part = (text, i) => {
+        const segs = Parse([text]), en = teachesInEnglish() ? segs.map(SaidEnglish).filter(Boolean).join(' ') : '';
+        return `<p data-part="${i}">${en ? en + (Subtitles() ? `<small>${esc(segs.map(spoken).join(' '))}</small>` : '') : segs.map(Said).join(' ')}</p>`;
+    };
+    const Words = () => { $('.lk-say div').innerHTML = steps[k].say.map(Part).join(''); };
+    const Language = () => {
+        $('.lk-lang').innerHTML = teachesInEnglish() ? `<label><input type="checkbox" class="form-check-input" ${Subtitles() ? 'checked' : ''}> Magyar felirat az angol magyarázathoz</label>${speaker.hasEnglish(k) ? '' : '<span>Az angol hang még készül, addig a tanár magyarul mondja.</span>'}` : '';
+    };
+    $('.lk-lang').addEventListener('change', (e) => { localStorage.setItem('lp_teacher_subs', e.target.checked ? '1' : '0'); Redraw(); });
+    // ugyanaz a szöveg a másik nyelven; ami épp ki volt emelve, az marad
+    const Redraw = () => { const now = $('.lk-say .now')?.dataset.said; Words(); if (now) Caption(now); };
 
     mountPace($('.lk-pace'), $('.lk-next'));
 
@@ -84,9 +104,9 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
         const my = ++run, step = steps[to];
         k = to; mode = how; part = -1;
         keepTalkPlace(voice, k);
-        $('.lk-say').innerHTML = `<p class="lk-count">${k + 1} / ${steps.length}</p><h2>${esc(step.h)}</h2><div class="${step.hunt ? 'lk-hunt' : ''}">${step.say.map((s, i) => `<p data-part="${i}">${Parse([s]).map(Said).join(' ')}</p>`).join('')}</div>
+        $('.lk-say').innerHTML = `<p class="lk-count">${k + 1} / ${steps.length}</p><h2>${esc(step.h)}</h2><div class="${step.hunt ? 'lk-hunt' : ''}">${step.say.map(Part).join('')}</div>
             ${step.links ? `<p class="lk-chips">${step.links.map(([name, href]) => `<a href="${href}">${esc(name)}</a>`).join('')}</p>` : ''}`;
-        Side(); Buttons();
+        Side(); Buttons(); Language();
         teacher.aim(step.row === undefined ? null : { x: REST - 95, y: 90 + 90 * step.row / (type.lines.length + 1), mode: 'point' });
         const top = $('.lk-say').getBoundingClientRect().top;
         if (my > 1 && (top < 60 || top > innerHeight * 0.7)) $('.lk-stage').scrollIntoView({ block: 'start' });     // telefonon a lépés eleje legyen látható
@@ -117,6 +137,14 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
         const row = e.target.closest('[data-row]'), to = row ? steps.findIndex(s => s.row === Number(row.dataset.row)) : -1;
         if (to >= 0) Go(to, mode);
     };
+    // nyelvváltáskor a szöveg és a hang is átvált, ugyanannál a mondatnál; szókártyánál a tanár megvárja a diákot
+    const LISTEN = {
+        'lp:teachlang': async () => { await English(); await speaker.ready; Redraw(); Language(); speaker.switchLanguage(); },
+        'lp:wordpop': (e) => { if (!document.querySelector('dialog.at')) { if (e.detail.open) speaker.hold(); else speaker.release(); } },
+    };
+    const stage = $('.lk-stage');
+    for (const [name, act] of Object.entries(LISTEN)) document.addEventListener(name, function Heard(e) { if (stage.isConnected) act(e); else document.removeEventListener(name, Heard); });
+    if (teachesInEnglish()) Promise.all([English(), speaker.ready]).then(() => { if (stage.isConnected) { Redraw(); Language(); } });
     const at = Math.min(talkPlace(voice), steps.length - 1);
     Go(at, '');
     if (at && at < steps.length - 1) askResume($('.lk-stage'), { where: `${at + 1} / ${steps.length}, ${steps[at].h}`, go: () => Go(at, 'all'), again: () => Go(0, 'all') });
