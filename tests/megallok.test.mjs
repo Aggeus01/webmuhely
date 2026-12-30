@@ -30,7 +30,7 @@ test('minden feladatnak egyetlen jó megoldása van, és kirakható', () => {
 test('a 12 igeidő magyar mondatából kiderül, melyik igeidő kell', () => {
     const tb = TABLES[0], walk = walkOf(tb), keyOfAsk = new Map(), tests = walk.map(w => w.cell.test[0]);
     for (const { from, to } of partsOf(tb, walk)) for (let k = 0; k < 200; k++) for (const t of tasksOf(tb, walk.slice(from, to + 1))) {
-        if (tests.includes(t.ask) || /^(three|when-|span-|future-)/.test(t.mistake(t.kind === 'pick' ? 0 : [...t.words].reverse()))) continue;   // kezzel irt mondat, nem a keretbol keszul
+        if (tests.includes(t.ask) || /^(three|when-|span-|future-|base-)/.test(t.mistake(t.kind === 'pick' ? 0 : [...t.words].reverse()))) continue;   // kezzel irt mondat, nem a keretbol keszul
         assert.equal(keyOfAsk.get(t.ask) || t.key, t.key, t.ask);
         keyOfAsk.set(t.ask, t.key);
         assert.match(t.ask, /^(Minden szombaton|Tegnap|Holnap|Most|Kész is van|Holnap|Mire Anna|Már két órája|Amikor Anna)/);
@@ -163,6 +163,12 @@ test('a figyelmeztetés létező cellához tartozik, és a tanár is kimondja', 
     const { CARE_KEYS, careOf } = await import('../js/data/gramsum_care.js');
     const cells = TABLES.flatMap(walkOf);
     for (const key of CARE_KEYS) { const entry = cells.find(w => w.key === key); assert.ok(entry, key); assert.ok(talkLine(entry).includes(careOf(key).text), key); }
+});
+
+test('az alapszabály létező cellához tartozik, és a tanár is kimondja', async () => {
+    const { BASIC_KEYS, basicsOf } = await import('../js/data/gramsum_basics.js');
+    const cells = TABLES.flatMap(walkOf);
+    for (const key of BASIC_KEYS) { const entry = cells.find(w => w.key === key); assert.ok(entry, key); for (const { text } of basicsOf(key)) assert.ok(talkLine(entry).includes(text), key); }
 });
 
 test('a szakszavak koppinthatók, és a link létező cellára visz', async () => {
