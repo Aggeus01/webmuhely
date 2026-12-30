@@ -22,6 +22,7 @@ import { englishLabel } from '../data/gramsum_names.js';
 import { MISTAKES, mistakeNo } from '../data/gramsum_mistakes.js';
 import { kindMistake, kindName } from '../data/gramsum_ten.js';
 import { askAboutTask } from '../practicehelp.js';
+import { noteReviewed } from '../weakgrammar.js';
 import { mountPractice } from './gramsum_practice.js';
 import { mountTen } from './gramsum_ten.js';
 import { DERIVE } from '../data/gramsum_be.js';
@@ -194,9 +195,10 @@ export function viewGramsum(main, key) {
         const t0 = Date.now();
         await speaker.play(i, i, !!mode);
         if (my !== run || !mode || !document.contains(stage)) return;
-        if (mode === 'again') { if (queue.length) { Go(queue.shift(), mode); Url(); } else after(); return; }
         // ha nincs hang a keszuleken, nem pereg vegig magatol
         const heard = Date.now() - t0 > 1500, part = PartOf(i);
+        if (heard) noteReviewed(walk[i].key);
+        if (mode === 'again') { if (queue.length) { Go(queue.shift(), mode); Url(); } else after(); return; }
         if (mode !== 'one' && heard && part.to === i) Stop(part, mode === 'part');
         else if (mode !== 'one' && heard) { Go(i + 1, mode); Url(); } else { talk = ''; Controls(); }
     };

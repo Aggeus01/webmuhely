@@ -6,6 +6,7 @@ import { capitalize, readJson, writeJson } from '../util.js';
 import { KINDS, anotherOf, kindMistake, pickTen } from '../data/gramsum_ten.js';
 import { MISTAKES } from '../data/gramsum_mistakes.js';
 import { askButton } from '../askteacher.js';
+import { noteAnswers } from '../weakgrammar.js';
 
 const STORE = 'lp-mixten';     // { weak: { szerkezet: hibak }, seen: [mondatok] }
 const SEEN_MAX = 40;
@@ -60,6 +61,7 @@ export function mountTen(box, { rich, explain, ask, review, done }) {
         else if (kind) {
             const s = list[now], ok = kind === s.kind;
             s.picked = kind;
+            noteAnswers(KINDS[s.kind].cell, ok);
             memo.weak[s.kind] = Math.max(0, (memo.weak[s.kind] || 0) + (ok ? -1 : 1));
             writeJson(STORE, memo);
             if (ok) Next(); else { Draw(); explain(s.kind, kind); }

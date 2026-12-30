@@ -3,6 +3,7 @@
 import * as store from './store.js';
 import { featureOn } from './features.js';
 import { cellOf, talkLine } from './data/gramsum.js';
+import { noteAnswers } from './weakgrammar.js';
 import { askButton, askTeacher, plainTalk } from './askteacher.js';
 
 const LOOK_BACK = 5, MANY_WRONG = 3;       // az utolsó 5 válaszból 3 rossz (egyszerre ellenőrzött feladatsornál a fele): ajánljuk az átnézést
@@ -27,6 +28,7 @@ export function practiceHelp(key, lesson = null) {
         },
         // egy válasz után: az ajánlat, ha már sokszor nem ment; különben üres. Ajánlat után elölről számolunk, hogy ne ismételgesse.
         offer(...answers) {
+            noteAnswers(board, ...answers);
             last = [...last, ...answers].slice(-Math.max(LOOK_BACK, answers.length));
             const wrong = last.filter(good => !good).length;
             if (wrong < MANY_WRONG || wrong < last.length / 2 || !(board || lesson?.replay)) return '';

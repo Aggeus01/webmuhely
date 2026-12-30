@@ -6,6 +6,7 @@ import { anotherOf, tasksOf } from '../data/gramsum_practice.js';
 import { compareHtml } from '../sentencediff.js';
 import { MISTAKES } from '../data/gramsum_mistakes.js';
 import { askButton } from '../askteacher.js';
+import { noteAnswers } from '../weakgrammar.js';
 
 // entries: a resz cellai; results: kulcs -> jol ment-e (a hivo orzi, megallokon at); last: ez volt az utolso resz; following: a kovetkezo ful neve, ha van; only: csak ezt az egy reszt kerte a diak;
 // next(): johet a kovetkezo resz; done(): eleg ennyi; explain(hiba): a tanar mondja el, mi volt a baj (data/gramsum_mistakes.js); review(kulcs): ezt a cellat nezzuk meg ujra; replay(): az egesz reszt elolrol;
@@ -37,6 +38,7 @@ export function mountPractice(box, { tb, entries, results, nameOf, last, only, f
     // said: amit a diak valaszolt. Egy hiba utan csak a hiba oka jon es egy masik mondat; masodszorra a teljes magyarazatot is felajanljuk.
     function Judge(ok, mistake, said) {
         const t = tasks[n], fb = box.querySelector('.eq-fb');
+        noteAnswers(t.key, ok);
         t.closed = true; t.said = said; t.why = mistake ? MISTAKES[mistake][1] : t.why;
         box.querySelector('.eq-tiles')?.remove();
         if (!ok) t.misses = (t.misses || 0) + 1;
