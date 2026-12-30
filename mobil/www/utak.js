@@ -45,6 +45,7 @@ export const UTAK = [
     { re: /^\/drill(?:\/([\w-]+))?$/, be: () => import('../../js/views/drill.js'), nev: 'viewDrill' },
     { re: /^\/gram(?:\/([\w-]+))?$/, be: () => import('../../js/views/gram.js'), nev: 'viewGram' },
     { re: /^\/summary(?:\/([\w-]+))?$/, be: () => import('../../js/views/gramsum.js'), nev: 'viewGramsum' },
+    { re: /^\/structure$/, be: () => import('../../js/views/structure.js'), nev: 'viewStructure' },
     { re: /^\/course\/basics$/, be: () => import('../../js/views/basics.js'), nev: 'viewBasics' },
     { re: /^\/course(?:\/([\w-]+))?$/, be: () => import('../../js/views/course.js'), nev: 'viewCourse' },
     { re: /^\/speak(?:\/([\w-]+))?$/, be: () => import('../../js/views/speak.js'), nev: 'viewSpeak' },

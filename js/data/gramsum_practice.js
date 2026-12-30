@@ -79,7 +79,7 @@ function BuildTasks(entries, again) {
 const Split = (en) => en.replace(/[.!?]+$/, '').split(' ');
 const Single = (en) => !/[.!?] /.test(en) && Split(en).length <= MAX_WORDS && Split(en).length > 2;
 // amelyik parnak ugyanaz a jelentese, vagy a magyarbol nem derul ki a kulonbseg, ott a ket ag kozott nem lehet valasztani
-const SAME = ['hadi', 'desp', 'sosuch', 'tofv', 'redrel', 'shortv', 'rep', 'whatc'];
+const SAME = ['alfront', 'hadi', 'desp', 'sosuch', 'tofv', 'redrel', 'shortv', 'rep', 'whatc'];
 function PickCell(entry) {
     const { key, cell: c } = entry;
     const pairs = [c.test, ...(MORE[key] || [])].map(p => [...p, `wrong-${key}`]);

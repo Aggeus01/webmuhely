@@ -7,6 +7,7 @@ import { BE_FORMS, objectOf } from './data/gramsum_be.js';
 import { FUTURE, FUTURE_TITLE } from './data/gramsum_future.js';
 import { threeFrame, threeRow } from './threeart.js';
 import { cellTime, timeColor, timeOf } from './timecolors.js';
+import { ROLES, roleColor, rolesOf } from './data/sentence_roles.js';
 
 const W = 1600, H = 830, FLOOR = 726;
 const BOARD = { x: 24, y: 24, w: 1262, h: 670 };
@@ -42,16 +43,23 @@ function tenseRows(walk) {
 }
 // ---------- a tobbi ful: egy resz mondatai balrol egymas alatt, folottuk halvanyan az, amibol keszultek ----------
 function partRows(walk, parts) {
-    return walk.map(({ cell }, i) => {
-        const part = parts.find(p => i <= p.to), count = part.to - part.from + 1, step = Math.min(116, 384 / Math.max(1, count - 1));
-        const words = cell.parts.map(p => ({ word: p.x, fresh: p.on }));
+    return walk.map(({ key, cell }, i) => {
+        const roles = rolesOf(key);
+        const part = parts.find(p => i <= p.to), count = part.to - part.from + 1, step = Math.min(count > 3 ? 116 : 130, 384 / Math.max(1, count - 1));
+        const words = cell.parts.map((p, n) => ({ word: p.x, fresh: p.on, role: roles?.[n] }));
         const full = words.reduce((sum, w) => sum + widthOf(w.word), 0) + (words.length - 1) * GAP * 2.6, size = Math.min(TEXT, TEXT * (BOARD.w - 110) / full);
         let x = BOARD.x + 50;
         return {
-            y: 114 + (i - part.from) * step, size, from: cell.from,
-            pieces: words.map(({ word, fresh }) => { const wide = widthOf(word, size), at = x + wide / 2, plus = x - GAP * 1.3; x += wide + GAP * 2.6; return { word, fresh, x: at, plus }; }),
+            y: 114 + (i - part.from) * step, size, from: cell.from, tight: step < 100,
+            pieces: words.map(({ word, fresh, role }) => { const wide = widthOf(word, size), at = x + wide / 2, plus = x - GAP * 1.3; x += wide + GAP * 2.6; return { word, fresh, role, wide, x: at, plus }; }),
         };
     });
+}
+// a szo alatt egy vonatkocsi alja a szerep szinevel es a nevevel
+function wagon({ x, wide, role }, { y }) {
+    const half = Math.max(wide / 2 + 6, 34), color = roleColor(role);
+    return `<g class="wagon"><path d="M${x - half} ${y + 14}H${x + half}" stroke="${color}" stroke-width="5" stroke-linecap="round"/>${[-1, 1].map(side => `<circle cx="${x + side * (half - 12)}" cy="${y + 20}" r="5" fill="${INK}"/>`).join('')}
+        <text x="${x}" y="${y + 38}" font-family="sans-serif" font-size="15" fill="${color}">${ROLES[role]}</text></g>`;
 }
 function backdrop(id, timed) {
     const { x, y, w, h } = BOARD;
@@ -102,7 +110,7 @@ export function createTenseBoard(el, { walk, parts, tenses, rules, timeColors })
     function Layout() {
         rows = tenses ? tenseRows(walk) : partRows(walk, parts);
         sheet.innerHTML = rows.map((row, k) => `<g text-anchor="middle" font-size="${row.size}">${row.pieces.map((p, n) => `<g opacity="0">${n ? `<text x="${p.plus}" y="${row.y}" fill="${SOFT}" font-size="${row.size * 0.8}">+</text>` : row.from ? `<text x="${BOARD.x + 50}" y="${row.y - 57}" text-anchor="start" font-size="26" font-weight="600" fill="${SOFT}">${row.from}</text>` : ''}
-            <text x="${p.x}" y="${row.y}" fill="${p.timed ?? p.fresh ? Fresh(walk[k]) : INK}">${p.word}</text>${!n && row.number ? `<text x="${row.number.x}" y="${row.y}" text-anchor="end" font-size="30" fill="${Fresh(walk[k])}">${row.number.n}.</text>` : ''}${row.number && p.fresh ? `<path d="M${p.x - 30} ${row.y + 13}h60" stroke="${Fresh(walk[k])}" stroke-width="3" stroke-linecap="round"/>` : ''}</g>`).join('')}</g>`).join('');
+            <text x="${p.x}" y="${row.y}" fill="${p.role ? roleColor(p.role) : p.timed ?? p.fresh ? Fresh(walk[k]) : INK}">${p.word}</text>${p.role ? wagon(p, row) : ''}${!n && row.number ? `<text x="${row.number.x}" y="${row.y}" text-anchor="end" font-size="30" fill="${Fresh(walk[k])}">${row.number.n}.</text>` : ''}${row.number && p.fresh ? `<path d="M${p.x - 30} ${row.y + 13}h60" stroke="${Fresh(walk[k])}" stroke-width="3" stroke-linecap="round"/>` : ''}</g>`).join('')}</g>`).join('');
         lines = [...sheet.children].map(g => [...g.children]);
         Earlier();
     }
@@ -110,6 +118,7 @@ export function createTenseBoard(el, { walk, parts, tenses, rules, timeColors })
     function Earlier() {
         const from = tenses ? 0 : parts.find(p => current <= p.to).from;
         lines.forEach((line, k) => Reveal(line, k < current && k >= from ? line.length : 0));
+        [...sheet.children].forEach((row, k) => row.classList.toggle('bare', !!rows[k].tight && k !== current));   // suru soroknal csak az eppen tanult mondat alatt van hely a kocsiknak
     }
     const Aim = (piece) => {
         const x = piece.x + 46;
