@@ -5,6 +5,7 @@
 //  - ha ket keszuleken is valtozott valami, mezonkent olvasztja ossze (OSSZE), az egyben ertelmes allapotnal a kesobbi nyer (EGYBEN)
 //  - ha a tabla meg nem letezik, vagy nincs net, minden a regi modon, ezen a keszuleken marad
 import * as store from './store.js';
+import { rememberScreen } from './resume.js';
 
 const META = 'lp_sync', HOL = 'lp_hol', STASH = 'lp_stash_';
 const OSSZE = 1, EGYBEN = 2;
@@ -19,6 +20,7 @@ const KULCS = [
     [/^lp_(essay_state|placement|placement_asked|mirror_hist|day_kinds|biztato|biztato_ai|target_level|vocab_lv|method_seen)$/, EGYBEN],
     [/^lp_draft_.+/, EGYBEN, /^\/m\//], [/^lp_journal_draft_.+/, EGYBEN, /^\/journal/], [/^lp_hol$/, EGYBEN],
     [/^lp_letterkit_{u}$/, OSSZE],
+    [/^lp_recent_{u}$/, OSSZE],      // reszenkent az utolso kepernyo, a kezdolap kartyajahoz
     [/^lp_places_{u}$/, OSSZE],      // felbehagyott magyarazatok es gyakorlo korok (js/resume.js)
     [/^lp_oral_pending_{u}$/, EGYBEN],      // befejezett, de meg nem ertekelt szobeli (js/views/oral.js)
 ];
@@ -199,6 +201,14 @@ store.onProfile(syncStart);
 const HELY = /^\/(course|book|exam|m|vocab|escape|kartya|travel|phrases|summary|letterkit|quick|hm|gram|drill|listening|speak|phrasal|base)\/.+|^\/(summary|letterkit|gram|drill|blocks|letters|listening|speak|essay|sim|journal|base|phrasal|verbs|hm|reels|oral|pron|reading|selfpack)$/;
 // a Nyelvtan roviden cimsora cellarol cellara valtozik, a helyet ott a js/resume.js tudja
 const Screen = (hash) => hash.replace(/^#\/summary\/.*/, '#/summary');
+// a kepernyo cime, a mellette allo szamlalo (.badge) nelkul
+function ScreenTitle() {
+    const root = document.getElementById('lp_main'), round = root?.querySelector('.lp-qk-play');
+    if (round) return round.getAttribute('aria-label');
+    const title = root?.querySelector('h1, h2, .lp-section-title, h3')?.cloneNode(true);
+    title?.querySelectorAll('.badge').forEach(b => b.remove());
+    return (title?.textContent || '').replace(/^\p{Extended_Pictographic}\uFE0F?/u, '').replace(/\s+/g, ' ').trim();
+}
 let holTimer = 0;
 function Place() {
     clearTimeout(holTimer);
@@ -207,8 +217,10 @@ function Place() {
     // csak ahol tenyleg idozik
     holTimer = setTimeout(() => {
         if (Screen(location.hash) !== h) return;
-        const root = document.getElementById('lp_main'), t = (root?.querySelector('.lp-qk-play')?.getAttribute('aria-label') || root?.querySelector('h1, h2, .lp-section-title, h3')?.textContent || '').replace(/\s+/g, ' ').trim();
-        Put(HOL, JSON.stringify({ h, t: t.slice(0, 60), at: Date.now(), dev: meta?.dev }));
+        const t = ScreenTitle();
+        const place = { h, t: t.slice(0, 60), at: Date.now(), dev: meta?.dev };
+        Put(HOL, JSON.stringify(place));
+        rememberScreen(place);
     }, 6000);
 }
 // a masik keszuleken utoljara megnyitott kepernyo, ha azota itt nem tanult tovabb: { h, t, at } vagy null
