@@ -1,6 +1,6 @@
 // Biztato, szemelyes ertesitesek szovege: mit csinalt meg a diak, mi van hatra, es hany % kell meg az alap- vagy kozepfokig.
 // Az oldal elore megirja a kovetkezo honap uzeneteit (naponta egyet), mert ertesiteskor mar nincs nyitva:
-//   lp_biztato = { uid, days: { 'EEEE-HH-NN': [cim, szoveg, 'quick' | 'words'?] } }   (koppintasra az 5 perces kor vagy a mai szavak indulnak)
+//   lp_biztato = { uid, days: { 'EEEE-HH-NN': [cim, szoveg, 'quick' | 'words' | 'gram:<cella>'?] } }   (koppintasra az 5 perces kor, a mai szavak vagy annak a nyelvtannak a magyarazata jon)
 // Ezt a js/sync.js felviszi a user_state tablaba, onnan kuldi a szerver (supabase/functions/emlekezteto);
 // az onallo app a sajat peldanyat adja at a telefonnak (mobil/www/csere/reminder.js).
 import * as store from './store.js';
@@ -14,6 +14,7 @@ import { LEVELS } from './data/content.js';
 import { GivenName } from './views/home.js';
 import { syncPush } from './sync.js';
 import { paceOn, pathProgress, pathState } from './wordpath.js';
+import { weakGrammar } from './weakgrammar.js';
 import { nextRound, comebackIdeas, refreshIdeas } from './comeback.js';
 
 export const KEY = 'lp_biztato';
@@ -81,6 +82,12 @@ function WordsFor(num, { state, next }) {
     return [`${n} új szó vár rád mára`, `Mondatokban, magyarázattal: ${list}.`, 'words'];
 }
 
+// ami a gyakorlasnal nehezen ment: a tanar ujra elmondja (js/weakgrammar.js)
+function ReviewFor(num, list) {
+    const { key, name } = list[Math.floor(num / 2) % list.length];
+    return ['van, amit érdemes átnézni', `Ez legutóbb nehezebben ment: „${name}”. Pár perc alatt újra elmondom, és utána könnyebb lesz.`, 'gram:' + key];
+}
+
 // aki par napja nem jart itt: az elso nap kevesebb szo, a masodik 5 perces javaslat, a harmadikon az, hol tart
 function IdeaFor(away, ideas) {
     if (away % 3 !== 1 || !ideas.length) return null;
@@ -101,7 +108,7 @@ function TodoText(due, next) {
 
 // egy nap uzenete: a cim naprol napra mas, a szoveg azt mondja el, mi van meg, es mi jon
 // before: az elozo napi cim, hogy ne ismetlodjon egymas utan
-function MessageFor(num, { last, next, path, dueAt, learned, ideas, words, examNum, examApprox }, before) {
+function MessageFor(num, { last, next, path, dueAt, learned, ideas, words, review, examNum, examApprox }, before) {
     const left = examNum == null ? null : examNum - num;        // ennyi nap a vizsgaig
     if (left === 0) return ['ma van a vizsgád!', 'Sok sikert! Egy gyors bemelegítés még belefér.'];
 
@@ -115,6 +122,8 @@ function MessageFor(num, { last, next, path, dueAt, learned, ideas, words, examN
     // a napi szavak: tanulas utan minden masodik nap, kihagyas utan minden harmadik
     const wordsToday = words && (gap < AWAY ? num % 2 === 0 : (gap - AWAY) % 3 === 0) && WordsFor(num, words);
     if (wordsToday && wordsToday[0] !== before) return wordsToday;
+    // az atneznivalo nyelvtan: a szavakkal felvaltva, kihagyas utan a harmadik napon
+    if (review?.length && (gap < AWAY ? num % 2 === 1 : (gap - AWAY) % 3 === 2)) return ReviewFor(num, review);
     const idea = IdeaFor(gap - AWAY, ideas);
     if (idea) return idea;
 
@@ -139,7 +148,7 @@ export function BuildMessages(user, data) {
         path: data.courseOn && !user.only_assigned ? Path(user, data.course) : null,
         dueAt: data.gloss.map(g => g.due_at ? Date.parse(g.due_at) : 0),
         learned: data.gloss.filter(g => (g.box || 0) >= LEARNED_BOX).length,
-        ideas: data.ideas, words: data.words, examNum: exam ? Num(exam) : null, examApprox: !!goal?.approx,
+        ideas: data.ideas, words: data.words, review: data.review, examNum: exam ? Num(exam) : null, examApprox: !!goal?.approx,
     };
     const name = GivenName(user);
     const messages = {};
@@ -165,9 +174,13 @@ async function Save() {
     const round = await nextRound().catch(() => null);
     const words = featureOn('quick', user, app, mine) && featureOn('vocab', user, app, mine)
         ? await pathProgress().then(({ ahead }) => ({ state: pathState(), next: ahead.slice(0, 4).map(w => w.en) })).catch(() => null) : null;
+    // a nagy tabla szovege nagy, ezert csak akkor toltjuk be, ha van mit atnezni
+    const weak = featureOn('gramsum', user, app, mine) ? weakGrammar() : [];
+    const review = weak.length ? await import('./data/gramsum.js').then(({ cellOf }) => weak.filter(cellOf).slice(0, 3)
+        .map(key => ({ key, name: cellOf(key).cell.name[0].replace(/\?$/, '') }))).catch(() => []) : [];
     const Store = () => {
         const ideas = comebackIdeas(round, user.level);
-        const messages = BuildMessages(user, { days, gloss, assignments, progress, courseRows, course, ideas, words, courseOn: featureOn('course', user, app, mine) });
+        const messages = BuildMessages(user, { days, gloss, assignments, progress, courseRows, course, ideas, words, review, courseOn: featureOn('course', user, app, mine) });
         localStorage.setItem(KEY, JSON.stringify({ uid: user.id, days: messages }));
         document.dispatchEvent(new CustomEvent('lp:biztato'));
         return syncPush();
@@ -176,11 +189,13 @@ async function Save() {
     if (await refreshIdeas(round)) await Store();
 }
 
-// hova vigyen a mai ertesites: az 5 perces korre, a mai szavakra, vagy sehova kulon ('')
+// hova vigyen a mai ertesites: az 5 perces korre, a mai szavakra, egy nyelvtan magyarazatara, vagy sehova kulon ('')
 export function todayOffer() {
     try {
         const saved = JSON.parse(localStorage.getItem(KEY));
-        return saved.uid === store.currentUser().id && { quick: '#/quick/5', words: '#/quick/3' }[saved.days[store.localDay()][2]] || '';
+        if (saved.uid !== store.currentUser().id) return '';
+        const [what, cell] = (saved.days[store.localDay()][2] || '').split(':');
+        return { quick: '#/quick/5', words: '#/quick/3', gram: '#/summary/' + cell }[what] || '';
     } catch (e) { return ''; }
 }
 
@@ -188,7 +203,7 @@ let timer = 0;
 const Run = () => { clearTimeout(timer); timer = 0; Save().catch(() => { /* nincs net: a kovetkezo alkalommal */ }); };
 const Later = () => { clearTimeout(timer); timer = setTimeout(Run, 6000); };
 export function initEncourage() {
-    for (const e of ['lp:activity', 'lp:course', 'lp:auth-changed', 'lon:belepett']) document.addEventListener(e, Later);
+    for (const e of ['lp:activity', 'lp:course', 'lp:weakgram', 'lp:auth-changed', 'lon:belepett']) document.addEventListener(e, Later);
     // bezaras elott meg elmentjuk, amit az imenti tanulas valtoztatott
     document.addEventListener('visibilitychange', () => { if (document.hidden && timer) Run(); });
     Later();

@@ -51,13 +51,17 @@ function Engine({ tch, rate, token, note, warn }) {
         };
         cancelAnimationFrame(ampTimer); tick();
     };
+    // felfuggesztes: a diak kozbekerdezett, utana ugyanott folytatjuk (Hold, Release)
+    let held = false, waiting = [], replay = null;
+    const Free = () => (held ? new Promise(r => waiting.push(r)) : Promise.resolve());
     const PlayRec = (url, my) => new Promise(res => {
         if (my !== token()) return res();
         let done = false;
-        const end = () => { if (!done) { done = true; audio.onended = audio.onerror = null; cancelAnimationFrame(ampTimer); tch && tch.quiet(); res(); } };
+        const end = () => { if (!done) { done = true; replay = null; audio.onended = audio.onerror = null; cancelAnimationFrame(ampTimer); tch && tch.quiet(); res(); } };
         audio.onended = end; audio.onerror = end;
         audio.src = url; audio.playbackRate = rate();
-        audio.play().then(AmpStart).catch(end);
+        replay = () => audio.play().then(AmpStart).catch(() => { if (!held) end(); });      // a felfuggesztes nem hiba
+        replay();
     });
     const Speak = (part, my) => new Promise(res => {
         if (!can) return res();
@@ -77,10 +81,11 @@ function Engine({ tch, rate, token, note, warn }) {
     });
     // gondolkodasi szunet: a tanar kerdez, a tanulo fejben valaszol, kozben fogy a visszaszamlalo
     const Think = (ms, my) => new Promise(res => {
-        const end = Date.now() + ms / Math.min(rate(), 1);
+        let end = Date.now() + ms / Math.min(rate(), 1);
         tch && tch.think(true);
         const tick = () => {
             if (my !== token()) { note.textContent = ''; tch && tch.think(false); return res(); }
+            if (held) end += 200;
             const left = Math.ceil((end - Date.now()) / 1000);
             if (left <= 0) { note.textContent = ''; tch && tch.think(false); return res(); }
             note.innerHTML = `<span class="lp-talk-think">Gondolkodj… ${left}</span>`;
@@ -103,6 +108,8 @@ function Engine({ tch, rate, token, note, warn }) {
     };
     // egy mondat: rec = a felvetel, ha van
     const Say = async (seg, rec, my) => {
+        await Free();
+        if (my !== token()) return;
         if (rec) {
             // felvett mondat: elobb a tabla, aztan a felvetel, a vegen a gondolkodasi szunet
             seg.parts.forEach(Draw);
@@ -111,6 +118,7 @@ function Engine({ tch, rate, token, note, warn }) {
             return;
         }
         for (const p of seg.parts) {
+            await Free();
             if (my !== token()) return;
             if (p.lang === 'pause') { await Think(p.ms, my); continue; }
             if (p.lang !== 'hu' && p.lang !== 'en') {
@@ -122,8 +130,11 @@ function Engine({ tch, rate, token, note, warn }) {
             await Speak(p, my);
         }
     };
-    const Halt = () => { if (can) speechSynthesis.cancel(); if (!audio.paused) audio.pause(); };
-    return { can, audio, Voices, Say, Draw, Halt };
+    const Wake = () => { held = false; if (can) speechSynthesis.resume(); waiting.splice(0).forEach(r => r()); };
+    const Halt = () => { replay = null; if (can) speechSynthesis.cancel(); if (!audio.paused) audio.pause(); if (held) Wake(); };
+    const Hold = () => { held = true; audio.pause(); if (can) speechSynthesis.pause(); };
+    const Release = () => { if (!held) return; Wake(); if (replay) replay(); };
+    return { can, audio, Voices, Say, Draw, Halt, Hold, Release, held: () => held };
 }
 // a tabla tartalma a k. mondat elott
 function BoardOf(segs, k) {
@@ -354,10 +365,11 @@ export function createRecorder(panel, segs, { stepId, recs, reload, changed, pau
 }
 
 // ennyi ido alatt olvashato el a mondat; kozben jelzi, hogy a diak itt van (kileptetes)
-async function ReadTime(seg, on) {
-    const rate = Number(localStorage.getItem('lp_talk_rate')) || 1, end = Date.now() + (900 + Plain(seg.text).length * 62) / rate;
+async function ReadTime(seg, on, held) {
+    const rate = Number(localStorage.getItem('lp_talk_rate')) || 1;
+    let end = Date.now() + (900 + Plain(seg.text).length * 62) / rate;
     document.dispatchEvent(new CustomEvent('lp:alive'));
-    while (on() && Date.now() < end) await new Promise(r => setTimeout(r, 100));
+    while (on() && Date.now() < end) { await new Promise(r => setTimeout(r, 100)); if (held()) end += 100; }
 }
 
 // Kepernyonkenti lecke hangja: a magyarazat from..to sorait mondja el a tanar. Hang nelkul csak felirja a tablara a lenyeget.
@@ -374,6 +386,9 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
     const ctl = { stop: Stop };
     return {
         stop: Stop,
+        // a diak kozbekerdez: a mondat kozepen is megall, es a release-tol ugyanonnan megy tovabb
+        hold() { eng.Hold(); tch.freeze(true); },
+        release() { tch.freeze(false); eng.Release(); },
         // felvevo a line. sor mondataihoz (csak admin latja)
         recorder(panel, line, next) {
             const own = segs.filter(s => s.line === line);
@@ -395,7 +410,7 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
                 if (my !== token) return;
                 caption(Plain(s.text));
                 const rec = recs.get(segKey(s)) || ai.get(segKey(s));
-                if (silent && !rec) await ReadTime(s, () => my === token); else await eng.Say(s, rec, my);
+                if (silent && !rec) await ReadTime(s, () => my === token, eng.held); else await eng.Say(s, rec, my);
                 await new Promise(r => setTimeout(r, 250));
             }
             if (my === token) { caption(''); tch.quiet(); }

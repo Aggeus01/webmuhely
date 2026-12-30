@@ -32,7 +32,7 @@ function NowTask(ctx) {
     return { plan, doneN, next };
 }
 
-// #/ma: a napi emlekezteto ertesites ide visz, es rogton a kovetkezo mai feladat nyilik meg (vagy a mai szavak, az 5 perces kor, ha azt ajanlotta)
+// #/ma: a napi emlekezteto ertesites ide visz, es rogton a kovetkezo mai feladat nyilik meg (vagy a mai szavak, az 5 perces kor, egy atneznivalo nyelvtan, ha azt ajanlotta)
 export async function viewNow() {
     const offer = todayOffer();
     if (offer) { location.replace(offer); return; }

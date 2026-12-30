@@ -4,6 +4,8 @@ import { esc } from '../ui.js';
 import { backLink } from '../back.js';
 import { setAiContext } from '../ai.js';
 import { logActivity } from '../activity.js';
+import { boardKeyOfTopic } from '../data/gramsum.js';
+import { practiceHelp } from '../practicehelp.js';
 import { GRAM_TOPICS, TOPIC_NAME, makeExercises } from '../data/gramgen.js';
 import { ExercisesHtml, CheckExercises, OrderClicks, fillAnswers, watchAnswers } from './learn.js';
 import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
@@ -16,7 +18,8 @@ export function viewGram(main, topicArg) {
     const topic = TOPIC_NAME[topicArg] ? topicArg : null;
     if (!topic) return Picker(main);
     setAiContext(`Nyelvtan gyakorló: ${TOPIC_NAME[topic]}`);
-    let exs = [], checked = false;
+    const help = practiceHelp(boardKeyOfTopic(topic));
+    let exs = [], checked = false, wrong = [];        // wrong: amit az ellenőrzéskor elrontott
     const group = GRAM_TOPICS.find(g => g.items.some(i => i.id === topic));
     const item = group.items.find(i => i.id === topic);
     main.innerHTML = `<div class="lp-page" style="max-width:900px">
@@ -42,18 +45,26 @@ export function viewGram(main, topicArg) {
     const New = () => {
         dropPlace(placeId);
         exs = makeExercises(topic, 10);
-        checked = false;
+        checked = false; wrong = [];
         box.innerHTML = ExercisesHtml(exs);
         document.getElementById('lp_gram_res').innerHTML = '';
         ShowStat();
     };
     OrderClicks(box);
+    document.getElementById('lp_gram_res').addEventListener('click', (e) => {
+        if (!e.target.closest('[data-help=ask]')) return;
+        // az összes elrontott feladat megy a tanárhoz, a kérdés bármelyikről szólhat
+        const Said = (i) => box.querySelector(`input[name="ex${i}"]:checked`)?.value || box.querySelector(`input[name="ex${i}"]:not([type=radio])`)?.value || '';
+        help.ask({ ask: wrong.map(i => `${i + 1}. ${exs[i].q}`).join('\n'), said: wrong.map(i => `${i + 1}. ${Said(i)}`).join('\n') || 'mind jó', good: wrong.map(i => `${i + 1}. ${[exs[i].a].flat()[0]}`).join('\n') });
+    });
     document.getElementById('lp_gram_new').addEventListener('click', () => { New(); main.scrollIntoView({ behavior: 'smooth' }); });
     document.getElementById('lp_gram_check').addEventListener('click', async () => {
         const r = await CheckExercises(box, exs, 'nyelvtan: ' + TOPIC_NAME[topic], null, { skipEmpty: true });
         const res = document.getElementById('lp_gram_res');
         if (!r.total) { res.innerHTML = '<div class="lp-tip">Előbb oldj meg legalább egy feladatot.</div>'; return; }
-        if (!checked) {
+        wrong = [...box.querySelectorAll('.lp-ex.bad')].map(x => Number(x.dataset.i));
+        const first = !checked;     // ujraellenorzeskor ugyanazok a hibak nem szamitanak megint
+        if (first) {
             const all = Stats(); const s = all[topic] || { n: 0, ok: 0 };
             s.n += r.total; s.ok += r.ok; all[topic] = s;
             localStorage.setItem(STATS_KEY, JSON.stringify(all));
@@ -63,7 +74,8 @@ export function viewGram(main, topicArg) {
         }
         ShowStat();
         res.innerHTML = `<div class="lp-tip"><b>${r.ok} / ${r.total}</b> helyes (${r.score}%). ${r.score === 100 ? 'Szuper! 🎉' : 'A hibák a „Hibáim” közé kerültek.'}
-            <button class="btn btn-sm btn-ink ms-2" id="lp_gram_next">Újabb 10</button></div>`;
+            <button class="btn btn-sm btn-ink ms-2" id="lp_gram_next">Újabb 10</button></div>
+            ${(first && help.offer(...Array(r.ok).fill(true), ...Array(r.total - r.ok).fill(false))) || (wrong.length ? `<div class="mt-2">${help.button}</div>` : '')}`;
         document.getElementById('lp_gram_next').addEventListener('click', () => { New(); main.scrollIntoView({ behavior: 'smooth' }); });
     });
     watchAnswers(box, (answers) => { if (!checked) keepPlace(placeId, { exs, answers }); });

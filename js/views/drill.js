@@ -3,12 +3,17 @@
 import * as store from '../store.js';
 import { esc, toast, norm, speak, listen, canListen } from '../ui.js';
 import { setAiContext } from '../ai.js';
+import { boardKeyOfTopic } from '../data/gramsum.js';
+import { practiceHelp } from '../practicehelp.js';
 import { makeSentence, TOPICS, LEVEL_INFO, LEVEL_CODES } from '../data/sentgen.js';
 import { readJson, shuffle } from '../util.js';
 
 const MODES = [['order', 'Rakd sorba', 'fa-arrows-left-right'], ['dictation', 'Hallás után', 'fa-headphones'], ['speak', 'Mondd ki', 'fa-microphone']];
 const LV = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
 const STATS_KEY = 'lp_drill_stats';
+// melyik mondattípust melyik nyelvtani rész magyarázza (data/gramgen.js témái); a többihez nincs a nagy táblán
+const GRAM_OF = { 'present-simple': 'ps', frequency: 'ps', 'present-continuous': 'pc', 'past-simple': 'past', 'present-perfect': 'pp', future: 'will', can: 'can',
+    'past-continuous': 'pastc', 'past-perfect': 'pastp', 'pres-perf-cont': 'ppc', cond1: 'c1', cond2: 'c2', cond3: 'c3' };
 let INST = 0; // csak a legutobb megnyitott gyakorlo figyeli a billentyuzetet
 
 function Stats() {
@@ -31,6 +36,8 @@ export async function viewDrill(main, topicArg) {
     if (mode === 'speak' && !canListen()) mode = 'order';
     setAiContext(`Mondatgyakorló: ${TOPICS[topic].name}`);
     let cur = null, built = [], pool = [], checked = false, hinted = false;
+    const help = practiceHelp(topic === 'questions' ? 'quest' : boardKeyOfTopic(GRAM_OF[topic]));
+    let said = '';
     let stats = Stats();
     let roundOk = 0, roundN = 0;
 
@@ -166,7 +173,7 @@ export async function viewDrill(main, topicArg) {
     }
 
     async function Finish(ok, given, extra = '') {
-        checked = true;
+        checked = true; said = given;
         const perfect = ok && !hinted;
         stats.total++; stats.today++; roundN++;
         if (perfect) { stats.ok++; stats.todayOk++; stats.streak++; roundOk++; stats.best = Math.max(stats.best, stats.streak); }
@@ -182,7 +189,8 @@ export async function viewDrill(main, topicArg) {
             ${extra ? `<div class="small text-muted">${esc(extra)}${given && mode === 'speak' ? ` · ezt hallottam: „${esc(given)}”` : ''}</div>` : ''}
             ${!ok ? `<div class="small mt-1"><i class="fa-regular fa-lightbulb me-1"></i>${esc(cur.tip)}</div>` : ''}
             ${up ? `<div class="mt-2"><button class="btn btn-sm btn-ink" id="lp_dup"><i class="fa-solid fa-arrow-up me-1"></i>Ügyes vagy! Jöhet a ${LEVEL_CODES[level + 1]} szint?</button></div>` : ''}
-            <button class="btn btn-ink mt-2" id="lp_dnext">Következő <i class="fa-solid fa-arrow-right"></i></button></div>`;
+            <button class="btn btn-ink mt-2" id="lp_dnext">Következő <i class="fa-solid fa-arrow-right"></i></button></div>${mode === 'order' ? help.offer(ok) || (ok ? '' : `<div class="mt-2">${help.button}</div>`) : ''}`;
+        document.getElementById('lp_dres').querySelector('[data-help=ask]')?.addEventListener('click', () => help.ask({ ask: `Rakd sorba: ${cur.tiles.join(' / ')}`, good: cur.text, said, why: cur.tip }));
         document.getElementById('lp_dsay').addEventListener('click', () => speak(cur.text, 0.85));
         document.getElementById('lp_dnext').addEventListener('click', Next);
         document.getElementById('lp_dup')?.addEventListener('click', () => main.querySelector(`[data-lv="${level + 1}"]`).click());
