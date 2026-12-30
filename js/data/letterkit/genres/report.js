@@ -21,7 +21,7 @@ export const report = {
     cases: [
         { id: 'library', task: ['Your town wants to know [what people think about the library].', 'People say it is [too quiet for young people].', 'When you arrived, [the old lamps were working again].', 'You loved [the reading room].', '[There were many books], but [no new ones]. [The internet was slow], and [the library closes too early].', 'You have a blue library card.', '[Write a report] and say [what the library should change].'],
             name: 'Könyvtár', title: '[Report on the Town Library]', words: 'shelf = polc, repair = megjavít, close = bezár', note: 'Más a hely, de a három alcím és a sorrend marad.', lines: [
-            ['aim', 'The aim of this report is to [describe the town library].', 'A beszámoló célja, hogy bemutassa a városi könyvtárat.', 'Introduction'],
+            ['aim', 'The aim of this report is to describe [the town library].', 'A beszámoló célja, hogy bemutassa a városi könyvtárat.', 'Introduction'],
             ['told', 'I was told that [the library] was [too quiet for young people].', 'Azt mondták nekem, hogy a könyvtár túl csendes a fiataloknak.'],
             ['notice', 'When I arrived at [the library], I noticed that [the old lamps] had been [repaired].', 'Amikor a könyvtárba értem, észrevettem, hogy a régi lámpákat megjavították.', 'Findings'],
             ['liked', 'What I liked most was [the reading room].', 'A legjobban az olvasóterem tetszett.'],
@@ -32,7 +32,7 @@ export const report = {
             ['opinion', 'In my opinion, [staying open until eight] is [the best solution].', 'Szerintem a nyolcig tartó nyitvatartás a legjobb megoldás.']] },
         { id: 'gym', task: ['A sports centre wants to know [what visitors think about it].', 'People say [the prices are too high].', 'When you arrived, [the car park was closed].', 'You loved [the swimming pool].', '[The machines were new], but you [could not use all of them]. [The changing rooms were crowded], and [there was no café].', 'Your trainers are blue.', '[Write a report] and say [what the centre should change].'],
             name: 'Sportközpont', title: '[Report on the Sports Centre]', words: 'changing room = öltöző, machine = gép, crowded = zsúfolt', note: 'A baj itt az öltöző, a javaslat pedig több óra este.', lines: [
-            ['aim', 'The aim of this report is to [describe the new sports centre].', 'A beszámoló célja, hogy bemutassa az új sportközpontot.', 'Introduction'],
+            ['aim', 'The aim of this report is to describe [the new sports centre].', 'A beszámoló célja, hogy bemutassa az új sportközpontot.', 'Introduction'],
             ['told', 'I was told that [the prices] were [too high].', 'Azt mondták nekem, hogy túl magasak az árak.'],
             ['notice', 'When I arrived at [the centre], I noticed that [the car park] had been [closed].', 'Amikor a központba értem, észrevettem, hogy a parkolót lezárták.', 'Findings'],
             ['liked', 'What I liked most was [the swimming pool].', 'A legjobban az uszoda tetszett.'],

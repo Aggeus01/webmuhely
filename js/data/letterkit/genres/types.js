@@ -24,7 +24,7 @@ export const GENRE_TYPES = [
         ['makesure', 'Make sure you [wear good shoes].', 'Mindenképp vegyél fel jó cipőt.'],
         ['recommend', 'I would highly recommend [hiking] to anyone who [needs a break].', 'Nagyon ajánlom a túrázást mindenkinek, akinek pihenésre van szüksége.', '']] },
     { id: 'report', who: 'report', name: 'Beszámoló', sub: 'mit láttam, mit javaslok', title: '[Report on the School Canteen]', lines: [
-        ['aim', 'The aim of this report is to [describe the school canteen].', 'A beszámoló célja, hogy bemutassa az iskolai menzát.', 'Introduction'],
+        ['aim', 'The aim of this report is to describe [the school canteen].', 'A beszámoló célja, hogy bemutassa az iskolai menzát.', 'Introduction'],
         ['told', 'I was told that [the canteen] was [not very popular].', 'Azt mondták nekem, hogy a menza nem túl népszerű.'],
         ['notice', 'When I arrived at [the canteen], I noticed that [the walls] had been [painted].', 'Amikor a menzára értem, észrevettem, hogy a falakat kifestették.', 'Findings'],
         ['liked', 'What I liked most was [the friendly staff].', 'A legjobban a barátságos személyzet tetszett.'],
