@@ -430,6 +430,7 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
             if (!voice) { part.forEach(s => s.parts.forEach(eng.Draw)); return; }
             await Promise.all([silent ? null : eng.Voices(), ready, english?.ready()]);
             for (const s of part) {
+                if (my !== token) return;
                 talking = true; again = false;
                 await SayOne(s, my, false);
                 while (again && my === token) { again = false; await SayOne(s, my, true); }
