@@ -99,6 +99,8 @@ sw.js                    net nélküli működés és értesítések
 | Közös segédfüggvények (keverés, tárolás a böngészőben) | `util.js` |
 | Közös képernyőelemek (üzenet, felolvasás) | `ui.js` |
 | AI segítő ablaka, a lebegő gomb | `ai.js`, `help.js` |
+| „Kérdezek” gomb a rajzolt tanár mellett | `askteacher.js` (ablak), `store/askteacher.js` (adatok), `views/teacherquestions.js` (admin), SQL: `supabase/tanari-kerdesek.sql` |
+| Segítség nyelvtani gyakorlás közben: kérdés a feladatról, átnézés ajánlása | `practicehelp.js` |
 | AI-kérések állapota | `aijobs.js` |
 | „Mit jelent?” szókártya, magyaros kiejtés | `wordpop.js`, `phonetic.js` |
 | Szavak időzített ismétlése | `srs.js` |
@@ -201,6 +203,14 @@ Hibakódok a Beérkezett kérések oldalon: `DB-ugyfelszolgalat` (az SQL hiányz
 Csatolmányok: a kéréshez és a válaszokhoz kép (újrakódolva, legfeljebb 2000 képpont), PDF, Word- és szövegfájl csatolható (`js/attach.js`), egyszerre 5, egyenként 10 MB-ig. A `bejelentes` zárt tárhelyre kerülnek, csak a kérdező és a kezelők nyithatják meg. A képet és a PDF-et az AI is látja. A gazdátlan fájlokat a függvény naponta törli.
 
 Minden kérés és fórumtéma sorszámot kap (`ticket_no`), ez az oldalon és a levelekben `LON-1001` alakban látszik.
+
+## Kérdezés a rajzolt tanártól
+
+Magyarázat és nyelvtani gyakorlás közben a **Kérdezek** gombra a tanár megáll, válaszol, aztán ugyanott folytatja. A diák megmondja, segített-e a válasz. Amelyik segített, azt ugyanennél a magyarázatnál ugyanarra a kérdésre a következő diák AI-hívás nélkül kapja meg; hasonló kérdésnél rákérdez, hogy erre gondolt-e. Nem adjuk tovább, ha személyes adat van benne, ha a jó értékelés nem legalább háromszorosa a rossznak, vagy ha a magyarázat szövege azóta megváltozott. Az admin a *Kérdések a tanárnak* fülön (#/questions) látja a kérdéseket, javíthatja, jóváhagyhatja vagy elrejtheti a válaszokat; a jóváhagyott válasz szövegváltozás után is érvényes.
+
+Egyszeri beállítás:
+1. SQL Editor: futtasd le a `supabase/tanari-kerdesek.sql` fájlt.
+2. Edge Functions → **hyper-processor**: másold be a `supabase/functions/ai/index.ts` új kódját, és telepítsd újra.
 
 ## AI-kérések állapota, szerveren futó könyvírás
 

@@ -40,6 +40,7 @@ export const UTAK = [
     { re: /^\/verbs$/, be: () => import('../../js/views/verbs.js'), nev: 'viewVerbs' },
     { re: /^\/booking$/, be: () => import('../../js/views/booking.js'), nev: 'viewBooking' },
     { re: /^\/support$/, be: () => import('../../js/views/support.js'), nev: 'viewSupport' },
+    { re: /^\/questions$/, be: () => import('../../js/views/teacherquestions.js'), nev: 'viewTeacherQuestions' },
     { re: /^\/contact$/, be: () => import('../../js/views/contact.js'), nev: 'viewContact', open: true },
     { re: /^\/drill(?:\/([\w-]+))?$/, be: () => import('../../js/views/drill.js'), nev: 'viewDrill' },
     { re: /^\/gram(?:\/([\w-]+))?$/, be: () => import('../../js/views/gram.js'), nev: 'viewGram' },

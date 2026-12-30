@@ -5,12 +5,15 @@ import { logActivity } from '../activity.js';
 import { anotherOf, tasksOf } from '../data/gramsum_practice.js';
 import { compareHtml } from '../sentencediff.js';
 import { MISTAKES } from '../data/gramsum_mistakes.js';
+import { askButton } from '../askteacher.js';
+import { noteAnswers } from '../weakgrammar.js';
 
 // entries: a resz cellai; results: kulcs -> jol ment-e (a hivo orzi, megallokon at); last: ez volt az utolso resz; following: a kovetkezo ful neve, ha van; only: csak ezt az egy reszt kerte a diak;
 // next(): johet a kovetkezo resz; done(): eleg ennyi; explain(hiba): a tanar mondja el, mi volt a baj (data/gramsum_mistakes.js); review(kulcs): ezt a cellat nezzuk meg ujra; replay(): az egesz reszt elolrol;
+// ask(kulcs, feladat): a diak kerdez a tanartol errol a feladatrol
 // retry(kulcsok, hol tartunk): csak keresre! A tanar ujra elmondja, ami nem ment, aztan ugyanott folytatjuk, vagy (a vegen) masfajta feladatok jonnek
 // tip: { html, say() }: az eredmeny alatt emlekeztet a szavakra; again: ez mar az a kor; resume: { tasks, n, weak }, ha egy magyarazatbol jovunk vissza a feladatok kozepere
-export function mountPractice(box, { tb, entries, results, nameOf, last, only, following, tip, again, rich, done, next, review, explain, hush, replay, retry, resume }) {
+export function mountPractice(box, { tb, entries, results, nameOf, last, only, following, tip, again, rich, done, next, review, explain, hush, ask, replay, retry, resume }) {
     let tasks, n, weak, own = [];     // weak: amit ketszer egymas utan elrontott
     const Onward = only || (last && !following) ? done : next;
     const Start = () => { tasks = tasksOf(tb, entries, again); n = 0; weak = new Set(); tasks.forEach(t => results.delete(t.key)); Ask(); };
@@ -21,7 +24,7 @@ export function mountPractice(box, { tb, entries, results, nameOf, last, only, f
         t.got = []; t.closed = false;
         Frame(`<p class="gs-pn">${n + 1}. feladat, összesen ${tasks.length}${t.misses ? ', másik mondat, ugyanaz a szabály' : ''}${t.kind === 'order' ? ', ez már nehezebb' : ''}</p>
             <p class="eq-ask">${t.label || (t.kind === 'order' ? 'Rakd össze angolul:' : 'Melyik a helyes?')}<b${t.askLang ? ` lang="${t.askLang}"` : ''}>${esc(t.ask)}</b></p>${t.help ? `<p class="gs-help"><b>Segítség:</b> ${esc(t.help)}</p>` : ''}<div class="eq-a"></div><div class="eq-fb" aria-live="polite"></div>`,
-            `<span><button type="button" class="btn btn-link" data-p="replay">${AGAIN}</button><button type="button" class="btn btn-link" data-p="onward">Kihagyom</button></span>`);
+            `<span>${askButton('data-p="ask"', 'btn-link')}<button type="button" class="btn btn-link" data-p="replay">${AGAIN}</button><button type="button" class="btn btn-link" data-p="onward">Kihagyom</button></span>`);
         Answers();
     }
     function Answers() {
@@ -35,7 +38,8 @@ export function mountPractice(box, { tb, entries, results, nameOf, last, only, f
     // said: amit a diak valaszolt. Egy hiba utan csak a hiba oka jon es egy masik mondat; masodszorra a teljes magyarazatot is felajanljuk.
     function Judge(ok, mistake, said) {
         const t = tasks[n], fb = box.querySelector('.eq-fb');
-        t.closed = true;
+        noteAnswers(t.key, ok);
+        t.closed = true; t.said = said; t.why = mistake ? MISTAKES[mistake][1] : t.why;
         box.querySelector('.eq-tiles')?.remove();
         if (!ok) t.misses = (t.misses || 0) + 1;
         if (t.misses > 1) weak.add(t.key);
@@ -44,7 +48,7 @@ export function mountPractice(box, { tb, entries, results, nameOf, last, only, f
         const Button = (p, text, look = 'btn-lp') => `<button type="button" class="btn ${look}" data-p="${p}">${text}</button>`;
         fb.innerHTML = ok
             ? `<b>Így van!</b> <b lang="${t.optionLang || 'en'}">${esc(t.good)}</b><p>${rich(t.why)}</p><div class="b">${Button('next', n < tasks.length - 1 ? 'Következő' : 'Lássuk, mi megy már')}</div>`
-            : `${compareHtml(said, t.good, t.optionLang || 'en', !t.optionLang)}<p>${rich(MISTAKES[mistake][1])}</p><div class="b">${Button('another', 'Próbálom egy másik mondattal')}${t.misses > 1 ? Button('explain', 'Magyarázd el újra', 'btn-outline-secondary') : ''}</div>`;
+            : `${compareHtml(said, t.good, t.optionLang || 'en', !t.optionLang)}<p>${rich(MISTAKES[mistake][1])}</p>${t.misses > 1 ? '<p>Ez most nehezebben megy, és ezzel nincs semmi baj. Ha szeretnéd, nézzük át újra együtt!</p>' : ''}<div class="b">${Button('another', 'Próbálom egy másik mondattal')}${t.misses > 1 ? Button('explain', 'Nézzük át újra', 'btn-outline-secondary') : ''}</div>`;
         if (mistake) explain(mistake);
         fb.querySelector('button').focus({ preventScroll: true });
         fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -75,6 +79,7 @@ export function mountPractice(box, { tb, entries, results, nameOf, last, only, f
         if (d.p === 'start') return Start();
         if (d.p === 'retry') return retry(own);
         if (d.p === 'more') { entries = entries.filter(e => own.includes(e.key)); again = true; return Start(); }
+        if (d.p === 'ask') return ask(t.key, { ask: `${t.label || (t.kind === 'order' ? 'Rakd össze angolul:' : 'Melyik a helyes?')} ${t.ask}`, good: t.good, said: t.closed ? t.said : '', why: t.why });
         if (d.p === 'explain') { weak.delete(t.key); tasks[n] = anotherOf(t); return entries.some(e => e.key === t.key) ? retry([t.key], { tasks, n, weak }) : review(t.key); }
         if (d.p === 'another' || d.p === 'next') hush();     // uj feladatnal mar ne a regirol beszeljen
         if (d.p === 'another') { tasks[n] = { ...anotherOf(t), misses: t.misses }; return Ask(); }   // addig jon uj mondat, amig egyet magatol el nem talal
