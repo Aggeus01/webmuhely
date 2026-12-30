@@ -46,6 +46,15 @@ const CARE = {
     sosuch: ['such + *good films*', 'Vigyázz, többes számban nincs {a:} {They were such good films.} Olyan jó filmek voltak.'],
     adv: ['hard, *hardly*', 'Vigyázz, a {hard} nem kap végződést! {She works hard.} Keményen dolgozik. {She hardly works.} Ez azt jelenti, hogy alig dolgozik.'],
     // mondatepitok
+    // alapok
+    alwho: ['ő = *he* vagy *she*', 'Vigyázz, magyarul csak egy ő van, angolul kettő! {He is a doctor.} Ő orvos, és férfi. {She is a doctor.} Ő orvos, és nő.'],
+    alam: ['I *am* thirty', 'Vigyázz, a korodat is ezzel mondod: {I am thirty.} Harmincéves vagyok. Nem kell hozzá {have.}'],
+    alis: ['Anna *is*, Anna and Peter *are*', 'Vigyázz, a neveknél is kérdezd meg: ki az? {Anna is here.} Itt van Anna. Egyedül van. {Anna and Peter are here.} Itt van Anna és Péter. Magyarul itt is azt mondom, hogy van, de ketten vannak, ezért {are} kell.'],
+    alare: ['people *are*', 'Vigyázz, a {people} is többes szám, pedig nincs a végén -s! {People are nice here.} Kedvesek itt az emberek.'],
+    alneg: ['I’m *not*', 'Vigyázz, az {am} itt kivétel, nem a végén rövidül, hanem az elején: {I’m not hungry.} Nem vagyok éhes.'],
+    alq: ['*Where* are you?', 'Vigyázz, a kérdőszó még ez elé kerül! {Where are you?} Hol vagy? {What is this?} Mi ez?'],
+    aldid: ['was, were: *nincs did*', 'Vigyázz, a {be} a múltban is egyedül boldogul, neki nem kell {did!} {Were you at home?} Otthon voltál? {Anna was at home.} Anna otthon volt. Itt is az dönt, ki az: egyedül van, {was,} többen vannak, {were.}'],
+    albedo: ['*Are* you *working?*', 'Vigyázz, van egy eset, amikor más ige is van, mégis {are} kell! {Are you working?} Éppen dolgozol? Az ige végén ott az -ing. Miért? Ez már az igeidőknél derül ki.'],
     neg: ['I *never* cook', 'Vigyázz, a {never} már maga tagad, mellé nem kell {don’t:} {I never cook.} Soha nem főzök. Angolul egy mondatban egyszer tagadunk.'],
     quest: ['*Are* you …? *Can* you …?', 'Vigyázz, ha már van segítő a mondatban, nem kell {do!} Az ugrik előre, ami már ott van. {Are you tired?} Fáradt vagy? {Can you cook?} Tudsz főzni?'],
     whoq: ['Who called? Who *did* you call?', 'Vigyázz, a ki és a kit nem ugyanaz! {Who called you?} Ki hívott? {Who did you call?} Kit hívtál? Ha nem az a kérdés, ki csinálta, visszajön a {did.}'],

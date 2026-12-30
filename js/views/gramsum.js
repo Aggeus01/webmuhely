@@ -1,5 +1,5 @@
 // Nyelvtan roviden (#/summary/<sor>-<ido> vagy #/summary/if1): egyenlet, idovonal es a fulek
-// (12 igeido, szenvedo, muveltetes, feltetelesek, kulon esetek, osszekeverheto parok, mondatepitok, B2, C1, a vegen keveres). A rajzolt tanar vegigvezet rajta,
+// (alapok, 12 igeido, szenvedo, muveltetes, feltetelesek, kulon esetek, osszekeverheto parok, mondatepitok, B2, C1, a vegen keveres). A rajzolt tanar vegigvezet rajta,
 // es ugyanazt mondja, ami a lapon olvashato. Minden cellatol gomb visz a gyakorlokhoz es a teszthez.
 import { esc } from '../ui.js';
 import * as store from '../store.js';
@@ -132,7 +132,7 @@ export function viewGramsum(main, key) {
         const stop = '<i class="fa-solid fa-stop me-2"></i>Állj';
         const again = i ? '<button type="button" class="btn btn-outline-secondary" data-act="again"><i class="fa-solid fa-rotate-left me-2"></i>Ezt a részt újra</button>' : '';
         $('.gs-all').innerHTML = (['all', 'part', 'again'].includes(talk) ? `<button type="button" class="btn btn-lp" data-act="${talk}">${stop}</button>`
-            : `${i ? '<button type="button" class="btn gs-on" data-act="all"><i class="fa-solid fa-forward me-2"></i>Innen folytatom</button>' : ''}<button type="button" class="btn ${i ? 'btn-outline-secondary' : 'btn-lp'}" data-act="start"><i class="fa-solid fa-play me-2"></i>Az elejétől nézzük végig</button>`) + again + askButton('data-act="ask"');
+            : `${i ? '<button type="button" class="btn gs-on" data-act="all"><i class="fa-solid fa-forward me-2"></i>Innen folytatom</button>' : ''}<button type="button" class="btn ${i ? 'btn-outline-secondary' : 'btn-lp'}" data-act="start"><i class="fa-solid fa-play me-2"></i>Az elejétől nézzük végig</button>`) + (tb.id === 'alap' ? '<button type="button" class="btn btn-outline-secondary" data-tab="ido"><i class="fa-solid fa-forward-step me-2"></i>Ezt már tudom, jöhet a 12 igeidő</button>' : '') + again + askButton('data-act="ask"');
         $('.gs-parts').innerHTML = parts.length > 1 ? `<span>Csak egy rész:</span>${parts.map((p, k) => `<button type="button" data-only="${k}" aria-pressed="${p === PartOf(i)}">${esc(p.name)}</button>`).join('')}${tb.id === 'keveres' ? '<button type="button" data-act="ten">Tíz mondat</button>' : ''}` : '';
         $('.gs-c').innerHTML = `<button type="button" class="btn btn-outline-secondary st" data-act="prev" ${i ? '' : 'disabled'}><i class="fa-solid fa-arrow-left me-2"></i>Előző</button>
             <button type="button" class="btn btn-outline-secondary st" data-act="next" ${i < walk.length - 1 ? '' : 'disabled'}>Tovább<i class="fa-solid fa-arrow-right ms-2"></i></button>
