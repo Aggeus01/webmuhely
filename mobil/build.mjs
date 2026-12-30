@@ -85,6 +85,7 @@ const CSERE = {
 if (demo) CSERE['js/config.js'] = [[/SUPABASE_URL: '[^']*'/, "SUPABASE_URL: ''"], [/SUPABASE_ANON_KEY: '[^']*'/, "SUPABASE_ANON_KEY: ''"]];
 // a böngészőről szóló mondatok az appban az appról szóljanak
 const SZOVEG = [
+    [/Egy ideje nem használtad az oldalt/g, 'Egy ideje nem használtad az appot'],
     [/Engedélyezd a mikrofont a böngészőben\./g, 'Engedélyezd a mikrofont a telefon beállításaiban: Alkalmazások, Londinium, Engedélyek.'],
     [/Ez a böngésző nem tud felolvasni\./g, 'Ezen a telefonon nincs bekapcsolt felolvasó.'],
     [/Ez a böngésző nem támogatja a beszédfelismerést \(Chrome vagy Android ajánlott\)\./g, 'Ezen a telefonon nincs beszédfelismerés.'],
@@ -165,6 +166,10 @@ for (const [, x] of fs.readFileSync(o('index.html'), 'utf8').matchAll(/id="((?:l
 for (const f of ['js/store.js', 'js/store/core.js', 'js/store/learning.js', 'js/store/settings.js', 'js/store/log.js', ...Object.keys(TELJES), 'js/views/books.js', 'js/teacher.js', 'js/views/method.js']) if (!hasznalt.has(f)) hibak.push(`${f}: nem került az appba, pedig csere tartozik hozzá`);
 // a weboldal minden stíluslapja legyen meg az appban is (a londinium.css helyett az app saját ruhája van)
 for (const [, x] of fs.readFileSync(o('index.html'), 'utf8').matchAll(/href="css\/(\w+)\.css/g)) if (x !== 'londinium' && !STILUS.includes(x)) hibak.push(`css/${x}.css: a weboldalon van, az appban nincs (mobil/build.mjs, STILUS)`);
+// az app saját osztálynevei nem egyezhetnek a weboldaléival: a két stíluslap egy képernyőn él (lp-: szándékos felülírás)
+const osztalyok = (f) => new Set([...fs.readFileSync(f, 'utf8').replace(/url\([^)]*\)|\/\*[^]*?\*\//g, '').matchAll(/\.([a-zA-Z_][\w-]*)/g)].map(m => m[1]));
+const appOsztaly = osztalyok(i('www/app.css'));
+for (const n of STILUS) for (const x of osztalyok(o('css', n + '.css'))) if (!x.startsWith('lp-') && appOsztaly.has(x)) hibak.push(`.${x}: a css/${n}.css és a mobil/www/app.css is használja, nevezd át az appban`);
 for (const r of utvonalak()) hibak.push(`Az oldalon van, az appban nincs: ${r} (mobil/www/utak.js)`);
 if (hibak.length) { console.error('HIBA:\n' + hibak.join('\n')); process.exit(1); }
 

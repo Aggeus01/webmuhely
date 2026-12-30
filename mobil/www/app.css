@@ -14,7 +14,7 @@ body.vanful #lp_main{padding-bottom:70px}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--arany);outline-offset:2px}
 @keyframes be{from{transform:translateX(28px);opacity:0}}@keyframes ki{from{transform:translateX(-28px);opacity:0}}@keyframes at{from{opacity:0}}
-.sajat.be{animation:be .22s ease-out}.sajat.ki{animation:ki .22s ease-out}#lp_main.at,.kozos{animation:at .18s}
+.sajat.kep-be{animation:be .22s ease-out}.sajat.kep-ki{animation:ki .22s ease-out}#lp_main.kep-at,.kozos{animation:at .18s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .fej{display:flex;align-items:center;gap:4px;padding:8px 18px;min-height:60px}.fej b{flex:1;font-size:17px;font-weight:700}
 .vissza{width:44px;height:44px;border-radius:22px;border:0;background:none;color:inherit;font-size:18px;margin-left:-8px;position:relative;z-index:1}
