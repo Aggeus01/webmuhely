@@ -5,7 +5,7 @@ import { esc } from './ui.js';
 import { createTeacher } from './teacher.js';
 import * as store from './store.js';
 import { askResume, dropPlace, keepPlace, savedPlace } from './resume.js';
-import { Parse, Plain, segKey } from './talkparse.js';
+import { Parse, Plain, segKey, spoken } from './talkparse.js';
 import { voicesReady } from './voice.js';
 export { segKey };
 
@@ -52,13 +52,13 @@ function Engine({ tch, rate, token, note, warn }) {
         cancelAnimationFrame(ampTimer); tick();
     };
     // felfuggesztes: a diak kozbekerdezett, utana ugyanott folytatjuk (Hold, Release)
-    let held = false, waiting = [], replay = null;
+    let held = false, waiting = [], replay = null, cut = null;   // cut: a futo mondat azonnali lezarasa
     const Free = () => (held ? new Promise(r => waiting.push(r)) : Promise.resolve());
     const PlayRec = (url, my) => new Promise(res => {
         if (my !== token()) return res();
         let done = false;
         const end = () => { if (!done) { done = true; replay = null; audio.onended = audio.onerror = null; cancelAnimationFrame(ampTimer); tch && tch.quiet(); res(); } };
-        audio.onended = end; audio.onerror = end;
+        audio.onended = end; audio.onerror = end; cut = end;
         audio.src = url; audio.playbackRate = rate();
         replay = () => audio.play().then(AmpStart).catch(() => { if (!held) end(); });      // a felfuggesztes nem hiba
         replay();
@@ -73,6 +73,7 @@ function Engine({ tch, rate, token, note, warn }) {
         let done = false;
         const end = () => { if (!done) { done = true; clearTimeout(t); tch && tch.quiet(); res(); } };
         const t = setTimeout(end, 3000 + part.text.length * 110 / rate());
+        cut = end;
         u.onstart = () => tch && tch.speak(part.text, u.rate);
         u.onboundary = (e) => tch && tch.word(e.charIndex);
         u.onend = () => { tch && tch.quiet(); end(); }; u.onerror = u.onend;
@@ -132,9 +133,11 @@ function Engine({ tch, rate, token, note, warn }) {
     };
     const Wake = () => { held = false; if (can) speechSynthesis.resume(); waiting.splice(0).forEach(r => r()); };
     const Halt = () => { replay = null; if (can) speechSynthesis.cancel(); if (!audio.paused) audio.pause(); if (held) Wake(); };
+    // a mondat felbehagyasa ugy, hogy a lejatszo utana tovabbmegy (nyelvvaltas)
+    const Cut = () => { replay = null; if (can) speechSynthesis.cancel(); if (!audio.paused) audio.pause(); cut?.(); cut = null; };
     const Hold = () => { held = true; audio.pause(); if (can) speechSynthesis.pause(); };
     const Release = () => { if (!held) return; Wake(); if (replay) replay(); };
-    return { can, audio, Voices, Say, Draw, Halt, Hold, Release, held: () => held };
+    return { can, audio, Voices, Say, Draw, Halt, Cut, Hold, Release, held: () => held };
 }
 // a tabla tartalma a k. mondat elott
 function BoardOf(segs, k) {
@@ -375,18 +378,38 @@ async function ReadTime(seg, on, held) {
 // Kepernyonkenti lecke hangja: a magyarazat from..to sorait mondja el a tanar. Hang nelkul csak felirja a tablara a lenyeget.
 // caption(szoveg): a most mondott mondat (ures, ha vege)
 // silent: ahol nincs felvetel vagy AI-hang, ott a bongeszo hangja helyett csendben, olvasasi tempoban megy tovabb
-export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, note = null, silent = false } = {}) {
-    const segs = Parse(lines);
+// english: { of(magyar mondat) -> angol parja, '' ha angolul kimarad, undefined ha meg nincs; on(): angolul beszeljen-e, ready(): betoltotte-e a szoveget }; hang: audio/lecke/en-<lepes>. caption(szoveg, magyar): angolnal a magyar mondat is
+export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, note = null, silent = false, english = null } = {}) {
+    // egy mondat angolul; amihez meg nincs angol hang, az magyarul hangzik el
+    const EnglishOf = (s) => { const en = english?.of(spoken(s)); return en && !aiEn.has(segKey({ text: en })) ? undefined : en; };
+    const segs = Parse(lines), InEnglish = (s) => (english?.on() ? EnglishOf(s) : undefined);
+    let again = false, talking = false, aiEn = new Map();
     let token = 0, recs = new Map(), ai = new Map();
     const rate = () => Number(localStorage.getItem('lp_talk_rate')) || 1;
     const eng = Engine({ tch, rate, token: () => token, note: note || document.createElement('span') });
     const Load = () => store.voiceList(stepId).then(m => { recs = m; }).catch(() => {});
-    const ready = Promise.all([stepId ? Load() : null, AiRecs(stepId).then(m => { ai = m; })]);
-    const Stop = () => { token++; eng.Halt(); tch.quiet(); tch.think(false); caption(''); };
+    const ready = Promise.all([stepId ? Load() : null, AiRecs(stepId).then(m => { ai = m; }), english && AiRecs('en-' + stepId).then(m => { aiEn = m; })]);
+    const Stop = () => { token++; talking = false; eng.Halt(); tch.quiet(); tch.think(false); caption(''); };
     const ctl = { stop: Stop };
+    // egy mondat a diak nyelven; again: nyelvvaltas miatt ugyanaz a mondat ujra, a tablara ilyenkor mar nem ir
+    const SayOne = async (s, my, repeated) => {
+        const parts = repeated ? s.parts.filter(p => p.lang === 'hu' || p.lang === 'en') : s.parts, en = InEnglish(s);
+        if (en === '') { parts.filter(p => p.lang !== 'hu' && p.lang !== 'en').forEach(eng.Draw); return; }
+        const said = en ? { text: en, parts: [...parts.filter(p => p.lang !== 'hu' && p.lang !== 'en'), { lang: 'en', text: en }] } : { ...s, parts };
+        caption(en || Plain(s.text), en ? spoken(s) : '');
+        const rec = en ? aiEn.get(segKey(said)) : recs.get(segKey(s)) || ai.get(segKey(s));
+        if (silent && !rec) await ReadTime(said, () => my === token && !again, eng.held); else await eng.Say(said, rec, my);
+    };
     return {
         stop: Stop,
-        // a diak kozbekerdez: a mondat kozepen is megall, es a release-tol ugyanonnan megy tovabb
+        ready,
+        // van-e angolul is az egesz sor
+        hasEnglish: (line) => !!english && segs.filter(s => s.line === line).every(s => EnglishOf(s) !== undefined),
+        // nyelvvaltas kozben: ugyanazt a mondatot mondja el a masik nyelven, es onnan megy tovabb
+        switchLanguage() { if (talking) { again = true; eng.Cut(); } },
+        // egy sor angol mondatai
+        english: (line) => segs.filter(s => s.line === line).map(s => english.of(spoken(s))).filter(Boolean),
+        // a diak kozbekerdez vagy egy szot nez: a mondat kozepen is megall, es a release-tol ugyanonnan megy tovabb
         hold() { eng.Hold(); tch.freeze(true); },
         release() { tch.freeze(false); eng.Release(); },
         // a tanar kozbeszolo kerdesre valaszol: a szaja a kulon szolo hanggal mozog; null: vege, ujra all
@@ -407,15 +430,16 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
             tch.freeze(false); tch.enter();
             if (extra) { tch.clear(); extra.forEach(t => eng.Draw({ lang: 'board', text: t })); }
             if (!voice) { part.forEach(s => s.parts.forEach(eng.Draw)); return; }
-            await Promise.all([silent ? null : eng.Voices(), ready]);
+            await Promise.all([silent ? null : eng.Voices(), ready, english?.ready()]);
             for (const s of part) {
                 if (my !== token) return;
-                caption(Plain(s.text));
-                const rec = recs.get(segKey(s)) || ai.get(segKey(s));
-                if (silent && !rec) await ReadTime(s, () => my === token, eng.held); else await eng.Say(s, rec, my);
+                talking = true; again = false;
+                await SayOne(s, my, false);
+                while (again && my === token) { again = false; await SayOne(s, my, true); }
+                if (my !== token) return;
                 await new Promise(r => setTimeout(r, 250));
             }
-            if (my === token) { caption(''); tch.quiet(); }
+            if (my === token) { talking = false; caption(''); tch.quiet(); }
         },
     };
 }

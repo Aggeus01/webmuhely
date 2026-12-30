@@ -1,0 +1,52 @@
+// A tanar angolul: felteteles mondatok. Balra a magyar mondat, ahogy a tanar mondja, jobbra ugyanaz angolul ('' = angolul kimarad). Szabalyok: index.js
+export const TEXT = {
+    // if1
+    'Az if után sima jelen idő áll: finish.': 'After if comes the Present Simple: finish.',
+    'A will csak a mondat másik felébe kerül.': 'Will only goes in the other half of the sentence.',
+    'Tényleg megtörténhet?': 'So ask yourself: can it really happen?',
+    'Ha igen: If it rains, I’ll stay at home.': 'If the answer is yes, you say: If it rains, I’ll stay at home.',
+    'Ha esik, otthon maradok.': '',
+    'Ha nem, csak elképzelem: If it rained, I’d stay at home.': 'If the answer is no, and you only imagine it, you say: If it rained, I’d stay at home.',
+    'Ha esne, otthon maradnék.': '',
+    'Magyarul is jelen időt mondok: ha esik.': 'Hungarian uses the present tense here too.',
+    'Az if már megmondja, hogy ez még csak lehetőség, ezért mögé nem kell will.': 'If already says that this is only possible, so you don’t need will after it.',
+    'Vigyázz a vesszőre!': 'Be careful with the comma!',
+    'Ha az if áll elöl, kell vessző.': 'If the if part comes first, you need a comma.',
+    'Ha a végére kerül, nem kell: I will cook if I finish early.': 'If it comes second, you don’t: I will cook if I finish early.',
+    'Főzök, ha korán végzek.': '',
+    'Angolul így hívják: First Conditional.': 'The name of this structure is First Conditional.',
+    // if2
+    'Két dolgot cserélek: finish helyett finished, és will helyett would.': 'I change two things: finish becomes finished, and will becomes would.',
+    'Csak elképzelem, most nincs így?': 'So ask yourself: do I only imagine it, and is it not like this now?',
+    'Ha igen: If I had more money, I would travel.': 'If the answer is yes, you say: If I had more money, I would travel.',
+    'Ha több pénzem lenne, utaznék.': '',
+    'Ha nem, ez tényleg meglehet: If I get the job, I’ll travel.': 'If the answer is no, and it is really possible, you say: If I get the job, I’ll travel.',
+    'Ha megkapom az állást, utazni fogok.': '',
+    'Az alak múlt idejű, de a mostani helyzetről beszélek.': 'The form is in the past, but I am talking about the situation now.',
+    'Nem az időben lépek hátra, hanem a valóságtól.': 'I don’t take a step back in time, I take a step back from reality.',
+    'Magyarul ez a -na, -ne: utaznék.': 'Hungarian has a special ending for this, and English has would.',
+    'Vigyázz, az if után nem áll would!': 'Be careful: there is no would after if!',
+    'És van egy szokatlan alak: If I were you, I would wait.': 'And there is one unusual form: If I were you, I would wait.',
+    'A te helyedben várnék.': '',
+    'Beszédben was is előfordul, a vizsgán were a biztos.': 'When people speak, you can also hear was, but in the exam were is the safe choice.',
+    'Angolul így hívják: Second Conditional.': 'The name of this structure is Second Conditional.',
+    // if3
+    'Mindkét fél egy lépéssel hátrébb kerül: had finished, és would have cooked.': 'Both halves take one more step back: had finished, and would have cooked.',
+    'Elmúlt, és már nem lehet rajta változtatni?': 'So ask yourself: is it over, and is it too late to change it?',
+    'Ha igen: If I had left earlier, I would have caught the train.': 'If the answer is yes, you say: If I had left earlier, I would have caught the train.',
+    'Ha korábban indultam volna, elértem volna a vonatot.': '',
+    'Ha nem, a mostani helyzetet képzelem másképp: If I left now, I would catch the train.': 'If the answer is no, and you imagine the present in a different way, you say: If I left now, I would catch the train.',
+    'Ha most indulnék, elérném a vonatot.': '',
+    'Magyarul a volna szó mutatja, hogy nem így történt.': 'Hungarian uses one extra word to show that it did not happen like this.',
+    'Az angol két elemmel mondja: az egyik felében had, a másikban would have.': 'English shows it in two places: there is had in one half, and would have in the other.',
+    'Vigyázz, magyarul mindkét felében ott a volna, angolul nem!': 'Be careful: the two halves of the sentence are not built in the same way!',
+    'Az if után csak had áll, a would a másik félbe való: If I had known, I would have helped.': 'After if you only use had, and would belongs to the other half: If I had known, I would have helped.',
+    'Ha tudtam volna, segítettem volna.': '',
+    'Angolul így hívják: Third Conditional.': 'The name of this structure is Third Conditional.',
+};
+// a szovegbol kozben megtanulhato szavak, nyelvtanonkent
+export const WORDS = {
+    'if1': { half: 'fél', imagine: 'elképzel', possible: 'lehetséges', comma: 'vessző' },
+    'if2': { reality: 'valóság', 'step back': 'hátralép', travel: 'utazik', unusual: 'szokatlan' },
+    'if3': { earlier: 'korábban', catch: 'elér', 'too late': 'túl késő', belong: 'tartozik' },
+};

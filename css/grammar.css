@@ -326,3 +326,14 @@ body.lp-ls-open { overflow: hidden; }
 .lp-crib th { width: 30%; font-weight: 600; font-size: 15px; color: #4d5359; }
 .lp-crib td { font-weight: 700; }
 .lp-crib s { font-weight: 400; color: #6c757d; }
+/* angol magyarazatnal: magyar felirat ki-be, vagy hogy itt meg csak magyarul beszel */
+.gs-lang { margin-top: 8px; } .gs-lang:empty, .gs.practising .gs-lang { display: none; }
+.gs-lang label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; } .gs-lang label input { margin: 0; }
+.gs-cap small { display: block; color: var(--ink-2); font-size: 16px; }
+@media (min-width: 900px) { .gs.big .gs-lang { grid-column: 1 / -1; margin: 4px 0 0; } .gs.big .gs-lang label { min-height: 32px; } }
+.gs.en .gs-cap { display: block; } .gs-cap b { color: var(--red-dark); }
+.gs-said:not(:empty) { margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; } .gs-said p { margin: 0 0 8px; } .gs.practising .gs-said { display: none; }
+.gs-said .w { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; } .gs-said .w button { min-height: 44px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); } .gs-said .w button:hover { border-color: var(--ink-2); }
+.gs-said summary { font-weight: 600; min-height: 44px; display: list-item; align-content: center; } .gs-said p b { color: var(--red-dark); } .gs-said details p[lang] { font-size: 17px; line-height: 1.6; } .gs-said > p:first-child b { color: inherit; }
+@media (max-width: 899px) { .gs.en .gs-cap { order: 1; margin: 8px 0 0; font-size: 18px; min-height: 76px; } .gs-said { order: 3; } }
+@media (min-width: 1500px) { .gs.big.en:not(.practising) .gs-said { grid-column: 2; grid-row: 6; } .gs.big.en:not(.practising) .gs-rec { grid-row: 7; } }

@@ -82,6 +82,11 @@ const WordSchema = z.object({
     note: z.string().describe("rövid magyar megjegyzés: szófaj, rendhagyó alak, gyakori kifejezés; lehet üres"),
     example: z.string().describe("egy egyszerű angol példamondat"),
 });
+// ugyanez, ha a tanulo angolul keri a magyarazatot
+const WordEnSchema = z.object({
+    explain: z.string().describe("the meaning in very simple English (A1 words only), one or two short sentences, at most 20 words"),
+    example: z.string().describe("one short, simple English example sentence with the word"),
+});
 
 const ExercisesSchema = z.object({
     exercises: z.array(z.object({
@@ -1480,7 +1485,8 @@ async function Handle(req: Request): Promise<Response> {
     const { newDb } = X;
 
     // szomagyarazat kozos gyorsitotarbol: egy szo csak egyszer kerul penzbe
-    const wordKey = mode === "word" ? s(body.word, 80).trim().toLowerCase() : "";
+    const inEnglish = body.lang === "en";
+    const wordKey = mode === "word" ? (inEnglish ? "en:" : "") + s(body.word, 80).trim().toLowerCase() : "";
     if (wordKey && newDb) {
         const { data: hit } = await admin.from("ai_word_cache").select("data,hits").eq("word", wordKey).maybeSingle();
         if (hit) { await admin.from("ai_word_cache").update({ hits: (hit.hits || 0) + 1 }).eq("word", wordKey); return Json({ ...hit.data, cached: true }); }
@@ -1499,6 +1505,9 @@ async function Handle(req: Request): Promise<Response> {
                 return await Done({ text: await Chat(M, body.messages || [], body.context || {}, s(body.level, 5), s(body.site, 9000)) });
 
             case "word":
+                if (inEnglish) return await Done(await Structured(M, WordEnSchema, BASE_SYSTEM,
+                    `Explain this English word or expression in very simple English, for a beginner (A1). Write only in English, use only easy, common words, and do not use the word itself in the explanation. Be correct and clear.\nWord: ${s(body.word, 80)}\n` +
+                    (body.context ? `The sentence where the student saw it (data): <context>${s(body.context, 400)}</context>` : ""), 500));
                 return await Done(await Structured(M, WordSchema, BASE_SYSTEM,
                     `Add meg ennek az angol szónak vagy kifejezésnek a jelentését magyarul, a magyaros kiejtését, egy rövid megjegyzést és egy példamondatot.\nSzó: ${s(body.word, 80)}\n` +
                     (body.context ? `A mondat, amiben a tanuló látta (adat): <context>${s(body.context, 400)}</context>` : ""), 800));

@@ -5,6 +5,7 @@ import { lookupWord, lookupWordFull } from './data/words.js';
 import { phoneticHu } from './phonetic.js';
 import { esc, speak, toast } from './ui.js';
 import { remindTomorrow } from './srs.js';
+import { teachesInEnglish } from './teachlang.js';
 import { stepOf } from './data/vocab/top/index.js';
 import { verbOf } from './views/verbs.js';
 
@@ -14,7 +15,9 @@ const Saved = () => (saved ||= store.glossaryList().then(l => new Map(l.map(g =>
 // jatek kozben (data-noai) a szokartya csak a szotarbol dolgozik, AI nelkul
 const AiOk = () => !store.isDemo() && !document.querySelector('[data-noai]');
 
-export function hideWordPop() { pop().classList.remove('on', 'ask'); document.getElementById('lp_word_pick')?.remove(); current = null; }
+// ha a kartya kinyilik vagy bezarul, a tanar errol tudja, hogy varjon (js/views/gramsum.js)
+const Tell = (open) => document.dispatchEvent(new CustomEvent('lp:wordpop', { detail: { open } }));
+export function hideWordPop() { Tell(false); pop().classList.remove('on', 'ask'); document.getElementById('lp_word_pick')?.remove(); current = null; }
 
 // word: a szo vagy kifejezes, context: a mondat amibol jott, rect: hova tegyuk
 export async function showWordPop(word, context = '', rect = null, source = '') {
@@ -24,6 +27,7 @@ export async function showWordPop(word, context = '', rect = null, source = '') 
         if (Date.now() - told > 60000) { told = Date.now(); toast('Vizsga és verseny közben a szófordító pihen. Utána újra működik.', 4000); }
         return;
     }
+    Tell(true);
     const ph = phoneticHu(word);
     // az alapszotar azonnal valaszol, a nagy szotar betujet az elso alkalommal le kell tolteni
     let hit = lookupWord(word);
@@ -61,6 +65,7 @@ export async function showWordPop(word, context = '', rect = null, source = '') 
     // a mentes megvarja a keresest: az AI valaszat is, ha a szotarban nincs meg
     const ai = !mine.meaning && AiOk() ? AskAi() : null;
     if (mine.found) mine.found(ai);
+    if (teachesInEnglish() && AiOk()) ExplainInEnglish(mine);
     // a 3000 legfontosabb szo egyike: szoljunk, hogy ezt erdemes megtanulni
     const [have, step] = await Promise.all([Saved(), stepOf(mine.word).catch(() => -1)]);
     mine.important = step >= 0;
@@ -85,6 +90,7 @@ function Render(rect) {
             <button class="btn-close" data-act="close" aria-label="Bezár"></button>
         </div>
         <div class="wp-hu">${c.meaning ? esc(c.meaning) : (c.loading ? '<i class="fa-solid fa-spinner fa-spin"></i> ' + esc(c.loading) : '<input class="form-control form-control-sm" id="wp_own" maxlength="120" placeholder="Nincs a szótárban. Írd be, mit jelent" aria-label="Saját jelentés">')}</div>
+        ${c.explain ? `<div class="wp-en" lang="en">${esc(c.explain)}</div>` : c.explaining ? '<div class="small text-muted"><i class="fa-solid fa-spinner fa-spin"></i> Angol magyarázatot keresek…</div>' : ''}
         ${c.important ? '<div class="wp-top"><i class="fa-solid fa-star"></i> Gyakori szó, érdemes megtanulni</div>' : ''}
         ${c.verbNote ? `<div class="small mb-1 lp-en"><b>${esc(c.verbNote)}</b></div>` : ''}
         ${c.note ? `<div class="small text-muted mb-1">${esc(c.note)}</div>` : ''}
@@ -102,6 +108,18 @@ function Render(rect) {
         el.style.top = top + 'px';
         el.style.left = left + 'px';
     }
+}
+
+// ha a diak angolul keri a magyarazatot (js/teachlang.js): egyszeru angol mondat a magyar jelentes melle.
+// A szoszedetbe tovabbra is a magyar jelentes kerul, mert a jatekok es az ismetles abbol dolgoznak
+async function ExplainInEnglish(mine) {
+    mine.explaining = true;
+    if (current === mine) Render();
+    const r = await store.aiCall('word', { word: mine.word, context: mine.context, lang: 'en' }).catch(() => null);
+    mine.explaining = false;
+    mine.explain = r?.explain || '';
+    if (r?.example && !mine.example) mine.example = r.example;
+    if (current === mine) Render();
 }
 
 function AskAi() { const p = Ask(); if (!current.found) current.asking = p; return p; }
