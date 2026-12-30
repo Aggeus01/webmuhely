@@ -11,6 +11,7 @@ import { FREQ_NAMES } from '../data/phrases/freq.js';
 import { BASE_VERBS, PARTICLES } from '../data/phrases/base.js';
 import { Rich, SayBtn, SaveBtn, SavedKeys, Wire } from './phrasekit.js';
 import { Board, Item, Sense, byFreq } from './phraseboard.js';
+import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import { readJson, shuffle, writeJson } from '../util.js';
 
 const NOTE_KEY = 'lp_phrase_notes';
@@ -217,13 +218,16 @@ async function QuizPage(main, word = '') {
     Wire(main.querySelector('.ph'), (en) => all.find(p => p.en === en), saved);
     ShowTab(main);
     const box = document.getElementById('ph_quiz');
-    const Start = () => {
+    const placeId = 'phrases:' + (word || kind || 'all'), PhraseId = (p) => p.kind + '|' + p.en;
+    // old: a felbehagyott kor (csak az oldal megnyitasakor)
+    const Start = (old = null) => {
         const pool = all.filter(p => (word ? About(p) : (!kind || p.kind === kind) && Chosen(p)));
         document.getElementById('ph_filt').hidden = !!word;
         if (!word && pool.length < 4) { box.innerHTML = '<div class="lp-box">Ebből a válogatásból nem jön ki egy kör. Válassz másik gyakoriságot vagy szintet!</div>'; return; }
-        const qs = shuffle(pool).slice(0, 10);
-        let i = 0, ok = 0;
-        const wrong = [];
+        const Find = (id) => all.find(p => PhraseId(p) === id), oldQs = (old?.qs || []).map(Find).filter(Boolean), resumed = oldQs.length === old?.qs?.length;
+        const qs = resumed ? oldQs : shuffle(pool).slice(0, 10);
+        let i = resumed ? old.i : 0, ok = resumed ? old.ok : 0;
+        const wrong = resumed ? old.wrong.map(Find).filter(Boolean) : [];
         const Show = () => {
             const p = qs[i], toEn = i % 2 === 1;    // felvaltva: angolbol a jelentes, magyar mondatbol az angol
             const F = (x) => (toEn ? x.en : x.hu);
@@ -239,6 +243,7 @@ async function QuizPage(main, word = '') {
                 box.querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o === F(p)) x.classList.add('good'); });
                 if (good) ok++; else { b.classList.add('bad'); wrong.push(p); }
                 SrsMark(p, good);
+                if (i + 1 < qs.length) keepPlace(placeId, { qs: qs.map(PhraseId), i: i + 1, ok, wrong: wrong.map(PhraseId) }); else dropPlace(placeId);
                 document.getElementById('ph_fb').innerHTML = `<p class="ph-res ${good ? 'good' : 'bad'}">${good ? 'Helyes!' : 'Nem ez az.'}</p><ul class="ph-list">${Row(p, saved)}</ul>
                     <button class="btn btn-lp" id="ph_next">${i + 1 < qs.length ? 'Következő' : 'Eredmény'}</button>`;
                 const n = document.getElementById('ph_next');
@@ -250,11 +255,12 @@ async function QuizPage(main, word = '') {
             logActivity('vocab', Math.max(3, ok));
             box.innerHTML = `<div class="lp-box ph-q"><h2>${ok} jó válasz a ${qs.length}-ből</h2>${wrong.length ? '<p>Ezeket érdemes elmenteni a gyűjteményedbe:</p>' : '<p>Hibátlan!</p>'}
                 <ul class="ph-list">${wrong.map(p => Row(p, saved)).join('')}</ul><button class="btn btn-lp mt-3" id="ph_again">Új kör</button></div>`;
-            document.getElementById('ph_again').addEventListener('click', Start);
+            document.getElementById('ph_again').addEventListener('click', () => Start());
         };
         Show();
+        if (resumed) askResume(box.firstElementChild, { where: `${i + 1}. kérdés, összesen ${qs.length}`, again: () => { dropPlace(placeId); Start(); } });
     };
     document.getElementById('ph_kind').addEventListener('change', (e) => { word = e.target.value === 'word' ? own : ''; kind = word ? '' : e.target.value; Start(); });
-    WireFilters(main, Start);
-    Start();
+    WireFilters(main, () => Start());
+    Start(savedPlace(placeId));
 }

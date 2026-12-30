@@ -1,4 +1,5 @@
 // Tananyag lista es a modulok (nyelvtan, olvasas, iras, beszed) oldalai.
+import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import { renderGrammarMirror } from './grammirror.js';
 import { openEssay } from './essay.js';
 import * as store from '../store.js';
@@ -133,6 +134,30 @@ export function OrderClicks(root) {
     });
 }
 
+// a felig kitoltott feladatlap valaszai; root alatt minden valtozasnal elmenti, change(valaszok) kapja meg
+const Answers = (root) => Object.fromEntries([...root.querySelectorAll('input[name^="ex"]')].filter(x => (x.type === 'radio' ? x.checked : x.value)).map(x => [x.name, x.value]));
+export function watchAnswers(root, change) {
+    const Changed = () => change(Answers(root));
+    root.addEventListener('input', Changed);
+    root.addEventListener('click', (e) => { if (e.target.closest('.lp-wchip')) setTimeout(Changed); });
+}
+export function fillAnswers(root, answers) {
+    for (const x of root.querySelectorAll('input[name^="ex"]')) {
+        const value = answers[x.name];
+        if (value === undefined) continue;
+        if (x.type === 'radio') { x.checked = x.value === value; continue; }
+        x.value = value;
+        const box = x.closest('.lp-order');
+        if (box) for (const word of value.split(' ')) { const chip = [...box.querySelectorAll('.lp-order-in .lp-wchip')].find(c => c.dataset.w === word); if (chip) box.querySelector('.lp-order-out').append(chip); }
+    }
+}
+// egy allando feladatlap (lecke, olvasmany): a kitoltott valaszok visszateresre is megmaradnak, amig nem ellenorizte
+function ResumeSheet(root, id) {
+    const old = savedPlace(id);
+    if (old) { fillAnswers(root, old); askResume(root, { where: `${Object.keys(old).length} válaszod már megvan`, again: () => { dropPlace(id); root.querySelectorAll('.lp-order-out .lp-wchip').forEach(c => c.closest('.lp-order').querySelector('.lp-order-in').append(c)); root.querySelectorAll('input').forEach(x => { if (x.type === 'radio') x.checked = false; else x.value = ''; }); } }); }
+    watchAnswers(root, (answers) => keepPlace(id, answers));
+}
+
 export function CheckOne(ex, val) {
     if (ex.type === 'choice') return val === ex.a;
     const answers = Array.isArray(ex.a) ? ex.a : [ex.a];
@@ -215,6 +240,7 @@ function Grammar(main, m, head) {
         </div></div></div></div>`;
     document.getElementById('lp_check').addEventListener('click', async () => {
         const r = await CheckExercises(document.getElementById('lp_ex'), m.exercises, m.tag, m.id, { skipEmpty: m.exercises.length > 8 });
+        if (r.total === m.exercises.length) dropPlace('m:' + m.id);
         if (!r.total) { document.getElementById('lp_result').innerHTML = '<div class="lp-tip">Előbb oldj meg legalább egy feladatot.</div>'; return; }
         document.getElementById('lp_result').innerHTML = `<div class="lp-tip"><b>${r.ok} / ${r.total}</b> helyes (${r.score}%).
             ${r.score === 100 ? 'Szuper! 🎉' : 'A hibákat elmentettem a „Hibáim” közé, onnan újra gyakorolhatod.'}</div>
@@ -224,6 +250,7 @@ function Grammar(main, m, head) {
         document.getElementById('lp_result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
     OrderClicks(main);
+    ResumeSheet(document.getElementById('lp_ex'), 'm:' + m.id);
     if (GEN_OF[m.id]) {
         let gen = [];
         const FROM = 200;
@@ -315,9 +342,11 @@ async function Reading(main, m, head) {
     document.getElementById('lp_check').addEventListener('click', async () => {
         const exs = m.questions.map(q => ({ type: 'choice', q: q.q, options: q.options, a: q.a }));
         const r = await CheckExercises(main, exs, 'olvasásértés', m.id);
+        dropPlace('m:' + m.id);
         document.getElementById('lp_result').innerHTML = `<div class="lp-tip"><b>${r.ok} / ${exs.length}</b> helyes (${r.score}%).</div>`;
     });
     WordClicks(main, m.id);
+    ResumeSheet(document.getElementById('lp_q'), 'm:' + m.id);
 }
 
 function Writing(main, m, head) {

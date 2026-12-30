@@ -4,6 +4,7 @@
 import { esc } from './ui.js';
 import { createTeacher } from './teacher.js';
 import * as store from './store.js';
+import { askResume, dropPlace, keepPlace, savedPlace } from './resume.js';
 import { Parse, Plain, segKey } from './talkparse.js';
 import { voicesReady } from './voice.js';
 export { segKey };
@@ -157,7 +158,7 @@ document.addEventListener('lp:locked', () => stopTalk());
 // stage: ide kerul a rajzolt tanar a tablaval; board: a tabla cime
 export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és miért fontos', stage = null, board = '', stepId = '' } = {}) {
     if (!box || !lines || !lines.length) return;
-    const segs = Parse(lines);
+    const segs = Parse(lines), placeId = 'talk:' + (stepId || title);
     const words = Plain(lines.join(' ')).split(/\s+/).length;
     let rate = Number(localStorage.getItem('lp_talk_rate')) || 1;
     let i = 0, playing = false, token = 0;
@@ -213,7 +214,7 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
         if (!can && !recs.size && !ai.size) return;
         await eng.Voices();
         while (playing && my === token && i < segs.length) {
-            Show();
+            Show(); keepPlace(placeId, i);
             const el = box.querySelector(`.lp-talk-s[data-k="${i}"]`);
             if (el && box.querySelector('details').open) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
             await eng.Say(segs[i], Voice(segs[i]), my);
@@ -222,7 +223,7 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
             if (my !== token) return;
             i++;
         }
-        if (i >= segs.length) { playing = false; i = 0; Show(); tch && tch.quiet(); pos.textContent = 'Vége. Újra meghallgathatod.'; bar.style.width = '100%'; if (active === ctl) active = null; }
+        if (i >= segs.length) { dropPlace(placeId); playing = false; i = 0; Show(); tch && tch.quiet(); pos.textContent = 'Vége. Újra meghallgathatod.'; bar.style.width = '100%'; if (active === ctl) active = null; }
     };
     const Halt = () => { token++; eng.Halt(); };
     const Play = () => {
@@ -248,6 +249,8 @@ export function mountTalk(box, lines, { title = 'Hallgasd meg: mit jelent, és m
         $('.lp-talk-recinfo').innerHTML = n ? `<i class="fa-solid fa-user me-1"></i>Emberi hang: ${n}/${segs.length} mondat felvéve${n < segs.length ? ', a többit a gép olvassa' : ''}.` : '';
         rec?.draw();
     }
+    const at = Math.min(savedPlace(placeId) || 0, segs.length - 1);
+    if (at > 0) { Jump(at); askResume(box.firstElementChild, { where: `${at + 1}. mondat, összesen ${segs.length}`, go: Play, again: () => { i = 0; Play(); } }); }
     LoadRecs();
     if (!isAdmin) return;
 

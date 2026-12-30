@@ -148,6 +148,7 @@
 @media (min-width: 900px) {
     .gs-pl ul, .gs-pl div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
     .gs.big { max-width: max(760px, min(1640px, (100vh - 262px) * 1.928)); display: grid; grid-template-columns: auto 1fr; gap: 0 24px; align-items: center; padding-top: 10px; }
+    .gs.big > .lp-resume { grid-column: 1 / -1; order: -1; margin: 0 0 8px; padding: 6px 14px; }
     .gs.big h1 { font-size: 28px; margin: 0; } .gs.big > .lp-gr-lead { display: none; } .gs.big .gs-parts { margin: 0; }
     .gs.big .gs-g { grid-column: 1 / -1; margin-top: 10px; grid-template-rows: none; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px; }
     .gs.big :is(.gs-st, .gs-cap) { grid-column: 1 / -1; } .gs.big .gs-st { grid-row: 1; } .gs.big .gs-all { grid-area: 2 / 1 / 3 / 9; } .gs.big .gs-c { grid-area: 2 / 9 / 3 / 13; margin-top: 10px; flex-wrap: nowrap; } .gs.big .gs-cap { display: block; grid-row: 4; }

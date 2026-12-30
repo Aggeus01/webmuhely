@@ -12,6 +12,7 @@ import { mountWriter, ROUNDS } from './letterkit_write.js';
 import { mountLetterTalk } from './letterkit_talk.js';
 import { openEssay } from './essay.js';
 import { moduleById } from '../modules.js';
+import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import { shuffle } from '../util.js';
 import { talkOf } from '../data/letterkit/talk.js';
 import { tasksOf } from '../data/letterkit/tasks.js';
@@ -25,8 +26,9 @@ export const talkStep = ({ box, paper, walk, type, done }) => mountLetterTalk({ 
 
 // ---------- 2. mit szedek ki a feladatból ----------
 export function findStep({ box, paper, walk, done }) {
-    let k = 0;
-    const found = [];
+    const placeId = `lk:${walk.id}:find`;
+    let k = savedPlace(placeId) || 0;
+    const found = walk.clues.slice(0, k).map(c => c[1]);
     const Facts = () => { paper.innerHTML = `<section class="lk-facts"><h2>Amit megtudtam</h2>${walk.clues.map((c, i) => (i < found.length ? `<div><b>${esc(c[2])}</b><span>${esc(c[3])}</span><em lang="en">${esc(c[4])}</em></div>` : '<div class="lk-empty"></div>')).join('')}</section>`; };
     const Ask = () => {
         box.innerHTML = `<h2>${esc(walk.clues[k][0])}</h2><p class="lk-lead">Koppints arra a mondatra, amelyik megmondja!</p>
@@ -45,18 +47,20 @@ export function findStep({ box, paper, walk, done }) {
         box.querySelectorAll('.bad').forEach(x => x.classList.remove('bad'));
         b.classList.add('good'); b.innerHTML = swapHtml(walk.task[right]);
         found.push(right); Facts();
+        if (k + 1 < walk.clues.length) keepPlace(placeId, k + 1); else dropPlace(placeId);
         status.innerHTML = `<p class="lk-yes">${esc(why)}</p><button type="button" class="btn btn-lp lk-next">${k + 1 < walk.clues.length ? 'Következő kérdés' : 'Összerakom'}</button>`;
         const next = status.querySelector('button');
         next.focus({ preventScroll: true });
         next.onclick = (ev) => { ev.stopPropagation(); if (++k < walk.clues.length) Ask(); else { box.onclick = null; done(); } };
     };
     Facts(); Ask();
+    if (k) askResume(box.firstElementChild, { where: `${k + 1}. kérdés, összesen ${walk.clues.length}`, again: () => { dropPlace(placeId); findStep({ box, paper, walk, done }); } });
 }
 
 // ---------- 3. összerakom, mondatonként ----------
 export function buildStep({ box, paper, type, done }) {
-    const who = WHO[type.who], build = buildOf(type), rows = rowsOf(type);
-    let k = 0;
+    const who = WHO[type.who], build = buildOf(type), rows = rowsOf(type), placeId = `lk:${type.id}:build`;
+    let k = savedPlace(placeId) || 0;
     const Paper = (shown) => { paper.innerHTML = paperHtml(type, type.lines, { shown, tagOf }); };
     const Ask = () => {
         const [question, wrong] = build[k], good = plain(rows[k][1]);
@@ -69,6 +73,7 @@ export function buildStep({ box, paper, type, done }) {
             if (reason) { b.classList.add('bad'); b.disabled = true; status.innerHTML = `<p class="lk-no">${esc(reason)}</p>`; return; }
             b.classList.add('good');
             Paper(k + 1);
+            if (k + 1 < rows.length) keepPlace(placeId, k + 1); else dropPlace(placeId);
             const s = rows[k][0] && sentenceById(rows[k][0]);
             status.innerHTML = `<p class="lk-yes">${esc(s ? s.why : who.why)}${s ? grammarLink(s) : ''}</p><button type="button" class="btn btn-lp lk-next">${k + 1 < rows.length ? 'Következő mondat' : 'Kész, összekötöm'}</button>`;
             const next = status.querySelector('.lk-next');
@@ -76,30 +81,35 @@ export function buildStep({ box, paper, type, done }) {
             next.onclick = (ev) => { ev.stopPropagation(); if (++k < rows.length) Ask(); else { box.onclick = null; done(); } };
         };
     };
-    Paper(0); Ask();
+    Paper(k); Ask();
+    if (k) askResume(box.firstElementChild, { where: `${k + 1}. mondat, összesen ${rows.length}`, again: () => { dropPlace(placeId); buildStep({ box, paper, type, done }); } });
 }
 
 // ---------- 4. leírom háromszor ----------
 export function writeStep({ box, paper, walk, type, done }) {
-    let r = 0;
+    // hol tart: hányadik kör, azon belül hányadik mondat
+    const placeId = `lk:${walk.id}:write`, old = savedPlace(placeId);
+    let r = old?.r || 0;
     const others = (id, en) => otherExamples(id, [en], walk.cases, type.who === 'friend');
-    const Round = () => {
-        paper.innerHTML = paperHtml(type, type.lines, { shown: 1 });
+    const Round = (start = 0) => {
+        paper.innerHTML = paperHtml(type, type.lines, { shown: start + 1 });
         box.innerHTML = `<div class="lk-rounds">${ROUNDS.map((x, i) => `<button type="button" data-r="${i}" aria-pressed="${i === r}">${i + 1}. ${esc(x.name)}</button>`).join('')}</div><p class="lk-lead">${esc(ROUNDS[r].lead)}</p><div class="lk-write"></div>`;
         box.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { r = Number(b.dataset.r); Round(); }));
-        mountWriter(box.querySelector('.lk-write'), { lines: type.lines, round: ROUNDS[r].id, others,
-            onLine: (k) => { paper.innerHTML = paperHtml(type, type.lines, { shown: k + 2 }); },
+        mountWriter(box.querySelector('.lk-write'), { lines: type.lines, round: ROUNDS[r].id, others, start,
+            onLine: (k) => { if (k + 1 < type.lines.length) keepPlace(placeId, { r, k: k + 1 }); paper.innerHTML = paperHtml(type, type.lines, { shown: k + 2 }); },
             done: (mistakes) => {
                 paper.innerHTML = paperHtml(type, type.lines);
                 const last = r === ROUNDS.length - 1;
+                if (last) dropPlace(placeId); else keepPlace(placeId, { r: r + 1, k: 0 });
                 box.querySelector('.lk-write').innerHTML = `<h2>${mistakes ? `Kész! ${mistakes} hibád volt, mindet láttad, miért.` : 'Kész, hiba nélkül!'}</h2>
                     <p>${last ? 'Megvan a váz. Most jön a lényeg: ugyanez más témával.' : 'Most ugyanez kevesebb segítséggel.'}</p>
                     <div class="lk-btns"><button type="button" class="btn btn-lp" data-go>${last ? 'Kicserélem a szavakat' : 'Jöhet a következő kör'}</button><button type="button" class="btn btn-outline-secondary" data-again>Ezt még egyszer</button></div>`;
                 box.querySelector('[data-go]').onclick = () => { if (last) done(); else { r++; Round(); } };
-                box.querySelector('[data-again]').onclick = Round;
+                box.querySelector('[data-again]').onclick = () => Round();
             } });
     };
-    Round();
+    Round(old?.k);
+    if (old) askResume(box.firstElementChild, { where: `${ROUNDS[r].name}, ${(old.k || 0) + 1}. mondat, összesen ${type.lines.length}`, again: () => { dropPlace(placeId); r = 0; Round(); } });
 }
 
 // ---------- 5. ugyanaz a levél, négy téma ----------

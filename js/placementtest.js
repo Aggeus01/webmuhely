@@ -58,8 +58,18 @@ export function createTest(seenBefore = []) {
         answers.push({ q, pick, ok });
     }
 
+    // felbehagyott felmeres: a mar megadott valaszok ujra beszamitanak
+    const save = () => ({ answers: answers.map(a => [a.q.q, a.pick]), noSound });
+    function restore(state) {
+        noSound = state.noSound;
+        for (const [text, pick] of state.answers) {
+            const q = bank.find(x => x.q === text);
+            if (q) { used.add(text); answer(q, pick); }
+        }
+    }
+
     return {
-        next, answer, answers,
+        next, answer, answers, save, restore,
         skipSound() { noSound = true; },
         // 0-100 pont, szintenkent 20; a level() hatarai pontosan a 20-asokra esnek
         points() { return Math.max(0, Math.min(100, Math.round((Estimate().mean + 0.5) * 20))); },

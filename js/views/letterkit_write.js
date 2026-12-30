@@ -14,9 +14,9 @@ export const ROUNDS = [
     { id: 'none', name: 'Fejből', lead: 'Csak a magyar mondatot látod. Írd le angolul!' },
 ];
 
-// lines: [alapmondat, angolul, magyarul]; others(id, angol): ugyanaz más szavakkal; onLine(k): a k. sor kész; done(hibák száma)
-export function mountWriter(box, { lines, round, words = '', others, onLine, done }) {
-    let k = 0, extra = null, mistakes = 0;
+// lines: [alapmondat, angolul, magyarul]; others(id, angol): ugyanaz más szavakkal; onLine(k): a k. sor kész; done(hibák száma); start: hányadik sornál kezdjen
+export function mountWriter(box, { lines, round, words = '', others, onLine, done, start = 0 }) {
+    let k = start, extra = null, mistakes = 0;
     const Show = () => {
         const [id, en, hu] = extra || lines[k], good = plain(en), see = extra ? 'start' : round;
         box.innerHTML = `<p class="lk-count">${extra ? 'Ugyanaz a mondat, más szavakkal' : `${k + 1} / ${lines.length}`}</p>
