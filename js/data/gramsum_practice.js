@@ -6,6 +6,7 @@ import { threeTask } from './gramsum_three.js';
 import { MISTAKE_LINES, mistakeOf } from './gramsum_mistakes.js';
 import { orderMistake } from './gramsum_order.js';
 import { RETRY_LINES, STOP_LINES } from './gramsum_stops.js';
+import { barePick } from './gramsum_bare.js';
 import { futureOrder, futurePick } from './gramsum_future.js';
 import { spanOrder, spanPick } from './gramsum_span.js';
 import { WORD_LINES } from './gramsum_words.js';
@@ -67,8 +68,8 @@ const byRows = (entry) => !entry.key.startsWith('simple') && entry.key !== 'perf
 function BuildTasks(entries, again) {
     const mixed = shuffle(entries), three = entries.some(e => e.cell.three) ? [threeTask()] : [];
     const since = entries.find(e => e.key === 'pc-pres'), span = since ? [spanPick(since), spanOrder(since)] : [];     // for vagy since
-    const will = entries.find(e => e.key === 'simple-will'), future = will ? [futurePick(will), futureOrder(will)] : [];     // will vagy going to
-    if (again) { const [a, b = a] = mixed; return [signTask(a), BuildOne(a), ...three, ...span, ...future, signTask(b), BuildOne(b)]; }
+    const will = entries.find(e => e.key === 'simple-will'), future = will ? [barePick(will), futurePick(will)] : [];     // will + szotari alak, es will vagy going to
+    if (again) { const [a, b = a] = mixed; return [signTask(a), BuildOne(a), ...three, ...span, ...future, ...(will ? [futureOrder(will)] : []), signTask(b), BuildOne(b)]; }
     const [a, b, c] = mixed;
     return [PickOne(a, OtherTimes), signTask(b), PickOne(c, byRows(c) ? OtherRows : OtherTimes), ...three, ...span, ...future, BuildOne(randomItem(entries))];
 }

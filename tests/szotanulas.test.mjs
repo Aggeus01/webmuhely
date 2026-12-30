@@ -9,7 +9,9 @@ globalThis.setInterval = (...args) => Repeat(...args).unref();
 
 const { EXAM_LESSONS } = await import('../js/data/vocab/path/exam.js');
 const { loadPath } = await import('../js/data/vocab/path/index.js');
-const { topicById } = await import('../js/data/vocab/index.js');
+const { loadTopic, topicById } = await import('../js/data/vocab/index.js');
+const { goalPack } = await import('../js/data/vocab/path/goalwords.js');
+const { JOB_AREAS } = await import('../js/data/vocab/path/jobs.js');
 const { askAgain, buildQueue, checkWord, finishDate, meaningOptions, packSession, paceOn, unpackSession } = await import('../js/wordpath.js');
 
 test('minden vizsgaszó teljes, és a lecke szövege pontosan a saját öt szavát kéri', async () => {
@@ -133,4 +135,31 @@ test('a régi szó is visszakapja a magyarázatát, de más jelentésű szó nem
     await explain([old, other]);
     assert.ok(old.why && old.exHu);
     assert.equal(other.why, undefined);
+});
+
+test('minden cél és mind az 59 szakma csomagjában van magyarázat, magyar mondat és egész angol mondat', async () => {
+    const { explain } = await import('../js/data/vocab/path/why/index.js');
+    const goals = [{ why: 'talk' }, { why: 'travel' }, { why: 'work' }, ...JOB_AREAS.flatMap(a => a.jobs).map(j => ({ why: 'work', job: j.id }))];
+    for (const goal of goals) {
+        const { words } = await goalPack(goal);
+        await explain(words);
+        for (const w of words) {
+            const name = `${goal.job || goal.why}: ${w.en}`;
+            assert.ok(/[.!?]$/.test(w.why || ''), `${name}: miért?`);
+            assert.ok(/[.!?]$/.test(w.exHu || ''), `${name}: magyar mondat`);
+            assert.ok(/^["'£A-Z0-9]/.test(w.ex) && /[.!?]["']?$/.test(w.ex), `${name}: egész angol mondat: ${w.ex}`);
+            assert.ok(w.gap?.hit && w.ex.includes(w.gap.hit), `${name}: kérdezhető`);
+        }
+    }
+});
+
+test('a témák magyarázataiban csak létező szó van, és mindegyik fájl be van jegyezve', async () => {
+    const { loadWhy } = await import('../js/data/vocab/path/why/index.js');
+    const { EXPLAINED_TOPICS } = await import('../js/data/vocab/path/why/topics.js');
+    const { readdirSync } = await import('node:fs');
+    assert.deepEqual(readdirSync(new URL('../js/data/vocab/path/why/t/', import.meta.url)).map(f => f.replace('.js', '')).sort(), [...EXPLAINED_TOPICS].sort());
+    for (const topic of EXPLAINED_TOPICS) {
+        const known = new Set((await loadTopic(topic)).map(w => w.en));
+        assert.deepEqual([...(await loadWhy(topic)).keys()].filter(en => !known.has(en)), [], topic);
+    }
 });

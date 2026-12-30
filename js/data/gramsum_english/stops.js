@@ -823,6 +823,8 @@ export const TEXT = {
     'A will azt jelentené, hogy most jutott eszedbe.': 'Will would mean that you have just thought of it.',
     'A szavak sorrendje: ki, aztán will vagy be going to, aztán az ige szótári alakban, és a végén a többi.': 'This is the word order: the person, then will or be going to, then the basic form of the verb, and at the end everything else.',
     'I’m going to cook tonight.': 'I’m going to cook tonight.',
+    'A will már megmutatta, hogy ez a jövő, ezért utána mindig szótári alak áll.': 'Will already showed that this is the future, so the basic form always comes after it.',
+    'Se múlt idejű, se harmadik alak, se -ed nem lehet ott: I will go home.': 'You can’t use the past form, the third form or the -ed ending there: I will go home.',
     'A folyamatos jelen akkor kellene, ha most éppen folyik.': 'You would need the Present Continuous if it were happening right now.',
     'Ide más kell: egyszerű jelen.': 'You need a different one here: the Present Simple.',
     'Szokás, vagy mindig így van.': 'It is a habit, or it is always like this.',
