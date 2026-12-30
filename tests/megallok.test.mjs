@@ -164,3 +164,11 @@ test('a figyelmeztetés létező cellához tartozik, és a tanár is kimondja', 
     const cells = TABLES.flatMap(walkOf);
     for (const key of CARE_KEYS) { const entry = cells.find(w => w.key === key); assert.ok(entry, key); assert.ok(talkLine(entry).includes(careOf(key).text), key); }
 });
+
+test('a szakszavak koppinthatók, és a link létező cellára visz', async () => {
+    const { TERMS, markTerms } = await import('../js/data/gramsum_terms.js');
+    const keys = TABLES.flatMap(walkOf).map(w => w.key);
+    for (const [, title, , link] of TERMS) { const key = link?.[0].match(/^#\/summary\/(.+)/)?.[1]; assert.ok(!key || keys.includes(key), title); }
+    assert.equal(markTerms('Utána szótári alak jön.'), 'Utána <button type="button" class="gs-term" data-term="2">szótári alak</button> jön.');
+    assert.equal((markTerms('A rendhagyó igéknél a harmadik alak kell, a harmadik alak.').match(/<button/g) || []).length, 2);
+});
