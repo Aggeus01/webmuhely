@@ -158,3 +158,9 @@ test('a szavak szintje a diák szintje, és a célja is, ha az magasabb', async 
     assert.deepEqual(wordLevels({ level: 'A2', goal: { plans: true, level: 'B2' } }), ['A2', 'B2']);
     assert.deepEqual(wordLevels({ level: 'B2', goal: { plans: true, level: 'B2' } }), ['B2']);
 });
+
+test('a figyelmeztetés létező cellához tartozik, és a tanár is kimondja', async () => {
+    const { CARE_KEYS, careOf } = await import('../js/data/gramsum_care.js');
+    const cells = TABLES.flatMap(walkOf);
+    for (const key of CARE_KEYS) { const entry = cells.find(w => w.key === key); assert.ok(entry, key); assert.ok(talkLine(entry).includes(careOf(key).text), key); }
+});
