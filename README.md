@@ -7,7 +7,7 @@ Mobilbarát angoltanuló oldal A1-től C1-ig, magyar tanulóknak, a nulláról a
 - **Saját szószedet és ismétlés**: időzített ismétlés (1, 3, 7, 14, 30 nap), gyakorlás leírással, kimondással (mikrofon) és mondatalkotással.
 - **Kifejezések** (#/phrases, #/phrasal, #/base): áttekintő táblák kis fülekkel: fordulatok, szólások, szókapcsolatok, phrasal verbs és sokjelentésű igék magyar magyarázattal, életszerű mondattal, saját gyűjteménnyel és gyakorlással.
 - **Írás és beszéd**: levélíró hasznos fordulatokkal, az AI kijavítja és magyarul elmagyarázza a hibákat, az elírt szavakat a szószedetbe teszi.
-- **5 perces kör** (#/quick, közvetlen indítás: #/quick/5 és #/quick/10): akinek csak pár perce van, pár új szót és egy rövid nyelvtani részt kap, minden válasz után magyarázattal. A válaszok a nyelvtani leckék haladásába is beszámítanak.
+- **5 perces kör** (#/quick, közvetlen indítás: #/quick/5 és #/quick/10, csak a mai szavak: #/quick/3): akinek csak pár perce van, pár új szót és egy rövid nyelvtani részt kap, minden válasz után magyarázattal. A válaszok a nyelvtani leckék haladásába is beszámítanak.
 - **Hibafigyelő**: a rossz válaszok témánként gyűlnek (to/for, névelő, igeidő…), ezekből célzott gyakorlást lehet kérni.
 - **Szerepkörök**: admin (felhasználók, szerepek), tanár (diákok, modulok kiosztása, haladás, hibák, írások), diák (a szintjéig mindent lát + a kiosztottakat, vagy csak a kiosztottakat).
 - **Felkészülés tanár nélkül** (#/solo): a szóbeli és a levélírás útja lépésenként, az AI kérdez, javít és pontoz. A szóbeli átiratból kap pontot (a kiejtés nem számít bele), a kiejtést az AI külön, felvett hangból hallgatja meg (`js/hear.js`, `hear_speech` mód, csak Geminivel; a felvételt nem tároljuk). Új AI-mód vagy szempont után a `supabase/functions/ai/index.ts` kódját újra kell telepíteni.
@@ -109,7 +109,8 @@ sw.js                    net nélküli működés és értesítések
 | Tanári tartalomszerkesztő | `editor/forms.js` (űrlapok), `editor/build.js` (mentés), `editor/book.js` (könyvborító), képernyője: `views/editor.js` |
 | Időpontfoglalás | `views/booking.js` |
 | A legfontosabb szavak (#/vocab/top) és a „gyakori” jelölés | `views/vocabtop.js`, `data/vocab/top/`; a sorrendet a `tools/gyakori-szavak.py` készíti (wordfreq, CC BY-SA 4.0), szótárbővítés után: `node js/data/vocab/count.mjs` |
-| 5 perces kör | `quickround.js`, képernyője: `views/quick.js` |
+| 5 perces kör és a mai szavak | `quickround.js`, képernyője: `views/quick.js`; napi szószám, tempó: `wordpath.js`, `views/dailywords.js`; a szavak sorrendje és a vizsgaszavak magyarázata: `data/vocab/path/` |
+| Mi a célod? (#/start) és a célhoz tartozó szócsomag | `goal.js`, `wordgoal.js` (hol tart, próbavizsga ajánlása), `views/start.js`, `views/goalask.js`; szakmák: `data/vocab/path/jobs.js`, alapszavaik magyarázattal: `jobwords.js`, összeállítás: `goalwords.js` |
 | Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
 | Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |
 | Levélírás vázzal (#/letterkit) | `lettercheck.js` (mondatellenőrző), `letterkitprogress.js` (haladás), `data/letterkit/` (mondatok; `types/`: a minták, `walks/`: feladatok és végigvezetés, `teach/`: a tanár magyarázata), `views/letterkit*.js` |

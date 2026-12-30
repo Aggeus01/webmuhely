@@ -3,9 +3,10 @@ import * as store from '../store.js';
 import { esc, levelBadge } from '../ui.js';
 import { MODULES } from '../modules.js';
 import { featureOn, featureOfPath } from '../features.js';
-import { todayIsQuick } from '../encourage.js';
+import { todayOffer } from '../encourage.js';
 import { activeGoal, goalText, leftText, daysLeft, testPending, needsStart } from '../goal.js';
 import { LEVELS } from '../data/content.js';
+import { pathState } from '../wordpath.js';
 import { DAILY_GOAL, STREAK_MIN, streakInfo, todayKinds, buildPlan, readiness, EXAM_FAMILIES, targetLevel } from '../activity.js';
 
 const DOW = ['V', 'H', 'K', 'Sz', 'Cs', 'P', 'Sz'];
@@ -31,9 +32,10 @@ function NowTask(ctx) {
     return { plan, doneN, next };
 }
 
-// #/ma: a napi emlekezteto ertesites ide visz, es rogton a kovetkezo mai feladat nyilik meg (vagy az 5 perces kor, ha azt ajanlotta)
+// #/ma: a napi emlekezteto ertesites ide visz, es rogton a kovetkezo mai feladat nyilik meg (vagy a mai szavak, az 5 perces kor, ha azt ajanlotta)
 export async function viewNow() {
-    if (todayIsQuick()) { location.replace('#/quick/5'); return; }
+    const offer = todayOffer();
+    if (offer) { location.replace(offer); return; }
     const ctx = await loadPlanCtx();
     const { next } = needsStart(store.currentUser(), ctx.progress) ? {} : NowTask(ctx);
     location.replace(next ? next.href : '#/');
@@ -46,7 +48,7 @@ export function nowCardHtml(ctx, { goalLine = true } = {}) {
     const over = goal && goal.plans && daysLeft(goal) != null && daysLeft(goal) < 0;
     const line = !goalLine ? '' : `<div class="lp-now-goal">${goal
         ? `<i class="fa-solid fa-bullseye me-1"></i>${esc(goalText(goal))}${leftText(goal) ? ` · ${leftText(goal)}` : ''} · <a href="#/start">${over ? 'Új cél megadása' : 'Módosítás'}</a>`
-        : '<a href="#/start"><i class="fa-solid fa-bullseye me-1"></i>Válaszolj 3 kérdésre, és a célodhoz igazítom</a>'}</div>`;
+        : '<a href="#/start"><i class="fa-solid fa-bullseye me-1"></i>Mondd el, mi a célod, és ahhoz igazítom</a>'}</div>`;
     if (!next) return `<section class="lp-now done">
         <div class="lp-now-over">Mára kész vagy</div>
         <div class="lp-now-title"><i class="fa-solid fa-trophy me-2"></i>Szuper, mindent megcsináltál!</div>
@@ -62,12 +64,12 @@ export function nowCardHtml(ctx, { goalLine = true } = {}) {
 }
 
 // akinek most csak par perce van: rovid kor (js/views/quick.js)
-// words: lathatja-e a szavakat (a 3 perces korben csak az van)
+// words: lathatja-e a szavakat (#/quick/3: a mai szavak)
 export function quickCardHtml(words = true) {
-    const done = todayKinds().quick;
+    const done = todayKinds().quick, { todo } = words ? pathState() : {};
     return `<section class="lp-qk-home"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
-        <span><b>${done ? 'Van még pár perced?' : 'Csak pár perced van?'}</b><small>${words ? '3 perc alatt 5 fontos új szó, 5 vagy 10 perc alatt egy falat nyelvtan is.' : 'Egy falat nyelvtan, magyarázattal.'}</small></span>
-        ${words ? '<a class="btn btn-outline-secondary" href="#/quick/3">3 perc szavak</a>' : ''}
+        <span><b>${done ? 'Van még pár perced?' : 'Csak pár perced van?'}</b><small>${words ? `${todo ? `Ma ${todo} új szó vár, mondatokban.` : 'A mai szavaid megvannak! 🎉'} 5 vagy 10 perc alatt egy falat nyelvtan is belefér.` : 'Egy falat nyelvtan, magyarázattal.'}</small></span>
+        ${words ? '<a class="btn btn-outline-secondary" href="#/quick/3">Mai szavak</a>' : ''}
         <a class="btn btn-lp" href="#/quick/5">5 perc</a><a class="btn btn-outline-secondary" href="#/quick/10">10 perc</a></section>`;
 }
 

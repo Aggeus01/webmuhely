@@ -1,4 +1,4 @@
-// 5 perces kor (#/quick, #/quick/5, #/quick/10): annak, akinek most csak par perce van; a 3 perces (#/quick/3) csak szo. Par uj szo, egy falat nyelvtan, es minden valasz utan
+// 5 perces kor (#/quick, #/quick/5, #/quick/10): annak, akinek most csak par perce van; a #/quick/3 a mai szavak (dailywords.js). Par uj szo, egy falat nyelvtan, es minden valasz utan
 // ott a magyarazat is. A kort a js/quickround.js allitja ossze; a teljes kepernyos keret stilusa a leckeke (.lp-ls).
 import * as store from '../store.js';
 import { esc, speak, toast, levelBadge } from '../ui.js';
@@ -14,12 +14,16 @@ import { OrderWords, EndMark, MarkForm, CheckOne } from './learn.js';
 import { cribHtml, Mark } from './lessonplay.js';
 import { addQuickAnswers } from '../courseprogress.js';
 import { SrsMark } from './vocab.js';
+import { bindGoalAsk, goalAskHtml } from './goalask.js';
+import { bindGoalBox, goalBoxHtml } from './wordgoal.js';
+import { playToday } from './dailywords.js';
+import { En, Say, aboutWord, cardHtml, marked } from './wordcard.js';
+import { PACES, countToday, dueForToday, finishDate, minutesFor, pathProgress, pathState, setPace, setStart } from '../wordpath.js';
 import { shuffle } from '../util.js';
 
 const VOICE = 'lp_quick_voice';
 const KEEP_DAYS = 7;        // egy felbehagyott kor ennyi napig folytathato
 const MAX_RETRY = 3;        // ennyi elrontott szo jon elo megegyszer a kor vegen
-const Say = (en) => `<button type="button" class="lp-qk-say" data-say="${esc(en)}" aria-label="Meghallgatom"><i class="fa-solid fa-volume-high"></i></button>`;
 
 function Allowed() {
     const user = store.currentUser(), { app, mine } = store.settingsNow();
@@ -29,31 +33,61 @@ function Allowed() {
 export async function viewQuick(main, minutes) {
     const can = Allowed();
     if (!can.words && !can.grammar) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ehhez a szavak vagy a nyelvtan részre van szükség, de most egyik sincs bekapcsolva neked.</div></div>'; return; }
-    const possible = minutes && (SIZES[minutes].parts ? true : can.words);
-    return possible ? Play(main, Number(minutes), SIZES[minutes].parts ? can : { ...can, grammar: false }) : StartPage(main, can);
+    if (minutes === '3' && can.words) return playToday(main);
+    return SIZES[minutes] ? Play(main, Number(minutes), can) : StartPage(main, can);
 }
 
-// ---------- kezdolap: 5 vagy 10 perc ----------
+// ---------- kezdolap: a mai szavak, 5 vagy 10 perc, tempo ----------
+const num = (n) => n.toLocaleString('hu-HU');
+
 async function StartPage(main, can) {
-    setAiContext('5 perces kör: pár új szó és egy falat nyelvtan');
-    const { topic, part, due } = await previewRound();
+    setAiContext('Napi szavak és 5 perces kör: pár új szó mondatokban, és egy falat nyelvtan');
+    const path = location.hash;
+    const [{ topic, part }, words, status] = await Promise.all([previewRound(), can.words && wordsHtml(), can.words && goalBoxHtml()]);
+    if (location.hash !== path) return;     // kozben ellepett
     main.innerHTML = `<div class="lp-page lp-qk">
         <h1>Mennyi időd van?</h1>
-        <p class="lp-lead">Pár új szó és egy falat nyelvtan. Minden válasz után megmondjuk azt is, miért.</p>
-        <div class="lp-qk-pick">${can.words ? `<a class="btn btn-outline-secondary" href="#/quick/3"><b>3 perc</b><small>csak szavak: ${SIZES[3].fresh} új szó</small></a>` : ''}
-            <a class="btn btn-lp" href="#/quick/5"><b>5 perc</b><small>${Contents(5, can)}</small></a>
+        <p class="lp-lead">Kevés is elég, ha rendszeres. Minden szót mondatban tanulsz, és megmondjuk azt is, miért úgy van.</p>
+        ${goalAskHtml()}
+        ${words ? words.today : ''}
+        <div class="lp-qk-pick"><a class="btn btn-lp" href="#/quick/5"><b>5 perc</b><small>${Contents(5, can)}</small></a>
             <a class="btn btn-ink" href="#/quick/10"><b>10 perc</b><small>${Contents(10, can)}</small></a></div>
-        <div class="lp-box"><h3>Ez jön most</h3><ul class="lp-qk-next">
-            ${can.grammar ? `<li><i class="fa-solid fa-spell-check"></i><span><b>${esc(part.step.title)}</b> ${levelBadge(part.step.level)}<small>${PartNo(part)}</small></span></li>` : ''}
-            ${can.words ? `<li><i class="fa-solid fa-shapes"></i><span><b>${topic.emoji} ${esc(topic.name)}</b><small>${due ? `új szavak, és ${due} régi vár ismétlésre` : 'új szavak'}</small></span>
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="lp_qk_topic">Másik téma</button>
-                ${topic.id === 'top' ? '' : '<button type="button" class="btn btn-sm btn-outline-secondary" id="lp_qk_top">Gyakori szavak</button>'}</li>` : ''}</ul></div></div>`;
+        ${can.grammar ? `<p>A nyelvtani rész most: <b>${esc(part.step.title)}</b> ${levelBadge(part.step.level)}, ${PartNo(part)}</p>` : ''}
+        ${can.words && topic.id !== 'top' ? `<p>Az 5 és 10 perces kör szavai most ebből a témából jönnek: <b>${topic.emoji} ${esc(topic.name)}</b>. <button type="button" class="btn btn-sm btn-outline-secondary" id="lp_qk_top">Inkább a mai szavaimat kérem</button></p>` : ''}
+        ${status ? status.html : ''}
+        ${words ? words.settings : ''}</div>`;
+    if (status) bindGoalBox(main, status.state);
+    bindGoalAsk(main);
     main.querySelector('#lp_qk_top')?.addEventListener('click', () => { backToTop(); StartPage(main, can); });
     main.querySelector('#lp_qk_topic')?.addEventListener('click', () => { nextTopic(); StartPage(main, can); });
+    const Again = async (selector) => { await StartPage(main, can); main.querySelector(selector)?.focus({ preventScroll: true }); };
+    main.querySelectorAll('[data-pace]').forEach(b => b.addEventListener('click', () => { setPace(Number(b.dataset.pace)); Again(`[data-pace="${b.dataset.pace}"]`); }));
+    main.querySelectorAll('[data-from]').forEach(b => b.addEventListener('click', () => { setStart(b.dataset.from); Again(`[data-from="${b.dataset.from}"]`); }));
+}
+
+// a mai szavak nagy gombja (today), alatta a tempo es a szakaszok (settings)
+async function wordsHtml() {
+    const { n, from, pace, got, todo, want } = pathState(), { own, stages, ahead, left } = await pathProgress(from);
+    const next = ahead.slice(0, want), due = dueForToday(pace).length;
+    const today = left ? `<section class="wp-today"><div><h2>${!todo ? 'A mai szavaid megvannak! 🎉' : got ? `Még ${todo} szó mára` : `A mai ${todo} szavad`}</h2>
+            <p class="lp-en" lang="en">${next.map(w => `<span>${esc(w.en)}</span>`).join('')}</p>
+            ${pace < n && !got ? `<small>Kimaradt pár nap, ezért most kevesebbet adunk, hogy könnyű legyen folytatni. Pár nap után újra emelünk ${n} felé.</small>` : ''}
+            ${due ? `<small>Előtte ${due} régi szót is visszakérdezünk.</small>` : ''}</div>
+            <a class="btn btn-light" href="#/quick/3">${todo ? 'Kezdem' : `Kérek még ${next.length} szót`}<small>kb. ${minutesFor(next.length)} perc</small></a></section>`
+        : '<section class="wp-today"><div><h2>Minden szó megvan a középfokig! 🏆</h2></div><a class="btn btn-light" href="#/vocab/review">Ismétlés</a></section>';
+    const settings = `<section class="lp-box wp-pace"><h2 id="wp_pace">Hány új szót tanulsz naponta?</h2>
+            <div role="group" aria-labelledby="wp_pace">${PACES.map(p => `<button type="button" data-pace="${p}" aria-pressed="${p === n}"><b>${p}</b><small>kb. ${minutesFor(p)} perc</small></button>`).join('')}</div>
+            ${left ? `<p>Napi ${n} szóval ekkorra érsz az összes szó végére: <b>${finishDate(left, n).toLocaleDateString('hu-HU', { year: 'numeric', month: 'long' })}</b>. Még ${num(left)} szó van hátra, de amit már tudsz, azt átugrod. Ha kihagysz pár napot, magunktól kevesebbet adunk.</p>` : ''}</section>
+        <section class="lp-box wp-stages"><h2>Honnan induljunk?</h2>
+            ${own ? `<p class="wp-own"><b>${esc(own.name)}: ${num(own.done)} / ${num(own.total)} szó</b>Ezek a célodhoz tartoznak, és felváltva jönnek a lenti szavakkal. <a href="#/start">Mást szeretnék</a></p>` : ''}
+            ${stages.map(s => `<button type="button" data-from="${s.id}" aria-pressed="${s.id === from}"><span><b>${s.name}</b><small>${s.note}</small></span>
+                <span class="wp-count">${num(s.done)} / ${num(s.total)}<span class="vt-bar" aria-hidden="true"><i style="width:${s.done / s.total * 100}%"></i></span></span></button>`).join('')}
+            <p>Más érdekel? Az 5 és 10 perces kör <button type="button" class="btn btn-link p-0" id="lp_qk_topic">egy téma szavaival</button> is mehet.</p></section>`;
+    return { today, settings };
 }
 // "4 részből az 1."
 const PartNo = ({ no, of }) => `${of} részből ${[1, 5].includes(no + 1) ? 'az' : 'a'} ${no + 1}.`;
-const Contents = (min, can) => [can.words && `${SIZES[min].fresh} új szó`, can.grammar && `${SIZES[min].parts} falat nyelvtan`].filter(Boolean).join(', ');
+const Contents = (min, can) => [can.words && 'új szavak mondatban', can.grammar && `${SIZES[min].parts} falat nyelvtan`].filter(Boolean).join(', ');
 
 // ---------- a kor kepernyoi ----------
 async function Play(main, minutes, can) {
@@ -80,7 +114,7 @@ async function Play(main, minutes, can) {
     try { voice = localStorage.getItem(VOICE) !== '0'; } catch (e) { /* */ }
 
     const el = document.createElement('section');
-    el.className = 'lp-ls lp-qk-play';
+    el.className = 'lp-ls lp-qk-play wp-play';
     el.setAttribute('aria-label', `${minutes} perces kör`);
     el.innerHTML = `<div class="lp-ls-top"><button type="button" class="lp-ls-x" aria-label="Kilépés a körből"><i class="fa-solid fa-xmark"></i></button>
             <span class="lp-qk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Haladás a körben"><i></i></span><span class="lp-qk-left"></span>
@@ -153,14 +187,14 @@ async function Play(main, minutes, can) {
 
     const SHOW = {
         card({ w }) {
-            body.innerHTML = `<p class="lp-qk-over">Új szó</p>${w.emoji ? `<div class="lp-qk-emoji">${w.emoji}</div>` : ''}<h2 class="lp-en" lang="en">${esc(w.en)} ${Say(w.en)}</h2>
-                <p class="lp-phon">${esc(w.ph)}</p><p class="lp-qk-hu">${esc(w.hu)}</p>${w.ex ? `<p class="lp-qk-ex lp-en" lang="en">${esc(w.ex)} ${Say(w.ex)}</p>` : ''}`;
+            body.innerHTML = cardHtml(w);
             Hear(w.en);
         },
         word(s) {
             const { w, mode } = s, toHu = mode === 'hu';
             body.innerHTML = `<p class="lp-qk-over">${s.retry ? 'Még egyszer: ' : ''}${{ hu: 'Mit jelent?', en: 'Hogy mondják angolul?', gap: 'Melyik szó hiányzik?' }[mode]}</p>
-                <h2 class="${mode === 'gap' ? 'lp-qk-q' : ''}" ${mode === 'en' ? '' : 'lang="en"'} data-noword>${esc(toHu ? w.en : mode === 'en' ? w.hu : s.gap)} ${toHu ? Say(w.en) : ''}</h2>`;
+                <h2 class="${mode === 'gap' ? 'lp-qk-q' : ''}" ${mode === 'en' ? '' : 'lang="en"'} data-noword>${esc(toHu ? w.en : mode === 'en' ? w.hu : s.gap)} ${toHu ? Say(w.en) : ''}</h2>
+                ${toHu && w.ex ? `<p data-noword>${En(marked(w), 'span')}</p>` : mode === 'gap' ? `<p>${esc(w.exHu || w.hu)}</p>` : ''}`;
             if (toHu) Hear(w.en);
             Choices(s.opts.map(x => ({ html: esc(toHu ? x.hu : x.en), good: x === w, x })), ({ good, x }) => {
                 Count(s, good);
@@ -168,7 +202,7 @@ async function Play(main, minutes, can) {
                 wordOk.set(w, (wordOk.get(w) ?? true) && good);
                 if (s.last) SaveWord(w, wordOk.get(w));
                 if (!toHu) Hear(w.en);
-                Answered(good, `<b class="lp-en" lang="en">${esc(w.en)}</b> <span class="lp-phon">${esc(w.ph)}</span> = ${esc(w.hu)}${w.ex ? `<div class="lp-en" lang="en">${esc(w.ex)}</div>` : ''}${good ? '' : `<div>Amit választottál: <b class="lp-en" lang="en">${esc(x.en)}</b> = ${esc(x.hu)}</div>`}`);
+                Answered(good, `${aboutWord(w)}${good ? '' : `<div>Amit választottál: ${En(esc(x.en))} = ${esc(x.hu)}</div>`}`);
             });
         },
         rule({ says, part: p }) {
@@ -247,6 +281,7 @@ async function Play(main, minutes, can) {
         next.disabled = true;
         dropPlace(placeId);
         forgetScreen(path);
+        if (round.fresh[0]?.stage) countToday(round.fresh.length);       // a mai adagba is beszamit
         await saving;
         await logActivity('quick', SIZES[minutes].points);
         const user = store.currentUser();

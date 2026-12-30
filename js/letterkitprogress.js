@@ -16,3 +16,5 @@ export const countTask = (walk, task) => Add(`task:${walk}:${task}`);
 export const taskCount = (walk, task) => (readJson(Key()) || {})[`task:${walk}:${task}`] || 0;
 export const talkPlace = (talk) => (readJson(Key()) || {})['talk:' + talk] || 0;     // a tanár magyarázatának hányadik részénél tart
 export const keepTalkPlace = (talk, k) => { if (k !== talkPlace(talk)) Put('talk:' + talk, k); };
+// ennyi levelet, fogalmazást írt meg eddig
+export const writtenLetters = () => Object.entries(readJson(Key()) || {}).filter(([k]) => k.startsWith('task:')).reduce((sum, [, n]) => sum + n, 0);

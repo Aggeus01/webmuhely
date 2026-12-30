@@ -132,7 +132,7 @@ export async function viewExamFit(main) {
             Keep(`[data-field="${field}"][data-value="${value}"]`);
         });
         on('[data-goal]', async b => {
-            await store.goalSave({ ...(goal || { date: null, approx: false }), plans: true, family: b.dataset.goal, level: rec.target, set_at: goal?.set_at || new Date().toISOString() });
+            await store.goalSave({ ...(goal || { date: null, approx: false }), why: goal?.why || 'exam', plans: true, family: b.dataset.goal, level: rec.target, set_at: goal?.set_at || new Date().toISOString() });
             localStorage.setItem('lp_target_level', rec.target);
             toast(`A célod: ${b.dataset.goal} ${rec.target}`);
             if (box.isConnected) Draw();
