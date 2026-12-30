@@ -380,7 +380,7 @@ async function ReadTime(seg, on, held) {
 // Kepernyonkenti lecke hangja: a magyarazat from..to sorait mondja el a tanar. Hang nelkul csak felirja a tablara a lenyeget.
 // caption(szoveg): a most mondott mondat (ures, ha vege)
 // silent: ahol nincs felvetel vagy AI-hang, ott a bongeszo hangja helyett csendben, olvasasi tempoban megy tovabb
-// english: { of(magyar mondat) -> angol parja, '' ha angolul kimarad, undefined ha meg nincs; on(): angolul beszeljen-e, ready(): betoltotte-e a szoveget }; hang: audio/lecke/en-<lepes>. caption(szoveg, magyar): angolnal a magyar mondat is
+// english: { of(magyar mondat) -> angol parja, '' ha angolul kimarad, undefined ha meg nincs; on(): angolul beszeljen-e, ready(): betoltotte-e a szoveget }; hang: audio/lecke/en-<lepes>. shared: tobb lepes kozos angol hangjanak mappaja. caption(szoveg, magyar): angolnal a magyar mondat is
 export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, note = null, silent = false, english = null } = {}) {
     // egy mondat angolul; amihez meg nincs angol hang, az magyarul hangzik el
     const EnglishOf = (s) => { const en = english?.of(spoken(s)); return en && !aiEn.has(segKey({ text: en })) ? undefined : en; };
@@ -390,7 +390,7 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
     const rate = teachRate;
     const eng = Engine({ tch, rate, token: () => token, note: note || document.createElement('span') });
     const Load = () => store.voiceList(stepId).then(m => { recs = m; }).catch(() => {});
-    const ready = Promise.all([stepId ? Load() : null, AiRecs(stepId).then(m => { ai = m; }), english && AiRecs('en-' + stepId).then(m => { aiEn = m; })]);
+    const ready = Promise.all([stepId ? Load() : null, AiRecs(stepId).then(m => { ai = m; }), english && Promise.all(['en-' + stepId, english.shared].filter(Boolean).map(AiRecs)).then(all => { aiEn = new Map(all.flatMap(m => [...m])); })]);
     const Stop = () => { token++; talking = false; eng.Halt(); if (waiting) endWait('next'); if (active === ctl) stepButtons(false); tch.quiet(); tch.think(false); caption(''); };
     const ctl = { stop: Stop, tempo: () => { eng.audio.playbackRate = rate(); stepButtons(talking); } };
     // egy mondat a diak nyelven; again: nyelvvaltas miatt ugyanaz a mondat ujra, a tablara ilyenkor mar nem ir

@@ -103,3 +103,6 @@
 /* ha a tanar mondatonkent megall: a ket gomb mindig kez alatt van, a hosszu szoveg alatt is */
 .lk-next { position: sticky; bottom: 8px; z-index: 5; } .lk-next .btn-outline-secondary { background: #fff; }
 @media (max-width: 899px) { .lk-next { bottom: 72px; margin-bottom: 8px; } }
+/* a tanar angolul: alatta kisebb betuvel a magyar, ha a diak keri */
+.lk-lang label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; } .lk-lang label input { margin: 0; } .lk-lang span { display: block; color: var(--muted); font-size: 15px; }
+.lk-say p > small { display: block; margin-top: 2px; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
