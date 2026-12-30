@@ -1,0 +1,77 @@
+// Mire kell vigyazni: egy-egy csapda, amelyet a tanar a cella vegen kulon kimond. Kulcs: a cella; ertek: [a tabla cimsora, a szoveg].
+// Ahol nincs sor, ott a miert (why) mar elmondja, vagy nincs kulon buktato. Uj cellanal gondold vegig, kell-e ide is.
+const CARE = {
+    'simple-pres': ['she + cook*s*', 'Vigyázz, ha ő csinálja, az ige végére -s kerül: {She cooks dinner.} Ő főzi a vacsorát. Mindenki másnál marad a sima {cook.}'],
+    'simple-past': ['did + *cook*', 'Vigyázz, tagadásban és kérdésben eltűnik az -ed! {I didn’t cook dinner.} Nem főztem vacsorát. {Did you cook dinner?} Főztél vacsorát? A múltat már a {did} mutatja, kétszer nem kell.'],
+    'simple-will': ['when + *jelen*', 'Vigyázz, a {when} és az {if} után nem áll {will!} {When I get home, I will cook.} Ha hazaérek, főzök. Magyarul is azt mondom: hazaérek, nem azt, hogy haza fogok érni.'],
+    'cont-pres': ['want, know, like: *nincs -ing*', 'Vigyázz, nem minden ige kap -ing végződést! {I want a coffee.} Kérek egy kávét. Most akarom, mégis sima {want.} Amit akarok, tudok vagy szeretek, azt nem csinálom, az csak úgy van.'],
+    'cont-past': ['was cooking + *mikor?*', 'Vigyázz, ez magában hiányos! Mondd hozzá, mikor, vagy mi jött közbe: {I was cooking at six.} Hatkor éppen főztem. Ha csak annyit akarsz mondani, hogy főztem, elég a sima múlt.'],
+    'cont-will': ['will be cooking + *mikor?*', 'Vigyázz, itt is kell egy időpont, például {at six.} Ha nincs ilyen, többnyire elég ez: {I will cook.} Majd főzök.'],
+    'perf-pres': ['today + *have*', 'A {today} viszont még tart, ezért az megfér a {have} mellett: {I have cooked today.} Ma főztem.'],
+    'perf-will': ['have dinner → vacsorázik', 'Figyelj, a {will have} után az számít, mi jön! {I will have cooked by six.} Hatra kész leszek a főzéssel. {I will have dinner.} Ez viszont csak annyi, hogy vacsorázni fogok. Ha nincs határidő, elég ez: {I will cook.} És akkor is {have} marad, ha ő csinálja, mert a {will} után szótári alak jön: {She will have cooked by six.}'],
+    // szenvedo es muveltetes
+    'pass-pres': ['*it happened*, nem was', 'Vigyázz, nem minden igéből lehet! Csak olyanból, amivel valamit csinálni lehet: megfőzni, ellopni, megírni. A {happen} nem ilyen: {It happened yesterday.} Tegnap történt. Ide nem kell {was.}'],
+    'pass-past': ['I *was* born', 'Vigyázz, a születtem is ilyen! {I was born in 1990.} Angolul nem én csinálom, hanem engem szültek. Ezért {was} is kell bele.'],
+    'pass-contpres': ['being: még csinálják, been: *kész*', 'Vigyázz, a {being} és a {been} hasonlít, de mást jelent! {It is being repaired.} Még javítják. {It has been repaired.} Már megjavították.'],
+    'pass-by': ['by: *csak ha számít*', 'Vigyázz, ne tedd oda minden mondat végére! Ha nem tudod, ki tette, vagy mindegy, hagyd el: {My bike was stolen.} Ellopták a biciklimet.'],
+    'pass-given': ['explain *to me*', 'Vigyázz, az {explain} nem ilyen! {It was explained to me.} Elmagyarázták nekem. Itt a dolog marad elöl, én pedig a végére kerülök, {to} szóval.'],
+    'caus-pres': ['*do* + have', 'Vigyázz, ez a {have} itt rendes ige. Kérdésben és tagadásban ezért {do} segít neki: {Do you have your hair cut here?} Itt szoktad vágatni a hajad?'],
+    'caus-past': ['had my bike *stolen*', 'Vigyázz, néha nem én intézem, hanem velem történik! {I had my bike stolen.} Ellopták a biciklimet. Az alak ugyanaz, a jelentésből derül ki.'],
+    'caus-perfpres': ['have cut: *én*, have had cut: *más*', 'Vigyázz, ha kimarad a {had}, egészen mást mondasz! {I have cut my hair.} Én vágtam le. {I have had my hair cut.} Levágattam.'],
+    'caus-make': ['was made *to* clean', 'Vigyázz, ha velem csináltatják, visszajön a {to!} {I was made to clean my room.} Kitakaríttatták velem a szobámat.'],
+    // feltetelesek
+    if1: ['If …, … vagy … if …', 'Vigyázz a vesszőre! Ha az {if} áll elöl, kell vessző. Ha a végére kerül, nem kell: {I will cook if I finish early.} Főzök, ha korán végzek.'],
+    if2: ['If I *were* you', 'Vigyázz, az {if} után nem áll {would!} És van egy szokatlan alak: {If I were you, I would wait.} A te helyedben várnék. Beszédben {was} is előfordul, a vizsgán {were} a biztos.'],
+    if3: ['If + had, *nem would*', 'Vigyázz, magyarul mindkét felében ott a volna, angolul nem! Az {if} után csak {had} áll, a {would} a másik félbe való: {If I had known, I would have helped.} Ha tudtam volna, segítettem volna.'],
+    // kulon esetek
+    'going-pres': ['going to + *hely* vagy *ige*', 'Vigyázz, nézd meg, mi jön utána! {I’m going to cook.} Ige jön, ez terv. {I’m going to London.} Hely jön, ez utazás.'],
+    'irr-past': ['did + *go*', 'Vigyázz, tagadásban és kérdésben visszajön a sima {go:} {I didn’t go home.} Nem mentem haza. A múltat már a {did} mutatja.'],
+    'state-pres': ['have *known* for years', 'Vigyázz, akkor sincs -ing, ha régóta tart! {I have known Anna for years.} Évek óta ismerem Annát.'],
+    'must-past': ['had to: kellett, should have: *kellett volna*', 'Vigyázz, a kettő nem ugyanaz! {I had to cook.} Főznöm kellett, és főztem is. {I should have cooked.} Főznöm kellett volna, de nem tettem.'],
+    // osszekeverheto parok
+    tof: ['explain it *to me*', 'Vigyázz, néhány ige után nem maradhat el a {to!} {Explain it to me.} Magyarázd el nekem! Ugyanígy: {Say it to me.} Mondd nekem!'],
+    prepo: ['*last* Monday, *next* week', 'Vigyázz, {last, next, this} és {every} elé nem kell semmi! {I met her last Monday.} Múlt hétfőn találkoztam vele.'],
+    prepl: ['*at* home, *at* work', 'Vigyázz, van pár szó, amely mindig ezzel jár: {at home, at work, at school.} Itthon, munkában, iskolában. Ezeket egyben tanuld meg.'],
+    ing: ['look forward to + *-ing*', 'Vigyázz, itt a {to} után mégis -ing jön: {I look forward to seeing you.} Várom, hogy lássalak. Levél végén gyakran kell.'],
+    art: ['advice, information: *nincs a*', 'Vigyázz, amit nem lehet megszámolni, az elé nem kerül {a!} {I need some advice.} Kell egy tanács. Ilyen még: {information, news, furniture.}'],
+    nothe: ['*the* dogs next door', 'Vigyázz, ha tudod, melyikről beszélek, visszajön a {the!} {I like dogs.} A kutyákat általában. {I like the dogs next door.} Csak a szomszéd kutyáit.'],
+    some: ['don’t + *anything*', 'Vigyázz, magyarul kétszer tagadunk: nem tudok semmit. Angolul csak egyszer: {I don’t know anything.} Nem tudok semmit.'],
+    muchm: ['much *information*', 'Vigyázz, van, amit magyarul megszámolunk, angolul mégsem. {How much information do you have?} Mennyi információd van? Ilyen még: {advice, news, furniture, luggage.}'],
+    plur: ['people *are*', 'Vigyázz, a {people} többes szám, akkor is, ha nincs rajta -s: {People are nice here.} Itt kedvesek az emberek.'],
+    objp: ['my car, *mine*', 'Vigyázz, a {mine} után nem jöhet főnév! {This is my car.} Ez az én autóm. {This car is mine.} Ez az autó az enyém. Vagy az egyik, vagy a másik.'],
+    posss: ['it’s = it is, *its* = övé', 'Vigyázz, a legtöbbször elrontott pár! {It’s old.} Régi. Ez a rövid alakja ennek: {it is old.} Ha azt mondod, az övé, nincs vessző: {The dog hurt its leg.} A kutya megsértette a lábát.'],
+    bothe: ['neither car *is*', 'Vigyázz, a {neither} már azt jelenti, hogy egyik sem. Mellé nem kell {not:} {Neither car is fast.} Egyik autó sem gyors.'],
+    compa: ['good, *better*. bad, *worse*', 'Vigyázz, a két leggyakoribb kivétel: {good, better. Bad, worse.} És ne tedd ki kétszer: vagy {er} a végére, vagy {more} elé.'],
+    sosuch: ['such + *good films*', 'Vigyázz, többes számban nincs {a:} {They were such good films.} Olyan jó filmek voltak.'],
+    adv: ['hard, *hardly*', 'Vigyázz, a {hard} nem kap végződést! {She works hard.} Keményen dolgozik. {She hardly works.} Ez azt jelenti, hogy alig dolgozik.'],
+    // mondatepitok
+    neg: ['I *never* cook', 'Vigyázz, a {never} már maga tagad, mellé nem kell {don’t:} {I never cook.} Soha nem főzök. Angolul egy mondatban egyszer tagadunk.'],
+    quest: ['*Are* you …? *Can* you …?', 'Vigyázz, ha már van segítő a mondatban, nem kell {do!} Az ugrik előre, ami már ott van. {Are you tired?} Fáradt vagy? {Can you cook?} Tudsz főzni?'],
+    whoq: ['Who called? Who *did* you call?', 'Vigyázz, a ki és a kit nem ugyanaz! {Who called you?} Ki hívott? {Who did you call?} Kit hívtál? Ha nem az a kérdés, ki csinálta, visszajön a {did.}'],
+    tag: ['I’m …, *aren’t I?*', 'Vigyázz, van egy kivétel! {I’m late, aren’t I?} Elkéstem, ugye? Hogy itt miért {aren’t,} arra nincs jó ok, egyben jegyezd meg.'],
+    wordo: ['I *often* cook', 'Vigyázz, a gyakran, a mindig és a soha nem a végére kerül, hanem az ige elé: {I often cook dinner.} Gyakran főzök vacsorát. Az {am, is, are} után viszont mögé: {I am always tired.} Mindig fáradt vagyok.'],
+    link: ['although *vagy* but', 'Vigyázz, magyarul lehet: bár fáradt voltam, de elmentem. Angolul csak az egyik kell: {Although I was tired, I went out.} Bár fáradt voltam, elmentem. Ide már nem jön {but.}'],
+    who: ['who lives, *nem who he lives*', 'Vigyázz, a {who} már az embert jelenti, ezért utána nem kell még egyszer {he!} {The woman who called is my boss.} Aki telefonált, a főnököm.'],
+    rep: ['asked + *where I lived*', 'Vigyázz, ha kérdést adsz tovább, nincs {do,} és semmi nem ugrik előre: {He asked where I lived.} Azt kérdezte, hol lakom.'],
+    used: ['did + *use to*', 'Vigyázz, tagadásban és kérdésben lemarad a -d: {I didn’t use to cook.} Régen nem főztem. A múltat már a {did} mutatja.'],
+    wishr: ['wish + *had called*', 'Vigyázz, ha a múltat bánod, még egy lépés kell hátra: {I wish I had called you.} Bárcsak felhívtalak volna!'],
+    there: ['*It* is cold', 'Vigyázz, nem minden van ilyen! {It is cold.} Hideg van. A {there} akkor kell, ha valamiről azt mondom, hogy ott van. Az időjáráshoz és az órához {it} való.'],
+    // B2
+    mbe: ['kizárt: *can’t*', 'Vigyázz, ha kizárt, ne {mustn’t} legyen, mert az tilosat jelent! {He can’t be at home.} Kizárt, hogy otthon van.'],
+    ratherr: ['rather … *than*', 'Vigyázz, a mint angolul {than,} és utána is sima ige jön: {I’d rather walk than drive.} Inkább sétálok, mint vezetek.'],
+    better: ['’d = *had*', 'Vigyázz, itt a rövidítés mögött {had} van, nem {would!} {You had better go.} Jobb, ha mész. És óvatosan használd, mert erős, figyelmeztetésnek hangzik.'],
+    ittime: ['It’s time *to go*', 'Vigyázz, ha nem mondod ki, kinek, elég a {to} és az ige: {It’s time to go.} Ideje menni.'],
+    aslong: ['as long as + *jelen*', 'Vigyázz, itt sincs {will} a feltétel után, pont, mint az {if} után: {You can go as long as you are back by ten.} Elmehetsz, ha tízre visszaérsz.'],
+    desp: ['despite, *nem despite of*', 'Vigyázz, a {despite} után soha nincs {of!} Az csak a másikhoz jár: {in spite of the rain.}'],
+    wheras: ['… . *However*, …', 'Vigyázz, a {however} nem köt össze két mondatot egy vesszővel. Előtte pont van: {I like it. However, it is expensive.} Tetszik, viszont drága.'],
+    sothat: ['in order *not to*', 'Vigyázz, ha azt mondod, nehogy, a {not} a {to} elé kerül: {I wrote it down in order not to forget it.} Felírtam, nehogy elfelejtsem.'],
+    repv: ['suggest + *-ing*', 'Vigyázz, a {suggest} után nem állhat ott, hogy kinek! {She suggested waiting.} Azt javasolta, hogy várjunk.'],
+    // C1
+    never: ['Never *did* she complain', 'Vigyázz, ha nincs segítő a mondatban, be kell tenni, mint a kérdésnél. Itt ez a {did:} {Never did she complain.} Soha nem panaszkodott.'],
+    dodo: ['I *am* tired', 'Vigyázz, a {be} és a {can} mellé nem kell {do!} Azokat csak erősebben ejtem: {I am tired.} De igen, fáradt vagyok!'],
+    subj: ['suggested that he *see*', 'Vigyázz, múltban sem változik! {I suggested that he see a doctor.} Azt javasoltam, hogy menjen orvoshoz. A {suggested} múlt idejű, a {see} mégis sima marad.'],
+    hadi: ['Had I *not* known', 'Vigyázz, tagadásban nem vonod össze! {Had I not known, I would have waited.} Ha nem tudtam volna, vártam volna. Az elejére {hadn’t} nem kerülhet, a {not} hátrébb marad.'],
+};
+// egy cella figyelmeztetese: { board, text } vagy null
+export const careOf = (key) => (CARE[key] ? { board: CARE[key][0], text: CARE[key][1] } : null);
+export const CARE_KEYS = Object.keys(CARE);
