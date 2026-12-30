@@ -14,7 +14,7 @@ export const GENRE_TYPES = [
         ['reason', 'That is the reason why I [would not move to a big city].', 'Ez az oka, hogy nem költöznék nagyvárosba.']] },
     { id: 'article', who: 'article', name: 'Cikk', sub: 'újságba, honlapra', title: '[Time to Go Hiking!]', lines: [
         ['nowadays', 'Nowadays more and more people [feel tired all the time].', 'Manapság egyre többen érzik magukat állandóan fáradtnak.', ''],
-        ['way', '[Hiking] is the best way to [get away from the rat race and everyday life].', 'A túrázás a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.'],
+        ['way', '[Hiking] is the best way to get away from the rat race and everyday life.', 'A túrázás a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.'],
         ['child', 'When I was [a child], I used to [hate walking].', 'Gyerekkoromban utáltam gyalogolni.', ''],
         ['forget', 'I will never forget the day when I [climbed my first mountain].', 'Sosem felejtem el azt a napot, amikor megmásztam az első hegyemet.'],
         ['although', 'Although [it was raining], we [had a great time].', 'Bár esett az eső, remekül éreztük magunkat.'],

@@ -1,6 +1,6 @@
 // Levélírás vázzal (#/letterkit): ugyanaz a levélváz minden témához, csak a szavak cserélődnek.
 // Az oldal az öt lépéssel indul (kinek írok, mi történt, mit akarok, adatok, levél), utána jön a megfejtés gyakorlása, a levélfajták,
-// a megszólítás és a mondatok. #/letterkit/<fajta>/<lépés>: egy levél végigvezetése.
+// a megszólítás és a mondatok. #/letterkit/<fajta>/<lépés>: egy levél végigvezetése, lépés nélkül az első még nem kész lépés.
 import * as store from '../store.js';
 import { esc } from '../ui.js';
 import { setAiContext } from '../ai.js';
@@ -30,7 +30,7 @@ const STEPS = [
 
 export function viewLetterkit(main, id, step) {
     const walk = Object.hasOwn(WALKS, id || '') && WALKS[id];
-    if (walk) Walk(main, walk, STEPS.some(s => s[0] === step) ? step : STEPS[0][0]); else Overview(main, TABS.some(t => t[0] === id) ? id : '');
+    if (walk) Walk(main, walk, STEPS.some(s => s[0] === step) ? step : (STEPS.find(s => !stepDone(walk.id, s[0])) || STEPS[0])[0]); else Overview(main, TABS.some(t => t[0] === id) ? id : '');
     mountPracticeVoice(main);
 }
 

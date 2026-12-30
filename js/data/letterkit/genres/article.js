@@ -23,7 +23,7 @@ export const article = {
         { id: 'cooking', task: ['A website is looking for [articles] about [everyday life].', 'Many people [buy ready-made food].', 'You think [cooking] is a better idea.', 'You [ate pizza every day] as a student.', 'You [made your first soup]. It was [too salty], but you [ate it all].', 'Your kitchen has two windows.', '[Write an article] and [give the readers some advice].', 'Say [who should try it].'],
             name: 'Főzés', title: '[Cook It Yourself!]', words: 'ready-made food = készétel, burn = odaéget, recipe = recept', note: 'Hiking helyett cooking. A tanács és az élmény is a konyhából jön.', lines: [
             ['nowadays', 'Nowadays more and more people [buy ready-made food].', 'Manapság egyre többen vesznek készételt.', ''],
-            ['way', '[Cooking] is the best way to [eat well for less money].', 'A főzés a legjobb módja annak, hogy kevesebb pénzből jól egyél.'],
+            ['way', '[Cooking] is the best way to get away from the rat race and everyday life.', 'A főzés a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.'],
             ['child', 'When I was [a student], I used to [eat pizza every day].', 'Diákkoromban minden nap pizzát ettem.', ''],
             ['forget', 'I will never forget the day when I [made my first soup].', 'Sosem felejtem el azt a napot, amikor megfőztem az első levesemet.'],
             ['although', 'Although [it was too salty], we [ate it all].', 'Bár túl sós volt, az egészet megettük.'],
@@ -35,7 +35,7 @@ export const article = {
         { id: 'reading', task: ['A school magazine is looking for [articles] about [the evenings].', 'Many people [look at a screen before bed].', 'You think [reading] is better.', 'You [found books boring] at school.', 'You and a friend [finished your first novel]. It was [late], but you [talked about it for hours].', 'The library is next to the post office.', '[Write an article] and [give the readers some advice].', 'Say [who should try it].'],
             name: 'Olvasás', title: '[Put Your Phone Down and Read!]', words: 'screen = képernyő, novel = regény, page = oldal', note: 'A tevékenység neve itt is -ing: reading.', lines: [
             ['nowadays', 'Nowadays more and more people [look at a screen before bed].', 'Manapság egyre többen néznek képernyőt lefekvés előtt.', ''],
-            ['way', '[Reading] is the best way to [relax in the evening].', 'Az olvasás a legjobb módja az esti pihenésnek.'],
+            ['way', '[Reading] is the best way to get away from the rat race and everyday life.', 'Az olvasás a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.'],
             ['child', 'When I was [at school], I used to [find books boring].', 'Iskolás koromban unalmasnak találtam a könyveket.', ''],
             ['forget', 'I will never forget the day when I [finished my first novel].', 'Sosem felejtem el azt a napot, amikor kiolvastam az első regényemet.'],
             ['although', 'Although [it was late], we [talked about it for hours].', 'Bár késő volt, órákig beszéltünk róla.'],
