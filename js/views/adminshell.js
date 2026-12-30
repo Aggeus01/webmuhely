@@ -1,4 +1,4 @@
-// Az Admin kozos kerete: egy cim, alatta a fulek (Felhasznalok, Keresek, Beallitasok, Naplo, Feladatbank), es a ful tartalma.
+// Az Admin kozos kerete: egy cim, alatta a fulek (Felhasznalok, Keresek, Kerdesek a tanarnak, Beallitasok, Naplo, Feladatbank), es a ful tartalma.
 // Minden fulnek sajat cime van (#/admin, #/support, …), ezert a regi linkek a megfelelo fulet nyitjak.
 // Hasznalat: export const viewLog = inAdmin('log', drawLog); a drawLog(host) mar csak a sajat tartalmat rajzolja.
 import * as store from '../store.js';
@@ -7,6 +7,7 @@ import { esc } from '../ui.js';
 const TABS = [
     ['users', '#/admin', 'fa-users', 'Felhasználók', 'Felhasználók'],
     ['support', '#/support', 'fa-inbox', 'Beérkezett kérések', 'Kérések'],
+    ['questions', '#/questions', 'fa-hand', 'Kérdések a tanárnak', 'Tanár'],
     ['settings', '#/settings', 'fa-sliders', 'Beállítások', 'Beállítások'],
     ['log', '#/log', 'fa-clock-rotate-left', 'Tevékenységnapló', 'Napló'],
     ['bank', '#/bank', 'fa-layer-group', 'Közös feladatbank', 'Feladatbank'],

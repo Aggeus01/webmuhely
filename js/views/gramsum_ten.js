@@ -5,12 +5,14 @@ import { logActivity } from '../activity.js';
 import { capitalize, readJson, writeJson } from '../util.js';
 import { KINDS, anotherOf, kindMistake, pickTen } from '../data/gramsum_ten.js';
 import { MISTAKES } from '../data/gramsum_mistakes.js';
+import { askButton } from '../askteacher.js';
 
 const STORE = 'lp-mixten';     // { weak: { szerkezet: hibak }, seen: [mondatok] }
 const SEEN_MAX = 40;
 
 // explain(jo szerkezet, valasztott): a tanar elmondja, mi a baj, es mi kell ide; review(cella): azt a cellat nezzuk meg ujra
-export function mountTen(box, { rich, explain, review, done }) {
+// ask(cella, feladat): a diak kerdez a tanartol errol a mondatrol
+export function mountTen(box, { rich, explain, ask, review, done }) {
     let list, now, memo, asked;     // asked: a korben mar mutatott mondatok
     const Start = () => {
         memo = { weak: {}, seen: [], ...readJson(STORE) };
@@ -21,7 +23,7 @@ export function mountTen(box, { rich, explain, review, done }) {
         Draw();
     };
     const Open = (s) => (s.picked
-        ? `<div class="eq-fb bad" aria-live="polite"><b>Ide ez kell: ${KINDS[s.kind].name}</b><p><b lang="en">${esc(s.en)}</b></p><p>${rich(MISTAKES[kindMistake(s.kind, s.picked)][1])}</p><button type="button" class="btn btn-lp" data-t="another">Próbálom egy másik mondattal</button></div>`
+        ? `<div class="eq-fb bad" aria-live="polite"><b>Ide ez kell: ${KINDS[s.kind].name}</b><p><b lang="en">${esc(s.en)}</b></p><p>${rich(MISTAKES[kindMistake(s.kind, s.picked)][1])}</p><button type="button" class="btn btn-lp" data-t="another">Próbálom egy másik mondattal</button> ${askButton('data-t="ask"')}</div>`
         : `<div class="gs-ten-o">${s.options.map(k => `<button type="button" data-kind="${k}">${capitalize(KINDS[k].name)}</button>`).join('')}</div>`);
     const Good = (s) => s.picked === s.kind && !s.missed;     // elsore eltalalta
     const Mark = (s, k) => (s.picked ? `<i class="fa-solid fa-${Good(s) ? 'check' : 'xmark'}"></i>` : `${k + 1}.`);
@@ -47,6 +49,7 @@ export function mountTen(box, { rich, explain, review, done }) {
         const { t, kind, review: cell } = b.dataset;
         if (t === 'done') done();
         else if (t === 'start') Start();
+        else if (t === 'ask') { const s = list[now]; ask(KINDS[s.kind].cell, { ask: `Melyik szerkezet kell hozzá? ${s.hu}`, good: `${KINDS[s.kind].name}: ${s.en}`, said: KINDS[s.picked].name, why: MISTAKES[kindMistake(s.kind, s.picked)][1] }); }
         else if (t === 'another') {     // ugyanaz a szerkezet mas mondattal, amig el nem talalja; a vegen latszik, hogy elsore nem ment
             const { kind, hu } = list[now];
             list[now] = { ...anotherOf(kind, [...asked, hu]), missed: true };

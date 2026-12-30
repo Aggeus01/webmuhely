@@ -9,6 +9,7 @@ import { FEATURES, featureOn } from '../features.js';
 import { createTeacher } from '../teacher.js';
 import { createTenseBoard } from '../tenseboard.js';
 import { createSpeaker, aiSentence } from '../talk.js';
+import { askButton, askTeacher, plainTalk } from '../askteacher.js';
 import { stepById } from '../data/course.js';
 import { eqById, AXES } from '../data/equation.js';
 import { TOPIC_NAME } from '../data/gramgen.js';
@@ -20,6 +21,7 @@ import { WORD_GAMES, WORD_LINES, WORD_TIPS, wordTipNo } from '../data/gramsum_wo
 import { englishLabel } from '../data/gramsum_names.js';
 import { MISTAKES, mistakeNo } from '../data/gramsum_mistakes.js';
 import { kindMistake, kindName } from '../data/gramsum_ten.js';
+import { askAboutTask } from '../practicehelp.js';
 import { mountPractice } from './gramsum_practice.js';
 import { mountTen } from './gramsum_ten.js';
 import { DERIVE } from '../data/gramsum_be.js';
@@ -101,7 +103,7 @@ export function viewGramsum(main, key) {
         const stop = '<i class="fa-solid fa-stop me-2"></i>Állj';
         const again = i ? '<button type="button" class="btn btn-outline-secondary" data-act="again"><i class="fa-solid fa-rotate-left me-2"></i>Ezt a részt újra</button>' : '';
         $('.gs-all').innerHTML = (['all', 'part', 'again'].includes(talk) ? `<button type="button" class="btn btn-lp" data-act="${talk}">${stop}</button>`
-            : `${i ? '<button type="button" class="btn gs-on" data-act="all"><i class="fa-solid fa-forward me-2"></i>Innen folytatom</button>' : ''}<button type="button" class="btn ${i ? 'btn-outline-secondary' : 'btn-lp'}" data-act="start"><i class="fa-solid fa-play me-2"></i>Az elejétől nézzük végig</button>`) + again;
+            : `${i ? '<button type="button" class="btn gs-on" data-act="all"><i class="fa-solid fa-forward me-2"></i>Innen folytatom</button>' : ''}<button type="button" class="btn ${i ? 'btn-outline-secondary' : 'btn-lp'}" data-act="start"><i class="fa-solid fa-play me-2"></i>Az elejétől nézzük végig</button>`) + again + askButton('data-act="ask"');
         $('.gs-parts').innerHTML = parts.length > 1 ? `<span>Csak egy rész:</span>${parts.map((p, k) => `<button type="button" data-only="${k}" aria-pressed="${p === PartOf(i)}">${esc(p.name)}</button>`).join('')}${tb.id === 'keveres' ? '<button type="button" data-act="ten">Tíz mondat</button>' : ''}` : '';
         $('.gs-c').innerHTML = `<button type="button" class="btn btn-outline-secondary st" data-act="prev" ${i ? '' : 'disabled'}><i class="fa-solid fa-arrow-left me-2"></i>Előző</button>
             <button type="button" class="btn btn-outline-secondary st" data-act="next" ${i < walk.length - 1 ? '' : 'disabled'}>Tovább<i class="fa-solid fa-arrow-right ms-2"></i></button>
@@ -118,7 +120,7 @@ export function viewGramsum(main, key) {
         Table(); Controls();
         const pressed = $('.gs-tb [data-key][aria-pressed="true"]'), column = $('.gs-tb');
         if (column.scrollHeight > column.clientHeight) column.scrollTop = pressed.offsetTop - column.clientHeight / 2;
-        setAiContext(`Nyelvtan röviden: ${c.name.join(', ')}`, talkLine(walk[i]).replace(/\[\[[^\]]*\]\]/g, '').replace(/[{}]/g, ''));
+        setAiContext(`Nyelvtan röviden: ${c.name.join(', ')}`, plainTalk(talkLine(walk[i])));
     };
     const Rec = () => {
         if (!admin) return;
@@ -156,7 +158,7 @@ export function viewGramsum(main, key) {
             next: () => { if (tb.id === 'keveres' && last) return Ten(); if (following) Open(following); Leave(following ? 0 : part.to + 1, 'all'); },
             done: () => Leave(part.to),
             tip: only || weak ? null : TipOf(walk[part.from].key),
-            explain: Explain, hush: () => coach.stop(),
+            explain: Explain, hush: () => coach.stop(), ask: (key, task) => askAboutTask(key, task, [coach]),
             retry: (keys, resume) => Retry(part, only, keys, weak, resume),
             replay: () => Leave(part.from, only ? 'part' : 'all'),
             review: Review });
@@ -178,7 +180,7 @@ export function viewGramsum(main, key) {
     const Ten = () => {
         Halt();
         Practice(true);
-        mountTen($('.gs-pr'), { rich: Rich, review: Review, explain: (kind, picked) => Explain(kindMistake(kind, picked)), done: () => Leave(walk.length - 1) });
+        mountTen($('.gs-pr'), { rich: Rich, review: Review, explain: (kind, picked) => Explain(kindMistake(kind, picked)), ask: (key, task) => askAboutTask(key, task, [coach]), done: () => Leave(walk.length - 1) });
         ToPractice();
     };
     // a k. cella megmutatasa; mode: megszolal-e a tanar (kulonben csak felirja a tablara)
@@ -232,6 +234,7 @@ export function viewGramsum(main, key) {
             const mode = act && talk === 'all' ? 'all' : 'part';
             Go((act ? PartOf(i) : parts[b.dataset.only]).from, mode); Url(); ToStage(); Focus(`[data-act="${mode}"]`);
         }
+        else if (act === 'ask') askTeacher({ topic: 'sum:' + walk[i].key, title: walk[i].cell.name[0], page: plainTalk(talkLine(walk[i])), speakers: [speaker, coach], talking: !!talk });
         else if (act === 'ten') Ten();
         else if (act === 'part') { Halt(); Focus('[data-act="start"]'); }
         else if (act === 'all' || act === 'one') { if (talk === act) Halt(); else { Go(i, act); if (act === 'all') Up(); } Focus(`[data-act="${act}"], [data-act="start"]`); }
