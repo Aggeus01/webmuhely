@@ -111,7 +111,7 @@ sw.js                    net nélküli működés és értesítések
 | Tanári tartalomszerkesztő | `editor/forms.js` (űrlapok), `editor/build.js` (mentés), `editor/book.js` (könyvborító), képernyője: `views/editor.js` |
 | Időpontfoglalás | `views/booking.js` |
 | A legfontosabb szavak (#/vocab/top) és a „gyakori” jelölés | `views/vocabtop.js`, `data/vocab/top/`; a sorrendet a `tools/gyakori-szavak.py` készíti (wordfreq, CC BY-SA 4.0), szótárbővítés után: `node js/data/vocab/count.mjs` |
-| 5 perces kör és a mai szavak | `quickround.js`, képernyője: `views/quick.js`; napi szószám, tempó: `wordpath.js`, `views/dailywords.js`; a szavak sorrendje és a vizsgaszavak magyarázata: `data/vocab/path/` |
+| 5 perces kör és a mai szavak | `quickround.js`, képernyője: `views/quick.js`; napi szószám, tempó: `wordpath.js`, `views/dailywords.js`; a szavak sorrendje és a vizsgaszavak magyarázata: `data/vocab/path/`, a többi szó magyarázata és magyar mondata: `data/vocab/path/why/` |
 | Mi a célod? (#/start) és a célhoz tartozó szócsomag | `goal.js`, `wordgoal.js` (hol tart, próbavizsga ajánlása), `views/start.js`, `views/goalask.js`; szakmák: `data/vocab/path/jobs.js`, alapszavaik magyarázattal: `jobwords.js`, összeállítás: `goalwords.js` |
 | Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
 | Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |
