@@ -47,7 +47,8 @@ function Intro() {
                 <h1>${n.toUpperCase()}</h1>
                 <p class="lp-poster-sub">Az angol nyelvtanulás új rendszere</p>
                 <svg class="lp-poster-line" viewBox="0 0 900 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23C240 2 560 -2 860 8C560 5 260 9 0 23Z" fill="#610313"/></svg>
-                <p class="lp-poster-years"><b>20+ év</b><span>tanítási tapasztalat, magyar anyanyelvűeknek</span></p>
+                <div class="lp-poster-who"><p><b>Emberi módszer</b><span>szakemberektől, magyar anyanyelvűeknek, végtelen gyakorlással az AI-tól</span></p>
+                    <p><b>20+ év</b><span>tanítás, angoltanári diploma, külföldi tapasztalat</span></p></div>
                 <div class="lp-poster-box"><h2>Máshol gyakorolsz. <b>Itt meg is érted.</b></h2>
                     <p>Eddig miért nem ment? <b>Mert gyakoroltattak, de nem magyarázták el.</b></p>
                     <ul>${PROMISES.map(([t, d, ic, href]) => { const x = `<i class="fa-solid ${ic}"></i><span><b>${t}</b><small>${d}</small></span>`; return `<li>${href ? `<a href="${href}">${x}</a>` : `<div>${x}</div>`}</li>`; }).join('')}</ul></div>

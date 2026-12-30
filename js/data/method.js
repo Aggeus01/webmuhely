@@ -5,7 +5,7 @@ export const CHAPTERS = [
     { title: 'Miért nehéz?', lines: [
         ['a1', 'Szia, örülök, hogy itt vagy! Évek óta tanulsz angolul, és amikor meg kellene szólalnod, mégis lefagysz?'],
         ['a2', 'Nem veled van a baj. Szabályokat kaptál, egyesével. A rendszert viszont senki nem mutatta meg.'],
-        ['a3', 'A Londinium ezt a rendszert tanítja. Magyarul, magyar fejjel. Gyere, megmutatom!'],
+        ['a3', 'A Londinium ezt a rendszert tanítja. Szakemberek fejlesztették ki, magyar fejjel, magyaroknak. Gyere, megmutatom!'],
     ] },
     { title: 'A helyek', lines: [
         ['b1', 'Magyarul a szavak végén ott a rag. A kutya megharapta a postást.'],
@@ -60,8 +60,12 @@ export const CHAPTERS = [
         ['k2', 'Ha naponta két és fél órát tanulsz, kis szünetekkel, az ideális esetben hét-nyolc hónap. Napi egy órával másfél-két év.'],
         ['k3', 'De az óra csak akkor számít, ha tényleg gyakorolsz, és érted is, amit tanulsz. Nem az a lényeg, hogy valaki elmondja, hanem hogy te megértsd.'],
     ] },
+    { title: 'Kik állnak mögötte?', lines: [
+        ['m1', 'És kik állnak a módszer mögött? Szakemberek: angoltanári diplomával, külföldön szerzett tapasztalattal és több mint húsz év tanítással.'],
+        ['m2', 'Ők találták ki, és folyamatosan fejlesztik. Az AI a gyakorlásban segít: annyi feladatot kapsz, amennyit csak szeretnél, és rögtön ki is javítja.'],
+    ] },
     { title: 'Londinium', lines: [
-        ['g1', 'Ez a Londinium módszer. Több mint húsz év tanítási tapasztalata van benne, és kifejezetten magyaroknak készült.'],
+        ['g1', 'Ez a Londinium módszer. Emberi módszer, végtelen gyakorlás.'],
         ['g2', 'Értsd meg a rendszert, és váljon magabiztossá az angol nyelvhasználatod!'],
         ['g3', 'Kezdjük el együtt!'],
     ] },

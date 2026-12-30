@@ -455,7 +455,28 @@ function Hours(g, T, Z) {
     };
 }
 
-// ---------- 11. Londinium ----------
+// ---------- 11. Kik allnak mogotte? A modszer embereke, az AI a gyakorlashoz jon hozza ----------
+function Makers(g, T, Z) {
+    const XL = 112, XR = 328, title = Write(g, 'Emberi módszer', 220, 42, 42, { color: '#610313' }), un = Draw(g, 'M108 54 Q220 48 332 55', { color: PINK, w: 2.2 });
+    const man = Tile(g, 'szakemberek', 'who', 25), ai = Tile(g, 'AI', 'verb', 25), plus = El(g, 'text', { x: 246, y: 115, 'text-anchor': 'middle', 'font-family': SANS, 'font-size': 30, 'font-weight': 700, fill: SOFT, opacity: 0 }, '+');
+    const list = (rows, x, color) => rows.map((s, i) => ({ tick: Draw(g, `M${x} ${153 + i * 40} l6 7 l11 -15`, { color, w: 3 }), text: Write(g, s, x + 25, 160 + i * 40, 26, { anchor: 'start' }) }));
+    const left = list(['angoltanári diploma', 'külföldi tapasztalat', '20+ év tanítás'], 12, MINT), right = list(['végtelen gyakorlás', 'azonnali javítás'], 246, GOLD);
+    const hu = Write(g, 'kifejezetten magyar anyanyelvűeknek', 220, 280, 29, { color: PINK });
+    const m = T('m1', 1), len = Z('m1', 1) - m, own = T('m2', 0), help = T('m2', 1), helpLen = Z('m2', 1) - help;
+    const show = (row, t, at) => { row.tick.set(io(P(t, at, 0.35))); row.text.set(io(P(t, at + 0.15, 0.7))); };
+    return {
+        update(t) {
+            const a = pop(P(t, m, 0.4)), b = pop(P(t, help, 0.4));
+            title.set(io(P(t, T('m1', 0) + 0.2, 1))); un.set(io(P(t, T('m1', 0) + 1.2, 0.5)));
+            man.set({ x: XL, y: 105, s: 0.6 + 0.4 * a, o: a }); ai.set({ x: XR, y: 105, s: 0.6 + 0.4 * b, o: b }); Set(plus, 'opacity', P(t, help - 0.2, 0.3).toFixed(2));
+            left.forEach((r, i) => show(r, t, m + len * [0.17, 0.42, 0.72][i])); hu.set(io(P(t, own + 0.2, 1.8)));
+            right.forEach((r, i) => show(r, t, help + helpLen * [0.3, 0.76][i]));
+        },
+        acts: [[m + len * 0.17, m + len * 0.4, 205, 152, 'stick'], [m + len * 0.72, Z('m1', 1), 170, 234, 'stick'], [help + helpLen * 0.3, help + helpLen * 0.6, 400, 168, 'stick']],
+    };
+}
+
+// ---------- 12. Londinium ----------
 function Finale(g, T, Z, opt) {
     const card = El(g, 'g');
     El(card, 'rect', { x: -112, y: -92, width: 224, height: 188, rx: 4, fill: '#3a0510', opacity: 0.22, transform: 'translate(3 5)' });
@@ -464,8 +485,8 @@ function Finale(g, T, Z, opt) {
     const img = El(card, 'image', { x: -104, y: -86, width: 208, height: 176, href: opt.logo, preserveAspectRatio: 'xMidYMid meet', opacity: 0 });
     img.addEventListener('load', () => { img.setAttribute('opacity', 1); word.setAttribute('opacity', 0); });
     El(card, 'circle', { cx: 0, cy: -84, r: 5, fill: RED });
-    const f = [Write(g, '20+ év', 52, 92, 36, { color: GOLD }), Write(g, 'magyar', 388, 92, 36, { color: MINT })];
-    const f2 = [Write(g, 'tanítás', 52, 122, 30, { color: GOLD }), Write(g, 'fejjel', 388, 122, 30, { color: MINT })];
+    const f = [Write(g, 'emberi', 52, 92, 36, { color: GOLD }), Write(g, 'végtelen', 386, 92, 34, { color: MINT })];
+    const f2 = [Write(g, 'módszer', 52, 122, 30, { color: GOLD }), Write(g, 'gyakorlás', 386, 122, 30, { color: MINT })];
     const u = [Draw(g, 'M14 132 Q52 127 90 133', { color: GOLD, w: 2 }), Draw(g, 'M350 132 Q388 127 426 133', { color: MINT, w: 2 })];
     const s1 = Write(g, 'Értsd meg a rendszert, és váljon', 220, 240, 32), s2 = Write(g, 'magabiztossá az angol nyelvhasználatod!', 220, 274, 32, { color: GOLD });
     const g1 = T('g1', 0), g11 = T('g1', 1), g2 = T('g2', 0), d2 = Z('g2', 0) - g2;
@@ -480,4 +501,4 @@ function Finale(g, T, Z, opt) {
     };
 }
 
-export const SCENES = [Hard, Places, Equation, Ask, Helpers, Names, Past, System, Exam, Hours, Finale];
+export const SCENES = [Hard, Places, Equation, Ask, Helpers, Names, Past, System, Exam, Hours, Makers, Finale];
