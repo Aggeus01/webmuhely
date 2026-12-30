@@ -154,3 +154,13 @@ test('gyakorlás hangja: az angol részek jelölése nem változtat a kiírt sz�
     for (const s of [...SENTENCES, ...EXTRAS]) for (const seg of Parse([s.why])) assert.ok(keys.has(segKey(seg)), `${s.id}: ${seg.text}`);
     assert.equal(markEnglish('Addig tartott, amíg jött. Ezért had been, és -ing.'), 'Addig tartott, amíg jött. Ezért {had been}, és -ing.');
 });
+
+test('a részenként épülő mondat: a lapra csak az kerül, ami épp elhangzik, és a végén a kész mondat áll ott', async () => {
+    const { talkOf } = await import('../js/data/letterkit/talk.js');
+    const { rowsOf } = await import('../js/data/letterkit/letters.js');
+    const bare = (t) => t.replace(/[\[\]{}]/g, '').replace(/[.,]$/, '').toLowerCase();
+    for (const type of LETTER_TYPES) for (const step of talkOf(type.id).filter(s => s.build)) {
+        assert.equal(step.build.filter(Boolean).join(' '), rowsOf(type)[step.row][1], `${type.id}: ${step.h}`);
+        step.build.forEach((put, i) => { if (put) assert.ok(bare(step.say[i]).includes(bare(put)), `nem mondja ki: ${put}`); });
+    }
+});

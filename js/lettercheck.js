@@ -47,7 +47,7 @@ export function sentenceMistake(written, good) {
     if (!said.length) return 'Még nem írtál semmit. Nézd meg a mintát, és próbáld meg!';
     // hivatalos levélben a rövidítés a hiba, barátinál mindkét alak jó
     const long = said.flatMap(LongForm);
-    if (long.join(' ') === right.flatMap(LongForm).join(' ')) return SHORT.test(Clean(good)) ? null : 'A mondat jó, de hivatalos levélben nem rövidítünk. Írd ki teljesen!';
+    if (long.join(' ') === right.flatMap(LongForm).join(' ')) return SHORT.test(Clean(good)) ? null : 'A mondat jó, de itt nem rövidítünk. Írd ki teljesen!';
     const text = said.join(' '), target = right.join(' ');
     const typical = TYPICAL.find(([bad, need]) => bad.test(text) && need.test(target) && !bad.test(target));
     if (typical) return typical[2];

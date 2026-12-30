@@ -57,13 +57,15 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
             OnPhone(paper.innerHTML);
             return;
         }
-        const lines = step.lines || type.lines, shown = typeAs(type, step.who, step.title), row = step.row ?? (step.lines ? 1 : step.who ? 0 : -1);
+        // ha a mondat részenként épül, menet közben csak az látszik belőle, ami már elhangzott
+        const built = mode && step.build ? step.build.slice(0, part + 1).filter(Boolean).join(' ') : null;
+        const all = step.lines || type.lines, lines = built && step.row ? all.map((l, i) => (i === step.row - 1 ? [l[0], built, ...l.slice(2)] : l)) : all, shown = typeAs(type, step.who, step.title), row = step.row ?? (step.lines ? 1 : step.who ? 0 : -1);
         // amíg végigmegy, a levél a szeme láttára épül; ha megáll, az egész látszik
-        const upTo = mode !== 'all' ? Infinity : step.before ? 0 : step.row !== undefined ? step.row + 1 : Infinity;
+        const upTo = mode !== 'all' && built === null ? Infinity : step.before ? 0 : step.row !== undefined ? step.row + (built === '' ? 0 : 1) : Infinity;
         paper.innerHTML = source + (step.own ? '<p class="lk-own">Ez a mondat nincs a feladatban, ezt mi tesszük hozzá.</p>' : '') + paperHtml(shown, lines, { now: step.row ?? (step.who ? 0 : -1), shown: upTo });
         paper.querySelector('.lk-paper').classList.toggle('lk-swapped', part <= 0 && (!!step.lines || !!step.who));
         OnPhone((step.task ? sourceHtml(step.task, { on, marked: found, only: !step.before }) : '') + (step.own ? '<p class="lk-own">Ez a mondat nincs a feladatban, ezt mi tesszük hozzá.</p>' : '')
-            + (row >= 0 ? `<p class="lk-model" lang="en">${swapHtml(rowsOf(shown, lines)[row][1])}</p>` : ''));
+            + (row >= 0 && built !== '' ? `<p class="lk-model" lang="en">${swapHtml(rowsOf(shown, lines)[row][1])}</p>` : ''));
     };
 
     const Go = async (to, how) => {

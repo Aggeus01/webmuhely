@@ -2,11 +2,13 @@
 // Egy lépés: { h: cím, row: melyik sort emeli ki a levélen (0: megszólítás), lines: a mellette látszó levél, who: más megszólítás, pairs: hivatalos és baráti párok, links: [név, cím], say: [bekezdések] }.
 // A feladat szövege: task: a mondatai, from: melyik mondat van kiemelve, at: bekezdésenként melyik; hunt: a fontos szavak most kerülnek elő.
 // A {…} részeket angolul mondja. A hang kulcsa a szövegből készül (talkparse.js): átírás után a tools/lecke-hang.py-t újra kell futtatni.
+import { shortStep } from './short.js';
 import { isLetter, letterType } from './letters.js';
 import { QUESTIONS } from './slips.js';
 import { WALKS } from './walks.js';
 import { SOURCE, OWN, DECIDE } from './source.js';
 import { GENRE_SAY, GENRE_ABOUT, GENRE_HELLO, GENRE_TOO_LONG } from './genres/talk.js';
+import { ESSAY_BUILD } from './genres/essay_talk.js';
 import { DECIDE_LINES } from './decide.js';
 import { CONNECT_LINES } from './connect.js';
 import { talkLines } from './lines.js';
@@ -101,15 +103,23 @@ const EITHER = {
 };
 
 const Sentence = (text) => capitalize(text) + (/[.!?]$/.test(text) ? '' : '.');
+// ahol a tanár részenként építi fel a mondatot: [amit mond, ami közben a lapra kerül]
+const BUILD = { essay: ESSAY_BUILD };
+const MEANING = ['Magyarul ezt akarod mondani:', 'Ezt szeretnéd leírni:', 'A mondat magyarul:'];
+function spoken(all, hu, row) {
+    const first = all.findIndex(p => p[1]), parts = hu ? [...all.slice(0, first), [`${MEANING[row % 3]} ${hu}`], ...all.slice(first)] : all;
+    return { say: parts.map(p => p[0]), build: parts.map(p => p[1] || '') };
+}
 export function talkOf(typeId) {
     const type = letterType(typeId), walk = WALKS[typeId], { task, from, clues } = walk, other = walk.cases[0], [order, swapped] = ABOUT[typeId], letter = isLetter(type), friend = type.who === 'friend', last = type.lines.length + 1;
     const [happened, want, verdict] = DECIDE[typeId];
     // egy sor: előbb megmutatja a feladatban, miből lett, aztán elmagyarázza
-    const Row = (id, row, h, say) => { const has = from[id] !== undefined; return { h, row, task, from: has ? [from[id]] : [], own: !has, say: [SOURCE[typeId][id] || OWN[id], ...say] }; };
+    const Row = (id, row, h, say) => { const has = from[id] !== undefined; return { h, row, task, from: has ? [from[id]] : [], own: !has, ...(BUILD[typeId]?.[id] ? spoken(BUILD[typeId][id], row && type.lines[row - 1][2], row) : { say: [SOURCE[typeId][id] || OWN[id], ...say] }) }; };
     return [
         { h: 'Milyen levél kell ide?', task, before: true, at: [null, from.hello, happened[0], want[0], null, null], say: ['Olvasd el a feladatot, és tegyél fel három kérdést!', letter ? `Kinek írok? ${Sentence(clues[0][3])}` : 'Kinek írok? Nem egy embernek, tehát nem levél kell.', `Mi történt? ${happened[1]}`, `Mit akarok elérni? ${want[1]}`, verdict, order] },
         { h: 'Most keressük meg a fontos szavakat', task, before: true, hunt: true, at: [null, ...clues.map(c => c[1])], say: ['Nem kell mindent átvinned. Kérdezz, és csak a választ jegyezd meg!', ...clues.map(c => `${c[0]} ${Sentence(c[3])}`)] },
         Row('hello', 0, letter ? 'Megszólítás' : 'Cím', HELLO[type.who]),
+        shortStep(type.who),
         ...type.lines.map(([id], k) => Row(id, k + 1, QUESTIONS[id], (friend && SAY_FRIEND[id]) || SAY[id])),
         ...(letter ? [{ h: 'Elköszönés', row: last, task, from: [from.hello], say: BYE[type.who] }] : []),
         { h: `Ha más a téma: ${other.name}`, lines: other.lines, title: other.title, task: other.task, from: [], say: swapped },
