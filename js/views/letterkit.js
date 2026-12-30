@@ -37,7 +37,7 @@ export function viewLetterkit(main, id, step) {
 // ---------- nyitóoldal ----------
 const TABS = [['', 'Így írunk levelet', Method], ['decode', 'Feladat megfejtése', mountDecode], ['types', 'Fajták', TypeBoard], ['hello', 'Megszólítás', mountAddress], ['link', 'Összekötés', mountConnect], ['sentences', `Az ${SENTENCES.length + EXTRAS.length} mondat`, SentenceList], ['why', 'Miért így tanuljuk?', Why]];
 function Overview(main, tab) {
-    setAiContext('Levélírás vázzal: alapmondatok és színesítők, amelyekben csak a szavakat cseréljük');
+    setAiContext('Levélírás vázzal: alapmondatok és színesítők, amelyekben csak a szavakat cseréljük', '', 'Levélírás vázzal');
     main.innerHTML = `<div class="lp-page lk">
         <h1>Levélírás: előbb megfejtem, aztán megírom</h1>
         <p class="lk-lead">Az első feladat mindig az, hogy a szövegből kitaláld, milyen levél vagy más szöveg kell. Utána már csak a színes szavakat cseréled.</p>

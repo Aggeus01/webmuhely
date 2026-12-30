@@ -11,6 +11,7 @@ import { initHelp, placeHelp } from './help.js';
 
 let history = [];
 let pageContext = { title: 'Kezdőlap', text: '' };
+let pageName = 'Kezdőlap';
 
 const Plain = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -85,7 +86,9 @@ const QUICK = [
     ['to vagy for?', 'Magyarázd el röviden, mikor használok to-t és mikor for-t, és adj 5 kitöltős feladatot.'],
 ];
 
-export function setAiContext(title, text = '') { pageContext = { title, text: String(text).slice(0, 4000) }; }
+// name: az oldal neve a tevekenysegnaploban; akkor kell megadni, ha a title az AI-nak szolo utasitast is tartalmaz
+export function setAiContext(title, text = '', name = title) { pageContext = { title, text: String(text).slice(0, 4000) }; pageName = name; }
+export const currentPageName = () => pageName;
 
 function Panel() { return document.getElementById('ai_panel'); }
 

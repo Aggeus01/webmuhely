@@ -82,7 +82,7 @@ async function EndWord(entry) {
 function Fresh() { return { f: {}, items: [], notes: [], hints: {}, wrong: 0, ms: 0 }; }
 
 function Play(main, info, room) {
-    setAiContext('Szabadulószoba: ne áruld el a megoldást, csak kis segítséget adj.');
+    setAiContext('Szabadulószoba: ne áruld el a megoldást, csak kis segítséget adj.', '', `Szabadulószoba: ${info.title}`);
     setAiVisible(false); // a sarokban levo gomb a taskat takarna; itt a jatek sajat segitsege van, es az AI csalas volna
     const saved = Load(SaveKey(info.id), null);
     const s = saved || Fresh();

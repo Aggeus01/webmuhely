@@ -103,7 +103,7 @@ export async function viewErrors(main, sub) {
 
 // ---------------- napi gyakorlo ----------------
 async function Drill(main) {
-    setAiContext('Napi 10 perc a saját hibáimból. Ne add meg a helyes választ, csak magyarázz, ha kérdezem.');
+    setAiContext('Napi 10 perc a saját hibáimból. Ne add meg a helyes választ, csak magyarázz, ha kérdezem.', '', 'Napi 10 perc a saját hibáimból');
     const [list, gloss] = await Promise.all([store.mistakeList(), store.glossaryList().catch(() => [])]);
     const f = Fix();
     const today = store.localDay();
