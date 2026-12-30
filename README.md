@@ -217,7 +217,7 @@ Amíg az 1–2. lépés nincs kész, az oldal a régi módon működik: a könyv
 
 ## Automatikus kiléptetés
 
-Aki egy ideig nem használja az oldalt, azt az oldal kilépteti (js/idle.js). Alapból az admin és a tanár 30 perc, a diák böngészőben 2 óra, a telefonos appban 7 nap után lép ki; Admin → Beállítások → *Automatikus kiléptetés* alatt állítható, külön SQL nem kell hozzá. Egy perccel előtte figyelmeztetés jön. A kilépéskor nyitva lévő lap a belépő ablak alatt megmarad, így visszalépve minden folytatható. Vizsga, játék, felolvasás és AI-kérés közben nem léptet ki, de érintés nélkül legfeljebb 3 óráig. Csak az adott készülék lép ki, és a napi emlékeztető bekapcsolva marad.
+Aki egy ideig nem használja az oldalt, azt az oldal kilépteti (js/idle.js). Alapból az admin és a tanár 30 perc, a diák böngészőben 2 óra, a telefonos appban 7 nap után lép ki; Admin → Beállítások → *Automatikus kiléptetés* alatt állítható, külön SQL nem kell hozzá. Egy perccel előtte figyelmeztetés jön. Ilyenkor a szokásos belépő oldal jön rövid üzenettel; a helyet és a begépelt, még el nem mentett szöveget a js/unsaved.js őrzi meg, így visszalépve minden folytatható. Vizsga, játék, felolvasás és AI-kérés közben nem léptet ki, de érintés nélkül legfeljebb 3 óráig. Csak az adott készülék lép ki, és a napi emlékeztető bekapcsolva marad.
 
 ## Módosítás gomb és tevékenységnapló
 

@@ -1,13 +1,13 @@
 // Automatikus kileptetes tetlenseg utan. Az idot az admin allitja (Beallitasok > Automatikus kileptetes, app_settings.data.idle).
 //  - hasznalatnak szamit: kattintas, gepeles, gorgetes, futo probavizsga vagy jatek, felolvasas, hangfelvetel, AI-keres
-//  - az utolso percben figyelmeztet; ha letelik, kijelentkeztet, es a belepo oldal kepe takarja el a lapot. A lap alatta erintetlen marad,
-//    ezert ugyanazzal a fiokkal visszalepve minden ott folytathato, ahol abbamaradt
+//  - az utolso percben figyelmeztet; ha letelik, kijelentkeztet, es a szokasos belepo oldalra visz. A helyet es a begepelt,
+//    meg el nem mentett szoveget a js/unsaved.js orzi meg, ezert ugyanazzal a fiokkal visszalepve ott folytathato, ahol abbamaradt
 //  - bezart oldalnal is telik az ido: a kovetkezo megnyitaskor a belepes jon
 //  - az utolso hasznalat ideje kozos a bongeszo osszes lapjan (localStorage)
 import * as store from './store.js';
-import { esc } from './ui.js';
 import { fairOn } from './fairplay.js';
 import { readJson, writeJson } from './util.js';
+import { keepPage, keepUnsaved, takeUnsaved } from './unsaved.js';
 
 const KEY = 'lp_idle';              // { uid, at: utolso hasznalat, touch: utolso erintes, limit: perc, out }
 const WARN_MS = 60e3;
@@ -30,7 +30,8 @@ function Limit(u, rec) {
 }
 const Left = (r) => (r.limit ? r.at + r.limit * 60e3 - Date.now() : Infinity);
 
-let box = null, mode = '', lockedHash = '', backTo = '', notice = false;
+let box = null, mode = '';
+let left = null;                    // akit ezen a lapon kileptettunk, amig vissza nem lep
 
 // ---------- inditas: lejart-e, amig az oldal be volt zarva (a belepes beolvasasa elott kell hivni) ----------
 export function idleAtStart() {
@@ -38,13 +39,16 @@ export function idleAtStart() {
     if (!r || !(r.out || Left(r) <= 0)) return;
     localStorage.removeItem(KEY);
     if (!store.dropSession()) return;
-    notice = true;
-    backTo = location.hash;
-    if (/^#?\/?$/.test(location.hash)) { backTo = ''; history.replaceState(null, '', location.pathname + location.search + '#/login'); }
+    left = { id: r.uid, email: '' };
+    if (/^#\/(login|new-password)/.test(location.hash)) return;
+    keepPage(r.uid, location.hash);
+    history.replaceState(null, '', location.pathname + location.search + '#/login');
 }
-export function idleNotice() { return notice; }
+// akit kileptettunk ({ email }), vagy null: a belepo oldal ebbol tudja, hogy uzenetet kell mutatnia
+export function idleNotice() { return left; }
+export const IDLE_TEXT = 'Egy ideje nem használtad az oldalt, ezért a biztonságod miatt kiléptettünk. Lépj be újra, és ott folytathatod, ahol abbahagytad.';
 // belepes utan hova menjen
-export function idleBack() { const h = backTo; backTo = ''; notice = false; return h && !/^#\/(login|new-password)/.test(h) ? h : '#/'; }
+export function idleBack() { return takeUnsaved(store.currentUser()?.id) || '#/'; }
 
 // ---------- figyeles ----------
 let savedAt = 0, uid = null;
@@ -61,12 +65,12 @@ function Reset(u) {
 }
 function Seen(touch) {
     const u = store.currentUser();
-    if (!u || mode === 'lock' || NewUser(u)) return;
+    if (!u || NewUser(u)) return;
     const now = Date.now();
     if (now - savedAt < SAVE_MS && mode !== 'warn') return;
     const r = Load();
     if (r && r.uid === u.id) {
-        if (r.out || Left(r) <= 0) { Lock(u, r); return; }   // pl. alvasbol ebredt a gep: az elso mozdulat mar nem hosszabbit
+        if (r.out || Left(r) <= 0) { Leave(u, r); return; }   // pl. alvasbol ebredt a gep: az elso mozdulat mar nem hosszabbit
         if (!touch && now - r.touch > PASSIVE_MS) return;
     }
     savedAt = now;
@@ -76,23 +80,18 @@ function Seen(touch) {
 
 function Tick() {
     const u = store.currentUser();
-    if (!u) { uid = null; return; }
-    if (mode !== 'lock' && NewUser(u)) return;
+    if (!u) { uid = null; Rejoin(); return; }
+    left = null;
+    if (NewUser(u)) return;
     let r = Load();
-    if (mode === 'lock') {
-        // egy masik lapon mar visszalepett
-        if (r && !r.out && r.uid === u.id && Left(r) > 0) Unlock();
-        else if (r && !r.out && r.uid !== u.id) location.reload();
-        return;
-    }
     if (!r || r.uid !== u.id) { Reset(u); return; }
-    if (r.out) { Lock(u, r); return; }
+    if (r.out) { Leave(u, r); return; }
     const limit = Limit(u, r);
     if (limit !== null && limit !== r.limit) { r = { ...r, limit }; Save(r); }
     if (Left(r) > 0 && (fairOn() || window.speechSynthesis?.speaking)) { Seen(false); r = Load() || r; }
-    const left = Left(r);
-    if (left <= 0) Lock(u, r);
-    else if (left <= WARN_MS) Warn(left);
+    const ms = Left(r);
+    if (ms <= 0) Leave(u, r);
+    else if (ms <= WARN_MS) Warn(ms);
     else if (mode === 'warn') Close();      // egy masik lapon folytatta
 }
 
@@ -101,8 +100,6 @@ function Open(m, html) {
     mode = m;
     if (!box) {
         box = document.createElement('dialog');
-        box.addEventListener('cancel', (e) => { if (mode === 'lock') e.preventDefault(); });
-        box.addEventListener('close', () => { if (mode === 'lock') box.showModal(); });
         // a lap sajat billentyui (jatekok, lapozas) ne kapjak meg, amit ide irnak
         box.addEventListener('keydown', (e) => { e.stopPropagation(); if (mode === 'warn') Seen(true); });
         document.body.appendChild(box);
@@ -115,8 +112,8 @@ function Open(m, html) {
 }
 function Close() { mode = ''; if (box?.open) box.close(); }
 
-function Warn(left) {
-    const s = Math.max(1, Math.ceil(left / 1000));
+function Warn(ms) {
+    const s = Math.max(1, Math.ceil(ms / 1000));
     if (mode !== 'warn') {
         Open('warn', `<div class="lp-idle-box"><h3 id="lp_idle_h"><i class="fa-regular fa-clock text-danger me-2"></i>Itt vagy még?</h3>
             <p>Egy ideje nem használtad az oldalt. Biztonsági okból <b><span data-s></span> másodperc</b> múlva kiléptetünk.</p>
@@ -126,53 +123,26 @@ function Warn(left) {
     box.querySelector('[data-s]').textContent = s;
 }
 
-async function Lock(u, r) {
-    if (mode === 'lock') return;
-    lockedHash = location.hash;
-    const demo = store.isDemo();
-    Open('lock', `<div class="lp-idle-brand"><img src="icons/logo-96.png" alt="" width="40" height="40">Londinium</div>
-        <form class="lp-idle-box"><h3 id="lp_idle_h">Belépés</h3>
-        <div class="alert alert-secondary small">Egy ideje nem használtad az oldalt, ezért a biztonságod miatt kiléptettünk. Lépj be újra, és ott folytathatod, ahol abbahagytad.</div>
-        ${demo ? '' : `<label class="form-label" for="lp_idle_mail">E-mail</label><input class="form-control mb-2" id="lp_idle_mail" type="email" autocomplete="username" value="${esc(u.email)}" readonly>
-        <label class="form-label" for="lp_idle_pw">Jelszó</label><input class="form-control mb-3" id="lp_idle_pw" name="pw" type="password" autocomplete="current-password" required>`}
-        <button class="btn btn-lp w-100" disabled>Belépés</button>
-        <div class="small text-danger mt-2" role="alert" data-msg></div>
-        <button type="button" class="btn btn-link btn-sm p-0 mt-2" data-other>Másik fiókkal lépek be, vagy elfelejtettem a jelszavam</button></form>`);
+// ---------- kileptetes: a szokasos belepo oldal jon, rovid uzenettel ----------
+function Leave(u, r) {
+    Close();
+    keepUnsaved(u.id);
+    left = u;
     window.speechSynthesis?.cancel();
     document.dispatchEvent(new CustomEvent('lp:locked'));
-    const f = box.querySelector('form'), b = f.querySelector('.btn-lp'), msg = f.querySelector('[data-msg]');
-    f.querySelector('[data-other]').addEventListener('click', async () => {
-        await out;
-        store.dropSession();
-        localStorage.removeItem(KEY);
-        location.hash = '#/login';
-        location.reload();
-    });
-    f.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        msg.textContent = '';
-        b.disabled = true;
-        try {
-            if (demo) store.demoLogin(u.id); else await store.signIn(u.email, f.pw.value);
-            Unlock();
-        } catch (ex) {
-            const { HuError } = await import('./views/home.js');
-            msg.textContent = navigator.onLine ? HuError(ex.message) : 'Nincs internet. Próbáld újra, ha van kapcsolat.';
-        } finally { b.disabled = false; }
-    });
-    // csak az elso lap jelentkeztet ki, a tobbi csak eltakarja magat
-    const first = !r.out;
-    if (first) Save({ ...r, out: true });
-    const out = first ? store.idleSignOut() : Promise.resolve();
-    await out;
-    b.disabled = false;
-    f.pw?.focus();
+    // csak az elso lap jelentkeztet ki, a tobbi mar csak atall a belepesre
+    if (r.out) store.forgetUser();
+    else { Save({ ...r, out: true }); store.idleSignOut(); }
+    if (location.hash === '#/login') document.dispatchEvent(new CustomEvent('lp:auth-changed'));
+    else location.hash = '#/login';
 }
-
-function Unlock() {
-    Reset(store.currentUser());
-    Close();
-    if (location.hash !== lockedHash) document.dispatchEvent(new CustomEvent('lp:auth-changed'));
+// egy masik lapon mar visszalepett: itt is folytathatja
+async function Rejoin() {
+    const r = Load();
+    if (!left || !r || r.out) return;
+    const same = r.uid === left.id;
+    left = null;
+    if (same && await store.resumeSession().catch(() => null)) location.hash = idleBack();
 }
 
 export function initIdle() {

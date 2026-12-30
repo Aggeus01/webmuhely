@@ -116,6 +116,7 @@ export function offlineSession() {
 const SessionKey = () => `sb-${new URL(CONFIG.SUPABASE_URL).hostname.split('.')[0]}-auth-token`;
 
 export async function signIn(email, password) {
+    await leaving;
     const { error } = await sb.auth.signInWithPassword({ email, password, options: { captchaToken: await captchaToken() } });
     if (error) {
         const until = error.code === 'user_banned' || /banned/i.test(error.message) ? await banCheck(email) : null;
@@ -173,11 +174,23 @@ export function dropSession() {
     localStorage.removeItem(key);
     return had;
 }
-// automatikus kileptetes (js/idle.js): csak ez a keszulek lep ki, a tobbi nem; a profil megmarad, hogy a nyitott lap folytathato legyen
-export async function idleSignOut() {
-    await logEvent('belepes', 'Automatikus kiléptetés (tétlenség)', me?.email || '');
-    try { if (!DEMO_MODE) await sb.auth.signOut({ scope: 'local' }); } catch (e) { /* offline */ }
-    dropSession();
+// automatikus kileptetes (js/idle.js): csak ez a keszulek lep ki, a tobbi nem
+let leaving = null;     // a kileptetes a hatterben fejezodik be; az ujabb belepes megvarja
+export function idleSignOut() {
+    leaving = (async () => {
+        await logEvent('belepes', 'Automatikus kiléptetés (tétlenség)', me?.email || '');
+        try { if (!DEMO_MODE) await sb.auth.signOut({ scope: 'local' }); } catch (e) { /* offline */ }
+        dropSession();
+    })();
+    me = null;
+}
+export function forgetUser() { me = null; }
+// egy masik lapon mar belepett: a kozos belepes atvetele
+export async function resumeSession() {
+    if (DEMO_MODE) return init();
+    const { data } = await sb.auth.getSession();
+    if (data.session) await LoadProfile();
+    return me;
 }
 
 // egy felhasznalo minden adata a bemutato modban

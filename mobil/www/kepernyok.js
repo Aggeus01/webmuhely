@@ -2,6 +2,7 @@
 import * as store from '../../js/store.js';
 import { speak, toast } from '../../js/ui.js';
 import { GivenName, HuError, viewLogin } from '../../js/views/home.js';
+import { IDLE_TEXT, idleBack, idleNotice } from '../../js/idle.js';
 import { bindGoalAsk, goalAskHtml } from '../../js/views/goalask.js';
 import { loadPlanCtx } from '../../js/views/today.js';
 import { buildPlan, streakInfo, logActivity, DAILY_GOAL } from '../../js/activity.js';
@@ -53,9 +54,9 @@ export function belepes(main) {
     let uj = location.hash.endsWith('?uj');
     const rajz = () => {
         main.innerHTML = fejlec(uj ? 'Új fiók' : 'Belépés') + `<form class="belso urlap" novalidate>
-            <h1>${uj ? 'Kezdjük el' : 'Üdv újra'}</h1><p class="halk">${uj ? 'Ezzel a fiókkal a weboldalon is beléphetsz.' : 'Ugyanaz a fiók, mint a weboldalon.'}</p>
+            <h1>${uj ? 'Kezdjük el' : 'Üdv újra'}</h1><p class="halk">${uj ? 'Ezzel a fiókkal a weboldalon is beléphetsz.' : idleNotice() ? IDLE_TEXT : 'Ugyanaz a fiók, mint a weboldalon.'}</p>
             ${uj ? '<label>Teljes név<input name="nev" autocomplete="name"></label>' : ''}
-            <label>E-mail<input name="email" type="email" autocomplete="email" autocapitalize="off"></label>
+            <label>E-mail<input name="email" type="email" autocomplete="email" autocapitalize="off" value="${esc(idleNotice()?.email || '')}"></label>
             <label>Jelszó<span class="jelszo"><input name="jelszo" type="password" autocomplete="${uj ? 'new-password' : 'current-password'}"><button type="button" data-szem aria-label="Jelszó mutatása">${ic('fa-eye')}</button></span></label>
             <p class="uzenet" role="alert"></p><button class="gomb">${uj ? 'Regisztráció' : 'Belépés'}</button>
             <button type="button" class="gomb vil" data-valt>${uj ? 'Már van fiókom' : 'Új vagyok, regisztrálok'}</button>
@@ -80,7 +81,7 @@ export function belepes(main) {
                     const r = await store.signUp(email, pw, u.nev.value.trim());
                     if (r.needsConfirm) { uj = false; u.jelszo.value = ''; ujra(email, `<b>Már csak egy lépés!</b> Küldtünk egy levelet ide: <b>${esc(email)}</b>. Nyisd meg a benne lévő linket, aztán gyere vissza ide, és lépj be. Ha nem látod, nézd meg a Spam mappát is.`); return; }
                     location.replace('#/start');
-                } else { await store.signIn(email, pw); location.replace('#/'); }
+                } else { await store.signIn(email, pw); location.replace(idleBack()); }
                 document.dispatchEvent(new CustomEvent('lon:belepett'));
             } catch (ex) {
                 if (/not confirmed/i.test(ex.message)) ujra(email, 'Ez a cím még nincs megerősítve. Nyisd meg a regisztrációs levélben lévő linket.');
