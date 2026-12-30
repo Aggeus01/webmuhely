@@ -1,6 +1,9 @@
 // Ahol egy szo helyet cserel, ott a tablan is latszodjon: felul a kiindulo mondat, alatta a kesz, es a *jelolt* szo atuszik a helyere.
 // Ha felul nincs jelolt szo, akkor nincs mit atvinni: az also sorban uj szo jelenik meg. Egy lepes: [mibol, mi lesz, amit mond]
 export const MOVES = {
+    alwh: [['Are you here?', '*Why* are you here?', 'Miért vagy itt? Csak elé tettem egy szót, más nem változott.'], ['Did you buy it?', '*When* did you buy it?', 'Mikor vetted? Ugyanígy.']],
+    freq: [['I am tired.', 'I am *always* tired.', 'Mindig fáradt vagyok. Az {am} mögé került.'], ['I have seen it.', 'I have *never* seen it.', 'Még soha nem láttam. A {have} mögé került.']],
+    giveto: [['Give the book to *me.*', 'Give *me* the book.', 'Előreugrott, hogy kinek, és eltűnt a {to.}']],
     alneg: [['I *am* tired.', 'I *am not* tired.', 'Az {am} mögé.'], ['They *are* here.', 'They *are not* here.', 'Az {are} mögé, ugyanígy.']],
     alq: [['You *are* tired.', '*Are* you tired?', 'Az {are} előreugrott, és máris kérdés.'], ['She *is* a doctor.', '*Is* she a doctor?', 'Az {is} ugyanígy.']],
     neg: [['I *am* cooking.', 'I *am not* cooking.', 'Itt van {am,} elég mögé a {not.}'],

@@ -93,6 +93,12 @@ export const pairGroups = (willCell) => [
             no: ['', 'nem, csak mérni tudom', 'How much milk do we need?', 'Mennyi tej kell?'],
             why: 'Magyarul is két szó: hány, mennyi. A pénz becsap: számoljuk, mégis {much money}. A kapaszkodó: nem mondom, hogy egy pénz, két pénz. Állításban {a lot of} mindkettőre jó.',
             test: ['Nincs sok időnk.', 'We don’t have much time.', 'We don’t have many time.'] }),
+        B('fewl', 'a few vagy few', '', [['I have', 'van'], ['a few', 'néhány', 1], ['friends', 'barátom']], 'Van néhány barátom.', { name: ['a few, few, a little, little', 'a few, few, a little, little'], lesson: 'someany', gram: 'someany',
+            swap: 'Egyetlen betű dönti el, hogy van-e belőle elég. {I have a few friends.} Van néhány barátom. {I have few friends.} Alig van barátom.', ask: 'Van belőle, és ez elég is?',
+            yes: ['I have a little time.', 'Van egy kis időm.'],
+            no: ['', 'nem, alig van', 'I have little time.', 'Alig van időm.'],
+            why: 'Magyarul két külön szó van rá: néhány és alig. Az angolban csak egy kis {a} a különbség. Kapaszkodó: az {a} annyit jelent, hogy egy, vagyis valamennyi biztosan van. Ha eltűnik, szinte semmi sem marad. A másik kérdést már ismered: meg tudom számolni? Ha igen, {few} kell. Ha csak mérni tudom, {little.}',
+            test: ['Van néhány kérdésem.', 'I have a few questions.', 'I have few questions.'] }),
     ] },
     { name: 'Döntök, vagy muszáj', rows: [
         { id: 'willg', label: 'will vagy going to', cell: willCell },
