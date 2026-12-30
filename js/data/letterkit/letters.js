@@ -90,7 +90,7 @@ export const LETTER_TYPES = [
     { id: 'invite', who: 'friend', name: 'Meghívás', sub: 'buli, hétvége', lines: [
         ['conn', 'I’m writing about [the party] I [mentioned] [last week].', 'A buli miatt írok, amelyről múlt héten meséltem.'],
         ['group', 'There will be [ten] of us.', 'Tízen leszünk.'],
-        ['way', '[A good party] is the best way to [get away from the rat race and everyday life].', 'Egy jó buli a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.'],
+        ['way', '[A good party] is the best way to get away from the rat race and everyday life.', 'Egy jó buli a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.'],
         ['told', 'I was told that [you] were [free on Saturday].', 'Azt mondták, hogy szombaton ráérsz.'],
         ['whydont', 'Why don’t you [stay with us for the weekend]?', 'Mi lenne, ha nálunk maradnál a hétvégére?'],
         ['still', 'I’ve [already bought the food], but I’m still [waiting for your answer].', 'Az ételt már megvettem, de a válaszodra még várok.'],
@@ -120,7 +120,7 @@ export const LETTER_TYPES = [
         ['comp', '[It] was [more beautiful] than [the photos], so I [stayed for two weeks].', 'Szebb volt, mint a képeken, ezért két hétig maradtam.'],
         ['sup', 'It was [the best holiday] of my life.', 'Ez volt életem legjobb nyaralása.'],
         ['used', 'I used to be crazy about [big cities], but nowadays I prefer [quiet beaches].', 'Régen odavoltam a nagyvárosokért, de mostanában jobban szeretem a csendes strandokat.'],
-        ['way', '[Travelling] is the best way to [get away from the rat race and everyday life].', 'Az utazás a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.'],
+        ['way', '[Travelling] is the best way to get away from the rat race and everyday life.', 'Az utazás a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.'],
         ['still', 'I’ve [been home for a week], but I’m still [thinking about the sea].', 'Egy hete itthon vagyok, de még mindig a tengerre gondolok.'],
         ['whydont', 'Why don’t we [go together next summer]?', 'Mi lenne, ha jövő nyáron együtt mennénk?'],
         SOON] },

@@ -52,7 +52,7 @@ export const SENTENCE_GROUPS = [
             why: 'Az it is possible megfordítva: Is it possible? A to után az jön, amit szeretnél.' },
     ] },
     { name: 'Csak barátnak', items: [
-        { id: 'way', en: '[Travelling] is the best way to [get away from the rat race and everyday life].', hu: 'Az utazás a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.', tag: 'fokozás, -ing alanyként', gram: 'compa',
+        { id: 'way', en: '[Travelling] is the best way to get away from the rat race and everyday life.', hu: 'Az utazás a legjobb módja annak, hogy kiszakadj a mókuskerékből és a hétköznapokból.', tag: 'fokozás, -ing alanyként', gram: 'compa',
             why: 'Az utazás itt nem cselekszik, hanem egy dolog neve, erről beszélsz. Ezért travelling, -ing végződéssel. A rat race a mókuskerék.' },
         { id: 'used', en: 'I used to be crazy about [pizza], but nowadays I prefer [hamburgers].', hu: 'Régen odavoltam a pizzáért, de mostanában jobban szeretem a hamburgert.', tag: 'used to', gram: 'used',
             why: 'Régen így volt, ma már nem: ezt mondja a used to. Általában beszélsz a pizzáról, nem egy bizonyosról, ezért nincs the.' },

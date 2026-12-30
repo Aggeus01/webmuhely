@@ -1,5 +1,5 @@
 // A rajzolt tanár a levél mellett. Egy gombra az elejétől a végéig elmondja, miből lesz a levél: közben a feladat szövegében és a levélen is
-// az van kiemelve, amiről beszél. Megállítható, egy rész újra kérhető, és lépésenként is olvasható. Magától nem indul el.
+// az van kiemelve, amiről beszél. Megállítható, egy rész újra kérhető, és lépésenként is olvasható. Magától nem indul el, és ott folytatja, ahol a diák legutóbb abbahagyta.
 // Amihez még nincs AI-hang, azt olvasási tempóban, felirattal mutatja (createSpeaker silent).
 import { esc } from '../ui.js';
 import { createTeacher } from '../teacher.js';
@@ -8,6 +8,7 @@ import { Parse, Plain } from '../talkparse.js';
 import { talkLines } from '../data/letterkit/talk.js';
 import { rowsOf, typeAs } from '../data/letterkit/letters.js';
 import { paperHtml, swapHtml } from './letterkit_paper.js';
+import { keepTalkPlace, talkPlace } from '../letterkitprogress.js';
 import { sourceHtml, spineHtml } from './letterkit_source.js';
 
 const W = 260, H = 226, REST = 172, ROOM = `<rect width="${W}" height="${H}" fill="#fff"/><rect y="${H - 26}" width="${W}" height="26" fill="#8d1029"/>`;
@@ -37,7 +38,7 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
     const Buttons = () => {
         box.classList.toggle('lk-running', !!mode);
         const last = k === steps.length - 1;
-        $('.lk-all').innerHTML = (mode ? Button('stop', 'stop', 'Állj', 'lp') : Button('start', 'play', 'Az elejétől nézzük végig', last ? undefined : 'lp') + (k && !last ? Button('on', 'forward', 'Innen tovább') : '')) + (k || mode ? Button('again', 'rotate-left', 'Ezt a részt újra') : '');
+        $('.lk-all').innerHTML = (mode ? Button('stop', 'stop', 'Állj', 'lp') : (k && !last ? Button('on', 'forward', 'Innen folytatom', 'lp') : '') + Button('start', 'play', 'Az elejétől nézzük végig', k ? undefined : 'lp')) + (k || mode ? Button('again', 'rotate-left', 'Ezt a részt újra') : '');
         $('.lk-step').innerHTML = Button('prev', '', 'Vissza', undefined, !k) + (last ? Button('end', '', end, 'lp') : Button('next', '', 'Tovább'));
     };
 
@@ -68,6 +69,7 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
     const Go = async (to, how) => {
         const my = ++run, step = steps[to];
         k = to; mode = how; part = -1;
+        keepTalkPlace(voice, k);
         $('.lk-say').innerHTML = `<p class="lk-count">${k + 1} / ${steps.length}</p><h2>${esc(step.h)}</h2><div class="${step.hunt ? 'lk-hunt' : ''}">${step.say.map((s, i) => `<p data-part="${i}">${Parse([s]).map(Said).join(' ')}</p>`).join('')}</div>
             ${step.links ? `<p class="lk-chips">${step.links.map(([name, href]) => `<a href="${href}">${esc(name)}</a>`).join('')}</p>` : ''}`;
         Side(); Buttons();
@@ -99,6 +101,6 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
         const row = e.target.closest('[data-row]'), to = row ? steps.findIndex(s => s.row === Number(row.dataset.row)) : -1;
         if (to >= 0) Go(to, mode);
     };
-    Go(0, '');
+    Go(Math.min(talkPlace(voice), steps.length - 1), '');
     hasVoice(voice).then(yes => { $('.lk-voice').textContent = yes ? 'A magyarázat hangja mesterséges intelligenciával készült.' : 'A tanár hangja még készül. Addig felirattal megy végig, olvasási tempóban.'; });
 }
