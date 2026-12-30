@@ -8,7 +8,7 @@
 
 import Anthropic from "npm:@anthropic-ai/sdk@^1.23.0";
 import { betaZodOutputFormat } from "npm:@anthropic-ai/sdk@^1.23.0/helpers/beta/zod";
-import { GoogleGenAI, ThinkingLevel } from "npm:@google/genai@^3.12.0";
+import { GoogleGenAI, Modality, ThinkingLevel } from "npm:@google/genai@^3.12.0";
 import { z } from "npm:zod@^4";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -24,20 +24,20 @@ function Prices(): [number, number] {
     if (PROVIDER === "anthropic") return [4, 20];
     return new Date() < new Date("2027-01-01") ? [0.75, 3.75] : [1.5, 7.5];
 }
-type Meter = { in: number; out: number };
+type Meter = { in: number; out: number; cost?: number };     // cost: ha nem a szoveges modell ara szerint szamol (hang)
 // alapertelmezett korlatok (ugyanaz, mint az ai-koltseg.sql kezdo beallitasa); -1 = korlatlan
 const DEFAULT_SETTINGS = {
     budget_usd: 30,
     roles: {
-        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 30, photo_words: 5, oral_turn: 40, oral_score: 4, hear_speech: 6, mark_writing: 6, grade_writing: 5, mirror: 20, hunglish: 6, self_pack: 2, teach_back: 30, ask_teacher: 20 },
-        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 80, photo_words: 20, oral_turn: 120, oral_score: 15, hear_speech: 30, mark_writing: 30, grade_writing: 30, mirror: 60, hunglish: 20, self_pack: 6, teach_back: 80, ask_teacher: 60 },
+        student: { total: 60, chat: 40, word: 40, check_text: 10, exercises: 10, check_sentence: 20, gen_reading: 3, gen_letter: 3, mock_part: 3, gen_book_plan: 1, gen_book_chapter: 30, photo_words: 5, oral_turn: 40, oral_score: 4, hear_speech: 6, mark_writing: 6, grade_writing: 5, mirror: 20, hunglish: 6, self_pack: 2, teach_back: 30, ask_teacher: 20, teacher_voice: 20 },
+        teacher: { total: 200, chat: 100, word: 100, check_text: 40, exercises: 30, check_sentence: 40, gen_reading: 15, gen_letter: 15, mock_part: 15, gen_book_plan: 3, gen_book_chapter: 80, photo_words: 20, oral_turn: 120, oral_score: 15, hear_speech: 30, mark_writing: 30, grade_writing: 30, mirror: 60, hunglish: 20, self_pack: 6, teach_back: 80, ask_teacher: 60, teacher_voice: 60 },
         admin: { total: -1 },
     } as Record<string, Record<string, number>>,
 };
 const MODE_HU: Record<string, string> = {
     chat: "AI-beszélgetés", word: "szómagyarázat", check_text: "szövegjavítás", exercises: "AI-feladat", check_sentence: "mondatjavítás",
     gen_reading: "új olvasmány", gen_letter: "új levélfeladat", mock_part: "új vizsgafeladat", gen_book_plan: "új könyv", gen_book_chapter: "könyvfejezet", photo_words: "fotóból szavak",
-    oral_turn: "szóbeli vizsgáztató (kérdés)", oral_score: "szóbeli pontozás", hear_speech: "kiejtés meghallgatása", mark_writing: "írásbeli javítás (hivatalos szempontok)", grade_writing: "levél- és esszéjavítás pontszámmal", mirror: "tükörmondat", hunglish: "Hunglish-szűrő", self_pack: "szóbeli puska", teach_back: "fordított óra", ask_teacher: "kérdés a tanártól",
+    oral_turn: "szóbeli vizsgáztató (kérdés)", oral_score: "szóbeli pontozás", hear_speech: "kiejtés meghallgatása", mark_writing: "írásbeli javítás (hivatalos szempontok)", grade_writing: "levél- és esszéjavítás pontszámmal", mirror: "tükörmondat", hunglish: "Hunglish-szűrő", self_pack: "szóbeli puska", teach_back: "fordított óra", ask_teacher: "kérdés a tanártól", teacher_voice: "a tanár hangja",
 };
 // a szerveroldali tartalek modell (ha a fo modell elutasitana) csak ezeknel a Claude modelleknel ervenyes
 const SUPPORTS_FALLBACK = /^claude-(opus-5|sonnet-5-5|fable-5)/.test(MODEL);
@@ -1139,14 +1139,116 @@ async function OpenCall(admin: any, uid: string, mode: string, x: Lim): Promise<
         closed = true;
         const used = M.in + M.out > 0, [pin, pout] = Prices();
         if (error) { if (used) await Usage(admin, uid, mode, M); return; }
-        await admin.rpc("ai_usage_end", { p_user: uid, p_day: day, p_mode: mode, p_in: M.in, p_out: M.out, p_cost: (M.in * pin + M.out * pout) / 1e6, p_refund: !used });
+        await admin.rpc("ai_usage_end", { p_user: uid, p_day: day, p_mode: mode, p_in: M.in, p_out: M.out, p_cost: M.cost ?? (M.in * pin + M.out * pout) / 1e6, p_refund: !used });
     };
     return { M, stop: data ? StopText(x, mode, data) : "", close };
 }
+
+// ---------- a tanar hangja: a „Kerdezek” valaszat fel is olvassa ----------
+const TTS_MODEL = Deno.env.get("AI_TTS_MODEL") || "gemini-3.8-flash-tts";
+const TTS_VOICES = ["Charon", "Iapetus", "Orus", "Achird", "Sadaltager"];      // ferfihangok, ugyanez a lista: js/views/teacherquestions.js
+const TTS_STYLE = "Kedves, nyugodt férfi tanár, aki egy diáknak magyaráz: természetes, élő beszéd, tiszta magyar kiejtés, nem túl gyors. Az angol szavakat és mondatokat brit angol kiejtéssel mondja.";
+const TTS_SAMPLE = "Nézzük meg együtt! Azért kell ide a have, mert az eredmény most is megvan. I have cooked dinner. Megfőztem a vacsorát, tehát kész van.";
+// Gemini TTS ara (USD / 1M token): 2026 vegeig 0,50 / 9, 2027-tol 1 / 18; egy masodperc hang kb. 25 token
+const TtsCost = (i: number, o: number) => (new Date() < new Date("2027-01-01") ? i * 0.5 + o * 9 : i + o * 18) / 1e6;
+
+// a 16 bites hangbol fele akkora WAV-ot keszit (mu-law), amit minden bongeszo lejatszik; mp3-hoz itt keves a szamitasi ido
+export function SmallWav(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
+    const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), tag = (at: number) => String.fromCharCode(...bytes.subarray(at, at + 4));
+    let from = 0, to = bytes.length, rate = 24000;
+    if (tag(0) === "RIFF") {
+        let at = 12;
+        while (at + 8 <= bytes.length && tag(at) !== "data") {
+            if (tag(at) === "fmt ") rate = v.getUint32(at + 12, true);
+            const size = v.getUint32(at + 4, true);
+            at += 8 + size + (size & 1);
+        }
+        from = Math.min(at + 8, bytes.length);
+        to = Math.min(bytes.length, from + (at + 8 <= bytes.length ? v.getUint32(at + 4, true) : 0));
+    }
+    const n = (to - from) >> 1, out = new Uint8Array(58 + n + (n & 1)), o = new DataView(out.buffer);
+    const Tag = (at: number, t: string) => { for (let k = 0; k < 4; k++) out[at + k] = t.charCodeAt(k); };
+    Tag(0, "RIFF"); o.setUint32(4, out.length - 8, true); Tag(8, "WAVE");
+    Tag(12, "fmt "); o.setUint32(16, 18, true); o.setUint16(20, 7, true); o.setUint16(22, 1, true); o.setUint32(24, rate, true); o.setUint32(28, rate, true); o.setUint16(32, 1, true); o.setUint16(34, 8, true); o.setUint16(36, 0, true);
+    Tag(38, "fact"); o.setUint32(42, 4, true); o.setUint32(46, n, true);
+    Tag(50, "data"); o.setUint32(54, n, true);
+    for (let k = 0; k < n; k++) {
+        let x = v.getInt16(from + 2 * k, true);
+        const sign = x < 0 ? 0x80 : 0;
+        x = Math.min(32635, Math.abs(x)) + 132;
+        const exp = 31 - Math.clz32(x) - 7;
+        out[58 + k] = ~(sign | (exp << 4) | ((x >> (exp + 3)) & 15));
+    }
+    return out;
+}
+async function Say(M: Meter, text: string, voice: string): Promise<Uint8Array<ArrayBuffer>> {
+    for (let turn = 0; ; turn++) {
+        try {
+            const res = await gemini!.models.generateContent({
+                model: TTS_MODEL,
+                contents: [{ role: "user", parts: [{ text, speechMetadata: { style: TTS_STYLE } }] }],
+                config: { responseModalities: [Modality.AUDIO], speechConfig: { voiceConfig: { voice } } },
+            });
+            const used: Meter = { in: 0, out: 0 };
+            Count(used, res.usageMetadata);
+            M.in += used.in; M.out += used.out; M.cost = (M.cost || 0) + TtsCost(used.in, used.out);
+            const data = res.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData?.data;
+            if (!data) throw new Error("A hang most nem készült el, próbáld újra.");
+            return SmallWav(Uint8Array.from(atob(data), (c) => c.charCodeAt(0)));
+        } catch (e) {
+            // deno-lint-ignore no-explicit-any
+            if (turn || ((e as any)?.status || 500) < 500) throw e;      // a szolgaltato atmeneti hibajanal egyszer ujraprobaljuk
+        }
+    }
+}
+const Base64 = (bytes: Uint8Array) => { let t = ""; for (let k = 0; k < bytes.length; k += 32768) t += String.fromCharCode(...bytes.subarray(k, k + 32768)); return btoa(t); };
+// body.id: melyik valasz; csak az kerheti, aki megkapta. A kesz hang a „tanar” tarolobol jon, uj AI-hivas nelkul.
+// body.sample: hangminta az adminnak. Valasz: { url } vagy { audio } (base64: a szemelyes valasz hangjat nem taroljuk).
+// deno-lint-ignore no-explicit-any
+async function TeacherVoice(admin: any, uid: string, X: Lim, body: Record<string, any>): Promise<Response> {
+    const Voice = (v: unknown) => (TTS_VOICES.includes(String(v)) ? String(v) : ""), chosen = Voice(X.app.teacher_voice) || TTS_VOICES[0];
+    if (!gemini) return Json({ error: "A tanár hangja most nem érhető el." }, 400);
+    const sample = X.role === "admin" && !!body.sample, id = String(body.id || "");
+    // deno-lint-ignore no-explicit-any
+    let row: any = null;
+    if (!sample) {
+        if (!/^[0-9a-f-]{36}$/.test(id)) return Json({ error: "Nincs ilyen válasz." }, 404);
+        const [{ data: mine }, { data, error }] = await Promise.all([
+            admin.from("teacher_asks").select("answer_id").eq("answer_id", id).eq("user_id", uid).maybeSingle(),
+            admin.from("teacher_answers").select("answer, example, example_hu, owner, voice").eq("id", id).maybeSingle(),
+        ]);
+        if (error) { console.error("teacher_voice (tanari-kerdesek.sql?)", error.message); return Json({ error: "A tanár hangja még nincs bekapcsolva." }, 500); }
+        if (!mine || !data) return Json({ error: "Nincs ilyen válasz." }, 404);
+        row = data;
+        if (row.voice) return Json({ url: admin.storage.from("tanar").getPublicUrl(row.voice).data.publicUrl });
+    }
+    const stop = LimitStop(X, "teacher_voice");
+    if (stop) return Json({ error: stop, code: "limit" }, 429);
+    const { M, stop: full, close } = await OpenCall(admin, uid, "teacher_voice", X);
+    if (full) return Json({ error: full, code: "limit" }, 429);
+    try {
+        const text = sample ? TTS_SAMPLE : [row.answer, row.example, row.example_hu].filter(Boolean).join("\n").slice(0, 2000);
+        const wav = await Say(M, text, (sample && Voice(body.voice)) || chosen);
+        if (sample || row.owner) return Json({ audio: Base64(wav) });
+        const path = `${id}-${crypto.randomUUID().slice(0, 8)}.wav`;
+        const { error } = await admin.storage.from("tanar").upload(path, wav, { contentType: "audio/wav", cacheControl: "31536000" });
+        if (error) { console.error("teacher_voice upload", error.message); return Json({ audio: Base64(wav) }); }
+        // ha kozben az admin atirta a valaszt, ez a hang mar nem ahhoz tartozik
+        await admin.from("teacher_answers").update({ voice: path }).eq("id", id).eq("answer", row.answer);
+        return Json({ url: admin.storage.from("tanar").getPublicUrl(path).data.publicUrl });
+    } catch (e) {
+        console.error(e);
+        const { code, msg } = AiErr(e);
+        return Json({ error: msg, code }, 500);
+    } finally {
+        await close().catch((e) => console.error("close", e));
+    }
+}
+
 // deno-lint-ignore no-explicit-any
 async function Usage(admin: any, uid: string, mode: string, M: Meter) {
     const [pin, pout] = Prices();
-    await admin.rpc("ai_usage_add", { p_user: uid, p_mode: mode, p_in: M.in, p_out: M.out, p_cost: (M.in * pin + M.out * pout) / 1e6 });
+    await admin.rpc("ai_usage_add", { p_user: uid, p_mode: mode, p_in: M.in, p_out: M.out, p_cost: M.cost ?? (M.in * pin + M.out * pout) / 1e6 });
 }
 
 // AI-hiba -> magyar ok, kod, es hogy erdemes-e magatol ujraprobalni
@@ -1341,6 +1443,8 @@ async function Handle(req: Request): Promise<Response> {
     const uid = u.user.id;
     const today = new Date().toISOString().slice(0, 10);
     const X = await Limits(admin, uid);
+
+    if (mode === "teacher_voice") return await TeacherVoice(admin, uid, X, body);
 
     // konyviras inditasa / folytatasa a szerveren: azonnal valaszol egy munka-azonositoval, a tobbi a hatterben megy
     if (mode === "book_start") {

@@ -58,6 +58,7 @@ export const WRONG = {
     'must-will': ['will + *have to*', 'A {will} után szótári alak kell, a {must} szónak viszont olyan nincs. Ezért a párja jön: {will have to.}'],
     // osszekeverheto parok
     tof: ['give, send + *to*', 'Kinek adom oda, hova kerül? Ez irány, ezért {to} kell. A {for} azt jelenti, hogy valakinek a kedvéért csinálom.'],
+    verbp: ['listen *to*, depend *on*', 'Ennek az igének saját kis szava van, és az nem a magyar rag fordítása. Tanuld egyben: {listen to, look at, wait for, depend on.}'],
     tofv: ['*to* + help', 'Azt mondom meg, mit akarok csinálni, ezért {to} és szótári alak kell. A {for} után dolog áll: {for bread,} kenyérért.'],
     prepo: ['*in* May, *on* Monday, *at* six', 'Az idő mérete dönt. A hónapban és az évben benne vagyunk: {in.} A nap: {on.} Az óra egyetlen pont: {at.} Hogy miért pont ezek, az megszokás, de a méret mindig segít.'],
     prepl: ['*in* Budapest', 'Benne vagyok, körülvesz: {in.} A {on} azt jelenti, hogy valaminek a tetején, a felületén van.'],

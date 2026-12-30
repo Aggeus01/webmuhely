@@ -29,6 +29,7 @@ const CARE = {
     'state-pres': ['have *known* for years', 'Vigyázz, akkor sincs -ing, ha régóta tart! {I have known Anna for years.} Évek óta ismerem Annát.'],
     'must-past': ['had to: kellett, should have: *kellett volna*', 'Vigyázz, a kettő nem ugyanaz! {I had to cook.} Főznöm kellett, és főztem is. {I should have cooked.} Főznöm kellett volna, de nem tettem.'],
     // osszekeverheto parok
+    verbp: ['What … *to?*', 'Vigyázz, a kis szó a kérdésből sem tűnhet el, csak a végére kerül: {What are you listening to?} Mit hallgatsz? Fordítva is lehet hibázni: {We discussed the plan.} Megbeszéltük a tervet. Itt viszont nem kell semmi az ige után.'],
     tof: ['explain it *to me*', 'Vigyázz, néhány ige után nem maradhat el a {to!} {Explain it to me.} Magyarázd el nekem! Ugyanígy: {Say it to me.} Mondd nekem!'],
     prepo: ['*last* Monday, *next* week', 'Vigyázz, {last, next, this} és {every} elé nem kell semmi! {I met her last Monday.} Múlt hétfőn találkoztam vele.'],
     prepl: ['*at* home, *at* work', 'Vigyázz, van pár szó, amely mindig ezzel jár: {at home, at work, at school.} Itthon, munkában, iskolában. Ezeket egyben tanuld meg.'],

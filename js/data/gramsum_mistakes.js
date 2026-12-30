@@ -4,6 +4,7 @@ import { verbForms } from './equation.js';
 import { SIGNS } from './gramsum_signs.js';
 import { SWAPPED } from './gramsum_order.js';
 import { FUTURE_MISTAKES } from './gramsum_future.js';
+import { BASIC_MISTAKES } from './gramsum_basics.js';
 import { BARE_MISTAKES } from './gramsum_bare.js';
 import { SPAN_MISTAKES } from './gramsum_span.js';
 import { withNotes } from './gramsum_notes.js';
@@ -50,6 +51,7 @@ export const MISTAKES = {
     ...SPAN_MISTAKES,
     ...FUTURE_MISTAKES,
     ...BARE_MISTAKES,
+    ...BASIC_MISTAKES,
     // Keveres: mas szerkezetet valasztott; elobb az, hogy a valasztott mikor kellene, aztan, hogy ide mi kell es miert
     ...Object.fromEntries(KIND_IDS.flatMap(good => KIND_IDS.filter(k => k !== good).map(chosen => [kindMistake(good, chosen),
         [KINDS[good].board, `${The(KINDS[chosen].name)} akkor kellene, ${KINDS[chosen].when}. Ide más kell: ${KINDS[good].name}. ${KINDS[good].rule}`]]))),

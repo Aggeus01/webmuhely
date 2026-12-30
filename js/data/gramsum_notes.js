@@ -11,7 +11,7 @@ export function withNotes(text, onBoard = '', phrases = false) {
     // az egyes szavak egy sorba gyulnek, a mondatok es a parok kulon sort kapnak
     return text.replace(/\{([^}]*)\}/g, (whole, en, at) => {
         const between = text.slice(end, at), swapped = end && /^ helyett $/.test(between), next = text.slice(at + whole.length);
-        const newSentence = /[.!?:] /.test(between) || /[.!?]\}$/.test(text.slice(0, end));
+        const newSentence = /[.!?:] /.test(between) || /[.!?:]\}$/.test(text.slice(0, end));
         end = at + whole.length;
         const pair = next.match(/^ helyett \{([^}]*)\}/), single = !/ /.test(en) && !pair;
         if (pair && there.includes(Bare(`${en} ${pair[1]}`))) { pairShown = true; return whole; }     // a csere mar ott all a tablan
