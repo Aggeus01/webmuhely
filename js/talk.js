@@ -367,9 +367,11 @@ async function ReadTime(seg, on) {
 // Kepernyonkenti lecke hangja: a magyarazat from..to sorait mondja el a tanar. Hang nelkul csak felirja a tablara a lenyeget.
 // caption(szoveg): a most mondott mondat (ures, ha vege)
 // silent: ahol nincs felvetel vagy AI-hang, ott a bongeszo hangja helyett csendben, olvasasi tempoban megy tovabb
-// english: { of(magyar mondat) -> angol parja, '' ha angolul kimarad, undefined ha meg nincs; on(): angolul beszeljen-e }; hang: audio/lecke/en-<lepes>. caption(szoveg, magyar): angolnal a magyar mondat is
+// english: { of(magyar mondat) -> angol parja, '' ha angolul kimarad, undefined ha meg nincs; on(): angolul beszeljen-e, ready(): betoltotte-e a szoveget }; hang: audio/lecke/en-<lepes>. caption(szoveg, magyar): angolnal a magyar mondat is
 export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, note = null, silent = false, english = null } = {}) {
-    const segs = Parse(lines), InEnglish = (s) => (english?.on() ? english.of(spoken(s)) : undefined);
+    // egy mondat angolul; amihez meg nincs angol hang, az magyarul hangzik el
+    const EnglishOf = (s) => { const en = english?.of(spoken(s)); return en && !aiEn.has(segKey({ text: en })) ? undefined : en; };
+    const segs = Parse(lines), InEnglish = (s) => (english?.on() ? EnglishOf(s) : undefined);
     let again = false, talking = false, aiEn = new Map(), held = null, release = null;
     let token = 0, recs = new Map(), ai = new Map();
     const rate = () => Number(localStorage.getItem('lp_talk_rate')) || 1;
@@ -390,8 +392,9 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
     };
     return {
         stop: Stop,
+        ready,
         // van-e angolul is az egesz sor
-        hasEnglish: (line) => !!english && segs.filter(s => s.line === line).every(s => english.of(spoken(s)) !== undefined),
+        hasEnglish: (line) => !!english && segs.filter(s => s.line === line).every(s => EnglishOf(s) !== undefined),
         // nyelvvaltas kozben: ugyanazt a mondatot mondja el a masik nyelven, es onnan megy tovabb
         switchLanguage() { if (talking) { again = true; eng.Cut(); } },
         // egy sor angol mondatai
@@ -419,7 +422,7 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
             tch.freeze(false); tch.enter();
             if (extra) { tch.clear(); extra.forEach(t => eng.Draw({ lang: 'board', text: t })); }
             if (!voice) { part.forEach(s => s.parts.forEach(eng.Draw)); return; }
-            await Promise.all([silent ? null : eng.Voices(), ready]);
+            await Promise.all([silent ? null : eng.Voices(), ready, english?.ready()]);
             for (const s of part) {
                 if (held) await held;
                 if (my !== token) return;

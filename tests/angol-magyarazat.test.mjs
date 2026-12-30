@@ -1,29 +1,38 @@
-// A tanar angol magyarazata (js/data/gramsum_english.js): minden angol mondatnak megvan a magyar parja, es ami elkezdodott, az vegig megvan angolul.
+// A tanar angol magyarazata (js/data/gramsum_english/): minden mondatnak megvan az angol parja, es a parok nem maradnak el a magyar szovegtol.
 import './browser.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { Parse, spoken } from '../js/talkparse.js';
 
 const { TABLES, talkLine, walkOf } = await import('../js/data/gramsum.js');
 const { COACH_LINES } = await import('../js/data/gramsum_practice.js');
-const { ENGLISH_KEYS, ENGLISH_WORDS, englishOf } = await import('../js/data/gramsum_english.js');
+const { englishOf, englishWords, loadEnglish } = await import('../js/data/gramsum_english/index.js');
 
-const DONE = ['simple-pres', 'simple-past', 'simple-will'];     // amit a tanar mar angolul is elmond
-const cells = TABLES.flatMap(walkOf), Sentences = (line) => Parse([line]).map(spoken);
+const Sentences = (line) => Parse([line]).map(spoken);
 
-test('a kész részek minden mondata megvan angolul, a kis és a nagy táblánál is', () => {
-    for (const key of DONE) for (const big of [true, false])
-        for (const hu of Sentences(talkLine(cells.find(c => c.key === key), big))) assert.notEqual(englishOf(hu), undefined, `${key}: nincs angol párja: ${hu}`);
+test('minden mondat megvan angolul, a kis és a nagy táblánál és a megállóknál is', async () => {
+    for (const tab of TABLES) {
+        await loadEnglish(tab.id);
+        for (const cell of walkOf(tab)) for (const big of [true, false])
+            for (const hu of Sentences(talkLine(cell, big))) assert.notEqual(englishOf(hu), undefined, `${cell.key}: nincs angol párja: ${hu}`);
+    }
+    await loadEnglish('megallo');
+    for (const hu of COACH_LINES.flatMap(Sentences)) assert.notEqual(englishOf(hu), undefined, `megálló: nincs angol párja: ${hu}`);
 });
 
-test('nincs olyan angol mondat, aminek a magyar párja már megváltozott', () => {
-    const said = new Set([...cells.map(c => talkLine(c)), ...COACH_LINES].flatMap(Sentences));
-    for (const hu of ENGLISH_KEYS) assert.ok(said.has(hu), `ezt a magyar mondatot már nem mondja a tanár: ${hu}`);
+test('nincs olyan angol mondat, aminek a magyar párja már megváltozott', async () => {
+    const said = new Set([...TABLES.flatMap(walkOf).flatMap(c => [talkLine(c), talkLine(c, true)]), ...COACH_LINES].flatMap(Sentences));
+    const folder = new URL('../js/data/gramsum_english/', import.meta.url);
+    for (const file of readdirSync(folder).filter(f => f !== 'index.js')) {
+        for (const hu of Object.keys((await import(new URL(file, folder))).TEXT)) assert.ok(said.has(hu), `${file}: ezt a magyar mondatot már nem mondja a tanár: ${hu}`);
+    }
 });
 
-test('a megtanulandó szavak benne vannak az angol szövegben', () => {
-    for (const [key, words] of Object.entries(ENGLISH_WORDS)) {
-        const text = Sentences(talkLine(cells.find(c => c.key === key))).map(englishOf).join(' ');
-        for (const word of Object.keys(words)) assert.match(text, new RegExp(`\\b${word}`, 'i'), `${key}: ${word}`);
+test('minden nyelvtanhoz van megtanulható szó, és mind benne van az angol szövegben', async () => {
+    for (const cell of TABLES.flatMap(walkOf)) {
+        const words = Object.keys(englishWords(cell.key)), text = [talkLine(cell), talkLine(cell, true)].flatMap(Sentences).map(englishOf).join(' ');
+        assert.ok(words.length >= 2, `${cell.key}: nincs szó`);
+        for (const word of words) assert.match(text, new RegExp(`\\b${word}`, 'i'), `${cell.key}: ${word}`);
     }
 });

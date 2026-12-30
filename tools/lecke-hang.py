@@ -35,7 +35,8 @@ for (const tb of g.TABLES) { const w = g.walkOf(tb); all['sum-' + tb.id] = [...w
 all['sum-megallo'] = (await import(R + 'data/gramsum_practice.js')).COACH_LINES;  // amit a tanar gyakorlaskor mond
 Object.assign(all, (await import(R + 'data/letterkit/talk.js')).LETTER_TALKS());  // leveliras: level-miert, level-<fajta>
 all['level-gyakorlas'] = (await import(R + 'data/letterkit/practice_voice.js')).PRACTICE_LINES();  // amit a tanar gyakorlas kozben mond
-const e = await import(R + 'data/gramsum_english.js'), out = {};
+const e = await import(R + 'data/gramsum_english/index.js'), out = {};
+await e.loadEnglish(...e.ENGLISH_PARTS);
 // a tanar angolul: ugyanazok a mondatok az angol parjukkal, kulon mappaban (en-<lepes>)
 for (const [id, lines] of Object.entries(all)) {
     const said = [...new Set(p.Parse(lines).map(s => e.englishOf(p.spoken(s))).filter(Boolean))];

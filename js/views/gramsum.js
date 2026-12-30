@@ -13,7 +13,7 @@ import { stepById } from '../data/course.js';
 import { eqById, AXES } from '../data/equation.js';
 import { TOPIC_NAME } from '../data/gramgen.js';
 import { TABLES, VERBS_PAGE, walkOf, talkLine, sentence } from '../data/gramsum.js';
-import { ENGLISH_WORDS, englishOf } from '../data/gramsum_english.js';
+import { englishOf, englishWords, loadEnglish } from '../data/gramsum_english/index.js';
 import { showWordPop } from '../wordpop.js';
 import { teachesInEnglish } from '../teachlang.js';
 import { COACH_LINES, anotherPick, partsOf } from '../data/gramsum_practice.js';
@@ -65,13 +65,14 @@ export function viewGramsum(main, key) {
     const cap = $('.gs-cap'), Subtitles = () => localStorage.getItem('lp_teacher_subs') !== '0';
     // az angol szovegben a megtanulando szavak ki vannak emelve
     const Learnable = (text, words) => Object.keys(words).reduce((html, w) => html.replace(new RegExp(`\\b${w}\\w*`, 'i'), '<b>$&</b>'), esc(text));
-    const WordsHere = () => ENGLISH_WORDS[walk[i].key] || {};
+    const WordsHere = () => englishWords(walk[i].key);
     // hu: angol mondatnal a magyar jelentese
     const Caption = (text, hu = '') => {
         cap.innerHTML = hu ? `<span lang="en" data-en="${esc(text)}">${Learnable(text, WordsHere())}</span>${Subtitles() ? `<small>${esc(hu)}</small>` : ''}` : esc(text || Opening(walk[i].cell.swap.replace(/[{}]/g, '')));
     };
     // a nyelvet a fejlec kapcsoloja adja (js/teachlang.js); ahol meg nincs angol szoveg, ott magyarul beszel
-    const ENGLISH = { on: teachesInEnglish, of: englishOf };
+    const ENGLISH = { on: teachesInEnglish, of: englishOf, ready: () => English() };
+    const English = async () => { const t = tb; if (teachesInEnglish()) await Promise.all([loadEnglish(t.id, 'megallo'), speaker.ready, coach.ready]).catch(() => {}); if (t === tb) Language(); };
     // angolul: magyar felirat ki-be, a megtanulando szavak, es az egesz angol szoveg, amelybol barmelyik szo kiveheto (js/wordpop.js)
     const Language = () => {
         const on = teachesInEnglish(), ready = on && speaker.hasEnglish(i);
@@ -136,7 +137,7 @@ export function viewGramsum(main, key) {
         $('.gs-t').innerHTML = `<h3>${esc(capitalize(c.name[0]))}</h3><p class="en" lang="en">${esc(englishLabel(walk[i]))}</p>
             ${choiceHtml(walk[i], Rich, tb.id === 'ido' ? dialsHtml(tb, walk[i].key) : '', SIGNS[walk[i].key], DERIVE[walk[i].key])}${i || tb !== TABLES[0] || !wordsHtml ? '' : `<p class="gs-words">A szavakat közben is tanuld! ${wordsHtml}</p>`}`;
         $('.gs-x').innerHTML = testHtml(quiz = firstQuiz(walk[i], i)) + Links(c);
-        Table(); Controls(); Language();
+        Table(); Controls(); English();
         const pressed = $('.gs-tb [data-key][aria-pressed="true"]'), column = $('.gs-tb');
         if (column.scrollHeight > column.clientHeight) column.scrollTop = pressed.offsetTop - column.clientHeight / 2;
         setAiContext(`Nyelvtan röviden: ${c.name.join(', ')}`, talkLine(walk[i]).replace(/\[\[[^\]]*\]\]/g, '').replace(/[{}]/g, ''));
@@ -263,7 +264,7 @@ export function viewGramsum(main, key) {
     });
     main.querySelector('.gs').addEventListener('change', (e) => { if (e.target.matches('[data-subs]')) localStorage.setItem('lp_teacher_subs', e.target.checked ? '1' : '0'); });
     // a kezdo menet kozben oda-vissza valtogat: a tanar ugyanazt a mondatot mondja el a masik nyelven, es onnan folytatja
-    const Switch = () => { Language(); speaker.switchLanguage(); coach.switchLanguage(); };
+    const Switch = async () => { await English(); speaker.switchLanguage(); coach.switchLanguage(); };
     // amig a diak egy szot nez a szokartyan, a tanar megvarja, utana ugyanazt a mondatot mondja ujra
     const Wait = (e) => { speaker.hold(e.detail.open); coach.hold(e.detail.open); };
     const LISTEN = { 'lp:teachlang': Switch, 'lp:wordpop': Wait };
