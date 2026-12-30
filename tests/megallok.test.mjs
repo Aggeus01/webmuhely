@@ -28,7 +28,7 @@ test('minden feladatnak egyetlen jó megoldása van, és kirakható', () => {
 });
 
 test('a 12 igeidő magyar mondatából kiderül, melyik igeidő kell', () => {
-    const tb = TABLES[0], walk = walkOf(tb), keyOfAsk = new Map(), tests = walk.map(w => w.cell.test[0]);
+    const tb = TABLES.find(t => t.id === 'ido'), walk = walkOf(tb), keyOfAsk = new Map(), tests = walk.map(w => w.cell.test[0]);
     for (const { from, to } of partsOf(tb, walk)) for (let k = 0; k < 200; k++) for (const t of tasksOf(tb, walk.slice(from, to + 1))) {
         if (tests.includes(t.ask) || /^(three|when-|span-|future-|base-)/.test(t.mistake(t.kind === 'pick' ? 0 : [...t.words].reverse()))) continue;   // kezzel irt mondat, nem a keretbol keszul
         assert.equal(keyOfAsk.get(t.ask) || t.key, t.key, t.ask);
@@ -68,9 +68,9 @@ test('minden hivatkozott cella létezik', () => {
     for (const { key, cell } of cells) assert.ok(!cell.no[0] || cells.some(c => c.key === cell.no[0]), key);
 });
 
-test('a nagy tábla minden gyakorlót elmagyaráz, kivéve két alapleckét', () => {
+test('a nagy tábla minden gyakorlót elmagyaráz, kivéve egy alapleckét', () => {
     const missing = STEPS.filter(s => !boardKeyOf(s.id)).map(s => s.id);
-    assert.deepEqual(missing, ['be', 'havegot']);
+    assert.deepEqual(missing, ['havegot']);
 });
 
 test('a tanár minden szerkezetnél kimondja az angol nevét', async () => {
