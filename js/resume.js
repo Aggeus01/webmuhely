@@ -60,18 +60,35 @@ const RECENT_DAYS = 14;
 // a js/sync.js hívja, ha a diák tényleg elidőzött a képernyőn
 export function rememberScreen(place) { writeJson(RecentKey(), { ...readJson(RecentKey()), [PartOf(place.h)]: place }); }
 
-// a félbehagyott részek, a legutóbbi elöl; elsewhere: másik készüléken járt ott
-export function recentScreens(max = 3) {
+// a játék nem szoríthatja ki a tanulást: csak a félbehagyott tananyag után jön
+const GAMES = ['escape', 'blocks', 'letters', 'reels'];
+
+// ami még a részenkénti lista előtt maradt félbe: a nyelvtan és a levélírás a saját mentett haladásából derül ki
+function OlderScreens() {
+    const id = store.currentUser().id, sum = Load().sum;
+    const steps = Object.entries(readJson('lp_course_v1_' + id)?.steps || {});
+    const lesson = steps.findLast(([, s]) => !s.done && !s.test && (s.ls || Object.keys(s.st || {}).length))?.[0];
+    const letters = Object.entries(readJson('lp_letterkit_' + id) || {}).filter(([, n]) => n).map(([k]) => k);
+    const walk = letters.map(k => /^(?:done:|talk:level-)(\w+)/.exec(k)?.[1]).findLast(w => w && !['dontes', 'miert'].includes(w));
+    return {
+        ...(sum && { summary: { h: '#/summary', t: '', at: sum.at } }),
+        ...(lesson && { course: { h: '#/course/' + lesson, t: '', at: 0 } }),
+        ...(letters.length && { letterkit: { h: '#/letterkit' + (walk ? '/' + walk : ''), t: '', at: 0 } }),
+    };
+}
+
+// a félbehagyott részek: elöl a tananyag, azon belül a legutóbbi; elsewhere: másik készüléken járt ott
+export function recentScreens(max = 4) {
     if (!store.currentUser()) return [];
-    const here = readJson('lp_sync')?.dev;
-    return Object.values(readJson(RecentKey()) || {})
-        .filter(p => /^#\//.test(p.h) && Date.now() - p.at < RECENT_DAYS * 864e5)
-        .sort((a, b) => b.at - a.at).slice(0, max)
+    const here = readJson('lp_sync')?.dev, IsGame = (p) => GAMES.includes(PartOf(p.h));
+    return Object.values({ ...OlderScreens(), ...readJson(RecentKey()) })
+        .filter(p => p.h && (!p.at || Date.now() - p.at < RECENT_DAYS * 864e5))
+        .sort((a, b) => IsGame(a) - IsGame(b) || b.at - a.at).slice(0, max)
         .map(p => ({ ...p, elsewhere: !!here && !!p.dev && p.dev !== here }));
 }
-// végzett vele, vagy nem kéri: ne ajánljuk fel újra
+// végzett vele, vagy nem kéri: ne ajánljuk fel, amíg újra meg nem nyitja (az üres bejegyzés miatt a régi haladásból sem jön vissza)
 export function forgetScreen(h) {
     const all = readJson(RecentKey()) || {};
-    delete all[PartOf(h)];
+    all[PartOf(h)] = { at: Date.now() };
     writeJson(RecentKey(), all);
 }

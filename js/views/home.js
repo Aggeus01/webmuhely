@@ -101,9 +101,9 @@ function GamesHtml(user, app, mine) {
         <div id="lp_cup_home"></div></section>`;
 }
 
-// a felbehagyott reszek, legfeljebb harom: a nyelvtant es a levelirast is onnan folytathatja, ahol abbahagyta
+// a felbehagyott reszek, legfeljebb negy: a nyelvtant es a levelirast is onnan folytathatja, ahol abbahagyta
 function resumeCardHtml(on) {
-    const places = recentScreens(8).map(p => ({ ...p, part: featureOfPath(p.h.slice(1)) })).filter(p => !p.part || on(p.part.id)).slice(0, 3);
+    const places = recentScreens(12).map(p => ({ ...p, part: featureOfPath(p.h.slice(1)) })).filter(p => !p.part || on(p.part.id)).slice(0, 4);
     if (!places.length) return '';
     return `<section class="lp-resume lp-resume-home"><span><b>Folytathatjuk? 😃</b><small>Onnan mész tovább, ahol abbahagytad.</small></span>
         <div>${places.map(({ h, t, part, elsewhere }) => {
