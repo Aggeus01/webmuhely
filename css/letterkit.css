@@ -97,3 +97,4 @@
 .lk-pairs .now td { background: var(--tint); } .lk-cols3 :is(th, td) { width: 33.3%; }
 .lk-sound { margin-top: 1.5rem; }
 .lk-sheet .lk-title { font-size: 1.2em; font-weight: 700; } .lk-sheet .lk-para { margin-top: 16px; } .lk-sheet .lk-head { display: block; }
+.lk-short { margin: 8px 0 0; color: var(--muted); } .lk-short span { font-weight: 700; }
