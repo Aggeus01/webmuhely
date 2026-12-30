@@ -78,8 +78,22 @@ export const START_GROUPS = [
             swap: 'Végül tegyük a kettőt egymás mellé, mert itt hibáznak a legtöbben. {Are you tired?} Fáradt vagy? {Do you sleep well?} Jól alszol?', ask: 'Van a mondatban más ige?',
             yes: ['Do you live here?', 'Itt laksz?'],
             no: ['alq', 'nem, csak azt kérdezem, hol vagy', 'Are you here?', 'Itt vagy?'],
-            why: 'Vagy az egyik, vagy a másik, a kettő együtt soha. Két kérdést tegyél fel mindig: ki az, és van-e más ige? Ebből a kettőből minden egyszerű kérdést és tagadást össze tudsz rakni. Ez volt az alapozás, jöhet a tizenkét igeidő! Ezek az alakok ott újra előjönnek majd, és lassan megszokod őket.',
+            why: 'Vagy az egyik, vagy a másik, a kettő együtt soha. Két kérdést tegyél fel mindig: ki az, és van-e más ige? Ebből a kettőből minden egyszerű kérdést és tagadást össze tudsz rakni.',
             test: ['Éhes vagy?', 'Are you hungry?', 'Do you hungry?'] }),
+    ] },
+    { name: 'Kérdőszavak, felszólítás', rows: [
+        B('alwh', 'what, who, where …', 'Do you live here?', [['Where', 'hol', 1], ['do', 'segítő'], ['you', 'te'], ['live?', 'laksz']], 'Hol laksz?', { name: ['kérdőszavak: what, who, where', 'Question words'], lesson: 'eq8', gram: '',
+            swap: 'Kérdezni már tudsz. Ha nem elég egy igen vagy egy nem, tegyél a kérdés elé egy kérdőszót! {What} mi vagy mit, {who} ki, {where} hol vagy hová, {when} mikor, {why} miért, {how} hogyan.', ask: 'Többet akarsz tudni, mint hogy igen vagy nem?',
+            yes: ['Where do you work?', 'Hol dolgozol?'],
+            no: ['aldo', 'nem, elég egy igen vagy egy nem', 'Do you work here?', 'Itt dolgozol?'],
+            why: 'Miért pont az elejére kerül? Mert így a másik rögtön tudja, mire vagy kíváncsi. Mögötte ugyanaz a kérdés marad, amit eddig tanultunk. A {how} más szavakkal is összeáll: {how much} mennyi, {how many} hány, {how old} hány éves, {how long} mennyi ideig.',
+            test: ['Miért fáradt Anna?', 'Why is Anna tired?', 'Why Anna is tired?'] }),
+        B('alimp', 'Open the door!', 'You open the door.', [['Open', 'szótári alak', 1], ['the door!', 'mit']], 'Nyisd ki az ajtót!', { name: ['felszólítás: Open the door!', 'Imperatives'], lesson: '', gram: '',
+            swap: 'Ha azt akarod, hogy a másik tegyen meg valamit, elhagyod a {you} szót, és rögtön az igével kezded. Az ige szótári alakban marad.', ask: 'Azt mondom valakinek, hogy tegyen meg valamit?',
+            yes: ['Close the window!', 'Csukd be az ablakot!'],
+            no: ['', 'nem, csak elmondom, mit csinál', 'She closes the window.', 'Becsukja az ablakot.'],
+            why: 'Miért maradhat el, hogy ki? Mert úgyis ahhoz beszélek, aki előttem áll. Ha azt akarom, hogy ne tegye meg, az ige elé {don’t} kerül: {Don’t touch it!} Ne nyúlj hozzá! A {please} szóval mindjárt kedvesebb: {Sit down, please!} Ülj le, légy szíves! Ez volt az alapozás, jöhet a tizenkét igeidő! Ezek az alakok ott újra előjönnek majd, és lassan megszokod őket.',
+            test: ['Várj meg!', 'Wait for me!', 'To wait for me!'] }),
     ] },
 ];
 
@@ -97,4 +111,6 @@ export const START_MORE = {
     aldont: [['Nem értem.', 'I don’t understand.', 'I not understand.'], ['Anna nem beszél németül.', 'Anna doesn’t speak German.', 'Anna doesn’t speaks German.'], ['Nem ismerjük őket.', 'We don’t know them.', 'We aren’t know them.'], ['A busz nem áll meg itt.', 'The bus doesn’t stop here.', 'The bus don’t stop here.'], ['A szüleim nem isznak kávét.', 'My parents don’t drink coffee.', 'My parents doesn’t drink coffee.'], ['Nem tudom.', 'I don’t know.', 'I am not know.']],
     aldid: [['Láttad ezt a filmet?', 'Did you see this film?', 'Did you saw this film?'], ['Péter tegnap nem jött.', 'Peter didn’t come yesterday.', 'Peter doesn’t come yesterday.'], ['Mit vettél?', 'What did you buy?', 'What did you bought?'], ['Nem ettünk semmit.', 'We didn’t eat anything.', 'We didn’t ate anything.'], ['Mikor ment haza Anna?', 'When did Anna go home?', 'When does Anna went home?'], ['Tetszett nekik a film?', 'Did they like the film?', 'Were they like the film?']],
     albedo: [['Itt lakik Péter?', 'Does Peter live here?', 'Is Peter live here?'], ['Orvos vagy?', 'Are you a doctor?', 'Do you a doctor?'], ['Fáradtak a gyerekek?', 'Are the children tired?', 'Do the children tired?'], ['Szeretitek a pizzát?', 'Do you like pizza?', 'Are you like pizza?'], ['Kedves a főnököd?', 'Is your boss nice?', 'Does your boss nice?'], ['Ismer téged Anna?', 'Does Anna know you?', 'Is Anna know you?']],
+    alwh: [['Mikor indul a busz?', 'When does the bus leave?', 'When the bus leaves?'], ['Hogy vannak a szüleid?', 'How are your parents?', 'How your parents are?'], ['Miért tanulsz angolul?', 'Why do you learn English?', 'Why you learn English?'], ['Ki az a nő?', 'Who is that woman?', 'What is that woman?'], ['Hány éves a kutyád?', 'How old is your dog?', 'How many years is your dog?'], ['Mit csináltál tegnap?', 'What did you do yesterday?', 'What you did yesterday?'], ['Hol vetted ezt a kabátot?', 'Where did you buy this coat?', 'When did you buy this coat?']],
+    alimp: [['Ne nyisd ki az ablakot!', 'Don’t open the window!', 'Not open the window!'], ['Légy óvatos!', 'Be careful!', 'Are careful!'], ['Fordulj balra a lámpánál!', 'Turn left at the traffic lights!', 'Turning left at the traffic lights!'], ['Ne aggódj!', 'Don’t worry!', 'No worry!'], ['Menjünk haza!', 'Let’s go home!', 'We go home!'], ['Hívj fel holnap!', 'Call me tomorrow!', 'You calling me tomorrow!'], ['Ne felejtsd itt a kulcsodat!', 'Don’t leave your key here!', 'Don’t leaves your key here!']],
 };

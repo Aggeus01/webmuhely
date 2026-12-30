@@ -247,6 +247,29 @@ export const TEXT = {
     'You don’t have to come.': 'You don’t have to come.',
     'Nem muszáj eljönnöd.': 'It means that you can come if you want, but it is not necessary.',
     'Angolul így hívják: Modal verbs of obligation.': 'The name of this group is Modal verbs of obligation.',
+    // fewl
+    'Egyetlen betű dönti el, hogy van-e belőle elég.': 'One single letter decides if you have enough of something.',
+    'I have a few friends.': 'I have a few friends.',
+    'Van néhány barátom.': 'It means that I have some friends, and I am happy about it.',
+    'I have few friends.': 'I have few friends.',
+    'Alig van barátom.': 'It means that I have almost no friends.',
+    'Van belőle, és ez elég is?': 'So ask yourself: do I have some, and is it enough?',
+    'Ha igen: I have a little time.': 'If the answer is yes, you say: I have a little time.',
+    'Van egy kis időm.': '',
+    'Ha nem, alig van: I have little time.': 'If the answer is no, and there is almost nothing, you say: I have little time.',
+    'Alig van időm.': '',
+    'Magyarul két külön szó van rá: néhány és alig.': 'In Hungarian, there are two different words for this.',
+    'Az angolban csak egy kis a a különbség.': 'In English, the only difference is a little a.',
+    'Kapaszkodó: az a annyit jelent, hogy egy, vagyis valamennyi biztosan van.': 'Here is a trick to remember it: a means one, so you certainly have something.',
+    'Ha eltűnik, szinte semmi sem marad.': 'If it disappears, almost nothing is left.',
+    'A másik kérdést már ismered: meg tudom számolni?': 'You already know the other question: can I count it?',
+    'Ha igen, few kell.': 'If I can count it, I need few.',
+    'Ha csak mérni tudom, little.': 'If I can only measure it, I need little.',
+    'Vigyázz, beszédben az alig van többnyire így hangzik: I don’t have much time.': 'Be careful: when people speak, they usually say it like this: I don’t have much time.',
+    'Nincs sok időm.': '',
+    'I don’t have many friends.': 'I don’t have many friends.',
+    'Nincs sok barátom.': '',
+    'Az a nélküli alak inkább írásba való.': 'The form without a is more common in writing.',
 };
 // a szovegbol kozben megtanulhato szavak, nyelvtanonkent
 export const WORDS = {
@@ -264,6 +287,7 @@ export const WORDS = {
     'nothe': { 'in general': 'általában', certain: 'bizonyos', disappear: 'eltűnik', 'next door': 'a szomszédban' },
     'some': { amount: 'mennyiség', offer: 'kínál', matter: 'számít', certain: 'bizonyos' },
     'muchm': { count: 'számol', measure: 'mér', trick: 'becsap', 'a lot of': 'sok' },
+    'fewl': { single: 'egyetlen', certainly: 'biztosan', 'almost nothing': 'szinte semmi', measure: 'mér' },
     'willg': { promise: 'ígéret', offer: 'felajánlás', planned: 'eltervezett' },
     'musth': { rule: 'szabály', wear: 'visel', situation: 'helyzet', necessary: 'szükséges' },
 };
