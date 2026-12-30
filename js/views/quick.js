@@ -1,4 +1,4 @@
-// 5 perces kor (#/quick, #/quick/5, #/quick/10): annak, akinek most csak par perce van. Par uj szo, egy falat nyelvtan, es minden valasz utan
+// 5 perces kor (#/quick, #/quick/5, #/quick/10): annak, akinek most csak par perce van; a 3 perces (#/quick/3) csak szo. Par uj szo, egy falat nyelvtan, es minden valasz utan
 // ott a magyarazat is. A kort a js/quickround.js allitja ossze; a teljes kepernyos keret stilusa a leckeke (.lp-ls).
 import * as store from '../store.js';
 import { esc, speak, toast, levelBadge } from '../ui.js';
@@ -8,7 +8,7 @@ import { featureOn } from '../features.js';
 import { logActivity, streakInfo, STREAK_MIN } from '../activity.js';
 import { levelProgress, progressBar } from '../placement.js';
 import { nextReview } from '../srs.js';
-import { SIZES, buildRound, previewRound, nextTopic, partDone, minutesLeft, packRound, unpackRound } from '../quickround.js';
+import { SIZES, buildRound, previewRound, nextTopic, backToTop, partDone, minutesLeft, packRound, unpackRound } from '../quickround.js';
 import { askResume, dropPlace, keepPlace, forgetScreen, savedPlace } from '../resume.js';
 import { OrderWords, EndMark, MarkForm, CheckOne } from './learn.js';
 import { cribHtml, Mark } from './lessonplay.js';
@@ -29,7 +29,8 @@ function Allowed() {
 export async function viewQuick(main, minutes) {
     const can = Allowed();
     if (!can.words && !can.grammar) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ehhez a szavak vagy a nyelvtan részre van szükség, de most egyik sincs bekapcsolva neked.</div></div>'; return; }
-    return minutes ? Play(main, Number(minutes), can) : StartPage(main, can);
+    const possible = minutes && (SIZES[minutes].parts ? true : can.words);
+    return possible ? Play(main, Number(minutes), SIZES[minutes].parts ? can : { ...can, grammar: false }) : StartPage(main, can);
 }
 
 // ---------- kezdolap: 5 vagy 10 perc ----------
@@ -39,12 +40,15 @@ async function StartPage(main, can) {
     main.innerHTML = `<div class="lp-page lp-qk">
         <h1>Mennyi időd van?</h1>
         <p class="lp-lead">Pár új szó és egy falat nyelvtan. Minden válasz után megmondjuk azt is, miért.</p>
-        <div class="lp-qk-pick"><a class="btn btn-lp" href="#/quick/5"><b>5 perc</b><small>${Contents(5, can)}</small></a>
+        <div class="lp-qk-pick">${can.words ? `<a class="btn btn-outline-secondary" href="#/quick/3"><b>3 perc</b><small>csak szavak: ${SIZES[3].fresh} új szó</small></a>` : ''}
+            <a class="btn btn-lp" href="#/quick/5"><b>5 perc</b><small>${Contents(5, can)}</small></a>
             <a class="btn btn-ink" href="#/quick/10"><b>10 perc</b><small>${Contents(10, can)}</small></a></div>
         <div class="lp-box"><h3>Ez jön most</h3><ul class="lp-qk-next">
             ${can.grammar ? `<li><i class="fa-solid fa-spell-check"></i><span><b>${esc(part.step.title)}</b> ${levelBadge(part.step.level)}<small>${PartNo(part)}</small></span></li>` : ''}
             ${can.words ? `<li><i class="fa-solid fa-shapes"></i><span><b>${topic.emoji} ${esc(topic.name)}</b><small>${due ? `új szavak, és ${due} régi vár ismétlésre` : 'új szavak'}</small></span>
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="lp_qk_topic">Másik téma</button></li>` : ''}</ul></div></div>`;
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="lp_qk_topic">Másik téma</button>
+                ${topic.id === 'top' ? '' : '<button type="button" class="btn btn-sm btn-outline-secondary" id="lp_qk_top">Gyakori szavak</button>'}</li>` : ''}</ul></div></div>`;
+    main.querySelector('#lp_qk_top')?.addEventListener('click', () => { backToTop(); StartPage(main, can); });
     main.querySelector('#lp_qk_topic')?.addEventListener('click', () => { nextTopic(); StartPage(main, can); });
 }
 // "4 részből az 1."
@@ -61,7 +65,7 @@ async function Play(main, minutes, can) {
     if (!round) try { round = await buildRound(minutes, can); } catch (e) { main.innerHTML = `<div class="lp-page"><div class="lp-tip">Most nem sikerült összeállítani a kört. ${esc(e.message)}</div></div>`; return; }
     if (location.hash !== path) return;     // kozben ellepett
     main.innerHTML = '<div class="lp-page"></div>';
-    setAiContext('5 perces kör', round.parts.map(p => p.step.title).join(', '));
+    setAiContext(`${minutes} perces kör`, round.parts.map(p => p.step.title).join(', '));
 
     const screens = round.screens;
     const Words = (list) => list.map(k => round.words[k]);

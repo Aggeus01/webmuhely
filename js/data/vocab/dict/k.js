@@ -106,6 +106,7 @@ kids|gyerekek|KIDZ\n\
 kids will be kids|a gyerek már csak ilyen|KIDZ VIL BÍ KIDZ\n\
 kill|megöl|KIL\n\
 kill time|agyonüti az időt|KIL TÁJM\n\
+killer|gyilkos|KILER\n\
 killer whale|kardszárnyú delfin|KILER VÉJL\n\
 kiln|égetőkemence|KILN\n\
 kilo|kiló|KÍLÓ\n\
@@ -135,6 +136,7 @@ kinship|rokonság, rokoni érzés|KINSIP\n\
 kiss|csók, megcsókol|KISZ\n\
 kiss a frog|békát csókol|KISZ Ö FROG\n\
 kiss and tell|kitálal (kapcsolatról)|KISZ END TEL\n\
+kit|felszerelés, készlet|KIT\n\
 kit bag|sporttáska|KIT BEG\n\
 kitchen|konyha|KICSIN\n\
 kitchen porter|konyhai kisegítő|KICSIN PORTER\n\

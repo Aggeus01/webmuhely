@@ -17,6 +17,7 @@ labyrinthine|labirintusszerű|LEBÖRINTHÁJN\n\
 lace|fűző, csipke|LÉJSZ\n\
 lace up|befűz|LÉJSZ AP\n\
 laceration|tépett seb|LESZÖRÉJSÖN\n\
+lack|hiány|LEK\n\
 lackadaisical|nemtörődöm|LEKÖDÉJZIKL\n\
 laconic|szűkszavú|LÖKONIK\n\
 lacrosse|lacrosse|LÖKROSZ\n\
@@ -50,7 +51,7 @@ lampoon|kifiguráz|LEMPÚN\n\
 lamppost|lámpaoszlop|LEMPÓSZT\n\
 lampshade|lámpaernyő|LEMPSÉJD\n\
 lance|kopja, lándzsa|LÁNSZ\n\
-land|leszáll (repülő)|LEND\n\
+land|föld, szárazföld|LEND\n\
 land on a planet|leszáll egy bolygón|LEND ON Ö PLENIT\n\
 land on its feet|talpra esik|LEND ON ITSZ FÍT\n\
 land on your feet|talpra esik|LEND ON JOR FÍT\n\
@@ -120,6 +121,7 @@ lathe|esztergagép|LÉJDZ\n\
 latin america|Latin-Amerika|LETIN ÖMERIKÖ\n\
 latitude|szélesség (földrajzi)|LETITJÚD\n\
 latte|tejeskávé (latte)|LÁTÉJ\n\
+latter|az utóbbi|LETER\n\
 latterly|újabban|LETERLI\n\
 latvia|Lettország|LETVIÖ\n\
 laugh|nevet|LÁF\n\
@@ -159,13 +161,14 @@ layover|átszállás, várakozás|LÉJÓVER\n\
 layup|ziccer (kosárlabda)|LÉJAP\n\
 laziness|lustaság|LÉJZINESZ\n\
 lazy|lusta|LÉJZI\n\
-lead|póráz (UK)|LÍD\n\
+lead|vezet|LÍD\n\
 lead by example|példát mutat|LÍD BÁJ IGZÁMPL\n\
 lead singer|énekes (frontember)|LÍD SZINGER\n\
 lead time|átfutási idő|LÍD TÁJM\n\
 lead to|vezet valamihez|LÍD TU\n\
 leader|vezető|LÍDER\n\
 leaderboard|ranglista|LÍDERBORD\n\
+leadership|vezetés, irányítás|LÍDERSIP\n\
 leading role|főszerep|LÍDING RÓL\n\
 leaf|levél (fa)|LÍF\n\
 leaf blower|lombfúvó|LÍF BLÓER\n\
@@ -232,6 +235,7 @@ leftover|maradék|LEFTÓUVER\n\
 leftovers|maradék|LEFTÓVERZ\n\
 leg|láb (comb, lábszár)|LEG\n\
 leg day|lábnap|LEG DÉJ\n\
+legacy|örökség|LEGESZI\n\
 legacy code|örökölt kód|LEGÖSZI KÓD\n\
 legal|legális, jogi|LÍGÖL\n\
 legal advice|jogi tanács|LÍGÖL ÖDVÁJSZ\n\
@@ -360,6 +364,8 @@ lie vs lay|fekszik vs fektet, letesz|LÁJ / LÉJ\n\
 lie-in|lustálkodás|LÁJ IN\n\
 lies|hazugságok|LÁJZ\n\
 lies have short legs|hazug embert hamarabb utolérik, mint a sánta kutyát|LÁJZ HEV SORT LEGZ\n\
+lieutenant|hadnagy|LEFTENENT\n\
+life|élet|LÁJF\n\
 life expectancy|várható élettartam|LÁJF IKSZPEKTENSZI\n\
 life insurance|életbiztosítás|LÁJF INSÚRÖNSZ\n\
 life jacket|mentőmellény|LÁJF DZSEKIT\n\
@@ -373,6 +379,7 @@ lifeline|segítség (vetélkedőben)|LÁJFLÁJN\n\
 lifelong learning|egész életen át tartó tanulás|LÁJFLONG LÖRNING\n\
 lifespan|élettartam|LÁJFSZPEN\n\
 lifestyle|életstílus|LÁJFSZTÁJL\n\
+lifetime|élettartam, egy élet|LÁJFTÁJM\n\
 lift|lift|LIFT\n\
 lift out of service|A lift nem működik|LIFT AUT OV SZÖRVISZ\n\
 lift weights|súlyt emel|LIFT VÉJTSZ\n\
@@ -421,6 +428,7 @@ like new|mint az új|LÁJK NJÚ\n\
 like one of the family|mintha a családhoz tartozna|LÁJK VAN OV DZSÖ FEMILI\n\
 like sardines|mint a heringek|LÁJK SZÁRDÍNZ\n\
 like watching paint dry|mint a festék száradását nézni|LÁJK VOCSING PÉJNT DRÁJ\n\
+likely|valószínű|LÁJKLI\n\
 likewise|hasonlóképpen|LÁJKVÁJZ\n\
 lilac|orgonalila|LÁJLÖK\n\
 lilo|gumimatrac|LÁJLÓ\n\
@@ -432,6 +440,7 @@ limelight|reflektorfény|LÁJMLÁJT\n\
 limerick|limerick (tréfás vers)|LIMÖRIK\n\
 limescale|vízkő|LÁJMSZKÉJL\n\
 limestone|mészkő|LÁJMSZTÓN\n\
+limit|korlátoz; határ|LIMIT\n\
 limited|korlátozott|LIMITID\n\
 limited company|korlátolt felelősségű társaság|LIMITID KAMPÖNI\n\
 limited time only|csak korlátozott ideig|LIMITID TÁJM ÓNLI\n\
@@ -532,6 +541,7 @@ living wage|megélhetést biztosító bér|LIVING VÉJDZS\n\
 lizard|gyík|LIZERD\n\
 llama|láma|LÁMÖ\n\
 lng|cseppfolyósított földgáz|EL EN DZSÍ\n\
+load|rakomány; megrak|LÓUD\n\
 load balancer|terheléselosztó|LÓD BELÖNSZER\n\
 load the dishwasher|bepakolja a mosogatógépet|LÓD DZSÖ DISVOSER\n\
 load-bearing|teherhordó|LÓD BERING\n\
@@ -567,6 +577,7 @@ local taxes|helyi adók|LÓKL TEKSZIZ\n\
 local train|személyvonat|LÓKL TRÉJN\n\
 localisation|honosítás|LÓKÖLÁJZÉJSÖN\n\
 locally sourced|helyi forrásból származó|LÓKÖLI SZORSZT\n\
+locate|megtalál, elhelyez|LÓUKÉJT\n\
 location|hely, helyszín|LÓKÉJSÖN\n\
 location services|helymeghatározás|LÓKÉJSÖN SZÖRVISZIZ\n\
 lock|zár|LOK\n\
@@ -777,6 +788,7 @@ love of my life|életem szerelme|LAV OV MÁJ LÁJF\n\
 love song|szerelmes dal|LAV SZONG\n\
 lovebirds|szerelmespár, gerlepár|LAVBÖRDZ\n\
 lovely|kedves, aranyos|LAVLI\n\
+lover|kedvelő, szerető|LAVER\n\
 lovey-dovey|turbékoló, nyálas|LAVI DAVI\n\
 low|alacsony|LÓU\n\
 low battery|alacsony töltöttség|LÓ BETÖRI\n\
@@ -808,6 +820,7 @@ loyalty card|törzsvásárlói kártya|LOJÖLTI KÁRD\n\
 loyalty programme|hűségprogram|LOJÖLTI PRÓGREM\n\
 lozenge|szopogatós tabletta|LOZINDZS\n\
 lubricant|kenőanyag|LÚBRIKÖNT\n\
+luck|szerencse|LAK\n\
 luck of the draw|szerencse dolga|LAK OV DZSÖ DRÓ\n\
 luckily|szerencsére|LAKILI\n\
 lucky|szerencsés|LAKI\n\

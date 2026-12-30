@@ -18,6 +18,7 @@ quality time|minőségi idő együtt|KVOLITI TÁJM\n\
 quandary|dilemma|KVONDÖRI\n\
 quango|félállami szerv|KVENGÓ\n\
 quantitative|mennyiségi|KVONTITÖTIV\n\
+quantity|mennyiség|KVONTITI\n\
 quantum|kvantum|KVONTÖM\n\
 quarantine|karantén|KVORÖNTÍN\n\
 quarrel|civakodás|KVORÖL\n\
@@ -85,5 +86,5 @@ quiz night|kocsmakvíz-est|KVIZ NÁJT\n\
 quiz show|kvízműsor|KVIZ SÓ\n\
 quota|kvóta|KVÓTÖ\n\
 quotation|idézet|KVÓTÉJSÖN\n\
-quote|árajánlat|KVÓT\n\
+quote|idézet; idéz|KVÓUT\n\
 quotient|hányados|KVÓSÖNT";

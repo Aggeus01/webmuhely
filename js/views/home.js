@@ -136,7 +136,7 @@ export async function viewHome(main) {
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs.</div></div>` : ''}
         ${resumeCardHtml(on)}
         <div class="lp-now-row">${nowCardHtml(ctx)}${methodOfferHtml()}</div>
-        ${on('quick') ? quickCardHtml() : ''}
+        ${on('quick') ? quickCardHtml(on('vocab')) : ''}
         ${soloHomeHtml()}
         ${GamesHtml(user, app, mine)}
         <div id="lp_remind"></div>

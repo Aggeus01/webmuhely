@@ -3,6 +3,7 @@ export const RAW = "v-neck|V-nyakú|VÍ NEK\n\
 v-shaped|V alakú|VÍ SÉJPT\n\
 vacancies|szabad szobák|VÉJKENSZIZ\n\
 vacancy|szabad szoba|VÉJKÖNSZI\n\
+vacation|nyaralás (US)|VEKÉJSÖN\n\
 vaccination|oltás|VEKSZINÉJSÖN\n\
 vaccination record|oltási igazolás|VEKSZINÉJSÖN REKORD\n\
 vaccine|oltóanyag|VEKSZÍN\n\
@@ -38,9 +39,12 @@ vanish|eltűnik|VENIS\n\
 var|videóbíró|VÍ ÉJ ÁR\n\
 variable|változó (adat)|VERIÖBL\n\
 variable rate|változó kamat|VERIÖBL RÉJT\n\
+variation|változat, eltérés|VERIÉJSÖN\n\
 variegated|tarka|VERIÖGÉJTID\n\
+variety|változatosság, sokféleség|VERÁJÖTI\n\
 various|különféle|VERIÖSZ\n\
 varnish|lakk|VÁRNIS\n\
+vary|változik, eltérő|VERI\n\
 vase|váza|VÁZ\n\
 vast|hatalmas, kiterjedt|VÁSZT\n\
 vast majority|a túlnyomó többség|VÁSZT MÖDZSORITI\n\
@@ -71,6 +75,7 @@ venezuela|Venezuela|VENÖZVÉJLÖ\n\
 venison|szarvashús|VENISZN\n\
 venom|méreg (állati)|VENÖM\n\
 venomous|mérges (állat)|VENÖMÖSZ\n\
+venture|vállalkozás (kockázatos)|VENCSER\n\
 venture capital|kockázati tőke|VENCSER KEPITL\n\
 venture to do|megkockáztat|VENCSER TU DU\n\
 venue|helyszín|VENJÚ\n\
@@ -82,6 +87,7 @@ verdict|ítélet (esküdteké)|VÖRDIKT\n\
 verification code|ellenőrző kód|VERIFIKÉJSÖN KÓD\n\
 verify|igazol, ellenőriz|VERIFÁJ\n\
 verse|versszak|VÖRSZ\n\
+version|változat|VÖRZSÖN\n\
 version control|verziókezelés|VÖRZSÖN KÖNTRÓL\n\
 versus|kontra|VÖRSZÖSZ\n\
 vertebrate|gerinces|VÖRTIBRÖT\n\
@@ -157,6 +163,9 @@ vintage shop|vintage bolt|VINTIDZS SOP\n\
 vinyl|bakelitlemez|VÁJNÖL\n\
 viola|brácsa|VIÓLÖ\n\
 violate|megsért (jogot)|VÁJÖLÉJT\n\
+violation|megsértés (szabályé)|VÁJELÉJSÖN\n\
+violence|erőszak|VÁJELENSZ\n\
+violent|erőszakos|VÁJELENT\n\
 violet|ibolya|VÁJÖLÖT\n\
 violin|hegedű|VÁJÖLIN\n\
 violinist|hegedűs|VÁJÖLINISZT\n\
@@ -166,6 +175,8 @@ viral|virális|VÁJRÖL\n\
 viral marketing|vírusmarketing|VÁJRÖL MÁRKITING\n\
 viral video|virális videó|VÁJRÖL VIDIÓ\n\
 virality|viralitás|VÁJRELITI\n\
+virgin|szűz, érintetlen|VÖRDZSIN\n\
+virtual|virtuális|VÖRCSUEL\n\
 virtual machine|virtuális gép|VÖRCSUÖL MÖSÍN\n\
 virtual reality|virtuális valóság|VÖRCSUÖL RIELITI\n\
 virtualisation|virtualizáció|VÖRCSUÖLÁJZÉJSÖN\n\
@@ -183,7 +194,9 @@ vision|jövőkép|VIZSÖN\n\
 visit|meglátogat|VIZIT\n\
 visit relatives|rokonokat látogat|VIZIT RELÖTIVZ\n\
 visiting hours|látogatási idő|VIZITING AUERZ\n\
+visitor|látogató|VIZITER\n\
 visor|plexi (sisakon)|VÁJZER\n\
+visual|vizuális, látási|VIZSUEL\n\
 visual learner|vizuális típus|VIZSUÖL LÖRNER\n\
 visualisation|vizualizáció|VIZSUÖLÁJZÉJSÖN\n\
 vital|létfontosságú|VÁJTL\n\
@@ -197,6 +210,7 @@ vivid|élénk|VIVID\n\
 vlog|videónapló|VLOG\n\
 vlogging|videóblogolás|VLOGING\n\
 vocabulary|szókincs|VÖKEBJULERI\n\
+vocal|énekhang-, hangos|VÓUKEL\n\
 vocal cords|hangszalagok|VÓKL KORDZ\n\
 vocation|hivatás|VÓKÉJSÖN\n\
 vocational|szakmai (képzés)|VÓKÉJSÖNÖL\n\

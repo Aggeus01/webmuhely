@@ -40,6 +40,7 @@ earthquake-proof|földrengésbiztos|ÖRTHKVÉJK PRÚF\n\
 earthworm|földigiliszta|ÖRTHVÖRM\n\
 earwax|fülzsír|ÍRVEKSZ\n\
 earwig|fülbemászó|ÍRVIG\n\
+ease|enyhít; könnyedség|ÍZ\n\
 easel|festőállvány|ÍZL\n\
 easier said than done|könnyebb mondani, mint megtenni|ÍZIER SZED DZSEN DAN\n\
 easily|könnyen|ÍZILI\n\
@@ -109,14 +110,19 @@ edition|kiadás|IDISÖN\n\
 editor|szerkesztő|EDITER\n\
 editor-in-chief|főszerkesztő|EDITER IN CSÍF\n\
 editorial|vezércikk|EDITÓRIÖL\n\
+educate|tanít, nevel|EDZSUKÉJT\n\
 education|tanulmányok|EDZSUKÉJSÖN\n\
+educational|oktató, oktatási|EDZSUKÉJSÖNEL\n\
 eel|angolna|ÍL\n\
 eerie|hátborzongató|ÍRI\n\
 effect|hatás|IFEKT\n\
 effect of|a hatása|IFEKT OV\n\
+effective|hatásos|IFEKTIV\n\
 effectively|hatékonyan|IFEKTIVLI\n\
 efficacy|hatásosság|EFIKÖSZI\n\
+efficiency|hatékonyság|IFISENSZI\n\
 efficient|hatékony|IFISÖNT\n\
+effort|erőfeszítés|EFERT\n\
 effortless|erőfeszítés nélküli|EFÖRTLESZ\n\
 effusive|áradozó|IFJÚSZIV\n\
 egg|tojás|EG\n\
@@ -155,18 +161,21 @@ eldest|legidősebb|ELDISZT\n\
 eldritch|hátborzongató, földöntúli|ELDRICS\n\
 elect|megválaszt|ILEKT\n\
 election|választás|ILEKSÖN\n\
+electric|elektromos|ILEKTRIK\n\
 electric bike|elektromos bicikli|ILEKTRIK BÁJK\n\
 electric car|elektromos autó|ILEKTRIK KÁR\n\
 electric charge|elektromos töltés|ILEKTRIK CSÁRDZS\n\
 electric shock|áramütés|ILEKTRIK SOK\n\
 electric toothbrush|elektromos fogkefe|ILEKTRIK TÚTHBRAS\n\
 electric vehicle|elektromos jármű|ILEKTRIK VÍIKL\n\
+electrical|villamos, elektromos|ILEKTRIKEL\n\
 electrical engineer|villamosmérnök|ILEKTRIKL ENDZSINÍR\n\
 electrician|villanyszerelő|ELEKTRISN\n\
 electricity|elektromosság, áram|ILEKTRISZITI\n\
 electricity bill|villanyszámla|ILEKTRISZITI BIL\n\
 electrolysis|elektrolízis|ILEKTROLISZISZ\n\
 electron|elektron|ILEKTRON\n\
+electronic|elektronikus|ILEKTRONIK\n\
 electronics store|műszaki áruház|ELEKTRONIKSZ SZTOR\n\
 elegant|elegáns|ELIGÖNT\n\
 elegy|elégia|ELÖDZSI\n\
@@ -180,6 +189,7 @@ elicit|kivált (választ)|ILISZIT\n\
 elicit vs illicit|kicsal vs tiltott|ILISZIT VÖRSZÖSZ ILISZIT\n\
 eligible|jogosult|ELIDZSIBL\n\
 eliminate|kiejt, kiesik|ILIMINÉJT\n\
+elite|elit|ÉJLÍT\n\
 elixir|csodaszer, elixír|ILIKSZER\n\
 elk|jávorszarvas|ELK\n\
 ellipse|ellipszis|ILIPSZ\n\
@@ -189,6 +199,8 @@ elm|szilfa|ELM\n\
 elope|megszökik (házasodni)|ILÓP\n\
 elopement|szöktetéses házasság|ILÓPMÖNT\n\
 eloquent|ékesszóló|ELÖKVÖNT\n\
+else|más, még|ELSZ\n\
+elsewhere|máshol|ELSZVER\n\
 elucidate|megvilágít, tisztáz|ILÚSZIDÉJT\n\
 elusive|nehezen elérhető|ILÚSZIV\n\
 elves|tündék, manók|ELVZ\n\
@@ -232,6 +244,7 @@ emissions target|kibocsátási cél|IMISÖNZ TÁRGIT\n\
 emoji|emoji|IMÓDZSI\n\
 emollient|bőrpuhító|IMOLIÖNT\n\
 emotion|érzelem|IMÓUSÖN\n\
+emotional|érzelmi, érzelmes|IMÓUSÖNEL\n\
 empathy|empátia|EMPÖTHI\n\
 emperor|császár|EMPERER\n\
 emphasise|hangsúlyoz|EMFÖSZÁJZ\n\
@@ -263,6 +276,7 @@ enchanted|elvarázsolt|INCSÁNTID\n\
 enchantress|varázslónő|INCSÁNTRESZ\n\
 enclose|mellékel|INKLÓZ\n\
 encore|ráadás|ONKOR\n\
+encounter|találkozás; találkozik vele|INKAUNTER\n\
 encourage|bátorít|INKARIDZS\n\
 encroach|beljebb nyomul, átlép|INKRÓCS\n\
 encrypt|titkosít|INKRIPT\n\
@@ -317,6 +331,7 @@ engine|motor|ENDZSIN\n\
 engine driver|mozdonyvezető|ENDZSIN DRÁJVER\n\
 engine light|motorhiba-jelző|ENDZSIN LÁJT\n\
 engineer|mérnök|ENDZSINÍR\n\
+engineering|mérnöki munka|ENDZSINIRING\n\
 england|Anglia|INGLEND\n\
 english|angol|INGLIS\n\
 englishman's home is his castle|az én házam, az én váram|INGLISMÖNZ HÓM IZ HIZ KÁSZL\n\
@@ -337,26 +352,34 @@ enrol|beiratkozik|INRÓUL\n\
 enrolment|beiratkozás|INRÓLMÖNT\n\
 ensemble|együttes|ONSZOMBL\n\
 ensure|biztosít|INSÚR\n\
+enter|belép|ENTER\n\
 enter your pin|üsse be a PIN-kódját|ENTER JOR PIN\n\
+enterprise|vállalkozás|ENTERPRÁJZ\n\
+entertain|szórakoztat|ENTERTÉJN\n\
 entertainment|szórakozás|ENTERTÉJNMÖNT\n\
 enthral|elbűvöl|INTHRÓL\n\
 enthralled|elragadtatott|INTHRÓLD\n\
 enthusiast|rajongó, lelkes híve|INSZJÚZIESZT\n\
 enthusiastic|lelkes|INTHJÚZIESZTIK\n\
+entire|teljes, egész|INTÁJER\n\
 entirely|teljesen|INTÁJÖRLI\n\
 entirely different|teljesen más|INTÁJERLI DIFRÖNT\n\
+entitle|feljogosít|INTÁJTL\n\
 entitled to|jogosult valamire|INTÁJTLD TU\n\
+entity|önálló egység, szervezet|ENTITI\n\
 entourage|kíséret|ONTURÁZS\n\
 entrance|Bejárat|ENTRENSZ\n\
 entrance exam|felvételi vizsga|ENTRENSZ IGZEM\n\
 entrepreneur|vállalkozó|ONTRÖPRÖNÖR\n\
 entropy|entrópia|ENTRÖPI\n\
+entry|belépés; nevezés|ENTRI\n\
 entry stamp|belépő pecsét|ENTRI SZTEMP\n\
 entry-level|kezdő szintű|ENTRI LEVL\n\
 enumerate|felsorol|INJÚMÖRÉJT\n\
 envelope|boríték|ENVÖLÓP\n\
 envious|irigy|ENVIÖSZ\n\
 environment|környezet|INVÁJRONMENT\n\
+environmental|környezeti, környezetvédelmi|INVÁJRENMENTEL\n\
 environmentalist|környezetvédő|INVÁJRÖNMENTÖLISZT\n\
 environmentally friendly|környezetbarát|INVÁJRONMENTÖLI FRENDLI\n\
 envisage|előre lát, elképzel|INVIZIDZS\n\
@@ -365,7 +388,7 @@ envoy|követ, megbízott|ENVOJ\n\
 envy|irigyel|ENVI\n\
 enzyme|enzim|ENZÁJM\n\
 ephemeral|múlékony, kérészéletű|IFEMERÖL\n\
-epic|eposz|EPIK\n\
+epic|nagyszabású; eposz|EPIK\n\
 epicentre|epicentrum|EPISZENTER\n\
 epidemic|járvány|EPIDEMIK\n\
 epidemiology|járványtan|EPIDÍMIOLÖDZSI\n\
@@ -390,6 +413,7 @@ equals|egyenlő|ÍKVELZ\n\
 equation|egyenlet|IKVÉJZSN\n\
 equator|az Egyenlítő|IKVÉJTER\n\
 equinox|napéjegyenlőség|EKVINOKSZ\n\
+equip|felszerel|IKVIP\n\
 equipment|felszerelés|IKVIPMENT\n\
 equity|saját tőke|EKVITI\n\
 equivalent|megfelelő (szó)|IKVIVÖLÖNT\n\
@@ -405,6 +429,7 @@ erosion|erózió|IRÓZSÖN\n\
 errand|elintéznivaló|ERÖND\n\
 erratic|kiszámíthatatlan|IRETIK\n\
 erroneous|téves|IRÓNIÖSZ\n\
+error|hiba|ERER\n\
 error message|hibaüzenet|ERÖ MESZIDZS\n\
 erstwhile|egykori|ÖRSZTVÁJL\n\
 erudite|művelt, tudós|ERUDÁJT\n\
@@ -429,6 +454,7 @@ essay|esszé, fogalmazás|ESZÉJ\n\
 essential|elengedhetetlen|ISZENSÖL\n\
 essentially|lényegében|ISZENSÖLI\n\
 establish|alapít, létrehoz|ISZTEBLIS\n\
+establishment|intézmény; megalapítás|ISZTEBLISMENT\n\
 estate|birtok|ISZTÉJT\n\
 estate agent|ingatlanügynök|ISZTÉJT ÉJDZSÖNT\n\
 estimate|becslés|ESZTIMÖT\n\
@@ -439,6 +465,7 @@ estrangement|elhidegülés|ISZTRÉJNDZSMÖNT\n\
 estuarine|torkolati|ESZCSUÖRÁJN\n\
 estuary|torkolat|ESZCSUÖRI\n\
 eta|várható érkezés|Í TÍ ÉJ\n\
+etc|stb.|ET SZETRE\n\
 ethical|etikus|ETHIKÖL\n\
 ethics|etika|ETHIKSZ\n\
 ethiopia|Etiópia|ÍTHIÓPIÖ\n\
@@ -469,7 +496,7 @@ evacuee|kitelepített|IVEKJUÍ\n\
 evaluate|értékel|IVELJUÉJT\n\
 evaporate|elpárolog|IVEPÖRÉJT\n\
 evaporation|párolgás|IVEPÖRÉJSÖN\n\
-even|páros|ÍVN\n\
+even|még … is; páros (szám)|ÍVEN\n\
 even if|még ha|ÍVÖN IF\n\
 even number|páros szám|ÍVÖN NAMBER\n\
 even though|habár|ÍVN DZÓ\n\
@@ -482,6 +509,7 @@ eventful|eseménydús (nem esetleges)|IVENTFUL\n\
 eventual|végső (nem: esetleges)|IVENCSUÖL\n\
 eventuality|eshetőség|IVENCSUELITI\n\
 eventually|végül (hosszú idő után)|IVENCSUÖLI\n\
+ever|valaha|EVER\n\
 ever since|azóta (is)|EVER SZINSZ\n\
 evergreen|örökzöld|EVERGRÍN\n\
 every|minden|EVRI\n\
@@ -495,8 +523,11 @@ every trick in the book|minden trükk|EVRI TRIK IN DZSÖ BUK\n\
 every vote counts|minden szavazat számít|EVRI VÓT KAUNTSZ\n\
 every week|minden héten|EVRI VÍK\n\
 everybody|mindenki|EVRIBODI\n\
+everyday|mindennapi|EVRIDÉJ\n\
 everyday vs every day|mindennapi / minden nap|EVRIDÉJ / EVRI DÉJ\n\
+everyone|mindenki|EVRIVAN\n\
 everyone knows everyone|mindenki ismer mindenkit|EVRIVAN NÓZ EVRIVAN\n\
+everything|minden|EVRITING\n\
 everything but the kitchen sink|minden, ami mozdítható|EVRITHING BAT DZSÖ KICSIN SZINK\n\
 everywhere|mindenhol|EVRIVER\n\
 evict|kilakoltat|IVIKT\n\
@@ -524,6 +555,7 @@ exam|vizsga|IGZEM\n\
 exam nerves|vizsgadrukk|IGZEM NÖRVZ\n\
 exam paper|vizsgalap|IGZEM PÉJPER\n\
 exam results|vizsgaeredmények|IGZEM RIZALTSZ\n\
+examination|vizsgálat; vizsga|IGZEMINÉJSÖN\n\
 examine|megvizsgál|IGZEMIN\n\
 example|példa|IGZÁMPL\n\
 exasperated|elkeseredett, felbosszantott|IGZÁSZPERÉJTID\n\
@@ -531,7 +563,9 @@ excavate|ásatást végez|EKSZKÖVÉJT\n\
 excavation|ásatás|EKSZKÖVÉJSÖN\n\
 exceed|meghalad|IKSZÍD\n\
 excellent|kiváló|EKSZELENT\n\
+except|kivéve|IKSZEPT\n\
 except for|kivéve|IKSZEPT FOR\n\
+exception|kivétel|IKSZEPSÖN\n\
 exceptional|kivételes|IKSZEPSÖNL\n\
 excess|önrész|IKSZESZ\n\
 excess baggage|túlsúly|EKSZESZ BEGIDZS\n\
@@ -541,6 +575,7 @@ exchange contracts|szerződést köt (UK)|IKSZCSÉJNDZS KONTREKTSZ\n\
 exchange money|pénzt vált|IKSZCSÉJNDZS MANI\n\
 exchange office|pénzváltó|IKSZCSÉJNDZS OFISZ\n\
 exchange rate|árfolyam|IKSZCSÉJNDZS RÉJT\n\
+excite|izgalomba hoz|IKSZÁJT\n\
 excited|izgatott|IKSZÁJTID\n\
 excited about|izgatott vmi miatt|IKSZÁJTID ÖBAUT\n\
 excitement|izgalom|IKSZÁJTMÖNT\n\
@@ -556,6 +591,7 @@ excuse|kifogás|IKSZKJÚSZ\n\
 excuse me|elnézést|IKSZKJÚZ MÍ\n\
 excuse note|igazolás (hiányzásról)|IKSZKJÚSZ NÓT\n\
 execute|végrehajt; kivégez|EKSZIKJÚT\n\
+execution|kivégzés; végrehajtás|EKSZIKJÚSÖN\n\
 executive|vezető (cégben)|IGZEKJUTIV\n\
 executor|végrendeleti végrehajtó|IGZEKJUTER\n\
 exegesis|szövegmagyarázat|EKSZIDZSÍSZISZ\n\
@@ -574,6 +610,7 @@ exhibit|kiállítási tárgy|IGZIBIT\n\
 exhibition|kiállítás|EKSZIBISÖN\n\
 exhibition hall|kiállítóterem|EKSZIBISÖN HÓL\n\
 exhilarated|felvillanyozott|IGZILÖRÉJTID\n\
+exist|létezik|IGZISZT\n\
 existence|létezés|IGZISZTÖNSZ\n\
 existentialism|egzisztencializmus|EGZISZTENSÖLIZM\n\
 exit|Kijárat|EKSZIT\n\
@@ -585,10 +622,12 @@ exoplanet|exobolygó|EKSZÓPLENIT\n\
 exorbitant|horribilis (ár)|IGZÓRBITÖNT\n\
 exorcism|ördögűzés|EKSZORSZIZM\n\
 expand|kitágul, bővül|IKSZPEND\n\
+expansion|bővülés, terjeszkedés|IKSZPENSÖN\n\
 expat|külföldön élő|EKSZPET\n\
 expatriate|külföldön élő (expat)|EKSZPETRIÖT\n\
 expect|elvár, számít|IKSZPEKT\n\
 expect to do|számít rá, hogy|IKSZPEKT TU DU\n\
+expectation|elvárás|EKSZPEKTÉJSÖN\n\
 expecting|babát vár|IKSZPEKTING\n\
 expectorant|köptető|IKSZPEKTÖRÖNT\n\
 expedite|meggyorsít|EKSZPIDÁJT\n\
@@ -599,6 +638,7 @@ expensive|drága|IKSZPENSZIV\n\
 experience|tapasztalat|IKSZPÍRIÖNSZ\n\
 experienced|tapasztalt|IKSZPÍRIENSZT\n\
 experiment|kísérlet|IKSZPERIMÖNT\n\
+expert|szakértő|EKSZPÖRT\n\
 expert witness|szakértő tanú|EKSZPÖRT VITNESZ\n\
 expire|lejár (érvényesség)|IKSZPÁJER\n\
 expired|lejárt|IKSZPÁJERD\n\
@@ -615,23 +655,27 @@ explosion|robbanás|IKSZPLÓZSÖN\n\
 exponential|exponenciális|EKSZPÖNENSÖL\n\
 export|exportál; kivitel|IKSZPÓRT\n\
 expose|leleplez; kitesz|IKSZPÓZ\n\
-exposure|expozíció, megvilágítás|IKSZPÓZSÖ\n\
+exposure|kitettség (hatásnak)|IKSZPÓUZSÖR\n\
 expound|kifejt|IKSZPAUND\n\
 express|kifejez|IKSZPRESZ\n\
 express train|gyorsvonat|IKSZPRESZ TRÉJN\n\
+expression|kifejezés|IKSZPRESÖN\n\
 expulsion|kicsapás|IKSZPALSÖN\n\
 exquisite|gyönyörű, kifinomult|IKSZKVIZIT\n\
 extend|meghosszabbít|IKSZTEND\n\
 extended family|tágabb család|IKSZTENDID FEMILI\n\
 extension|bővítés (házé)|IKSZTENSN\n\
 extension lead|hosszabbító|IKSZTENSÖN LÍD\n\
+extensive|kiterjedt, alapos|IKSZTENSZIV\n\
+extent|mérték, kiterjedés|IKSZTENT\n\
+external|külső|IKSZTÖRNEL\n\
 extinct|kihalt|IKSZTINKT\n\
 extinction|kihalás|IKSZTINKSÖN\n\
 extinguish|elolt|IKSZTINGVIS\n\
 extol|magasztal|IKSZTÓL\n\
 extortion|zsarolás (pénzért)|IKSZTORSÖN\n\
 extortionate|uzsorás, rablóár|IKSZTÓRSÖNÖT\n\
-extra|statiszta|EKSZTRÖ\n\
+extra|plusz, extra|EKSZTRE\n\
 extra credit|plusz pont|EKSZTRÖ KREDIT\n\
 extra driver|további vezető|EKSZTRÖ DRÁJVÖ\n\
 extra time|hosszabbítás|EKSZTRÖ TÁJM\n\
@@ -646,6 +690,7 @@ extraordinary|rendkívüli|IKSZTRÓRDINERI\n\
 extrapolate|következtet, kivetít|IKSZTREPÖLÉJT\n\
 extraterrestrial|földönkívüli|EKSZTRÖTERESZTRIÖL\n\
 extravagant|pazarló, extravagáns|IKSZTREVÖGÖNT\n\
+extreme|szélsőséges, rendkívüli|IKSZTRÍM\n\
 extreme sports|extrém sportok|IKSZTRÍM SZPÓRTSZ\n\
 extreme weather|szélsőséges időjárás|IKSZTRÍM VEDZER\n\
 extremely|rendkívül|IKSZTRÍMLI\n\

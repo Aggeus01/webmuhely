@@ -105,7 +105,7 @@ camping area|kempingterület|KEMPING ERIÖ\n\
 campsite|kemping|KEMPSZÁJT\n\
 campus|egyetemi kampusz|KEMPÖSZ\n\
 camshaft|vezérműtengely|KEMSÁFT\n\
-can|doboz (üdítő)|KEN\n\
+can|tud, képes; -hat, -het|KEN\n\
 can do|tud csinálni|KEN DU\n\
 can of cola|kóla doboz|KEN OV KÓLÖ\n\
 can of worms|darázsfészek|KEN OV VÖRMZ\n\
@@ -146,9 +146,12 @@ canvas|vászon|KENVÖSZ\n\
 canyon|kanyon|KENYÖN\n\
 cap|baseballsapka|KEP\n\
 cap it all|a tetejébe|KEP IT ÓL\n\
+capability|képesség|KÉJPEBILITI\n\
+capable|képes, rátermett|KÉJPEBL\n\
 capable of|képes valamire|KÉJPÖBL OV\n\
+capacity|befogadóképesség, kapacitás|KEPESZITI\n\
 cape|köpeny|KÉJP\n\
-capital|főváros|KEPITL\n\
+capital|főváros; tőke|KEPITEL\n\
 capital city|főváros|KEPITL SZITI\n\
 capital gains|árfolyamnyereség|KEPITL GÉJNZ\n\
 capitulate|megadja magát|KÖPICSULÉJT\n\
@@ -207,6 +210,7 @@ cardigan|kardigán|KÁRDIGÖN\n\
 cardio|kardió|KÁRDIÓ\n\
 cardiologist|kardiológus|KÁRDIOLÖDZSISZT\n\
 cards|kártya (játék)|KÁRDZ\n\
+care|törődik; gondoskodás|KER\n\
 care about|törődik vele, fontos neki|KEÖR ÖBAUT\n\
 care home|idősotthon|KER HÓM\n\
 care label|kezelési címke|KER LÉJBL\n\
@@ -248,6 +252,7 @@ carpet|szőnyeg|KÁRPIT\n\
 carpool|telekocsi, közös utazás|KÁRPÚL\n\
 carriage|vagon, kocsi|KERIDZS\n\
 carried away|elragadtatott|KERID ÖVÉJ\n\
+carrier|szállító, hordozó|KERIER\n\
 carrier bag|szatyor|KERIER BEG\n\
 carrot|sárgarépa|KERÖT\n\
 carry|visz, cipel|KERI\n\
@@ -370,6 +375,7 @@ catch-up tv|visszanézhető tévé|KECS AP TÍ VÍ\n\
 catchment area|körzet (iskolai)|KECSMÖNT ERIA\n\
 catchy|fülbemászó|KECSI\n\
 categorise|kategorizál|KETÖGÖRÁJZ\n\
+category|kategória|KETEGRI\n\
 cater|ellát (étellel)|KÉJTER\n\
 caterer|catering cég|KÉJTÖRER\n\
 catering|vendéglátás, catering|KÉJTÖRING\n\
@@ -379,6 +385,7 @@ catfish|harcsa|KETFIS\n\
 catharsis|katarzis|KÖTHÁRSZISZ\n\
 cathedral|katedrális, székesegyház|KÖTHÍDRÖL\n\
 catheter|katéter|KETHITER\n\
+catholic|katolikus|KETLIK\n\
 catnap|szunyókálás|KETNEP\n\
 cats and dogs|kutyák és macskák|KETSZ END DOGZ\n\
 cattery|macskapanzió|KETÖRI\n\
@@ -434,11 +441,13 @@ cemetery|temető|SZEMÖTRI\n\
 censor|cenzúráz|SZENSZER\n\
 censorship|cenzúra|SZENSZÖRSIP\n\
 census|népszámlálás|SZENSZÖSZ\n\
+cent|cent|SZENT\n\
 centaur|kentaur|SZENTOR\n\
 centenarian|százéves|SZENTINERIÖN\n\
 centenary|centenárium|SZENTÍNÖRI\n\
 centimetre|centiméter|SZENTIMÍTER\n\
 centipede|százlábú|SZENTIPÍD\n\
+central|központi|SZENTREL\n\
 central bank|jegybank|SZENTRÖL BENK\n\
 central europe|Közép-Európa|SZENTRÖL JURÖP\n\
 central market hall|a Nagyvásárcsarnok|SZENTRÖL MÁRKIT HÓL\n\
@@ -471,6 +480,7 @@ chain store|üzletlánc|CSÉJN SZTOR\n\
 chainsaw|láncfűrész|CSÉJNSZÓ\n\
 chair|szék|CSER\n\
 chairlift|libegő, ülőlift|CSERLIFT\n\
+chairman|elnök (cégé, bizottságé)|CSERMEN\n\
 chairperson|elnök (testületé)|CSERPÖRSZN\n\
 chalet|faház|SELÉJ\n\
 chalk|kréta|CSÓK\n\
@@ -485,6 +495,7 @@ champagne lifestyle|pezsgős életstílus|SEMPÉJN LÁJFSZTÁJL\n\
 champion|bajnok|CSEMPIÖN\n\
 champions league|Bajnokok Ligája|CSEMPIÖNZ LÍG\n\
 championship|bajnokság|CSEMPIÖNSIP\n\
+chance|esély, lehetőség|CSÁNSZ\n\
 chandelier|csillár|SENDÖLÍR\n\
 change|változik, változtat|CSÉJNDZS\n\
 change a light bulb|villanykörtét cserél|CSÉJNDZS Ö LÁJT BALB\n\
@@ -508,6 +519,7 @@ chaperone|kísérő|SEPERÓN\n\
 chaplain|lelkész (intézményi)|CSEPLIN\n\
 chapter|fejezet|CSEPTÖ\n\
 character|karakter|KERÖKTER\n\
+characteristic|jellemző (vonás)|KEREKTERISZTIK\n\
 charcoal|faszénszürke|CSÁRKÓL\n\
 charge|tölt|CSÁRDZS\n\
 chargeback|visszaterhelés|CSÁRDZSBEK\n\
@@ -524,6 +536,7 @@ charlatan|sarlatán|SÁRLÖTÖN\n\
 charm|amulett, talizmán|CSÁRM\n\
 charming|elbűvölő|CSÁRMING\n\
 chart|diagram, táblázat|CSÁRT\n\
+charter|bérelt (járat); alapokirat|CSÁRTER\n\
 charts|slágerlista|CSÁRTSZ\n\
 chase|üldözés; üldöz|CSÉJSZ\n\
 chase rainbows|ábrándokat kerget|CSÉJSZ RÉJNBÓZ\n\
@@ -586,6 +599,7 @@ cheddar|cheddar sajt|CSEDER\n\
 cheek|arc (orca)|CSÍK\n\
 cheekbone|arccsont|CSÍKBÓN\n\
 cheeky|pimasz, huncut|CSÍKI\n\
+cheer|éljenez, felvidít|CSÍR\n\
 cheer on|szurkol, buzdít|CSÍR ON\n\
 cheer someone up|felvidít valakit|CSÍR SZAMVAN AP\n\
 cheer up|felvidul, felvidít|CSÍR AP\n\
@@ -636,6 +650,7 @@ chicken paprikash|paprikás csirke|CSIKIN PEPRIKES\n\
 chickenpox|bárányhimlő|CSIKINPOKSZ\n\
 chickens|tyúkok|CSIKINZ\n\
 chickpeas|csicseriborsó|CSIKPÍZ\n\
+chief|fő-, legfőbb; főnök|CSÍF\n\
 chilblains|fagydaganat|CSILBLÉJNZ\n\
 child|gyerek|CSÁJLD\n\
 child labour|gyermekmunka|CSÁJLD LÉJBER\n\
@@ -668,6 +683,7 @@ chinchilla|csincsilla|CSINCSILÖ\n\
 chinese|kínai|CSÁJNÍZ\n\
 chinese new year|kínai újév|CSÁJNÍZ NJÚ JÍR\n\
 chinos|chino nadrág|CSÍNÓZ\n\
+chip|csip; egy szem sült krumpli|CSIP\n\
 chip in|beszáll (pénzzel)|CSIP IN\n\
 chip off the old block|apja fia|CSIP OF DZSI ÓLD BLOK\n\
 chipmunk|csíkos mókus|CSIPMANK\n\
@@ -683,6 +699,7 @@ chlorine|klór|KLORÍN\n\
 chocolate|csokoládé|CSOKLET\n\
 chocolate brown|csokoládébarna|CSOKLÖT BRAUN\n\
 chocolate bunny|csokinyúl|CSOKLÖT BANI\n\
+choice|választás|CSOJSZ\n\
 choir|kórus|KVÁJER\n\
 choke|félrenyel|CSÓK\n\
 choked up|elérzékenyült|CSÓKT AP\n\
@@ -724,6 +741,7 @@ church|templom|CSÖRCS\n\
 church service|istentisztelet|CSÖRCS SZÖRVISZ\n\
 churlish|faragatlan|CSÖRLIS\n\
 cider|almabor|SZÁJDER\n\
+cigarette|cigaretta|SZIGERET\n\
 cinema|mozi|SZINÖMÖ\n\
 cinematography|operatőri munka|SZINIMÖTOGRÖFI\n\
 cinnamon|fahéj|SZINÖMÖN\n\
@@ -737,6 +755,7 @@ circular saw|körfűrész|SZÖRKJULER SZÓ\n\
 circulate|kering; terjeszt|SZÖRKJULÉJT\n\
 circulation|vérkeringés|SZÖRKJULÉJSÖN\n\
 circumference|kerület (köré)|SZÖRKAMFÖRÖNSZ\n\
+circumstance|körülmény|SZÖRKEMSZTENSZ\n\
 circumstantial|közvetett (bizonyíték)|SZÖRKÖMSZTENSÖL\n\
 circumvent|megkerül|SZÖRKÖMVENT\n\
 circus|cirkusz|SZÖRKÖSZ\n\
@@ -755,6 +774,7 @@ city life|városi élet|SZITI LÁJF\n\
 city park|Városliget|SZITI PÁRK\n\
 city that never sleeps|a város, amely sosem alszik|SZITI DZSET NEVER SZLÍPSZ\n\
 civic|polgári, városi|SZIVIK\n\
+civil|polgári|SZIVIL\n\
 civil disobedience|polgári engedetlenség|SZIVL DISZÖBÍDIÖNSZ\n\
 civil engineer|építőmérnök|SZIVIL ENDZSINÍR\n\
 civil rights|polgárjogok|SZIVL RÁJTSZ\n\
@@ -782,6 +802,7 @@ classic|klasszikus|KLESZIK\n\
 classical|klasszikus|KLESZIKL\n\
 classical music|komolyzene|KLESZIKÖL MJÚZIK\n\
 classified ads|apróhirdetések|KLESZIFÁJD EDZ\n\
+classify|osztályoz, besorol|KLESZIFÁJ\n\
 classmate|osztálytárs|KLÁSZMÉJT\n\
 classroom|tanterem|KLÁSZRÚM\n\
 clatter|csörömpöl|KLETER\n\
@@ -862,8 +883,11 @@ climbing|mászás|KLÁJMING\n\
 climbing frame|mászóka|KLÁJMING FRÉJM\n\
 cling|kapaszkodik|KLING\n\
 cling film|folpack|KLING FILM\n\
+clinic|rendelő, klinika|KLINIK\n\
+clinical|klinikai|KLINIKEL\n\
 clinical trial|klinikai vizsgálat|KLINIKL TRÁJEL\n\
 clink|csendül (pohár)|KLINK\n\
+clip|rövid videó; csipesz|KLIP\n\
 clipboard|írótábla|KLIPBÓRD\n\
 clippers|hajvágógép|KLIPERZ\n\
 cloak|köpeny|KLÓK\n\
@@ -890,6 +914,7 @@ closed for refurbishment|Felújítás miatt zárva|KLÓZD FÓR RÍFÖRBISMENT\n\
 closely|szorosan, alaposan|KLÓSZLI\n\
 closing time|zárás|KLÓZING TÁJM\n\
 cloth|rongy, törlőkendő|KLOTH\n\
+clothe|öltöztet, ruház|KLÓUDZ\n\
 clothes|ruhák, ruházat|KLÓUDZSZ\n\
 clothes horse|ruhaszárító állvány|KLÓDZSZ HORSZ\n\
 clothes line|ruhaszárító kötél|KLÓDZSZ LÁJN\n\
@@ -1012,11 +1037,13 @@ collectible|gyűjtői darab|KÖLEKTIBL\n\
 collection|gyűjtemény|KÖLEKSÖN\n\
 collective agreement|kollektív szerződés|KÖLEKTIV ÖGRÍMÖNT\n\
 collector|gyűjtő|KÖLEKTER\n\
+college|főiskola|KOLIDZS\n\
 collision|ütközés|KÖLIZSÖN\n\
 collocation|szókapcsolat|KOLÖKÉJSÖN\n\
 colloquial|köznyelvi, beszélt nyelvi|KÖLÓUKVIÖL\n\
 cologne|kölni|KÖLÓN\n\
 colombia|Kolumbia|KÖLAMBIÖ\n\
+colonel|ezredes|KÖRNEL\n\
 colony|gyarmat|KOLÖNI\n\
 colony collapse|méhpusztulás|KOLÖNI KÖLEPSZ\n\
 colossal|kolosszális|KÖLOSZL\n\
@@ -1034,6 +1061,8 @@ columnist|rovatvezető|KOLÖMNISZT\n\
 coma|kóma|KÓMÖ\n\
 comb|fésű|KÓM\n\
 comb your hair|megfésülködik|KÓM JOR HER\n\
+combat|küzd ellene; harc|KOMBET\n\
+combination|kombináció, keverék|KOMBINÉJSÖN\n\
 combination lock|számzár|KOMBINÉJSÖN LOK\n\
 combination skin|kombinált bőr|KOMBINÉJSÖN SZKIN\n\
 combine|egyesít|KÖMBÁJN\n\
@@ -1093,18 +1122,22 @@ comfort zone|komfortzóna|KAMFÖRT ZÓN\n\
 comfortable|kényelmes|KAMFTÖBL\n\
 comic|képregény|KOMIK\n\
 comic book|képregényfüzet|KOMIK BUK\n\
+command|parancs|KEMÁND\n\
 commander|parancsnok|KÖMÁNDER\n\
 commemorate|megemlékezik|KÖMEMÖRÉJT\n\
 commemoration|megemlékezés|KÖMEMÖRÉJSÖN\n\
 commence|kezdődik (hivatalos; lazán: start)|KÖMENSZ\n\
 commensurate with|arányos valamivel|KÖMENSERÖT VIDZ\n\
 comment|hozzászólás|KOMENT\n\
+commerce|kereskedelem|KOMÖRSZ\n\
 commercial|tévéreklám|KÖMÖRSL\n\
 commiserate|együttérzését fejezi ki|KÖMIZÖRÉJT\n\
 commission|jutalék|KÖMISÖN\n\
+commissioner|biztos (tisztség)|KEMISÖNER\n\
 commit|elkövet|KÖMIT\n\
 commit a crime|bűncselekményt követ el|KÖMIT Ö KRÁJM\n\
 commitment|elköteleződés|KOMITMENT\n\
+committee|bizottság|KEMITI\n\
 commodity|nyersanyag, áru|KÖMODITI\n\
 common|gyakori, közös|KOMÖN\n\
 common ancestor|közös ős|KOMÖN ENSZESZTER\n\
@@ -1132,6 +1165,7 @@ common practice|bevett gyakorlat|KOMÖN PREKTISZ\n\
 common room|közös társalgó (iskolában)|KOMÖN RÚM\n\
 common sense|józan ész|KOMÖN SZENSZ\n\
 common usage|általános szóhasználat|KOMÖN JÚSZIDZS\n\
+commonly|gyakran, általánosan|KOMENLI\n\
 commonly used|gyakran használt|KOMÖNLI JÚZD\n\
 commonplace|hétköznapi, mindennapos|KOMÖNPLÉJSZ\n\
 communal|közös|KOMJUNÖL\n\
@@ -1139,6 +1173,7 @@ communicate|kommunikál|KÖMJÚNIKÉJT\n\
 communication|kommunikáció|KÖMJÚNIKÉJSÖN\n\
 communication skills|kommunikációs készség|KÖMJÚNIKÉJSÖN SZKILZ\n\
 communism|kommunizmus|KOMJUNIZM\n\
+communist|kommunista|KOMJUNISZT\n\
 community|közösség|KÖMJÚNITI\n\
 community service|közösségi szolgálat|KÖMJÚNITI SZÖRVISZ\n\
 commute|ingázik|KÖMJÚT\n\
@@ -1176,6 +1211,7 @@ complaint|panasz|KÖMPLÉJNT\n\
 complaint form|panaszlap|KÖMPLÉJNT FORM\n\
 complement|kiegészít|KOMPLIMENT\n\
 complement vs compliment|kiegészít vs bók|KOMPLIMÖNT VÖRSZÖSZ KOMPLIMÖNT\n\
+complete|teljes; befejez|KEMPLÍT\n\
 complete a level|teljesít egy pályát|KOMPLÍT Ö LEVL\n\
 completely|teljesen|KÖMPLÍTLI\n\
 completely different|teljesen más|KÖMPLÍTLI DIFRENT\n\
@@ -1189,10 +1225,11 @@ compliment|bók, dicséret|KOMPLIMÖNT\n\
 complimentary|ingyenes|KOMPLIMENTÖRI\n\
 complimentary ticket|tiszteletjegy|KOMPLIMENTÖRI TIKIT\n\
 comply|eleget tesz (szabálynak)|KÖMPLÁJ\n\
+component|alkatrész, összetevő|KEMPÓUNENT\n\
 compose|komponál|KÖMPÓZ\n\
 composer|zeneszerző|KÖMPÓUZER\n\
 composite|kompozit|KOMPÖZIT\n\
-composition|kompozíció|KOMPÖZISÖN\n\
+composition|összetétel; fogalmazás|KOMPEZISÖN\n\
 compost|komposzt|KOMPOSZT\n\
 compost bin|komposztáló|KOMPOSZT BIN\n\
 compost heap|komposztdomb|KOMPOSZT HÍP\n\
@@ -1214,6 +1251,7 @@ concede|elismer, belát|KÖNSZÍD\n\
 conceited|beképzelt|KÖNSZÍTID\n\
 concentrate|koncentrál|KONSZENTRÉJT\n\
 concentrate on|koncentrál valamire|KONSZENTRÉJT ON\n\
+concentration|összpontosítás|KONSZENTRÉJSÖN\n\
 concept|fogalom|KONSZEPT\n\
 concern|aggodalom|KÖNSZÖRN\n\
 concerning|vonatkozóan|KÖNSZÖRNING\n\
@@ -1272,6 +1310,7 @@ congress|a Kongresszus (US)|KONGRESZ\n\
 conifer|tűlevelű fa|KONIFER\n\
 conjecture|feltevés|KÖNDZSEKCSER\n\
 conjunction|kötőszó|KÖNDZSANKSÖN\n\
+connect|összeköt, csatlakozik|KENEKT\n\
 connected|csatlakoztatott|KÖNEKTID\n\
 connecting flight|csatlakozó járat|KONEKTING FLÁJT\n\
 connection|csatlakozás|KÖNEKSÖN\n\
@@ -1299,7 +1338,9 @@ consider|fontolgat|KONSZIDER\n\
 consider doing|fontolgatja, hogy|KÖNSZIDÖ DÚING\n\
 considerable|jelentős, tekintélyes|KÖNSZIDERÖBL\n\
 considerate|figyelmes|KÖNSZIDERÖT\n\
+consideration|megfontolás|KENSZIDERÉJSÖN\n\
 consignment|küldemény|KÖNSZÁJNMÖNT\n\
+consist|áll valamiből|KENSZISZT\n\
 consist of|áll valamiből|KONSZISZT OV\n\
 consistent|következetes|KÖNSZISZTÖNT\n\
 console|konzol|KONSZÓL\n\
@@ -1308,11 +1349,14 @@ consonant|mássalhangzó|KONSZÖNÖNT\n\
 conspicuous|feltűnő|KÖNSZPIKJUÖSZ\n\
 conspiracy|összeesküvés|KÖNSZPIRÖSZI\n\
 conspiracy theory|összeesküvés-elmélet|KÖNSZPIRÖSZI THIÖRI\n\
+constant|állandó|KONSZTENT\n\
 constantly|folyton|KONSZTÖNTLI\n\
 constellation|csillagkép|KONSZTÖLÉJSÖN\n\
 constipation|székrekedés|KONSZTIPÉJSÖN\n\
 constituency|választókerület|KÖNSZTICSUÖNSZI\n\
 constitution|alkotmány|KONSZTITJÚSÖN\n\
+construct|épít, megalkot|KENSZTRAKT\n\
+construction|építkezés, szerkezet|KENSZTRAKSÖN\n\
 construction worker|építőmunkás|KÖNSZTRAKSÖN VÖRKER\n\
 constructive criticism|építő kritika|KÖNSZTRAKTIV KRITISZIZM\n\
 consulate|konzulátus|KONSZJULÖT\n\
@@ -1326,12 +1370,14 @@ consumer rights|fogyasztói jogok|KÖNSZJÚMER RÁJTSZ\n\
 consumer spending|fogyasztói költés|KÖNSZJÚMER SZPENDING\n\
 consumerism|fogyasztói társadalom|KÖNSZJÚMÖRIZM\n\
 consumption|fogyasztás|KÖNSZAMPSÖN\n\
+contact|kapcsolat; felveszi vele a kapcsolatot|KONTEKT\n\
 contact lenses|kontaktlencse|KONTEKT LENZIZ\n\
 contactless|érintés nélküli|KONTEKTLESZ\n\
 contactless payment|érintéses fizetés|KONTEKTLESZ PÉJMÖNT\n\
 contacts|névjegyek|KONTEKTSZ\n\
 contagion|fertőzés (terjedése)|KÖNTÉJDZSÖN\n\
 contagious|ragályos|KÖNTÉJDZSÖSZ\n\
+contain|tartalmaz|KENTÉJN\n\
 container|tároló, doboz|KONTÉJNER\n\
 container ship|konténerhajó|KÖNTÉJNER SIP\n\
 containment|védőépület, elszigetelés|KÖNTÉJNMÖNT\n\
@@ -1347,6 +1393,7 @@ contender|esélyes versenyző|KÖNTENDER\n\
 content|tartalom|KONTENT\n\
 content creator|tartalomgyártó|KONTENT KRIÉJTER\n\
 contentious|vitatott|KÖNTENSÖSZ\n\
+contest|verseny|KONTESZT\n\
 contestant|versenyző|KÖNTESZTÖNT\n\
 context|kontextus, összefüggés|KONTEKSZT\n\
 continent|kontinens, földrész|KONTINÖNT\n\
@@ -1375,7 +1422,7 @@ contusion|zúzódás|KÖNTJÚZSÖN\n\
 conundrum|talány, fejtörő|KÖNANDRÖM\n\
 conurbation|agglomeráció|KONÖRBÉJSÖN\n\
 convenient|kényelmes, alkalmas|KÖNVÍNIÖNT\n\
-convention|találkozó (rajongói)|KÖNVENSÖN\n\
+convention|szokás; nagygyűlés|KENVENSÖN\n\
 conversation|beszélgetés|KONVERZÉJSÖN\n\
 conversely|fordítva, ezzel szemben|KONVÖRSZLI\n\
 conversion|átrúgás|KÖNVÖRSÖN\n\
@@ -1413,6 +1460,7 @@ cooling-off period|elállási időszak|KÚLING OF PÍRIÖD\n\
 cooperate|együttműködik|KÓOPÖRÉJT\n\
 coordinate|koordináta|KÓORDINÖT\n\
 coot|szárcsa|KÚT\n\
+cop|zsaru (laza)|KOP\n\
 cope|megbirkózik|KÓP\n\
 cope with|megbirkózik|KÓUP VISZ\n\
 cope with stress|megbirkózik a stresszel|KÓP VIDZS SZTRESZ\n\
@@ -1429,7 +1477,7 @@ coral reef|korallzátony|KORÖL RÍF\n\
 cordial|szívélyes|KORDIÖL\n\
 cordless|zsinór nélküli|KORDLESZ\n\
 corduroy|kordbársony|KORDÖROJ\n\
-core|mag (földé)|KOR\n\
+core|lényeg, mag|KÓR\n\
 core strength|törzserő|KOR SZTRENGTH\n\
 core values|alapértékek|KOR VELJÚZ\n\
 coriander|koriander|KORIENDER\n\
@@ -1447,7 +1495,9 @@ cornice|párkány|KORNISZ\n\
 corollary|következmény|KÖROLÖRI\n\
 coronation|koronázás|KORÖNÉJSÖN\n\
 coroner|halottkém|KORÖNER\n\
+corporate|vállalati|KÓRPERET\n\
 corporate tax|társasági adó|KORPÖRÖT TEKSZ\n\
+corporation|nagyvállalat|KÓRPERÉJSÖN\n\
 corpulent|elhízott|KORPJULÖNT\n\
 correct|kijavít|KÖREKT\n\
 correction fluid|hibajavító folyadék|KÖREKSÖN FLÚID\n\
@@ -1518,6 +1568,7 @@ country lane|vidéki út|KANTRI LÉJN\n\
 country life|vidéki élet|KANTRI LÁJF\n\
 countryside|vidék|KANTRISZÁJD\n\
 countryside walk|vidéki séta|KANTRISZÁJD VÓK\n\
+county|megye|KAUNTI\n\
 couple|pár|KAPL\n\
 couple of|egy pár, néhány|KAPL OV\n\
 couplet|kétsoros versszak|KAPLÖT\n\
@@ -1603,10 +1654,12 @@ creamy|krémes|KRÍMI\n\
 crease|gyűrődés|KRÍSZ\n\
 creased|gyűrött|KRÍSZT\n\
 create|teremt, létrehoz|KRIÉJT\n\
+creation|alkotás, teremtés|KRIÉJSÖN\n\
 creationism|kreacionizmus, teremtéshit|KRIÉJSÖNIZM\n\
 creative|kreatív|KRIÉJTIV\n\
 creative writing|kreatív írás|KRIÉJTIV RÁJTING\n\
 creativity|kreativitás|KRÍÉJTIVITI\n\
+creator|alkotó|KRIÉJTER\n\
 creature|élőlény, teremtmény|KRÍCSER\n\
 creature of habit|a szokásai rabja|KRÍCSER OV HEBIT\n\
 credit|hitel|KREDIT\n\
@@ -1647,10 +1700,12 @@ crisps|chips|KRISZPSZ\n\
 crispy|ropogós|KRISZPI\n\
 criteria|kritériumok|KRÁJTÍRIÖ\n\
 critic|kritikus|KRITIK\n\
+critical|döntő; bíráló|KRITIKEL\n\
 critical condition|válságos állapot|KRITIKL KÖNDISÖN\n\
 critical of|kritikus valamivel szemben|KRITIKL OV\n\
 critical thinking|kritikai gondolkodás|KRITIKL THINKING\n\
 criticise|bírál|KRITISZÁJZ\n\
+criticism|kritika, bírálat|KRITISZIZEM\n\
 critics|bírálók|KRITIKSZ\n\
 critics claim|a kritikusok szerint|KRITIKSZ KLÉJM\n\
 critique|kritikai elemzés|KRITÍK\n\
@@ -1754,6 +1809,7 @@ cult film|kultuszfilm|KALT FILM\n\
 cultivate|termeszt; ápol|KALTIVÉJT\n\
 cultural|kulturális|KALCSERÖL\n\
 cultural exchange|kulturális csere|KALCSERÖL IKSZCSÉJNDZS\n\
+culture|kultúra|KALCSÖR\n\
 culture shock|kultúrsokk|KALCSER SOK\n\
 cumbersome|nehézkes|KAMBERSZÖM\n\
 cumin|kömény (római)|KJÚMIN\n\
@@ -1786,6 +1842,7 @@ currency exchange|pénzváltó|KARÖNSZI IKSZCSÉJNDZS\n\
 current|jelenlegi|KARÖNT\n\
 current account|folyószámla|KARÖNT EKAUNT\n\
 current affairs|közélet, aktuális ügyek|KARÖNT ÖFERZ\n\
+currently|jelenleg|KARENTLI\n\
 curriculum|tanterv|KÖRIKJULÖM\n\
 curry|curry|KARI\n\
 curse|átok|KÖRSZ\n\
@@ -1864,6 +1921,7 @@ cybercrime|kiberbűnözés|SZÁJBERKRÁJM\n\
 cybernetic|kibernetikus|SZÁJBERNETIK\n\
 cybersecurity|kiberbiztonság|SZÁJBERSZIKJÚRITI\n\
 cyborg|kiborg|SZÁJBORG\n\
+cycle|ciklus, körforgás|SZÁJKL\n\
 cycle helmet|kerékpáros sisak|SZÁJKL HELMIT\n\
 cycle lane|kerékpársáv|SZÁJKL LÉJN\n\
 cycle of poverty|a szegénység ördögi köre|SZÁJKL OV POVERTI\n\

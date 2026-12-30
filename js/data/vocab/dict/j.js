@@ -41,6 +41,7 @@ jeep|terepjáró|DZSÍP\n\
 jellyfish|medúza|DZSELIFIS\n\
 jerk|ránt|DZSÖRK\n\
 jersey|mez|DZSÖRZI\n\
+jet|sugárhajtású repülő|DZSET\n\
 jet black|koromfekete|DZSET BLEK\n\
 jet bridge|utashíd|DZSET BRIDZS\n\
 jet engine|sugárhajtómű|DZSET ENDZSIN\n\
@@ -100,6 +101,7 @@ jolly|jókedvű|DZSOLI\n\
 jolt awake|felriad|DZSÓLT ÖVÉJK\n\
 jordan|Jordánia|DZSORDN\n\
 jot down|lefirkant|DZSOT DAUN\n\
+journal|folyóirat; napló|DZSÖRNEL\n\
 journal article|folyóiratcikk|DZSÖRNÖL ÁRTIKL\n\
 journalism|újságírás|DZSÖRNÖLIZM\n\
 journalist|újságíró|DZSÖRNÖLISZT\n\
@@ -114,6 +116,7 @@ jubilant|ujjongó|DZSÚBILÖNT\n\
 jubilee|jubileum|DZSÚBILÍ\n\
 judaism|judaizmus|DZSÚDÉJIZM\n\
 judge|bíró|DZSADZS\n\
+judgment|ítélet, ítélőképesség|DZSADZSMENT\n\
 judgment call|mérlegelésen múló döntés|DZSADZSMÖNT KÓL\n\
 judo|cselgáncs|DZSÚDÓ\n\
 jug|kancsó|DZSAG\n\

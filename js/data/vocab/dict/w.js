@@ -24,6 +24,7 @@ waiting room|váróterem|VÉJTING RÚM\n\
 waiting time|várakozási idő|VÉJTING TÁJM\n\
 waitress|pincérnő|VÉJTRESZ\n\
 waiver|lemondás, mentesítés|VÉJVER\n\
+wake|felébred, ébreszt|VÉJK\n\
 wake someone up|felébreszt valakit|VÉJK SZAMVAN AP\n\
 wake the dead|holtakat is felébreszti|VÉJK DZSÖ DED\n\
 wake up|felébred|VÉJK AP\n\
@@ -167,6 +168,7 @@ wavy|hullámos|VÉJVI\n\
 wavy hair|hullámos haj|VÉJVI HER\n\
 wax|viasz|VEKSZ\n\
 waxing|gyantázás|VEKSZING\n\
+way|út, mód|VÉJ\n\
 waymark|turistajelzés|VÉJMÁRK\n\
 wayward|önfejű|VÉJVÖRD\n\
 we|mi|VÍ\n\
@@ -218,6 +220,7 @@ weathervane|szélkakas|VEDZERVÉJN\n\
 weave|sző|VÍV\n\
 weave through traffic|szlalomozik a forgalomban|VÍV THRÚ TREFIK\n\
 weaving|szövés|VÍVING\n\
+web|háló; a világháló|VEB\n\
 web designer|webdizájner|VEB DIZÁJNER\n\
 web developer|webfejlesztő|VEB DIVELÖPER\n\
 webcam|webkamera|VEBKEM\n\
@@ -255,6 +258,7 @@ weight off your mind|kő esett le a szívéről|VÉJT OF JOR MÁJND\n\
 weightlifting|súlyemelés|VÉJTLIFTING\n\
 weights|súlyok|VÉJTSZ\n\
 weird|furcsa|VÍRD\n\
+welcome|üdvözöl; szívesen látott|VELKAM\n\
 welcome to the neighbourhood|üdv a környéken|VELKAM TU DZSE NÉJBÖHUD\n\
 welder|hegesztő|VELDER\n\
 welding|hegesztés|VELDING\n\
@@ -313,9 +317,11 @@ wheezing|sípoló légzés|VÍZING\n\
 when|mikor|VEN\n\
 when pigs fly|majd ha piros hó esik|VEN PIGZ FLÁJ\n\
 whence|ahonnan|VENSZ\n\
+whenever|bármikor, amikor csak|VENEVER\n\
 where|hol, hová|VER\n\
 whereas|míg, ezzel szemben|VEREZ\n\
 whereby|amely által|VERBÁJ\n\
+whether|vajon, hogy … -e|VEDZER\n\
 which|melyik|VICS\n\
 while|miközben; míg|VÁJL\n\
 while stocks last|a készlet erejéig|VÁJL SZTOKSZ LÁSZT\n\
@@ -358,6 +364,8 @@ whizz|elzúg|VIZ\n\
 who|ki|HÚ\n\
 whodunit|krimi (ki tette?)|HÚDANIT\n\
 whodunnit|krimi (ki a tettes?)|HÚDANIT\n\
+whoever|bárki, aki|HÚEVER\n\
+whole|egész|HÓUL\n\
 whole family|az egész család|HÓL FEMILI\n\
 whole grain|teljes kiőrlésű|HÓL GRÉJN\n\
 whole milk|teljes tej|HÓL MILK\n\
@@ -368,6 +376,7 @@ wholemeal bread|teljes kiőrlésű kenyér|HÓLMÍL BRED\n\
 wholesale|nagykereskedelmi|HÓLSZÉJL\n\
 wholesaler|nagykereskedő|HÓLSZÉJLER\n\
 wholesome|egészséges, tápláló|HÓULSZÖM\n\
+whom|kit, akit|HÚM\n\
 whoosh|suhog|VÚS\n\
 whopping|irdatlan (laza)|VOPING\n\
 whose|kié|HÚZ\n\
@@ -381,6 +390,7 @@ wide awake|teljesen éber|VÁJD ÖVÉJK\n\
 wide open|tárva-nyitva|VÁJD ÓPÖN\n\
 wide range of|széles választék|VÁJD RÉJNDZS OV\n\
 wide-angle lens|nagylátószögű objektív|VÁJD ENGL LENZ\n\
+widely|széles körben|VÁJDLI\n\
 widely accepted|széles körben elfogadott|VÁJDLI EKSZEPTID\n\
 widespread|széles körben elterjedt|VÁJDSZPRED\n\
 widget|widget, kisalkalmazás|VIDZSIT\n\
@@ -403,7 +413,7 @@ wildlife conservation|vadvédelem|VÁJLDLÁJF KONSZERVÉJSÖN\n\
 wildlife corridor|ökológiai folyosó|VÁJLDLÁJF KORIDOR\n\
 wildlife reserve|természetvédelmi terület|VÁJLDLÁJF RIZÖRV\n\
 wildly|vadul|VÁJLDLI\n\
-will|végrendelet|VIL\n\
+will|fog (jövő idő)|VIL\n\
 willingly|szívesen, önként|VILINGLI\n\
 willow|fűzfa|VILÓ\n\
 willowy|nyúlánk|VILÓI\n\
@@ -622,9 +632,11 @@ worried about|aggódik ... miatt|VARID ÖBAUT\n\
 worried sick|halálra aggódja magát|VARID SZIK\n\
 worry|aggódik|VARI\n\
 worry about|aggódik valami miatt|VARI ÖBAUT\n\
+worse|rosszabb|VÖRSZ\n\
 worse for wear|megviselt, rossz állapotú|VÖRSZ FOR VER\n\
 worsen|romlik|VÖRSZÖN\n\
 worship|imád, istentisztelet|VÖRSIP\n\
+worst|legrosszabb|VÖRSZT\n\
 worth|ér valamennyit|VÖRSZ\n\
 worth a try|megér egy próbát|VÖRTH Ö TRÁJ\n\
 worth it|megéri|VÖRTH IT\n\

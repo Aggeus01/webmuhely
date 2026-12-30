@@ -5,6 +5,7 @@ yak|jak|JEK\n\
 yard|udvar|JÁRD\n\
 yarn|fonal|JÁRN\n\
 yawn|ásít|JÓN\n\
+yeah|ja, igen (laza)|JEE\n\
 year|év|JÍR\n\
 year in review|évértékelő|JÍR IN RIVJÚ\n\
 year-end|évzárás|JÍR END\n\
@@ -66,6 +67,7 @@ your vs you're|tiéd – te vagy (you are)|JÓR\n\
 yours|a tiéd|JORZ\n\
 yours faithfully|Tisztelettel (név nélküli megszólításnál)|JÓRZ FÉJSZFULI\n\
 yours sincerely|Tisztelettel (névvel megszólítva)|JÓRZ SZINSZÍRLI\n\
+yourself|magadat, te magad|JORSZELF\n\
 youth|ifjúság|JÚSZ\n\
 youth hostel|ifjúsági szálló|JÚTH HOSZTL\n\
 youth unemployment|ifjúsági munkanélküliség|JÚTH ANIMPLOJMÖNT\n\

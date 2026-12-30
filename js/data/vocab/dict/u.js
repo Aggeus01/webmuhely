@@ -11,6 +11,7 @@ ugly duckling|a rút kiskacsa|AGLI DAKLING\n\
 ukraine|Ukrajna|JÚKRÉJN\n\
 ukrainian|ukrán|JUKRÉJNIEN\n\
 ukulele|ukulele|JÚKÖLÉJLI\n\
+ultimate|végső, a legeslegjobb|ALTIMET\n\
 ultimately|végső soron|ALTIMÖTLI\n\
 ultimatum|ultimátum|ALTIMÉJTÖM\n\
 ultrasound|ultrahang|ALTRÖSZAUND\n\
@@ -123,11 +124,15 @@ uninstall|eltávolít (programot)|ANINSZTÓL\n\
 uninsurable|nem biztosítható|ANINSÚRÖBL\n\
 union|szövetség, unió|JÚNIÖN\n\
 union member|szakszervezeti tag|JÚNJÖN MEMBER\n\
+unique|egyedülálló, egyedi|JÚNÍK\n\
 unique selling point|egyedi előny|JUNÍK SZELING POJNT\n\
+unit|egység|JÚNIT\n\
 unit test|egységteszt|JÚNIT TESZT\n\
+unite|egyesül, összefog|JÚNÁJT\n\
 united arab emirates|Egyesült Arab Emírségek|JUNÁJTID ERÖB EMIRÖTSZ\n\
 united in diversity|egység a sokféleségben|JUNÁJTID IN DÁJVÖRSZITI\n\
 united nations|Egyesült Nemzetek|JUNÁJTID NÉJSÖNZ\n\
+universal|egyetemes|JÚNIVÖRSZEL\n\
 universe|világegyetem|JÚNIVÖRSZ\n\
 university|egyetem|JÚNIVÖRSZITI\n\
 unkempt|ápolatlan|ANKEMPT\n\
@@ -182,6 +187,7 @@ up-to-date|naprakész|AP TU DÉJT\n\
 upbeat|derűlátó, pörgős|APBÍT\n\
 upbeat mood|vidám hangulat|APBÍT MÚD\n\
 upbringing|nevelés|APBRINGING\n\
+upcoming|közelgő|APKAMING\n\
 upcycle|újrahasznosít (értékesebbé)|APSZÁJKL\n\
 upcycling|újrahasznosítás (értékesebbé)|APSZÁJKLING\n\
 update|frissít|APDÉJT\n\
@@ -195,6 +201,7 @@ upload|feltölt|APLÓD\n\
 upload speed|feltöltési sebesség|APLÓD SZPÍD\n\
 upmarket|előkelő|APMÁRKIT\n\
 upon|-ra, -re (formális)|ÖPON\n\
+upper|felső|APER\n\
 upper case|nagybetű|APER KÉJSZ\n\
 upper class|a felső osztály|APÖ KLÁSZ\n\
 upper-class|felső osztálybeli|APER KLÁSZ\n\
@@ -217,6 +224,7 @@ urban planning|várostervezés|ÖRBÖN PLENING\n\
 urban sprawl|városi terjeszkedés|ÖRBÖN SZPRÓL\n\
 urbane|kifinomult, udvarias|ÖRBÉJN\n\
 urbanisation|urbanizáció|ÖRBÖNÁJZÉJSÖN\n\
+urge|sürget, ösztönöz|ÖRDZS\n\
 urgent|sürgős|ÖRDZSÖNT\n\
 urgently|sürgősen|ÖRDZSÖNTLI\n\
 uruguay|Uruguay|JÚRÖGVÁJ\n\
@@ -232,6 +240,7 @@ used|használt|JÚZD\n\
 used to|hozzászokott vmihez|JÚZD TU\n\
 useful|hasznos|JÚSZFUL\n\
 useless|haszontalan|JÚSZLESZ\n\
+user|felhasználó|JÚZER\n\
 user experience|felhasználói élmény|JÚZER IKSZPÍRIÖNSZ\n\
 user interface|felhasználói felület|JÚZER INTERFÉJSZ\n\
 user review|felhasználói értékelés|JÚZER RIVJÚ\n\
@@ -240,6 +249,7 @@ user-friendly|könnyen használható|JÚZER FRENDLI\n\
 username|felhasználónév|JÚZÖNÉJM\n\
 usher|jegyszedő|ASER\n\
 usher in|bevezet (korszakot)|ASER IN\n\
+usual|szokásos|JÚZSUEL\n\
 usually|általában|JÚZSUELI\n\
 usurp|bitorol|JUZÖRP\n\
 usurper|bitorló|JUZÖRPER\n\
@@ -247,6 +257,7 @@ utensil|konyhai eszköz|JÚTENSZL\n\
 utilise|hasznosít|JÚTILÁJZ\n\
 utilitarianism|haszonelvűség|JÚTILITERIÖNIZM\n\
 utilities|közművek|JUTILITIZ\n\
+utility|közmű; hasznosság|JÚTILITI\n\
 utility knife|tapétavágó|JUTILITI NÁJF\n\
 utility room|mosókonyha|JUTILITI RÚM\n\
 utterly|teljesen, végképp|ATERLI\n\
