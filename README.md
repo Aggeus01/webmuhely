@@ -108,6 +108,7 @@ sw.js                    net nélküli működés és értesítések
 | Admin beállítások | dobozonként egy fájl a `settings/` mappában, képernyője: `views/settings.js` |
 | Tanári tartalomszerkesztő | `editor/forms.js` (űrlapok), `editor/build.js` (mentés), `editor/book.js` (könyvborító), képernyője: `views/editor.js` |
 | Időpontfoglalás | `views/booking.js` |
+| A legfontosabb szavak (#/vocab/top) és a „gyakori” jelölés | `views/vocabtop.js`, `data/vocab/top/`; a sorrendet a `tools/gyakori-szavak.py` készíti (wordfreq, CC BY-SA 4.0), szótárbővítés után: `node js/data/vocab/count.mjs` |
 | 5 perces kör | `quickround.js`, képernyője: `views/quick.js` |
 | Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
 | Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |

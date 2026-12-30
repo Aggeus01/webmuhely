@@ -15,7 +15,7 @@ tablets|tabletták|TEBLITSZ\n\
 tabloid|bulvárlap|TEBLOJD\n\
 taboo|tabu|TÖBÚ\n\
 taciturn|hallgatag|TESZITÖRN\n\
-tackle|szerel (rögbi)|TEKL\n\
+tackle|nekilát (problémának)|TEKL\n\
 tackle a problem|kezel, megold egy problémát|TEKL E PROBLÖM\n\
 tacky|giccses|TEKI\n\
 taco|taco|TÁKÓ\n\
@@ -144,6 +144,7 @@ takeoff|felszállás|TÉJKOF\n\
 takeover|felvásárlás|TÉJKÓVER\n\
 talc|hintőpor|TELK\n\
 tale|mese, történet|TÉJL\n\
+talent|tehetség|TELENT\n\
 talent pool|tehetségbázis|TELÖNT PÚL\n\
 talent show|tehetségkutató|TELÖNT SÓ\n\
 talented|tehetséges|TELÖNTID\n\
@@ -271,10 +272,13 @@ tearful|könnyes|TÍRFUL\n\
 tears|könnyek|TÍRZ\n\
 tease|ugrat|TÍZ\n\
 teaspoon|teáskanál|TÍSZPÚN\n\
+tech|technológiai (röviden)|TEK\n\
 tech company|technológiai cég|TEK KAMPÖNI\n\
 tech lead|vezető fejlesztő|TEK LÍD\n\
 tech-savvy|technikához értő|TEK SZEVI\n\
+technical|műszaki|TEKNIKEL\n\
 technical debt|technikai adósság|TEKNIKL DET\n\
+technique|technika, módszer|TEKNÍK\n\
 techno|techno|TEKNÓ\n\
 technology|technológia|TEKNOLÖDZSI\n\
 tectonic plate|kőzetlemez|TEKTONIK PLÉJT\n\
@@ -335,6 +339,7 @@ ten past four|négy óra tíz|TEN PÁSZT FOR\n\
 ten past three|három óra tíz|TEN PÁSZT SZRÍ\n\
 tenancy agreement|bérleti szerződés|TENÖNSZI ÖGRÍMÖNT\n\
 tenant|bérlő|TENÖNT\n\
+tend|hajlamos rá, szokott|TEND\n\
 tend to|hajlamos rá|TEND TU\n\
 tendency|hajlam, irányzat|TENDÖNSZI\n\
 tender|puha, gyengéd|TENDER\n\
@@ -379,7 +384,9 @@ terrified|halálra rémült|TERIFÁJD\n\
 terrify|megrémít|TERIFÁJ\n\
 terrifying|rémisztő|TERIFÁJING\n\
 territorial|területi|TERITORIÖL\n\
+territory|terület, felségterület|TERITRI\n\
 terrorism|terrorizmus|TERÖRIZM\n\
+terrorist|terrorista|TERERISZT\n\
 test|teszt|TESZT\n\
 test match|tesztmeccs|TESZT MECS\n\
 test results|leletek|TESZT RIZALTSZ\n\
@@ -417,6 +424,7 @@ that's the last straw|ez az utolsó csepp a pohárban|DZETSZ DZÖ LÁSZT SZTRÓ\
 that's very kind of you|nagyon kedves öntől|DZSETSZ VERI KÁJND OV JÚ\n\
 that's why|Ezért van, hogy|DZSETSZ VÁJ\n\
 thaw|kiolvaszt|THÓ\n\
+the|a, az|DZÖ\n\
 the highest bidder|a legtöbbet ajánlónak|DZSÖ HÁJISZT BIDER\n\
 the moon|az egekbe (árfolyam)|DZSÖ MÚN\n\
 the power of|hatványon|DZÖ PAUER OV\n\
@@ -426,6 +434,8 @@ theft|lopás|THEFT\n\
 their|az ő ...-juk|DZER\n\
 their vs there vs they're|övék – ott – ők (they are)|DZSER\n\
 them|őket, nekik|DZEM\n\
+theme|téma|TÍM\n\
+themselves|magukat, ők maguk|DZEMSZELVZ\n\
 then|akkor, aztán|DZEN\n\
 then vs than|aztán – mint (összehasonlítás)|DZSEN / DZSEN\n\
 theorem|tétel|THÍÖRÖM\n\
@@ -468,6 +478,7 @@ thimble|gyűszű|THIMBL\n\
 thin|vékony|THIN\n\
 thin ice|vékony jég|THIN ÁJSZ\n\
 thin walls|vékony falak|TIN VÓLZ\n\
+thing|dolog|TING\n\
 think|gondol, gondolkodik|TINK\n\
 think about|gondol vmire|THINK ÖBAUT\n\
 think before you click|gondolkodj, mielőtt kattintasz|THINK BIFOR JÚ KLIK\n\
@@ -494,7 +505,8 @@ thorough|alapos|TARÖ\n\
 thoroughfare|főútvonal, átjáró|SZARÖFER\n\
 thoroughly|alaposan|THARÖLI\n\
 those|azok|DZÓZ\n\
-though|bár; mégis|DZÓ\n\
+though|bár, habár; azért|DZÓU\n\
+thought|gondolat|TÓT\n\
 thoughtful|figyelmes|THÓTFUL\n\
 thoughtless|meggondolatlan|THÓTLESZ\n\
 thousand|ezer|SZAUZND\n\
@@ -614,7 +626,7 @@ tihany|Tihany (félsziget a Balatonon)|TIHANY\n\
 tile|csempe, cserép|TÁJL\n\
 tiler|burkoló|TÁJLER\n\
 tiles|csempe|TÁJLZ\n\
-till|kassza|TIL\n\
+till|-ig (addig, amíg)|TIL\n\
 till receipt|blokk|TIL RISZÍT\n\
 till the end|a végsőkig|TIL DZSI END\n\
 timber|faanyag|TIMBER\n\
@@ -665,7 +677,7 @@ tinsel|lameta (díszfüzér)|TINSZÖL\n\
 tint|színárnyalat; színez|TINT\n\
 tiny|apró|TÁJNI\n\
 tiny bit|egy picit|TÁJNI BIT\n\
-tip|borravaló|TIP\n\
+tip|tipp, tanács; borravaló|TIP\n\
 tip jar|borravalós doboz|TIP DZSÁR\n\
 tip of the iceberg|a jéghegy csúcsa|TIP OV DZSI ÁJSZBÖRG\n\
 tip off|füles ad, figyelmeztet|TIP OF\n\
@@ -717,6 +729,8 @@ tomato plant|paradicsomtő|TÖMÁTÓ PLÁNT\n\
 tomatoes|paradicsom|TÖMÁTÓZ\n\
 tomb|sírkamra|TÚM\n\
 tomorrow|holnap|TÖMORÓ\n\
+ton|tonna|TAN\n\
+tone|hangnem, hangszín|TÓUN\n\
 tone of voice|hangnem|TÓN OV VOJSZ\n\
 tone-deaf|botfülű|TÓN DEF\n\
 toner|arctonik|TÓNER\n\
@@ -827,7 +841,7 @@ toy car|kisautó (játék)|TOJ KÁR\n\
 toy shop|játékbolt|TOJ SOP\n\
 toys|játékok|TOJZ\n\
 toys out of the pram|hisztizik (felnőtt is)|TOJZ AUT OV DZSÖ PREM\n\
-trace|nyom|TRÉJSZ\n\
+trace|nyom; nyomon követ|TRÉJSZ\n\
 track|futópálya|TREK\n\
 track a parcel|csomagot nyomon követ|TREK Ö PÁRSZL\n\
 track down|felkutat|TREK DAUN\n\
@@ -893,6 +907,7 @@ transform|átalakul|TRENSZFORM\n\
 transformer|transzformátor|TRENSZFORMER\n\
 transfusion|vérátömlesztés|TRENSZFJÚZSÖN\n\
 transient|múló, átmeneti|TRENZIENT\n\
+transition|átmenet|TRENZISÖN\n\
 translate|fordít|TRENSZLÉJT\n\
 translation|fordítás|TRENSZLÉJSÖN\n\
 translator|fordító|TRENSZLÉJTER\n\
@@ -901,10 +916,13 @@ transmission|adás, átvitel|TRENZMISÖN\n\
 transmit|továbbít|TRENZMIT\n\
 transparent|átlátszó|TRENSZPERÖNT\n\
 transplant|átültetés|TRENSZPLÁNT\n\
+transport|közlekedés, szállítás|TRENSZPÓRT\n\
+transportation|közlekedés (US)|TRENSZPÓRTÉJSÖN\n\
 trap|csapda|TREP\n\
 trapeze|trapéz|TRÖPÍZ\n\
 trapezium|trapéz|TRÖPÍZIÖM\n\
 trapped|csapdába esett|TREPT\n\
+trash|szemét (US)|TRES\n\
 trauma|trauma|TRÓMÖ\n\
 travel|utazik; utazás|TREVL\n\
 travel adapter|úti adapter|TREVL ÖDEPTER\n\
@@ -934,7 +952,7 @@ treasure chest|kincsesláda|TREZSER CSESZT\n\
 treasure hunt|kincskeresés|TREZSER HANT\n\
 treasure island|kincses sziget|TREZSER ÁJLÖND\n\
 treasure map|kincses térkép|TREZSÖ MEP\n\
-treat|nyalánkság, jutalom|TRÍT\n\
+treat|bánik vele; kezel (beteget)|TRÍT\n\
 treat people equally|egyenlően bánik az emberekkel|TRÍT PÍPL ÍKVÖLI\n\
 treat people fairly|tisztességesen bánik az emberekkel|TRÍT PÍPL FERLI\n\
 treat yourself|kényezteti magát|TRÍT JORSZELF\n\
@@ -1000,6 +1018,7 @@ trophy|trófea, kupa|TRÓUFI\n\
 tropical|trópusi|TROPIKL\n\
 tropical paradise|trópusi paradicsom|TROPIKL PERÖDÁJSZ\n\
 trot|üget|TROT\n\
+trouble|baj, gond|TRABL\n\
 troublemaker|bajkeverő|TRABLMÉJKER\n\
 troubleshoot|hibát elhárít|TRABLSÚT\n\
 trough|vályú|TROF\n\
@@ -1010,6 +1029,7 @@ trowel|ültetőlapát|TRAUL\n\
 truancy|iskolakerülés|TRÚÖNSZI\n\
 truant|iskolakerülő|TRÚÖNT\n\
 truce|fegyverszünet|TRÚSZ\n\
+truck|teherautó (US)|TRAK\n\
 truculent|harcias, kötekedő|TRAKJULÖNT\n\
 trudge|vánszorog|TRADZS\n\
 true|igaz|TRÚ\n\

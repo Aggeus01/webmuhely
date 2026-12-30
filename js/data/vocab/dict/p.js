@@ -80,7 +80,7 @@ pancreas|hasnyálmirigy|PENKRIÖSZ\n\
 panda|panda|PENDÖ\n\
 pandemic|világjárvány|PENDEMIK\n\
 pandora's box|Pandóra szelencéje|PENDORÖZ BOKSZ\n\
-panel|képkocka|PENL\n\
+panel|panel, tábla; szakértői csoport|PENEL\n\
 panel show|kerekasztal-műsor (vicces)|PENL SÓ\n\
 panic|pánik, pánikol|PENIK\n\
 panic attack|pánikroham|PENIK ÖTEK\n\
@@ -92,7 +92,7 @@ pant|liheg|PENT\n\
 panther|párduc|PENTHER\n\
 pantomime|karácsonyi vígjátékos mesejáték|PENTÖMÁJM\n\
 pantry|kamra|PENTRI\n\
-pants|alsónadrág (UK)|PENTSZ\n\
+pants|nadrág (US)|PENC\n\
 paparazzi|lesifotósok|PEPÖRECI\n\
 papaya|papaja|PÖPÁJÖ\n\
 paper|papír|PÉJPER\n\
@@ -128,6 +128,7 @@ parcel|csomag|PÁRSZL\n\
 parcel locker|csomagautomata|PÁRSZL LOKER\n\
 parchment|pergamen|PÁRCSMÖNT\n\
 pardon|tessék? (nem hallottam)|PÁRDN\n\
+parent|szülő|PERENT\n\
 parents|szülők|PERENTSZ\n\
 parents' evening|szülői értekezlet|PERÖNTSZ ÍVNING\n\
 pareto principle|Pareto-elv|PÖRÉTÓ PRINSZIPL\n\
@@ -152,6 +153,7 @@ parole|feltételes szabadlábra helyezés|PÖRÓUL\n\
 parrot|papagáj|PERÖT\n\
 parsley|petrezselyem|PÁRSZLI\n\
 parsnip|paszternák|PÁRSZNIP\n\
+part|rész|PÁRT\n\
 part and parcel|szerves része|PÁRT END PÁRSZL\n\
 part ways|elválnak útjaik|PÁRT VÉJZ\n\
 part-time|részmunkaidős|PÁRT TÁJM\n\
@@ -161,6 +163,8 @@ participant|résztvevő|PÁRTISZIPÖNT\n\
 participate|részt vesz|PÁRTISZIPÉJT\n\
 participle|melléknévi igenév|PÁRTISZIPL\n\
 particle|részecske|PÁRTIKL\n\
+particular|bizonyos, különös|PERTIKJULER\n\
+particularly|különösen|PERTIKJULERLI\n\
 parting|választék|PÁRTING\n\
 partisan|pártos, elfogult|PÁRTIZEN\n\
 partly|részben|PÁRTLI\n\
@@ -200,6 +204,7 @@ pass the time|tölti az időt|PÁSZ DZSÖ TÁJM\n\
 pass through|átutazik|PÁSZ THRÚ\n\
 pass up|kihagy (lehetőséget)|PÁSZ AP\n\
 pass with flying colours|kitűnően átmegy|PÁSZ VIDZS FLÁJING KALERZ\n\
+passage|szövegrész; átjáró|PESZIDZS\n\
 passenger|utas|PESZINDZSER\n\
 passer-by|járókelő|PÁSZER BÁJ\n\
 passion|szenvedély|PESÖN\n\
@@ -213,7 +218,7 @@ passport office|útlevélhivatal|PÁSZPORT OFISZ\n\
 passport photo|útlevélkép|PÁSZPORT FÓTÓ\n\
 password|jelszó|PÁSZVÖRD\n\
 password manager|jelszókezelő|PÁSZVÖRD MENIDZSER\n\
-past|múlt|PÁSZT\n\
+past|múlt; elmúlt|PÁSZT\n\
 past paper|régi vizsgafeladat|PÁSZT PÉJPER\n\
 past papers|korábbi vizsgafeladatok|PÁSZT PÉJPERZ\n\
 pasta|tészta|PESZTÖ\n\
@@ -227,7 +232,7 @@ pastry|tészta (omlós), péksütemény|PÉJSZTRI\n\
 pasture|legelő|PÁSZCSER\n\
 pat|megpaskol, megsimogat|PET\n\
 pat on the back|vállveregetés, dicséret|PET ON DZSÖ BEK\n\
-patch|folt (ruhán)|PECS\n\
+patch|folt; foltoz|PECS\n\
 patchy|foltos|PECSI\n\
 patchy fog|foltokban köd|PECSI FOG\n\
 patent|szabadalom|PÉJTÖNT\n\
@@ -404,6 +409,7 @@ people|emberek|PÍPL\n\
 pepper|bors|PEPER\n\
 pepper and tomato stew|lecsó|PEPER END TÖMÁTÓ SZTJÚ\n\
 pepper mill|borsőrlő|PEPER MIL\n\
+per|-ként, per|PÖR\n\
 per annum|évente|PÖR ENÖM\n\
 per cent off|százalék kedvezmény|PÖR SZENT OF\n\
 per hour|óránként|PÖR AUER\n\
@@ -418,6 +424,7 @@ perfect ten|tízes (tökéletes pontszám)|PÖRFIKT TEN\n\
 perfectly|tökéletesen|PÖRFIKTLI\n\
 perfectly clear|teljesen világos|PÖRFIKTLI KLÍR\n\
 perfectly normal|teljesen normális|PÖRFIKTLI NÓRMÖL\n\
+perform|előad, teljesít|PERFÓRM\n\
 performance|előadás|PERFORMENSZ\n\
 performance review|teljesítményértékelés|PÖRFORMÖNSZ RIVJÚ\n\
 perfume|parfüm|PÖRFJÚM\n\
@@ -426,7 +433,7 @@ pergola|pergola|PÖRGÖLÖ\n\
 perhaps|talán|PÖRHEPSZ\n\
 peril|veszedelem|PERIL\n\
 perimeter|kerület|PÖRIMITER\n\
-period|harmad (játékrész)|PÍRIÖD\n\
+period|időszak|PÍRIÖD\n\
 periodic table|periódusos rendszer|PÍRIODIK TÉJBL\n\
 perishable|romlandó|PERISÖBL\n\
 perishables|romlandó áru|PERISÖBLZ\n\
@@ -438,6 +445,7 @@ permafrost|örök fagy|PÖRMÖFROSZT\n\
 permanent|állandó|PÖRMENENT\n\
 permanent collection|állandó kiállítás|PÖRMÖNÖNT KÖLEKSÖN\n\
 permanent contract|határozatlan idejű szerződés|PÖRMÖNÖNT KONTREKT\n\
+permission|engedély|PERMISÖN\n\
 permission slip|szülői engedély|PÖRMISÖN SZLIP\n\
 permissions|engedélyek|PÖRMISÖNZ\n\
 permissive|engedékeny|PÖRMISZIV\n\
@@ -452,6 +460,7 @@ persevere|kitart|PÖRSZIVÍR\n\
 persist|kitart, folytatódik|PÖRSZISZT\n\
 person|személy, ember|PÖRSZN\n\
 persona|vásárlói típus|PÖRSZÓNÖ\n\
+personal|személyes|PÖRSZENEL\n\
 personal assistant|személyi asszisztens|PÖRSZÖNÖL ÖSZISZTÖNT\n\
 personal best|egyéni csúcs|PÖRSZÖNÖL BESZT\n\
 personal data|személyes adatok|PÖRSZÖNL DÉJTA\n\
@@ -459,6 +468,7 @@ personal statement|bemutatkozó szöveg|PÖRSZÖNL SZTÉJTMÖNT\n\
 personal trainer|személyi edző|PÖRSZÖNÖL TRÉJNER\n\
 personality|személyiség|PÖRSZÖNELITI\n\
 personally|személy szerint|PÖRSZÖNÖLI\n\
+personnel|személyzet|PÖRSZENEL\n\
 perspective|perspektíva|PÖRSZPEKTIV\n\
 persuade|meggyőz, rábeszél|PÖRSZVÉJD\n\
 pertaining to|vonatkozó|PÖRTÉJNING TU\n\
@@ -499,6 +509,7 @@ pharaoh|fáraó|FERÓ\n\
 pharmacist|gyógyszerész|FÁRMÖSZISZT\n\
 pharmacology|gyógyszertan|FÁRMÖKOLÖDZSI\n\
 pharmacy|gyógyszertár|FÁRMÖSZI\n\
+phase|szakasz, fázis|FÉJZ\n\
 phase out|fokozatosan megszüntet|FÉJZ AUT\n\
 phd|doktori fokozat|PÍ ÉJCS DÍ\n\
 pheasant|fácán|FEZÖNT\n\
@@ -535,14 +546,17 @@ photojournalism|fotóriport|FÓTÓDZSÖRNÖLIZM\n\
 photojournalist|fotóriporter|FÓTÓDZSÖRNÖLISZT\n\
 photosynthesis|fotoszintézis|FÓTÓSZINTHÖSZISZ\n\
 photovoltaic|fotovoltaikus|FÓTÓVOLTÉJIK\n\
+phrase|kifejezés|FRÉJZ\n\
 phrasebook|kifejezésgyűjtemény (útiszótár)|FRÉJZBUK\n\
+physical|testi, fizikai|FIZIKEL\n\
 physically|fizikailag|FIZIKLI\n\
+physician|orvos (hivatalos)|FIZISÖN\n\
 physics|fizika|FIZIKSZ\n\
 physiotherapist|gyógytornász|FIZIÓTHERÖPISZT\n\
 physiotherapy|gyógytorna|FIZIÓUSZERÖPI\n\
 piano|zongora|PIENÓU\n\
 piccolo|pikoló|PIKÖLÓ\n\
-pick|leszed (gyümölcsöt)|PIK\n\
+pick|választ, kiválaszt|PIK\n\
 pick a card|húzz egy lapot|PIK Ö KÁRD\n\
 pick a few leaves|leszed néhány levelet|PIK Ö FJÚ LÍVZ\n\
 pick a fight|kötekedik|PIK Ö FÁJT\n\
@@ -599,6 +613,7 @@ picturesque|festői|PIKCSERESZK\n\
 pie|pite|PÁJ\n\
 pie chart|kördiagram|PÁJ CSÁRT\n\
 pie dish|pitesütő|PÁJ DIS\n\
+piece|darab|PÍSZ\n\
 piece of|egy darab|PÍSZ OV\n\
 piece of cake|gyerekjáték|PÍSZ OV KÉJK\n\
 piece of the action|részesedés a buliból|PÍSZ OV DZI EKSÖN\n\
@@ -619,6 +634,7 @@ pigsty|disznóól|PIGSZTÁJ\n\
 pike|csuka|PÁJK\n\
 pike-perch|fogas, süllő|PÁJK PÖRCS\n\
 pilates|pilates|PILÁTÍZ\n\
+pile|kupac, halom|PÁJL\n\
 pile-up|tömeges karambol|PÁJL AP\n\
 pilgrim|zarándok|PILGRIM\n\
 pilgrimage|zarándoklat|PILGRIMIDZS\n\
@@ -753,7 +769,9 @@ please queue here|Kérjük, itt álljon sorba|PLÍZ KJÚ HÍR\n\
 please wait here|Kérjük, itt várjon|PLÍZ VÉJT HÍR\n\
 pleased|elégedett|PLÍZD\n\
 pleased with|elégedett vmivel|PLÍZD VIDZ\n\
+pleasure|öröm, élvezet|PLEZSÖR\n\
 plebiscite|népszavazás|PLEBISZÁJT\n\
+plenty|bőven, rengeteg|PLENTI\n\
 plenty of|bőven, rengeteg|PLENTI OV\n\
 plethora of|bőség, rengeteg|PLETÖRÖ OV\n\
 pliable|hajlítható|PLÁJÖBL\n\
@@ -809,7 +827,7 @@ poet|költő|PÓUIT\n\
 poetic|költői|PÓETIK\n\
 poetic licence|költői szabadság|PÓETIK LÁJSZÖNSZ\n\
 poetry|költészet|PÓUITRI\n\
-point|mutat (ujjal)|POJNT\n\
+point|pont; lényeg|POJNT\n\
 point at|rámutat|POJNT ET\n\
 point five|egész öt tized (0,5)|POJNT FÁJV\n\
 point guard|irányító|POJNT GÁRD\n\
@@ -923,14 +941,15 @@ portrait|portré|PÓRTRIT\n\
 portray|ábrázol|PÓRTRÉJ\n\
 portugal|Portugália|PÓRCSUGÖL\n\
 portuguese|portugál|PORCSUGÍZ\n\
-pose|pózol|PÓZ\n\
+pose|testtartás; pózol|PÓUZ\n\
 pose a threat|fenyegetést jelent|PÓUZ Ö SZRET\n\
 posh|puccos, előkelő|POS\n\
 posit|feltételez, állít|POZIT\n\
+position|helyzet, pozíció|POZISÖN\n\
 positive|pozitív (pólus)|POZITIV\n\
 possess|birtokol|PÖZESZ\n\
 possessed|megszállt|PÖZESZT\n\
-possession|labdabirtoklás|PÖZESÖN\n\
+possession|tulajdon, birtok|PEZESÖN\n\
 possessive|birtokló|PÖZESZIV\n\
 possibility|lehetőség|POSZIBILITI\n\
 possible|lehetséges|POSZIBL\n\
@@ -960,6 +979,7 @@ potato masher|krumplitörő|PÖTÉJTÓ MESER\n\
 potato salad|krumplisaláta|PÖTÉJTÓ SZELÖD\n\
 potential|lehetséges|PÖTENSÖL\n\
 potential energy|helyzeti energia|PÖTENSÖL ENÖRDZSI\n\
+potentially|lehetségesen|PETENSELI\n\
 pothole|kátyú|POTHÓL\n\
 potion|bájital, főzet|PÓSN\n\
 potter|fazekas|POTER\n\
@@ -996,6 +1016,7 @@ power-up|erősítő (tárgy)|PAUER AP\n\
 powerful|erőteljes, hatalmas|PAUERFUL\n\
 powerless|tehetetlen|PAUERLESZ\n\
 practical|gyakorlatias|PREKTIKL\n\
+practice|gyakorlás; gyakorlat|PREKTISZ\n\
 practice makes perfect|gyakorlat teszi a mestert|PREKTISZ MÉJKSZ PÖRFEKT\n\
 practice vs practise|gyakorlás (főnév) – gyakorol (ige, brit)|PREKTISZ\n\
 practise|gyakorol|PREKTISZ\n\
@@ -1033,6 +1054,7 @@ prefabricated|előregyártott|PRÍFEBRIKÉJTID\n\
 prefect|felügyelő diák|PRÍFEKT\n\
 prefer|jobban szeret|PRIFÖR\n\
 prefix|előtag|PRÍFIKSZ\n\
+pregnancy|terhesség|PREGNENSZI\n\
 pregnant|terhes|PREGNÖNT\n\
 preheat|előmelegít|PRÍHÍT\n\
 prehistoric|őskori|PRÍHISZTORIK\n\
@@ -1040,9 +1062,10 @@ prejudice|előítélet|PREDZSUDISZ\n\
 premiere|bemutató, premier|PREMIER\n\
 premise|előfeltevés|PREMISZ\n\
 premises under surveillance|Az épület megfigyelés alatt áll|PREMISZIZ ANDER SZÖRVÉJLÖNSZ\n\
-premium|biztosítási díj|PRÍMIÖM\n\
+premium|prémium, magas minőségű|PRÍMIEM\n\
 prenup|házassági szerződés|PRÍNAP\n\
 preparation|előkészület|PREPÖRÉJSÖN\n\
+prepare|előkészül, elkészít|PRIPER\n\
 preposition|elöljárószó|PREPÖZISÖN\n\
 prequel|előzményfilm|PRÍKVÖL\n\
 prerequisite|előfeltétel|PRÍREKVIZIT\n\
@@ -1050,15 +1073,17 @@ prerogative|előjog|PRIROGÖTIV\n\
 preschool|óvoda, iskola előtti|PRÍSZKÚL\n\
 prescription|recept (orvosi)|PRISZKRIPSÖN\n\
 prescription drug|vényköteles gyógyszer|PRISZKRIPSÖN DRAG\n\
+presence|jelenlét|PREZENSZ\n\
 present|ajándék|PREZÖNT\n\
 present moment|jelen pillanat|PREZÖNT MÓMÖNT\n\
 presentation|prezentáció|PREZENTÉJSÖN\n\
 presenteeism|beteg munkavállalás|PREZÖNTÍIZM\n\
 presenter|műsorvezető|PRIZENTER\n\
 preservative|tartósítószer (nem óvszer)|PRIZÖRVÖTIV\n\
-preserve|befőz, tartósít|PRIZÖRV\n\
+preserve|megőriz, megóv|PRIZÖRV\n\
 presidency|elnökség|PREZIDÖNSZI\n\
 president|elnök|PREZIDENT\n\
+presidential|elnöki|PREZIDENSEL\n\
 press|megnyom|PRESZ\n\
 press all the right buttons|mindenkinél a jó húrt pendíti|PRESZ ÓL DZSÖ RÁJT BATNZ\n\
 press conference|sajtótájékoztató|PRESZ KONFÖRÖNSZ\n\
@@ -1093,7 +1118,7 @@ priceless|felbecsülhetetlen|PRÁJSZLESZ\n\
 pricey|drágácska|PRÁJSZI\n\
 pricing strategy|árstratégia|PRÁJSZING SZTRETÖDZSI\n\
 prickly|szúrós|PRIKLI\n\
-pride|falka (oroszlán)|PRÁJD\n\
+pride|büszkeség|PRÁJD\n\
 pride comes before a fall|gőg előzi meg a bukást|PRÁJD KAMZ BIFOR Ö FÓL\n\
 priest|pap|PRÍSZT\n\
 primarily|elsősorban|PRÁJMERÖLI\n\
@@ -1101,6 +1126,7 @@ primary|elsődleges|PRÁJMÖRI\n\
 primary school|általános iskola (alsó)|PRÁJMÖRI SZKÚL\n\
 primary source|elsődleges forrás|PRÁJMERI SZORSZ\n\
 primate|főemlős|PRÁJMÉJT\n\
+prime|fő, elsődleges|PRÁJM\n\
 prime minister|miniszterelnök|PRÁJM MINISZTER\n\
 prime number|prímszám|PRÁJM NAMBER\n\
 prime suspect|fő gyanúsított|PRÁJM SZASZPEKT\n\
@@ -1109,6 +1135,7 @@ primer|alapozó|PRÁJMER\n\
 primrose|kankalin|PRIMRÓZ\n\
 prince|herceg|PRINSZ\n\
 princess|hercegnő|PRINSZESZ\n\
+principal|legfőbb; igazgató (US)|PRINSZIPEL\n\
 principal vs principle|igazgató/fő vs elv|PRINSZIPÖL VÖRSZÖSZ PRINSZIPL\n\
 principle|elv|PRINSZIPL\n\
 print|nyomtat|PRINT\n\
@@ -1118,6 +1145,7 @@ printer|nyomtató|PRINTER\n\
 printer paper|nyomtatópapír|PRINTER PÉJPER\n\
 printing press|a könyvnyomtatás|PRINTING PRESZ\n\
 printout|nyomtatvány|PRINTAUT\n\
+prior|előzetes, korábbi|PRÁJÖR\n\
 priorities|prioritások|PRÁJORITIZ\n\
 prioritise|fontossági sorrendet állít|PRÁJORITÁJZ\n\
 priority|elsőbbség, prioritás|PRÁJORITI\n\
@@ -1144,6 +1172,7 @@ private key|privát kulcs|PRÁJVÖT KÍ\n\
 private school|magániskola|PRÁJVIT SZKÚL\n\
 privatisation|privatizáció|PRÁJVÖTÁJZÉJSÖN\n\
 privatise|privatizál|PRÁJVETÁJZ\n\
+privilege|kiváltság|PRIVILIDZS\n\
 prize|nyeremény|PRÁJZ\n\
 prize draw|nyereménysorsolás|PRÁJZ DRÓ\n\
 pro bono|ingyenes (szakmai munka)|PRÓ BÓNÓ\n\
@@ -1155,7 +1184,10 @@ probation period|próbaidő|PRÖBÉJSÖN PÍRIÖD\n\
 probe|űrszonda|PRÓB\n\
 problem|probléma|PROBLÖM\n\
 problem-solving|problémamegoldás|PROBLÖM SZOLVING\n\
+procedure|eljárás|PRESZÍDZSÖR\n\
+proceed|folytatja, továbbhalad|PRESZÍD\n\
 proceed with caution|Óvatosan haladjon|PRÖSZÍD VIDZ KÓSÖN\n\
+process|folyamat|PRÓUSZESZ\n\
 processed|feldolgozva|PROSZESZT\n\
 processed food|feldolgozott élelmiszer|PRÓUSZESZT FÚD\n\
 procession|körmenet, felvonulás|PRÖSZESÖN\n\
@@ -1168,9 +1200,11 @@ product|termék|PRODAKT\n\
 product launch|termékbemutató|PRODAKT LÓNCS\n\
 product manager|termékmenedzser|PRODAKT MENIDZSER\n\
 product placement|termékelhelyezés|PRODAKT PLÉJSZMÖNT\n\
+production|gyártás, termelés|PREDAKSÖN\n\
 productive|termékeny, hatékony|PRÖDAKTIV\n\
 productivity|termelékenység|PRODAKTIVITI\n\
 profession|szakma, hivatás|PRÖFESÖN\n\
+professional|szakmai, profi|PREFESÖNEL\n\
 professor|professzor|PRÖFESZER\n\
 proficiency|jártasság, nyelvtudás szintje|PRÖFISÖNSZI\n\
 proficient|jártas, gyakorlott|PRÖFISÖNT\n\
@@ -1186,6 +1220,7 @@ program|programoz|PRÓGREM\n\
 programme|műsor|PRÓGREM\n\
 programmer|programozó|PRÓGREMER\n\
 progress|haladás, fejlődés|PRÓGRESZ\n\
+progressive|haladó, fokozatos|PREGRESZIV\n\
 prohibit|megtilt|PRÖHIBIT\n\
 project|projektmunka|PRODZSEKT\n\
 project manager|projektvezető|PRODZSEKT MENIDZSER\n\
@@ -1218,6 +1253,7 @@ proofreader|korrektor|PRÚFRÍDER\n\
 prop|kellék|PROP\n\
 propaganda|propaganda|PROPÖGENDÖ\n\
 propensity|hajlam|PRÖPENSZITI\n\
+proper|megfelelő, rendes|PROPER\n\
 properly|rendesen|PROPERLI\n\
 property|ingatlan|PROPÖRTI\n\
 property ladder|lakáspiaci lépcső|PROPÖRTI LEDER\n\
@@ -1240,6 +1276,7 @@ prosthesis|protézis|PROSZTHÍSZISZ\n\
 prosthetic leg|lábprotézis|PROSZTHETIK LEG\n\
 protagonist|főszereplő|PRÓTEGÖNISZT\n\
 protect|megvéd|PRÖTEKT\n\
+protection|védelem|PRETEKSÖN\n\
 protectionism|protekcionizmus|PRÖTEKSÖNIZM\n\
 protective suit|védőruha|PRÖTEKTIV SZÚT\n\
 protective veil|méhészkalap hálóval|PRÖTEKTIV VÉJL\n\
@@ -1259,7 +1296,9 @@ proverb|közmondás|PROVÖRB\n\
 provide|biztosít, nyújt (hivatalos; lazán: give)|PRÖVÁJD\n\
 provided that|feltéve, hogy|PRÖVÁJDID DZSET\n\
 provider|szolgáltató|PRÖVÁJDER\n\
+province|tartomány|PROVINSZ\n\
 provincial|vidéki, kisstílű|PRÖVINSÖL\n\
+provision|ellátás, biztosítás|PREVIZSÖN\n\
 provoke|provokál|PRÖVÓK\n\
 provost|rektorhelyettes|PROVÖSZT\n\
 prowess|rátermettség, kiválóság|PRAUISZ\n\
@@ -1291,7 +1330,9 @@ public spending|közkiadások|PABLIK SZPENDING\n\
 public toilet|nyilvános vécé|PABLIK TOJLIT\n\
 public transport|tömegközlekedés|PABLIK TRENSZPÓRT\n\
 public transport card|bérlet, utazókártya|PABLIK TRENSZPORT KÁRD\n\
+publication|kiadvány, megjelenés|PABLIKÉJSÖN\n\
 publicist|sajtófőnök|PABLISZISZT\n\
+publicity|hírverés, reklám|PABLISZITI\n\
 publish|kiad, közzétesz|PABLIS\n\
 publisher|kiadó|PABLISER\n\
 puck|korong|PAK\n\
@@ -1365,6 +1406,7 @@ puppy fat|gyerekkori pufók|PAPI FET\n\
 puppy love|kamaszszerelem|PAPI LAV\n\
 purchase|vásárol (hivatalos; lazán: buy)|PÖRCSÖSZ\n\
 purchasing power|vásárlóerő|PÖRCSÖSZING PAUER\n\
+pure|tiszta, színtiszta|PJÚR\n\
 purely|pusztán|PJÚRLI\n\
 purple|lila|PÖRPL\n\
 purport|állítja magáról|PÖRPORT\n\

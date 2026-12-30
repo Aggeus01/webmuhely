@@ -12,7 +12,7 @@ export const FEATURES = [
     { id: 'learn', label: 'Tananyag', icon: 'fa-graduation-cap', href: '#/learn', paths: ['/learn', '/m/'] },
     { id: 'reels', label: 'Reels', icon: 'fa-clapperboard', href: '#/reels', paths: ['/reels'], desc: 'rövid tanító videók: drámák, magyar hibák, a nap szava' },
     { id: 'books', label: 'Könyvtár', icon: 'fa-book-open-reader', href: '#/books', paths: ['/books', '/book/'], desc: 'hosszú könyvek lapozós olvasóval, oldalankénti kérdéssel' },
-    { id: 'vocab', label: 'Szavak témánként', icon: 'fa-shapes', href: '#/vocab', paths: ['/vocab'], desc: '209 téma kiejtéssel, játékos gyakorlóval' },
+    { id: 'vocab', label: 'Szavak témánként', icon: 'fa-shapes', href: '#/vocab', paths: ['/vocab'], desc: 'több mint 800 téma kiejtéssel, játékos gyakorlóval' },
     { id: 'phrases', label: 'Kifejezések gyűjteménye', icon: 'fa-quote-left', href: '#/phrases', paths: ['/phrases'], desc: 'gyakoriság szerint: mit jelent és mikor mondjuk' },
     { id: 'phrasal', label: 'Phrasal verbs', icon: 'fa-shuffle', href: '#/phrasal', paths: ['/phrasal'], desc: 'get up, get off, get over: igénként, életszerű mondattal' },
     { id: 'base', label: 'Sokjelentésű igék', icon: 'fa-sitemap', href: '#/base', paths: ['/base'], desc: 'get, take, make, put, go… minden jelentése' },
@@ -82,7 +82,9 @@ const MENU_GROUPS = [
         { items: ['listening', 'speak', 'pron'] },
     ], foot: { href: '#/learn', icon: 'fa-table-cells-large', label: 'Minden lecke egy oldalon', feat: 'learn' } },
     { id: 'words', label: 'Szavak', icon: 'fa-shapes', hub: true, sections: [
-        { items: ['quick', 'vocab', 'review', 'glossary', 'photo'] },
+        { items: ['quick',
+            { href: '#/vocab/top', icon: 'fa-star', label: 'A legfontosabb szavak', feat: 'vocab', desc: 'ezt a 3000-et tanuld meg először, sorrendben' },
+            'vocab', 'review', 'glossary', 'photo'] },
     ] },
     { id: 'phr', label: 'Kifejezések', icon: 'fa-quote-left', hub: true, sections: [
         { items: ['phrases', 'phrasal', 'base'] },

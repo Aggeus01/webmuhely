@@ -1,4 +1,4 @@
-// Tematikus szokincs (#/vocab): temak A1-C1, szavak magyar jelentessel, magyaros kiejtessel, peldamondattal.
+// Tematikus szokincs (#/vocab): temak A1-C1, a leggyakoribb szavak kiemelve (#/vocab/top, vocabtop.js), szavak magyar jelentessel, magyaros kiejtessel, peldamondattal.
 // Gyakorlo modok: szokartya, jelentes valasztas (angol->magyar, magyar->angol), hallas utan, helyesiras,
 // diktalas, emoji parositas, hianyzo szo mondatban, ellentetek, vegyes temakviz. Idozitett ismetles a keszuleken
 // (lp_vocab_srs), es egy gombbal az egesz tema a sajat szoszedetbe teheto.
@@ -9,29 +9,37 @@ import { logActivity } from '../activity.js';
 import { gameEvent } from '../cup.js';
 import { nextReview } from '../srs.js';
 import { VOCAB_GROUPS, VOCAB_TOPICS, VOCAB_LEVELS, topicById, topicTotal, vocabTotal, loadTopic, loadAll } from '../data/vocab/index.js';
+import { topicMarks, topicMarkCounts } from '../data/vocab/top/index.js';
 import { readJson, shuffle, writeJson } from '../util.js';
 
 // ---------- ismetles a keszuleken ----------
 const SRS_KEY = 'lp_vocab_srs';
 const LV_KEY = 'lp_vocab_lv';
+const KNOWN_BOX = 3;        // innentol szamit megtanultnak egy szo
 const SrsAll = () => readJson(SRS_KEY) || {};
 const SrsSave = (all) => writeJson(SRS_KEY, all);
 const Key = (w) => w.topic + ':' + w.en.toLowerCase();
-export function SrsMark(w, ok) {
+// az allapotban a szo is benne van, igy az ismetles a tema betoltese nelkul is megy
+function SrsPut(w, nx) {
     const all = SrsAll();
-    const old = all[Key(w)] || { b: 0 };
-    const nx = nextReview(old.b || 0, ok);
     all[Key(w)] = { b: nx.box, d: nx.due_at, w: { en: w.en, hu: w.hu, ph: w.ph, level: w.level, emoji: w.emoji, ex: w.ex, opp: w.opp, topic: w.topic } };
     SrsSave(all);
 }
 export const SrsOf = (w) => SrsAll()[Key(w)];
+export function SrsMark(w, ok) { SrsPut(w, nextReview(SrsOf(w)?.b || 0, ok)); }
+// „ezt mar tudom”: nem kell vegigkerdezni, de ket het mulva egyszer visszakerdezzuk. on = false: megis tanulni akarja
+function SrsKnown(w, on) {
+    if (on) SrsPut(w, nextReview(KNOWN_BOX, true));
+    else { const all = SrsAll(); delete all[Key(w)]; SrsSave(all); }
+}
+export const wordProgress = () => Object.values(SrsAll()).filter(s => s.w);
 export function DueWords() {
     const now = new Date();
     return Object.values(SrsAll()).filter(s => s.w && new Date(s.d) <= now).map(s => s.w);
 }
 function TopicStats(topicId) {
     let seen = 0, known = 0;
-    for (const [k, s] of Object.entries(SrsAll())) if (k.startsWith(topicId + ':')) { seen++; if (s.b >= 3) known++; }
+    for (const [k, s] of Object.entries(SrsAll())) if (k.startsWith(topicId + ':')) { seen++; if (s.b >= KNOWN_BOX) known++; }
     return { seen, known };
 }
 
@@ -67,6 +75,10 @@ export async function viewVocab(main, arg) {
     if (!arg) return Picker(main);
     const level = VOCAB_LEVELS.find(l => l.toLowerCase() === arg);     // #/vocab/b2: a temak rogton erre a szintre szurve
     if (level) { localStorage.setItem(LV_KEY, level); return Picker(main); }
+    if (/^top(-\d+)?$/.test(arg)) {
+        const { viewTopWords, viewTopPack } = await import('./vocabtop.js');
+        return arg === 'top' ? viewTopWords(main) : viewTopPack(main, Number(arg.slice(4)));
+    }
     if (arg === 'review') {
         const pool = DueWords();
         return TopicPage(main, { id: 'review', name: 'Esedékes szavak', emoji: '🔁' }, pool, { review: true });
@@ -80,16 +92,23 @@ export async function viewVocab(main, arg) {
     main.innerHTML = '<div class="lp-page"><div class="text-muted p-4">Szavak betöltése…</div></div>';
     let words = [];
     try { words = await loadTopic(t.id); } catch (e) { main.innerHTML = `<div class="lp-page"><div class="lp-tip">Ez a téma most nem tölthető be. ${esc(e.message)}</div></div>`; return; }
-    return TopicPage(main, t, words, {});
+    const marks = await topicMarks(t.id).catch(() => new Map());
+    for (const w of words) w.step = marks.get(w.en.toLowerCase());
+    // elol a gyakori szavak, a leggyakoribb lepcsovel kezdve
+    return TopicPage(main, t, [...words].sort((a, b) => (a.step ?? 9) - (b.step ?? 9)), { important: words.filter(isImportant).length });
 }
+// a 3000 legfontosabb szo egyike (js/data/vocab/top/)
+const isImportant = (w) => w.step !== undefined;
 
-function Picker(main) {
+async function Picker(main) {
     setAiContext('Tematikus szókincs');
     const due = DueWords().length;
     const total = vocabTotal();
     const lvl = localStorage.getItem(LV_KEY) || '';
     main.innerHTML = `<div class="lp-page" style="max-width:1100px">
         <div class="lp-section-title"><i class="fa-solid fa-shapes"></i>Szavak témánként <span class="badge text-bg-secondary">${total.toLocaleString('hu-HU')}</span></div>
+        <a class="vt-offer" href="#/vocab/top"><i class="fa-solid fa-star"></i><span><b>Mit tanulj meg először?</b>
+            Nem kell mindet tudnod. Itt a 3000 leggyakoribb szó, fontossági sorrendben.</span><i class="fa-solid fa-arrow-right"></i></a>
         <div class="lp-box mb-3">
             <div class="small text-muted mb-2">Minden témában a szavak magyar jelentéssel, magyaros kiejtéssel (pl. you = JÚ) és példamondattal.
             Válassz témát, gyakorolj 10 féle módon, és amit megtanultál, a program a megfelelő időben újra kikérdezi.
@@ -104,6 +123,8 @@ function Picker(main) {
             </div>
         </div>
         <div id="lp_vgrid"></div></div>`;
+    const important = await topicMarkCounts().catch(() => ({}));
+    if (!document.getElementById('lp_vgrid')) return;       // kozben ellepett
     const Draw = (lv) => {
         document.getElementById('lp_vgrid').innerHTML = VOCAB_GROUPS.map(g => `<h3 class="h6 mt-3 mb-2" style="font-weight:700">${esc(g.group)}</h3>
             <div class="lp-tiles">${g.items.map(i => {
@@ -113,7 +134,7 @@ function Picker(main) {
                 const levels = VOCAB_LEVELS.filter(l => t.counts[l]).map(l => `<span class="lp-level ${l}">${l} ${t.counts[l]}</span>`).join(' ');
                 return `<a class="lp-tile ${n ? '' : 'opacity-50'}" href="#/vocab/${t.id}${lv ? '?' + lv : ''}">
                     <div class="d-flex align-items-center gap-2"><span style="font-size:28px">${t.emoji}</span><b>${esc(t.name)}</b></div>
-                    <div class="small text-muted mt-1">${n} szó${lv ? ' (' + lv + ')' : ''}</div>
+                    <div class="small text-muted mt-1">${n} szó${lv ? ' (' + lv + ')' : ''}${important[t.id] ? `, a témában <b class="vt-mark">${important[t.id]} gyakori</b>` : ''}</div>
                     <div class="small mt-1 d-flex flex-wrap gap-1">${levels || '<span class="text-muted">hamarosan</span>'}</div>
                     ${st.seen ? `<div class="small mt-2"><i class="fa-solid fa-seedling me-1 text-success"></i>${st.seen} gyakorolt, ${st.known} megy már jól</div>` : ''}</a>`;
             }).join('')}</div>`).join('');
@@ -126,19 +147,23 @@ function Picker(main) {
     }));
 }
 
-function TopicPage(main, t, words, opt) {
+// opt: review | mix (gyujtooldalak), important: hany gyakori szo van a temaban, back es next: hivatkozas { href, label },
+//      tick: kipipalhato, amit mar tud
+export function TopicPage(main, t, words, opt) {
     setAiContext(`Szavak témánként: ${t.name}`);
     const hashLv = (location.hash.split('?')[1] || '').toUpperCase();
     let lv = VOCAB_LEVELS.includes(hashLv) ? hashLv : (opt.mix ? (localStorage.getItem(LV_KEY) || '') : '');
-    let q = '';
+    let q = '', onlyImportant = false;
     const has = VOCAB_LEVELS.filter(l => words.some(w => w.level === l));
     main.innerHTML = `<div class="lp-page" style="max-width:1000px">
-        <a href="#/vocab" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Minden téma</a>
+        <a href="${opt.back?.href || '#/vocab'}" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>${opt.back?.label || 'Minden téma'}</a>
         <div class="lp-section-title mt-2"><span style="font-size:26px" class="me-2">${t.emoji}</span>${esc(t.name)} <span class="badge text-bg-secondary" id="lp_vn"></span></div>
         <div class="lp-box mb-3">
             ${has.length > 1 ? `<div class="btn-group btn-group-sm mb-3 flex-wrap" id="lp_vtlv">
                 <button class="btn btn-outline-secondary ${!lv ? 'active' : ''}" data-l="">Mind</button>
                 ${has.map(l => `<button class="btn btn-outline-secondary ${lv === l ? 'active' : ''}" data-l="${l}">${l}</button>`).join('')}</div>` : ''}
+            ${opt.important ? `<label class="vt-only"><input type="checkbox" class="form-check-input" id="lp_vtop"><span><b>Csak a gyakori szavak (${opt.important})</b><small>Ezeket tanuld meg, a többi ráér.</small></span></label>` : ''}
+            ${opt.tick ? '<p class="vt-tip">Pipáld ki lent, amit már tudsz. A gyakorlás a többiből kérdez.</p>' : ''}
             <div class="lp-tiles" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px" id="lp_vmodes"></div>
             <div id="lp_vplay" class="mt-3"></div>
         </div>
@@ -147,10 +172,16 @@ function TopicPage(main, t, words, opt) {
                 <input class="form-control form-control-sm" style="max-width:220px" id="lp_vq" placeholder="Keresés…" autocapitalize="off">
                 ${opt.review ? '' : '<button class="btn btn-sm btn-outline-secondary ms-auto" id="lp_vglo"><i class="fa-solid fa-book me-1"></i>Mind a szószedetembe</button>'}
             </div>
-            <div class="table-responsive"><table class="table table-sm lp-table align-middle"><thead><tr><th></th><th>Szó</th><th>Kiejtés</th><th>Jelentés</th><th class="d-none d-md-table-cell">Példa</th><th>Szint</th></tr></thead>
+            <div class="table-responsive"><table class="table table-sm lp-table align-middle"><thead><tr><th></th><th>Szó</th><th>Kiejtés</th><th>Jelentés</th><th class="d-none d-md-table-cell">Példa</th><th>Szint</th>${opt.tick ? '<th>Tudom</th>' : ''}</tr></thead>
             <tbody id="lp_vlist"></tbody></table></div>
-        </div></div>`;
-    const Pool = () => words.filter(w => !lv || w.level === lv);
+        </div>
+        ${opt.next ? `<a class="btn btn-ink mt-3" href="${opt.next.href}">${opt.next.label} <i class="fa-solid fa-arrow-right ms-1"></i></a>` : ''}</div>`;
+    const Pool = () => words.filter(w => (!lv || w.level === lv) && (!onlyImportant || isImportant(w)));
+    // kipipalt szot nem kerdezunk, amig van mas
+    const PracticePool = () => {
+        const open = opt.tick ? Pool().filter(w => !(SrsOf(w)?.b >= KNOWN_BOX)) : Pool();
+        return open.length >= 4 ? open : Pool();
+    };
     const DrawModes = () => {
         const pool = Pool();
         const n = { emoji: pool.filter(w => w.emoji).length, gap: pool.filter(Blank).length, opp: pool.filter(w => w.opp).length };
@@ -165,28 +196,36 @@ function TopicPage(main, t, words, opt) {
         document.getElementById('lp_vn').textContent = Pool().length;
         document.getElementById('lp_vlist').innerHTML = rows.slice(0, 600).map((w, i) => {
             const s = SrsOf(w);
-            const dot = !s ? '' : s.b >= 3 ? '<i class="fa-solid fa-circle-check text-success ms-1" title="Jól megy"></i>' : '<i class="fa-solid fa-seedling text-warning ms-1" title="Gyakorolt"></i>';
+            const dot = !s ? '' : s.b >= KNOWN_BOX ? '<i class="fa-solid fa-circle-check text-success ms-1" title="Jól megy"></i>' : '<i class="fa-solid fa-seedling text-warning ms-1" title="Gyakorolt"></i>';
             return `<tr><td style="font-size:20px">${w.emoji}</td>
-                <td class="text-nowrap"><b class="lp-en">${esc(w.en)}</b> <button class="btn btn-sm btn-link p-0" data-say="${esc(w.en)}"><i class="fa-solid fa-volume-high"></i></button>${dot}</td>
+                <td class="text-nowrap"><b class="lp-en">${esc(w.en)}</b> <button class="btn btn-sm btn-link p-0" data-say="${esc(w.en)}"><i class="fa-solid fa-volume-high"></i></button>${dot}${opt.important && isImportant(w) ? ' <span class="vt-mark">gyakori</span>' : ''}</td>
                 <td class="lp-phon">${esc(w.ph)}</td><td>${esc(w.hu)}${w.opp ? `<div class="small text-muted">ellentéte: <span class="lp-en">${esc(w.opp)}</span></div>` : ''}</td>
                 <td class="d-none d-md-table-cell small text-muted lp-en">${esc(w.ex)} ${w.ex ? `<button class="btn btn-sm btn-link p-0" data-say="${esc(w.ex)}"><i class="fa-solid fa-volume-low"></i></button>` : ''}</td>
-                <td>${levelBadge(w.level)}</td></tr>`;
+                <td>${levelBadge(w.level)}</td>${opt.tick ? `<td><input type="checkbox" class="form-check-input vt-tick" data-known="${esc(w.en)}" aria-label="${esc(w.en)}: már tudom" ${s?.b >= KNOWN_BOX ? 'checked' : ''}></td>` : ''}</tr>`;
         }).join('') || `<tr><td colspan="6" class="text-muted p-3">${opt.review ? 'Most nincs esedékes szó. Gyakorolj egy témát, és a program szól, mikor kell ismételni.' : 'Nincs találat.'}</td></tr>`;
     };
+    const StopPlay = () => { gameEvent('vocab', 'stop'); document.getElementById('lp_vplay').innerHTML = ''; };
     DrawModes(); DrawList();
     main.querySelector('.lp-page').addEventListener('click', (e) => { const b = e.target.closest('[data-say]'); if (b) speak(b.dataset.say); });
+    document.getElementById('lp_vlist').addEventListener('change', (e) => {
+        if (!e.target.dataset.known) return;
+        SrsKnown(words.find(w => w.en === e.target.dataset.known), e.target.checked);
+        DrawList();
+    });
+    document.getElementById('lp_vtop')?.addEventListener('change', (e) => {
+        onlyImportant = e.target.checked;
+        DrawModes(); DrawList(); StopPlay();
+    });
     document.getElementById('lp_vq').addEventListener('input', (e) => { q = e.target.value.toLowerCase().trim(); DrawList(); });
     main.querySelectorAll('#lp_vtlv [data-l]').forEach(b => b.addEventListener('click', () => {
         lv = b.dataset.l;
         main.querySelectorAll('#lp_vtlv [data-l]').forEach(x => x.classList.toggle('active', x === b));
-        DrawModes(); DrawList();
-        gameEvent('vocab', 'stop');
-        document.getElementById('lp_vplay').innerHTML = '';
+        DrawModes(); DrawList(); StopPlay();
     }));
     document.getElementById('lp_vmodes').addEventListener('click', (e) => {
         const b = e.target.closest('[data-m]');
         if (!b || b.disabled) return;
-        Play(document.getElementById('lp_vplay'), b.dataset.m, Pool(), words, () => DrawList());
+        Play(document.getElementById('lp_vplay'), b.dataset.m, PracticePool(), words, () => DrawList());
         document.getElementById('lp_vplay').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     const glo = document.getElementById('lp_vglo');
@@ -240,7 +279,7 @@ function Questions(mode, pool, all) {
     const fit = { emoji: (w) => !!w.emoji, gap: (w) => !!Blank(w), opp: (w) => !!w.opp };
     // eloszor az esedekes es meg nem gyakorolt szavak, aztan a tobbi
     const Rank = (list) => shuffle(list).sort((a, b) => Score(a) - Score(b));
-    const Score = (w) => { const s = SrsOf(w); if (!s) return 1; return new Date(s.d) <= new Date() ? 0 : 2 + (s.b || 0); };
+    const Score = (w) => { const s = SrsOf(w); if (!s) return isImportant(w) ? 1 + w.step / 10 : 1.5; return new Date(s.d) <= new Date() ? 0 : 2 + (s.b || 0); };
     if (mode === 'quiz') {
         const kinds = ['choose', 'reverse', 'listen', 'spell', 'gap', 'emoji', 'opp'];
         return Rank(pool).slice(0, N).map(w => {

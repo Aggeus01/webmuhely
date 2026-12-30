@@ -8,7 +8,7 @@ import { featureOn } from '../features.js';
 import { logActivity, streakInfo, STREAK_MIN } from '../activity.js';
 import { levelProgress, progressBar } from '../placement.js';
 import { nextReview } from '../srs.js';
-import { SIZES, buildRound, previewRound, nextTopic, partDone, minutesLeft } from '../quickround.js';
+import { SIZES, buildRound, previewRound, nextTopic, backToTop, partDone, minutesLeft } from '../quickround.js';
 import { OrderWords, EndMark, MarkForm, CheckOne } from './learn.js';
 import { cribHtml, Mark } from './lessonplay.js';
 import { addQuickAnswers } from '../courseprogress.js';
@@ -42,7 +42,9 @@ async function StartPage(main, can) {
         <div class="lp-box"><h3>Ez jön most</h3><ul class="lp-qk-next">
             ${can.grammar ? `<li><i class="fa-solid fa-spell-check"></i><span><b>${esc(part.step.title)}</b> ${levelBadge(part.step.level)}<small>${PartNo(part)}</small></span></li>` : ''}
             ${can.words ? `<li><i class="fa-solid fa-shapes"></i><span><b>${topic.emoji} ${esc(topic.name)}</b><small>${due ? `új szavak, és ${due} régi vár ismétlésre` : 'új szavak'}</small></span>
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="lp_qk_topic">Másik téma</button></li>` : ''}</ul></div></div>`;
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="lp_qk_topic">Másik téma</button>
+                ${topic.id === 'top' ? '' : '<button type="button" class="btn btn-sm btn-outline-secondary" id="lp_qk_top">Gyakori szavak</button>'}</li>` : ''}</ul></div></div>`;
+    main.querySelector('#lp_qk_top')?.addEventListener('click', () => { backToTop(); StartPage(main, can); });
     main.querySelector('#lp_qk_topic')?.addEventListener('click', () => { nextTopic(); StartPage(main, can); });
 }
 // "4 részből az 1."

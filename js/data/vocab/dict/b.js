@@ -206,7 +206,7 @@ barracks|laktanya|BERÖKSZ\n\
 barracuda|barrakuda|BERÖKÚDÖ\n\
 barrel|hordó|BERÖL\n\
 barren|kietlen|BERÖN\n\
-barrier|sorompó|BERIER\n\
+barrier|akadály, korlát|BERIÖR\n\
 barring|kivéve, ha nincs|BÁRING\n\
 barrister|ügyvéd (perbeli)|BERISZTER\n\
 bars|rácsok|BÁRZ\n\
@@ -220,9 +220,10 @@ baseball|baseball|BÉJSZBÓL\n\
 baseline|alapvonal|BÉJSZLÁJN\n\
 basement|pince|BÉJSZMÖNT\n\
 bashful|szemérmes|BESFUL\n\
-basic|átlagos, egyszerű (lenéző)|BÉJSZIK\n\
+basic|alapvető|BÉJSZIK\n\
 basically|alapvetően|BÉJSZIKLI\n\
 basil|bazsalikom|BEZL\n\
+basis|alap|BÉJSZISZ\n\
 bask|sütkérezik|BÁSZK\n\
 basket|bevásárlókosár|BÁSZKIT\n\
 basket weaving|kosárfonás|BÁSZKIT VÍVING\n\
@@ -306,7 +307,7 @@ beard trim|szakálligazítás|BÍRD TRIM\n\
 bearded|szakállas|BÍRDID\n\
 bearing|csapágy|BERING\n\
 beast|fenevad|BÍSZT\n\
-beat|ütem|BÍT\n\
+beat|legyőz, megver|BÍT\n\
 beat around the bush|kerülgeti, mint macska a forró kását|BÍT ÖRAUND DZSÖ BUS\n\
 beatles|a Beatles|BÍTLZ\n\
 beautician|kozmetikus|BJÚTISÖN\n\
@@ -319,6 +320,7 @@ becalmed|szélcsendben vesztegel|BIKÁMD\n\
 because|mert|BIKOZ\n\
 because of|… miatt|BIKOZ OV\n\
 beckon|int, hogy jöjjön|BEKN\n\
+become|válik vmivé, lesz|BIKAM\n\
 bed|ágy|BED\n\
 bed and breakfast|szállás reggelivel|BED END BREKFESZT\n\
 bedpan|ágytál|BEDPEN\n\
@@ -355,6 +357,7 @@ beginner's luck|kezdők szerencséje|BIGINERZ LAK\n\
 beginning of may|május eleje|BIGINING OV MÉJ\n\
 begrudging|irigykedő, kelletlen|BIGRADZSING\n\
 beguile|elbűvöl, rászed|BIGÁJL\n\
+behalf|nevében (on behalf of)|BIHÁF\n\
 behave|jól viselkedik|BIHÉJV\n\
 behaviour|viselkedés|BIHÉJVJER\n\
 behavioural|viselkedési|BIHÉJVJERÖL\n\
@@ -401,6 +404,7 @@ bend over backwards|mindent megtesz|BEND ÓVER BEKVÖRDZ\n\
 benefactor|jótevő|BENIFEKTER\n\
 beneficial|hasznos, jótékony|BENIFISL\n\
 beneficiary|kedvezményezett|BENIFISÖRI\n\
+benefit|előny, haszon|BENEFIT\n\
 benefits|juttatások|BENIFITSZ\n\
 benefits package|juttatási csomag|BENIFITSZ PEKIDZS\n\
 benign|jóindulatú|BINÁJN\n\
@@ -531,6 +535,7 @@ biodegradable|lebomló|BÁJÓDIGRÉJDÖBL\n\
 biodiversity|biológiai sokféleség|BÁJÓUDÁJVÖRSZITI\n\
 biofuel|bioüzemanyag|BÁJÓFJÚÖL\n\
 biography|életrajz|BÁJOGRÖFI\n\
+biological|biológiai|BÁJELODZSIKEL\n\
 biology|biológia|BÁJOLÖDZSI\n\
 biomass|biomassza|BÁJÓMESZ\n\
 biopic|életrajzi film|BÁJÓPIK\n\
@@ -548,6 +553,7 @@ birdhouse|madárodú|BÖRDHAUSZ\n\
 birdie|birdie (egy alatt)|BÖRDI\n\
 birdsong|madárének|BÖRDSZONG\n\
 birdwatching|madármegfigyelés|BÖRDVOCSING\n\
+birth|születés|BÖRT\n\
 birth certificate|születési anyakönyvi kivonat|BÖRTH SZÖRTIFIKÖT\n\
 birthday|születésnap|BÖRTHDÉJ\n\
 birthday boy|ünnepelt (fiú)|BÖRTHDÉJ BOJ\n\
@@ -812,6 +818,7 @@ bookworm|könyvmoly|BUKVÖRM\n\
 boolean|logikai érték|BÚLIÖN\n\
 boom|dörög, durran|BÚM\n\
 boomerang kids|visszaköltöző felnőtt gyerekek|BÚMÖRENG KIDZ\n\
+boost|fellendít, növel|BÚSZT\n\
 boost confidence|önbizalmat növel|BÚSZT KONFIDÖNSZ\n\
 booster jab|emlékeztető oltás|BÚSZTER DZSEB\n\
 boot|csomagtartó|BÚT\n\
@@ -845,7 +852,8 @@ bot|bot (automata fiók)|BOT\n\
 botanical garden|botanikus kert|BÖTENIKL GÁRDN\n\
 botanist|botanikus|BOTÖNISZT\n\
 botany|botanika|BOTÖNI\n\
-both|mindkettő|BÓT\n\
+both|mindkettő|BÓUT\n\
+bother|zavar, nyaggat|BADZER\n\
 botnet|botnet|BOTNET\n\
 botox|botox|BÓTOKSZ\n\
 bottle|palack|BOTL\n\
@@ -866,7 +874,7 @@ bounce back|talpra áll|BAUNSZ BEK\n\
 bounce rate|visszafordulási arány|BAUNSZ RÉJT\n\
 bouncer|kidobóember|BAUNSZER\n\
 bound|szökell|BAUND\n\
-boundary|telekhatár|BAUNDÖRI\n\
+boundary|határ, határvonal|BAUNDRI\n\
 boundary dispute|telekhatár-vita|BAUNDÖRI DISZPJÚT\n\
 bouquet|csokor|BUKÉJ\n\
 boutique|butik|BÚTÍK\n\
@@ -1036,6 +1044,7 @@ bridge|híd|BRIDZS\n\
 bridge day|hídnap|BRIDZS DÉJ\n\
 bridle|kantár|BRÁJDL\n\
 brie|brie|BRÍ\n\
+brief|rövid (időben)|BRÍF\n\
 briefcase|aktatáska|BRÍFKÉJSZ\n\
 briefly|röviden|BRÍFLI\n\
 briefs|alsónadrág|BRÍFSZ\n\
@@ -1184,6 +1193,7 @@ bull|bika|BUL\n\
 bull market|emelkedő piac|BUL MÁRKIT\n\
 bulldog|buldog|BULDOG\n\
 bulldozer|buldózer|BULDÓZER\n\
+bullet|golyó (lövedék)|BULIT\n\
 bullet points|felsorolás pontokba|BULIT POJNTSZ\n\
 bullfinch|süvöltő|BULFINCS\n\
 bully|zaklat, zaklató|BULI\n\
@@ -1215,6 +1225,7 @@ buoy|bója|BOJ\n\
 buoyant|derűs, bizakodó|BOJÖNT\n\
 burden|teher|BÖRDN\n\
 burden of proof|bizonyítási teher|BÖRDN OV PRÚF\n\
+bureau|iroda, hivatal|BJÚRÓU\n\
 bureau de change|pénzváltó|BJÚRÓ DÖ SÁNZS\n\
 bureaucracy|bürokrácia, hivatali rendszer|BJÚROKRÖSZI\n\
 bureaucrat|bürokrata|BJÚRÖKRET\n\
@@ -1244,6 +1255,7 @@ burp|böfög|BÖRP\n\
 burpee|fekvőtámasz-felugrás|BÖRPÍ\n\
 burrito|burrito|BÖRÍTÓ\n\
 burrow|üreg, kotorék|BARÓU\n\
+burst|kipukkad, szétreped|BÖRSZT\n\
 burst into tears|sírva fakad|BÖRSZT INTU TÍRZ\n\
 burst out laughing|kitör belőle a nevetés|BÖRSZT AUT LÁFING\n\
 burst pipe|csőtörés|BÖRSZT PÁJP\n\
