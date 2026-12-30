@@ -13,6 +13,7 @@ import { setAiContext, openAi } from '../ai.js';
 import { moduleById } from '../modules.js';
 import { featureOn } from '../features.js';
 import { boardKeyOf } from '../data/gramsum.js';
+import { practiceHelp } from '../practicehelp.js';
 import { makeOne } from '../data/gramgen.js';
 import { STEPS, COURSE_LEVELS, stepById, TEST_N, TEST_PASS, REVIEW_N, MIN_ACC, REVIEW_DAYS } from '../data/course.js';
 import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
@@ -84,9 +85,10 @@ async function viewStep(main, id) {
     const board = boardOn(user) ? boardKeyOf(id) : '';
     const boardLink = (cls, text) => `<a class="btn btn-sm ${cls}" href="#/summary/${board}"><i class="fa-solid fa-chalkboard-user me-1"></i>${text}</a>`;
     const guideOn = !board && !s.done && !s.test && !s.gskip && (s.g || 0) < chunks.length && (s.quick || !Object.keys(s.st).length);
+    const help = practiceHelp(boardKeyOf(id), { id, title: step.title, page: (m?.html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 4000), replay: true });
     let mode = reviewDue(s) ? 'review' : guideOn ? 'guide' : 'stage';
     let cur = stages.find(g => !stageDone(s.st[g.k], g))?.k || stages[stages.length - 1].k;
-    let ex = null, answered = false, run = null; // run: teszt / ismetles {n, ok, total}
+    let ex = null, answered = false, said = '', run = null; // run: teszt / ismetles {n, ok, total}
     let pool = [];
 
     const Pool = () => {
@@ -163,7 +165,7 @@ async function viewStep(main, id) {
         if (run && run.total >= run.n) return Finish();
         if (mode === 'review' && !run) run = { n: REVIEW_N, ok: 0, total: 0 };
         ex = NewEx();
-        answered = false;
+        answered = false; said = '';
         if (!ex) { box.innerHTML = '<div class="text-muted">Ehhez a lépéshez még nincs feladat.</div>'; return; }
         const g = stages.find(x => x.k === cur), r = s.st[cur] || { ok: 0, last: [] };
         const top = mode === 'test' ? `<b><i class="fa-solid fa-forward me-1 text-danger"></i>Már tudom teszt</b> <span class="small text-muted">${run.total + 1}/${run.n} · ${Math.round(TEST_PASS * 100)}% kell</span>`
@@ -172,9 +174,10 @@ async function viewStep(main, id) {
                <div class="small mt-1">Helyes: <b>${Math.min(r.ok, g.goal)}/${g.goal}</b> · utolsó 10: <b>${(r.last || []).length ? Math.round(accuracy(r.last) * 100) + '%' : '–'}</b> (legalább ${Math.round(MIN_ACC * 100)}% kell)</div>`;
         box.innerHTML = `<div class="mb-2">${top}</div><div id="lp_cs_q">${ExerciseHtml(ex, 0, 1).replace('<b>1.</b> ', '')}</div>
             <div class="d-flex flex-wrap gap-2 mt-2"><button class="btn btn-lp" id="lp_cs_check">Ellenőrzés</button>
-            <button class="btn btn-outline-secondary d-none" id="lp_cs_next">Következő <i class="fa-solid fa-arrow-right ms-1"></i></button><span class="d-none" id="lp_cs_why">${board ? boardLink('btn-outline-secondary', 'Nem értem, magyarázd el') : ''}</span>
+            <button class="btn btn-outline-secondary d-none" id="lp_cs_next">Következő <i class="fa-solid fa-arrow-right ms-1"></i></button><span class="d-none" id="lp_cs_why">${board ? boardLink('btn-outline-secondary', 'Nem értem, magyarázd el') : ''}</span><span class="${run ? 'd-none' : ''}" id="lp_cs_ask">${help.button}</span>
             ${!step.topics && mode === 'stage' ? '<button class="btn btn-sm btn-outline-secondary ms-auto" id="lp_cs_more"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>Új feladatok az AI-tól</button>' : ''}</div>
-            <div class="small text-muted mt-2">Enter: ellenőrzés, aztán Enter: következő.</div>`;
+            <div class="small text-muted mt-2">Enter: ellenőrzés, aztán Enter: következő.</div>
+            <div id="lp_cs_offer"></div>`;
         const inp = box.querySelector('input:not([type=hidden]):not([type=radio])');
         if (inp) inp.focus();
         box.querySelector('#lp_cs_check').addEventListener('click', Check);
@@ -187,10 +190,12 @@ async function viewStep(main, id) {
         const q = box.querySelector('#lp_cs_q');
         const val = (q.querySelector('input[name="ex0"]:checked') || q.querySelector('input[name="ex0"]:not([type=radio])'))?.value || '';
         if (!val) { toast('Előbb válaszolj.'); return; }
-        answered = true;
+        answered = true; said = val;
         const r0 = await CheckExercises(q, [ex], 'nyelvtan: ' + step.en, null);
         const good = r0.ok === 1;
         box.querySelector('#lp_cs_why').classList.toggle('d-none', good);
+        box.querySelector('#lp_cs_ask').classList.remove('d-none');
+        box.querySelector('#lp_cs_offer').innerHTML = mode === 'test' ? '' : help.offer(good);      // a teszt közben nem szólunk közbe
         if (good) addPoint();
         if (run) { run.total++; if (good) run.ok++; if (run.total < run.n) keepPlace(placeId, { ...run, mode }); else dropPlace(placeId); }
         else {
@@ -257,8 +262,13 @@ async function viewStep(main, id) {
         b.disabled = false; b.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles me-1"></i>Új feladatok az AI-tól';
     };
 
+    box.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-help]');
+        if (b?.dataset.help === 'ask') help.ask({ ask: ex.q, good: [ex.a].flat()[0], said, why: ex.explain || ex.hint || '' });
+        if (b?.dataset.help === 'replay') Guide();
+    });
     box.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter') return;
+        if (e.key !== 'Enter' || e.target.closest('[data-help], a')) return;
         e.preventDefault();
         if (box.querySelector('#lp_cs_check') && !box.querySelector('#lp_cs_check').classList.contains('d-none')) Check();
         else if (answered) Next();

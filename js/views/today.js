@@ -32,7 +32,7 @@ function NowTask(ctx) {
     return { plan, doneN, next };
 }
 
-// #/ma: a napi emlekezteto ertesites ide visz, es rogton a kovetkezo mai feladat nyilik meg (vagy a mai szavak, az 5 perces kor, ha azt ajanlotta)
+// #/ma: a napi emlekezteto ertesites ide visz, es rogton a kovetkezo mai feladat nyilik meg (vagy a mai szavak, az 5 perces kor, egy atneznivalo nyelvtan, ha azt ajanlotta)
 export async function viewNow() {
     const offer = todayOffer();
     if (offer) { location.replace(offer); return; }
@@ -63,14 +63,14 @@ export function nowCardHtml(ctx, { goalLine = true } = {}) {
         ${doneN ? `<div class="lp-now-goal"><i class="fa-solid fa-check me-1"></i>Mai feladatok: ${doneN}/${plan.length} kész</div>` : ''}${line}</section>`;
 }
 
-// akinek most csak par perce van: rovid kor (js/views/quick.js)
+// akinek most csak par perce van: rovid kor (js/views/quick.js); ez van a kezdolapon legfelul, es egy koppintassal indul
 // words: lathatja-e a szavakat (#/quick/3: a mai szavak)
 export function quickCardHtml(words = true) {
     const done = todayKinds().quick, { todo } = words ? pathState() : {};
     return `<section class="lp-qk-home"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
-        <span><b>${done ? 'Van még pár perced?' : 'Csak pár perced van?'}</b><small>${words ? `${todo ? `Ma ${todo} új szó vár, mondatokban.` : 'A mai szavaid megvannak! 🎉'} 5 vagy 10 perc alatt egy falat nyelvtan is belefér.` : 'Egy falat nyelvtan, magyarázattal.'}</small></span>
-        ${words ? '<a class="btn btn-outline-secondary" href="#/quick/3">Mai szavak</a>' : ''}
-        <a class="btn btn-lp" href="#/quick/5">5 perc</a><a class="btn btn-outline-secondary" href="#/quick/10">10 perc</a></section>`;
+        <span><b>${done ? 'Van még 5 perced?' : 'Van 5 perced? Tanulj egy kicsit! 😃'}</b><small>${words ? `${todo ? `Ma ${todo} új szó vár, mondatokban,` : 'A mai szavaid megvannak! 🎉 Jöhet pár újabb'} és egy falat nyelvtan.` : 'Egy falat nyelvtan, magyarázattal.'}</small></span>
+        <a class="btn btn-lp" href="#/quick/5">Igen, kezdjük!</a>
+        <span class="more">${words ? '<a href="#/quick/3">Csak a mai szavak</a>' : ''}<a href="#/quick/10">10 percem van</a></span></section>`;
 }
 
 // a nagy gomb alatt: a mai terv tobbi resze, es a het egy pillantasra

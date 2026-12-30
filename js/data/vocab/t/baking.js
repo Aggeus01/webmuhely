@@ -4,7 +4,7 @@ flour|liszt|FLAUER|A2|🌾|plain flour
 self-raising flour|sütőporos liszt|SZELF RÉJZING FLAUER|C1|🌾|use self-raising flour
 yeast|élesztő|JÍSZT|B1|🍞|dried yeast
 baking powder|sütőpor|BÉJKING PAUDER|B1|🥄|a teaspoon of baking powder
-caster sugar|porcukor (finom)|KÁSZTER SUGER|C1|🍚|caster sugar
+caster sugar|kristálycukor (finom)|KÁSZTER SUGER|C1|🍚|caster sugar
 icing sugar|porcukor|ÁJSZING SUGER|B2|❄️|dust with icing sugar
 dough|tészta (kelt)|DÓ|B2|🍞|knead the dough
 batter|palacsintatészta, híg tészta|BETER|B2|🥞|pancake batter

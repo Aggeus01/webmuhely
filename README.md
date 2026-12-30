@@ -99,6 +99,8 @@ sw.js                    net nélküli működés és értesítések
 | Közös segédfüggvények (keverés, tárolás a böngészőben) | `util.js` |
 | Közös képernyőelemek (üzenet, felolvasás) | `ui.js` |
 | AI segítő ablaka, a lebegő gomb | `ai.js`, `help.js` |
+| „Kérdezek” gomb a rajzolt tanár mellett | `askteacher.js` (ablak), `store/askteacher.js` (adatok), `views/teacherquestions.js` (admin), SQL: `supabase/tanari-kerdesek.sql` |
+| Segítség nyelvtani gyakorlás közben: kérdés a feladatról, átnézés ajánlása | `practicehelp.js` |
 | AI-kérések állapota | `aijobs.js` |
 | „Mit jelent?” szókártya, magyaros kiejtés | `wordpop.js`, `phonetic.js` |
 | Szavak időzített ismétlése | `srs.js` |
@@ -109,7 +111,7 @@ sw.js                    net nélküli működés és értesítések
 | Tanári tartalomszerkesztő | `editor/forms.js` (űrlapok), `editor/build.js` (mentés), `editor/book.js` (könyvborító), képernyője: `views/editor.js` |
 | Időpontfoglalás | `views/booking.js` |
 | A legfontosabb szavak (#/vocab/top) és a „gyakori” jelölés | `views/vocabtop.js`, `data/vocab/top/`; a sorrendet a `tools/gyakori-szavak.py` készíti (wordfreq, CC BY-SA 4.0), szótárbővítés után: `node js/data/vocab/count.mjs` |
-| 5 perces kör és a mai szavak | `quickround.js`, képernyője: `views/quick.js`; napi szószám, tempó: `wordpath.js`, `views/dailywords.js`; a szavak sorrendje és a vizsgaszavak magyarázata: `data/vocab/path/` |
+| 5 perces kör és a mai szavak | `quickround.js`, képernyője: `views/quick.js`; napi szószám, tempó: `wordpath.js`, `views/dailywords.js`; a szavak sorrendje és a vizsgaszavak magyarázata: `data/vocab/path/`, a többi szó magyarázata és magyar mondata: `data/vocab/path/why/` (a szakmai, utazós és más témák szavaié témánként: `why/t/`) |
 | Mi a célod? (#/start) és a célhoz tartozó szócsomag | `goal.js`, `wordgoal.js` (hol tart, próbavizsga ajánlása), `views/start.js`, `views/goalask.js`; szakmák: `data/vocab/path/jobs.js`, alapszavaik magyarázattal: `jobwords.js`, összeállítás: `goalwords.js` |
 | Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
 | Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |
@@ -127,7 +129,7 @@ sw.js                    net nélküli működés és értesítések
 | Hang, mikrofon, rajzolt tanár | `voice.js`, `mic.js`, `talk.js`, `teacher.js` |
 | Kifejezések táblája, a tanár végigvezetése rajta | `views/phraseboard.js`, `views/phrasewalk.js`, a szövege: `data/phrases/walk/` |
 | Könnyen összekevert szópárok (to vagy for, say vagy tell…): magyarázat és gyakorlás egy fájlban | `data/pairs/` (új pár felvétele: `index.js`), röviden: `data/gramsum_pairs.js` |
-| Nyelvtan röviden: nagy tábla (`tenseboard.js`): levezetés, helycserék, a kimondott angol példák | `data/gramsum_be.js` (honnan jön a being, a szenvedő és a műveltetés párjai), `data/gramsum_moves.js` (mi ugrik előre), `data/gramsum_notes.js`, `data/gramsum_signs.js` (időhatározók), `data/gramsum_span.js` (for vagy since), `data/gramsum_future.js` (will vagy going to), `data/gramsum_words.js` (emlékeztető a szavakra), `data/gramsum_care.js` (mire vigyázz: cellánként egy csapda) |
+| Nyelvtan röviden: nagy tábla (`tenseboard.js`): levezetés, helycserék, a kimondott angol példák | `data/gramsum_be.js` (honnan jön a being, a szenvedő és a műveltetés párjai), `data/gramsum_moves.js` (mi ugrik előre), `data/gramsum_notes.js`, `data/gramsum_signs.js` (időhatározók), `data/gramsum_span.js` (for vagy since), `data/gramsum_future.js` (will vagy going to), `data/gramsum_bare.js` (will + szótári alak), `data/gramsum_words.js` (emlékeztető a szavakra), `data/gramsum_care.js` (mire vigyázz: cellánként egy csapda), `data/gramsum_terms.js` (szakszavak jelentése koppintásra) |
 | Nyelvtan röviden: megállók feladatokkal | `data/gramsum_practice.js`, `views/gramsum_practice.js`; bevezetők: `data/gramsum_stops.js`; további mondatok: `data/gramsum_more.js`; ne ismétlődjön: `freshtasks.js`; a hibák magyarázata: `data/gramsum_mistakes.js`, `data/gramsum_wrong.js`, `data/gramsum_order.js`; a két mondat összevetése: `sentencediff.js`; was cooking vagy had cooked: `data/gramsum_three.js`, `threeart.js`; az angol nevek: `data/gramsum_names.js` |
 | Nyelvtan röviden: szenvedő és műveltetés; Keverés és a tíz mondat | `data/gramsum_voice.js`; `data/gramsum_mix.js`, `data/gramsum_ten.js`, `views/gramsum_ten.js` |
 | Nyelvtani gyakorlók (feladatok, tesztek, haladás); magyarázat a nagy táblán, csak a to be és a have got leckéje maradt itt | `views/course.js`, `courseprogress.js`, `data/course.js`, `views/lessonplay.js` |
@@ -202,6 +204,14 @@ Csatolmányok: a kéréshez és a válaszokhoz kép (újrakódolva, legfeljebb 2
 
 Minden kérés és fórumtéma sorszámot kap (`ticket_no`), ez az oldalon és a levelekben `LON-1001` alakban látszik.
 
+## Kérdezés a rajzolt tanártól
+
+Magyarázat és nyelvtani gyakorlás közben a **Kérdezek** gombra a tanár megáll, válaszol, aztán ugyanott folytatja. A diák megmondja, segített-e a válasz. Amelyik segített, azt ugyanennél a magyarázatnál ugyanarra a kérdésre a következő diák AI-hívás nélkül kapja meg; hasonló kérdésnél rákérdez, hogy erre gondolt-e. Nem adjuk tovább, ha személyes adat van benne, ha a jó értékelés nem legalább háromszorosa a rossznak, vagy ha a magyarázat szövege azóta megváltozott. Az admin a *Kérdések a tanárnak* fülön (#/questions) látja a kérdéseket, javíthatja, jóváhagyhatja vagy elrejtheti a válaszokat; a jóváhagyott válasz szövegváltozás után is érvényes.
+
+Egyszeri beállítás:
+1. SQL Editor: futtasd le a `supabase/tanari-kerdesek.sql` fájlt.
+2. Edge Functions → **hyper-processor**: másold be a `supabase/functions/ai/index.ts` új kódját, és telepítsd újra.
+
 ## AI-kérések állapota, szerveren futó könyvírás
 
 Minden AI-kérés (könyvírás, levél- és esszépontozás, AI tanár, olvasmány, szóbeli vizsgáztató stb.) bekerül egy naplóba. A felhasználó a jobb felső menüben az **AI-kéréseim** oldalon (#/ai-jobs) látja, mi fut, mi készült el, és ha valami elakadt, miért (pl. megszakadt a kapcsolat, lezárult a képernyő, elfogyott a napi keret, a függvény nincs telepítve), és mit tegyen. Elakadt könyvnél **Folytatom**, más kérésnél **Újrapróbálom** gomb van. Az admin az Admin → AI-kérések (mindenkié) alatt mindenki kéréseit látja.
@@ -217,7 +227,7 @@ Amíg az 1–2. lépés nincs kész, az oldal a régi módon működik: a könyv
 
 ## Automatikus kiléptetés
 
-Aki egy ideig nem használja az oldalt, azt az oldal kilépteti (js/idle.js). Alapból az admin és a tanár 30 perc, a diák böngészőben 2 óra, a telefonos appban 7 nap után lép ki; Admin → Beállítások → *Automatikus kiléptetés* alatt állítható, külön SQL nem kell hozzá. Egy perccel előtte figyelmeztetés jön. A kilépéskor nyitva lévő lap a belépő ablak alatt megmarad, így visszalépve minden folytatható. Vizsga, játék, felolvasás és AI-kérés közben nem léptet ki, de érintés nélkül legfeljebb 3 óráig. Csak az adott készülék lép ki, és a napi emlékeztető bekapcsolva marad.
+Aki egy ideig nem használja az oldalt, azt az oldal kilépteti (js/idle.js). Alapból az admin és a tanár 30 perc, a diák böngészőben 2 óra, a telefonos appban 7 nap után lép ki; Admin → Beállítások → *Automatikus kiléptetés* alatt állítható, külön SQL nem kell hozzá. Egy perccel előtte figyelmeztetés jön. Ilyenkor a szokásos belépő oldal jön rövid üzenettel; a helyet és a begépelt, még el nem mentett szöveget a js/unsaved.js őrzi meg, így visszalépve minden folytatható. Vizsga, játék, felolvasás és AI-kérés közben nem léptet ki, de érintés nélkül legfeljebb 3 óráig. Csak az adott készülék lép ki, és a napi emlékeztető bekapcsolva marad.
 
 ## Módosítás gomb és tevékenységnapló
 

@@ -1,6 +1,6 @@
 // Service worker: offline is megnyilik (a sajat fajlokat elmenti), es fogadja a napi emlekeztetot.
-const CACHE = 'lp-v244';
-const OWN = ['./', 'index.html', 'css/app.css', 'css/exam.css', 'css/teacher.css', 'css/home.css', 'css/reels.css', 'css/library.css', 'css/grammar.css', 'css/letterkit.css', 'css/words.css', 'css/travel.css', 'css/quick.css', 'css/londinium.css', 'lib/bootstrap.min.css', 'lib/bootstrap.bundle.min.js', 'lib/fontawesome.min.css', 'lib/webfonts/fa-solid-900.woff2', 'lib/supabase.js', 'fonts/open-sans-normal.woff2', 'fonts/open-sans-ext-normal.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/logo-96.png'];
+const CACHE = 'lp-v250';
+const OWN = ['./', 'index.html', 'css/app.css', 'css/exam.css', 'css/teacher.css', 'css/home.css', 'css/reels.css', 'css/library.css', 'css/grammar.css', 'css/letterkit.css', 'css/askteacher.css', 'css/words.css', 'css/travel.css', 'css/quick.css', 'css/londinium.css', 'lib/bootstrap.min.css', 'lib/bootstrap.bundle.min.js', 'lib/fontawesome.min.css', 'lib/webfonts/fa-solid-900.woff2', 'lib/supabase.js', 'fonts/open-sans-normal.woff2', 'fonts/open-sans-ext-normal.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/logo-96.png'];
 
 // az utazos mondatok net nelkul is kellenek, akkor is, ha meg sosem nyitottak meg
 const TRAVEL = ['js/views/travel.js', 'js/resume.js', 'js/data/travel.js', ...'airport hotel restaurant directions transport train tickets travel travelproblems carrental doctor pharmacy police emergency inshop payments beach tourism'.split(' ').map(t => `js/data/vocab/t/${t}.js`)];

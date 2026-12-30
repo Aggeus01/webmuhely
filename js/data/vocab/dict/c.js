@@ -319,7 +319,7 @@ cast a spell|varázsol, megbabonáz|KÁSZT Ö SZPEL\n\
 cast your vote|leadja a szavazatát|KÁSZT JOR VÓT\n\
 castanets|kasztanyetta|KESZTÖNETSZ\n\
 castaway|hajótörött|KÁSZTÖVÉJ\n\
-caster sugar|porcukor (finom)|KÁSZTER SUGER\n\
+caster sugar|kristálycukor (finom)|KÁSZTER SUGER\n\
 castigate|megfedd, ostoroz|KESZTIGÉJT\n\
 casting|szereposztás|KÁSZTING\n\
 castle|vár|KÁSZL\n\

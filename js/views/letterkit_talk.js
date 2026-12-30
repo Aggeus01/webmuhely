@@ -4,6 +4,7 @@
 import { esc } from '../ui.js';
 import { createTeacher } from '../teacher.js';
 import { createSpeaker, hasVoice } from '../talk.js';
+import { askButton, askTeacher, plainTalk } from '../askteacher.js';
 import { Parse, Plain } from '../talkparse.js';
 import { talkLines } from '../data/letterkit/talk.js';
 import { rowsOf, typeAs } from '../data/letterkit/letters.js';
@@ -39,7 +40,7 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
     const Buttons = () => {
         box.classList.toggle('lk-running', !!mode);
         const last = k === steps.length - 1;
-        $('.lk-all').innerHTML = (mode ? Button('stop', 'stop', 'Állj', 'lp') : (k && !last ? Button('on', 'forward', 'Innen folytatom', 'lp') : '') + Button('start', 'play', 'Az elejétől nézzük végig', k ? undefined : 'lp')) + (k || mode ? Button('again', 'rotate-left', 'Ezt a részt újra') : '');
+        $('.lk-all').innerHTML = (mode ? Button('stop', 'stop', 'Állj', 'lp') : (k && !last ? Button('on', 'forward', 'Innen folytatom', 'lp') : '') + Button('start', 'play', 'Az elejétől nézzük végig', k ? undefined : 'lp')) + (k || mode ? Button('again', 'rotate-left', 'Ezt a részt újra') : '') + askButton('data-a="ask"');
         $('.lk-step').innerHTML = Button('prev', '', 'Vissza', undefined, !k) + (last ? Button('end', '', end, 'lp') : Button('next', '', 'Tovább'));
     };
 
@@ -99,6 +100,7 @@ export function mountLetterTalk({ box, paper, type, steps, voice, end, done }) {
         // egy bekezdésre koppintva megmutatja, melyik mondatról szól
         if (!act && said && !mode) { part = Number(said.dataset.part); Side(); return; }
         if (!act) return;
+        if (act === 'ask') { askTeacher({ topic: `${voice}:${k}`, title: steps[k].h, page: plainTalk(steps[k].say.join(' ')), speakers: [speaker], talking: !!mode }); return; }
         if (act === 'end') { Halt(); box.onclick = paper.onclick = null; done(); return; }
         if (act === 'stop') { Halt(); Side(); Buttons(); }
         else if (act === 'start') Go(0, 'all');

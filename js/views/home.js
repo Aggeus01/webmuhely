@@ -1,7 +1,7 @@
 // Kezdolap (bejelentkezve: sajat iranyitopult) es belepes.
 import * as store from '../store.js';
 import { CONFIG } from '../config.js';
-import { idleBack, idleNotice } from '../idle.js';
+import { IDLE_TEXT, idleBack, idleNotice } from '../idle.js';
 import { esc, toast, levelBadge } from '../ui.js';
 import { TYPES } from '../modules.js';
 import { LEVEL_NAMES } from '../data/content.js';
@@ -135,10 +135,10 @@ export async function viewHome(main) {
 
     main.innerHTML = MyHero(user, days, ctx.course, levelHistory(user, ctx.progress, results), { reportOn: on('report'), testOn: on('placement') }) + `<div class="lp-page">
         ${store.isDemo() ? `<div class="lp-banner demo"><i class="fa-solid fa-flask"></i><div class="flex-grow-1">Bemutató mód: az adatok csak ebben a böngészőben vannak, AI nincs.</div></div>` : ''}
+        ${on('quick') ? quickCardHtml(on('vocab')) : ''}
         ${goalAskHtml()}
         ${resumeCardHtml(on)}
         <div class="lp-now-row">${nowCardHtml(ctx)}${methodOfferHtml()}</div>
-        ${on('quick') ? quickCardHtml(on('vocab')) : ''}
         ${soloHomeHtml()}
         ${GamesHtml(user, app, mine)}
         <div id="lp_remind"></div>
@@ -189,7 +189,7 @@ export async function viewLogin(main) {
         return;
     }
     const notice = store.takeAuthNotice();
-    const noticeHtml = idleNotice() && !notice ? '<div class="alert alert-secondary small">Egy ideje nem használtad az oldalt, ezért a biztonságod miatt kiléptettünk. Lépj be újra a folytatáshoz.</div>'
+    const noticeHtml = idleNotice() && !notice ? `<div class="alert alert-secondary small">${IDLE_TEXT}</div>`
         : notice === 'confirmed-elsewhere' ? '<div class="alert alert-success small">Az e-mail címed megerősítve. Most jelentkezz be.</div>'
         : notice.startsWith('error:') ? `<div class="alert alert-danger small">A link nem működött (lehet, hogy lejárt vagy már felhasználták): ${esc(notice.slice(6))}. Kérj újat lent.</div>` : '';
     main.innerHTML = `<div class="lp-page"><div class="lp-login lp-box">
@@ -198,7 +198,7 @@ export async function viewLogin(main) {
             <li class="nav-item"><a class="nav-link" href="#" data-tab="up">Regisztráció</a></li></ul>
         <form id="lp_auth" novalidate>
             <div class="mb-2 d-none up-only"><label class="form-label">Teljes név</label><input class="form-control" name="name" autocomplete="name" placeholder="pl. Kovács Anna"></div>
-            <div class="mb-2"><label class="form-label">E-mail</label><input class="form-control" name="email" type="email" required autocomplete="email"></div>
+            <div class="mb-2"><label class="form-label">E-mail</label><input class="form-control" name="email" type="email" required autocomplete="email" value="${esc(idleNotice()?.email || '')}"></div>
             <div class="mb-2"><label class="form-label">Jelszó</label><input class="form-control" name="password" type="password" required minlength="8" autocomplete="current-password">
                 <div class="form-text d-none up-only">Legalább 8 karakter.</div></div>
             <div class="mb-3 d-none up-only"><label class="form-label">Jelszó még egyszer</label><input class="form-control" name="password2" type="password" autocomplete="new-password"></div>

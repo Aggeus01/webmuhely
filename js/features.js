@@ -121,7 +121,7 @@ export function featureOfPath(path) {
 
 // az oldal neve, amig maga az oldal nem ad pontosabbat (setAiContext)
 const OTHER_PAGES = { '/': 'Kezdőlap', '/ma': 'Mai terv', '/method': 'A módszer bemutatója', '/start': 'Első lépések', '/profile': 'Saját beállítások', '/contact': 'Kapcsolat',
-    '/ai-jobs': 'AI-kérések', '/new-password': 'Új jelszó', '/admin': 'Admin: felhasználók', '/settings': 'Admin: beállítások', '/log': 'Admin: tevékenységnapló', '/support': 'Beérkezett kérések' };
+    '/ai-jobs': 'AI-kérések', '/new-password': 'Új jelszó', '/admin': 'Admin: felhasználók', '/settings': 'Admin: beállítások', '/log': 'Admin: tevékenységnapló', '/support': 'Beérkezett kérések', '/questions': 'Admin: kérdések a tanárnak' };
 export const pageLabel = (path) => OTHER_PAGES[path] || featureOfPath(path)?.label || path;
 
 // lathato-e a funkcio ennek a felhasznalonak. Az admin mindent lat (igy nem zarhatja ki magat).

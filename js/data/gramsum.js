@@ -4,7 +4,7 @@
 // Egy cella: swap = mit cserelek; ask = a magyar kerdes, ami dont; yes = [angol, magyar], ha a valasz igen;
 // no = [a masik cella kulcsa vagy '', "nem, …", angol, magyar]; why = miert van igy; test = [magyar mondat, jo angol, rossz angol].
 // Ezt olvassa el es mondja el a tanar is (a test kivetelevel).
-// irregular = { board, text }: ahol eloszor kerul elo a mult vagy a harmadik alak, ott szolunk a rendhagyo igekrol (gomb is visz hozzajuk).
+// irregular = { title, board, text }: ahol eloszor kerul elo a mult vagy a harmadik alak, ott szolunk a rendhagyo igekrol (gomb is visz hozzajuk).
 // form = { board, text }: miert pont az az alak all ott (will utan be, have utan been).
 // A vegen kulon figyelmeztetunk arra, amit konnyu elrontani (gramsum_care.js); elotte a kis tabla letorlodik, hogy a ket sor egymas ala ferjen.
 // A szovegben a {…} resz angol (angol hang mondja, ezert magyar toldalek ne tapadjon hozza).
@@ -14,6 +14,7 @@ import { threeLine } from './gramsum_three.js';
 import { deriveLine, placeLine } from './gramsum_be.js';
 import { englishName } from './gramsum_names.js';
 import { movesLine } from './gramsum_moves.js';
+import { BARE } from './gramsum_bare.js';
 import { futureLine } from './gramsum_future.js';
 import { SPAN, SPAN_CARE, drawSpan } from './gramsum_span.js';
 import { careOf } from './gramsum_care.js';
@@ -33,19 +34,19 @@ const TENSE = {
     simple: {
         pres: { lesson: 'ps', gram: 'ps', swap: 'Innen indulunk. Csak én vagyok, és az ige: {I cook.}' },
         past: { lesson: 'past', gram: 'past', swap: 'Egyetlen dolgot teszek hozzá, a végére: {cook, cooked.} Az -ed teszi múlttá.',
-            irregular: { board: 'go → *went*', text: 'Vigyázz, a rendhagyó igék nem kapnak -ed végződést! Saját alakjuk van: {go} helyett {went}. Erre nincs olyan szabály, amiből kitalálhatnád, ezeket külön kell megtanulni.' } },
-        will: { lesson: 'future', gram: 'will', swap: 'Az ige elé odateszem: {will}. Ez már megmutatta, hogy a dolog előttem van. Az igének nem kell még egyszer mutatnia, ezért szótári alakban marad.' },
+            irregular: { title: 'Mik azok a rendhagyó igék?', board: 'go → *went*', text: 'Vigyázz, sok ige nem kap -ed végződést, hanem saját alakja van: {go} helyett {went}. Ezek a rendhagyó igék. Erre nincs szabály, ezeket meg kell tanulni. Az egész listát megtalálod itt a tábla alatt, a Rendhagyó igék gombnál. Ott a magyar jelentés is, és gyakorolhatod őket.' } },
+        will: { lesson: 'future', gram: 'will', swap: 'Az ige elé odateszem: {will}. Ez már megmutatta, hogy a dolog előttem van. Az igének nem kell még egyszer mutatnia, ezért szótári alakban marad.', irregular: BARE },
     },
     cont: {
         pres: { lesson: 'pc', gram: 'pc', swap: 'Most két dolgot adok hozzá: az ige elé {am}, a végére -ing.',
             form: { chain: true, board: 'be → *-ing*', text: 'Miért kell az {am?} Az -ing azt mondja, miben vagyok éppen benne: a főzésben. Hogy valamiben vagyok, ahhoz kell a létige, vagyis a {be.} Ez csak kapaszkodó, de jól működik. Röviden: {be} és -ing.' } },
         past: { lesson: 'pastc', gram: 'pastc', swap: 'Látod, csak egy szót cserélek: {am} helyett {was}.' },
         will: { lesson: 'future2', gram: 'futc', swap: 'Megint csak ugyanazt cserélem: {will be}.',
-            form: { chain: true, board: 'will → *be* → *-ing*', text: 'Itt már két segítő szó áll egymás után. Innentől minden mondat egy lánc, és mindegyik szónak megvan a dolga. A {will} már megmutatta, hogy ez a jövő, a következő szónak ezt nem kell újra mutatnia. Ezért utána szótári alak jön, és az {am, is, are} szótári alakja {be.} A {be} pedig azért kell, mert akkor is benne leszek valamiben: {cooking.}' } },
+            form: { chain: true, board: 'will → *be* → *-ing*', text: 'Miért kell ide a {be?} Rakjuk össze együtt! Azt már megtanultuk, hogy a {will} szótári alakot kér maga után. De te azt akarod mondani, hogy a jövőben éppen folyik majd a dolog. Mi hozza a folyamatosságot? Ugyanaz a {be,} mint itt: {I am cooking.} {We are cooking.} Csak a {will} után szótári alakban áll, vagyis így: {be.} És ez a {be} is -ing alakot kér maga után: {cooking.} A szabály egyszerű: ha valami éppen folyik, az -ing elé mindig kell a {be} valamelyik alakja. Jelenben {am, is, are,} múltban {was, were,} a {will} után {be,} a {have} után pedig {been.}' } },
     },
     perf: {
         pres: { lesson: 'pp', gram: 'pp', swap: 'Az ige elé {have} kerül. A {have} azt jelenti: megvan nekem. A harmadik alak, a {cooked} pedig azt: megfőzve. Együtt: megvan, megfőzve, vagyis kész.',
-            irregular: { board: 'go → *gone*', text: 'A rendhagyó igéknél nem -ed kell, hanem a harmadik alak: {go, went, gone.} {She has gone home.} Már hazament.' } },
+            irregular: { title: 'Mi az a harmadik alak?', board: 'go → *gone*', text: 'Mi az a harmadik alak? Minden igének három alakja van. A legtöbbnél könnyű: {cook, cooked, cooked.} A rendhagyó igéknél viszont külön szavak: {go, went, gone.} {She has gone home.} Már hazament. A listájukat itt találod a tábla alatt, a Rendhagyó igék gombnál. Ott a 3. alak oszlopát nézd!' } },
         past: { lesson: 'pastp', gram: 'pastp', swap: 'Egyetlen csere: {have} helyett {had}.' },
         will: { lesson: 'future2', gram: 'futp', swap: 'A {have} elé odateszem: {will}.',
             form: { chain: true, board: 'will → *have* → *3. alak*', text: 'Nézd a láncot! A {will} már megmutatta, hogy ez a jövő, ezért a {have} szótári alakban marad. A {have} azt mondja, hogy meglesz, a {cooked} pedig azt, hogy megfőzve.' } },
@@ -246,3 +247,7 @@ export function boardKeyOf(stepId) {
     if (stepId === 'all') return walkOf(TABLES.find(t => t.id === 'keveres'))[0].key;
     return TABLES.filter(t => t.id !== 'keveres').flatMap(walkOf).find(w => w.cell.lesson === stepId)?.key || '';
 }
+
+// egy cella a kulcsa szerint, es az a cella, amelyik a szabad gyakorlas egy temajat (data/gramgen.js) magyarazza
+export const cellOf = (key) => TABLES.flatMap(walkOf).find(w => w.key === key);
+export const boardKeyOfTopic = (gram) => (gram && TABLES.filter(t => t.id !== 'keveres').flatMap(walkOf).find(w => w.cell.gram === gram)?.key) || '';

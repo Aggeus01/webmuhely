@@ -7,6 +7,7 @@ import { STEPS, stepById } from './data/course.js';
 import { makeOne, exKind } from './data/gramgen.js';
 import { VOCAB_TOPICS, loadTopic } from './data/vocab/index.js';
 import { pathProgress, pathState } from './wordpath.js';
+import { explain } from './data/vocab/path/why/index.js';
 import { sharesMeaning } from './data/vocab/meaning.js';
 import { nextCourseStep } from './goal.js';
 import { placementStart } from './placement.js';
@@ -142,6 +143,7 @@ export async function buildRound(minutes, { words = true, grammar = true } = {})
         const { topic, words: fresh, all } = await FreshWords(user.level, size.fresh, glossary);
         round.topic = topic; round.fresh = fresh;
         const due = shuffle(dueWords(glossary)).slice(0, size.due);
+        await explain([...fresh, ...due]);
         if (!due.length) tasks++;       // nincs mit ismetelni: tobb ido jut a nyelvtanra
         round.screens.push(...due.map(w => ({ ...WordQuestion(w, 'hu', all), last: true })));
         // eloszor megmutatjuk, rogton rakerdezunk, es a kor vegen megegyszer, mondatban

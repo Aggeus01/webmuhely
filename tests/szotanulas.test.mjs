@@ -9,7 +9,9 @@ globalThis.setInterval = (...args) => Repeat(...args).unref();
 
 const { EXAM_LESSONS } = await import('../js/data/vocab/path/exam.js');
 const { loadPath } = await import('../js/data/vocab/path/index.js');
-const { topicById } = await import('../js/data/vocab/index.js');
+const { loadTopic, topicById } = await import('../js/data/vocab/index.js');
+const { goalPack } = await import('../js/data/vocab/path/goalwords.js');
+const { JOB_AREAS } = await import('../js/data/vocab/path/jobs.js');
 const { askAgain, buildQueue, checkWord, finishDate, meaningOptions, packSession, paceOn, unpackSession } = await import('../js/wordpath.js');
 
 test('minden vizsgaszó teljes, és a lecke szövege pontosan a saját öt szavát kéri', async () => {
@@ -110,4 +112,54 @@ test('próbavizsgát csak akkor ajánlunk, ha a szavak, a nyelvtan és az írás
     const { now, offer } = await goalState(store.currentUser());
     assert.ok(now.letters >= 2 && now.grammar === 100, JSON.stringify(now));
     assert.equal(offer.exam.exam, 'ECL');
+});
+
+test('az út minden szavának van magyarázata, magyar mondata, és a mondatból kérdezhető', async () => {
+    const { explain, loadWhy } = await import('../js/data/vocab/path/why/index.js');
+    const stages = (await loadPath()).filter(s => s.id !== 'exam');
+    for (const { id, words } of stages) {
+        const lines = await loadWhy(id);
+        assert.deepEqual([...lines.keys()].filter(en => !words.some(w => w.en === en)), [], `${id}: ismeretlen szó`);
+        await explain(words);
+        for (const w of words) {
+            assert.ok(w.why && /[.!?]$/.test(w.why), `${w.en}: miért?`);
+            assert.ok(w.exHu && /[.!?]$/.test(w.exHu), `${w.en}: magyar mondat`);
+            assert.ok(/^[A-Z]/.test(w.ex) && /[.!?]$/.test(w.ex), `${w.en}: egész angol mondat`);
+        }
+    }
+});
+
+test('a régi szó is visszakapja a magyarázatát, de más jelentésű szó nem', async () => {
+    const { explain } = await import('../js/data/vocab/path/why/index.js');
+    const w = (await loadPath()).find(s => s.id === 'b1').words[0], old = { en: w.en, hu: w.hu, ex: w.ex }, other = { en: w.en, hu: 'egészen más', ex: w.ex };
+    await explain([old, other]);
+    assert.ok(old.why && old.exHu);
+    assert.equal(other.why, undefined);
+});
+
+test('minden cél és mind az 59 szakma csomagjában van magyarázat, magyar mondat és egész angol mondat', async () => {
+    const { explain } = await import('../js/data/vocab/path/why/index.js');
+    const goals = [{ why: 'talk' }, { why: 'travel' }, { why: 'work' }, ...JOB_AREAS.flatMap(a => a.jobs).map(j => ({ why: 'work', job: j.id }))];
+    for (const goal of goals) {
+        const { words } = await goalPack(goal);
+        await explain(words);
+        for (const w of words) {
+            const name = `${goal.job || goal.why}: ${w.en}`;
+            assert.ok(/[.!?]$/.test(w.why || ''), `${name}: miért?`);
+            assert.ok(/[.!?]$/.test(w.exHu || ''), `${name}: magyar mondat`);
+            assert.ok(/^["'£A-Z0-9]/.test(w.ex) && /[.!?]["']?$/.test(w.ex), `${name}: egész angol mondat: ${w.ex}`);
+            assert.ok(w.gap?.hit && w.ex.includes(w.gap.hit), `${name}: kérdezhető`);
+        }
+    }
+});
+
+test('a témák magyarázataiban csak létező szó van, és mindegyik fájl be van jegyezve', async () => {
+    const { loadWhy } = await import('../js/data/vocab/path/why/index.js');
+    const { EXPLAINED_TOPICS } = await import('../js/data/vocab/path/why/topics.js');
+    const { readdirSync } = await import('node:fs');
+    assert.deepEqual(readdirSync(new URL('../js/data/vocab/path/why/t/', import.meta.url)).map(f => f.replace('.js', '')).sort(), [...EXPLAINED_TOPICS].sort());
+    for (const topic of EXPLAINED_TOPICS) {
+        const known = new Set((await loadTopic(topic)).map(w => w.en));
+        assert.deepEqual([...(await loadWhy(topic)).keys()].filter(en => !known.has(en)), [], topic);
+    }
 });
