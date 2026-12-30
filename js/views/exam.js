@@ -156,7 +156,7 @@ export function PartFromAi(r, skill) {
 export async function viewExam(main, id) {
     let exam = id === 'x-ai' ? JSON.parse(sessionStorage.getItem(AI_KEY) || 'null') : await loadExam(id);
     if (!exam) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen próbavizsga. <a href="#/exams">Vissza a vizsgákhoz</a></div></div>'; return; }
-    setAiContext(`Próbavizsga: ${exam.title}. Magyarázz érthetően, hogy a diák tanuljon belőle.`);
+    setAiContext(`Próbavizsga: ${exam.title}. Magyarázz érthetően, hogy a diák tanuljon belőle.`, '', `Próbavizsga: ${exam.title}`);
     const key = 'lp_exam_' + exam.id;
     const saved = JSON.parse(localStorage.getItem(key) || 'null');
     const st = saved || { started: null, answers: {}, plays: {}, submitted: false, ai: {} };

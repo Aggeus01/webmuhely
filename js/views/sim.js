@@ -51,7 +51,7 @@ function Phases(exam) {
 }
 
 export async function viewSim(main) {
-    setAiContext('Vizsganap-szimulátor. Magyarázz érthetően, hogy a diák tanuljon belőle.');
+    setAiContext('Vizsganap-szimulátor. Magyarázz érthetően, hogy a diák tanuljon belőle.', '', 'Vizsganap-szimulátor');
     const run = Load();
     if (run && run.examId && !run.over) return Resume(main, run);
     const user = store.currentUser();

@@ -2,7 +2,8 @@
 import * as store from '../../js/store.js';
 import { esc, toast } from '../../js/ui.js';
 import { initWordPop, hideWordPop, setWordBtn } from '../../js/wordpop.js';
-import { initAi, setAiContext, setAiVisible } from '../../js/ai.js';
+import { currentPageName, initAi, setAiContext, setAiVisible } from '../../js/ai.js';
+import { initPageLog, pageLeft, pageOpened } from '../../js/pagelog.js';
 import { initActivity } from '../../js/activity.js';
 import { initEncourage } from '../../js/encourage.js';
 import { initCup } from '../../js/cup.js';
@@ -77,6 +78,7 @@ let sorszam = 0, melyseg = 0;
 const uzen = (html) => { main.innerHTML = `<div class="belso"><p>${html}</p><a class="gomb" href="#/">Vissza a kezdőre</a></div>`; };
 async function Route() {
     const en = ++sorszam, teljes = ut(), p = teljes.split('?')[0], u = store.currentUser();
+    pageLeft(p);
     hideWordPop();
     if (lapNyitva()) lapZar();
     window.speechSynthesis?.cancel?.();
@@ -88,7 +90,7 @@ async function Route() {
     sajat = !r || !!r.sajat;
     setAiVisible(!sajat && p !== '/method' && !!u && featureOn('ai', u, app, mine));
     setWordBtn(!sajat && !!u && p !== '/placement');
-    setAiContext(neve(p) || 'Kezdő');
+    setAiContext(neve(p) || 'Kezdő', '', neve(p) || (p === '/' ? 'Kezdő' : p));
     const mely = fo(p) ? 0 : /^\/(t\/|books|vocab$|login)/.test(p) ? 1 : 2;
     // minden képernyő új elemre rajzol, így a régi képernyő késve érkező válasza nem írja felül
     const uj = document.createElement('main');
@@ -111,6 +113,7 @@ async function Route() {
         const m = await r.be();
         if (en !== sorszam) return;
         await m[r.nev](hova, ...p.match(r.re).slice(1));
+        if (en === sorszam) pageOpened(p, currentPageName());
     } catch (e) {
         if (en !== sorszam) return;     // közben továbblépett
         console.error(e);
@@ -148,7 +151,7 @@ window.addEventListener('online', async () => { document.body.classList.remove('
 window.addEventListener('offline', () => { document.body.classList.add('nincsnet'); toast('Nincs net. Amit most tanulsz, később elmentem.', 3500); });
 
 async function Start() {
-    initWordPop(); initAi(); initActivity(); initCup(); initJobChip(); idleAtStart();
+    initWordPop(); initAi(); initActivity(); initPageLog(); initCup(); initJobChip(); idleAtStart();
     document.body.classList.toggle('nincsnet', !navigator.onLine);
     let hiba = '';
     try { await store.init(); } catch (e) { hiba = navigator.onLine ? 'Nem sikerült csatlakozni: ' + e.message : 'Nincs internet. A belépéshez kapcsolódj a hálózathoz.'; }

@@ -36,6 +36,9 @@ export function DemoSave(db) { localStorage.setItem(DEMO_KEY, JSON.stringify(db)
 export function Uid() { return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); }
 export function Now() { return new Date().toISOString(); }
 
+// az oldal bezarasakor kuldott utolso keres (mennyi ideig hasznalta, js/pagelog.js) a bezaras utan is menjen at
+const KeepaliveFetch = (url, options) => fetch(url, String(url).endsWith('/rpc/page_time') ? { ...options, keepalive: true } : options);
+
 // ---------- inditas, belepes ----------
 export async function init() {
     if (DEMO_MODE) {
@@ -45,7 +48,7 @@ export async function init() {
     }
     const { createClient } = await import('../../lib/supabase.js');
     // pkce: a megerosito / jelszo-visszaallito link ?code=... formaban jon vissza, igy nem zavarja a #/ utvonalakat
-    sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
+    sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true }, global: { fetch: KeepaliveFetch } });
     const params = new URLSearchParams(location.search);
     const hadCode = params.has('code');
     const linkError = params.get('error_description');
