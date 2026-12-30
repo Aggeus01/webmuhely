@@ -129,7 +129,7 @@ export async function kezdo(main) {
     const st = streakInfo(napok), ossz = napok.reduce((a, d) => a + d.score, 0);
     const van = h => { const f = featureOfPath(h.slice(1)); return !f || be(f.id); };
     const terv = buildPlan({ ...ctx, user }).filter(p => van(p.href));
-    const ott = placeElsewhere(), itt = recentScreens(8).filter(p => van(p.h) && p.h !== ott?.h).slice(0, 3);
+    const ott = placeElsewhere(), itt = recentScreens(12).filter(p => van(p.h) && p.h !== ott?.h).slice(0, 3);
     const kov = ott && van(ott.h) ? { title: ott.t || 'Folytatom', sub: 'A másik készülékeden itt tartottál', href: ott.h, ott }
         : testPending(activeGoal(user), ctx.progress) && be('placement') ? { title: 'Szintfelmérő', sub: 'Megnézzük, honnan érdemes indulnod', href: '#/placement', min: 3 } : terv.find(p => !p.done);
     const kesz = terv.filter(p => p.done).length;

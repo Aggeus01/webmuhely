@@ -59,3 +59,14 @@ test('a kezdolap a nyelvtant es a levelirast is felajanlja, reszenkent az utolso
     forgetScreen('#/course/ps');
     assert.deepEqual(recentScreens().map(p => p.h), ['#/letterkit/complaint']);
 });
+
+test('a jatek nem szoritja ki a tanulast, es a regebben felbehagyott nyelvtan, leveliras is latszik', () => {
+    const id = store.currentUser().id;
+    localStorage.removeItem('lp_recent_' + id);
+    localStorage.setItem('lp_course_v1_' + id, JSON.stringify({ steps: { be: { st: {}, done: '2026-12-01' }, ps: { st: {}, ls: 3 } } }));
+    localStorage.setItem('lp_letterkit_' + id, JSON.stringify({ 'talk:level-dontes': 2, 'done:complaint:talk': 1 }));
+    rememberScreen({ h: '#/escape/london', t: '', at: Date.now(), dev: 'telefon' });
+    assert.deepEqual(recentScreens().map(p => p.h), ['#/course/ps', '#/letterkit/complaint', '#/escape/london']);
+    forgetScreen('#/course/ps');
+    assert.deepEqual(recentScreens().map(p => p.h), ['#/letterkit/complaint', '#/escape/london']);
+});
