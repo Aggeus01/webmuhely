@@ -7,7 +7,7 @@ const ORDER = 'A kérdés már a mondat elején megtörtént. Utána sima szóre
 const MADE = /^I had (.+?) (checked|cleaned)/;
 
 export const QUESTIONS = {
-    conn: 'Mivel kezdem?', notice: 'Mit vettem észre?', checked: 'Kivel nézettem meg?', solved: 'Mit kérek, és mikorra?', still: 'Mit tettem már, és mi tart még most is?', told: 'Mit mondtak nekem?', comp: 'Milyen volt a többihez képest?',
+    conn: 'Miről írok?', notice: 'Mit vettem észre?', checked: 'Kivel nézettem meg?', solved: 'Mit kérek, és mikorra?', still: 'Mit tettem már, és mi tart még most is?', told: 'Mit mondtak nekem?', comp: 'Milyen volt a többihez képest?',
     cond3: 'Mit tettem volna, ha tudom?', wonder: 'Hogyan kérek udvariasan?', cond2: 'Pontosan mit szeretnék?', look: 'Mi az utolsó mondat?', grat: 'Hogyan köszönöm meg?', thanks: 'Mivel kezdem?',
     like: 'Mit szeretnék?', group: 'Hányan leszünk?', interest: 'Miért érdekel?', tried: 'Mit próbáltam?', feel: 'Mit érzek, és miért?', sup: 'Hogyan mondom, hogy ez volt a legjobb?',
     tell: 'Hogyan kérdezek udvariasan?', possible: 'Hogyan kérdezem meg, hogy lehet-e?', way: 'Mire a legjobb?', used: 'Mi változott meg régen óta?', ifwere: 'Mit tennék a helyében?', whydont: 'Hogyan javasolok valamit?', cant: 'Hogyan mondom le?', ...GENRE_QUESTIONS,
@@ -34,7 +34,7 @@ const SLIPS = {
     feel: [[/ because /, ' why ', 'A why kérdez: miért? Te az okot mondod: because.'], [/ very /, ' much ', 'Melléknév elé very kell. A much a mennyiséghez tartozik.']],
     sup: [[/the best/, 'best', 'A legjobbból csak egy van, ezért kell elé a the.'], [/the best/, 'the most good', 'A good rendhagyó: good, better, best.'],
         [/the longest/, 'longest', 'A leghosszabból csak egy van, ezért kell elé a the.'], [/the longest/, 'the most long', 'Rövid szó végére -est kerül. A most csak a hosszú szavak elé kell.']],
-    tell: [[/tell me/, 'say me', 'Ha ott van, kinek, akkor tell kell, nem say.'], [/how much the rooms cost/, 'how much do the rooms cost', ORDER], [/how long a (\w+) is/, 'how long is a $1', ORDER], [/how much the food costs/, 'how much does the food cost', ORDER], [/what the working hours are/, 'what are the working hours', ORDER], [/when your train arrives/, 'when does your train arrive', ORDER]],
+    tell: [[/tell me/, 'say me', 'Ha ott van, kinek, akkor tell kell, nem say.'], [/how much the rooms cost/, 'how much do the rooms cost', ORDER], [/how long a (\w+) is/, 'how long is a $1', ORDER], [/how much the food costs/, 'how much does the food cost', ORDER], [/what the working hours are/, 'what are the working hours', ORDER], [/when the next exam is/, 'when is the next exam', ORDER], [/when your train arrives/, 'when does your train arrive', ORDER]],
     possible: [[/^Is it/, 'It is', 'Így ez állítás. Kérdésben a két szó helyet cserél: Is it.'], [/possible to/, 'possible', 'Kimaradt a to. Ez kapcsolja hozzá, amit szeretnél.']],
     way: [[/the best way/, 'best way', 'A legjobbból csak egy van, ezért kell elé a the.'], [/way to /, 'way ', 'Kimaradt a to. Ez köti hozzá, mire jó.']],
     used: [[/used to be/, 'use to be', 'Ez régen volt, ezért múlt idő: used.'], [/crazy about /, 'crazy about the ', 'Általában beszélsz róla, nem egy bizonyosról, ezért nincs the.']],

@@ -99,13 +99,11 @@ export function mountDecode(box) {
             if (!n) { ask.querySelector('[role=status]').insertAdjacentHTML('afterbegin', '<p class="lk-no">Előbb koppints legalább egy szóra!</p>'); return; }
             const hit = new Set([...ask.querySelectorAll('[aria-pressed=true]')].map(b => b.dataset.w));
             const keys = parts.flatMap((s, i) => s.map((p, j) => (p.key ? `${i}-${j}` : '')).filter(Boolean)), missed = keys.filter(id => !hit.has(id));
-            const extra = riddle.extra !== undefined && [...hit].some(id => id.startsWith(riddle.extra + '-'));
-            const slipped = missed.length > keys.length / 3 || extra;
+            const slipped = missed.length > keys.length / 3;
             if (slipped) clean = 0;
             ask.onclick = null;
             const missedText = missed.map(id => { const [i, j] = id.split('-'); return plain(parts[i][j].words.join('')); });
-            End({ slipped: state.slipped || slipped, answers: state.answers }, `${extra ? `<p class="lk-no">Ez csak mellékes: <b lang="en">${esc(plain(riddle.sentences[riddle.extra]))}</b> Egyik kérdésre sem felel.</p>` : ''}
-                <p class="${missed.length ? 'lk-no' : 'lk-yes'}">${missed.length ? `${keys.length} fontos részből ${keys.length - missed.length} megvan. Ezt kihagytad: <b lang="en">${esc(missedText.join(', '))}</b>` : 'Minden fontos részt megtaláltál!'}</p>`);
+            End({ slipped: state.slipped || slipped, answers: state.answers }, `<p class="${missed.length ? 'lk-no' : 'lk-yes'}">${missed.length ? `${keys.length} fontos részből ${keys.length - missed.length} megvan. Ezt kihagytad: <b lang="en">${esc(missedText.join(', '))}</b>` : 'Minden fontos részt megtaláltál!'}</p>`);
         };
     }
 

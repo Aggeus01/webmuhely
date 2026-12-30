@@ -1,6 +1,6 @@
 // Rövid szövegek a reklamációhoz: mit veszek ki belőle, és a váz melyik helyére írom.
 // text: a szöveg darabjai [szöveg, szerep]; answers: szerepenként [mi kerül a vázba, más jó megoldások…].
-import { thing, BAD, DONE, WANT } from './gaps.js';
+import { thing, BAD, DONE, WANT } from '../gaps.js';
 
 export const COMPLAINT_GAPS = [thing('I bought from your shop.'), BAD, DONE, WANT];
 
