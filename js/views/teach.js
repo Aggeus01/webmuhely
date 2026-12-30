@@ -13,7 +13,7 @@ const NAMES = ['Bence', 'Lili', 'Marci', 'Zsófi', 'Dani', 'Panni'];
 const MAX_TURNS = 10;
 
 export async function viewTeach(main, gid) {
-    setAiContext('Fordított óra: a tanuló tanítja az AI-diákot. Ne magyarázd el helyette a szabályt.');
+    setAiContext('Fordított óra: a tanuló tanítja az AI-diákot. Ne magyarázd el helyette a szabályt.', '', 'Fordított óra');
     const user = store.currentUser();
     const g = GRAMMAR.find(x => x.id === gid);
     if (!g) {

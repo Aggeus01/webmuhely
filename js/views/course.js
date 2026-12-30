@@ -26,7 +26,7 @@ const boardOn = (user) => { const { app, mine } = store.settingsNow(); return fe
 export async function viewCourse(main, stepId) {
     if (/^eq/.test(stepId || '')) return viewEq(main, stepId);
     if (stepId) return viewStep(main, stepId);
-    setAiContext('Nyelvtan tanfolyam: szintenként sorba rendezett nyelvtani lépések, végtelen gyakorlással');
+    setAiContext('Nyelvtan tanfolyam: szintenként sorba rendezett nyelvtani lépések, végtelen gyakorlással', '', 'Nyelvtani gyakorlók');
     const user = store.currentUser();
     const st = loadProgress();
     await mergeFromServer(st);

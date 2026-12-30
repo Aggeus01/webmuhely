@@ -54,7 +54,7 @@ async function Books(main) {
 export async function viewBooks(main) {
     const BOOKS = await Books(main);
     if (!BOOKS) return;
-    setAiContext('Könyvtár: hosszú, saját angol könyvek szintenként, oldalanként kérdésekkel.');
+    setAiContext('Könyvtár: hosszú, saját angol könyvek szintenként, oldalanként kérdésekkel.', '', 'Könyvtár');
     const user = store.currentUser();
     let lv = localStorage.getItem('lp_books_level') || (user && LEVELS.includes(user.level) ? user.level : 'all');
     let gn = localStorage.getItem('lp_books_genre') || 'all';
@@ -144,6 +144,7 @@ export async function viewBook(main, id) {
     }
     if (!document.body.contains(main)) return;
     if (!b) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen könyv. <a href="#/books">Vissza a könyvtárba</a></div></div>'; return; }
+    setAiContext(`Könyv: ${b.title} (${b.level})`);
     const st = Load(id);
     const n = b.pages.length;
     const vols = SeriesOf(BOOKS, b), nextVol = vols.find(x => x.series.n === b.series?.n + 1);
@@ -208,7 +209,7 @@ export async function viewBook(main, id) {
         if (st.page >= n) return End();
         const i = st.page, p = b.pages[i];
         const segs = p.segments || [{ chapter: p.chapter, chapterStart: p.chapterStart, text: p.text }];
-        setAiContext(`Könyv: ${b.title} (${b.level}), ${i + 1}. oldal. Az oldal szövege:\n${p.text}`);
+        setAiContext(`Könyv: ${b.title} (${b.level}), ${i + 1}. oldal. Az oldal szövege:\n${p.text}`, '', `Könyv: ${b.title} (${b.level})`);
         main.innerHTML = Shell(`
             <div class="lp-runhead"><span>${esc(b.title)}</span><span>${esc(segs[0].chapter)}</span></div>
             ${segs.map((g, k) => {

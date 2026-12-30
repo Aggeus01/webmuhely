@@ -350,7 +350,7 @@ async function Reading(main, m, head) {
 }
 
 function Writing(main, m, head) {
-    setAiContext(`Írás: ${m.title} (${m.level}) – feladat: ${m.taskEn || m.task}${m.input ? '\nA kiinduló szöveg: ' + m.input.text : ''}`);
+    setAiContext(`Írás: ${m.title} (${m.level}) – feladat: ${m.taskEn || m.task}${m.input ? '\nA kiinduló szöveg: ' + m.input.text : ''}`, '', `Írás: ${m.title} (${m.level})`);
     const key = 'lp_draft_' + m.id;
     // gyakorlo mod: minden segito latszik; vizsga mod: mint az igazi vizsgan, segito nelkul, AI ertekeles csak bekuldes utan
     const exam = localStorage.getItem('lp_write_mode') === 'exam';

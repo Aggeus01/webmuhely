@@ -3,7 +3,7 @@
 // kilepest, a mentesi hibakat es a felbehagyott modositasokat jelenti. A naplozas hibaja soha nem akasztja meg a munkat.
 
 import { DEMO_MODE } from '../config.js';
-import { me, DemoDb, Uid, Now, DemoSave, sb } from './core.js';
+import { me, DemoDb, Uid, Now, DemoSave, NoFn, sb } from './core.js';
 import { localDay } from './learning.js';
 import { appSettingsGet, appSettingsSave } from './settings.js';
 
@@ -36,14 +36,44 @@ export function DailyOpen() {
         logEvent('belepes', 'Megnyitotta az oldalt', me.email || '');
     } catch (e) { /* */ }
 }
-// admin: naplosorok az utolso n napbol; null = a tabla meg nincs letrehozva
-export async function activityList({ days = 7, limit = 1000 } = {}) {
-    const since = new Date(Date.now() - days * 864e5).toISOString();
-    if (DEMO_MODE) return (DemoDb().activity || []).filter(r => r.at >= since).slice(0, limit);
-    const { data, error } = await sb.from('activity_log').select('*').gte('at', since).order('at', { ascending: false }).limit(limit);
-    if (error) { if (/activity_log|relation|schema cache/i.test(error.message || '')) return null; throw error; }
+// egy oldal megnyitasa (js/pagelog.js): a naplosor azonositoja, vagy null, ha nem sikerult
+export async function pageOpen(path, title) {
+    try {
+        if (DEMO_MODE) {
+            const db = DemoDb(), id = Uid();
+            db.pageViews = [{ id, at: Now(), user_id: me.id, path, title, seconds: 0 }, ...(db.pageViews || [])].slice(0, 1000);
+            DemoSave(db);
+            return id;
+        }
+        const { data, error } = await sb.rpc('page_open', { p_path: path, p_title: title });
+        return error ? null : data;
+    } catch (e) { return null; }
+}
+export async function pageTime(id, seconds) {
+    try {
+        if (!DEMO_MODE) { await sb.rpc('page_time', { p_id: id, p_seconds: seconds }); return; }
+        const db = DemoDb(), view = (db.pageViews || []).find(v => v.id === id);
+        if (view) { view.seconds = seconds; DemoSave(db); }
+    } catch (e) { /* a naplo hibaja nem akaszthatja meg a munkat */ }
+}
+
+// admin: a teljes naplo, a legujabbal kezdve (supabase/oldalnaplo.sql). filter: { days, user, area, bad, q }; before: az elozo adag utolso soranak ideje
+export async function adminLog(filter, before = null, limit = 200) {
+    if (DEMO_MODE) return DemoLog(DemoDb(), filter, before, limit);
+    const { data, error } = await sb.rpc('admin_log', { p_filter: filter, p_before: before, p_limit: limit });
+    if (error) throw NoFn(error) ? Object.assign(new Error('not_deployed'), { code: 'not_deployed' }) : new Error(error.message);
     return data;
 }
+function DemoLog(db, f, before, limit) {
+    const since = new Date(Date.now() - f.days * 864e5).toISOString(), q = (f.q || '').trim().toLowerCase();
+    const names = Object.fromEntries(db.users.map(u => [u.id, u.full_name || u.email]));
+    const views = (db.pageViews || []).map(v => ({ ...v, user_name: names[v.user_id], area: 'oldal', action: `Megnyitotta: ${v.title || v.path}`, target: '', ok: true, page: '#' + v.path, details: {} }));
+    const hits = [...(db.activity || []), ...views].filter(r => r.at >= since && (!f.user || r.user_id === f.user) && (!f.area || r.area === f.area) && (!f.bad || !r.ok)
+        && [r.user_name, r.action, r.target, r.error, r.page].join(' ').toLowerCase().includes(q)).sort((a, b) => b.at.localeCompare(a.at));
+    const rest = before ? hits.filter(r => r.at < before) : hits;
+    return { rows: rest.slice(0, limit), count: before ? null : hits.length, more: rest.length > limit };
+}
+
 // beallitas egy reszenek mentese: frissen beolvassa, es csak a megadott kulcsokat irja felul
 // (igy ha ket admin egyszerre ment kulonbozo reszeket, nem irjak felul egymaset)
 export async function appSettingsPatch(patch, defaults = {}) {
