@@ -52,12 +52,26 @@ export function askResume(anchor, { where, go, again }) {
 }
 
 // ---------- a kezdőlap „Folytathatjuk?” kártyája ----------
-// az utoljára megnyitott képernyő (a js/sync.js jegyzi meg): { h, t, at, elsewhere: másik készüléken volt-e } vagy null
-const LAST = 'lp_hol';
-export function lastPlace() {
-    const p = readJson(LAST), here = readJson('lp_sync')?.dev;
-    if (!store.currentUser() || !p || !/^#\//.test(p.h) || Date.now() - p.at > 14 * 864e5) return null;
-    return { h: p.h, t: p.t, at: p.at, elsewhere: !!here && !!p.dev && p.dev !== here };
+// minden részből (nyelvtan, levélírás, szavak…) az utoljára megnyitott képernyő: { rész: { h: cím, t: felirat, at, dev: melyik készülék } }
+const RecentKey = () => 'lp_recent_' + store.currentUser()?.id;
+const PartOf = (h) => h.split(/[/?]/)[1];
+const RECENT_DAYS = 14;
+
+// a js/sync.js hívja, ha a diák tényleg elidőzött a képernyőn
+export function rememberScreen(place) { writeJson(RecentKey(), { ...readJson(RecentKey()), [PartOf(place.h)]: place }); }
+
+// a félbehagyott részek, a legutóbbi elöl; elsewhere: másik készüléken járt ott
+export function recentScreens(max = 3) {
+    if (!store.currentUser()) return [];
+    const here = readJson('lp_sync')?.dev;
+    return Object.values(readJson(RecentKey()) || {})
+        .filter(p => /^#\//.test(p.h) && Date.now() - p.at < RECENT_DAYS * 864e5)
+        .sort((a, b) => b.at - a.at).slice(0, max)
+        .map(p => ({ ...p, elsewhere: !!here && !!p.dev && p.dev !== here }));
 }
 // végzett vele, vagy nem kéri: ne ajánljuk fel újra
-export function placeFinished() { localStorage.removeItem(LAST); }
+export function forgetScreen(h) {
+    const all = readJson(RecentKey()) || {};
+    delete all[PartOf(h)];
+    writeJson(RecentKey(), all);
+}
