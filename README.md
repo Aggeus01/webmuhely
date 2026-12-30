@@ -111,7 +111,7 @@ sw.js                    net nélküli működés és értesítések
 | 5 perces kör | `quickround.js`, képernyője: `views/quick.js` |
 | Szintfelmérő | `placementtest.js` (számítás), `placementai.js` (értékelés), `placement.js` (eredmény), `levelhistory.js` (haladás), `views/placement.js` |
 | Melyik nyelvvizsga való nekem? | `examfit.js` (számítás), `examfitai.js` (AI-elemzés), `data/examfit.js` (a vizsgák adatai) |
-| Levélírás vázzal (#/letterkit) | `lettercheck.js` (mondatellenőrző), `letterkitprogress.js` (haladás), `data/letterkit/` (mondatok, levelek, végigvezetés), `views/letterkit*.js` |
+| Levélírás vázzal (#/letterkit) | `lettercheck.js` (mondatellenőrző), `letterkitprogress.js` (haladás), `data/letterkit/` (mondatok; `types/`: a minták, `walks/`: feladatok és végigvezetés, `teach/`: a tanár magyarázata), `views/letterkit*.js` |
 | Hallásvizsga (#/listening/xl-…) | `data/listenexam/sets.js` (melyik vizsga miből áll), `data/listenexam/a1.js`…`c1.js` (rövid felvételek), `listening/examset.js` (összerakás), `views/listenexam.js` (a vizsga menete) |
 | Csalás elleni szabályok | `fairplay.js`, `ownwords.js` |
 | Admin: a fülek kerete, felhasználók listája, egy felhasználó adatlapja | `views/adminshell.js`, `views/admin.js`, `views/adminuser.js`, adatai: `store/admin.js` |

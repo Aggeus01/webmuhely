@@ -24,31 +24,31 @@ export const joined = (word, a, b) => (/^(because|as)$/.test(word) ? `${a.replac
 // a levelekben melyik sor elé melyik kötőszó illik: { sor: [kapcsolat, kötőszó, miért] }
 export const LETTER_LINKS = {
     complaint: {
-        still: ['add', 'In addition,', 'A hibás képernyő az egyik baj, az elmaradt válasz a másik. Hozzáteszed.'],
         told: ['contrast', 'However,', 'Rossz a gép, pedig azt mondták, hogy ez a legjobb. Ez ellentét.'],
+        tried: ['order', 'After that,', 'Előbb megnézetted, és utána telefonáltál. Ez időrend.'],
         wonder: ['result', 'Therefore,', 'Mindebből következik, hogy segítséget kérsz.'] },
     help: {
-        still: ['add', 'In addition,', 'Megváltozott a dátum, és ráadásul nem is válaszolnak. Hozzáteszed.'],
-        told: ['contrast', 'However,', 'Más lett a dátum, pedig hétfőt mondtak. Ez ellentét.'],
+        notice: ['contrast', 'However,', 'Hétfőt mondtak, mégis más lett a dátum. Ez ellentét.'],
+        still: ['add', 'In addition,', 'A honlapon próbáltad, és még telefonáltál is. Hozzáteszed.'],
         wonder: ['result', 'Therefore,', 'Elakadtál, ebből következik, hogy segítséget kérsz.'] },
     info: {
         notice: ['contrast', 'However,', 'Érdekel a tanfolyam, de hiányzik az ára. Ez ellentét.'],
-        wonder: ['result', 'Therefore,', 'Még keresel, ezért kérdezel. Az egyikből jön a másik.'],
-        tell: ['add', 'In addition,', 'Ez már a második kérdésed. Hozzáteszed az elsőhöz.'] },
+        wonder: ['result', 'Therefore,', 'Nem volt ott az ár, ezért kérdezel. Az egyikből jön a másik.'],
+        cond2: ['order', 'Finally,', 'A kérdések után ez az utolsó kérésed.'] },
     booking: {
         tell: ['order', 'First of all,', 'Több kérdésed is lesz, és ez az első.'],
         possible: ['add', 'In addition,', 'Az ár után még egyet kérdezel. Hozzáteszed.'],
         solved: ['order', 'Finally,', 'Ez az utolsó kérésed.'] },
     apply: {
-        still: ['add', 'In addition,', 'Szeretsz emberekkel dolgozni, és tapasztalatod is van. Hozzáteszed.'],
+        tell: ['order', 'First of all,', 'Két kérdésed is lesz, és ez az első.'],
         cond2: ['order', 'Finally,', 'Ez a levél utolsó kérése.'] },
     thanks: {
         notice: ['order', 'First of all,', 'Több kedves dolog is történt, és ez az első.'],
-        comp: ['add', 'In addition,', 'A virág után jön még egy jó dolog. Hozzáteszed.'],
+        liked: ['add', 'In addition,', 'A virág és a csend után jön még egy jó dolog. Hozzáteszed.'],
         sup: ['close', 'All in all,', 'Egy mondatban összefoglalod, milyen volt.'] },
     sorry: {
         tried: ['order', 'After that,', 'Előbb kiderült, hogy nincs vonat, utána telefonáltál. Ez időrend.'],
-        cond2: ['result', 'Therefore,', 'Fontos neked a vizsga, ezért kérsz új időpontot.'] },
+        wonder: ['result', 'Therefore,', 'Fontos neked a vizsga, ezért kérsz segítséget.'] },
     invite: {
         told: ['add', 'Also,', 'A buli jó ötlet, és ő is ráér. Hozzáteszed.'],
         whydont: ['result', 'So', 'Ráér szombaton, ezért ajánlod, hogy maradjon nálatok.'] },
@@ -75,8 +75,8 @@ export const LETTER_LINKS = {
         imagine: ['result', 'Therefore,', 'Sor volt, és piszkosak voltak az asztalok. Ebből következik, hogy több ember kellene.'],
         opinion: ['close', 'To sum up,', 'A végén összefoglalod, mit javasolsz.'] },
     story: {
-        notice: ['order', 'After that,', 'Előbb elaludtál, utána nyitottad ki a táskát. Ez időrend.'],
-        tried: ['result', 'Therefore,', 'A telefon a megállóban maradt, ezért mentél volna vissza. Az egyikből jön a másik.'],
+        notice: ['order', 'After that,', 'Előbb megérkeztél, utána nyitottad ki a táskát. Ez időrend.'],
+        tried: ['result', 'Therefore,', 'Az iroda zárva volt, ezért próbáltál te magad visszamenni. Az egyikből jön a másik.'],
         sup: ['close', 'All in all,', 'Egy mondatban összefoglalod, milyen éjszaka volt.'] },
 };
 // a levél sorai kötőszóval; upTo: eddig a kötőszóig

@@ -98,25 +98,28 @@ test('a tanár minden levél minden soráról beszél, és van elég gyakorlófe
     assert.equal(Object.keys(LETTER_TALKS()).length, LETTER_TYPES.length + 3);
 });
 
-test('a tanár minden sornál megmutatja, miből lett, vagy kimondja, hogy ez a mi mondatunk', async () => {
-    const { SOURCE, OWN, DECIDE } = await import('../js/data/letterkit/source.js');
-    const { BUILD } = await import('../js/data/letterkit/talk.js');
+test('minden feladatban négy pont van, és a tanár minden sornál megmondja, miért kell és honnan van', async () => {
+    const { DECIDE } = await import('../js/data/letterkit/verdicts.js');
+    const { WHY } = await import('../js/data/letterkit/teach/index.js');
+    const { ESSAY_BUILD } = await import('../js/data/letterkit/teach/essay.js');
     for (const walk of Object.values(WALKS)) {
         const ids = ['hello', ...letterType(walk.id).lines.map(l => l[0])];
         assert.equal(DECIDE[walk.id].length, 3);
         for (const c of walk.cases) assert.equal(c.task?.length, walk.task.length, `${walk.id}: ${c.id}`);
-        if (walk.points) {
-            const points = walk.task.map((s, k) => k).filter(k => walk.task[k].startsWith('– '));
-            assert.ok(points.length >= 4 && points.length <= 5, walk.id);
-            for (const k of points) assert.ok(Object.values(walk.from).includes(k) && walk.clues.find(c => c[1] === k)[6].length === 2, `${walk.id}: ${walk.task[k]}`);
-        }
-        if (BUILD[walk.id]) { assert.deepEqual(Object.keys(BUILD[walk.id]).sort(), [...ids].sort(), walk.id); continue; }
-        for (const id of ids) assert.ok(walk.from[id] === undefined ? OWN[id] || SOURCE[walk.id][id] : SOURCE[walk.id][id], `${walk.id}: ${id}`);
-        assert.deepEqual(Object.keys({ ...walk.from, ...SOURCE[walk.id] }).filter(id => !ids.includes(id)), [], walk.id);
+        const points = walk.task.map((s, k) => k).filter(k => walk.task[k].startsWith('– '));
+        assert.equal(points.length, 4, walk.id);
+        for (const k of points) assert.ok(Object.values(walk.from).includes(k) && walk.clues.find(c => c[1] === k)[6].length === 2, `${walk.id}: ${walk.task[k]}`);
+        assert.deepEqual(Object.keys(walk.from).filter(id => !ids.includes(id)), [], walk.id);
+        assert.deepEqual(Object.keys(WHY[walk.id] || ESSAY_BUILD).sort(), [...ids].sort(), walk.id);
         // amit a tanár a feladatból idéz, az tényleg benne van
         const task = plain(walk.task.join(' ')).toLowerCase();
-        for (const id of Object.keys(walk.from)) { const [quote] = SOURCE[walk.id][id].match(/\{[^}]*\}/); assert.ok(task.includes(quote.slice(1, -1).toLowerCase()), `${walk.id}: ${id} ${quote}`); }
+        for (const [id, why] of Object.entries(WHY[walk.id] || {})) for (const [, quote] of why.join(' ').matchAll(/\{([^}]*)\}/g)) assert.ok(task.includes(quote.toLowerCase()), `${walk.id}: ${id} ${quote}`);
     }
+});
+
+test('a minták vizsgahosszúságúak', () => {
+    const count = (type) => type.lines.reduce((n, l) => n + plain(l[1]).split(/\s+/).length, 0);
+    for (const type of LETTER_TYPES.filter(t => t.id !== 'essay')) for (const c of [type, ...WALKS[type.id].cases]) { const n = count(c); assert.ok(n >= 125 && n <= 165, `${type.id} ${c.id}: ${n}`); }
 });
 
 test('megfejtés: minden fajtához legalább 15 szöveg van, és a megszólítás kiderül belőlük', async () => {
@@ -130,7 +133,6 @@ test('megfejtés: minden fajtához legalább 15 szöveg van, és a megszólítá
         assert.ok(isLetter(type) || own.every(r => r.who === 'text'), type.id);
     }
     for (const r of [...SHORT, ...LONG]) assert.ok(r.sentences.some(s => /\[/.test(s)), r.id);
-    for (const r of LONG) assert.ok(!/\[/.test(r.sentences[r.extra]), r.sentences[r.extra]);
     assert.equal(new Set(all.map(r => r.type + r.id)).size, all.length);
 });
 

@@ -1,13 +1,11 @@
-// Az esszé végigvezetése. A mezők leírása: ../complaint.js; title: a másik téma címe;
-// points: a feladat végén szempontok állnak, mint a vizsgán („– ” kezdetű sorok). Az ezekhez tartozó clue 7. mezője: rossz olvasatok [szöveg, miért nem].
-// Megszólítás helyett cím van.
+// Az esszé végigvezetése. A mezők leírása: ../walks.js; title: a másik téma címe, mert megszólítás helyett cím van.
 import { CHILD } from './shared.js';
 
 const PLUS = ['plus', 'Mi szól mellette?', 'On the one hand,', ',', 'Ez az egyik oldal, egy érv mellette.', 'Egész mondat kell, ugyanúgy, ahogy a szövegben áll.'];
 const MINUS = ['minus', 'Mi szól ellene?', 'but on the other hand,', '.', 'Ez a másik oldal, egy érv ellene.', 'Egész mondat kell, ugyanúgy, ahogy a szövegben áll.'];
 
 export const essay = {
-    id: 'essay', base: 'Városi élet', points: true, optional: ['depends', 'becauseof', 'told', 'although', 'used', 'imagine', 'way', 'recommend'],
+    id: 'essay', base: 'Városi élet', optional: ['depends', 'becauseof', 'told', 'although', 'used', 'imagine', 'way', 'recommend'],
     task: ['Your class has talked about [life in big cities].', '[More and more people] move to the city, but [not everybody is happy] there.', '[Write an essay] of about [200 words]: is it better to [live in a city]? Include these points:', '– [why people move] to the city', '– what [the disadvantages] are', '– [your own experience]', '– [where you would live] and why'],
     from: { hello: 2, nowadays: 1, hands: 3, becauseof: 4, add: 4, child: 5, told: 5, forget: 5, although: 5, used: 5, imagine: 6, way: 6, asfar: 6, opinion: 6, reason: 6, recommend: 6 },
     clues: [
