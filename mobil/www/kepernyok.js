@@ -4,7 +4,7 @@ import { speak, toast } from '../../js/ui.js';
 import { GivenName, HuError, viewLogin } from '../../js/views/home.js';
 import { bindGoalAsk, goalAskHtml } from '../../js/views/goalask.js';
 import { loadPlanCtx } from '../../js/views/today.js';
-import { buildPlan, streakInfo, logActivity, DAILY_GOAL } from '../../js/activity.js';
+import { buildPlan, streakInfo, todayKinds, logActivity, DAILY_GOAL } from '../../js/activity.js';
 import { activeGoal, goalText, leftText, needsStart, testPending } from '../../js/goal.js';
 import { chase } from '../../js/cup.js';
 import { openAi } from '../../js/ai.js';
@@ -122,6 +122,11 @@ function frissitesSor() {
 }
 document.addEventListener('app:frissites', frissitesSor);
 
+// ez a legelső kártya: akinek csak pár perce van, egy koppintással tanulni kezd
+const otpercKartya = () => `<section class="otperc"><b>${todayKinds().quick ? 'Van még 5 perced?' : 'Van 5 perced? Tanulj egy kicsit! 😃'}</b>
+    <a class="gomb" href="#/quick/5">${ic('fa-play')} Igen, kezdjük!</a>
+    <div>${be('vocab') ? '<a href="#/quick/3">Csak a mai szavak</a>' : ''}<a href="#/quick/10">10 percem van</a></div></section>`;
+
 export async function kezdo(main) {
     const user = store.currentUser();
     if (!user) return udvozlo(main);
@@ -136,11 +141,11 @@ export async function kezdo(main) {
     const kesz = terv.filter(p => p.done).length;
     main.innerHTML = `<section class="hos"><img class="fotoh" src="foto/kezdo.webp" alt=""><div class="hosfej"><img src="logo.webp" alt="Londinium"><span>${be('ai') ? `<button data-ai aria-label="AI segítő">${ic('fa-robot')}</button>` : ''}<button data-kereso aria-label="Keresés">${ic('fa-magnifying-glass')}</button></span></div>
         <div class="hosle"><h1>${koszon()}, ${esc(GivenName(user))}!</h1><div class="allas"><span>${ic('fa-fire')} ${st.current ? `${st.current} napja tanulsz` : 'Ma kezdheted a sorozatot'}</span><span>${ic('fa-star')} ${szam(ossz)} pont</span></div></div></section>
+        ${be('quick') ? otpercKartya() : ''}
         <a class="folytat" href="${kov ? kov.href : '#/jatek'}"><span class="gyuru" style="--p:${Math.min(100, st.today / DAILY_GOAL * 100)}"><b>${st.today}</b><small>/ ${DAILY_GOAL}</small></span><span><small>${kov ? (kov.ott ? 'Folytasd innen' : 'Ma ezt csináld') : 'Mára kész vagy'}</small><b>${kov ? esc(kov.title) : 'Jöhet egy játék?'}</b><small>${kov ? `${esc(kov.sub || '')}${kov.min ? `, ${kov.min} perc` : ''}` : 'Minden mai feladat megvan'}</small></span>${ic('fa-play')}</a>
         ${itt.map((p, k) => `<a class="tervsor" href="${esc(p.h)}">${ic(featureOfPath(p.h.slice(1))?.icon || 'fa-rotate-left')} ${k ? '' : 'Folytathatjuk? 😃 '}${esc(p.t || featureOfPath(p.h.slice(1))?.label || '')} ${ic('fa-chevron-right')}</a>`).join('')}
         <div id="frissites"></div>
         ${goalAskHtml()}
-        ${be('quick') ? `<div class="otperc">${ic('fa-mug-hot')}<b>Csak pár perced van?</b>${be('vocab') ? '<a href="#/quick/3">Mai szavak</a>' : ''}<a href="#/quick/5">5 perc</a><a href="#/quick/10">10 perc</a></div>` : ''}
         ${terv.length > 1 ? `<button class="tervsor" data-terv>${ic('fa-list-check')} Mai terv: ${kesz} / ${terv.length} kész ${ic('fa-chevron-right')}</button>` : ''}
         ${vonal(user, ctx.course)}
         <div id="emlekez"></div>
