@@ -100,15 +100,22 @@ test('a tanár minden levél minden soráról beszél, és van elég gyakorlófe
 
 test('a tanár minden sornál megmutatja, miből lett, vagy kimondja, hogy ez a mi mondatunk', async () => {
     const { SOURCE, OWN, DECIDE } = await import('../js/data/letterkit/source.js');
+    const { BUILD } = await import('../js/data/letterkit/talk.js');
     for (const walk of Object.values(WALKS)) {
         const ids = ['hello', ...letterType(walk.id).lines.map(l => l[0])];
+        assert.equal(DECIDE[walk.id].length, 3);
+        for (const c of walk.cases) assert.equal(c.task?.length, walk.task.length, `${walk.id}: ${c.id}`);
+        if (walk.points) {
+            const points = walk.task.map((s, k) => k).filter(k => walk.task[k].startsWith('– '));
+            assert.ok(points.length >= 4 && points.length <= 5, walk.id);
+            for (const k of points) assert.ok(Object.values(walk.from).includes(k) && walk.clues.find(c => c[1] === k)[6].length === 2, `${walk.id}: ${walk.task[k]}`);
+        }
+        if (BUILD[walk.id]) { assert.deepEqual(Object.keys(BUILD[walk.id]).sort(), [...ids].sort(), walk.id); continue; }
         for (const id of ids) assert.ok(walk.from[id] === undefined ? OWN[id] || SOURCE[walk.id][id] : SOURCE[walk.id][id], `${walk.id}: ${id}`);
         assert.deepEqual(Object.keys({ ...walk.from, ...SOURCE[walk.id] }).filter(id => !ids.includes(id)), [], walk.id);
         // amit a tanár a feladatból idéz, az tényleg benne van
         const task = plain(walk.task.join(' ')).toLowerCase();
         for (const id of Object.keys(walk.from)) { const [quote] = SOURCE[walk.id][id].match(/\{[^}]*\}/); assert.ok(task.includes(quote.slice(1, -1).toLowerCase()), `${walk.id}: ${id} ${quote}`); }
-        assert.equal(DECIDE[walk.id].length, 3);
-        for (const c of walk.cases) assert.equal(c.task?.length, walk.task.length, `${walk.id}: ${c.id}`);
     }
 });
 

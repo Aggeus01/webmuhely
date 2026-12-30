@@ -96,5 +96,7 @@
 @media (max-width: 899px) { .lk .lk-chips[role=group]:has(a), .lk .lk-rounds[role=group] { flex-wrap: nowrap; overflow-x: auto; } .lk .lk-chips[role=group]:has(a) > *, .lk .lk-rounds[role=group] > * { flex: none; } }
 .lk-pairs .now td { background: var(--tint); } .lk-cols3 :is(th, td) { width: 33.3%; }
 .lk-sound { margin-top: 1.5rem; }
-.lk-sheet .lk-title { font-size: 1.2em; font-weight: 700; } .lk-sheet .lk-para { margin-top: 16px; } .lk-sheet .lk-head { display: block; }
+.lk-sheet .lk-title { font-size: 1.2em; font-weight: 700; } .lk .lk-sheet .lk-para { margin-top: 14px; } .lk-sheet .lk-head { display: block; }
 .lk-short { margin: 8px 0 0; color: var(--muted); } .lk-short span { font-weight: 700; }
+.lk-source .pt { display: table; margin-top: 4px; } .lk-source .pt.ok::after { content: ' ✓'; color: var(--green); font-weight: 700; }
+@media (min-width: 900px) { .lk-talk .lk-source { position: sticky; top: 60px; z-index: 1; } }

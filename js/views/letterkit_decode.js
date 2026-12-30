@@ -90,7 +90,7 @@ export function mountDecode(box) {
         let n = 0;
         const parts = riddle.sentences.map(s => s.split(/(\[[^\]]*\])/).filter(Boolean).map(p => ({ key: p.startsWith('['), words: plain(p).split(/(\s+)/) })));
         ask.innerHTML = `${Why()}<h2>${riddle.tells ? 'Melyik szavakat viszed át?' : 'Melyik szavakból derült ki?'}</h2><p>Koppints a fontos szavakra a szövegben, aztán nyomd meg, hogy kész!</p>
-            <div class="lk-task lk-hit" lang="en">${parts.map((s, i) => s.map((p, j) => p.words.map(w => (/\w/.test(w) ? `<button type="button" data-w="${i}-${j}" aria-pressed="false">${esc(w)}</button>` : esc(w))).join('')).join('')).join(' ')}</div>
+            <div class="lk-task lk-hit" lang="en">${parts.map((s, i) => (riddle.sentences[i].startsWith('– ') ? '<br>' : '') + s.map((p, j) => p.words.map(w => (/\w/.test(w) ? `<button type="button" data-w="${i}-${j}" aria-pressed="false">${esc(w)}</button>` : esc(w))).join('')).join('')).join(' ')}</div>
             <div role="status"><button type="button" class="btn btn-lp" data-check>Kész</button></div>`;
         ask.onclick = (e) => {
             const w = e.target.closest('[data-w]');
@@ -115,7 +115,7 @@ export function mountDecode(box) {
         const shown = typeAs(type, riddle.who === 'named' && nameIn(text).startsWith('Mr ') ? 'mr' : riddle.who === 'text' ? '' : riddle.who, riddle.title), { lines } = riddle;
         const Guide = (k) => {
             const id = lines[k][0], at = riddle.from[id], opener = k === 0 ? `${isLetter(type) ? 'A megszólítás' : 'A cím'} megvan. Kezdjük ezzel:` : k === lines.length - 1 ? 'Már csak a lezárás van hátra:' : ['Most jöjjön ez:', 'Ezután ez jön:', 'Következik ez:'][k % 3];
-            ask.querySelector('.lk-guide').innerHTML = `${sourceHtml(riddle.sentences, { on: at === undefined ? [] : [at], marked: at === undefined ? [] : [at] })}<p class="lk-yes">${opener} <b>${esc(QUESTIONS[id])}</b> ${at === undefined ? 'Ezt nem a szövegből veszed, ez a váz saját mondata.' : 'A kiemelt mondatból írd!'}</p>`;
+            ask.querySelector('.lk-guide').innerHTML = `${sourceHtml(riddle.sentences, { on: at === undefined ? [] : [at], marked: at === undefined ? [] : [at] })}<p class="lk-yes">${opener} <b>${esc(QUESTIONS[id])}</b> ${at === undefined ? 'Ezt nem a szövegből veszed, ez a váz saját mondata.' : riddle.sentences[at].startsWith('– ') ? 'A kiemelt pontra felelsz vele.' : 'A kiemelt mondatból írd!'}</p>`;
             side.innerHTML = paperHtml(shown, lines, { shown: k + 1 });
         };
         ask.innerHTML = `${Why()}<div class="lk-guide"></div><div class="lk-write"></div>`;

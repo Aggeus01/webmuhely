@@ -17,7 +17,7 @@ export const GENRE_SLIPS = {
     imagine: [[/ would be/, ' will be', 'Csak elképzeled. Az if mellett hátraléptél, a másik fele is hátralép: would.'], [/^If there were/, 'If there would be', 'Az if mellé nem kerül would. Ott csak hátralépsz: were.']],
     opinion: [[/^In my opinion/, 'By my opinion', 'Az angol úgy mondja: az én véleményemben. Ezért in.'], [/^In my opinion, /, 'In my opinion I think ', 'Az in my opinion már azt jelenti: szerintem. Kétszer nem mondjuk ki.']],
     reason: [[/reason why/, 'reason because', 'A reason már maga az ok. Utána why jön: amiért.'], [/^That is/, 'That', 'Kimaradt az is. Magyarul elhagyjuk, angolul nem lehet.']],
-    forget: [[/(miss|climb)ed/, '$1', 'Az a nap már elmúlt, ezért sima múlt kell.'], [/will never/, 'will not never', 'A never már tagad. Mellé nem kell még egy not.']],
+    forget: [[/(miss|climb)ed\b|(move)d\b/, '$1$2', 'Az a nap már elmúlt, ezért sima múlt kell.'], [/will never/, 'will not never', 'A never már tagad. Mellé nem kell még egy not.']],
     although: [[/, /, ', but ', 'Az although már jelzi az ellentétet. Mellé nem kell but.'], [/^Although/, 'Despite', 'A despite után csak egy dolog állhat. Itt egész mondat jön, ezért although.']],
     such: [[/such an? /, 'so ', 'A so mellé csak a jelző kerül. Itt ott van a dolog is, ezért such.'], [/such an? /, 'such ', 'Egy darab dologról beszélsz, ezért kell a such után az a.']],
     worth: [[/worth (\w+)ing/, 'worth to $1', 'A worth után nem to jön, hanem -ing.'], [/^It is/, 'It', 'Kimaradt az is. A worth itt nem ige.']],
