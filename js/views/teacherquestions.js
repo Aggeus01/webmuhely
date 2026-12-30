@@ -3,9 +3,11 @@
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
+import { AI_DEFAULTS } from '../settings/aimodes.js';
 import { inAdmin } from './adminshell.js';
 
 const SHOW = [['bad', 'Nem segített'], ['new', 'Még nem értékelték'], ['shared', 'Mások is megkapják'], ['hidden', 'Elrejtve'], ['all', 'Mind']];
+const VOICES = ['Charon', 'Iapetus', 'Orus', 'Achird', 'Sadaltager'];      // férfihangok, ugyanez a lista a hyper-processorban (TTS_VOICES)
 const PAGE = 20;
 const day = (t) => new Date(t).toLocaleDateString('hu-HU');
 let show = 'bad';
@@ -25,10 +27,14 @@ export const viewTeacherQuestions = inAdmin('questions', async (host) => {
     setAiContext('Kérdések a tanárnak');
     host.innerHTML = `<div class="lp-page" style="max-width:860px"><h2 class="lp-section-title">Kérdések a tanárnak</h2>
         <p>Ezeket kérdezték a diákok magyarázat és gyakorlás közben. Ami segített valakinek, azt a következő diák azonnal megkapja, új AI-válasz nélkül. Ha egy válasz rossz, javítsd ki, és hagyd jóvá.</p>
+        <div class="lp-box tq-voice"><p><b>A tanár hangja</b> ezzel olvassa fel az új válaszokat. A már elkészült felolvasások a régi hangon maradnak.</p>
+            <select class="form-select" aria-label="A tanár hangja">${VOICES.map(v => `<option ${v === store.settingsNow().app.teacher_voice ? 'selected' : ''}>${v}</option>`).join('')}</select>
+            <button type="button" class="btn btn-outline-secondary" data-voice="hear"><i class="fa-solid fa-volume-high me-2" aria-hidden="true"></i>Meghallgatom</button>
+            <button type="button" class="btn btn-lp" data-voice="save">Ez legyen a hangja</button></div>
         <div class="lp-forum-tabs">${SHOW.map(([id, name]) => `<button type="button" class="lp-forum-tab" data-show="${id}">${name}</button>`).join('')}</div>
         <input type="search" class="form-control my-3" placeholder="Keresés a kérdésekben" aria-label="Keresés a kérdésekben">
         <p class="tq-sum" aria-live="polite"></p><div class="tq-list"></div><button type="button" class="btn btn-outline-secondary" data-more hidden>Továbbiak</button></div>`;
-    const $ = (s) => host.querySelector(s), list = $('.tq-list'), search = $('input');
+    const $ = (s) => host.querySelector(s), list = $('.tq-list'), search = $('input[type=search]'), samples = {}, player = new Audio();
     let shown = 0, run = 0, timer = 0;
     const Load = async (more = false) => {
         const my = ++run;
@@ -44,11 +50,26 @@ export const viewTeacherQuestions = inAdmin('questions', async (host) => {
             $('.tq-sum').innerHTML = `Eddig <b>${r.asked}</b> különböző válasz készült, és <b>${r.saved}</b> alkalommal nem kellett új.`;
         } catch (e) { if (my === run) list.innerHTML = `<div class="alert alert-warning">${esc(e.message)}</div>`; }
     };
+    // hangminta vagy a kiválasztott hang mentése
+    const Voice = async (b, name) => {
+        b.disabled = true;
+        try {
+            if (b.dataset.voice === 'save') { await store.appSettingsPatch({ teacher_voice: name }, { ai: AI_DEFAULTS }); await store.loadSettings(true); toast('Elmentve. Az új válaszokat már ezen a hangon mondja.'); }
+            else {
+                samples[name] ||= (await store.aiCall('teacher_voice', { sample: true, voice: name }, { log: false })).audio;
+                player.src = `data:audio/wav;base64,${samples[name]}`;
+                if (host.isConnected) await player.play();
+            }
+        } catch (e) { toast(e.name === 'NotAllowedError' ? 'Elkészült, nyomd meg újra a gombot.' : e.message, 5000); }
+        b.disabled = false;
+    };
+    window.addEventListener('hashchange', () => player.pause(), { once: true });
     search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(Load, 300); });
     host.firstElementChild.addEventListener('click', async (e) => {
         const b = e.target.closest('button');
         if (!b) return;
-        if (b.dataset.show) { show = b.dataset.show; Load(); }
+        if (b.dataset.voice) Voice(b, $('select').value);
+        else if (b.dataset.show) { show = b.dataset.show; Load(); }
         else if (b.dataset.more !== undefined) Load(true);
         else if (b.dataset.set) {
             const card = b.closest('.tq');

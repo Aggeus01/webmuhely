@@ -4,6 +4,7 @@
 import * as store from './store.js';
 import { esc, toast } from './ui.js';
 import { featureOn } from './features.js';
+import { answerVoice } from './answervoice.js';
 import { aiLocked, examsOpen, FAIR_MSG } from './fairplay.js';
 
 const answerLang = () => (localStorage.getItem('lp_teacher_lang') === 'en' ? 'en' : 'hu');      // a fejléc HU/EN kapcsolója
@@ -28,13 +29,14 @@ export function askTeacher({ topic, title, page, speakers, talking, task = '', h
     const box = document.createElement('dialog');
     box.className = 'at';
     box.setAttribute('aria-labelledby', 'at_title');
-    box.innerHTML = `<header><div><h2 id="at_title">Kérdezz a tanártól</h2><p>${hidden ? 'Segítek, de a megoldást nem árulom el.' : esc(title)}</p></div><button type="button" class="btn-close" data-at="close" aria-label="Bezárás"></button></header>
+    box.innerHTML = `<header><div><h2 id="at_title">Kérdezz a tanártól</h2><p>${hidden ? 'Segítek, de a megoldást nem árulom el.' : esc(title)}</p></div><button type="button" class="at-sound" data-at="sound"></button><button type="button" class="btn-close" data-at="close" aria-label="Bezárás"></button></header>
         <div class="at-log" aria-live="polite"></div>
         <form><textarea class="form-control" rows="2" maxlength="400" aria-label="A kérdésed" placeholder="Mit nem értesz? Írd le a saját szavaiddal."></textarea>
             <button class="btn btn-lp" aria-label="Kérdés elküldése"><i class="fa-solid fa-paper-plane"></i></button></form>
         <button type="button" class="btn btn-ink at-back" data-at="close"><i class="fa-solid fa-play me-2" aria-hidden="true"></i>${back}</button>`;
     document.body.append(box);
     const log = box.querySelector('.at-log'), input = box.querySelector('textarea'), send = box.querySelector('form button');
+    const voice = answerVoice(speakers[0], box.querySelector('.at-sound'));
     let last = null, asked = '';        // az utolsó válasz; a kérdés, amelyhez hasonlókat mutatunk
 
     const Add = (html, cls = '') => { const d = document.createElement('div'); d.className = `at-item ${cls}`; d.innerHTML = html; log.append(d); d.scrollIntoView({ block: 'nearest' }); return d; };
@@ -43,8 +45,9 @@ export function askTeacher({ topic, title, page, speakers, talking, task = '', h
     const Choices = (list) => list.map(q => { offered.set(q.id, q.page); return `<button type="button" class="at-q" data-take="${esc(q.id)}">${esc(q.question)}</button>`; }).join('');
     const Answer = (a) => {
         last = a;
-        Add(`<p>${esc(a.answer)}</p>${a.example ? `<p class="at-ex"><b lang="en">${esc(a.example)}</b>${esc(a.example_hu || '')}</p>` : ''}
+        const item = Add(`<p>${esc(a.answer)}</p>${a.example ? `<p class="at-ex"><b lang="en">${esc(a.example)}</b>${esc(a.example_hu || '')}</p>` : ''}
             ${a.id ? `<div class="at-rate" data-id="${esc(a.id)}"><span>Segített ez a válasz?</span><button type="button" class="btn btn-outline-secondary" data-rate="1">Igen, értem</button><button type="button" class="btn btn-outline-secondary" data-rate="">Nem segített</button></div>` : ''}`, 'teacher');
+        if (a.id) voice.answer(a.id, item);
     };
     // egy lépés: közben a tanár gondolkodik; hibánál a kérdés visszakerül a mezőbe
     const Step = async (work, question) => {
@@ -76,6 +79,7 @@ export function askTeacher({ topic, title, page, speakers, talking, task = '', h
         const question = input.value.trim();
         if (!question || box.classList.contains('busy')) return;
         input.value = '';
+        voice.unlock();
         Add(`<p>${esc(question)}</p>`, 'me');
         Ask(question);
     });
@@ -85,7 +89,10 @@ export function askTeacher({ topic, title, page, speakers, talking, task = '', h
         if (e.target === box) { box.close(); return; }       // a sötét részre koppintott
         const b = e.target.closest('button');
         if (!b) return;
+        voice.unlock();
         if (b.dataset.at === 'close') box.close();
+        else if (b.dataset.at === 'sound') voice.toggle();
+        else if (b.dataset.voice) voice.press(b.dataset.voice);
         else if (b.dataset.at === 'new') { const question = asked; b.closest('.at-item').remove(); Step(() => AskAi(question), question); }
         else if (b.dataset.at === 'again') { b.remove(); Step(() => AskAi(last.question, true)); }
         else if (b.dataset.take) {
@@ -108,6 +115,7 @@ export function askTeacher({ topic, title, page, speakers, talking, task = '', h
     box.addEventListener('close', () => {
         window.removeEventListener('hashchange', Leave);
         document.removeEventListener('lp:locked', Leave);
+        voice.close();
         box.remove();
         if (talking) speakers.forEach(s => s.release()); else speakers.forEach(s => s.stop());
     });

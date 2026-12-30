@@ -389,6 +389,8 @@ export function createSpeaker(tch, lines, { stepId = '', caption = () => {}, not
         // a diak kozbekerdez: a mondat kozepen is megall, es a release-tol ugyanonnan megy tovabb
         hold() { eng.Hold(); tch.freeze(true); },
         release() { tch.freeze(false); eng.Release(); },
+        // a tanar kozbeszolo kerdesre valaszol: a szaja a kulon szolo hanggal mozog; null: vege, ujra all
+        mouth(v) { if (v === null) { tch.quiet(); tch.freeze(true); } else { tch.freeze(false); tch.level(v); } },
         // felvevo a line. sor mondataihoz (csak admin latja)
         recorder(panel, line, next) {
             const own = segs.filter(s => s.line === line);

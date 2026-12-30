@@ -2538,6 +2538,10 @@ create table if not exists public.teacher_answers (
     reused int not null default 0,          -- hanyszor sporolt meg AI-hivast
     created_at timestamptz not null default now()
 );
+alter table public.teacher_answers add column if not exists voice text not null default '';     -- a felolvasott valasz fajlja a „tanar” taroloban
+-- a hangot csak a hyper-processor irja; a szemelyes valaszok hangja nem kerul ide
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('tanar', 'tanar', true, 10485760, array['audio/wav'])
+on conflict (id) do update set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 create index if not exists teacher_answers_topic on public.teacher_answers (topic, lang);
 create index if not exists teacher_answers_new on public.teacher_answers (created_at desc);
 
@@ -2683,7 +2687,9 @@ begin
     if p_status = 'approved' and exists (select 1 from public.teacher_answers where id = p_id and owner is not null) then
         raise exception 'Ebben személyes adat lehet, ezért más nem kaphatja meg.';
     end if;
-    update public.teacher_answers set status = p_status, answer = coalesce(nullif(trim(left(p_answer, 3000)), ''), answer) where id = p_id;
+    update public.teacher_answers set status = p_status, answer = coalesce(nullif(trim(left(p_answer, 3000)), ''), answer),
+        voice = case when coalesce(nullif(trim(left(p_answer, 3000)), ''), answer) = answer then voice else '' end      -- atirt valaszhoz uj hang kell
+     where id = p_id;
 end $$;
 
 revoke all on function public.teacher_norm(text), public.teacher_servable(public.teacher_answers, uuid, text), public.teacher_answer_json(public.teacher_answers),

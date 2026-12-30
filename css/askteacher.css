@@ -28,3 +28,8 @@
 /* Admin > Kérdések a tanárnak */
 .tq { display: grid; gap: 10px; margin-bottom: 14px; } .tq > * { margin: 0; } .tq h3 { font-size: 19px; font-weight: 700; } .tq-meta { color: var(--muted); font-size: 15px; } .tq-meta::first-letter { text-transform: uppercase; }
 .tq .btn { min-height: 44px; } .tq .at-ex { padding-left: 12px; border-left: 4px solid var(--red); }
+
+/* a tanár fel is olvassa a választ */
+.at-sound { flex: none; width: 44px; height: 44px; margin-left: auto; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font-size: 20px; } .at-sound:hover { background: #f3e9eb; } .at-sound[aria-pressed=false] { color: var(--muted); }
+.at-voice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; } .at-voice small { color: var(--muted); font-size: 15px; }
+.tq-voice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; } .tq-voice p { flex: 1 0 100%; margin: 0; } .tq-voice select { width: auto; min-height: 44px; } .tq-voice .btn { min-height: 44px; }

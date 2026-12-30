@@ -9,7 +9,7 @@ export const KIND_HU = {
     gen_reading: 'Új olvasmány', gen_letter: 'Új levélfeladat', mock_part: 'Új vizsgafeladat', gen_book_plan: 'Könyvterv', gen_book_chapter: 'Könyvfejezet',
     photo_words: 'Fotóból szavak', oral_turn: 'Szóbeli vizsgáztató', oral_score: 'Szóbeli pontozás', hear_speech: 'Kiejtés meghallgatása', mark_writing: 'Írásbeli javítás',
     grade_writing: 'Levél-/esszépontozás', mirror: 'Tükörmondat', hunglish: 'Hunglish-szűrő', self_pack: 'Szóbeli puska', teach_back: 'Fordított óra',
-    ai_teacher: 'AI tanár', ask_teacher: 'Kérdés a tanártól',
+    ai_teacher: 'AI tanár', ask_teacher: 'Kérdés a tanártól', teacher_voice: 'A tanár hangja',
 };
 
 // mit tegyen a felhasználó (vagy az admin) az egyes hibáknál

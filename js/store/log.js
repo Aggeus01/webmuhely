@@ -7,7 +7,7 @@ import { me, DemoDb, Uid, Now, DemoSave, NoFn, sb } from './core.js';
 import { localDay } from './learning.js';
 import { appSettingsGet, appSettingsSave } from './settings.js';
 
-export const SET_HU = { ai: 'AI-keretek', modules: 'menüpontok láthatósága', plans: 'előfizetési csomagok', default_plan: 'alapértelmezett csomag', autogen: 'automatikus tartalomgyártás', content: 'tanári anyagok jóváhagyása', idle: 'automatikus kiléptetés' };
+export const SET_HU = { ai: 'AI-keretek', modules: 'menüpontok láthatósága', plans: 'előfizetési csomagok', default_plan: 'alapértelmezett csomag', autogen: 'automatikus tartalomgyártás', content: 'tanári anyagok jóváhagyása', teacher_voice: 'a tanár hangja', idle: 'automatikus kiléptetés' };
 let logTable = null; // false = a naplo.sql meg nincs lefuttatva
 export async function logEvent(area, action, target = '', { ok = true, error = null, details = {} } = {}) {
     try {
