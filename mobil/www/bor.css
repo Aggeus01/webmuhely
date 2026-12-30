@@ -76,3 +76,4 @@ body:has(.gs.big) #fej{position:static;min-height:44px;padding-top:0;padding-bot
 .gs.big:not(.practising) :is(.gs-l,.gs-r){display:contents}.gs.big .gs-now{grid-area:4/1/5/3}.gs.big .gs-t{grid-area:5/1/6/3}.gs.big .gs-x{grid-area:6/1/7/3;margin:0}.gs.big .gs-tb{grid-area:7/1/8/3}.gs.big .gs-rec{grid-area:8/1/9/3}
 .gs.big.practising .gs-g{display:block}.gs.big.practising .gs-st{display:none}
 }
+#fej .lp-tl{margin-right:2px}#fej .lp-tl button{min-width:32px;padding:0 5px;font-size:13px}

@@ -171,3 +171,10 @@ table.lp-table th { background: var(--ink-2); color: #fff; font-weight: 600; }
 .lp-resume-part a { flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 8px 4px 8px 12px; color: var(--ink); text-decoration: none; } .lp-resume-part a:hover b { text-decoration: underline; }
 .lp-resume-part i { width: 24px; text-align: center; color: var(--red); } .lp-resume-part span { min-width: 0; } .lp-resume-part small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lp-resume-part .btn-close { flex: none; margin: 0; min-width: 44px; background-size: 12px; }
+
+/* a magyarazat nyelve a fejlecben: HU / EN (js/teachlang.js) */
+.lp-tl { display: inline-flex; flex: none; margin-left: auto; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #fff; } .lp-tl[hidden] { display: none; }
+.lp-tl button { min-width: 40px; min-height: 40px; padding: 0 9px; border: 0; background: none; color: var(--ink); font-size: 14px; font-weight: 700; } .lp-tl button[aria-pressed=true] { background: var(--ink-2); color: #fff; }
+.lp-tl button:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+@media (max-width: 991.98px) { .lp-tl { margin-right: 8px; } }
+@media (min-width: 992px) { .lp-tl { margin-left: 8px; } }

@@ -13,6 +13,9 @@ import { stepById } from '../data/course.js';
 import { eqById, AXES } from '../data/equation.js';
 import { TOPIC_NAME } from '../data/gramgen.js';
 import { TABLES, VERBS_PAGE, walkOf, talkLine, sentence } from '../data/gramsum.js';
+import { ENGLISH_WORDS, englishOf } from '../data/gramsum_english.js';
+import { showWordPop } from '../wordpop.js';
+import { teachesInEnglish } from '../teachlang.js';
 import { COACH_LINES, anotherPick, partsOf } from '../data/gramsum_practice.js';
 import { SIGNS } from '../data/gramsum_signs.js';
 import { RETRY_LINES, STOP_LINES, stopNo } from '../data/gramsum_stops.js';
@@ -51,14 +54,32 @@ export function viewGramsum(main, key) {
         <h1>Nyelvtan röviden</h1>
         <p class="lp-gr-lead mb-0">Egyetlen mondat, egy-két csere. Koppints arra, amelyikben nem vagy biztos.</p>
         <div class="gs-parts" role="group" aria-label="Csak egy részt nézek meg"></div>
-        <div class="gs-g"><div class="gs-st"></div><div class="gs-all"></div><div class="gs-c"></div><p class="gs-cap"></p><div class="gs-pr" hidden></div><div class="gs-l"><div class="gs-t" aria-live="polite"></div><div class="gs-x"></div>${admin ? '<div class="gs-rec"></div>' : ''}</div>
+        <div class="gs-lang"></div>
+        <div class="gs-g"><div class="gs-st"></div><div class="gs-all"></div><div class="gs-c"></div><p class="gs-cap"></p><div class="gs-pr" hidden></div><div class="gs-l"><div class="gs-said"></div><div class="gs-t" aria-live="polite"></div><div class="gs-x"></div>${admin ? '<div class="gs-rec"></div>' : ''}</div>
             <div class="gs-r"><div class="gs-now"></div><div class="gs-tb"></div></div></div></div>`;
     const $ = (s) => main.querySelector(s);
     const stage = $('.gs-st'), Focus = (s) => $(s)?.focus({ preventScroll: true });
 
     // a nagy tabla alatt az eppen kimondott mondat latszik, csendben az, hogy mit cserelek
     const Opening = (text) => text.split(/(?<=[.!?]) /).reduce((all, s) => (all.length + s.length < 90 ? `${all} ${s}` : all));   // annyi mondat, amennyi egy-ket sorban elfer
-    const cap = $('.gs-cap'), Caption = (text) => { cap.textContent = text || Opening(walk[i].cell.swap.replace(/[{}]/g, '')); };
+    const cap = $('.gs-cap'), Subtitles = () => localStorage.getItem('lp_teacher_subs') !== '0';
+    // az angol szovegben a megtanulando szavak ki vannak emelve
+    const Learnable = (text, words) => Object.keys(words).reduce((html, w) => html.replace(new RegExp(`\\b${w}\\w*`, 'i'), '<b>$&</b>'), esc(text));
+    const WordsHere = () => ENGLISH_WORDS[walk[i].key] || {};
+    // hu: angol mondatnal a magyar jelentese
+    const Caption = (text, hu = '') => {
+        cap.innerHTML = hu ? `<span lang="en" data-en="${esc(text)}">${Learnable(text, WordsHere())}</span>${Subtitles() ? `<small>${esc(hu)}</small>` : ''}` : esc(text || Opening(walk[i].cell.swap.replace(/[{}]/g, '')));
+    };
+    // a nyelvet a fejlec kapcsoloja adja (js/teachlang.js); ahol meg nincs angol szoveg, ott magyarul beszel
+    const ENGLISH = { on: teachesInEnglish, of: englishOf };
+    // angolul: magyar felirat ki-be, a megtanulando szavak, es az egesz angol szoveg, amelybol barmelyik szo kiveheto (js/wordpop.js)
+    const Language = () => {
+        const on = teachesInEnglish(), ready = on && speaker.hasEnglish(i);
+        main.querySelector('.gs').classList.toggle('en', on);
+        $('.gs-lang').innerHTML = !on ? '' : ready ? `<label><input type="checkbox" class="form-check-input" data-subs ${Subtitles() ? 'checked' : ''}> Magyar felirat az angol magyarázathoz</label>` : '<span>Ezt a részt a tanár egyelőre csak magyarul tudja elmondani.</span>';
+        $('.gs-said').innerHTML = !ready ? '' : `<p><b>Szavak, amiket közben megtanulhatsz</b></p><div class="w">${Object.entries(WordsHere()).map(([en, hu]) => `<button type="button" data-word="${esc(en)}"><b lang="en">${esc(en)}</b> ${esc(hu)}</button>`).join('')}</div>
+            <details><summary>A magyarázat angol szövege</summary><p class="small">Koppints bármelyik szóra, és beteheted a szószedetedbe.</p><p lang="en">${speaker.english(i).map(t => Learnable(t, WordsHere())).join(' ')}</p></details>`;
+    };
     // egy ful megnyitasa: sajat tabla, sajat tanari szoveg
     const Open = (t) => {
         speaker?.stop();
@@ -67,8 +88,8 @@ export function viewGramsum(main, key) {
         main.querySelector('.gs').classList.toggle('big', big);
         teacher?.destroy(); stage.innerHTML = '';
         teacher = big ? createTenseBoard(stage, { walk, parts, tenses: t.id === 'ido', rules: WITH_RULES.includes(t.id) }) : createTeacher(stage, { title: t.board });
-        speaker = createSpeaker(teacher, walk.map(w => talkLine(w, big)), { stepId: 'sum-' + t.id, caption: Caption });
-        coach = createSpeaker(teacher, COACH_LINES, { stepId: 'sum-megallo', caption: Caption });
+        speaker = createSpeaker(teacher, walk.map(w => talkLine(w, big)), { stepId: 'sum-' + t.id, caption: Caption, english: ENGLISH });
+        coach = createSpeaker(teacher, COACH_LINES, { stepId: 'sum-megallo', caption: Caption, english: ENGLISH });
         results = new Map();
     };
     const Links = (c) => {
@@ -115,7 +136,7 @@ export function viewGramsum(main, key) {
         $('.gs-t').innerHTML = `<h3>${esc(capitalize(c.name[0]))}</h3><p class="en" lang="en">${esc(englishLabel(walk[i]))}</p>
             ${choiceHtml(walk[i], Rich, tb.id === 'ido' ? dialsHtml(tb, walk[i].key) : '', SIGNS[walk[i].key], DERIVE[walk[i].key])}${i || tb !== TABLES[0] || !wordsHtml ? '' : `<p class="gs-words">A szavakat közben is tanuld! ${wordsHtml}</p>`}`;
         $('.gs-x').innerHTML = testHtml(quiz = firstQuiz(walk[i], i)) + Links(c);
-        Table(); Controls();
+        Table(); Controls(); Language();
         const pressed = $('.gs-tb [data-key][aria-pressed="true"]'), column = $('.gs-tb');
         if (column.scrollHeight > column.clientHeight) column.scrollTop = pressed.offsetTop - column.clientHeight / 2;
         setAiContext(`Nyelvtan röviden: ${c.name.join(', ')}`, talkLine(walk[i]).replace(/\[\[[^\]]*\]\]/g, '').replace(/[{}]/g, ''));
@@ -217,7 +238,8 @@ export function viewGramsum(main, key) {
         const b = e.target.closest('button');
         if (!b) return;
         const act = b.dataset.act;
-        if (b.classList.contains('eq-say')) { Halt(); const en = sentence(walk[i].cell); aiSentence('sum-' + tb.id, en).then(url => { if (url) new Audio(url).play().catch(() => say(en)); else say(en); }); }
+        if (b.dataset.word) showWordPop(b.dataset.word, speaker.english(i).find(t => new RegExp(`\\b${b.dataset.word}`, 'i').test(t)) || '', b.getBoundingClientRect(), location.hash);
+        else if (b.classList.contains('eq-say')) { Halt(); const en = sentence(walk[i].cell); aiSentence('sum-' + tb.id, en).then(url => { if (url) new Audio(url).play().catch(() => say(en)); else say(en); }); }
         else if (b.dataset.tab) { Open(TABLES.find(t => t.id === b.dataset.tab)); Go(Kept()); Keep(); Url(); Focus(`[data-tab="${tb.id}"]`); }
         else if (b.dataset.test) { const said = quiz.options[b.dataset.test], wrong = said === quiz.good ? '' : quiz.mistake(Number(b.dataset.test)); Halt(); judge(b, quiz, wrong && Rich(MISTAKES[wrong][1])); if (wrong) Explain(wrong); }
         else if (act === 'another') { Halt(); quiz = anotherPick(tb, walk[i]); $('.gs-test').outerHTML = testHtml(quiz); Focus('[data-test]'); }
@@ -239,6 +261,13 @@ export function viewGramsum(main, key) {
         else if (act === 'rec') { Halt(); recOn = !recOn; Rec(); Focus('[data-act="rec"]'); }
         else if (act === 'table') ToTable();
     });
+    main.querySelector('.gs').addEventListener('change', (e) => { if (e.target.matches('[data-subs]')) localStorage.setItem('lp_teacher_subs', e.target.checked ? '1' : '0'); });
+    // a kezdo menet kozben oda-vissza valtogat: a tanar ugyanazt a mondatot mondja el a masik nyelven, es onnan folytatja
+    const Switch = () => { Language(); speaker.switchLanguage(); coach.switchLanguage(); };
+    // amig a diak egy szot nez a szokartyan, a tanar megvarja, utana ugyanazt a mondatot mondja ujra
+    const Wait = (e) => { speaker.hold(e.detail.open); coach.hold(e.detail.open); };
+    const LISTEN = { 'lp:teachlang': Switch, 'lp:wordpop': Wait };
+    for (const [name, act] of Object.entries(LISTEN)) document.addEventListener(name, function Heard(e) { if (stage.isConnected) act(e); else document.removeEventListener(name, Heard); });
     // ablakmeretezeskor a kis es a nagy tabla helyet cserel
     const Resize = () => { if (!stage.isConnected) WIDE.removeEventListener('change', Resize); else { const k = i; Open(tb); Go(k); } };
     WIDE.addEventListener('change', Resize);

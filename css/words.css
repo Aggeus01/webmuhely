@@ -169,3 +169,6 @@ body.lp-fair-nowords #help_menu #lp_word_btn, body.lp-reels-on #help_menu #lp_wo
     .vt-steps { gap: 6px; } .vt-steps button { padding: 10px; } .vt-steps b { font-size: 16px; } .vt-steps span { font-size: 13px; } .vt-steps small { font-size: 12px; }
     .vt-packs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vt-now .btn { width: 100%; justify-content: center; }
 }
+
+/* szokartya: egyszeru angol magyarazat a magyar jelentes alatt */
+.wp-en { margin: 4px 0 8px; font-size: 16px; line-height: 1.4; }
