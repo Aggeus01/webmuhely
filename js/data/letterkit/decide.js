@@ -1,4 +1,5 @@
 // Melyik levél kell? A diák a feladat szövegéből dönti el a fajtát: kinek írok, mi történt, mit akarok elérni.
+import { SHORT_INTRO } from './short.js';
 import { talkLines } from './lines.js';
 
 // az öt lépés: ez minden levél gerince
@@ -111,6 +112,7 @@ const SHOW = [
 // spine: melyik lépést emeli ki bekezdésenként; facts: az öt lépés eredménye, bekezdésenként eggyel több látszik
 export const DECIDE_TALK = [
     { h: 'Így írunk levelet: öt lépés', spine: [null, 0, 1, 2, 3, 4], say: ['A vizsgán kapsz egy szöveget. Azt, hogy milyen levél kell, sokszor nem mondja meg, neked kell kitalálnod.', 'Először azt nézed meg, kinek írsz. Ebből jön a hangnem és a megszólítás.', 'Másodszor: mi történt?', 'Harmadszor: mit akarsz elérni? Ebből a kettőből derül ki, hogy reklamálsz, segítséget kérsz, vagy valami mást írsz.', 'Negyedszer kiszeded a fontos adatokat: mit, mikor, mennyit.', 'És csak ötödszörre írod meg a levelet. A mondatokat hozzá már tudni fogod.'] },
+    SHORT_INTRO,
     ...SHOW.map(({ h, text, facts, say }) => ({ h, say, facts, task: [text.text], from: [] })),
     { h: 'Ha nem levelet kérnek', heads: ['A feladat ezt kéri', 'Ezt írod'], at: [null, 0, 1, 2, 3], pairs: [['Give arguments for and against', 'essay (esszé)'], ['A magazine is looking for texts', 'article (cikk)'], ['Say what they should change', 'report (beszámoló)'], ['What happened next?', 'story (történet)']],
         say: ['Nem minden feladat levél. Ha nem egy embernek írsz, akkor nincs megszólítás, hanem cím van.', 'Két oldalt kell megmutatnod, és a végén döntened? Az esszé.', 'Egy újság vagy honlap keres írást az olvasóinak? Az cikk.', 'Le kell írnod, mit láttál, és javasolnod kell valamit? Az beszámoló.', 'Ha pedig mesélned kell, mi történt, az történet.'] },
