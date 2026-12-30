@@ -93,6 +93,16 @@
 .gs-t { padding-top: 16px; font-size: 17px; }
 .gs-t h3 { font-size: 24px; margin: 0; line-height: 1.2; font-weight: 700; } .gs-t .en { color: #59626a; margin: 0 0 10px; font-size: 16px; }
 .gs-t p { margin: 0 0 8px; text-wrap: pretty; } .gs-t em { font-style: normal; font-weight: 700; color: var(--red-dark); }
+/* a harom ido szine: a --time a jelolt elemen beluli minden kiemelese (js/timecolors.js) */
+[data-time=past] { --time: var(--t-past); } [data-time=pres] { --time: var(--t-pres); } [data-time=will] { --time: var(--t-will); }
+.gs-t em[data-time] { color: var(--time); } .gs-t[data-time] em:not([data-time]) { color: inherit; } .gs-n { font-style: normal; font-weight: 700; color: var(--time); } .eq-x button .gs-n { font-size: 14px; } .eq-x [aria-pressed=true] .gs-n { color: inherit; }
+.gs-map { min-height: 44px; margin-top: 8px; }
+.gs-mapbox { width: min(1100px, 100vw - 24px); max-width: none; max-height: calc(100dvh - 24px); padding: 18px 22px; border: 0; border-radius: 14px; background: #fff; color: var(--ink); overflow-y: auto; } .gs-mapbox::backdrop { background: rgba(40, 8, 16, .45); }
+.gs-mapbox header { display: flex; justify-content: space-between; gap: 12px; } .gs-mapbox h2 { margin: 0; font-size: 23px; font-weight: 700; } .gs-mapbox .btn-close { flex: none; padding: 10px; margin: 0; } .gs-mapbox p { margin: 2px 0 10px; font-size: 16px; }
+.gs-now.plain .eq-b .end { color: inherit; }
+.gs-mapbox svg { display: block; width: 100%; max-height: calc(100dvh - 130px); }
+.gs-mapbox [data-key] { cursor: pointer; outline: none; } .gs-mapbox .hit { fill: transparent; stroke-width: 0; } .gs-mapbox [data-key]:is(:hover, :focus-visible, [aria-current]) .hit { stroke-width: 2.5; }
+@media (max-width: 767px) { .gs-mapbox { padding: 12px 8px; } .gs-mapbox header, .gs-mapbox p { padding: 0 6px; } .gs-mapbox h2 { font-size: 20px; } .gs-mapbox svg { max-height: none; } }
 .gs-ex { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
 .gs-ex span + b { margin-top: 8px; } .gs-ex b { display: block; font-size: 19px; line-height: 1.3; } .gs-ex span { color: #4d5359; }
 .gs-go { display: flex; flex-wrap: wrap; gap: 8px; } .gs-go.gs-even { display: grid; } .gs-go .btn, .gs-c .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
@@ -107,8 +117,8 @@
 .gs-from { margin: 0 0 10px; font-size: 16px; color: #59626a; } .gs-from b { color: var(--ink); }
 .lp-gr .gs-gh { font-size: 16px; font-weight: 700; margin: 16px 0 6px; } .gs-gr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .gs-gr button { min-height: 58px; border: 1px solid #c9ced4; border-radius: 8px; background: #fff; color: var(--ink); font-size: 16px; line-height: 1.25; padding: 7px 10px; text-align: left; }
-.gs-gr small { display: block; font-size: 14px; color: #59626a; } .gs-gr em { font-style: normal; font-weight: 700; color: var(--red-dark); }
-.gs-gr button:hover { border-color: var(--ink-2); } .gs-gr button[aria-pressed=true] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; } .gs-gr [aria-pressed=true] small { color: #d5d9dd; } .gs-gr [aria-pressed=true] em { color: #ffb3b5; }
+.gs-gr small { display: block; font-size: 14px; color: #59626a; } .gs-gr em { font-style: normal; font-weight: 700; color: var(--time, var(--red-dark)); }
+.gs-gr button:hover { border-color: var(--ink-2); } .gs-gr button[aria-pressed=true] { background: var(--time, var(--ink-2)); border-color: var(--time, var(--ink-2)); color: #fff; } .gs-gr [aria-pressed=true] small { color: #fff; } .gs-gr [aria-pressed=true] em { color: #ffb3b5; } .gs-gr [data-time][aria-pressed=true] em { color: #fff; }
 .eq-x.gs-if { grid-template-columns: auto 1fr; } .gs-if .r small { display: block; font-size: 14px; font-weight: 400; color: #59626a; } .gs-if button { font-size: 18px; padding: 8px; }
 .gs-tb .eq-x button { min-height: 54px; }
 .gs-note { margin: 12px 0 0; font-size: 15px; }
@@ -119,7 +129,8 @@
 .gs-dial { margin: 12px 0; } .gs-dial > b { display: block; font-size: 16px; margin-bottom: 4px; } .gs-dial > div { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 6px; }
 .gs-dial button { min-height: 52px; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.2; padding: 5px 4px; }
 .gs-dial small { display: block; font-size: 14px; font-weight: 400; color: #59626a; }
-.gs-dial button:hover { border-color: var(--ink-2); } .gs-dial button[aria-pressed=true] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; } .gs-dial [aria-pressed=true] small { color: #e6dcde; }
+.gs-dial [data-time] span { color: var(--time); } .gs-dial [aria-pressed=true] span { color: #fff; }
+.gs-dial button:hover { border-color: var(--ink-2); } .gs-dial button[aria-pressed=true] { background: var(--time, var(--ink-2)); border-color: var(--time, var(--ink-2)); color: #fff; } .gs-dial [aria-pressed=true] small { color: #fff; }
 .gs-t .gs-ask { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 12px 0 8px; }
 .gs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
 .gs-two > * { display: flex; flex-direction: column; justify-content: flex-start; border: 1px solid #aeb5bc; border-radius: 8px; background: #fff; color: var(--ink); padding: 9px 12px; text-align: left; font-size: 16px; line-height: 1.35; }
@@ -198,7 +209,9 @@
 .eq-line > .q { color: var(--ink); font-size: 26px; font-weight: 700; }
 .eq-b b { display: block; border: 2px solid var(--ink-2); border-radius: 8px; padding: 0 12px; line-height: 42px; font-size: 21px; white-space: nowrap; }
 .eq-b small { display: block; font-size: 13px; color: #59626a; margin-top: 2px; }
-.eq-b.new b { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
+.eq-b .end, .eq-x .end { font-style: normal; color: var(--time, inherit); } .eq-b.new .end, .eq-x [aria-pressed=true] .end { color: inherit; }
+[data-time] .eq-b:is([data-col=F], [data-col=H], [data-col=B], [data-col=Q]):not(.new) b { border-color: var(--time); color: var(--time); }
+.eq-b.new b { background: var(--time, var(--red-dark)); border-color: var(--time, var(--red-dark)); color: #fff; }
 .eq-say { width: 44px; height: 46px; border: 0; background: none; color: #59626a; font-size: 18px; }
 .eq-hu { margin: 12px 0 0; font-size: 17px; } .eq-hu span { display: block; font-size: 15px; color: #59626a; }
 .eq-tl { display: block; width: 100%; max-width: 520px; margin: 10px auto 0; }
@@ -219,13 +232,13 @@
 .eq-row .v { color: var(--red-dark); font-weight: 700; }
 .eq-row .m { font-size: 15px; color: #4d5359; text-align: right; padding-left: 10px; }
 .eq-x { display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 6px; }
-.eq-x .h { text-align: center; font-size: 14px; color: #59626a; } .eq-x .h b { display: block; color: var(--ink); font-size: 16px; }
+.eq-x .h { text-align: center; font-size: 14px; color: #59626a; } .eq-x .h b { display: block; color: var(--time, var(--ink)); font-size: 16px; }
 .eq-x .r { align-self: center; font-size: 15px; font-weight: 600; padding-right: 8px; }
 .eq-x button { min-height: 58px; border: 1px solid #c9ced4; border-radius: 8px; background: #fff; color: var(--ink); font-size: 16px; line-height: 1.25; padding: 6px 4px; }
 .eq-x button em { font-style: normal; font-weight: 700; }
-.eq-x .on { color: var(--red-dark); } .eq-x [aria-pressed=true] .on { color: #ffb3b5; }
+.eq-x .on { color: var(--time, var(--red-dark)); } .eq-x [aria-pressed=true] .on { color: #ffb3b5; } .eq-x [data-time][aria-pressed=true] .on { color: #fff; }
 .eq-x button:hover { border-color: var(--ink-2); }
-.eq-x button[aria-pressed=true] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }
+.eq-x button[aria-pressed=true] { background: var(--time, var(--ink-2)); border-color: var(--time, var(--ink-2)); color: #fff; }
 .eq-x + .eq-tabs { margin-top: 18px; }
 .eq-page h1 { margin: 4px 0 2px; font-size: clamp(25px, 4vw, 31px); }
 .eq-at { color: #59626a; margin: 0 0 8px; font-size: 15px; }

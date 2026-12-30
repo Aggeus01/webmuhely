@@ -8,6 +8,7 @@ import { setAiContext } from '../ai.js';
 import { stepById } from '../data/course.js';
 import { EQ, EXTRA, EXCEPTIONS, AXES, COLS, eqById, tokens, english, hungarian, shortForm, meaning, tenseName, rowsOf, valid, makeTask, recognize } from '../data/equation.js';
 import { readJson, writeJson } from '../util.js';
+import { TIME_NAMES, splitEnding, timeColor, timeMark } from '../timecolors.js';
 
 // ---------- haladas: hany jo valasz van egy lepesben ----------
 const Key = () => 'lp_eq_v1_' + (store.currentUser()?.id || 'anon');
@@ -31,7 +32,7 @@ const X = { past: 120, pres: 300, will: 480 };
 const STORY_X = { past: [75, 215], pres: [180, 300], will: [385, 525] };
 const Label = (x, [when, what]) => `<text x="${x}" y="18" class="w">${esc(when)}</text><text x="${x}" y="38">${esc(what)}</text>`;
 export function timeline(s) {
-    const R = '#c4262c', { from, at } = s.story || {}, real = X[s.t] != null, [begin, end] = from ? STORY_X[s.t] : [], x = from ? end : X[s.t];
+    const R = timeColor(s.t), { from, at } = s.story || {}, real = X[s.t] != null, [begin, end] = from ? STORY_X[s.t] : [], x = from ? end : X[s.t];
     let m = '';
     const flag = real && s.t !== 'pres' && s.a !== 'simple' ? `<path d="M${x} 46V88" stroke="#343a40" stroke-width="3" stroke-dasharray="5 5"/>${at ? Label(x, at) : `<text x="${x}" y="30">akkor</text>`}` : '';
     const labels = from ? Label(begin, from) : '', tall = !real || flag || labels;
@@ -47,28 +48,30 @@ export function timeline(s) {
         : `<circle cx="${x - 75}" cy="64" r="14" fill="${R}"/><path d="M${x - 81} 64l5 5 8-10" fill="none" stroke="#fff" stroke-width="3"/><path d="M${x - 56} 64H${x - 12}M${x - 22} 55L${x - 11} 64L${x - 22} 73" fill="none" stroke="${R}" stroke-width="4"/>`;
     else m = bar(from ? begin : x - 100, x, true);
     return `<svg class="eq-tl" viewBox="0 ${tall ? 0 : 40} 600 ${tall ? 120 : 80}" role="img" aria-label="${esc(meaning(s))}"><path d="M14 64H586M574 55L587 64L574 73" fill="none" stroke="#9aa1a8" stroke-width="3"/>${m}${flag}${labels}
-        <path d="M300 ${real ? 44 : 50}V88" stroke="#23272b" stroke-width="4"/><g font-weight="700"><text x="300" y="112">én, most</text></g><text x="60" y="112">mögöttem</text><text x="540" y="112">előttem</text></svg>`;
+        <path d="M300 ${real ? 44 : 50}V88" stroke="#23272b" stroke-width="4"/><g font-weight="700"><text x="300" y="112" style="fill:${timeColor('pres')}">én, most</text><text x="60" y="112" style="fill:${timeColor('past')}">mögöttem</text><text x="540" y="112" style="fill:${timeColor('will')}">előttem</text></g></svg>`;
 }
 
 // ---------- az egyenlet: dobozok + jelekkel ----------
+// az -ed es az -ing kulon jelolve, mert az is az idohoz tartozik
+export const wordHtml = (word) => { const [stem, ending] = splitEnding(word); return esc(stem) + (ending ? `<i class="end">${ending}</i>` : ''); };
 export const partsHtml = (parts, prev, q = false) => parts.map(t => {
     const old = prev && prev.find(p => p.col === t.col);
-    return `<span class="eq-b${prev && (!old || old.x.toLowerCase() !== t.x.toLowerCase()) ? ' new' : ''}" data-col="${t.col}"><b>${esc(t.x)}</b><small>${esc(t.cap)}</small></span>`;
+    return `<span class="eq-b${prev && (!old || old.x.toLowerCase() !== t.x.toLowerCase()) ? ' new' : ''}" data-col="${t.col}"><b>${t.col === 'V' ? wordHtml(t.x) : esc(t.x)}</b><small>${esc(t.cap)}</small></span>`;
 }).join('<i aria-hidden="true">+</i>') + (q ? '<i class="q">?</i>' : '');
 const Eq = (s, prev) => partsHtml(tokens(s), prev, s.op === 2);
 
 function nowHtml(s, prev) {
     const n = tenseName(s), sh = shortForm(s);
-    return `<div class="eq-line" data-en="${esc(english(s))}">${Eq(s, prev)}</div>
+    return `<div class="eq-line" data-en="${esc(english(s))}"${timeMark(s.t)}>${Eq(s, prev)}</div>
         <p class="eq-hu"><b>${esc(hungarian(s))}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button>${n ? ` <span>${n[0]}, angolul ${n[1]}</span>` : ''}${sh ? ` <span>Beszédben: ${esc(sh)}</span>` : ''}</p>
         ${timeline(s)}<p class="eq-mean">${esc(meaning(s))}</p>`;
 }
 
 // az egyszeregy: harom ido x negy osszerakas
-const ROWS = ['simple', 'cont', 'perf', 'pc'], TIMES = ['past', 'pres', 'will'], TN = { past: 'múlt', pres: 'jelen', will: 'jövő' };
+const ROWS = ['simple', 'cont', 'perf', 'pc'], TIMES = ['past', 'pres', 'will'];
 function tableHtml(s) {
-    return `<div class="eq-x" role="group" aria-label="Igeidők egyszeregye"><span class="h c"></span>${TIMES.map(t => `<span class="h"><b>${AXES.t.label(t)}</b>${TN[t]}</span>`).join('')}
-        ${ROWS.map(a => `<span class="r">${AXES.a.label(a)}</span>${TIMES.map(t => { const c = { ...s, t, a }; return `<button type="button" data-t="${t}" data-a="${a}" aria-pressed="${s.t === t && s.a === a}">${tokens(c).filter(k => k.col !== 'R').map(k => (k.col === 'W' ? esc(k.x) : `<em${['Q', 'F', 'H', 'B'].includes(k.col) || (a === 'simple' && k.col === 'V') ? ' class="on"' : ''}>${esc(k.x)}</em>`)).join(' ')}${c.op === 2 ? '?' : ''}</button>`; }).join('')}`).join('')}</div>`;
+    return `<div class="eq-x" role="group" aria-label="Igeidők egyszeregye"><span class="h c"></span>${TIMES.map(t => `<span class="h"${timeMark(t)}><b>${AXES.t.label(t)}</b>${TIME_NAMES[t]}</span>`).join('')}
+        ${ROWS.map(a => `<span class="r">${AXES.a.label(a)}</span>${TIMES.map(t => { const c = { ...s, t, a }; return `<button type="button" data-t="${t}" data-a="${a}"${timeMark(t)} aria-pressed="${s.t === t && s.a === a}">${tokens(c).filter(k => k.col !== 'R').map(k => (k.col === 'W' ? esc(k.x) : `<em${['Q', 'F', 'H', 'B'].includes(k.col) || (a === 'simple' && k.col === 'V') ? ' class="on"' : ''}>${k.col === 'V' ? wordHtml(k.x) : esc(k.x)}</em>`)).join(' ')}${c.op === 2 ? '?' : ''}</button>`; }).join('')}`).join('')}</div>`;
 }
 
 // cserelgetheto tabla. board: { start, opts, axis }; table: az egyszeregy is latszik

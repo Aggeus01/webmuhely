@@ -14,6 +14,9 @@
     --purple: #6f42c1;
     --green: #2f9e44;
     --yellow: #fff3bf;
+    --t-past: #1f5fa8;
+    --t-pres: #b85c00;
+    --t-will: #1f7a35;
 }
 
 html, body { background: var(--bg); }

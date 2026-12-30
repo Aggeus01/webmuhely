@@ -32,7 +32,9 @@ import { mountPractice } from './gramsum_practice.js';
 import { mountTen } from './gramsum_ten.js';
 import { DERIVE } from '../data/gramsum_be.js';
 import { dialsHtml, choiceHtml, firstQuiz, testHtml, judge } from './gramsum_tense.js';
-import { partsHtml, timeline } from './equation.js';
+import { partsHtml, timeline, wordHtml } from './equation.js';
+import { TIMED_TABS, TIME_NAMES, cellTime, timeMark, timeOf } from '../timecolors.js';
+import { openTenseMap } from '../tensemap.js';
 import { wordLevels } from '../goal.js';
 import { unlockStep } from '../courseprogress.js';
 import { capitalize } from '../util.js';
@@ -40,10 +42,7 @@ import { askResume, keepPlace, savedPlace } from '../resume.js';
 
 const WIDE = matchMedia('(min-width: 900px)');   // ennel szelesebb kepernyon nagy tablan magyaraz a tanar
 const WITH_RULES = ['ido', 'pass', 'caus', 'ha', 'kulon', 'keveres'];   // ezeken a fuleken kint van a tablan, melyik segito szo milyen alakot ker
-const TN = { past: 'múlt', pres: 'jelen', will: 'jövő' };
 const tableOf = (key) => TABLES.find(t => walkOf(t).some(w => w.key === key));
-const Rich = (s) => esc(s).replace(/\{([^}]*)\}/g, '<em lang="en">$1</em>');
-const RichTerms = (s) => markTerms(Rich(s));      // a szakszavakra koppintva megjelenik, mit jelentenek
 
 export function viewGramsum(main, key) {
     key = key?.replace(/^m-/, '');   // regi link: a "melyik mikor kell" resz kulon ful volt
@@ -64,6 +63,11 @@ export function viewGramsum(main, key) {
         <div class="gs-g"><div class="gs-st"></div><div class="gs-all"></div><div class="gs-c"></div><div class="gs-cap"><p></p><div class="gs-step"></div></div><div class="gs-pr" hidden></div><div class="gs-l"><div class="gs-said"></div><div class="gs-t" aria-live="polite"></div><div class="gs-x"></div>${admin ? '<div class="gs-rec"></div>' : ''}</div>
             <div class="gs-r"><div class="gs-now"></div><div class="gs-tb"></div></div></div></div>`;
     const $ = (s) => main.querySelector(s);
+    // az angol reszletek az idejuk szinet kapjak (js/timecolors.js)
+    const Timed = () => TIMED_TABS.includes(tb.id);
+    const TimeOf = (w) => (Timed() ? cellTime(w) : '');
+    const Rich = (s) => esc(s).replace(/\{([^}]*)\}/g, (all, en) => `<em lang="en"${Timed() ? timeMark(timeOf(en, walk[i])) : ''}>${en}</em>`);
+    const RichTerms = (s) => markTerms(Rich(s));      // a szakszavakra koppintva megjelenik, mit jelentenek
     const stage = $('.gs-st'), Focus = (s) => $(s)?.focus({ preventScroll: true });
 
     mountPace($('.gs-pace'), $('.gs-step'));
@@ -97,7 +101,7 @@ export function viewGramsum(main, key) {
         big = WIDE.matches; parts = partsOf(t, walk);
         main.querySelector('.gs').classList.toggle('big', big);
         teacher?.destroy(); stage.innerHTML = '';
-        teacher = big ? createTenseBoard(stage, { walk, parts, tenses: t.id === 'ido', rules: WITH_RULES.includes(t.id) }) : createTeacher(stage, { title: t.board });
+        teacher = big ? createTenseBoard(stage, { walk, parts, tenses: t.id === 'ido', timeColors: TIMED_TABS.includes(t.id), rules: WITH_RULES.includes(t.id) }) : createTeacher(stage, { title: t.board });
         speaker = createSpeaker(teacher, walk.map(w => talkLine(w, big)), { stepId: 'sum-' + t.id, caption: Caption, english: ENGLISH });
         coach = createSpeaker(teacher, COACH_LINES, { stepId: 'sum-megallo', caption: Caption, english: ENGLISH });
         results = new Map();
@@ -110,16 +114,18 @@ export function viewGramsum(main, key) {
         if (page && on(page[2])) out.push(`<a class="btn gs-list" href="${page[0]}"><i class="fa-solid fa-list me-2"></i>${esc(page[1])}</a>`);
         return out.length ? `<div class="gs-go">${out.join('')}</div>` : '';
     };
-    const Cell = (c, all) => c.parts.filter(p => all || p.col !== 'R' || c.tl?.voice === 'caus' || c.to).map(p => (['W', 'R', 'Q', 'D'].includes(p.col) || (tb.groups && !p.on) ? esc(p.x) : `<em${p.on ? ' class="on"' : ''}>${esc(p.x)}</em>`)).join(' ').replace(/ (<em[^>]*>)’/g, '$1’');
+    const Cell = (c, all) => c.parts.filter(p => all || p.col !== 'R' || c.tl?.voice === 'caus' || c.to).map(p => (['W', 'R', 'Q', 'D'].includes(p.col) || (tb.groups && !p.on) ? esc(p.x) : `<em${p.on ? ' class="on"' : ''}>${p.col === 'V' ? wordHtml(p.x) : esc(p.x)}</em>`)).join(' ').replace(/ (<em[^>]*>)’/g, '$1’');
+    // a 12 igeido sorszama, abban a sorrendben, ahogy a tanar vegigmegy rajtuk
+    const Num = (key) => (tb.id === 'ido' ? `<i class="gs-n">${walk.findIndex(w => w.key === key) + 1}.</i> ` : '');
     const Table = () => {
         const c = walk[i].cell, rival = c.ask ? c.no[0] : ''; // a masik alak, amellyel ossze szoktuk keverni
-        const Btn = (k, html) => `<button type="button" data-key="${k}"${k === rival ? ' class="rival"' : ''} aria-pressed="${k === walk[i].key}">${html}</button>`;
+        const Btn = (k, html) => `<button type="button" data-key="${k}"${timeMark(TimeOf(walk.find(w => w.key === k)))}${k === rival ? ' class="rival"' : ''} aria-pressed="${k === walk[i].key}">${html}</button>`;
         const grid = tb.groups
             ? tb.groups.map(g => `<h3 class="gs-gh">${esc(g.name)}</h3><div class="gs-gr">${g.rows.map(r => Btn(r.id, `<small>${esc(r.label)}</small>${Cell(r.cell, true)}`)).join('')}</div>`).join('')
             : tb.list
             ? `<div class="eq-x gs-if" role="group" aria-label="Feltételes mondatok">${tb.list.map(r => `<span class="r">${esc(r.label)}<small>${esc(r.sub)}</small></span>${Btn(r.id, Cell(r.cell, true))}`).join('')}</div>`
-            : `<div class="eq-x" role="group" aria-label="${esc(tb.label)}"><span class="h c"></span>${['past', 'pres', 'will'].map(t => `<span class="h"><b>${AXES.t.label(t)}</b>${TN[t]}</span>`).join('')}
-            ${tb.rows.map(r => `<span class="r">${esc(r.label)}</span>${Object.entries(r.cells).map(([t, c]) => Btn(`${r.id}-${t}`, Cell(c))).join('')}`).join('')}</div>`;
+            : `<div class="eq-x" role="group" aria-label="${esc(tb.label)}"><span class="h c"></span>${['past', 'pres', 'will'].map(t => `<span class="h"${timeMark(t)}><b>${AXES.t.label(t)}</b>${TIME_NAMES[t]}</span>`).join('')}
+            ${tb.rows.map(r => `<span class="r">${esc(r.label)}</span>${Object.entries(r.cells).map(([t, c]) => Btn(`${r.id}-${t}`, Num(`${r.id}-${t}`) + Cell(c))).join('')}`).join('')}</div>`;
         const note = tb.id === 'kulon' && on('course') ? 'Még több kivétel, helyes és hibás mondatokkal: <a href="#/course/eqk">Kivételek</a>.'
             : tb.id === 'ha' && on('gram') ? 'Ritkább társaik: <a href="#/gram/c0">0. típus</a> (ami mindig igaz) és <a href="#/gram/cmix">vegyes típus</a>.' : '';
         $('.gs-tb').innerHTML = `<div class="gs-tabs" role="tablist">${TABLES.map(t => `<button type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === tb.id}">${esc(t.label)}<small>${t.level}</small></button>`).join('')}</div>${grid}${note ? `<p class="gs-note">${note}</p>` : ''}`;
@@ -141,9 +147,11 @@ export function viewGramsum(main, key) {
     };
     const Draw = () => {
         const c = walk[i].cell;
+        [$('.gs-now'), $('.gs-t')].forEach(el => { el.removeAttribute('data-time'); if (TimeOf(walk[i])) el.dataset.time = TimeOf(walk[i]); });
+        $('.gs-now').classList.toggle('plain', tb.id !== 'ido');     // mashol a 3. alak vege nem az idot mutatja
         $('.gs-now').innerHTML = `${c.from ? `<p class="gs-from">Ebből: <b lang="en">${esc(c.from)}</b></p>` : ''}<div class="eq-line">${partsHtml(c.parts, tb.groups ? c.parts.map(p => (p.on ? { ...p, x: '' } : p)) : prev)}</div>
-            <p class="eq-hu"><b>${esc(c.hu)}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button></p>${c.tl ? timeline(c.tl) : ''}`;
-        $('.gs-t').innerHTML = `<h3>${esc(capitalize(c.name[0]))}</h3><p class="en" lang="en">${esc(englishLabel(walk[i]))}</p>
+            <p class="eq-hu"><b>${esc(c.hu)}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button></p>${c.tl ? timeline(c.tl) : ''}${tb.id === 'ido' ? '<button type="button" class="btn btn-outline-secondary gs-map" data-act="map"><i class="fa-solid fa-timeline me-2"></i>Mind a 12 egy idővonalon</button>' : ''}`;
+        $('.gs-t').innerHTML = `<h3>${Num(walk[i].key)}${esc(capitalize(c.name[0]))}</h3><p class="en" lang="en">${esc(englishLabel(walk[i]))}</p>
             ${choiceHtml(walk[i], RichTerms, tb.id === 'ido' ? dialsHtml(tb, walk[i].key) : '', SIGNS[walk[i].key], DERIVE[walk[i].key])}${i || tb !== TABLES[0] || !wordsHtml ? '' : `<p class="gs-words">A szavakat közben is tanuld! ${wordsHtml}</p>`}`;
         $('.gs-x').innerHTML = testHtml(quiz = firstQuiz(walk[i], i)) + Links(c);
         Table(); Controls(); English();
@@ -275,6 +283,7 @@ export function viewGramsum(main, key) {
             Go((act ? PartOf(i) : parts[b.dataset.only]).from, mode); Url(); ToStage(); Focus(`[data-act="${mode}"]`);
         }
         else if (act === 'ask') askTeacher({ topic: 'sum:' + walk[i].key, title: walk[i].cell.name[0], page: plainTalk(talkLine(walk[i])), speakers: [speaker, coach], talking: !!talk });
+        else if (act === 'map') { Halt(); openTenseMap(walk, walk[i].key, (key) => { Show(key, '[data-act="map"]'); Keep(); ToStage(); }); }
         else if (act === 'ten') Ten();
         else if (act === 'part') { Halt(); Focus('[data-act="start"]'); }
         else if (act === 'all' || act === 'one') { if (talk === act) Halt(); else { Go(i, act); if (act === 'all') Up(); } Focus(`[data-act="${act}"], [data-act="start"]`); }
