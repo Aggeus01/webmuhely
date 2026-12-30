@@ -70,9 +70,9 @@ export const BUILD_GROUPS = [
     { name: 'Mondatok összerakása', rows: [
         B('wordo', 'szórend', '', [['I', 'ki'], ['bought', 'mit csinál', 1], ['a car', 'mit'], ['in Budapest', 'hol'], ['last year', 'mikor']], 'Tavaly vettem egy autót Budapesten.', { name: ['szórend', 'Word order'], lesson: 'order', gram: 'mix-tenses',
             swap: 'Itt nem cserélek, hanem a helyére teszek: ki, mit csinál, mit, hol, mikor.', ask: 'Állítok valamit?',
-            yes: ['The dog bit the man.', 'A kutya megharapta a férfit.'],
-            no: ['quest', 'nem, kérdezek', 'Did the dog bite the man?', 'Megharapta a kutya a férfit?'],
-            why: 'Magyarul a rag mondja meg, kit haraptak meg, ezért szabad a sorrend. Az angolban nincs ilyen rag, a hely dönt. Ha felcserélem őket, a férfi harapja meg a kutyát.',
+            yes: ['My brother sells old cars.', 'A bátyám régi autókat árul.'],
+            no: ['quest', 'nem, kérdezek', 'Does your brother sell old cars?', 'Régi autókat árul a bátyád?'],
+            why: 'Magyarul a rag mondja meg, kit haraptak meg, ezért szabad a sorrend. Az angolban nincs ilyen rag, a hely dönt. Ezért egyetlen rossz helyre tett szó az egész mondat értelmét megváltoztathatja.',
             test: ['Nagyon szeretem a kávét.', 'I like coffee very much.', 'I like very much coffee.'] }),
         B('link', 'mert, de, bár', 'I stayed at home. I was tired.', [['I stayed at home', 'első mondat'], ['because', 'mert', 1], ['I was tired', 'második mondat']], 'Otthon maradtam, mert fáradt voltam.', { name: ['kötőszavak', 'Linking words'], lesson: 'linking', gram: 'linking',
             swap: 'Két mondat közé egy kötőszó kerül: {because}, {but}, {so}, {although}.', ask: 'Az okát mondom meg?',

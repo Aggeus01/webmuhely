@@ -1,7 +1,8 @@
 // Mit mond a tanar egy megallonal: minden resznel mast, arrol, amit eppen elmondott. Kulcs: a resz elso cellaja.
 // Uj resznel ide is kell egy sor (a teszt szol, ha hianyzik). A hang mappaja: sum-megallo
 const STOPS = {
-    alwhat: 'Szokjuk meg az {am, is, are} hármast! Minden mondatnál kérdezd meg magadtól: ki az? Egyedül van, vagy többen vannak?',
+    alwhat: 'Rakjunk össze pár mondatot! Előbb az alany, aztán az ige, és csak utána a többi.',
+    alwho: 'Szokjuk meg az {am, is, are} hármast! Minden mondatnál kérdezd meg magadtól: ki az? Egyedül van, vagy többen vannak?',
     alneg: 'Most tagadj és kérdezz! Nem baj, ha elsőre döcög, pár mondat után már magától jön.',
     aldo: 'Jöjjön a {do, does, did!} Két kérdés segít végig: ki az, és van-e más ige a mondatban?',
     polite: 'Három hasznos minta egymás után. Kérsz valamit, elmondod, milyen gyakran csinálod, vagy odaadod valakinek. A szavak helyét figyeld!',

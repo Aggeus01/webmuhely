@@ -23,6 +23,7 @@ export const FEATURES = [
     { id: 'glossary', label: 'Szószedet', icon: 'fa-book', href: '#/glossary', paths: ['/glossary'], desc: 'a saját szavaid, magyaros kiejtéssel' },
     { id: 'review', label: 'Ismétlés', icon: 'fa-repeat', href: '#/review', paths: ['/review'], badge: 'due', desc: 'ami ma esedékes, hogy ne felejtsd el' },
     { id: 'gramsum', label: 'Nyelvtan röviden', icon: 'fa-table-cells', href: '#/summary', paths: ['/summary'], desc: 'itt tanulod meg: a tanár a táblánál végigvezet, A1-től C1-ig' },
+    { id: 'structure', label: 'A mondat felépítése', icon: 'fa-train-subway', href: '#/structure', paths: ['/structure'], desc: 'áttekintő: kijelentő, kérdő, tagadó, szenvedő mondat' },
     { id: 'course', label: 'Nyelvtani gyakorlók', icon: 'fa-spell-check', href: '#/course', paths: ['/course'], desc: 'feladatok és tesztek sorban, A1-től C1-ig' },
     { id: 'gram', label: 'Nyelvtan: szabad gyakorlás', short: 'Szabad gyakorlás témánként', icon: 'fa-dumbbell', href: '#/gram', paths: ['/gram'], desc: 'bármelyik igeidő, feltételes, műveltetés: mindig új feladat' },
     { id: 'drill', label: 'Mondatgyakorló', icon: 'fa-infinity', href: '#/drill', paths: ['/drill'], desc: 'végtelen mondatgyakorló: szórend, kérdés, összetett mondat' },
@@ -68,7 +69,7 @@ export const FEATURES = [
 //   foot      -> osszefoglalo oldal linkje a lista aljan
 const MENU_GROUPS = [
     { id: 'grammar', label: 'Nyelvtan', icon: 'fa-spell-check', hub: true, sections: [
-        { items: ['gramsum'] },
+        { items: ['structure', 'gramsum'] },
         { name: 'Gyakorlás', items: ['course', 'gram', 'drill', 'verbs'] },
         { name: 'Hibák javítása', items: ['hm', 'mistakes', 'errors', 'mirror'] },
     ] },

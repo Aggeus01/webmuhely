@@ -76,6 +76,8 @@ export const WRONG = {
     // mondatepitok
     // alapok
     alwhat: ['ki + *ige* + a többi', 'Az angolban kötött a sorrend: előbb az, hogy ki, rögtön utána az ige, és csak aztán a többi: {I drink coffee.}'],
+    alfront: ['*Every day* + I wake up', 'Az időt előreviheted, de utána ugyanaz a sorrend marad: előbb az alany, és csak aztán az ige. {In the morning I drink coffee.}'],
+    albook: ['I *book* a room, I read a *book*', 'Az alany után az ige áll, és csak utána a tárgy. Ugyanaz a szó más helyen mást jelent: {I book a room.} Szobát foglalok. {I read a book.} Könyvet olvasok.'],
     alwho: ['I, you, he, she, it, we, they', 'Előbb kérdezd meg: ki az? {I} én, {you} te vagy ti, {he} férfi, {she} nő, {it} egy dolog, {we} mi, {they} ők.'],
     alam: ['I + *am*', 'Ki az? Én vagyok, ezért {am} kell. Ez az ige nem maradhat ki, és az {I} mellé más alakja nem jó: {I am tired.}'],
     alis: ['he, she, it + *is*', 'Ki az? Egyedül van, ezért az {is} szó kell. Magyarul kimaradhat, angolul soha: {Anna is tired.}'],

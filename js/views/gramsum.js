@@ -35,6 +35,9 @@ import { dialsHtml, choiceHtml, firstQuiz, testHtml, judge } from './gramsum_ten
 import { partsHtml, timeline, wordHtml } from './equation.js';
 import { TIMED_TABS, TIME_NAMES, cellTime, timeMark, timeOf } from '../timecolors.js';
 import { openTenseMap } from '../tensemap.js';
+import { rolesOf } from '../data/sentence_roles.js';
+import { trainHtml } from '../sentencetrain.js';
+import { takeExplain } from '../explainlink.js';
 import { wordLevels } from '../goal.js';
 import { unlockStep } from '../courseprogress.js';
 import { capitalize } from '../util.js';
@@ -128,7 +131,7 @@ export function viewGramsum(main, key) {
             ${tb.rows.map(r => `<span class="r">${esc(r.label)}</span>${Object.entries(r.cells).map(([t, c]) => Btn(`${r.id}-${t}`, Num(`${r.id}-${t}`) + Cell(c))).join('')}`).join('')}</div>`;
         const note = tb.id === 'kulon' && on('course') ? 'Még több kivétel, helyes és hibás mondatokkal: <a href="#/course/eqk">Kivételek</a>.'
             : tb.id === 'ha' && on('gram') ? 'Ritkább társaik: <a href="#/gram/c0">0. típus</a> (ami mindig igaz) és <a href="#/gram/cmix">vegyes típus</a>.' : '';
-        $('.gs-tb').innerHTML = `<div class="gs-tabs" role="tablist">${TABLES.map(t => `<button type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === tb.id}">${esc(t.label)}<small>${t.level}</small></button>`).join('')}</div>${grid}${note ? `<p class="gs-note">${note}</p>` : ''}`;
+        $('.gs-tb').innerHTML = `<div class="gs-tabs" role="tablist">${on('structure') ? '<a href="#/structure">A mondat felépítése<small>áttekintő</small></a>' : ''}${TABLES.map(t => `<button type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === tb.id}">${esc(t.label)}<small>${t.level}</small></button>`).join('')}</div>${grid}${note ? `<p class="gs-note">${note}</p>` : ''}`;
     };
     const PartOf = (k) => parts.find(p => k <= p.to);
     // hol tart: a legutobbi ful, es fulenkent a cella; a vegigvett ful elolrol indul
@@ -146,10 +149,10 @@ export function viewGramsum(main, key) {
             <button type="button" class="btn btn-link gs-up" data-act="table">Ugrás a táblázathoz</button>`;
     };
     const Draw = () => {
-        const c = walk[i].cell;
+        const c = walk[i].cell, roles = rolesOf(walk[i].key);
         [$('.gs-now'), $('.gs-t')].forEach(el => { el.removeAttribute('data-time'); if (TimeOf(walk[i])) el.dataset.time = TimeOf(walk[i]); });
         $('.gs-now').classList.toggle('plain', tb.id !== 'ido');     // mashol a 3. alak vege nem az idot mutatja
-        $('.gs-now').innerHTML = `${c.from ? `<p class="gs-from">Ebből: <b lang="en">${esc(c.from)}</b></p>` : ''}<div class="eq-line">${partsHtml(c.parts, tb.groups ? c.parts.map(p => (p.on ? { ...p, x: '' } : p)) : prev)}</div>
+        $('.gs-now').innerHTML = `${c.from ? `<p class="gs-from">Ebből: <b lang="en">${esc(c.from)}</b></p>` : ''}${roles ? trainHtml(c.parts.map((p, n) => ({ role: roles[n], word: p.x, note: p.cap }))) : `<div class="eq-line">${partsHtml(c.parts, tb.groups ? c.parts.map(p => (p.on ? { ...p, x: '' } : p)) : prev)}</div>`}
             <p class="eq-hu"><b>${esc(c.hu)}</b><button type="button" class="eq-say" aria-label="Meghallgatom angolul"><i class="fa-solid fa-volume-high"></i></button></p>${c.tl ? timeline(c.tl) : ''}${tb.id === 'ido' ? '<button type="button" class="btn btn-outline-secondary gs-map" data-act="map"><i class="fa-solid fa-timeline me-2"></i>Mind a 12 egy idővonalon</button>' : ''}`;
         $('.gs-t').innerHTML = `<h3>${Num(walk[i].key)}${esc(capitalize(c.name[0]))}</h3><p class="en" lang="en">${esc(englishLabel(walk[i]))}</p>
             ${choiceHtml(walk[i], RichTerms, tb.id === 'ido' ? dialsHtml(tb, walk[i].key) : '', SIGNS[walk[i].key], DERIVE[walk[i].key])}${i || tb !== TABLES[0] || !wordsHtml ? '' : `<p class="gs-words">A szavakat közben is tanuld! ${wordsHtml}</p>`}`;
@@ -304,6 +307,7 @@ export function viewGramsum(main, key) {
     // konkret cella nelkul oda nyilik, ahol legutobb tartott
     Open(tableOf(key) || TABLES.find(t => t.id === savedPlace('sum')) || TABLES[0]);
     const at = tableOf(key) ? walk.findIndex(w => w.key === key) : Kept();
+    if (takeExplain(key)) { Go(at, 'one'); return; }     // az attekintorol jott (#/structure), es ezt a reszt kerte
     Go(at);
     if (at && !tableOf(key)) askResume($('.gs-parts'), { where: `${tb.label}, ${walk[at].cell.name[0]}`, go: () => { Go(at, 'all'); Url(); ToStage(); }, again: () => { FromStart(); Url(); ToStage(); } });
 }

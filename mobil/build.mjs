@@ -91,7 +91,7 @@ const SZOVEG = [
     [/Ez a böngésző nem támogatja a beszédfelismerést \(Chrome vagy Android ajánlott\)\./g, 'Ezen a telefonon nincs beszédfelismerés.'],
     [/Ez a böngésző nem ismeri fel a beszédet \(Chrome vagy Android ajánlott\)\./g, 'Ezen a telefonon nincs beszédfelismerés.'],
 ];
-const STILUS = ['app', 'exam', 'teacher', 'home', 'reels', 'library', 'grammar', 'letterkit', 'askteacher', 'words', 'plus', 'escape', 'travel', 'quick', 'examfit', 'blocks', 'method', 'forum', 'admin'];
+const STILUS = ['app', 'exam', 'teacher', 'home', 'reels', 'library', 'grammar', 'structure', 'letterkit', 'askteacher', 'words', 'plus', 'escape', 'travel', 'quick', 'examfit', 'blocks', 'method', 'forum', 'admin'];
 const hibak = [], hasznalt = new Set();
 const cserelo = {
     name: 'csere',
