@@ -2,7 +2,9 @@
 // es az ugyfelszolgalat AI-ja is ebbol tudja, mi hol van (supabase/functions/ugyfelszolgalat).
 export const PAGES = [
     ['#/', 'Kezdőlap', 'kezdolap fooldal'],
-    ['#/quick', '5 perces kör: pár új szó és egy falat nyelvtan magyarázattal, 5 vagy 10 percben', 'rovid gyors 5 perc 10 perc ot perces keves ido napi kor'],
+    ['#/quick', '5 perces kör: pár új szó és egy falat nyelvtan magyarázattal, 3 (csak szavak), 5 vagy 10 percben', 'rovid gyors 5 perc 10 perc ot perces keves ido napi kor'],
+    ['#/quick/3', '3 perces szótanulás a leggyakoribb szavakból', '3 perc harom perces szavak szotanulas gyors'],
+    ['#/vocab/top', 'A legfontosabb szavak: a 3000 leggyakoribb szó, sorrendben', 'gyakori szavak fontos leggyakoribb alapszavak mit tanuljak meg'],
     ['#/learn', 'Tananyag (minden lecke)', 'tananyag lecke tanulas'],
     ['#/learn/grammar', 'Nyelvtan', 'nyelvtan grammar igeido'],
     ['#/learn/reading', 'Olvasás, történetek', 'olvasas tortenet konyv szoveg'],

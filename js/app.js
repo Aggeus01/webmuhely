@@ -137,7 +137,7 @@ const ROUTES = [
     { re: /^\/mistakes$/, view: viewMistakes },
     { re: /^\/placement$/, view: viewPlacement, open: true },
     { re: /^\/start$/, view: viewStart },
-    { re: /^\/quick(?:\/(5|10))?$/, view: viewQuick },
+    { re: /^\/quick(?:\/(3|5|10))?$/, view: viewQuick },
     { re: /^\/ma$/, view: viewNow },
     { re: /^\/profile$/, view: viewProfile },
     { re: /^\/ai-jobs$/, view: viewAiJobs },

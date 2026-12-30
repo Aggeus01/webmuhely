@@ -21,6 +21,7 @@ damage|kár, sérülés|DEMIDZS\n\
 damage your reputation|rontja a hírnevét|DEMIDZS JOR REPJUTÉJSÖN\n\
 damaged|sérült|DEMIDZSD\n\
 damages|kártérítés|DEMIDZSIZ\n\
+damn|a fenébe|DEM\n\
 damp|nyirkos|DEMP\n\
 damp proofing|nedvesség elleni szigetelés|DEMP PRÚFING\n\
 damselfly|légivadász (szitakötő)|DEMZÖLFLÁJ\n\
@@ -110,6 +111,7 @@ dazzle|elvakít, elkápráztat|DEZL\n\
 dazzling|vakító, lenyűgöző|DEZLING\n\
 ddos attack|túlterheléses támadás|DÍ DOSZ ÖTEK\n\
 deactivate|felfüggeszt (fiókot)|DÍEKTIVÉJT\n\
+dead|halott|DED\n\
 dead battery|lemerült elem|DED BETÖRI\n\
 dead easy|pofonegyszerű|DED ÍZI\n\
 dead end|zsákutca|DED END\n\
@@ -128,7 +130,9 @@ deafening|fülsiketítő|DEFÖNING\n\
 deal|üzlet, megállapodás|DÍL\n\
 deal with|foglalkozik valamivel, elintéz|DÍL VISZ\n\
 deal-breaker|alkut meghiúsító tényező|DÍL BRÉJKER\n\
+dealer|kereskedő|DÍLER\n\
 dean|dékán|DÍN\n\
+dear|kedves (levélben); drága|DÍR\n\
 dear mr smith|Kedves Smith úr|DÍR MISZTER SZMISZ\n\
 dear sir or madam|Tisztelt Hölgyem/Uram (hivatalos; lazán: Hi)|DÍR SZÖR OR MEDÖM\n\
 dearth of|hiány|DÖRTH OV\n\
@@ -148,6 +152,7 @@ debt|tartozás, adósság|DET\n\
 debt collector|behajtó|DET KÖLEKTER\n\
 debt-free|adósságmentes|DET FRÍ\n\
 debug|hibát keres|DÍBAG\n\
+debut|bemutatkozás (első fellépés)|DÉJBJÚ\n\
 debut album|bemutatkozó album|DÉJBJÚ ELBÖM\n\
 decade|évtized|DEKÉJD\n\
 decaf|koffeinmentes|DÍKEF\n\
@@ -230,18 +235,20 @@ deeply moved|mélyen meghatódott|DÍPLI MÚVD\n\
 deeply sorry|mélységesen sajnálja|DÍPLI SZORI\n\
 deer|szarvas, őz|DÍR\n\
 defamation|rágalmazás|DEFÖMÉJSÖN\n\
-default|nem fizetés, mulasztás|DIFÓLT\n\
+default|alapbeállítás|DIFÓLT\n\
 defeat|legyőz; vereség|DIFÍT\n\
 defence|védelem|DIFENSZ\n\
 defence lawyer|védőügyvéd|DIFENSZ LÓJER\n\
 defend|megvéd|DIFEND\n\
 defendant|vádlott|DIFENDÖNT\n\
 defender|védő|DIFENDER\n\
+defensive|védekező|DIFENSZIV\n\
 deferential|tisztelettudó|DEFÖRENSÖL\n\
 defibrillator|defibrillátor|DIFIBRILÉJTER\n\
 deficit|hiány (költségvetési)|DEFISZIT\n\
 define|meghatároz, definiál|DIFÁJN\n\
 definitely|határozottan, biztosan|DEFINITLI\n\
+definition|meghatározás|DEFINISÖN\n\
 deflation|defláció|DIFLÉJSÖN\n\
 deforestation|erdőirtás|DÍFORISZTÉJSÖN\n\
 deformed|torz|DIFORMD\n\
@@ -285,6 +292,7 @@ demeanour|viselkedés, fellépés|DIMÍNER\n\
 dementia|demencia|DIMENSÖ\n\
 demigod|félisten|DEMIGOD\n\
 democracy|demokrácia|DIMOKRÖSZI\n\
+democrat|demokrata|DEMEKRET\n\
 democratic|demokratikus|DEMÖKRETIK\n\
 demographic|célcsoport|DEMÖGREFIK\n\
 demographics|demográfiai adatok|DEMÖGREFIKSZ\n\
@@ -340,6 +348,7 @@ deprivation|nélkülözés|DEPRIVÉJSÖN\n\
 deprived|hátrányos helyzetű|DIPRÁJVD\n\
 depth|mélység|DEPT\n\
 depth of field|mélységélesség|DEPTH OV FÍLD\n\
+deputy|helyettes|DEPJUTI\n\
 deputy head|igazgatóhelyettes|DEPJUTI HED\n\
 derail|kisiklik|DIRÉJL\n\
 derailleur|váltó (kerékpáron)|DIRÉJLER\n\
@@ -358,8 +367,11 @@ desert island|lakatlan sziget|DEZÖT ÁJLÖND\n\
 deserted|kihalt, elhagyatott|DIZÖRTID\n\
 desertification|elsivatagosodás|DIZÖRTIFIKÉJSÖN\n\
 deserve|megérdemel|DIZÖRV\n\
+design|tervezés, terv; tervez|DIZÁJN\n\
+designate|kijelöl|DEZIGNÉJT\n\
 designer|tervező; márkás|DIZÁJNER\n\
 designer clothes|márkás (tervezői) ruhák|DIZÁJNÖ KLÓDZSZ\n\
+desire|vágyik; vágy|DIZÁJER\n\
 desk|íróasztal|DESZK\n\
 desk job|irodai munka|DESZK DZSOB\n\
 desktop|asztal (képernyő); asztali gép|DESZKTOP\n\
@@ -379,7 +391,9 @@ destiny|sors, végzet|DESZTINI\n\
 destitute|nincstelen|DESZTITJÚT\n\
 destitution|nyomor|DESZTITJÚSÖN\n\
 destroy|lerombol|DISZTROJ\n\
+destruction|pusztítás|DISZTRAKSÖN\n\
 detached house|családi ház (különálló)|DITECST HAUSZ\n\
+detail|részlet|DÍTÉJL\n\
 detect|észlel|DITEKT\n\
 detective|nyomozó|DITEKTIV\n\
 detention|büntetésből bennmaradás|DITENSÖN\n\
@@ -401,6 +415,7 @@ devastated|lesújtott|DEVÖSZTÉJTID\n\
 devastation|pusztítás|DEVÖSZTÉJSÖN\n\
 develop|fejleszt, fejlődik|DIVELÖP\n\
 developed country|fejlett ország|DIVELÖPT KANTRI\n\
+developer|fejlesztő|DIVELOPER\n\
 developing country|fejlődő ország|DIVELÖPING KANTRI\n\
 development|fejlődés, fejlesztés|DIVELÖPMÖNT\n\
 device|eszköz, készülék|DIVÁJSZ\n\
@@ -442,12 +457,14 @@ die out|kihal|DÁJ AUT\n\
 diesel|dízel|DÍZL\n\
 diet|étrend; diéta|DÁJET\n\
 dietitian|dietetikus|DÁJÖTISÖN\n\
+differ|különbözik|DIFER\n\
 difference|különbség|DIFRÖNSZ\n\
 difference between|a különbség … között|DIFRÖNSZ BITVÍN\n\
 different|különböző, más|DIFRENT\n\
 different from|különbözik valamitől|DIFRÖNT FROM\n\
 differentiation|differenciálás|DIFÖRENSIÉJSÖN\n\
 difficult|nehéz (bonyolult)|DIFIKÖLT\n\
+difficulty|nehézség|DIFIKELTI\n\
 dig|ás|DIG\n\
 dig in|bedolgoz (talajba)|DIG IN\n\
 digest|megemészt|DÁJDZSESZT\n\
@@ -473,6 +490,7 @@ dill|kapor|DIL\n\
 dim|halvány, félhomályos|DIM\n\
 dim sum|dim sum (gombócok)|DIM SZAM\n\
 dime a dozen|fillérekért kapható, tucatáru|DÁJM E DAZN\n\
+dimension|méret, dimenzió|DÁJMENSÖN\n\
 diminish|csökken|DIMINIS\n\
 diminutive|apró termetű|DIMINJUTIV\n\
 dimple|gödröcske|DIMPL\n\
@@ -488,6 +506,7 @@ dinner jacket|szmoking|DINER DZSEKIT\n\
 dinner party|vacsoraparti|DINÖ PÁRTI\n\
 dinosaur|dinoszaurusz|DÁJNÖSZOR\n\
 diorama|dioráma|DÁJÖRÁMÖ\n\
+dip|belemárt; megmárt|DIP\n\
 diploma|oklevél|DIPLÓMÖ\n\
 diplomat|diplomata|DIPLÖMET\n\
 diplomatic|diplomatikus|DIPLÖMETIK\n\
@@ -495,6 +514,7 @@ diplomatic immunity|diplomáciai mentesség|DIPLÖMETIK IMJÚNITI\n\
 diplomatic relations|diplomáciai kapcsolatok|DIPLÖMETIK RILÉJSÖNZ\n\
 dipped headlights|tompított fényszóró|DIPT HEDLÁJTSZ\n\
 dire|súlyos, borzasztó|DÁJER\n\
+direct|közvetlen|DÁJREKT\n\
 direct debit|csoportos beszedés|DÁJREKT DEBIT\n\
 direct flight|közvetlen járat|DIREKT FLÁJT\n\
 direct train|közvetlen vonat|DÁJREKT TRÉJN\n\
@@ -520,6 +540,7 @@ disappointed with|csalódott valami miatt|DISZÖPOJNTID VIDZS\n\
 disappointing|kiábrándító|DISZÖPOJNTING\n\
 disapprove|helytelenít|DISZÖPRÚV\n\
 disarm|lefegyverez|DISZÁRM\n\
+disaster|katasztrófa|DIZÁSZTER\n\
 disaster film|katasztrófafilm|DIZÁSZTER FILM\n\
 disaster relief|katasztrófasegély|DIZÁSZTER RILÍF\n\
 disastrous|katasztrofális|DIZÁSZTRÖSZ\n\
@@ -550,6 +571,7 @@ discriminate|hátrányosan megkülönböztet|DISZKRIMINÉJT\n\
 discrimination|diszkrimináció|DISZKRIMINÉJSÖN\n\
 discus|diszkoszvetés|DISZKÖSZ\n\
 discuss|megbeszél|DISZKASZ\n\
+discussion|megbeszélés, vita|DISZKASÖN\n\
 disease|betegség|DIZÍZ\n\
 disembark|kiszáll (hajóról)|DISZIMBÁRK\n\
 disembodied|testetlen|DISZIMBODID\n\
@@ -619,10 +641,12 @@ distraction|figyelemelterelés|DISZTREKSÖN\n\
 distractions|zavaró tényezők|DISZTREKSÖNZ\n\
 distraught|feldúlt|DISZTRÓT\n\
 distribute|szétoszt|DISZTRIBJÚT\n\
+distribution|elosztás, terjesztés|DISZTRIBJÚSÖN\n\
 distribution centre|elosztóközpont|DISZTRIBJÚSÖN SZENTER\n\
 distributor|forgalmazó|DISZTRIBJUTER\n\
 district|kerület|DISZTRIKT\n\
 distrust|bizalmatlanság|DISZTRASZT\n\
+disturb|zavar, megzavar|DISZTÖRB\n\
 dither|habozik|DIDZER\n\
 dive|fejest ugrik|DÁJV\n\
 diverse|sokszínű, változatos|DÁJVÖRSZ\n\
@@ -636,6 +660,7 @@ divided by|osztva|DIVÁJDID BÁJ\n\
 dividend|osztalék|DIVIDEND\n\
 diving|búvárkodás, műugrás|DÁJVING\n\
 diving board|ugródeszka|DÁJVING BORD\n\
+division|részleg; osztás|DIVIZSÖN\n\
 divorce|válás, elválik|DIVORSZ\n\
 divorce settlement|válási egyezség|DIVORSZ SZETLMÖNT\n\
 divorced|elvált|DIVORSZT\n\
@@ -720,8 +745,10 @@ dog-tired|hulla fáradt|DOG TÁJERD\n\
 dogma|dogma|DOGMÖ\n\
 dogmatic|dogmatikus|DOGMETIK\n\
 doll|baba|DOL\n\
+dollar|dollár|DOLER\n\
 dolls' house|babaház|DOLZ HAUSZ\n\
 dolphin|delfin|DOLFIN\n\
+domain|terület; internetcím|DÓUMÉJN\n\
 domain name|domainnév|DÓMÉJN NÉJM\n\
 dome|kupola|DÓM\n\
 domestic|háziasított; hazai|DÖMESZTIK\n\
@@ -938,6 +965,7 @@ drought-resistant|szárazságtűrő|DRAUT RIZISZTENT\n\
 drown|megfullad (vízben)|DRAUN\n\
 drowsy|kábult, álmos|DRAUZI\n\
 drudgery|robot, unalmas munka|DRADZSÖRI\n\
+drug|gyógyszer; kábítószer|DRAG\n\
 drug addict|drogfüggő|DRAG EDIKT\n\
 drug dealer|drogdíler|DRAG DÍLER\n\
 drug dealing|drogkereskedelem|DRAG DÍLING\n\
@@ -999,6 +1027,7 @@ dustpan|lapát (szemét)|DASZTPEN\n\
 dustpan and brush|lapát és seprű|DASZTPEN END BRAS\n\
 dusty|poros|DASZTI\n\
 dutch|holland|DACS\n\
+duty|kötelesség, szolgálat|DJÚTI\n\
 duty teacher|ügyeletes tanár|DJÚTI TÍCSER\n\
 duty-free|vámmentes|DJÚTI FRÍ\n\
 duty-free shop|vámmentes bolt|DJÚTI FRÍ SOP\n\

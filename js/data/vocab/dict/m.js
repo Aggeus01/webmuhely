@@ -39,7 +39,9 @@ magpie|szarka|MEGPÁJ\n\
 magyar|magyar (nép)|MEGJÁR\n\
 maid of honour|tanú (menyasszonyé)|MÉJD OV ONER\n\
 maiden name|leánykori név|MÉJDÖN NÉJM\n\
+mail|posta, levél|MÉJL\n\
 mailbox|postaláda|MÉJLBOKSZ\n\
+main|fő, legfontosabb|MÉJN\n\
 main advantage is that|A fő előny az, hogy|MÉJN ÖDVÁNTIDZS IZ DZSET\n\
 main character|főszereplő|MÉJN KERIKTÖ\n\
 main course|főétel|MÉJN KÓRSZ\n\
@@ -158,11 +160,15 @@ make-up artist|sminkes|MÉJK AP ÁRTISZT\n\
 make-up bag|sminktáska|MÉJK AP BEG\n\
 make-up remover|sminklemosó|MÉJK AP RIMÚVER\n\
 makeover|átalakítás (külső)|MÉJKÓVER\n\
+maker|készítő|MÉJKER\n\
 makeshift|rögtönzött|MÉJKSIFT\n\
+makeup|smink|MÉJKAP\n\
 malady|betegség (régies)|MELÖDI\n\
 malaria tablets|maláriaellenes tabletta|MÖLERIÖ TEBLITSZ\n\
 malaysia|Malajzia|MÖLÉJZSÖ\n\
+male|férfi, hím|MÉJL\n\
 malignant|rosszindulatú|MÖLIGNÖNT\n\
+mall|pláza (US)|MÓL\n\
 mallard|tőkés réce|MELÁRD\n\
 malleable|alakítható|MELIÖBL\n\
 mallet|kalapács (sátorhoz)|MELIT\n\
@@ -198,6 +204,7 @@ manhunt|hajtóvadászat|MENHANT\n\
 manicure|manikűr|MENIKJÚR\n\
 manifesto|választási program|MENIFESZTÓ\n\
 manipulate|manipulál|MÖNIPJULÉJT\n\
+manner|mód, modor|MENER\n\
 manners|modor|MENERZ\n\
 mansion|kúria, villa|MENSN\n\
 manslaughter|emberölés (nem szándékos)|MENSZLÓTER\n\
@@ -230,6 +237,7 @@ marginal|csekély, marginális|MÁRDZSINÖL\n\
 marginalised|marginalizált|MÁRDZSINÖLÁJZD\n\
 marigold|körömvirág|MERIGÓLD\n\
 marinate|pácol|MERINÉJT\n\
+marine|tengeri|MERÍN\n\
 marital status|családi állapot|MERITL SZTÉJTÖSZ\n\
 maritime|tengeri|MERITÁJM\n\
 marjoram|majoránna|MÁRDZSÖRÖM\n\
@@ -260,9 +268,11 @@ marmoset|selyemmajom|MÁRMÖZET\n\
 marmot|mormota|MÁRMÖT\n\
 maroon|gesztenyebarna-bordó|MÖRÚN\n\
 marooned|lakatlan helyen hagyott|MÖRÚND\n\
+marriage|házasság|MERIDZS\n\
 marriage certificate|házassági anyakönyvi kivonat|MERIDZS SZERTIFIKIT\n\
 married|házas|MERID\n\
 married to|házas valakivel|MERID TU\n\
+marry|összeházasodik|MERI\n\
 mars|Mars|MÁRZ\n\
 marsh|mocsár|MÁRS\n\
 marshmallow|pillecukor|MÁRSMELÓ\n\
@@ -282,6 +292,7 @@ mass tourism|tömegturizmus|MESZ TÚRIZM\n\
 massage|masszázs|MESZÁZS\n\
 massive|hatalmas|MESZIV\n\
 mast|árboc|MÁSZT\n\
+master|mester; elsajátít|MÁSZTER\n\
 master's degree|mesterdiploma|MÁSZTERZ DIGRÍ\n\
 mastermind|kitervelő, agy|MÁSZTÖMÁJND\n\
 masterpiece|remekmű|MÁSZTERPÍSZ\n\
@@ -308,6 +319,7 @@ mauve|mályvaszín|MÓV\n\
 maverick|különc, önjáró|MEVÖRIK\n\
 maxim|életbölcsesség|MEKSZIM\n\
 maximise|maximalizál|MEKSZIMÁJZ\n\
+maximum|legfeljebb; a legnagyobb|MEKSZIMEM\n\
 may|május|MÉJ\n\
 may contain traces|nyomokban tartalmazhat|MÉJ KÖNTÉJN TRÉJSZIZ\n\
 may day|május elseje|MÉJ DÉJ\n\
@@ -322,7 +334,7 @@ me|engem, nekem|MÍ\n\
 meadow|rét|MEDÓ\n\
 meagre|szegényes|MÍGER\n\
 meal|étkezés, fogás|MÍL\n\
-mean|fukar; gonosz|MÍN\n\
+mean|jelent|MÍN\n\
 meander|kanyarog|MIENDER\n\
 meaningful|jelentőségteljes, értelmes|MÍNINGFÖL\n\
 meanwhile|eközben|MÍNVÁJL\n\
@@ -336,11 +348,13 @@ meatballs|húsgombóc|MÍTBÓLZ\n\
 mechanic|autószerelő|MIKENIK\n\
 mechanical engineer|gépészmérnök|MIKENIKL ENDZSINÍR\n\
 mechanical pencil|töltőceruza|MIKENIKÖL PENSZL\n\
+mechanism|szerkezet, mechanizmus|MEKENIZEM\n\
 medal|érem|MEDL\n\
 medal of honour|kitüntetés|MEDL OV ONER\n\
 media|média|MÍDIÖ\n\
 median|medián|MÍDIÖN\n\
 mediator|közvetítő|MÍDIÉJTER\n\
+medical|orvosi|MEDIKEL\n\
 medical expenses|orvosi költségek|MEDIKL IKSZPENSZIZ\n\
 medical kit|úti gyógyszeres doboz|MEDIKL KIT\n\
 medical records|kórlap|MEDIKÖL REKORDZ\n\
@@ -380,6 +394,7 @@ melt|olvad|MELT\n\
 meltdown|zónaolvadás|MELTDAUN\n\
 melting ice|olvadó jég|MELTING ÁJSZ\n\
 melting pot|olvasztótégely|MELTING POT\n\
+member|tag|MEMBER\n\
 member of parliament|parlamenti képviselő|MEMBER OV PÁRLÖMÖNT\n\
 member state|tagállam|MEMBER SZTÉJT\n\
 membership|tagság, bérlet|MEMBÖSIP\n\
@@ -401,6 +416,7 @@ mend|megvarr, megjavít|MEND\n\
 mendacious|hazug|MENDÉJSÖSZ\n\
 menorah|menóra|MÖNORÖ\n\
 menswear|férfiruha|MENZVER\n\
+mental|lelki, szellemi|MENTEL\n\
 mental disability|értelmi fogyatékosság|MENTL DISZÖBILITI\n\
 mental health|lelki egészség|MENTL HELSZ\n\
 mention|megemlít|MENSÖN\n\
@@ -412,8 +428,9 @@ mep|európai parlamenti képviselő|EM Í PÍ\n\
 merchandise|ajándéktárgyak|MÖRCSÖNDÁJZ\n\
 mercurial|szeszélyes|MÖRKJURIÖL\n\
 mercury|Merkúr|MÖRKJURI\n\
+mercy|irgalom, kegyelem|MÖRSZI\n\
 merely|csupán|MÍRLI\n\
-merge|összefésül (kódot)|MÖRDZS\n\
+merge|egyesül, összeolvad|MÖRDZS\n\
 merger|összeolvadás|MÖRDZSER\n\
 meringue|habcsók|MÖRENG\n\
 merit|érdem, dicséret|MERIT\n\
@@ -467,6 +484,7 @@ microtransaction|mikrotranzakció|MÁJKRÓTRENZEKSÖN\n\
 microwave|mikró|MÁJKRÓVÉJV\n\
 midas touch|Midasz-érintés (minden sikerül)|MÁJDÖSZ TACS\n\
 midday|dél|MIDDÉJ\n\
+middle|közép, középső|MIDL\n\
 middle ages|középkor|MIDL ÉJDZSIZ\n\
 middle child|középső gyerek|MIDL CSÁJLD\n\
 middle class|középosztály|MIDL KLÁSZ\n\
@@ -493,10 +511,12 @@ migration|vonulás|MÁJGRÉJSÖN\n\
 mild|enyhe|MÁJLD\n\
 mild climate|enyhe éghajlat|MÁJLD KLÁJMIT\n\
 mild winter|enyhe tél|MÁJLD VINTER\n\
+mile|mérföld (1,6 km)|MÁJL\n\
 mileage|megtett kilométer|MÁJLIDZS\n\
 mileage cap|kilométerkorlát|MÁJLIDZS KEP\n\
 milestone|mérföldkő|MÁJLSZTÓN\n\
 milestone birthday|kerek születésnap|MÁJLSZTÓN BÖRTHDÉJ\n\
+military|katonai|MILITRI\n\
 military service|katonai szolgálat|MILITERI SZÖRVISZ\n\
 milk|tej|MILK\n\
 milk a cow|megfej egy tehenet|MILK E KAU\n\
@@ -505,6 +525,7 @@ milking|fejés|MILKING\n\
 milkshake|turmix|MILKSÉJK\n\
 milky way|Tejút|MILKI VÉJ\n\
 milky way galaxy|Tejútrendszer|MILKI VÉJ GELÖKSZI\n\
+mill|malom|MIL\n\
 mill around|ténfereg|MIL ÖRAUND\n\
 millennium|évezred|MILENIÖM\n\
 million|millió|MILJÖN\n\
@@ -514,6 +535,7 @@ millionaire|milliomos|MILJÖNER\n\
 millipede|ezerlábú|MILIPÍD\n\
 mince|darált hús|MINSZ\n\
 mince pie|karácsonyi pite|MINSZ PÁJ\n\
+mind|bán, zavar; elme|MÁJND\n\
 mind control|elmekontroll|MÁJND KÖNTRÓL\n\
 mind doing|bánja, ha csinálnia kell|MÁJND DÚING\n\
 mind goes blank|leblokkol|MÁJND GÓZ BLENK\n\
@@ -539,6 +561,7 @@ minibus|kisbusz|MINIBASZ\n\
 minimalism|minimalizmus|MINIMÖLIZM\n\
 minimalist|minimalista|MINIMÖLISZT\n\
 minimise|minimalizál|MINIMÁJZ\n\
+minimum|legalább; a legkisebb|MINIMEM\n\
 minimum wage|minimálbér|MINIMÖM VÉJDZS\n\
 mining|bányászat|MÁJNING\n\
 miniseries|minisorozat|MINISZÍRÍZ\n\
@@ -600,6 +623,7 @@ missed the boat|lekéste a lehetőséget|MISZT DZSÖ BÓT\n\
 missile|rakéta (fegyver)|MISZÁJL\n\
 missing|eltűnt|MISZING\n\
 missing link|hiányzó láncszem|MISZING LINK\n\
+mission|küldetés|MISÖN\n\
 mission control|irányítóközpont|MISÖN KONTRÓL\n\
 mission statement|küldetésnyilatkozat|MISÖN SZTÉJTMÖNT\n\
 misspell|helytelenül ír le|MISZSZPEL\n\
@@ -637,11 +661,12 @@ mock-up|látványterv|MOK AP\n\
 mocktail|alkoholmentes koktél|MOKTÉJL\n\
 modal|módbeli segédige|MÓDÖL\n\
 modding|játékmódosítás|MODING\n\
-mode|módusz|MÓD\n\
+mode|mód, üzemmód|MÓUD\n\
 model|modell|MODL\n\
 model kit|makett|MODL KIT\n\
 model railway|terepasztal (vasút)|MODL RÉJLVÉJ\n\
 modem|modem|MÓDEM\n\
+moderate|mérsékelt|MODERET\n\
 moderation|mértékletesség|MODÖRÉJSÖN\n\
 modern|modern|MODERN\n\
 modest|szerény|MODISZT\n\
@@ -661,6 +686,7 @@ molecule|molekula|MOLIKJÚL\n\
 molehill|vakondtúrás|MÓLHIL\n\
 mollify|megenyhít|MOLIFÁJ\n\
 mollycoddle|elkényeztet|MOLIKODL\n\
+moment|pillanat|MÓUMENT\n\
 moment of truth|az igazság pillanata|MÓMÖNT OV TRÚTH\n\
 momentarily|egy pillanat múlva|MÓMÖNTERILI\n\
 momentum|lendület, impulzus|MÖMENTÖM\n\
@@ -763,12 +789,13 @@ mother's day|anyák napja|MADZERZ DÉJ\n\
 mother-in-law|anyós|MADZSER IN LÓ\n\
 motherboard|alaplap|MADZERBORD\n\
 mothership|anyahajó|MADZERSIP\n\
-motion|indítvány (vitatéma)|MÓSÖN\n\
+motion|mozgás|MÓUSÖN\n\
 motivate|motivál|MÓTIVÉJT\n\
 motivated|motivált|MÓTIVÉJTID\n\
 motivation|motiváció|MÓTIVÉJSÖN\n\
 motive|indíték|MÓTIV\n\
 motogp|MotoGP|MÓTÓ DZSÍ PÍ\n\
+motor|motor (gépben)|MÓUTER\n\
 motor racing|autóversenyzés|MÓTER RÉJSZING\n\
 motorbike|motor (jármű)|MÓTERBÁJK\n\
 motorbike licence|motoros jogosítvány|MÓTERBÁJK LÁJSZÖNSZ\n\
@@ -831,6 +858,9 @@ mow the lawn|füvet nyír|MÓ DZSÖ LÓN\n\
 mowing|fűnyírás|MÓING\n\
 mozzarella|mozzarella|MOCÖRELÖ\n\
 mp|képviselő (UK)|EM PÍ\n\
+mr|úr (név előtt)|MISZTER\n\
+mrs|asszony, -né (név előtt)|MISZIZ\n\
+ms|úrhölgy (név előtt)|MIZ\n\
 much|sok (megszámlálhatatlan)|MACS\n\
 much appreciated|nagyon köszönöm|MACS ÖPRÍSIÉJTID\n\
 much better|sokkal jobb|MACS BETER\n\
@@ -859,6 +889,7 @@ multimeter|multiméter|MALTIMÍTER\n\
 multinational|multinacionális cég|MALTINESÖNL\n\
 multipack|gyűjtőcsomag|MALTIPEK\n\
 multiplayer|többjátékos|MALTIPLÉJER\n\
+multiple|többszörös, több|MALTIPL\n\
 multiple choice|feleletválasztós|MALTIPL CSOJSZ\n\
 multiplication table|szorzótábla|MALTIPLIKÉJSN TÉJBL\n\
 multiply|szoroz|MALTIPLÁJ\n\
@@ -899,6 +930,7 @@ musician|zenész|MJUZISÖN\n\
 muslim|muszlim|MUZLIM\n\
 mussel|kékkagyló|MASZL\n\
 mussels|feketekagyló|MASZLZ\n\
+must|muszáj, kell|MASZT\n\
 must try harder|jobban kell igyekeznie|MASZT TRÁJ HÁRDER\n\
 must-have|kötelező darab|MASZT HEV\n\
 must-see|kihagyhatatlan|MASZT SZÍ\n\

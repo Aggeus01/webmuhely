@@ -138,7 +138,7 @@ export async function kezdo(main) {
         <a class="folytat" href="${kov ? kov.href : '#/jatek'}"><span class="gyuru" style="--p:${Math.min(100, st.today / DAILY_GOAL * 100)}"><b>${st.today}</b><small>/ ${DAILY_GOAL}</small></span><span><small>${kov ? (kov.ott ? 'Folytasd innen' : 'Ma ezt csináld') : 'Mára kész vagy'}</small><b>${kov ? esc(kov.title) : 'Jöhet egy játék?'}</b><small>${kov ? `${esc(kov.sub || '')}${kov.min ? `, ${kov.min} perc` : ''}` : 'Minden mai feladat megvan'}</small></span>${ic('fa-play')}</a>
         ${itt.map((p, k) => `<a class="tervsor" href="${esc(p.h)}">${ic(featureOfPath(p.h.slice(1))?.icon || 'fa-rotate-left')} ${k ? '' : 'Folytathatjuk? 😃 '}${esc(p.t || featureOfPath(p.h.slice(1))?.label || '')} ${ic('fa-chevron-right')}</a>`).join('')}
         <div id="frissites"></div>
-        ${be('quick') ? `<div class="otperc">${ic('fa-mug-hot')}<b>Csak pár perced van?</b><a href="#/quick/5">5 perc</a><a href="#/quick/10">10 perc</a></div>` : ''}
+        ${be('quick') ? `<div class="otperc">${ic('fa-mug-hot')}<b>Csak pár perced van?</b>${be('vocab') ? '<a href="#/quick/3">3 perc szó</a>' : ''}<a href="#/quick/5">5 perc</a><a href="#/quick/10">10 perc</a></div>` : ''}
         ${terv.length > 1 ? `<button class="tervsor" data-terv>${ic('fa-list-check')} Mai terv: ${kesz} / ${terv.length} kész ${ic('fa-chevron-right')}</button>` : ''}
         ${vonal(user, ctx.course)}
         <div id="emlekez"></div>

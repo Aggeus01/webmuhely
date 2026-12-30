@@ -12,7 +12,7 @@ export const TEMAK = [
         f('/verbs', 'fa-list-ol', 'Rendhagyó igék', 'go, went, gone'), f('/hm', 'fa-flag', 'Tipikus magyar hibák', 'to vagy for, make vagy do'),
         f('/errors', 'fa-fingerprint', 'Hibaprofilom', 'napi 10 perc a saját hibáidból'), f('/mistakes', 'fa-bug', 'Hibáim', 'minden eddigi hibád, témánként')] },
     { id: 'szavak', name: 'Szavak', sub: 'Témánként, kiejtéssel', items: [
-        f('/quick', 'fa-mug-hot', '5 perces kör', 'pár új szó és egy falat nyelvtan'), f('/vocab', 'fa-shapes', 'Szavak témánként', 'lapozható kártyák képpel'), f('/ismetles', 'fa-repeat', 'Ismétlés', 'ami ma esedékes'),
+        f('/quick', 'fa-mug-hot', '5 perces kör', 'pár új szó és egy falat nyelvtan'), f('/vocab/top', 'fa-star', 'A legfontosabb szavak', 'ezt a 3000-et tanuld meg először'), f('/vocab', 'fa-shapes', 'Szavak témánként', 'lapozható kártyák képpel'), f('/ismetles', 'fa-repeat', 'Ismétlés', 'ami ma esedékes'),
         f('/glossary', 'fa-book', 'Saját szószedet', 'amit te mentettél el'), f('/photo', 'fa-camera', 'Fotóból szókártya', 'fotózz le egy táblát vagy étlapot')] },
     { id: 'kifejezesek', name: 'Kifejezések', sub: 'Ahogy egy angol mondja', items: [
         f('/phrases', 'fa-quote-left', 'Kifejezések', 'gyakoriság szerint'), f('/phrasal', 'fa-shuffle', 'Phrasal verbs', 'get up, get off, get over'),

@@ -1,6 +1,7 @@
 // GENERALT FAJL: node js/data/vocab/count.mjs
 export const RAW = "gable|oromzat|GÉJBL\n\
 gadget|kütyü|GEDZSIT\n\
+gain|szerez, nyer|GÉJN\n\
 gain experience|tapasztalatot szerez|GÉJN IKSZPÍRIENSZ\n\
 gala dinner|gálavacsora|GÁLÖ DINER\n\
 galaxy|galaxis|GELÖKSZI\n\
@@ -24,9 +25,11 @@ gamekeeper|vadőr|GÉJMKÍPER\n\
 gameplay|játékmenet|GÉJMPLÉJ\n\
 gamer|gamer, játékos|GÉJMÖ\n\
 games console|játékkonzol|GÉJMZ KONSZÓL\n\
+gang|banda|GENG\n\
 gangly|nyakigláb|GENGLI\n\
 gangway|hajóhíd (be-/kiszálló)|GENGVÉJ\n\
 gantt chart|Gantt-diagram|GENT CSÁRT\n\
+gap|rés, hézag; szünet|GEP\n\
 gap between rich and poor|a gazdagok és szegények közti szakadék|GEP BITVÍN RICS END PUR\n\
 gap in employment|kiesett idő a munkából|GEP IN IMPLOJMÖNT\n\
 gap year|szabadév (érettségi után)|GEP JÍR\n\
@@ -76,6 +79,7 @@ gaudy|rikító|GÓDI\n\
 gaunt|beesett arcú|GÓNT\n\
 gavel|bírói kalapács|GEVÖL\n\
 gawp|tátott szájjal bámul|GÓP\n\
+gay|meleg (homoszexuális)|GÉJ\n\
 gaze|tekint, néz (hosszan)|GÉJZ\n\
 gazebo|kerti pavilon|GÖZÍBÓ\n\
 gazelle|gazella|GÖZEL\n\
@@ -98,7 +102,7 @@ gender pay gap|nemek közti bérszakadék|DZSENDER PÉJ GEP\n\
 gene|gén|DZSÍN\n\
 gene editing|génszerkesztés|DZSÍN EDITING\n\
 gene therapy|génterápia|DZSÍN THERÖPI\n\
-general|tábornok|DZSENERÖL\n\
+general|általános|DZSENEREL\n\
 general election|általános választás|DZSENERÖL ILEKSÖN\n\
 generalisation|általánosítás|DZSENRÖLÁJZÉJSÖN\n\
 generally|általában|DZSENRÖLI\n\
@@ -120,6 +124,7 @@ genius|zseni|DZSÍNIÖSZ\n\
 genome|genom|DZSÍNÓM\n\
 genre|műfaj|ZSONRÖ\n\
 gentle|szelíd, gyengéd|DZSENTL\n\
+gentleman|úriember|DZSENTLMEN\n\
 gentleman's game|úri sport|DZSENTLMÖNZ GÉJM\n\
 gently|gyengéden|DZSENTLI\n\
 gentrification|dzsentrifikáció|DZSENTRIFIKÉJSÖN\n\
@@ -384,6 +389,7 @@ globalisation|globalizáció|GLÓBÖLÁJZÉJSÖN\n\
 globe|földgömb|GLÓB\n\
 globetrotter|világjáró|GLÓBTROTER\n\
 gloomy|borongós|GLÚMI\n\
+glory|dicsőség|GLÓRI\n\
 gloss|lakkfesték, fényes|GLOSZ\n\
 gloss over|elken, átsiklik|GLOSZ ÓVÖ\n\
 glossary|szójegyzék|GLOSZÖRI\n\
@@ -594,7 +600,9 @@ gotta|kell (got to)|GOTA\n\
 goulash|gulyás|GÚLES\n\
 goulash soup|gulyásleves|GÚLES SZÚP\n\
 gourmet|ínyenc|GURMÉJ\n\
+govern|kormányoz|GAVERN\n\
 government|kormány|GAVERNMENT\n\
+governor|kormányzó|GAVERNER\n\
 gown|estélyi ruha|GAUN\n\
 gp|háziorvos (UK)|DZSÍ PÍ\n\
 gp surgery|háziorvosi rendelő|DZSÍ PÍ SZÖRDZSERI\n\
@@ -602,6 +610,7 @@ gps|navigáció|DZSÍ PÍ ESZ\n\
 grab|megragad|GREB\n\
 grab a bite|bekap valamit|GREB Ö BÁJT\n\
 grab a coffee|bekap egy kávét|GREB Ö KOFI\n\
+grace|kecsesség, báj|GRÉJSZ\n\
 graceful|kecses|GRÉJSZFUL\n\
 grade|osztályzat, jegy|GRÉJD\n\
 grade point average|tanulmányi átlag (GPA)|GRÉJD POJNT EVÖRIDZS\n\
@@ -614,12 +623,13 @@ graduation party|diplomaosztó buli|GREDZSUÉJSÖN PÁRTI\n\
 graffiti|graffiti|GRÖFÍTI\n\
 graffiti vandalism|falfirkálás|GRÖFÍTI VENDÖLIZM\n\
 graft|olt (fát)|GRÁFT\n\
-grain|erezet (fáé)|GRÉJN\n\
+grain|gabona; szem (homok)|GRÉJN\n\
 grain of truth|egy szemernyi igazság|GRÉJN OV TRÚTH\n\
 grainy|szemcsés|GRÉJNI\n\
 grammar|nyelvtan|GREMER\n\
 grammar school|gimnázium (kb.)|GREMER SZKÚL\n\
 granary|magtár|GRENÖRI\n\
+grand|nagyszabású, pompás|GREND\n\
 grand prix|nagydíj|GRON PRÍ\n\
 grand slam|Grand Slam|GREND SZLEM\n\
 grandchild|unoka|GRENCSÁJLD\n\
@@ -643,6 +653,7 @@ grape harvest|szüret|GRÉJP HÁRVISZT\n\
 grapefruit|grapefruit|GRÉJPFRÚT\n\
 grapevine|szőlőtő|GRÉJPVÁJN\n\
 graph|grafikon|GRÁF\n\
+graphic|grafikai; szemléletes|GREFIK\n\
 graphic designer|grafikus|GREFIK DIZÁJNER\n\
 graphic novel|képregényregény|GREFIK NOVÖL\n\
 graphics|grafika|GREFIKSZ\n\
@@ -744,7 +755,7 @@ groin|ágyék|GROJN\n\
 groom|vőlegény|GRÚM\n\
 groomer|kutyakozmetikus|GRÚMER\n\
 grooming|kutyakozmetika, ápolás|GRÚMING\n\
-gross|bruttó|GRÓSZ\n\
+gross|bruttó; undorító|GRÓUSZ\n\
 gross domestic product|bruttó hazai termék (GDP)|GRÓSZ DÖMESZTIK PRODAKT\n\
 gross profit|bruttó nyereség|GRÓSZ PROFIT\n\
 gross salary|bruttó fizetés|GRÓSZ SZELÖRI\n\
@@ -759,6 +770,7 @@ groundhog day|mormotanap|GRAUNDHOG DÉJ\n\
 groundsheet|sátoralj|GRAUNDSÍT\n\
 groundskeeper|gondnok (pálya, park)|GRAUNDZKÍPER\n\
 groundwater|talajvíz|GRAUNDVÓTER\n\
+group|csoport|GRÚP\n\
 group chat|csoportos chat|GRÚP CSET\n\
 group ticket|csoportos jegy|GRÚP TIKIT\n\
 grouse|nyírfajd|GRAUSZ\n\
@@ -825,6 +837,7 @@ gut|bél, has|GAT\n\
 gut feeling|megérzés|GAT FÍLING\n\
 gutted|nagyon csalódott|GATID\n\
 gutter|ereszcsatorna|GATER\n\
+guy|fickó, srác|GÁJ\n\
 guy fawkes|Guy Fawkes (összeesküvő)|GÁJ FÓKSZ\n\
 gym|edzőterem|DZSIM\n\
 gym bag|edzőtáska|DZSIM BEG\n\

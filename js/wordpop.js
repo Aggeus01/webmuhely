@@ -5,6 +5,7 @@ import { lookupWord, lookupWordFull } from './data/words.js';
 import { phoneticHu } from './phonetic.js';
 import { esc, speak, toast } from './ui.js';
 import { remindTomorrow } from './srs.js';
+import { stepOf } from './data/vocab/top/index.js';
 import { verbOf } from './views/verbs.js';
 
 const pop = () => document.getElementById('lp_word_pop');
@@ -60,8 +61,11 @@ export async function showWordPop(word, context = '', rect = null, source = '') 
     // a mentes megvarja a keresest: az AI valaszat is, ha a szotarban nincs meg
     const ai = !mine.meaning && AiOk() ? AskAi() : null;
     if (mine.found) mine.found(ai);
-    const have = await Saved();
-    if (current !== mine || !have.has(mine.word.toLowerCase())) return;
+    // a 3000 legfontosabb szo egyike: szoljunk, hogy ezt erdemes megtanulni
+    const [have, step] = await Promise.all([Saved(), stepOf(mine.word).catch(() => -1)]);
+    mine.important = step >= 0;
+    if (current !== mine) return;
+    if (!have.has(mine.word.toLowerCase())) { if (mine.important) Render(); return; }
     mine.have = true;
     if (!mine.meaning) mine.meaning = have.get(mine.word.toLowerCase()).meaning || '';
     Render();
@@ -81,6 +85,7 @@ function Render(rect) {
             <button class="btn-close" data-act="close" aria-label="Bezár"></button>
         </div>
         <div class="wp-hu">${c.meaning ? esc(c.meaning) : (c.loading ? '<i class="fa-solid fa-spinner fa-spin"></i> ' + esc(c.loading) : '<input class="form-control form-control-sm" id="wp_own" maxlength="120" placeholder="Nincs a szótárban. Írd be, mit jelent" aria-label="Saját jelentés">')}</div>
+        ${c.important ? '<div class="wp-top"><i class="fa-solid fa-star"></i> Gyakori szó, érdemes megtanulni</div>' : ''}
         ${c.verbNote ? `<div class="small mb-1 lp-en"><b>${esc(c.verbNote)}</b></div>` : ''}
         ${c.note ? `<div class="small text-muted mb-1">${esc(c.note)}</div>` : ''}
         ${c.example ? `<div class="wp-ex">„${esc(c.example.length > 160 ? c.example.slice(0, 160) + '…' : c.example)}”</div>` : ''}

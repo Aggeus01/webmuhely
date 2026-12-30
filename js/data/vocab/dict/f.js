@@ -19,6 +19,7 @@ facial|arckezelés|FÉJSÖL\n\
 facial recognition|arcfelismerés|FÉJSÖL REKÖGNISÖN\n\
 facilitate|elősegít, megkönnyít|FÖSZILITÉJT\n\
 facilities|felszereltség, szolgáltatások|FÖSZILITIZ\n\
+facility|létesítmény|FESZILITI\n\
 fact|tény|FEKT\n\
 fact-check|tényt ellenőriz|FEKT CSEK\n\
 factor|tényező|FEKTÖ\n\
@@ -106,6 +107,7 @@ false start|kiugrás (rajt)|FÓLSZ SZTÁRT\n\
 falsetto|falzett|FÓLSZETÓ\n\
 falter|megtorpan|FÓLTER\n\
 fame|hírnév|FÉJM\n\
+familiar|ismerős|FEMILJER\n\
 family|család|FEMILI\n\
 family doctor|háziorvos|FEMILI DOKTER\n\
 family feud|családi viszály|FEMILI FJÚD\n\
@@ -188,11 +190,12 @@ fatigue|kimerültség|FÖTÍG\n\
 fatigued|kifáradt|FÖTÍGD\n\
 fatty|zsíros (hús)|FETI\n\
 fatuous|ostoba|FECSUÖSZ\n\
-fault|hiba (műszaki)|FÓLT\n\
+fault|hiba (valakié)|FÓLT\n\
 fault line|törésvonal|FÓLT LÁJN\n\
 faulty|hibás|FÓLTI\n\
 fauna|állatvilág|FÓNÖ\n\
 faux fur|műszőrme|FÓ FÖR\n\
+favour|szívesség|FÉJVER\n\
 favourable|kedvező|FÉJVERÖBL\n\
 favourite|kedvenc|FÉJVRIT\n\
 favourite subject|kedvenc tantárgy|FÉJVRIT SZABDZSIKT\n\
@@ -209,12 +212,14 @@ feast|lakoma; ünnep|FÍSZT\n\
 feat|bravúr|FÍT\n\
 feather|toll|FEDZSER\n\
 feather in your cap|toll a kalapján (büszkeség)|FEDZSER IN JOR KEP\n\
-feature|jellemző|FÍCSER\n\
+feature|jellemző, funkció|FÍCSÖR\n\
 feature wall|kiemelt fal|FÍCSER VÓL\n\
 february|február|FEBRUÖRI\n\
 feckless|mihaszna|FEKLESZ\n\
 fed up|elege van|FED AP\n\
 fed up with|elege van valamiből|FED AP VIDZS\n\
+federal|szövetségi|FEDEREL\n\
+federation|szövetség|FEDERÉJSÖN\n\
 fee|díj, illeték|FÍ\n\
 feeble|gyenge, erőtlen|FÍBL\n\
 feed|etet|FÍD\n\
@@ -238,9 +243,11 @@ feeling|érzés|FÍLING\n\
 feet|lábfejek|FÍT\n\
 feign|színlel|FÉJN\n\
 fell|kivág (fát)|FEL\n\
+fellow|társ, embertárs|FELÓU\n\
 fellowship|szövetség, társaság|FELÓSIP\n\
 felony|súlyos bűncselekmény|FELÖNI\n\
 felt-tip pen|filctoll|FELT TIP PEN\n\
+female|nő, női, nőstény|FÍMÉJL\n\
 feminism|feminizmus|FEMINIZM\n\
 fen|láp|FEN\n\
 fence|kerítés|FENSZ\n\
@@ -286,12 +293,14 @@ field trip|terepgyakorlat|FÍLD TRIP\n\
 fierce|vad, heves|FÍRSZ\n\
 fifteen|tizenöt|FIFTÍN\n\
 fifteen minutes of fame|rövid ideig tartó hírnév|FIFTÍN MINITSZ OV FÉJM\n\
+fifth|ötödik|FIFT\n\
 fifty|ötven|FIFTI\n\
 fifty-fifty|fele-fele arányban|FIFTI FIFTI\n\
 fig|füge|FIG\n\
 fig tree|fügefa|FIG TRÍ\n\
 fight|veszekedés, verekedés|FÁJT\n\
-figure|szám, adat|FIGER\n\
+fighter|harcos|FÁJTER\n\
+figure|számadat; alak|FIGER\n\
 figure out|kitalál, rájön|FIGER AUT\n\
 figure skating|műkorcsolya|FIGER SZKÉJTING\n\
 figure-hugging|alakot kiemelő|FIGER HAGING\n\
@@ -299,6 +308,7 @@ filament|izzószál, szál|FILÖMÖNT\n\
 file|fájl|FÁJL\n\
 filibuster|obstrukció (szónoklással)|FILIBASZTER\n\
 filing cabinet|irattartó szekrény|FÁJLING KEBINET\n\
+fill|megtölt|FIL\n\
 fill a hole|betöm egy lyukat|FIL Ö HÓL\n\
 fill a prescription|kiváltja a receptet|FIL Ö PRISZKRIPSÖN\n\
 fill a tooth|betöm egy fogat|FIL Ö TÚTH\n\
@@ -343,6 +353,8 @@ final exam|záróvizsga|FÁJNL IGZEM\n\
 final offer|végső ajánlat|FÁJNÖL OFER\n\
 final whistle|lefújás|FÁJNL VISZL\n\
 finally|végül|FÁJNÖLI\n\
+finance|pénzügy|FÁJNENSZ\n\
+financial|pénzügyi|FÁJNENSEL\n\
 financial advisor|pénzügyi tanácsadó|FÁJNENSÖL ÖDVÁJZER\n\
 financial security|anyagi biztonság|FÁJNENSÖL SZIKJÚRITI\n\
 finch|pinty|FINCS\n\
@@ -394,7 +406,7 @@ fireproof|tűzálló|FÁJERPRÚF\n\
 firewall|tűzfal|FÁJERVÓL\n\
 fireworks|tűzijáték|FÁJERVÖRKSZ\n\
 fireworks over the danube|tűzijáték a Duna felett|FÁJERVÖRKSZ ÓVER DZSÖ DENJÚB\n\
-firm|feszes, szilárd|FÖRM\n\
+firm|cég|FÖRM\n\
 firmly|határozottan|FÖRMLI\n\
 firmware|belső vezérlőprogram|FÖRMVER\n\
 first|első|FÖRSZT\n\
@@ -474,6 +486,7 @@ fjord|fjord|FIJORD\n\
 flabbergasted|teljesen megdöbbent|FLEBERGÁSZTID\n\
 flag|zászló|FLEG\n\
 flamboyant|feltűnő, cicomás|FLEMBOJÖNT\n\
+flame|láng|FLÉJM\n\
 flames|lángok|FLÉJMZ\n\
 flamingo|flamingó|FLÖMINGÓ\n\
 flammable|gyúlékony|FLEMÖBL\n\
@@ -486,7 +499,7 @@ flash flood|villámárvíz|FLES FLAD\n\
 flashcards|szókártyák|FLESKÁRDZ\n\
 flashlight|zseblámpa (US)|FLESLÁJT\n\
 flask|termosz|FLÁSZK\n\
-flat|lakás|FLET\n\
+flat|lakás; lapos|FLET\n\
 flat battery|lemerült akkumulátor|FLET BETÖRI\n\
 flat out|teljes erőbedobással|FLET AUT\n\
 flat tyre|defektes kerék|FLET TÁJER\n\
@@ -503,6 +516,7 @@ flea|bolha|FLÍ\n\
 flea market|bolhapiac|FLÍ MÁRKIT\n\
 flea treatment|bolhairtó kezelés|FLÍ TRÍTMÖNT\n\
 fledgling|kezdő, zsenge|FLEDZSLING\n\
+flee|elmenekül|FLÍ\n\
 fleece|polár|FLÍSZ\n\
 fleet|flotta|FLÍT\n\
 fleet-footed|gyors lábú|FLÍT FUTID\n\
@@ -519,6 +533,7 @@ flight number|járatszám|FLÁJT NAMBER\n\
 flimsy|vékony, gyenge|FLIMZI\n\
 flinch|összerezzen|FLINCS\n\
 fling|futó kaland|FLING\n\
+flip|megfordít, átfordít|FLIP\n\
 flip-flops|papucs (strand)|FLIP FLOPSZ\n\
 flirt|flörtöl|FLÖRT\n\
 float|lebeg|FLÓT\n\
@@ -559,6 +574,7 @@ fluent|folyékony (nyelvtudás)|FLÚENT\n\
 fluent in|folyékonyan beszél|FLÚÖNT IN\n\
 fluently|folyékonyan|FLÚÖNTLI\n\
 fluffy|pihés, bolyhos|FLAFI\n\
+fluid|folyadék|FLÚID\n\
 flush|lehúz (vécét)|FLAS\n\
 flustered|zavart, ideges|FLASZTERD\n\
 flute|fuvola|FLÚT\n\
@@ -600,6 +616,7 @@ folk music|népzene|FÓK MJÚZIK\n\
 folk song|népdal|FÓK SZONG\n\
 folk tale|népmese|FÓK TÉJL\n\
 folklore|folklór|FÓKLOR\n\
+folks|emberek, népek (laza)|FÓUKSZ\n\
 follow|követ|FOLÓ\n\
 follow a lead|nyomon halad|FOLÓ Ö LÍD\n\
 follow the signs|kövesse a táblákat|FOLÓ DZSÖ SZÁJNZ\n\
@@ -629,6 +646,7 @@ food safety|élelmiszer-biztonság|FÚD SZÉJFTI\n\
 food stall|ételstand|FÚD SZTÓL\n\
 food truck|ételkocsi|FÚD TRAK\n\
 food waste|élelmiszer-pazarlás|FÚD VÉJSZT\n\
+fool|bolond; becsap|FÚL\n\
 foolish|ostoba|FÚLIS\n\
 foot|lábfej|FUT\n\
 foot passenger|gyalogos utas|FUT PESZINDZSER\n\
@@ -695,6 +713,7 @@ forest green|sötétzöld|FORISZT GRÍN\n\
 forestall|megelőz|FORSZTÓL\n\
 forester|erdész|FORISZTER\n\
 foretell|megjövendöl|FORTEL\n\
+forever|örökre|FOREVER\n\
 foreword|előszó|FORVÖRD\n\
 forge|kovácsol, létrehoz|FORDZS\n\
 forgery|hamisítás|FORDZSÖRI\n\
@@ -714,11 +733,15 @@ form teacher|osztályfőnök|FÓRM TÍCSÖ\n\
 form tutor|osztályfőnök|FORM TJÚTER\n\
 formal|elegáns, hivatalos|FÓRMÖL\n\
 formal register|hivatalos nyelvi regiszter|FORMÖL REDZSISZTER\n\
+format|formátum|FÓRMET\n\
+formation|kialakulás, alakzat|FÓRMÉJSÖN\n\
 formative assessment|fejlesztő értékelés|FORMÖTIV ÖSZESZMÖNT\n\
+former|egykori, korábbi|FÓRMER\n\
 formerly|korábban, egykor|FORMERLI\n\
 formula|képlet|FORMJULÖ\n\
 formula one|Forma–1|FORMJULÖ VAN\n\
 formulate|megfogalmaz|FORMJULÉJT\n\
+forth|előre, elő (oda-vissza)|FÓRT\n\
 fortified|dúsított|FÓRTIFÁJD\n\
 fortnight|két hét|FÓRTNÁJT\n\
 fortnightly|kéthetente|FORTNÁJTLI\n\
@@ -729,7 +752,7 @@ fortune|vagyon|FÓRCSÚN\n\
 fortune teller|jós|FORCSÚN TELER\n\
 forty|negyven|FÓRTI\n\
 forum|fórum|FORÖM\n\
-forward|csatár|FORVÖRD\n\
+forward|előre|FÓRVÖD\n\
 fossil|kövület|FOSZIL\n\
 fossil fuel|fosszilis tüzelőanyag|FOSZL FJÚEL\n\
 fossil fuels|fosszilis üzemanyagok|FOSZL FJÚÖLZ\n\
@@ -745,6 +768,7 @@ four|négy|FÓR\n\
 four corners of the earth|a világ minden tájáról|FOR KORNERZ OV DZSI ÖRTH\n\
 four-day week|négynapos munkahét|FÓR DÉJ VÍK\n\
 fourteen|tizennégy|FORTÍN\n\
+fourth|negyedik|FÓRT\n\
 fourth of july|július 4.|FORTH OV DZSULÁJ\n\
 fox|róka|FOKSZ\n\
 foxglove|gyűszűvirág|FOKSZGLAV\n\
@@ -832,6 +856,7 @@ french|francia|FRENCS\n\
 french horn|kürt|FRENCS HORN\n\
 frequency|frekvencia|FRÍKVÖNSZI\n\
 frequency band|frekvenciasáv|FRÍKVÖNSZI BEND\n\
+frequent|gyakori|FRÍKVENT\n\
 frequent flyer|törzsutas|FRÍKVÖNT FLÁJER\n\
 frequently|gyakran|FRÍKVÖNTLI\n\
 fresco|freskó|FRESZKÓ\n\
@@ -872,6 +897,7 @@ from|-ból, -ből|FROM\n\
 from an early age|kiskorától|FROM EN ÖRLI ÉJDZS\n\
 from now on|mostantól|FROM NAU ON\n\
 from time to time|időnként|FROM TÁJM TU TÁJM\n\
+front|eleje, elülső|FRANT\n\
 front crawl|gyorsúszás|FRANT KRÓL\n\
 front desk|recepció|FRANT DESZK\n\
 front door|bejárati ajtó|FRANT DOR\n\
@@ -939,7 +965,7 @@ fuming|füstölgő|FJÚMING\n\
 fun|szórakozás|FAN\n\
 fun and games|szórakozás, játék|FAN END GÉJMZ\n\
 fun vs funny|szórakoztató vs vicces|FAN / FANI\n\
-function|függvény|FANKSÖN\n\
+function|működés, szerep|FANKSÖN\n\
 fund|alap|FAND\n\
 fundamental|alapvető|FANDÖMENTÖL\n\
 funding|finanszírozás|FANDING\n\

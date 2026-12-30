@@ -208,6 +208,7 @@ hardware|hardver|HÁRDVER\n\
 hardware store|vasbolt|HÁRDVER SZTOR\n\
 hardwood|keményfa|HÁRDVUD\n\
 hare|mezei nyúl|HER\n\
+harm|kár, ártalom; árt|HÁRM\n\
 harmful|ártalmas|HÁRMFÖL\n\
 harmless|ártalmatlan|HÁRMLESZ\n\
 harmonica|szájharmonika|HÁRMONIKÖ\n\
@@ -515,9 +516,11 @@ heroine|hősnő|HERÓIN\n\
 heron|gém|HERÖN\n\
 herring|hering|HERING\n\
 herringbone|halszálka minta|HERINGBÓN\n\
+herself|magát, ő maga (nő)|HÖRSZELF\n\
 hesitate|habozik|HEZITÉJT\n\
 heuristic|heurisztikus|HJURISZTIK\n\
 hexagon|hatszög|HEKSZÖGÖN\n\
+hey|hé, szia|HÉJ\n\
 hi|szia|HÁJ\n\
 hibernal|téli|HÁJBÖRNÖL\n\
 hibernate|téli álmot alszik|HÁJBERNÉJT\n\
@@ -574,6 +577,7 @@ highlights|melír|HÁJLÁJTSZ\n\
 highly|nagyon, igen|HÁJLI\n\
 highly recommended|melegen ajánlott|HÁJLI REKÖMENDID\n\
 highly unlikely|nagyon valószínűtlen|HÁJLI ANLÁJKLI\n\
+highway|országút, autópálya (US)|HÁJVÉJ\n\
 hijack|eltérít|HÁJDZSEK\n\
 hijacking|gépeltérítés|HÁJDZSEKING\n\
 hike|túrázik|HÁJK\n\
@@ -584,6 +588,7 @@ hilarious|nagyon vicces|HILERIÖSZ\n\
 hill|domb|HIL\n\
 hilt|markolat (kardé)|HILT\n\
 him|őt, neki (férfi)|HIM\n\
+himself|magát, ő maga (férfi)|HIMSZELF\n\
 hinder|akadályoz|HINDÖ\n\
 hindsight|utólagos bölcsesség|HÁJNDSZÁJT\n\
 hindu|hindu|HINDÚ\n\
@@ -602,8 +607,9 @@ his|az ő ...-ja (férfi)|HIZ\n\
 hiss|sziszeg|HISZ\n\
 historic|történelmi|HISZTORIK\n\
 historic vs historical|történelmi jelentőségű vs történelmi|HISZTORIK / HISZTORIKL\n\
+historical|történelmi|HISZTORIKEL\n\
 history|történelem|HISZTRI\n\
-hit|sláger|HIT\n\
+hit|üt, megüt|HIT\n\
 hit a low|mélypontra jut|HIT Ö LÓ\n\
 hit below the belt|övön aluli ütést mér|HIT BILÓ DZSÖ BELT\n\
 hit by|lesújt rá, eltalálja|HIT BÁJ\n\
@@ -668,8 +674,9 @@ hold your own|megállja a helyét|HÓLD JOR ÓN\n\
 hold your tongue|hallgat, csendben marad|HÓLD JOR TANG\n\
 hold-up|fennakadás / rablótámadás|HÓLD AP\n\
 holdall|sporttáska|HÓLDÓL\n\
+holder|birtokos; tartó|HÓULDER\n\
 holding pattern|várakozó kör|HÓLDING PETERN\n\
-hole|lyuk|HÓL\n\
+hole|lyuk|HÓUL\n\
 hole in one|egy ütéssel|HÓL IN VAN\n\
 hole punch|lyukasztó|HÓL PANCS\n\
 holi|Holi (a színek ünnepe)|HÓLI\n\
@@ -844,11 +851,13 @@ hugely|óriási mértékben|HJÚDZSLI\n\
 hugely popular|rendkívül népszerű|HJÚDZSLI POPJULER\n\
 hull|hajótest|HAL\n\
 hum|zúgás, dúdolás|HAM\n\
+human|ember, emberi|HJÚMEN\n\
 human rights|emberi jogok|HJÚMÖN RÁJTSZ\n\
 human trafficking|emberkereskedelem|HJÚMÖN TREFIKING\n\
 humanitarian|humanitárius|HJUMENITERIÖN\n\
 humanitarian aid|humanitárius segély|HJUMENITERIÖN ÉJD\n\
 humanities|bölcsészet|HJUMENITIZ\n\
+humanity|emberiség|HJÚMENITI\n\
 humanoid|emberszabású|HJÚMÖNOJD\n\
 humble|alázatos, szerény|HAMBL\n\
 humid|párás|HJÚMID\n\
@@ -857,6 +866,7 @@ humiliate|megaláz|HJÚMILIÉJT\n\
 humiliated|megalázott|HJUMILIÉJTID\n\
 hummingbird|kolibri|HAMINGBÖRD\n\
 hummus|humusz|HUMUSZ\n\
+humour|humor|HJÚMER\n\
 hump|púp|HAMP\n\
 hunch|megérzés|HANCS\n\
 hundred|száz|HANDRÖD\n\
@@ -877,6 +887,7 @@ hungary|Magyarország|HANGERI\n\
 hunger|éhség|HANGER\n\
 hungry|éhes|HANGRI\n\
 hunt|vadászik|HANT\n\
+hunter|vadász|HANTER\n\
 hurdles|gátfutás|HÖRDLZ\n\
 hurricane|hurrikán|HARIKÖN\n\
 hurry|siet|HARI\n\

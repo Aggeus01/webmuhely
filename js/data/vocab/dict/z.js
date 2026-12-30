@@ -24,6 +24,7 @@ zip up|felhúzza a cipzárt|ZIP AP\n\
 zipper|cipzár (US)|ZIPER\n\
 zither|citera|ZIDZSER\n\
 zombie|zombi|ZOMBI\n\
+zone|övezet, zóna|ZÓUN\n\
 zone out|elkalandozik (figyelem)|ZÓN AUT\n\
 zoning|övezeti besorolás|ZÓUNING\n\
 zoo|állatkert|ZÚ\n\

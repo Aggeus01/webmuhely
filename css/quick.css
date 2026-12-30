@@ -9,8 +9,9 @@
 @media (max-width: 575px) { .lp-qk-home > span { flex-basis: calc(100% - 60px); } .lp-qk-home .btn { flex: 1; } }
 
 .lp-qk { max-width: 760px; }
-.lp-qk-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
-.lp-qk-pick .btn { padding: 22px 12px; border-radius: 12px; display: grid; gap: 4px; }
+.lp-qk-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 12px; margin: 18px 0; }
+.lp-qk-pick .btn { padding: 22px 8px; border-radius: 12px; display: grid; gap: 4px; }
+.lp-qk-pick .btn-outline-secondary { background: #fff; color: var(--ink-2); border-color: var(--ink-2); }
 .lp-qk-pick b { font-size: 28px; line-height: 1.1; }
 .lp-qk-pick small { font-size: 14px; font-weight: 400; }
 .lp-qk-next { list-style: none; margin: 0; padding: 0; }

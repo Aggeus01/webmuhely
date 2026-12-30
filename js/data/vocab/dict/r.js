@@ -5,6 +5,7 @@ rabies|veszettség|RÉJBÍZ\n\
 raccoon|mosómedve|RÖKÚN\n\
 race|verseny, futam|RÉJSZ\n\
 racecourse|lóversenypálya|RÉJSZKORSZ\n\
+racial|faji|RÉJSEL\n\
 racing bike|versenykerékpár|RÉJSZING BÁJK\n\
 racing driver|autóversenyző|RÉJSZING DRÁJVER\n\
 racism|rasszizmus|RÉJSZIZM\n\
@@ -16,6 +17,7 @@ radiant|ragyogó|RÉJDIÖNT\n\
 radiation|sugárzás|RÉJDIÉJSÖN\n\
 radiator|radiátor|RÉJDIÉJTER\n\
 radiator valve|radiátorszelep|RÉJDIÉJTER VELV\n\
+radical|gyökeres, radikális|REDIKEL\n\
 radio|rádió|RÉJDIÓ\n\
 radio show|rádióműsor|RÉJDIÓ SÓ\n\
 radio station|rádióállomás|RÉJDIÓ SZTÉJSÖN\n\
@@ -32,6 +34,7 @@ rage|tombol, düh|RÉJDZS\n\
 rage quit|dühében kilép|RÉJDZS KVIT\n\
 rags to riches|a semmiből a gazdagságig|REGZ TU RICSIZ\n\
 ragweed|parlagfű|REGVÍD\n\
+raid|razzia, rajtaütés|RÉJD\n\
 rail|sín|RÉJL\n\
 rail network|vasúthálózat|RÉJL NETVÖRK\n\
 rail replacement bus|vonatpótló busz|RÉJL RIPLÉJSZMENT BASZ\n\
@@ -52,7 +55,7 @@ rainforest|esőerdő|RÉJNFORESZT\n\
 raining cats and dogs|esik, mintha dézsából öntenék|RÉJNING KETSZ END DOGZ\n\
 rainy|esős|RÉJNI\n\
 rainy day fund|tartalék (vésztartalék)|RÉJNI DÉJ FAND\n\
-raise|fizetésemelés (USA)|RÉJZ\n\
+raise|felemel; nevel|RÉJZ\n\
 raise a family|családot nevel|RÉJZ Ö FEMILI\n\
 raise a glass|poharat emel|RÉJZ Ö GLÁSZ\n\
 raise a glass to|koccint valamire|RÉJZ Ö GLÁSZ TU\n\
@@ -93,9 +96,10 @@ ramp|rámpa|REMP\n\
 ramshackle|rozzant|REMSEKL\n\
 rancorous|gyűlölködő|RENKÖRÖSZ\n\
 rancour|gyűlölet|RENKER\n\
-range|hatótáv|RÉJNDZS\n\
+random|véletlenszerű|RENDEM\n\
+range|választék, skála|RÉJNDZS\n\
 range anxiety|hatótávpánik|RÉJNDZS ENGZÁJÖTI\n\
-rank|rendfokozat|RENK\n\
+rank|rang, helyezés; rangsorol|RENK\n\
 ransom|váltságdíj|RENSZÖM\n\
 ransomware|zsarolóvírus|RENSZÖMVER\n\
 rant|háborog, kirohan|RENT\n\
@@ -115,7 +119,7 @@ raspberry|málna|RÁZBERI\n\
 rat|patkány|RET\n\
 rat on|bemárt, beköp|RET ON\n\
 rat race|mókuskerék|RET RÉJSZ\n\
-rate|értékel|RÉJT\n\
+rate|arány, ütem|RÉJT\n\
 rate and review|értékeld|RÉJT END RIVJÚ\n\
 rate your driver|értékeld a sofőrt|RÉJT JOR DRÁJVER\n\
 rather|meglehetősen|RÁDZSER\n\
@@ -173,6 +177,7 @@ ready|kész|REDI\n\
 ready for|kész valamire|REDI FÓR\n\
 ready to drop|összeesik a fáradtságtól|REDI TU DROP\n\
 reagent|reagens|RIÉJDZSÖNT\n\
+real|igazi, valódi|RÍEL\n\
 realise|rájön (NEM realizál)|RÍELÁJZ\n\
 realistic|valósághű|RIÖLISZTIK\n\
 reality|valóság|RIELITI\n\
@@ -184,7 +189,7 @@ really nice|igazán kedves|RÍLI NÁJSZ\n\
 really tired|nagyon fáradt|RÍLI TÁJERD\n\
 realm|birodalom|RELM\n\
 reappear|újra megjelenik|RÍÖPÍR\n\
-rear|felnevel|RÍR\n\
+rear|hátsó; hátulja|RÍR\n\
 rear-view mirror|visszapillantó tükör|RÍR VJÚ MIRER\n\
 rearrange|átrendez|RÍÖRÉJNDZS\n\
 reason|ok|RÍZÖN\n\
@@ -237,6 +242,7 @@ recognise|felismer|REKÖGNÁJZ\n\
 recognition|elismerés|REKÖGNISÖN\n\
 recoil|visszahőköl|RIKOJL\n\
 recommend|ajánl|REKÖMEND\n\
+recommendation|ajánlás|REKEMENDÉJSÖN\n\
 recommended for you|neked ajánlott|REKÖMENDID FOR JÚ\n\
 reconcile|kibékül|REKÖNSZÁJL\n\
 reconciliation|kibékülés|REKÖNSZILIÉJSÖN\n\
@@ -292,6 +298,7 @@ reduce|csökkent|RIDJÚSZ\n\
 reduce the heat|lejjebb veszi a lángot|RIDJÚSZ DZÖ HÍT\n\
 reduced|leárazott|RIDJÚSZT\n\
 reduced to clear|kiárusítva|RIDJÚSZT TU KLÍR\n\
+reduction|csökkentés, csökkenés|RIDAKSÖN\n\
 redundancy|leépítés|RIDANDÖNSZI\n\
 redundancy pay|végkielégítés|RIDANDÖNSZI PÉJ\n\
 redundant|elbocsátott (leépítéskor)|RIDANDÖNT\n\
@@ -301,6 +308,7 @@ reef|zátony|RÍF\n\
 reel|rövid videó (reel)|RÍL\n\
 reel in|behúz (orsóval)|RÍL IN\n\
 refactor|átdolgoz (kódot)|RÍFEKTER\n\
+refer|utal, hivatkozik|RIFÖR\n\
 referee|bíró|REFÖRÍ\n\
 reference|hivatkozás|REFÖRÖNSZ\n\
 reference list|hivatkozási lista|REFRÖNSZ LISZT\n\
@@ -329,6 +337,7 @@ refurbish|felújít (berendez)|RÍFÖRBIS\n\
 refuse|megtagad|RIFJÚZ\n\
 refuse to do|megtagadja, hogy|RIFJÚZ TU DU\n\
 refute|cáfol|RIFJÚT\n\
+regard|tekint valaminek|RIGÁRD\n\
 regarding|illetően|RIGÁRDING\n\
 regardless of|függetlenül|RIGÁRDLESZ OV\n\
 regatta|regatta|RIGETÖ\n\
@@ -338,6 +347,7 @@ reggae|reggae|REGÉJ\n\
 regime|rendszer, rezsim|RÉJZSÍM\n\
 regimen|edzésrend, étrend|REDZSIMÖN\n\
 region|régió, vidék|RÍDZSÖN\n\
+regional|regionális, térségi|RÍDZSÖNEL\n\
 register|bejelentkezik, regisztrál|REDZSISZTER\n\
 register with a doctor|bejelentkezik egy háziorvoshoz|REDZSISZTER VIDZS Ö DOKTER\n\
 registered letter|ajánlott levél|REDZSISZTERD LETER\n\
@@ -346,6 +356,7 @@ registry office|anyakönyvi hivatal|REDZSISZTRI OFISZ\n\
 regret|megbán|RIGRET\n\
 regret doing|bánja, hogy megtette|RIGRET DÚING\n\
 regretful|sajnálkozó|RIGRETFUL\n\
+regular|rendszeres, szabályos|REGJULER\n\
 regularly|rendszeresen|REGJULÖRLI\n\
 regulate|szabályoz|REGJULÉJT\n\
 regulation|szabályozás|REGJULÉJSÖN\n\
@@ -369,6 +380,8 @@ rejection|elutasítás|RIDZSEKSÖN\n\
 rejection letter|elutasító levél|RIDZSEKSÖN LETER\n\
 rejuvenate|megfiatalít|RIDZSÚVINÉJT\n\
 relapse|visszaesés|RILEPSZ\n\
+relate|kapcsolódik|RILÉJT\n\
+relation|kapcsolat, viszony|RILÉJSÖN\n\
 relationship|kapcsolat|RILÉJSÖNSIP\n\
 relative|rokon|RELÖTIV\n\
 relatively|viszonylag|RELÖTIVLI\n\
@@ -378,7 +391,7 @@ relax|pihen, lazít|RILEKSZ\n\
 relaxed|nyugodt, laza|RILEKSZT\n\
 relay|váltó|RÍLÉJ\n\
 relay race|váltófutás|RÍLÉJ RÉJSZ\n\
-release|szabadon enged|RILÍSZ\n\
+release|kiad, elenged|RILÍSZ\n\
 release date|megjelenési dátum|RILÍSZ DÉJT\n\
 relegated|kiesett (osztályból)|RELIGÉJTID\n\
 relegation|kiesés (osztályból)|RELIGÉJSÖN\n\
@@ -387,7 +400,7 @@ reliability|megbízhatóság|RILÁJÖBILITI\n\
 reliable|megbízható|RILÁJÖBL\n\
 reliable source|megbízható forrás|RILÁJEBL SZORSZ\n\
 relic|ereklye|RELIK\n\
-relief|segély|RILÍF\n\
+relief|megkönnyebbülés|RILÍF\n\
 relieved|megkönnyebbült|RILÍVD\n\
 religion|vallás|RILIDZSÖN\n\
 religious|vallásos|RILIDZSÖSZ\n\
@@ -398,7 +411,9 @@ relocate|áttelepül|RÍLÓKÉJT\n\
 reluctance|vonakodás|RILAKTÖNSZ\n\
 reluctant|vonakodó|RILAKTÖNT\n\
 reluctantly|vonakodva|RILAKTÖNTLI\n\
+rely|támaszkodik rá, számít rá|RILÁJ\n\
 rely on|számít valakire|RILÁJ ON\n\
+remain|marad|RIMÉJN\n\
 remain stable|stabil marad|RIMÉJN SZTÉJBL\n\
 remainder|maradék|RIMÉJNDER\n\
 remake|remake|RÍMÉJK\n\
@@ -484,6 +499,8 @@ reporter|riporter|RIPORTER\n\
 repository|kódtár|RIPOZITÖRI\n\
 repot|átültet|RÍPOT\n\
 represent|képvisel|REPRIZENT\n\
+representation|ábrázolás; képviselet|REPRIZENTÉJSÖN\n\
+representative|képviselő|REPRIZENTETIV\n\
 repression|elfojtás|RIPRESÖN\n\
 reprimand|megfedd|REPRIMÁND\n\
 reprint|utánnyomás|RÍPRINT\n\
@@ -491,12 +508,14 @@ reproduce|reprodukál; szaporodik|RÍPRÖDJÚSZ\n\
 reps|ismétlések|REPSZ\n\
 reptile|hüllő|REPTÁJL\n\
 republic|köztársaság|RIPABLIK\n\
+republican|köztársasági, republikánus|RIPABLIKEN\n\
 repudiate|elutasít, megtagad|RIPJÚDIÉJT\n\
 repulsive|visszataszító|RIPALSZIV\n\
 reputation|hírnév, jó hír|REPJUTÉJSÖN\n\
-request|kívánság (zene)|RIKVESZT\n\
+request|kérés; kér|RIKVESZT\n\
 require|igényel, megkövetel|RIKVÁJER\n\
 required|kötelező|RIKVÁJERD\n\
+requirement|követelmény|RIKVÁJERMENT\n\
 reread|újraolvas|RÍRÍD\n\
 resale|viszonteladás|RÍSZÉJL\n\
 reschedule|átütemez|RÍSEDJÚL\n\
@@ -514,6 +533,7 @@ resent|neheztel|RIZENT\n\
 resent doing|neheztel, hogy csinálnia kell|RIZENT DÚING\n\
 resentful|neheztelő|RIZENTFUL\n\
 reservation|foglalás|REZERVÉJSÖN\n\
+reserve|lefoglal|RIZÖRV\n\
 reserve price|minimálár|RIZÖRV PRÁJSZ\n\
 reserved|tartózkodó|RIZÖRVD\n\
 reserved seat|helyjegyes ülés|RIZÖRVD SZÍT\n\
@@ -535,6 +555,7 @@ resignation|lemondás, felmondás|REZIGNÉJSÖN\n\
 resilience|rugalmasság, ellenálló képesség|RIZILIÖNSZ\n\
 resilient|ellenálló|RIZILIÖNT\n\
 resin|gyanta|REZIN\n\
+resist|ellenáll|RIZISZT\n\
 resistance|ellenállás|RIZISZTÖNSZ\n\
 resit|pótvizsga|RÍSZIT\n\
 resolution|újévi fogadalom|REZÖLÚSÖN\n\
@@ -546,16 +567,19 @@ respawn|újraéled|RÍSZPÓN\n\
 respect|tisztelet|RISZPEKT\n\
 respected|elismert, tisztelt|RISZPEKTID\n\
 respectful|tiszteletteljes|RISZPEKTFÖL\n\
+respectively|illetve, sorrendben|RISZPEKTIVLI\n\
 respiration|légzés|RESZPÖRÉJSÖN\n\
 resplendent|ragyogó, pompázó|RISZPLENDÖNT\n\
+respond|válaszol, reagál|RISZPOND\n\
 respondent|válaszadó|RISZPONDÖNT\n\
+response|válasz, reakció|RISZPONSZ\n\
 responsibilities|feladatkör|RISZPONSZIBILITIZ\n\
 responsibility|felelősség|RISZPONSZIBILITI\n\
 responsible|felelősségteljes|RISZPONSZIBL\n\
 responsible for|felelős valamiért|RISZPONSZIBL FÓR\n\
 responsive|reszponzív|RISZPONSZIV\n\
 respray|újrafényezés|RÍSZPRÉJ\n\
-rest|pihen; pihenés|RESZT\n\
+rest|pihen; a maradék|RESZT\n\
 rest stop|pihenő|REZSZT SZTOP\n\
 restart|újraindít|RÍSZTÁRT\n\
 restaurant|étterem|RESZTRONT\n\
@@ -564,11 +588,13 @@ restock|újratölt (készletet)|RÍSZTOK\n\
 restoration|restaurálás|RESZTÖRÉJSÖN\n\
 restore|helyreállít|RISZTOR\n\
 restrict|korlátoz|RISZTRIKT\n\
+restriction|korlátozás|RISZTRIKSÖN\n\
 restructuring|átszervezés|RÍSZTRAKCSERING\n\
 result|eredmény|RIZALT\n\
 result from|ered valamiből|RIZALT FROM\n\
 result in|eredményez|RIZALT IN\n\
 results|eredmények|RIZALTSZ\n\
+resume|folytat, újrakezd|RIZJÚM\n\
 resurrection|feltámadás|REZÖREKSÖN\n\
 resuscitate|újraéleszt|RISZASZITÉJT\n\
 retail|kiskereskedelem|RÍTÉJL\n\
@@ -625,6 +651,7 @@ revision|ismétlés (vizsgára)|RIVIZSÖN\n\
 revolting|gusztustalan|RIVÓLTING\n\
 revolution|forradalom|REVÖLÚSÖN\n\
 revolutionise|forradalmasít|REVÖLÚSÖNÁJZ\n\
+reward|jutalom|RIVÓRD\n\
 reward chart|jutalomtábla|RIVÓRD CSÁRT\n\
 reward yourself|jutalmazd meg magad|RIVORD JORSZELF\n\
 rewilding|visszavadítás|RÍVÁJLDING\n\
@@ -651,6 +678,7 @@ rich family|gazdag család|RICS FEMILI\n\
 richter scale|Richter-skála|RIKTER SZKÉJL\n\
 rickety|rozoga|RIKITI\n\
 rickshaw|riksa|RIKSÓ\n\
+rid|megszabadít|RID\n\
 riddle|találós kérdés, rejtvény|RIDL\n\
 ride|kerékpározik, lovagol|RÁJD\n\
 ride a bike|biciklizik|RÁJD E BÁJK\n\
@@ -661,6 +689,7 @@ ridiculous|nevetséges|RIDIKJULÖSZ\n\
 ridiculously expensive|nevetségesen drága|RIDIKJULÖSZLI IKSZPENSZIV\n\
 riding helmet|lovaglósisak|RÁJDING HELMIT\n\
 riff|riff|RIF\n\
+rifle|puska|RÁJFL\n\
 right|jobb; jobbra|RÁJT\n\
 right angle|derékszög|RÁJT ENGL\n\
 right as rain|teljesen rendben (egészséges)|RÁJT EZ RÉJN\n\
@@ -772,6 +801,7 @@ rolling in it|dúsgazdag|RÓLING IN IT\n\
 rolling pin|sodrófa|RÓLING PIN\n\
 rolling stock|gördülőállomány|RÓLING SZTOK\n\
 rolling stone gathers no moss|vándorló kő nem lesz mohos|RÓLING SZTÓN GEDZSERZ NÓ MOSZ\n\
+romance|romantika, románc|RÓUMENSZ\n\
 romance scam|szerelmi csalás|RÓMENSZ SZKEM\n\
 romania|Románia|RUMÉJNIÖ\n\
 romanian|román|RÓMÉJNIEN\n\
@@ -861,6 +891,7 @@ rug|kisszőnyeg|RAG\n\
 rugby|rögbi|RAGBI\n\
 rugby ball|rögbilabda|RAGBI BÓL\n\
 rugged|zord, vad|RAGID\n\
+ruin|tönkretesz|RÚIN\n\
 ruin bar|romkocsma|RÚIN BÁR\n\
 ruins|romok|RÚINZ\n\
 rule|szabály|RÚL\n\

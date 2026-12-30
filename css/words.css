@@ -21,6 +21,7 @@ body.lp-fair-nowords #help_menu #lp_word_btn, body.lp-reels-on #help_menu #lp_wo
 #lp_word_pop .wp-word { font-size: 22px; font-weight: 700; }
 #lp_word_pop .wp-phon { font-size: 18px; }
 #lp_word_pop .wp-hu { font-size: 16px; margin: 6px 0; }
+#lp_word_pop .wp-top { color: var(--red-dark); font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 #lp_word_pop .wp-ex { font-size: 14px; color: #495057; font-style: italic; }
 @media (max-width: 767px) {
     #lp_word_pop { left: 10px !important; right: 10px; bottom: 78px; top: auto !important; width: auto; }
@@ -141,4 +142,30 @@ body.lp-fair-nowords #help_menu #lp_word_btn, body.lp-reels-on #help_menu #lp_wo
     .pb-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px 12px; padding: 0 14px; }
     .pb-chips button { flex: none; min-height: 44px; min-width: 44px; padding: 2px 12px; border: 1px solid #aeb5bc; border-radius: 22px; background: #fff; color: var(--red-dark); font-size: 16px; font-weight: 700; } .pb-chips [aria-pressed=true] { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
     .pb-cells { grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== A legfontosabb szavak (js/views/vocabtop.js) es a gyakori szavak jelolese a temaknal ===== */
+.vt { max-width: 1100px; }
+.vt-lead { font-size: 17px; max-width: 72ch; text-wrap: pretty; }
+.vt-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+.vt-steps button { padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); text-align: left; }
+.vt-steps button:hover { border-color: var(--red); }
+.vt-steps [aria-pressed=true] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }
+.vt-steps b, .vt-steps span, .vt-steps small { display: block; } .vt-steps b { font-size: 18px; } .vt-steps small { font-size: 14px; }
+.vt-now { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-bottom: 14px; } .vt-now p { margin: 0; }
+.vt-now .btn { min-height: 44px; display: inline-flex; align-items: center; }
+.vt-packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
+.vt-pack { padding: 12px 14px; } .vt-pack > * { display: block; } .vt-pack.next { border-color: var(--red); }
+.vt-pack .lp-en { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .vt-pack small { color: var(--muted); }
+.vt-bar { height: 5px; margin: 8px 0 4px; border-radius: 3px; background: var(--line); overflow: hidden; } .vt-bar i { display: block; height: 100%; background: var(--green); }
+.vt-source { margin-top: 20px; font-size: 13px; color: var(--muted); }
+.vt-offer { display: flex; align-items: center; gap: 16px; padding: 14px 18px; margin-bottom: 14px; border-radius: 12px; background: var(--ink-2); color: #fff; text-decoration: none; }
+.vt-offer:hover { color: #fff; box-shadow: 0 10px 24px rgba(97, 3, 19, .2); } .vt-offer span { flex: 1; } .vt-offer b { display: block; font-size: 19px; } .vt-offer .fa-star { font-size: 24px; }
+.vt-mark { color: var(--red-dark); font-size: 13px; font-weight: 700; }
+.vt-only { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-bottom: 12px; cursor: pointer; } .vt-only small { display: block; color: var(--muted); }
+.vt-only .form-check-input, .vt-tick { width: 24px; height: 24px; margin: 0; flex: none; border-color: var(--muted); } .vt-tip { margin-bottom: 12px; }
+@media (max-width: 600px) {
+    #lp_vmodes { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } #lp_vmodes .small { display: none; }
+    .vt-steps { gap: 6px; } .vt-steps button { padding: 10px; } .vt-steps b { font-size: 16px; } .vt-steps span { font-size: 13px; } .vt-steps small { font-size: 12px; }
+    .vt-packs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vt-now .btn { width: 100%; justify-content: center; }
 }
