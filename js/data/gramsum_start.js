@@ -9,7 +9,7 @@ export const START_GROUPS = [
             yes: ['She is at home.', 'Ő otthon van.'],
             no: ['alare', 'nem, többen vannak', 'They are at home.', 'Ők otthon vannak.'],
             why: 'Nehéznek hangzik, de ez csak a látszat. Nem szabályokat fogsz magolni, hanem megtanulsz jól kérdezni, és a kérdések felépítik a nyelvtant a fejedben. Az első kérdés mindig ez: ki az? Magyarul az ige vége elárulja, az angolban külön ki kell mondani.',
-            test: ['Ők a szomszédaim.', 'They are my neighbours.', 'We are my neighbours.'] }),
+            test: ['Ők a szomszédaim.', 'They are my neighbours.', 'You are my neighbours.'] }),
         B('alam', 'én: am', '', [['I', 'én'], ['am', 'vagyok', 1], ['tired', 'fáradt']], 'Fáradt vagyok.', { name: ['én vagyok: am', 'The verb be'], lesson: 'be', gram: 'be',
             swap: 'Ki az? Én vagyok. Akkor {am.} Kész is.', ask: 'Rólam van szó, csak rólam?',
             yes: ['I am a teacher.', 'Tanár vagyok.'],
