@@ -20,10 +20,8 @@
 .str-points { display: flex; flex-wrap: wrap; gap: 8px; } .str-grid .str-points { margin-top: auto; padding-top: 6px; }
 .str-points button { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 6px 16px; border: 0; border-radius: 22px; background: var(--red-dark); color: #fff; font-weight: 700; text-decoration: none; } .str-points button:hover { background: var(--ink-2); }
 .str-end { margin-top: 16px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
-@media (min-width: 1000px) { .gs.big .gs-read { grid-column: 1 / -1; width: 100%; max-width: 1700px; justify-self: center; } .str-intro { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: center; } .str-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .str-grid section { padding: 12px 12px 14px; } .train { gap: 14px 8px; } .train li { padding: 4px 9px 9px; } .train b { font-size: 17px; } .train small { font-size: 11px; } }
 
 /* a nagy tablas fuleken */
 .gs-st .bare .wagon { display: none; }
-@media (min-width: 900px) and (max-width: 1499px) { .gs.big .gs-parts { grid-column: 1 / -1; } }
 .gs-now .train { padding-bottom: 12px; }

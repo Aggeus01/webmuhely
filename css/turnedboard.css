@@ -11,7 +11,7 @@
     .gs.gs .gs-g > .gs-all { display: flex; flex-direction: column; gap: 6px; grid-area: 1 / 2; margin: 0; padding: 8px 8px 0; }
     .gs.gs .gs-g > .gs-c { display: flex; flex-wrap: wrap; gap: 6px; grid-area: 2 / 2; margin: 0; padding: 6px 8px; }
     .gs.gs :is(.gs-all, .gs-c) .btn { flex: 1 1 100%; min-width: 0; width: 100%; min-height: 40px; padding: 2px 6px; font-size: 14px; line-height: 1.15; }
-    .gs.gs .gs-c .st { flex: 1 1 0; width: auto; font-size: 0; } .gs-c .st i { font-size: 16px; margin: 0 !important; } .gs.gs .gs-c .gs-up { display: none; }
+    .gs.gs .gs-c .st { flex: 1 1 0; width: auto; font-size: 0; } .gs-c .st i { font-size: 16px; margin: 0 !important; } .gs.gs .gs-c :is(.gs-up, .try) { display: none; }
     .gs.gs .gs-g > .gs-cap:has(.gs-step:not([hidden])) { display: block; grid-area: 3 / 2; margin: 0 8px; padding: 0; background: none; border: 0; } .gs.gs .gs-cap > p { display: none; }     /* csak a mondatonkenti tovabblepes gombja */
     /* gyakorlaskor a tabla kisebb, mellette a feladat */
     .gs.gs.practising .gs-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

@@ -17,16 +17,17 @@ const REST_X = 1446, STICK_FROM = 1000;   // a tanar vegig a tabla mellett all; 
 const PLACES = { past: [240, 'mögöttem'], pres: [650, 'nálam'], will: [1060, 'előttem'] };
 const ASK_Y = 556, ANSWERS_Y = [602, 646], NOTES_Y = [568, 610, 650];
 // ---------- a 12 igeido: ket oszlop, az ige es a vegzodes egymas ala esik, mint az irasbeli osszeadasnal ----------
-const SLOT = 110, LINE_Y = [104, 176, 248, 356, 428, 500], COLUMN_X = [98, 676];
+const SLOT = 110, LONG_SLOT = 104, LINE_Y = [104, 176, 248, 356, 428, 500], COLUMN_X = [98, 676];
 function tenseRows(walk) {
     const rows = walk.map(w => verbPieces(w.cell));
     return rows.map((words, i) => {
         const group = Math.floor(i / 3), mates = rows.slice(group * 3, group * 3 + 3);
         const verbAt = (r) => r.indexOf('cook'), slots = Math.max(...mates.map(verbAt));
         const x0 = COLUMN_X[group > 1 ? 1 : 0], before = i ? rows[i - 1] : words;
+        const slot = group === 3 ? LONG_SLOT : SLOT;     // a hatszavas mondat is beferjen a tabla kerete ele
         return {
             y: LINE_Y[(group % 2) * 3 + i % 3], size: TEXT, number: { n: i + 1, x: x0 - 34 },
-            pieces: words.map((word, n) => { const x = x0 + SLOT * (n + slots - verbAt(words)); return { word, fresh: !before.includes(word), timed: n > 0 && (word !== 'cook' || words.length === 2), x, plus: x - SLOT / 2 }; }),
+            pieces: words.map((word, n) => { const x = x0 + slot * (n + slots - verbAt(words)); return { word, fresh: !before.includes(word), timed: n > 0 && (word !== 'cook' || words.length === 2), x, plus: x - slot / 2 }; }),
         };
     });
 }
