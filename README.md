@@ -120,7 +120,7 @@ sw.js                    net nélküli működés és értesítések
 | Csalás elleni szabályok | `fairplay.js`, `ownwords.js` |
 | Admin: a fülek kerete, felhasználók listája, egy felhasználó adatlapja | `views/adminshell.js`, `views/admin.js`, `views/adminuser.js`, adatai: `store/admin.js` |
 | Felhasználó keresése egy űrlapon | `userpicker.js` |
-| Új változat észrevétele nyitva hagyott lapon | `newversion.js` |
+| Új változat csendes betöltése nyitva hagyott lapon, adatvesztés nélkül | `newversion.js`, `sending.js`, `unsaved.js` |
 | Kitiltás | `ban.js` (üzenet), `store/ban.js` (ellenőrzés) |
 | Kiléptetés tétlenség után | `idle.js` |
 | Megnyitott oldalak naplózása | `pagelog.js`, az oldal neve: `setAiContext` (`ai.js`), megjelenítés: `views/log.js`, SQL: `supabase/oldalnaplo.sql` |

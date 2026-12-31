@@ -1,6 +1,7 @@
 // Az adatreteg alapja: a szerver kapcsolata, a bemutato mod adatai, a belepett felhasznalo es a tablak alapmuveletei.
 // Amit csak a js/store/ fajljai hasznalnak (sb, Select, DemoDb...), azt a js/store.js nem adja tovabb a feluletnek.
 
+import { trackSending } from '../sending.js';
 import { captchaToken } from '../captcha.js';
 import { DEMO_MODE, CONFIG } from '../config.js';
 import { readJson } from '../util.js';
@@ -37,7 +38,7 @@ export function Uid() { return (crypto.randomUUID ? crypto.randomUUID() : String
 export function Now() { return new Date().toISOString(); }
 
 // az oldal bezarasakor kuldott utolso keres (mennyi ideig hasznalta, js/pagelog.js) a bezaras utan is menjen at
-const KeepaliveFetch = (url, options) => fetch(url, String(url).endsWith('/rpc/page_time') ? { ...options, keepalive: true } : options);
+const KeepaliveFetch = (url, options) => trackSending(options?.method, () => fetch(url, String(url).endsWith('/rpc/page_time') ? { ...options, keepalive: true } : options));
 
 // ---------- inditas, belepes ----------
 export async function init() {
