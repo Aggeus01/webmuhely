@@ -1,31 +1,11 @@
-// Nyelvtan roviden, Alapok ful: nullarol, a 12 igeido elott. Mi micsoda, kik a szereplok, am / is / are, kerdes es tagadas, do / does / did.
+// Nyelvtan roviden, Alapok ful: a 12 igeido elott. Kik a szereplok, am / is / are, kerdes es tagadas, do / does / did.
 // Ket kerdesre epul: ki az, es van-e masik ige a mondatban. Egy sor formaja: mint a gramsum_build.js-ben; a hibak: gramsum_wrong.js.
 import { B } from './gramsum_build.js';
 
 export const START_GROUPS = [
-    { name: 'A mondat felépítése', rows: [
-        B('alwhat', 'mi micsoda', '', [['I', 'ki'], ['drink', 'mit csinál', 1], ['coffee', 'mit'], ['every day', 'mikor']], 'Minden nap iszom kávét.', { name: ['mi micsoda egy mondatban', 'Sentence structure'], lesson: '', gram: '',
-            swap: 'Kezdjük a nulláról! Ha ezt már ismered, nyugodtan ugorj a tizenkét igeidőre. Ha nem, ne aggódj, együtt végigmegyünk rajta. Az angol mondat olyan, mint egy vonat, mindennek megvan a helye. Elöl áll, hogy ki, ez az alany. Utána jön, hogy mit csinál, ez az ige. Aztán az, hogy mit, ez a tárgy. A végére kerül a többi, például hol és mikor. Ezek a bővítmények.', ask: 'Csinál valaki valamit a mondatban?',
-            yes: ['I read books.', 'Könyveket olvasok.'],
-            no: ['alam', 'nem, csak azt mondom, milyen vagyok', 'I am tired.', 'Fáradt vagyok.'],
-            why: 'Minden angol mondatban van ige. Ha senki sem csinál semmit, akkor is kell egy, és ez a {be.} Az {am} is ennek az alakja, azt jelenti: vagyok. És van még a segítő szó. Magában nem sokat jelent, de megmutatja, hogy kérdezek vagy tagadok. Ilyen a {do.} Az elején ennyi elég is.',
-            test: ['Anna szereti a zenét.', 'Anna likes music.', 'Anna music likes.'] }),
-        B('alfront', 'mi álljon elöl?', 'I wake up at six every day.', [['Every day', 'mikor', 1], ['I', 'ki'], ['wake up', 'mit csinál'], ['at six', 'mikor']], 'Minden nap hatkor kelek.', { name: ['mi álljon a mondat elején?', 'Word order and emphasis'], lesson: 'order', gram: '',
-            swap: 'Magyarul bármivel kezdheted a mondatot. Az angolban az alany áll elöl, az idő pedig a végére kerül. Ha viszont az időt akarod kiemelni, előreviheted. Nézd!', ask: 'Az időt akarom kiemelni?',
-            yes: ['On Sundays I sleep late.', 'Vasárnap sokáig alszom.'],
-            no: ['alwhat', 'nem, csak elmondom, mi történik', 'I sleep late on Sundays.', 'Sokáig alszom vasárnap.'],
-            why: 'Mindkét mondat jó, csak a hangsúly más. Ami előrekerül, arra jobban felfigyel a másik. De csak az időt vittem előre! Utána ugyanaz a sorrend marad: előbb az alany, aztán az ige. Ezért ha elbizonytalanodsz, kezdd az alannyal, azzal nem hibázhatsz.',
-            test: ['Reggel kávét iszom.', 'In the morning I drink coffee.', 'In the morning drink I coffee.'] }),
-        B('albook', 'book: ige vagy főnév?', '', [['I', 'ki'], ['book', 'lefoglal', 1], ['a room', 'mit']], 'Szobát foglalok.', { name: ['egy szó, két jelentés: book', 'Verbs and nouns'], lesson: 'order', gram: '',
-            swap: 'Az angolban ugyanaz a szó mást jelenthet, ha máshová teszed. Ilyen a {book.} Az alany után ige, és azt jelenti: lefoglal. Az ige után viszont főnév, és azt jelenti: könyv. Nézd!', ask: 'Rögtön az alany után áll?',
-            yes: ['We book a table.', 'Asztalt foglalunk.'],
-            no: ['', 'nem, hanem az ige után', 'We buy a book.', 'Könyvet veszünk.'],
-            why: 'Miért nem keverik össze az angolok? Mert a szó helye elárulja, melyikre gondolsz. Ezért nem elég tudni, mit jelent egy szó, azt is nézd meg, hol áll! Sok ilyen szó van. {I drink water.} Vizet iszom. {I water the flowers.} Öntözöm a virágokat.',
-            test: ['Asztalt foglalok.', 'I book a table.', 'I table a book.'] }),
-    ] },
     { name: 'Ki az? am, is, are', rows: [
         B('alwho', 'én, te, ő, mi, ti, ők', '', [['I', 'én'], ['you', 'te, ti'], ['he', 'ő, férfi'], ['she', 'ő, nő'], ['it', 'az'], ['we', 'mi'], ['they', 'ők']], 'Én, te, ő, az, mi, ti, ők.', { name: ['én, te, ő, mi, ti, ők', 'Personal pronouns'], lesson: '', gram: '',
-            swap: 'Ismerkedjünk meg a szereplőkkel! {I} én, {you} te vagy ti, {he} ő, ha férfi, {she} ő, ha nő, {it} egy dolog vagy egy állat, {we} mi, {they} ők.', ask: 'Egyedül van?',
+            swap: 'Ha ezt már ismered, nyugodtan ugorj a tizenkét igeidőre. Ha nem, ismerkedjünk meg a szereplőkkel! {I} én, {you} te vagy ti, {he} ő, ha férfi, {she} ő, ha nő, {it} egy dolog vagy egy állat, {we} mi, {they} ők.', ask: 'Egyedül van?',
             yes: ['She is at home.', 'Ő otthon van.'],
             no: ['alare', 'nem, többen vannak', 'They are at home.', 'Ők otthon vannak.'],
             why: 'Nehéznek hangzik, de ez csak a látszat. Nem szabályokat fogsz magolni, hanem megtanulsz jól kérdezni, és a kérdések felépítik a nyelvtant a fejedben. Az első kérdés mindig ez: ki az? Magyarul az ige vége elárulja, az angolban külön ki kell mondani.',
@@ -113,9 +93,6 @@ export const START_GROUPS = [
 
 // a megalloknal ebbol jon sokfele mondat: [magyar, jo angol, rossz angol]; negyediknek a hiba neve ott, ahol a szavakat tobbfelekeppen is sorba lehet rakni (gramsum_practice.js)
 export const START_MORE = {
-    alwhat: [['Londonban élünk.', 'We live in London.', 'We in London live.'], ['Angolul beszélnek.', 'They speak English.', 'They English speak.'], ['Minden nap kenyeret veszek.', 'I buy bread every day.', 'I bread buy every day.'], ['Vasárnap focizunk.', 'We play football on Sundays.', 'We football play on Sundays.'], ['Szeretjük a pizzát.', 'We like pizza.', 'We pizza like.']],
-    alfront: [['Minden nap hatkor kelek.', 'Every day I wake up at six.', 'Every day wake I up at six.', 'wrong-alfront'], ['Hétfőnként úszni megyünk.', 'On Mondays we go swimming.', 'On Mondays go we swimming.', 'wrong-alfront'], ['Nyáron sokat olvasok.', 'In summer I read a lot.', 'In summer read I a lot.', 'wrong-alfront'], ['Esténként tévét nézünk.', 'In the evening we watch TV.', 'In the evening watch we TV.', 'wrong-alfront'], ['Hétvégén Anna főz.', 'At weekends Anna cooks.', 'At weekends cooks Anna.', 'wrong-alfront'], ['Decemberben Londonban lakunk.', 'In December we live in London.', 'In December live we in London.', 'wrong-alfront']],
-    albook: [['Könyvet olvasok.', 'I read a book.', 'I book a read.'], ['Öntözöm a virágokat.', 'I water the flowers.', 'I flower the water.'], ['Vizet iszom.', 'I drink water.', 'I water drink.'], ['Segítségre van szükségem.', 'I need help.', 'I help need.'], ['Felhívom Annát.', 'I call Anna.', 'I Anna call.'], ['Levest főzünk.', 'We cook soup.', 'We soup cook.'], ['Repülőjegyet foglalunk.', 'We book a flight.', 'We flight a book.']],
     alwho: [['Anna a barátom. Ő tanár.', 'Anna is my friend. She is a teacher.', 'Anna is my friend. He is a teacher.'], ['Péter a főnököm. Ő kedves.', 'Peter is my boss. He is nice.', 'Peter is my boss. She is nice.'], ['Ez az új autóm. Gyors.', 'This is my new car. It is fast.', 'This is my new car. He is fast.'], ['Magyarok vagyunk.', 'We are Hungarian.', 'They are Hungarian.'], ['A szüleim otthon vannak. Fáradtak.', 'My parents are at home. They are tired.', 'My parents are at home. We are tired.'], ['Ők a gyerekeim.', 'They are my children.', 'You are my children.']],
     alam: [['Magyar vagyok.', 'I am Hungarian.', 'I are Hungarian.'], ['Otthon vagyok.', 'I am at home.', 'I is at home.'], ['Harmincéves vagyok.', 'I am thirty.', 'I have thirty.'], ['Boldog vagyok ma.', 'I am happy today.', 'I happy today.'], ['Késésben vagyok, bocsánat!', 'I am late, sorry!', 'I be late, sorry!']],
     alis: [['Hideg van.', 'It is cold.', 'Is cold.'], ['Péter a bátyám.', 'Peter is my brother.', 'Peter are my brother.', 'wrong-alis'], ['Ez a könyv érdekes.', 'This book is interesting.', 'This book interesting.'], ['Az anyukám ápoló.', 'My mum is a nurse.', 'My mum are a nurse.'], ['A kulcs az asztalon van.', 'The key is on the table.', 'The key are on the table.'], ['Ő nagyon kedves nő.', 'She is a very nice woman.', 'She am a very nice woman.']],

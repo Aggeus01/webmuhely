@@ -94,7 +94,7 @@ function OrderCell(entry) {
     const [ask, good] = pickFresh(list, p => p[1]), words = Split(good);
     return { kind: 'order', key, ask, good, words, tiles: shuffle(words), mistake: (said) => orderMistake(key, said, words), another: () => (new Set(list.map(p => p[1])).size > 1 ? OrderCell : PickCell)(entry), why: c.why };
 }
-// az Alapoknal a sok gyakorlas a cel: minden cellabol jon egy valasztos, es ket kirakos a vegen
+// az elso ket fulon a sok gyakorlas a cel: minden cellabol jon egy valasztos, es ket kirakos a vegen
 function DrillTasks(entries) {
     return [...shuffle(entries).map(PickCell), ...shuffle(entries).slice(0, DRILL_ORDERS).map(OrderCell)];
 }
@@ -110,4 +110,4 @@ function CellTasks(entries, again) {
 export function anotherOf(task) { markSeen(task.ask, task.good); return task.another(); }
 // a tabla alatti proba masodik mondata, ha az elso nem sikerult
 export const anotherPick = (tb, entry) => (entry.key === 'simple-will' ? futurePick(entry) : tb.id === 'ido' ? PickOne(entry, OtherTimes) : PickCell(entry));
-export const tasksOf = (tb, entries, again = false) => (tb.id === 'ido' ? BuildTasks(entries, again) : tb.id === 'keveres' ? mixTasks(entries[0].key === tb.list[0].id) : tb.id === 'alap' && !again ? DrillTasks(entries) : CellTasks(entries, again));
+export const tasksOf = (tb, entries, again = false) => (tb.id === 'ido' ? BuildTasks(entries, again) : tb.id === 'keveres' ? mixTasks(entries[0].key === tb.list[0].id) : ['szerk', 'alap'].includes(tb.id) && !again ? DrillTasks(entries) : CellTasks(entries, again));

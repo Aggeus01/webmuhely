@@ -1,35 +1,29 @@
-/* A mondat reszeinek szinei es a mondatvonat (js/sentencetrain.js), a Nyelvtan roviden elso fule (js/views/structure.js) */
+/* A mondat reszeinek szinei es a mondatvonat (js/sentencetrain.js), a Nyelvtan roviden elso fulenek olvashato szovege (js/views/structure.js) */
 :root { --r-who: #6b3fa0; --r-act: #a30f2d; --r-what: #40566b; --r-more: #6a727a; --r-help: #8a6400; --r-not: #14171a; --r-ask: #b5157d; }
 .train { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 10px; margin: 0; padding: 0 0 8px; }
 .train li { --c: var(--ink-2); position: relative; display: flex; flex-direction: column; align-items: center; min-width: 58px; padding: 5px 14px 9px; border-radius: 9px 9px 4px 4px; background: var(--c); color: #fff; line-height: 1.25; text-align: center; }
 .train li:not(:last-child)::after { content: ''; position: absolute; right: -10px; bottom: 7px; width: 10px; height: 3px; background: #8b949c; }     /* a ket kocsit osszekoto rud */
 .train li::before { content: ''; position: absolute; bottom: -7px; left: 14px; right: 14px; height: 12px; background: radial-gradient(circle at 6px 6px, #2b2226 5px, transparent 5.6px) left / 12px 12px no-repeat, radial-gradient(circle at 6px 6px, #2b2226 5px, transparent 5.6px) right / 12px 12px no-repeat; }
 .train small { font-size: 12px; font-weight: 700; letter-spacing: .03em; } .train b { font-size: 20px; white-space: nowrap; } .train i { font-style: normal; font-size: 13px; }
-.train [data-role=who] { --c: var(--r-who); } .train [data-role=act] { --c: var(--r-act); } .train [data-role=what] { --c: var(--r-what); }
+.train [data-role=who] { --c: var(--r-who); } .train :is([data-role=act], [data-role=main]) { --c: var(--r-act); } .train [data-role=what] { --c: var(--r-what); }
 .train [data-role=not] { --c: var(--r-not); } .train [data-role=ask] { --c: var(--r-ask); }
 .train [data-role=help], .train [data-role=helpnot] { --c: #f5c93f; color: #2b2226; }
 .train [data-role=more], .train [data-role=''] { --c: #e6e9ec; color: #2f363c; }
 
-.str { max-width: 1700px; } .str p { font-size: 16.5px; line-height: 1.5; margin: 0 0 10px; text-wrap: pretty; }
-.str.lp-gr .str-title { font-size: 27px; } .str-title span { display: inline-block; margin-left: 8px; font-size: 20px; color: var(--red-dark); }
+.gs-read { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); } .gs.practising .gs-read { display: none; } .str p { font-size: 16.5px; line-height: 1.5; margin: 0 0 10px; text-wrap: pretty; }
+.gs .str .str-title { font-size: 27px; } .str-title span { display: inline-block; margin-left: 8px; font-size: 20px; color: var(--red-dark); }
 .str-intro aside { background: #fbe9ec; border-radius: 10px; padding: 12px 16px; } .str-intro aside p { font-weight: 600; }
 .str-grid { display: grid; gap: 16px; margin-top: 16px; } .str-grid section { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px 16px; display: flex; flex-direction: column; }
-.str.lp-gr h2 { font-size: 21px; margin: 0 0 10px; } .str figure { margin: 4px 0 12px; } .str figcaption { text-align: center; color: #59626a; margin-top: 6px; }
+.gs .str h2 { font-size: 21px; margin: 0 0 10px; } .str figure { margin: 4px 0 12px; } .str figcaption { text-align: center; color: #59626a; margin-top: 6px; }
 .str-ex { margin: 0 0 10px; padding-left: 20px; font-size: 16.5px; } .str-ex li { margin-bottom: 4px; }
 .str .str-note { border-left: 3px solid #f5c93f; padding-left: 12px; }
 .str-points { display: flex; flex-wrap: wrap; gap: 8px; } .str-grid .str-points { margin-top: auto; padding-top: 6px; }
-.str-points a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 6px 16px; border-radius: 22px; background: var(--red-dark); color: #fff; font-weight: 700; text-decoration: none; } .str-points a:hover { background: var(--ink-2); }
+.str-points button { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 6px 16px; border: 0; border-radius: 22px; background: var(--red-dark); color: #fff; font-weight: 700; text-decoration: none; } .str-points button:hover { background: var(--ink-2); }
 .str-end { margin-top: 16px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
-@media (min-width: 1000px) { .str-intro { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: center; } .str-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .gs.big .gs-read { grid-column: 1 / -1; width: 100%; max-width: 1700px; justify-self: center; } .str-intro { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: center; } .str-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .str-grid section { padding: 12px 12px 14px; } .train { gap: 14px 8px; } .train li { padding: 4px 9px 9px; } .train b { font-size: 17px; } .train small { font-size: 11px; } }
 
-/* a fulek: gepen folul, telefonon a szoveg utan */
-@media (min-width: 1000px) { .str .gs-tabs { grid-template-columns: repeat(6, 1fr); margin: 10px 0 18px; } }
-@media (min-width: 1700px) { .str .gs-tabs { grid-template-columns: repeat(12, auto); } }
-@media (max-width: 999px) { .str { display: flex; flex-direction: column; } .str .gs-tabs { order: 1; margin: 16px 0 0; } }
-
 /* a nagy tablas fuleken */
-.gs-back { justify-self: start; margin-top: 6px; min-height: 40px; background: #fff; }
 .gs-st .bare .wagon { display: none; }
 @media (min-width: 900px) and (max-width: 1499px) { .gs.big .gs-parts { grid-column: 1 / -1; } }
 .gs-now .train { padding-bottom: 12px; }

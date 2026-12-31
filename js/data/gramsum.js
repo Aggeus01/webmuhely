@@ -1,4 +1,4 @@
-// Nyelvtan roviden (#/summary): fulek, mindegyik sajat tablaval. Az elso az Alapok (gramsum_start.js), nullarol. Utana a 12 igeido ("ido"): a felepites itt van, a dontő kerdes a gramsum_when.js-ben. 
+// Nyelvtan roviden (#/summary): fulek, mindegyik sajat tablaval. Az elso a mondat felepitese (gramsum_structure.js), aztan az Alapok (gramsum_start.js). Utana a 12 igeido ("ido"): a felepites itt van, a dontő kerdes a gramsum_when.js-ben. 
 // Utana: szenvedo es muveltetes (gramsum_voice.js), kulon esetek (going to, kivetelek, tudok, kell),
 // feltetelesek (if), osszekeverheto parok (gramsum_pairs.js), mondatepitok (gramsum_build.js), B2 es C1 szint (gramsum_c1.js), a vegen keveres (gramsum_mix.js).
 // Egy cella: swap = mit cserelek; ask = a magyar kerdes, ami dont; yes = [angol, magyar], ha a valasz igen;
@@ -24,6 +24,7 @@ import { withNotes } from './gramsum_notes.js';
 import { SIGNS, signLine } from './gramsum_signs.js';
 import { Act, Be, FromEq, Own } from './gramsum_cells.js';
 import { BUILD_GROUPS } from './gramsum_build.js';
+import { STRUCTURE_GROUPS } from './gramsum_structure.js';
 import { START_GROUPS } from './gramsum_start.js';
 import { pairGroups } from './gramsum_pairs.js';
 import { WHEN } from './gramsum_when.js';
@@ -207,6 +208,7 @@ const Row = (id, label, src, make) => ({ id, label, cells: Object.fromEntries(['
 // a tablaban a sorok sorrendje rogzitett; a tanar a sima igevel kezd (walk), onnan egy-egy hozzaadassal vagy cserevel jut tovabb
 const TENSES = ['simple', 'cont', 'perf', 'pc'].map(a => Row(a, TITLE[a], TENSE[a], (c, t) => { const s = Act(a, t); return { ...FromEq(s), tl: { ...s, story: STORY[`${a}-${t}`] }, name: tenseName(s), ...c, ...WHEN[`${a}-${t}`] }; }));
 export const TABLES = [
+    Groups('szerk', 'A mondat felépítése', 'itt kezdd', STRUCTURE_GROUPS),
     Groups('alap', 'Alapok', 'A1', START_GROUPS),
     { id: 'ido', label: '12 igeidő', level: 'A1–B2', board: 'Csak kicserélek', walk: ['simple', 'cont', 'perf', 'pc'], partNames: ['Sima ige', 'Éppen folyik', 'Kész van', 'Egy ideje tart'], rows: TENSES },
     Groups('pass', 'Szenvedő', 'B1–B2', PASSIVE_GROUPS),
@@ -247,8 +249,9 @@ export function talkLine(entry, big = false) {
     return `${entry.key === 'pass-pres' ? placeLine(big) : ''}${board}${big && entry.key === 'sincef' ? drawSpan(c.swap) : Notes(c.swap)}${movesLine(entry.key, big)}${use}${entry.key === 'simple-will' ? futureLine(big) : ''}${deriveLine(entry.key, big, rowText)} ${Mark('?', other ? `[[b:${BoardText(other)}]]` : '')}${c.ask} ${Mark('+', '')}Ha igen: {${c.yes[0]}} ${c.yes[1]} ${Mark('-', '')}Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${Notes(c.why, '[[b:@]] ')}${basics}${care}${naming}${Notes(signs, ' [[b:@]]')}${entry.key === 'pc-pres' ? ` ${big ? '[[b:@]] ' : '[[clr]][[b:for + mennyi ideje]][[b:since + mikortól]] '}${big ? drawSpan(SPAN) : SPAN} ${Notes(SPAN_CARE, '[[b:@]] ')}` : ''}${c.three ? ' ' + threeLine(big) : ''}`;
 }
 
-// egy gyakorlohoz elobb a reszletesebb fulek cellait keressuk, az Alapok csak akkor jon, ha mashol nincs rola szo
-const EXPLAINING = [...TABLES.filter(t => !['alap', 'keveres'].includes(t.id)), TABLES[0]];
+// egy gyakorlohoz elobb a reszletesebb fulek cellait keressuk, az elso ketto csak akkor jon, ha mashol nincs rola szo
+const FIRST = ['alap', 'szerk'];
+const EXPLAINING = [...TABLES.filter(t => ![...FIRST, 'keveres'].includes(t.id)), ...FIRST.map(id => TABLES.find(t => t.id === id))];
 // melyik cella magyarazza el a gyakorlo egy lepeset (data/course.js); '' = a nagy tablan meg nincs rola szo
 export function boardKeyOf(stepId) {
     if (stepId === 'all') return walkOf(TABLES.find(t => t.id === 'keveres'))[0].key;

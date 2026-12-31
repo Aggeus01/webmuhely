@@ -2,6 +2,8 @@
 // Uj resznel ide is kell egy sor (a teszt szol, ha hianyzik). A hang mappaja: sum-megallo
 const STOPS = {
     alwhat: 'Rakjunk össze pár mondatot! Előbb az alany, aztán az ige, és csak utána a többi.',
+    styn: 'Most te kérdezel! Nézd meg, melyik kocsi kerül legelölre: a segédige vagy a kérdőszó.',
+    stneg: 'Jöhet a tagadás és a szenvedő! Mindig azt nézd meg először, van-e már segédige a mondatban.',
     alwho: 'Szokjuk meg az {am, is, are} hármast! Minden mondatnál kérdezd meg magadtól: ki az? Egyedül van, vagy többen vannak?',
     alneg: 'Most tagadj és kérdezz! Nem baj, ha elsőre döcög, pár mondat után már magától jön.',
     aldo: 'Jöjjön a {do, does, did!} Két kérdés segít végig: ki az, és van-e más ige a mondatban?',
