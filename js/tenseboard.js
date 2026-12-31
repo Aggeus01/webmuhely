@@ -1,8 +1,9 @@
 // Nagy tabla szeles kepernyon (#/summary): a mondatok egymas alatt, mint egy matematikai levezetes.
 // Soronkent egy darab kerul hozza vagy cserelodik: ez az ido szinet kapja, ahol nincs ido, ott pirosat; alul a dontő magyar kerdes, az igen es a nem aga.
 // A 12 igeido egyszerre latszik, a tobbi fulon mindig az eppen tanult resz. A padlon egy pont mutatja, hol tartunk az idoben.
-// Ugyanazt tudja, mint a kis tabla (js/teacher.js), ezert a hang lejatszoja (js/talk.js) ugyanugy vezerli.
+// Telefonon a parja rajzol (js/phoneboard.js), ugyanazokbol a jelekbol. A hang lejatszoja (js/talk.js) mindkettot ugyanugy vezerli.
 import { createTeacher } from './teacher.js';
+import { chainOf, FONT, INK, NEW, SOFT, SVG_NS, verbPieces, whenFontReady, widthOf } from './boardparts.js';
 import { BE_FORMS, objectOf } from './data/gramsum_be.js';
 import { FUTURE, FUTURE_TITLE } from './data/gramsum_future.js';
 import { threeFrame, threeRow } from './threeart.js';
@@ -11,24 +12,12 @@ import { ROLES, roleColor, rolesOf } from './data/sentence_roles.js';
 
 const W = 1600, H = 830, FLOOR = 726;
 const BOARD = { x: 24, y: 24, w: 1262, h: 670 };
-const INK = '#2b2226', NEW = '#b3122f', SOFT = '#74666b';
-const FONT = '"Caveat", "Segoe Print", cursive', TEXT = 50, GAP = 23;    // GAP: ennyi hely van a + jel ket oldalan
+const TEXT = 50, GAP = 23;    // GAP: ennyi hely van a + jel ket oldalan
 const REST_X = 1446, STICK_FROM = 1000;   // a tanar vegig a tabla mellett all; ennel kozelebbi sorra palcaval, a tavolabbira kezzel mutat
 const PLACES = { past: [240, 'mögöttem'], pres: [650, 'nálam'], will: [1060, 'előttem'] };
 const ASK_Y = 556, ANSWERS_Y = [602, 646], NOTES_Y = [568, 610, 650];
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const ruler = document.createElement('canvas').getContext('2d');
-const widthOf = (text, size = TEXT) => { ruler.font = `700 ${size}px ${FONT}`; return ruler.measureText(text).width; };
-
 // ---------- a 12 igeido: ket oszlop, az ige es a vegzodes egymas ala esik, mint az irasbeli osszeadasnal ----------
 const SLOT = 110, LINE_Y = [104, 176, 248, 356, 428, 500], COLUMN_X = [98, 676];
-// cooked = cook + -ed: az ige vegzodese kulon darab
-function verbPieces(cell) {
-    return cell.parts.filter(p => p.col !== 'R').flatMap(p => {
-        const ending = p.col === 'V' && p.x.match(/^(.+)(ed|ing)$/);
-        return ending ? [ending[1], '-' + ending[2]] : [p.x];
-    });
-}
 function tenseRows(walk) {
     const rows = walk.map(w => verbPieces(w.cell));
     return rows.map((words, i) => {
@@ -80,13 +69,6 @@ function rulesStrip() {
     const { x, y, w, h } = BOARD, top = y + h - 32;
     return `<g font-size="22" font-weight="600"><rect x="${x}" y="${top}" width="${w}" height="32" fill="#fbe9ec"/>${RULES.map(([word, form], n) => `<text x="${x + [50, 430, 770][n]}" y="${top + 23}" fill="${INK}"><tspan fill="${NEW}" font-weight="700">${word}</tspan> → ${form}</text>`).join('')}</g>`;
 }
-// egy sor lanca: [honnan, hova, milyen alakot ker] a szavak sorszamaval
-function chainOf(words) {
-    const Asks = (word, next) => (/^(will|must|can|should)$/.test(word) ? 'szótári' : /^(have|has|had)$/.test(word) ? '3. alak' : /^(am|is|are|was|were|be|been|being)$/.test(word) ? (/ing$/.test(next) ? '-ing' : '3. alak') : '');
-    const full = words.map((word, n) => (words[n + 1] === '-ing' ? word + 'ing' : word));
-    return full.flatMap((word, n) => { const form = n + 1 < full.length && Asks(word, full[n + 1]); return form ? [[n, n + 1, form]] : []; });
-}
-
 // walk: a ful cellai sorban, parts: a reszei; tenses: ez a 12 igeido
 // timeColors: a mondatok az idejuk szinet kapjak (js/timecolors.js)
 // rules: legyen-e kint a harom szabaly a tabla aljan
@@ -216,6 +198,7 @@ export function createTenseBoard(el, { walk, parts, tenses, rules, timeColors })
     let notes = [], headline = false;
     function Note(text) {
         if (!text) { [...extra.children].forEach(g => { if (!g.matches('.keep')) g.remove(); }); notes = []; headline = false; return; }
+        if (notes.at(-1) === text.replace(/^\//, '')) return;     // ket egyforma egymas utan
         if (text[0] === '/' || !notes.length) notes.push(text.replace(/^[/→]/, '')); else notes.push(notes.pop() + (text[0] === '→' ? ` ${text[0]} ${text.slice(1)}` : `, ${text}`));
         const room = NOTES_Y.slice(headline ? 1 : 0);
         notes = notes.slice(-room.length);
@@ -245,7 +228,7 @@ export function createTenseBoard(el, { walk, parts, tenses, rules, timeColors })
         const start = first.x - widthOf(first.word, row.size) / 2 - 16;
         band.setAttribute('x', start); band.setAttribute('y', row.y - 48); band.setAttribute('width', last.x + widthOf(last.word, row.size) / 2 + 16 - start);
         band.setAttribute('opacity', 1);
-        writing = { start: performance.now(), time: Math.max(1400, ms || 0) };
+        writing = { start: performance.now(), time: ms ? Math.max(1400, ms) : 1 };
     }
     function Frame(now) {
         if (!alive || !el.isConnected) return;
@@ -264,7 +247,7 @@ export function createTenseBoard(el, { walk, parts, tenses, rules, timeColors })
         requestAnimationFrame(Frame);
     }
     Layout();
-    document.fonts?.load(`700 ${TEXT}px Caveat`).then(() => { if (!alive) return; Layout(); if (!writing && band.getAttribute('opacity') === '1') Reveal(lines[current], 99); });
+    whenFontReady(() => { if (!alive) return; Layout(); if (!writing && band.getAttribute('opacity') === '1') Reveal(lines[current], 99); });
     requestAnimationFrame(Frame);
     return { ...teacher, show, write, clear, restore() {}, point() {}, destroy() { alive = false; teacher.destroy(); } };
 }

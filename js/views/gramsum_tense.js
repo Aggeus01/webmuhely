@@ -38,7 +38,7 @@ const Marked = (en) => esc(en).replace(/\*([^*]+)\*/, '<b>$1</b>');
 const futureHtml = (key) => (key === 'simple-will' ? `<ul class="gs-moves">${FUTURE.slice(0, 2).map(({ when, en }) => `<li><span lang="en">${Marked(en)}</span> <small>${when.split(': ')[1]}</small></li>`).join('')}</ul>` : '');
 // dials: a ket csere, ha van; sign: az igeido idohatarozoi (gramsum_signs.js)
 export function choiceHtml({ key, cell: c }, Rich, dials = '', sign = null, derive = null) {
-    const reasons = [...(derive?.steps.map(([, text]) => text) || []), ...[c.form].filter(Boolean).map(note => note.text), ...(key === 'pc-pres' ? [SPAN, SPAN_CARE] : key === 'simple-will' ? [futureLine(false).replace(/\[\[[^\]]*\]\]/g, '')] : [])];   // koppintasra nyilik, a tanar ugyis elmondja
+    const reasons = [...(derive?.steps.map(([, text]) => text) || []), ...[c.form].filter(Boolean).map(note => note.text), ...(key === 'pc-pres' ? [SPAN, SPAN_CARE] : key === 'simple-will' ? [futureLine().replace(/\[\[[^\]]*\]\]/g, '')] : [])];   // koppintasra nyilik, a tanar ugyis elmondja
     // a masik ag maga is gomb, abban a szakszo nem lehet kulon gomb
     const warn = careOf(key), other = c.no[0], no = `<i>${Rich(c.no[1]).replace(/<\/?button[^>]*>/g, '')}</i><b lang="en">${esc(c.no[2])}</b>${esc(c.no[3])}`;
     const why = c.wrong ? Rich(c.why).replace(Rich(`{${c.wrong}}`), `<s lang="en">${esc(c.wrong)}</s>`) : Rich(c.why);

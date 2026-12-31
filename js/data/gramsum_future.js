@@ -12,8 +12,8 @@ export const FUTURE = [
     { when: 'már látszik a jele', en: 'It*’s going to* rain.', say: 'Itt már ott a fekete felhő az égen.' },
 ];
 const Plain = (en) => en.replace(/\*/g, '');
-export function futureLine(big) {
-    return ` Figyelj, a jövőre két alak van! Egyforma szinten állnak, mégsem mindegy, melyiket mondod. Az dönt, mi volt előtte. ${FUTURE.map((row, n) => `${big ? `[[b:&${n}]]` : `${n % 2 ? '' : '[[clr]]'}[[b:${Plain(row.en)}]]`} {${Plain(row.en)}} ${row.say}`).join(' ')} Beszédben a {will} szóval is megértenek, ne félj tőle! De mást hallanak ki belőle, és a vizsgán ez számíthat.`;
+export function futureLine() {
+    return ` Figyelj, a jövőre két alak van! Egyforma szinten állnak, mégsem mindegy, melyiket mondod. Az dönt, mi volt előtte. ${FUTURE.map((row, n) => `[[b:&${n}]] {${Plain(row.en)}} ${row.say}`).join(' ')} Beszédben a {will} szóval is megértenek, ne félj tőle! De mást hallanak ki belőle, és a vizsgán ez számíthat.`;
 }
 
 export const FUTURE_MISTAKES = {

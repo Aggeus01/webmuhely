@@ -1,0 +1,20 @@
+/* Nyelvtan roviden elforditott telefonon (js/turnedboard.js): a tabla kitolti a kepernyot, mellette csak a gombok. Vissza: a telefon visszaforditasaval. */
+.gs-turn { display: none; }
+@media (max-width: 899px) and (orientation: portrait) and (pointer: coarse) { .gs-turn { display: block; margin-top: 4px; font-size: 15px; color: #59626a; } }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+    body:has(.gs-g) { overflow: hidden; } body:has(.gs-g) #help_btn { display: none !important; }
+    .gs.gs .gs-g { position: fixed; inset: 0; z-index: 1035; margin: 0; background: #2b0009; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); display: grid; gap: 0; grid-template-columns: minmax(0, calc(100vh * 1.928)) minmax(118px, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-items: start; justify-content: center; max-width: none; }
+    .gs.gs .gs-g { grid-template-columns: minmax(0, calc(100dvh * 1.928)) minmax(118px, 1fr); }
+    .gs.gs .gs-g > *, .gs.gs :is(.gs-l, .gs-r) { display: none; }
+    .gs.gs .gs-g > .gs-st { display: block; grid-area: 1 / 1 / 4 / 2; align-self: center; margin: 0; }
+    .gs-st .lp-tch { border-radius: 0; box-shadow: none; background: none; } .gs-st svg { max-height: 100vh; }
+    .gs.gs .gs-g > .gs-all { display: flex; flex-direction: column; gap: 6px; grid-area: 1 / 2; margin: 0; padding: 8px 8px 0; }
+    .gs.gs .gs-g > .gs-c { display: flex; flex-wrap: wrap; gap: 6px; grid-area: 2 / 2; margin: 0; padding: 6px 8px; }
+    .gs.gs :is(.gs-all, .gs-c) .btn { flex: 1 1 100%; min-width: 0; width: 100%; min-height: 40px; padding: 2px 6px; font-size: 14px; line-height: 1.15; }
+    .gs.gs .gs-c .st { flex: 1 1 0; width: auto; font-size: 0; } .gs-c .st i { font-size: 16px; margin: 0 !important; } .gs.gs .gs-c .gs-up { display: none; }
+    .gs.gs .gs-g > .gs-cap:has(.gs-step:not([hidden])) { display: block; grid-area: 3 / 2; margin: 0 8px; padding: 0; background: none; border: 0; } .gs.gs .gs-cap > p { display: none; }     /* csak a mondatonkenti tovabblepes gombja */
+    /* gyakorlaskor a tabla kisebb, mellette a feladat */
+    .gs.gs.practising .gs-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .gs.gs.practising .gs-g > :is(.gs-all, .gs-c) { display: none; }
+    .gs.gs.practising .gs-g > .gs-pr:not([hidden]) { display: block; grid-area: 1 / 2 / 4 / 3; align-self: stretch; max-height: 100vh; overflow-y: auto; margin: 0; border-radius: 0; }
+}

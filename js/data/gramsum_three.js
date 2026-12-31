@@ -14,11 +14,10 @@ export const THREE = {
         { place: 'after', en: 'I cooked.', hu: 'utána: akkor kezdtem', say: '{When Anna came home, I cooked.} Belépett, és csak utána kezdtem neki. Ezért sima múlt.' },
     ],
 };
-// big: a nagy tabla rajzot kap (jelek: "=", "=0", "=1", "=2"), a kicsi rovid sorokat
-export function threeLine(big) {
-    const Mark = (big_, small) => `[[b:${big ? big_ : small}]] `;
-    return `${big ? '' : '[[clr]]'}${Mark('=', 'Anna hazaért:')}Most nézzünk vissza egy kicsit, mert ezt a hármat könnyű összekeverni! Mindegyikben hazaér Anna. A kérdés mindig ugyanaz: hol tartott akkor a főzés? `
-        + THREE.rows.map((r, n) => Mark('=' + n, `*${r.en.slice(2, -1)}*, ${r.hu.split(':')[0]}`) + r.say).join(' ');
+// a tabla jelei: "=" Anna vonala, "=0", "=1", "=2" egy-egy idovonal
+export function threeLine() {
+    return `[[b:=]] Most nézzünk vissza egy kicsit, mert ezt a hármat könnyű összekeverni! Mindegyikben hazaér Anna. A kérdés mindig ugyanaz: hol tartott akkor a főzés? `
+        + THREE.rows.map((r, n) => `[[b:=${n}]] ${r.say}`).join(' ');
 }
 
 // [angol eleje, [was + -ing, had + 3. alak, sima mult] es a harom magyar mondat ugyanebben a sorrendben]

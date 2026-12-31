@@ -53,17 +53,16 @@ const SWAPS = [
     ['I have cooked dinner.', 'Megfőztem a vacsorát.', 'I have dinner cooked.', 'A {dinner} középre került, és már mással csináltatom.'],
     ['I cooked dinner.', 'Vacsorát főztem.', 'Dinner was cooked.', 'A {dinner} az elejére került, és már vele történik valami.'],
 ];
-export function placeLine(big) {
-    const Say = (en) => `{${en.replace(/\*/g, '')}}`, Board = (mark, en, clear) => (big ? `[[b:^${mark}${en}]]` : `${clear ? '[[clr]]' : ''}[[b:${en}]]`);
-    return `${big ? '[[b:^place]]' : ''}Most, hogy tudod a 12 igeidőt, mutatok valamit! A magyar ragot tesz a szó végére: a kutya, a kutyát. Ezért nálunk szabadabb a szórend. Az angol főnéven nincs ilyen rag, ezért ott a hely mondja meg, ki csinálja, és mivel történik. ${SWAPS.map(([a, hu, b, what]) => `${Board('<', a, true)} ${Say(a)} ${hu} ${Board('>', b)} ${Say(b)} ${what}`).join(' ')} A szenvedőnél a csere mellé kell még a {be} és a harmadik alak, mindjárt megmutatom, miért. De a lényeg ugyanaz: ugyanazok a szavak, csak más helyen! [[clr]]`;
+export function placeLine() {
+    const Say = (en) => `{${en.replace(/\*/g, '')}}`;
+    return `[[b:^place]]Most, hogy tudod a 12 igeidőt, mutatok valamit! A magyar ragot tesz a szó végére: a kutya, a kutyát. Ezért nálunk szabadabb a szórend. Az angol főnéven nincs ilyen rag, ezért ott a hely mondja meg, ki csinálja, és mivel történik. ${SWAPS.map(([a, hu, b, what]) => `[[b:^<${a}]] ${Say(a)} ${hu} [[b:^>${b}]] ${Say(b)} ${what}`).join(' ')} A szenvedőnél a csere mellé kell még a {be} és a harmadik alak, mindjárt megmutatom, miért. De a lényeg ugyanaz: ugyanazok a szavak, csak más helyen! [[clr]]`;
 }
 const CHAINED = /^pass-(?!given)/;   // ezeknel a lanc nyilai is felkerulnek a sor fole
-// big: a nagy tablan kulon hasabba irja, felul a be alakjaival ("^" kezdetu sorok, "<" es ">": a mondat es a parja, js/tenseboard.js)
+// a tablan felul a be alakjaival ("^" kezdetu sorok, "<" es ">": a mondat es a parja, js/tenseboard.js)
 // row: a sor mondata; ami ezen kivul angolul elhangzik, az is a tablara kerul
-export function deriveLine(key, big, row = '') {
+export function deriveLine(key, row = '') {
     const d = DERIVE[key];
     if (!d) return '';
-    const Board = (text, first) => (big ? `[[b:^${text}]]` : `${first ? '[[clr]]' : ''}[[b:${text.replace(/^[<>]/, '')}]]`);
     const [active, passive, compare] = d.pair;
-    return ` ${big ? `[[b:^be:${d.be || ''}]]${CHAINED.test(key) ? '[[b:>>]]' : ''}` : ''}${d.steps.map(([board, text], n) => `${Board(board, !n)} ${big ? withNotes(text, `${row} ${board}`, true) : text}`).join(' ')} ${Board('<' + active, true)} Ezt már ismered: {${active}} ${Board('>' + passive)} Alatta a párja: {${passive}} ${big ? withNotes(compare, `${row} ${active} ${passive}`, true) : compare}`;
+    return ` [[b:^be:${d.be || ''}]]${CHAINED.test(key) ? '[[b:>>]]' : ''}${d.steps.map(([board, text]) => `[[b:^${board}]] ${withNotes(text, `${row} ${board}`, true)}`).join(' ')} [[b:^<${active}]] Ezt már ismered: {${active}} [[b:^>${passive}]] Alatta a párja: {${passive}} ${withNotes(compare, `${row} ${active} ${passive}`, true)}`;
 }

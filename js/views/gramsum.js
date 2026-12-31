@@ -6,8 +6,9 @@ import * as store from '../store.js';
 import { say } from '../voice.js';
 import { setAiContext } from '../ai.js';
 import { FEATURES, featureOn } from '../features.js';
-import { createTeacher } from '../teacher.js';
+import { createPhoneBoard } from '../phoneboard.js';
 import { createTenseBoard } from '../tenseboard.js';
+import { fillScreen, switchingBoard, TURNED } from '../turnedboard.js';
 import { createSpeaker, aiSentence } from '../talk.js';
 import { askButton, askTeacher, plainTalk } from '../askteacher.js';
 import { stepById } from '../data/course.js';
@@ -43,7 +44,7 @@ import { unlockStep } from '../courseprogress.js';
 import { capitalize } from '../util.js';
 import { askResume, keepPlace, savedPlace } from '../resume.js';
 
-const WIDE = matchMedia('(min-width: 900px)');   // ennel szelesebb kepernyon nagy tablan magyaraz a tanar
+const WIDE = matchMedia('(min-width: 900px)');   // ennel szelesebb kepernyon a szeles tabla latszik, alatta a telefonos
 const WITH_RULES = ['ido', 'pass', 'caus', 'ha', 'kulon', 'keveres'];   // ezeken a fuleken kint van a tablan, melyik segito szo milyen alakot ker
 const tableOf = (key) => TABLES.find(t => walkOf(t).some(w => w.key === key));
 
@@ -60,7 +61,7 @@ export function viewGramsum(main, key) {
     const wordsHtml = [wordLinks.length && `Témánként: ${wordLinks.join(', ')}.`, gameLinks.length && `Játékkal: ${gameLinks.join(', ')}.`].filter(Boolean).join(' ');
     main.innerHTML = `<div class="lp-page lp-gr gs">
         <h1>Nyelvtan röviden</h1>
-        <p class="lp-gr-lead mb-0">Egyetlen mondat, egy-két csere. Koppints arra, amelyikben nem vagy biztos.</p>
+        <p class="lp-gr-lead mb-0">Egyetlen mondat, egy-két csere. Koppints arra, amelyikben nem vagy biztos.<span class="gs-turn"><i class="fa-solid fa-mobile-screen me-2" aria-hidden="true"></i>Fordítsd el a telefont, és a tábla kitölti a képernyőt.</span></p>
         <div class="gs-parts" role="group" aria-label="Csak egy részt nézek meg"></div>
         <div class="gs-pace"></div><div class="gs-lang"></div>
         <div class="gs-g"><div class="gs-st"></div><div class="gs-all"></div><div class="gs-c"></div><div class="gs-cap"><p></p><div class="gs-step"></div></div><div class="gs-pr" hidden></div><div class="gs-l"><div class="gs-said"></div><div class="gs-t" aria-live="polite"></div><div class="gs-x"></div>${admin ? '<div class="gs-rec"></div>' : ''}</div>
@@ -102,11 +103,12 @@ export function viewGramsum(main, key) {
         speaker?.stop();
         $('.gs-read').hidden = t !== TABLES[0];
         tb = t; walk = walkOf(t); i = 0; prev = null; talk = '';
-        big = WIDE.matches; parts = partsOf(t, walk);
+        big = WIDE.matches && !TURNED.matches; parts = partsOf(t, walk);
         main.querySelector('.gs').classList.toggle('big', big);
         teacher?.destroy(); stage.innerHTML = '';
-        teacher = big ? createTenseBoard(stage, { walk, parts, tenses: t.id === 'ido', timeColors: TIMED_TABS.includes(t.id), rules: WITH_RULES.includes(t.id) }) : createTeacher(stage, { title: t.board });
-        speaker = createSpeaker(teacher, walk.map(w => talkLine(w, big)), { stepId: 'sum-' + t.id, caption: Caption, english: ENGLISH });
+        const options = { walk, parts, tenses: t.id === 'ido', timeColors: TIMED_TABS.includes(t.id), rules: WITH_RULES.includes(t.id) };
+        teacher = switchingBoard(() => (WIDE.matches || TURNED.matches ? createTenseBoard : createPhoneBoard)(stage, options));
+        speaker = createSpeaker(teacher, walk.map(w => talkLine(w)), { stepId: 'sum-' + t.id, caption: Caption, english: ENGLISH });
         coach = createSpeaker(teacher, COACH_LINES, { stepId: 'sum-megallo', caption: Caption, english: ENGLISH });
         results = new Map();
     };
@@ -231,7 +233,7 @@ export function viewGramsum(main, key) {
         i = k; talk = mode;
         if (mode === 'all' || mode === 'part') Keep();
         Practice(false); Draw(); Rec();
-        teacher.show?.(i);
+        teacher.show(i);
         const t0 = Date.now();
         await speaker.play(i, i, !!mode);
         if (my !== run || !mode || !document.contains(stage)) return;
@@ -254,7 +256,7 @@ export function viewGramsum(main, key) {
     };
     // a nagy tablas nezet egy kepernyo, ott a lap teteje kell
     const ToStage = () => (big ? window.scrollTo({ top: 0, behavior: 'smooth' }) : stage.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    const Up = () => { if (!WIDE.matches) ToStage(); };
+    const Up = () => { if (!big) ToStage(); };
     // egy szakszo jelentese a bekezdese alatt nyilik ki, ujabb koppintasra eltunik; a gyakorlo sajat gombkezeloje elott fut
     const Meaning = (term) => {
         const place = term.closest('p') || term, open = place.nextElementSibling?.dataset.meaning === term.dataset.term;
@@ -291,7 +293,7 @@ export function viewGramsum(main, key) {
         else if (act === 'map') { Halt(); openTenseMap(walk, walk[i].key, (key) => { Show(key, '[data-act="map"]'); Keep(); ToStage(); }); }
         else if (act === 'ten') Ten();
         else if (act === 'part') { Halt(); Focus('[data-act="start"]'); }
-        else if (act === 'all' || act === 'one') { if (talk === act) Halt(); else { Go(i, act); if (act === 'all') Up(); } Focus(`[data-act="${act}"], [data-act="start"]`); }
+        else if (act === 'all' || act === 'one') { if (talk === act) Halt(); else { Go(i, act); Up(); } Focus(`[data-act="${act}"], [data-act="start"]`); }
         else if (act === 'prev' || act === 'next') { Go(i + (act === 'next' ? 1 : -1), talk === 'all' ? 'all' : ''); Keep(); Url(); Focus(`[data-act="${act}"]:not(:disabled)`); }
         else if (act === 'rec') { Halt(); recOn = !recOn; Rec(); Focus('[data-act="rec"]'); }
         else if (act === 'table') ToTable();
@@ -303,9 +305,16 @@ export function viewGramsum(main, key) {
     const Wait = (e) => { if (!document.querySelector('dialog.at')) [speaker, coach].forEach(s => (e.detail.open ? s.hold() : s.release())); };
     const LISTEN = { 'lp:teachlang': Switch, 'lp:wordpop': Wait };
     for (const [name, act] of Object.entries(LISTEN)) document.addEventListener(name, function Heard(e) { if (stage.isConnected) act(e); else document.removeEventListener(name, Heard); });
-    // ablakmeretezeskor a kis es a nagy tabla helyet cserel
-    const Resize = () => { if (!stage.isConnected) WIDE.removeEventListener('change', Resize); else { const k = i; Open(tb); Go(k); } };
-    WIDE.addEventListener('change', Resize);
+    // ablakmeretezeskor vagy a telefon elforditasakor a masik tabla jon, a magyarazat kozben megy tovabb
+    const Resize = () => {
+        if (!stage.isConnected) { [WIDE, TURNED].forEach(q => q.removeEventListener('change', Resize)); return; }
+        big = WIDE.matches && !TURNED.matches;
+        main.querySelector('.gs').classList.toggle('big', big);
+        fillScreen(TURNED.matches);
+        teacher.swap();
+        if (talk && !TURNED.matches) requestAnimationFrame(ToStage);     // visszaforditva is a tabla legyen elottunk
+    };
+    [WIDE, TURNED].forEach(q => q.addEventListener('change', Resize));
     // konkret cella nelkul oda nyilik, ahol legutobb tartott
     Open(tableOf(key) || TABLES.find(t => t.id === savedPlace('sum')) || TABLES[0]);
     const at = tableOf(key) ? walk.findIndex(w => w.key === key) : Kept();
