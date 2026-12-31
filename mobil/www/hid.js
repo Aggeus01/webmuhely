@@ -90,6 +90,7 @@
     // ---------- kisebb hiányok pótlása ----------
     window.print = () => A.nyomtat(document.title);
     delete Element.prototype.requestFullscreen;     // az app eleve teljes képernyős
+    Object.defineProperty(document, 'fullscreenEnabled', { value: false, configurable: true });     // elfordítva a MainActivity rejti el a telefon sávjait
     const clip = { writeText: async t => { A.masol(String(t)); } };
     try { Object.defineProperty(navigator, 'clipboard', { value: clip, configurable: true }); } catch (e) { /* marad a gyári */ }
     const katt = HTMLAnchorElement.prototype.click;

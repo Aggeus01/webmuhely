@@ -10,6 +10,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
@@ -91,6 +92,7 @@ public class MainActivity extends Activity {
         keret.addView(nyito, new FrameLayout.LayoutParams(-1, -1));
         setContentView(keret);
         savok(true);
+        teljesKepernyo(getResources().getConfiguration());
         ViewCompat.setOnApplyWindowInsetsListener(keret, (v, i) -> {
             androidx.core.graphics.Insets s = i.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             int bill = i.getInsets(WindowInsetsCompat.Type.ime()).bottom;
@@ -122,6 +124,19 @@ public class MainActivity extends Activity {
         // ha a felület valamiért nem jelez, a nyitókép akkor se maradjon ott
         fo.postDelayed(this::nyitoEl, 8000);
         if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::vissza);
+    }
+
+    @Override public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        teljesKepernyo(c);
+    }
+
+    /** Elfordított telefonon a rendszer sávjai eltűnnek, mint egy videónál; a szélről behúzva rövid időre előjönnek. */
+    private void teljesKepernyo(Configuration c) {
+        WindowInsetsControllerCompat w = WindowCompat.getInsetsController(getWindow(), keret);
+        w.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        if (c.orientation == Configuration.ORIENTATION_LANDSCAPE && c.screenHeightDp <= 500) w.hide(WindowInsetsCompat.Type.systemBars());
+        else w.show(WindowInsetsCompat.Type.systemBars());
     }
 
     /** Az értesítés melyik képernyőre visz; más app ne nyithasson meg akármit. */
