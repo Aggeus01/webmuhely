@@ -6,7 +6,6 @@ import { PLACES } from '../../js/data/travel.js';
 const f = (href, icon, nev, le) => ({ href, icon, nev, le });
 export const TEMAK = [
     { id: 'nyelvtan', name: 'Nyelvtan', sub: 'Az angol mondat egyenlet', items: [
-        f('/structure', 'fa-train-subway', 'A mondat felépítése', 'áttekintő: mi hol áll egy angol mondatban'),
         f('/summary', 'fa-table-cells', 'Nyelvtan röviden', 'a tanár a táblánál végigvezet, A1-től C1-ig'),
         f('/egyenlet', 'fa-equals', 'Az igeidők egyenlete', 'cserélj ki egy elemet, és kész az új mondat'), f('/course', 'fa-spell-check', 'Nyelvtani gyakorlók', 'feladatok és tesztek, A1-től C1-ig'),
         f('/gram', 'fa-dumbbell', 'Szabad gyakorlás', 'mindig új feladat témánként'), f('/drill', 'fa-infinity', 'Mondatgyakorló', 'szórend, kérdés, összetett mondat'),

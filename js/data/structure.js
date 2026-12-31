@@ -1,4 +1,4 @@
-// Az angol mondatok felepitese (#/structure): csak olvashato attekinto. Minden pont egy cellara visz a Nyelvtan rovidenben, ott magyaraz a tanar.
+// Az angol mondatok felepitese (#/summary, elso ful): csak olvashato attekinto. Minden pont egy cellara visz a nagy tablan, ott magyaraz a tanar.
 // Egy pont: [a cella kulcsa, felirat]. Egy kocsi: [szerep, szo, elmaradhat-e, a szerep neve, ha itt mas]. A **...** kozti resz felkover.
 export const INTRO = [
     'Az angol nyelvben a szavak sorrendje alapvetően meghatározza a mondat jelentését és hangsúlyát. A magyar nyelvvel ellentétben nem helyezhetjük el szabadon a szavakat, mert egy rossz pozíció akár a mondat értelmét és a szavak jelentését is megváltoztathatja.',

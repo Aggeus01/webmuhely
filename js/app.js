@@ -33,6 +33,7 @@ import { viewForum } from './views/forum.js';
 import { viewDrill } from './views/drill.js';
 import { viewGram } from './views/gram.js';
 import { initBack } from './back.js';
+import { viewOldStructure } from './views/structure.js';
 import { viewGramsum } from './views/gramsum.js';
 import { viewCourse } from './views/course.js';
 import { viewBasics } from './views/basics.js';
@@ -104,7 +105,7 @@ const ROUTES = [
     { re: /^\/drill(?:\/([\w-]+))?$/, view: viewDrill },
     { re: /^\/gram(?:\/([\w-]+))?$/, view: viewGram },
     { re: /^\/summary(?:\/([\w-]+))?$/, view: viewGramsum },
-    { re: /^\/structure$/, view: async (main) => (await import('./views/structure.js')).viewStructure(main) },
+    { re: /^\/structure$/, view: viewOldStructure },
     { re: /^\/course\/basics$/, view: viewBasics },
     { re: /^\/course(?:\/([\w-]+))?$/, view: viewCourse },
     { re: /^\/speak(?:\/([\w-]+))?$/, view: viewSpeak },
@@ -220,7 +221,7 @@ async function DrawNav() {
 }
 
 // halvany londoni hatter belepve: nyelvtannal, vizsganal, beszednel es irasnal a metroalagut, mashol az utca; a rajz: css/londinium.css
-const METRO = /^\/(method|summary|structure|gram|drill|verbs|hm|mistakes|errors|mirror|exam|mock|sim|solo|oral|essay|predict|stress|practice|bank|listening|speak|pron|journal|letterkit|learn|m\/|topic\/(grammar|skills|exam))/;
+const METRO = /^\/(method|summary|gram|drill|verbs|hm|mistakes|errors|mirror|exam|mock|sim|solo|oral|essay|predict|stress|practice|bank|listening|speak|pron|journal|letterkit|learn|m\/|topic\/(grammar|skills|exam))/;
 function Backdrop(user, path) {
     if (user) document.body.dataset.bg = METRO.test(path) ? 'metro' : 'utca'; else delete document.body.dataset.bg;
 }
