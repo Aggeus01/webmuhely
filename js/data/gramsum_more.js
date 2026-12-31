@@ -1,8 +1,10 @@
 // Tovabbi mondatok a megallok feladataihoz, hogy ne ugyanaz jojjon vissza: [magyar, jo angol, rossz angol].
 // A rossz mondat hibaja mindig az, amirol a cella magyarazata szol (gramsum_wrong.js); ha masik cellaebol valo, a hiba neve is ott all. A 12 igeido mondatait az egyenlet motorja adja.
 import { START_MORE } from './gramsum_start.js';
+import { STRUCTURE_MORE } from './gramsum_structure.js';
 
 export const MORE = {
+    ...STRUCTURE_MORE,
     ...START_MORE,
     'pass-pres': [['Itt jegyeket árulnak.', 'Tickets are sold here.', 'Tickets sell here.'], ['Ezt a sajtot Olaszországban készítik.', 'This cheese is made in Italy.', 'This cheese makes in Italy.'], ['A szobákat minden nap takarítják.', 'The rooms are cleaned every day.', 'The rooms clean every day.']],
     'pass-past': [['Ezt a képet 1950-ben festették.', 'This picture was painted in 1950.', 'This picture painted in 1950.'], ['Tegnap ellopták a táskámat.', 'My bag was stolen yesterday.', 'My bag stolen yesterday.'], ['Megtalálták a kulcsomat.', 'My key was found.', 'My key found.']],

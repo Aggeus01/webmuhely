@@ -1,6 +1,8 @@
 // Ahol egy szo helyet cserel, ott a tablan is latszodjon: felul a kiindulo mondat, alatta a kesz, es a *jelolt* szo atuszik a helyere.
 // Ha felul nincs jelolt szo, akkor nincs mit atvinni: az also sorban uj szo jelenik meg. Egy lepes: [mibol, mi lesz, amit mond]
 export const MOVES = {
+    alwhat: [['The dog bit *the man.*', '*The man* bit the dog.', 'Először a kutya harapta meg a férfit. Aztán helyet cseréltek, és máris a férfi harapta meg a kutyát.']],
+    stpass: [['We cook *dinner.*', '*Dinner* is cooked.', 'A vacsora eddig tárgy volt. Most előreugrott, és alany lett belőle.']],
     alfront: [['I wake up at six *every day.*', '*Every day* I wake up at six.', 'Előreugrott az idő, a többi szó a helyén maradt.']],
     albook: [['I *book* a room.', 'I read a *book.*', 'Ugyanaz a szó, más helyen. Itt már könyv: könyvet olvasok.']],
     wordo: [['The dog bit *the man.*', '*The man* bit the dog.', 'Először a kutya harapta meg a férfit. Aztán helyet cseréltek, és máris a férfi harapta meg a kutyát.']],

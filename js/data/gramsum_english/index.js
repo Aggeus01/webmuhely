@@ -3,7 +3,7 @@
 // Hogyan: egyszeru szavakkal, de szep, teljes mondatokkal; ugyanazt mondja el, mint a magyar, nem kevesebbet. Ami csak egy angol pelda magyar forditasa, ott '' all: angolul kimarad.
 // Ha a magyar szoveg valtozik, a parjat is at kell irni (a teszt szol: tests/angol-magyarazat.test.mjs), utana a hang: python tools/lecke-hang.py en-sum-<ful>
 const PARTS = {
-    alap: () => import('./start.js'), ido: () => import('./tenses.js'), pass: () => import('./passive.js'), caus: () => import('./causative.js'), ha: () => import('./conditionals.js'),
+    szerk: () => import('./structure.js'), alap: () => import('./start.js'), ido: () => import('./tenses.js'), pass: () => import('./passive.js'), caus: () => import('./causative.js'), ha: () => import('./conditionals.js'),
     kulon: () => import('./special.js'),
     par: () => import('./pairs.js'), mondat: () => import('./builders.js'), b2: () => import('./b2.js'), c1: () => import('./c1.js'), keveres: () => import('./mix.js'),
     megallo: () => import('./stops.js'),    // amit a tanar a gyakorlasnal mond

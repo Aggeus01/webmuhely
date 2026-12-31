@@ -22,7 +22,7 @@ export const FEATURES = [
     { id: 'blocks', label: 'Háztömb', icon: 'fa-city', href: '#/blocks', paths: ['/blocks'], desc: 'kockarakós játék: tölts ki sorokat, és tanulj szavakat, mondatokat' },
     { id: 'glossary', label: 'Szószedet', icon: 'fa-book', href: '#/glossary', paths: ['/glossary'], desc: 'a saját szavaid, magyaros kiejtéssel' },
     { id: 'review', label: 'Ismétlés', icon: 'fa-repeat', href: '#/review', paths: ['/review'], badge: 'due', desc: 'ami ma esedékes, hogy ne felejtsd el' },
-    { id: 'gramsum', label: 'Nyelvtan röviden', icon: 'fa-table-cells', href: '#/summary', paths: ['/summary'], desc: 'előbb a mondat felépítése, aztán a tanár a táblánál végigvezet, A1-től C1-ig' },
+    { id: 'gramsum', label: 'Nyelvtan röviden', icon: 'fa-table-cells', href: '#/summary', paths: ['/summary'], desc: 'a tanár a táblánál végigvezet: a mondat felépítésétől a C1-ig' },
     { id: 'course', label: 'Nyelvtani gyakorlók', icon: 'fa-spell-check', href: '#/course', paths: ['/course'], desc: 'feladatok és tesztek sorban, A1-től C1-ig' },
     { id: 'gram', label: 'Nyelvtan: szabad gyakorlás', short: 'Szabad gyakorlás témánként', icon: 'fa-dumbbell', href: '#/gram', paths: ['/gram'], desc: 'bármelyik igeidő, feltételes, műveltetés: mindig új feladat' },
     { id: 'drill', label: 'Mondatgyakorló', icon: 'fa-infinity', href: '#/drill', paths: ['/drill'], desc: 'végtelen mondatgyakorló: szórend, kérdés, összetett mondat' },
