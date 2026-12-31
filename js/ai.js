@@ -10,6 +10,19 @@ import { examsOpen, examHelp, gameOn } from './fairplay.js';
 import { initHelp, placeHelp } from './help.js';
 
 let history = [];
+// a beszelgetes az oldal ujratoltese utan is megmarad, ezen a lapon es ugyanannak a felhasznalonak
+const CHAT_KEY = 'lp_ai_chat';
+let chatOpened = false;
+function RestoreChat() {
+    if (chatOpened) return;
+    chatOpened = true;
+    try { const kept = JSON.parse(sessionStorage.getItem(CHAT_KEY)); if (!history.length && kept?.uid && kept.uid === store.currentUser()?.id) history = kept.list; } catch (e) { /* nincs mentes */ }
+}
+window.addEventListener('pagehide', () => {
+    if (!chatOpened) return;
+    const list = history.filter(m => !m.pending && !m.ask);
+    try { sessionStorage.setItem(CHAT_KEY, JSON.stringify({ uid: store.currentUser()?.id, list })); } catch (e) { /* tele a tarhely */ }
+});
 let pageContext = { title: 'Kezdőlap', text: '' };
 let pageName = 'Kezdőlap';
 
@@ -93,6 +106,7 @@ export const currentPageName = () => pageName;
 function Panel() { return document.getElementById('ai_panel'); }
 
 function Draw() {
+    RestoreChat();
     const p = Panel();
     p.innerHTML = `
         <div class="ai-head"><i class="fa-solid fa-robot"></i><span class="t">AI segítő</span>

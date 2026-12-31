@@ -73,6 +73,7 @@ import { viewCup } from './views/cup.js';
 import { initCup } from './cup.js';
 import { idleAtStart, initIdle } from './idle.js';
 import { watchNewVersion } from './newversion.js';
+import { initDrafts } from './unsaved.js';
 import { initBan } from './ban.js';
 
 const ROUTES = [
@@ -283,6 +284,7 @@ async function Start() {
         if (n === 'confirmed') { toast('Sikeres megerősítés, üdv a Londiniumban!', 4000); if (location.hash === '#/' || !location.hash) location.hash = '#/start'; }
     }
     initBack();
+    initDrafts(() => store.currentUser()?.id);
     window.addEventListener('hashchange', Route);
     document.addEventListener('lp:glossary-changed', DrawNav);
     document.addEventListener('lp:auth-changed', Route);
