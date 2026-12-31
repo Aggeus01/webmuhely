@@ -50,7 +50,7 @@
 .lp-talk-think { display: inline-block; background: #e7f1ff; color: #1d4ed8; border-radius: 10px; padding: 0 8px; font-size: .85em; }
 
 /* rajzolt tanar tablaval */
-.lp-tch { border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.12); background: #f4efe6; }
+.lp-tch { border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.12); background: #fff; }
 .lp-tch-svg { display: block; width: 100%; height: auto; }
 
 /* sajat hang felvevo */
@@ -196,7 +196,7 @@
     .gs-l, .gs-r { display: contents; }
     .gs-all { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } .gs-all .btn:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
     .gs-parts { flex-wrap: nowrap; overflow-x: auto; } .gs-parts span { flex: none; }
-    .gs-st { order: 1; } .gs-all { order: 2; } .gs-pr { order: 2; margin-top: 10px; } .gs-now { order: 2; margin-top: 10px; border-radius: 10px; padding-top: 12px; } .gs-t { order: 3; } .gs-x { order: 3; } .gs-c, .gs-rec { order: 4; }
+    .gs-st { order: 1; } .gs-all { order: 2; } .gs-pr { order: 2; margin-top: 10px; } .gs-now { order: 2; margin-top: 10px; border-radius: 10px; padding-top: 12px; } .gs-t { order: 3; } .gs-x { order: 3; } .gs-c { order: 2; } .gs-rec { order: 4; }
     .gs-tb { order: 5; margin-top: 22px; border-top: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 66px; }
     .gs-now .eq-b b { font-size: 18px; padding: 0 9px; line-height: 38px; } .gs-now .eq-line > i { line-height: 40px; }
     .gs-c .gs-up { display: inline-flex; } .gs-tabs { grid-template-columns: 1fr 1fr; }
@@ -349,7 +349,7 @@ body.lp-ls-open { overflow: hidden; }
 .gs-said:not(:empty) { margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; } .gs-said p { margin: 0 0 8px; } .gs.practising .gs-said { display: none; }
 .gs-said .w { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; } .gs-said .w button { min-height: 44px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); } .gs-said .w button:hover { border-color: var(--ink-2); }
 .gs-said summary { font-weight: 600; min-height: 44px; display: list-item; align-content: center; } .gs-said p b { color: var(--red-dark); } .gs-said details p[lang] { font-size: 17px; line-height: 1.6; } .gs-said > p:first-child b { color: inherit; }
-@media (max-width: 899px) { .gs.en .gs-cap { order: 1; margin: 8px 0 0; font-size: 18px; min-height: 76px; } .gs-said { order: 3; } }
+@media (max-width: 899px) { .gs .gs-cap { display: block; order: 1; margin: 8px 0 0; font-size: 18px; min-height: 64px; } .gs.en .gs-cap { min-height: 76px; } .gs-said { order: 3; } }
 @media (min-width: 1500px) { .gs.big.en:not(.practising) .gs-said { grid-column: 2; grid-row: 6; } .gs.big.en:not(.practising) .gs-rec { grid-row: 7; } }
 /* a tanar tempoja: a beallitas a tabla folott, a ket gomb a mondat alatt */
 .gs-cap > p { margin: 0; } .gs-cap:has(.gs-step:not([hidden])) { display: block; } .gs.practising .gs-pace { display: none; }

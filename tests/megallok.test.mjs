@@ -128,18 +128,11 @@ test('hiba után látszik, melyik szó volt rossz helyen', async () => {
     assert.deepEqual(diffWords('She will has it.', 'She will have it.').map(Off), [['has'], ['have']]);
 });
 
-test('amit a tanár angolul kimond, a nagy táblán is megjelenik, a hang szövege közben nem változik', async () => {
+test('amit a tanár angolul kimond, a táblán is megjelenik', async () => {
     const { withNotes } = await import('../js/data/gramsum_notes.js');
-    const { Plain, Parse, segKey } = await import('../js/talkparse.js');
     assert.equal(withNotes('Csere: {am} helyett {was}. Aztán {I go home.}'), 'Csere: [[b:@/am]]{am} helyett [[b:@→was]]{was}. Aztán [[b:@/I go home.]]{I go home.}');
     assert.equal(withNotes('Itt a {was}.', 'I was cooking.'), 'Itt a {was}.');
     assert.equal(withNotes('Csere: {go} helyett {went}.', 'go → *went*'), 'Csere: {go} helyett {went}.');     // ne alljon ott ketszer
-    for (const tb of TABLES) for (const w of walkOf(tb)) {
-        const Keys = (big) => Parse([talkLine(w, big)]).map(segKey).join();
-        if (tb.id === 'ido') continue;
-        assert.equal(Plain(talkLine(w, true)).replace(/\s+/g, ' ').trim(), Plain(talkLine(w)).replace(/\s+/g, ' ').trim(), w.key);
-        assert.equal(Keys(true), Keys(false), w.key);
-    }
 });
 
 test('a szavakra csak néhány résznél emlékeztet, mindig más mondattal', async () => {
@@ -159,16 +152,17 @@ test('a szavak szintje a diák szintje, és a célja is, ha az magasabb', async 
     assert.deepEqual(wordLevels({ level: 'B2', goal: { plans: true, level: 'B2' } }), ['B2']);
 });
 
+const Said = (entry) => talkLine(entry).replace(/\[\[b:[^\]]*\]\]/g, '');     // a tanar szovege a tabla jelei nelkul
 test('a figyelmeztetés létező cellához tartozik, és a tanár is kimondja', async () => {
     const { CARE_KEYS, careOf } = await import('../js/data/gramsum_care.js');
     const cells = TABLES.flatMap(walkOf);
-    for (const key of CARE_KEYS) { const entry = cells.find(w => w.key === key); assert.ok(entry, key); assert.ok(talkLine(entry).includes(careOf(key).text), key); }
+    for (const key of CARE_KEYS) { const entry = cells.find(w => w.key === key); assert.ok(entry, key); assert.ok(Said(entry).includes(careOf(key).text), key); }
 });
 
 test('az alapszabály létező cellához tartozik, és a tanár is kimondja', async () => {
     const { BASIC_KEYS, basicsOf } = await import('../js/data/gramsum_basics.js');
     const cells = TABLES.flatMap(walkOf);
-    for (const key of BASIC_KEYS) { const entry = cells.find(w => w.key === key); assert.ok(entry, key); for (const { text } of basicsOf(key)) assert.ok(talkLine(entry).includes(text), key); }
+    for (const key of BASIC_KEYS) { const entry = cells.find(w => w.key === key); assert.ok(entry, key); for (const { text } of basicsOf(key)) assert.ok(Said(entry).includes(text), key); }
 });
 
 test('a szakszavak koppinthatók, és a link létező cellára visz', async () => {

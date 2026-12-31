@@ -74,9 +74,6 @@ const CSERE = {
         ['href="adatvedelem.html"', `href="${WEB}adatvedelem.html"`],
         [/\s*<p class="small text-muted mt-3 mb-0"><i class="fa-solid fa-mobile-screen[^\n]*<\/p>/, ''],
     ],
-    // elfordított telefonon is a nagy tábla látszik (elrendezése: bor.css)
-    'js/views/gramsum.js': [["matchMedia('(min-width: 900px)')", "matchMedia('(min-width: 900px), (orientation: landscape) and (max-height: 500px)')"],
-        ['Koppints arra, amelyikben nem vagy biztos.</p>', 'Koppints arra, amelyikben nem vagy biztos.<span class="fordit"><i class="fa-solid fa-mobile-screen me-2" aria-hidden="true"></i>Fordítsd el a telefont, és nagy táblán látod.</span></p>']],
     'js/talk.js': [['/${k}.mp3`', '/${k}.ogg`']],
     'js/teacher.js': [["    l.href = 'lib/caveat.css';", "    l.href = 'data:text/css,';"]],
     'js/views/method.js': [['audio.src = METHOD_TIME.file;', 'audio.src = window.lpModszerHang || METHOD_TIME.file;'],
@@ -91,7 +88,7 @@ const SZOVEG = [
     [/Ez a böngésző nem támogatja a beszédfelismerést \(Chrome vagy Android ajánlott\)\./g, 'Ezen a telefonon nincs beszédfelismerés.'],
     [/Ez a böngésző nem ismeri fel a beszédet \(Chrome vagy Android ajánlott\)\./g, 'Ezen a telefonon nincs beszédfelismerés.'],
 ];
-const STILUS = ['app', 'exam', 'teacher', 'home', 'reels', 'library', 'grammar', 'structure', 'letterkit', 'askteacher', 'words', 'plus', 'escape', 'travel', 'quick', 'examfit', 'blocks', 'method', 'forum', 'admin'];
+const STILUS = ['app', 'exam', 'teacher', 'home', 'reels', 'library', 'grammar', 'structure', 'turnedboard', 'letterkit', 'askteacher', 'words', 'plus', 'escape', 'travel', 'quick', 'examfit', 'blocks', 'method', 'forum', 'admin'];
 const hibak = [], hasznalt = new Set();
 const cserelo = {
     name: 'csere',

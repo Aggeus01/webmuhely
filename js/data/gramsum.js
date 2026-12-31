@@ -32,7 +32,7 @@ import { B2_GROUPS, C1_GROUPS } from './gramsum_c1.js';
 import { PASSIVE_GROUPS, CAUSATIVE_GROUPS } from './gramsum_voice.js';
 import { MIX_GROUPS } from './gramsum_mix.js';
 
-const Groups = (id, label, level, groups) => ({ id, label, level, board: label, list: groups.flatMap(g => g.rows), groups });
+const Groups = (id, label, level, groups) => ({ id, label, level, list: groups.flatMap(g => g.rows), groups });
 
 const TENSE = {
     simple: {
@@ -182,21 +182,21 @@ const OTHER = {
 const If = (verb, cap, end, hu, tl) => Own([['Q', 'If I', 'ha én'], ['A', verb, cap, 1], ['D', 'early,', 'korán'], ['W', 'I', 'ki'], ...end], hu, tl);
 const COND = [
     { id: 'if1', t: 'will', label: '1-es típus', sub: 'előttem', cell: { ...If('finish', 'sima jelen', [['F', 'will', 'jövő', 1], ['V', 'cook', 'alapalak']], 'Ha korán végzek, főzök.', Act('simple', 'will')),
-        board: 'If I *finish*, I *will* cook', name: ['1-es típus: tényleg megtörténhet', 'First Conditional'], lesson: 'cond1', gram: 'c1', swap: 'Az {if} után sima jelen idő áll: {finish}. A {will} csak a mondat másik felébe kerül.',
+        name: ['1-es típus: tényleg megtörténhet', 'First Conditional'], lesson: 'cond1', gram: 'c1', swap: 'Az {if} után sima jelen idő áll: {finish}. A {will} csak a mondat másik felébe kerül.',
         ask: 'Tényleg megtörténhet?',
         yes: ['If it rains, I’ll stay at home.', 'Ha esik, otthon maradok.'],
         no: ['if2', 'nem, csak elképzelem', 'If it rained, I’d stay at home.', 'Ha esne, otthon maradnék.'],
         why: 'Magyarul is jelen időt mondok: ha esik. Az {if} már megmondja, hogy ez még csak lehetőség, ezért mögé nem kell {will}.',
         test: ['Ha ráérek, felhívlak.', 'If I have time, I’ll call you.', 'If I will have time, I’ll call you.'] } },
     { id: 'if2', t: 'pres', label: '2-es típus', sub: 'nálam', cell: { ...If('finished', 'múlt idejű alak', [['F', 'would', '-na, -ne', 1], ['V', 'cook', 'alapalak']], 'Ha korán végeznék, főznék.', Act('simple', 'would')),
-        board: 'If I *finished*, I *would* cook', name: ['2-es típus: csak elképzelem', 'Second Conditional'], lesson: 'cond1', gram: 'c2', swap: 'Két dolgot cserélek: {finish} helyett {finished}, és {will} helyett {would}.',
+        name: ['2-es típus: csak elképzelem', 'Second Conditional'], lesson: 'cond1', gram: 'c2', swap: 'Két dolgot cserélek: {finish} helyett {finished}, és {will} helyett {would}.',
         ask: 'Csak elképzelem, most nincs így?',
         yes: ['If I had more money, I would travel.', 'Ha több pénzem lenne, utaznék.'],
         no: ['if1', 'nem, ez tényleg meglehet', 'If I get the job, I’ll travel.', 'Ha megkapom az állást, utazni fogok.'],
         why: 'Az alak múlt idejű, de a mostani helyzetről beszélek. Nem az időben lépek hátra, hanem a valóságtól. Magyarul ez a -na, -ne: utaznék.',
         test: ['Ha gazdag lennék, vennék egy hajót.', 'If I were rich, I would buy a boat.', 'If I am rich, I will buy a boat.'] } },
     { id: 'if3', t: 'past', label: '3-as típus', sub: 'mögöttem', cell: { ...If('had finished', 'had + 3. alak', [['F', 'would', 'volna', 1], ['H', 'have', 'megvan', 1], ['V', 'cooked', '3. alak', 1]], 'Ha korán végeztem volna, főztem volna.', Act('perf', 'would')),
-        board: 'If I *had finished*, I *would have cooked*', name: ['3-as típus: ezen már nem változtatok', 'Third Conditional'], lesson: 'cond2', gram: 'c3', swap: 'Mindkét fél egy lépéssel hátrébb kerül: {had finished}, és {would have cooked}.',
+        name: ['3-as típus: ezen már nem változtatok', 'Third Conditional'], lesson: 'cond2', gram: 'c3', swap: 'Mindkét fél egy lépéssel hátrébb kerül: {had finished}, és {would have cooked}.',
         ask: 'Elmúlt, és már nem lehet rajta változtatni?',
         yes: ['If I had left earlier, I would have caught the train.', 'Ha korábban indultam volna, elértem volna a vonatot.'],
         no: ['if2', 'nem, a mostani helyzetet képzelem másképp', 'If I left now, I would catch the train.', 'Ha most indulnék, elérném a vonatot.'],
@@ -210,11 +210,11 @@ const TENSES = ['simple', 'cont', 'perf', 'pc'].map(a => Row(a, TITLE[a], TENSE[
 export const TABLES = [
     Groups('szerk', 'A mondat felépítése', 'itt kezdd', STRUCTURE_GROUPS),
     Groups('alap', 'Alapok', 'A1', START_GROUPS),
-    { id: 'ido', label: '12 igeidő', level: 'A1–B2', board: 'Csak kicserélek', walk: ['simple', 'cont', 'perf', 'pc'], partNames: ['Sima ige', 'Éppen folyik', 'Kész van', 'Egy ideje tart'], rows: TENSES },
+    { id: 'ido', label: '12 igeidő', level: 'A1–B2', walk: ['simple', 'cont', 'perf', 'pc'], partNames: ['Sima ige', 'Éppen folyik', 'Kész van', 'Egy ideje tart'], rows: TENSES },
     Groups('pass', 'Szenvedő', 'B1–B2', PASSIVE_GROUPS),
     Groups('caus', 'Műveltetés', 'B2', CAUSATIVE_GROUPS),
-    { id: 'ha', label: 'Ha… (if)', level: 'B1–B2', board: 'Ha…', list: COND },
-    { id: 'kulon', label: 'Külön esetek', level: 'A2–B1', board: 'Ezekre figyelek', walk: ['going', 'irr', 'state', 'can', 'must'],
+    { id: 'ha', label: 'Ha… (if)', level: 'B1–B2', list: COND },
+    { id: 'kulon', label: 'Külön esetek', level: 'A2–B1', walk: ['going', 'irr', 'state', 'can', 'must'],
         partNames: ['going to', 'Rendhagyó igék', 'Nincs -ing', 'Tudok', 'Kell'],
         rows: [['going', 'going to'], ['irr', 'rendhagyó ige'], ['state', 'nincs -ing'], ['can', 'tudok'], ['must', 'kell']].map(([id, label]) => Row(id, label, OTHER[id], c => c)) },
     Groups('par', 'Melyiket mondjam?', 'A2–B1', pairGroups(OTHER.going.will)),
@@ -223,30 +223,26 @@ export const TABLES = [
     Groups('c1', 'C1 szint', 'C1', C1_GROUPS),
     Groups('keveres', 'Keverés', 'a végén', MIX_GROUPS),
 ];
-const Entry = (tb, key, first) => { const [row, t] = key.split('-'); return { key, t, first, cell: tb.rows.find(r => r.id === row).cells[t] }; };
-// a tanar utja egy tablan: { key, t, first, cell }
+const Entry = (tb, key) => { const [row, t] = key.split('-'); return { key, t, cell: tb.rows.find(r => r.id === row).cells[t] }; };
+// a tanar utja egy tablan: { key, t, cell }
 export function walkOf(tb) {
-    if (tb.list) return tb.list.map((r, i) => ({ key: r.id, t: r.t, first: !i || !!tb.groups, cell: r.cell }));
-    return tb.walk.flatMap(r => ['pres', 'past', 'will'].map((t, i) => Entry(tb, `${r}-${t}`, i === 0 || tb.id === 'ido')));
+    if (tb.list) return tb.list.map(r => ({ key: r.id, t: r.t, cell: r.cell }));
+    return tb.walk.flatMap(r => ['pres', 'past', 'will'].map(t => Entry(tb, `${r}-${t}`)));
 }
 export const sentence = (c) => c.parts.map(p => p.x).join(' ').replace(/ ’/g, '’').replace(/([^.?!])$/, '$1.');
 
-const BoardText = (c) => c.board || c.parts.filter(p => p.col !== 'R' || c.tl?.voice === 'caus' || c.to) // a targy csak ott kell, ahol az ige ele kerul
-    .map(p => (p.on ? `*${p.x}*` : p.x)).join(' ').replace(/\* \*/g, ' ').replace(/ \*’/g, '*’');
 // a tanar sora: elobb mit cserelek, aztan a dontő kerdes ket aggal es a miert; ugyanaz, ami a lapon is olvashato.
-// big: a nagy tabla (js/tenseboard.js) maga tudja a mondatokat, oda csak jelek mennek: "#" a sor, "?" a kerdes, "+" es "-" a ket ag, "!" az angol nev, "~" az idohatarozok, "^" a szenvedo levezetese, ">>" a lanc: melyik szo milyen alakot ker
-export function talkLine(entry, big = false) {
-    const { cell: c, first } = entry, name = englishName(entry), warn = careOf(entry.key);
-    const naming = name ? ` [[b:${big ? '!' + name : `*${name}*`}]] Angolul így hívják: {${name}.}` : '';
-    const sign = SIGNS[entry.key], signs = sign ? ` [[b:${big ? `~${sign.title ? sign.title + '|' : ''}` : ''}${sign.words.join(', ')}]] ${signLine(sign)}` : '';
-    const [row, t] = c.no[0].split('-'), other = c.use && (row === 'going' ? OTHER.going.pres : FromEq(Act(row, t)));   // a 12 igeidonel a kis tablara a masik alak is felkerul
-    const board = big ? '[[b:#]]' : `${first || warn ? '[[clr]]' : ''}${c.from ? `[[b:${c.from}]]` : ''}[[b:${BoardText(c)}]]`;
-    const note = c.irregular || c.form, aside = note ? ` [[b:${big && note.chain ? '>>' : note.board}]] ${big ? withNotes(note.text, `${sentence(c)} ${note.board}`) : note.text}` : '', use = c.use ? ` {${sentence(c)}} ${c.hu}${aside} ${c.use}` : '';
-    const Aside = ({ board, text }) => ` [[clr]][[b:${board}]] ${big ? withNotes(text, board, true) : text}`, basics = basicsOf(entry.key).map(Aside).join('');
-    const care = warn ? Aside(warn) : '', Mark = (big_, small) => (big ? `[[b:${big_}]]` : small);
-    // a nagy tablan minden kimondott angol pelda is megjelenik; a szabaly utani resz tiszta helyre ir
-    const rowText = sentence(c), Notes = (text, clean = '') => { const noted = big ? withNotes(text, rowText) : text; return noted === text ? text : clean + noted; };
-    return `${entry.key === 'pass-pres' ? placeLine(big) : ''}${board}${big && entry.key === 'sincef' ? drawSpan(c.swap) : Notes(c.swap)}${movesLine(entry.key, big)}${use}${entry.key === 'simple-will' ? futureLine(big) : ''}${deriveLine(entry.key, big, rowText)} ${Mark('?', other ? `[[b:${BoardText(other)}]]` : '')}${c.ask} ${Mark('+', '')}Ha igen: {${c.yes[0]}} ${c.yes[1]} ${Mark('-', '')}Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${Notes(c.why, '[[b:@]] ')}${basics}${care}${naming}${Notes(signs, ' [[b:@]]')}${entry.key === 'pc-pres' ? ` ${big ? '[[b:@]] ' : '[[clr]][[b:for + mennyi ideje]][[b:since + mikortól]] '}${big ? drawSpan(SPAN) : SPAN} ${Notes(SPAN_CARE, '[[b:@]] ')}` : ''}${c.three ? ' ' + threeLine(big) : ''}`;
+// A tabla (js/tenseboard.js, telefonon js/phoneboard.js) maga tudja a mondatokat, oda csak jelek mennek: "#" a sor, "?" a kerdes, "+" es "-" a ket ag, "!" az angol nev, "~" az idohatarozok, "^" a szenvedo levezetese, ">>" a lanc: melyik szo milyen alakot ker
+export function talkLine(entry) {
+    const { key, cell: c } = entry, name = englishName(entry), warn = careOf(key), sign = SIGNS[key], rowText = sentence(c);
+    const naming = name ? ` [[b:!${name}]] Angolul így hívják: {${name}.}` : '';
+    const signs = sign ? ` [[b:~${sign.title ? sign.title + '|' : ''}${sign.words.join(', ')}]] ${signLine(sign)}` : '';
+    const note = c.irregular || c.form, aside = note ? ` [[b:${note.chain ? '>>' : note.board}]] ${withNotes(note.text, `${rowText} ${note.board}`)}` : '', use = c.use ? ` {${rowText}} ${c.hu}${aside} ${c.use}` : '';
+    const Aside = ({ board, text }) => ` [[clr]][[b:${board}]] ${withNotes(text, board, true)}`, basics = basicsOf(key).map(Aside).join(''), care = warn ? Aside(warn) : '';
+    // minden kimondott angol pelda a tablan is megjelenik; a szabaly utani resz tiszta helyre ir
+    const Notes = (text, clean = '') => { const noted = withNotes(text, rowText); return noted === text ? text : clean + noted; };
+    const swap = key === 'sincef' ? drawSpan(c.swap) : Notes(c.swap), span = key === 'pc-pres' ? ` [[b:@]] ${drawSpan(SPAN)} ${Notes(SPAN_CARE, '[[b:@]] ')}` : '';
+    return `${key === 'pass-pres' ? placeLine() : ''}[[b:#]]${swap}${movesLine(key)}${use}${key === 'simple-will' ? futureLine() : ''}${deriveLine(key, rowText)} [[b:?]]${c.ask} [[b:+]]Ha igen: {${c.yes[0]}} ${c.yes[1]} [[b:-]]Ha ${c.no[1]}: {${c.no[2]}} ${c.no[3]} ${Notes(c.why, '[[b:@]] ')}${basics}${care}${naming}${Notes(signs, ' [[b:@]]')}${span}${c.three ? ' ' + threeLine() : ''}`;
 }
 
 // egy gyakorlohoz elobb a reszletesebb fulek cellait keressuk, az elso ketto csak akkor jon, ha mashol nincs rola szo

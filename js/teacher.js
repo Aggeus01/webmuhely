@@ -22,7 +22,7 @@ function LoadFont() {
 function Tspans(text) {
     const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     return text.split(/(\*[^*]+\*)/).map(p => p.startsWith('*') && p.endsWith('*') && p.length > 2
-        ? `<tspan fill="#ffb0a3">${esc(p.slice(1, -1))}</tspan>` : esc(p)).join('');
+        ? `<tspan fill="#b3122f">${esc(p.slice(1, -1))}</tspan>` : esc(p)).join('');
 }
 
 // Lapos, rajzfilmes tanar: kulon reszekbol all (fej, arc, szaj, karok, kezek, labak), igy minden resze kulon mozog.
@@ -38,7 +38,7 @@ const HANDS = `
   <g class="h-point"><rect x="-0.4" y="6" width="3.4" height="12.5" rx="1.7" fill="${SKIN}"/>
     <path d="M-4.4 0 L4.4 0 C5.6 3 5.6 7.5 3.6 9.2 C1.5 10.4 -1.5 10.4 -3.6 9.2 C-5.6 7.5 -5.6 3 -4.4 0 Z" fill="${SKIN}"/>
     <path d="M-3.2 6.5 Q-1.8 8 -0.6 6.8" stroke="${SKIN2}" stroke-width=".8" fill="none"/></g>
-  <g class="h-chalk"><rect x="-1.7" y="5" width="3.4" height="11" rx="1" fill="#fbf8f0"/>
+  <g class="h-chalk"><rect x="-1.7" y="5" width="3.4" height="11" rx="1" fill="#b3122f"/>
     <path d="M-4.4 0 L4.4 0 C5.6 3 5.6 7.5 3.6 9.2 C1.5 10.4 -1.5 10.4 -3.6 9.2 C-5.6 7.5 -5.6 3 -4.4 0 Z" fill="${SKIN}"/>
     <path d="M-3 6.4 L3 6.4" stroke="${SKIN2}" stroke-width=".8"/></g>
   <g class="h-fist"><path d="M-4.4 0 L4.4 0 C5.6 3 5.6 7.5 3.6 9.2 C1.5 10.4 -1.5 10.4 -3.6 9.2 C-5.6 7.5 -5.6 3 -4.4 0 Z" fill="${SKIN}"/>
@@ -65,18 +65,16 @@ function Eye(id, cx) {
 function Scene(id, stage) {
     const room = stage ? `${stage.back}<g class="lp-tch-ext"></g>` : `
       <rect width="${W}" height="${H}" fill="url(#${id}wall)"/>
-      <rect y="262" width="${W}" height="38" fill="#c9a77c"/><rect y="262" width="${W}" height="3" fill="#b08d62"/>
-      <rect x="${BOARD.x - 7}" y="${BOARD.y - 7}" width="${BOARD.w + 14}" height="${BOARD.h + 14}" rx="4" fill="#8a6a45"/>
-      <rect x="${BOARD.x}" y="${BOARD.y}" width="${BOARD.w}" height="${BOARD.h}" fill="url(#${id}brd)"/>
-      <rect x="${BOARD.x + 30}" y="${BOARD.y + BOARD.h + 4}" width="60" height="5" rx="2" fill="#efe9dd"/>`;
+      <rect y="262" width="${W}" height="38" fill="#8a0c26"/><rect y="262" width="${W}" height="3" fill="#610313"/>
+      <rect x="${BOARD.x - 7}" y="${BOARD.y - 7}" width="${BOARD.w + 14}" height="${BOARD.h + 14}" rx="4" fill="#610313"/>
+      <rect x="${BOARD.x}" y="${BOARD.y}" width="${BOARD.w}" height="${BOARD.h}" fill="#fff"/>`;
     return `<svg viewBox="0 0 ${stage ? stage.W : W} ${stage ? stage.H : H}" class="lp-tch-svg" aria-hidden="true">
       <defs>
-        <linearGradient id="${id}wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#e9e1d3"/></linearGradient>
-        <linearGradient id="${id}brd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5a46"/><stop offset="1" stop-color="#244a39"/></linearGradient>
+        <linearGradient id="${id}wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dfe3"/><stop offset="1" stop-color="#fff"/></linearGradient>
         <clipPath id="${id}mc"><path class="lp-tch-mclip" d=""/></clipPath>
       </defs>
       ${room}
-      <g class="lp-tch-board" font-family='${FONT}' font-weight="600" fill="#f5f2ea"></g>
+      <g class="lp-tch-board" font-family='${FONT}' font-weight="600" fill="#2b2226"></g>
       <g class="lp-tch-man" transform="translate(${W + 80} 0)">
         <ellipse cx="0" cy="262" rx="27" ry="4" fill="rgba(0,0,0,.16)"/>
         ${Leg('lp-tch-leg2', 8, PANTS2, PANTS2)}
@@ -117,7 +115,7 @@ function Scene(id, stage) {
           </g>
           <g class="lp-tch-book"><g transform="rotate(-6)"><rect x="-3" y="-19" width="18" height="25" rx="1.5" fill="#e9a23b"/><rect x="13" y="-18" width="2.6" height="23" fill="#fbf3df"/><rect x="0" y="-14" width="10" height="2" rx="1" fill="#fff3d6" opacity=".8"/></g></g>
           <g class="lp-tch-arm2"><path class="upo" d="" stroke="${JK3}" stroke-width="12" stroke-linecap="round" fill="none"/><path class="loo" d="" stroke="${JK3}" stroke-width="11" stroke-linecap="round" fill="none"/><path class="up" d="" stroke="${JK2}" stroke-width="10" stroke-linecap="round" fill="none"/><path class="lo" d="" stroke="${JK2}" stroke-width="9" stroke-linecap="round" fill="none"/><g class="hd"><g transform="scale(-1 1)">${HANDS}</g></g></g>
-          <path class="lp-tch-stick" d="" stroke="${stage ? '#8a5a2b' : '#e8c78f'}" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path class="lp-tch-stick" d="" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round" fill="none"/>
           <g class="lp-tch-arm"><path class="upo" d="" stroke="${JK3}" stroke-width="12" stroke-linecap="round" fill="none"/><path class="loo" d="" stroke="${JK3}" stroke-width="11" stroke-linecap="round" fill="none"/><path class="up" d="" stroke="${JK}" stroke-width="10" stroke-linecap="round" fill="none"/><path class="lo" d="" stroke="${JK}" stroke-width="9" stroke-linecap="round" fill="none"/><g class="hd">${HANDS}</g></g>
         </g>
       </g>
@@ -178,7 +176,7 @@ export function createTeacher(el, { title = '', stage = null } = {}) {
         const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         const cid = `${id}c${i}_${gen}`;
         g.innerHTML = `<clipPath id="${cid}"><rect x="0" y="${LINE_Y[i] - 34}" width="0" height="46"/></clipPath>
-            <text x="${BOARD.x + 22}" y="${LINE_Y[i]}" font-size="${i === 0 && cls === 'title' ? 34 : 32}" clip-path="url(#${cid})" ${cls === 'title' ? 'fill="#ffe08a"' : ''}>${Tspans(text)}</text>`;
+            <text x="${BOARD.x + 22}" y="${LINE_Y[i]}" font-size="${i === 0 && cls === 'title' ? 34 : 32}" clip-path="url(#${cid})" ${cls === 'title' ? 'fill="#610313"' : ''}>${Tspans(text)}</text>`;
         board.appendChild(g);
         const rect = g.querySelector('rect'), t = g.querySelector('text');
         // ha nem fer ki a tablara, kisebb betuvel irja
@@ -224,7 +222,7 @@ export function createTeacher(el, { title = '', stage = null } = {}) {
         const body = `M${x} ${y} L${x + 5} ${y + h} L${x + 51} ${y + h} L${x + 56} ${y}`;
         g.innerHTML = `<clipPath id="${cid}"><path d="${body} Z"/></clipPath>
             <rect class="tea" x="${x}" y="${y + h - (h - 8) * lv}" width="56" height="${(h - 8) * lv + 2}" fill="#d9963f" opacity="0" clip-path="url(#${cid})"/>
-            <path class="ln" d="${body} M${x + 56} ${y + 14} C${x + 76} ${y + 14} ${x + 76} ${y + 46} ${x + 53} ${y + 46}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="#f5f2ea" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="ln" d="${body} M${x + 56} ${y + 14} C${x + 76} ${y + 14} ${x + 76} ${y + 46} ${x + 53} ${y + 46}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="#2b2226" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
             <text x="${x + 28}" y="${y + h + 30}" text-anchor="middle" font-size="24" opacity="0">${Tspans(label)}</text>`;
         board.appendChild(g);
         return { tea: g.querySelector('.tea'), ln: g.querySelector('.ln'), txt: g.querySelector('text'), x, y, h };

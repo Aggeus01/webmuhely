@@ -28,9 +28,8 @@ export const MOVES = {
     hadi: [['If I *had* known,', '*Had* I known,', 'Az {if} eltűnt, a {had} pedig a helyére ugrott.']],
 };
 export const moveSentence = (en) => en.replace(/\*/g, '');
-export function movesLine(key, big) {
+export function movesLine(key) {
     const list = MOVES[key];
     if (!list) return '';
-    const Board = (mark, en) => `[[b:${big ? '^' + mark + en : moveSentence(en)}]]`;
-    return ` ${big ? '[[b:^moves]]' : ''}${list.map(([from, to, text]) => `${big ? '' : '[[clr]]'}${Board('<', from)} {${moveSentence(from)}} ${Board('>', to)} {${moveSentence(to)}} ${text}`).join(' ')}`;
+    return ` [[b:^moves]]${list.map(([from, to, text]) => `[[b:^<${from}]] {${moveSentence(from)}} [[b:^>${to}]] {${moveSentence(to)}} ${text}`).join(' ')}`;
 }
