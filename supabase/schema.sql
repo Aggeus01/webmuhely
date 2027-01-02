@@ -2705,18 +2705,20 @@ notify pgrst, 'reload schema';
 -- Londinium: csoportok. Az SQL Editorban egyben lefuttatni (ujrafuttathato). A schema.sql is tartalmazza.
 -- Elotte kell: felhasznalok.sql, oldalnaplo.sql, ugyfelszolgalat.sql.
 --
--- Ketfele csoport van (a minta a PLM: bal oldalt a csoportok, jobb oldalt a fa, abbol kap egy-egy reszt a csoport):
---   package = elofizetesi csomag: mit tanulhat a diak. A parts a tananyag fajanak kulcsai (js/packages.js), pl. 'g:ps', 't:words', '*'.
---   right   = jogkor: mit kezelhet a tagja az Adminban. A parts a jogok kulcsai (js/rights.js), pl. 'users.ban'.
--- Egy felhasznalo tobb csoportban is lehet. Az admin mindent megtehet; jogkort csak admin szerkeszthet es adhat.
+-- Egy dolgot egy hely dont el (a minta a PLM: bal oldalt a csoportok, jobb oldalt a kivalasztott csoport faja):
+--   package = elofizetesi csomag: mit lat es mit hasznalhat, es mennyi a napi AI-kerete. A parts a tananyag fajanak kulcsai (js/packages.js), pl. 'g:ps', 't:words', '*'.
+--             Mindenkinek legalabb egy csomagja van (az adminnak nem kell, o mindent lat); tobb csomag osszeadodik.
+--   right   = szerepkor: mit kezelhet. Mindenkinek pontosan egy van: diak, tanar, admin (profiles.role), vagy egy itt felvett szerepkor.
+--             A parts a jogok kulcsai (js/rights.js), pl. 'users.ban'; a 'teach' jogtol a tagja egyben tanar is (profiles.role = 'teacher').
+-- Az admin mindent megtehet; szerepkort csak admin szerkeszthet es adhat.
 create table if not exists public.access_groups (
     id text primary key default replace(gen_random_uuid()::text, '-', ''),
     kind text not null check (kind in ('package', 'right')),
     name text not null check (length(btrim(name)) between 1 and 60),
-    parts text[],                               -- null = regi csomag, a legacy oszlop mondja meg, mi nincs benne
-    legacy jsonb,
-    ai jsonb not null default '{}'::jsonb,      -- napi AI-keret: a csomagok kozul a legbokezubb ervenyes
-    is_default boolean not null default false,  -- csomag, amely minden diaknak jar
+    parts text[],                               -- null = minden
+    legacy jsonb,                               -- regi beallitasbol atvett kivetelek ({"reels": false}): ami a parts-bol megsem jar; az elso menteskor beepul
+    ai jsonb not null default '{}'::jsonb,      -- napi AI-keret: tobb csomag kozul a legbokezubb ervenyes
+    is_default boolean not null default false,  -- az alapcsomag: aki regisztral, ezt kapja; pontosan egy van
     position int not null default 0,
     created_at timestamptz not null default now(),
     check (kind = 'package' or not is_default)
@@ -2740,7 +2742,7 @@ $$;
 create or replace function public.is_staff() returns boolean
 language sql stable security definer set search_path = public as $$
     select public.is_admin() or exists (select 1 from public.group_members m join public.access_groups g on g.id = m.group_id
-        where m.user_id = auth.uid() and g.kind = 'right' and cardinality(g.parts) > 0)
+        where m.user_id = auth.uid() and g.kind = 'right' and cardinality(array_remove(g.parts, 'teach')) > 0)
 $$;
 revoke all on function public.has_right(text), public.is_staff() from public, anon;
 grant execute on function public.has_right(text), public.is_staff() to authenticated;
@@ -2760,7 +2762,7 @@ create policy group_members_select on public.group_members for select
 
 -- ---------- indulas: a regi csomagok atvetele ----------
 alter table public.user_settings add column if not exists plan text;      -- a csomagok.sql nelkul is fusson
--- a mostani felhasznalok semmit nem veszitenek: ha eddig nem volt csomag, a "Teljes" mindenkinek jar
+-- ha eddig nem volt csomag, a "Teljes" lesz az alapcsomag, igy senki nem veszit semmit
 do $$
 declare d jsonb := (select data from public.app_settings where id = 1);
 begin
@@ -2777,12 +2779,96 @@ begin
         on conflict do nothing;
 end $$;
 
+-- ---------- egyszeri atallas (2027-01-02): a menupontok es az AI-keret csak a csomagbol jon, a jogkor pedig maga a szerepkor ----------
+-- Addig a menupontot a szerepkor, a csomag es az egyeni beallitas is allithatta. Itt mindez bekerul a csomagokba, ugy, hogy senki ne veszitsen el semmit.
+do $$
+declare
+    d jsonb := coalesce((select data from public.app_settings where id = 1), '{}');
+    v_free text[] := '{f:placement,f:homework,f:forum,f:report}';       -- ezek eddig csomag nelkul is jartak
+    v_teacher_ai jsonb := '{"total":200,"chat":100,"word":100,"check_text":40,"exercises":30,"check_sentence":40,"gen_reading":15,"gen_letter":15,"mock_part":15,"gen_book_plan":3,"gen_book_chapter":80,"photo_words":20,"oral_turn":120,"oral_score":15,"hear_speech":30,"mark_writing":30,"grade_writing":30,"mirror":60,"hunglish":20,"self_pack":6,"teach_back":80,"ask_teacher":60,"teacher_voice":60}';
+    v_base text; v_id text; r record; n int := 0;
+begin
+    if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'access_groups' and column_name = 'for_teachers') then return; end if;
+    alter table public.access_groups add column for_teachers boolean not null default false;     -- csomag, amelyet a tanarra valo megkap
+
+    -- a diakok csomagjai: bekerul, ami eddig mindenkinek jart, kikerul, amit a diak szerepkornel elrejtettek, es az AI-keret teljes lesz
+    update public.access_groups set
+        parts = case when parts is null or '*' = any (parts) then parts else parts || array(select unnest(v_free) except select unnest(parts)) end,
+        legacy = nullif(coalesce(legacy, '{}') - '{placement,homework,forum,report}'::text[] || coalesce((select jsonb_object_agg(key, value) from jsonb_each(coalesce(d -> 'modules' -> 'student', '{}')) where value = 'false'), '{}'), '{}'),
+        ai = coalesce(d -> 'ai' -> 'roles' -> 'student', '{}') || ai
+        where kind = 'package';
+    -- ami eddig mindenkinek jart, azt most mindenki tenyleg megkapja; az elso ilyen lesz az alapcsomag
+    insert into public.group_members (user_id, group_id) select p.id, g.id from public.profiles p, public.access_groups g where g.is_default and p.role = 'student' on conflict do nothing;
+    select id into v_base from public.access_groups where is_default order by position, created_at, id limit 1;
+    if v_base is null then
+        v_base := 'alap';
+        insert into public.access_groups (id, kind, name, parts, ai, is_default) values (v_base, 'package', case when exists (select 1 from public.access_groups where lower(name) = 'alapcsomag') then 'Alapcsomag 2' else 'Alapcsomag' end, v_free, coalesce(d -> 'ai' -> 'roles' -> 'student', '{}'), true);
+        insert into public.group_members (user_id, group_id) select p.id, v_base from public.profiles p where p.role = 'student'
+            and not exists (select 1 from public.group_members m join public.access_groups g on g.id = m.group_id where m.user_id = p.id and g.kind = 'package');
+    end if;
+    update public.access_groups set is_default = false where is_default and id <> v_base;
+
+    -- a tanarok csomagja: amit eddig a tanar szerepkor adott
+    insert into public.access_groups (kind, name, parts, legacy, ai, for_teachers, position)
+        values ('package', case when exists (select 1 from public.access_groups where kind = 'package' and lower(name) = 'tanári') then 'Tanári csomag' else 'Tanári' end, '{*}',
+            (select jsonb_object_agg(key, value) from jsonb_each(coalesce(d -> 'modules' -> 'teacher', '{}')) where value = 'false'),
+            v_teacher_ai || coalesce(d -> 'ai' -> 'roles' -> 'teacher', '{}'), true, (select max(position) + 1 from public.access_groups)) returning id into v_id;
+    insert into public.group_members (user_id, group_id) select id, v_id from public.profiles where role = 'teacher' on conflict do nothing;
+
+    -- akinek egyenileg tobb jart, az kulon csomagban megtartja
+    for r in select s.user_id, s.ai, array(select x from jsonb_each(s.modules) e, unnest(case when e.key in ('gramsum', 'course', 'gram') then '{g:basics,t:gram-A1,t:gram-A2,t:gram-B1,t:gram-B2,t:gram-C1}' else array['f:' || e.key] end) x where e.value = 'true' group by x) as parts
+        from public.user_settings s join public.profiles p on p.id = s.user_id and p.role <> 'admin' where s.ai <> '{}' or s.modules <> '{}' loop
+        if r.ai = '{}' and cardinality(r.parts) = 0 then continue; end if;
+        n := n + 1;
+        insert into public.access_groups (kind, name, parts, ai, position) values ('package', 'Egyéni ' || n, r.parts, r.ai, (select max(position) + 1 from public.access_groups)) returning id into v_id;
+        insert into public.group_members (user_id, group_id) values (r.user_id, v_id);
+    end loop;
+    update public.user_settings set ai = '{}', modules = '{}' where ai <> '{}' or modules <> '{}';
+
+    -- jogkorbol szerepkor: mindenkinek egy. Akinek tobb volt, annak egy kozos keszul; aki tanar is, annal a szerepkor a tanari munkat is tartalmazza
+    for r in select array_agg(user_id) as users, ids, teach from (
+            select m.user_id, array_agg(g.id order by g.id) as ids, p.role = 'teacher' as teach from public.group_members m join public.access_groups g on g.id = m.group_id and g.kind = 'right' join public.profiles p on p.id = m.user_id
+            where p.role <> 'admin' group by m.user_id, p.role) x where teach or cardinality(ids) > 1 group by ids, teach loop
+        insert into public.access_groups (kind, name, parts, position)
+            select 'right', left(string_agg(name, ' + ' order by position, id), 50) || case when r.teach then ' (tanár)' else '' end,
+                array(select distinct unnest(parts) from public.access_groups where id = any (r.ids) union select 'teach' where r.teach), max(position) from public.access_groups where id = any (r.ids) returning id into v_id;
+        delete from public.group_members where user_id = any (r.users) and group_id = any (r.ids);
+        insert into public.group_members (user_id, group_id) select unnest(r.users), v_id;
+    end loop;
+    delete from public.group_members m using public.access_groups g, public.profiles p where g.id = m.group_id and g.kind = 'right' and p.id = m.user_id and p.role = 'admin';
+end $$;
+create unique index if not exists access_groups_one_default on public.access_groups (is_default) where is_default;
+create unique index if not exists access_groups_one_teacher on public.access_groups (for_teachers) where for_teachers;
+
+-- ---------- mindenkinek van csomagja ----------
+-- akinek a felsoroltak kozul nincs egy sem, az alapcsomagot kapja
+create or replace function public.packages_ensure(p_users uuid[]) returns void
+language sql security definer set search_path = public as $$
+    insert into public.group_members (user_id, group_id)
+        select p.id, b.id from public.profiles p, public.access_groups b where p.id = any (p_users) and p.role <> 'admin' and b.is_default
+            and not exists (select 1 from public.group_members m join public.access_groups g on g.id = m.group_id where m.user_id = p.id and g.kind = 'package')
+        on conflict do nothing
+$$;
+-- regisztraciokor es szerepkor-valtaskor: uj tag -> alapcsomag; aki tanar lesz, a tanarok csomagjat is megkapja, aki mar nem az, attol elkerul
+create or replace function public.profile_packages() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+    if tg_op = 'UPDATE' and new.role = old.role then return null; end if;
+    if new.role = 'teacher' then insert into public.group_members (user_id, group_id) select new.id, id from public.access_groups where for_teachers on conflict do nothing;
+    elsif tg_op = 'UPDATE' and old.role = 'teacher' and new.role = 'student' then delete from public.group_members m using public.access_groups g where m.user_id = new.id and g.id = m.group_id and g.for_teachers and not g.is_default; end if;
+    perform public.packages_ensure(array[new.id]);
+    return null;
+end $$;
+drop trigger if exists profile_packages on public.profiles;
+create trigger profile_packages after insert or update of role on public.profiles for each row execute function public.profile_packages();
+revoke all on function public.packages_ensure(uuid[]), public.profile_packages() from public, anon, authenticated;
+
 -- ---------- csoportok kezelese ----------
--- szabad-e ehhez a fajtahoz nyulni: jogkorhoz csak admin, kulonben barki joggal nagyobb jogot adhatna maganak
+-- szabad-e ehhez a fajtahoz nyulni: szerepkorhoz csak admin, kulonben barki joggal nagyobb jogot adhatna maganak
 create or replace function public.group_check(p_kind text, p_right text) returns void
 language plpgsql stable security definer set search_path = public as $$
 begin
-    if p_kind = 'right' and not public.is_admin() then raise exception 'Jogkört csak admin kezelhet.'; end if;
+    if p_kind = 'right' and not public.is_admin() then raise exception 'Szerepkört csak admin kezelhet.'; end if;
     if not public.has_right(p_right) then raise exception 'Ehhez nincs jogod.'; end if;
 end $$;
 revoke all on function public.group_check(text, text) from public, anon, authenticated;
@@ -2796,6 +2882,29 @@ begin
         from public.access_groups g left join (select group_id, count(*) n from public.group_members group by group_id) c on c.group_id = g.id), '[]'::jsonb);
 end $$;
 
+-- szerepkor beallitasa: diak, tanar, admin, vagy egy felvett szerepkor azonositoja. Mindenkinek pontosan egy van, ezert az elozo megszunik.
+create or replace function public.role_apply(p_users uuid[], p_role text) returns int
+language plpgsql security definer set search_path = public as $$
+declare g public.access_groups; v_role text := p_role; n int;
+begin
+    if not public.is_admin() then raise exception 'Szerepkört csak admin adhat.'; end if;
+    if auth.uid() = any (p_users) then raise exception 'A saját szerepkörödet nem változtathatod meg.'; end if;
+    if p_role is null or p_role not in ('student', 'teacher', 'admin') then
+        select * into g from public.access_groups where id = p_role and kind = 'right';
+        if g.id is null then raise exception 'Ez a szerepkör már nem létezik.'; end if;
+        v_role := case when 'teach' = any (g.parts) then 'teacher' else 'student' end;
+    end if;
+    delete from public.group_members m using public.access_groups x where x.id = m.group_id and x.kind = 'right' and m.user_id = any (p_users) and m.group_id is distinct from g.id;
+    perform set_config('lp.claim', 'on', true);
+    update public.profiles set role = v_role where id = any (p_users) and role <> v_role;
+    if g.id is not null then
+        insert into public.group_members (user_id, group_id, created_by) select id, g.id, auth.uid() from public.profiles where id = any (p_users) on conflict do nothing;
+    end if;
+    select count(*) into n from public.profiles where id = any (p_users);
+    return n;
+end $$;
+revoke all on function public.role_apply(uuid[], text) from public, anon, authenticated;
+
 -- uj csoport (id nelkul) vagy mentes; visszaadja az azonositot
 create or replace function public.group_save(p_group jsonb) returns text
 language plpgsql security definer set search_path = public as $$
@@ -2804,45 +2913,57 @@ declare
     v_kind text := p_group ->> 'kind';
     v_name text := btrim(coalesce(p_group ->> 'name', ''));
     v_parts text[] := array(select distinct jsonb_array_elements_text(coalesce(p_group -> 'parts', '[]')) order by 1);
-    v_default boolean := v_kind = 'package' and coalesce((p_group ->> 'is_default')::boolean, false);
+    v_default boolean := coalesce((p_group ->> 'is_default')::boolean, false);
+    v_teachers boolean := coalesce((p_group ->> 'for_teachers')::boolean, false);
     old public.access_groups;
 begin
     if v_id is not null then
         select * into old from public.access_groups where id = v_id for update;
         if old.id is null then raise exception 'Ez a csoport már nem létezik.'; end if;
-        v_kind := old.kind; v_default := v_kind = 'package' and coalesce((p_group ->> 'is_default')::boolean, false);
+        v_kind := old.kind;
     end if;
     if v_kind is null or v_kind not in ('package', 'right') then raise exception 'Hibás csoportfajta.'; end if;
     perform public.group_check(v_kind, 'groups.edit');
+    if v_kind = 'right' then v_default := false; v_teachers := false; end if;
     if length(v_name) not between 1 and 60 then raise exception 'A név 1–60 karakter legyen.'; end if;
     if cardinality(v_parts) > 500 then raise exception 'Túl sok elem.'; end if;
-    if exists (select 1 from public.access_groups where kind = v_kind and lower(name) = lower(v_name) and id is distinct from v_id) then raise exception 'Már van ilyen nevű csoport.'; end if;
+    if (v_kind = 'right' and lower(v_name) in ('diák', 'tanár', 'admin')) or exists (select 1 from public.access_groups where kind = v_kind and lower(name) = lower(v_name) and id is distinct from v_id) then raise exception 'Már van ilyen nevű csoport.'; end if;
+    if old.is_default and not v_default then raise exception 'Alapcsomag mindig kell. Ha másik legyen az, azt jelöld be annál a csomagnál.'; end if;
+    -- alapcsomag es tanari csomag egyszerre csak egy lehet: az uj jeloles leveszi a regit
+    if v_default then update public.access_groups set is_default = false where is_default and id is distinct from v_id; end if;
+    if v_teachers then update public.access_groups set for_teachers = false where for_teachers and id is distinct from v_id; end if;
     if v_id is null then
-        insert into public.access_groups (kind, name, parts, ai, is_default, position)
-            values (v_kind, v_name, v_parts, coalesce(p_group -> 'ai', '{}'), v_default, (select coalesce(max(position), 0) + 1 from public.access_groups)) returning id into v_id;
+        insert into public.access_groups (kind, name, parts, ai, is_default, for_teachers, position)
+            values (v_kind, v_name, v_parts, coalesce(p_group -> 'ai', '{}'), v_default, v_teachers, (select coalesce(max(position), 0) + 1 from public.access_groups)) returning id into v_id;
     else
-        update public.access_groups set name = v_name, parts = v_parts, legacy = null, ai = coalesce(p_group -> 'ai', '{}'), is_default = v_default where id = v_id;
+        update public.access_groups set name = v_name, parts = v_parts, legacy = null, ai = coalesce(p_group -> 'ai', '{}'), is_default = v_default, for_teachers = v_teachers where id = v_id;
+        -- a szerepkorbe be- vagy kikerult a tanari munka: a tagjai is tanarok lesznek, vagy mar nem azok
+        if v_kind = 'right' and ('teach' = any (v_parts)) <> ('teach' = any (old.parts)) then
+            perform set_config('lp.claim', 'on', true);
+            update public.profiles set role = case when 'teach' = any (v_parts) then 'teacher' else 'student' end where role <> 'admin' and id in (select user_id from public.group_members where group_id = v_id);
+        end if;
     end if;
     perform public.log_write('csoport', case when old.id is null then 'Csoport létrehozva' else 'Csoport módosítva' end, v_name, true, null, '#/groups',
         jsonb_build_object('elotte', case when old.id is not null then to_jsonb(old) end, 'utana', (select to_jsonb(g) from public.access_groups g where g.id = v_id)));
     return v_id;
 end $$;
 
+-- torles: a csomag tagjai, ha mas csomagjuk nincs, az alapcsomagba kerulnek; a szerepkor tagja diak marad, vagy tanar, ha tanari munkat is vegzett
 create or replace function public.group_delete(p_id text) returns void
 language plpgsql security definer set search_path = public as $$
-declare g public.access_groups; n int;
+declare g public.access_groups; v_users uuid[];
 begin
     select * into g from public.access_groups where id = p_id;
     if g.id is null then return; end if;
     perform public.group_check(g.kind, 'groups.edit');
-    -- csomag nelkul mindenki mindent latna
-    if g.kind = 'package' and (select count(*) from public.access_groups where kind = 'package') = 1 then raise exception 'Az utolsó csomag nem törölhető.'; end if;
-    select count(*) into n from public.group_members where group_id = p_id;
+    if g.is_default then raise exception 'Az alapcsomag nem törölhető. Előbb jelölj ki másikat alapcsomagnak.'; end if;
+    v_users := array(select user_id from public.group_members where group_id = p_id);
     delete from public.access_groups where id = p_id;
-    perform public.log_write('csoport', 'Csoport törölve', g.name, true, null, '#/groups', to_jsonb(g) || jsonb_build_object('tagok', n));
+    if g.kind = 'package' then perform public.packages_ensure(v_users); end if;
+    perform public.log_write('csoport', 'Csoport törölve', g.name, true, null, '#/groups', to_jsonb(g) || jsonb_build_object('tagok', cardinality(v_users)));
 end $$;
 
--- csoport adasa vagy elvetele; csomagot csak diak kaphat, jogkort barki, aki nem admin (annak ugyis minden szabad). Visszaadja, hanynal valtozott.
+-- csomag adasa vagy elvetele (barkinek, aki nem admin); szerepkornel: ez legyen a szerepkore, elvetelkor sima diak vagy tanar lesz. Visszaadja, hanynal valtozott.
 create or replace function public.group_set(p_users uuid[], p_group text, p_on boolean) returns int
 language plpgsql security definer set search_path = public as $$
 declare g public.access_groups; n int; who text;
@@ -2851,22 +2972,24 @@ begin
     if g.id is null then raise exception 'Ez a csoport már nem létezik.'; end if;
     perform public.group_check(g.kind, 'groups.give');
     if coalesce(cardinality(p_users), 0) not between 1 and 500 then raise exception 'Egyszerre legfeljebb 500 felhasználó jelölhető ki.'; end if;
-    if p_on then
-        insert into public.group_members (user_id, group_id, created_by)
-            select p.id, g.id, auth.uid() from public.profiles p where p.id = any (p_users) and case g.kind when 'package' then p.role = 'student' else p.role <> 'admin' end
-            on conflict do nothing;
+    p_users := array(select p.id from public.profiles p where p.id = any (p_users) and p.role <> 'admin' and p_on <> exists (select 1 from public.group_members m where m.user_id = p.id and m.group_id = g.id));
+    n := cardinality(p_users);
+    if n = 0 then return 0; end if;
+    if g.kind = 'right' then perform public.role_apply(p_users, case when p_on then g.id when 'teach' = any (g.parts) then 'teacher' else 'student' end);
+    elsif p_on then insert into public.group_members (user_id, group_id, created_by) select unnest(p_users), g.id, auth.uid() on conflict do nothing;
     else
+        if g.is_default and exists (select 1 from unnest(p_users) u where not exists (select 1 from public.group_members m join public.access_groups x on x.id = m.group_id where m.user_id = u and x.kind = 'package' and x.id <> g.id)) then
+            raise exception 'Legalább egy csomagja mindenkinek kell, hogy legyen. Előbb adj neki másikat, utána vedd el ezt.';
+        end if;
         delete from public.group_members where group_id = g.id and user_id = any (p_users);
+        perform public.packages_ensure(p_users);
     end if;
-    get diagnostics n = row_count;
-    if n > 0 then
-        select string_agg(coalesce(nullif(full_name, ''), email), ', ') into who from (select full_name, email from public.profiles where id = any (p_users) limit 5) x;
-        perform public.log_write('csoport', case when p_on then 'Megkapta: ' else 'Elvéve: ' end || g.name || case when n > 1 then ' (' || n || ' felhasználó)' else '' end, who, true, null, '#/groups', jsonb_build_object('csoport', g.id, 'felhasznalok', to_jsonb(p_users)));
-    end if;
+    select string_agg(coalesce(nullif(full_name, ''), email), ', ') into who from (select full_name, email from public.profiles where id = any (p_users) limit 5) x;
+    perform public.log_write('csoport', case when p_on then 'Megkapta: ' else 'Elvéve: ' end || g.name || case when n > 1 then ' (' || n || ' felhasználó)' else '' end, who, true, null, '#/groups', jsonb_build_object('csoport', g.id, 'felhasznalok', to_jsonb(p_users)));
     return n;
 end $$;
 
--- a csomagot minden mostani diak megkapja (pl. mielott a mindenkinek jaro csomag szukul)
+-- a csomagot minden mostani diak megkapja (pl. mielott az alapcsomag szukul)
 create or replace function public.group_give_all(p_group text) returns int
 language plpgsql security definer set search_path = public as $$
 declare g public.access_groups; n int;
@@ -2896,15 +3019,13 @@ begin
     from (select p.id, p.full_name, p.email, p.role, p.level, lower(coalesce(p.full_name, '')) as key, m.user_id is not null as has
           from public.profiles p left join public.group_members m on m.user_id = p.id and m.group_id = g.id
           where (case when v_like = '%%' then m.user_id is not null else lower(coalesce(p.full_name, '') || ' ' || coalesce(p.email, '')) like v_like end)
-            and case g.kind when 'package' then p.role = 'student' else p.role <> 'admin' end
+            and p.role <> 'admin'
             and (p_after is null or ((lower(coalesce(p.full_name, '')) collate "hu-x-icu"), p.id) > ((p_after ->> 'key') collate "hu-x-icu", (p_after ->> 'id')::uuid))
           order by lower(coalesce(p.full_name, '')) collate "hu-x-icu", p.id limit greatest(1, least(coalesce(p_limit, 25), 100))) x;
     return v_rows;
 end $$;
 revoke all on function public.group_list(), public.group_save(jsonb), public.group_delete(text), public.group_set(uuid[], text, boolean), public.group_give_all(text), public.group_users(text, text, jsonb, int) from public, anon;
 grant execute on function public.group_list(), public.group_save(jsonb), public.group_delete(text), public.group_set(uuid[], text, boolean), public.group_give_all(text), public.group_users(text, text, jsonb, int) to authenticated;
-
--- akit adminna tesznek, annak nem kell csoport; akibol tanar lesz, annak a csomag nem szamit: a tagsag megmarad, hatasa nincs
 
 -- ---------- telefonszam: nem kotelezo, kulon tablaban, mert a profiles egy reszet mas is lathatja ----------
 create table if not exists public.user_phones (
@@ -2992,7 +3113,8 @@ begin
         select coalesce(jsonb_agg(jsonb_build_object('id', x.id, 'full_name', x.full_name, 'email', x.email, 'role', x.role, 'level', x.level,
                 'teacher_id', x.teacher_id, 'teacher_name', (select coalesce(nullif(t.full_name, ''), t.email) from public.profiles t where t.id = x.teacher_id),
                 'only_assigned', x.only_assigned,
-                'groups', (select coalesce(jsonb_agg(g.name order by g.kind desc, g.position, g.name), '[]') from public.group_members m join public.access_groups g on g.id = m.group_id where m.user_id = x.id), 'created_at', x.created_at, 'last_seen', x.last_seen, 'banned_until', x.banned_until,
+                'groups', (select coalesce(jsonb_agg(g.name order by g.position, g.name), '[]') from public.group_members m join public.access_groups g on g.id = m.group_id where m.user_id = x.id and g.kind = 'package'),
+                'role_group', (select jsonb_build_object('id', g.id, 'name', g.name) from public.group_members m join public.access_groups g on g.id = m.group_id where m.user_id = x.id and g.kind = 'right' limit 1), 'created_at', x.created_at, 'last_seen', x.last_seen, 'banned_until', x.banned_until,
                 'cursor', jsonb_build_object('key', x.sort_key, 'id', x.id)) order by x.sort_key %5$s, x.id %5$s), '[]'::jsonb)
         from (select p.*, s.last_seen, case when s.banned_until > now() then s.banned_until end as banned_until, %1$s as sort_key
               from %2$s where %3$s and %4$s order by %1$s %5$s, %6$s %5$s limit $6) x $q$,
@@ -3080,10 +3202,11 @@ begin
     if v_teacher is not null and not exists (select 1 from public.profiles where id = v_teacher and role <> 'student') then raise exception 'A kiválasztott tanár már nem tanár.'; end if;
     perform set_config('lp.claim', 'on', true);
     update public.profiles set
-        role = coalesce(p_patch ->> 'role', role), level = coalesce(p_patch ->> 'level', level),
+        level = coalesce(p_patch ->> 'level', level),
         teacher_id = case when p_patch ? 'teacher_id' then v_teacher else teacher_id end,
         only_assigned = coalesce((p_patch ->> 'only_assigned')::boolean, only_assigned)
         where id = p_user;
+    if p_patch ? 'role' then perform public.role_apply(array[p_user], p_patch ->> 'role'); end if;
 end $$;
 revoke all on function public.admin_user_save(uuid, jsonb) from public, anon;
 grant execute on function public.admin_user_save(uuid, jsonb) to authenticated;
@@ -3147,11 +3270,23 @@ create policy content_update on public.content_items for update using ((select p
 drop policy if exists content_delete on public.content_items;
 create policy content_delete on public.content_items for delete using (created_by = auth.uid() or (select public.has_right('bank')));
 
--- a szerkesztesi zarat (Modositas gomb) a jogkorrel rendelkezo is lefoglalhatja
+-- a szerkesztesi zarat (Modositas gomb) a megfelelo szerepkoru is lefoglalhatja
 do $$
 declare src text := pg_get_functiondef('public.lock_take(text,text,int)'::regprocedure);
     old_check text := 'if coalesce(public.my_role(), '''') not in (''admin'', ''teacher'') then';
 begin
     if strpos(src, old_check) > 0 then execute replace(src, old_check, 'if coalesce(public.my_role(), '''') not in (''admin'', ''teacher'') and not public.is_staff() then'); end if;
+end $$;
+
+-- forum: annak, akinek a csomagjaban benne van
+create or replace function public.forum_uid() returns uuid
+language plpgsql stable security definer set search_path = public as $$
+declare u uuid := public.cup_uid();
+begin
+    if not public.is_admin() and not exists (select 1 from public.group_members m join public.access_groups g on g.id = m.group_id
+        where m.user_id = u and g.kind = 'package' and (g.parts is null or g.parts && '{*,t:contact,f:forum}') and coalesce(g.legacy ->> 'forum', '') <> 'false') then
+        raise exception 'A fórum nincs benne a csomagodban.';
+    end if;
+    return u;
 end $$;
 notify pgrst, 'reload schema';

@@ -1,16 +1,13 @@
-// Napi, fejenkenti AI-keret tablazata: szerepkornel, csomagnal es egy felhasznalo egyeni elteresenel is ez latszik.
+// Egy csomag napi, fejenkenti AI-keretenek tablazata.
 import { esc } from '../ui.js';
-import { AI_MODES, Est, Usd, limitOf } from '../settings/aimodes.js';
+import { AI_DEFAULTS, AI_MODES, Est, Usd, limitOf } from '../settings/aimodes.js';
 
-const Text = (v) => (v === undefined || v === null || v < 0 ? 'korlátlan' : String(v));
-// own: a megadott keretek; base: ami uresen hagyva ervenyes (ha van); price: a becsult ar is latsszon
-export const limitTable = (own, { base = null, price = false } = {}) => `<table class="grp-limits"><thead><tr><th>Funkció</th>${price ? '<th class="grp-price">kb. ár / db</th>' : ''}<th>Naponta</th></tr></thead><tbody>
-    ${AI_MODES.map(([k, name, tokens]) => `<tr><td>${esc(name)}</td>${price ? `<td class="grp-price">${tokens ? Usd(Est(tokens)) : ''}</td>` : ''}
-        <td><input type="number" min="-1" inputmode="numeric" class="form-control form-control-sm" data-limit="${k}" value="${own?.[k] ?? ''}" placeholder="${base ? Text(base[k]) : 'korlátlan'}" aria-label="${esc(name)}"></td></tr>`).join('')}</tbody></table>`;
+// amit a csomagnal meg nem allitottak be, ott a gyari diak-keret ervenyes (a szerveren is: supabase/functions/ai)
+export const packageLimits = (ai) => ({ ...AI_DEFAULTS.roles.student, ...ai });
 
-// keepEmpty: az ures mezo is keret (korlatlan); kulonben az ures mezo azt jelenti, hogy nincs kulon megadva
-export function readLimits(box, keepEmpty = false) {
-    const out = {};
-    box.querySelectorAll('[data-limit]').forEach(i => { if (keepEmpty || i.value.trim() !== '') out[i.dataset.limit] = limitOf(i.value); });
-    return out;
-}
+export const limitTable = (own) => `<table class="grp-limits"><thead><tr><th>Funkció</th><th class="grp-price">kb. ár / db</th><th>Naponta</th></tr></thead><tbody>
+    ${AI_MODES.map(([k, name, tokens]) => `<tr><td>${esc(name)}</td><td class="grp-price">${tokens ? Usd(Est(tokens)) : ''}</td>
+        <td><input type="number" min="0" inputmode="numeric" class="form-control form-control-sm" data-limit="${k}" value="${own[k] >= 0 ? own[k] : ''}" placeholder="korlátlan" aria-label="${esc(name)}"></td></tr>`).join('')}</tbody></table>`;
+
+// az ures mezo korlatlan (-1)
+export const readLimits = (box) => Object.fromEntries([...box.querySelectorAll('[data-limit]')].map(i => [i.dataset.limit, limitOf(i.value)]));

@@ -1,6 +1,10 @@
-// Jogkorok: mit kezelhet valaki az Adminban. A kulcsokat a szerver is ellenorzi (supabase/csoportok.sql, has_right).
-// Az adminnak minden joga megvan. A Beallitasok es a jogkorok szerkesztese csak az admine, ezert itt nincs is rajuk kulcs.
+// Szerepkorok: mit kezelhet valaki. Mindenkinek egy van: diak, tanar, admin, vagy egy itt felsorolt jogokbol osszeallitott szerepkor.
+// Hogy ki mit lat a tananyagbol, azt nem ez, hanem a csomagja donti el (js/packages.js). A kulcsokat a szerver is ellenorzi (supabase/csoportok.sql, has_right).
+// Az adminnak minden joga megvan. A Beallitasok es a szerepkorok szerkesztese csak az admine, ezert itt nincs is rajuk kulcs.
 export const RIGHTS = [
+    { key: 'r:teach', label: 'Tanári munka', icon: 'fa-chalkboard-user', kids: [
+        { key: 'teach', label: 'Saját diákok, házi kiosztása, Szerkesztő' },
+    ] },
     { key: 'r:users', label: 'Felhasználók', icon: 'fa-users', kids: [
         { key: 'users.view', label: 'Felhasználók keresése, adatlap megnyitása' },
         { key: 'users.phone', label: 'Telefonszám megtekintése' },
