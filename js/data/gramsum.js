@@ -46,7 +46,7 @@ const TENSE = {
             form: { chain: true, board: 'be → *-ing*', text: 'Miért kell az {am?} Az -ing azt mondja, miben vagyok éppen benne: a főzésben. Hogy valamiben vagyok, ahhoz kell a létige, vagyis a {be.} Ez csak kapaszkodó, de jól működik. Röviden: {be} és -ing.' } },
         past: { lesson: 'pastc', gram: 'pastc', swap: 'Látod, csak egy szót cserélek: {am} helyett {was}.' },
         will: { lesson: 'future2', gram: 'futc', swap: 'Megint csak ugyanazt cserélem: {will be}.',
-            form: { chain: true, board: 'will → *be* → *-ing*', text: 'Miért kell ide a {be?} Rakjuk össze együtt! Azt már megtanultuk, hogy a {will} szótári alakot kér maga után. De te azt akarod mondani, hogy a jövőben éppen folyik majd a dolog. Mi hozza a folyamatosságot? Ugyanaz a {be,} mint itt: {I am cooking.} {We are cooking.} Csak a {will} után szótári alakban áll, vagyis így: {be.} És ez a {be} is -ing alakot kér maga után: {cooking.} A szabály egyszerű: ha valami éppen folyik, az -ing elé mindig kell a {be} valamelyik alakja. Jelenben {am, is, are,} múltban {was, were,} a {will} után {be,} a {have} után pedig {been.}' } },
+            form: { chain: true, board: 'will → *be* → *-ing*', text: 'Miért kell ide a {be?} Rakjuk össze együtt! Azt már megtanultuk, hogy a {will} szótári alakot kér maga után. De te azt akarod mondani, hogy a jövőben éppen folyik majd a dolog. Mi hozza a folyamatosságot? Ugyanaz a {be,} mint itt: {I am cooking.} {We are cooking.} Csak a {will} után szótári alakban áll, vagyis így: {be.} És ez a {be} is -ing alakot kér maga után: {cooking.} A szabály egyszerű: ha valami éppen folyik, az -ing elé mindig kell a {be} valamelyik alakja.' } },
     },
     perf: {
         pres: { lesson: 'pp', gram: 'pp', swap: 'Az ige elé {have} kerül. A {have} azt jelenti: megvan nekem. A harmadik alak, a {cooked} pedig azt: megfőzve. Együtt: megvan, megfőzve, vagyis kész.',
@@ -57,7 +57,7 @@ const TENSE = {
     },
     pc: {
         pres: { lesson: 'ppc', gram: 'ppc', swap: 'Most összeadom a két előzőt: {have been}, és utána {cooking}.',
-            form: { chain: true, board: 'have → *been* → *-ing*', text: 'Miért pont {been?} Két dolgot mondok egyszerre. A {have} azt mondja, hogy ebből már megvan valamennyi. A {be} azt, hogy benne vagyok. A {have} után harmadik alak jön, és a {be} harmadik alakja {been.} Utána az, amiben benne vagyok: {cooking.}' } },
+            form: { chain: true, open: true, board: 'have → *been* → *-ing*', text: 'Miért pont {been?} Ez ugyanaz a {be,} mint eddig, csak most a {have} után áll. A {have} után harmadik alak jön, és a {be} harmadik alakja {been.} Mint itt: {go, went, gone.} Ugyanígy: {be, was, been.} A {have} azt mondja, hogy ebből már megvan valamennyi. A {been} azt, hogy benne vagyok, és ő hozza az -ing alakot. Ugyanúgy, mint itt: {I am cooking.} A {have} után pedig: {I have been cooking.}' } },
         past: { lesson: 'eq6', gram: '', swap: 'Egy csere: {have} helyett {had}.' },
         will: { lesson: 'eq6', gram: '', swap: 'Elé kerül a {will}, és kész a leghosszabb.',
             form: { chain: true, board: 'will → *have* → *been* → *-ing*', text: 'Hosszú, de minden darabjának megvan a dolga. A {will} mutatja a jövőt, ezért utána szótári alak jön: {have.} A {have} mondja, hogy addigra már megvan belőle valamennyi, ezért utána harmadik alak jön: {been.} A {be} pedig azt, hogy még benne vagyok: {cooking.}' } },
