@@ -123,7 +123,7 @@ async function drawUsers(main) {
         bulk.hidden = !n;
         if (!n) { bulk.innerHTML = ''; return; }
         if (bulk.childElementCount) { bulk.querySelector('b').textContent = `${n} kijelölve`; return; }
-        const may = store.hasRight, givable = may('groups.give') ? groups.filter(g => g.kind === 'package') : [];
+        const may = store.hasRight, givable = may('groups.give') ? groups.filter(g => g.kind === 'package' && !g.for_admins && !g.for_teachers) : [];
         bulk.innerHTML = `<b>${n} kijelölve</b>
             ${givable.length ? [['give', 'Csomag adása'], ['take', 'Csomag elvétele']].map(([id, name]) => `<div class="dropdown"><button type="button" class="btn btn-sm btn-light" data-bs-toggle="dropdown">${name}</button><div class="dropdown-menu adm-fmenu">${givable.map(g => `<button type="button" data-do="${id}" data-v="${esc(g.id)}">${esc(g.name)}</button>`).join('')}</div></div>`).join('') : ''}
             ${may('users.edit') ? `<div class="dropdown"><button type="button" class="btn btn-sm btn-light" data-bs-toggle="dropdown" data-bs-auto-close="outside">Tanárhoz rendelés</button><div class="dropdown-menu adm-fmenu"><div data-bteacher></div></div></div>

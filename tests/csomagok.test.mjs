@@ -2,7 +2,7 @@
 import './browser.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const { BASICS, featureInPlans, hasPart, partCount, partTree, partsOf, setPart, stepsOfGram, topicInPlans } = await import('../js/packages.js');
+const { BASICS, featureInPlans, priceText, stillValid, untilText, hasPart, partCount, partTree, partsOf, setPart, stepsOfGram, topicInPlans } = await import('../js/packages.js');
 const { FEATURES, featureOn } = await import('../js/features.js');
 const { STEPS } = await import('../js/data/course.js');
 const { GRAM_TOPICS } = await import('../js/data/gramgen.js');
@@ -67,4 +67,12 @@ test('telefonszam egyseges alakban', () => {
     for (const t of ['06 30 123 4567', '+36 30 123-4567', '0036301234567', '30/1234567']) assert.equal(normalPhone(t), '+36301234567', t);
     assert.equal(normalPhone(''), '');
     for (const t of ['12', 'abc', '+36 30 12a']) assert.equal(normalPhone(t), null, t);
+});
+test('ar, lejarat: az egyszeri a vegen lejar, a rendszeres nem', () => {
+    const past = new Date(Date.now() - 1000).toISOString(), later = new Date(Date.now() + 864e5).toISOString();
+    assert.ok(stillValid({ expires_at: null }) && stillValid({ expires_at: later }) && stillValid({ expires_at: past, renews: true }) && !stillValid({ expires_at: past }));
+    assert.equal(priceText({ price: 100, weeks: 4 }), '100 Ft / 4 hét');
+    assert.equal(priceText({}), '0 Ft');
+    assert.match(untilText({ expires_at: later, renews: true }), /^rendszeres, megújul: /);
+    assert.equal(untilText({ expires_at: null }), '');
 });

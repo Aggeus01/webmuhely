@@ -25,7 +25,7 @@ async function readSettings(uid) {
         if (a.error && settingsCache?.uid === uid) return settingsCache;
         app = a.data?.data || {}; groups = g;
     }
-    if (groups) { app = { ...app, plans: groups.packages }; mine = { packages: groups.mine }; }
+    if (groups) { app = { ...app, plans: groups.packages }; mine = { packages: groups.mine, ends: groups.ends }; }
     if (uid === (me?.id || '')) settingsCache = { uid, at: Date.now(), app, mine, rights: groups?.rights || [] };     // kozben kilephetett
     return settingsCache || { app, mine, rights: [] };
 }
