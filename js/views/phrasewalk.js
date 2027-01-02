@@ -20,14 +20,15 @@ export const walkOffer = (id) => (WALKS[id] ? `<button type="button" class="btn 
     <span><b>Nézzük végig a tanárral</b>Mik ezek, és miért jó tudni őket?</span></button>` : '');
 
 // box: ide rajzol; onStep(key): a tablan ezt emelje ki; onExit(key): vege, vagy kileptek
-export function startWalk(box, id, { onStep, onExit }) {
-    const { board, steps } = WALKS[id];
+// walk, voice, endLabel: mas oldal sajat vegigvezetesehez (pl. kepleiras, js/views/picture.js)
+export function startWalk(box, id, { onStep, onExit, walk = WALKS[id], voice: stepId = walkVoice(id), endLabel = 'Kész, megnézem a többit' }) {
+    const { board, steps } = walk;
     box.innerHTML = `<div class="pw-stage"></div><div class="pw-text" aria-live="polite"></div><div class="pw-next"></div><div class="pw-c"></div><div class="pw-pace"></div>
         <p class="pw-note">A magyarázat hangja mesterséges intelligenciával készült.</p>`;
     const $ = (s) => box.querySelector(s), stage = $('.pw-stage');
     const Reveal = () => { const a = $('.pw-answer'); if (a?.hidden) { a.hidden = false; $('.pw-show').remove(); } };
     const caption = (said) => { if (said && $('.pw-answer')?.textContent.startsWith(said)) Reveal(); };
-    const speaker = createSpeaker(createTeacher(stage, { title: board }), walkLines(WALKS[id]), { stepId: walkVoice(id), caption });
+    const speaker = createSpeaker(createTeacher(stage, { title: board }), walkLines(walk), { stepId, caption });
     mountPace($('.pw-pace'), $('.pw-next'));
     let i = 0, run = 0, talking = false, key = '';
 
@@ -35,7 +36,7 @@ export function startWalk(box, id, { onStep, onExit }) {
         const last = i === steps.length - 1;
         $('.pw-c').innerHTML = `<button type="button" class="btn btn-outline-secondary" data-walk="prev" aria-label="Előző" ${i ? '' : 'disabled'}><i class="fa-solid fa-arrow-left"></i></button>
             <button type="button" class="btn btn-lp" data-walk="talk">${talking ? '<i class="fa-solid fa-stop me-2"></i>Állj' : '<i class="fa-solid fa-play me-2"></i>Mondd el'}</button>
-            <button type="button" class="btn btn-outline-secondary" data-walk="next" aria-label="Tovább" ${last ? 'disabled' : ''}><i class="fa-solid fa-arrow-right"></i></button>${askButton('data-walk="ask"')}${last ? '<button type="button" class="btn btn-ink pw-end" data-walk="exit">Kész, megnézem a többit</button>' : ''}`;
+            <button type="button" class="btn btn-outline-secondary" data-walk="next" aria-label="Tovább" ${last ? 'disabled' : ''}><i class="fa-solid fa-arrow-right"></i></button>${askButton('data-walk="ask"')}${last ? '<button type="button" class="btn btn-ink pw-end" data-walk="exit">${esc(endLabel)}</button>' : ''}`;
     };
     const Go = async (k, voice) => {
         const my = ++run, s = steps[k];

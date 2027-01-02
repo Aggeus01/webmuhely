@@ -30,4 +30,5 @@ I must be going.|Mennem kell.|ÁJ MASZT BÍ GÓING|B1|🚪|Sorry, I must be goin
 It was nice talking to you.|Jó volt beszélgetni.|IT VOZ NÁJSZ TÓKING TU JÚ|B1|💬|It was nice talking to you.
 Catch you later!|Majd beszélünk!|KECS JÚ LÉJTER|B2|🤙|Catch you later!
 Farewell!|Isten veled!|FERVEL|B2|🫡|Farewell, my friend.
+Same to you!|Neked is! / Viszont kívánom!|SZÉJM TU JÚ|A2|🤝|Happy New Year! Same to you!
 `;

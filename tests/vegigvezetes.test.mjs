@@ -5,6 +5,8 @@ import { WALKS, walkLines } from '../js/data/phrases/walk.js';
 import { loadPhrases } from '../js/data/phrases/index.js';
 import { BASE_VERBS, PARTICLES } from '../js/data/phrases/base.js';
 import { Parse } from '../js/talkparse.js';
+import { OUTLINE, PICTURE_WALK } from '../js/data/picture.js';
+import { sceneHtml } from '../js/picturescene.js';
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const first = (p) => p.en.split(' ')[0], second = (p) => p.en.split(' ')[1];
@@ -29,7 +31,7 @@ test('minden fülnek van végigvezetése, és a kiemelt elemek léteznek', async
 });
 
 test('a táblára egyszerre legfeljebb négy sor kerül, és minden jelölés lezárt', () => {
-    for (const [id, walk] of Object.entries(WALKS)) {
+    for (const [id, walk] of Object.entries({ ...WALKS, kepleiras: PICTURE_WALK })) {
         let lines = 0;
         for (const seg of Parse(walkLines(walk))) for (const p of seg.parts) {
             if (p.lang === 'clr') lines = 0;
@@ -37,4 +39,10 @@ test('a táblára egyszerre legfeljebb négy sor kerül, és minden jelölés le
             if (p.lang === 'hu' || p.lang === 'en') assert.ok(!/[[\]{}*]/.test(p.text), `${id}: ${p.text}`);
         }
     }
+});
+
+test('a képleírás minden lépése létező képrészt emel ki, és a vázlat minden sora teljes', () => {
+    const parts = new Set(['', 'whole', ...[...sceneHtml('').matchAll(/data-part="(\w+)"/g)].map(m => m[1])]);
+    for (const s of PICTURE_WALK.steps) assert.ok(parts.has(s.key), `nincs ilyen képrész: ${s.key}`);
+    for (const [name, ask, starts] of OUTLINE) assert.ok(name && ask && starts.length, name);
 });

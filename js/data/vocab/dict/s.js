@@ -1201,6 +1201,7 @@ smell of fresh bread|a friss kenyér illata|SZMEL OV FRES BRED\n\
 smell of gas|gázszag|SZMEL OV GESZ\n\
 smelly|büdös|SZMELI\n\
 smile|mosolyog; mosoly|SZMÁJL\n\
+smile at|rámosolyog valakire|SZMÁJL ET\n\
 smiling|mosolygó|SZMÁJLING\n\
 smirk|önelégülten mosolyog|SZMÖRK\n\
 smitten|belehabarodott|SZMITÖN\n\

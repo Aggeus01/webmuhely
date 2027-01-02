@@ -76,6 +76,22 @@ a.lp-pl-alt:hover { border-color: var(--red); }
 button.lp-tile { width: 100%; }
 @media (max-width: 600px) { .lp-scene { font-size: 44px; letter-spacing: 4px; } }
 
+/* kepleiras vazlattal */
+.ps-cols { display: grid; gap: 16px; }
+.ps-scene { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.ps-scene [data-part] { transition: opacity .35s; }
+.ps-scene .dim { opacity: .22; }
+.ps-steps { margin: 6px 0 0; padding-left: 22px; }
+.ps-steps li { margin-bottom: 7px; }
+.ps-steps span { color: #59626a; }
+.ps-steps .lp-en { line-height: 1.35; color: var(--red-dark); }
+@media (min-width: 768px) { .ps-cols { grid-template-columns: 1fr 1fr; align-items: start; } }
+/* a kep vegig latszik, amig a tanar beszel rola */
+.ps-walk { scroll-margin-top: 84px; }
+.ps-walk .ps-pic { position: sticky; top: 76px; z-index: 2; background: #fff; }
+@media (max-width: 767px) { .ps-walk .ps-scene { max-height: 25vh; } }
+@media (prefers-reduced-motion: reduce) { .ps-scene [data-part] { transition: none; } }
+
 /* ---------- hallas utani ertes ---------- */
 .lp-lines { display: grid; gap: 6px; }
 .lp-line { display: flex; align-items: flex-start; gap: 10px; padding: 6px 10px; border-radius: 4px; border-left: 3px solid transparent; }

@@ -117,4 +117,6 @@ as for|ami ...-t illeti|EZ FOR|B2|👉|As for me, I'm staying.
 in terms of|szempontjából|IN TÖRMZ OV|C1|📏|in terms of price
 except for|kivéve|IKSZEPT FOR|B1|🚫|everyone except for Tom
 rather than|ahelyett, hogy|RÁDZER DZEN|B2|🔀|I'll walk rather than take the bus.
+and so on|és így tovább|END SZÓU ON|A2|➕|I need bread, milk, eggs and so on.
+etc.|stb.|ETSZETERÖ|B1|➕|We sell pens, books, maps, etc.
 `;

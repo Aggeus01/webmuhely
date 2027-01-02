@@ -9,7 +9,7 @@ const NAMES = {
     'irr-pres': 'Irregular verbs', 'irr-past': 'Irregular verbs', 'irr-will': 'Irregular verbs', 'state-pres': 'Stative verbs', 'state-past': 'Stative verbs', 'state-will': 'Stative verbs',
     'can-pres': 'Modal verbs of ability', 'can-past': 'Modal verbs of ability', 'can-will': 'Modal verbs of ability', 'must-pres': 'Modal verbs of obligation', 'must-past': 'Modal verbs of obligation', 'must-will': 'Modal verbs of obligation',
     tof: 'Prepositions', tofv: 'Clauses of purpose', prepo: 'Prepositions of time', prepl: 'Prepositions of place', sincef: 'Time expressions', domk: 'Collocations', sayt: 'Reporting verbs',
-    ing: 'Gerund or infinitive', stopd: 'Gerund or infinitive', nothe: 'Zero article', some: 'Quantifiers', muchm: 'Quantifiers', fewl: 'Quantifiers', willg: 'Future forms', musth: 'Modal verbs of obligation',
+    ing: 'Gerund or infinitive', stopd: 'Gerund or infinitive', nothe: 'Zero article', some: 'Quantifiers', muchm: 'Quantifiers', fewl: 'Quantifiers', anyb: 'Indefinite pronouns', allike: 'Like and would like', geothe: 'Articles with place names', willg: 'Future forms', musth: 'Modal verbs of obligation',
     whenf: 'Time clauses', used: 'Past habits', beused: 'Be used to', preping: 'Preposition and gerund', wishr: 'Wishes', there: 'There is and there are', dem: 'Demonstratives', objp: 'Pronouns', posss: 'Possessives', bothe: 'Both, either and neither',
     tooen: 'Too and enough', sosuch: 'So and such', adv: 'Adjectives and adverbs', eding: 'Participle adjectives',
     shave: 'Past modals', mbe: 'Modals of deduction', mhave: 'Past modals of deduction', ratherr: 'Would rather', better: 'Had better', ittime: 'It’s time', unl: 'Conditional clauses', aslong: 'Conditional clauses',

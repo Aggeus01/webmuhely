@@ -30,6 +30,8 @@ const all = { ...t.TALKS, ...b.TALKS_B, ...c.TALKS_C1 };
 const w = await import(R + 'data/phrases/walk.js');
 Object.assign(all, (await import(R + 'data/pairs/index.js')).PAIR_TALKS);  // szoparok: to vagy for...
 for (const [id, walk] of Object.entries(w.WALKS)) all[w.walkVoice(id)] = w.walkLines(walk);  // Kifejezesek, phrasal verbs
+const pic = await import(R + 'data/picture.js');
+all[pic.PICTURE_VOICE] = w.walkLines(pic.PICTURE_WALK);  // kepleiras vazlattal
 const g = await import(R + 'data/gramsum.js');
 for (const tb of g.TABLES) { const w = g.walkOf(tb); all['sum-' + tb.id] = [...w.map(x => g.talkLine(x)), ...w.map(x => '{' + g.sentence(x.cell) + '}')]; }  // Nyelvtan roviden: fulenkent, plusz a peldamondat a hangszoro gombhoz
 all['sum-megallo'] = (await import(R + 'data/gramsum_practice.js')).COACH_LINES;  // amit a tanar gyakorlaskor mond

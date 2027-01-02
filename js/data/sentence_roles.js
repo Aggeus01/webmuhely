@@ -6,7 +6,7 @@ export const roleColor = (role) => `var(--r-${{ helpnot: 'help', main: 'act' }[r
 // kulcs: a cella; szavankent egy szerep, '' = nem nevezzuk meg
 const CELL_ROLES = {
     styn: ['help', 'who', 'main', 'what', 'more'], stwh: ['ask', 'help', 'who', 'main', 'what', 'more'], stwho: ['ask', 'act', 'what', 'more'],
-    stneg: ['who', 'help', 'not', 'main', 'what', 'more'], stbe: ['who', 'help', 'not', ''], stpass: ['who', 'help', 'main', 'more'],
+    stneg: ['who', 'help', 'not', 'main', 'what', 'more'], stbe: ['who', 'help', 'not', ''], stnegq: ['helpnot', 'who', 'main', 'what', 'more'], stpass: ['who', 'help', 'main', 'more'],
     alwhat: ['who', 'act', 'what', 'more'], alfront: ['more', 'who', 'act', 'more'], albook: ['who', 'act', 'what'],
     alam: ['who', 'act', ''], alis: ['who', 'act', ''], alare: ['who', 'act', ''],
     alneg: ['who', 'help', 'not', ''], alq: ['help', 'who', ''],

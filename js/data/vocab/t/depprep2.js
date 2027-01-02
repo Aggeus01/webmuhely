@@ -21,4 +21,5 @@ shout at|rákiabál valakire|SAUT ET|B1|📢|Don't shout at me!
 borrow from|kölcsönkér valakitől|BORÓ FROM|A2|📥|I borrowed it from the library.
 lend to|kölcsönad valakinek|LEND TU|B1|📤|I lent my bike to a friend.
 disappointed with|csalódott valami miatt|DISZÖPOJNTID VIDZS|B1|😞|We were disappointed with the room.
+smile at|rámosolyog valakire|SZMÁJL ET|A2|😊|The baby smiled at me.
 `;

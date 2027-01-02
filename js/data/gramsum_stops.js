@@ -7,6 +7,8 @@ const STOPS = {
     alwho: 'Szokjuk meg az {am, is, are} hármast! Minden mondatnál kérdezd meg magadtól: ki az? Egyedül van, vagy többen vannak?',
     alneg: 'Most tagadj és kérdezz! Nem baj, ha elsőre döcög, pár mondat után már magától jön.',
     aldo: 'Jöjjön a {do, does, did!} Két kérdés segít végig: ki az, és van-e más ige a mondatban?',
+    alhave: 'Van valamim, szeretnék valamit, és hány óra van. Ezek minden nap kellenek, úgyhogy most te jössz!',
+    some: 'Bárki, valaki, sok, kevés. Azt nézd meg, mindegy-e, melyik, és meg lehet-e számolni!',
     polite: 'Három hasznos minta egymás után. Kérsz valamit, elmondod, milyen gyakran csinálod, vagy odaadod valakinek. A szavak helyét figyeld!',
     alwh: 'Most te kérdezel! Döntsd el, mire vagy kíváncsi, és az a szó kerül az elejére. Utána jön pár felszólítás is.',
     'simple-pres': 'Most te jössz, egy kis gyakorlás a sima igéből! Amit más mond el, az mindig könnyűnek tűnik. Itt derül ki, mennyire értetted meg.',
