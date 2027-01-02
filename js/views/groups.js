@@ -57,8 +57,8 @@ async function drawGroups(main, id) {
             ${Section(KINDS.package[0], KINDS.package[3], groups.filter(g => g.kind === 'package'), 'package')}
             ${admin ? Section(KINDS.right[0], KINDS.right[3], [...roles, ...groups.filter(g => g.kind === 'right')], 'right') : ''}</nav>
         <div class="grp-main">${current ? `<a class="grp-back" href="#/groups"><i class="fa-solid fa-arrow-left"></i> Minden csoport</a>
-            <header><h2>${esc(current.name)}</h2>${current.kind !== 'role' && canEdit && !current.is_default ? '<button type="button" class="btn btn-sm btn-link text-danger" data-delete>Törlés</button>' : ''}</header>
-            <div class="grp-tabs" role="tablist">${TABS[current.kind].filter(([t]) => (current.for_admins ? t === 'content' : t !== 'people' || canGive)).map(([t, name]) => `<button type="button" role="tab" data-tab="${t}">${name}</button>`).join('')}</div><div data-panel></div>` : ''}</div></div>`;
+            <header><h2>${esc(current.name)}</h2>${current.kind !== 'role' && canEdit && !current.is_default && !current.for_teachers ? '<button type="button" class="btn btn-sm btn-link text-danger" data-delete>Törlés</button>' : ''}</header>
+            <div class="grp-tabs" role="tablist">${TABS[current.kind].filter(([t]) => (current.for_admins ? t === 'content' : t !== 'people' || canGive && !current.for_teachers)).map(([t, name]) => `<button type="button" role="tab" data-tab="${t}">${name}</button>`).join('')}</div><div data-panel></div>` : ''}</div></div>`;
 
     main.querySelectorAll('[data-new]').forEach(b => b.addEventListener('click', async () => {
         const kind = b.dataset.new, name = await askName(KINDS[kind][1]);

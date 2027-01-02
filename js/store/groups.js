@@ -101,7 +101,7 @@ const DEMO_GROUPS = {
     group_list: (db) => db.access_groups.map(g => ({ ...g, members: db.group_members.filter(m => m.group_id === g.id).length })),
     group_save: (db, { p_group: g }) => {
         if (db.access_groups.some(x => x.kind === g.kind && x.id !== g.id && x.name.toLowerCase() === g.name.toLowerCase())) throw new Error('Már van ilyen nevű csoport.');
-        ['is_default', 'for_teachers'].filter(k => g[k]).forEach(k => db.access_groups.forEach(x => { x[k] = false; }));
+        if (g.is_default) db.access_groups.forEach(x => { x.is_default = false; });
         const old = db.access_groups.find(x => x.id === g.id), id = old?.id || 'g' + Date.now();
         if (old) Object.assign(old, g, { legacy: null }); else db.access_groups.push({ ...g, id });
         if (g.kind === 'right') db.group_members.filter(m => m.group_id === id).forEach(m => { db.users.find(u => u.id === m.user_id).role = g.parts.includes('teach') ? 'teacher' : 'student'; });

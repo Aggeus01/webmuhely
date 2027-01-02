@@ -184,6 +184,22 @@ begin
 end $$;
 drop trigger if exists profile_packages on public.profiles;
 create trigger profile_packages after insert or update of role on public.profiles for each row execute function public.profile_packages();
+-- A tanarok es az admin csomagja csak a szerepkorrel jar, azt pedig csak admin adhatja (role_apply). Regisztralni csak diakkent lehet (handle_new_user).
+-- Itt igazitjuk a tagokat a szerepkorokhoz: aki nem tanar, attol a tanarok csomagja elkerul, a tanarok megkapjak.
+create or replace function public.packages_by_role() returns void
+language plpgsql security definer set search_path = public as $$
+declare v_users uuid[];
+begin
+    insert into public.access_groups (kind, name, parts, for_teachers, position)
+        select 'package', case when exists (select 1 from public.access_groups where kind = 'package' and lower(name) = 'tanár') then 'Tanárok csomagja' else 'Tanár' end, '{*}', true, max(position) + 1
+        from public.access_groups having not bool_or(for_teachers);
+    with gone as (delete from public.group_members m using public.access_groups g, public.profiles p
+        where g.id = m.group_id and p.id = m.user_id and g.for_teachers and not g.is_default and p.role <> 'teacher' returning m.user_id)
+        select array_agg(user_id) into v_users from gone;
+    perform public.packages_ensure(v_users);
+    insert into public.group_members (user_id, group_id) select p.id, g.id from public.profiles p, public.access_groups g where p.role = 'teacher' and g.for_teachers on conflict do nothing;
+end $$;
+select public.packages_by_role();
 -- orankent: a rendszeres elofizetes megujul, a lejart egyszeri megszunik; aki csomag nelkul maradna, az alapcsomagba kerul. A haladashoz nem nyul.
 create or replace function public.packages_expire() returns int
 language plpgsql security definer set search_path = public as $$
@@ -204,7 +220,7 @@ begin
     return n;
 end $$;
 select cron.schedule('londinium-csomag-lejarat', '7 * * * *', $job$ select public.packages_expire() $job$);
-revoke all on function public.packages_ensure(uuid[]), public.profile_packages(), public.packages_expire() from public, anon, authenticated;
+revoke all on function public.packages_ensure(uuid[]), public.profile_packages(), public.packages_expire(), public.packages_by_role() from public, anon, authenticated;
 
 -- ---------- csoportok kezelese ----------
 -- szabad-e ehhez a fajtahoz nyulni: szerepkorhoz csak admin, kulonben barki joggal nagyobb jogot adhatna maganak
@@ -257,7 +273,6 @@ declare
     v_name text := btrim(coalesce(p_group ->> 'name', ''));
     v_parts text[] := array(select distinct jsonb_array_elements_text(coalesce(p_group -> 'parts', '[]')) order by 1);
     v_default boolean := coalesce((p_group ->> 'is_default')::boolean, false);
-    v_teachers boolean := coalesce((p_group ->> 'for_teachers')::boolean, false);
     v_price int := coalesce((p_group ->> 'price')::int, 0);
     v_weeks int := (p_group ->> 'weeks')::int;
     old public.access_groups;
@@ -270,23 +285,23 @@ begin
     if v_kind is null or v_kind not in ('package', 'right') then raise exception 'Hibás csoportfajta.'; end if;
     perform public.group_check(v_kind, 'groups.edit');
     if old.for_admins then raise exception 'Az admin csomagja nem módosítható: az admin mindig mindent lát.'; end if;
-    if v_kind = 'right' then v_default := false; v_teachers := false; v_price := 0; end if;
-    if v_kind = 'right' or v_default or v_teachers then v_weeks := null; end if;      -- ezek nem jarnak le
+    if v_kind = 'right' then v_default := false; v_price := 0; end if;
+    if v_kind = 'right' or v_default or old.for_teachers then v_weeks := null; end if;      -- ezek nem jarnak le
     if v_price not between 0 and 1000000 then raise exception 'Az ár 0 és 1 000 000 Ft között lehet.'; end if;
     if v_weeks not between 1 and 4 then raise exception 'Az időtartam 1, 2, 3 vagy 4 hét lehet.'; end if;
     if length(v_name) not between 1 and 60 then raise exception 'A név 1–60 karakter legyen.'; end if;
     if cardinality(v_parts) > 500 then raise exception 'Túl sok elem.'; end if;
     if (v_kind = 'right' and lower(v_name) in ('diák', 'tanár', 'admin')) or exists (select 1 from public.access_groups where kind = v_kind and lower(name) = lower(v_name) and id is distinct from v_id) then raise exception 'Már van ilyen nevű csoport.'; end if;
     if old.is_default and not v_default then raise exception 'Alapcsomag mindig kell. Ha másik legyen az, azt jelöld be annál a csomagnál.'; end if;
-    -- alapcsomag es tanari csomag egyszerre csak egy lehet: az uj jeloles leveszi a regit
+    if v_default and old.for_teachers and not old.is_default then raise exception 'A tanárok csomagja nem lehet alapcsomag, mert azt minden új felhasználó megkapja.'; end if;
+    -- alapcsomag egyszerre csak egy lehet: az uj jeloles leveszi a regit
     if v_default then update public.access_groups set is_default = false where is_default and id is distinct from v_id; end if;
-    if v_teachers then update public.access_groups set for_teachers = false where for_teachers and id is distinct from v_id; end if;
     if v_id is null then
-        insert into public.access_groups (kind, name, parts, ai, is_default, for_teachers, price, weeks, position)
-            values (v_kind, v_name, v_parts, coalesce(p_group -> 'ai', '{}'), v_default, v_teachers, v_price, v_weeks, (select coalesce(max(position), 0) + 1 from public.access_groups)) returning id into v_id;
+        insert into public.access_groups (kind, name, parts, ai, is_default, price, weeks, position)
+            values (v_kind, v_name, v_parts, coalesce(p_group -> 'ai', '{}'), v_default, v_price, v_weeks, (select coalesce(max(position), 0) + 1 from public.access_groups)) returning id into v_id;
     else
-        update public.access_groups set name = v_name, parts = v_parts, legacy = null, ai = coalesce(p_group -> 'ai', '{}'), is_default = v_default, for_teachers = v_teachers, price = v_price, weeks = v_weeks where id = v_id;
-        if v_default or v_teachers then update public.group_members set expires_at = null, renews = false where group_id = v_id and (renews or expires_at > now()); end if;
+        update public.access_groups set name = v_name, parts = v_parts, legacy = null, ai = coalesce(p_group -> 'ai', '{}'), is_default = v_default, price = v_price, weeks = v_weeks where id = v_id;
+        if v_default then update public.group_members set expires_at = null, renews = false where group_id = v_id and (renews or expires_at > now()); end if;
         -- a szerepkorbe be- vagy kikerult a tanari munka: a tagjai is tanarok lesznek, vagy mar nem azok
         if v_kind = 'right' and ('teach' = any (v_parts)) <> ('teach' = any (old.parts)) then
             perform set_config('lp.claim', 'on', true);
@@ -306,7 +321,7 @@ begin
     select * into g from public.access_groups where id = p_id;
     if g.id is null then return; end if;
     perform public.group_check(g.kind, 'groups.edit');
-    if g.for_admins then raise exception 'Az admin csomagja nem törölhető.'; end if;
+    if g.for_admins or g.for_teachers then raise exception 'A tanárok és az admin csomagja nem törölhető.'; end if;
     if g.is_default then raise exception 'Az alapcsomag nem törölhető. Előbb jelölj ki másikat alapcsomagnak.'; end if;
     v_users := array(select user_id from public.group_members where group_id = p_id);
     delete from public.access_groups where id = p_id;
@@ -326,7 +341,7 @@ begin
     select * into g from public.access_groups where id = p_group;
     if g.id is null then raise exception 'Ez a csoport már nem létezik.'; end if;
     perform public.group_check(g.kind, 'groups.give');
-    if g.for_admins then raise exception 'Ezt a csomagot az kapja meg, akit adminná teszel.'; end if;
+    if g.for_admins or g.for_teachers then raise exception 'Ez a csomag a szerepkörrel jár: az kapja meg, akit az admin tanárrá vagy adminná tesz.'; end if;
     if p_mode is not null and (p_mode not in ('once', 'renew', 'extend') or g.weeks is null) then raise exception 'Ennél a csomagnál nincs időtartam.'; end if;
     if coalesce(cardinality(p_users), 0) not between 1 and 500 then raise exception 'Egyszerre legfeljebb 500 felhasználó jelölhető ki.'; end if;
     v_time := make_interval(days => g.weeks * 7);      -- null, ha nem jar le
@@ -361,7 +376,7 @@ create or replace function public.group_give_all(p_group text) returns int
 language plpgsql security definer set search_path = public as $$
 declare g public.access_groups; n int;
 begin
-    select * into g from public.access_groups where id = p_group and kind = 'package' and not for_admins;
+    select * into g from public.access_groups where id = p_group and kind = 'package' and not for_admins and not for_teachers;
     if g.id is null then raise exception 'Ez a csomag már nem létezik.'; end if;
     perform public.group_check(g.kind, 'groups.give');
     insert into public.group_members (user_id, group_id, created_by, expires_at) select id, g.id, auth.uid(), now() + make_interval(days => g.weeks * 7) from public.profiles where role = 'student'

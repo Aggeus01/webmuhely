@@ -15,10 +15,10 @@ export async function drawUserPackages(box, user, groups, changed) {
     let asking = null;      // ennel a csomagnal valasztunk: egyszeri vagy rendszeres
     const Mine = (g, only) => {
         const m = mine.get(g.id), timed = m?.expires_at;
-        return `<li><div><b>${esc(g.name)}</b><small>${g.is_default ? 'alapcsomag' : timed ? untilText(m) : ''}</small></div>${!may ? '' : `<div class="grp-own-act">${timed && g.weeks ? Btn(m.renews ? 'once' : 'renew', g, m.renews ? 'Leállítom' : 'Legyen rendszeres') + Btn('extend', g, `+ ${g.weeks} hét`) : ''}${g.is_default && only ? '' : Btn('take', g, 'Elveszem')}</div>`}</li>`;
+        return `<li><div><b>${esc(g.name)}</b><small>${g.for_teachers ? 'a tanár szerepkörrel jár' : g.is_default ? 'alapcsomag' : timed ? untilText(m) : ''}</small></div>${!may || g.for_teachers ? '' : `<div class="grp-own-act">${timed && g.weeks ? Btn(m.renews ? 'once' : 'renew', g, m.renews ? 'Leállítom' : 'Legyen rendszeres') + Btn('extend', g, `+ ${g.weeks} hét`) : ''}${g.is_default && only ? '' : Btn('take', g, 'Elveszem')}</div>`}</li>`;
     };
     const draw = () => {
-        const own = packages.filter(g => mine.has(g.id)), has = own.length ? own : packages.filter(g => g.is_default), more = may ? packages.filter(g => !has.includes(g)) : [];
+        const own = packages.filter(g => mine.has(g.id)), has = own.length ? own : packages.filter(g => g.is_default), more = may ? packages.filter(g => !has.includes(g) && !g.for_teachers) : [];
         box.innerHTML = `<h3>Csomagok</h3><p class="small text-muted">Ez dönti el, mit lát. Legalább egy mindig van neki.</p><ul class="grp-own-list">${has.map(g => Mine(g, has.length === 1)).join('')}</ul>
             ${more.length ? `<div class="grp-give">${more.map(g => Btn(g.weeks ? 'ask' : 'give', g, `<i class="fa-solid fa-plus"></i> ${esc(g.name)}`)).join('')}</div>` : ''}
             ${asking ? `<div class="grp-ask" role="group" aria-label="${esc(asking.name)}"><p><b>${esc(asking.name)}</b>, ${priceText(asking)}</p>${Btn('once', asking, `Egyszeri: ${asking.weeks} hét múlva lejár`, 'btn-lp')}${Btn('renew', asking, 'Rendszeres: magától megújul', 'btn-lp')}${Btn('cancel', asking, 'Mégse')}</div>` : ''}`;

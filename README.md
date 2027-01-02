@@ -321,6 +321,8 @@ Szerepkörönkénti vagy egyéni menübeállítás nincs: akinek más kell, anna
 
 **Ár és előfizetés:** a csomagnak ára (Ft) és időtartama van (1, 2, 3 vagy 4 hét, vagy nem jár le). Hogy egy felhasználónál egyszeri vagy rendszeres, az a kiadáskor dől el (`group_members.renews`, `expires_at`). Az egyszeri a végén lejár, és a felhasználó visszakerül az alapcsomagba, a haladása megmarad; a rendszeres megújul. Ezt óránként a `packages_expire()` végzi (pg_cron). Online fizetés nincs, a csomagot az admin adja. Az alapcsomag, a tanárok és az admin csomagja nem jár le.
 
+**Tanár és Admin csomag:** csak a szerepkörrel jár, külön nem adható, azt pedig csak admin állíthatja. Regisztrálni csak diákként lehet, az alapcsomaggal; ezt a szerver tartja be (`handle_new_user`, `role_apply`, `packages_by_role`).
+
 Egyszeri beállítás, SQL Editor: `supabase/csoportok.sql` (a `felhasznalok.sql`, `oldalnaplo.sql`, `ugyfelszolgalat.sql` után), utána az `ai` függvény újratelepítése. A régi csomagokat, menübeállításokat és jogköröket átveszi. Enélkül a Csoportok fül a DB-csoportok hibakódot írja ki.
 
 ## Folytatás másik készüléken
