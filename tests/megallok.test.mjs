@@ -68,9 +68,9 @@ test('minden hivatkozott cella létezik', () => {
     for (const { key, cell } of cells) assert.ok(!cell.no[0] || cells.some(c => c.key === cell.no[0]), key);
 });
 
-test('a nagy tábla minden gyakorlót elmagyaráz, kivéve egy alapleckét', () => {
+test('a nagy tábla minden gyakorlót elmagyaráz', () => {
     const missing = STEPS.filter(s => !boardKeyOf(s.id)).map(s => s.id);
-    assert.deepEqual(missing, ['havegot']);
+    assert.deepEqual(missing, []);
 });
 
 test('a tanár minden szerkezetnél kimondja az angol nevét', async () => {

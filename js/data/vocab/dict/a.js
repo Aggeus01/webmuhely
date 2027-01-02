@@ -476,6 +476,7 @@ ancient|ókori|ÉJNSÖNT\n\
 ancient ruins|ősi romok|ÉJNSÖNT RÚINZ\n\
 ancient times|ősi idők|ÉJNSÖNT TÁJMZ\n\
 and|és|END\n\
+and so on|és így tovább|END SZÓU ON\n\
 android|android (emberszerű robot)|ENDROJD\n\
 anecdote|anekdota|ENIKDÓUT\n\
 angel|angyal|ÉJNDZSEL\n\

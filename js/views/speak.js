@@ -3,9 +3,10 @@ import * as store from '../store.js';
 import { esc, toast, speak, canListen } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { EvalHtml } from './exam.js';
-import { TALK_TOPICS, SCENES, ROLEPLAYS, QUICK_QUESTIONS } from '../data/speaking.js';
+import { TALK_TOPICS, ROLEPLAYS, QUICK_QUESTIONS } from '../data/speaking.js';
 import { keepPlace, savedPlace } from '../resume.js';
 import { randomItem } from '../util.js';
+import { Picture } from './picture.js';
 
 const TABS = [['topics', 'Vizsgatémák', 'fa-comments'], ['picture', 'Képleírás', 'fa-image'], ['roleplay', 'Szerepjáték AI-val', 'fa-masks-theater'], ['quick', 'Villámkérdések', 'fa-bolt'], ['shadow', 'Utánmondás', 'fa-repeat']];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -87,7 +88,7 @@ export async function viewSpeak(main, tabArg) {
         </div><div id="lp_speak"></div></div>`;
     main.querySelectorAll('[data-slv]').forEach(b => b.addEventListener('click', () => { sessionStorage.setItem('lp_speak_level', b.dataset.slv); viewSpeak(main, tab); }));
     const box = document.getElementById('lp_speak');
-    ({ topics: Topics, picture: Picture, roleplay: Roleplay, quick: Quick, shadow: Shadow })[tab](box, level);
+    ({ topics: Topics, picture: (b, l) => Picture(b, l, { html: RecorderHtml, wire: WireRecorder }), roleplay: Roleplay, quick: Quick, shadow: Shadow })[tab](box, level);
 }
 
 function Topics(box, level) {
@@ -117,21 +118,6 @@ function Topics(box, level) {
         };
         Draw();
     }));
-}
-
-function Picture(box, level) {
-    const sc = randomItem(SCENES);
-    const secs = { A1: 45, A2: 60, B1: 75, B2: 90, C1: 90 }[level];
-    box.innerHTML = `<div class="lp-box">
-        <div class="lp-scene" aria-label="${esc(sc[1])}">${sc[0]}</div>
-        <div class="text-center small text-muted">${esc(sc[1])}</div>
-        <div class="mt-2"><b>Feladat:</b> Írd le, mit látsz a képen! Ki van rajta, hol vannak, mit csinálnak, milyen az idő, és szerinted mi történik utána?
-        ${['B1', 'B2', 'C1'].includes(level) ? ' Használj Present Continuous-t (They are…ing), és mondj véleményt is (I think…, It looks like…).' : ' Használd: There is / There are…, He is…ing.'}</div>
-        <details class="small mt-1"><summary>Segítő szavak</summary><span class="lp-en">${esc(sc[2])}</span></details>
-        ${RecorderHtml(secs)}
-        <button class="btn btn-light mt-3" id="lp_snew"><i class="fa-solid fa-shuffle me-1"></i>Másik kép</button></div>`;
-    WireRecorder(box, `Képleírás szóban, ${level}. A kép (emojikkal): ${sc[0]} – ${sc[1]}. Segítő szavak: ${sc[2]}. Értékeld, mennyire írta le a képet és milyen nyelvi szinten.`, level, secs);
-    box.querySelector('#lp_snew').addEventListener('click', () => Picture(box, level));
 }
 
 function Roleplay(box, level) {

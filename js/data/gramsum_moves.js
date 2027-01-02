@@ -7,6 +7,8 @@ export const MOVES = {
     albook: [['I *book* a room.', 'I read a *book.*', 'Ugyanaz a szó, más helyen. Itt már könyv: könyvet olvasok.']],
     wordo: [['The dog bit *the man.*', '*The man* bit the dog.', 'Először a kutya harapta meg a férfit. Aztán helyet cseréltek, és máris a férfi harapta meg a kutyát.']],
     alwh: [['Are you here?', '*Why* are you here?', 'Miért vagy itt? Csak elé tettem egy szót, más nem változott.'], ['Did you buy it?', '*When* did you buy it?', 'Mikor vetted? Ugyanígy.']],
+    allet: [['He goes.', 'Let *him* go!', 'Engedd őt, ezért lett {him.}']],
+    stnegq: [['You *don’t* like it.', '*Don’t* you like it?', 'A {don’t} előreugrott, és máris kérdés.'], ['She *isn’t* at home.', '*Isn’t* she at home?', 'Az {isn’t} ugyanígy.']],
     freq: [['I am tired.', 'I am *always* tired.', 'Mindig fáradt vagyok. Az {am} mögé került.'], ['I have seen it.', 'I have *never* seen it.', 'Még soha nem láttam. A {have} mögé került.']],
     giveto: [['Give the book to *me.*', 'Give *me* the book.', 'Előreugrott, hogy kinek, és eltűnt a {to.}']],
     alneg: [['I *am* tired.', 'I *am not* tired.', 'Az {am} mögé.'], ['They *are* here.', 'They *are not* here.', 'Az {are} mögé, ugyanígy.']],
