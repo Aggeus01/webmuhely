@@ -1,5 +1,5 @@
 // Alapszabalyok, amelyeket a magyar anyanyelvu diak rendszeresen elront. Annal a cellanal hangzanak el, ahol eloszor kellenek; ami mindenhez kell, az a legelsonel.
-// Kulcs: a cella; ertek: [{ title: a lenyilo sor a lapon, board: a tabla cimsora, text: amit a tanar mond }]. A {…} resz angol, magyar toldalek ne tapadjon hozza.
+// Kulcs: a cella; ertek: [{ title: a lenyilo sor a lapon, open: mar nyitva van, board: a tabla cimsora, text: amit a tanar mond }]. A {…} resz angol, magyar toldalek ne tapadjon hozza.
 import { shuffle } from '../util.js';
 import { pickFresh } from '../freshtasks.js';
 
@@ -10,6 +10,9 @@ const BASICS = {
     ],
     'simple-past': [
         { title: 'Hogyan ejtem az -ed végződést?', board: 'cook*ed*: kukt, want*ed*: vontid', text: 'Hogyan mondom ki az -ed végződést? Leírva hosszú, kimondva rövid: {cooked.} Úgy hangzik, hogy kukt. Az e betűt nem ejtjük. Külön szótag csak a t és a d után lesz belőle, mert másképp nem lehetne kimondani: {wanted.} Úgy hangzik, hogy vontid. Jegyezd meg, mert így hallás után is felismered a múlt időt!' },
+    ],
+    'cont-will': [
+        { title: 'Mi lesz a be szóból?', open: true, board: 'be: am, is, are → was, were → *been*', text: 'Nézzük meg egyben, mi minden lesz a {be} szóból! Most: {am, is, are.} Régen: {was, were.} A {will} után marad {be.} És van még egy alakja: {been.} Ez a {have} után áll. Hamarosan így találkozol vele: {I have been cooking.} A {have} miatt lesz belőle {been,} a {been} pedig ugyanúgy -ing alakot hoz, mint az {am.}' },
     ],
     'perf-pres': [
         { title: 'He’s: is vagy has?', board: 'he’s + -ing: *is*, he’s + 3. alak: *has*', text: 'A {he’s} két dolgot is rejthet. Mindig a következő szó árulja el, melyiket. Ha -ing jön utána, akkor {is:} {He’s going home.} Éppen hazamegy. Ha harmadik alak jön, akkor itt {has:} {He’s gone home.} Már hazament. Ugyanilyen a {she’s} és az {it’s.}' },
@@ -26,6 +29,7 @@ export const BASIC_MISTAKES = {
 };
 const HAS = { label: 'Mit rövidít az ’s?', askLang: 'en', why: 'A következő szó árulja el: -ing előtt {is,} harmadik alak előtt itt {has.}' };
 const ED = { label: 'Hogyan ejted?', askLang: 'en', optionLang: 'hu', why: 'Külön szótag csak a t és a d után lesz belőle, mindenhol máshol egyetlen hang.' };
+const BEEN = { why: 'A {have} után harmadik alak jön. A {be} harmadik alakja {been,} és ez hozza az -ing alakot.' };
 const SUBJECT = { why: 'Az angolban ki kell mondani azt is, ki csinálja, és azt is, hogy mit.' };
 const NO_AM = { why: 'Itt már van ige, ezért nem kell elé {am} vagy {is.}' };
 // [cella, hiba, a kerdes szovegei, amit kerdezek, jo valasz, rossz valasz]
@@ -42,6 +46,10 @@ const LIST = [
     ['simple-past', 'base-ed', ED, 'needed', 'nídid', 'nídd'],
     ['simple-past', 'base-ed', ED, 'watched', 'vocst', 'vocsid'],
     ['simple-past', 'base-ed', ED, 'started', 'sztártid', 'sztártt'],
+    ['pc-pres', 'have-been', BEEN, 'Már két órája főzök.', 'I have been cooking for two hours.', 'I have be cooking for two hours.'],
+    ['pc-pres', 'have-been', BEEN, 'Már két órája tanulunk.', 'We have been studying for two hours.', 'We have were studying for two hours.'],
+    ['pc-pres', 'have-been', BEEN, 'Már két órája várnak.', 'They have been waiting for two hours.', 'They have be waiting for two hours.'],
+    ['pc-pres', 'have-been', BEEN, 'Már két órája dolgozom.', 'I have been working for two hours.', 'I have was working for two hours.'],
     ['perf-pres', 'base-has', HAS, 'She’s left the office.', 'She has left the office.', 'She is left the office.'],
     ['perf-pres', 'base-has', HAS, 'He’s cooking dinner.', 'He is cooking dinner.', 'He has cooking dinner.'],
     ['perf-pres', 'base-has', HAS, 'It’s stopped raining.', 'It has stopped raining.', 'It is stopped raining.'],
