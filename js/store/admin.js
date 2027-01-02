@@ -1,7 +1,7 @@
 // Admin > Felhasznalok (supabase/felhasznalok.sql): a szerver keres, rendez es lapoz, igy sok felhasznalonal is gyors.
 
 import { DEMO_MODE } from '../config.js';
-import { DemoGroups } from './groups.js';
+import { DemoGroups, demoGroupsOf } from './groups.js';
 import { DemoDb, DemoDelete, DemoSave, NoFn, Now, sb } from './core.js';
 import { localDay } from './learning.js';
 import { logEvent } from './log.js';
@@ -34,7 +34,7 @@ const DEMO_ADMIN = {
             .sort((a, b) => (sort === 'name' ? 1 : -1) * (key(a).localeCompare(key(b), 'hu') || a.id.localeCompare(b.id)));
         const from = after ? hits.findIndex(u => u.id === after.id) + 1 : 0;
         const rows = hits.slice(from, from + limit).map(u => ({ ...u, banned_until: u.banned_until > Now() ? u.banned_until : null, teacher_name: db.users.find(t => t.id === u.teacher_id)?.full_name || null, cursor: { id: u.id },
-            groups: DemoGroups(db).access_groups.filter(g => db.group_members.some(m => m.user_id === u.id && m.group_id === g.id)).map(g => g.name) }));
+            ...demoGroupsOf(db, u.id) }));
         return { rows, count: after ? null : hits.length };
     },
     admin_ban_user: (db, { p_user, p_days, p_reason }) => {

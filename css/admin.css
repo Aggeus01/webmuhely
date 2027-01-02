@@ -192,8 +192,8 @@ td.c-teacher, td.c-new, td.c-seen, .c-state .ok { color: var(--muted); }
 .grp-limits td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); }
 .grp-limits td:last-child { width: 112px; padding-right: 0; } .grp-price { width: 110px; color: var(--muted); white-space: nowrap; }
 .adm-sheet .grp-limits { font-size: 14px; } .adm-sheet .grp-limits td:last-child { width: 168px; } .adm-sheet h4 { margin: 14px 0 4px; font-size: 15px; font-weight: 700; }
-.grp-own summary { color: var(--ink-2); font-size: 17px; font-weight: 700; cursor: pointer; } .grp-own summary em { color: var(--muted); font-size: 14px; font-style: normal; font-weight: 400; }
-.grp-own[open] summary { margin-bottom: 10px; }
+.grp-item > p { margin: -8px 0 0; padding: 0 12px 8px 40px; color: var(--muted); font-size: 13px; }
+.grp-can { margin: 0 0 16px; padding: 0; list-style: none; } .grp-can li { display: flex; align-items: baseline; gap: 12px; max-width: 720px; padding: 5px 0; } .grp-can i { color: var(--red); }
 .grp-own-list { margin: 0 0 10px; padding: 0; list-style: none; } .grp-own-list li { display: flex; align-items: center; gap: 10px; min-height: 40px; }
 .grp-own-list li small { color: var(--muted); } .grp-own-list .btn { margin-left: auto; }
 .grp-give { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }

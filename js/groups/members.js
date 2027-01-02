@@ -1,4 +1,4 @@
-// Csoportok > egy csomag vagy jogkor tagjai: kereses barkire, adas es elvetel egy gombbal, azonnal. A szerver keres es lapoz.
+// Csoportok > egy csomag vagy szerepkor tagjai: kereses barkire, adas es elvetel egy gombbal, azonnal. A szerver keres es lapoz.
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { debounce } from '../util.js';
@@ -10,8 +10,8 @@ const Row = (u) => `<li data-id="${esc(u.id)}" class="${u.has ? 'grp-on' : ''}">
 
 // changed(kulonbseg): a tagok szama valtozott
 export function drawMembers(box, group, changed) {
-    const isPackage = group.kind === 'package', what = isPackage ? 'csomag' : 'jogkör';
-    box.innerHTML = `${group.is_default ? '<p class="grp-hint">Ez a csomag minden diáknak jár, ezért külön nem kell odaadni. Aki itt megkapja, annál akkor is megmarad, ha később már nem jár mindenkinek.</p>' : ''}
+    const isPackage = group.kind === 'package', what = isPackage ? 'csomag' : 'szerepkör';
+    box.innerHTML = `${isPackage ? '' : '<p class="grp-hint">Mindenkinek egy szerepköre van: aki ezt megkapja, annál az előző megszűnik.</p>'}
         <label class="grp-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="Keress rá, akinek odaadnád" aria-label="Felhasználó keresése név vagy e-mail szerint" autocomplete="off"></label>
         <p class="grp-hint" data-title role="status"></p><ul class="grp-people"></ul><button type="button" class="btn btn-outline-secondary adm-more" data-more hidden>További ${PAGE}</button>
         ${isPackage ? '<div class="grp-all"><button type="button" class="btn btn-sm btn-outline-secondary" data-all>Minden mostani diák kapja meg</button><span>A később regisztrálók nem.</span></div>' : ''}`;
@@ -19,7 +19,7 @@ export function drawMembers(box, group, changed) {
     let rows = [], turn = 0;
     const draw = () => {
         list.innerHTML = rows.map(Row).join('');
-        $('[data-title]').textContent = input.value.trim() ? (rows.length ? 'Találatok' : 'Nincs ilyen felhasználó.') : rows.length ? `Akinél most megvan ez a ${what}` : `Ezt a ${what === 'csomag' ? 'csomagot' : 'jogkört'} még senkinek nem adtad oda. Keress rá valakire fent.`;
+        $('[data-title]').textContent = input.value.trim() ? (rows.length ? 'Találatok' : 'Nincs ilyen felhasználó.') : rows.length ? `Akinél most megvan ez a ${what}` : `Ezt a ${what === 'csomag' ? 'csomagot' : 'szerepkört'} még senkinek nem adtad oda. Keress rá valakire fent.`;
     };
     const load = async (more = false) => {
         const mine = ++turn;

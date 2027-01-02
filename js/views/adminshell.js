@@ -14,7 +14,7 @@ const TABS = [
     ['log', '#/log', 'fa-clock-rotate-left', 'Tevékenységnapló', 'Napló'],
     ['bank', '#/bank', 'fa-layer-group', 'Közös feladatbank', 'Feladatbank'],
 ];
-// amit a belepett megnyithat: az admin mindent, mas azt, amihez a jogkore jogot ad
+// amit a belepett megnyithat: az admin mindent, mas azt, amihez a szerepkore jogot ad
 const mayOpen = (tab) => store.currentUser()?.role === 'admin' || !!TAB_RIGHTS[tab]?.some(store.hasRight);
 export const adminTabs = () => TABS.filter(([id]) => mayOpen(id)).map(([id, href, , name]) => ({ id, href, name }));
 let overview = null;        // az utolso ismert szamok: fulvaltaskor rogton latszanak, kozben frissulnek

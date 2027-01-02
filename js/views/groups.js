@@ -1,26 +1,26 @@
-// Admin > Csoportok (#/groups): ket oldalas fa. Bal oldalt a szerepkorok, az elofizetesi csomagok es a jogkorok a tartalmukkal,
-// jobb oldalt a kivalasztott csoport: mi van benne (pipas fa, a reszek at is huzhatok a bal oldali csoportra), kik kaptak meg, mennyi az AI-kerete.
+// Admin > Csoportok (#/groups): ket oldalas fa. Bal oldalt a szerepkorok (mit kezelhet) es az elofizetesi csomagok (mit lat) a tartalmukkal,
+// jobb oldalt a kivalasztott csoport: mi van benne (pipas fa, a reszek at is huzhatok a bal oldali csoportra), kik kaptak meg, es a csomagnal mennyi az AI-keret.
 // Telefonon elobb a lista latszik, egy csoportra koppintva nyilik a tartalma. A reszek kodja: js/groups/.
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { inAdmin } from './adminshell.js';
 import { confirmAction } from './adminuser.js';
-import { ROLES, drawRoleLimits, drawRoleMenu } from '../groups/rolepanel.js';
+import { ROLES, drawRole } from '../groups/rolepanel.js';
 import { drawContent, drawPackageLimits, summaryOf } from '../groups/grouppanel.js';
 import { drawMembers } from '../groups/members.js';
 
 const TABS = {
-    role: [['menu', 'Menüpontok'], ['ai', 'AI-keret']],
+    role: [['can', 'Mit kezelhet']],
     package: [['content', 'Tananyag'], ['people', 'Felhasználók'], ['ai', 'AI-keret']],
-    right: [['content', 'Jogok'], ['people', 'Felhasználók']],
+    right: [['content', 'Mit kezelhet'], ['people', 'Felhasználók']],
 };
-const KINDS = { package: ['Előfizetési csomagok', 'Új csomag', 'fa-box-open', 'Mit tanulhat a diák.'], right: ['Jogkörök', 'Új jogkör', 'fa-key', 'Mit kezelhet valaki az Adminban.'] };
+const KINDS = { package: ['Előfizetési csomagok', 'Új csomag', 'fa-box-open', 'Mit lát az oldalon. Mindenkinek legalább egy van.'], right: ['Szerepkörök', 'Új szerepkör', 'fa-user-gear', 'Mit kezelhet. Mindenkinek egy van.'] };
 let tab = '';       // csoportvaltaskor ugyanaz a ful marad nyitva, ha ott is van ilyen
 
 const Count = (n) => `${Number(n || 0).toLocaleString('hu-HU')} fő`;
 const Summary = (parts) => parts.map(s => `<li data-sum="${esc(s.key)}"><span>${esc(s.label)}</span><em>${s.on === s.all ? 'mind' : `${s.on}/${s.all}`}</em></li>`).join('') || '<li class="grp-empty">Még üres.</li>';
-const Item = (g, current) => `<div class="grp-item ${g.id === current ? 'grp-now' : ''}" data-drop="${esc(g.id)}"><a href="#/groups/${esc(g.id)}" ${g.id === current ? 'aria-current="true"' : ''}><i class="fa-solid ${g.icon}" aria-hidden="true"></i><b>${esc(g.name)}</b>${g.is_default ? '<small>mindenkinek</small>' : g.kind === 'role' ? '' : `<small data-members="${esc(g.id)}">${Count(g.members)}</small>`}</a>
+const Item = (g, current) => `<div class="grp-item ${g.id === current ? 'grp-now' : ''}" data-drop="${esc(g.id)}"><a href="#/groups/${esc(g.id)}" ${g.id === current ? 'aria-current="true"' : ''}><i class="fa-solid ${g.icon}" aria-hidden="true"></i><b>${esc(g.name)}</b>${g.kind === 'role' ? '' : `<small data-members="${esc(g.id)}">${Count(g.members)}</small>`}</a>${g.is_default ? '<p>alapcsomag: aki regisztrál, ezt kapja</p>' : g.for_teachers ? '<p>a tanárok csomagja</p>' : ''}
     ${g.id === current && g.kind !== 'role' ? `<ul data-summary>${Summary(summaryOf(g))}</ul>` : ''}</div>`;
 
 // nev bekerese uj csoporthoz; '' = megse
@@ -38,10 +38,10 @@ function askName(title) {
 }
 
 async function drawGroups(main, id) {
-    setAiContext('Admin: csoportok, előfizetési csomagok, jogkörök');
+    setAiContext('Admin: csoportok, szerepkörök, előfizetési csomagok');
     const admin = store.currentUser().role === 'admin';
-    let groups, app;
-    try { [groups, app] = await Promise.all([store.groupList(), store.appSettingsGet().then(a => a || {})]); }
+    let groups;
+    try { groups = await store.groupList(); }
     catch (e) { main.innerHTML = `<p class="text-danger">${esc(e.message)}</p>`; return; }
     groups = groups.map(g => ({ ...g, icon: KINDS[g.kind][2] }));
     const roles = admin ? ROLES.map(([role, name, icon]) => ({ id: 'role-' + role, role, kind: 'role', name, icon })) : [];
@@ -53,11 +53,10 @@ async function drawGroups(main, id) {
     const Section = (title, hint, list, kind) => `<section><header><h2>${title}</h2>${kind && (kind === 'package' ? store.hasRight('groups.edit') : admin) ? `<button type="button" class="btn btn-sm btn-link" data-new="${kind}"><i class="fa-solid fa-plus"></i> ${KINDS[kind][1]}</button>` : ''}</header><p>${hint}</p>${list.map(g => Item(g, current?.id)).join('') || '<p class="grp-empty">Még nincs.</p>'}</section>`;
 
     main.innerHTML = `<div class="grp ${id && current ? 'grp-open' : ''}"><nav class="grp-side" aria-label="Csoportok">
-            ${roles.length ? Section('Szerepkörök', 'Ki micsoda az oldalon.', roles) : ''}
             ${Section(KINDS.package[0], KINDS.package[3], groups.filter(g => g.kind === 'package'), 'package')}
-            ${admin ? Section(KINDS.right[0], KINDS.right[3], groups.filter(g => g.kind === 'right'), 'right') : ''}</nav>
+            ${admin ? Section(KINDS.right[0], KINDS.right[3], [...roles, ...groups.filter(g => g.kind === 'right')], 'right') : ''}</nav>
         <div class="grp-main">${current ? `<a class="grp-back" href="#/groups"><i class="fa-solid fa-arrow-left"></i> Minden csoport</a>
-            <header><h2>${esc(current.name)}</h2>${current.kind !== 'role' && canEdit ? '<button type="button" class="btn btn-sm btn-link text-danger" data-delete>Törlés</button>' : ''}</header>
+            <header><h2>${esc(current.name)}</h2>${current.kind !== 'role' && canEdit && !current.is_default ? '<button type="button" class="btn btn-sm btn-link text-danger" data-delete>Törlés</button>' : ''}</header>
             <div class="grp-tabs" role="tablist">${TABS[current.kind].filter(([t]) => t !== 'people' || canGive).map(([t, name]) => `<button type="button" role="tab" data-tab="${t}">${name}</button>`).join('')}</div><div data-panel></div>` : ''}</div></div>`;
 
     main.querySelectorAll('[data-new]').forEach(b => b.addEventListener('click', async () => {
@@ -75,10 +74,10 @@ async function drawGroups(main, id) {
         if (!tabs.some(b => b.dataset.tab === t)) t = tabs[0].dataset.tab;
         tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
         form = null;
-        if (current.kind === 'role') (t === 'menu' ? drawRoleMenu : drawRoleLimits)(panel, current.role, app, again);
+        if (current.kind === 'role') drawRole(panel, current.role);
         else if (t === 'content') form = drawContent(panel, current, { canEdit, live, again });
         else if (t === 'people') drawMembers(panel, current, (n) => { current.members += n; const el = side.querySelector(`[data-members="${CSS.escape(current.id)}"]`); if (el) el.textContent = Count(current.members); });
-        else drawPackageLimits(panel, current, app, { canEdit, again });
+        else drawPackageLimits(panel, current, { canEdit, again });
     };
     main.querySelector('.grp-tabs').addEventListener('click', (e) => {
         const b = e.target.closest('[data-tab]');
@@ -87,7 +86,7 @@ async function drawGroups(main, id) {
         open(tab = b.dataset.tab);
     });
     main.querySelector('[data-delete]')?.addEventListener('click', async () => {
-        const text = current.kind === 'package' ? `${current.is_default ? 'Ez a csomag minden diáknak jár. ' : `${Count(current.members)} kapta meg. `}Akinek más csomagja nincs, annál a benne levő részek zárolva lesznek. A haladásuk megmarad.` : `${Count(current.members)} veszíti el ezeket a jogokat.`;
+        const text = current.kind === 'package' ? `${Count(current.members)} kapta meg. Akinek más csomagja nincs, az az alapcsomagot kapja helyette. A haladásuk megmarad.` : `${Count(current.members)} veszíti el ezeket a jogokat. Sima diák vagy tanár marad belőlük.`;
         if (!await confirmAction({ title: `${current.name} törlése`, text, button: 'Törlöm' })) return;
         try { await store.groupDelete(current.id); toast('Törölve.'); if (location.hash === '#/groups') drawGroups(main); else location.hash = '#/groups'; } catch (e) { toast(e.message, 5000); }
     });

@@ -1,5 +1,4 @@
-// Oldal-beallitasok: menupontok lathatosaga, AI-korlatok (Admin > Beallitasok)
-// app_settings (egy sor) + user_settings (felhasznalonkenti felulbiralas). Ha a tabla meg nincs letrehozva, ures beallitas.
+// Oldal-beallitasok (app_settings, egy sor), es mellettuk a belepett felhasznalo csomagjai es jogai. Ha a tabla meg nincs letrehozva, ures beallitas.
 
 import { DEMO_MODE } from '../config.js';
 import { me, DemoDb, sb, DemoSave } from './core.js';
@@ -7,7 +6,7 @@ import { logEvent, SET_HU, logFail } from './log.js';
 import { groupsOf } from './groups.js';
 
 const FRESH_MS = 5 * 60e3;       // a menet kozben adott vagy elvett csomag ennyi idon belul ervenybe lep
-let settingsCache = null; // { uid, at, app, mine, rights }; app.plans: az elofizetesi csomagok, mine.packages: a sajatjai, rights: a jogkorei jogai
+let settingsCache = null; // { uid, at, app, mine, rights }; app.plans: az elofizetesi csomagok, mine.packages: a sajatjai, rights: a szerepkore jogai
 let refreshing = false;
 export async function loadSettings(force = false) {
     const uid = me?.id || '';
@@ -19,18 +18,14 @@ export async function loadSettings(force = false) {
     return readSettings(uid);
 }
 async function readSettings(uid) {
-    let app = {}, mine = {};
-    if (DEMO_MODE) { const db = DemoDb(); app = db.app_settings || {}; mine = (db.user_settings || {})[uid] || {}; }
+    let app = {}, mine = {}, groups = null;
+    if (DEMO_MODE) { app = DemoDb().app_settings || {}; groups = uid ? await groupsOf(uid) : null; }
     else if (uid) {
-        const [a, m] = await Promise.all([
-            sb.from('app_settings').select('data').eq('id', 1).maybeSingle(),
-            sb.from('user_settings').select('*').eq('user_id', uid).maybeSingle(),
-        ]);
+        const [a, g] = await Promise.all([sb.from('app_settings').select('data').eq('id', 1).maybeSingle(), groupsOf(uid)]);
         if (a.error && settingsCache?.uid === uid) return settingsCache;
-        app = a.data?.data || {}; mine = m.data || {};
+        app = a.data?.data || {}; groups = g;
     }
-    const groups = uid ? await groupsOf(uid) : null;
-    if (groups) { app = { ...app, plans: groups.packages }; mine = { ...mine, packages: groups.mine }; }
+    if (groups) { app = { ...app, plans: groups.packages }; mine = { packages: groups.mine }; }
     if (uid === (me?.id || '')) settingsCache = { uid, at: Date.now(), app, mine, rights: groups?.rights || [] };     // kozben kilephetett
     return settingsCache || { app, mine, rights: [] };
 }
@@ -38,7 +33,7 @@ async function readSettings(uid) {
 export function forgetSettings() { if (settingsCache) settingsCache.at = 0; }
 // szabad-e a belepettnek (js/rights.js kulcsai); ami igazan szamit, azt a szerver is ellenorzi
 export function hasRight(key) { return me?.role === 'admin' || !!me && !!settingsCache?.rights?.some(r => r === key || r === '*'); }
-export const isStaff = () => me?.role === 'admin' || !!me && !!settingsCache?.rights?.length;
+export const isStaff = () => me?.role === 'admin' || !!me && !!settingsCache?.rights?.some(r => r !== 'teach');
 export function settingsNow() { return settingsCache || { app: {}, mine: {} }; }
 export async function appSettingsSave(data) {
     if (DEMO_MODE) {
@@ -58,25 +53,6 @@ export async function appSettingsGet() {
     const { data, error } = await sb.from('app_settings').select('data').eq('id', 1).maybeSingle();
     if (error) throw error;
     return data ? data.data : null;
-}
-// egy felhasznalo egyeni beallitasa
-export async function userSettingsGet(user_id) {
-    const none = { ai: {}, modules: {} };
-    if (DEMO_MODE) return { ...none, ...(DemoDb().user_settings || {})[user_id] };
-    const { data, error } = await sb.from('user_settings').select('*').eq('user_id', user_id).maybeSingle();
-    if (error) throw error;
-    return data || none;
-}
-export async function userSettingsSave(user_id, ai, modules) {
-    if (DEMO_MODE) {
-        const db = DemoDb(); db.user_settings = db.user_settings || {};
-        db.user_settings[user_id] = { ...db.user_settings[user_id], ai: ai || {}, modules: modules || {} };
-        DemoSave(db);
-    } else {
-        const { error } = await sb.from('user_settings').upsert({ user_id, ai: ai || {}, modules: modules || {} });
-        if (error) throw error;
-    }
-    settingsCache = null;
 }
 // AI-hasznalat az utolso n napban (admin mindenkiet latja)
 export async function aiUsageList(days = 31) {

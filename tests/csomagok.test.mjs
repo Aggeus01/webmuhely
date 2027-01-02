@@ -1,8 +1,8 @@
-// Elofizetesi csomagok es jogkorok szabalyai (js/packages.js, js/rights.js), es a telefonszam alakja (js/phone.js)
+// Elofizetesi csomagok es szerepkorok szabalyai (js/packages.js, js/rights.js), es a telefonszam alakja (js/phone.js)
 import './browser.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const { BASICS, FREE, featureInPlans, hasPart, partCount, partTree, partsOf, setPart, stepsOfGram, topicInPlans } = await import('../js/packages.js');
+const { BASICS, featureInPlans, hasPart, partCount, partTree, partsOf, setPart, stepsOfGram, topicInPlans } = await import('../js/packages.js');
 const { FEATURES, featureOn } = await import('../js/features.js');
 const { STEPS } = await import('../js/data/course.js');
 const { GRAM_TOPICS } = await import('../js/data/gramgen.js');
@@ -17,7 +17,7 @@ test('minden megvasarolhato funkcio es lecke pontosan egyszer van a faban', () =
     const all = keys(partTree());
     assert.equal(new Set(all).size, all.length);
     for (const s of STEPS) assert.ok(all.includes('g:' + s.id), s.id);
-    for (const f of FEATURES.filter(f => !f.roles && !FREE.includes(f.id) && !['gramsum', 'course', 'gram'].includes(f.id))) assert.ok(all.includes('f:' + f.id), f.id);
+    for (const f of FEATURES.filter(f => !f.roles && !['gramsum', 'course', 'gram'].includes(f.id))) assert.ok(all.includes('f:' + f.id), f.id);
 });
 test('egy igeido kulon adhato: csak az nyilik meg', () => {
     const settings = { plans: [pack('kezdo', [], true), pack('jelen', ['g:ps'])] }, mine = { packages: ['jelen'] };
@@ -26,13 +26,18 @@ test('egy igeido kulon adhato: csak az nyilik meg', () => {
     assert.ok(featureInPlans('course', student, settings, mine));
     assert.ok(!featureInPlans('course', student, settings, {}));
     assert.ok(!featureOn('books', student, settings, mine));
-    for (const id of FREE) assert.ok(featureOn(id, student, settings, {}), id);
 });
-test('tobb csomag osszeadodik, tanarra es csomag nelkul nincs korlat', () => {
-    const settings = { plans: [pack('a', ['g:ps']), pack('b', ['g:pp'])] };
+test('tobb csomag osszeadodik, csomag nelkul az alapcsomag jar', () => {
+    const settings = { plans: [pack('alap', ['f:books'], true), pack('a', ['g:ps']), pack('b', ['g:pp'])] };
     assert.ok(topicInPlans('ps', student, settings, { packages: ['a', 'b'] }) && topicInPlans('pp', student, settings, { packages: ['a', 'b'] }));
-    assert.ok(topicInPlans('pp', { role: 'teacher' }, settings, {}));
+    assert.ok(!featureOn('books', student, settings, { packages: ['a'] }));
+    for (const mine of [{}, { packages: [] }, { packages: ['mar-torolt'] }]) assert.ok(featureOn('books', student, settings, mine));
     assert.ok(topicInPlans('pp', student, {}, {}));
+});
+test('egyedul a csomag dont: a tanarra is ervenyes, a regi szerepkori es egyeni beallitas nem szamit', () => {
+    const settings = { plans: [pack('a', ['g:ps'], true)], modules: { student: { gramsum: false } } }, mine = { packages: ['a'], modules: { books: true } };
+    for (const role of ['student', 'teacher']) { assert.ok(featureOn('gramsum', { role }, settings, mine)); assert.ok(!featureOn('books', { role }, settings, mine)); }
+    assert.ok(featureOn('books', { role: 'admin' }, settings, {}) && featureOn('teacher', { role: 'teacher' }, settings, mine) && !featureOn('teacher', student, settings, mine));
 });
 test('egy resz kiveheto egy teljes mappabol, es vissza is teheto', () => {
     const less = setPart(['*'], 'g:pp', false);
@@ -42,15 +47,12 @@ test('egy resz kiveheto egy teljes mappabol, es vissza is teheto', () => {
     assert.deepEqual(setPart(less, 'g:pp', true), ['*']);
     assert.deepEqual(setPart(['g:ps', 'g:pp'], '*', false), []);
 });
-test('a regi csomag atvetele: ami ki volt kapcsolva, az nincs benne', () => {
-    const parts = partsOf({ parts: null, legacy: { reels: false } });
-    assert.ok(!hasPart(parts, 'f:reels') && hasPart(parts, 'f:books'));
-    assert.ok(!hasPart(partsOf({ modules: { gramsum: false, course: false, gram: false } }), 'g:ps'));
-});
-test('az egyeni elteres erosebb a csomagnal', () => {
-    const settings = { plans: [pack('a', ['*'], true)] };
-    assert.ok(!featureOn('books', student, settings, { modules: { books: false } }));
-    assert.ok(featureOn('books', student, { plans: [pack('a', [], true)] }, { modules: { books: true } }));
+test('atvett regi beallitas: ami el volt rejtve, az nincs benne', () => {
+    for (const parts of [null, ['*'], ['t:fun', 'f:books']]) {
+        const now = partsOf({ parts, legacy: { reels: false, journal: false } });
+        assert.ok(!hasPart(now, 'f:reels') && hasPart(now, 'f:cup') && hasPart(now, 'f:books') && !hasPart(now, 'f:journal'));
+    }
+    assert.ok(!hasPart(partsOf({ legacy: { gramsum: false, course: false, gram: false } }), 'g:ps'));
 });
 test('a szabad gyakorlas minden temaja tartozik valahova', () => {
     const steps = [BASICS, ...STEPS.map(s => s.id)];

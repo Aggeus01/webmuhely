@@ -72,7 +72,7 @@ js/views/                képernyők: egy fájl = egy menüpont vagy oldal (#/ut
 js/data/                 tananyag: könyvek, szavak, leckék, vizsgák; itt nincs működés, csak tartalom
 js/store/                mentés, betöltés, belépés témánként; tartalomjegyzéke a js/store.js
 js/settings/             az admin Beállítások oldalának dobozai
-js/groups/               az admin Csoportok oldalának részei: szerepkörök, csomagok, jogkörök, tagok
+js/groups/               az admin Csoportok oldalának részei: csomagok, szerepkörök, tagok
 js/editor/               a tanári tartalomszerkesztő űrlapjai és mentése
 js/listening/            a hallásfeladat válaszellenőrzése és a diktálás
 js/escape/               a Szabadulószoba 30 szobája; a lista: rooms.js, a rejtvényfajták: puzzles.js, a rajzok: props.js
@@ -310,18 +310,16 @@ Az oldal nem ír ki technikai teendőt, csak egy hibakódot. Jelentésük a fejl
 | AI-4 | A `GEMINI_API_KEY` titok hiányzik vagy hibás. |
 | DB-*név* | A `supabase/<név>.sql` fájlt le kell futtatni az SQL Editorban. |
 
-## Csoportok: szerepkörök, előfizetési csomagok, jogkörök
+## Csoportok: előfizetési csomagok és szerepkörök
 
-Admin → Csoportok (`#/groups`), kétoldalas fa: balra a csoportok, jobbra a kiválasztott csoport tartalma, tagjai és AI-kerete.
+Admin → Csoportok (`#/groups`), kétoldalas fa: balra a csoportok, jobbra a kiválasztott csoport tartalma és tagjai. Egy dolgot egy hely dönt el:
 
-- **Szerepkör** (diák, tanár, admin): melyik menüpont látszik neki, és mennyi a napi AI-kerete. Az `app_settings` táblában van (`modules`, `ai.roles`).
-- **Csomag**: mit tanulhat a diák, akár igeidőnként. A tananyag fáját és a szabályokat a `js/packages.js` adja; új funkció vagy lecke magától bekerül a fába. Egy diáknak több csomagja lehet, ezek összeadódnak. A „minden diáknak jár” csomagot mindenki megkapja. A tanárra és az adminra a csomagok nem vonatkoznak.
-- **Jogkör**: mit kezelhet valaki az Adminban (`js/rights.js`). A szerver is ellenőrzi (`has_right`). Jogkört csak admin szerkeszthet és adhat.
-- **Egyéni eltérés**: a felhasználó adatlapján, csak nála írja felül a fentieket.
+- **Csomag: mit lát** a felhasználó (menüpontok, tananyag akár igeidőnként), és mennyi a napi AI-kerete. A fát és a szabályokat a `js/packages.js` adja; új funkció vagy lecke magától bekerül a fába. Mindenkinek legalább egy csomagja van (az adminnak nem kell, ő mindent lát). Több csomag összeadódik, az AI-keretnél a legnagyobb számít. Az **alapcsomagot** kapja, aki regisztrál, és az is, akitől az utolsó csomagját elveszik; a neve és a tartalma szabadon átírható. A **tanárok csomagját** az kapja meg, aki tanár lesz.
+- **Szerepkör: mit kezelhet.** Mindenkinek pontosan egy van: diák, tanár, admin, vagy egy itt felvett szerepkör a `js/rights.js` jogaiból (pl. Ügyfélszolgálat). A szerver is ellenőrzi (`has_right`). Szerepkört csak admin szerkeszthet és adhat.
 
-Sorrend, ha többféle beállítás is érvényes: egyéni eltérés, csomag, szerepkör. Az AI-keretnél több csomag közül a legnagyobb számít. Fizetés még nincs, a csomagot az admin adja.
+Szerepkörönkénti vagy egyéni menübeállítás nincs: akinek más kell, annak külön csomag készül. Fizetés még nincs, a csomagot az admin adja.
 
-Egyszeri beállítás, SQL Editor: `supabase/csoportok.sql` (a `felhasznalok.sql`, `oldalnaplo.sql`, `ugyfelszolgalat.sql` után), utána az `ai` függvény újratelepítése. A régi csomagokat és hozzárendeléseket átveszi. Enélkül a Csoportok fül a DB-csoportok hibakódot írja ki.
+Egyszeri beállítás, SQL Editor: `supabase/csoportok.sql` (a `felhasznalok.sql`, `oldalnaplo.sql`, `ugyfelszolgalat.sql` után), utána az `ai` függvény újratelepítése. A régi csomagokat, menübeállításokat és jogköröket átveszi. Enélkül a Csoportok fül a DB-csoportok hibakódot írja ki.
 
 ## Folytatás másik készüléken
 

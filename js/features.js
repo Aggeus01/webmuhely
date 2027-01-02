@@ -1,8 +1,8 @@
-// Az oldal funkcioi (menupontok) egy helyen. Ebbol epul a menu, es ebbol keszul az Admin > Beallitasok
-// lathatosagi tablazata: minden itt felsorolt funkcio ki-be kapcsolhato szerepkorönkent es felhasznalonkent.
+// Az oldal funkcioi (menupontok) egy helyen. Ebbol epul a menu, es ebbol keszul a csomagok
+// faja (js/packages.js): minden itt felsorolt funkcio csomagba teheto. Hogy ki mit lat, azt egyedul a csomagja donti el.
 // UJ FUNKCIO: ide kell felvenni egy sort (id, menucim, ikon, utvonal-elotagok), es automatikusan megjelenik
-// a menuben es a beallitasokban is.
-//   menu: false  -> nincs a felso menuben, de a lathatosaga allithato (pl. AI segito gomb, szintfelmero)
+// a menuben es a csomagok fajaban is.
+//   menu: false  -> nincs a felso menuben, de csomagba teheto (pl. AI segito gomb, szintfelmero)
 //   roles        -> csak ezeknek a szerepkoroknek (pl. Tanari)
 //   badge        -> a menupont mellett szamlalo ('due' = esedekes szavak, 'hw' = hazi)
 import { featureInPlans } from './packages.js';
@@ -128,17 +128,12 @@ export const pageLabel = (path) => OTHER_PAGES[path] || featureOfPath(path)?.lab
 
 // lathato-e a funkcio ennek a felhasznalonak. Az admin mindent lat (igy nem zarhatja ki magat).
 // settings: app_settings.data, mine: a sajat user_settings sor
-// Sorrend: egyeni beallitas > elofizetesi csomagok (js/packages.js) > szerepkor szerinti beallitas.
+// Egyedul a csomagja donti el (js/packages.js); a szerepkor csak a tanari eszkozoket nyitja meg (roles).
 export function featureOn(id, user, settings, mine) {
     if (!user) return true;
     const f = FEATURES.find(x => x.id === id);
     if (f && f.roles && !f.roles.includes(user.role)) return false;
-    if (user.role === 'admin') return true;
-    const own = mine?.modules?.[id];
-    if (typeof own === 'boolean') return own;
-    if (!featureInPlans(id, user, settings, mine)) return false;
-    const byRole = settings?.modules?.[user.role]?.[id];
-    return byRole !== false;
+    return user.role === 'admin' || featureInPlans(id, user, settings, mine);
 }
 
 // A menu felepitese a lathatosag szerint: [{ id, label, icon, hub, sections: [{ name, items: [{ href, icon, label, desc, badge }] }], foot }]

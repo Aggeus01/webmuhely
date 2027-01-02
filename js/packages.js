@@ -2,13 +2,11 @@
 //
 // Egy csomag: { id, name, parts, ai }. A parts a fa kulcsaibol all: '*' = minden, 't:words' = egy egesz mappa, 'f:books' = egy funkcio,
 // 'g:ps' = egy nyelvtani tema (data/course.js). Aki egy mappat kap, a kesobb belekerulo ujdonsagot is megkapja.
-// A diaknak az jar, ami a mindenkinek jaro csomagban (is_default) vagy barmelyik sajat csomagjaban benne van.
-// A tanarra es az adminra a csomagok nem vonatkoznak. Ha nincs egyetlen csomag sem, mindenki mindent lat.
+// Egyedul a csomag donti el, ki mit lat: mindenkinek legalabb egy van, es az jar neki, ami barmelyik csomagjaban benne van.
+// Akinek megsem lenne, annak az alapcsomag (is_default) jar. Az admin mindent lat. Ha nincs egyetlen csomag sem, mindenki mindent lat.
 import { FEATURES, MENU_GROUPS } from './features.js';
 import { COURSE_LEVELS, STEPS } from './data/course.js';
 
-// ezekhez nem kell csomag: a tanulas kerete, nem tananyag
-export const FREE = ['placement', 'homework', 'forum', 'report'];
 // a nyelvtani temak ezekben a funkciokban latszanak (magyarazat, gyakorlo, szabad gyakorlas): barmelyik tema megnyitja oket
 export const GRAMMAR_FEATURES = ['gramsum', 'course', 'gram'];
 // ami nem egy lepeshez tartozik: a mondat felepitese, alapok, apro kiegeszitesek
@@ -16,7 +14,7 @@ export const BASICS = 'basics';
 
 let root = null, nodes = null;
 function Build() {
-    const byId = Object.fromEntries(FEATURES.map(f => [f.id, f])), used = new Set([...FREE, ...GRAMMAR_FEATURES, 'learn']);
+    const byId = Object.fromEntries(FEATURES.map(f => [f.id, f])), used = new Set([...GRAMMAR_FEATURES, 'learn']);
     const Leaf = (id) => { used.add(id); return { key: 'f:' + id, label: byId[id].label, icon: byId[id].icon }; };
     const sold = (id) => typeof id === 'string' && byId[id] && !byId[id].roles && !used.has(id);
     const grammar = [
@@ -62,27 +60,25 @@ export function setPart(parts, key, on) {
     return out;
 }
 
-// a regi csomagok azt taroltak, mi NINCS bennuk (modules: { reels: false })
+// legacy: regi beallitasbol atvett kivetelek ({ reels: false }), amelyek a parts-bol megsem jarnak; az elso mentes beepiti oket
 export function partsOf(plan) {
-    if (Array.isArray(plan.parts)) return plan.parts;
-    const off = Object.entries(plan.legacy || plan.modules || {}).filter(([, v]) => v === false).map(([id]) => id);
-    let parts = ['*'];
-    off.forEach(id => { if (partNode('f:' + id)) parts = setPart(parts, 'f:' + id, false); });
+    const off = Object.entries(plan.legacy || {}).filter(([, v]) => v === false).map(([id]) => id);
+    let parts = plan.parts || ['*'];
+    off.forEach(id => { if (partNode('f:' + id) && hasPart(parts, 'f:' + id)) parts = setPart(parts, 'f:' + id, false); });
     if (GRAMMAR_FEATURES.every(id => off.includes(id))) ['g:' + BASICS, ...COURSE_LEVELS.map(l => 't:gram-' + l)].forEach(k => { parts = setPart(parts, k, false); });
     return parts;
 }
 
-// a diaknak jaro csomagok; null = nincs korlatozas
+// a felhasznalo csomagjai; null = nincs korlatozas
 export function plansOf(user, settings, mine) {
     const plans = settings?.plans || [];
-    if (!plans.length || user?.role !== 'student') return null;
-    const own = mine?.packages || (mine?.plan ? [mine.plan] : []);
-    return plans.filter(p => isDefault(p, settings) || own.includes(p.id));
+    if (!plans.length || !user || user.role === 'admin') return null;
+    const own = plans.filter(p => mine?.packages?.includes(p.id));
+    return own.length ? own : plans.filter(p => p.is_default);
 }
-const isDefault = (p, settings) => p.is_default ?? p.id === settings.default_plan;
 const Allowed = (key, user, settings, mine) => { const list = plansOf(user, settings, mine); return !list || list.some(p => hasPart(partsOf(p), key)); };
 
-// benne van-e a funkcio a diak csomagjaiban
+// benne van-e a funkcio a felhasznalo csomagjaiban
 export function featureInPlans(id, user, settings, mine) {
     if (GRAMMAR_FEATURES.includes(id)) { const list = plansOf(user, settings, mine); return !list || [BASICS, ...STEPS.map(s => s.id)].some(s => list.some(p => hasPart(partsOf(p), 'g:' + s))); }
     return !partNode('f:' + id) || Allowed('f:' + id, user, settings, mine);
@@ -95,6 +91,6 @@ export const topicInPlans = (step, user, settings, mine) => Allowed(TopicKey(ste
 export const stepsOfGram = (gram) => { const own = STEPS.filter(s => s.topics?.includes(gram)).map(s => s.id); return own.length ? own : gram === 'mix-cond' ? ['cond2'] : [BASICS]; };
 
 // melyik csomagokban van benne: ezt mondjuk annak, aki zarolt reszt nyit meg
-export const plansWith = (key, settings) => (settings?.plans || []).filter(p => !isDefault(p, settings) && hasPart(partsOf(p), key));
+export const plansWith = (key, settings) => (settings?.plans || []).filter(p => !p.for_teachers && hasPart(partsOf(p), key));
 export const featureKey = (id) => (GRAMMAR_FEATURES.includes(id) ? 't:grammar' : 'f:' + id);
 export const topicKey = TopicKey;

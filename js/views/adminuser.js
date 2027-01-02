@@ -1,14 +1,13 @@
 // Egy felhasznalo adatlapja az Admin oldalon: gepen oldalt, telefonon alulrol nyilik.
 // Szerepkor, szint, tanar, telefonszam: Modositas gombbal, zarral (js/modify.js). Csomagok, kitiltas es torles: kulon gombok, azonnal ervenyesek.
-// Aki nem admin, csak azt latja, amihez a jogkore jogot ad (js/rights.js); a szerver is ezt ellenorzi.
+// Aki nem admin, csak azt latja, amihez a szerepkore jogot ad (js/rights.js); a szerver is ezt ellenorzi.
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { LEVELS } from '../data/content.js';
 import { modifyGate } from '../modify.js';
 import { ROLE_HU, userPicker } from '../userpicker.js';
 import { PHONE_HELP, normalPhone } from '../phone.js';
-import { drawUserGroups } from '../groups/usergroups.js';
-import { drawPersonal } from '../groups/personal.js';
+import { drawUserPackages } from '../groups/usergroups.js';
 
 export const BAN_DAYS = [[1, '1 nap'], [3, '3 nap'], [5, '5 nap'], [10, '10 nap'], [30, '1 hónap'], [36500, 'Visszavonásig']];
 
@@ -36,7 +35,7 @@ export function confirmAction({ title, text, button, people = [], typed = false,
 
 const isAdmin = () => store.currentUser().role === 'admin';
 const Form = (u, self) => `<div class="adm-form" id="lp_au_form"><h3>Adatok</h3>
-    <label>Szerepkör<select class="form-select" data-f="role" ${self ? 'data-free disabled title="A saját szerepkörödet nem veheted el"' : isAdmin() ? '' : 'data-free disabled title="Szerepkört csak admin adhat"'}>${Object.entries(ROLE_HU).map(([v, name]) => `<option value="${v}" ${u.role === v ? 'selected' : ''}>${name}</option>`).join('')}</select></label>
+    <label>Szerepkör<select class="form-select" data-f="role" ${self ? 'data-free disabled title="A saját szerepkörödet nem veheted el"' : isAdmin() ? '' : 'data-free disabled title="Szerepkört csak admin adhat"'}>${Object.entries(ROLE_HU).map(([v, name]) => `<option value="${v}" ${!u.role_group && u.role === v ? 'selected' : ''}>${name}</option>`).join('')}${u.role_group ? `<option value="${esc(u.role_group.id)}" selected>${esc(u.role_group.name)}</option>` : ''}</select></label>
     <label>Szint<select class="form-select" data-f="level">${LEVELS.map(l => `<option ${u.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
     ${store.hasRight('users.phone') ? `<label class="wide">Telefonszám<input class="form-control" type="tel" data-phone maxlength="30" ${isAdmin() ? '' : 'data-free disabled'} placeholder="nem adta meg"></label>` : ''}
     ${u.role === 'student' ? `<div class="wide"><span>Tanár: <b data-tname>${esc(u.teacher_name || 'nincs')}</b></span><div data-tpick></div></div>
@@ -61,20 +60,22 @@ export function openUser(user, changed) {
     box.addEventListener('close', () => { if (stale) changed(); if (gate?.dirty && gate.editing) toast('A módosítás nem lett elmentve.', 4000); gate?.end(gate.dirty ? 'leave' : 'cancel'); box.remove(); window.removeEventListener('hashchange', Close); });
     window.addEventListener('hashchange', Close);
 
-    // csoportok, egyeni elteres: kulon toltodnek be, hogy az adatlap rogton latszodjon
+    // csomagok es a felvett szerepkorok: kulon toltodnek be, hogy az adatlap rogton latszodjon
     const Extras = async () => {
-        const groups = box.querySelector('[data-groups]'), personal = box.querySelector('[data-personal]');
-        if (!groups || u.role === 'admin') return;
-        const mine = await drawUserGroups(groups, u, () => { stale = true; });
-        groups.hidden = !groups.childElementCount;
-        if (isAdmin()) { await drawPersonal(personal, u, mine); personal.hidden = false; }
+        const host = box.querySelector('[data-groups]'), roles = box.querySelector('[data-f=role]');
+        let groups;
+        try { groups = await store.groupList(); } catch (e) { return; }
+        if (isAdmin()) groups.filter(g => g.kind === 'right' && g.id !== u.role_group?.id).forEach(g => roles.add(new Option(g.name, g.id)));
+        if (!host || u.role === 'admin') return;
+        host.hidden = false;
+        await drawUserPackages(host, u, groups, () => { stale = true; });
     };
     const Draw = () => {
         const patch = {};
         box.innerHTML = `<header><div><h2 id="lp_au_name">${esc(u.full_name || u.email)}</h2><p>${esc(u.email || '')}</p></div><button type="button" class="btn-close" data-x aria-label="Bezárás"></button></header>
             <p class="small text-muted">Regisztrált: ${new Date(u.created_at || Date.now()).toLocaleDateString('hu-HU')} · Utoljára itt: ${seenText(u.last_seen)}${u.role === 'student' ? ` · <a href="#/teacher/${esc(u.id)}">Haladása, írásai</a>` : ''}</p>
             ${Form(u, self)}
-            ${self && !isAdmin() ? '' : '<section data-groups hidden></section><section data-personal hidden></section>'}
+            ${self && !isAdmin() ? '' : '<section data-groups hidden></section>'}
             ${u.role === 'admin' ? `<p class="small text-muted">${self ? 'Saját magadat nem tilthatod ki és nem törölheted.' : 'Admint nem lehet kitiltani vagy törölni. Előbb vedd el az admin szerepkörét.'}</p>`
                 : `${Ban(u)}${!store.hasRight('users.delete') ? '' : `<section><h3>Törlés</h3><p class="small text-muted">Végleges, minden adata elvész. ${u.banned_until ? 'Törlés után ugyanezzel az e-mail címmel újra regisztrálhat, a kitiltás is megszűnik.' : 'Próbafiókokhoz való; ha csak szabályt szegett, inkább tiltsd ki.'}</p><button type="button" class="btn btn-outline-danger" data-delete>Törlöm a felhasználót</button></section>`}`}`;
         Extras();

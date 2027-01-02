@@ -1,5 +1,5 @@
 // Admin > Beallitasok (#/settings): csak az egesz oldalra vonatkozo, kozos dolgok: AI-koltseg, kileptetes, jovahagyas, ejszakai gyartas.
-// Ami szerepkorhoz, csomaghoz vagy egy felhasznalohoz tartozik, az a Csoportok fulon es az adatlapon van (js/views/groups.js).
+// Hogy ki mit lat, es mennyi AI jar neki, azt a csomagja donti el a Csoportok fulon (js/views/groups.js).
 // Minden doboznak ket fuggvenye van: a ...Box a HTML-t adja, a wire... a gombjait koti be. A nagyobb dobozok a js/settings/ mappaban vannak.
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
@@ -31,7 +31,7 @@ function wireIdle(main, { again, done }) {
 
 // ---------- havi koltsegplafon ----------
 const budgetBox = ({ ai }) => `<div class="lp-box" id="lp_g_ai"><h3 class="h6 fw-bold"><i class="fa-solid fa-gauge text-danger me-1"></i>Havi költségplafon</h3>
-        <p class="small text-muted mb-2">Ha az AI e havi költsége eléri, a hónap végéig szünetel. Hogy ki naponta hányszor használhatja az AI-t, azt a <a href="#/groups">Csoportoknál</a> állíthatod be.</p>
+        <p class="small text-muted mb-2">Ha az AI e havi költsége eléri, a hónap végéig szünetel. Hogy ki naponta hányszor használhatja az AI-t, azt a <a href="#/groups">csomagjánál</a> állíthatod be.</p>
         <div class="d-flex flex-wrap align-items-center gap-2"><label class="small fw-bold" for="lp_budget">Plafon (USD):</label><input type="number" min="0" step="1" class="form-control form-control-sm" style="width:110px" id="lp_budget" value="${esc(ai.budget_usd)}"><span class="small text-muted">0 = nincs plafon</span></div>
     </div>`;
 

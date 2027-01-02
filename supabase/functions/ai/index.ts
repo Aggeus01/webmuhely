@@ -4,7 +4,7 @@
 // kulonben az Anthropic Claude-ot (ANTHROPIC_API_KEY). A kulcs itt marad titokban, soha nem kerul a bongeszobe.
 // Titkok: GEMINI_API_KEY vagy ANTHROPIC_API_KEY (az egyik kotelezo),
 //   AI_MODEL (alap: gemini-3.8-flash, illetve claude-opus-5-5), AI_PRICE_IN / AI_PRICE_OUT (USD / 1M token, a koltsegbecsleshez).
-// A napi korlatokat es a havi koltsegplafont az admin az Admin oldalon allitja (app_settings, user_settings tabla).
+// A napi korlatokat es a havi koltsegplafont az admin az Admin oldalon allitja (app_settings, access_groups tabla).
 
 import Anthropic from "npm:@anthropic-ai/sdk@^1.23.0";
 import { betaZodOutputFormat } from "npm:@anthropic-ai/sdk@^1.23.0/helpers/beta/zod";
@@ -1089,12 +1089,12 @@ async function MonthCost(admin: any): Promise<number> {
     const { data: rows } = await admin.from("ai_usage").select("cost_usd").gte("day", new Date().toISOString().slice(0, 8) + "01");
     return (rows || []).reduce((a: number, r: { cost_usd: number | string }) => a + Number(r.cost_usd || 0), 0);
 }
-// tobb csomag kozul funkcionkent a legnagyobb keret szamit (-1 = korlatlan); amit egy csomag nem ad meg, ott a szerepkore ervenyes
+// tobb csomag kozul funkcionkent a legnagyobb keret szamit (-1 = korlatlan); amit egy csomag nem ad meg, ott a gyari keret ervenyes
 type Pack = { id: string; ai?: Record<string, number>; is_default?: boolean };
-function PackLimits(packs: Pack[], byRole: Record<string, number>): Record<string, number> {
+function PackLimits(packs: Pack[], basic: Record<string, number>): Record<string, number> {
     const out: Record<string, number> = {};
-    for (const mode of new Set(packs.flatMap(p => Object.keys(p.ai || {})))) {
-        const values = packs.map(p => p.ai?.[mode] ?? byRole[mode] ?? -1);
+    for (const mode of new Set([basic, ...packs.map(p => p.ai || {})].flatMap(Object.keys))) {
+        const values = packs.map(p => p.ai?.[mode] ?? basic[mode] ?? -1);
         out[mode] = values.includes(-1) ? -1 : Math.max(...values);
     }
     return out;
@@ -1102,10 +1102,9 @@ function PackLimits(packs: Pack[], byRole: Record<string, number>): Record<strin
 // deno-lint-ignore no-explicit-any
 async function Limits(admin: any, uid: string): Promise<Lim> {
     const today = new Date().toISOString().slice(0, 10);
-    const [prof, set, over, usage, monthCost, packs, member] = await Promise.all([
+    const [prof, set, usage, monthCost, packs, member] = await Promise.all([
         admin.from("profiles").select("role").eq("id", uid).maybeSingle(),
         admin.from("app_settings").select("data").eq("id", 1).maybeSingle(),
-        admin.from("user_settings").select("*").eq("user_id", uid).maybeSingle(),
         admin.from("ai_usage").select("*").eq("user_id", uid).eq("day", today).maybeSingle(),
         MonthCost(admin),
         admin.from("access_groups").select("id,ai,is_default").eq("kind", "package"),
@@ -1114,11 +1113,11 @@ async function Limits(admin: any, uid: string): Promise<Lim> {
     const role = prof.data?.role || "student";
     const newDb = !set.error && !!set.data; // az ai-koltseg.sql le van-e futtatva
     const settings = (set.data?.data?.ai || DEFAULT_SETTINGS) as typeof DEFAULT_SETTINGS;
-    // Sorrend: a szerepkor kerete, a diak csomagjaie (supabase/csoportok.sql), vegul az egyeni elteres.
+    // A napi keretet csak a csomag adja (supabase/csoportok.sql). Az admin es a csomagok nelkuli regi adatbazis a szerepkor keretet hasznalja.
     const byRole: Record<string, number> = { ...(DEFAULT_SETTINGS.roles[role] || {}), ...(settings.roles?.[role] || {}) };
     const own = new Set((member.data || []).map((m: { group_id: string }) => m.group_id));
-    const mine = role !== "student" ? [] : ((packs.data || []) as Pack[]).filter(p => p.is_default || own.has(p.id));
-    const lim: Record<string, number> = { ...byRole, ...PackLimits(mine, byRole), ...(over.data?.ai || {}) };
+    const all = (packs.data || []) as Pack[], given = all.filter(p => own.has(p.id)), mine = given.length ? given : all.filter(p => p.is_default);
+    const lim: Record<string, number> = role === "admin" || !mine.length ? { ...byRole } : PackLimits(mine, DEFAULT_SETTINGS.roles.student);
     if (!newDb) lim.total = DAILY_LIMIT;
     return { role, lim, calls: usage.data?.calls ?? 0, used: (usage.data?.modes || {}) as Record<string, number>, monthCost, budget: Number(settings.budget_usd || 0), newDb, app: set.data?.data || {} };
 }
