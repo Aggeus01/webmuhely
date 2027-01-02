@@ -52,7 +52,7 @@ function ParseActions(text) {
         } else {
             const args = {};
             for (const p of parts.slice(1)) { const i = p.indexOf('='); if (i > 0) args[p.slice(0, i).trim()] = p.slice(i + 1).trim(); }
-            if (parts[0] === 'add_word' && args.word) acts.push({ kind, type: 'add_word', args, label: `Szószedetbe: ${args.word}${args.meaning ? ' = ' + args.meaning : ''}` });
+            if (parts[0] === 'add_word' && args.word) acts.push({ kind, type: 'add_word', args, label: `Szótárfüzetbe: ${args.word}${args.meaning ? ' = ' + args.meaning : ''}` });
             if (parts[0] === 'book' && /^\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}$/.test(args.when || '')) acts.push({ kind, type: 'book', args, label: `Óra foglalása: ${args.when}` });
         }
         return '';
@@ -64,7 +64,7 @@ async function RunAction(a) {
     if (a.type === 'add_word') {
         const { existed } = await store.glossaryAdd({ word: a.args.word, meaning: a.args.meaning || '', phonetic: phoneticHu(a.args.word).phon, source: 'AI segítő' });
         document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
-        return existed ? `„${a.args.word}” már benne volt a szószedetedben.` : `„${a.args.word}” bekerült a szószedetedbe.`;
+        return existed ? `„${a.args.word}” már benne volt a szótárfüzetedben.` : `„${a.args.word}” bekerült a szótárfüzetedbe.`;
     }
     if (a.type === 'book') {
         const me = store.currentUser();

@@ -3,10 +3,10 @@
 Mobilbarát angoltanuló oldal A1-től C1-ig, magyar tanulóknak, a nulláról a nyelvvizsgáig.
 
 - **Nyelvtan magyarul**: 26 lecke a szórendtől az inverzióig, azonnali ellenőrzéssel, mondatépítő (összefűzős) gyakorlással.
-- **Olvasás**: minden szóra rá lehet koppintani: jelentés, magyaros kiejtés (pl. *you = JÚ*), felolvasás, „Szószedetbe” és „Emlékeztess” gomb. A lebegő segítő gomb „Mit jelent?” pontjával bármelyik oldalon, feladatok válaszgombjain is lekérhető és elmenthető egy szó.
-- **Saját szószedet és ismétlés**: időzített ismétlés (1, 3, 7, 14, 30 nap), gyakorlás leírással, kimondással (mikrofon) és mondatalkotással.
+- **Olvasás**: minden szóra rá lehet koppintani: jelentés, magyaros kiejtés (pl. *you = JÚ*), felolvasás, „Szótárfüzetbe” és „Emlékeztess” gomb. A lebegő segítő gomb „Mit jelent?” pontjával bármelyik oldalon, feladatok válaszgombjain is lekérhető és elmenthető egy szó.
+- **Saját szótárfüzet és ismétlés**: időzített ismétlés (1, 3, 7, 14, 30 nap), gyakorlás leírással, kimondással (mikrofon) és mondatalkotással.
 - **Kifejezések** (#/phrases, #/phrasal, #/base): áttekintő táblák kis fülekkel: fordulatok, szólások, szókapcsolatok, phrasal verbs és sokjelentésű igék magyar magyarázattal, életszerű mondattal, saját gyűjteménnyel és gyakorlással.
-- **Írás és beszéd**: levélíró hasznos fordulatokkal, az AI kijavítja és magyarul elmagyarázza a hibákat, az elírt szavakat a szószedetbe teszi.
+- **Írás és beszéd**: levélíró hasznos fordulatokkal, az AI kijavítja és magyarul elmagyarázza a hibákat, az elírt szavakat a szótárfüzetbe teszi.
 - **5 perces kör** (#/quick, közvetlen indítás: #/quick/5 és #/quick/10, csak a mai szavak: #/quick/3): akinek csak pár perce van, pár új szót és egy rövid nyelvtani részt kap, minden válasz után magyarázattal. A válaszok a nyelvtani leckék haladásába is beszámítanak.
 - **Hibafigyelő**: a rossz válaszok témánként gyűlnek (to/for, névelő, igeidő…), ezekből célzott gyakorlást lehet kérni.
 - **Szerepkörök**: admin (felhasználók, szerepek), tanár (diákok, modulok kiosztása, haladás, hibák, írások), diák (a szintjéig mindent lát + a kiosztottakat, vagy csak a kiosztottakat).
@@ -111,6 +111,7 @@ sw.js                    net nélküli működés és értesítések
 | Admin beállítások | dobozonként egy fájl a `settings/` mappában, képernyője: `views/settings.js` |
 | Tanári tartalomszerkesztő | `editor/forms.js` (űrlapok), `editor/build.js` (mentés), `editor/book.js` (könyvborító), képernyője: `views/editor.js` |
 | Időpontfoglalás | `views/booking.js` |
+| Szótárfüzet (#/glossary): minden szó listában, kiejtéssel, múlt idővel, fokozással | `views/wordbook.js`, `views/wordbookparts.js`; az alakok: `wordforms.js`, `data/verbs.js`, `data/verbs_rare.js`, `data/vocab/wordforms.js` (generált, szótárbővítés után: `tools/szoalakok.py`) |
 | A legfontosabb szavak (#/vocab/top) és a „gyakori” jelölés | `views/vocabtop.js`, `data/vocab/top/`; a sorrendet a `tools/gyakori-szavak.py` készíti (wordfreq, CC BY-SA 4.0), szótárbővítés után: `node js/data/vocab/count.mjs` |
 | 5 perces kör és a mai szavak | `quickround.js`, képernyője: `views/quick.js`; napi szószám, tempó: `wordpath.js`, `views/dailywords.js`; a szavak sorrendje és a vizsgaszavak magyarázata: `data/vocab/path/`, a többi szó magyarázata és magyar mondata: `data/vocab/path/why/` (a szakmai, utazós és más témák szavaié témánként: `why/t/`) |
 | Mi a célod? (#/start) és a célhoz tartozó szócsomag | `goal.js`, `wordgoal.js` (hol tart, próbavizsga ajánlása), `views/start.js`, `views/goalask.js`; szakmák: `data/vocab/path/jobs.js`, alapszavaik magyarázattal: `jobwords.js`, összeállítás: `goalwords.js` |

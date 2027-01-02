@@ -194,13 +194,13 @@ function Play(main, info, room) {
         g.panel('You are free!', `<div class="esc-win">${room.ending}<div class="esc-stars big">${StarRow(Stars(score))}</div>
             <p><b>Kijutottál!</b> Idő: ${Time(s.ms)}, segítség: ${hints}, tévedés: ${s.wrong}.</p></div>
             <h4>Szavak a szobából</h4><div class="esc-words">${words.map(w => `<div><b lang="en" class="lp-en">${esc(w.word)}</b><span class="lp-phon">${esc(w.ph)}</span><span>${esc(w.hu)}</span></div>`).join('')}</div>
-            <div class="d-flex flex-wrap gap-2 mt-3"><button class="btn btn-lp" data-all>Mind a szószedetembe</button><button class="btn btn-outline-secondary" data-again>Újra játszom</button><a class="btn btn-outline-secondary" href="#/escape">Vissza a szobákhoz</a></div>`, body => {
+            <div class="d-flex flex-wrap gap-2 mt-3"><button class="btn btn-lp" data-all>Mind a szótárfüzetembe</button><button class="btn btn-outline-secondary" data-again>Újra játszom</button><a class="btn btn-outline-secondary" href="#/escape">Vissza a szobákhoz</a></div>`, body => {
             body.querySelector('[data-again]').onclick = () => Play(main, info, room);
             body.querySelector('[data-all]').onclick = async e => {
                 e.currentTarget.disabled = true;
                 try {
                     for (const w of words) await store.glossaryAdd({ word: w.word, meaning: w.hu, phonetic: w.ph, example: '', source: '#/escape/' + info.id });
-                    toast('Bekerültek a szószedetbe.');
+                    toast('Bekerültek a szótárfüzetbe.');
                     document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
                 } catch (err) { toast('Hiba: ' + err.message); }
             };

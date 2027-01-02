@@ -1,121 +1,21 @@
-// Sajat szoszedet es ismetles (leiras, kimondas, mondatalkotas).
+// Ismetles (#/review): a szotarfuzet esedekes szavai leirva, kimondva vagy mondatban. A lista: wordbook.js.
 import * as store from '../store.js';
 import { esc, toast, norm, speak, listen, canListen } from '../ui.js';
-import { isDue, nextReview, boxLabel, remindTomorrow } from '../srs.js';
-import { phoneticHu } from '../phonetic.js';
+import { isDue, nextReview } from '../srs.js';
 import { setAiContext } from '../ai.js';
 import { verbOf, FormOk } from './verbs.js';
 import { shuffle } from '../util.js';
+import { formsHtml, shownWord, wordTabs } from './wordbookparts.js';
 
-// a szoszedet kisbetuvel menti a szavakat; ha a pelda maga a mondat, azt mutatjuk (nagybetu, irasjel)
-const Shown = (g) => ((g.example || '').toLowerCase() === g.word ? g.example : g.word);
 // egesz mondatnal a vesszo nem szamit hibanak
 const Same = (a, b) => norm(a.replace(/,/g, ' ')) === norm(b.replace(/,/g, ' '));
 
-export async function viewGlossary(main) {
-    setAiContext('Saját szószedet');
-    let list = await store.glossaryList();
-    let filter = 'all';
-    let q = '';
-    main.innerHTML = `<div class="lp-page">
-        <div class="lp-section-title"><i class="fa-solid fa-book"></i>Saját szószedet <span class="badge text-bg-secondary">${list.length}</span></div>
-        <div class="lp-box">
-            <form class="row g-2 mb-3" id="lp_add">
-                <div class="col-12 col-md-3"><input class="form-control" name="word" placeholder="Új szó angolul" required autocapitalize="off"></div>
-                <div class="col-12 col-md-4"><input class="form-control" name="meaning" placeholder="Jelentés (ha üres, az AI kitölti)"></div>
-                <div class="col-8 col-md-3"><input class="form-control" name="phonetic" placeholder="Kiejtés (pl. JÚ)"></div>
-                <div class="col-4 col-md-2"><button class="btn btn-lp w-100">Hozzáad</button></div>
-            </form>
-            <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
-                <input class="form-control form-control-sm" style="max-width:220px" id="lp_q" placeholder="Keresés…">
-                <div class="btn-group btn-group-sm">
-                    <button class="btn btn-outline-secondary active" data-f="all">Mind</button>
-                    <button class="btn btn-outline-secondary" data-f="due">Esedékes</button>
-                    <button class="btn btn-outline-secondary" data-f="remind">Emlékeztetős</button>
-                    <button class="btn btn-outline-secondary" data-f="hard">Nehéz</button>
-                </div>
-                <a href="#/review" class="btn btn-sm btn-ink ms-auto"><i class="fa-solid fa-repeat me-1"></i>Gyakorlás</a>
-            </div>
-            <div class="table-responsive"><table class="table table-sm lp-table align-middle"><thead><tr><th>Szó</th><th>Kiejtés</th><th>Jelentés</th><th class="d-none d-md-table-cell">Példa</th><th>Ismétlés</th><th></th></tr></thead>
-            <tbody id="lp_gl"></tbody></table></div>
-        </div></div>`;
-    const Draw = () => {
-        let rows = list;
-        if (filter === 'due') rows = rows.filter(isDue);
-        if (filter === 'remind') rows = rows.filter(g => g.remind);
-        if (filter === 'hard') rows = rows.filter(g => (g.wrong || 0) > (g.correct || 0));
-        if (q) rows = rows.filter(g => g.word.includes(q) || (g.meaning || '').toLowerCase().includes(q));
-        document.getElementById('lp_gl').innerHTML = rows.map(g => `<tr data-id="${esc(g.id)}">
-            <td><b class="lp-en">${esc(Shown(g))}</b>${verbOf(g.word) ? `<div class="small lp-en text-muted">${esc((v => `${v.v1} – ${v.v2} – ${v.v3}`)(verbOf(g.word)))}</div>` : ''} <button class="btn btn-sm btn-link p-0" data-a="say"><i class="fa-solid fa-volume-high"></i></button></td>
-            <td class="lp-phon" contenteditable="true" data-f="phonetic">${esc(g.phonetic)}</td>
-            <td contenteditable="true" data-f="meaning">${esc(g.meaning)}</td>
-            <td class="d-none d-md-table-cell small text-muted">${esc(g.example)}</td>
-            <td class="small">${isDue(g) ? '<span class="text-danger fw-bold">most</span>' : new Date(g.due_at).toLocaleDateString('hu-HU')}<br><span class="text-muted">${boxLabel(g.box)}${g.remind ? ' · <i class="fa-regular fa-bell"></i>' : ''}</span></td>
-            <td class="text-nowrap"><button class="btn btn-sm btn-light" data-a="remind" title="Emlékeztess holnap"><i class="fa-regular fa-bell"></i></button>
-                ${store.isDemo() ? '' : '<button class="btn btn-sm btn-light" data-a="ai" title="AI tölti ki"><i class="fa-solid fa-robot"></i></button>'}
-                <button class="btn btn-sm btn-light" data-a="del" title="Törlés"><i class="fa-solid fa-trash text-danger"></i></button></td></tr>`).join('')
-            || '<tr><td colspan="6" class="text-muted p-3">Még nincs itt szó. Ha valahol nem értesz egy szót, nyomd meg a lebegő segítő gombot, válaszd a „Mit jelent?” pontot, koppints a szóra, majd a „Szószedetbe” gombra.</td></tr>';
-    };
-    Draw();
-    document.getElementById('lp_q').addEventListener('input', (e) => { q = e.target.value.toLowerCase().trim(); Draw(); });
-    main.querySelectorAll('[data-f].btn').forEach(b => b.addEventListener('click', () => {
-        filter = b.dataset.f;
-        main.querySelectorAll('[data-f].btn').forEach(x => x.classList.toggle('active', x === b));
-        Draw();
-    }));
-    document.getElementById('lp_add').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const f = e.target;
-        const word = f.word.value.trim();
-        let meaning = f.meaning.value.trim();
-        let phonetic = f.phonetic.value.trim() || phoneticHu(word).phon;
-        let example = '';
-        if (!meaning && !store.isDemo()) {
-            try { const r = await store.aiCall('word', { word }); meaning = r.meaning; phonetic = f.phonetic.value.trim() || r.phonetic_hu || phonetic; example = r.example || ''; } catch (ex) { toast(ex.message); }
-        }
-        const { existed } = await store.glossaryAdd({ word, meaning, phonetic, example, source: 'kézi' });
-        toast(existed ? 'Már benne van.' : 'Hozzáadva.');
-        f.reset();
-        list = await store.glossaryList();
-        Draw();
-        document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
-    });
-    const tbody = document.getElementById('lp_gl');
-    tbody.addEventListener('click', async (e) => {
-        const b = e.target.closest('[data-a]');
-        if (!b) return;
-        const id = b.closest('tr').dataset.id;
-        const g = list.find(x => String(x.id) === id);
-        if (b.dataset.a === 'say') { const v = verbOf(g.word); speak(v ? VerbSay(v) : g.word, v ? 0.8 : 0.9); }
-        if (b.dataset.a === 'del') { await store.glossaryRemove(g.id); list = list.filter(x => x !== g); Draw(); document.dispatchEvent(new CustomEvent('lp:glossary-changed')); }
-        if (b.dataset.a === 'remind') { Object.assign(g, await store.glossaryUpdate(g.id, { remind: true, due_at: remindTomorrow() })); toast('Holnap emlékeztetlek.'); Draw(); }
-        if (b.dataset.a === 'ai') {
-            try {
-                const r = await store.aiCall('word', { word: g.word, context: g.example });
-                Object.assign(g, await store.glossaryUpdate(g.id, { meaning: r.meaning || g.meaning, phonetic: r.phonetic_hu || g.phonetic, example: g.example || r.example || '' }));
-                Draw();
-            } catch (ex) { toast(ex.message); }
-        }
-    });
-    tbody.addEventListener('focusout', async (e) => {
-        const td = e.target.closest('[contenteditable][data-f]');
-        if (!td) return;
-        const g = list.find(x => String(x.id) === td.closest('tr').dataset.id);
-        const val = td.textContent.trim();
-        if (g[td.dataset.f] === val) return;
-        g[td.dataset.f] = val;
-        await store.glossaryUpdate(g.id, { [td.dataset.f]: val });
-        toast('Mentve.');
-    });
-}
-
-// ---------- ismetles ----------
 // rendhagyo ige: mindharom alak kiejtessel
 function VerbForms(v) {
     return `<div class="lp-vforms">${[[v.v1, v.p1, '1. alak'], [v.v2, v.p2, 'múlt idő'], [v.v3, v.p3, '3. alak']].map(([f, ph, l]) =>
         `<div><div class="big lp-en">${esc(f)}</div><div class="lp-phon">${esc(ph)}</div><div class="small text-muted">${l}</div></div>`).join('<div class="lp-vdash">–</div>')}</div>`;
 }
-const VerbSay = v => `${v.v1}. ${v.v2.replace(' / ', ', or ')}. ${v.v3.replace(' / ', ', or ')}.`;
+const verbSay = v => `${v.v1}. ${v.v2.replace(' / ', ', or ')}. ${v.v3.replace(' / ', ', or ')}.`;
 
 export async function viewReview(main) {
     setAiContext('Szóismétlés');
@@ -127,7 +27,8 @@ export async function viewReview(main) {
     queue = shuffle(queue);
     let i = 0, good = 0;
 
-    main.innerHTML = `<div class="lp-page">
+    const { wordForms } = await import('../wordforms.js');
+    main.innerHTML = `<div class="lp-page">${wordTabs('review')}
         <div class="d-flex flex-wrap gap-2 justify-content-center mb-3">
             <div class="btn-group">
                 <button class="btn btn-outline-secondary" data-m="write"><i class="fa-solid fa-keyboard me-1"></i>Írd le</button>
@@ -155,18 +56,18 @@ export async function viewReview(main) {
 
     function Result(ok, g, extra = '') {
         const v = verbOf(g.word);
-        const right = v ? `${v.v1} – ${v.v2} – ${v.v3}` : Shown(g);
+        const right = v ? `${v.v1} – ${v.v2} – ${v.v3}` : shownWord(g);
         return `<div class="mt-3 ${ok ? 'text-success' : 'text-danger'} fw-bold">${ok ? '<i class="fa-solid fa-check"></i> Helyes!' : `<i class="fa-solid fa-xmark"></i> Helyesen: ${esc(right)}`}</div>
-            <div class="lp-phon">${esc(v ? `${v.p1} – ${v.p2} – ${v.p3}` : g.phonetic)}</div>${extra}
+            <div class="lp-phon">${esc(v ? `${v.p1} – ${v.p2} – ${v.p3}` : g.phonetic)}</div>${v ? '' : formsHtml(wordForms(g.word, g.phonetic))}${extra}
             <button class="btn btn-ink mt-3" id="lp_next">Következő <i class="fa-solid fa-arrow-right"></i></button>`;
     }
 
     function Card() {
         const box = document.getElementById('lp_card');
-        if (!all.length) { box.innerHTML = '<div class="lp-card">Még üres a szószedeted. Olvass egy szöveget, és koppints az ismeretlen szavakra! <div class="mt-3"><a class="btn btn-lp" href="#/learn/reading">Olvasmányok</a></div></div>'; return; }
+        if (!all.length) { box.innerHTML = '<div class="lp-card">Még üres a szótárfüzeted. Olvass egy szöveget, és koppints az ismeretlen szavakra! <div class="mt-3"><a class="btn btn-lp" href="#/learn/reading">Olvasmányok</a></div></div>'; return; }
         if (i >= queue.length) {
             box.innerHTML = `<div class="lp-card"><div class="big">🎉</div><p class="mt-2"><b>${good} / ${queue.length}</b> helyes.</p>
-                <a class="btn btn-lp" href="#/glossary">Szószedet</a> <button class="btn btn-outline-secondary" id="lp_more">Még egy kör</button></div>`;
+                <a class="btn btn-lp" href="#/glossary">Szótárfüzet</a> <button class="btn btn-outline-secondary" id="lp_more">Még egy kör</button></div>`;
             document.getElementById('lp_more').addEventListener('click', () => viewReview(main));
             return;
         }
@@ -181,14 +82,14 @@ export async function viewReview(main) {
                 <div class="mt-2"><button class="btn btn-lp" id="lp_ok">Ellenőrzés</button> <button class="btn btn-link btn-sm" id="lp_hint">Kiejtés súgó</button></div><div id="lp_res"></div></div>`;
             const ins = [...box.querySelectorAll('[data-f]')];
             ins[0].focus();
-            document.getElementById('lp_hint').addEventListener('click', () => { speak(VerbSay(verb), 0.8); document.getElementById('lp_hint').textContent = `${verb.p1} – ${verb.p2} – ${verb.p3}`; });
+            document.getElementById('lp_hint').addEventListener('click', () => { speak(verbSay(verb), 0.8); document.getElementById('lp_hint').textContent = `${verb.p1} – ${verb.p2} – ${verb.p3}`; });
             const check = async () => {
                 const forms = [verb.v1, verb.v2, verb.v3];
                 const oks = ins.map((x, k) => FormOk(forms[k], x.value));
                 ins.forEach((x, k) => { x.classList.add(oks[k] ? 'is-valid' : 'is-invalid'); x.disabled = true; });
                 const ok = oks.every(Boolean);
                 document.getElementById('lp_ok').disabled = true;
-                speak(VerbSay(verb), 0.8);
+                speak(verbSay(verb), 0.8);
                 await Answer(g, ok, ok ? null : ins.map(x => x.value.trim() || '?').join(' – '));
                 document.getElementById('lp_res').innerHTML = Result(ok, g);
                 document.getElementById('lp_next').addEventListener('click', next);
@@ -217,8 +118,8 @@ export async function viewReview(main) {
             document.getElementById('lp_ok').addEventListener('click', check);
             inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
         } else if (mode === 'speak') {
-            const say = verb ? VerbSay(verb) : g.word;
-            box.innerHTML = `<div class="lp-card">${head}${verb ? VerbForms(verb) : `<div class="big lp-en">${esc(Shown(g))}</div><div class="lp-phon fs-5">${esc(g.phonetic)}</div>`}
+            const say = verb ? verbSay(verb) : g.word;
+            box.innerHTML = `<div class="lp-card">${head}${verb ? VerbForms(verb) : `<div class="big lp-en">${esc(shownWord(g))}</div><div class="lp-phon fs-5">${esc(g.phonetic)}</div>`}
                 <div class="text-muted mb-3">${esc(g.meaning)}</div>
                 <button class="btn btn-light mb-3" id="lp_say"><i class="fa-solid fa-volume-high"></i> Meghallgatom</button><br>
                 <button class="btn btn-lp btn-lg rounded-circle" id="lp_mic" style="width:72px;height:72px" ${canListen() ? '' : 'disabled'}><i class="fa-solid fa-microphone"></i></button>
@@ -244,7 +145,7 @@ export async function viewReview(main) {
                 } catch (ex) { btn.classList.remove('mic-on'); toast(ex.message, 4000); }
             });
         } else {
-            box.innerHTML = `<div class="lp-card">${head}${verb ? VerbForms(verb) : `<div class="big lp-en">${esc(Shown(g))}</div>`}<div class="text-muted mb-3">${esc(g.meaning || (verb ? verb.hu : ''))}</div>
+            box.innerHTML = `<div class="lp-card">${head}${verb ? VerbForms(verb) : `<div class="big lp-en">${esc(shownWord(g))}</div>`}<div class="text-muted mb-3">${esc(g.meaning || (verb ? verb.hu : ''))}</div>
                 <div class="small mb-2">${verb ? 'Írj egy mondatot a <b>múlt idejű</b> (2.) VAGY a <b>3. alakkal</b> (pl. <i>I have …</i>, <i>It was …</i>)!' : 'Írj vele egy saját angol mondatot! (Haladóbbaknak: fűzz össze kettőt egy kötőszóval.)'}</div>
                 <textarea class="form-control" id="lp_ans" rows="2" spellcheck="false"></textarea>
                 <button class="btn btn-lp mt-2" id="lp_ok">Ellenőrzés</button><div id="lp_res"></div></div>`;

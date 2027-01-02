@@ -61,7 +61,7 @@ export function viewProfile(main) {
         <div id="lp_remind"></div>
         <p class="small text-muted mt-3 mb-0"><i class="fa-solid fa-mobile-screen me-1"></i>Telefonon a böngésző menüjében a „Hozzáadás a kezdőképernyőhöz” paranccsal appként is telepítheted.</p>
         <hr><h3 class="mt-3" style="font-size:16px">Fiókom törlése</h3>
-        <p class="small text-muted">A fiókod és minden adatod (szószedet, hibák, haladás, írások) véglegesen törlődik, és nem állítható vissza. Részletek: <a href="adatvedelem.html" target="_blank" rel="noopener">Adatvédelmi tájékoztató</a>.</p>
+        <p class="small text-muted">A fiókod és minden adatod (szótárfüzet, hibák, haladás, írások) véglegesen törlődik, és nem állítható vissza. Részletek: <a href="adatvedelem.html" target="_blank" rel="noopener">Adatvédelmi tájékoztató</a>.</p>
         <form id="lp_del" class="d-flex gap-2 flex-wrap align-items-center">
             <input class="form-control form-control-sm" style="max-width:220px" name="ok" placeholder="Írd be: TÖRLÉS" autocomplete="off">
             <button class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-trash me-1"></i>Fiók végleges törlése</button>

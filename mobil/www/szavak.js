@@ -1,5 +1,5 @@
 // Szavak: témaválasztó, lapozható szókártyák, napi ismétlés.
-// Kétféle szó van: a témák szavai (ismétlésük ezen a telefonon, lp_vocab_srs) és a saját szószedet (a közös adatbázisban).
+// Kétféle szó van: a témák szavai (ismétlésük ezen a telefonon, lp_vocab_srs) és a saját szótárfüzet (a közös adatbázisban).
 import * as store from '../../js/store.js';
 import { VOCAB_GROUPS, VOCAB_LEVELS, topicById, loadTopic } from '../../js/data/vocab/index.js';
 import { SrsMark } from '../../js/views/vocab.js';
@@ -14,7 +14,7 @@ const srs = () => { try { return JSON.parse(localStorage.getItem('lp_vocab_srs')
 const kulcs = w => w.topic + ':' + w.en.toLowerCase();
 const szintem = () => { const l = localStorage.getItem(LV); return SZINTEK.includes(l) ? l : SZINTEK.includes(store.currentUser()?.level) ? store.currentUser().level : 'A1'; };
 
-// ma esedékes szavak: a saját szószedetből és a témákból; ugyanaz a szó csak egyszer
+// ma esedékes szavak: a saját szótárfüzetből és a témákból; ugyanaz a szó csak egyszer
 export async function esedekes() {
     const lista = await store.glossaryList().catch(() => []);
     const sajat = lista.filter(isDue).map(g => { const h = lookupWord(g.word); return { en: g.word, hu: g.meaning, ph: g.phonetic, ex: g.example, emoji: h?.emoji || '', g }; }).filter(w => w.hu);
@@ -46,7 +46,7 @@ export async function ismetles(main) {
         ? `<a class="nagygomb" href="#/kartya/ismetles"><b>${l.length}</b><span>szó vár rád<small>körülbelül ${Math.max(1, Math.ceil(l.length / 5))} perc</small></span>${ic('fa-play')}</a>
            ${sajat ? `<a class="gomb vil" href="#/review">${ic('fa-keyboard')} Írd le vagy mondd ki</a>` : ''}
            <div class="szolista">${l.slice(0, 40).map(w => `<p>${w.emoji ? `<span>${w.emoji}</span>` : ''}<b lang="en">${esc(w.en)}</b><em>${esc(w.ph || '')}</em><span>${esc(w.hu)}</span></p>`).join('')}</div>${l.length > 40 ? `<p class="halk">és még ${l.length - 40} szó</p>` : ''}`
-        : `<p>Tanulj új szavakat. Amit nem tudsz, holnap itt vár.</p><a class="gomb" href="#/vocab">Új szavak</a>`}</div>`;
+        : `<p>Tanulj új szavakat. Amit nem tudsz, holnap itt vár.</p><a class="gomb" href="#/vocab">Új szavak</a>`}<a class="gomb vil" href="#/glossary">${ic('fa-book')} Szótárfüzetem</a></div>`;
 }
 
 export async function kartya(main, id, szint) {
@@ -77,12 +77,12 @@ export async function kartya(main, id, szint) {
         const uj = nem.filter(w => !w.g);
         main.innerHTML = fejlec('Kész') + `<div class="eredmeny"><div class="nagy">${jo}<small> / ${mind.length}</small></div><h2>${nem.length ? 'Amit nem tudtál, holnap visszajön az ismétlésben' : 'Mindet tudtad'}</h2>
             <div class="szolista">${nem.map(w => `<p><b lang="en">${esc(w.en)}</b> ${esc(w.hu)}</p>`).join('')}</div>
-            ${uj.length ? `<button class="gomb vil" id="ment">${ic('fa-book')} Ezeket a saját szószedetembe</button>` : ''}
+            ${uj.length ? `<button class="gomb vil" id="ment">${ic('fa-book')} Ezeket a saját szótárfüzetembe</button>` : ''}
             ${ism ? '' : `<button class="gomb" id="ujra">Következő ${DB} szó</button><a class="gomb vil" href="#/vocab/${id}?${lv}">Más gyakorlatok ezekkel</a>`}<a class="${ism ? 'gomb' : 'link'}" href="#/">Vissza a kezdőre</a></div>`;
         if ($('#ujra')) $('#ujra').onclick = () => kartya(main, id, szint);
         if ($('#ment')) $('#ment').onclick = async (e) => {
             const b = e.currentTarget; b.disabled = true;
-            try { for (const w of uj) await store.glossaryAdd({ word: w.en, meaning: w.hu, phonetic: w.ph, example: w.ex, source: 'téma: ' + t.name }); b.textContent = 'Bekerült a szószedetedbe'; }
+            try { for (const w of uj) await store.glossaryAdd({ word: w.en, meaning: w.hu, phonetic: w.ph, example: w.ex, source: 'téma: ' + t.name }); b.textContent = 'Bekerült a szótárfüzetedbe'; }
             catch (ex) { b.disabled = false; toast(ex.message, 4000); }
         };
     };

@@ -13,7 +13,7 @@ export const TEMAK = [
         f('/errors', 'fa-fingerprint', 'Hibaprofilom', 'napi 10 perc a saját hibáidból'), f('/mistakes', 'fa-bug', 'Hibáim', 'minden eddigi hibád, témánként')] },
     { id: 'szavak', name: 'Szavak', sub: 'Témánként, kiejtéssel', items: [
         f('/quick', 'fa-mug-hot', '5 perces kör', 'a mai szavaid és egy falat nyelvtan'), f('/vocab/top', 'fa-star', 'A legfontosabb szavak', 'ezt a 3000-et tanuld meg először'), f('/vocab', 'fa-shapes', 'Szavak témánként', 'lapozható kártyák képpel'), f('/ismetles', 'fa-repeat', 'Ismétlés', 'ami ma esedékes'),
-        f('/glossary', 'fa-book', 'Saját szószedet', 'amit te mentettél el'), f('/photo', 'fa-camera', 'Fotóból szókártya', 'fotózz le egy táblát vagy étlapot')] },
+        f('/glossary', 'fa-book', 'Szótárfüzetem', 'kiejtéssel, múlt idővel, fokozással'), f('/photo', 'fa-camera', 'Fotóból szókártya', 'fotózz le egy táblát vagy étlapot')] },
     { id: 'kifejezesek', name: 'Kifejezések', sub: 'Ahogy egy angol mondja', items: [
         f('/phrases', 'fa-quote-left', 'Kifejezések', 'gyakoriság szerint'), f('/phrasal', 'fa-shuffle', 'Phrasal verbs', 'get up, get off, get over'),
         f('/base', 'fa-sitemap', 'Sokjelentésű igék', 'get, take, make, put'), f('/phrases/quiz', 'fa-circle-question', 'Gyakorlás', 'tíz kérdés magyarázattal'),

@@ -130,7 +130,7 @@ async function Mine(main) {
     let list = [];
     const Load = async () => { list = (await store.glossaryList()).filter(g => IsPhrase(g.word) || known.has(phraseKey(g.word))); };
     await Load();
-    main.innerHTML = `<div class="lp-page ph"><h1>Kifejezések</h1><p class="ph-lead">Amit elmentettél, és amit te vettél fel. Mind benne van a szószedetedben és az ismétlésben is.</p>${Tabs('mine')}
+    main.innerHTML = `<div class="lp-page ph"><h1>Kifejezések</h1><p class="ph-lead">Amit elmentettél, és amit te vettél fel. Mind benne van a szótárfüzetedben és az ismétlésben is.</p>${Tabs('mine')}
         <form class="ph-form" id="ph_form"><label>Angol kifejezés<input class="form-control" name="word" required maxlength="80" autocapitalize="off" value="${esc(wanted)}"></label>
             <label>Jelentése magyarul${store.isDemo() ? '' : ' (üresen hagyva az AI írja be)'}<input class="form-control" name="meaning" maxlength="160" ${store.isDemo() ? 'required' : ''}></label>
             <button class="btn btn-lp">Felveszem</button></form>
