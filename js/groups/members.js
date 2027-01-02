@@ -3,9 +3,10 @@ import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { debounce } from '../util.js';
 import { confirmAction } from '../views/adminuser.js';
+import { untilText } from '../packages.js';
 
 const PAGE = 25;
-const Row = (u) => `<li data-id="${esc(u.id)}" class="${u.has ? 'grp-on' : ''}"><span><b>${esc(u.full_name || u.email)}</b><small>${esc(u.email || '')}${u.role === 'student' ? ` · ${esc(u.level)}` : ' · tanár'}</small></span>
+const Row = (u) => `<li data-id="${esc(u.id)}" class="${u.has ? 'grp-on' : ''}"><span><b>${esc(u.full_name || u.email)}</b><small>${esc(u.email || '')}${u.role === 'student' ? ` · ${esc(u.level)}` : ' · tanár'}${u.has && u.expires_at ? ` · ${untilText(u)}` : ''}</small></span>
     <button type="button" class="btn btn-sm ${u.has ? 'btn-outline-secondary' : 'btn-lp'}" data-set>${u.has ? 'Elveszem' : 'Odaadom'}</button></li>`;
 
 // changed(kulonbseg): a tagok szama valtozott
@@ -13,6 +14,7 @@ export function drawMembers(box, group, changed) {
     const isPackage = group.kind === 'package', what = isPackage ? 'csomag' : 'szerepkör';
     box.innerHTML = `${isPackage ? '' : '<p class="grp-hint">Mindenkinek egy szerepköre van: aki ezt megkapja, annál az előző megszűnik.</p>'}
         <label class="grp-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="Keress rá, akinek odaadnád" aria-label="Felhasználó keresése név vagy e-mail szerint" autocomplete="off"></label>
+        ${isPackage && group.weeks ? `<label class="grp-check"><input type="checkbox" class="form-check-input" data-renew><span>Rendszeres előfizetésként adom<small>${group.weeks} hetente magától megújul, amíg le nem állítod az adatlapján. Pipa nélkül egyszeri: ${group.weeks} hét múlva lejár.</small></span></label>` : ''}
         <p class="grp-hint" data-title role="status"></p><ul class="grp-people"></ul><button type="button" class="btn btn-outline-secondary adm-more" data-more hidden>További ${PAGE}</button>
         ${isPackage ? '<div class="grp-all"><button type="button" class="btn btn-sm btn-outline-secondary" data-all>Minden mostani diák kapja meg</button><span>A később regisztrálók nem.</span></div>' : ''}`;
     const $ = (s) => box.querySelector(s), list = $('.grp-people'), input = $('[type=search]');
@@ -32,6 +34,7 @@ export function drawMembers(box, group, changed) {
         } catch (e) { if (mine === turn) $('[data-title]').textContent = e.message; }
     };
     input.addEventListener('input', debounce(() => load(), 250));
+    const renew = $('[data-renew]');
     $('[data-more]').addEventListener('click', () => load(true));
     list.addEventListener('click', async (e) => {
         const b = e.target.closest('[data-set]');
@@ -39,8 +42,9 @@ export function drawMembers(box, group, changed) {
         const u = rows.find(x => x.id === b.closest('li').dataset.id), name = u.full_name || u.email;
         b.disabled = true;
         try {
-            const n = await store.groupSet([u.id], group.id, !u.has);
+            const n = await store.groupSet([u.id], group.id, !u.has, !u.has && renew?.checked ? 'renew' : null);
             u.has = !u.has;
+            Object.assign(u, u.has && group.weeks ? { renews: !!renew?.checked, expires_at: new Date(Date.now() + group.weeks * 7 * 864e5).toISOString() } : { renews: false, expires_at: null });
             changed(u.has ? n : -n);
             toast(u.has ? `${name} megkapta: ${group.name}.` : `${name}: ${group.name} elvéve.`);
             draw();     // az elvett sor itt marad, igy egy teves kattintas rogton visszavonhato

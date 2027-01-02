@@ -1,4 +1,5 @@
 // Hibafigyelo, szintfelmero, vizsgainfo, beallitasok.
+import { plansOf, untilText } from '../packages.js';
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { MODULES } from '../modules.js';
@@ -34,6 +35,12 @@ export async function viewMistakes(main, userId) {
     }));
 }
 
+// a sajat csomagjai, es hogy meddig szolnak
+function packageBox() {
+    const { app, mine } = store.settingsNow(), list = plansOf(store.currentUser(), app, mine);
+    return !list?.length ? '' : `<hr><h3 class="mt-3" style="font-size:16px">Csomagom</h3><ul class="list-unstyled small mb-0">${list.map(p => `<li><b>${esc(p.name)}</b> ${untilText(mine.ends?.[p.id])}</li>`).join('')}</ul>`;
+}
+
 export function viewProfile(main) {
     const u = store.currentUser();
     const goal = activeGoal(u);
@@ -46,6 +53,7 @@ export function viewProfile(main) {
                 ${LEVELS.map(l => `<option ${l === u.level ? 'selected' : ''} value="${l}">${l} – ${LEVEL_NAMES[l]}</option>`).join('')}</select></div>
             <button class="btn btn-lp">Mentés</button>
         </form>
+        ${packageBox()}
         <hr><h3 class="mt-3" style="font-size:16px">Célom</h3>
         <p class="small text-muted mb-2">${goal ? `${esc(goalText(goal))}${leftText(goal) ? ` · ${leftText(goal)}` : ''}` : 'Még nem adtad meg, melyik vizsgára készülsz és mikor.'}</p>
         <a class="btn btn-ink btn-sm" href="#/start">${goal ? 'Cél módosítása' : 'Cél megadása'}</a>

@@ -317,7 +317,9 @@ Admin → Csoportok (`#/groups`), kétoldalas fa: balra a csoportok, jobbra a ki
 - **Csomag: mit lát** a felhasználó (menüpontok, tananyag akár igeidőnként), és mennyi a napi AI-kerete. A fát és a szabályokat a `js/packages.js` adja; új funkció vagy lecke magától bekerül a fába. Mindenkinek legalább egy csomagja van (az adminnak nem kell, ő mindent lát). Több csomag összeadódik, az AI-keretnél a legnagyobb számít. Az **alapcsomagot** kapja, aki regisztrál, és az is, akitől az utolsó csomagját elveszik; a neve és a tartalma szabadon átírható. A **tanárok csomagját** az kapja meg, aki tanár lesz.
 - **Szerepkör: mit kezelhet.** Mindenkinek pontosan egy van: diák, tanár, admin, vagy egy itt felvett szerepkör a `js/rights.js` jogaiból (pl. Ügyfélszolgálat). A szerver is ellenőrzi (`has_right`). Szerepkört csak admin szerkeszthet és adhat.
 
-Szerepkörönkénti vagy egyéni menübeállítás nincs: akinek más kell, annak külön csomag készül. Fizetés még nincs, a csomagot az admin adja.
+Szerepkörönkénti vagy egyéni menübeállítás nincs: akinek más kell, annak külön csomag készül.
+
+**Ár és előfizetés:** a csomagnak ára (Ft) és időtartama van (1, 2, 3 vagy 4 hét, vagy nem jár le). Hogy egy felhasználónál egyszeri vagy rendszeres, az a kiadáskor dől el (`group_members.renews`, `expires_at`). Az egyszeri a végén lejár, és a felhasználó visszakerül az alapcsomagba, a haladása megmarad; a rendszeres megújul. Ezt óránként a `packages_expire()` végzi (pg_cron). Online fizetés nincs, a csomagot az admin adja. Az alapcsomag, a tanárok és az admin csomagja nem jár le.
 
 Egyszeri beállítás, SQL Editor: `supabase/csoportok.sql` (a `felhasznalok.sql`, `oldalnaplo.sql`, `ugyfelszolgalat.sql` után), utána az `ai` függvény újratelepítése. A régi csomagokat, menübeállításokat és jogköröket átveszi. Enélkül a Csoportok fül a DB-csoportok hibakódot írja ki.
 

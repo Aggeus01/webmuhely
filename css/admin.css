@@ -196,6 +196,9 @@ td.c-teacher, td.c-new, td.c-seen, .c-state .ok { color: var(--muted); }
 .grp-can { margin: 0 0 16px; padding: 0; list-style: none; } .grp-can li { display: flex; align-items: baseline; gap: 12px; max-width: 720px; padding: 5px 0; } .grp-can i { color: var(--red); }
 .grp-own-list { margin: 0 0 10px; padding: 0; list-style: none; } .grp-own-list li { display: flex; align-items: center; gap: 10px; min-height: 40px; }
 .grp-own-list li small { color: var(--muted); } .grp-own-list .btn { margin-left: auto; }
+.grp-own-list li > div:first-child { flex: 1; min-width: 0; } .grp-own-list li small { display: block; } .grp-own-act { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; } .grp-own-list li + li { border-top: 1px solid var(--line); } .grp-own-list li { padding: 8px 0; }
+.grp-ask { display: grid; gap: 8px; margin-bottom: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--tint); } .grp-ask p { margin: 0; }
+.grp-sale { display: grid; grid-template-columns: 110px minmax(0, 200px); gap: 12px; } .grp-wide { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .grp-give { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 /* zarolt resz a diaknal */
 .grp-locked { width: min(480px, calc(100vw - 32px)); padding: 12px; border: 0; border-radius: 14px; color: var(--ink); } .grp-locked::backdrop { background: rgba(42, 19, 24, .45); }

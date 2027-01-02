@@ -1108,14 +1108,15 @@ async function Limits(admin: any, uid: string): Promise<Lim> {
         admin.from("ai_usage").select("*").eq("user_id", uid).eq("day", today).maybeSingle(),
         MonthCost(admin),
         admin.from("access_groups").select("id,ai,is_default").eq("kind", "package"),
-        admin.from("group_members").select("group_id").eq("user_id", uid),
+        admin.from("group_members").select("*").eq("user_id", uid),
     ]);
     const role = prof.data?.role || "student";
     const newDb = !set.error && !!set.data; // az ai-koltseg.sql le van-e futtatva
     const settings = (set.data?.data?.ai || DEFAULT_SETTINGS) as typeof DEFAULT_SETTINGS;
     // A napi keretet csak a csomag adja (supabase/csoportok.sql). Az admin es a csomagok nelkuli regi adatbazis a szerepkor keretet hasznalja.
     const byRole: Record<string, number> = { ...(DEFAULT_SETTINGS.roles[role] || {}), ...(settings.roles?.[role] || {}) };
-    const own = new Set((member.data || []).map((m: { group_id: string }) => m.group_id));
+    const own = new Set(((member.data || []) as { group_id: string; expires_at?: string | null; renews?: boolean }[])
+        .filter(m => !m.expires_at || m.renews || Date.parse(m.expires_at) > Date.now()).map(m => m.group_id));       // a lejart csomag nem szamit
     const all = (packs.data || []) as Pack[], given = all.filter(p => own.has(p.id)), mine = given.length ? given : all.filter(p => p.is_default);
     const lim: Record<string, number> = role === "admin" || !mine.length ? { ...byRole } : PackLimits(mine, DEFAULT_SETTINGS.roles.student);
     if (!newDb) lim.total = DAILY_LIMIT;

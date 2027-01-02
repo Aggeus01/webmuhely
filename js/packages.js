@@ -3,6 +3,7 @@
 // Egy csomag: { id, name, parts, ai }. A parts a fa kulcsaibol all: '*' = minden, 't:words' = egy egesz mappa, 'f:books' = egy funkcio,
 // 'g:ps' = egy nyelvtani tema (data/course.js). Aki egy mappat kap, a kesobb belekerulo ujdonsagot is megkapja.
 // Egyedul a csomag donti el, ki mit lat: mindenkinek legalabb egy van, es az jar neki, ami barmelyik csomagjaban benne van.
+// Az elofizetes vege es modja (egyszeri, rendszeres) a tagsagnal van (store/groups.js); a lejart csomag nem szamit.
 // Akinek megsem lenne, annak az alapcsomag (is_default) jar. Az admin mindent lat. Ha nincs egyetlen csomag sem, mindenki mindent lat.
 import { FEATURES, MENU_GROUPS } from './features.js';
 import { COURSE_LEVELS, STEPS } from './data/course.js';
@@ -11,6 +12,14 @@ import { COURSE_LEVELS, STEPS } from './data/course.js';
 export const GRAMMAR_FEATURES = ['gramsum', 'course', 'gram'];
 // ami nem egy lepeshez tartozik: a mondat felepitese, alapok, apro kiegeszitesek
 export const BASICS = 'basics';
+
+// meddig szol egy kiadas; 4 het = havi. Ures = nem jar le
+export const WEEKS = [[1, '1 hét'], [2, '2 hét'], [3, '3 hét'], [4, '4 hét (havi)']];
+export const priceText = (g) => `${Number(g.price || 0).toLocaleString('hu-HU')} Ft${g.weeks ? ` / ${g.weeks} hét` : ''}`;
+// ervenyes-e meg egy tagsag; a rendszeres magatol megujul
+export const stillValid = (m) => !m.expires_at || !!m.renews || new Date(m.expires_at) > new Date();
+// 'rendszeres, megújul: 2027. 01. 30.'
+export const untilText = (m) => (m?.expires_at ? `${m.renews ? 'rendszeres, megújul' : 'egyszeri, lejár'}: ${new Date(m.expires_at).toLocaleDateString('hu-HU')}` : '');
 
 let root = null, nodes = null;
 function Build() {
@@ -91,6 +100,6 @@ export const topicInPlans = (step, user, settings, mine) => Allowed(TopicKey(ste
 export const stepsOfGram = (gram) => { const own = STEPS.filter(s => s.topics?.includes(gram)).map(s => s.id); return own.length ? own : gram === 'mix-cond' ? ['cond2'] : [BASICS]; };
 
 // melyik csomagokban van benne: ezt mondjuk annak, aki zarolt reszt nyit meg
-export const plansWith = (key, settings) => (settings?.plans || []).filter(p => !p.for_teachers && hasPart(partsOf(p), key));
+export const plansWith = (key, settings) => (settings?.plans || []).filter(p => !p.for_teachers && !p.for_admins && hasPart(partsOf(p), key));
 export const featureKey = (id) => (GRAMMAR_FEATURES.includes(id) ? 't:grammar' : 'f:' + id);
 export const topicKey = TopicKey;
