@@ -264,6 +264,13 @@ export const TEXT = {
     'Elmagyarázták nekem.': '',
     'Itt a dolog marad elöl, én pedig a végére kerülök, to szóval.': 'Here the thing stays at the front, and I go to the end, with the word to.',
     'Angolul így hívják: Passive with two objects.': 'The name of this structure is Passive with two objects.',
+    'Most figyeld, mennyit számít egy szó!': 'Now look how much one word can change!',
+    'I was following him.': 'I was following him.',
+    'Követtem őt.': 'It means that I was behind him.',
+    'Én csináltam, ezért -ing kell.': 'I did the action, so you need -ing.',
+    'I was being followed.': 'I was being followed.',
+    'Éppen követtek engem.': 'It means that somebody was behind me.',
+    'Velem csinálták, ezért being és harmadik alak kell.': 'The action happened to me, so you need being and the third form.',
 };
 // a szovegbol kozben megtanulhato szavak, nyelvtanonkent
 export const WORDS = {

@@ -43,10 +43,28 @@ export const TEXT = {
     'Az if után csak had áll, a would a másik félbe való: If I had known, I would have helped.': 'After if you only use had, and would belongs to the other half: If I had known, I would have helped.',
     'Ha tudtam volna, segítettem volna.': '',
     'Angolul így hívják: Third Conditional.': 'The name of this structure is Third Conditional.',
+    // if0
+    'A mondat két felében ugyanaz áll: sima jelen idő.': 'Both halves of the sentence have the same form: the present simple.',
+    'Mindig így van, akárhányszor megtörténik?': 'So ask yourself: is it always like this, every time it happens?',
+    'Ha igen: If you heat ice, it melts.': 'If the answer is yes, you say: If you heat ice, it melts.',
+    'Ha melegíted a jeget, elolvad.': '',
+    'Ha nem, ez egyetlen alkalom: If I finish early today, I’ll cook.': 'If the answer is no, and it is only one occasion, you say: If I finish early today, I’ll cook.',
+    'Ha ma korán végzek, főzök.': '',
+    'Itt nincs mit megjósolni, mert ez minden alkalommal ugyanúgy történik.': 'There is nothing to predict here, because it happens in the same way every time.',
+    'Ezért nem kell will.': 'This is why you don’t need will.',
+    'Az if helyére a when is odaillik: When you heat ice, it melts.': 'You can also use when in the place of if: When you heat ice, it melts.',
+    'Amikor melegíted a jeget, elolvad.': '',
+    'A saját szokásaidra is jó: If I’m tired, I go to bed early.': 'It is also good for your own habits: If I’m tired, I go to bed early.',
+    'Ha fáradt vagyok, korán lefekszem.': '',
+    'Vigyázz, ha csak egyetlen alkalomról beszélsz, kell a will!': 'Be careful: if you are talking about only one occasion, you need will!',
+    'If you drop it, it will break.': 'If you drop it, it will break.',
+    'Ha leejted, eltörik.': '',
+    'Angolul így hívják: Zero Conditional.': 'The name of this structure is the Zero Conditional.',
 };
 // a szovegbol kozben megtanulhato szavak, nyelvtanonkent
 export const WORDS = {
     'if1': { half: 'fél', imagine: 'elképzel', possible: 'lehetséges', comma: 'vessző' },
     'if2': { reality: 'valóság', 'step back': 'hátralép', travel: 'utazik', unusual: 'szokatlan' },
     'if3': { earlier: 'korábban', catch: 'elér', 'too late': 'túl késő', belong: 'tartozik' },
+    if0: { predict: 'megjósol', occasion: 'alkalom', habit: 'szokás' },
 };

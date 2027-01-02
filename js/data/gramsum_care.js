@@ -20,6 +20,7 @@ const CARE = {
     'caus-perfpres': ['have cut: *én*, have had cut: *más*', 'Vigyázz, ha kimarad a {had}, egészen mást mondasz! {I have cut my hair.} Én vágtam le. {I have had my hair cut.} Levágattam.'],
     'caus-make': ['was made *to* clean', 'Vigyázz, ha velem csináltatják, visszajön a {to!} {I was made to clean my room.} Kitakaríttatták velem a szobámat.'],
     // feltetelesek
+    if0: ['mindig = *0.*, egyszer = *will*', 'Vigyázz, ha csak egyetlen alkalomról beszélsz, kell a {will!} {If you drop it, it will break.} Ha leejted, eltörik.'],
     if1: ['If …, … vagy … if …', 'Vigyázz a vesszőre! Ha az {if} áll elöl, kell vessző. Ha a végére kerül, nem kell: {I will cook if I finish early.} Főzök, ha korán végzek.'],
     if2: ['If I *were* you', 'Vigyázz, az {if} után nem áll {would!} És van egy szokatlan alak: {If I were you, I would wait.} A te helyedben várnék. Beszédben {was} is előfordul, a vizsgán {were} a biztos.'],
     if3: ['If + had, *nem would*', 'Vigyázz, magyarul mindkét felében ott a volna, angolul nem! Az {if} után csak {had} áll, a {would} a másik félbe való: {If I had known, I would have helped.} Ha tudtam volna, segítettem volna.'],
@@ -64,6 +65,9 @@ const CARE = {
     stnegq: ['*Yes*, I do = de igen', 'Vigyázz a válasszal! {Don’t you like it?} Nem szereted? {Yes, I do.} De igen, szeretem. {No, I don’t.} Nem, nem szeretem. Az angol {yes} mindig állítást jelent, bárhogyan is kérdeztek.'],
     geothe: ['*the* UK, *the* USA', 'Vigyázz, van pár ország, amelyik mégis kap! Ilyen az Egyesült Királyság, az Egyesült Államok és Hollandia: {the UK, the USA, the Netherlands.} Itt is több rész áll össze egy országgá.'],
     anyb: ['everybody *is*, nobody *knows*', 'Vigyázz, ezek a szavak egyetlen embernek számítanak, hiába vannak többen! {Everybody is here.} Mindenki itt van. {Nobody knows.} Senki sem tudja.'],
+    seemto: ['He seems *tired*.', 'Vigyázz, ha csak egy melléknév jön utána, {to be} nélkül is jó! {He seems tired.} Fáradtnak tűnik.'],
+    aboutto: ['tomorrow → *going to*', 'Vigyázz, holnapra vagy jövő hétre nem jó! Oda {going to} kell: {We’re going to move next week.} Jövő héten költözünk.'],
+    reptime: ['She *says* she is …', 'Vigyázz, ha jelen időben kezded, semmi nem lép hátra! {She says she is tired today.} Azt mondja, hogy ma fáradt. Ami pedig most is igaz, az maradhat jelenben: {He said he lives in London.} Azt mondta, hogy Londonban lakik.'],
     manage: ['could → *managed to*', 'Vigyázz, ha egyszer sikerült valami, ne {could} legyen! {I could swim.} Tudtam úszni, akkor bármikor. {I managed to swim to the island.} Sikerült elúsznom a szigetig.'],
     polite: ['I want → *I’d like*', 'Vigyázz, ha kérsz valamit, az {I want} nyersen hangzik! {I’d like a coffee, please.} Egy kávét szeretnék. {Can I have the bill, please?} Kérhetem a számlát?'],
     freq: ['*Sometimes* I cook', 'Vigyázz, a {sometimes} és a {usually} a mondat elejére is kerülhet: {Sometimes I cook.} Néha főzök. Az {always} és a {never} maradjon a helyén!'],
