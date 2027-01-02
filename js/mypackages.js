@@ -2,7 +2,7 @@
 import * as store from './store.js';
 import { esc } from './ui.js';
 import { STEPS } from './data/course.js';
-import { partNode, plansWith, priceText, stepsOfGram, topicInPlans, topicKey } from './packages.js';
+import { partNode, plansWith, priceRange, WEEKS, priceOf, stepsOfGram, topicInPlans, topicKey } from './packages.js';
 
 export function myTopic(step) { const { app, mine } = store.settingsNow(); return topicInPlans(step, store.currentUser(), app, mine); }
 export const myGram = (gram) => stepsOfGram(gram).some(myTopic);
@@ -10,7 +10,7 @@ export const mySteps = () => STEPS.filter(s => myTopic(s.id));
 
 // key: a zarolt resz a faban ('f:books', 'g:pp')
 export function lockedHtml(key, back = '#/') {
-    const inside = plansWith(key, store.settingsNow().app).map(p => `<b>${esc(p.name)}</b>${p.price ? ` (${priceText(p)})` : ''}`);
+    const inside = plansWith(key, store.settingsNow().app).map(p => `<b>${esc(p.name)}</b>${WEEKS.some(([n]) => priceOf(p, n)) ? ` (${priceRange(p)})` : ''}`);
     return `<div class="lp-box"><h2 class="h5"><i class="fa-solid fa-lock me-2" aria-hidden="true"></i>${esc(partNode(key)?.label || 'Ez a rész')}: nincs a csomagodban</h2>
         <p>${inside.length ? `Ebben a csomagban van benne: ${inside.join(', ')}.` : 'Ez a rész most egyik csomagban sincs benne.'} Ha szeretnéd megkapni, írj nekünk.</p>
         <a class="btn btn-ink" href="#/contact">Írok nektek</a> <a class="btn btn-outline-secondary" href="${back}">Vissza</a></div>`;

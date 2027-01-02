@@ -8,6 +8,7 @@ import { LEVELS } from '../data/content.js';
 import { setAiContext } from '../ai.js';
 import { ROLE_HU, userPicker } from '../userpicker.js';
 import { inAdmin, refreshAdminHead } from './adminshell.js';
+import { askTerm } from '../groups/term.js';
 import { BAN_DAYS, confirmAction, openUser, seenText } from './adminuser.js';
 
 const PAGE = 25;
@@ -143,8 +144,9 @@ async function drawUsers(main) {
         const { do: action, v } = b.dataset, people = [...picked.values()];
         if (!action) { picked.clear(); head.querySelector('[data-all]').checked = false; DrawRows(); }
         else if (action === 'give' || action === 'take') {
-            const g = groups.find(x => x.id === v);
-            try { const n = await store.groupSet([...picked.keys()], v, action === 'give'); toast(`${g.name} ${action === 'give' ? 'odaadva' : 'elvéve'} (${n} felhasználó).`, 3500); await Reload(); } catch (err) { toast(err.message, 5000); }
+            const g = groups.find(x => x.id === v), term = action === 'give' ? await askTerm(g, `${g.name}: ${people.length} felhasználónak`) : {};
+            if (!term) return;
+            try { const n = await store.groupSet([...picked.keys()], v, action === 'give', term); toast(`${g.name} ${action === 'give' ? 'odaadva' : 'elvéve'} (${n} felhasználó).`, 3500); await Reload(); } catch (err) { toast(err.message, 5000); }
         }
         else if (action === 'level') Do('level', v, `Szint beállítva: ${v}`);
         else if (action === 'ban' && v === '0') Do('ban', 0, 'Kitiltás feloldva');

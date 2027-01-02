@@ -2841,25 +2841,51 @@ create unique index if not exists access_groups_one_default on public.access_gro
 create unique index if not exists access_groups_one_teacher on public.access_groups (for_teachers) where for_teachers;
 
 -- ---------- ar, idotartam, lejarat; az admin csomagja ----------
--- price: forint egy idoszakra (egyelore minden 0, fizetes meg nincs); weeks: hany hetre szol (1-4), null = nem jar le.
--- Az elofizetes a tagsag sora: expires_at = meddig szol; renews = rendszeres, azaz a vegen magatol megujul ugyanannyi idore. Kulonben egyszeri, es lejar.
+-- Az idotartam nem kulon csomag: ugyanaz a csomag 1, 2, 3 vagy 4 hetre (havi) is kiadhato. access_groups.prices: forint hetenkent, {"1":0,"2":0,"3":0,"4":0} (egyelore minden 0, fizetes meg nincs).
+-- Az elofizetes a tagsag sora: weeks = hany hetre kapta (null = nem jar le), expires_at = meddig szol, renews = rendszeres, azaz a vegen magatol megujul ugyanannyi idore. Kulonben egyszeri, es lejar.
 -- Az alapcsomag, a tanarok es az admin csomagja soha nem jar le. A lejart tagsag azonnal hatastalan; aki igy csomag nelkul marad, annak az alapcsomag jar.
 do $$
 declare v_id text;
 begin
     if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'access_groups' and column_name = 'for_admins') then return; end if;
-    alter table public.access_groups add column for_admins boolean not null default false,
-        add column price int not null default 0 check (price between 0 and 1000000), add column weeks int check (weeks between 1 and 4);
+    alter table public.access_groups add column for_admins boolean not null default false;
     alter table public.group_members add column expires_at timestamptz, add column renews boolean not null default false;
     update public.access_groups set name = 'Tanár' where for_teachers and name in ('Tanári', 'Tanári csomag') and not exists (select 1 from public.access_groups where kind = 'package' and lower(name) = 'tanár');
     insert into public.access_groups (kind, name, parts, ai, for_admins, position)
         values ('package', case when exists (select 1 from public.access_groups where kind = 'package' and lower(name) = 'admin') then 'Admin csomag' else 'Admin' end, '{*}', '{"total":-1}', true, (select max(position) + 1 from public.access_groups)) returning id into v_id;
     insert into public.group_members (user_id, group_id) select id, v_id from public.profiles where role = 'admin' on conflict do nothing;
-    -- negy kesz csomag az alapcsomag tartalmaval; az Adminban szukitheto, atnevezheto
-    insert into public.access_groups (kind, name, parts, legacy, ai, weeks, position)
-        select 'package', n || ' hetes' || case when n = 4 then ' (havi)' else '' end, b.parts, b.legacy, b.ai, n, (select max(position) from public.access_groups) + n
-        from generate_series(1, 4) n, public.access_groups b where b.is_default
-            and not exists (select 1 from public.access_groups x where x.kind = 'package' and lower(x.name) = n || ' hetes' || case when n = 4 then ' (havi)' else '' end);
+end $$;
+-- egyszer fut le: ket kesz csomag (kicsi es nagy), mindketto barmelyik idotartamra adhato. Ahol meg negy kulon hetes csomag van, abbol lesz a ketto:
+-- az 1 hetesbol a kicsi a mostani pipaival, a 4 hetesbol a nagy; a 2 es 3 hetes tagjai a nagyba kerulnek a lejaratukkal egyutt. A regi tartalom a naploban megmarad.
+do $$
+declare pack record; v_big text; v_old boolean := exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'access_groups' and column_name = 'weeks');
+begin
+    if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'access_groups' and column_name = 'prices') then return; end if;
+    alter table public.access_groups add column prices jsonb not null default '{"1":0,"2":0,"3":0,"4":0}';
+    alter table public.group_members add column weeks int check (weeks between 1 and 4);
+    if v_old then
+        update public.group_members m set weeks = g.weeks from public.access_groups g where g.id = m.group_id and m.expires_at is not null;
+        update public.access_groups set prices = prices || jsonb_build_object(coalesce(weeks, 4)::text, price) where kind = 'package';
+        for pack in select * from public.access_groups where kind = 'package' and not is_default and not for_teachers and not for_admins and weeks is not null
+                and name = weeks || ' hetes' || case when weeks = 4 then ' (havi)' else '' end order by weeks desc loop
+            perform public.log_write('csoport', 'Csomag átalakítva időtartamra', pack.name, true, null, '#/groups', to_jsonb(pack));
+            if pack.weeks = 4 and not exists (select 1 from public.access_groups where kind = 'package' and lower(name) = 'nagy csomag') then
+                update public.access_groups set name = 'Nagy csomag', parts = '{*}', legacy = null where id = pack.id;
+                v_big := pack.id;
+            elsif pack.weeks = 1 and not exists (select 1 from public.access_groups where kind = 'package' and lower(name) = 'kis csomag') then
+                update public.access_groups set name = 'Kis csomag' where id = pack.id;
+            elsif pack.weeks in (2, 3) and v_big is not null then
+                insert into public.group_members as m (user_id, group_id, created_by, weeks, expires_at, renews) select user_id, v_big, created_by, weeks, expires_at, renews from public.group_members where group_id = pack.id
+                    on conflict (user_id, group_id) do update set weeks = excluded.weeks, expires_at = excluded.expires_at, renews = excluded.renews where not m.renews and (excluded.renews or excluded.expires_at > m.expires_at);
+                delete from public.access_groups where id = pack.id;
+            end if;
+        end loop;
+        alter table public.access_groups drop column weeks, drop column price;
+    else
+        insert into public.access_groups (kind, name, parts, legacy, ai, position)
+            select 'package', n.name, b.parts, b.legacy, b.ai, (select max(position) from public.access_groups) + n.nr
+            from (values (1, 'Kis csomag'), (2, 'Nagy csomag')) n(nr, name), public.access_groups b where b.is_default and not exists (select 1 from public.access_groups x where x.kind = 'package' and lower(x.name) = lower(n.name));
+    end if;
 end $$;
 create unique index if not exists access_groups_one_admin on public.access_groups (for_admins) where for_admins;
 create index if not exists group_members_expires on public.group_members (expires_at) where expires_at is not null;
@@ -2909,12 +2935,11 @@ create or replace function public.packages_expire() returns int
 language plpgsql security definer set search_path = public as $$
 declare r record; n int := 0;
 begin
-    for r in with again as (update public.group_members m set expires_at = m.expires_at + make_interval(days => g.weeks * 7) * (floor(extract(epoch from now() - m.expires_at) / (g.weeks * 604800)) + 1)
-            from public.access_groups g where g.id = m.group_id and m.renews and m.expires_at <= now() and g.weeks is not null returning m.user_id, g.id, g.name)
+    for r in with again as (update public.group_members m set expires_at = m.expires_at + make_interval(days => m.weeks * 7) * (floor(extract(epoch from now() - m.expires_at) / (m.weeks * 604800)) + 1)
+            from public.access_groups g where g.id = m.group_id and m.renews and m.expires_at <= now() and m.weeks is not null returning m.user_id, g.id, g.name)
         select name, array_agg(user_id) as users from again group by id, name loop
         perform public.log_write('csoport', 'Megújult: ' || r.name || ' (' || cardinality(r.users) || ' felhasználó)', r.name, true, null, '#/groups', jsonb_build_object('felhasznalok', to_jsonb(r.users)));
     end loop;
-    update public.group_members m set expires_at = null, renews = false from public.access_groups g where g.id = m.group_id and m.renews and g.weeks is null;       -- a csomag mar nem jar le
     for r in with gone as (delete from public.group_members m using public.access_groups g where g.id = m.group_id and m.expires_at <= now() and not m.renews returning m.user_id, g.id, g.name)
         select name, array_agg(user_id) as users from gone group by id, name loop
         perform public.packages_ensure(r.users);
@@ -2977,8 +3002,7 @@ declare
     v_name text := btrim(coalesce(p_group ->> 'name', ''));
     v_parts text[] := array(select distinct jsonb_array_elements_text(coalesce(p_group -> 'parts', '[]')) order by 1);
     v_default boolean := coalesce((p_group ->> 'is_default')::boolean, false);
-    v_price int := coalesce((p_group ->> 'price')::int, 0);
-    v_weeks int := (p_group ->> 'weeks')::int;
+    v_prices jsonb := p_group -> 'prices';       -- hianyzik: a regi ar marad
     old public.access_groups;
 begin
     if v_id is not null then
@@ -2989,10 +3013,9 @@ begin
     if v_kind is null or v_kind not in ('package', 'right') then raise exception 'Hibás csoportfajta.'; end if;
     perform public.group_check(v_kind, 'groups.edit');
     if old.for_admins then raise exception 'Az admin csomagja nem módosítható: az admin mindig mindent lát.'; end if;
-    if v_kind = 'right' then v_default := false; v_price := 0; end if;
-    if v_kind = 'right' or v_default or old.for_teachers then v_weeks := null; end if;      -- ezek nem jarnak le
-    if v_price not between 0 and 1000000 then raise exception 'Az ár 0 és 1 000 000 Ft között lehet.'; end if;
-    if v_weeks not between 1 and 4 then raise exception 'Az időtartam 1, 2, 3 vagy 4 hét lehet.'; end if;
+    if v_kind = 'right' then v_default := false; v_prices := null; end if;
+    v_prices := coalesce((select jsonb_object_agg(n, coalesce((v_prices ->> n::text)::int, 0)) from generate_series(1, 4) n where v_prices is not null), old.prices, '{"1":0,"2":0,"3":0,"4":0}');
+    if exists (select 1 from jsonb_each_text(v_prices) where value::int not between 0 and 1000000) then raise exception 'Az ár 0 és 1 000 000 Ft között lehet.'; end if;
     if length(v_name) not between 1 and 60 then raise exception 'A név 1–60 karakter legyen.'; end if;
     if cardinality(v_parts) > 500 then raise exception 'Túl sok elem.'; end if;
     if (v_kind = 'right' and lower(v_name) in ('diák', 'tanár', 'admin')) or exists (select 1 from public.access_groups where kind = v_kind and lower(name) = lower(v_name) and id is distinct from v_id) then raise exception 'Már van ilyen nevű csoport.'; end if;
@@ -3001,11 +3024,11 @@ begin
     -- alapcsomag egyszerre csak egy lehet: az uj jeloles leveszi a regit
     if v_default then update public.access_groups set is_default = false where is_default and id is distinct from v_id; end if;
     if v_id is null then
-        insert into public.access_groups (kind, name, parts, ai, is_default, price, weeks, position)
-            values (v_kind, v_name, v_parts, coalesce(p_group -> 'ai', '{}'), v_default, v_price, v_weeks, (select coalesce(max(position), 0) + 1 from public.access_groups)) returning id into v_id;
+        insert into public.access_groups (kind, name, parts, ai, is_default, prices, position)
+            values (v_kind, v_name, v_parts, coalesce(p_group -> 'ai', '{}'), v_default, v_prices, (select coalesce(max(position), 0) + 1 from public.access_groups)) returning id into v_id;
     else
-        update public.access_groups set name = v_name, parts = v_parts, legacy = null, ai = coalesce(p_group -> 'ai', '{}'), is_default = v_default, price = v_price, weeks = v_weeks where id = v_id;
-        if v_default then update public.group_members set expires_at = null, renews = false where group_id = v_id and (renews or expires_at > now()); end if;
+        update public.access_groups set name = v_name, parts = v_parts, legacy = null, ai = coalesce(p_group -> 'ai', '{}'), is_default = v_default, prices = v_prices where id = v_id;
+        if v_default then update public.group_members set weeks = null, expires_at = null, renews = false where group_id = v_id and (renews or expires_at > now()); end if;
         -- a szerepkorbe be- vagy kikerult a tanari munka: a tagjai is tanarok lesznek, vagy mar nem azok
         if v_kind = 'right' and ('teach' = any (v_parts)) <> ('teach' = any (old.parts)) then
             perform set_config('lp.claim', 'on', true);
@@ -3034,33 +3057,38 @@ begin
 end $$;
 
 -- csomag adasa vagy elvetele (barkinek, aki nem admin); szerepkornel: ez legyen a szerepkore, elvetelkor sima diak vagy tanar lesz.
--- p_mode: 'once' = egyszeri (ez az alap), 'renew' = rendszeres; akinek mar megvan, annal atallitja. 'extend' = meg egy idoszak a mostani lejarathoz.
--- Hogy egy idoszak hany het, azt a csomag mondja meg (weeks); amelyiknel nincs megadva, az nem jar le.
+-- p_weeks: hany hetre (1-4); p_mode: 'once' = egyszeri, 'renew' = rendszeres, 'extend' = ennyi hettel hosszabb. Ha mar megvan neki, p_weeks nelkul a sajat idotartama marad.
+-- p_mode nelkul a csomag nem jar le.
 -- Visszaadja, hanynal valtozott.
-drop function if exists public.group_set(uuid[], text, boolean);
-create or replace function public.group_set(p_users uuid[], p_group text, p_on boolean, p_mode text default null) returns int
+drop function if exists public.group_set(uuid[], text, boolean), public.group_set(uuid[], text, boolean, text);
+create or replace function public.group_set(p_users uuid[], p_group text, p_on boolean, p_mode text default null, p_weeks int default null) returns int
 language plpgsql security definer set search_path = public as $$
-declare g public.access_groups; n int; who text; v_renews boolean := p_mode = 'renew'; v_time interval;
+declare g public.access_groups; n int; who text; v_time interval := make_interval(days => p_weeks * 7);
 begin
     select * into g from public.access_groups where id = p_group;
     if g.id is null then raise exception 'Ez a csoport már nem létezik.'; end if;
     perform public.group_check(g.kind, 'groups.give');
     if g.for_admins or g.for_teachers then raise exception 'Ez a csomag a szerepkörrel jár: az kapja meg, akit az admin tanárrá vagy adminná tesz.'; end if;
-    if p_mode is not null and (p_mode not in ('once', 'renew', 'extend') or g.weeks is null) then raise exception 'Ennél a csomagnál nincs időtartam.'; end if;
+    if p_mode is not null and (p_mode not in ('once', 'renew', 'extend') or g.kind <> 'package' or g.is_default) then raise exception 'Ennél a csomagnál nincs időtartam.'; end if;
     if coalesce(cardinality(p_users), 0) not between 1 and 500 then raise exception 'Egyszerre legfeljebb 500 felhasználó jelölhető ki.'; end if;
-    v_time := make_interval(days => g.weeks * 7);      -- null, ha nem jar le
-    v_renews := coalesce(v_renews, false);
+    if p_weeks not between 1 and 4 then raise exception 'Az időtartam 1, 2, 3 vagy 4 hét lehet.'; end if;
+    if p_on and p_mode is not null and p_weeks is null and exists (select 1 from unnest(p_users) u where not exists (select 1 from public.group_members m where m.user_id = u and m.group_id = g.id and m.weeks is not null)) then
+        raise exception 'Válaszd ki, mennyi időre adod.';
+    end if;
     p_users := array(select p.id from public.profiles p where p.id = any (p_users) and p.role <> 'admin'
         and (p_on and p_mode is not null or p_on <> exists (select 1 from public.group_members m where m.user_id = p.id and m.group_id = g.id and public.still_valid(m.expires_at, m.renews))));
     n := cardinality(p_users);
     if n = 0 then return 0; end if;
     if g.kind = 'right' then perform public.role_apply(p_users, case when p_on then g.id when 'teach' = any (g.parts) then 'teacher' else 'student' end);
     elsif p_on then
-        insert into public.group_members as m (user_id, group_id, created_by, expires_at, renews) select unnest(p_users), g.id, auth.uid(), now() + v_time, v_renews
+        insert into public.group_members as m (user_id, group_id, created_by, weeks, expires_at, renews)
+            select unnest(p_users), g.id, auth.uid(), case when p_mode is not null then p_weeks end, case when p_mode is not null then now() + v_time end, coalesce(p_mode = 'renew', false)
             on conflict (user_id, group_id) do update set created_by = excluded.created_by,
+                weeks = case when p_mode = 'extend' then coalesce(m.weeks, p_weeks) when p_mode is not null then coalesce(p_weeks, m.weeks) end,
                 renews = case when p_mode = 'extend' then m.renews else excluded.renews end,
-                expires_at = case when v_time is null then null when not public.still_valid(m.expires_at, m.renews) then now() + v_time
-                    when p_mode = 'extend' or m.expires_at is null then coalesce(m.expires_at, now()) + v_time else m.expires_at end;
+                expires_at = case when p_mode is null then null
+                    when p_mode = 'extend' then greatest(m.expires_at, now()) + coalesce(v_time, make_interval(days => m.weeks * 7))
+                    else greatest(m.expires_at, now() + coalesce(v_time, case when not public.still_valid(m.expires_at, m.renews) then make_interval(days => m.weeks * 7) end)) end;
     else
         if g.is_default and exists (select 1 from unnest(p_users) u where not exists (select 1 from public.group_members m join public.access_groups x on x.id = m.group_id where m.user_id = u and x.kind = 'package' and x.id <> g.id and public.still_valid(m.expires_at, m.renews))) then
             raise exception 'Legalább egy csomagja mindenkinek kell, hogy legyen. Előbb adj neki másikat, utána vedd el ezt.';
@@ -3070,21 +3098,23 @@ begin
     end if;
     select string_agg(coalesce(nullif(full_name, ''), email), ', ') into who from (select full_name, email from public.profiles where id = any (p_users) limit 5) x;
     perform public.log_write('csoport', case when p_on then 'Megkapta: ' else 'Elvéve: ' end || g.name
-        || case when p_on then case when g.weeks is null then '' else ', ' || g.weeks || ' hét, ' || case p_mode when 'renew' then 'rendszeres' when 'extend' then 'hosszabbítás' else 'egyszeri' end end else '' end
+        || case when p_on and p_mode is not null then coalesce(', ' || p_weeks || ' hét', '') || case p_mode when 'renew' then ', rendszeres' when 'extend' then ', hosszabbítás' else ', egyszeri' end else '' end
         || case when n > 1 then ' (' || n || ' felhasználó)' else '' end, who, true, null, '#/groups', jsonb_build_object('csoport', g.id, 'felhasznalok', to_jsonb(p_users)));
     return n;
 end $$;
 
 -- a csomagot minden mostani diak megkapja (pl. mielott az alapcsomag szukul)
-create or replace function public.group_give_all(p_group text) returns int
+drop function if exists public.group_give_all(text);
+create or replace function public.group_give_all(p_group text, p_mode text default null, p_weeks int default null) returns int
 language plpgsql security definer set search_path = public as $$
 declare g public.access_groups; n int;
 begin
     select * into g from public.access_groups where id = p_group and kind = 'package' and not for_admins and not for_teachers;
     if g.id is null then raise exception 'Ez a csomag már nem létezik.'; end if;
     perform public.group_check(g.kind, 'groups.give');
-    insert into public.group_members (user_id, group_id, created_by, expires_at) select id, g.id, auth.uid(), now() + make_interval(days => g.weeks * 7) from public.profiles where role = 'student'
-        on conflict (user_id, group_id) do update set expires_at = excluded.expires_at where not public.still_valid(group_members.expires_at, group_members.renews);
+    if (p_mode is null) <> (p_weeks is null) or p_mode not in ('once', 'renew') or p_weeks not between 1 and 4 or (g.is_default and p_mode is not null) then raise exception 'Válaszd ki, mennyi időre adod.'; end if;
+    insert into public.group_members (user_id, group_id, created_by, weeks, expires_at, renews) select id, g.id, auth.uid(), p_weeks, now() + make_interval(days => p_weeks * 7), coalesce(p_mode = 'renew', false) from public.profiles where role = 'student'
+        on conflict (user_id, group_id) do update set weeks = excluded.weeks, expires_at = excluded.expires_at, renews = excluded.renews where not public.still_valid(group_members.expires_at, group_members.renews);
     get diagnostics n = row_count;
     perform public.log_write('csoport', 'Minden mostani diák megkapta: ' || g.name || ' (' || n || ' felhasználó)', g.name, true, null, '#/groups');
     return n;
@@ -3111,8 +3141,8 @@ begin
           order by lower(coalesce(p.full_name, '')) collate "hu-x-icu", p.id limit greatest(1, least(coalesce(p_limit, 25), 100))) x;
     return v_rows;
 end $$;
-revoke all on function public.group_list(), public.group_save(jsonb), public.group_delete(text), public.group_set(uuid[], text, boolean, text), public.group_give_all(text), public.group_users(text, text, jsonb, int) from public, anon;
-grant execute on function public.group_list(), public.group_save(jsonb), public.group_delete(text), public.group_set(uuid[], text, boolean, text), public.group_give_all(text), public.group_users(text, text, jsonb, int) to authenticated;
+revoke all on function public.group_list(), public.group_save(jsonb), public.group_delete(text), public.group_set(uuid[], text, boolean, text, int), public.group_give_all(text, text, int), public.group_users(text, text, jsonb, int) from public, anon;
+grant execute on function public.group_list(), public.group_save(jsonb), public.group_delete(text), public.group_set(uuid[], text, boolean, text, int), public.group_give_all(text, text, int), public.group_users(text, text, jsonb, int) to authenticated;
 
 -- ---------- telefonszam: nem kotelezo, kulon tablaban, mert a profiles egy reszet mas is lathatja ----------
 create table if not exists public.user_phones (

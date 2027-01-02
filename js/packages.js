@@ -13,9 +13,18 @@ export const GRAMMAR_FEATURES = ['gramsum', 'course', 'gram'];
 // ami nem egy lepeshez tartozik: a mondat felepitese, alapok, apro kiegeszitesek
 export const BASICS = 'basics';
 
-// meddig szol egy kiadas; 4 het = havi. Ures = nem jar le
+// Ugyanaz a csomag barmelyik idotartamra kiadhato; 4 het = havi. Az ar idotartamonkent: group.prices = { 1: Ft, 2: Ft, 3: Ft, 4: Ft }
 export const WEEKS = [[1, '1 hét'], [2, '2 hét'], [3, '3 hét'], [4, '4 hét (havi)']];
-export const priceText = (g) => `${Number(g.price || 0).toLocaleString('hu-HU')} Ft${g.weeks ? ` / ${g.weeks} hét` : ''}`;
+export const priceOf = (g, weeks) => Number(g.prices?.[weeks] || 0);
+const Ft = (n) => `${n.toLocaleString('hu-HU')} Ft`;
+export const priceText = (g, weeks) => Ft(priceOf(g, weeks));
+// az alapcsomag, a tanarok es az admin csomagja nem jar le, ezert idotartama es ara sincs
+export const isTimed = (g) => g.kind === 'package' && !g.is_default && !g.for_teachers && !g.for_admins;
+// '0 Ft, 1–4 hétre' vagy '100–300 Ft, 1–4 hétre'
+export function priceRange(g) {
+    const all = WEEKS.map(([n]) => priceOf(g, n)), low = Math.min(...all), high = Math.max(...all);
+    return `${low === high ? Ft(low) : `${low.toLocaleString('hu-HU')}–${Ft(high)}`}, 1–4 hétre`;
+}
 // ervenyes-e meg egy tagsag; a rendszeres magatol megujul
 export const stillValid = (m) => !m.expires_at || !!m.renews || new Date(m.expires_at) > new Date();
 // 'rendszeres, megújul: 2027. 01. 30.'

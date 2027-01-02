@@ -6,7 +6,7 @@ import { esc, toast } from '../ui.js';
 import { setAiContext } from '../ai.js';
 import { inAdmin } from './adminshell.js';
 import { confirmAction } from './adminuser.js';
-import { priceText } from '../packages.js';
+import { isTimed, priceRange } from '../packages.js';
 import { ROLES, drawAdminPackage, drawRole } from '../groups/rolepanel.js';
 import { drawContent, drawPackageLimits, summaryOf } from '../groups/grouppanel.js';
 import { drawMembers } from '../groups/members.js';
@@ -21,7 +21,7 @@ let tab = '';       // csoportvaltaskor ugyanaz a ful marad nyitva, ha ott is va
 
 const Count = (n) => `${Number(n || 0).toLocaleString('hu-HU')} fő`;
 const Summary = (parts) => parts.map(s => `<li data-sum="${esc(s.key)}"><span>${esc(s.label)}</span><em>${s.on === s.all ? 'mind' : `${s.on}/${s.all}`}</em></li>`).join('') || '<li class="grp-empty">Még üres.</li>';
-const Item = (g, current) => `<div class="grp-item ${g.id === current ? 'grp-now' : ''}" data-drop="${esc(g.id)}"><a href="#/groups/${esc(g.id)}" ${g.id === current ? 'aria-current="true"' : ''}><i class="fa-solid ${g.icon}" aria-hidden="true"></i><b>${esc(g.name)}</b>${g.kind === 'role' ? '' : `<small data-members="${esc(g.id)}">${Count(g.members)}</small>`}</a>${g.kind === 'package' ? `<p>${priceText(g)}${g.is_default ? ' · alapcsomag: aki regisztrál, ezt kapja' : g.for_teachers ? ' · aki tanár, ezt kapja' : g.for_admins ? ' · aki admin, ezt kapja' : ''}</p>` : ''}
+const Item = (g, current) => `<div class="grp-item ${g.id === current ? 'grp-now' : ''}" data-drop="${esc(g.id)}"><a href="#/groups/${esc(g.id)}" ${g.id === current ? 'aria-current="true"' : ''}><i class="fa-solid ${g.icon}" aria-hidden="true"></i><b>${esc(g.name)}</b>${g.kind === 'role' ? '' : `<small data-members="${esc(g.id)}">${Count(g.members)}</small>`}</a>${g.kind === 'package' ? `<p>${isTimed(g) ? priceRange(g) : g.is_default ? 'alapcsomag: aki regisztrál, ezt kapja' : g.for_teachers ? 'aki tanár, ezt kapja' : 'aki admin, ezt kapja'}</p>` : ''}
     ${g.id === current && g.kind !== 'role' ? `<ul data-summary>${Summary(summaryOf(g))}</ul>` : ''}</div>`;
 
 // nev bekerese uj csoporthoz; '' = megse

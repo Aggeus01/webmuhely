@@ -36,16 +36,16 @@ async function GroupCall(fn, args = {}) {
     if (error) throw NoFn(error) ? Object.assign(new Error('Ez még nincs bekapcsolva. Szólj az oldal fejlesztőjének (hibakód: DB-csoportok).'), { code: 'not_deployed' }) : new Error(error.message);
     return data;
 }
-// { id, kind: 'package' | 'right', name, parts, ai, is_default, for_teachers, for_admins, price: Ft, weeks: 1-4 vagy null, members: a tagok szama }
+// { id, kind: 'package' | 'right', name, parts, ai, is_default, for_teachers, for_admins, prices: { 1: Ft, 2: Ft, 3: Ft, 4: Ft }, members: a tagok szama }
 export const groupList = () => GroupCall('group_list');
 export const groupSave = async (group) => { const id = await GroupCall('group_save', { p_group: group }); forgetSettings(); return id; };
 export const groupDelete = async (id) => { await GroupCall('group_delete', { p_id: id }); forgetSettings(); };
-// mode, ha a csomagnak van idotartama: 'once' egyszeri (alap), 'renew' rendszeres, 'extend' meg egy idoszak. Visszaadja, hany felhasznalonal valtozott.
-export const groupSet = (userIds, group, on, mode = null) => GroupCall('group_set', { p_users: userIds, p_group: group, p_on: on, p_mode: mode });
-export const groupGiveAll = (group) => GroupCall('group_give_all', { p_group: group });
+// weeks: hany hetre; mode: 'once' egyszeri, 'renew' rendszeres, 'extend' ennyi hettel hosszabb. Mode nelkul nem jar le; weeks nelkul a mar meglevo idotartama marad. Visszaadja, hany felhasznalonal valtozott.
+export const groupSet = (userIds, group, on, { mode = null, weeks = null } = {}) => GroupCall('group_set', { p_users: userIds, p_group: group, p_on: on, p_mode: mode, p_weeks: weeks });
+export const groupGiveAll = (group, { mode = null, weeks = null } = {}) => GroupCall('group_give_all', { p_group: group, p_mode: mode, p_weeks: weeks });
 // kereses nelkul a tagok; keresve barki, aki kaphatja, has: benne van-e
 export const groupUsers = (group, q = '', after = null, limit = 25) => GroupCall('group_users', { p_group: group, p_q: q, p_after: after, p_limit: limit });
-// egy felhasznalo ervenyes tagsagai: { group_id, expires_at, renews }
+// egy felhasznalo ervenyes tagsagai: { group_id, weeks, expires_at, renews }
 export async function userGroups(user_id) {
     if (DEMO_MODE) return DemoGroups(DemoDb()).group_members.filter(m => m.user_id === user_id && stillValid(m));
     const { data, error } = await sb.from('group_members').select('*').eq('user_id', user_id);
@@ -76,7 +76,7 @@ export function DemoGroups(db) {
     if (!db.access_groups.some(g => g.is_default)) db.access_groups.find(g => g.kind === 'package').is_default = true;
     if (!db.access_groups.some(g => 'for_teachers' in g)) db.access_groups.push({ id: 'tanari', kind: 'package', name: 'Tanár', parts: ['*'], ai: AI_DEFAULTS.roles.teacher, for_teachers: true });
     if (!db.access_groups.some(g => g.for_admins)) db.access_groups.push({ id: 'admin', kind: 'package', name: 'Admin', parts: ['*'], ai: { total: -1 }, for_admins: true },
-        ...[1, 2, 3, 4].map(n => ({ id: `hetes${n}`, kind: 'package', name: `${n} hetes${n === 4 ? ' (havi)' : ''}`, parts: ['*'], ai: {}, weeks: n })));
+        { id: 'kis', kind: 'package', name: 'Kis csomag', parts: ['t:grammar', 't:words'], ai: {} }, { id: 'nagy', kind: 'package', name: 'Nagy csomag', parts: ['*'], ai: {} });
     db.group_members = db.group_members.filter(stillValid);
     // mindenkinek legalabb egy csomagja van, az adminnak az admin csomag
     const Give = (user_id, g) => { if (g && !db.group_members.some(m => m.user_id === user_id && m.group_id === g.id)) db.group_members.push({ user_id, group_id: g.id }); };
@@ -113,15 +113,17 @@ const DEMO_GROUPS = {
         db.group_members = db.group_members.filter(m => m.group_id !== p_id);
         DemoGroups(db);
     },
-    group_set: (db, { p_users, p_group, p_on, p_mode }) => {
-        const g = db.access_groups.find(x => x.id === p_group), week = 7 * 864e5 * (g.weeks || 0), has = (id) => db.group_members.some(m => m.user_id === id && m.group_id === p_group);
+    group_set: (db, { p_users, p_group, p_on, p_mode, p_weeks }) => {
+        const g = db.access_groups.find(x => x.id === p_group), Later = (from, weeks) => new Date(Math.max(Date.now(), new Date(from || 0)) + weeks * 7 * 864e5).toISOString(), has = (id) => db.group_members.some(m => m.user_id === id && m.group_id === p_group);
         const hit = db.users.filter(u => p_users.includes(u.id) && u.role !== 'admin' && (has(u.id) !== p_on || p_on && p_mode)).map(u => u.id);
         if (g.kind === 'right') hit.forEach(id => DemoSetRole(db, id, p_on ? p_group : g.parts.includes('teach') ? 'teacher' : 'student'));
         else if (p_on) hit.forEach(user_id => {
             let m = db.group_members.find(x => x.user_id === user_id && x.group_id === p_group);
-            if (!m) db.group_members.push(m = { user_id, group_id: p_group, expires_at: week ? new Date(Date.now() + week).toISOString() : null });
-            else if (p_mode === 'extend') m.expires_at = new Date(new Date(m.expires_at).getTime() + week).toISOString();
-            if (p_mode !== 'extend') m.renews = p_mode === 'renew';
+            if (!m) db.group_members.push(m = { user_id, group_id: p_group });
+            if (!p_mode) { Object.assign(m, { weeks: null, expires_at: null, renews: false }); return; }
+            if (p_mode === 'extend') m.expires_at = Later(m.expires_at, p_weeks || m.weeks);
+            else Object.assign(m, { renews: p_mode === 'renew', expires_at: p_weeks ? [m.expires_at || '', Later(0, p_weeks)].sort().pop() : m.expires_at });
+            m.weeks = p_mode === 'extend' ? m.weeks || p_weeks : p_weeks || m.weeks;
         });
         else {
             if (g.is_default && hit.some(id => demoPackages(db, id).length === 1)) throw new Error('Legalább egy csomagja mindenkinek kell, hogy legyen. Előbb adj neki másikat, utána vedd el ezt.');
@@ -130,7 +132,7 @@ const DEMO_GROUPS = {
         }
         return hit.length;
     },
-    group_give_all: (db, { p_group }) => DEMO_GROUPS.group_set(db, { p_users: db.users.filter(u => u.role === 'student').map(u => u.id), p_group, p_on: true }),
+    group_give_all: (db, { p_group, p_mode, p_weeks }) => DEMO_GROUPS.group_set(db, { p_mode, p_weeks, p_users: db.users.filter(u => u.role === 'student' && !db.group_members.some(m => m.user_id === u.id && m.group_id === p_group)).map(u => u.id), p_group, p_on: true }),
     group_users: (db, { p_group, p_q, p_after, p_limit }) => {
         const q = p_q.trim().toLowerCase();
         const rows = db.users.map(u => ({ id: u.id, full_name: u.full_name, email: u.email, role: u.role, level: u.level, has: false, ...(m => m && { has: true, expires_at: m.expires_at, renews: m.renews })(db.group_members.find(m => m.user_id === u.id && m.group_id === p_group)), cursor: { id: u.id } }))
