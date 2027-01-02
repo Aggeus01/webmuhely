@@ -2,7 +2,7 @@
 import './browser.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const { BASICS, featureInPlans, priceText, stillValid, untilText, hasPart, partCount, partTree, partsOf, setPart, stepsOfGram, topicInPlans } = await import('../js/packages.js');
+const { BASICS, featureInPlans, priceRange, priceText, isTimed, stillValid, untilText, hasPart, partCount, partTree, partsOf, setPart, stepsOfGram, topicInPlans } = await import('../js/packages.js');
 const { FEATURES, featureOn } = await import('../js/features.js');
 const { STEPS } = await import('../js/data/course.js');
 const { GRAM_TOPICS } = await import('../js/data/gramgen.js');
@@ -71,8 +71,11 @@ test('telefonszam egyseges alakban', () => {
 test('ar, lejarat: az egyszeri a vegen lejar, a rendszeres nem', () => {
     const past = new Date(Date.now() - 1000).toISOString(), later = new Date(Date.now() + 864e5).toISOString();
     assert.ok(stillValid({ expires_at: null }) && stillValid({ expires_at: later }) && stillValid({ expires_at: past, renews: true }) && !stillValid({ expires_at: past }));
-    assert.equal(priceText({ price: 100, weeks: 4 }), '100 Ft / 4 hét');
-    assert.equal(priceText({}), '0 Ft');
+    const small = { kind: 'package', prices: { 1: 100, 2: 180, 3: 250, 4: 300 } };
+    assert.equal(priceText(small, 2), '180 Ft');
+    assert.equal(priceRange(small), '100–300 Ft, 1–4 hétre');
+    assert.equal(priceRange({}), '0 Ft, 1–4 hétre');
+    assert.ok(isTimed(small) && !isTimed({ ...small, is_default: true }) && !isTimed({ ...small, for_teachers: true }) && !isTimed({ kind: 'right' }));
     assert.match(untilText({ expires_at: later, renews: true }), /^rendszeres, megújul: /);
     assert.equal(untilText({ expires_at: null }), '');
 });

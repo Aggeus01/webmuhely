@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { modifyGate } from '../modify.js';
-import { WEEKS, hasPart, partCount, partsOf, partTree, setPart } from '../packages.js';
+import { WEEKS, hasPart, isTimed, priceOf, partCount, partsOf, partTree, setPart } from '../packages.js';
 import { RIGHTS, setRight } from '../rights.js';
 import { confirmAction } from '../views/adminuser.js';
 import { checkTree } from './tree.js';
@@ -29,24 +29,22 @@ export function drawContent(box, group, { canEdit, live, again }) {
     const kind = kindOf(group), before = contentOf(group), isPackage = group.kind === 'package';
     let parts = before;
     box.innerHTML = `<div data-form class="grp-form"><div class="grp-fields"><label>Név<input class="form-control" data-name maxlength="60" value="${esc(group.name)}"></label>
-            ${isPackage ? `<div class="grp-sale"><label>Ár (Ft)<input class="form-control" type="number" min="0" max="1000000" inputmode="numeric" data-price value="${group.price || 0}"></label>
-            <label>Időtartam<select class="form-select" data-weeks ${group.is_default || group.for_teachers ? 'disabled' : ''}><option value="">nem jár le</option>${WEEKS.map(([n, name]) => `<option value="${n}" ${group.weeks === n ? 'selected' : ''}>${name}</option>`).join('')}</select></label></div>
+            ${isPackage ? `${isTimed(group) ? `<div class="grp-prices" role="group" aria-label="Ár időtartamonként">${WEEKS.map(([n, name]) => `<label>${name}<span><input class="form-control" type="number" min="0" max="1000000" inputmode="numeric" data-price="${n}" value="${priceOf(group, n)}"> Ft</span></label>`).join('')}</div>` : ''}
             <div class="grp-wide">${group.for_teachers ? '<p class="grp-hint">A tanárok csomagja: az kapja meg, akit az admin tanárrá tesz. Külön nem adható, és nem jár le.</p>' : `<label class="grp-check"><input type="checkbox" class="form-check-input" data-default ${group.is_default ? 'checked disabled title="Ha másik csomag legyen az alapcsomag, azt annál jelöld be"' : ''}><span>Alapcsomag<small>Aki regisztrál, ezt kapja, és ide kerül vissza, akinek lejár a csomagja. Nem jár le.${group.is_default ? ' Mindig kell egy: ha másik legyen az, azt annál jelöld be.' : ' A mostani alapcsomag helyére lép.'}</small></span></label>`}</div>` : ''}</div>
         <div data-tree></div></div>`;
     const form = box.querySelector('[data-form]');
     const tree = checkTree(form.querySelector('[data-tree]'), { id: group.kind, kids: kind.kids(), search: kind.search, isOn: (key) => kind.has(parts, key), onToggle: (key, on) => { parts = kind.set(parts, key, on); live(parts); } });
-    // az alapcsomag es a tanarok csomagja nem jar le
-    const weeks = form.querySelector('[data-weeks]');
-    form.addEventListener('change', (e) => { if (e.target.matches('[data-default]')) { weeks.disabled = e.target.checked; if (weeks.disabled) weeks.value = ''; } });
+    // az alapcsomag nem jar le, ezert ara sincs
+    const prices = [...form.querySelectorAll('[data-price]')];
+    form.querySelector('[data-default]')?.addEventListener('change', (e) => prices.forEach(i => { i.disabled = e.target.checked; }));
     if (!canEdit) { form.querySelectorAll('input:not([data-free]), select').forEach(i => { i.disabled = true; }); return null; }
     const gate = modifyGate(form, { resource: 'group:' + group.id, label: 'Csoportok › ' + group.name, onCancel: again, onSave: async () => {
         const name = form.querySelector('[data-name]').value.trim(), is_default = !!form.querySelector('[data-default]')?.checked;
-        const price = Math.round(Number(form.querySelector('[data-price]')?.value || 0));
         if (!name) throw new Error('Adj nevet a csoportnak.');
-        if (!(price >= 0 && price <= 1e6)) throw new Error('Az ár 0 és 1 000 000 Ft között lehet.');
+        if (prices.some(i => !(i.value >= 0 && i.value <= 1e6))) throw new Error('Az ár 0 és 1 000 000 Ft között lehet.');
         const lost = isPackage && group.members ? partTree().kids.flatMap(leavesOf).filter(k => hasPart(before, k) && !hasPart(parts, k)).length : 0;
         if (lost && !await confirmAction({ title: `Ez ${group.members.toLocaleString('hu-HU')} felhasználót érint`, button: 'Mentem', text: `Most ${lost} részt veszel ki ebből a csomagból. Akinél nincs benne másik csomagjában, annál a mentés után zárolva lesz; a haladása megmarad. Ha a mostaniaknak meghagynád, inkább készíts új csomagot az újaknak, és azt jelöld be alapcsomagnak.` })) throw new Error('Nem mentettem el.');
-        await store.groupSave({ id: group.id, kind: group.kind, name, parts, ai: group.ai || {}, is_default, price, weeks: Number(weeks?.value) || null });
+        await store.groupSave({ id: group.id, kind: group.kind, name, parts, ai: group.ai || {}, is_default, prices: prices.length ? Object.fromEntries(prices.map(i => [i.dataset.price, Math.round(Number(i.value))])) : undefined });
         toast('Elmentve.');
         again();
     } });
@@ -60,7 +58,7 @@ export function drawPackageLimits(box, group, { canEdit, again }) {
     const form = box.querySelector('[data-form]');
     if (!canEdit) { form.querySelectorAll('input').forEach(i => { i.disabled = true; }); return; }
     modifyGate(form, { resource: 'group:' + group.id, label: 'Csoportok › AI-keret: ' + group.name, onCancel: again, onSave: async () => {
-        await store.groupSave({ id: group.id, kind: group.kind, name: group.name, parts: contentOf(group), ai: readLimits(form), is_default: group.is_default, price: group.price || 0, weeks: group.weeks || null });
+        await store.groupSave({ id: group.id, kind: group.kind, name: group.name, parts: contentOf(group), ai: readLimits(form), is_default: group.is_default });
         toast('AI-keret elmentve.');
         again();
     } });
