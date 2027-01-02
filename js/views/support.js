@@ -45,7 +45,7 @@ async function drawSupport(main) {
     setAiContext('Beérkezett kérések');
     const user = store.currentUser(), admin = user.role === 'admin';
     const state = await store.supportState();
-    if (!state?.staff && !admin) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ehhez az oldalhoz nincs jogosultságod.</div></div>'; return; }
+    if (!state?.staff && !store.hasRight('support')) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ehhez az oldalhoz nincs jogosultságod.</div></div>'; return; }
     const [list, agents, kb] = await Promise.all([store.supportList(onlyOpen), state && admin ? store.supportCall('support_agents_list') : null, state ? store.supportCall('support_kb_list') : []]);
     const again = () => drawSupport(main);
     const run = async (btn, work, done) => { btn.disabled = true; try { await work(); if (done) toast(done, 3000); await again(); } catch (e) { toast(e.message, 5000); btn.disabled = false; } };

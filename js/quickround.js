@@ -14,6 +14,7 @@ import { placementStart } from './placement.js';
 import { isDue } from './srs.js';
 import { DueWords, SrsOf, Blank } from './views/vocab.js';
 import { readJson, shuffle, writeJson } from './util.js';
+import { mySteps } from './mypackages.js';
 
 // mennyi fer bele: fresh = uj szo, due = ismetles, parts = nyelvtani falat, tasks = uj feladat falatonkent
 // a #/quick/3 a mai szavak (views/dailywords.js), az nem innen jon
@@ -53,7 +54,7 @@ function NextPart(user, course, seen) {
     const step = own && lessonOf(own.id) ? own : nextCourseStep(user.level, done);
     if (step) return { step, no: seen[step.id] || 0, of: partsOf(step.id).length };
     // mindent latott mar: barmelyik lecke johet ujra
-    const any = shuffle(STEPS)[0], of = partsOf(any.id).length;
+    const any = shuffle(mySteps().length ? mySteps() : STEPS.slice(0, 1))[0], of = partsOf(any.id).length;
     return { step: any, no: Math.floor(Math.random() * of), of };
 }
 

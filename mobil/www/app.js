@@ -13,6 +13,8 @@ import { initBack } from '../../js/back.js';
 import { idleAtStart, initIdle } from '../../js/idle.js';
 import { initBan } from '../../js/ban.js';
 import { featureOn, featureOfPath } from '../../js/features.js';
+import { featureInPlans, featureKey } from '../../js/packages.js';
+import { lockedHtml } from '../../js/mypackages.js';
 import { reminderSync } from '../../js/reminder.js';
 // ezek a részek maguk jelentkeznek be a napi tervhez, ezért az elején kellenek
 import '../../js/views/listening.js';
@@ -109,8 +111,12 @@ async function Route() {
     window.LonAndroid?.alja(p === '/method' || p === '/runner' || (p === '/' && !u));     // a telefon alsó sávja a képernyő aljához igazodik
     const feat = u && featureOfPath(p);
     if (!r) return uzen('Nincs ilyen képernyő.');
-    if (feat && !featureOn(feat.id, u, app, mine)) return uzen(`Ez a rész (${esc(feat.label)}) most nincs bekapcsolva neked.`);
-    if (r.roles && !r.roles.includes(u.role)) return uzen('Ehhez nincs jogosultságod.');
+    if (feat && !featureOn(feat.id, u, app, mine)) {
+        if (featureInPlans(feat.id, u, app, mine)) return uzen(`Ez a rész (${esc(feat.label)}) most nincs bekapcsolva neked.`);
+        main.innerHTML = `<div class="lp-page">${lockedHtml(featureKey(feat.id))}</div>`;
+        return;
+    }
+    if ((r.roles && !r.roles.includes(u.role)) || (r.right && !r.right.some(store.hasRight))) return uzen('Ehhez nincs jogosultságod.');
     const hova = main;
     const lassu = setTimeout(() => { if (!hova.childElementCount) hova.innerHTML = `<div class="varunk" role="status">${ic('fa-spinner fa-spin')} Egy pillanat…</div>`; }, 250);
     try {

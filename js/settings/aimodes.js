@@ -1,4 +1,4 @@
-// Admin > Beallitasok: az AI-funkciok listaja, alapertelmezett keretei es becsult ara.
+// Admin: az AI-funkciok listaja, alapertelmezett keretei es becsult ara.
 
 // alapertelmezett AI-korlatok (ugyanaz, mint a supabase/ai-koltseg.sql kezdo beallitasa); -1 = korlatlan
 export const AI_DEFAULTS = {
@@ -35,7 +35,6 @@ export const AI_MODES = [
     ['ask_teacher', 'Kérdés a tanártól magyarázat közben (csak az új kérdés)', [1500, 450]],
     ['teacher_voice', 'A tanár hangja: egy új válasz felolvasása (kb. 25 mp)', [200, 750]],      // a hang dragabb tokenje szoveges tokenre atszamolva
 ];
-export const ROLES = [['student', 'Diák'], ['teacher', 'Tanár'], ['admin', 'Admin']];
 const AUTO_NAMES = { mock_exam: 'Próbavizsga (egy rész)', gen_grammar: 'Nyelvtani feladatsor', gen_words: 'Új szavak', error: 'Sikertelen próbálkozás' };
 export const ModeName = (k) => k.startsWith('auto_') ? 'Automatikus: ' + (AUTO_NAMES[k.slice(5)] || (AI_MODES.find(m => m[0] === k.slice(5)) || [k, k.slice(5)])[1]) : (AI_MODES.find(m => m[0] === k) || [k, k === 'support' ? 'Ügyfélszolgálat: válasz a kérésekre' : k])[1];
 

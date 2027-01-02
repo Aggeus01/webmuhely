@@ -6,8 +6,8 @@
 import * as store from './store.js';
 import { LEVELS } from './data/content.js';
 import { EXAMS, PRACTICE } from './data/exams.js';
-import { STEPS } from './data/course.js';
 import { jobById } from './data/vocab/path/jobs.js';
+import { mySteps } from './mypackages.js';
 
 const DAY = 86400000;
 export const DayNumber = () => Math.floor(new Date(store.localDay() + 'T12:00:00').getTime() / DAY);
@@ -69,7 +69,7 @@ export function testPending(goal, progress) {
 // a tanfolyam kovetkezo lepese: eloszor a sajat szint, utana az alatta maradt hianyok, vegul a kovetkezo szint
 export function nextCourseStep(level, course) {
     const li = LEVELS.indexOf(level);
-    const open = STEPS.filter(s => (course[s.id] || 0) < 100);
+    const open = mySteps().filter(s => (course[s.id] || 0) < 100);
     const at = (i) => open.find(s => LEVELS.indexOf(s.level) === i);
     for (let i = li; i >= 0; i--) if (at(i)) return at(i);
     for (let i = li + 1; i < LEVELS.length; i++) if (at(i)) return at(i);

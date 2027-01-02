@@ -17,6 +17,7 @@ import { examResults, levelHistory, changeText, DateHu } from '../levelhistory.j
 import { methodOfferHtml, methodOfferStart } from '../methodoffer.js';
 import { soloHomeHtml } from './solo.js';
 import { forgetScreen, recentScreens } from '../resume.js';
+import { PHONE_HELP, normalPhone } from '../phone.js';
 
 // belepes elott csak a bemutatkozas latszik: a Londinium plakat, rajta a modszer bemutatoja (#/method)
 const POINTS = [
@@ -203,6 +204,8 @@ export async function viewLogin(main) {
             <div class="mb-2"><label class="form-label">Jelszó</label><input class="form-control" name="password" type="password" required minlength="8" autocomplete="current-password">
                 <div class="form-text d-none up-only">Legalább 8 karakter.</div></div>
             <div class="mb-3 d-none up-only"><label class="form-label">Jelszó még egyszer</label><input class="form-control" name="password2" type="password" autocomplete="new-password"></div>
+            <div class="mb-3 d-none up-only"><label class="form-label" for="lp_auth_phone">Telefonszám <span class="text-muted">(nem kötelező)</span></label><input class="form-control" id="lp_auth_phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="06 30 123 4567">
+                <div class="form-text">Csak az oldal kezelői látják, ha fel kell hívniuk. Más nem.</div></div>
             <button class="btn btn-lp w-100" type="submit" id="lp_auth_btn">Belépés</button>
             <div class="small mt-2" id="lp_auth_msg"></div>
             <button class="btn btn-link btn-sm p-0 mt-2" type="button" id="lp_forgot">Elfelejtettem a jelszavam</button>
@@ -252,7 +255,9 @@ export async function viewLogin(main) {
                 if (name.length < 3) { Err('Add meg a teljes neved.'); return; }
                 if (pw.length < 8) { Err('A jelszó legalább 8 karakter legyen.'); return; }
                 if (pw !== f.password2.value) { Err('A két jelszó nem egyezik.'); return; }
-                const r = await store.signUp(email, pw, name);
+                const phone = normalPhone(f.phone.value);
+                if (phone === null) { Err(PHONE_HELP); return; }
+                const r = await store.signUp(email, pw, name, phone);
                 if (r.needsConfirm) {
                     f.querySelectorAll('input').forEach(i => { i.value = ''; });
                     Ok(`<div class="alert alert-success mb-0"><b>Már csak egy lépés!</b> Küldtünk egy levelet ide: <b>${esc(email)}</b>. Kattints a benne lévő <b>megerősítő linkre</b>, és utána be tudsz lépni.

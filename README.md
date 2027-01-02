@@ -72,6 +72,7 @@ js/views/                képernyők: egy fájl = egy menüpont vagy oldal (#/ut
 js/data/                 tananyag: könyvek, szavak, leckék, vizsgák; itt nincs működés, csak tartalom
 js/store/                mentés, betöltés, belépés témánként; tartalomjegyzéke a js/store.js
 js/settings/             az admin Beállítások oldalának dobozai
+js/groups/               az admin Csoportok oldalának részei: szerepkörök, csomagok, jogkörök, tagok
 js/editor/               a tanári tartalomszerkesztő űrlapjai és mentése
 js/listening/            a hallásfeladat válaszellenőrzése és a diktálás
 js/escape/               a Szabadulószoba 30 szobája; a lista: rooms.js, a rejtvényfajták: puzzles.js, a rajzok: props.js
@@ -241,7 +242,7 @@ Egyszeri beállítás: SQL Editor → futtasd le a `supabase/naplo.sql`, majd a 
 
 ## Felhasználók kezelése, kitiltás, törlés
 
-Az Admin fülekből áll (`js/views/adminshell.js`): Felhasználók, Beérkezett kérések, Beállítások, Tevékenységnapló, Közös feladatbank. A felhasználókat a szerver keresi, szűri és lapozza (`admin_users`, 25-ösével), mert az oldal soha nem töltheti be az összes felhasználót. Új űrlapon, ahol felhasználót kell választani, a `js/userpicker.js` keresőjét használd.
+Az Admin fülekből áll (`js/views/adminshell.js`): Felhasználók, Csoportok, Beérkezett kérések, Beállítások, Tevékenységnapló, Közös feladatbank. A felhasználókat a szerver keresi, szűri és lapozza (`admin_users`, 25-ösével), mert az oldal soha nem töltheti be az összes felhasználót. Új űrlapon, ahol felhasználót kell választani, a `js/userpicker.js` keresőjét használd.
 
 - **Kitiltás** 1, 3, 5, 10 napra, 1 hónapra vagy visszavonásig. A szerver nem engedi belépni, a meglévő belépéseit törli; a nyitva lévő oldal legfeljebb két perc múlva kiírja, meddig tart. Amíg a tiltás él, ugyanabból a böngészőből vagy appból új fiókot sem nyithat. Ezt a készülék jegyzi meg (`lp_ban`), a szerver nem tárol készülék-azonosítót.
 - **Törlés**: végleges, minden adattal együtt. Az admin saját magát nem tilthatja ki és nem törölheti.
@@ -309,9 +310,18 @@ Az oldal nem ír ki technikai teendőt, csak egy hibakódot. Jelentésük a fejl
 | AI-4 | A `GEMINI_API_KEY` titok hiányzik vagy hibás. |
 | DB-*név* | A `supabase/<név>.sql` fájlt le kell futtatni az SQL Editorban. |
 
-## Előfizetési csomagok
+## Csoportok: szerepkörök, előfizetési csomagok, jogkörök
 
-Admin → Beállítások → *Előfizetési csomagok*. A csomagok menüpontokat kapcsolnak ki és AI-kereteket adnak. Felhasználónként hozzárendelhetők, akinek nincs, az az alapértelmezett csomagban van. Előtte futtasd le a `supabase/csomagok.sql` fájlt. Fizetés még nincs.
+Admin → Csoportok (`#/groups`), kétoldalas fa: balra a csoportok, jobbra a kiválasztott csoport tartalma, tagjai és AI-kerete.
+
+- **Szerepkör** (diák, tanár, admin): melyik menüpont látszik neki, és mennyi a napi AI-kerete. Az `app_settings` táblában van (`modules`, `ai.roles`).
+- **Csomag**: mit tanulhat a diák, akár igeidőnként. A tananyag fáját és a szabályokat a `js/packages.js` adja; új funkció vagy lecke magától bekerül a fába. Egy diáknak több csomagja lehet, ezek összeadódnak. A „minden diáknak jár” csomagot mindenki megkapja. A tanárra és az adminra a csomagok nem vonatkoznak.
+- **Jogkör**: mit kezelhet valaki az Adminban (`js/rights.js`). A szerver is ellenőrzi (`has_right`). Jogkört csak admin szerkeszthet és adhat.
+- **Egyéni eltérés**: a felhasználó adatlapján, csak nála írja felül a fentieket.
+
+Sorrend, ha többféle beállítás is érvényes: egyéni eltérés, csomag, szerepkör. Az AI-keretnél több csomag közül a legnagyobb számít. Fizetés még nincs, a csomagot az admin adja.
+
+Egyszeri beállítás, SQL Editor: `supabase/csoportok.sql` (a `felhasznalok.sql`, `oldalnaplo.sql`, `ugyfelszolgalat.sql` után), utána az `ai` függvény újratelepítése. A régi csomagokat és hozzárendeléseket átveszi. Enélkül a Csoportok fül a DB-csoportok hibakódot írja ki.
 
 ## Folytatás másik készüléken
 

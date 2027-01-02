@@ -19,12 +19,15 @@ import { STEPS, COURSE_LEVELS, stepById, TEST_N, TEST_PASS, REVIEW_N, MIN_ACC, R
 import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import { shuffle } from '../util.js';
 import { makeFresh } from '../freshtasks.js';
+import { lockedNotice, mySteps, myTopic, topicLocked } from '../mypackages.js';
+import { topicKey } from '../packages.js';
 import { loadProgress, mergeFromServer, reviewDue, pctOf, isOpen, levelRank, stepState, stagesOf, ruleParts, stageDone, saveProgress, accuracy, addPoint, addAnswer, syncStep, today, addDays } from '../courseprogress.js';
 
 const boardOn = (user) => { const { app, mine } = store.settingsNow(); return featureOn('gramsum', user, app, mine); };
 
 // ---------- a gyakorlok listaja ----------
 export async function viewCourse(main, stepId) {
+    if (stepId && topicLocked(main, stepId, '#/course')) return;
     if (/^eq/.test(stepId || '')) return viewEq(main, stepId);
     if (stepId) return viewStep(main, stepId);
     setAiContext('Nyelvtan tanfolyam: szintenként sorba rendezett nyelvtani lépések, végtelen gyakorlással', '', 'Nyelvtani gyakorlók');
@@ -33,30 +36,31 @@ export async function viewCourse(main, stepId) {
     await mergeFromServer(st);
     let level = ''; // a megnyitott szint fule
     const Draw = () => {
-        const due = STEPS.filter(s => reviewDue(st.steps[s.id]));
-        const next = STEPS.find(s => pctOf(st, s) < 100 && !reviewDue(st.steps[s.id]) && isOpen(st, s, user));
+        const due = mySteps().filter(s => reviewDue(st.steps[s.id]));
+        const next = mySteps().find(s => pctOf(st, s) < 100 && !reviewDue(st.steps[s.id]) && isOpen(st, s, user));
         level = level || next?.level || (COURSE_LEVELS.includes(user?.level) ? user.level : 'A1');
         const need = STEPS.filter(s => levelRank(s.level) <= levelRank(level));
         const needPct = Math.round(need.reduce((a, s) => a + pctOf(st, s), 0) / need.length);
         const steps = STEPS.map(s => {
             const pct = pctOf(st, s), open = isOpen(st, s, user);
-            const state = reviewDue(st.steps[s.id]) ? 'due' : pct >= 100 ? 'done' : s === next ? 'now' : !open ? 'lock' : pct > 0 ? 'part' : 'open';
+            const state = !myTopic(s.id) ? 'shut' : reviewDue(st.steps[s.id]) ? 'due' : pct >= 100 ? 'done' : s === next ? 'now' : !open ? 'lock' : pct > 0 ? 'part' : 'open';
             return { id: s.id, title: s.title, level: s.level, pct, state };
         });
         const go = pctOf(st, next || STEPS[0]) || st.steps[next?.id]?.ls ? 'Folytatom' : 'Kezdjük';
-        const ICON = { done: 'fa-check', due: 'fa-rotate', lock: 'fa-lock', now: 'fa-play' };
-        const WORD = { done: 'Kész', due: 'Ismétlés', lock: 'Zárva', now: 'Itt tartasz', open: '', part: '' };
+        const ICON = { done: 'fa-check', due: 'fa-rotate', lock: 'fa-lock', shut: 'fa-lock', now: 'fa-play' };
+        const WORD = { done: 'Kész', due: 'Ismétlés', lock: 'Zárva', shut: 'Nincs a csomagodban', now: 'Itt tartasz', open: '', part: '' };
         main.innerHTML = `<div class="lp-page lp-gr co">
             <h1>Nyelvtani gyakorlók</h1>
             ${due.length ? `<div class="lp-gr-due"><i class="fa-solid fa-rotate me-2"></i><b>Ismétlés esedékes:</b> ${due.map(s => `<a href="#/course/${s.id}">${esc(s.title)}</a>`).join(', ')}</div>` : ''}
             <div class="co-top"><p class="lp-gr-p">Feladatok és tesztek, sorban.${boardOn(user) ? ' Ha valami még nem világos, a <a href="#/summary">Nyelvtan röviden</a> nagy tábláján elmagyarázza a tanár.' : ''}</p>${next ? `<a class="btn btn-ink" href="#/course/${next.id}">${go}: ${esc(next.title)}</a>` : ''}</div>
             <div class="gs-tabs co-tabs" role="tablist" aria-label="Szintek">${COURSE_LEVELS.map(l => { const ls = steps.filter(s => s.level === l); return `<button type="button" role="tab" data-level="${l}" aria-selected="${l === level}">${l}<small>${ls.filter(s => s.pct >= 100 || s.state === 'due').length} / ${ls.length} kész</small></button>`; }).join('')}</div>
-            <ul class="co-list">${steps.filter(s => s.level === level).map(s => `<li class="${s.state}">${s.state === 'lock' ? '<button type="button" data-lock="1">' : `<a href="#/course/${s.id}">`}<span class="t">${esc(s.title)}</span><span class="s">${ICON[s.state] ? `<i class="fa-solid ${ICON[s.state]}" aria-hidden="true"></i>` : ''} ${WORD[s.state]}${s.pct && s.pct < 90 ? ` ${s.pct}%` : ''}</span>${s.state === 'lock' ? '</button>' : '</a>'}</li>`).join('')}</ul>
+            <ul class="co-list">${steps.filter(s => s.level === level).map(s => `<li class="${s.state}">${s.state === 'lock' ? '<button type="button" data-lock="1">' : s.state === 'shut' ? `<button type="button" data-shut="${s.id}">` : `<a href="#/course/${s.id}">`}<span class="t">${esc(s.title)}</span><span class="s">${ICON[s.state] ? `<i class="fa-solid ${ICON[s.state]}" aria-hidden="true"></i>` : ''} ${WORD[s.state]}${s.pct && s.pct < 90 ? ` ${s.pct}%` : ''}</span>${['lock', 'shut'].includes(s.state) ? '</button>' : '</a>'}</li>`).join('')}</ul>
             <p class="co-pct"><b>${needPct}%</b> megvan abból, ami ${level[0] === 'A' ? 'az' : 'a'} ${level} szinthez kell.</p>
             <p class="lp-gr-p">Csak gyakorolnál valamit, sorrend nélkül? <a href="#/gram">Szabad gyakorlás bármelyik igeidőből</a>.</p>
             <div id="lp_learn_bank"></div>
         </div>`;
         main.querySelectorAll('[data-lock]').forEach(b => b.addEventListener('click', () => toast('Ez még zárva van. Előbb fejezd be az előző leckét, vagy írd meg ott a „Már tudom” tesztet.', 4000)));
+        main.querySelectorAll('[data-shut]').forEach(b => b.addEventListener('click', () => lockedNotice(topicKey(b.dataset.shut))));
         main.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => { level = b.dataset.level; Draw(); Bank(); main.querySelector(`[data-level="${level}"]`).focus({ preventScroll: true }); }));
     };
     // a tanarok altal irt nyelvtani feladatsorok (kozos bank)
@@ -77,8 +81,8 @@ async function viewStep(main, id) {
     const s = stepState(st, id);
     const stages = stagesOf(step);
     const idx = STEPS.indexOf(step);
-    const nextStep = STEPS[idx + 1];
-    const earlier = STEPS.slice(0, idx).filter(x => x.topics && x.id !== 'all').flatMap(x => x.topics);
+    const nextStep = STEPS.slice(idx + 1).find(x => myTopic(x.id));
+    const earlier = STEPS.slice(0, idx).filter(x => x.topics && x.id !== 'all' && myTopic(x.id)).flatMap(x => x.topics);
     setAiContext(`Nyelvtan tanfolyam: ${step.title} (${step.en}, ${step.level})`, (m?.html || '').replace(/<[^>]+>/g, ' ').slice(0, 4000));
 
     const chunks = ruleParts(m?.html);

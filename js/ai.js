@@ -30,7 +30,7 @@ const Plain = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u0
 
 function SiteMap() {
     const u = store.currentUser() || {};
-    const pages = [...PAGES, ...(u.role === 'teacher' || u.role === 'admin' ? [['#/teacher', 'Tanári felület: diákjaim', '']] : []), ...(u.role === 'admin' ? [['#/admin', 'Admin: felhasználók, szerepek', ''], ['#/settings', 'Beállítások: ki mit lát, AI-keretek, AI-költség', '']] : [])];
+    const pages = [...PAGES, ...(u.role === 'teacher' || u.role === 'admin' ? [['#/teacher', 'Tanári felület: diákjaim', '']] : []), ...(u.role === 'admin' ? [['#/admin', 'Admin: felhasználók, szerepek', ''], ['#/groups', 'Csoportok: ki mit lát, előfizetési csomagok, jogkörök, AI-keretek', ''], ['#/settings', 'Beállítások: AI-költség, automatikus kiléptetés', '']] : [])];
     const { app, mine } = store.settingsNow();
     const shown = pages.filter(p => { const f = featureOfPath(p[0].slice(1)); return !f || featureOn(f.id, u, app, mine); });
     pages.length = 0; pages.push(...shown);

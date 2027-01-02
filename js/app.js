@@ -24,6 +24,10 @@ import { reminderSync, reminderSignOut } from './reminder.js';
 import { viewExams, viewExam, hydrateExamKeys } from './views/exam.js';
 import { viewTeacher, viewStudent } from './views/teacher.js';
 import { viewAdmin } from './views/admin.js';
+import { viewGroups } from './views/groups.js';
+import { adminTabs } from './views/adminshell.js';
+import { lockedHtml } from './mypackages.js';
+import { featureInPlans, featureKey } from './packages.js';
 import { viewSupport } from './views/support.js';
 import { viewTeacherQuestions } from './views/teacherquestions.js';
 import { viewVerbs } from './views/verbs.js';
@@ -147,11 +151,12 @@ const ROUTES = [
     { re: /^\/ai-jobs$/, view: viewAiJobs },
     { re: /^\/teacher$/, view: viewTeacher, roles: ['teacher', 'admin'] },
     { re: /^\/teacher\/([\w-]+)$/, view: viewStudent, roles: ['teacher', 'admin'] },
-    { re: /^\/admin$/, view: viewAdmin, roles: ['admin'] },
+    { re: /^\/admin$/, view: viewAdmin, right: ['users.view'] },
+    { re: /^\/groups(?:\/([\w-]+))?$/, view: viewGroups, right: ['groups.give', 'groups.edit'] },
     { re: /^\/support$/, view: viewSupport },
     { re: /^\/questions$/, view: viewTeacherQuestions, roles: ['admin'] },
     { re: /^\/settings$/, view: viewSettings, roles: ['admin'] },
-    { re: /^\/log$/, view: viewLog, roles: ['admin'] },
+    { re: /^\/log$/, view: viewLog, right: ['log'] },
 ];
 
 
@@ -186,14 +191,10 @@ async function DrawNav() {
         // a modszer bemutatoja sajat helyet kap a temak elott, hogy senki ne menjen el mellette
         const test = featureOn('placement', user, app, mine) ? link('#/placement', 'Szintfelmérő') : '';
         html += link('#/method', 'A módszer') + test + groups.map(dd).join('');
-        if (user.role === 'admin') html += `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle ${/^\/(admin|settings|log|support|questions)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
+        if (store.isStaff()) html += `<li class="nav-item dropdown lp-small"><a class="nav-link dropdown-toggle ${/^\/(admin|groups|settings|log|support|questions)/.test(hash) ? 'active' : ''}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
             <div class="dropdown-menu"><ul class="list-unstyled mb-0">
-              <li><a class="dropdown-item ${hash === '/admin' ? 'active' : ''}" href="#/admin">Felhasználók</a></li>
-              <li><a class="dropdown-item ${hash === '/questions' ? 'active' : ''}" href="#/questions">Kérdések a tanárnak</a></li>
-              ${inbox}
-              <li><a class="dropdown-item ${hash === '/settings' ? 'active' : ''}" href="#/settings">Beállítások, csomagok, AI-keret</a></li>
-              <li><a class="dropdown-item ${hash === '/log' ? 'active' : ''}" href="#/log">Tevékenységnapló</a></li>
-              <li><a class="dropdown-item ${hash === '/ai-jobs' ? 'active' : ''}" href="#/ai-jobs">AI-kérések (mindenkié)</a></li>
+              ${adminTabs().map(t => t.id === 'support' ? inbox : `<li><a class="dropdown-item ${isActive(t.href) ? 'active' : ''}" href="${t.href}">${t.name}</a></li>`).join('')}
+              ${user.role === 'admin' ? `<li><a class="dropdown-item ${hash === '/ai-jobs' ? 'active' : ''}" href="#/ai-jobs">AI-kérések (mindenkié)</a></li>` : ''}
             </ul></div></li>`;
     } else {
         // belepes elott csak a bemutato, a szintfelmero, a kapcsolat es a belepes latszik
@@ -207,7 +208,7 @@ async function DrawNav() {
                <li><a class="dropdown-item" href="#/profile">Beállítások (szint: ${esc(user.level)})</a></li>
                <li><a class="dropdown-item" href="#/report">Heti jelentés</a></li>
                <li><a class="dropdown-item" href="#/ai-jobs">AI-kéréseim (mi hol tart)</a></li>
-               ${user.role === 'admin' ? '' : inbox}
+               ${store.isStaff() ? '' : inbox}
                <li><a class="dropdown-item" href="#" id="lp_logout">Kilépés</a></li>
              </ul></li>`
         : `<li class="nav-item"><a class="nav-link" href="#/contact">Kapcsolat</a></li><li class="nav-item"><a class="nav-link lp-enter" href="#/login">Belépés</a></li>`;
@@ -252,8 +253,8 @@ export async function Route() {
     if (!r.open && away && r.view !== viewTravel) { location.hash = '#/travel'; return; }
     if (!r.open && !user && !away) { location.hash = '#/login'; return; }
     const feat = user && featureOfPath(path.split('?')[0]);
-    if (feat && !featureOn(feat.id, user, app, mine)) { main.innerHTML = `<div class="lp-page"><div class="lp-box">Ez a rész (${esc(feat.label)}) most nincs bekapcsolva neked. <a href="#/">Vissza a kezdőlapra</a></div></div>`; return; }
-    if (r.roles && !r.roles.includes(user.role)) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ehhez az oldalhoz nincs jogosultságod.</div></div>'; return; }
+    if (feat && !featureOn(feat.id, user, app, mine)) { main.innerHTML = `<div class="lp-page">${!featureInPlans(feat.id, user, app, mine) ? lockedHtml(featureKey(feat.id)) : `<div class="lp-box">Ez a rész (${esc(feat.label)}) most nincs bekapcsolva neked. <a href="#/">Vissza a kezdőlapra</a></div>`}</div>`; return; }
+    if ((r.roles && !r.roles.includes(user.role)) || (r.right && !r.right.some(store.hasRight))) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Ehhez az oldalhoz nincs jogosultságod.</div></div>'; return; }
     // az ejszakankent keszult probavizsgak listaja: ahol vizsga latszik, megvarjuk, mashol a hatterben jon
     const exams = user && syncAiExams();
     if (exams && /^\/(exam|sim|predict|homework|errors)/.test(path)) await exams;

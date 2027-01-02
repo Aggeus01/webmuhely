@@ -14,6 +14,8 @@ import { phoneticHu } from '../phonetic.js';
 import { makeSentence } from '../data/sentgen.js';
 import { makeExercises, TOPIC_NAME } from '../data/gramgen.js';
 import { featureOn, menuModel } from '../features.js';
+import { STEPS } from '../data/course.js';
+import { myTopic, topicLocked } from '../mypackages.js';
 
 const canUse = (feature, user) => { const { app, mine } = store.settingsNow(); return featureOn(feature, user, app, mine); };
 
@@ -79,6 +81,8 @@ export async function viewModule(main, id) {
     // a kozos bank feladatai (ai-<uuid>): ha meg nincs betoltve, lekerjuk
     if (!m && /^ai-/.test(id)) { try { const it = await store.contentGet(id.slice(3)); if (it) m = moduleFromItem(it); } catch (e) { /* */ } }
     if (!m) { main.innerHTML = '<div class="lp-page"><div class="lp-box">Nincs ilyen modul.</div></div>'; return; }
+    const steps = STEPS.filter(s => s.lesson === m.id);     // ha egy nyelvtani tema leckeje, a tema csomagja dont
+    if (steps.length && !steps.some(s => myTopic(s.id)) && topicLocked(main, steps[0].id, '#/course')) return;
     const visible = visibleModules(user, await store.assignmentsFor());
     if (!m.ai && !visible.includes(m)) { main.innerHTML = '<div class="lp-page"><div class="lp-box"><i class="fa-solid fa-lock me-2"></i>Ez a modul még nem elérhető neked. A tanárod oszthatja ki, vagy a szinted emelésével nyílik meg.</div></div>'; return; }
     const head = `<a href="${m.ai ? (m.type === "writing" ? "#/bank/letter" : m.type === "grammar" ? "#/course" : "#/bank/reading") : "#/learn/" + m.type}" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>${TYPES[m.type].name}</a>
