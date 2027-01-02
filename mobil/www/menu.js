@@ -64,14 +64,14 @@ export function szulo(path) {
     if (/^\/(kartya|vocab\/)/.test(path)) return path === '/kartya/ismetles' ? '/ismetles' : '/vocab';
     if (/^\/(book\/|konyvtar)/.test(path)) return '/books';
     if (/^\/(exam\/|vizsga\/)/.test(path)) return '/vizsga';
-    if (/^\/(profile|start|ai-jobs|admin|settings|log|contact|support|questions|forum)/.test(path)) return store.currentUser() ? '/en' : '/';
+    if (/^\/(profile|start|ai-jobs|admin|groups|settings|log|contact|support|questions|forum)/.test(path)) return store.currentUser() ? '/en' : '/';
     const jo = x => path === x.href || path.startsWith(x.href + '/');
     if (jatekok().some(jo) || path.startsWith('/cup')) return '/jatek';
     if (ESZKOZ.some(jo)) return '/vizsga';
     const t = TEMAK.find(x => x.items.some(jo) && x.items.some(y => y.href !== path || y.href !== x.href));
     return t && !t.href ? '/t/' + t.id : '/';
 }
-const EGYEB = { '/start': 'Célom', '/profile': 'Név és fiók', '/ai-jobs': 'AI-kéréseim', '/admin': 'Felhasználók', '/contact': 'Kapcsolat', '/support': 'Beérkezett kérések', '/questions': 'Kérdések a tanárnak', '/forum': 'Fórum', '/new-password': 'Új jelszó', '/konyvtar': 'Könyvtár', '/cup': 'Heti bajnokság', '/learn': 'Minden lecke' };
+const EGYEB = { '/start': 'Célom', '/profile': 'Név és fiók', '/ai-jobs': 'AI-kéréseim', '/admin': 'Felhasználók', '/groups': 'Csoportok', '/contact': 'Kapcsolat', '/support': 'Beérkezett kérések', '/questions': 'Kérdések a tanárnak', '/forum': 'Fórum', '/new-password': 'Új jelszó', '/konyvtar': 'Könyvtár', '/cup': 'Heti bajnokság', '/learn': 'Minden lecke' };
 export function neve(path) {
     if (EGYEB[path]) return EGYEB[path];
     const l = [...TEMAK.flatMap(t => t.items), ...ESZKOZ, ...jatekok()].filter(x => path === x.href || path.startsWith(x.href + '/')).sort((a, b) => b.href.length - a.href.length)[0];

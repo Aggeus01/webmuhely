@@ -19,8 +19,10 @@ import { methodLength } from '../../js/methodoffer.js';
 import { placeElsewhere, placeDone } from '../../js/sync.js';
 import { recentScreens } from '../../js/resume.js';
 import { placementStart } from '../../js/placement.js';
-import { STEPS } from '../../js/data/course.js';
 import { nextCourseStep } from '../../js/goal.js';
+import { PHONE_HELP, normalPhone } from '../../js/phone.js';
+import { adminTabs } from '../../js/views/adminshell.js';
+import { mySteps } from '../../js/mypackages.js';
 import { temak, jatekok, eszkozok, VIZSGAK, be } from './menu.js';
 import { EGYENLET, MONDATOK } from './egyenlet.js';
 import { $, $$, esc, ic, mix, fejlec, csik, sor, szintSor, varunk, kint, WEB, SZINTEK } from './kozos.js';
@@ -58,6 +60,7 @@ export function belepes(main) {
             ${uj ? '<label>Teljes név<input name="nev" autocomplete="name"></label>' : ''}
             <label>E-mail<input name="email" type="email" autocomplete="email" autocapitalize="off" value="${esc(idleNotice()?.email || '')}"></label>
             <label>Jelszó<span class="jelszo"><input name="jelszo" type="password" autocomplete="${uj ? 'new-password' : 'current-password'}"><button type="button" data-szem aria-label="Jelszó mutatása">${ic('fa-eye')}</button></span></label>
+            ${uj ? '<label>Telefonszám (nem kötelező)<input name="telefon" type="tel" autocomplete="tel" maxlength="30" placeholder="06 30 123 4567"></label>' : ''}
             <p class="uzenet" role="alert"></p><button class="gomb">${uj ? 'Regisztráció' : 'Belépés'}</button>
             <button type="button" class="gomb vil" data-valt>${uj ? 'Már van fiókom' : 'Új vagyok, regisztrálok'}</button>
             ${uj ? '' : '<button type="button" class="link" data-elf>Elfelejtettem a jelszavam</button>'}</form>`;
@@ -75,10 +78,12 @@ export function belepes(main) {
             if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return hiba('Adj meg egy érvényes e-mail címet.');
             if (uj && u.nev.value.trim().length < 3) return hiba('Add meg a teljes neved.');
             if (pw.length < (uj ? 8 : 1)) return hiba(uj ? 'A jelszó legalább 8 karakter legyen.' : 'Írd be a jelszavad.');
+            const tel = uj ? normalPhone(u.telefon.value) : '';
+            if (tel === null) return hiba(PHONE_HELP);
             b.disabled = true;
             try {
                 if (uj) {
-                    const r = await store.signUp(email, pw, u.nev.value.trim());
+                    const r = await store.signUp(email, pw, u.nev.value.trim(), tel);
                     if (r.needsConfirm) { uj = false; u.jelszo.value = ''; ujra(email, `<b>Már csak egy lépés!</b> Küldtünk egy levelet ide: <b>${esc(email)}</b>. Nyisd meg a benne lévő linket, aztán gyere vissza ide, és lépj be. Ha nem látod, nézd meg a Spam mappát is.`); return; }
                     location.replace('#/start');
                 } else { await store.signIn(email, pw); location.replace(idleBack()); }
@@ -99,15 +104,16 @@ const ALAK = { nyelvtan: 'magas', utazas: 'szeles' };
 // a tanfolyam metróvonalként: minden megálló egy lecke, az első a módszer bemutatója
 function vonal(user, pct) {
     if (!be('course')) return '';
-    const innen = placementStart(user, pct), most = STEPS.includes(innen) ? innen : nextCourseStep(user.level, pct), latta = !!localStorage.getItem('lp_method_seen'), kesz = STEPS.filter(s => pct[s.id] >= 100).length;
-    const elso = !latta && !kesz, i = most ? STEPS.indexOf(most) : STEPS.length - 1, tol = Math.max(0, i - (elso ? 0 : 3));
+    const sajatok = mySteps();      // csak a csomagjában levő leckék a megállók
+    const innen = placementStart(user, pct), most = sajatok.includes(innen) ? innen : nextCourseStep(user.level, pct), latta = !!localStorage.getItem('lp_method_seen'), kesz = sajatok.filter(s => pct[s.id] >= 100).length;
+    const elso = !latta && !kesz, i = most ? sajatok.indexOf(most) : Math.max(0, sajatok.length - 1), tol = Math.max(0, i - (elso ? 0 : 3));
     const allo = (href, nev, le, cls, jel) => `<a class="allo ${cls}" href="#${href}"><i>${jel}</i><b>${nev}</b><small>${le}</small></a>`;
-    const lista = STEPS.slice(tol, i + 7).map(s => {
+    const lista = sajatok.slice(tol, i + 7).map(s => {
         const k = pct[s.id] >= 100, m = s === most && !elso;
         return allo('/course/' + s.id, esc(s.en), k ? 'kész' : m ? (pct[s.id] ? pct[s.id] + '%' : 'itt tartasz') : s.level, k ? 'kesz' : m ? 'most' : '', k ? ic('fa-check') : m ? ic('fa-play') : '');
     });
     const eleje = tol && latta ? '' : allo('/method', 'A módszer', latta ? 'megnézted' : `${methodLength()} perc`, elso ? 'most' : latta ? 'kesz' : '', elso ? ic('fa-play') : latta ? ic('fa-check') : '');
-    return `<section class="vonalas"><h2>A te vonalad</h2><a href="#/course">${kesz} / ${STEPS.length} megálló</a><div class="metro">${eleje}${lista.join('')}<a class="allo veg" href="#/course"><i>${ic('fa-ellipsis')}</i><b>Mind</b><small>A1–C1</small></a></div></section>`;
+    return `<section class="vonalas"><h2>A te vonalad</h2><a href="#/course">${kesz} / ${sajatok.length} megálló</a><div class="metro">${eleje}${lista.join('')}<a class="allo veg" href="#/course"><i>${ic('fa-ellipsis')}</i><b>Mind</b><small>A1–C1</small></a></div></section>`;
 }
 
 // új verzió a Play Áruházban: egy koppintással frissül; elrejtve másnap szól újra
@@ -267,6 +273,7 @@ export async function vizsgaLista(main, id) {
 }
 
 // ---------- én ----------
+const TABIKON = { users: 'fa-users', groups: 'fa-sitemap', settings: 'fa-gear', log: 'fa-clock-rotate-left' };
 export async function en(main) {
     const u = store.currentUser(), napok = await store.dayList().catch(() => []), ugyf = await store.supportState().catch(() => null);
     const st = streakInfo(napok), ossz = napok.reduce((a, d) => a + d.score, 0), mx = Math.max(DAILY_GOAL, ...st.week.map(d => d.score));
@@ -282,7 +289,7 @@ export async function en(main) {
         <h2>Kapcsolat</h2><div class="beall">${s('#/contact', 'fa-bug', 'Hibabejelentés', 'hiba, kérdés, ötlet: csak te és mi látjuk')}${be('forum') ? s('#/forum', 'fa-comments', 'Fórum', 'mindenki látja, és bárki válaszolhat') : ''}</div>
         <div class="beall">
         ${ugyf?.staff || u.role === 'admin' ? s('#/support', 'fa-inbox', 'Beérkezett kérések', ugyf?.open ? `${ugyf.open} válaszra vár` : '') : ''}
-        ${u.role === 'admin' ? s('#/admin', 'fa-users', 'Felhasználók') + s('#/settings', 'fa-gear', 'Beállítások, csomagok') + s('#/log', 'fa-clock-rotate-left', 'Tevékenységnapló') : ''}
+        ${adminTabs().filter(t => TABIKON[t.id]).map(t => s(t.href, TABIKON[t.id], t.name)).join('')}
         ${s(WEB + 'adatvedelem.html', 'fa-shield-halved', 'Adatvédelem')}<button data-ki>${ic('fa-right-from-bracket')}<span>Kilépés</span></button></div>
         <p class="minta">Londinium app ${esc(window.LonAndroid?.verzio?.() || '')}</p></div>`;
     $$('[data-szint]', main).forEach(b => { b.onclick = async () => { try { await store.userUpdate(u.id, { level: b.dataset.szint }); localStorage.removeItem('lp_vocab_lv'); $$('[data-szint]', main).forEach(x => x.setAttribute('aria-pressed', x === b)); $('#szn').textContent = LEVEL_NAMES[b.dataset.szint] || ''; toast('Átállítva: ' + b.dataset.szint); } catch (e) { toast(e.message, 4000); } }; });

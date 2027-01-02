@@ -10,6 +10,8 @@ import { GRAM_TOPICS, TOPIC_NAME, makeExercises } from '../data/gramgen.js';
 import { ExercisesHtml, CheckExercises, OrderClicks, fillAnswers, watchAnswers } from './learn.js';
 import { askResume, dropPlace, keepPlace, savedPlace } from '../resume.js';
 import { readJson } from '../util.js';
+import { lockedHtml, lockedNotice, myGram } from '../mypackages.js';
+import { stepsOfGram, topicKey } from '../packages.js';
 
 const STATS_KEY = 'lp_gram_stats';
 const Stats = () => readJson(STATS_KEY) || {};
@@ -17,6 +19,7 @@ const Stats = () => readJson(STATS_KEY) || {};
 export function viewGram(main, topicArg) {
     const topic = TOPIC_NAME[topicArg] ? topicArg : null;
     if (!topic) return Picker(main);
+    if (!myGram(topic)) { main.innerHTML = `<div class="lp-page">${lockedHtml(topicKey(stepsOfGram(topic)[0]), '#/gram')}</div>`; return; }
     setAiContext(`Nyelvtan gyakorló: ${TOPIC_NAME[topic]}`);
     const help = practiceHelp(boardKeyOfTopic(topic));
     let exs = [], checked = false, wrong = [];        // wrong: amit az ellenőrzéskor elrontott
@@ -26,7 +29,7 @@ export function viewGram(main, topicArg) {
         ${backLink(/^\/gram\/./, '#/gram', 'Minden téma')}
         <div class="lp-section-title mt-2"><i class="fa-solid fa-spell-check"></i>${esc(TOPIC_NAME[topic])}</div>
         <div class="lp-box">
-            <div class="d-flex flex-wrap gap-2 mb-2">${group.items.map(i => `<a class="btn btn-sm ${i.id === topic ? 'btn-ink' : 'btn-outline-secondary'}" href="#/gram/${i.id}">${esc(i.name)}</a>`).join('')}</div>
+            <div class="d-flex flex-wrap gap-2 mb-2">${group.items.filter(i => myGram(i.id)).map(i => `<a class="btn btn-sm ${i.id === topic ? 'btn-ink' : 'btn-outline-secondary'}" href="#/gram/${i.id}">${esc(i.name)}</a>`).join('')}</div>
             ${item.hu ? `<div class="small text-muted mb-2"><i class="fa-solid fa-lightbulb me-1 text-warning"></i>${esc(item.hu)}</div>` : ''}
             <div class="small text-muted mb-3" id="lp_gram_stat"></div>
             <div id="lp_gram_ex"></div>
@@ -99,9 +102,11 @@ function Picker(main) {
         ${GRAM_TOPICS.map(g => `<h3 class="h6 mt-3 mb-2" style="font-weight:700">${esc(g.group)}</h3>
             <div class="lp-tiles">${g.items.map(i => {
                 const s = st[i.id];
+                if (!myGram(i.id)) return `<button type="button" class="lp-tile grp-shut" data-shut="${i.id}"><b><i class="fa-solid fa-lock me-2" aria-hidden="true"></i>${esc(i.name)}</b><div class="small text-muted">Nincs a csomagodban</div></button>`;
                 return `<a class="lp-tile" href="#/gram/${i.id}"><b>${esc(i.name)}</b>
                     ${i.hu ? `<div class="small text-muted">${esc(i.hu)}</div>` : ''}
                     ${s ? `<div class="small mt-1"><i class="fa-solid fa-chart-simple me-1 text-success"></i>${s.n} feladat, ${Math.round(s.ok / s.n * 100)}%</div>` : ''}</a>`;
             }).join('')}</div>`).join('')}
     </div>`;
+    main.querySelectorAll('[data-shut]').forEach(b => b.addEventListener('click', () => lockedNotice(topicKey(stepsOfGram(b.dataset.shut)[0]))));
 }

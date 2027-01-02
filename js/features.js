@@ -5,6 +5,8 @@
 //   menu: false  -> nincs a felso menuben, de a lathatosaga allithato (pl. AI segito gomb, szintfelmero)
 //   roles        -> csak ezeknek a szerepkoroknek (pl. Tanari)
 //   badge        -> a menupont mellett szamlalo ('due' = esedekes szavak, 'hw' = hazi)
+import { featureInPlans } from './packages.js';
+
 export const FEATURES = [
     { id: 'plus', label: 'Csak nálunk', short: 'Csak nálunk: minden különleges eszköz', icon: 'fa-star', href: '#/plus', paths: ['/plus'], desc: 'AI vizsgáztató, jegybecslés, párbaj és a többi' },
     { id: 'quick', label: '5 perces kör', icon: 'fa-mug-hot', href: '#/quick', paths: ['/quick'], desc: 'a mai szavaid mondatokban, a te tempódban, és egy falat nyelvtan' },
@@ -66,7 +68,7 @@ export const FEATURES = [
 // temaban sincs, az "Egyéb" ala kerul, igy nem vesz el.
 //   hub: true -> a tema a "Minden lecke egy oldalon" (#/learn) attekintojeben is megjelenik
 //   foot      -> osszefoglalo oldal linkje a lista aljan
-const MENU_GROUPS = [
+export const MENU_GROUPS = [
     { id: 'grammar', label: 'Nyelvtan', icon: 'fa-spell-check', hub: true, sections: [
         { items: ['gramsum'] },
         { name: 'Gyakorlás', items: ['course', 'gram', 'drill', 'verbs'] },
@@ -121,20 +123,12 @@ export function featureOfPath(path) {
 
 // az oldal neve, amig maga az oldal nem ad pontosabbat (setAiContext)
 const OTHER_PAGES = { '/': 'Kezdőlap', '/ma': 'Mai terv', '/method': 'A módszer bemutatója', '/start': 'Első lépések', '/profile': 'Saját beállítások', '/contact': 'Kapcsolat',
-    '/ai-jobs': 'AI-kérések', '/new-password': 'Új jelszó', '/admin': 'Admin: felhasználók', '/settings': 'Admin: beállítások', '/log': 'Admin: tevékenységnapló', '/support': 'Beérkezett kérések', '/questions': 'Admin: kérdések a tanárnak' };
+    '/ai-jobs': 'AI-kérések', '/new-password': 'Új jelszó', '/admin': 'Admin: felhasználók', '/groups': 'Admin: csoportok', '/settings': 'Admin: beállítások', '/log': 'Admin: tevékenységnapló', '/support': 'Beérkezett kérések', '/questions': 'Admin: kérdések a tanárnak' };
 export const pageLabel = (path) => OTHER_PAGES[path] || featureOfPath(path)?.label || path;
 
 // lathato-e a funkcio ennek a felhasznalonak. Az admin mindent lat (igy nem zarhatja ki magat).
 // settings: app_settings.data, mine: a sajat user_settings sor
-// Elofizetesi csomagok (Admin > Beallitasok): settings.plans = [{ id, name, modules: { funkcio: false }, ai: { mod: napi keret } }],
-// settings.default_plan = akinek nincs sajat csomagja, ez ervenyes. Fizetes meg nincs: a csomagot az admin rendeli hozza.
-function planOf(settings, mine) {
-    const plans = settings?.plans || [];
-    if (!plans.length) return null;
-    return plans.find(p => p.id === mine?.plan) || plans.find(p => p.id === settings.default_plan) || null;
-}
-
-// Sorrend: egyeni beallitas > csomag (ha abban ki van kapcsolva) > szerepkor szerinti beallitas.
+// Sorrend: egyeni beallitas > elofizetesi csomagok (js/packages.js) > szerepkor szerinti beallitas.
 export function featureOn(id, user, settings, mine) {
     if (!user) return true;
     const f = FEATURES.find(x => x.id === id);
@@ -142,7 +136,7 @@ export function featureOn(id, user, settings, mine) {
     if (user.role === 'admin') return true;
     const own = mine?.modules?.[id];
     if (typeof own === 'boolean') return own;
-    if (planOf(settings, mine)?.modules?.[id] === false) return false;
+    if (!featureInPlans(id, user, settings, mine)) return false;
     const byRole = settings?.modules?.[user.role]?.[id];
     return byRole !== false;
 }

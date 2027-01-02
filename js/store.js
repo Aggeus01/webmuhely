@@ -22,6 +22,7 @@ export * from './store/content.js';     // kozos feladatbank, probavizsgak valas
 export * from './store/games.js';       // elo parbaj, heti bajnoksag
 export * from './store/forum.js';       // forum
 export * from './store/settings.js';    // oldal-beallitasok
+export * from './store/groups.js';      // csomagok, jogkorok, telefonszam
 export * from './store/report.js';      // heti jelentes e-mailben
 export * from './store/log.js';         // tevekenysegnaplo
 export * from './store/editlock.js';    // szerkesztesi zar (Modositas gomb)

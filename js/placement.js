@@ -8,6 +8,7 @@ import { STEPS, stepById } from './data/course.js';
 import { activeGoal, suggestExam } from './goal.js';
 import { nextBasics } from './data/basics.js';
 import { readJson, writeJson } from './util.js';
+import { myTopic } from './mypackages.js';
 
 const ASKED_KEY = 'lp_placement_asked';
 const KEEP = 8;
@@ -41,7 +42,7 @@ export function placementStart(user, course) {
     const basics = last?.path === 'basics' ? nextBasics(e => Done(course, e.id)) : null;
     if (basics) return basics;
     const step = last && last.level === user.level && stepById(last.start);
-    return step && !Done(course, step.id) ? step : null;
+    return step && !Done(course, step.id) && myTopic(step.id) ? step : null;
 }
 
 // haladas a szinten: a szint nyelvtani leckei es amit a felmeres atnezesre ajanlott; to: eddig a szintig (alapbol a sajatja)

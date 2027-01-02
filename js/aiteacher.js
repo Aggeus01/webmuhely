@@ -4,12 +4,12 @@
 import * as store from './store.js';
 import { registerPlanSource } from './activity.js';
 import { MODULES, moduleById } from './modules.js';
-import { STEPS } from './data/course.js';
 import { HM_TOPICS } from './data/hunmistakes.js';
 import { oralId } from './data/oral.js';
 import { activeGoal } from './goal.js';
 import { LG_PER_LEVEL } from './data/listengen.js';
 import { readJson, writeJson } from './util.js';
+import { mySteps } from './mypackages.js';
 
 const LVS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 // szintenkent a mondatgyakorlo temai
@@ -41,7 +41,7 @@ export function aiWeek(user, progress, course) {
     const due = new Date(ws + 'T23:59:00'); due.setDate(due.getDate() + 6);
     const items = [];
     // 1. nyelvtan: a kovetkezo lepes a tanfolyamban
-    const step = STEPS.find(s => (course[s.id] || 0) < 100 && LVS.indexOf(s.level) <= li) || STEPS.find(s => (course[s.id] || 0) < 100);
+    const steps = mySteps(), step = steps.find(s => (course[s.id] || 0) < 100 && LVS.indexOf(s.level) <= li) || steps.find(s => (course[s.id] || 0) < 100);
     if (step) items.push({ kind: 'course', id: 'course:' + step.id, step: step.id, start: course[step.id] || 0, icon: 'fa-spell-check', title: 'Nyelvtan: ' + step.title, href: '#/course/' + step.id,
         why: (course[step.id] || 0) ? `Itt tartasz most (${course[step.id]}%). Jussunk el legalább ${Math.min(100, (course[step.id] || 0) + 25)}%-ig.` : 'Ez a következő lépésed a nyelvtan tanfolyamban: olvasd el részenként, aztán gyakorold.' });
     // 2. olvasas a sajat szinten, amit meg nem olvasott

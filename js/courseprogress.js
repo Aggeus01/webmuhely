@@ -5,6 +5,7 @@ import { moduleById } from './modules.js';
 import { kindsOf } from './data/gramgen.js';
 import { COURSE_LEVELS, STAGES, MIN_ACC, STEPS, stepById, REVIEW_DAYS } from './data/course.js';
 import { readJson } from './util.js';
+import { myTopic } from './mypackages.js';
 
 export const levelRank = (l) => Math.max(0, COURSE_LEVELS.indexOf(l));
 export const today = () => store.localDay();
@@ -63,7 +64,9 @@ export function isOpen(st, step, user) {
     if (own && (own.done || own.test || own.ls || own.g || Object.keys(own.st || {}).length)) return true;
     const i = STEPS.indexOf(step);
     if (i === 0) return true;
-    const prev = STEPS.slice(0, i).reverse().find(x => !x.late), p = st.steps[prev.id];
+    const prev = STEPS.slice(0, i).reverse().find(x => !x.late && myTopic(x.id));       // ami nincs a csomagjaban, az nem allithatja meg
+    if (!prev) return true;
+    const p = st.steps[prev.id];
     return !!(p && (p.done || p.test)) || levelRank(prev.level) < levelRank(user.level);
 }
 // a rovid attekintesbol (#/summary) barmelyik lecke megnyithato, es utana nyitva is marad

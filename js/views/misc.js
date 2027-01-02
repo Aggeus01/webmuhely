@@ -6,6 +6,7 @@ import { activeGoal, goalText, leftText } from '../goal.js';
 import { LEVELS, LEVEL_NAMES } from '../data/content.js';
 import { renderReminderSettings } from '../reminder.js';
 import { openAi, setAiContext } from '../ai.js';
+import { PHONE_HELP, normalPhone } from '../phone.js';
 
 export async function viewMistakes(main, userId) {
     setAiContext('Hibáim (hibafigyelő)');
@@ -40,6 +41,7 @@ export function viewProfile(main) {
         <h3><i class="fa-solid fa-sliders me-2 text-danger"></i>Beállítások</h3>
         <form id="lp_prof">
             <div class="mb-2"><label class="form-label">Név</label><input class="form-control" name="full_name" value="${esc(u.full_name || '')}"></div>
+            <div class="mb-2"><label class="form-label" for="lp_prof_tel">Telefonszám <span class="text-muted">(nem kötelező)</span></label><input class="form-control" id="lp_prof_tel" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="06 30 123 4567"></div>
             <div class="mb-2"><label class="form-label">Szintem</label><select class="form-select" name="level" ${u.role === 'student' && u.only_assigned ? 'disabled' : ''}>
                 ${LEVELS.map(l => `<option ${l === u.level ? 'selected' : ''} value="${l}">${l} – ${LEVEL_NAMES[l]}</option>`).join('')}</select></div>
             <button class="btn btn-lp">Mentés</button>
@@ -57,11 +59,16 @@ export function viewProfile(main) {
             <button class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-trash me-1"></i>Fiók végleges törlése</button>
         </form>
     </div></div>`;
+    // amig a mentett szam nem jott meg, nem irjuk felul
+    const tel = document.getElementById('lp_prof_tel');
+    let savedPhone = null;
+    store.phoneGet().then(p => { savedPhone = p; if (!tel.value) tel.value = p; }).catch(() => { tel.disabled = true; });
     document.getElementById('lp_prof').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const patch = { full_name: e.target.full_name.value.trim() };
+        const patch = { full_name: e.target.full_name.value.trim() }, phone = normalPhone(tel.value);
+        if (phone === null) { toast(PHONE_HELP, 5000); return; }
         if (!e.target.level.disabled) patch.level = e.target.level.value;
-        try { await store.userUpdate(u.id, patch); toast('Mentve.'); document.dispatchEvent(new CustomEvent('lp:glossary-changed')); }
+        try { await store.userUpdate(u.id, patch); if (savedPhone !== null && phone !== savedPhone) { await store.phoneSave(phone); savedPhone = phone; } toast('Mentve.'); document.dispatchEvent(new CustomEvent('lp:glossary-changed')); }
         catch (ex) { toast('Nem sikerült: ' + ex.message); }
     });
     document.getElementById('lp_del').addEventListener('submit', async (e) => {

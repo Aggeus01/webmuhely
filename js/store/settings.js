@@ -4,11 +4,21 @@
 import { DEMO_MODE } from '../config.js';
 import { me, DemoDb, sb, DemoSave } from './core.js';
 import { logEvent, SET_HU, logFail } from './log.js';
+import { groupsOf } from './groups.js';
 
-let settingsCache = null; // { uid, app, mine }
+const FRESH_MS = 5 * 60e3;       // a menet kozben adott vagy elvett csomag ennyi idon belul ervenybe lep
+let settingsCache = null; // { uid, at, app, mine, rights }; app.plans: az elofizetesi csomagok, mine.packages: a sajatjai, rights: a jogkorei jogai
+let refreshing = false;
 export async function loadSettings(force = false) {
     const uid = me?.id || '';
-    if (!force && settingsCache && settingsCache.uid === uid) return settingsCache;
+    if (!force && settingsCache && settingsCache.uid === uid) {
+        // a regi adat azonnal hasznalhato, a friss a hatterben jon; ha nem sikerul, marad a regi
+        if (Date.now() - settingsCache.at > FRESH_MS && !refreshing) { refreshing = true; readSettings(uid).catch(() => {}).finally(() => { refreshing = false; }); }
+        return settingsCache;
+    }
+    return readSettings(uid);
+}
+async function readSettings(uid) {
     let app = {}, mine = {};
     if (DEMO_MODE) { const db = DemoDb(); app = db.app_settings || {}; mine = (db.user_settings || {})[uid] || {}; }
     else if (uid) {
@@ -16,11 +26,19 @@ export async function loadSettings(force = false) {
             sb.from('app_settings').select('data').eq('id', 1).maybeSingle(),
             sb.from('user_settings').select('*').eq('user_id', uid).maybeSingle(),
         ]);
+        if (a.error && settingsCache?.uid === uid) return settingsCache;
         app = a.data?.data || {}; mine = m.data || {};
     }
-    settingsCache = { uid, app, mine };
-    return settingsCache;
+    const groups = uid ? await groupsOf(uid) : null;
+    if (groups) { app = { ...app, plans: groups.packages }; mine = { ...mine, packages: groups.mine }; }
+    if (uid === (me?.id || '')) settingsCache = { uid, at: Date.now(), app, mine, rights: groups?.rights || [] };     // kozben kilephetett
+    return settingsCache || { app, mine, rights: [] };
 }
+// csoport valtozott: a kovetkezo lapnal frissul, addig a mostani jogok ervenyesek
+export function forgetSettings() { if (settingsCache) settingsCache.at = 0; }
+// szabad-e a belepettnek (js/rights.js kulcsai); ami igazan szamit, azt a szerver is ellenorzi
+export function hasRight(key) { return me?.role === 'admin' || !!me && !!settingsCache?.rights?.some(r => r === key || r === '*'); }
+export const isStaff = () => me?.role === 'admin' || !!me && !!settingsCache?.rights?.length;
 export function settingsNow() { return settingsCache || { app: {}, mine: {} }; }
 export async function appSettingsSave(data) {
     if (DEMO_MODE) {
@@ -43,27 +61,19 @@ export async function appSettingsGet() {
 }
 // egy felhasznalo egyeni beallitasa
 export async function userSettingsGet(user_id) {
-    const none = { ai: {}, modules: {}, plan: null };
+    const none = { ai: {}, modules: {} };
     if (DEMO_MODE) return { ...none, ...(DemoDb().user_settings || {})[user_id] };
     const { data, error } = await sb.from('user_settings').select('*').eq('user_id', user_id).maybeSingle();
     if (error) throw error;
     return data || none;
 }
-// plan: csomag azonosito; undefined = nem nyulunk hozza (igy a csomagok.sql nelkul is mukodik), null = alapertelmezett csomag
-export async function userSettingsSave(user_id, ai, modules, plan) {
-    const empty = !Object.keys(ai || {}).length && !Object.keys(modules || {}).length && !plan;
+export async function userSettingsSave(user_id, ai, modules) {
     if (DEMO_MODE) {
         const db = DemoDb(); db.user_settings = db.user_settings || {};
-        if (empty) delete db.user_settings[user_id]; else db.user_settings[user_id] = { ai: ai || {}, modules: modules || {}, plan: plan || null };
+        db.user_settings[user_id] = { ...db.user_settings[user_id], ai: ai || {}, modules: modules || {} };
         DemoSave(db);
-    } else if (empty) {
-        const { error } = await sb.from('user_settings').delete().eq('user_id', user_id);
-        if (error) throw error;
     } else {
-        const row = { user_id, ai: ai || {}, modules: modules || {} };
-        if (plan !== undefined) row.plan = plan || null;
-        const { error } = await sb.from('user_settings').upsert(row);
-        if (error && /plan/.test(error.message || '')) throw new Error('A csomagok még nincsenek bekapcsolva. Szólj az oldal fejlesztőjének (hibakód: DB-csomagok).');
+        const { error } = await sb.from('user_settings').upsert({ user_id, ai: ai || {}, modules: modules || {} });
         if (error) throw error;
     }
     settingsCache = null;

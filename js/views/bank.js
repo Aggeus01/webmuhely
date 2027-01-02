@@ -29,7 +29,7 @@ export const viewBank = inAdmin('bank', drawBank);
 async function drawBank(main, kindArg) {
     const kind = KINDS[kindArg] ? kindArg : 'reading';
     const user = store.currentUser();
-    const isAdmin = user.role === 'admin';
+    const isAdmin = user.role === 'admin', mayApprove = store.hasRight('bank');
     setAiContext('Közös feladatbank: ' + KINDS[kind].name);
     let list = [];
     let missing = false;
@@ -58,17 +58,17 @@ async function drawBank(main, kindArg) {
                 <div class="col-12 small text-muted" id="lp_bmsg">${isAdmin ? 'Adminként amit kérsz, rögtön mindenkinek elérhető.' : 'Te rögtön használhatod; a többiek az admin jóváhagyása után látják.'}</div></form>`}
         </div>`}
         <div class="d-flex flex-wrap align-items-center gap-1 mb-2"><span class="small text-muted me-1">Szint:</span><button class="btn btn-sm ${!lvFilter ? 'btn-ink' : 'btn-light'}" data-lv="">Mind</button>${LEVELS.map(l => `<button class="btn btn-sm ${lvFilter === l ? 'btn-ink' : 'btn-light'}" data-lv="${l}">${l}</button>`).join('')}
-            <span class="small text-muted ms-auto">${list.filter(x => x.status === 'approved').length} jóváhagyott ${KINDS[kind].one}${isAdmin && pendingN ? ` · <b class="text-danger">${pendingN} vár jóváhagyásra</b>` : ''}</span></div>
+            <span class="small text-muted ms-auto">${list.filter(x => x.status === 'approved').length} jóváhagyott ${KINDS[kind].one}${mayApprove && pendingN ? ` · <b class="text-danger">${pendingN} vár jóváhagyásra</b>` : ''}</span></div>
         <div id="lp_blist"></div></div>`;
 
     const Draw = () => {
-        const rows = list.filter(x => !lvFilter || x.level === lvFilter).filter(x => x.status !== 'rejected' || isAdmin);
+        const rows = list.filter(x => !lvFilter || x.level === lvFilter).filter(x => x.status !== 'rejected' || mayApprove);
         document.getElementById('lp_blist').innerHTML = rows.length ? `<div class="lp-tiles">${rows.map(x => `<div class="lp-tile ${x.status === 'pending' ? 'assigned' : ''}">
             <div class="d-flex align-items-center gap-2">${levelBadge(x.level)}${Score(x) != null ? `<span class="badge text-bg-success"><i class="fa-solid fa-check"></i> ${Score(x)}%</span>` : ''}${x.status === 'pending' ? `<span class="badge text-bg-warning">${x.kind === 'exam' ? 'készül' : 'jóváhagyásra vár'}</span>` : x.status === 'rejected' ? '<span class="badge text-bg-secondary">elutasítva</span>' : ''}</div>
             <div class="lp-tile-title mt-2">${esc(x.title)}</div><div class="small text-muted">${esc(x.topic || '')}${x.meta && x.kind === 'exam' ? ` · ${x.meta.done}/${x.meta.total} rész kész` : x.meta ? ` · ${x.meta.done}/${x.meta.total} fejezet · kb. ${Math.round((x.meta.words || 0) / 100) * 100} szó` : ''}</div>
             <div class="d-flex flex-wrap gap-1 mt-2"><button class="btn btn-sm btn-lp" data-open="${esc(x.id)}">Megnyitás</button>
-            ${isAdmin && x.status !== 'approved' && !(x.meta && x.meta.done < x.meta.total) ? `<button class="btn btn-sm btn-outline-success" data-st="approved" data-id="${esc(x.id)}">Jóváhagyom</button>` : ''}
-            ${isAdmin && x.status !== 'rejected' ? `<button class="btn btn-sm btn-outline-secondary" data-st="rejected" data-id="${esc(x.id)}">Elutasítom</button>` : ''}</div></div>`).join('')}</div>`
+            ${mayApprove && x.status !== 'approved' && !(x.meta && x.meta.done < x.meta.total) ? `<button class="btn btn-sm btn-outline-success" data-st="approved" data-id="${esc(x.id)}">Jóváhagyom</button>` : ''}
+            ${mayApprove && x.status !== 'rejected' ? `<button class="btn btn-sm btn-outline-secondary" data-st="rejected" data-id="${esc(x.id)}">Elutasítom</button>` : ''}</div></div>`).join('')}</div>`
             : `<div class="lp-box text-muted small">Még nincs itt semmi ezen a szinten.${KINDS[kind].manual ? (kind === 'exam' ? ' A próbavizsgák éjszaka készülnek, ha az admin bekapcsolta.' : '') : ' Kérj egyet az AI-tól fent!'}</div>`;
         main.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => Open(b.dataset.open)));
         main.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', async () => {

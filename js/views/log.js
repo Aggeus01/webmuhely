@@ -15,6 +15,7 @@ const AREAS = {
     belepes: ['Belépés', 'fa-right-to-bracket', 'secondary'],
     beallitas: ['Beállítás', 'fa-sliders', 'primary'],
     felhasznalo: ['Felhasználó', 'fa-user-gear', 'info'],
+    csoport: ['Csoportok', 'fa-sitemap', 'warning'],
     tartalom: ['Tartalom', 'fa-layer-group', 'success'],
     szerkesztes: ['Szerkesztés', 'fa-pen-to-square', 'dark'],
     ai: ['AI', 'fa-robot', 'danger'],

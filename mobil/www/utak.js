@@ -87,7 +87,8 @@ export const UTAK = [
     { re: /^\/ai-jobs$/, be: () => import('../../js/aijobs.js'), nev: 'viewAiJobs' },
     { re: /^\/teacher$/, be: () => import('../../js/views/teacher.js'), nev: 'viewTeacher', roles: ['teacher', 'admin'] },
     { re: /^\/teacher\/([\w-]+)$/, be: () => import('../../js/views/teacher.js'), nev: 'viewStudent', roles: ['teacher', 'admin'] },
-    { re: /^\/admin$/, be: () => import('../../js/views/admin.js'), nev: 'viewAdmin', roles: ['admin'] },
+    { re: /^\/admin$/, be: () => import('../../js/views/admin.js'), nev: 'viewAdmin', right: ['users.view'] },
+    { re: /^\/groups(?:\/([\w-]+))?$/, be: () => import('../../js/views/groups.js'), nev: 'viewGroups', right: ['groups.give', 'groups.edit'] },
     { re: /^\/settings$/, be: () => import('../../js/views/settings.js'), nev: 'viewSettings', roles: ['admin'] },
-    { re: /^\/log$/, be: () => import('../../js/views/log.js'), nev: 'viewLog', roles: ['admin'] },
+    { re: /^\/log$/, be: () => import('../../js/views/log.js'), nev: 'viewLog', right: ['log'] },
 ];

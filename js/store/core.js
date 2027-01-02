@@ -129,13 +129,14 @@ export async function signIn(email, password) {
     return me;
 }
 
-export async function signUp(email, password, full_name) {
+// phone: nem kotelezo, mar egyseges alakban (js/phone.js); a szerver kulon tablaba teszi
+export async function signUp(email, password, full_name, phone = '') {
     const ban = banNow();
     if (ban) {
         const until = await banCheck(ban.email);        // kozben feloldhattak
         if (until) throw new Error(`Erről az eszközről most nem lehet új fiókot nyitni, mert egy itt használt fiók ki van tiltva ${banText(until)}.`);
     }
-    const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name }, emailRedirectTo: RedirectUrl(), captchaToken: await captchaToken() } });
+    const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, ...(phone ? { phone } : {}) }, emailRedirectTo: RedirectUrl(), captchaToken: await captchaToken() } });
     if (error) throw error;
     if (data.session) await LoadProfile();
     return { needsConfirm: !data.session };

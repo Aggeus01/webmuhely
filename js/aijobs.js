@@ -23,7 +23,7 @@ const HINT = {
     old_function: 'Szólj az oldal fejlesztőjének.',
     jwt: 'Szólj az oldal fejlesztőjének.',
     auth: 'Lépj ki és be újra, aztán próbáld újra.',
-    limit: 'Holnap folytatható, vagy az admin megemelheti a keretet (Admin → Beállítások).',
+    limit: 'Holnap folytatható, vagy az admin megemelheti a keretet (Admin → Csoportok).',
     overload: 'Átmeneti hiba: pár perc múlva próbáld újra.',
     ai_error: 'Átmeneti hiba: próbáld újra.',
     timeout: 'Próbáld újra; ha mindig ez lesz, szólj az adminnak.',

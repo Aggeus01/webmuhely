@@ -5,6 +5,7 @@ import { PLACEMENT_BANK } from './data/placement.js';
 import { STEPS, stepById } from './data/course.js';
 import { nextCourseStep } from './goal.js';
 import { shuffle } from './util.js';
+import { mySteps, myTopic } from './mypackages.js';
 
 export const MAX_QUESTIONS = 14;
 const MIN_QUESTIONS = 8;
@@ -84,11 +85,11 @@ export function suggest(level, answers, course) {
     const missed = [...new Set(answers.filter(a => !a.ok && a.q.step).map(a => a.q.step))]
         .map(stepById).filter(s => s && LEVELS.indexOf(s.level) <= li)
         .sort((a, b) => STEPS.indexOf(a) - STEPS.indexOf(b));
-    const start = missed.find(s => s.level === level) || nextCourseStep(level, course) || missed[0] || null;
+    const start = missed.find(s => s.level === level && myTopic(s.id)) || nextCourseStep(level, course) || missed[0] || null;
     const skills = [...new Set(answers.filter(a => !a.ok && !a.q.step && a.q.li <= li).map(a => a.q.skill))];
     // ha alig hibazott a szintjen, a szint kovetkezo, meg nem kesz lepeseivel egeszitjuk ki
     const review = missed.filter(s => s !== start).slice(0, 4);
-    const ahead = STEPS.filter(s => s.level === level && s !== start && !review.includes(s) && (course[s.id] || 0) < 100);
+    const ahead = mySteps().filter(s => s.level === level && s !== start && !review.includes(s) && (course[s.id] || 0) < 100);
     while (review.length < 3 && ahead.length) review.push(ahead.shift());
     return { start, review, skills };
 }
