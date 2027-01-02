@@ -145,7 +145,7 @@ export function viewGramsum(main, key) {
             : `<div class="eq-x" role="group" aria-label="${esc(tb.label)}"><span class="h c"></span>${['past', 'pres', 'will'].map(t => `<span class="h"${timeMark(t)}><b>${AXES.t.label(t)}</b>${TIME_NAMES[t]}</span>`).join('')}
             ${tb.rows.map(r => `<span class="r">${esc(r.label)}</span>${Object.entries(r.cells).map(([t, c]) => Btn(`${r.id}-${t}`, Num(`${r.id}-${t}`) + Cell(c))).join('')}`).join('')}</div>`;
         const note = tb.id === 'kulon' && on('course') ? 'Még több kivétel, helyes és hibás mondatokkal: <a href="#/course/eqk">Kivételek</a>.'
-            : tb.id === 'ha' && on('gram') ? 'Ritkább társaik: <a href="#/gram/c0">0. típus</a> (ami mindig igaz) és <a href="#/gram/cmix">vegyes típus</a>.' : '';
+            : tb.id === 'ha' && on('gram') ? 'Ritkább társuk a <a href="#/gram/cmix">vegyes típus</a>.' : '';
         $('.gs-tb').innerHTML = `<div class="gs-tabs" role="tablist">${TABLES.map(t => `<button type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === tb.id}">${esc(t.label)}<small>${anyMine(t) ? '' : '<i class="fa-solid fa-lock me-1" aria-label="nincs a csomagodban"></i>'}${t.level}</small></button>`).join('')}</div>${grid}${note ? `<p class="gs-note">${note}</p>` : ''}`;
     };
     // a probamondat csak akkor latszik, ha a tanar mar elmagyarazta a reszt, vagy a diak a Kiprobalom gombbal keri

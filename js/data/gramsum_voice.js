@@ -36,7 +36,7 @@ export const PASSIVE_GROUPS = [
             swap: 'Csak egy csere: {is} helyett {was}.', ask: 'Akkor éppen csinálták?',
             yes: ['Our room was being cleaned when we arrived.', 'Éppen takarították a szobánkat, amikor megérkeztünk.'],
             no: ['pass-past', 'nem, addigra megtörtént', 'Our room was cleaned in the morning.', 'Reggel kitakarították a szobánkat.'],
-            why: 'A takarítás közepén jártak, amikor megérkeztünk. Ha már végeztek volna vele, sima {was cleaned} kellene.',
+            why: 'A takarítás közepén jártak, amikor megérkeztünk. Ha már végeztek volna vele, sima {was cleaned} kellene. Most figyeld, mennyit számít egy szó! {I was following him.} Követtem őt. Én csináltam, ezért -ing kell. {I was being followed.} Éppen követtek engem. Velem csinálták, ezért {being} és harmadik alak kell.',
             test: ['Amikor odaértem, éppen bontották a házat.', 'The house was being demolished when I got there.', 'The house was demolishing when I got there.'] } },
         { id: 'pass-perfpres', label: 'már kész', t: 'pres', cell: { ...Engine('pass', 'perf', 'pres'), name: ['már megcsinálták', 'Passive, present perfect'], lesson: 'passive', gram: 'passive',
             swap: 'A {have} azt mondja, hogy kész. Itt egy dologról beszélek, ezért {has}.', ask: 'Már megcsinálták, és most megvan?',

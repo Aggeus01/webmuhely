@@ -37,6 +37,7 @@ export const WRONG = {
     'caus-get': ['got + kit + *to* study', 'A {get} után az ember jön, és utána kell a {to} is: {got her to study.} A {to} olyan, mint egy nyíl: odáig vittem, hogy tanuljon.'],
     'caus-make': ['made + kit + *cry*', 'A {make} és a {let} után nincs {to.} Erre nincs igazi ok, ezt a kettőt jegyezd meg: az ember után rögtön a szótári alak jön, {made me cry.}'],
     // feltetelesek
+    if0: ['If + *jelen*, *jelen*', 'Ami mindig így van, ahhoz mindkét felében sima jelen idő kell, {will} nélkül: {If it’s hot, we go swimming.}'],
     if1: ['If + *jelen*, will', 'Az {if} után nem áll {will}. Ott jelen idő kell, a {will} a másik felébe kerül: {If I have time, I’ll call you.}'],
     if2: ['If + *múlt*, would', 'A jelen idő és a {will} azt jelentené, hogy ez tényleg megtörténhet. Csak elképzelem, ezért az {if} után múlt idejű alak kell, a másik felében pedig {would}.'],
     if3: ['If + *had*, would *have*', 'Ez azt jelentené, hogy most képzelem el. Itt viszont már elmúlt, nem lehet rajta változtatni. Ezért {had} és {would have} kell.'],
@@ -104,6 +105,9 @@ export const WRONG = {
     stnegq: ['*Don’t you* like …?', 'A segédige és a {not} együtt ugrik előre: {Don’t you like it?} Ha {am, is, are} vagy {can} van a mondatban, akkor az viszi magával a {not} szót: {Aren’t you tired?}'],
     geothe: ['*the* Danube, Budapest', 'Folyó, tenger, hegység: kell a {the.} Város, ország, egyetlen hegy vagy tó: nem kell. Kivétel az a pár ország, amely több részből áll: {the USA, the UK.}'],
     anyb: ['*any* bár-, *some* vala-, *no* sen-', 'Nézd meg, mit akarsz mondani! Bárki: {anybody.} Valaki: {somebody.} Senki: {nobody.} Kérdésben a valaki is {anybody.} És mindegyik egyetlen embernek számít: {Nobody knows.}'],
+    seemto: ['seem, tend, happen + *to*', 'Mindhárom után {to} jön, és szótári alak: {She seems to be busy.} Az -s az első igére kerül, a másodikra már nem.'],
+    aboutto: ['am, is, are + *about to*', 'Három darab kell. Előbb {am, is} vagy {are,} aztán {about to,} és a végén szótári alak: {We are about to eat.}'],
+    reptime: ['tomorrow → *the next day*', 'Más nap meséled el, mint amikor elhangzott, ezért a {tomorrow} már mást jelentene. Holnapból másnap lesz: {the next day.} Tegnapból előző nap: {the day before.} A másik ige is hátralép: {will} helyett {would,} {has} helyett {had.}'],
     manage: ['*managed to* + find', 'A sikerült szót a {manage} mondja el, mögötte mindig {to} áll, és szótári alak. A {did} után a {manage} is szótári alakban marad: {Did you manage to find it?}'],
     polite: ['*Could you* + help', 'Kérésnél a {could} vagy a {can} áll elöl, utána jön, hogy ki, és az ige szótári alakban marad. Ha a másik teszi meg, {could you} kell. Ha én, akkor {can I.}'],
     freq: ['*always* cook, am *always*', 'A gyakoriság az ige elé kerül: {I always cook.} Az {am, is, are} és a segítő szavak után viszont mögé: {I am always tired.} A {never} mellé pedig nem kell még egy tagadás.'],

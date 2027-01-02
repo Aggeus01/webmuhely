@@ -178,9 +178,16 @@ const OTHER = {
     },
 };
 
-// feltetelesek: ugyanaz a mondat haromszor, soronkent egy tipus
+// feltetelesek: ugyanaz a mondat negyszer, soronkent egy tipus
 const If = (verb, cap, end, hu, tl) => Own([['Q', 'If I', 'ha én'], ['A', verb, cap, 1], ['D', 'early,', 'korán'], ['W', 'I', 'ki'], ...end], hu, tl);
 const COND = [
+    { id: 'if0', t: 'pres', label: '0. típus', sub: 'mindig', cell: { ...If('finish', 'sima jelen', [['V', 'cook', 'sima jelen', 1]], 'Ha korán végzek, mindig főzök.', Act('simple', 'pres')),
+        name: ['0. típus: ez mindig így van', 'Zero Conditional'], lesson: 'cond1', gram: 'c0', swap: 'A mondat két felében ugyanaz áll: sima jelen idő.',
+        ask: 'Mindig így van, akárhányszor megtörténik?',
+        yes: ['If you heat ice, it melts.', 'Ha melegíted a jeget, elolvad.'],
+        no: ['if1', 'nem, ez egyetlen alkalom', 'If I finish early today, I’ll cook.', 'Ha ma korán végzek, főzök.'],
+        why: 'Itt nincs mit megjósolni, mert ez minden alkalommal ugyanúgy történik. Ezért nem kell {will.} Az {if} helyére a {when} is odaillik: {When you heat ice, it melts.} Amikor melegíted a jeget, elolvad. A saját szokásaidra is jó: {If I’m tired, I go to bed early.} Ha fáradt vagyok, korán lefekszem.',
+        test: ['Ha sok kávét iszom, mindig rosszul alszom.', 'If I drink a lot of coffee, I sleep badly.', 'If I will drink a lot of coffee, I sleep badly.'] } },
     { id: 'if1', t: 'will', label: '1-es típus', sub: 'előttem', cell: { ...If('finish', 'sima jelen', [['F', 'will', 'jövő', 1], ['V', 'cook', 'alapalak']], 'Ha korán végzek, főzök.', Act('simple', 'will')),
         name: ['1-es típus: tényleg megtörténhet', 'First Conditional'], lesson: 'cond1', gram: 'c1', swap: 'Az {if} után sima jelen idő áll: {finish}. A {will} csak a mondat másik felébe kerül.',
         ask: 'Tényleg megtörténhet?',

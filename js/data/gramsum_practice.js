@@ -25,6 +25,7 @@ const MAX_PART = 5, MAX_PICKS = 3, MAX_WORDS = 11, DRILL_ORDERS = 2;
 export function partsOf(tb, walk) {
     const pieces = tb.groups
         ? tb.groups.flatMap(g => { const n = g.rows.length, k = Math.ceil(n / MAX_PART); return Array.from({ length: k }, (_, i) => ({ size: Math.floor(n * (i + 1) / k) - Math.floor(n * i / k), name: g.name + (k > 1 ? ` ${i + 1}.` : '') })); })
+        : tb.list ? [{ size: walk.length, name: tb.label }]
         : Array.from({ length: walk.length / 3 }, (_, i) => ({ size: 3, name: tb.partNames?.[i] || tb.label }));
     let from = 0;
     return pieces.map(({ size, name }) => { const part = { from, to: from + size - 1, name }; from += size; return part; });
