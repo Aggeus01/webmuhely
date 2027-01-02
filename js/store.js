@@ -19,6 +19,7 @@ export * from './store/askteacher.js';  // kerdes a tanartol magyarazat kozben
 export * from './store/booking.js';     // orafoglalas
 export * from './store/support.js';     // kapcsolat, hibabejelentes, ugyfelszolgalat
 export * from './store/content.js';     // kozos feladatbank, probavizsgak valaszai
+export * from './store/decks.js';       // a tanar bemutatoi
 export * from './store/games.js';       // elo parbaj, heti bajnoksag
 export * from './store/forum.js';       // forum
 export * from './store/settings.js';    // oldal-beallitasok

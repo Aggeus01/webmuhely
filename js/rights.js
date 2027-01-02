@@ -19,6 +19,7 @@ export const RIGHTS = [
     { key: 'r:work', label: 'Napi munka', icon: 'fa-inbox', kids: [
         { key: 'support', label: 'Beérkezett kérések megválaszolása' },
         { key: 'bank', label: 'Közös feladatbank jóváhagyása' },
+        { key: 'decks', label: 'Londinium oktatási anyagok feltöltése és cseréje' },
         { key: 'log', label: 'Tevékenységnapló' },
     ] },
 ];

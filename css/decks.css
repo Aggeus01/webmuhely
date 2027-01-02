@@ -1,0 +1,39 @@
+/* Londinium oktatási anyagok (#/decks): a kártya a tanár bemutatóinak címlapját követi: bordó mező, alatta a cím, vékony vonal */
+.dk h1 { font-size: 30px; font-weight: 800; font-style: italic; color: var(--ink-2); margin: 0 0 6px; text-wrap: balance; }
+.dk-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-bottom: 18px; } .dk-head p { margin: 0; font-size: 17px; }
+.dk-head .btn { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; } .dk-head .btn:focus-within { outline: 2px solid var(--red); outline-offset: 2px; }
+.dk-missing { color: var(--muted); } .dk-missing b { color: var(--ink); }
+
+.dk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.dk-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: box-shadow .15s, transform .15s; }
+.dk-card:hover { box-shadow: 0 12px 28px rgba(97, 3, 19, .16); transform: translateY(-2px); }
+.dk-card > a { flex: 1; display: flex; flex-direction: column; color: var(--ink); text-decoration: none; } .dk-card > a:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; border-radius: 12px; }
+.dk-top { position: relative; display: flex; align-items: flex-end; height: 104px; padding: 0 18px 8px; background: linear-gradient(135deg, var(--red), var(--ink-2)); color: #fff; }
+.dk-top b { font-size: 58px; font-weight: 800; font-style: italic; line-height: 1; }
+.dk-top img { position: absolute; right: 16px; bottom: -28px; padding: 4px; border-radius: 50%; background: #fff; }
+.dk-name { padding: 32px 18px 16px; font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: break-word; }
+.dk-card small { display: block; margin-top: auto; padding: 0 18px 14px; color: var(--red-dark); font-size: 14px; font-weight: 600; } .dk-card.last { border-color: var(--red); }
+.dk-tools { display: flex; border-top: 1px solid var(--line); } .dk-tools button { min-width: 48px; min-height: 44px; border: 0; background: none; color: var(--red-dark); font-weight: 600; }
+.dk-tools button:first-child { flex: 1; text-align: left; padding-left: 18px; } .dk-tools button:first-child i { margin-right: 8px; } .dk-tools button:hover { background: var(--tint); }
+.dk-rename { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px; } .dk-rename input { grid-column: 1 / -1; }
+
+.dk-up h2 { font-size: 20px; font-weight: 700; margin: 0 0 12px; } .dk-up [data-error]:empty { margin: 0; }
+.dk-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) minmax(0, 300px); align-items: center; gap: 8px 12px; margin-bottom: 8px; } .dk-row small { color: var(--muted); font-size: 14px; }
+
+/* egy bemutató: 4:3-as lapok, a megjelenítő alsó sávjával együtt; gépen görgetés nélkül kifér */
+.dk-one { max-width: 1240px; } .dk-one h1 { margin: 6px 0 12px; } .dk-back { font-weight: 600; text-decoration: none; }
+.dk-stage { position: relative; aspect-ratio: 4 / 3.15; width: min(100%, (100vh - 250px) * 4 / 3.15); min-width: min(100%, 480px); margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.dk-stage p { position: absolute; inset: 45% 0 auto; margin: 0; text-align: center; color: var(--muted); } .dk-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.dk-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin-top: 14px; } .dk-nav > :last-child { justify-self: end; } .dk-nav > :first-child { justify-self: start; }
+.dk-nav .btn { min-height: 44px; display: inline-flex; align-items: center; background: #fff; } .dk-out { font-size: 15px; }
+
+@media (max-width: 600px) {
+    .dk h1 { font-size: 25px; } .dk-head .btn { width: 100%; justify-content: center; }
+    .dk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .dk-top { height: 78px; padding: 0 12px 6px; } .dk-top b { font-size: 44px; } .dk-top img { width: 42px; height: 42px; right: 10px; bottom: -20px; }
+    .dk-name { padding: 24px 12px 14px; font-size: 16px; } .dk-card small { padding: 0 12px 12px; font-size: 13px; } .dk-tools button { min-width: 44px; } .dk-tools button:first-child { padding-left: 12px; }
+    .dk-row { grid-template-columns: 72px minmax(0, 1fr); } .dk-row small { grid-column: 2; }
+    .dk-rename { grid-template-columns: 1fr; padding: 10px; }
+    .dk-nav { grid-template-columns: 1fr 1fr; } .dk-out { grid-row: 2; grid-column: 1 / -1; justify-self: center; } .dk-nav > :last-child { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .dk-card { transition: none; } .dk-card:hover { transform: none; } }

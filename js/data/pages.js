@@ -17,6 +17,7 @@ export const PAGES = [
     ['#/books', 'Könyvtár: új könyv íratása AI-val (szint, műfaj, hossz)', 'uj konyv ai iras regeny fejezet'],
     ['#/bank/book', 'Közös feladatbank: AI-val írt könyvek', 'ai konyv bank jovahagyas'],
     ['#/summary', 'Nyelvtan röviden: a 12 igeidő, a szenvedő, a műveltetés, a tudok, a kell és a feltételes egy lapon, mikor kell és mire jó', 'nyelvtan roviden osszefoglalo attekintes tablazat igeido melyik mikor kell'],
+    ['#/decks', 'Londinium oktatási anyagok: a tanár bemutatói sorszám szerint', 'londinium oktatasi anyag bemutato ppt powerpoint prezentacio dia tanar'],
     ['#/course', 'Nyelvtani gyakorlók: szintenként (A1-C1) sorba rendezett feladatok és tesztek', 'nyelvtan tanfolyam kurzus igeido szint lecke present simple egyszeru jelen'],
     ['#/course/basics', 'Alapok gyorsan, 3 alkalom alatt: a meglévő tudás átnézése a módszerrel', 'alap alapok attekintes atnezes elolrol ismetles'],
     ['#/gram', 'Nyelvtan gyakorló: minden igeidő, feltételes mód, műveltetés, szenvedő külön vagy vegyesen', 'nyelvtan igeido present past perfect feltetel conditional if wish muveltetes have something done szenvedo passive'],

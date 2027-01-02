@@ -284,10 +284,16 @@ public class MainActivity extends Activity {
 
         @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return fajlok.shouldInterceptRequest(r.getUrl()); }
 
+        /** Ami az oldalon belül, keretben nyílhat meg: a „nem vagyok robot” ablak és a bemutatók megjelenítője. */
+        private boolean keretben(Uri u) {
+            String h = u.getHost() == null ? "" : u.getHost();
+            return "about".equals(u.getScheme()) || h.equals("challenges.cloudflare.com") || h.endsWith(".officeapps.live.com");
+        }
+
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
             Uri u = r.getUrl();
             if (GAZDA.equals(u.getHost()) && "https".equals(u.getScheme())) return false;
-            if (!r.isForMainFrame()) return !"challenges.cloudflare.com".equals(u.getHost()) && !"about".equals(u.getScheme());   // „nem vagyok robot” ablak
+            if (!r.isForMainFrame()) return !keretben(u);
             kint(u);
             return true;
         }

@@ -76,6 +76,7 @@ export const UTAK = [
     { re: /^\/letters$/, be: () => import('../../js/views/letters.js'), nev: 'viewLetters' },
     { re: /^\/blocks$/, be: () => import('../../js/views/blocks.js'), nev: 'viewBlocks' },
     { re: /^\/runner$/, be: () => import('../../js/views/runner.js'), nev: 'viewRunner' },
+    { re: /^\/decks(?:\/(\d+))?$/, be: () => import('../../js/views/decks.js'), nev: 'viewDecks' },
     { re: /^\/glossary$/, be: () => import('../../js/views/wordbook.js'), nev: 'viewGlossary' },
     { re: /^\/review$/, be: () => import('../../js/views/glossary.js'), nev: 'viewReview' },
     { re: /^\/mistakes$/, be: () => import('../../js/views/misc.js'), nev: 'viewMistakes' },

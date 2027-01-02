@@ -131,6 +131,7 @@ sw.js                    net nélküli működés és értesítések
 | Hang, mikrofon, rajzolt tanár | `voice.js`, `mic.js`, `talk.js`, `teacher.js` |
 | Kifejezések táblája, a tanár végigvezetése rajta | `views/phraseboard.js`, `views/phrasewalk.js`, a szövege: `data/phrases/walk/` |
 | Képleírás vázlattal: a saját kép, a lépések és a tanár végigvezetése | `views/picture.js`, `picturescene.js`, `data/picture.js` |
+| Londinium oktatási anyagok (#/decks): a tanár bemutatói, feltöltés, csere | `views/decks.js`, `deckname.js` (sorszám és cím a fájlnévből), `store/decks.js`, SQL: `supabase/bemutatok.sql` |
 | Könnyen összekevert szópárok (to vagy for, say vagy tell…): magyarázat és gyakorlás egy fájlban | `data/pairs/` (új pár felvétele: `index.js`), röviden: `data/gramsum_pairs.js` |
 | Nyelvtan röviden: nagy tábla (`tenseboard.js`): levezetés, helycserék, a kimondott angol példák | `data/gramsum_start.js` (Alapok fül: ki az, am/is/are, do/does/did), `data/gramsum_be.js` (honnan jön a being, a szenvedő és a műveltetés párjai), `data/gramsum_moves.js` (mi ugrik előre), `data/gramsum_notes.js`, `data/gramsum_signs.js` (időhatározók), `data/gramsum_span.js` (for vagy since), `data/gramsum_future.js` (will vagy going to), `data/gramsum_bare.js` (will + szótári alak), `data/gramsum_basics.js` (alapszabályok: alany és it, hova nem kell am, -ed kiejtése, he’s), `data/gramsum_words.js` (emlékeztető a szavakra), `data/gramsum_care.js` (mire vigyázz: cellánként egy csapda), `data/gramsum_terms.js` (szakszavak jelentése koppintásra) |
 | Nyelvtan röviden: megállók feladatokkal | `data/gramsum_practice.js`, `views/gramsum_practice.js`; bevezetők: `data/gramsum_stops.js`; további mondatok: `data/gramsum_more.js`; ne ismétlődjön: `freshtasks.js`; a hibák magyarázata: `data/gramsum_mistakes.js`, `data/gramsum_wrong.js`, `data/gramsum_order.js`; a két mondat összevetése: `sentencediff.js`; was cooking vagy had cooked: `data/gramsum_three.js`, `threeart.js`; az angol nevek: `data/gramsum_names.js` |
@@ -326,6 +327,12 @@ Szerepkörönkénti vagy egyéni menübeállítás nincs: akinek más kell, anna
 **Tanár és Admin csomag:** csak a szerepkörrel jár, külön nem adható, azt pedig csak admin állíthatja. Regisztrálni csak diákként lehet, az alapcsomaggal; ezt a szerver tartja be (`handle_new_user`, `role_apply`, `packages_by_role`).
 
 Egyszeri beállítás, SQL Editor: `supabase/csoportok.sql` (a `felhasznalok.sql`, `oldalnaplo.sql`, `ugyfelszolgalat.sql` után), utána az `ai` függvény újratelepítése. A régi csomagokat, menübeállításokat és jogköröket átveszi. Enélkül a Csoportok fül a DB-csoportok hibakódot írja ki.
+
+## Londinium oktatási anyagok
+
+A tanár PowerPoint-bemutatói (#/decks) sorszám szerint. A fájlok nem a repóban, hanem a zárt `bemutatok` tárhelyen vannak; feltölteni, cserélni, átnevezni és törölni ugyanazon az oldalon lehet, annak, aki admin, vagy a szerepkörében benne van a „Londinium oktatási anyagok feltöltése és cseréje” jog. A bemutatót a Microsoft ingyenes megjelenítője mutatja egy keretben, egy 15 percig érvényes címről.
+
+Egyszeri beállítás, SQL Editor: `supabase/bemutatok.sql` (a `csoportok.sql` után). Enélkül az oldal üres, feltöltéskor a DB-bemutatok hibakódot írja ki.
 
 ## Folytatás másik készüléken
 
