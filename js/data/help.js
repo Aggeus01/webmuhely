@@ -37,7 +37,7 @@ export const HELP = [
     ['Fel tudok készülni tanár nélkül?', 'A Felkészülés tanár nélkül oldal (#/solo) lépésenként végigvezet a szóbelin és a levélen, és mutatja, mikor állsz készen. A pontszám tájékoztató becslés, a hivatalos eredményt a vizsgaközpont adja.'],
     ['Ellenőrzi valaki a kiejtésemet?', 'Igen, az AI: a Kiejtésnél (#/pron/hear) legfeljebb 45 másodpercet veszel fel, és megmondja, mely szavak hangzottak rosszul. A felvételt nem tároljuk.'],
     ['Megszakadt a szóbelim értékelése', 'Nem veszett el. Nyisd meg újra az AI szóbeli vizsgáztatót (#/oral), és nyomd meg az „Értékelés most” gombot.'],
-    ['Kaphat a szülőm vagy a tanárom összefoglalót?', 'Igen. A Heti jelentés oldal alján (#/report) megadhatod az e-mail címét. A levél alján bármikor leiratkozhat.'],
+    ['Kaphat a szülőm vagy a tanárom összefoglalót?', 'Igen. A Heti jelentés oldal alján (#/report) megadhatod az e-mail címét. Kap egy felkérő levelet, és ha abban elfogadja, minden vasárnap este megy neki az összefoglaló. A levél alján bármikor leiratkozhat.'],
     ['Hogyan foglalok órát tanárhoz?', 'Az Órafoglalásnál (#/booking) választasz tanárt és szabad időpontot.'],
     // forum
     ['Ki látja, amit a fórumra írok?', 'Minden belépett tanuló, de csak a beceneveddel. A teljes nevedet és az e-mail címedet a többiek nem látják. Amit a Kapcsolat oldalon írsz, azt csak mi látjuk.'],

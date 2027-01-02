@@ -162,13 +162,12 @@ Felolvasás minden modern böngészőben működik. A beszédfelismerés (kimond
 
 A Heti jelentés oldal alján megadható e-mail címekre minden héten automatikus összefoglaló megy. Beállítás egyszer:
 
-1. **SQL:** a Supabase SQL Editorban futtasd le a `supabase/heti-email.sql`, utána a `supabase/vedelem.sql` fájlt. Levelet csak az kap, aki a neki küldött felkérő levélben (`level.html`) elfogadta.
-2. **Brevo (ingyenes, napi 300 levél):** regisztrálj a brevo.com-on, a *Senders* résznél hitelesítsd a feladó címet (megerősítő levél jön rá), majd az *SMTP & API* résznél készíts egy API-kulcsot.
-3. **Titkok** (Supabase > Edge Functions > Secrets): `BREVO_API_KEY` (a Brevo kulcs), `REPORT_FROM` (a hitelesített feladó cím), `CRON_SECRET` (egy hosszú, tetszőleges jelszó), `SITE_URL` (`https://aggeus01.github.io/webmuhely/`).
-4. **Függvény:** Edge Functions > Deploy a new function > Via Editor, a neve legyen `weekly-report`, a tartalma a `supabase/functions/weekly-report/index.ts`. A beállításoknál a *Verify JWT* kapcsolót kapcsold KI (a függvény maga ellenőrzi a bejelentkezést, és a leiratkozó linknek is működnie kell).
-5. **Időzítés:** Integrations > Cron > Create job: heti egyszer (pl. vasárnap 18:00, cron: `0 17 * * 0`, UTC), típus *Supabase Edge Function*, függvény `weekly-report`, metódus POST, fejléc `x-cron-secret: <a CRON_SECRET értéke>`.
+1. SQL Editor: futtasd le a `supabase/heti-email.sql`, utána a `supabase/vedelem.sql` fájlt (előttük az ügyfélszolgálat SQL-je kell).
+2. Edge Functions → Deploy a new function → Via Editor: a neve legyen `weekly-report`, a tartalma a `supabase/functions/weekly-report/index.ts`. A *Verify JWT* kapcsolót kapcsold KI (a függvény maga ellenőrzi a hívót).
 
-A „Küldés most (próba)” gombbal azonnal kipróbálható.
+A levelek ugyanarról a fiókról mennek, mint az ügyfélszolgálaté (`MAIL_USER`, `MAIL_PASS`), új titok nem kell. Az időzítést az SQL állítja be: vasárnap este, 10 percenként folytatva, amíg mindenki meg nem kapta. Naponta legfeljebb 200 levél megy ki, ebbe az ügyfélszolgálat levelei is beleszámítanak.
+
+Levelet csak az kap, aki a neki küldött felkérő levélben (`level.html`) elfogadta. Utána a „Küldés most (próba)” gombbal azonnal kipróbálható.
 
 ## „Nem vagyok robot” ellenőrzés
 
