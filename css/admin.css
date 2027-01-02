@@ -198,7 +198,7 @@ td.c-teacher, td.c-new, td.c-seen, .c-state .ok { color: var(--muted); }
 .grp-own-list li small { color: var(--muted); } .grp-own-list .btn { margin-left: auto; }
 .grp-own-list li > div:first-child { flex: 1; min-width: 0; } .grp-own-list li small { display: block; } .grp-own-act { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; } .grp-own-list li + li { border-top: 1px solid var(--line); } .grp-own-list li { padding: 8px 0; }
 .grp-ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--tint); } .grp-ask p { margin: 0; }
-.grp-prices { display: grid; grid-template-columns: repeat(4, minmax(0, 130px)); gap: 12px; } .grp-prices span { display: flex; align-items: center; gap: 6px; }
+.grp-prices { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, minmax(0, 130px)); gap: 12px; } .grp-prices span { display: flex; align-items: center; gap: 6px; }
 .grp-term { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; max-width: 520px; margin-bottom: 12px; } .grp-term label { min-width: 0; } .grp-ask .grp-term { margin: 0; grid-template-columns: 1fr; }
 .grp-termbox { width: min(440px, 92vw); border: 0; border-radius: 14px; padding: 20px; } .grp-termbox h2 { font-size: 18px; margin-bottom: 14px; }
  .grp-wide { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 28px; }

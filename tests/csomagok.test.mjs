@@ -2,7 +2,7 @@
 import './browser.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const { BASICS, featureInPlans, priceRange, priceText, isTimed, stillValid, untilText, hasPart, partCount, partTree, partsOf, setPart, stepsOfGram, topicInPlans } = await import('../js/packages.js');
+const { BASICS, featureInPlans, priceRange, priceText, isTimed, termEnd, termsOf, stillValid, untilText, hasPart, partCount, partTree, partsOf, setPart, stepsOfGram, topicInPlans } = await import('../js/packages.js');
 const { FEATURES, featureOn } = await import('../js/features.js');
 const { STEPS } = await import('../js/data/course.js');
 const { GRAM_TOPICS } = await import('../js/data/gramgen.js');
@@ -73,9 +73,14 @@ test('ar, lejarat: az egyszeri a vegen lejar, a rendszeres nem', () => {
     assert.ok(stillValid({ expires_at: null }) && stillValid({ expires_at: later }) && stillValid({ expires_at: past, renews: true }) && !stillValid({ expires_at: past }));
     const small = { kind: 'package', prices: { 1: 100, 2: 180, 3: 250, 4: 300 } };
     assert.equal(priceText(small, 2), '180 Ft');
-    assert.equal(priceRange(small), '100–300 Ft, 1–4 hétre');
-    assert.equal(priceRange({}), '0 Ft, 1–4 hétre');
-    assert.ok(isTimed(small) && !isTimed({ ...small, is_default: true }) && !isTimed({ ...small, for_teachers: true }) && !isTimed({ kind: 'right' }));
-    assert.match(untilText({ expires_at: later, renews: true }), /^rendszeres, megújul: /);
+    assert.equal(priceRange(small), '100–300 Ft, 1 hét – 4 hét (havi)');
+    assert.equal(priceRange({ prices: { 1: 0, 52: 0 } }), '0 Ft, 1 hét – 1 év');
+    assert.equal(priceRange({}), 'nem jár le');
+    assert.deepEqual(termsOf({ prices: { 2: 0, 13: 500 } }).map(([n]) => n), [2, 13]);
+    assert.equal(termEnd('2027-01-02T12:00:00Z', 52).slice(0, 10), '2028-01-02');
+    assert.equal(termEnd('2027-01-02T12:00:00Z', 2).slice(0, 10), '2027-01-16');
+    assert.ok(isTimed(small) && isTimed({ ...small, is_default: true }) && !isTimed({ ...small, for_teachers: true }) && !isTimed({ kind: 'right' }));
+    assert.match(untilText({ expires_at: later, renews: true }), /^megújul: /);
+    assert.match(untilText({ expires_at: later }), /^lejár: /);
     assert.equal(untilText({ expires_at: null }), '');
 });

@@ -3,11 +3,11 @@ import * as store from '../store.js';
 import { esc, toast } from '../ui.js';
 import { debounce } from '../util.js';
 import { confirmAction } from '../views/adminuser.js';
-import { isTimed, untilText } from '../packages.js';
-import { readTerm, termFields, wireTerm } from './term.js';
+import { isTimed, termEnd, untilText } from '../packages.js';
+import { readTerm, termFields } from './term.js';
 
 const PAGE = 25;
-const Row = (u) => `<li data-id="${esc(u.id)}" class="${u.has ? 'grp-on' : ''}"><span><b>${esc(u.full_name || u.email)}</b><small>${esc(u.email || '')}${u.role === 'student' ? ` · ${esc(u.level)}` : ' · tanár'}${u.has && u.expires_at ? ` · ${untilText(u)}` : ''}</small></span>
+const Row = (u, timed) => `<li data-id="${esc(u.id)}" class="${u.has ? 'grp-on' : ''}"><span><b>${esc(u.full_name || u.email)}</b><small>${esc(u.email || '')}${u.role === 'student' ? ` · ${esc(u.level)}` : ' · tanár'}${u.has && timed ? ` · ${untilText(u) || 'nem jár le'}` : ''}</small></span>
     <button type="button" class="btn btn-sm ${u.has ? 'btn-outline-secondary' : 'btn-lp'}" data-set>${u.has ? 'Elveszem' : 'Odaadom'}</button></li>`;
 
 // changed(kulonbseg): a tagok szama valtozott
@@ -21,7 +21,7 @@ export function drawMembers(box, group, changed) {
     const $ = (s) => box.querySelector(s), list = $('.grp-people'), input = $('[type=search]');
     let rows = [], turn = 0;
     const draw = () => {
-        list.innerHTML = rows.map(Row).join('');
+        list.innerHTML = rows.map(u => Row(u, isTimed(group))).join('');
         $('[data-title]').textContent = input.value.trim() ? (rows.length ? 'Találatok' : 'Nincs ilyen felhasználó.') : rows.length ? `Akinél most megvan ez a ${what}` : `Ezt a ${what === 'csomag' ? 'csomagot' : 'szerepkört'} még senkinek nem adtad oda. Keress rá valakire fent.`;
     };
     const load = async (more = false) => {
@@ -35,7 +35,6 @@ export function drawMembers(box, group, changed) {
         } catch (e) { if (mine === turn) $('[data-title]').textContent = e.message; }
     };
     input.addEventListener('input', debounce(() => load(), 250));
-    wireTerm(box);
     $('[data-more]').addEventListener('click', () => load(true));
     list.addEventListener('click', async (e) => {
         const b = e.target.closest('[data-set]');
@@ -45,7 +44,7 @@ export function drawMembers(box, group, changed) {
         try {
             const term = u.has ? {} : readTerm(box), n = await store.groupSet([u.id], group.id, !u.has, term);
             u.has = !u.has;
-            Object.assign(u, { renews: term.mode === 'renew', expires_at: term.weeks ? new Date(Date.now() + term.weeks * 7 * 864e5).toISOString() : null });
+            Object.assign(u, { renews: false, expires_at: term.weeks ? termEnd(Date.now(), term.weeks) : null });
             changed(u.has ? n : -n);
             toast(u.has ? `${name} megkapta: ${group.name}.` : `${name}: ${group.name} elvéve.`);
             draw();     // az elvett sor itt marad, igy egy teves kattintas rogton visszavonhato

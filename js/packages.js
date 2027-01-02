@@ -13,22 +13,32 @@ export const GRAMMAR_FEATURES = ['gramsum', 'course', 'gram'];
 // ami nem egy lepeshez tartozik: a mondat felepitese, alapok, apro kiegeszitesek
 export const BASICS = 'basics';
 
-// Ugyanaz a csomag barmelyik idotartamra kiadhato; 4 het = havi. Az ar idotartamonkent: group.prices = { 1: Ft, 2: Ft, 3: Ft, 4: Ft }
-export const WEEKS = [[1, '1 hét'], [2, '2 hét'], [3, '3 hét'], [4, '4 hét (havi)']];
+// Ugyanaz a csomag tobb idore is kiadhato. Az idotartam jele a hetek szama (a szerveren is: supabase/csoportok.sql, term_time).
+// Az arak: group.prices = { idotartam: Ft }; ami hianyzik belole, az annal a csomagnal nem valaszthato
+export const TERMS = [[1, '1 hét'], [2, '2 hét'], [3, '3 hét'], [4, '4 hét (havi)'], [13, 'negyedév'], [26, 'fél év'], [52, '1 év']];
+const MONTHS = { 13: 3, 26: 6, 52: 12 };
+export const termsOf = (g) => TERMS.filter(([n]) => g.prices?.[n] != null);
 export const priceOf = (g, weeks) => Number(g.prices?.[weeks] || 0);
+// mikor jar le, ami ekkor kezdodik
+export function termEnd(from, weeks) {
+    const d = new Date(from);
+    if (MONTHS[weeks]) d.setMonth(d.getMonth() + MONTHS[weeks]); else d.setDate(d.getDate() + weeks * 7);
+    return d.toISOString();
+}
 const Ft = (n) => `${n.toLocaleString('hu-HU')} Ft`;
 export const priceText = (g, weeks) => Ft(priceOf(g, weeks));
-// az alapcsomag, a tanarok es az admin csomagja nem jar le, ezert idotartama es ara sincs
-export const isTimed = (g) => g.kind === 'package' && !g.is_default && !g.for_teachers && !g.for_admins;
-// '0 Ft, 1–4 hétre' vagy '100–300 Ft, 1–4 hétre'
+// a tanarok es az admin csomagja a szerepkorrel jar, ezert idotartama es ara nincs; minden masnak van, az alapcsomagnak is
+export const isTimed = (g) => g.kind === 'package' && !g.for_teachers && !g.for_admins;
+// '0 Ft, 1 hét – 1 év' vagy '100–300 Ft, 1 hét – fél év'
 export function priceRange(g) {
-    const all = WEEKS.map(([n]) => priceOf(g, n)), low = Math.min(...all), high = Math.max(...all);
-    return `${low === high ? Ft(low) : `${low.toLocaleString('hu-HU')}–${Ft(high)}`}, 1–4 hétre`;
+    const terms = termsOf(g), all = terms.map(([n]) => priceOf(g, n)), low = Math.min(...all), high = Math.max(...all);
+    if (!terms.length) return 'nem jár le';
+    return `${low === high ? Ft(low) : `${low.toLocaleString('hu-HU')}–${Ft(high)}`}, ${terms.length > 1 ? `${terms[0][1]} – ${terms.at(-1)[1]}` : terms[0][1]}`;
 }
 // ervenyes-e meg egy tagsag; a rendszeres magatol megujul
 export const stillValid = (m) => !m.expires_at || !!m.renews || new Date(m.expires_at) > new Date();
-// 'rendszeres, megújul: 2027. 01. 30.'
-export const untilText = (m) => (m?.expires_at ? `${m.renews ? 'rendszeres, megújul' : 'egyszeri, lejár'}: ${new Date(m.expires_at).toLocaleDateString('hu-HU')}` : '');
+// 'lejár: 2027. 01. 30.'; a magatol megujulot majd a fizetes allitja be, az Adminban nem valaszthato
+export const untilText = (m) => (m?.expires_at ? `${m.renews ? 'megújul' : 'lejár'}: ${new Date(m.expires_at).toLocaleDateString('hu-HU')}` : '');
 
 let root = null, nodes = null;
 function Build() {

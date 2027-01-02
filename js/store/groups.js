@@ -5,7 +5,7 @@ import { DemoDb, DemoSave, NoFn, me, sb } from './core.js';
 import { logEvent } from './log.js';
 import { forgetSettings } from './settings.js';
 import { AI_DEFAULTS } from '../settings/aimodes.js';
-import { stillValid } from '../packages.js';
+import { TERMS, stillValid, termEnd } from '../packages.js';
 
 const NoTable = (e) => ['42P01', 'PGRST205', 'PGRST106'].includes(e?.code);
 
@@ -36,11 +36,11 @@ async function GroupCall(fn, args = {}) {
     if (error) throw NoFn(error) ? Object.assign(new Error('Ez még nincs bekapcsolva. Szólj az oldal fejlesztőjének (hibakód: DB-csoportok).'), { code: 'not_deployed' }) : new Error(error.message);
     return data;
 }
-// { id, kind: 'package' | 'right', name, parts, ai, is_default, for_teachers, for_admins, prices: { 1: Ft, 2: Ft, 3: Ft, 4: Ft }, members: a tagok szama }
+// { id, kind: 'package' | 'right', name, parts, ai, is_default, for_teachers, for_admins, prices: { idotartam: Ft }, members: a tagok szama }
 export const groupList = () => GroupCall('group_list');
 export const groupSave = async (group) => { const id = await GroupCall('group_save', { p_group: group }); forgetSettings(); return id; };
 export const groupDelete = async (id) => { await GroupCall('group_delete', { p_id: id }); forgetSettings(); };
-// weeks: hany hetre; mode: 'once' egyszeri, 'renew' rendszeres, 'extend' ennyi hettel hosszabb. Mode nelkul nem jar le; weeks nelkul a mar meglevo idotartama marad. Visszaadja, hany felhasznalonal valtozott.
+// weeks: mennyi idore (packages.js, TERMS); mode: 'once' egyszeri, 'renew' rendszeres, 'extend' ennyi hettel hosszabb. Mode nelkul nem jar le; weeks nelkul a mar meglevo idotartama marad. Visszaadja, hany felhasznalonal valtozott.
 export const groupSet = (userIds, group, on, { mode = null, weeks = null } = {}) => GroupCall('group_set', { p_users: userIds, p_group: group, p_on: on, p_mode: mode, p_weeks: weeks });
 export const groupGiveAll = (group, { mode = null, weeks = null } = {}) => GroupCall('group_give_all', { p_group: group, p_mode: mode, p_weeks: weeks });
 // kereses nelkul a tagok; keresve barki, aki kaphatja, has: benne van-e
@@ -77,6 +77,7 @@ export function DemoGroups(db) {
     if (!db.access_groups.some(g => 'for_teachers' in g)) db.access_groups.push({ id: 'tanari', kind: 'package', name: 'Tanár', parts: ['*'], ai: AI_DEFAULTS.roles.teacher, for_teachers: true });
     if (!db.access_groups.some(g => g.for_admins)) db.access_groups.push({ id: 'admin', kind: 'package', name: 'Admin', parts: ['*'], ai: { total: -1 }, for_admins: true },
         { id: 'kis', kind: 'package', name: 'Kis csomag', parts: ['t:grammar', 't:words'], ai: {} }, { id: 'nagy', kind: 'package', name: 'Nagy csomag', parts: ['*'], ai: {} });
+    db.access_groups.forEach(g => { g.prices = g.prices || Object.fromEntries(TERMS.map(([n]) => [n, 0])); });
     db.group_members = db.group_members.filter(stillValid);
     // mindenkinek legalabb egy csomagja van, az adminnak az admin csomag
     const Give = (user_id, g) => { if (g && !db.group_members.some(m => m.user_id === user_id && m.group_id === g.id)) db.group_members.push({ user_id, group_id: g.id }); };
@@ -114,7 +115,7 @@ const DEMO_GROUPS = {
         DemoGroups(db);
     },
     group_set: (db, { p_users, p_group, p_on, p_mode, p_weeks }) => {
-        const g = db.access_groups.find(x => x.id === p_group), Later = (from, weeks) => new Date(Math.max(Date.now(), new Date(from || 0)) + weeks * 7 * 864e5).toISOString(), has = (id) => db.group_members.some(m => m.user_id === id && m.group_id === p_group);
+        const g = db.access_groups.find(x => x.id === p_group), Later = (from, weeks) => termEnd(Math.max(Date.now(), new Date(from || 0)), weeks), has = (id) => db.group_members.some(m => m.user_id === id && m.group_id === p_group);
         const hit = db.users.filter(u => p_users.includes(u.id) && u.role !== 'admin' && (has(u.id) !== p_on || p_on && p_mode)).map(u => u.id);
         if (g.kind === 'right') hit.forEach(id => DemoSetRole(db, id, p_on ? p_group : g.parts.includes('teach') ? 'teacher' : 'student'));
         else if (p_on) hit.forEach(user_id => {
