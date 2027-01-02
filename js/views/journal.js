@@ -1,5 +1,5 @@
 // „Angolul gondolkodom” napló: minden nap egy rövid kérdés a saját életedről, angolul válaszolsz,
-// az AI kijavítja (hibák a Hibáim közé, elírt szavak a szószedetbe), és visszanézheted a korábbi napokat.
+// az AI kijavítja (hibák a Hibáim közé, elírt szavak a szótárfüzetbe), és visszanézheted a korábbi napokat.
 // Tárolás: a meglévő writings táblában, module_id = 'journal:ÉÉÉÉ-HH-NN' (új SQL nem kell).
 import * as store from '../store.js';
 import { esc, levelBadge } from '../ui.js';
@@ -107,7 +107,7 @@ export async function viewJournal(main) {
 
     main.innerHTML = `<div class="lp-page" style="max-width:860px">
         <div class="lp-section-title"><i class="fa-solid fa-feather-pointed"></i>Angolul gondolkodom – napló</div>
-        <p class="text-muted">Minden nap pár mondat angolul a saját életedről. Nem kell tökéletesnek lennie: az a lényeg, hogy angolul fogalmazz, ne magyarból fordíts. Az AI kijavítja, a hibáid a Hibáim közé, az elírt szavak a szószedetedbe kerülnek.</p>
+        <p class="text-muted">Minden nap pár mondat angolul a saját életedről. Nem kell tökéletesnek lennie: az a lényeg, hogy angolul fogalmazz, ne magyarból fordíts. Az AI kijavítja, a hibáid a Hibáim közé, az elírt szavak a szótárfüzetedbe kerülnek.</p>
         <div class="d-flex flex-wrap gap-3 mb-3">
             <div class="lp-box mb-0 py-2"><b>${streak}</b> nap egymás után 🔥</div>
             <div class="lp-box mb-0 py-2"><b>${days.size}</b> bejegyzés összesen</div>

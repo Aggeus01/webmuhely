@@ -25,7 +25,7 @@ export const PAGES = [
     ['#/phrases', 'Kifejezések gyűjteménye magyarázattal (fordulatok, szólások, szókapcsolatok)', 'kifejezes kifejezesek szolas idioma idiom fordulat szokapcsolat'],
     ['#/phrasal', 'Phrasal verbs igénként', 'phrasal verb igei kifejezes get up look after'],
     ['#/base', 'Sokjelentésű igék: get, take, make, put, go...', 'sokjelentesu ige get take make put jelentese'],
-    ['#/glossary', 'Szószedetem', 'szoszedet szavak szotar'],
+    ['#/glossary', 'Szótárfüzetem', 'szotarfuzet szoszedet szavak szotar'],
     ['#/review', 'Ismétlés (szókártyák)', 'ismetles kartya gyakorlas'],
     ['#/mistakes', 'Hibáim', 'hiba hibaim'],
     ['#/solo', 'Felkészülés tanár nélkül: szóbeli és levél lépésenként', 'szobeli level tanar nelkul egyedul felkeszules'],

@@ -13,7 +13,7 @@ export const HELP = [
     ['Nem működik a mikrofon, nem ismeri fel, amit mondok', 'Engedélyezd a mikrofont: a böngészőben a címsor bal szélén lévő ikonnál, telefonon az app engedélyeinél. A beszédfelismerés Chrome-ban, Edge-ben és Androidon a legjobb. iPhone-on korlátozottabb, ott be is gépelheted a választ.'],
     // appos hasznalat
     ['Hogyan teszem fel a telefonomra?', 'Nyisd meg az oldalt a telefon böngészőjében, és a böngésző menüjében válaszd a „Hozzáadás a kezdőképernyőhöz” parancsot. Ezután appként nyílik meg.'],
-    ['A gépen kezdtem, folytathatom a telefonon?', 'Igen, ugyanazzal a fiókkal belépve. Átmegy a szószedeted, a haladásod, a félbehagyott olvasmányod és leckéd. Nem megy át egy rövid gyakorlókör közepe, az élő párbaj és a hangbeállítás.'],
+    ['A gépen kezdtem, folytathatom a telefonon?', 'Igen, ugyanazzal a fiókkal belépve. Átmegy a szótárfüzeted, a haladásod, a félbehagyott olvasmányod és leckéd. Nem megy át egy rövid gyakorlókör közepe, az élő párbaj és a hangbeállítás.'],
     ['Régi az oldal, nem látszik valami, vagy üres a képernyő', 'Nézd meg, van-e internet, zárd be teljesen az oldalt vagy az appot, és nyisd meg újra. Az új változat ilyenkor töltődik be. Ha utána is rossz, írd meg, melyik oldalon és milyen készüléken látod.'],
     ['Használhatom internet nélkül?', 'Az Utazáshoz rész mondatai (#/travel) internet nélkül is működnek, ha korábban már megnyitottad az oldalt. A többi részhez internet kell.'],
     // emlekezteto
@@ -29,7 +29,7 @@ export const HELP = [
     // tanulas
     ['Nem tudom a szintemet, hol kezdjem?', 'Csináld meg a 3 perces szintfelmérőt (#/placement). Megmondja, mi a szinted, mivel kezdj, és mit nézz át.'],
     ['Teljesen kezdő vagyok, hol kezdjem?', 'A Nyelvtan röviden (#/summary) elején: ott a tanár a táblánál mindent elmagyaráz. Gyakorolni a Nyelvtani gyakorlóknál (#/course) az A1-es szinttel kezdj. Ha már tanultál, de bizonytalan vagy, az „Alapok gyorsan” (#/course/basics) három alkalom alatt átveszi.'],
-    ['Hogyan mentek el egy szót?', 'Koppints a szóra egy olvasmányban, vagy a lebegő segítő gombnál válaszd a „Mit jelent?” pontot, és mentsd a szószedetbe. A mentett szavaidat az Ismétlésnél (#/review) gyakorolhatod.'],
+    ['Hogyan mentek el egy szót?', 'Koppints a szóra egy olvasmányban, vagy a lebegő segítő gombnál válaszd a „Mit jelent?” pontot, és mentsd a szótárfüzetbe. A mentett szavaidat az Ismétlésnél (#/review) gyakorolhatod.'],
     ['Melyik vizsgákra készülhetek?', 'LanguageCert, ECL, Origó, BME és Cambridge próbavizsgák vannak, szintenként (#/exams). A vizsgára jelentkezni nem itt, hanem a vizsgaközpontnál kell.'],
     ['Kijavítja valaki a levelemet?', 'Igen, az AI: a Levél- és esszéjavításnál (#/essay) beküldöd, és pontszámot, magyarázatot kapsz a választott vizsga szempontjai szerint. A „Most kijavítom magam” gombbal kijavíthatod, újra beküldheted, és látod, mennyit fejlődött.'],
     ['Gyakorolhatom a szóbelit?', 'Igen, az AI szóbeli vizsgáztatóval (#/oral). Végigvisz egy szóbelin, és a végén pontszámot ad. Egy-egy vizsgarészt külön is gyakorolhatsz. A pontszám abból készül, amit mondtál, a kiejtés nincs benne.'],

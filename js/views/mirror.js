@@ -66,12 +66,12 @@ function Show(hu, r) {
         ${r.word_order_hu ? `<div class="small mt-2"><b>Szórend:</b> ${esc(r.word_order_hu)}</div>` : ''}
         ${r.trap && r.trap.wrong ? `<div class="lp-fix mt-3"><b>Magyaros csapda:</b> <span class="wrong">${esc(r.trap.wrong)}</span><div class="small mt-1">${esc(r.trap.why_hu)}</div></div>` : ''}
         ${(r.alternatives || []).length ? `<h3 class="h6 mt-3">Így is mondhatod</h3>${r.alternatives.map(a => `<div class="lp-ex"><span class="lp-en">${esc(a.en)}</span> <span class="badge text-bg-light">${esc(a.note_hu)}</span></div>`).join('')}` : ''}
-        ${(r.words || []).length ? `<h3 class="h6 mt-3">Szavak a mondatból</h3><div class="d-flex flex-wrap gap-2">${r.words.map((w, k) => `<button class="btn btn-sm btn-outline-secondary" data-w="${k}" title="Szószedetbe"><b>${esc(w.en)}</b> = ${esc(w.hu)} <span class="text-muted">[${esc(w.ph)}]</span> <i class="fa-solid fa-plus ms-1"></i></button>`).join('')}</div>` : ''}
+        ${(r.words || []).length ? `<h3 class="h6 mt-3">Szavak a mondatból</h3><div class="d-flex flex-wrap gap-2">${r.words.map((w, k) => `<button class="btn btn-sm btn-outline-secondary" data-w="${k}" title="Szótárfüzetbe"><b>${esc(w.en)}</b> = ${esc(w.hu)} <span class="text-muted">[${esc(w.ph)}]</span> <i class="fa-solid fa-plus ms-1"></i></button>`).join('')}</div>` : ''}
     </div>`;
     res.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => { stopVoice(); say(r.natural, { rate: b.dataset.say === '1' ? 0.7 : 0.95, accent: localStorage.getItem('lp_accent') === 'US' ? 'US' : 'GB' }); }));
     res.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', async () => {
         const w = r.words[+b.dataset.w];
-        try { const x = await store.glossaryAdd({ word: w.en, meaning: w.hu, phonetic: w.ph, example: r.natural, source: 'Tükörmondat' }); toast(x.existed ? 'Már benne van a szószedetben.' : 'Bekerült a szószedetbe.'); b.disabled = true; document.dispatchEvent(new CustomEvent('lp:glossary-changed')); }
+        try { const x = await store.glossaryAdd({ word: w.en, meaning: w.hu, phonetic: w.ph, example: r.natural, source: 'Tükörmondat' }); toast(x.existed ? 'Már benne van a szótárfüzetben.' : 'Bekerült a szótárfüzetbe.'); b.disabled = true; document.dispatchEvent(new CustomEvent('lp:glossary-changed')); }
         catch (e) { toast('Nem sikerült: ' + e.message); }
     }));
 }

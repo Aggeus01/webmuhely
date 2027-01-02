@@ -37,6 +37,50 @@ body.lp-fair-nowords #help_menu #lp_word_btn, body.lp-reels-on #help_menu #lp_wo
 .lp-vforms .big { font-size: 26px; }
 .lp-vdash { font-size: 26px; color: #adb5bd; padding-top: 2px; }
 
+/* szotarfuzet: vonalas lap, piros margoval */
+.lp-wb-tabs { display: flex; justify-content: center; gap: 28px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.lp-wb-tabs a { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.lp-wb-tabs a[aria-current] { color: var(--ink-2); border-color: var(--red); }
+.lp-wb { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px 24px; }
+.lp-wb-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.lp-wb-head h1 { font-size: 26px; font-weight: 800; margin: 0; color: var(--ink-2); }
+.lp-wb-head span { color: var(--muted); }
+.lp-wb-head input { flex: 0 1 300px; margin-left: auto; }
+.lp-wb-filters { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0; }
+.lp-wb-filters button { flex: none; min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 19px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; }
+.lp-wb-filters button[aria-pressed="true"] { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }
+.lp-wb-add { margin-bottom: 12px; }
+.lp-wb-add summary { display: inline-block; list-style: none; cursor: pointer; color: var(--red); font-weight: 600; padding: 6px 0; }
+.lp-wb-row { display: grid; grid-template-columns: minmax(190px, 1.1fr) minmax(150px, 1fr) minmax(300px, 1.7fr) 124px; gap: 6px 18px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+.lp-wb-en { display: flex; gap: 12px; border-right: 2px solid var(--red-soft); height: 100%; padding-right: 10px; }
+.lp-wb-en b { font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
+.lp-wb-say { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--tint); color: var(--red); }
+.lp-wb-hu { font-size: 17px; overflow-wrap: anywhere; }
+.lp-wb-hu small { display: block; color: var(--muted); font-size: 14px; }
+.lp-wb-tools { text-align: right; }
+.lp-wb-tools small { display: block; color: var(--muted); margin-bottom: 4px; }
+.lp-wb-row [contenteditable]:hover, .lp-wb-row [contenteditable]:focus { background: var(--tint); border-radius: 3px; outline: none; }
+.lp-wb-row [contenteditable]:empty::before { content: '…'; color: var(--muted); }
+.lp-wb-empty { border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); max-width: 65ch; }
+
+/* egy szo alakjai: mult ido, fokozas */
+.lp-wf + .lp-wf { margin-top: 10px; }
+.lp-wf-label { font-size: 13px; font-weight: 700; color: var(--t-will); }
+.lp-wf-irregular .lp-wf-label, .lp-wf-odd .lp-wf-label { color: var(--red); }
+.lp-wf-forms { display: flex; flex-wrap: wrap; gap: 4px 20px; border: 0; background: none; padding: 2px 0; text-align: left; color: var(--ink); }
+.lp-wf-forms span { display: block; }
+.lp-wf-forms b, .lp-wf-forms i, .lp-wf-forms small { display: block; }
+.lp-wf-forms b { font-size: 16px; } .lp-wf-forms i { font-size: 13px; font-style: normal; } .lp-wf-forms small { font-size: 12px; color: var(--muted); }
+.lp-card .lp-wf { margin-top: 10px; } .lp-card .lp-wf-forms { justify-content: center; text-align: center; width: 100%; }
+@media (max-width: 991px) {
+    .lp-wb { padding: 16px; }
+    .lp-wb-head input { flex: 1 1 100%; }
+    .lp-wb-row { grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+    .lp-wb-forms, .lp-wb-tools { grid-column: 1 / -1; }
+    .lp-wb-forms:empty { display: none; }
+    .lp-wb-tools { display: flex; justify-content: space-between; align-items: center; text-align: left; }
+}
+
 /* vegtelen mondatgyakorlo */
 .lp-drill-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
 .lp-drill-stats > div { background: #fff; border: 1px solid var(--line); border-radius: 4px; text-align: center; padding: 8px 4px; }

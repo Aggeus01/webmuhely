@@ -22,7 +22,7 @@ export const FEATURES = [
     { id: 'letters', label: 'Szókirakó', icon: 'fa-puzzle-piece', href: '#/letters', paths: ['/letters'], desc: 'összekevert betűkből rakd ki az angol szót, A1–C1' },
     { id: 'runner', label: 'Szófutár', icon: 'fa-person-running', href: '#/runner', paths: ['/runner'], desc: 'futós játék: a jó válasz kapuján fuss át, és rakd össze a saját figurádat' },
     { id: 'blocks', label: 'Háztömb', icon: 'fa-city', href: '#/blocks', paths: ['/blocks'], desc: 'kockarakós játék: tölts ki sorokat, és tanulj szavakat, mondatokat' },
-    { id: 'glossary', label: 'Szószedet', icon: 'fa-book', href: '#/glossary', paths: ['/glossary'], desc: 'a saját szavaid, magyaros kiejtéssel' },
+    { id: 'glossary', label: 'Szótárfüzet', icon: 'fa-book', href: '#/glossary', paths: ['/glossary'], desc: 'minden szavad listában: jelentés, kiejtés, múlt idő, fokozás' },
     { id: 'review', label: 'Ismétlés', icon: 'fa-repeat', href: '#/review', paths: ['/review'], badge: 'due', desc: 'ami ma esedékes, hogy ne felejtsd el' },
     { id: 'gramsum', label: 'Nyelvtan röviden', icon: 'fa-table-cells', href: '#/summary', paths: ['/summary'], desc: 'a tanár a táblánál végigvezet: a mondat felépítésétől a C1-ig' },
     { id: 'course', label: 'Nyelvtani gyakorlók', icon: 'fa-spell-check', href: '#/course', paths: ['/course'], desc: 'feladatok és tesztek sorban, A1-től C1-ig' },

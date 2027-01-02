@@ -24,7 +24,7 @@ import('../data/vocab/index.js').then(m => {
 
 // tipusok: kind = a bank tipusa; sub = alfajta (hallas / vizsgafeladat a bankban exam_part)
 const EDIT_KINDS = {
-    words: { name: 'Szólista', icon: 'fa-spell-check', where: 'Szószedet és Közös bank › Szólisták' },
+    words: { name: 'Szólista', icon: 'fa-spell-check', where: 'Szótárfüzet és Közös bank › Szólisták' },
     grammar: { name: 'Nyelvtani feladatsor', icon: 'fa-pen', where: 'Nyelvtan' },
     reading: { name: 'Olvasmány', icon: 'fa-book-open', where: 'Könyvek › Rövid olvasmányok' },
     listening: { name: 'Hallásfeladat', icon: 'fa-headphones', where: 'Hallás' },
@@ -142,13 +142,13 @@ export async function viewWordList(main, id) {
     main.innerHTML = `<div class="lp-page" style="max-width:860px">
         <a href="#/bank/words" class="small text-muted"><i class="fa-solid fa-arrow-left me-1"></i>Szólisták</a>
         <h2 class="mt-2 mb-1" style="font-weight:700">${esc(it.title)}</h2><div class="mb-3 text-muted">${levelBadge(it.level)} ${esc(it.topic || '')} · ${words.length} szó</div>
-        <div class="lp-box"><button class="btn btn-lp mb-3" id="lp_wl_add"><i class="fa-solid fa-book me-1"></i>Mind a szószedetembe</button>
+        <div class="lp-box"><button class="btn btn-lp mb-3" id="lp_wl_add"><i class="fa-solid fa-book me-1"></i>Mind a szótárfüzetembe</button>
             ${words.map(w => `<div class="d-flex gap-2 border-bottom py-2"><span class="flex-grow-1"><b class="lp-en">${esc(w.en)}</b> <span class="text-muted small">[${esc(w.ph || '')}]</span> – ${esc(w.hu)}${w.ex ? `<div class="small text-muted lp-en">${esc(w.ex)}</div>` : ''}</span></div>`).join('')}</div></div>`;
     document.getElementById('lp_wl_add').addEventListener('click', async e => {
         const b = e.currentTarget; b.disabled = true; let n = 0;
         for (const w of words) { try { const { existed } = await store.glossaryAdd({ word: w.en, meaning: w.hu, phonetic: w.ph || phoneticHu(w.en).phon, example: w.ex || '', source: 'list:' + it.id }); if (!existed) n++; } catch (ex) { /* */ } }
         document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
-        toast(n ? `${n} új szó a szószedetedben. 📚` : 'Ezek már mind benne voltak.');
+        toast(n ? `${n} új szó a szótárfüzetedben. 📚` : 'Ezek már mind benne voltak.');
         b.innerHTML = '<i class="fa-solid fa-check me-1"></i>Hozzáadva';
     });
 }

@@ -1,5 +1,5 @@
 // Fotóból szókártya: a tanuló lefotóz valamit (étlap, utcatábla, a hűtő tartalma, egy könyvoldal),
-// az AI kiválasztja a hasznos angol szavakat, ezek egy kattintással a szószedetbe kerülnek, és jön 5 gyors feladat is.
+// az AI kiválasztja a hasznos angol szavakat, ezek egy kattintással a szótárfüzetbe kerülnek, és jön 5 gyors feladat is.
 // A kép a böngészőben kisebbre méreteződik (max 1024 px, JPEG), és nem mentjük el sehova.
 import * as store from '../store.js';
 import { esc, toast, levelBadge } from '../ui.js';
@@ -34,7 +34,7 @@ export async function viewPhoto(main) {
     let pic = null;
     main.innerHTML = `<div class="lp-page" style="max-width:860px">
         <div class="lp-section-title"><i class="fa-solid fa-camera"></i>Fotóból szókártya</div>
-        <p class="text-muted">Fotózz le bármit: étlapot, utcatáblát, a konyhádat, egy termék dobozát vagy egy angol szöveget. Az AI kiválasztja belőle a ${levelBadge(level)} szintednek hasznos szavakat, kiejtéssel és példamondattal, és egy kattintással a szószedetedbe kerülnek. A képet nem mentjük el.</p>
+        <p class="text-muted">Fotózz le bármit: étlapot, utcatáblát, a konyhádat, egy termék dobozát vagy egy angol szöveget. Az AI kiválasztja belőle a ${levelBadge(level)} szintednek hasznos szavakat, kiejtéssel és példamondattal, és egy kattintással a szótárfüzetedbe kerülnek. A képet nem mentjük el.</p>
         <div class="lp-box">
             <label class="lp-photo-drop" id="lp_ph_drop">
                 <input type="file" accept="image/*" capture="environment" id="lp_ph_file" hidden>
@@ -82,7 +82,7 @@ function Result(r) {
             <span class="flex-grow-1"><b class="lp-en">${esc(w.word)}</b> <span class="text-muted small">[${esc(w.phonetic_hu || phoneticHu(w.word).phon)}]</span> – ${esc(w.meaning_hu)}
             <div class="small text-muted lp-en">${esc(w.example || '')}</div></span>
             <button type="button" class="btn btn-sm btn-light" data-psay="${i}" title="Kiejtés"><i class="fa-solid fa-volume-high"></i></button></label>`).join('')}</div>
-        <button class="btn btn-lp mt-2" id="lp_ph_add"><i class="fa-solid fa-book me-1"></i>A kijelöltek a szószedetembe</button>
+        <button class="btn btn-lp mt-2" id="lp_ph_add"><i class="fa-solid fa-book me-1"></i>A kijelöltek a szótárfüzetembe</button>
     </div>
     ${ex.length ? `<div class="lp-box" id="lp_ph_ex"><h3>Gyors gyakorlás</h3>${ex.map((e, i) => `<div class="lp-ex" data-pe="${i}"><div class="fw-bold lp-en mb-1">${i + 1}. ${esc(e.q)}</div>
         ${e.options.map((o, j) => `<button class="btn btn-sm btn-light me-1 mb-1 lp-en" data-po="${j}">${esc(o)}</button>`).join('')}</div>`).join('')}</div>` : ''}`;
@@ -95,7 +95,7 @@ function Result(r) {
             try { const { existed } = await store.glossaryAdd({ word: w.word, meaning: w.meaning_hu || '', phonetic: w.phonetic_hu || phoneticHu(w.word).phon, example: w.example || '', source: 'photo' }); if (!existed) added++; } catch (ex) { /* */ }
         }
         document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
-        toast(added ? `${added} új szó a szószedetedben. Az Ismétlésben előkerülnek. 📚` : 'Ezek már mind benne voltak a szószedetedben.');
+        toast(added ? `${added} új szó a szótárfüzetedben. Az Ismétlésben előkerülnek. 📚` : 'Ezek már mind benne voltak a szótárfüzetedben.');
         btn.innerHTML = '<i class="fa-solid fa-check me-1"></i>Hozzáadva';
     });
     let right = 0, answered = 0;

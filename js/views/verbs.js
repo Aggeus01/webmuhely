@@ -40,7 +40,7 @@ export async function viewVerbs(main) {
             <td><span class="lp-en">${esc(v.v2)}</span><div class="lp-phon small">${esc(v.p2)}</div></td>
             <td><span class="lp-en">${esc(v.v3)}</span><div class="lp-phon small">${esc(v.p3)}</div></td>
             <td class="small">${esc(v.hu)}</td>
-            <td>${known.has(v.v1) ? '<i class="fa-solid fa-check text-success" title="Már a szószedetedben"></i>' : `<button class="btn btn-sm btn-outline-secondary" data-add="${esc(v.v1)}" title="Szószedetbe"><i class="fa-solid fa-plus"></i></button>`}</td></tr>`).join('')
+            <td>${known.has(v.v1) ? '<i class="fa-solid fa-check text-success" title="Már a szótárfüzetedben"></i>' : `<button class="btn btn-sm btn-outline-secondary" data-add="${esc(v.v1)}" title="Szótárfüzetbe"><i class="fa-solid fa-plus"></i></button>`}</td></tr>`).join('')
             || '<tr><td colspan="6" class="text-muted">Nincs találat.</td></tr>';
         main.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => {
             const v = VERBS.find(x => x.v1 === b.dataset.say);
@@ -71,7 +71,7 @@ export async function viewVerbs(main) {
 async function AddToGlossary(v) {
     try {
         const { existed } = await store.glossaryAdd({ word: v.v1, meaning: v.hu, phonetic: v.p1, example: `${v.v1} – ${v.v2} – ${v.v3}`, source: 'verbs' });
-        toast(existed ? 'Már benne volt a szószedetben.' : `„${v.v1}” bekerült a szószedetbe, ismétlésre is.`);
+        toast(existed ? 'Már benne volt a szótárfüzetben.' : `„${v.v1}” bekerült a szótárfüzetbe, ismétlésre is.`);
         document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
     } catch (e) { toast('Nem sikerült: ' + e.message); }
 }
@@ -93,7 +93,7 @@ function Practice(freq, known, redraw) {
     const Card = () => {
         if (i >= set.length) {
             const pct = Math.round(ok / set.length * 100);
-            box.innerHTML = `<div class="lp-card mb-3"><div class="big">${ok} / ${set.length}</div><p>${pct >= 90 ? 'Szuper, mehet a következő kör! 🎉' : pct >= 60 ? 'Szép munka! A rontottakat még gyakorold.' : 'Nem baj, a rontottak bekerültek a szószedetedbe ismétlésre.'}</p>
+            box.innerHTML = `<div class="lp-card mb-3"><div class="big">${ok} / ${set.length}</div><p>${pct >= 90 ? 'Szuper, mehet a következő kör! 🎉' : pct >= 60 ? 'Szép munka! A rontottakat még gyakorold.' : 'Nem baj, a rontottak bekerültek a szótárfüzetedbe ismétlésre.'}</p>
                 ${wrong.length ? `<div class="text-start small mb-2">${wrong.map(v => `<div><b class="lp-en">${esc(v.v1)} – ${esc(v.v2)} – ${esc(v.v3)}</b> <span class="text-muted">${esc(v.hu)}</span></div>`).join('')}</div>` : ''}
                 <button class="btn btn-lp" id="lp_vagain">Új kör</button> <button class="btn btn-outline-secondary" id="lp_vclose">Bezár</button></div>`;
             document.getElementById('lp_vagain').addEventListener('click', () => Practice(freq, known, redraw));

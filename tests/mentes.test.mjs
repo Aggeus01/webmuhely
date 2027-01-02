@@ -14,7 +14,7 @@ test('belépés és kilépés', async () => {
     assert.equal(store.currentUser(), null);
 });
 
-test('szószedet: felvétel, módosítás, törlés', async () => {
+test('szótárfüzet: felvétel, módosítás, törlés', async () => {
     store.demoLogin('demo-student');
     await store.glossaryAdd({ word: 'bridge', meaning: 'híd' });
     const [saved] = await store.glossaryList();

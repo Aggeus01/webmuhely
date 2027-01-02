@@ -47,7 +47,7 @@ export function aiWeek(user, progress, course) {
     // 2. olvasas a sajat szinten, amit meg nem olvasott
     const reads = MODULES.filter(m => m.type === 'reading' && m.level === lv && !done.has(m.id));
     const r = Pick(reads, seed);
-    if (r) items.push({ kind: 'mod', id: r.id, icon: 'fa-book-open', title: 'Olvasás: ' + r.title, href: r.href || '#/m/' + r.id, why: 'Olvasd el, és válaszolj a kérdésekre. Az ismeretlen szavakra koppints, és tedd a szószedetedbe.' });
+    if (r) items.push({ kind: 'mod', id: r.id, icon: 'fa-book-open', title: 'Olvasás: ' + r.title, href: r.href || '#/m/' + r.id, why: 'Olvasd el, és válaszolj a kérdésekre. Az ismeretlen szavakra koppints, és tedd a szótárfüzetedbe.' });
     // 3. hallas
     let lg = null;
     for (let k = 0; k < 40 && !lg; k++) { const id = `lg-${lv.toLowerCase()}-${String(1 + Math.abs(seed + k * 13) % LG_PER_LEVEL).padStart(3, '0')}`; if (!done.has(id)) lg = moduleById(id); }

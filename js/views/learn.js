@@ -332,7 +332,7 @@ async function Reading(main, m, head) {
                 <button class="btn btn-sm btn-outline-secondary" id="lp_read_stop"><i class="fa-solid fa-stop"></i></button>
                 <button class="btn btn-sm btn-outline-secondary" id="lp_read_ai"><i class="fa-solid fa-robot me-1"></i>Fordítsd le / magyarázd</button>
             </div>
-            <div class="small text-muted mb-2"><i class="fa-solid fa-hand-pointer me-1"></i>Koppints bármelyik szóra (vagy jelölj ki több szót), és látod a jelentését és a kiejtését. A sárgák már a szószedetedben vannak.</div>
+            <div class="small text-muted mb-2"><i class="fa-solid fa-hand-pointer me-1"></i>Koppints bármelyik szóra (vagy jelölj ki több szót), és látod a jelentését és a kiejtését. A sárgák már a szótárfüzetedben vannak.</div>
             <div class="lp-reading lp-selectable">${clickableText(m.text, known)}</div>
         </div></div>
         <div class="col-lg-4"><div class="lp-box"><h3><i class="fa-solid fa-circle-question me-2 text-danger"></i>Kérdések</h3>
@@ -482,7 +482,7 @@ async function CheckText(m, text, kind) {
         document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
         fb.innerHTML = `<div class="lp-tip"><b>Pontszám: ${esc(r.score)}/100</b> – ${esc(r.summary_hu || '')}</div>
             ${(r.mistakes || []).map(x => `<div class="lp-fix"><span class="wrong">${esc(x.wrong)}</span> → <span class="right">${esc(x.correct)}</span><span class="cat">${esc(x.category)}</span><div class="small mt-1">${esc(x.explanation_hu)}</div></div>`).join('')}
-            ${misspelled.length ? `<div class="small mt-2"><i class="fa-solid fa-book me-1"></i>Elírt szavak: ${misspelled.map(s => `<b>${esc(s.correct)}</b> (nem ${esc(s.wrong)})`).join(', ')}${added ? ` – ${added} bekerült a szószedetedbe.` : ''}</div>` : ''}
+            ${misspelled.length ? `<div class="small mt-2"><i class="fa-solid fa-book me-1"></i>Elírt szavak: ${misspelled.map(s => `<b>${esc(s.correct)}</b> (nem ${esc(s.wrong)})`).join(', ')}${added ? ` – ${added} bekerült a szótárfüzetedbe.` : ''}</div>` : ''}
             ${r.corrected ? `<h4 class="mt-3" style="font-size:16px;font-weight:700">Javított változat</h4><div class="lp-box lp-reading" style="font-size:16px">${esc(r.corrected).replace(/\n/g, '<br>')}</div>` : ''}
             ${r.better_sentences && r.better_sentences.length ? `<h4 style="font-size:16px;font-weight:700">Összefűzve szebben</h4>${r.better_sentences.map(b => `<div class="lp-ex"><div class="text-muted small">${esc(b.original)}</div><div class="lp-en">${esc(b.improved)}</div><div class="small">${esc(b.why_hu || '')}</div></div>`).join('')}` : ''}`;
     } catch (e) {

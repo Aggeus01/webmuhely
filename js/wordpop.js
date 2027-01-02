@@ -96,7 +96,7 @@ function Render(rect) {
         ${c.note ? `<div class="small text-muted mb-1">${esc(c.note)}</div>` : ''}
         ${c.example ? `<div class="wp-ex">„${esc(c.example.length > 160 ? c.example.slice(0, 160) + '…' : c.example)}”</div>` : ''}
         <div class="d-flex flex-wrap gap-2 mt-2">
-            ${c.have ? '<span class="wp-have"><i class="fa-solid fa-check"></i> Benne van a szószedetedben</span>' : '<button class="btn btn-sm btn-lp" data-act="add"><i class="fa-solid fa-plus"></i> Szószedetbe</button>'}
+            ${c.have ? '<span class="wp-have"><i class="fa-solid fa-check"></i> Benne van a szótárfüzetedben</span>' : '<button class="btn btn-sm btn-lp" data-act="add"><i class="fa-solid fa-plus"></i> Szótárfüzetbe</button>'}
             <button class="btn btn-sm btn-outline-secondary" data-act="remind"><i class="fa-regular fa-bell"></i> Emlékeztess</button>
             ${!c.meaning && AiOk() && !c.loading ? '<button class="btn btn-sm btn-outline-secondary" data-act="ai"><i class="fa-solid fa-robot"></i> AI</button>' : ''}
         </div>`;
@@ -151,7 +151,7 @@ async function Save(remind) {
         const { row, existed } = await store.glossaryAdd({ word: c.word, meaning: c.meaning, phonetic: c.phonetic, example: c.example, source: c.source, remind });
         if (existed && !row.meaning && c.meaning) await store.glossaryUpdate(row.id, { meaning: c.meaning });
         if (remind) await store.glossaryUpdate(row.id, { remind: true, due_at: remindTomorrow() });
-        toast(existed ? (remind ? 'Holnap emlékeztetlek rá.' : 'Már benne van a szószedetedben.') : (remind ? 'Elmentve, holnap emlékeztetlek.' : 'Bekerült a szószedetbe.'));
+        toast(existed ? (remind ? 'Holnap emlékeztetlek rá.' : 'Már benne van a szótárfüzetedben.') : (remind ? 'Elmentve, holnap emlékeztetlek.' : 'Bekerült a szótárfüzetbe.'));
         document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
         document.querySelectorAll(`.lp-reading .w[data-w="${CSS.escape(c.word.toLowerCase())}"]`).forEach(w => w.classList.add('known'));
         if (current === c) hideWordPop();

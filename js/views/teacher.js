@@ -64,7 +64,7 @@ export async function viewStudent(main, id) {
         </div><div class="col-lg-6">
             <div class="lp-box"><h3>Gyakori hibák</h3>${cats.map(([c, n]) => `<span class="badge text-bg-danger me-1 mb-1">${esc(c)}: ${n}</span>`).join('') || '<div class="text-muted small">Nincs rögzített hiba.</div>'}
                 ${mist.slice(-5).reverse().map(m => `<div class="lp-fix small"><span class="wrong">${esc(m.wrong)}</span> → <span class="right">${esc(m.correct)}</span></div>`).join('')}</div>
-            <div class="lp-box"><h3>Szószedet</h3><div class="small">${gloss.length} szó, ebből ${dueCount(gloss)} vár ismétlésre.</div>
+            <div class="lp-box"><h3>Szótárfüzet</h3><div class="small">${gloss.length} szó, ebből ${dueCount(gloss)} vár ismétlésre.</div>
                 <div class="small text-muted mt-1">${gloss.slice(0, 30).map(g => esc(g.word)).join(', ')}${gloss.length > 30 ? '…' : ''}</div></div>
             <div class="lp-box"><h3>Írásai</h3>${writings.slice().reverse().map(w => { const m = moduleById(w.module_id); return `<details class="border-bottom py-2"><summary>${esc(m ? m.title : w.module_id)} · ${new Date(w.created_at).toLocaleDateString('hu-HU')}${w.feedback && w.feedback.score != null ? ` · <b>${esc(w.feedback.score)}/100</b>` : ''}</summary>
                 <div class="small mt-2" style="white-space:pre-wrap">${esc(w.text)}</div>${w.feedback && w.feedback.summary_hu ? `<div class="lp-tip small">${esc(w.feedback.summary_hu)}</div>` : ''}</details>`; }).join('') || '<div class="text-muted small">Még nem írt semmit.</div>'}</div>

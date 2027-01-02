@@ -104,7 +104,7 @@ export function viewGramsum(main, key) {
         main.querySelector('.gs').classList.toggle('en', on);
         $('.gs-lang').innerHTML = !on ? '' : ready ? `<label><input type="checkbox" class="form-check-input" data-subs ${Subtitles() ? 'checked' : ''}> Magyar felirat az angol magyarázathoz</label>` : '<span>Ezt a részt a tanár egyelőre csak magyarul tudja elmondani.</span>';
         $('.gs-said').innerHTML = !ready ? '' : `<p><b>Szavak, amiket közben megtanulhatsz</b></p><div class="w">${Object.entries(WordsHere()).map(([en, hu]) => `<button type="button" data-word="${esc(en)}"><b lang="en">${esc(en)}</b> ${esc(hu)}</button>`).join('')}</div>
-            <details><summary>A magyarázat angol szövege</summary><p class="small">Koppints bármelyik szóra, és beteheted a szószedetedbe.</p><p lang="en">${speaker.english(i).map(t => Learnable(t, WordsHere())).join(' ')}</p></details>`;
+            <details><summary>A magyarázat angol szövege</summary><p class="small">Koppints bármelyik szóra, és beteheted a szótárfüzetedbe.</p><p lang="en">${speaker.english(i).map(t => Learnable(t, WordsHere())).join(' ')}</p></details>`;
     };
     // egy ful megnyitasa: sajat tabla, sajat tanari szoveg
     const Open = (t) => {

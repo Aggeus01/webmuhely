@@ -171,7 +171,7 @@ export function TopicPage(main, t, words, opt) {
         <div class="lp-box">
             <div class="d-flex flex-wrap gap-2 mb-2 align-items-center">
                 <input class="form-control form-control-sm" style="max-width:220px" id="lp_vq" placeholder="Keresés…" autocapitalize="off">
-                ${opt.review ? '' : '<button class="btn btn-sm btn-outline-secondary ms-auto" id="lp_vglo"><i class="fa-solid fa-book me-1"></i>Mind a szószedetembe</button>'}
+                ${opt.review ? '' : '<button class="btn btn-sm btn-outline-secondary ms-auto" id="lp_vglo"><i class="fa-solid fa-book me-1"></i>Mind a szótárfüzetembe</button>'}
             </div>
             <div class="table-responsive"><table class="table table-sm lp-table align-middle"><thead><tr><th></th><th>Szó</th><th>Kiejtés</th><th>Jelentés</th><th class="d-none d-md-table-cell">Példa</th><th>Szint</th>${opt.tick ? '<th>Tudom</th>' : ''}</tr></thead>
             <tbody id="lp_vlist"></tbody></table></div>
@@ -250,17 +250,17 @@ export function TopicPage(main, t, words, opt) {
                 n++;
                 if (n % 10 === 0) glo.innerHTML = `<i class="fa-solid fa-spinner fa-spin me-1"></i>${n} / ${todo.length}`;
             }
-            toast(n ? `${n} új szó került a szószedetedbe.` : 'Ezek a szavak már mind benne vannak.');
+            toast(n ? `${n} új szó került a szótárfüzetedbe.` : 'Ezek a szavak már mind benne vannak.');
             document.dispatchEvent(new CustomEvent('lp:glossary-changed'));
         } catch (ex) { toast(ex.message); }
         glo.disabled = false;
-        glo.innerHTML = '<i class="fa-solid fa-book me-1"></i>Mind a szószedetembe';
+        glo.innerHTML = '<i class="fa-solid fa-book me-1"></i>Mind a szótárfüzetembe';
     });
 }
 
 function confirmAdd(n) {
     if (n <= 80) return true;
-    return window.confirm(`${n} szót teszel a szószedetedbe. Biztosan? (Tipp: előbb válassz szintet.)`);
+    return window.confirm(`${n} szót teszel a szótárfüzetedbe. Biztosan? (Tipp: előbb válassz szintet.)`);
 }
 
 // ---------- gyakorlas ----------
